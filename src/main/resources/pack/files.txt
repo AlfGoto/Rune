@@ -864,3 +864,5 @@ assets/rune/textures/item/blueprint/ink/elder_axe.png
 assets/rune/models/item/blueprint/elder_axe.json
 assets/rune/textures/item/blueprint/ink/heart_of_the_mountain.png
 assets/rune/models/item/blueprint/heart_of_the_mountain.json
+assets/rune/textures/item/blueprint/ink/elders_bark.png
+assets/rune/models/item/blueprint/elders_bark.json
