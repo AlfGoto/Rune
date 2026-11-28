@@ -41,6 +41,7 @@ Menus are drawn as interfaces, not as chest grids (Alfred: "way better"). Every 
 |---|---|---|
 | Rune Codex | an open book: left page = player head (gold frame), name, Level, XP bar, Capacity bar; right page = 3 chapter buttons (Jobs oak, Quests parchment, Runes amethyst) with a 16 px icon, the name and a live value (Lv 14, 2 / 3, 5 / 8) | head 11; chapters 4 × 2 from 5 / 23 / 41 |
 | Runes | an altar: 8 sockets in a ring around a Capacity orb that fills up; a leather satchel with the Runes in the inventory (18 per page) | sockets 3, 5, 15, 24, 32, 30, 20, 11; orb 12–14, 21–23; satchel 36–53; Back 27, pages 26 / 35 |
+| Gear Loadout | the Runes altar again, for one Rune Tool or Rune Armor piece (right-click it in the inventory): its slots (1 to 5), its own Capacity in the orb, only the Runes that fit; unused sockets get the `locked_slot` item; Active Slots carry a gold mark (EN "R" / "L", FR "D" / "G"). Reuses the Runes background for now (a background with up to 5 sockets is not drawn yet) | same as Runes; no Back button, Esc closes |
 | Quests | a notice board: 3 notes with a border and header in the Tier colour, icon, goal on 2 lines, progress bar, Tier; a copper reroll button under each | notes 3 × 5 from 0 / 3 / 6 (icon 10 / 13 / 16); reroll 46 / 49 / 52; Tokens 47; Back 53 |
 | Jobs | Account banner with its XP bar, then one card per planned Job, 6 per page (`JobsMenu.PLANNED`, design order): a playable Job shows icon, level, XP bar, name; a Job not built yet is a grey locked card (padlock, grey icon `menu_locked_<job>`, name, tooltip "Not playable yet"); "Coming soon" only fills spots past the last Job | banner 0–8; cards 3 × 2 from 9, 12, 15, 27, 30, 33; pages 48 / 50; Back 49 |
 | Cache reel | a vault: the opened Cache drawn x2 on top, a reel of 9 slots under gold pointers where Runes of random Rarities spin (fast, then slowing) and stop on the best reward, with a near miss next to it; then the frame lights up in the colour of that best Rarity and the rewards show centred, with "Rewards" under it; a sound per Rarity (firework for Legendary) | reel 18–26 (centre 22) |
@@ -101,7 +102,21 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 ## Rarity icons (2026-11-23)
 One 7×7 gem per Rarity, in the Rarity's name colour, in the `rune:glyphs` font (`\ue000` Common … `\ue004` Legendary; bitmap height 8, ascent 7 like vanilla text). The shape grows with Rarity: Common pebble · Uncommon rhombus · Rare cut gem · Epic crystal cluster · Legendary crown. Generator: `tools/texture-gen/v3/icons.py`. In code: `Glyphs.rarity(rarity)` (always white, or the text colour tints it) and `Text.rarityLine(rarity)` = icon + space + name, used for the Rarity line of every item and the Quest Tier.
 
+## Blueprint (2026-11-28)
+A Blueprint is never drawn by hand: it is the paper plus an ink drawing of the item it unlocks, so a new craftable Legendary gets its Blueprint with no new art. One `minecraft:item/generated` model, two 16×16 layers. Generator: `tools/texture-gen/v3/blueprints.py`.
+
+| Layer | File | One per | Rule |
+|---|---|---|---|
+| 0 paper | `item/blueprint/paper.png` | — | parchment sheet (Quests menu parchment ramp), dark edge, curled bottom-right corner, gold wax seal bottom-left (Legendary name colour: every Blueprint unlocks a Legendary) |
+| 1 ink | `item/blueprint/ink/<id>.png` | Blueprint | built from the item's own exported texture: its outline (pixels next to transparency) = dark ink, its darker pixels (below 80% of its median brightness) = light ink, the rest = bare paper. Ink = Codex indigo. Never drawn over the seal or the curl |
+
+- Paper everywhere + ink only: a Blueprint never looks like the item itself, even in a full inventory, and the drawing keeps the item's exact silhouette, so you know which Legendary it unlocks.
+- Outline + one shading tone only: full shading muddies at 16 px.
+- **In the pack**: today item definition `rune:blueprint` is a plain model (`rune:item/blueprint`, the paper). `export_all.py` writes it as a `select` on `custom_model_data` `strings[0]` = the Blueprint id once the first drawing exists; the select picks model `rune:item/blueprint/<id>` (paper + ink). Any other id (e.g. `test_blueprint`) shows the plain paper (`rune:item/blueprint`). In the plugin, `BlueprintModelRenderer` writes the Blueprint id on every redraw.
+- **A new Blueprint**: its item texture must exist; add its id to `BLUEPRINTS` in `blueprints.py`, run `python3 tools/texture-gen/export_all.py blueprints` (only the Blueprints, no vanilla assets needed). `BlueprintModelsTest` fails if a drawing's model or ink is missing or not in `files.txt`.
+- Drawn: (none yet; one PR per item).
+
 ## Tooling
 - Generator: `tools/texture-gen/` (Python + Pillow, see its README). A colour change is a one-line edit; `export_all.py` rebuilds every PNG and pack file.
 - Open points: real poplar palette (no poplar texture in 26.1, colours invented); some Relic loose pixels (hanging moss / roots) to check in game.
-- Next batches: Blueprint, font glyphs (Job icons), menus v3 are done (Codex, Runes, Quests, Jobs, Cache reel).
+- Next batches: Blueprint (2026-11-28), font glyphs (Job icons), menus v3 are done (Codex, Runes, Quests, Jobs, Cache reel).
