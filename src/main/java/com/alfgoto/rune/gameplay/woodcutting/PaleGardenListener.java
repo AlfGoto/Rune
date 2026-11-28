@@ -19,7 +19,7 @@ import org.bukkit.potion.PotionEffectType;
 /**
  * Pale Oak Axe: while it is in the main hand and the player is in the Pale Garden, the player has night
  * vision and Creakings lose track of them. (The daylight slowdown is a mining speed rule, see
- * {@code EssenceAxeRulesModule}.)
+ * {@code AxeRulesModule}.)
  */
 final class PaleGardenListener implements Listener {
 
