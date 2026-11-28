@@ -274,3 +274,7 @@ The first milestone the issues aim at:
 - Challenge-type Quests (conditions like "without placing torches"; timed).
 - Config option to restrict trading of Runes / Rune gear.
 - PvP: not considered yet.
+
+## Test Runes never come from loot (2026-11-28, #265)
+- `Rune#isTest()` (id starts with `test_`) keeps test Runes out of `RuneReward`, so Rune Caches and Quest rewards never give them. The Cache opening reel uses the same check.
+- They stay available through `/rune debug install` and `/rune give`.
