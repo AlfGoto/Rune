@@ -116,7 +116,7 @@ A Blueprint is never drawn by hand: it is the paper plus an ink drawing of the i
 - Outline + one shading tone only: full shading muddies at 16 px.
 - **In the pack**: item definition `rune:blueprint` is a `select` on `custom_model_data` `strings[0]` = the Blueprint id; it picks model `rune:item/blueprint/<id>` (paper + ink). Any other id (e.g. `test_blueprint`) shows the plain paper (`rune:item/blueprint`). In the plugin, `BlueprintModelRenderer` writes the Blueprint id on every redraw.
 - **A new Blueprint**: its item texture must exist; add its id to `BLUEPRINTS` in `blueprints.py`, run `python3 tools/texture-gen/export_all.py blueprints` (only the Blueprints, no vanilla assets needed). `BlueprintModelsTest` fails if a drawing's model or ink is missing or not in `files.txt`.
-- Drawn: Briseroc, Elder Axe, Heart of the Mountain, Elder's Bark, Crown of the Depths, Stag's Hooves.
+- Drawn: Briseroc, Elder Axe, Heart of the Mountain, Elder's Bark, Crown of the Depths, Stag's Hooves, Roots of the World, Treetop Stride, Step of the Chasm, Crown of the Grove.
 
 ## Tooling
 - Generator: `tools/texture-gen/` (Python + Pillow, see its README). A colour change is a one-line edit; `export_all.py` rebuilds every PNG and pack file.
