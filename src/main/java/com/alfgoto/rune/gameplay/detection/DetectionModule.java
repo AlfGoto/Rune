@@ -35,6 +35,11 @@ public final class DetectionModule implements RuneModule {
                 ctx.get(ToolLoadout.class),
                 settings,
                 ctx.get(BrokenToolListener.class)::isBroken);
+        // Warden Pickaxe sonar: numbers in config traits.warden_pickaxe (radius is the Trait value, seconds here).
+        ctx.listen(new SonarListener(
+                ctx.get(ItemRegistry.class),
+                ctx.get(ToolLoadout.class),
+                (int) ctx.config().traitNumber("warden_pickaxe", "seconds", 8)));
         task = ctx.plugin()
                 .getServer()
                 .getScheduler()

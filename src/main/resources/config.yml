@@ -291,6 +291,13 @@ structure-loot:
   # already used, is skipped. Test: /rune debug loot-chest <loot table>
   - {table: "minecraft:chests/ancient_city", item: warden_pickaxe, chance: 0.01, job: mining, min-level: 25}
   - {table: "minecraft:chests/ancient_city", blueprint: crown_of_the_depths, chance: 0.03, job: mining, min-level: 20}
+  # Trial Vault: the key is the vault's own loot table (normal and ominous vault), given when the vault opens.
+  - {table: "minecraft:chests/trial_chambers/reward", item: starbreaker, chance: 0.005, job: mining, min-level: 25}
+  - {table: "minecraft:chests/trial_chambers/reward_ominous", item: starbreaker, chance: 0.015, job: mining, min-level: 25}
+  # Legendary Quests: the key is rune:quests/<job id>, rolled once when a Legendary-tier Quest of that Job ends.
+  # Pickaxe Relics only come from Mining Quests.
+  - {table: "rune:quests/mining", item: warden_pickaxe, chance: 0.02, job: mining, min-level: 25}
+  - {table: "rune:quests/mining", item: starbreaker, chance: 0.02, job: mining, min-level: 25}
   - {table: "minecraft:chests/woodland_mansion", item: timberfall, chance: 0.01, job: woodcutting, min-level: 25}
   - {table: "minecraft:chests/woodland_mansion", item: evokers_hatchet, chance: 0.01, job: woodcutting, min-level: 25}
   - {table: "minecraft:chests/woodland_mansion", blueprint: stags_hooves, chance: 0.03, job: woodcutting, min-level: 20}
@@ -481,6 +488,11 @@ traits:
   obsidian_pickaxe:
     sturdy_percent: 95
     slower_percent: 20
+  # Warden Pickaxe (Relic): radius = sonar radius in blocks when an ore breaks (16 is the most), seconds = how long
+  # the outline stays
+  warden_pickaxe:
+    radius: 16
+    seconds: 8
   # Tunneler Pickaxe (mines 3x3): slower_percent = % slower mining. Every block of the 3x3 wears the tool.
   tunneler:
     slower_percent: 20
