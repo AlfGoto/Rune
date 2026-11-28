@@ -149,10 +149,27 @@ public final class CoreItemsModule implements RuneModule {
     }
 
     /**
-     * The Crimson, Warped, Acacia and Cherry axes (docs/jobs/woodcutting.md), all Rare. Numbers are in config
-     * under {@code traits}.
+     * The Essence axes (docs/jobs/woodcutting.md). Crimson, Warped, Acacia and Cherry: all Rare. Mangrove: Rare, diamond tier, Capacity
+     * 10. Pale Oak: Rare, iron tier (-1), Capacity 10 +2. Chorus: Epic, diamond tier, Capacity 14. Numbers are in
+     * config ({@code traits.pale_oak_axe}, {@code traits.chorus_axe}).
      */
     private static void essenceAxes(ItemRegistry items, RuneConfig config, double affinity) {
+        axe(items, "mangrove_axe", Rarity.RARE,
+                TraitBinding.always("affinity_swamp", affinity),
+                TraitBinding.always(HeldTraits.WATER_STRIDE, 1),
+                TraitBinding.always(HeldTraits.NO_WATER_PENALTY, 1));
+        double daylightSlower = config.traitNumber("pale_oak_axe", "daylight_slower_percent", 20);
+        int paleCapacity = (int) config.traitNumber("pale_oak_axe", "capacity-modifier", 2);
+        items.register(RuneItem.tool("pale_oak_axe", Rarity.RARE, ToolKind.AXE, "pale_oak_axe",
+                ToolSpec.DEFAULT.withTierOffset(-1).withTrait("pale_oak_axe", paleCapacity,
+                        TraitBinding.always("affinity_pale_garden", affinity),
+                        TraitBinding.always(AxeTraits.PALE_NIGHT_VISION, 1),
+                        TraitBinding.always(AxeTraits.CREAKING_LOSE_TRACK, 1),
+                        TraitBinding.always(AxeTraits.DAYLIGHT_SLOWER, -daylightSlower))));
+        axe(items, "chorus_axe", Rarity.EPIC,
+                TraitBinding.always("affinity_end", affinity),
+                TraitBinding.always(AxeTraits.END_SLOW_FALLING, 1),
+                TraitBinding.always(AxeTraits.SHULKER_IMMUNITY, 1));
         axe(items, "crimson_axe", Rarity.RARE,
                 TraitBinding.always("affinity_crimson_forest", affinity),
                 TraitBinding.always(
