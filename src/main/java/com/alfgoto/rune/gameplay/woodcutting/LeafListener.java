@@ -51,7 +51,7 @@ final class LeafListener implements Listener {
         if (Tag.LEAVES.isTagged(block.getType())) {
             // Leaves a player placed give no bonus, same as for Leaf Fall.
             if (block.getBlockData() instanceof Leaves data && !data.isPersistent()) {
-                orchard(random, player, tool, sources, block);
+                leafDrops(random, player, tool, sources, block);
             }
         } else if (Tag.LOGS.isTagged(block.getType())) {
             leafFall(player, tool, sources, block);
@@ -67,14 +67,14 @@ final class LeafListener implements Listener {
             Block leaves = log.getRelative(offset.x(), offset.y(), offset.z());
             // Leaves a player placed do not decay in vanilla, so they do not fall either.
             if (leaves.getBlockData() instanceof Leaves data && !data.isPersistent()) {
-                orchard(random, player, tool, sources, leaves);
+                leafDrops(random, player, tool, sources, leaves);
                 leaves.breakNaturally();
             }
         }
     }
 
-    /** Rolls the vanilla loot of {@code leaves} again for each Orchard roll, and drops only apples and saplings. */
-    static void orchard(
+    /** Rolls the vanilla loot again for each Orchard roll (apples and saplings only), then the Golden Bough rolls. */
+    static void leafDrops(
             DoubleSupplier random, Player player, ItemStack tool, List<Stacking.Source> sources, Block leaves) {
         int rolls = Stacking.rolls(Stacking.total(LeafRules.ORCHARD, sources), random);
         for (int i = 0; i < rolls; i++) {
@@ -84,21 +84,18 @@ final class LeafListener implements Listener {
                 }
             }
         }
-        // Golden Bough: oak leaves can also give a golden apple.
+        // Golden Bough: oak leaves can also give a golden apple, very rarely an enchanted one.
         if (leaves.getType() == Material.OAK_LEAVES) {
-            int golden = Stacking.rolls(Stacking.total(LeafRules.GOLDEN_APPLE, sources), random);
-            for (int i = 0; i < golden; i++) {
-                leaves.getWorld()
-                        .dropItemNaturally(leaves.getLocation().add(0.5, 0.5, 0.5), new ItemStack(Material.GOLDEN_APPLE));
-            }
-            // Very rarely an enchanted golden apple.
-            int enchanted = Stacking.rolls(Stacking.total(LeafRules.ENCHANTED_GOLDEN_APPLE, sources), random);
-            for (int i = 0; i < enchanted; i++) {
-                leaves.getWorld()
-                        .dropItemNaturally(
-                                leaves.getLocation().add(0.5, 0.5, 0.5),
-                                new ItemStack(Material.ENCHANTED_GOLDEN_APPLE));
-            }
+            dropRolled(random, leaves, sources, LeafRules.GOLDEN_APPLE, Material.GOLDEN_APPLE);
+            dropRolled(random, leaves, sources, LeafRules.ENCHANTED_GOLDEN_APPLE, Material.ENCHANTED_GOLDEN_APPLE);
+        }
+    }
+
+    private static void dropRolled(
+            DoubleSupplier random, Block leaves, List<Stacking.Source> sources, String effect, Material item) {
+        int count = Stacking.rolls(Stacking.total(effect, sources), random);
+        for (int i = 0; i < count; i++) {
+            leaves.getWorld().dropItemNaturally(leaves.getLocation().add(0.5, 0.5, 0.5), new ItemStack(item));
         }
     }
 
