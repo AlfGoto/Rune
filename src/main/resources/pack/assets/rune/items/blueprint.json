@@ -66,6 +66,13 @@
           "type": "minecraft:model",
           "model": "rune:item/blueprint/step_of_the_chasm"
         }
+      },
+      {
+        "when": "crown_of_the_grove",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/crown_of_the_grove"
+        }
       }
     ],
     "fallback": {
