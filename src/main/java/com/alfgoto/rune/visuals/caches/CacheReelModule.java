@@ -61,7 +61,7 @@ public final class CacheReelModule implements RuneModule, Listener {
     /** A random Rune of the Rarity to spin past (never given); a Cache of that Rarity when there is none. */
     static Function<Rarity, ItemStack> filler(RuneRegistry runes, Caches caches, RandomGenerator random) {
         // Built once per opening, not once per spinning item.
-        List<Rune> all = runes.all().stream().filter(r -> !r.id().startsWith("test_")).toList();
+        List<Rune> all = runes.all().stream().filter(r -> !r.isTest()).toList();
         return rarity -> {
             List<Rune> matching = all.stream().filter(r -> r.rarity() == rarity).toList();
             if (matching.isEmpty()) {

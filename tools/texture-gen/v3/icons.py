@@ -47,3 +47,37 @@ def strip():
 
 def chars():
     return ''.join(chr(FIRST_CHAR + i) for i in range(len(RARITIES)))
+
+
+# ---------------------------------------------------------------- Job icons
+# A mini vanilla tool per Job, read from iron_pickaxe / iron_axe shrunk to 8x8 (same 45° handle, head on top).
+# H highlight, L light, M mid, D dark (iron head); w handle (vanilla stick brown). Same cell as the gems.
+JOB_RAMP = {'H': 'ffffff', 'L': 'd8d8d8', 'M': 'a8a8a8', 'D': '6b6b6b', 'w': '8f6a3a'}
+JOB_SHAPES = {
+    # arc head with the long prong down the right, short tip on the left, handle under the arc
+    'mining': ['..HLLM..', '.L...wM.', '....w..M', '...w...M', '..w....D', '.w......', 'w.......', '........'],
+    # wedge blade on the upper-left side of the handle's top, edge lit
+    'woodcutting': ['...HL...', '..HLLM..', '.HLLLMw.', '.DDLMw..', '...Dw...', '...w....', '..w.....', '.w......'],
+}
+JOBS = list(JOB_SHAPES)  # font order:  mining,  woodcutting
+JOB_FIRST_CHAR = 0xE010
+
+
+def job_icon(job):
+    im = Image.new('RGBA', (8, 8), (0, 0, 0, 0))
+    for y, row in enumerate(JOB_SHAPES[job]):
+        for x, ch in enumerate(row):
+            if ch != '.':
+                im.putpixel((x, y), hx(JOB_RAMP[ch]))
+    return im
+
+
+def job_strip():
+    im = Image.new('RGBA', (8 * len(JOBS), 8), (0, 0, 0, 0))
+    for i, j in enumerate(JOBS):
+        im.paste(job_icon(j), (8 * i, 0))
+    return im
+
+
+def job_chars():
+    return ''.join(chr(JOB_FIRST_CHAR + i) for i in range(len(JOBS)))
