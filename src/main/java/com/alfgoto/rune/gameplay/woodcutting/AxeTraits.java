@@ -90,7 +90,6 @@ public final class AxeTraits {
         return 1 / POWDER_SNOW_FACTOR - 1;
     }
 
-
     /**
      * The leaves that fall with a Felled Tree: every leaf linked to {@code start} through a chain of leaves,
      * at most {@code maxDepth} steps away, in the order they are found, at most {@code cap} of them.

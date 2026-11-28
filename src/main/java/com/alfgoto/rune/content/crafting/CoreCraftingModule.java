@@ -185,7 +185,7 @@ public final class CoreCraftingModule implements RuneModule {
     /**
      * The Essence axes: Crimson (Woodcutting 10), Warped (10), Acacia (13), Cherry (13), Mangrove (14), Pale
      * Oak (15) and Chorus (18). The ingredients are the documented ones, except the Cherry Axe: 3 pink petals
-     * instead of 4, so it fits the 3x3 grid. The grid layouts are proposed (not in docs).
+     * instead of 4, so it fits the 3x3 grid. The grid layouts are decided (docs/design-decisions.md).
      */
     private static void essenceAxes(RecipeBook book, Job woodcutting) {
         Ingredient gem = Ingredient.rune("gem_setting");
