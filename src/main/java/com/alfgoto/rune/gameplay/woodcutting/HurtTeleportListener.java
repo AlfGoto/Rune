@@ -87,9 +87,12 @@ final class HurtTeleportListener implements Listener {
         // One tick later: the damage event is still being handled.
         plugin.getServer().getScheduler().runTask(plugin, () -> {
             if (!player.isOnline() || player.isDead()) {
+                lastTeleport.remove(player.getUniqueId(), now);
                 return;
             }
             if (!player.teleport(target, PlayerTeleportEvent.TeleportCause.PLUGIN)) {
+                // A refused teleport does not use up the cooldown.
+                lastTeleport.remove(player.getUniqueId(), now);
                 debug(player, "refused", "Chorus: no teleport, the server refused it");
                 return;
             }
