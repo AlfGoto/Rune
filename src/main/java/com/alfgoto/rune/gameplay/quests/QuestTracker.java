@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.quests;
 
 import com.alfgoto.rune.foundations.config.RuneConfig;
+import com.alfgoto.rune.gameplay.items.GiveSubcommand;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
@@ -10,7 +11,6 @@ import com.alfgoto.rune.gameplay.rewards.LootRoller;
 import com.alfgoto.rune.gameplay.rewards.LootTable;
 import com.alfgoto.rune.gameplay.rewards.LootTableRegistry;
 import com.alfgoto.rune.gameplay.rewards.RollContext;
-import com.alfgoto.rune.gameplay.items.GiveSubcommand;
 import com.alfgoto.rune.gameplay.structureloot.StructureLoot;
 import com.alfgoto.rune.text.Rarity;
 import com.alfgoto.rune.text.Text;

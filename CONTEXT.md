@@ -109,7 +109,7 @@ _Avoid_: skill tree (Job Levels never give passive stats)
 
 **Component** — A crafted intermediate item used in Rune gear recipes (e.g. Reinforced Handle, Gem Setting, Legendary Core). Components are shared by every Job, not tied to one.
 
-**Relic** — A Legendary Rune Tool or Rune Armor piece that cannot be crafted from regular materials, with effects stronger than craftable Legendaries. Found only, extremely rarely: in the chests of a structure that fits its Job (any structure, surface or underground, e.g. Ancient City for Mining, Woodland Mansion for Woodcutting), or as a reward of a Legendary-tier Quest of the matching Job (pickaxe Relics only from Mining Quests, axe Relics only from Woodcutting Quests). Each Relic has its own loot tables. A Relic can only drop for a player at Job Level 25 or more in its Job. A Relic can only be Upgraded into a Fused Relic.
+**Relic** — A Legendary Rune Tool or Rune Armor piece that cannot be crafted from regular materials, with effects stronger than craftable Legendaries. Found only, extremely rarely: in the chests or vaults of a structure that fits its Job (any structure, surface or underground, e.g. Ancient City for Mining, Woodland Mansion for Woodcutting), or as a reward of a Legendary-tier Quest of the matching Job (pickaxe Relics only from Mining Quests, axe Relics only from Woodcutting Quests). Each Relic has its own loot tables. A Relic can only drop for a player at Job Level 25 or more in its Job. A Relic can only be Upgraded into a Fused Relic.
 
 **Fused Relic** — A Relic whose recipe consumes two Relics of the same Job plus outrageously expensive materials. The strongest gear of its Job; still Legendary (no extra Rarity). It cannot be found, only fused, and cannot be Upgraded further.
 
