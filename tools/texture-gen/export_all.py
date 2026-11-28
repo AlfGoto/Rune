@@ -8,14 +8,18 @@ MC_ASSETS is only needed for the menu backgrounds (gui.py starts from vanilla gu
 Items, armor icons and worn armor layers come from v3/ (tools.py, components.py, armor.py).
 Writes PNGs, item definitions, models and equipment definitions under src/main/resources/pack/assets/rune/
 and appends any missing line to src/main/resources/pack/files.txt.
+
+    python3 tools/texture-gen/export_all.py blueprints   # only the Blueprints (v3/blueprints.py)
 """
 import json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'v3'))
-import gui  # noqa: E402  (v2 kit/pix: menus)
-import tools, components, armor, runes, caches, icons, menus  # noqa: E402  (v3)
+import blueprints  # noqa: E402  (v3, needs no vanilla assets)
+if sys.argv[1:] != ['blueprints']:
+    import gui  # noqa: E402  (v2 kit/pix: menus)
+    import tools, components, armor, runes, caches, icons, menus  # noqa: E402  (v3)
 
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', 'src', 'main', 'resources', 'pack'))
 PACK = os.path.join(ROOT, 'assets', 'rune')
@@ -148,6 +152,34 @@ def menu_files():
     return out
 
 
+def blueprint_files():
+    """Blueprints (docs/art-direction.md, "Blueprint"): paper + ink layers. Reads the exported item textures, so it
+    runs after them. Item definition rune:blueprint picks the drawing from custom_model_data strings[0] (the
+    Blueprint id); an id with no drawing shows the plain paper."""
+    out = []
+    os.makedirs(os.path.join(PACK, 'textures', 'item', 'blueprint', 'ink'), exist_ok=True)
+    os.makedirs(os.path.join(PACK, 'models', 'item', 'blueprint'), exist_ok=True)
+    blueprints.paper().save(os.path.join(PACK, 'textures', 'item', 'blueprint', 'paper.png'))
+    out.append('assets/rune/textures/item/blueprint/paper.png')
+    write_json(os.path.join(PACK, 'models', 'item', 'blueprint.json'),
+               {"parent": "minecraft:item/generated", "textures": {"layer0": "rune:item/blueprint/paper"}})
+    out.append('assets/rune/models/item/blueprint.json')
+    cases = []
+    for bid in blueprints.BLUEPRINTS:
+        blueprints.ink(bid).save(os.path.join(PACK, 'textures', 'item', 'blueprint', 'ink', bid + '.png'))
+        write_json(os.path.join(PACK, 'models', 'item', 'blueprint', bid + '.json'),
+                   {"parent": "minecraft:item/generated",
+                    "textures": {"layer0": "rune:item/blueprint/paper", "layer1": "rune:item/blueprint/ink/" + bid}})
+        out += ['assets/rune/textures/item/blueprint/ink/%s.png' % bid, 'assets/rune/models/item/blueprint/%s.json' % bid]
+        cases.append({"when": bid, "model": {"type": "minecraft:model", "model": "rune:item/blueprint/" + bid}})
+    paper = {"type": "minecraft:model", "model": "rune:item/blueprint"}
+    definition = ({"type": "minecraft:select", "property": "minecraft:custom_model_data", "index": 0,
+                   "cases": cases, "fallback": paper} if cases else paper)
+    write_json(os.path.join(PACK, 'items', 'blueprint.json'), {"model": definition})
+    out.append('assets/rune/items/blueprint.json')
+    return out
+
+
 def append_listed(lines):
     listed = os.path.join(ROOT, 'files.txt')
     have = set(open(listed).read().split())
@@ -159,6 +191,10 @@ def append_listed(lines):
 
 
 def main():
+    if sys.argv[1:] == ['blueprints']:   # only the Blueprints (no vanilla assets needed)
+        lines = blueprint_files()
+        print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
+        return
     for d in ('textures/item', 'items', 'models/item', 'textures/gui', 'equipment',
               'textures/entity/equipment/humanoid', 'textures/entity/equipment/humanoid_leggings'):
         os.makedirs(os.path.join(PACK, d), exist_ok=True)
@@ -199,6 +235,7 @@ def main():
             lines.append('assets/rune/textures/gui/%s.png' % name)
     else:
         print('MC_ASSETS not set or generic_54.png missing: menu backgrounds skipped')
+    lines += blueprint_files()  # last: reads the item textures written above
     listed = os.path.join(ROOT, 'files.txt')
     have = set(open(listed).read().split())
     missing = [l for l in lines if l not in have]

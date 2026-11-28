@@ -102,7 +102,21 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 ## Rarity icons (2026-11-23)
 One 7×7 gem per Rarity, in the Rarity's name colour, in the `rune:glyphs` font (`\ue000` Common … `\ue004` Legendary; bitmap height 8, ascent 7 like vanilla text). The shape grows with Rarity: Common pebble · Uncommon rhombus · Rare cut gem · Epic crystal cluster · Legendary crown. Generator: `tools/texture-gen/v3/icons.py`. In code: `Glyphs.rarity(rarity)` (always white, or the text colour tints it) and `Text.rarityLine(rarity)` = icon + space + name, used for the Rarity line of every item and the Quest Tier.
 
+## Blueprint (2026-11-28)
+A Blueprint is never drawn by hand: it is the paper plus an ink drawing of the item it unlocks, so a new craftable Legendary gets its Blueprint with no new art. One `minecraft:item/generated` model, two 16×16 layers. Generator: `tools/texture-gen/v3/blueprints.py`.
+
+| Layer | File | One per | Rule |
+|---|---|---|---|
+| 0 paper | `item/blueprint/paper.png` | — | parchment sheet (Quests menu parchment ramp), dark edge, curled bottom-right corner, gold wax seal bottom-left (Legendary name colour: every Blueprint unlocks a Legendary) |
+| 1 ink | `item/blueprint/ink/<id>.png` | Blueprint | built from the item's own exported texture: its outline (pixels next to transparency) = dark ink, its darker pixels (below 80% of its median brightness) = light ink, the rest = bare paper. Ink = Codex indigo. Never drawn over the seal or the curl |
+
+- Paper everywhere + ink only: a Blueprint never looks like the item itself, even in a full inventory, and the drawing keeps the item's exact silhouette, so you know which Legendary it unlocks.
+- Outline + one shading tone only: full shading muddies at 16 px.
+- **In the pack**: today item definition `rune:blueprint` is a plain model (`rune:item/blueprint`, the paper). `export_all.py` writes it as a `select` on `custom_model_data` `strings[0]` = the Blueprint id once the first drawing exists; the select picks model `rune:item/blueprint/<id>` (paper + ink). Any other id (e.g. `test_blueprint`) shows the plain paper (`rune:item/blueprint`). In the plugin, `BlueprintModelRenderer` writes the Blueprint id on every redraw.
+- **A new Blueprint**: its item texture must exist; add its id to `BLUEPRINTS` in `blueprints.py`, run `python3 tools/texture-gen/export_all.py blueprints` (only the Blueprints, no vanilla assets needed). `BlueprintModelsTest` fails if a drawing's model or ink is missing or not in `files.txt`.
+- Drawn: (none yet; one PR per item).
+
 ## Tooling
 - Generator: `tools/texture-gen/` (Python + Pillow, see its README). A colour change is a one-line edit; `export_all.py` rebuilds every PNG and pack file.
 - Open points: real poplar palette (no poplar texture in 26.1, colours invented); some Relic loose pixels (hanging moss / roots) to check in game.
-- Next batches: Blueprint, font glyphs (Job icons), menus v3 are done (Codex, Runes, Quests, Jobs, Cache reel).
+- Next batches: Blueprint (2026-11-28), font glyphs (Job icons), menus v3 are done (Codex, Runes, Quests, Jobs, Cache reel).
