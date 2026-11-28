@@ -48,7 +48,7 @@ class ActiveFellingRunesTest {
     }
 
     @Test
-    void boomerangIsEpicActiveAxeRuneWith12_16_20RangeAndCooldown30To10() {
+    void boomerangIsEpicActiveAxeRuneWith12_16_20RangeAndNoCooldown() {
         var rune = runes.get("boomerang");
         assertEquals(Rarity.EPIC, rune.rarity());
         assertEquals(Set.of(Fit.AXE), rune.fits());
@@ -56,12 +56,12 @@ class ActiveFellingRunesTest {
         assertEquals(12, rune.effect().valueAt(1));
         assertEquals(16, rune.effect().valueAt(2));
         assertEquals(20, rune.effect().valueAt(3));
-        assertEquals(30, rune.cooldownSeconds(1));
-        assertEquals(10, rune.cooldownSeconds(3));
+        assertEquals(0, rune.cooldownSeconds(1));
+        assertEquals(0, rune.cooldownSeconds(3));
     }
 
     @Test
-    void greatFellIsLegendaryActiveAxeRuneWithRadius6_9_12AndCooldown90To30() {
+    void greatFellIsLegendaryActiveAxeRuneWithRadius6_9_12AndCooldown60To20() {
         var rune = runes.get("great_fell");
         assertEquals(Rarity.LEGENDARY, rune.rarity());
         assertEquals(Set.of(Fit.AXE), rune.fits());
@@ -69,8 +69,8 @@ class ActiveFellingRunesTest {
         assertEquals(6, rune.effect().valueAt(1));
         assertEquals(9, rune.effect().valueAt(2));
         assertEquals(12, rune.effect().valueAt(3));
-        assertEquals(90, rune.cooldownSeconds(1));
-        assertEquals(30, rune.cooldownSeconds(3));
+        assertEquals(60, rune.cooldownSeconds(1));
+        assertEquals(20, rune.cooldownSeconds(3));
     }
 
     @Test

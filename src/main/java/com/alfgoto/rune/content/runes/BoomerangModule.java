@@ -20,6 +20,7 @@ import com.alfgoto.rune.gameplay.woodcutting.Boomerang;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -30,7 +31,7 @@ import org.bukkit.block.Block;
  * Boomerang (docs/jobs/woodcutting.md), an Active Rune, Epic, axe only. The value is the range in blocks (config
  * {@code runes.boomerang}). The click breaks the first log on the look line as a normal tool break, so Treefeller
  * on the same axe fells the tree; the axe is shown flying out and back. No log in range: nothing happens and no
- * cooldown.
+ * cooldown, but the axe cannot be thrown again until it is back in the hand.
  */
 @AutoService(RuneModule.class)
 public final class BoomerangModule implements RuneModule {
@@ -47,24 +48,23 @@ public final class BoomerangModule implements RuneModule {
         var base = config.runeNumber(id, "base");
         var perRank = config.runeNumber(id, "per-rank");
         var maxRank = config.runeNumber(id, "max-rank");
-        var cooldown = config.runeNumber(id, "cooldown");
-        var cooldownPerRank = config.runeNumber(id, "cooldown-per-rank");
-        if (base.isEmpty()
-                || perRank.isEmpty()
-                || maxRank.isEmpty()
-                || cooldown.isEmpty()
-                || cooldownPerRank.isEmpty()) {
-            ctx.logger().severe("Config 'runes." + id + "' needs base, per-rank, max-rank, cooldown and"
-                    + " cooldown-per-rank numbers. Rune '" + id + "' is not registered.");
+        if (base.isEmpty() || perRank.isEmpty() || maxRank.isEmpty()) {
+            ctx.logger().severe("Config 'runes." + id + "' needs base, per-rank and max-rank numbers. Rune '" + id
+                    + "' is not registered.");
             return;
         }
         // `when` finds the log (same click), `does` breaks it.
         BlockTracker tracker = ctx.get(BlockTracker.class);
         Map<UUID, Block> found = new HashMap<>();
+        // No cooldown: the axe is thrown again once it is back in the hand, so one flight per player at a time.
+        Set<UUID> flying = new HashSet<>();
         Effect<RuneClickEvent> effect = ctx.get(EffectRegistry.class)
                 .register(Effect.builder(id, EffectTriggers.CLICK)
                         .when(context -> {
                             found.remove(context.player().getUniqueId());
+                            if (flying.contains(context.player().getUniqueId())) {
+                                return false;
+                            }
                             var log = Boomerang.firstLog(context.player(), context.value(), tracker);
                             log.ifPresent(block -> found.put(context.player().getUniqueId(), block));
                             return log.isPresent();
@@ -72,11 +72,14 @@ public final class BoomerangModule implements RuneModule {
                         .does(context -> {
                             Block log = found.remove(context.player().getUniqueId());
                             if (log != null) {
+                                UUID player = context.player().getUniqueId();
+                                flying.add(player);
                                 Boomerang.fly(
                                         ctx.plugin(),
                                         context.player(),
                                         context.event().item(),
-                                        log);
+                                        log,
+                                        () -> flying.remove(player));
                                 // A normal tool break: Treefeller on this axe fells the tree.
                                 context.player().breakBlock(log);
                             }
@@ -91,6 +94,6 @@ public final class BoomerangModule implements RuneModule {
                                 (int) Math.max(1, maxRank.getAsDouble())),
                         Set.of(Fit.AXE),
                         null,
-                        RankValues.of(cooldown.getAsDouble(), cooldownPerRank.getAsDouble())));
+                        RankValues.of(0, 0)));
     }
 }

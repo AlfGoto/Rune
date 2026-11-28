@@ -51,8 +51,11 @@ public final class Boomerang {
         return Optional.empty();
     }
 
-    /** Shows the axe flying to {@code target} and back to the player. Display only: the log is broken elsewhere. */
-    public static void fly(Plugin plugin, Player player, ItemStack axe, Block target) {
+    /**
+     * Shows the axe flying to {@code target} and back to the player. Display only: the log is broken elsewhere.
+     * {@code onDone} runs once, when the axe is back (or the flight is cut short).
+     */
+    public static void fly(Plugin plugin, Player player, ItemStack axe, Block target, Runnable onDone) {
         Location start = player.getEyeLocation().subtract(0, 0.3, 0);
         ItemStack shown = axe.clone();
         shown.setAmount(1);
@@ -72,6 +75,7 @@ public final class Boomerang {
                 if (!display.isValid() || !player.isOnline() || ticks > 200) {
                     display.remove();
                     cancel();
+                    onDone.run();
                     return;
                 }
                 Location at = display.getLocation();
@@ -83,6 +87,7 @@ public final class Boomerang {
                         player.getWorld().playSound(player.getLocation(), Sound.ENTITY_ITEM_PICKUP, 1f, 1f);
                         display.remove();
                         cancel();
+                        onDone.run();
                         return;
                     }
                     returning = true;
