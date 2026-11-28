@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.items;
 
+import com.alfgoto.rune.content.runes.SpeedRunesModule;
 import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.foundations.config.ToolConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
@@ -19,7 +20,10 @@ import com.alfgoto.rune.gameplay.runes.HeldTraits;
 import com.alfgoto.rune.gameplay.woodcutting.AxeTraits;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
+import java.util.TreeSet;
 import org.bukkit.Material;
 
 /** Registers the core items into the ItemRegistry: test items (with the test axe), the Components and the first Mining armor. */
@@ -146,6 +150,34 @@ public final class CoreItemsModule implements RuneModule {
                 TraitBinding.always("affinity_jungle", affinity),
                 TraitBinding.always(AxeTraits.CLIMB_SPEED, climbPercent));
         essenceAxes(items, config, affinity);
+        sturdyLine(items, config, affinity);
+    }
+
+    /**
+     * Heartwood, Yggdrasil and Elder Axe (docs/jobs/woodcutting.md). Heartwood: Epic, diamond tier, Capacity 14 +3,
+     * nearly unbreakable (a big Sturdy) and slow. Yggdrasil: Legendary, Capacity 18, the Affinity Trait of every
+     * forest Place. Elder Axe: Legendary, Capacity 18, a chance to double logs (Fortune) and self-repair under leaves
+     * (see LeafRepairListener). Numbers are in config ({@code traits.heartwood_axe}, {@code traits.elder_axe}).
+     */
+    private static void sturdyLine(ItemRegistry items, RuneConfig config, double affinity) {
+        double sturdy = config.traitNumber("heartwood_axe", "sturdy_percent", 95);
+        double slower = config.traitNumber("heartwood_axe", "slower_percent", 20);
+        int heartwoodCapacity = (int) config.traitNumber("heartwood_axe", "capacity_bonus", 3);
+        items.register(RuneItem.tool("heartwood_axe", Rarity.EPIC, ToolKind.AXE, "heartwood_axe",
+                ToolSpec.DEFAULT.withTrait("heartwood_axe", heartwoodCapacity,
+                        TraitBinding.always("sturdy", sturdy), TraitBinding.always("haste", -slower))));
+
+        List<TraitBinding> everywhere = new ArrayList<>();
+        for (String place : new TreeSet<>(SpeedRunesModule.FOREST_PLACES)) {
+            everywhere.add(TraitBinding.always("affinity_" + place, affinity));
+        }
+        axe(items, "yggdrasil", Rarity.LEGENDARY, everywhere.toArray(TraitBinding[]::new));
+
+        double doubleLogs = config.traitNumber("elder_axe", "double_log_percent", 25);
+        double repair = config.traitNumber("elder_axe", "repair_per_second", 2);
+        axe(items, "elder_axe", Rarity.LEGENDARY,
+                TraitBinding.always("fortune", doubleLogs),
+                TraitBinding.always(AxeTraits.LEAF_SELF_REPAIR, repair));
     }
 
     /**

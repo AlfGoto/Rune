@@ -128,5 +128,11 @@
   "rune.trait.redstone_pickaxe": "Momentum: faster per block in a row, resets after a short pause",
   "rune.trait.breeze_axe": "Momentum: faster per log in a row, resets after a short pause",
   "rune.item.tempest_axe": "Tempest Axe",
-  "rune.trait.tempest_axe": "Built-in Treefeller (16 blocks) · uses more durability"
+  "rune.trait.tempest_axe": "Built-in Treefeller (16 blocks) · uses more durability",
+  "rune.item.heartwood_axe": "Heartwood Axe",
+  "rune.trait.heartwood_axe": "Nearly unbreakable · mines slowly",
+  "rune.item.yggdrasil": "Yggdrasil",
+  "rune.trait.yggdrasil": "Affinity: every forest Place",
+  "rune.item.elder_axe": "Elder Axe",
+  "rune.trait.elder_axe": "Chance to double logs · repairs itself under leaves"
 }

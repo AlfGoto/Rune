@@ -47,5 +47,22 @@ public final class CoreBlueprintsModule implements RuneModule {
                         List.of("SS", "SS"),
                         Map.of('S', Ingredient.vanilla(Material.STONE))));
         ctx.get(Blueprints.class).register(new Blueprint("test_blueprint"));
+
+        // Elder Axe: Heartwood Axe + Legendary Core + 2 beacons + 2 netherite blocks + creaking heart. Its Blueprint is
+        // given at Woodcutting Level 22 (config blueprints.milestones).
+        ctx.get(RecipeBook.class)
+                .register(CraftingRecipe.blueprint(
+                        "elder_axe",
+                        ctx.get(JobRegistry.class).registry().get("woodcutting"),
+                        "elder_axe",
+                        1,
+                        List.of("NBN", "LAB", "C  "),
+                        Map.of(
+                                'N', Ingredient.vanilla(Material.NETHERITE_BLOCK),
+                                'B', Ingredient.vanilla(Material.BEACON),
+                                'C', Ingredient.vanilla(Material.CREAKING_HEART),
+                                'L', Ingredient.rune("legendary_core"),
+                                'A', Ingredient.rune("heartwood_axe"))));
+        ctx.get(Blueprints.class).register(new Blueprint("elder_axe"));
     }
 }

@@ -128,5 +128,11 @@
   "rune.trait.redstone_pickaxe": "Élan : plus rapide à chaque bloc d'affilée, retombe après une courte pause",
   "rune.trait.breeze_axe": "Élan : plus rapide à chaque bûche d'affilée, retombe après une courte pause",
   "rune.item.tempest_axe": "Hache-tempête",
-  "rune.trait.tempest_axe": "Abattage intégré (16 blocs) · s'use plus vite"
+  "rune.trait.tempest_axe": "Abattage intégré (16 blocs) · s'use plus vite",
+  "rune.item.heartwood_axe": "Hache de cœur-de-bois",
+  "rune.trait.heartwood_axe": "Presque incassable · coupe lentement",
+  "rune.item.yggdrasil": "Yggdrasil",
+  "rune.trait.yggdrasil": "Affinité : toutes les forêts",
+  "rune.item.elder_axe": "Hache de l'Ancien",
+  "rune.trait.elder_axe": "Chance de doubler les bûches · se répare sous les feuilles"
 }
