@@ -22,6 +22,7 @@ PACK_TEXTURES = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '.
 BLUEPRINTS = [
     'briseroc',  # Briseroc (Mining 22 milestone)
     'elder_axe',  # Elder Axe (Woodcutting 22 milestone)
+    'heart_of_the_mountain',  # Heart of the Mountain (Mining 30 milestone)
 ]
 
 # -- Paper: P paper, L light (highlight), e edge, c curl (back of the paper), s shadow under the curl,
