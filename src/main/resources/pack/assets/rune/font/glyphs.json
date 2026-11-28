@@ -17,6 +17,15 @@
       "chars": [
         "\ue000\ue001\ue002\ue003\ue004"
       ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:font/jobs.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue010\ue011"
+      ]
     }
   ]
 }

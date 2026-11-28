@@ -102,6 +102,9 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 ## Rarity icons (2026-11-23)
 One 7×7 gem per Rarity, in the Rarity's name colour, in the `rune:glyphs` font (`\ue000` Common … `\ue004` Legendary; bitmap height 8, ascent 7 like vanilla text). The shape grows with Rarity: Common pebble · Uncommon rhombus · Rare cut gem · Epic crystal cluster · Legendary crown. Generator: `tools/texture-gen/v3/icons.py`. In code: `Glyphs.rarity(rarity)` (always white, or the text colour tints it) and `Text.rarityLine(rarity)` = icon + space + name, used for the Rarity line of every item and the Quest Tier.
 
+## Job icons (2026-11-28)
+One 8×8 mini vanilla tool per Job in the `rune:glyphs` font, next to the Rarity icons (`\ue010` Mining = iron pickaxe, `\ue011` Woodcutting = iron axe; bitmap height 8, ascent 7). Drawn from `iron_pickaxe` / `iron_axe` shrunk to 8×8: same 45° handle in vanilla stick brown, iron head (pickaxe: arc with the long prong down the right; axe: wedge blade on the upper-left of the handle's top). Generator: `JOB_SHAPES` in `tools/texture-gen/v3/icons.py`. In code: `Glyphs.withJobIcon(jobId, text)` = icon + space + text, used on the Job XP action bar and the Job level-up subtitle. A Job with no icon yet shows its text alone; a new Job = one line in `JOB_SHAPES` and one in `Glyphs.JOBS`. Concepts: Design canvas "Rune — Gear loadout & icônes de Jobs" (https://claude.ai/artifact/AkfAwgEqUTW4SbcvGaWeLX).
+
 ## Blueprint (2026-11-28)
 A Blueprint is never drawn by hand: it is the paper plus an ink drawing of the item it unlocks, so a new craftable Legendary gets its Blueprint with no new art. One `minecraft:item/generated` model, two 16×16 layers. Generator: `tools/texture-gen/v3/blueprints.py`.
 
@@ -112,11 +115,11 @@ A Blueprint is never drawn by hand: it is the paper plus an ink drawing of the i
 
 - Paper everywhere + ink only: a Blueprint never looks like the item itself, even in a full inventory, and the drawing keeps the item's exact silhouette, so you know which Legendary it unlocks.
 - Outline + one shading tone only: full shading muddies at 16 px.
-- **In the pack**: today item definition `rune:blueprint` is a plain model (`rune:item/blueprint`, the paper). `export_all.py` writes it as a `select` on `custom_model_data` `strings[0]` = the Blueprint id once the first drawing exists; the select picks model `rune:item/blueprint/<id>` (paper + ink). Any other id (e.g. `test_blueprint`) shows the plain paper (`rune:item/blueprint`). In the plugin, `BlueprintModelRenderer` writes the Blueprint id on every redraw.
+- **In the pack**: item definition `rune:blueprint` is a `select` on `custom_model_data` `strings[0]` = the Blueprint id; it picks model `rune:item/blueprint/<id>` (paper + ink). Any other id (e.g. `test_blueprint`) shows the plain paper (`rune:item/blueprint`). In the plugin, `BlueprintModelRenderer` writes the Blueprint id on every redraw.
 - **A new Blueprint**: its item texture must exist; add its id to `BLUEPRINTS` in `blueprints.py`, run `python3 tools/texture-gen/export_all.py blueprints` (only the Blueprints, no vanilla assets needed). `BlueprintModelsTest` fails if a drawing's model or ink is missing or not in `files.txt`.
-- Drawn: (none yet; one PR per item).
+- Drawn: Briseroc, Elder Axe.
 
 ## Tooling
 - Generator: `tools/texture-gen/` (Python + Pillow, see its README). A colour change is a one-line edit; `export_all.py` rebuilds every PNG and pack file.
 - Open points: real poplar palette (no poplar texture in 26.1, colours invented); some Relic loose pixels (hanging moss / roots) to check in game.
-- Next batches: Blueprint (2026-11-28), font glyphs (Job icons), menus v3 are done (Codex, Runes, Quests, Jobs, Cache reel).
+- Next batches: Gear Loadout background (Niche: the item in a lit niche, sealed sockets). Done: Blueprint (2026-11-28), Job icons, menus v3 (Codex, Runes, Quests, Jobs, Cache reel).

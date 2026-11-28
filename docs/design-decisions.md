@@ -178,7 +178,7 @@ Working log of settled decisions. Terms are defined in `CONTEXT.md`.
   - A node holds everything its level unlocks. Its frame and icon come from the strongest one: Blueprint (challenge), then Milestone Cache (goal), then recipe (task). The description has one line per unlock.
   - Recipes at Job Level 1 (Components, Starter Recipes) are known from the start: no node. Blueprint recipes get no node of their own: their Blueprint milestone does (only for registered Blueprints). Milestone Cache nodes are shown up to config `unlock-tree.max-level` (50), since the milestones never end.
   - The tree is built one server tick after enable (every content module has filled its registry by then). The root and every Job start are always given to the player; a level node is given when the Job Level reaches it, and taken back when it goes below.
-  - Job icons: Mining = flint pickaxe model, Woodcutting = flint hatchet model, any other Job = paper, until Job icon textures exist.
+  - Job icons: Mining = flint pickaxe model, Woodcutting = flint hatchet model, any other Job = paper, until Job icon textures exist. The menus keep these for now. The XP action bar and the level-up title use the mini iron pickaxe / iron axe glyphs instead (see docs/art-direction.md, "Job icons").
   - Joining for the first time at a high level gives one pop-up per node already reached (vanilla shows a pop-up for each award). Accepted.
   - If loading fails (the deprecated API changes), one warning is logged and the tab is simply missing.
 
@@ -274,3 +274,7 @@ The first milestone the issues aim at:
 - Challenge-type Quests (conditions like "without placing torches"; timed).
 - Config option to restrict trading of Runes / Rune gear.
 - PvP: not considered yet.
+
+## Test Runes never come from loot (2026-11-28, #265)
+- `Rune#isTest()` (id starts with `test_`) keeps test Runes out of `RuneReward`, so Rune Caches and Quest rewards never give them. The Cache opening reel uses the same check.
+- They stay available through `/rune debug install` and `/rune give`.

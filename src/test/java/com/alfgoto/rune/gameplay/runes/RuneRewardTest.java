@@ -63,6 +63,21 @@ class RuneRewardTest {
     }
 
     @Test
+    void testRunesAreNeverPicked() {
+        add("test_rune", Rarity.RARE, null);
+        add("test_mining", Rarity.RARE, MINING);
+        RuneReward reward = new RuneReward(runes, config, Rarity.RARE);
+        assertFalse(reward.available(RollContext.of(id, Rarity.COMMON)));
+        assertFalse(reward.available(new RollContext(id, Rarity.COMMON, "mining")));
+
+        add("general", Rarity.RARE, null);
+        Random random = new Random(3);
+        for (int i = 0; i < 50; i++) {
+            assertEquals("general", rolled(reward, new RollContext(id, Rarity.COMMON, "mining"), random));
+        }
+    }
+
+    @Test
     void dropGivesTheRuneAtRankOne() {
         add("general", Rarity.RARE, null);
         PlayerMock player = server.addPlayer();

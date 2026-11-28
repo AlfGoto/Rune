@@ -118,15 +118,18 @@ def rune_files():
 
 
 def icon_files():
-    """Rarity icons: one bitmap row in the rune:glyphs font (\ue000 Common .. \ue004 Legendary)."""
-    path = os.path.join(PACK, 'textures', 'font', 'rarity.png')
-    icons.strip().save(path)
+    """Rarity icons (\ue000 Common .. \ue004 Legendary) and Job icons (\ue010 Mining, \ue011 Woodcutting):
+    one bitmap row each in the rune:glyphs font."""
+    icons.strip().save(os.path.join(PACK, 'textures', 'font', 'rarity.png'))
+    icons.job_strip().save(os.path.join(PACK, 'textures', 'font', 'jobs.png'))
     font = {"providers": [
         {"type": "bitmap", "file": "rune:font/placeholder.png", "height": 8, "ascent": 7, "chars": ["\ue0ff"]},
         {"type": "bitmap", "file": "rune:font/rarity.png", "height": 8, "ascent": 7, "chars": [icons.chars()]},
+        {"type": "bitmap", "file": "rune:font/jobs.png", "height": 8, "ascent": 7, "chars": [icons.job_chars()]},
     ]}
     write_json(os.path.join(PACK, 'font', 'glyphs.json'), font)
-    return ['assets/rune/textures/font/rarity.png', 'assets/rune/font/glyphs.json']
+    return ['assets/rune/textures/font/rarity.png', 'assets/rune/textures/font/jobs.png',
+            'assets/rune/font/glyphs.json']
 
 
 def menu_files():

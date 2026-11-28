@@ -64,7 +64,7 @@ Number of rolls per open: config `rewards.rolls-by-rarity` = **1 / 1 / 2 / 2 / 3
 | Reroll Token ×1 | 60 | Uncommon |
 
 - Base weights and amounts live in Java (content). Only the 3 tuning numbers go in `config.yml`.
-- Rare ingredients come later, with the tickets that define them. For now only `test_rune` exists, so every Rune entry gives it.
+- Rare ingredients come later, with the tickets that define them. Test Runes (`test_rune`, `test_active_rune`, any id starting with `test_`) never come from loot (`Rune#isTest()`), so until a real Rune exists a Rune entry gives nothing. Test Runes stay available through `/rune debug install` and `/rune give`.
 
 ## Command
 `/rune loot roll <table> [rarity] [job]`: prints each Drop and **gives** them to the sender. Default Rarity: Common. Default Job: none. An unknown Job id gives no Job-bound result (Rewards cannot check Job ids).
