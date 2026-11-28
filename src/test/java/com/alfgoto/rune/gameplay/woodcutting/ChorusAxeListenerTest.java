@@ -44,7 +44,7 @@ class ChorusAxeListenerTest {
 
     private EntityPotionEffectEvent levitate(EntityPotionEffectEvent.Cause cause) {
         EntityPotionEffectEvent event = new EntityPotionEffectEvent(
-                player, null, new PotionEffect(PotionEffectType.LEVITATION, 200, 0), cause,
+                player, null, new PotionEffect(PotionEffectType.LEVITATION, 200, 0), null, cause,
                 EntityPotionEffectEvent.Action.ADDED, false);
         server.getPluginManager().callEvent(event);
         return event;
