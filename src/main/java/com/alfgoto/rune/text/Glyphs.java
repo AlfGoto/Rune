@@ -41,7 +41,7 @@ public final class Glyphs {
 
     /** {@code text} with the Job's icon and a space in front, or {@code text} alone when it has no icon. */
     public static Component withJobIcon(String jobId, Component text) {
-        return job(jobId).map(icon -> Component.empty().append(icon).append(Component.space()).append(text))
+        return job(jobId).<Component>map(icon -> Component.empty().append(icon).append(Component.space()).append(text))
                 .orElse(text);
     }
 }
