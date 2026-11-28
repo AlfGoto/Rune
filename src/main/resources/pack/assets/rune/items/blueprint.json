@@ -31,6 +31,13 @@
           "type": "minecraft:model",
           "model": "rune:item/blueprint/elders_bark"
         }
+      },
+      {
+        "when": "crown_of_the_depths",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/crown_of_the_depths"
+        }
       }
     ],
     "fallback": {
