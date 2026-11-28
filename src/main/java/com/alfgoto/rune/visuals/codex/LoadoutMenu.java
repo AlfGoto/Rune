@@ -3,6 +3,7 @@ package com.alfgoto.rune.visuals.codex;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.text.Rarity;
 import com.alfgoto.rune.text.Text;
 import com.alfgoto.rune.visuals.menu.Button;
 import com.alfgoto.rune.visuals.menu.Menu;
@@ -52,6 +53,8 @@ abstract class LoadoutMenu extends Menu {
     private static final int PAGE_SIZE = INVENTORY_LAST_SLOT - INVENTORY_FIRST_SLOT + 1;
     private static final int ORB_X = 88 - 15;
     private static final TextColor TITLE = TextColor.color(225, 200, 255);
+    private static final int TITLE_GEM_GAP = 3;
+    private static final int TITLE_WITH_GEM_WIDTH = 110;
 
     protected final RuneRegistry runes;
     protected final Player player;
@@ -92,6 +95,26 @@ abstract class LoadoutMenu extends Menu {
         return true;
     }
 
+    /** The drawn background (the Runes altar unless a subclass has its own). */
+    protected MenuBackground background() {
+        return MenuBackground.RUNES;
+    }
+
+    /** True when the background paints the sockets this Loadout does not have: they then get no item. */
+    protected boolean sealedSockets() {
+        return false;
+    }
+
+    /** The Rarity of what is edited, shown as a gem before the title and as its colour; empty for none. */
+    protected Optional<Rarity> titleRarity() {
+        return Optional.empty();
+    }
+
+    /** Extra items drawn on the menu (slot → button), e.g. the opened gear itself. */
+    protected Map<Integer, Button> extras() {
+        return Map.of();
+    }
+
     /** A short mark drawn on the socket of {@code index} (from 0), or null for a plain slot. */
     protected String marker(int index) {
         return null;
@@ -124,7 +147,9 @@ abstract class LoadoutMenu extends Menu {
         for (int i = 0; i < SOCKETS.length; i++) {
             int slot = i + 1;
             if (i >= slots) {
-                set(SOCKETS[i], lockedSlot());
+                if (!sealedSockets()) {
+                    set(SOCKETS[i], lockedSlot());
+                }
             } else {
                 set(SOCKETS[i], i < installed.size() ? installedButton(installed.get(i), slot) : emptySlot(slot));
             }
@@ -135,14 +160,29 @@ abstract class LoadoutMenu extends Menu {
         for (int slot : ORB_SLOTS) {
             set(slot, capacity);
         }
-        MenuCanvas canvas = MenuCanvas.on(MenuBackground.RUNES)
-                .text(88, 6, title(MenuStrings.of(player)), TITLE, MenuFont.SHADOW, Align.CENTER, 120)
-                .image(MenuImage.orb(used, max), ORB_X)
+        extras().forEach(this::set);
+        MenuCanvas canvas = MenuCanvas.on(background());
+        String title = title(MenuStrings.of(player));
+        Optional<Rarity> rarity = titleRarity();
+        if (rarity.isPresent()) {
+            MenuImage gem = MenuImage.gearGem(rarity.get());
+            int textWidth = Math.min(MenuFont.SHADOW.width(title), TITLE_WITH_GEM_WIDTH);
+            int start = 88 - (gem.width() + TITLE_GEM_GAP + textWidth) / 2;
+            canvas.image(gem, start).text(start + gem.width() + TITLE_GEM_GAP, 6, title, rarity.get().color(),
+                    MenuFont.SHADOW, Align.LEFT, TITLE_WITH_GEM_WIDTH);
+        } else {
+            canvas.text(88, 6, title, TITLE, MenuFont.SHADOW, Align.CENTER, 120);
+        }
+        canvas.image(MenuImage.orb(used, max), ORB_X)
                 .text(88, 48, used + "/" + max, NamedTextColor.WHITE, MenuFont.SHADOW, Align.CENTER, 29);
         for (int i = 0; i < slots; i++) {
             String mark = marker(i);
             if (mark != null) {
                 int socket = SOCKETS[i];
+                if (sealedSockets() && socket / 9 == 0) {
+                    // Active Slots are the first sockets (top row): the gold ring image sits at that row.
+                    canvas.image(MenuImage.GEAR_ACTIVE, 7 + 18 * (socket % 9) - 1);
+                }
                 canvas.text(7 + 18 * (socket % 9) + 2, 18 + 18 * (socket / 9) + 2, mark, NamedTextColor.GOLD,
                         MenuFont.SHADOW, Align.LEFT);
             }
