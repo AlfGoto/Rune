@@ -210,12 +210,31 @@ public final class CoreCraftingModule implements RuneModule {
     }
 
     /**
-     * The Crimson (Woodcutting 10), Warped (10), Acacia (13) and Cherry (13) axes. The ingredients are the
-     * documented ones, except the Cherry Axe: 3 pink petals instead of 4, so it fits the 3x3 grid. The grid
-     * layouts are proposed.
+     * The Essence axes: Crimson (Woodcutting 10), Warped (10), Acacia (13), Cherry (13), Mangrove (14), Pale
+     * Oak (15) and Chorus (18). The ingredients are the documented ones, except the Cherry Axe: 3 pink petals
+     * instead of 4, so it fits the 3x3 grid. The grid layouts are decided (docs/design-decisions.md).
      */
     private static void essenceAxes(RecipeBook book, Job woodcutting) {
         Ingredient gem = Ingredient.rune("gem_setting");
+        Ingredient diamond = Ingredient.vanilla(Material.DIAMOND);
+        book.register(new CraftingRecipe("mangrove_axe", woodcutting, 14, "mangrove_axe", 1,
+                List.of("LLP", "LGD", "LP "), Map.of(
+                        'L', Ingredient.vanilla(Material.MANGROVE_LOG),
+                        'P', Ingredient.vanilla(Material.MANGROVE_PROPAGULE),
+                        'D', diamond,
+                        'G', gem)));
+        book.register(new CraftingRecipe("pale_oak_axe", woodcutting, 15, "pale_oak_axe", 1,
+                List.of("LLH", "LGD", "L  "), Map.of(
+                        'L', Ingredient.vanilla(Material.PALE_OAK_LOG),
+                        'H', Ingredient.vanilla(Material.CREAKING_HEART),
+                        'D', diamond,
+                        'G', gem)));
+        book.register(new CraftingRecipe("chorus_axe", woodcutting, 18, "chorus_axe", 1,
+                List.of("FSF", "DPD", "FSF"), Map.of(
+                        'F', Ingredient.vanilla(Material.CHORUS_FLOWER),
+                        'S', Ingredient.vanilla(Material.SHULKER_SHELL),
+                        'D', Ingredient.vanilla(Material.DIAMOND_BLOCK),
+                        'P', Ingredient.rune("abyssal_plate"))));
         book.register(new CraftingRecipe("crimson_axe", woodcutting, 10, "crimson_axe", 1,
                 List.of("LLS", "LGD", "LS "), Map.of(
                         'L', Ingredient.vanilla(Material.CRIMSON_STEM),

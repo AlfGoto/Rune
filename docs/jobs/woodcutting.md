@@ -98,7 +98,7 @@ FUSED      Timberfall + Evoker's Hatchet ─► Worldfeller
 | 14 | Mangrove Axe / Hache de palétuvier | Rare | diamond | 10 | Affinity: Swamp; full speed in water and mud |
 | 15 | Pale Oak Axe / Hache de chêne pâle | Rare | iron (−1) | 10 +2 | Affinity: Pale Garden; night vision there, Creakings lose track of you · slower in daylight |
 | 18 | Heartwood Axe / Hache de cœur-de-bois | Epic | diamond | 14 +3 | Nearly unbreakable · slow |
-| 18 | Chorus Axe / Hache de chorus | Epic | diamond | 14 | Affinity: End; short teleport when hurt |
+| 18 | Chorus Axe / Hache de chorus | Epic | diamond | 14 | Affinity: End; Slow Falling in the End; shulker bullets cannot make you levitate |
 | 20 | Tempest Axe / Hache-tempête | Epic | diamond | 14 −3 | Built-in Treefeller (16 blocks) · more durability use |
 | 22 | Verdant Axe / Hache verdoyante | Epic | diamond | 14 | Replants a sapling where a Felled Tree stood |
 | — | Yggdrasil | Legendary | diamond | 18 | Affinity everywhere |
@@ -160,7 +160,7 @@ Generic Mining Runes already fit axes: Haste, Sturdy, Fortune (+1 log / leaf dro
 | Rune (EN / FR) | Rarity | Max Rank | Per Rank | Fits |
 |---|---|---|---|---|
 | Specialist: <wood> / Spécialiste : <essence> | Common | 3 | +20% speed on one wood type | axe |
-| Affinity: <place> | Uncommon | 3 | +10% speed in one place (Taiga, Jungle, Dappled Forest, Crimson Forest, Woodland Mansion…). The forest Places (Taiga, Birch Forest, Dappled Forest, Jungle, Crimson Forest, Warped Forest, Savanna, Cherry Grove) are axe only | pickaxe, axe (forest Places: axe only) |
+| Affinity: <place> | Uncommon | 3 | +10% speed in one place (Taiga, Jungle, Dappled Forest, Crimson Forest, Woodland Mansion…). The forest Places (Taiga, Birch Forest, Dappled Forest, Jungle, Crimson Forest, Warped Forest, Savanna, Cherry Grove, Swamp, Pale Garden, End) are axe only | pickaxe, axe (forest Places: axe only) |
 | Leaf Fall / Défoliation | Uncommon | 3 | Breaking a log makes leaves fall in radius 2 / 4 / 6 (0 XP) | axe |
 | Orchard / Verger | Uncommon | 3 | +10% apples and saplings from leaves | axe |
 | Canopy Stride / Canopée | Uncommon | none | Faster on leaves and logs, +10% per Rank | axe |

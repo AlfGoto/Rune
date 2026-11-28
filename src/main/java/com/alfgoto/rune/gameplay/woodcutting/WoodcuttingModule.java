@@ -10,6 +10,8 @@ import com.alfgoto.rune.gameplay.effects.ScaleRegistry;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
+import com.alfgoto.rune.gameplay.places.PlaceDetector;
+import com.alfgoto.rune.gameplay.places.PlacesModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.google.auto.service.AutoService;
@@ -28,7 +30,8 @@ public final class WoodcuttingModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class, EffectsModule.class, TreesModule.class);
+        return Set.of(
+                ItemsModule.class, RunesModule.class, EffectsModule.class, TreesModule.class, PlacesModule.class);
     }
 
     @Override
@@ -48,6 +51,21 @@ public final class WoodcuttingModule implements RuneModule {
         ctx.listen(new StemFireResistanceListener(items, loadout, isBroken));
         ctx.listen(new EndermanListener(items, loadout, isBroken));
         ctx.listen(new ReplantListener(ctx.plugin(), items, loadout));
+
+        // Trait extras of the Mangrove, Pale Oak and Chorus axes.
+        HeldAxe heldAxe = new HeldAxe(items, loadout, isBroken);
+        int nightVisionTicks =
+                (int) Math.round(ctx.config().traitNumber("pale_oak_axe", "night_vision_seconds", 13) * 20);
+        PaleGardenListener paleGarden = new PaleGardenListener(
+                ctx.plugin(), heldAxe, ctx.get(PlaceDetector.class), nightVisionTicks);
+        paleGarden.start();
+        ctx.listen(paleGarden);
+        int slowFallingTicks =
+                (int) Math.round(ctx.config().traitNumber("chorus_axe", "slow_falling_seconds", 3) * 20);
+        ChorusAxeListener chorus =
+                new ChorusAxeListener(ctx.plugin(), heldAxe, ctx.get(PlaceDetector.class), slowFallingTicks);
+        chorus.start();
+        ctx.listen(chorus);
 
         RhythmConfig config = ctx.config().rhythm();
         Rhythm rhythm = ctx.provide(
