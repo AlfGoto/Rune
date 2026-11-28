@@ -55,12 +55,29 @@ public final class CoreCraftingModule implements RuneModule {
 
         biomePickaxes(book, mining);
 
+        // Obsidian (Mining 18) and Tunneler (Mining 20): Upgrades of Ironbound and Redstone. Layouts proposed.
+        Ingredient diamondBlocks = Ingredient.vanilla(Material.DIAMOND_BLOCK);
+        book.register(new CraftingRecipe("obsidian_pickaxe", mining, 18, "obsidian_pickaxe", 1,
+                List.of("DPD", "GIP"), Map.of(
+                        'D', diamondBlocks,
+                        'P', Ingredient.rune("abyssal_plate"),
+                        'G', Ingredient.vanilla(Material.GHAST_TEAR),
+                        'I', Ingredient.rune("ironbound_pickaxe"))));
+        book.register(new CraftingRecipe("tunneler", mining, 20, "tunneler", 1,
+                List.of("DKD", "SRK"), Map.of(
+                        'D', diamondBlocks,
+                        'K', Ingredient.rune("deep_core"),
+                        'S', Ingredient.vanilla(Material.STICKY_PISTON),
+                        'R', Ingredient.rune("redstone_pickaxe"))));
+
         // Ironbound (Mining 5): an Upgrade of the Flint Pickaxe, so its Runes carry over. Layout proposed.
         book.register(new CraftingRecipe("ironbound_pickaxe", mining, 5, "ironbound_pickaxe", 1,
                 List.of("III", "HP "), Map.of(
                         'I', Ingredient.vanilla(Material.IRON_INGOT),
                         'H', Ingredient.rune("reinforced_handle"),
                         'P', Ingredient.rune("flint_pickaxe"))));
+
+        lootPickaxes(book, mining);
 
         // Bone (Mining 7) and Echo (Mining 15). Ingredients are the documented ones; the grid layouts are proposed.
         book.register(new CraftingRecipe("bone_pickaxe", mining, 7, "bone_pickaxe", 1,
@@ -166,8 +183,9 @@ public final class CoreCraftingModule implements RuneModule {
     }
 
     /**
-     * The Mangrove (Woodcutting 14), Pale Oak (15) and Chorus (18) axes. The ingredients are the documented
-     * ones; the grid layouts are proposed (not in docs).
+     * The Essence axes: Crimson (Woodcutting 10), Warped (10), Acacia (13), Cherry (13), Mangrove (14), Pale
+     * Oak (15) and Chorus (18). The ingredients are the documented ones, except the Cherry Axe: 3 pink petals
+     * instead of 4, so it fits the 3x3 grid. The grid layouts are proposed (not in docs).
      */
     private static void essenceAxes(RecipeBook book, Job woodcutting) {
         Ingredient gem = Ingredient.rune("gem_setting");
@@ -190,6 +208,56 @@ public final class CoreCraftingModule implements RuneModule {
                         'S', Ingredient.vanilla(Material.SHULKER_SHELL),
                         'D', Ingredient.vanilla(Material.DIAMOND_BLOCK),
                         'P', Ingredient.rune("abyssal_plate"))));
+        book.register(new CraftingRecipe("crimson_axe", woodcutting, 10, "crimson_axe", 1,
+                List.of("LLS", "LGD", "LS "), Map.of(
+                        'L', Ingredient.vanilla(Material.CRIMSON_STEM),
+                        'S', Ingredient.vanilla(Material.SHROOMLIGHT),
+                        'D', Ingredient.vanilla(Material.DIAMOND),
+                        'G', gem)));
+        book.register(new CraftingRecipe("warped_axe", woodcutting, 10, "warped_axe", 1,
+                List.of("LLE", "LGD", "LE "), Map.of(
+                        'L', Ingredient.vanilla(Material.WARPED_STEM),
+                        'E', Ingredient.vanilla(Material.ENDER_PEARL),
+                        'D', Ingredient.vanilla(Material.DIAMOND),
+                        'G', gem)));
+        book.register(new CraftingRecipe("acacia_axe", woodcutting, 13, "acacia_axe", 1,
+                List.of("LLS", "LGD", "L  "), Map.of(
+                        'L', Ingredient.vanilla(Material.ACACIA_LOG),
+                        'S', Ingredient.vanilla(Material.SUNFLOWER),
+                        'D', Ingredient.vanilla(Material.DIAMOND),
+                        'G', gem)));
+        book.register(new CraftingRecipe("cherry_axe", woodcutting, 13, "cherry_axe", 1,
+                List.of("LLP", "LGD", "LPP"), Map.of(
+                        'L', Ingredient.vanilla(Material.CHERRY_LOG),
+                        'P', Ingredient.vanilla(Material.PINK_PETALS),
+                        'D', Ingredient.vanilla(Material.DIAMOND),
+                        'G', gem)));
+    }
+
+    /**
+     * Magnetite (Mining 8), Geode (12) and Ender (22): the Loot line. Geode consumes the Magnetite Pickaxe and
+     * Ender the Geode Pickaxe (Upgrades, so Runes carry over). Ingredients are the documented ones; grids are in
+     * docs/jobs/mining.md.
+     */
+    private static void lootPickaxes(RecipeBook book, Job mining) {
+        book.register(new CraftingRecipe("magnetite_pickaxe", mining, 8, "magnetite_pickaxe", 1,
+                List.of("RCR", " R ", " H "), Map.of(
+                        'R', Ingredient.vanilla(Material.RAW_IRON_BLOCK),
+                        'C', Ingredient.vanilla(Material.COMPASS),
+                        'H', Ingredient.rune("reinforced_handle"))));
+        book.register(new CraftingRecipe("geode_pickaxe", mining, 12, "geode_pickaxe", 1,
+                List.of("AAA", "DPG"), Map.of(
+                        'A', Ingredient.vanilla(Material.AMETHYST_BLOCK),
+                        'D', Ingredient.vanilla(Material.DIAMOND),
+                        'P', Ingredient.rune("magnetite_pickaxe"),
+                        'G', Ingredient.rune("gem_setting"))));
+        book.register(new CraftingRecipe("ender_pickaxe", mining, 22, "ender_pickaxe", 1,
+                List.of("ESE", "BPB", " C "), Map.of(
+                        'C', Ingredient.vanilla(Material.ENDER_CHEST),
+                        'E', Ingredient.vanilla(Material.ENDER_EYE),
+                        'S', Ingredient.vanilla(Material.SHULKER_SHELL),
+                        'B', Ingredient.vanilla(Material.DIAMOND_BLOCK),
+                        'P', Ingredient.rune("geode_pickaxe"))));
     }
 
     /**

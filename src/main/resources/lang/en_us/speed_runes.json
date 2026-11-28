@@ -16,6 +16,10 @@
   "rune.item.affinity_swamp": "Affinity: Swamp",
   "rune.item.affinity_pale_garden": "Affinity: Pale Garden",
   "rune.item.affinity_end": "Affinity: End",
+  "rune.item.affinity_crimson_forest": "Affinity: Crimson Forest",
+  "rune.item.affinity_warped_forest": "Affinity: Warped Forest",
+  "rune.item.affinity_savanna": "Affinity: Savanna",
+  "rune.item.affinity_cherry_grove": "Affinity: Cherry Grove",
   "rune.item.affinity_mineshaft": "Affinity: Mineshaft",
   "rune.item.affinity_deep_dark": "Affinity: Deep Dark"
 }

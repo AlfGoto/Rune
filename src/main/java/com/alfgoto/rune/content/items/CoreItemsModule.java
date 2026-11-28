@@ -4,6 +4,8 @@ import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.foundations.config.ToolConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.gameplay.drops.BonusGemsListener;
+import com.alfgoto.rune.gameplay.drops.MagnetListener;
 import com.alfgoto.rune.gameplay.items.ArmorKind;
 import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.Codex;
@@ -54,7 +56,9 @@ public final class CoreItemsModule implements RuneModule {
         items.register(new RuneItem(Codex.ID, Rarity.COMMON, Material.BOOK, Codex.ID));
         startPickaxes(items, ctx.config());
         startAxes(items, ctx.config());
+        lootPickaxes(items, ctx.config());
         biomePickaxes(items, ctx.config().tools());
+        epicPickaxes(items, ctx.config());
         woodcuttingAxes(items, ctx.config());
         // Detection pickaxes. Bone: Uncommon, iron tier, Capacity 6. Echo: Rare, iron tier (-1), Capacity 10 +2.
         // Numbers are in config: runes.ore_sense.base (Bone's chance), runes.speed.affinity.per-rank (Deep Dark).
@@ -103,6 +107,25 @@ public final class CoreItemsModule implements RuneModule {
     }
 
     /**
+     * The Obsidian and Tunneler Pickaxes (docs/jobs/mining.md): Epic, diamond tier. Obsidian is nearly unbreakable
+     * (a big Sturdy value) and slow, Capacity +3. Tunneler mines 3x3 (done by {@link TunnelerListener}), is slower
+     * and wears faster (every block of the 3x3 costs durability), Capacity -3. Numbers: config
+     * {@code traits.obsidian_pickaxe} and {@code traits.tunneler}.
+     */
+    private static void epicPickaxes(ItemRegistry items, RuneConfig config) {
+        double sturdy = config.traitNumber("obsidian_pickaxe", "sturdy_percent", 95);
+        double obsidianSlower = config.traitNumber("obsidian_pickaxe", "slower_percent", 20);
+        items.register(RuneItem.tool("obsidian_pickaxe", Rarity.EPIC, ToolKind.PICKAXE, "obsidian_pickaxe",
+                ToolSpec.DEFAULT.withTrait("obsidian_pickaxe", 3,
+                        TraitBinding.always("sturdy", sturdy), TraitBinding.always("haste", -obsidianSlower))));
+        double tunnelerSlower = config.traitNumber("tunneler", "slower_percent", 20);
+        items.register(RuneItem.tool("tunneler", Rarity.EPIC, ToolKind.PICKAXE, "tunneler",
+                ToolSpec.DEFAULT.withTrait("tunneler", -3,
+                        TraitBinding.always(TunnelerListener.EFFECT_ID, 1) /* on/off flag */,
+                        TraitBinding.always("haste", -tunnelerSlower))));
+    }
+
+    /**
      * The Birch, Spruce, Poplar and Jungle axes (docs/jobs/woodcutting.md). Each has the Affinity Trait of its
      * Place (the value of an Affinity Rune at Rank 1) and one extra. Tier and Capacity follow the Rarity.
      */
@@ -126,7 +149,7 @@ public final class CoreItemsModule implements RuneModule {
     }
 
     /**
-     * The Mangrove, Pale Oak and Chorus axes (docs/jobs/woodcutting.md). Mangrove: Rare, diamond tier, Capacity
+     * The Essence axes (docs/jobs/woodcutting.md). Crimson, Warped, Acacia and Cherry: all Rare. Mangrove: Rare, diamond tier, Capacity
      * 10. Pale Oak: Rare, iron tier (-1), Capacity 10 +2. Chorus: Epic, diamond tier, Capacity 14. Numbers are in
      * config ({@code traits.pale_oak_axe}, {@code traits.hurt_teleport}).
      */
@@ -147,6 +170,23 @@ public final class CoreItemsModule implements RuneModule {
         axe(items, "chorus_axe", Rarity.EPIC,
                 TraitBinding.always("affinity_end", affinity),
                 TraitBinding.always(AxeTraits.HURT_TELEPORT, teleportRange));
+        axe(items, "crimson_axe", Rarity.RARE,
+                TraitBinding.always("affinity_crimson_forest", affinity),
+                TraitBinding.always(
+                        AxeTraits.STEM_FIRE_RESISTANCE,
+                        config.traitNumber(AxeTraits.STEM_FIRE_RESISTANCE, "seconds", 8)));
+        axe(items, "warped_axe", Rarity.RARE,
+                TraitBinding.always("affinity_warped_forest", affinity),
+                TraitBinding.always(AxeTraits.ENDERMEN_NEUTRAL, 1));
+        axe(items, "acacia_axe", Rarity.RARE,
+                TraitBinding.always("affinity_savanna", affinity),
+                TraitBinding.always(
+                        AxeTraits.SUN_RAIN_SPEED, config.traitNumber(AxeTraits.SUN_RAIN_SPEED, "percent", 20)));
+        axe(items, "cherry_axe", Rarity.RARE,
+                TraitBinding.always("affinity_cherry_grove", affinity),
+                TraitBinding.always(
+                        AxeTraits.FELLED_TREE_REGENERATION,
+                        config.traitNumber(AxeTraits.FELLED_TREE_REGENERATION, "seconds", 6)));
     }
 
     /**
@@ -170,6 +210,24 @@ public final class CoreItemsModule implements RuneModule {
         int ironboundDurability = (int) config.traitNumber("ironbound_pickaxe", "durability", 500);
         items.register(RuneItem.tool("ironbound_pickaxe", Rarity.UNCOMMON, ToolKind.PICKAXE, "ironbound_pickaxe",
                 withDurability(ToolSpec.DEFAULT.withTrait("ironbound_pickaxe", 2), ironboundDurability)));
+    }
+
+    /**
+     * The Loot line (docs/jobs/mining.md): Magnetite, Geode and Ender. Numbers are in config
+     * ({@code traits.magnetite_pickaxe.radius}, {@code traits.geode_pickaxe.bonus_gem_percent}).
+     */
+    private static void lootPickaxes(ItemRegistry items, RuneConfig config) {
+        // Magnetite: Uncommon, iron tier, Capacity 6. Magnet: drops are pulled to the inventory.
+        double radius = config.traitNumber("magnetite_pickaxe", "radius", 4);
+        items.register(RuneItem.tool("magnetite_pickaxe", Rarity.UNCOMMON, ToolKind.PICKAXE, "magnetite_pickaxe",
+                ToolSpec.DEFAULT.withTrait("magnetite_pickaxe", 0, TraitBinding.always(MagnetListener.ID, radius))));
+        // Geode: Rare, diamond tier, Capacity 10. Chance for bonus gems.
+        double gems = config.traitNumber("geode_pickaxe", "bonus_gem_percent", 15);
+        items.register(RuneItem.tool("geode_pickaxe", Rarity.RARE, ToolKind.PICKAXE, "geode_pickaxe",
+                ToolSpec.DEFAULT.withTrait("geode_pickaxe", 0, TraitBinding.always(BonusGemsListener.ID, gems))));
+        // Ender: Epic, diamond tier, Capacity 14. Drops go to the Ender Chest (on/off flag).
+        items.register(RuneItem.tool("ender_pickaxe", Rarity.EPIC, ToolKind.PICKAXE, "ender_pickaxe",
+                ToolSpec.DEFAULT.withTrait("ender_pickaxe", 0, TraitBinding.always(MagnetListener.ENDER, 1))));
     }
 
     /**
