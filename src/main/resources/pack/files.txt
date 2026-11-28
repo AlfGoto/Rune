@@ -860,3 +860,5 @@ assets/rune/textures/item/blueprint/paper.png
 assets/rune/models/item/blueprint.json
 assets/rune/textures/item/blueprint/ink/briseroc.png
 assets/rune/models/item/blueprint/briseroc.json
+assets/rune/textures/item/blueprint/ink/elder_axe.png
+assets/rune/models/item/blueprint/elder_axe.json
