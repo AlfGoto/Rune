@@ -5,7 +5,10 @@ import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -22,6 +25,8 @@ public final class SonarListener implements Listener {
     private final ItemRegistry items;
     private final ToolLoadout loadout;
     private final int ticks;
+    /** Last server tick each player pinged: at most one scan (33^3 blocks) per player per tick. */
+    private final Map<UUID, Integer> lastPing = new HashMap<>();
 
     public SonarListener(ItemRegistry items, ToolLoadout loadout, int seconds) {
         this.items = items;
@@ -38,6 +43,11 @@ public final class SonarListener implements Listener {
         double value = Stacking.total(EFFECT_ID, loadout.sources(event.item(), event.player()));
         int radius = (int) Math.min(DetectionSettings.MAX_RADIUS, Math.floor(value));
         if (radius < 1) {
+            return;
+        }
+        int now = event.player().getServer().getCurrentTick();
+        Integer last = lastPing.put(event.player().getUniqueId(), now);
+        if (last != null && last == now) {
             return;
         }
         // The broken ore is still in the world at this point, but it is about to disappear: no outline for it.
