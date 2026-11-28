@@ -488,10 +488,11 @@ traits:
   obsidian_pickaxe:
     sturdy_percent: 95
     slower_percent: 20
-  # Warden Pickaxe (Relic): radius = sonar radius in blocks when an ore breaks (16 is the most), seconds = how long
-  # the outline stays
+  # Warden Pickaxe (Relic): the sonar pings by itself while the tool is in hand. radius = sonar radius in blocks
+  # (16 is the most), interval-seconds = time between pings, seconds = how long the outline stays
   warden_pickaxe:
     radius: 16
+    interval-seconds: 10
     seconds: 8
   # Tunneler Pickaxe (mines 3x3): slower_percent = % slower mining. Every block of the 3x3 wears the tool.
   tunneler:

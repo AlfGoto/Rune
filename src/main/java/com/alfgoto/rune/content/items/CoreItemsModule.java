@@ -4,7 +4,7 @@ import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.foundations.config.ToolConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
-import com.alfgoto.rune.gameplay.detection.SonarListener;
+import com.alfgoto.rune.gameplay.detection.SonarPing;
 import com.alfgoto.rune.gameplay.drops.BonusGemsListener;
 import com.alfgoto.rune.gameplay.drops.MagnetListener;
 import com.alfgoto.rune.gameplay.items.ArmorKind;
@@ -129,14 +129,14 @@ public final class CoreItemsModule implements RuneModule {
 
     /**
      * The Mining Relics (docs/jobs/mining.md): Legendary, diamond tier, no recipe (found in loot only, see config
-     * {@code structure-loot}). Warden Pickaxe: every ore broken pings a sonar of {@code traits.warden_pickaxe.radius}
-     * blocks (done by {@code SonarListener}). Starbreaker: mines 5x5 (done by {@link TunnelerListener}) and, unlike
+     * {@code structure-loot}). Warden Pickaxe: pings a sonar by itself of {@code traits.warden_pickaxe.radius}
+     * blocks (done by {@code SonarPing}). Starbreaker: mines 5x5 (done by {@link TunnelerListener}) and, unlike
      * the Tunneler, is not slower.
      */
     private static void miningRelics(ItemRegistry items, RuneConfig config) {
         double radius = config.traitNumber("warden_pickaxe", "radius", 16);
         items.register(RuneItem.tool("warden_pickaxe", Rarity.LEGENDARY, ToolKind.PICKAXE, "warden_pickaxe",
-                ToolSpec.DEFAULT.withTrait("warden_pickaxe", 0, TraitBinding.always(SonarListener.EFFECT_ID, radius))));
+                ToolSpec.DEFAULT.withTrait("warden_pickaxe", 0, TraitBinding.always(SonarPing.EFFECT_ID, radius))));
         items.register(RuneItem.tool("starbreaker", Rarity.LEGENDARY, ToolKind.PICKAXE, "starbreaker",
                 ToolSpec.DEFAULT.withTrait("starbreaker", 0,
                         TraitBinding.always(TunnelerListener.WIDE_EFFECT_ID, 1) /* on/off flag */)));

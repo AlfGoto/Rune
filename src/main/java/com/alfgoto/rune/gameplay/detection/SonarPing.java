@@ -1,0 +1,49 @@
+package com.alfgoto.rune.gameplay.detection;
+
+import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import java.util.List;
+import java.util.function.Predicate;
+import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+/**
+ * The Warden Pickaxe Trait (docs/jobs/mining.md): the tool in hand pings a sonar by itself (like the Echo ping, no
+ * block to break) that outlines all ores within a radius. The effect value is the radius in blocks (16). It only
+ * fires an {@link OreRevealEvent}: the Visuals family draws the outline, so nothing in the world changes.
+ */
+public final class SonarPing {
+
+    public static final String EFFECT_ID = "warden_sonar";
+
+    private final ItemRegistry items;
+    private final ToolLoadout loadout;
+    private final Predicate<ItemStack> isBroken;
+    private final int ticks;
+
+    public SonarPing(ItemRegistry items, ToolLoadout loadout, Predicate<ItemStack> isBroken, int seconds) {
+        this.items = items;
+        this.loadout = loadout;
+        this.isBroken = isBroken;
+        this.ticks = Math.max(1, seconds) * 20;
+    }
+
+    /** Pings around {@code player} if the tool in the main hand has the {@code warden_sonar} effect. */
+    public void ping(Player player) {
+        ItemStack tool = player.getInventory().getItemInMainHand();
+        if (items.of(tool).isEmpty() || isBroken.test(tool)) {
+            return;
+        }
+        int radius = (int) Math.min(
+                DetectionSettings.MAX_RADIUS, Math.floor(Stacking.total(EFFECT_ID, loadout.sources(tool, player))));
+        if (radius < 1) {
+            return;
+        }
+        List<Block> ores = OreScan.find(player.getLocation().getBlock(), radius);
+        if (!ores.isEmpty()) {
+            player.getServer().getPluginManager().callEvent(new OreRevealEvent(player, ores, ticks));
+        }
+    }
+}

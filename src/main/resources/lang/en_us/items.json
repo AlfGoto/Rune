@@ -108,7 +108,7 @@
   "rune.item.tunneler": "Tunneler",
   "rune.trait.tunneler": "Mines 3×3 · slower, wears faster",
   "rune.item.warden_pickaxe": "Warden Pickaxe",
-  "rune.trait.warden_pickaxe": "Every ore you break pings a sonar that outlines all ores within 16 blocks",
+  "rune.trait.warden_pickaxe": "Pings a sonar by itself that outlines all ores within 16 blocks",
   "rune.item.starbreaker": "Starbreaker",
   "rune.trait.starbreaker": "Mines 5×5 with no speed loss",
   "rune.item.copper_pickaxe": "Copper Pickaxe",

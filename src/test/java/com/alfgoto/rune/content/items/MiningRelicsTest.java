@@ -10,7 +10,7 @@ import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.detection.OreRevealEvent;
-import com.alfgoto.rune.gameplay.detection.SonarListener;
+import com.alfgoto.rune.gameplay.detection.SonarPing;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
@@ -21,6 +21,7 @@ import com.alfgoto.rune.text.Rarity;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
@@ -128,36 +129,56 @@ class MiningRelicsTest {
         assertTrue(TunnelScan.square(world.getBlockAt(0, 10, 0), BlockFace.NORTH, 0, b -> true).isEmpty());
     }
 
-    @Test
-    void wardenSonarOutlinesOresWithin16BlocksButNotTheBrokenOne() {
-        ItemStack warden = tool("warden_pickaxe");
-        assertEquals(16, Stacking.total(SonarListener.EFFECT_ID, loadout.sources(warden)));
-        player.getInventory().setItemInMainHand(warden);
-        // High enough that the 16-block cube stays inside the test world.
-        Block mined = world.getBlockAt(0, 60, 0);
-        mined.setType(Material.DIAMOND_ORE);
-        world.getBlockAt(16, 60, 0).setType(Material.IRON_ORE);
-        world.getBlockAt(17, 60, 0).setType(Material.GOLD_ORE); // out of range
-        world.getBlockAt(0, 60, -16).setType(Material.DEEPSLATE_COAL_ORE);
-        server.getPluginManager().callEvent(new RuneBlockBreakEvent(player, mined, BreakCause.TOOL, warden));
-        assertEquals(1, reveals.size());
-        List<Block> ores = reveals.get(0).ores();
-        assertEquals(2, ores.size());
-        assertFalse(ores.contains(mined));
-        assertFalse(ores.contains(world.getBlockAt(17, 60, 0)));
+    private SonarPing sonar() {
+        return new SonarPing(items, loadout, stack -> false, 8);
     }
 
     @Test
-    void wardenSonarNeedsAnOreAndTheRelic() {
+    void starbreakerMiningForwardIsCenteredOnTheBlockAbove() {
+        mineStone("starbreaker", BreakCause.TOOL);
+        assertEquals(24, broken.size());
+        assertTrue(broken.contains(world.getBlockAt(0, 11, 0)));
+        assertTrue(broken.contains(world.getBlockAt(2, 13, 0)));
+        assertFalse(broken.contains(world.getBlockAt(0, 10, 0)));
+        assertFalse(broken.contains(world.getBlockAt(0, 8, 0)));
+    }
+
+    @Test
+    void starbreakerMiningDownStaysCentered() {
+        Location look = player.getLocation();
+        look.setPitch(90);
+        player.teleport(look);
+        mineStone("starbreaker", BreakCause.TOOL);
+        assertEquals(24, broken.size());
+        assertTrue(broken.contains(world.getBlockAt(2, 10, 2)));
+        assertTrue(broken.contains(world.getBlockAt(-2, 10, -2)));
+    }
+
+    @Test
+    void wardenSonarPingsByItselfWithin16BlocksOfThePlayer() {
         ItemStack warden = tool("warden_pickaxe");
+        assertEquals(16, Stacking.total(SonarPing.EFFECT_ID, loadout.sources(warden)));
+        player.getInventory().setItemInMainHand(warden);
+        // High enough that the 16-block cube stays inside the test world.
+        player.teleport(new Location(world, 0.5, 60, 0.5));
+        world.getBlockAt(0, 60, 16).setType(Material.IRON_ORE);
+        world.getBlockAt(0, 60, 17).setType(Material.GOLD_ORE); // out of range
+        world.getBlockAt(-16, 60, 0).setType(Material.DEEPSLATE_COAL_ORE);
+        sonar().ping(player);
+        assertEquals(1, reveals.size());
+        List<Block> ores = reveals.get(0).ores();
+        assertEquals(2, ores.size());
+        assertFalse(ores.contains(world.getBlockAt(0, 60, 17)));
+    }
+
+    @Test
+    void wardenSonarNeedsTheRelicInHand() {
+        player.teleport(new Location(world, 0.5, 60, 0.5));
         world.getBlockAt(3, 60, 0).setType(Material.IRON_ORE);
-        Block stone = world.getBlockAt(0, 60, 0);
-        stone.setType(Material.STONE);
-        server.getPluginManager().callEvent(new RuneBlockBreakEvent(player, stone, BreakCause.TOOL, warden));
-        Block ore = world.getBlockAt(1, 60, 0);
-        ore.setType(Material.COAL_ORE);
-        ItemStack other = tool("echo_pickaxe");
-        server.getPluginManager().callEvent(new RuneBlockBreakEvent(player, ore, BreakCause.TOOL, other));
+        player.getInventory().setItemInMainHand(tool("echo_pickaxe"));
+        sonar().ping(player);
+        player.getInventory().setItemInMainHand(new ItemStack(Material.DIAMOND_PICKAXE));
+        sonar().ping(player);
         assertTrue(reveals.isEmpty());
     }
 
