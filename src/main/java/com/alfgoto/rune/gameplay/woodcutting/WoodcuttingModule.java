@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.woodcutting;
 
+import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.config.RhythmConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
@@ -34,7 +35,7 @@ public final class WoodcuttingModule implements RuneModule {
     public void enable(RuneContext ctx) {
         ItemRegistry items = ctx.get(ItemRegistry.class);
         ToolLoadout loadout = ctx.get(ToolLoadout.class);
-        ctx.listen(new LeafListener(items, loadout, () -> ThreadLocalRandom.current().nextDouble()));
+        ctx.listen(new LeafListener(items, loadout, ctx.get(BlockTracker.class), () -> ThreadLocalRandom.current().nextDouble()));
         ctx.listen(new CanopyListener(ctx.plugin(), items, loadout));
         // Trait extras of the Birch, Spruce, Poplar and Jungle axes.
         int maxLeaves = (int) ctx.config().traitNumber(AxeTraits.FELLED_TREE_LEAF_FALL, "max_leaves", 600);

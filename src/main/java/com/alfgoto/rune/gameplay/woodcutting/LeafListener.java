@@ -1,5 +1,7 @@
 package com.alfgoto.rune.gameplay.woodcutting;
 
+import com.alfgoto.rune.foundations.blocktracking.BlockTag;
+import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
@@ -32,10 +34,13 @@ final class LeafListener implements Listener {
     private final ItemRegistry items;
     private final ToolLoadout loadout;
     private final DoubleSupplier random;
+    private final BlockTracker tracker;
+    private Block placedLog;
 
-    LeafListener(ItemRegistry items, ToolLoadout loadout, DoubleSupplier random) {
+    LeafListener(ItemRegistry items, ToolLoadout loadout, BlockTracker tracker, DoubleSupplier random) {
         this.items = items;
         this.loadout = loadout;
+        this.tracker = tracker;
         this.random = random;
     }
 
@@ -54,8 +59,18 @@ final class LeafListener implements Listener {
                 leafDrops(random, player, tool, sources, block);
             }
         } else if (Tag.LOGS.isTagged(block.getType())) {
-            leafFall(player, tool, sources, block);
+            // A log a player placed does not make leaves fall: no free golden apples under a natural canopy.
+            if (!block.equals(placedLog)) {
+                leafFall(player, tool, sources, block);
+            }
         }
+        placedLog = null;
+    }
+
+    /** The block tracker clears its tags at MONITOR, so the PLACED tag is read before that, same as the drop listeners. */
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void rememberPlaced(BlockBreakEvent event) {
+        placedLog = tracker.has(event.getBlock(), BlockTag.PLACED) ? event.getBlock() : null;
     }
 
     private void leafFall(Player player, ItemStack tool, List<Stacking.Source> sources, Block log) {
