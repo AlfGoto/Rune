@@ -21,6 +21,9 @@ import org.jspecify.annotations.Nullable;
  */
 public final class Rune implements Identified {
 
+    /** Id prefix of the test Runes. See {@link #isTest()}. */
+    public static final String TEST_PREFIX = "test_";
+
     private final RuneItem item;
     private final EffectBinding<?> effect;
     private final Set<Fit> fits;
@@ -78,6 +81,14 @@ public final class Rune implements Identified {
 
     public RuneItem item() {
         return item;
+    }
+
+    /**
+     * True for a test Rune (id starting with {@code test_}): only given by debug commands, never by loot
+     * (Rune Caches, Quest rewards) nor shown in the Cache opening.
+     */
+    public boolean isTest() {
+        return id().startsWith(TEST_PREFIX);
     }
 
     /** True for an Active Rune: it runs on a click in air from an Active Slot and has a cooldown. */
