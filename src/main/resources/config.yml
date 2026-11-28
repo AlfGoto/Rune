@@ -417,6 +417,29 @@ runes:
     lift: 0.4
     # How far (blocks) the click looks for a log, to tell "out of range" from "not looking at a log".
     look-reach: 64
+  # Ore Dash (Active): range in blocks (8 / 12 / 16), cooldown in seconds. It dashes to the ore the player looks at
+  # (like Tree Dash: one ray trace, no scan), with a stronger push than Tree Dash. No ore in sight: no cooldown.
+  ore_dash:
+    base: 8
+    per-rank: 4
+    max-rank: 3
+    cooldown: 10
+    speed-per-block: 0.3
+    max-speed: 3.0
+    lift: 0.5
+  # Blast Mine (Active): the click opens a window of armed-seconds. Every pickaxe block mined in the window also
+  # breaks a 3x3 square around it. Cooldown in seconds (from the click): 30 / 20 / 10.
+  blast_mine:
+    max-rank: 3
+    cooldown: 30
+    cooldown-per-rank: -10
+    armed-seconds: 3
+  # Great Blast (Active): same window, a 3x3x3 cube. Cooldown 60 / 40 / 20.
+  great_blast:
+    max-rank: 3
+    cooldown: 60
+    cooldown-per-rank: -20
+    armed-seconds: 3
   speed:
     # Mining speed Runes (docs/jobs/mining.md): % speed per Rank and Max Rank
     haste:
@@ -452,6 +475,15 @@ traits:
   golden_bough:
     golden_apple_percent: 5
     enchanted_golden_apple_percent: 0.1
+  # Crimson Axe: Fire Resistance for some seconds after each Crimson or Warped stem broken
+  stem_fire_resistance:
+    seconds: 8
+  # Acacia Axe: % mining speed in open sunlight; the same % slower at night and in rain
+  sun_rain_speed:
+    percent: 20
+  # Cherry Axe: Regeneration I for some seconds after each Felled Tree
+  felled_tree_regeneration:
+    seconds: 6
   # Obsidian Pickaxe: sturdy_percent = % of durability use spared (95 = nearly unbreakable), slower_percent = % slower mining
   obsidian_pickaxe:
     sturdy_percent: 95
@@ -470,6 +502,12 @@ traits:
   # Ironbound Pickaxe: durability = max durability (iron tier default is 250)
   ironbound_pickaxe:
     durability: 500
+  # Magnetite Pickaxe: radius = Magnet radius in blocks (same as a Magnet Rune: 2 per Rank)
+  magnetite_pickaxe:
+    radius: 4
+  # Geode Pickaxe: bonus_gem_percent = % chance of +1 gem when a block drops a gem (above 100 gives several)
+  geode_pickaxe:
+    bonus_gem_percent: 15
   # Flint Hatchet: fortune = % chance of +1 log, slower_percent = % slower mining
   flint_hatchet:
     fortune: 15
