@@ -856,3 +856,5 @@ assets/rune/models/item/rune/affinity_cherry_grove_1.json
 assets/rune/models/item/rune/affinity_cherry_grove_2.json
 assets/rune/models/item/rune/affinity_cherry_grove_3.json
 assets/rune/items/affinity_cherry_grove.json
+assets/rune/textures/item/blueprint/paper.png
+assets/rune/models/item/blueprint.json

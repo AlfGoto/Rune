@@ -24,6 +24,7 @@ public final class ItemRenderingModule implements RuneModule {
                 .withArmor(items::armorStats)
                 .withBlueprints(ctx.get(Blueprints.class)::idOf));
         items.addRedrawer(new RuneModelRenderer(ctx.get(RuneRegistry.class)));
+        items.addRedrawer(new BlueprintModelRenderer(ctx.get(Blueprints.class)::idOf));
     }
 
     @Override
