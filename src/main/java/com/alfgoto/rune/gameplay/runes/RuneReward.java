@@ -18,7 +18,7 @@ import org.bukkit.inventory.ItemStack;
  * <p>With a Job in the context, it picks that Job's Runes with the chance {@code rewards.job-bias},
  * otherwise general Runes. Without a Job it only picks general Runes. If the chosen pool has no Rune of
  * that Rarity it uses the other pool. If both are empty it steps down one Rarity and tries again.
- * If it finds nothing at all, it is not available.
+ * If it finds nothing at all, it is not available. Test Runes ({@link Rune#isTest()}) are never picked.
  */
 public final class RuneReward implements Reward {
 
@@ -62,6 +62,7 @@ public final class RuneReward implements Reward {
     /** Runes of this Rarity that belong to {@code jobId}, or the general Runes when it is null. */
     private List<Rune> pool(Rarity r, String jobId) {
         return runes.all().stream()
+                .filter(rune -> !rune.isTest())
                 .filter(rune -> rune.rarity() == r)
                 .filter(rune -> jobId == null
                         ? rune.job().isEmpty()
