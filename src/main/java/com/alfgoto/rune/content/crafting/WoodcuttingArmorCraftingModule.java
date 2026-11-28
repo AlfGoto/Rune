@@ -1,10 +1,14 @@
 package com.alfgoto.rune.content.crafting;
 
+import com.alfgoto.rune.content.blueprints.CoreBlueprintsModule;
 import com.alfgoto.rune.content.items.CoreItemsModule;
 import com.alfgoto.rune.content.items.WoodcuttingArmorModule;
 import com.alfgoto.rune.content.jobs.CoreJobsModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.gameplay.blueprints.Blueprint;
+import com.alfgoto.rune.gameplay.blueprints.Blueprints;
+import com.alfgoto.rune.gameplay.blueprints.BlueprintsModule;
 import com.alfgoto.rune.gameplay.crafting.CraftingModule;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.Ingredient;
@@ -28,7 +32,12 @@ public final class WoodcuttingArmorCraftingModule implements RuneModule {
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(
-                CraftingModule.class, CoreItemsModule.class, WoodcuttingArmorModule.class, CoreJobsModule.class);
+                CraftingModule.class,
+                CoreItemsModule.class,
+                WoodcuttingArmorModule.class,
+                CoreJobsModule.class,
+                BlueprintsModule.class,
+                CoreBlueprintsModule.class);
     }
 
     @Override
@@ -97,6 +106,36 @@ public final class WoodcuttingArmorCraftingModule implements RuneModule {
         recipe(book, woodcutting, 18, "heartwood_boots", List.of("XBX", "PMM"), Map.of(
                 'X', block, 'B', Ingredient.rune("sylvan_boots"), 'P', plate,
                 'M', Ingredient.vanilla(Material.PHANTOM_MEMBRANE)));
+
+        // Legendary (Blueprint required): the Epic piece + Legendary Core + 2 netherite blocks + the extra
+        // ingredients. The Blueprint id is the recipe id.
+        Ingredient core = Ingredient.rune("legendary_core");
+        Ingredient netherite = Ingredient.vanilla(Material.NETHERITE_BLOCK);
+        Ingredient beacon = Ingredient.vanilla(Material.BEACON);
+        Blueprints blueprints = ctx.get(Blueprints.class);
+        legendary(book, blueprints, woodcutting, "crown_of_the_grove", List.of("NHN", "CBE"), Map.of(
+                'N', netherite, 'H', Ingredient.rune("heartwood_helm"), 'C', core, 'B', beacon,
+                'E', Ingredient.vanilla(Material.ENCHANTED_GOLDEN_APPLE)));
+        legendary(book, blueprints, woodcutting, "elders_bark", List.of("NVN", "CBB", " H "), Map.of(
+                'N', netherite, 'V', Ingredient.rune("heartwood_cuirass"), 'C', core, 'B', beacon,
+                'H', Ingredient.vanilla(Material.HEART_OF_THE_SEA)));
+        legendary(book, blueprints, woodcutting, "treetop_stride", List.of("NLN", "CBH"), Map.of(
+                'N', netherite, 'L', Ingredient.rune("heartwood_leggings"), 'C', core, 'B', beacon,
+                'H', Ingredient.vanilla(Material.HEAVY_CORE)));
+        legendary(book, blueprints, woodcutting, "stags_hooves", List.of("NBN", "CKE"), Map.of(
+                'N', netherite, 'B', Ingredient.rune("heartwood_boots"), 'C', core,
+                'K', beacon, 'E', Ingredient.vanilla(Material.SNIFFER_EGG)));
+    }
+
+    private static void legendary(
+            RecipeBook book,
+            Blueprints blueprints,
+            Job job,
+            String id,
+            List<String> shape,
+            Map<Character, Ingredient> ing) {
+        book.register(CraftingRecipe.blueprint(id, job, id, 1, shape, ing));
+        blueprints.register(new Blueprint(id));
     }
 
     private static void recipe(
