@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.UUID;
+import java.util.function.Predicate;
 import java.util.random.RandomGenerator;
 import net.kyori.adventure.text.Component;
 import org.bukkit.inventory.ItemStack;
@@ -57,9 +58,18 @@ public final class StructureLoot {
 
     /** Rolls every entry of {@code table} for {@code player}. The caller gives the results. */
     public List<Result> roll(UUID player, String table, RandomGenerator random) {
+        return roll(player, table, random, structure -> true);
+    }
+
+    /**
+     * Same, and an entry with a {@code structure} filter only rolls when {@code inStructure} says the chest is in
+     * that structure (the key, like {@code abandoned_camp_pale_garden}).
+     */
+    public List<Result> roll(UUID player, String table, RandomGenerator random, Predicate<String> inStructure) {
         List<Result> out = new ArrayList<>();
         for (StructureLootConfig.Entry entry : config.entries()) {
-            if (!entry.table().equals(table)) {
+            if (!entry.table().equals(table)
+                    || (!entry.structure().isEmpty() && !inStructure.test(entry.structure()))) {
                 continue;
             }
             Job job = jobs.registry().find(entry.job()).orElse(null);

@@ -47,6 +47,13 @@ public final class WoodcuttingModule implements RuneModule {
         ctx.listen(new StemFireResistanceListener(items, loadout, isBroken));
         ctx.listen(new EndermanListener(items, loadout, isBroken));
         ctx.listen(new ReplantListener(ctx.plugin(), items, loadout));
+        // Woodcutting Relic Traits that act on trees and mobs (traits.creaking_axe in config).
+        ctx.listen(new RegrowListener(ctx.plugin(), items, loadout));
+        double gazeRadius = ctx.config().traitNumber(RelicTraits.FREEZE_GAZERS, "radius", 24);
+        double gazeDot = ctx.config().traitNumber(RelicTraits.FREEZE_GAZERS, "min_dot", 0.9);
+        GazeFreezeTask gaze = new GazeFreezeTask(ctx.plugin(), items, loadout, isBroken, gazeRadius, gazeDot);
+        ctx.listen(gaze);
+        gaze.start();
 
         RhythmConfig config = ctx.config().rhythm();
         Rhythm rhythm = ctx.provide(

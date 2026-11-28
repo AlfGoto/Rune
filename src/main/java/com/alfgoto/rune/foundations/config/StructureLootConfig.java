@@ -26,8 +26,16 @@ public record StructureLootConfig(List<Entry> entries) {
      * @param chance chance per generated chest, from 0 to 1
      * @param job the Job whose level gates it
      * @param minLevel the Job Level the player needs
+     * @param structure the structure key the chest must be in (e.g. {@code abandoned_camp_pale_garden}), or empty
+     *     for any chest of the table
      */
-    public record Entry(String table, boolean blueprint, String id, double chance, String job, int minLevel) {}
+    public record Entry(
+            String table, boolean blueprint, String id, double chance, String job, int minLevel, String structure) {
+
+        public Entry(String table, boolean blueprint, String id, double chance, String job, int minLevel) {
+            this(table, blueprint, id, chance, job, minLevel, "");
+        }
+    }
 
     public StructureLootConfig {
         entries = List.copyOf(entries);
@@ -41,6 +49,11 @@ public record StructureLootConfig(List<Entry> entries) {
                 new Entry("minecraft:chests/woodland_mansion", false, "evokers_hatchet", 0.01, "woodcutting", 25),
                 new Entry("minecraft:chests/woodland_mansion", true, "stags_hooves", 0.03, "woodcutting", 20),
                 new Entry("minecraft:chests/buried_treasure", false, "motherroot", 0.005, "woodcutting", 25),
+                new Entry("minecraft:chests/abandoned_camp_secret_chest", false, "timberfall", 0.002, "woodcutting", 25),
+                new Entry("minecraft:chests/abandoned_camp_secret_chest", false, "creaking_axe", 0.002, "woodcutting", 25,
+                        "abandoned_camp_pale_garden"),
+                new Entry("minecraft:chests/abandoned_camp_common_chest", false, "creaking_axe", 0.0005, "woodcutting", 25,
+                        "abandoned_camp_pale_garden"),
                 new Entry("rune:test_chest", false, "test_item", 1.0, "mining", 25),
                 new Entry("rune:test_chest", true, "test_blueprint", 1.0, "mining", 25)));
     }
@@ -80,7 +93,8 @@ public record StructureLootConfig(List<Entry> entries) {
                     isBlueprint ? blueprint : item,
                     chance,
                     job,
-                    level.intValue()));
+                    level.intValue(),
+                    text(raw.get("structure"))));
         }
         return new StructureLootConfig(out);
     }

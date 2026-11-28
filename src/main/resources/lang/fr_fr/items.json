@@ -122,5 +122,13 @@
   "rune.trait.redstone_pickaxe": "Élan : plus rapide à chaque bloc d'affilée, retombe après une courte pause",
   "rune.trait.breeze_axe": "Élan : plus rapide à chaque bûche d'affilée, retombe après une courte pause",
   "rune.item.tempest_axe": "Hache-tempête",
-  "rune.trait.tempest_axe": "Abattage intégré (16 blocs) · s'use plus vite"
+  "rune.trait.tempest_axe": "Abattage intégré (16 blocs) · s'use plus vite",
+  "rune.item.timberfall": "Chute-des-Géants",
+  "rune.trait.timberfall": "Abat un arbre entier sans limite de blocs · les objets vont direct dans l'inventaire",
+  "rune.item.evokers_hatchet": "Hachette de l'Évocateur",
+  "rune.trait.evokers_hatchet": "Clic dans le vide : une ligne de crocs d'évocateur abat les arbres et blesse les monstres",
+  "rune.item.creaking_axe": "Hache du Grinçant",
+  "rune.trait.creaking_axe": "Tenue en main, les monstres que vous regardez se figent",
+  "rune.item.motherroot": "Racine-Mère",
+  "rune.trait.motherroot": "Chaque arbre abattu repousse aussitôt (moins d'XP)"
 }
