@@ -84,4 +84,29 @@ class TextTest {
             assertEquals(rarity.translationKey(), ((TranslatableComponent) line.children().get(2)).key());
         }
     }
+
+    @Test
+    void jobIconsAreInTheGlyphFont() throws IOException {
+        String font;
+        try (var in = TextTest.class.getResourceAsStream("/pack/assets/rune/font/glyphs.json")) {
+            font = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        }
+        for (var job : Glyphs.JOBS.entrySet()) {
+            TextComponent icon = (TextComponent) Glyphs.job(job.getKey()).orElseThrow();
+            assertEquals(String.valueOf(job.getValue()), icon.content());
+            assertEquals(Glyphs.FONT, icon.font());
+            assertEquals(NamedTextColor.WHITE, icon.color());
+            String escaped = String.format("\\u%04x", (int) job.getValue());
+            assertTrue(font.contains(escaped) || font.contains(String.valueOf(job.getValue())),
+                    job.getKey() + " icon is not in glyphs.json");
+        }
+    }
+
+    @Test
+    void aJobWithNoIconKeepsItsTextAlone() {
+        Component text = Component.text("Farming");
+        assertTrue(Glyphs.job("farming").isEmpty());
+        assertEquals(text, Glyphs.withJobIcon("farming", text));
+        assertEquals(3, Glyphs.withJobIcon("mining", text).children().size());
+    }
 }
