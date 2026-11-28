@@ -52,6 +52,13 @@
           "type": "minecraft:model",
           "model": "rune:item/blueprint/roots_of_the_world"
         }
+      },
+      {
+        "when": "treetop_stride",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/treetop_stride"
+        }
       }
     ],
     "fallback": {
