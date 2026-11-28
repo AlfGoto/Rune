@@ -112,7 +112,7 @@ Only for players at Woodcutting Level 25+. Each also drops, ultra-rarely, from L
 
 | Relic (EN / FR) | Trait | Structure source |
 |---|---|---|
-| Timberfall / Chute-des-Géants | Fells a whole tree with no block cap (same wood type); drops go straight to the inventory | Woodland Mansion chests, Abandoned Camp hidden chest |
+| Timberfall / Chute-des-Géants | Fells a whole tree with no block cap (same wood type); drops go straight to the inventory | Abandoned Camp hidden chest |
 | Evoker's Hatchet / Hachette de l'Évocateur | Click in air: a line of evoker fangs fells trees over 12 blocks and hurts mobs | Woodland Mansion chests |
 | Creaking Axe / Hache du Grinçant | While held, hostile mobs looking at you freeze | Abandoned Camps (Pale Garden variant) |
 | Motherroot / Racine-Mère | Every Felled Tree regrows instantly in place (×0.25 XP) | Buried treasure chests |

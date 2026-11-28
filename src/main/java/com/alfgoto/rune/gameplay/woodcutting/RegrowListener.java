@@ -51,7 +51,17 @@ final class RegrowListener implements Listener {
     }
 
     private static void regrow(List<Block> bases, Material sapling) {
-        List<Block> planted = bases.stream().filter(base -> plant(base, sapling)).toList();
+        List<Block> planted = new java.util.ArrayList<>();
+        for (Block base : bases) {
+            if (plant(base, sapling)) {
+                planted.add(base);
+            }
+        }
+        // Bone meal never grows a 2x2 tree from fewer than four saplings: undo a partial planting.
+        if (bases.size() == 4 && planted.size() < 4) {
+            planted.forEach(base -> base.setType(Material.AIR));
+            return;
+        }
         // A 2x2 tree needs all four saplings in place before the first one grows.
         for (Block base : planted) {
             for (int i = 0; i < MAX_TRIES && base.getType() == sapling; i++) {
