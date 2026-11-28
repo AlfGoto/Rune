@@ -33,8 +33,12 @@ public final class AxeTraits {
     /** Pale Oak Axe: slower mining in daylight. The binding value is minus the percent. */
     public static final String DAYLIGHT_SLOWER = "daylight_slower";
 
-    /** Chorus Axe: a short teleport when hurt. The binding value is the range in blocks. */
-    public static final String HURT_TELEPORT = "hurt_teleport";
+    /** Chorus Axe: Slow Falling in the End while held. The binding value is 1 (on). */
+    public static final String END_SLOW_FALLING = "end_slow_falling";
+
+    /** Chorus Axe: shulker bullets cannot make the player levitate while held. The binding value is 1 (on). */
+    public static final String SHULKER_IMMUNITY = "shulker_immunity";
+
     /** Crimson Axe: fire resistance after each Crimson or Warped stem broken. The binding value is the duration in seconds. */
     public static final String STEM_FIRE_RESISTANCE = "stem_fire_resistance";
 
@@ -86,20 +90,6 @@ public final class AxeTraits {
         return 1 / POWDER_SNOW_FACTOR - 1;
     }
 
-    /** True while the Chorus Axe teleport is still recharging (times in milliseconds). */
-    public static boolean onCooldown(long lastMillis, long nowMillis, long cooldownMillis) {
-        return nowMillis - lastMillis < cooldownMillis;
-    }
-
-    /**
-     * Where to look for a safe spot after a hurt teleport: offsets inside a disc of {@code range} blocks.
-     * {@code unit1} and {@code unit2} are random numbers in [0, 1).
-     */
-    public static double[] teleportOffset(double range, double unit1, double unit2) {
-        double angle = unit1 * 2 * Math.PI;
-        double distance = Math.max(1, Math.sqrt(unit2) * range);
-        return new double[] {Math.cos(angle) * distance, Math.sin(angle) * distance};
-    }
 
     /**
      * The leaves that fall with a Felled Tree: every leaf linked to {@code start} through a chain of leaves,

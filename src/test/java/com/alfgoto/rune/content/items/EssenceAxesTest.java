@@ -122,8 +122,9 @@ class EssenceAxesTest {
         assertEquals(1, total("pale_oak_axe", AxeTraits.PALE_NIGHT_VISION));
         assertEquals(1, total("pale_oak_axe", AxeTraits.CREAKING_LOSE_TRACK));
         assertEquals(-20, total("pale_oak_axe", AxeTraits.DAYLIGHT_SLOWER));
-        assertEquals(8, total("chorus_axe", AxeTraits.HURT_TELEPORT));
-        assertEquals(0, total("birch_axe", AxeTraits.HURT_TELEPORT));
+        assertEquals(1, total("chorus_axe", AxeTraits.END_SLOW_FALLING));
+        assertEquals(1, total("chorus_axe", AxeTraits.SHULKER_IMMUNITY));
+        assertEquals(0, total("birch_axe", AxeTraits.SHULKER_IMMUNITY));
     }
 
     @Test

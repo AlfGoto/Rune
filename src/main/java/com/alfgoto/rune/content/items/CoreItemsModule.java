@@ -151,7 +151,7 @@ public final class CoreItemsModule implements RuneModule {
     /**
      * The Essence axes (docs/jobs/woodcutting.md). Crimson, Warped, Acacia and Cherry: all Rare. Mangrove: Rare, diamond tier, Capacity
      * 10. Pale Oak: Rare, iron tier (-1), Capacity 10 +2. Chorus: Epic, diamond tier, Capacity 14. Numbers are in
-     * config ({@code traits.pale_oak_axe}, {@code traits.hurt_teleport}).
+     * config ({@code traits.pale_oak_axe}, {@code traits.chorus_axe}).
      */
     private static void essenceAxes(ItemRegistry items, RuneConfig config, double affinity) {
         axe(items, "mangrove_axe", Rarity.RARE,
@@ -166,10 +166,10 @@ public final class CoreItemsModule implements RuneModule {
                         TraitBinding.always(AxeTraits.PALE_NIGHT_VISION, 1),
                         TraitBinding.always(AxeTraits.CREAKING_LOSE_TRACK, 1),
                         TraitBinding.always(AxeTraits.DAYLIGHT_SLOWER, -daylightSlower))));
-        double teleportRange = config.traitNumber(AxeTraits.HURT_TELEPORT, "range", 8);
         axe(items, "chorus_axe", Rarity.EPIC,
                 TraitBinding.always("affinity_end", affinity),
-                TraitBinding.always(AxeTraits.HURT_TELEPORT, teleportRange));
+                TraitBinding.always(AxeTraits.END_SLOW_FALLING, 1),
+                TraitBinding.always(AxeTraits.SHULKER_IMMUNITY, 1));
         axe(items, "crimson_axe", Rarity.RARE,
                 TraitBinding.always("affinity_crimson_forest", affinity),
                 TraitBinding.always(

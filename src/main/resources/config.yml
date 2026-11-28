@@ -522,10 +522,9 @@ traits:
     night_vision_seconds: 13
     daylight_slower_percent: 20
     capacity-modifier: 2
-  # Chorus Axe: teleport when hurt. range = blocks (flat distance), cooldown_seconds = time before the next one
-  hurt_teleport:
-    range: 8
-    cooldown_seconds: 8
+  # Chorus Axe: Slow Falling in the End while held (renewed every 10 ticks, so 3 s never runs out)
+  chorus_axe:
+    slow_falling_seconds: 3
 tools:
   # Mining speed by Harvest Tier: stone, iron, diamond (vanilla values)
   speed-by-tier: [4, 6, 8]

@@ -98,7 +98,7 @@ FUSED      Timberfall + Evoker's Hatchet ─► Worldfeller
 | 14 | Mangrove Axe / Hache de palétuvier | Rare | diamond | 10 | Affinity: Swamp; full speed in water and mud |
 | 15 | Pale Oak Axe / Hache de chêne pâle | Rare | iron (−1) | 10 +2 | Affinity: Pale Garden; night vision there, Creakings lose track of you · slower in daylight |
 | 18 | Heartwood Axe / Hache de cœur-de-bois | Epic | diamond | 14 +3 | Nearly unbreakable · slow |
-| 18 | Chorus Axe / Hache de chorus | Epic | diamond | 14 | Affinity: End; short teleport when hurt |
+| 18 | Chorus Axe / Hache de chorus | Epic | diamond | 14 | Affinity: End; Slow Falling in the End; shulker bullets cannot make you levitate |
 | 20 | Tempest Axe / Hache-tempête | Epic | diamond | 14 −3 | Built-in Treefeller (16 blocks) · more durability use |
 | 22 | Verdant Axe / Hache verdoyante | Epic | diamond | 14 | Replants a sapling where a Felled Tree stood |
 | — | Yggdrasil | Legendary | diamond | 18 | Affinity everywhere |

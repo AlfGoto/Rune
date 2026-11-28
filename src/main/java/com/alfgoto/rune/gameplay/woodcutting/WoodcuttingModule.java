@@ -59,13 +59,12 @@ public final class WoodcuttingModule implements RuneModule {
                 ctx.plugin(), heldAxe, ctx.get(PlaceDetector.class), nightVisionTicks);
         paleGarden.start();
         ctx.listen(paleGarden);
-        long teleportCooldown =
-                Math.round(ctx.config().traitNumber(AxeTraits.HURT_TELEPORT, "cooldown_seconds", 8) * 1000);
-        HurtTeleportListener hurtTeleport = new HurtTeleportListener(
-                ctx.plugin(), heldAxe, teleportCooldown, () -> ThreadLocalRandom.current().nextDouble(),
-                System::currentTimeMillis);
-        ctx.listen(hurtTeleport);
-        ctx.debug(new ChorusDebug(hurtTeleport));
+        int slowFallingTicks =
+                (int) Math.round(ctx.config().traitNumber("chorus_axe", "slow_falling_seconds", 3) * 20);
+        ChorusAxeListener chorus =
+                new ChorusAxeListener(ctx.plugin(), heldAxe, ctx.get(PlaceDetector.class), slowFallingTicks);
+        chorus.start();
+        ctx.listen(chorus);
 
         RhythmConfig config = ctx.config().rhythm();
         Rhythm rhythm = ctx.provide(
