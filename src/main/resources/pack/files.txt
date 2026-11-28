@@ -870,3 +870,5 @@ assets/rune/textures/item/blueprint/ink/crown_of_the_depths.png
 assets/rune/models/item/blueprint/crown_of_the_depths.json
 assets/rune/textures/item/blueprint/ink/stags_hooves.png
 assets/rune/models/item/blueprint/stags_hooves.json
+assets/rune/textures/item/blueprint/ink/roots_of_the_world.png
+assets/rune/models/item/blueprint/roots_of_the_world.json

@@ -45,6 +45,13 @@
           "type": "minecraft:model",
           "model": "rune:item/blueprint/stags_hooves"
         }
+      },
+      {
+        "when": "roots_of_the_world",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/roots_of_the_world"
+        }
       }
     ],
     "fallback": {
