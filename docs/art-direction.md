@@ -115,9 +115,9 @@ A Blueprint is never drawn by hand: it is the paper plus an ink drawing of the i
 
 - Paper everywhere + ink only: a Blueprint never looks like the item itself, even in a full inventory, and the drawing keeps the item's exact silhouette, so you know which Legendary it unlocks.
 - Outline + one shading tone only: full shading muddies at 16 px.
-- **In the pack**: today item definition `rune:blueprint` is a plain model (`rune:item/blueprint`, the paper). `export_all.py` writes it as a `select` on `custom_model_data` `strings[0]` = the Blueprint id once the first drawing exists; the select picks model `rune:item/blueprint/<id>` (paper + ink). Any other id (e.g. `test_blueprint`) shows the plain paper (`rune:item/blueprint`). In the plugin, `BlueprintModelRenderer` writes the Blueprint id on every redraw.
+- **In the pack**: item definition `rune:blueprint` is a `select` on `custom_model_data` `strings[0]` = the Blueprint id; it picks model `rune:item/blueprint/<id>` (paper + ink). Any other id (e.g. `test_blueprint`) shows the plain paper (`rune:item/blueprint`). In the plugin, `BlueprintModelRenderer` writes the Blueprint id on every redraw.
 - **A new Blueprint**: its item texture must exist; add its id to `BLUEPRINTS` in `blueprints.py`, run `python3 tools/texture-gen/export_all.py blueprints` (only the Blueprints, no vanilla assets needed). `BlueprintModelsTest` fails if a drawing's model or ink is missing or not in `files.txt`.
-- Drawn: (none yet; one PR per item).
+- Drawn: Briseroc, Elder Axe.
 
 ## Tooling
 - Generator: `tools/texture-gen/` (Python + Pillow, see its README). A colour change is a one-line edit; `export_all.py` rebuilds every PNG and pack file.
