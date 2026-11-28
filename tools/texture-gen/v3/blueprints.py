@@ -25,6 +25,7 @@ BLUEPRINTS = [
     'heart_of_the_mountain',  # Heart of the Mountain (Mining 30 milestone)
     'elders_bark',  # Elder's Bark (Woodcutting 30 milestone)
     'crown_of_the_depths',  # Crown of the Depths (Ancient City chests)
+    'stags_hooves',  # Stag's Hooves (Woodland Mansion chests)
 ]
 
 # -- Paper: P paper, L light (highlight), e edge, c curl (back of the paper), s shadow under the curl,
