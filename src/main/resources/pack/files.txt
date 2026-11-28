@@ -893,3 +893,15 @@ assets/rune/textures/item/blueprint/ink/heart_of_the_mountain.png
 assets/rune/models/item/blueprint/heart_of_the_mountain.json
 assets/rune/textures/item/blueprint/ink/elders_bark.png
 assets/rune/models/item/blueprint/elders_bark.json
+assets/rune/textures/item/blueprint/ink/crown_of_the_depths.png
+assets/rune/models/item/blueprint/crown_of_the_depths.json
+assets/rune/textures/item/blueprint/ink/stags_hooves.png
+assets/rune/models/item/blueprint/stags_hooves.json
+assets/rune/textures/item/blueprint/ink/roots_of_the_world.png
+assets/rune/models/item/blueprint/roots_of_the_world.json
+assets/rune/textures/item/blueprint/ink/treetop_stride.png
+assets/rune/models/item/blueprint/treetop_stride.json
+assets/rune/textures/item/blueprint/ink/step_of_the_chasm.png
+assets/rune/models/item/blueprint/step_of_the_chasm.json
+assets/rune/textures/item/blueprint/ink/crown_of_the_grove.png
+assets/rune/models/item/blueprint/crown_of_the_grove.json
