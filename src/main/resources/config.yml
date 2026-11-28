@@ -481,6 +481,11 @@ traits:
   obsidian_pickaxe:
     sturdy_percent: 95
     slower_percent: 20
+  # Briseroc Pickaxe: double_ore_percent = % chance an ore's drops are doubled, repair_per_second = durability
+  # points repaired each second while held in total darkness (light level 0)
+  briseroc:
+    double_ore_percent: 25
+    repair_per_second: 2
   # Tunneler Pickaxe (mines 3x3): slower_percent = % slower mining. Every block of the 3x3 wears the tool.
   tunneler:
     slower_percent: 20

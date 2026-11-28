@@ -70,6 +70,8 @@ public final class CoreCraftingModule implements RuneModule {
                         'S', Ingredient.vanilla(Material.STICKY_PISTON),
                         'R', Ingredient.rune("redstone_pickaxe"))));
 
+        legendaryPickaxes(book, mining);
+
         // Ironbound (Mining 5): an Upgrade of the Flint Pickaxe, so its Runes carry over. Layout proposed.
         book.register(new CraftingRecipe("ironbound_pickaxe", mining, 5, "ironbound_pickaxe", 1,
                 List.of("III", "HP "), Map.of(
@@ -239,6 +241,33 @@ public final class CoreCraftingModule implements RuneModule {
                         'S', Ingredient.vanilla(Material.SHULKER_SHELL),
                         'B', Ingredient.vanilla(Material.DIAMOND_BLOCK),
                         'P', Ingredient.rune("geode_pickaxe"))));
+    }
+
+    /**
+     * Worldpick (no level: it only needs its five biome pickaxes) and Briseroc (Mining 22 Blueprint, see
+     * {@code CoreBlueprintsModule}). Both consume their pickaxes (Upgrades, so Runes carry over). Grids are in
+     * docs/jobs/mining.md.
+     */
+    private static void legendaryPickaxes(RecipeBook book, Job mining) {
+        Ingredient beacon = Ingredient.vanilla(Material.BEACON);
+        Ingredient core = Ingredient.rune("legendary_core");
+        book.register(new CraftingRecipe("worldpick", mining, 1, "worldpick", 1,
+                List.of("LPE", "BCB", "FXM"), Map.of(
+                        'L', Ingredient.rune("lichen_pickaxe"),
+                        'P', Ingredient.rune("prismarine_pickaxe"),
+                        'E', Ingredient.rune("emerald_pickaxe"),
+                        'F', Ingredient.rune("fiery_pickaxe"),
+                        'X', Ingredient.rune("echo_pickaxe"),
+                        'C', core,
+                        'B', beacon,
+                        'M', Ingredient.vanilla(Material.EMERALD_BLOCK))));
+        book.register(CraftingRecipe.blueprint("briseroc", mining, "briseroc", 1,
+                List.of("NHN", "BCB", " O "), Map.of(
+                        'N', Ingredient.vanilla(Material.NETHERITE_BLOCK),
+                        'H', Ingredient.vanilla(Material.HEART_OF_THE_SEA),
+                        'B', beacon,
+                        'C', core,
+                        'O', Ingredient.rune("obsidian_pickaxe"))));
     }
 
     /**

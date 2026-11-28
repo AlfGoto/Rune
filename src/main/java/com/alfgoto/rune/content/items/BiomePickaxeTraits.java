@@ -16,6 +16,9 @@ public final class BiomePickaxeTraits {
     public static final String AFFINITY_MOUNTAINS = "trait_affinity_mountains";
     public static final String AFFINITY_OCEAN = "trait_affinity_ocean";
 
+    /** Worldpick: Affinity speed in every Place (always on). */
+    public static final String AFFINITY_EVERYWHERE = "trait_affinity_everywhere";
+
     /** % move speed in Mountains (Emerald). */
     public static final String MOUNTAIN_MOVE_SPEED = "trait_mountain_move_speed";
 }

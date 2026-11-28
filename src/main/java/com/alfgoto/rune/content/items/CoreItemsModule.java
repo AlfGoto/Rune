@@ -5,6 +5,8 @@ import com.alfgoto.rune.foundations.config.ToolConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.drops.BonusGemsListener;
+import com.alfgoto.rune.gameplay.drops.DoubleOresListener;
+import com.alfgoto.rune.gameplay.durability.DarknessRepair;
 import com.alfgoto.rune.gameplay.drops.MagnetListener;
 import com.alfgoto.rune.gameplay.items.ArmorKind;
 import com.alfgoto.rune.gameplay.items.ArmorSpec;
@@ -59,6 +61,7 @@ public final class CoreItemsModule implements RuneModule {
         lootPickaxes(items, ctx.config());
         biomePickaxes(items, ctx.config().tools());
         epicPickaxes(items, ctx.config());
+        legendaryPickaxes(items, ctx.config());
         woodcuttingAxes(items, ctx.config());
         // Detection pickaxes. Bone: Uncommon, iron tier, Capacity 6. Echo: Rare, iron tier (-1), Capacity 10 +2.
         // Numbers are in config: runes.ore_sense.base (Bone's chance), runes.speed.affinity.per-rank (Deep Dark).
@@ -123,6 +126,23 @@ public final class CoreItemsModule implements RuneModule {
                 ToolSpec.DEFAULT.withTrait("tunneler", -3,
                         TraitBinding.always(TunnelerListener.EFFECT_ID, 1) /* on/off flag */,
                         TraitBinding.always("haste", -tunnelerSlower))));
+    }
+
+    /**
+     * The Worldpick and Briseroc (docs/jobs/mining.md): Legendary, diamond tier, Capacity 18. Worldpick has
+     * Affinity in every Place (the value of an Affinity Rune at Rank 1). Briseroc has a chance to double ores
+     * and repairs itself in total darkness. Numbers: config {@code traits.briseroc}.
+     */
+    private static void legendaryPickaxes(ItemRegistry items, RuneConfig config) {
+        items.register(RuneItem.tool("worldpick", Rarity.LEGENDARY, ToolKind.PICKAXE, "worldpick",
+                ToolSpec.DEFAULT.withTrait("worldpick", 0,
+                        TraitBinding.always(BiomePickaxeTraits.AFFINITY_EVERYWHERE, config.tools().traitAffinity()))));
+        double doubled = config.traitNumber("briseroc", "double_ore_percent", 25);
+        double repair = config.traitNumber("briseroc", "repair_per_second", 2);
+        items.register(RuneItem.tool("briseroc", Rarity.LEGENDARY, ToolKind.PICKAXE, "briseroc",
+                ToolSpec.DEFAULT.withTrait("briseroc", 0,
+                        TraitBinding.always(DoubleOresListener.ID, doubled),
+                        TraitBinding.always(DarknessRepair.ID, repair))));
     }
 
     /**
