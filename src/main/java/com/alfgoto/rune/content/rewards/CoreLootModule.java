@@ -51,20 +51,20 @@ public final class CoreLootModule implements RuneModule {
                 .add(new JobXpReward(ctx.get(JobRegistry.class), progress, 100), 150, Rarity.COMMON)
                 .add(new AccountXpReward(progress, 100), 100, Rarity.COMMON)
                 .add(new RerollTokenReward(ctx.get(QuestBook.class).rerollTokens(), 1), 60, Rarity.UNCOMMON)
-                // Treetop Stride Blueprint (docs/jobs/woodcutting.md): a rare Woodcutting reward. Legendary entry,
-                // so only high Quest Tiers make it likely.
+                // Treetop Stride Blueprint (docs/jobs/woodcutting.md): a Woodcutting Quest reward only (never a
+                // Cache). Legendary entry, so only high Quest Tiers make it likely.
                 .add(new JobOnly("woodcutting", new BlueprintReward(ctx.get(Blueprints.class), "treetop_stride")),
                         2, Rarity.LEGENDARY)
                 .build();
         ctx.get(LootTableRegistry.class).register(cache);
     }
 
-    /** A reward that is only available when the roll is for one Job. */
+    /** A reward that is only available when a Quest roll is for one Job. */
     private record JobOnly(String jobId, Reward inner) implements Reward {
 
         @Override
         public boolean available(RollContext context) {
-            return context.job().filter(jobId::equals).isPresent() && inner.available(context);
+            return context.quest() && context.job().filter(jobId::equals).isPresent() && inner.available(context);
         }
 
         @Override

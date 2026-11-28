@@ -137,7 +137,7 @@ public final class QuestTracker implements Listener {
         if (table.isEmpty()) {
             return List.of();
         }
-        RollContext context = new RollContext(player.getUniqueId(), quest.tier(), quest.type().job().id());
+        RollContext context = RollContext.quest(player.getUniqueId(), quest.tier(), quest.type().job().id());
         return roller.roll(table.get(), context, random);
     }
 }
