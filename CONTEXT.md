@@ -58,6 +58,8 @@ _Avoid_: enchantment
 
 **Rank** — A Rune's upgrade level. Three identical Runes of rank N combine at a smithing table into one of rank N+1. Each Rune has its own **Max Rank**, set by what makes sense for its effect; a Rune can also have no Max Rank (e.g. Deepstride), since each Rank costs three times more than the last. A Rune's value is a **base value** plus a **fixed step per Rank** (e.g. 5%, +5 per Rank: 5, 10, 15…). With no Max Rank the value keeps growing with no limit; going far past what is useful is allowed. The Max Rank is checked when ranking up, never at run time.
 
+**Rune description** — The line(s) in a Rune's tooltip that say its exact change at the item's Rank ("Mines 16% faster"). It is a lang template with named placeholders (`{value}`, `{cooldown}`…) filled from the Rune's values and `config.yml`, wrapped to 160 px per language. A Rune with no description key shows none.
+
 **Stacking** — When the same effect comes from several sources (a Trait and Runes, or several Runes), their values add up. Every effect has a value, so everything stacks. Chance effects can go above 100%: each full 100% is a guaranteed trigger and the rest is the chance of one more (e.g. Smelt at 150% always smelts once and has a 50% chance to smelt the result again: cobblestone → stone → smooth stone). Exception: Silk Touch is on/off and turns off drop-changing effects (Fortune, Smelt, Ore Bloom) on its tool.
 
 **Capacity** — Budget limiting which Runes can be installed together. Player Capacity comes from Account Level (capped). A Rune Tool's or Rune Armor's Capacity comes from its Rarity, can be raised or lowered by its Trait, and for Rune Tools grows with Mastery.

@@ -9,11 +9,15 @@ import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.text.Text;
+import com.alfgoto.rune.visuals.lore.LoreLines;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.JoinConfiguration;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.inventory.ItemStack;
@@ -104,10 +108,7 @@ public final class ItemRenderer implements ItemRedrawer {
         }
         lore.add(stat("rune.item.lore.slots", "Rune slots: %s", Component.text(s.slots())));
         lore.add(stat("rune.item.lore.capacity", "Capacity: %s", Component.text(s.capacity())));
-        s.trait().ifPresent(trait -> lore.add(stat(
-                "rune.item.lore.trait",
-                "Trait: %s",
-                Text.translatable(Text.key("trait", trait), capitalise(trait.replace('_', ' '))))));
+        s.trait().ifPresent(trait -> lore.addAll(traitLines(trait)));
         return lore;
     }
 
@@ -149,10 +150,7 @@ public final class ItemRenderer implements ItemRedrawer {
                     Component.text(m.towardsNext()),
                     Component.text(m.perCapacity())));
         });
-        s.trait().ifPresent(trait -> lore.add(stat(
-                "rune.item.lore.trait",
-                "Trait: %s",
-                Text.translatable(Text.key("trait", trait), capitalise(trait.replace('_', ' '))))));
+        s.trait().ifPresent(trait -> lore.addAll(traitLines(trait)));
         return lore;
     }
 
@@ -180,21 +178,85 @@ public final class ItemRenderer implements ItemRedrawer {
                         Component.text(rank),
                         Component.text(rune.maxRank().getAsInt()))
                 : Text.translatable("rune.item.lore.rank", "Rank: %s", Component.text(rank));
-        List<Component> fits = new ArrayList<>();
-        for (Fit fit : rune.fits()) {
-            fits.add(Text.translatable(fit.translationKey(), fit.englishName()));
+        List<Component> lore = new ArrayList<>();
+        lore.add(Text.rarityLine(rune.rarity()).decoration(TextDecoration.ITALIC, false));
+        List<Component> description = description(rune, rank);
+        if (!description.isEmpty()) {
+            lore.addAll(description);
+            lore.add(Component.empty());
         }
-        return List.of(
-                Text.rarityLine(rune.rarity()).decoration(TextDecoration.ITALIC, false),
-                gray(rankText),
-                gray(Text.translatable(
-                        "rune.item.lore.capacity_cost",
-                        "Capacity Cost: %s",
-                        Component.text(runes.capacityCost(rune, rank)))),
-                gray(Text.translatable(
-                        "rune.item.lore.fits",
-                        "Fits: %s",
-                        Component.join(net.kyori.adventure.text.JoinConfiguration.commas(true), fits))));
+        lore.add(gray(rankText));
+        lore.add(gray(Text.translatable(
+                "rune.item.lore.capacity_cost", "Capacity Cost: %s", Component.text(runes.capacityCost(rune, rank)))));
+        lore.addAll(fitsLines(rune));
+        return lore;
+    }
+
+    /**
+     * The Fits line, wrapped so it is never wider than {@link LoreLines#MAX_WIDTH}: "Fits: A, B," then the
+     * next names on the following lines.
+     */
+    private static List<Component> fitsLines(Rune rune) {
+        Map<String, Fit> byKey = new LinkedHashMap<>();
+        for (Fit fit : rune.fits()) {
+            byKey.put(fit.translationKey(), fit);
+        }
+        List<List<String>> lines = LoreLines.wrapList("rune.item.lore.fits", new ArrayList<>(byKey.keySet()));
+        List<Component> out = new ArrayList<>();
+        for (int i = 0; i < lines.size(); i++) {
+            List<Component> names = new ArrayList<>();
+            for (String key : lines.get(i)) {
+                names.add(Text.translatable(key, byKey.get(key).englishName()));
+            }
+            Component joined = Component.join(JoinConfiguration.commas(true), names);
+            if (i < lines.size() - 1) {
+                joined = joined.append(Component.text(","));
+            }
+            out.add(gray(i == 0 ? Text.translatable("rune.item.lore.fits", "Fits: %s", joined) : joined));
+        }
+        return out;
+    }
+
+    /**
+     * The description of a Rune at {@code rank}: its template lines with the values in white. Empty if the Rune
+     * has no description key, or if the template uses a value the Rune does not provide (logged at startup).
+     */
+    private static List<Component> description(Rune rune, int rank) {
+        Optional<LoreLines.Wrapped> found = LoreLines.find("rune.item." + rune.id() + ".desc");
+        if (found.isEmpty()) {
+            return List.of();
+        }
+        LoreLines.Wrapped wrapped = found.get();
+        Map<String, Double> values = rune.descriptionValues(rank);
+        List<Component> args = new ArrayList<>();
+        for (String name : wrapped.placeholders()) {
+            Double value = values.get(name);
+            if (value == null) {
+                return List.of();
+            }
+            args.add(Component.text(LoreLines.number(value)).color(NamedTextColor.WHITE));
+        }
+        return wrappedLines(wrapped, args);
+    }
+
+    private static List<Component> wrappedLines(LoreLines.Wrapped wrapped, List<Component> args) {
+        List<Component> out = new ArrayList<>();
+        for (int i = 0; i < wrapped.count(); i++) {
+            out.add(gray(Text.translatable(wrapped.partKey(i), wrapped.english(i), args.toArray(new Component[0]))));
+        }
+        return out;
+    }
+
+    /** The Trait line of a tool or armor piece, wrapped; one single line if it has no wrapped text. */
+    private static List<Component> traitLines(String trait) {
+        Optional<LoreLines.Wrapped> found = LoreLines.find("rune.item.lore.trait." + trait);
+        if (found.isPresent()) {
+            return wrappedLines(found.get(), List.of());
+        }
+        return List.of(stat(
+                "rune.item.lore.trait",
+                "Trait: %s",
+                Text.translatable(Text.key("trait", trait), capitalise(trait.replace('_', ' ')))));
     }
 
     private static Component gray(Component component) {

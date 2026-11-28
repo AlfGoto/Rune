@@ -3,7 +3,9 @@ package com.alfgoto.rune.visuals.resourcepack;
 import com.alfgoto.rune.text.LangFiles;
 import com.alfgoto.rune.visuals.menu.MenuFont;
 import com.google.gson.Gson;
+import com.alfgoto.rune.visuals.lore.LoreLines;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonObject;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -73,7 +75,9 @@ public final class ResourcePackBuilder {
                 add(zip, font.getKey(), font.getValue().getBytes(StandardCharsets.UTF_8));
             }
             for (String language : LangFiles.LANGUAGES) {
-                String json = PRETTY.toJson(LangFiles.merged(language)) + "\n";
+                JsonObject lang = LangFiles.merged(language);
+                LoreLines.addPackKeys(language, lang); // wrapped descriptions and Trait lines (<key>.0, .1...)
+                String json = PRETTY.toJson(lang) + "\n";
                 add(zip, "assets/rune/lang/" + language + ".json", json.getBytes(StandardCharsets.UTF_8));
             }
         }
