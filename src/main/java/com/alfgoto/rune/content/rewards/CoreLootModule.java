@@ -52,9 +52,9 @@ public final class CoreLootModule implements RuneModule {
                 .add(new AccountXpReward(progress, 100), 100, Rarity.COMMON)
                 .add(new RerollTokenReward(ctx.get(QuestBook.class).rerollTokens(), 1), 60, Rarity.UNCOMMON)
                 // Treetop Stride Blueprint (docs/jobs/woodcutting.md): a Woodcutting Quest reward only (never a
-                // Cache). Legendary entry, so only high Quest Tiers make it likely.
+                // Cache). Legendary entry with a low weight: about 3% per Legendary Quest, 1% per Epic.
                 .add(new JobOnly("woodcutting", new BlueprintReward(ctx.get(Blueprints.class), "treetop_stride")),
-                        2, Rarity.LEGENDARY)
+                        0.4, Rarity.LEGENDARY)
                 .build();
         ctx.get(LootTableRegistry.class).register(cache);
     }
