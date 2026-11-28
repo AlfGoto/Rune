@@ -468,7 +468,7 @@ traits:
   # Woodcutting Relics (docs/jobs/woodcutting.md). Timberfall: safety cap on the blocks of one tree (no real cap),
   # radius (blocks) in which the drops are pulled to the inventory.
   timberfall:
-    max_blocks: 4000
+    max_blocks: 512
     magnet_radius: 32
   # Evoker's Hatchet: line length (blocks), cap on the blocks of each tree the line fells, cooldown (seconds)
   evokers_hatchet:

@@ -158,7 +158,7 @@ public final class CoreItemsModule implements RuneModule {
         // Timberfall: fells the whole tree (value = safety cap on blocks); drops go straight to the inventory.
         axe(items, "timberfall", Rarity.LEGENDARY,
                 TraitBinding.always(
-                        RelicTraits.TIMBERFALL, config.traitNumber(RelicTraits.TIMBERFALL, "max_blocks", 4000)),
+                        RelicTraits.TIMBERFALL, config.traitNumber(RelicTraits.TIMBERFALL, "max_blocks", 512)),
                 TraitBinding.always(MagnetListener.ID, config.traitNumber(RelicTraits.TIMBERFALL, "magnet_radius", 32)));
         axe(items, "evokers_hatchet", Rarity.LEGENDARY, TraitBinding.always(RelicTraits.FANG_LINE, 1));
         axe(items, "creaking_axe", Rarity.LEGENDARY, TraitBinding.always(RelicTraits.FREEZE_GAZERS, 1));
