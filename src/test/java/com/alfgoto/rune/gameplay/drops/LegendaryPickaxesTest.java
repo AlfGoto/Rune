@@ -75,7 +75,7 @@ class LegendaryPickaxesTest {
         assertEquals(Rarity.LEGENDARY, items.get("briseroc").rarity());
         var worldpick = loadout.sources(items.create(items.get("worldpick"), 1));
         var briseroc = loadout.sources(items.create(items.get("briseroc"), 1));
-        assertEquals(10, Stacking.total("trait_affinity_everywhere", worldpick));
+        assertEquals(25, Stacking.total("trait_affinity_everywhere", worldpick));
         assertEquals(25, Stacking.total("double_ores", briseroc));
         assertEquals(2, Stacking.total("darkness_repair", briseroc));
         RecipeBook book = plugin.context().get(RecipeBook.class);
@@ -89,7 +89,7 @@ class LegendaryPickaxesTest {
         ItemStack worldpick = items.create(items.get("worldpick"), 1);
         player.getInventory().setItemInMainHand(worldpick);
         Block block = world.getBlockAt(0, 10, 0);
-        assertEquals(10, plugin.context().get(SpeedBonuses.class).percent(worldpick, player, block));
+        assertEquals(25, plugin.context().get(SpeedBonuses.class).percent(worldpick, player, block));
     }
 
     @Test

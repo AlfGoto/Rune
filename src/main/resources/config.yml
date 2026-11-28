@@ -481,6 +481,12 @@ traits:
   obsidian_pickaxe:
     sturdy_percent: 95
     slower_percent: 20
+  # Worldpick (all always on, no Place check): affinity = % mining speed, smelt = % Smelt chance,
+  # move-speed = % walking speed. Glow uses tools.traits.glow-light.
+  worldpick:
+    affinity: 25
+    smelt: 50
+    move-speed: 10
   # Briseroc Pickaxe: double_ore_percent = % chance an ore's drops are doubled, repair_per_second = durability
   # points repaired each second while held in total darkness (light level 0)
   briseroc:

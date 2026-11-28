@@ -129,14 +129,23 @@ public final class CoreItemsModule implements RuneModule {
     }
 
     /**
-     * The Worldpick and Briseroc (docs/jobs/mining.md): Legendary, diamond tier, Capacity 18. Worldpick has
-     * Affinity in every Place (the value of an Affinity Rune at Rank 1). Briseroc has a chance to double ores
+     * The Worldpick and Briseroc (docs/jobs/mining.md): Legendary, diamond tier, Capacity 18. Worldpick keeps every
+     * extra of its five biome pickaxes, always on: stronger Affinity everywhere, 50% Smelt, Glow, Echo ping, no
+     * water or air penalty, move speed. Numbers: config {@code traits.worldpick}. Briseroc has a chance to double ores
      * and repairs itself in total darkness. Numbers: config {@code traits.briseroc}.
      */
     private static void legendaryPickaxes(ItemRegistry items, RuneConfig config) {
         items.register(RuneItem.tool("worldpick", Rarity.LEGENDARY, ToolKind.PICKAXE, "worldpick",
                 ToolSpec.DEFAULT.withTrait("worldpick", 0,
-                        TraitBinding.always(BiomePickaxeTraits.AFFINITY_EVERYWHERE, config.tools().traitAffinity()))));
+                        TraitBinding.always(BiomePickaxeTraits.AFFINITY_EVERYWHERE,
+                                config.traitNumber("worldpick", "affinity", 25)),
+                        TraitBinding.always("smelt", config.traitNumber("worldpick", "smelt", 50)),
+                        TraitBinding.always(HeldTraits.GLOW, config.tools().traitGlowLight()),
+                        TraitBinding.always("echo_ping", 1) /* on/off flag, like the Echo Pickaxe */,
+                        TraitBinding.always(HeldTraits.NO_WATER_PENALTY, 1),
+                        TraitBinding.always(HeldTraits.NO_AIR_PENALTY, 1),
+                        TraitBinding.always(BiomePickaxeTraits.EVERYWHERE_MOVE_SPEED,
+                                config.traitNumber("worldpick", "move-speed", 10)))));
         double doubled = config.traitNumber("briseroc", "double_ore_percent", 25);
         double repair = config.traitNumber("briseroc", "repair_per_second", 2);
         items.register(RuneItem.tool("briseroc", Rarity.LEGENDARY, ToolKind.PICKAXE, "briseroc",
