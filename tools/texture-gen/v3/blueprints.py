@@ -20,6 +20,7 @@ PACK_TEXTURES = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '.
 
 # Item ids that get a Blueprint drawing (= Blueprint id = recipe id). One line per Blueprint.
 BLUEPRINTS = [
+    'briseroc',  # Briseroc (Mining 22 milestone)
 ]
 
 # -- Paper: P paper, L light (highlight), e edge, c curl (back of the paper), s shadow under the curl,
