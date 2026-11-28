@@ -874,3 +874,5 @@ assets/rune/textures/item/blueprint/ink/roots_of_the_world.png
 assets/rune/models/item/blueprint/roots_of_the_world.json
 assets/rune/textures/item/blueprint/ink/treetop_stride.png
 assets/rune/models/item/blueprint/treetop_stride.json
+assets/rune/textures/item/blueprint/ink/step_of_the_chasm.png
+assets/rune/models/item/blueprint/step_of_the_chasm.json

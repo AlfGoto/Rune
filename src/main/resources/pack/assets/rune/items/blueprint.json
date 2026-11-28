@@ -59,6 +59,13 @@
           "type": "minecraft:model",
           "model": "rune:item/blueprint/treetop_stride"
         }
+      },
+      {
+        "when": "step_of_the_chasm",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/step_of_the_chasm"
+        }
       }
     ],
     "fallback": {
