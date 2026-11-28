@@ -7,9 +7,13 @@ import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.text.Rarity;
 import com.alfgoto.rune.text.Text;
+import com.alfgoto.rune.visuals.menu.Button;
+import com.alfgoto.rune.visuals.menu.MenuBackground;
 import com.alfgoto.rune.visuals.menu.MenuStrings;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
 import net.kyori.adventure.text.Component;
@@ -96,9 +100,37 @@ final class GearMenu extends LoadoutMenu {
         return loadout.fits(gear(), rune);
     }
 
+    /** The slot of the niche where the opened item is shown (matches {@code GEAR_ITEM} in menus.py). */
+    static final int ITEM_SLOT = 9;
+
+    /** The item's name in the player's language, in its Rarity colour after its gem (see {@link #titleRarity}). */
     @Override
     protected String title(MenuStrings text) {
-        return text.get("rune.menu.gear.title", "Gear Loadout");
+        return items.of(gear())
+                .map(item -> text.get(item.translationKey(), item.fallbackName()))
+                .orElseGet(() -> text.get("rune.menu.gear.title", "Gear Loadout"));
+    }
+
+    @Override
+    protected Optional<Rarity> titleRarity() {
+        return items.of(gear()).map(RuneItem::rarity);
+    }
+
+    @Override
+    protected MenuBackground background() {
+        return MenuBackground.gear(slotCount());
+    }
+
+    @Override
+    protected boolean sealedSockets() {
+        return true;
+    }
+
+    /** A copy of the opened item in the niche, so the player sees which piece of gear this is (display only). */
+    @Override
+    protected Map<Integer, Button> extras() {
+        ItemStack shown = gear();
+        return shown.isEmpty() ? Map.of() : Map.of(ITEM_SLOT, new Button(shown.clone(), p -> {}));
     }
 
     @Override

@@ -41,7 +41,13 @@ public enum MenuImage {
     CACHE_UNCOMMON('\ue169', 30),
     CACHE_RARE('\ue16a', 30),
     CACHE_EPIC('\ue16b', 30),
-    CACHE_LEGENDARY('\ue16c', 32);
+    CACHE_LEGENDARY('\ue16c', 32),
+    GEAR_GEM_COMMON('\ue170', 6),
+    GEAR_GEM_UNCOMMON('\ue171', 7),
+    GEAR_GEM_RARE('\ue172', 7),
+    GEAR_GEM_EPIC('\ue173', 7),
+    GEAR_GEM_LEGENDARY('\ue174', 7),
+    GEAR_ACTIVE('\ue178', 20);
 
     private final char glyph;
     private final int width;
@@ -73,6 +79,11 @@ public enum MenuImage {
     /** The Cache of {@code rarity}, drawn x2 above the reel. */
     public static MenuImage cache(Rarity rarity) {
         return values()[CACHE_COMMON.ordinal() + rarity.ordinal()];
+    }
+
+    /** The Rarity gem drawn before the item name in the Gear Loadout title. */
+    public static MenuImage gearGem(Rarity rarity) {
+        return values()[GEAR_GEM_COMMON.ordinal() + rarity.ordinal()];
     }
 
     /** The Capacity orb filled to {@code used / max}, in tenths (rounded down, never empty if anything is used). */

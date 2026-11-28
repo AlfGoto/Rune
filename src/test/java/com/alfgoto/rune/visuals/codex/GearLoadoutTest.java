@@ -167,4 +167,40 @@ class GearLoadoutTest {
         assertFalse(player.getOpenInventory().getTopInventory().getHolder() instanceof Menu);
         assertEquals(1, runeItems()); // nothing was consumed
     }
+
+    @Test
+    void theOpenedItemIsShownInTheNicheAndMissingSocketsAreEmpty() {
+        GearMenu menu = openGear();
+        var top = menu.getInventory();
+        ItemStack shown = top.getItem(GearMenu.ITEM_SLOT);
+        assertEquals(player.getInventory().getItem(SLOT).getType(), shown.getType());
+        assertEquals(1, loadout.slots(player.getInventory().getItem(SLOT)));
+        assertTrue(top.getItem(LoadoutMenu.SOCKETS[0]) != null); // its one socket
+        for (int i = 1; i < LoadoutMenu.SOCKETS.length; i++) {
+            ItemStack sealed = top.getItem(LoadoutMenu.SOCKETS[i]);
+            assertTrue(sealed == null || sealed.isEmpty(), "socket " + i + " is painted sealed: no item");
+        }
+    }
+
+    @Test
+    void clickingTheItemInTheNicheDoesNothing() {
+        GearMenu menu = openGear();
+        InventoryClickEvent event = new InventoryClickEvent(
+                player.getOpenInventory(), SlotType.CONTAINER, GearMenu.ITEM_SLOT, ClickType.LEFT,
+                InventoryAction.PICKUP_ALL);
+        server.getPluginManager().callEvent(event);
+        assertTrue(event.isCancelled());
+        assertEquals(Material.WOODEN_PICKAXE, player.getInventory().getItem(SLOT).getType());
+        assertEquals(menu, player.getOpenInventory().getTopInventory().getHolder());
+    }
+
+    @Test
+    void gearBackgroundFollowsTheSlotCount() {
+        assertEquals(com.alfgoto.rune.visuals.menu.MenuBackground.GEAR_1,
+                com.alfgoto.rune.visuals.menu.MenuBackground.gear(0));
+        assertEquals(com.alfgoto.rune.visuals.menu.MenuBackground.GEAR_3,
+                com.alfgoto.rune.visuals.menu.MenuBackground.gear(3));
+        assertEquals(com.alfgoto.rune.visuals.menu.MenuBackground.GEAR_5,
+                com.alfgoto.rune.visuals.menu.MenuBackground.gear(8));
+    }
 }
