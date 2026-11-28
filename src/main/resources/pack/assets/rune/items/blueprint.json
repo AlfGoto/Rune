@@ -17,6 +17,20 @@
           "type": "minecraft:model",
           "model": "rune:item/blueprint/elder_axe"
         }
+      },
+      {
+        "when": "heart_of_the_mountain",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/heart_of_the_mountain"
+        }
+      },
+      {
+        "when": "elders_bark",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/elders_bark"
+        }
       }
     ],
     "fallback": {
