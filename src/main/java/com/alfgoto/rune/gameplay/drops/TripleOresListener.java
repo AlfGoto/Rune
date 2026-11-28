@@ -17,14 +17,14 @@ import org.bukkit.event.block.BlockDropItemEvent;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Double ores (Briseroc Trait): when an ore drops its items, there is a chance that every drop is doubled.
- * The chance is a percent and stacks (Stacking). One roll per block; above 100% it is always doubled.
- * Ores the player placed are left alone. Runs before Magnet, so the doubled drops are the ones pulled.
+ * Triple ores (Briseroc Trait): when an ore drops its items, there is a chance that every drop is tripled.
+ * The chance is a percent and stacks (Stacking). One roll per block; above 100% it always triples, never more.
+ * Ores the player placed are left alone. Runs before Magnet, so the tripled drops are the ones pulled.
  */
-public final class DoubleOresListener implements Listener {
+public final class TripleOresListener implements Listener {
 
-    /** Effect id: chance in percent that an ore's drops are doubled. */
-    public static final String ID = "double_ores";
+    /** Effect id: chance in percent that an ore's drops are tripled. */
+    public static final String ID = "triple_ores";
 
     private final ItemRegistry items;
     private final ToolLoadout loadout;
@@ -34,7 +34,7 @@ public final class DoubleOresListener implements Listener {
     /** The block just broken, if it was tagged {@code placed}. The drop event follows the break event at once. */
     private Block placedBreak;
 
-    public DoubleOresListener(ItemRegistry items, ToolLoadout loadout, BlockTracker tracker, DoubleSupplier random) {
+    public TripleOresListener(ItemRegistry items, ToolLoadout loadout, BlockTracker tracker, DoubleSupplier random) {
         this.items = items;
         this.loadout = loadout;
         this.tracker = tracker;
@@ -60,9 +60,9 @@ public final class DoubleOresListener implements Listener {
             return;
         }
         for (Item item : event.getItems()) {
-            ItemStack doubled = item.getItemStack().clone();
-            doubled.setAmount(doubled.getAmount() * 2);
-            item.setItemStack(doubled);
+            ItemStack tripled = item.getItemStack().clone();
+            tripled.setAmount(tripled.getAmount() * 3);
+            item.setItemStack(tripled);
         }
     }
 }

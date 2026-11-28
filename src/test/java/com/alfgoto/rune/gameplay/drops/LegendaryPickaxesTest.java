@@ -76,7 +76,9 @@ class LegendaryPickaxesTest {
         var worldpick = loadout.sources(items.create(items.get("worldpick"), 1));
         var briseroc = loadout.sources(items.create(items.get("briseroc"), 1));
         assertEquals(25, Stacking.total("trait_affinity_everywhere", worldpick));
-        assertEquals(25, Stacking.total("double_ores", briseroc));
+        assertEquals(40, Stacking.total("triple_ores", briseroc));
+        assertEquals(20, Stacking.total("haste", briseroc));
+        assertEquals(95, Stacking.total("sturdy", briseroc));
         assertEquals(2, Stacking.total("darkness_repair", briseroc));
         RecipeBook book = plugin.context().get(RecipeBook.class);
         assertTrue(book.find("worldpick").isPresent());
@@ -93,27 +95,27 @@ class LegendaryPickaxesTest {
     }
 
     @Test
-    void doubleOresDoublesTheDropsOfAnOre() {
+    void tripleOresTriplesTheDropsOfAnOre() {
         ItemStack sure = items.create(
                 items.register(RuneItem.tool(
                         "sure_briseroc", Rarity.LEGENDARY, ToolKind.PICKAXE, "test_rune",
-                        ToolSpec.DEFAULT.withTrait("test_briseroc", 0, TraitBinding.always("double_ores", 100)))),
+                        ToolSpec.DEFAULT.withTrait("test_briseroc", 0, TraitBinding.always("triple_ores", 100)))),
                 1);
         BlockDropItemEvent ore = breakOre(sure, Material.DIAMOND_ORE, Material.DIAMOND, 1);
-        assertEquals(2, ore.getItems().get(0).getItemStack().getAmount());
+        assertEquals(3, ore.getItems().get(0).getItemStack().getAmount());
         BlockDropItemEvent stone = breakOre(sure, Material.STONE, Material.COBBLESTONE, 1);
         assertEquals(1, stone.getItems().get(0).getItemStack().getAmount());
     }
 
     @Test
-    void doubleOresNeedsARuneTool() {
+    void tripleOresNeedsARuneTool() {
         BlockDropItemEvent event =
                 breakOre(new ItemStack(Material.DIAMOND_PICKAXE), Material.DIAMOND_ORE, Material.DIAMOND, 1);
         assertEquals(1, event.getItems().get(0).getItemStack().getAmount());
     }
 
     @Test
-    void darknessRepairsTheHeldBriseroc() {
+    void darknessRepairDoesNothingInTheLight() {
         ItemStack briseroc = items.create(items.get("briseroc"), 1);
         Damageable meta = (Damageable) briseroc.getItemMeta();
         meta.setDamage(10);
@@ -122,6 +124,8 @@ class LegendaryPickaxesTest {
         player.teleport(world.getBlockAt(0, 10, 0).getLocation());
         new DarknessRepair(plugin, items, loadout).run();
         int damage = ((Damageable) player.getInventory().getItemInMainHand().getItemMeta()).getDamage();
-        assertTrue(damage == 8 || damage == 10, "repaired by 2 in the dark, nothing in the light: " + damage);
+        // MockBukkit reports full light everywhere and cannot set it, so only the light case is testable here:
+        // no repair. The dark case (2 points per second) is checked in game (see the PR's How to test).
+        assertEquals(10, damage, "no repair in the light");
     }
 }
