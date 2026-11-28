@@ -43,6 +43,6 @@ final class StructureLootListener implements Listener {
     /** Whether {@code at} is inside a piece of the structure with this key. An unknown key is never true. */
     private static boolean inStructure(Location at, String key) {
         Structure structure = Registry.STRUCTURE.get(NamespacedKey.minecraft(key));
-        return structure != null && at.getWorld() != null && at.getWorld().hasStructureAt(at, structure);
+        return structure != null && at != null && at.getWorld() != null && at.getWorld().hasStructureAt(at, structure);
     }
 }

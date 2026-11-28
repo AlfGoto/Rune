@@ -18,7 +18,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import java.util.function.LongSupplier;
 import java.util.function.Predicate;
 import org.bukkit.Location;
 import org.bukkit.Tag;
@@ -28,6 +27,7 @@ import org.bukkit.entity.EvokerFangs;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
@@ -54,7 +54,6 @@ final class FangLineListener implements Listener {
     private final int range;
     private final int treeCap;
     private final long cooldownMillis;
-    private final LongSupplier clock;
     private final Map<UUID, Long> readyAt = new HashMap<>();
 
     FangLineListener(
@@ -78,12 +77,21 @@ final class FangLineListener implements Listener {
         this.range = range;
         this.treeCap = treeCap;
         this.cooldownMillis = Math.round(cooldownSeconds * 1000);
-        this.clock = System::currentTimeMillis;
     }
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         readyAt.remove(event.getPlayer().getUniqueId());
+    }
+
+    /** The fangs hurt mobs only: a player's fangs never damage another player. Natural evoker fangs are untouched. */
+    @EventHandler(ignoreCancelled = true)
+    public void onFangDamage(EntityDamageByEntityEvent event) {
+        if (event.getDamager() instanceof EvokerFangs fangs
+                && fangs.getOwner() instanceof Player
+                && event.getEntity() instanceof Player) {
+            event.setCancelled(true);
+        }
     }
 
     @EventHandler
@@ -96,7 +104,7 @@ final class FangLineListener implements Listener {
         if (Stacking.total(RelicTraits.FANG_LINE, loadout.sources(tool, player)) <= 0) {
             return;
         }
-        long now = clock.getAsLong();
+        long now = System.currentTimeMillis();
         if (readyAt.getOrDefault(player.getUniqueId(), 0L) > now) {
             return;
         }

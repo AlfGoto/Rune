@@ -4,6 +4,7 @@ import com.alfgoto.rune.foundations.triggers.TreeFelled;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import org.bukkit.Material;
@@ -51,7 +52,7 @@ final class RegrowListener implements Listener {
     }
 
     private static void regrow(List<Block> bases, Material sapling) {
-        List<Block> planted = new java.util.ArrayList<>();
+        List<Block> planted = new ArrayList<>();
         for (Block base : bases) {
             if (plant(base, sapling)) {
                 planted.add(base);
