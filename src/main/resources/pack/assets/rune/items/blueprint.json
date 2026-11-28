@@ -38,6 +38,13 @@
           "type": "minecraft:model",
           "model": "rune:item/blueprint/crown_of_the_depths"
         }
+      },
+      {
+        "when": "stags_hooves",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/stags_hooves"
+        }
       }
     ],
     "fallback": {
