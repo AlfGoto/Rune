@@ -36,6 +36,7 @@ public final class StructureLootModule implements RuneModule {
                         ctx.get(ItemRegistry.class),
                         ctx.get(Blueprints.class)));
         ctx.listen(new StructureLootListener(structureLoot));
+        ctx.listen(new VaultLootListener(structureLoot));
         ctx.debug(new ChestLootDebug(structureLoot, ThreadLocalRandom.current()));
     }
 }

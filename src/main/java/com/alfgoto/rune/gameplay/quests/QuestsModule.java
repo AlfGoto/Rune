@@ -7,6 +7,8 @@ import com.alfgoto.rune.gameplay.jobs.JobsModule;
 import com.alfgoto.rune.gameplay.rewards.LootRoller;
 import com.alfgoto.rune.gameplay.rewards.LootTableRegistry;
 import com.alfgoto.rune.gameplay.rewards.RewardsModule;
+import com.alfgoto.rune.gameplay.structureloot.StructureLoot;
+import com.alfgoto.rune.gameplay.structureloot.StructureLootModule;
 import com.alfgoto.rune.storage.PlayerStorage;
 import com.google.auto.service.AutoService;
 import java.util.Set;
@@ -36,7 +38,8 @@ public final class QuestsModule implements RuneModule {
                 ctx.config(),
                 ctx.get(LootTableRegistry.class),
                 ctx.get(LootRoller.class),
-                ThreadLocalRandom.current()));
+                ThreadLocalRandom.current(),
+                ctx.get(StructureLoot.class)));
         ctx.subcommand(new QuestSubcommand(book));
         ctx.debug(new QuestDebug(types.registry(), book));
     }
@@ -48,6 +51,6 @@ public final class QuestsModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(JobsModule.class, RewardsModule.class);
+        return Set.of(JobsModule.class, RewardsModule.class, StructureLootModule.class);
     }
 }

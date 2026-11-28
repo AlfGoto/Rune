@@ -4,6 +4,7 @@ import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.foundations.config.ToolConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.gameplay.detection.SonarPing;
 import com.alfgoto.rune.gameplay.drops.BonusGemsListener;
 import com.alfgoto.rune.gameplay.drops.MagnetListener;
 import com.alfgoto.rune.gameplay.items.ArmorKind;
@@ -60,6 +61,7 @@ public final class CoreItemsModule implements RuneModule {
         biomePickaxes(items, ctx.config().tools());
         epicPickaxes(items, ctx.config());
         woodcuttingAxes(items, ctx.config());
+        miningRelics(items, ctx.config());
         // Detection pickaxes. Bone: Uncommon, iron tier, Capacity 6. Echo: Rare, iron tier (-1), Capacity 10 +2.
         // Numbers are in config: runes.ore_sense.base (Bone's chance), runes.speed.affinity.per-rank (Deep Dark).
         double oreSense = ctx.config().runeNumber("ore_sense", "base").orElse(5);
@@ -123,6 +125,21 @@ public final class CoreItemsModule implements RuneModule {
                 ToolSpec.DEFAULT.withTrait("tunneler", -3,
                         TraitBinding.always(TunnelerListener.EFFECT_ID, 1) /* on/off flag */,
                         TraitBinding.always("haste", -tunnelerSlower))));
+    }
+
+    /**
+     * The Mining Relics (docs/jobs/mining.md): Legendary, diamond tier, no recipe (found in loot only, see config
+     * {@code structure-loot}). Warden Pickaxe: pings a sonar by itself of {@code traits.warden_pickaxe.radius}
+     * blocks (done by {@code SonarPing}). Starbreaker: mines 5x5 (done by {@link TunnelerListener}) and, unlike
+     * the Tunneler, is not slower.
+     */
+    private static void miningRelics(ItemRegistry items, RuneConfig config) {
+        double radius = config.traitNumber("warden_pickaxe", "radius", 16);
+        items.register(RuneItem.tool("warden_pickaxe", Rarity.LEGENDARY, ToolKind.PICKAXE, "warden_pickaxe",
+                ToolSpec.DEFAULT.withTrait("warden_pickaxe", 0, TraitBinding.always(SonarPing.EFFECT_ID, radius))));
+        items.register(RuneItem.tool("starbreaker", Rarity.LEGENDARY, ToolKind.PICKAXE, "starbreaker",
+                ToolSpec.DEFAULT.withTrait("starbreaker", 0,
+                        TraitBinding.always(TunnelerListener.WIDE_EFFECT_ID, 1) /* on/off flag */)));
     }
 
     /**
