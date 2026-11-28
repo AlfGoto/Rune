@@ -1,7 +1,6 @@
 package com.alfgoto.rune.text;
 
 import java.util.Map;
-import java.util.Optional;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -34,14 +33,18 @@ public final class Glyphs {
         return glyph((char) (FIRST_RARITY + rarity.ordinal())).color(NamedTextColor.WHITE);
     }
 
-    /** The Job's icon (white, like {@link #rarity}), or empty when that Job has no icon yet. */
-    public static Optional<Component> job(String jobId) {
-        return Optional.ofNullable(JOBS.get(jobId)).map(c -> glyph(c).color(NamedTextColor.WHITE));
-    }
-
-    /** {@code text} with the Job's icon and a space in front, or {@code text} alone when it has no icon. */
+    /**
+     * {@code text} with the Job's icon (white, like {@link #rarity}) and a space in front, or {@code text}
+     * alone when that Job has no icon yet.
+     */
     public static Component withJobIcon(String jobId, Component text) {
-        return job(jobId).<Component>map(icon -> Component.empty().append(icon).append(Component.space()).append(text))
-                .orElse(text);
+        Character icon = JOBS.get(jobId);
+        if (icon == null) {
+            return text;
+        }
+        return Component.empty()
+                .append(glyph(icon).color(NamedTextColor.WHITE))
+                .append(Component.space())
+                .append(text);
     }
 }
