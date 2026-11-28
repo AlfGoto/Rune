@@ -27,8 +27,8 @@ import org.bukkit.util.Vector;
 
 /**
  * The Tunneler Pickaxe Trait (docs/jobs/mining.md): mining a block with a tool that has the {@code tunneler}
- * effect also mines the 3x3 square around it (5x5 with the Starbreaker's {@code starbreaker} effect), facing the side the player mined. Only blocks a pickaxe mines are
- * taken (never bedrock). The 8 extra blocks go through {@link MultiBreak}, so each gives full Job XP, a Cache
+ * effect also mines the 3x3 square around it (5x5 with the Starbreaker's {@code starbreaker} effect), facing
+ * the side the player mined. Only blocks a pickaxe mines are taken (never bedrock). The 8 extra blocks go through {@link MultiBreak}, so each gives full Job XP, a Cache
  * roll and wears the tool.
  */
 final class TunnelerListener implements Listener {
