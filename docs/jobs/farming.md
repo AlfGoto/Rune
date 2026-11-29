@@ -1,0 +1,257 @@
+# Farming — design (grilling session, 2026-11-29)
+
+Terms are defined in `../../CONTEXT.md`. Every number lives in config and will be tuned by playtesting. Names are translated (English default + French). Decided by Alfred unless marked "proposed by Claude" (small decisions, tunable).
+
+**Farming** (FR: **Agriculture**) — the Job for harvesting crops at full growth.
+
+## Scope & XP rules (decided by Alfred, 2026-11-29)
+- **A Job Action is a Harvest**: breaking (or right-clicking, for berries) a crop **at full growth**. The block decides the Job, not the tool: harvesting by hand or with any tool counts. Pumpkins, melons, cocoa and bamboo (axe-tag crops) are Farming, not Woodcutting.
+- **Crops are the exception to the `placed` rule.** A planted seed is `placed`, so the usual "placed blocks give 0 XP" would give Farming nothing. For crops, XP depends on the crop having **grown**, not on who planted it:
+  - Age crops (wheat, carrots, potatoes, beetroot, nether wart, cocoa, sweet berries, torchflower, pitcher plant): only at the last growth stage. Breaking one early gives 0 XP.
+  - Pumpkins and melons: the fruit block grown by a stem. A fruit a player placed is `placed` (0).
+  - Sugar cane, cactus, bamboo, kelp: every block that **grew** above the placed base counts; the placed base block gives 0.
+  - Crops that generated with the world (villages…) count.
+- **Cascade breaks count.** Breaking a plant block makes the blocks above it fall (cane, cactus, bamboo, kelp): each of them gives its own full XP, Cache roll and Mastery count, like a multi-block effect. Blocks broken by something other than the player (pistons, water, TNT, villagers) give 0.
+- **Bone meal and instant growth: ×0.25 XP and ×0.25 Mastery** (the shared rule). That covers Bloom and Verdant Heart too: a crop pushed by them is tagged like a bone-meal crop.
+- **Sneaking harvests one block** (decision #310): every area effect below does nothing while sneaking.
+- Tilling farmland, planting and wax/hoe actions give no XP.
+- **Cooking is not part of Farming** (decided 2026-11-29). It has no Job for now.
+- **Wild plants count only when they become harvestable** (berries, nether wart, mushrooms, kelp, sea pickles, torchflower, pitcher plant). Flowers, grass and ferns give 0. Vines stay with Woodcutting.
+- **Berry bushes**: a right-click harvest of a fully grown bush (last stage) is one Harvest. The bush then goes back to an early stage and regrows, so each regrow cycle gives one Harvest. A right-click on a young bush gives nothing.
+- Account Rate: **1.0** (same as Mining; growing takes waiting time).
+- **Hoes also mine** (decided by Alfred, 2026-11-29): a hoe breaks the vanilla hoe blocks (hay bales, dried kelp blocks, leaves, nether and warped wart blocks, shroomlight, sculk, moss, sponge, target blocks) and is the right tool for the slow crops (pumpkin, melon, cocoa, cactus, bamboo). So **speed Traits, Haste and Momentum are useful on hoes**. These blocks keep their own Job's XP (leaves, wart blocks, shroomlight → Woodcutting; the rest 0). Only the Harvest gives Farming XP.
+
+## Job XP per harvest
+**XP follows how long the crop takes to grow, in tiers (0.5 / 1 / 1.5 / 2 / 3). Wheat (about 24 min on moist farmland) = 1.** A crop that takes twice as long gives twice the XP, then rounds to the nearest tier, ties up. A random tick hits a block about once every 68 s, and each crop has its own growth chance per tick (decided by Alfred, 2026-11-29: compare the times with the others and the values follow).
+
+| Harvest | Time to grow | XP |
+|---|---|---|
+| Beetroot | about 10 min | 0.5 |
+| Wheat, carrots, potatoes | about 24 min | 1 |
+| Sugar cane, cactus (per grown block) | about 18 min | 1 |
+| Nether wart | about 34 min | 1.5 |
+| Pumpkin, melon (the fruit) | stem about 24 min, then a fruit; about 5 min per fruit once running | 1 |
+| Bamboo (per grown block) | about 3 min | 0.5 |
+| Cocoa | about 11 min | 0.5 |
+| Sweet berries (per harvest) | about 11 min per regrow | 0.5 |
+| Glow berries (per harvest) | about 10 min | 0.5 |
+| Kelp (per grown block) | about 8 min | 0.5 |
+| Sea pickle, small mushrooms | spreading plants | 0.5 |
+| Torchflower | about 7 min | 0.5 |
+| Pitcher plant | about 17 min, Sniffer seed only | 1 *(rounded up: rare seed)* |
+| Flowers, grass, ferns | — | 0 |
+
+Beetroot, wheat, carrots, potatoes, nether wart, cane and cactus come from the game's own odds. The others are estimates from the same random-tick odds (not tested in game): they are config values, tuned after playtests.
+
+## Rune Caches from harvesting
+Same rule as every gathering Job: drop chance per harvest = `XP × 0.05%` (wheat 1/2,000). Contents: 60% Farming Runes, 40% general passive Runes.
+
+## Hoe base stats
+Default by Harvest Tier, overridable per hoe. Damage and attack speed follow vanilla hoes. Relics may exceed these.
+
+| | Speed | Durability |
+|---|---|---|
+| stone-tier | 4 | 131 |
+| iron-tier | 6 | 250 |
+| diamond-tier (Rare) | 8 | 1,561 |
+| Epic / Legendary | 12 | 2,031 |
+
+## Mastery (proposed by Claude)
++1 Capacity every **2,000 crops harvested** with the hoe (those that gave full XP; bone-meal ones count ×0.25), up to +75% of base Capacity. The Gourd Cleaver counts every 500 pumpkins and melons.
+
+## Hoes
+Players start with the vanilla wooden hoe (no Capacity). First Rune hoes unlock at Farming Level 2. No Starter Recipe. Right-click rules are the shared ones (sneaking = plain hoe, so Shift + right-click still tills).
+
+### Upgrade lines
+```
+SPEED   Stone Hoe (C) ─► Copper Hoe (U) ─► Reaper's Hoe (R) ─► Scythe (E, Sweep 3×3 built in)
+YIELD   Flint Hoe (C) ─► Farmer's Hoe (U) ─► Cornucopia Hoe (R) ─► Horn of Plenty (L, Blueprint)
+LANDS   Jungle (R) + Desert (R) + Nether (R) + Ocean (R) + Mushroom (E) ─► Demeter's Hoe (L)
+RELICS  Harvest Moon, Verdant Heart
+FUSED   Harvest Moon + Verdant Heart ─► Eden
+OTHER   Gourd Cleaver (R, axe), Everflow Bucket (E, not a tool)
+```
+Like every craftable Legendary, Horn of Plenty and Demeter's Hoe keep the bonuses of the Traits they consume, without their drawbacks.
+
+### List (names, levels, Traits proposed by Claude, tunable)
+| Lvl | Hoe (EN / FR) | Rarity | Tier | Capacity | Trait |
+|---|---|---|---|---|---|
+| 2 | Flint Hoe / Houe en silex | Common | stone | 3 | Chance of +1 drop · mines slower |
+| 2 | Stone Hoe / Houe en pierre | Common | stone | 3 −1 | Faster on hoe blocks and slow crops · less durable |
+| 4 | Copper Hoe / Houe en cuivre | Uncommon | stone | 6 | Oxidation by crops harvested (300 per stage): faster at each stage on hoe blocks and slow crops; wax to lock it |
+| 5 | Farmer's Hoe / Houe du fermier | Uncommon | iron | 6 +2 | Plain, very durable |
+| 10 | Jungle Hoe / Houe de la jungle | Rare | diamond | 10 | Affinity: Jungle; +50% chance of an extra cocoa or bamboo |
+| 11 | Reaper's Hoe / Houe du moissonneur | Rare | diamond | 10 −2 | Momentum: faster per crop or hoe block in a row, resets after 2 s |
+| 12 | Cornucopia Hoe / Houe d'abondance | Rare | diamond | 10 | Pumpkins and melons drop extra |
+| 12 | Ocean Hoe / Houe de l'océan | Rare | diamond | 10 | Affinity: Ocean; no underwater mining penalty |
+| 13 | Desert Hoe / Houe du désert | Rare | diamond | 10 | Affinity: Desert + Badlands; cacti no longer hurt |
+| 14 | Nether Hoe / Houe du Nether | Rare | diamond | 10 | Affinity: Nether; Fire Resistance while held in the Nether |
+| 15 | Gourd Cleaver / Fendoir à courges *(an axe, see below)* | Rare | diamond | 10 | Gourd Vein: breaking a grown pumpkin or melon breaks the connected ones too |
+| 18 | Mushroom Hoe / Houe des champignons | Epic | diamond | 14 | Affinity: Mushroom Fields; Night Vision underground |
+| 20 | Scythe / Faux | Epic | diamond | 14 −3 | Built-in Sweep 3×3 · slower, more durability use; sneaking harvests one block |
+| 22 (Blueprint) | Horn of Plenty / Corne d'abondance | Legendary | diamond | 18 | Keeps Cornucopia's extra drops + Sturdy 95% (no slowness); 20% chance to double a harvest; +20% speed on hoe blocks and slow crops |
+| — | Demeter's Hoe / Houe de Déméter | Legendary | diamond | 18 | Affinity +25% everywhere + every extra of its 5 hoes, always on |
+
+- Horn of Plenty Blueprint: guaranteed at Farming Level 22 (mirrors Briseroc and Elder Axe).
+- Affinity Traits on hoes use the Affinity effect for a hoe (see Runes below).
+
+### Gourd Cleaver (decided by Alfred, 2026-11-29; details proposed by Claude)
+A Rare **axe** of the Farming Job: a Veinminer for pumpkins and melons only.
+- Built on the axe kind (axe Runes fit it; it mines pumpkins and melons at axe speed). It is a Farming tool, so its Mastery counts pumpkins and melons, not logs: +1 Capacity every 500.
+- **Gourd Vein** (built-in Trait, no Rank): breaking a **grown** pumpkin or melon also breaks every grown pumpkin and melon connected to it (sides, edges and corners), up to **16 blocks** (config; confirmed by Alfred). Placed fruits are skipped (no XP, so no farming by placing). A stem is never broken.
+- Every block gives full XP, a Cache roll and a Mastery count. Bone-meal-grown ones are ×0.25. **Sneaking breaks one block** (`MultiBreak.isSingleBlock`, decision #310).
+- Recipe at Farming 15: 2 pumpkins + 2 melon blocks + 1 diamond + Gem Setting + Reinforced Handle (a standalone piece, no Upgrade).
+- It also cuts logs like any axe; those give Woodcutting XP as usual.
+
+### Everflow Bucket (decided by Alfred, 2026-11-29; details proposed by Claude)
+**Everflow Bucket / Seau intarissable**: a water bucket that never empties. Epic, a plain Rune item (no Capacity, no Runes), unlocked by Farming Level 20.
+- Recipe: **1 water bucket in the centre + 8 blue ice around it** (`BBB / BWB / BBB`).
+- Right-click places a water source like a bucket, but **the item stays full**. Cauldrons fill too, same rule.
+- **It does not work in the Nether** (decided by Alfred): the click does nothing and the action bar says why. The item is never changed.
+- Refused: picking up a fish or axolotl into it, and dispensers (they would empty it).
+- Code idea: base material is a water bucket; the empty event is cancelled and the water is placed by hand, so the item never turns into an empty bucket.
+- Indestructible like every Rune item.
+
+### Relics
+Only for players at Farming Level 25+. Each also drops, ultra-rarely, from Legendary-tier Farming Quests. Full XP and a Cache roll on every harvested block; sneaking harvests one block.
+
+| Relic (EN / FR) | Trait | Source |
+|---|---|---|
+| Harvest Moon / Lune des moissons | Right-click: harvests every mature crop in radius 12 and replants it, drops go to the inventory; cooldown 30 s | Village chests (any village) |
+| Verdant Heart / Cœur verdoyant | While held, every 10 s all crops within radius 5 grow +1 stage (×0.25 XP); no cooldown | Jungle temple chests |
+
+### Fused Relic
+| Fused Relic (EN / FR) | Made from | Trait |
+|---|---|---|
+| Eden / Éden | Harvest Moon + Verdant Heart + extreme materials (no Blueprint) | Harvest Moon with radius 16 and cooldown 15 s + Verdant Heart's aura at radius 8 |
+
+### Hoe recipes
+Components are shared with every Job (see `mining.md`). **No custom Find items: recipes use crops in compact form** (hay bales, melon blocks, pumpkins, dried kelp blocks, nether wart blocks), plus rare vanilla items. A crafting grid holds one item per cell, so "bulk" crops means these compact blocks (proposed by Claude, accepted 2026-11-29).
+
+| Hoe | Recipe |
+|---|---|
+| Flint Hoe | 2 flint + 2 sticks |
+| Stone Hoe | 2 cobblestone + 1 flint + 2 sticks |
+| Copper Hoe | Stone Hoe + 3 copper ingots + Reinforced Handle |
+| Farmer's Hoe | Flint Hoe + 3 iron ingots + 1 hay bale + Reinforced Handle |
+| Jungle Hoe | 3 bamboo blocks + 2 jungle logs + 1 diamond + Gem Setting |
+| Reaper's Hoe | Copper Hoe + 3 breeze rods + 1 diamond + Gem Setting |
+| Cornucopia Hoe | Farmer's Hoe + 2 melon blocks + 2 pumpkins + 1 diamond + Gem Setting |
+| Ocean Hoe | 3 dried kelp blocks + 2 sea pickles + 1 diamond + Gem Setting |
+| Desert Hoe | 3 cacti + 2 sandstone + 1 diamond + Gem Setting |
+| Nether Hoe | 3 nether wart blocks + 2 blaze rods + 1 diamond + Gem Setting |
+| Mushroom Hoe | 3 red mushroom blocks + 2 Abyssal Plates + 2 diamond blocks + Reinforced Handle (a standalone piece, no Upgrade) |
+| Scythe | Reaper's Hoe + 2 Abyssal Plates + 2 diamond blocks + 1 grindstone |
+| Demeter's Hoe | Jungle + Desert + Nether + Ocean + Mushroom Hoes + Legendary Core + 2 beacons (8 cells: no emerald block, so it fits the grid) |
+| Horn of Plenty (Blueprint) | Cornucopia Hoe + Legendary Core + 2 beacons + 2 netherite blocks + 1 enchanted golden apple |
+| Eden (Fused) | Harvest Moon + Verdant Heart + 2 Legendary Cores + 4 netherite blocks + 2 beacons + 1 heavy core + 1 enchanted golden apple |
+
+## Farming Runes
+Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fortune, Magnet, Smelt, Cache Hunter. Silk Touch does not fit hoes (nothing to change on crops). Fortune and Smelt only work on a mature crop (the `placed` check is replaced by the growth rule above). Haste speeds up the hoe blocks and slow crops (see Scope). The Gourd Cleaver takes the axe Fits.
+
+**Area rules, shared by every effect below**: only **mature** crops are harvested, young crops are never touched or trampled; every block gives full XP, a Cache roll and a Mastery count; each crop harvested by an area effect is replanted when the hoe carries **Replant**; sneaking harvests one block.
+
+| Rune (EN / FR) | Rarity | Max Rank | Per Rank | Fits |
+|---|---|---|---|---|
+| Specialist: <crop> / Spécialiste : <culture> | Common | 3 | +10% chance of +1 drop on one crop *(speed means nothing on instant-break crops)* | hoe |
+| Affinity: <place> | Uncommon | 3 | +10% chance of +1 drop in one place, on a hoe | pickaxe, axe, shovel, hoe |
+| Replant / Replantation | Rare | 1 | Harvesting a mature crop replants it, free. The existing Rune gets the Fit `HOE` (it already replants trees for axes) | axe, hoe |
+| Sweep / Fauchage | Epic | 4 | Also harvests mature crops around: 2×2, 3×3, 4×4, 5×5 (a 2×2 or 4×4 is anchored on the broken block and extends toward the direction you face) | hoe |
+| Bloom / Floraison *(Active)* | Epic | 3 | Every crop within radius 3 / 5 / 7 grows +1 stage (×0.25 XP); cooldown 60 s → 30 s. Also grows cane, cactus and nether wart, one block at a time | hoe |
+| Harvest Wave / Vague de moisson *(Active)* | Legendary | 3 | Harvests every mature crop in radius 5 / 7 / 9; cooldown 50 s → 25 s | hoe |
+
+Sweep and Harvest Wave combo with Replant. Harvest Wave is stronger than Sweep and reloads faster than Bloom.
+
+## Farming armor ("Bounty")
+**Bounty** (FR: **Abondance**, English name is a working name): the player gets **one charge per distinct crop type harvested in the last 90 s** (max 10). A crop type's charge lasts 90 s after you last harvested that type; harvesting the same type again only refreshes its timer. A Sweep or Harvest Wave that takes wheat and carrots gives two charges. Each piece's Trait scales from 0% (no charge) to 100% (10 charges), a Trait binding with the `bounty` Scale. Charges show in the action bar for a player who wears Bounty armor. Protection follows vanilla by Rarity, overridable. Capacity fixed (no Mastery). Per-slot Traits (proposed by Claude): helmet = extra-drop chance (instead of speed, which means nothing on instant crops), chestplate = damage reduction, leggings = move speed, boots = jump height + less fall damage.
+
+Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
+
+| Slot | Trait | Common | Uncommon | Rare | Epic | Legendary |
+|---|---|---|---|---|---|---|
+| Helmet | Extra-drop chance | Gardener's Cap / Casquette de jardinier | Orchardist's Hat / Chapeau d'arboriculteur | Agronomist's Hood / Capuche d'agronome | Verdant Helm / Heaume verdoyant | Crown of Plenty / Couronne d'abondance |
+| Chestplate | Damage reduction | Gardener's Vest / Gilet de jardinier | Orchardist's Jerkin / Gilet d'arboriculteur | Agronomist's Cuirass / Cuirasse d'agronome | Verdant Cuirass / Cuirasse verdoyante | Mantle of the Harvest / Manteau des moissons |
+| Leggings | Move speed | Gardener's Trousers / Pantalon de jardinier | Orchardist's Leggings / Jambières d'arboriculteur | Agronomist's Leggings / Jambières d'agronome | Verdant Leggings / Jambières verdoyantes | Meadow Stride / Foulée des prés |
+| Boots | Jump height + less fall damage | Gardener's Boots / Bottes de jardinier | Orchardist's Boots / Bottes d'arboriculteur | Agronomist's Boots / Bottes d'agronome | Verdant Boots / Bottes verdoyantes | Furrow Step / Pas du sillon |
+
+Values at full charges (proposed, config `armor.bounty`): extra-drop chance 10 / 15 / 20 / 25 / 30%, damage reduction 8 / 12 / 16 / 20 / 25%, move speed +8 / +12 / +16 / +20 / +25%, jump +10 / +15 / +20 / +25 / +35% and fall damage reduction 20 / 35 / 50 / 65 / 80%.
+
+Armor recipes: each piece above Common consumes the previous one (Upgrade). Uncommon adds a Reinforced Lining, Rare a Gem Setting, Epic an Abyssal Plate + 2 diamond blocks, Legendary a Legendary Core + 2 netherite blocks, plus one compact crop or rare item per piece. Uncommon: hay bale (helmet), melon block (chestplate), pumpkin (leggings), dried kelp block (boots). Rare: golden carrot (helmet), glistering melon slice (chestplate), golden apple (leggings), honey bottle (boots). Epic and Legendary use none.
+
+### Legendary armor Blueprints
+| Piece | Blueprint source |
+|---|---|
+| Crown of Plenty | Village chests (Farming 20+) |
+| Mantle of the Harvest | Guaranteed at Farming Level 30 |
+| Meadow Stride | Rare Farming Quest reward (high Quest Tier) |
+| Furrow Step | Pillager outpost chests (Farming 20+) |
+
+Sources confirmed by Alfred (2026-11-29).
+
+## Farming Quests (proposed by Claude, same approach as the other Jobs)
+Quest Types at launch (the Tier multiplies the objective); all count only harvests that gave full XP (bone-meal ones never count):
+
+| Type (id) | Example | Base size (Common) |
+|---|---|---|
+| Collect (`farm_collect`) | "Harvest carrots" | 64 |
+| Place (`farm_place`) | "Harvest crops in a Jungle" | 40 |
+| Variety (`farm_variety`) | "Harvest 5 different crops" (capped at 12) | 5 |
+| Tool (`farm_tool`) | "Harvest crops with a Copper Hoe" | 100 |
+
+Later: Challenge Quests. Legendary-tier Farming Quests can, ultra-rarely, reward the Relics and the Meadow Stride Blueprint.
+
+## Places added
+Mushroom Fields (`mushroom_fields`) for the Mushroom Hoe's Affinity. Jungle, Desert + Badlands, Nether and Ocean already exist or come with their Jobs.
+
+## Textures needed (art direction: `../art-direction.md`)
+Textures are never drawn by hand: each item below is a line in `tools/texture-gen/v3/` plus a re-export. The agent prompt is `../prompts/farming-textures.md`. Strict 16×16, vanilla 26.x hoe template (T-shaped head on the 45° diagonal handle), 1 px dark outline, 3–4 shade ramps, fanciness ladder by Rarity. New palettes to add to `palettes.py`: hay/wheat gold, carrot orange, potato tan, beetroot red, pumpkin orange, melon green + red, berry red, glow-berry yellow, cocoa brown, cane green, cactus green, bamboo green, kelp dark green, nether wart red, mushroom red/brown.
+
+### Rune Tools (25 files, `minecraft:item/handheld`)
+| File | Look |
+|---|---|
+| `flint_hoe.png`, `stone_hoe.png` | Common: flint / stone blade, string knot |
+| `copper_hoe.png` + `exposed_`, `weathered_`, `oxidized_` + 4 `waxed_` copies | the 4 oxidation stages and waxed versions with the honeycomb gloss (8 files) |
+| `farmers_hoe.png` | Uncommon: iron blade, leather grip, a wheat ear tied to the knot |
+| `reapers_hoe.png` | Rare: long curved sickle-like blade, gold Gem Setting knot with an amber gem |
+| `cornucopia_hoe.png` | Rare: blade with a small pumpkin and melon slice hanging from the knot |
+| `jungle_hoe.png`, `ocean_hoe.png`, `desert_hoe.png`, `nether_hoe.png` | Rare: each has the head tinted with its place palette (jungle leaf green, ocean kelp / prismarine, desert sand + cactus, nether crimson / wart) and a gold Gem Setting |
+| `gourd_cleaver.png` | Rare, axe template: broad cleaver blade, half pumpkin orange and half melon green with a seed notch, gold Gem Setting |
+| `mushroom_hoe.png` | Epic: red cap-and-spots head, dark handle + pommel |
+| `scythe.png` | Epic: long single-bit scythe blade, wide head, dark handle |
+| `horn_of_plenty.png` | Legendary: a golden horn-shaped head overflowing with a crop spray, gold finial, gem pommel |
+| `demeters_hoe.png` | Legendary: five small gem inlays (one per biome hoe) around a golden head, gold filigree |
+| `harvest_moon.png` | Relic: crescent-moon blade, pale gold with a wheat-sheaf pommel |
+| `verdant_heart.png` | Relic: a vine-wrapped green heart pommel with a sprouting head |
+| `eden.png` | Fused Relic: harvest-moon crescent and verdant heart merged, glowing leaf tips |
+
+Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json` and every file is listed in `files.txt`. The Copper Hoe's item model follows the stage and the wax, like the Copper Pickaxe.
+
+### Everflow Bucket (1 file, `minecraft:item/generated`)
+- `everflow_bucket.png`: the vanilla water bucket shape with a pale blue-ice rim, a bright water surface and a small glint; Epic fanciness (extra highlight pixels, no gold).
+
+### Rune Armor (20 icons + 10 worn layers)
+- 20 icons: `gardeners_cap`, `gardeners_vest`, `gardeners_trousers`, `gardeners_boots`, then the same four for `orchardists_`, `agronomists_`, `verdant_`, and the Legendaries `crown_of_plenty`, `mantle_of_the_harvest`, `meadow_stride`, `furrow_step`.
+- Looks by Rarity: Common = leather + straw (straw cap, patched vest); Uncommon = chainmail + green cloth; Rare = iron and gold + golden carrot trim; Epic = diamond + vine; Legendary = netherite + gold with a wheat-sheaf crown, an overflowing mantle, clover on the leggings and a sprout on the boots.
+- 10 worn layers: `rune:farming_<rarity>` × (humanoid, humanoid_leggings), wired through the `equippable` asset like the other armor sets.
+
+### Runes (new layers, `tools/texture-gen/v3/runes.py`)
+- Logos (8×8 symbol): **Sweep** (a curved blade with a wide arc), **Bloom** (a sprout in a glowing ring), **Harvest Wave** (a wheat ear with wave lines). Replant already has its sapling logo.
+- Sockets (`VARIANTS`) for Specialist: wheat, carrot, potato, beetroot, pumpkin, melon, nether wart, sugar cane, cactus, bamboo, cocoa, berries; and for Affinity: Mushroom Fields (the other Places have theirs or reuse an existing socket until the generator runs).
+- Rank numerals: nothing new. Max Ranks to bake in `RUNES`: Sweep IV, Bloom III, Harvest Wave III.
+
+### Menus and icons
+- Job icon: an 8×8 mini iron hoe for the Farming Job (`JOB_SHAPES` in `icons.py`, `Glyphs.JOBS`), used by the XP action bar and the level-up subtitle.
+- Jobs menu: `menu_locked_farming` (grey locked card icon) until the Job is playable.
+- Unlock Tree: the Farming line icon (the Reaper's Hoe model).
+- Blueprint inks: add `horn_of_plenty`, `crown_of_plenty`, `mantle_of_the_harvest`, `meadow_stride`, `furrow_step` to `BLUEPRINTS` in `blueprints.py` (no new art: they are drawn from the item textures above). Demeter's Hoe, the Gourd Cleaver and the Everflow Bucket have no Blueprint.
+- Bounty: text only on the action bar, no texture.
+
+## Decided for Alfred (2026-11-29, Claude's calls, tunable)
+- **Speed**: kept on hoes (they mine hoe blocks and slow crops). Specialist and Affinity stay extra-drop chance, since speed means nothing on instant-break crops.
+- **Replant**: the existing Rune gets the `HOE` Fit (no separate Rune).
+- **Mastery** 2,000 crops per +1 Capacity (500 gourds on the Cleaver), the compact-crop recipes and Demeter's Hoe at 8 cells are accepted.
+- **Mushroom Hoe** recipe is a standalone piece.
+- **XP values** follow the growth-time table above; berries give one Harvest per regrow.
+
+## Still to do
+- Check the estimated XP values in game when the config table is built.
