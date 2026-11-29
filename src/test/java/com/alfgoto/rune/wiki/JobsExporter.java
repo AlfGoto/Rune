@@ -7,7 +7,7 @@ import com.alfgoto.rune.gameplay.jobs.BlockActions;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.jobs.LevelCurve;
-import com.alfgoto.rune.visuals.codex.JobsMenu;
+import com.alfgoto.rune.gameplay.jobs.PlannedJobs;
 import com.google.auto.service.AutoService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -16,7 +16,7 @@ import java.util.Map;
 import org.bukkit.Material;
 
 /**
- * {@code jobs/<id>.json}: one file per Job in {@code JobsMenu.PLANNED}, plus any other registered Job.
+ * {@code jobs/<id>.json}: one file per Job in {@code PlannedJobs.IDS}, plus any other registered Job.
  * A planned Job that is not registered only has its id, name and status.
  */
 @AutoService(WikiExporter.class)
@@ -38,7 +38,7 @@ public final class JobsExporter implements WikiExporter {
         CacheDrops caches = new CacheDrops(config.caches());
         LevelCurve curve = new LevelCurve(config.levelCurveBase(), config.levelCurveExponent());
 
-        for (String id : JobsMenu.PLANNED) {
+        for (String id : PlannedJobs.IDS) {
             JsonObject json = base(context, id);
             if (jobs.registry().contains(id)) {
                 playable(context, json, jobs.registry().get(id), actions, curve, caches);
@@ -48,7 +48,7 @@ public final class JobsExporter implements WikiExporter {
             out.put("jobs/" + id + ".json", json);
         }
         for (Job job : jobs.registry().all()) {
-            if (!JobsMenu.PLANNED.contains(job.id())) {
+            if (!PlannedJobs.IDS.contains(job.id())) {
                 JsonObject json = base(context, job.id());
                 playable(context, json, job, actions, curve, caches);
                 out.put("jobs/" + job.id() + ".json", json);

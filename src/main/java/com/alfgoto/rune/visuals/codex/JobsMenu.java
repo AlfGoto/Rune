@@ -3,6 +3,7 @@ package com.alfgoto.rune.visuals.codex;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.LevelCurve;
+import com.alfgoto.rune.gameplay.jobs.PlannedJobs;
 import com.alfgoto.rune.text.Text;
 import com.alfgoto.rune.visuals.menu.Button;
 import com.alfgoto.rune.visuals.menu.Menu;
@@ -29,28 +30,13 @@ import org.bukkit.inventory.ItemStack;
  * name), 6 per page. Every planned Job has a card: the ones not playable yet are grey and locked. Layout
  * positions match {@code tools/texture-gen/v3/menus.py} ("Jobs: job cards").
  */
-public final class JobsMenu extends Menu {
+final class JobsMenu extends Menu {
 
     /** Top-left slot (the icon) of each card; a card is 3 columns x 2 rows. */
     static final int[] CARD_SLOTS = {9, 12, 15, 27, 30, 33};
 
     static final int PREVIOUS_SLOT = 48;
     static final int NEXT_SLOT = 50;
-
-    /** Every planned Job, in the order of docs/design-decisions.md; the ones not registered yet show locked. */
-    public static final List<String> PLANNED = List.of(
-            "mining",
-            "excavation",
-            "woodcutting",
-            "farming",
-            "ranching",
-            "fishing",
-            "combat",
-            "archery",
-            "smithing",
-            "alchemy",
-            "adventuring",
-            "runesmithing");
 
     private static final TextColor LEVEL = TextColor.color(255, 230, 120);
     private static final TextColor LOCKED = TextColor.color(170, 170, 170);
@@ -67,11 +53,11 @@ public final class JobsMenu extends Menu {
         super(Component.empty(), MenuBackground.ROWS, parent);
         this.player = player;
         this.menus = menus;
-        for (String id : PLANNED) {
+        for (String id : PlannedJobs.IDS) {
             cards.add(new Card(id, jobs.stream().filter(j -> j.id().equals(id)).findFirst().orElse(null)));
         }
         for (Job job : jobs) {
-            if (!PLANNED.contains(job.id())) {
+            if (!PlannedJobs.IDS.contains(job.id())) {
                 cards.add(new Card(job.id(), job));
             }
         }
