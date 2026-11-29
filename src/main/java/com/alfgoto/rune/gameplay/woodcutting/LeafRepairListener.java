@@ -35,8 +35,10 @@ final class LeafRepairListener {
             int amount = (int) held.value(player, AxeTraits.LEAF_SELF_REPAIR);
             if (amount > 0 && underLeaves(player.getEyeLocation(), reach)) {
                 ItemStack tool = player.getInventory().getItemInMainHand();
-                repair(tool, amount);
-                player.getInventory().setItemInMainHand(tool);
+                if (tool.getItemMeta() instanceof Damageable meta && meta.hasDamage()) {
+                    repair(tool, amount);
+                    player.getInventory().setItemInMainHand(tool);
+                }
             }
         }
     }
