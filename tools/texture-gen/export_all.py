@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.join(HERE, 'v3'))
 import blueprints  # noqa: E402  (v3, needs no vanilla assets)
 if sys.argv[1:] != ['blueprints']:
     import gui  # noqa: E402  (v2 kit/pix: menus)
-    import tools, components, armor, runes, caches, icons, menus  # noqa: E402  (v3)
+    import tools, components, finds, armor, runes, caches, icons, menus  # noqa: E402  (v3)
 
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', 'src', 'main', 'resources', 'pack'))
 PACK = os.path.join(ROOT, 'assets', 'rune')
@@ -203,14 +203,17 @@ def main():
         os.makedirs(os.path.join(PACK, d), exist_ok=True)
     lines = []
     # tools (handheld)
-    for kind, specs in (('pickaxe', tools.PICKAXES), ('axe', tools.AXES)):
+    for kind, specs in (('pickaxe', tools.PICKAXES), ('axe', tools.AXES), ('shovel', tools.SHOVELS)):
         for spec in specs:
             lines += item_files(spec[0], tools.build(kind, spec).im, 'minecraft:item/handheld')
     # components (generated)
     for key, (disp, rows, k) in components.COMPONENTS.items():
         lines += item_files(key, components.Pix().grid(rows, k).im, 'minecraft:item/generated')
+    # Excavation Finds (v3 finds.py)
+    for key, draw in finds.FINDS.items():
+        lines += item_files(key, draw(), 'minecraft:item/generated')
     # armor icons + one equipment asset per set
-    for job in ('mining', 'woodcutting'):
+    for job in armor.JOBS:
         for rank in armor.RANKS:
             for i, slot in enumerate(armor.SLOTS):
                 key = armor.slug(armor.NAMES[job][rank][i])

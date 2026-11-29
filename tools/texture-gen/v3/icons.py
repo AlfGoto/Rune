@@ -52,14 +52,18 @@ def chars():
 # ---------------------------------------------------------------- Job icons
 # A mini vanilla tool per Job, read from iron_pickaxe / iron_axe shrunk to 8x8 (same 45° handle, head on top).
 # H highlight, L light, M mid, D dark (iron head); w handle (vanilla stick brown). Same cell as the gems.
-JOB_RAMP = {'H': 'ffffff', 'L': 'd8d8d8', 'M': 'a8a8a8', 'D': '6b6b6b', 'w': '8f6a3a'}
+JOB_RAMP = {'H': 'ffffff', 'L': 'd8d8d8', 'M': 'a8a8a8', 'D': '6b6b6b', 'w': '8f6a3a', 'F': 'f4f1e8', 'f': 'bdb6a2'}  # F/f: feather
 JOB_SHAPES = {
     # arc head with the long prong down the right, short tip on the left, handle under the arc
     'mining': ['..HLLM..', '.L...wM.', '....w..M', '...w...M', '..w....D', '.w......', 'w.......', '........'],
     # wedge blade on the upper-left side of the handle's top, edge lit
     'woodcutting': ['...HL...', '..HLLM..', '.HLLLMw.', '.DDLMw..', '...Dw...', '...w....', '..w.....', '.w......'],
+    # iron shovel: rounded blade on the upper right, same 45° handle
+    'excavation': ['....HLL.', '...HLLMD', '...LLMD.', '...w....', '..w.....', '.w......', 'w.......', '........'],
+    # iron boot with a feather tucked in at the top
+    'agility': ['..HLM.FF', '..HLM.Ff', '..LLM.f.', '..LLM...', '..LMDD..', '.HLLLMD.', '.LMMMMD.', '.DDDDDD.'],
 }
-JOBS = list(JOB_SHAPES)  # font order:  mining,  woodcutting
+JOBS = list(JOB_SHAPES)  # font order:  mining,  woodcutting,  excavation,  agility (new Jobs are appended)
 JOB_FIRST_CHAR = 0xE010
 
 
