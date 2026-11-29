@@ -1,0 +1,31 @@
+{
+  "fits": [
+    "pickaxe"
+  ],
+  "id": "veinminer",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Rune of Veinminer",
+  "ranks": [
+    {
+      "capacityCost": 8,
+      "rank": 1,
+      "value": 8
+    },
+    {
+      "capacityCost": 9,
+      "rank": 2,
+      "value": 16
+    },
+    {
+      "capacityCost": 10,
+      "rank": 3,
+      "value": 32
+    }
+  ],
+  "rarity": "legendary",
+  "sources": {
+    "cacheRarity": "legendary"
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "fits": [
+    "pickaxe",
+    "axe"
+  ],
+  "id": "specialist",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Specialist",
+  "ranks": [
+    {
+      "capacityCost": 1,
+      "rank": 1,
+      "value": 20
+    },
+    {
+      "capacityCost": 2,
+      "rank": 2,
+      "value": 40
+    },
+    {
+      "capacityCost": 3,
+      "rank": 3,
+      "value": 60
+    }
+  ],
+  "rarity": "common",
+  "sources": {
+    "cacheRarity": "common"
+  },
+  "variants": [
+    {
+      "fits": [
+        "pickaxe"
+      ],
+      "id": "specialist_coal",
+      "name": "Specialist: Coal",
+      "subject": "coal",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "pickaxe"
+      ],
+      "id": "specialist_copper",
+      "name": "Specialist: Copper",
+      "subject": "copper",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "pickaxe"
+      ],
+      "id": "specialist_diamond",
+      "name": "Specialist: Diamond",
+      "subject": "diamond",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "pickaxe"
+      ],
+      "id": "specialist_emerald",
+      "name": "Specialist: Emerald",
+      "subject": "emerald",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "pickaxe"
+      ],
+      "id": "specialist_gold",
+      "name": "Specialist: Gold",
+      "subject": "gold",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "pickaxe"
+      ],
+      "id": "specialist_iron",
+      "name": "Specialist: Iron",
+      "subject": "iron",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "pickaxe"
+      ],
+      "id": "specialist_lapis",
+      "name": "Specialist: Lapis",
+      "subject": "lapis",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "pickaxe"
+      ],
+      "id": "specialist_redstone",
+      "name": "Specialist: Redstone",
+      "subject": "redstone",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "specialist_oak",
+      "name": "Specialist: Oak",
+      "subject": "oak",
+      "subjectType": "wood"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "specialist_spruce",
+      "name": "Specialist: Spruce",
+      "subject": "spruce",
+      "subjectType": "wood"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "specialist_birch",
+      "name": "Specialist: Birch",
+      "subject": "birch",
+      "subjectType": "wood"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "specialist_jungle",
+      "name": "Specialist: Jungle",
+      "subject": "jungle",
+      "subjectType": "wood"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "specialist_acacia",
+      "name": "Specialist: Acacia",
+      "subject": "acacia",
+      "subjectType": "wood"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "specialist_dark_oak",
+      "name": "Specialist: Dark Oak",
+      "subject": "dark_oak",
+      "subjectType": "wood"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "specialist_mangrove",
+      "name": "Specialist: Mangrove",
+      "subject": "mangrove",
+      "subjectType": "wood"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "specialist_cherry",
+      "name": "Specialist: Cherry",
+      "subject": "cherry",
+      "subjectType": "wood"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "specialist_pale_oak",
+      "name": "Specialist: Pale Oak",
+      "subject": "pale_oak",
+      "subjectType": "wood"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "specialist_poplar",
+      "name": "Specialist: Poplar",
+      "subject": "poplar",
+      "subjectType": "wood"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "specialist_crimson",
+      "name": "Specialist: Crimson",
+      "subject": "crimson",
+      "subjectType": "wood"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "specialist_warped",
+      "name": "Specialist: Warped",
+      "subject": "warped",
+      "subjectType": "wood"
+    }
+  ]
+}

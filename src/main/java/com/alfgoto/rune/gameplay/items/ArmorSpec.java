@@ -1,6 +1,8 @@
 package com.alfgoto.rune.gameplay.items;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 
@@ -17,6 +19,7 @@ import org.jspecify.annotations.Nullable;
  * @param trait id of the piece's Trait (shown in the lore), or {@code null} for none
  * @param traitBindings the Trait bindings: what the Trait does (empty for none)
  * @param capacityModifier added to the Capacity (negative = drawback)
+ * @param traitValues the named values the Trait description can use (see {@link #described}), by name
  * @param equipment id of the worn-layer equipment asset (e.g. {@code rune:mining_common}), or {@code null}
  *     for the vanilla look
  */
@@ -30,6 +33,7 @@ public record ArmorSpec(
         @Nullable String trait,
         List<TraitBinding> traitBindings,
         int capacityModifier,
+        Map<String, Double> traitValues,
         @Nullable String equipment) {
 
     /** A piece with a Trait id only (no bindings, no Capacity change). */
@@ -41,11 +45,12 @@ public record ArmorSpec(
             @Nullable Integer slots,
             @Nullable Integer capacity,
             @Nullable String trait) {
-        this(kind, defense, toughness, durability, slots, capacity, trait, List.of(), 0, null);
+        this(kind, defense, toughness, durability, slots, capacity, trait, List.of(), 0, Map.of(), null);
     }
 
     public ArmorSpec {
         traitBindings = List.copyOf(traitBindings);
+        traitValues = Map.copyOf(traitValues);
         java.util.Objects.requireNonNull(kind, "kind");
         if (defense != null && defense < 0) {
             throw new IllegalArgumentException("Defense cannot be negative: " + defense);
@@ -72,13 +77,51 @@ public record ArmorSpec(
     /** The same piece with a Trait: its id, its Capacity modifier and its bindings. */
     public ArmorSpec withTrait(String id, int capacityModifier, TraitBinding... bindings) {
         return new ArmorSpec(
-                kind, defense, toughness, durability, slots, capacity, id, List.of(bindings), capacityModifier, equipment);
+                kind,
+                defense,
+                toughness,
+                durability,
+                slots,
+                capacity,
+                id,
+                List.of(bindings),
+                capacityModifier,
+                traitValues,
+                equipment);
+    }
+
+    /** The same piece with one more named value for its Trait description, like {@link ToolSpec#described}. */
+    public ArmorSpec described(String name, double value) {
+        Map<String, Double> values = new LinkedHashMap<>(traitValues);
+        values.put(name, value);
+        return new ArmorSpec(
+                kind,
+                defense,
+                toughness,
+                durability,
+                slots,
+                capacity,
+                trait,
+                traitBindings,
+                capacityModifier,
+                values,
+                equipment);
     }
 
     /** The same piece with the worn-layer equipment asset {@code assetId} (e.g. {@code rune:mining_common}). */
     public ArmorSpec withEquipment(String assetId) {
         return new ArmorSpec(
-                kind, defense, toughness, durability, slots, capacity, trait, traitBindings, capacityModifier, assetId);
+                kind,
+                defense,
+                toughness,
+                durability,
+                slots,
+                capacity,
+                trait,
+                traitBindings,
+                capacityModifier,
+                traitValues,
+                assetId);
     }
 
     public Optional<String> equipmentId() {

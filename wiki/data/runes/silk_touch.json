@@ -1,0 +1,23 @@
+{
+  "fits": [
+    "pickaxe",
+    "axe",
+    "shovel"
+  ],
+  "id": "silk_touch",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 1,
+  "name": "Rune of Silk Touch",
+  "ranks": [
+    {
+      "capacityCost": 5,
+      "rank": 1,
+      "value": 1
+    }
+  ],
+  "rarity": "epic",
+  "sources": {
+    "cacheRarity": "epic"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "fits": [
+    "pickaxe"
+  ],
+  "id": "ore_bloom",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 5,
+  "name": "Rune of Ore Bloom",
+  "ranks": [
+    {
+      "capacityCost": 5,
+      "rank": 1,
+      "value": 8
+    },
+    {
+      "capacityCost": 6,
+      "rank": 2,
+      "value": 16
+    },
+    {
+      "capacityCost": 7,
+      "rank": 3,
+      "value": 24
+    },
+    {
+      "capacityCost": 8,
+      "rank": 4,
+      "value": 32
+    },
+    {
+      "capacityCost": 9,
+      "rank": 5,
+      "value": 40
+    }
+  ],
+  "rarity": "epic",
+  "sources": {
+    "cacheRarity": "epic"
+  }
+}

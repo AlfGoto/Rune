@@ -1,0 +1,199 @@
+{
+  "job": "woodcutting",
+  "name": "Woodcutting",
+  "questMinJobLevel": 1,
+  "questTypes": [
+    {
+      "baseSize": 64,
+      "id": "wood_collect",
+      "name": "Cut spruce logs",
+      "objective": [
+        {
+          "target": 64,
+          "tier": "common"
+        },
+        {
+          "target": 96,
+          "tier": "uncommon"
+        },
+        {
+          "target": 128,
+          "tier": "rare"
+        },
+        {
+          "target": 192,
+          "tier": "epic"
+        },
+        {
+          "target": 320,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 40,
+      "id": "wood_place",
+      "name": "Cut logs in a Dark Forest",
+      "objective": [
+        {
+          "target": 40,
+          "tier": "common"
+        },
+        {
+          "target": 60,
+          "tier": "uncommon"
+        },
+        {
+          "target": 80,
+          "tier": "rare"
+        },
+        {
+          "target": 120,
+          "tier": "epic"
+        },
+        {
+          "target": 200,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 5,
+      "id": "wood_variety",
+      "maxSize": 12,
+      "name": "Cut wood types",
+      "objective": [
+        {
+          "target": 5,
+          "tier": "common"
+        },
+        {
+          "target": 8,
+          "tier": "uncommon"
+        },
+        {
+          "target": 10,
+          "tier": "rare"
+        },
+        {
+          "target": 12,
+          "tier": "epic"
+        },
+        {
+          "target": 12,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 20,
+      "id": "wood_tool",
+      "name": "Fell trees, Jungle Axe",
+      "objective": [
+        {
+          "target": 20,
+          "tier": "common"
+        },
+        {
+          "target": 30,
+          "tier": "uncommon"
+        },
+        {
+          "target": 40,
+          "tier": "rare"
+        },
+        {
+          "target": 60,
+          "tier": "epic"
+        },
+        {
+          "target": 100,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 25,
+      "id": "reforestation",
+      "name": "Grow trees",
+      "objective": [
+        {
+          "target": 25,
+          "tier": "common"
+        },
+        {
+          "target": 38,
+          "tier": "uncommon"
+        },
+        {
+          "target": 50,
+          "tier": "rare"
+        },
+        {
+          "target": 75,
+          "tier": "epic"
+        },
+        {
+          "target": 125,
+          "tier": "legendary"
+        }
+      ]
+    }
+  ],
+  "rerollTokens": {
+    "earnedPerWorldDay": 1,
+    "maxTokens": 3
+  },
+  "tiers": [
+    {
+      "minJobLevel": 1,
+      "multiplier": 1,
+      "name": "Common",
+      "rewardAccountXp": 25,
+      "rewardJobXp": 50,
+      "tier": "common",
+      "weightBase": 100,
+      "weightPerJobLevel": -1.2
+    },
+    {
+      "minJobLevel": 1,
+      "multiplier": 1.5,
+      "name": "Uncommon",
+      "rewardAccountXp": 40,
+      "rewardJobXp": 75,
+      "tier": "uncommon",
+      "weightBase": 60,
+      "weightPerJobLevel": 0
+    },
+    {
+      "minJobLevel": 1,
+      "multiplier": 2,
+      "name": "Rare",
+      "rewardAccountXp": 50,
+      "rewardJobXp": 100,
+      "tier": "rare",
+      "weightBase": 30,
+      "weightPerJobLevel": 0.6
+    },
+    {
+      "minJobLevel": 15,
+      "multiplier": 3,
+      "name": "Epic",
+      "rewardAccountXp": 75,
+      "rewardJobXp": 150,
+      "tier": "epic",
+      "weightBase": 10,
+      "weightPerJobLevel": 0.5
+    },
+    {
+      "minJobLevel": 25,
+      "multiplier": 5,
+      "name": "Legendary",
+      "rewardAccountXp": 125,
+      "rewardJobXp": 250,
+      "tier": "legendary",
+      "weightBase": 5,
+      "weightPerJobLevel": 0.2
+    }
+  ]
+}

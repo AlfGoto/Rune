@@ -1,9 +1,11 @@
 package com.alfgoto.rune.visuals.itemrendering;
 
+import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.ArmorStats;
 import com.alfgoto.rune.gameplay.items.ItemRedrawer;
 import com.alfgoto.rune.gameplay.items.MasteryStatus;
 import com.alfgoto.rune.gameplay.items.RuneItem;
+import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Rune;
@@ -108,7 +110,8 @@ public final class ItemRenderer implements ItemRedrawer {
         }
         lore.add(stat("rune.item.lore.slots", "Rune slots: %s", Component.text(s.slots())));
         lore.add(stat("rune.item.lore.capacity", "Capacity: %s", Component.text(s.capacity())));
-        s.trait().ifPresent(trait -> lore.addAll(traitLines(trait)));
+        s.trait().ifPresent(trait -> lore.addAll(traitLines(
+                trait, item.armorSpec().map(ArmorSpec::traitValues).orElse(Map.of()))));
         return lore;
     }
 
@@ -150,7 +153,8 @@ public final class ItemRenderer implements ItemRedrawer {
                     Component.text(m.towardsNext()),
                     Component.text(m.perCapacity())));
         });
-        s.trait().ifPresent(trait -> lore.addAll(traitLines(trait)));
+        s.trait().ifPresent(trait -> lore.addAll(traitLines(
+                trait, item.toolSpec().map(ToolSpec::traitValues).orElse(Map.of()))));
         return lore;
     }
 
@@ -223,16 +227,26 @@ public final class ItemRenderer implements ItemRedrawer {
      * has no description key, or if the template uses a value the Rune does not provide (logged at startup).
      */
     private static List<Component> description(Rune rune, int rank) {
-        Optional<LoreLines.Wrapped> found = LoreLines.find(rune.descriptionKey());
+        return describe(rune.descriptionKey(), rune.descriptionValues(rank), rune.descriptionTarget().orElse(null));
+    }
+
+    /** The lines of the description template {@code key} filled with {@code values}; empty if it cannot be. */
+    private static List<Component> describe(String key, Map<String, Double> values) {
+        return describe(key, values, null);
+    }
+
+    /** Same, and {@code {target}} (if any) is the translation of {@code targetKey}. */
+    private static List<Component> describe(
+            String key, Map<String, Double> values, @org.jspecify.annotations.Nullable String targetKey) {
+        Optional<LoreLines.Wrapped> found = LoreLines.find(key);
         if (found.isEmpty()) {
             return List.of();
         }
         LoreLines.Wrapped wrapped = found.get();
-        Map<String, Double> values = rune.descriptionValues(rank);
         List<Component> args = new ArrayList<>();
         for (String name : wrapped.placeholders()) {
-            if (name.equals("target") && rune.descriptionTarget().isPresent()) {
-                args.add(Component.translatable(rune.descriptionTarget().get()).color(NamedTextColor.WHITE));
+            if (name.equals("target") && targetKey != null) {
+                args.add(Component.translatable(targetKey).color(NamedTextColor.WHITE));
                 continue;
             }
             Double value = values.get(name);
@@ -252,16 +266,23 @@ public final class ItemRenderer implements ItemRedrawer {
         return out;
     }
 
-    /** The Trait line of a tool or armor piece, wrapped; one single line if it has no wrapped text. */
-    private static List<Component> traitLines(String trait) {
+    /**
+     * The Trait line of a tool or armor piece, wrapped (one single line if it has no wrapped text), then the
+     * Trait description ({@code rune.trait.<id>.desc}) filled with {@code values}, right under it.
+     */
+    private static List<Component> traitLines(String trait, Map<String, Double> values) {
+        List<Component> lines = new ArrayList<>();
         Optional<LoreLines.Wrapped> found = LoreLines.find("rune.item.lore.trait." + trait);
         if (found.isPresent()) {
-            return wrappedLines(found.get(), List.of());
+            lines.addAll(wrappedLines(found.get(), List.of()));
+        } else {
+            lines.add(stat(
+                    "rune.item.lore.trait",
+                    "Trait: %s",
+                    Text.translatable(Text.key("trait", trait), capitalise(trait.replace('_', ' ')))));
         }
-        return List.of(stat(
-                "rune.item.lore.trait",
-                "Trait: %s",
-                Text.translatable(Text.key("trait", trait), capitalise(trait.replace('_', ' ')))));
+        lines.addAll(describe("rune.trait." + trait + ".desc", values));
+        return lines;
     }
 
     private static Component gray(Component component) {

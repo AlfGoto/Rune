@@ -62,18 +62,24 @@ public final class SpeedToolsModule implements RuneModule {
         // The model is the first stage; the stage and the wax change it (CopperOxidation).
         ToolSpec copper = ToolSpec.DEFAULT.withTierOffset(-1);
         items.register(RuneItem.tool("copper_pickaxe", Rarity.UNCOMMON, ToolKind.PICKAXE, "copper_pickaxe",
-                copper.withTrait("copper_pickaxe", 0, new TraitBinding("haste", config.copperSpeed(), copperStage))));
+                copper.withTrait("copper_pickaxe", 0, new TraitBinding("haste", config.copperSpeed(), copperStage))
+                        .described("speed", config.copperSpeed())));
         items.register(RuneItem.tool("copper_axe", Rarity.UNCOMMON, ToolKind.AXE, "copper_axe",
-                copper.withTrait("copper_axe", 0, new TraitBinding("haste", config.copperSpeed(), copperStage))));
+                copper.withTrait("copper_axe", 0, new TraitBinding("haste", config.copperSpeed(), copperStage))
+                        .described("speed", config.copperSpeed())));
 
         // Rare, diamond tier, Capacity 10 plus the modifier (tools.momentum.capacity-modifier, -2 by default).
         int capacityModifier = config.momentumCapacityModifier();
         items.register(RuneItem.tool("redstone_pickaxe", Rarity.RARE, ToolKind.PICKAXE, "redstone_pickaxe",
                 ToolSpec.DEFAULT.withTrait("redstone_pickaxe", capacityModifier,
-                        new TraitBinding("haste", config.momentumSpeed(), momentum))));
+                        new TraitBinding("haste", config.momentumSpeed(), momentum))
+                        .described("speed", config.momentumSpeed())
+                        .described("blocks", config.momentumMaxBlocks())));
         items.register(RuneItem.tool("breeze_axe", Rarity.RARE, ToolKind.AXE, "breeze_axe",
                 ToolSpec.DEFAULT.withTrait("breeze_axe", capacityModifier,
-                        new TraitBinding("haste", config.momentumSpeed(), momentum))));
+                        new TraitBinding("haste", config.momentumSpeed(), momentum))
+                        .described("speed", config.momentumSpeed())
+                        .described("blocks", config.momentumMaxBlocks())));
 
         // Epic, diamond tier, Capacity 14 -3 (docs/jobs/woodcutting.md): a built-in Treefeller and more durability
         // use (a negative Sturdy). Numbers: config traits.tempest_axe.
@@ -84,7 +90,9 @@ public final class SpeedToolsModule implements RuneModule {
         items.register(RuneItem.tool("tempest_axe", Rarity.EPIC, ToolKind.AXE, "tempest_axe",
                 ToolSpec.DEFAULT.withTrait("tempest_axe", tempestCapacity,
                         TraitBinding.always("treefeller", blocks),
-                        TraitBinding.always(Sturdy.ID, -extraUse))));
+                        TraitBinding.always(Sturdy.ID, -extraUse))
+                        .described("blocks", blocks)
+                        .described("extra", extraUse)));
 
         recipes(ctx);
     }

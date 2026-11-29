@@ -1,0 +1,171 @@
+{
+  "job": "mining",
+  "name": "Mining",
+  "questMinJobLevel": 1,
+  "questTypes": [
+    {
+      "baseSize": 20,
+      "id": "collect",
+      "name": "Mine iron ore",
+      "objective": [
+        {
+          "target": 20,
+          "tier": "common"
+        },
+        {
+          "target": 30,
+          "tier": "uncommon"
+        },
+        {
+          "target": 40,
+          "tier": "rare"
+        },
+        {
+          "target": 60,
+          "tier": "epic"
+        },
+        {
+          "target": 100,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 10,
+      "id": "depth",
+      "name": "Ores below Y -32",
+      "objective": [
+        {
+          "target": 10,
+          "tier": "common"
+        },
+        {
+          "target": 15,
+          "tier": "uncommon"
+        },
+        {
+          "target": 20,
+          "tier": "rare"
+        },
+        {
+          "target": 30,
+          "tier": "epic"
+        },
+        {
+          "target": 50,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 100,
+      "id": "tool",
+      "name": "Mine with a Coal Pickaxe",
+      "objective": [
+        {
+          "target": 100,
+          "tier": "common"
+        },
+        {
+          "target": 150,
+          "tier": "uncommon"
+        },
+        {
+          "target": 200,
+          "tier": "rare"
+        },
+        {
+          "target": 300,
+          "tier": "epic"
+        },
+        {
+          "target": 500,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 50,
+      "id": "place",
+      "name": "Mine in a Mineshaft",
+      "objective": [
+        {
+          "target": 50,
+          "tier": "common"
+        },
+        {
+          "target": 75,
+          "tier": "uncommon"
+        },
+        {
+          "target": 100,
+          "tier": "rare"
+        },
+        {
+          "target": 150,
+          "tier": "epic"
+        },
+        {
+          "target": 250,
+          "tier": "legendary"
+        }
+      ]
+    }
+  ],
+  "rerollTokens": {
+    "earnedPerWorldDay": 1,
+    "maxTokens": 3
+  },
+  "tiers": [
+    {
+      "minJobLevel": 1,
+      "multiplier": 1,
+      "name": "Common",
+      "rewardAccountXp": 25,
+      "rewardJobXp": 50,
+      "tier": "common",
+      "weightBase": 100,
+      "weightPerJobLevel": -1.2
+    },
+    {
+      "minJobLevel": 1,
+      "multiplier": 1.5,
+      "name": "Uncommon",
+      "rewardAccountXp": 40,
+      "rewardJobXp": 75,
+      "tier": "uncommon",
+      "weightBase": 60,
+      "weightPerJobLevel": 0
+    },
+    {
+      "minJobLevel": 1,
+      "multiplier": 2,
+      "name": "Rare",
+      "rewardAccountXp": 50,
+      "rewardJobXp": 100,
+      "tier": "rare",
+      "weightBase": 30,
+      "weightPerJobLevel": 0.6
+    },
+    {
+      "minJobLevel": 15,
+      "multiplier": 3,
+      "name": "Epic",
+      "rewardAccountXp": 75,
+      "rewardJobXp": 150,
+      "tier": "epic",
+      "weightBase": 10,
+      "weightPerJobLevel": 0.5
+    },
+    {
+      "minJobLevel": 25,
+      "multiplier": 5,
+      "name": "Legendary",
+      "rewardAccountXp": 125,
+      "rewardJobXp": 250,
+      "tier": "legendary",
+      "weightBase": 5,
+      "weightPerJobLevel": 0.2
+    }
+  ]
+}

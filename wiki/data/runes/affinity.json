@@ -1,0 +1,160 @@
+{
+  "fits": [
+    "pickaxe",
+    "axe"
+  ],
+  "id": "affinity",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Affinity",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "rank": 1,
+      "value": 10
+    },
+    {
+      "capacityCost": 3,
+      "rank": 2,
+      "value": 20
+    },
+    {
+      "capacityCost": 4,
+      "rank": 3,
+      "value": 30
+    }
+  ],
+  "rarity": "uncommon",
+  "sources": {
+    "cacheRarity": "uncommon"
+  },
+  "variants": [
+    {
+      "fits": [
+        "pickaxe"
+      ],
+      "id": "affinity_lush_caves",
+      "name": "Affinity: Lush Caves",
+      "subject": "lush_caves",
+      "subjectType": "place"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "affinity_taiga",
+      "name": "Affinity: Taiga",
+      "subject": "taiga",
+      "subjectType": "place"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "affinity_birch_forest",
+      "name": "Affinity: Birch Forest",
+      "subject": "birch_forest",
+      "subjectType": "place"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "affinity_dappled_forest",
+      "name": "Affinity: Dappled Forest",
+      "subject": "dappled_forest",
+      "subjectType": "place"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "affinity_jungle",
+      "name": "Affinity: Jungle",
+      "subject": "jungle",
+      "subjectType": "place"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "affinity_swamp",
+      "name": "Affinity: Swamp",
+      "subject": "swamp",
+      "subjectType": "place"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "affinity_pale_garden",
+      "name": "Affinity: Pale Garden",
+      "subject": "pale_garden",
+      "subjectType": "place"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "affinity_end",
+      "name": "Affinity: End",
+      "subject": "end",
+      "subjectType": "place"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "affinity_crimson_forest",
+      "name": "Affinity: Crimson Forest",
+      "subject": "crimson_forest",
+      "subjectType": "place"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "affinity_warped_forest",
+      "name": "Affinity: Warped Forest",
+      "subject": "warped_forest",
+      "subjectType": "place"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "affinity_savanna",
+      "name": "Affinity: Savanna",
+      "subject": "savanna",
+      "subjectType": "place"
+    },
+    {
+      "fits": [
+        "axe"
+      ],
+      "id": "affinity_cherry_grove",
+      "name": "Affinity: Cherry Grove",
+      "subject": "cherry_grove",
+      "subjectType": "place"
+    },
+    {
+      "fits": [
+        "pickaxe"
+      ],
+      "id": "affinity_mineshaft",
+      "name": "Affinity: Mineshaft",
+      "subject": "mineshaft",
+      "subjectType": "place"
+    },
+    {
+      "fits": [
+        "pickaxe"
+      ],
+      "id": "affinity_deep_dark",
+      "name": "Affinity: Deep Dark",
+      "subject": "deep_dark",
+      "subjectType": "place"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "fits": [
+    "axe"
+  ],
+  "id": "canopy_stride",
+  "jobs": [],
+  "kind": "passive",
+  "name": "Canopy Stride",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "rank": 1,
+      "value": 10
+    },
+    {
+      "capacityCost": 3,
+      "rank": 2,
+      "value": 20
+    },
+    {
+      "capacityCost": 4,
+      "rank": 3,
+      "value": 30
+    },
+    {
+      "capacityCost": 5,
+      "rank": 4,
+      "value": 40
+    },
+    {
+      "capacityCost": 6,
+      "rank": 5,
+      "value": 50
+    },
+    {
+      "capacityCost": 7,
+      "rank": 6,
+      "value": 60
+    },
+    {
+      "capacityCost": 8,
+      "rank": 7,
+      "value": 70
+    },
+    {
+      "capacityCost": 9,
+      "rank": 8,
+      "value": 80
+    },
+    {
+      "capacityCost": 10,
+      "rank": 9,
+      "value": 90
+    },
+    {
+      "capacityCost": 11,
+      "rank": 10,
+      "value": 100
+    }
+  ],
+  "rarity": "uncommon",
+  "sources": {
+    "cacheRarity": "uncommon"
+  }
+}

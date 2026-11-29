@@ -172,6 +172,33 @@ class MiningRelicsTest {
     }
 
     @Test
+    void worldheartIsAFusedRelicWithThe5x5TheOrePingAndThePull() {
+        ItemStack heart = tool("worldheart");
+        assertEquals(Rarity.LEGENDARY, items.get("worldheart").rarity());
+        assertEquals(18, loadout.capacity(heart));
+        var sources = loadout.sources(heart);
+        assertEquals(1, Stacking.total(TunnelerListener.WIDE_EFFECT_ID, sources));
+        assertEquals(24, Stacking.total(com.alfgoto.rune.gameplay.detection.OrePing.EFFECT_ID, sources));
+        assertEquals(16, Stacking.total(com.alfgoto.rune.gameplay.detection.OrePull.EFFECT_ID, sources));
+        assertEquals(0, Stacking.total("haste", sources));
+        var recipe = plugin.context().get(RecipeBook.class).find("worldheart").orElseThrow();
+        assertEquals("worldheart", recipe.result());
+    }
+
+    @Test
+    void revealedOresAreRememberedUntilTheOutlineEnds() {
+        var revealed = new com.alfgoto.rune.gameplay.detection.RevealedOres(() -> 100L);
+        player.teleport(new Location(world, 0.5, 60, 0.5));
+        Block near = world.getBlockAt(0, 60, 10);
+        Block far = world.getBlockAt(0, 60, 20);
+        near.setType(Material.IRON_ORE);
+        far.setType(Material.IRON_ORE);
+        revealed.onReveal(new OreRevealEvent(player, List.of(near, far), 50));
+        assertEquals(List.of(near), revealed.within(player, 16));
+        assertEquals(2, revealed.within(player, 24).size());
+    }
+
+    @Test
     void wardenSonarNeedsTheRelicInHand() {
         player.teleport(new Location(world, 0.5, 60, 0.5));
         world.getBlockAt(3, 60, 0).setType(Material.IRON_ORE);

@@ -14,6 +14,7 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
+import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.jobs.LevelCurve;
 import com.alfgoto.rune.gameplay.rewards.RollContext;
 import com.alfgoto.rune.storage.PlayerStorage;
@@ -22,6 +23,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.logging.Logger;
 import org.bukkit.Material;
@@ -30,6 +32,7 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
@@ -125,8 +128,7 @@ class BlueprintsTest {
 
     @Test
     void milestoneBlueprintIsGivenWhenTheLevelIsPassed() {
-        BlueprintMilestones milestones = new BlueprintMilestones(
-                blueprints, new BlueprintConfig(List.of(new BlueprintConfig.Milestone("mining", 22, "bp_recipe"))));
+        BlueprintMilestones milestones = milestones(new BlueprintConfig.Milestone("mining", 22, "bp_recipe"));
         progress.addLevelListener(milestones);
         progress.setJobLevel(player.getUniqueId(), mining, 21);
         assertTrue(player.getInventory().isEmpty());
@@ -136,19 +138,16 @@ class BlueprintsTest {
 
     @Test
     void milestoneBlueprintIsGivenWhenALevelIsSkipped() {
-        progress.addLevelListener(new BlueprintMilestones(
-                blueprints, new BlueprintConfig(List.of(new BlueprintConfig.Milestone("mining", 22, "bp_recipe")))));
+        progress.addLevelListener(milestones(new BlueprintConfig.Milestone("mining", 22, "bp_recipe")));
         progress.setJobLevel(player.getUniqueId(), mining, 30);
         assertEquals(Optional.of(blueprint), blueprints.of(player.getInventory().getItem(0)));
     }
 
     @Test
     void milestoneBlueprintIsNotGivenForAnotherJobOrAfterUse() {
-        progress.addLevelListener(new BlueprintMilestones(
-                blueprints,
-                new BlueprintConfig(List.of(
-                        new BlueprintConfig.Milestone("woodcutting", 22, "bp_recipe"),
-                        new BlueprintConfig.Milestone("mining", 22, "bp_recipe")))));
+        progress.addLevelListener(milestones(
+                new BlueprintConfig.Milestone("woodcutting", 22, "bp_recipe"),
+                new BlueprintConfig.Milestone("mining", 22, "bp_recipe")));
         blueprints.unlock(player, blueprint);
         progress.setJobLevel(player.getUniqueId(), mining, 25);
         assertTrue(player.getInventory().isEmpty());
@@ -156,10 +155,54 @@ class BlueprintsTest {
 
     @Test
     void milestoneOfAnUnregisteredBlueprintIsSkipped() {
-        progress.addLevelListener(new BlueprintMilestones(
-                blueprints, new BlueprintConfig(List.of(new BlueprintConfig.Milestone("mining", 22, "briseroc")))));
+        progress.addLevelListener(milestones(new BlueprintConfig.Milestone("mining", 22, "briseroc")));
         progress.setJobLevel(player.getUniqueId(), mining, 25);
         assertTrue(player.getInventory().isEmpty());
+    }
+
+    @Test
+    void joinBackfillGivesThePassedMilestoneBlueprintOnce() {
+        BlueprintMilestones milestones = milestones(new BlueprintConfig.Milestone("mining", 22, "bp_recipe"));
+        progress.setJobLevel(player.getUniqueId(), mining, 30);
+        milestones.onJoin(new PlayerJoinEvent(player, net.kyori.adventure.text.Component.empty()));
+        assertEquals(Optional.of(blueprint), blueprints.of(player.getInventory().getItem(0)));
+        player.getInventory().clear();
+        milestones.onJoin(new PlayerJoinEvent(player, net.kyori.adventure.text.Component.empty()));
+        assertTrue(player.getInventory().isEmpty());
+    }
+
+    @Test
+    void joinBackfillSkipsLowLevelsAndUsedBlueprints() {
+        BlueprintMilestones milestones = milestones(new BlueprintConfig.Milestone("mining", 22, "bp_recipe"));
+        progress.setJobLevel(player.getUniqueId(), mining, 10);
+        milestones.onJoin(new PlayerJoinEvent(player, net.kyori.adventure.text.Component.empty()));
+        assertTrue(player.getInventory().isEmpty());
+        blueprints.unlock(player, blueprint);
+        progress.setJobLevel(player.getUniqueId(), mining, 30);
+        milestones.onJoin(new PlayerJoinEvent(player, net.kyori.adventure.text.Component.empty()));
+        assertTrue(player.getInventory().isEmpty());
+    }
+
+    private BlueprintMilestones milestones(BlueprintConfig.Milestone... entries) {
+        JobRegistry jobs = new JobRegistry();
+        jobs.register(mining);
+        return new BlueprintMilestones(blueprints, new BlueprintConfig(List.of(entries)), progress, jobs, Set.of("bp_recipe"));
+    }
+
+    @Test
+    void joinBackfillSkipsABlueprintThatIsNotInTheBackfillSet() {
+        JobRegistry jobs = new JobRegistry();
+        jobs.register(mining);
+        BlueprintMilestones milestones = new BlueprintMilestones(
+                blueprints,
+                new BlueprintConfig(List.of(new BlueprintConfig.Milestone("mining", 22, "bp_recipe"))),
+                progress,
+                jobs,
+                Set.of("elders_bark"));
+        progress.setJobLevel(player.getUniqueId(), mining, 30);
+        milestones.onJoin(new PlayerJoinEvent(player, net.kyori.adventure.text.Component.empty()));
+        assertTrue(player.getInventory().isEmpty());
+        assertFalse(blueprints.isBackfilled(player.getUniqueId(), "bp_recipe"));
     }
 
     @Test
