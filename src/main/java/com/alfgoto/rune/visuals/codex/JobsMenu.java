@@ -29,7 +29,7 @@ import org.bukkit.inventory.ItemStack;
  * name), 6 per page. Every planned Job has a card: the ones not playable yet are grey and locked. Layout
  * positions match {@code tools/texture-gen/v3/menus.py} ("Jobs: job cards").
  */
-final class JobsMenu extends Menu {
+public final class JobsMenu extends Menu {
 
     /** Top-left slot (the icon) of each card; a card is 3 columns x 2 rows. */
     static final int[] CARD_SLOTS = {9, 12, 15, 27, 30, 33};
@@ -38,7 +38,7 @@ final class JobsMenu extends Menu {
     static final int NEXT_SLOT = 50;
 
     /** Every planned Job, in the order of docs/design-decisions.md; the ones not registered yet show locked. */
-    static final List<String> PLANNED = List.of(
+    public static final List<String> PLANNED = List.of(
             "mining",
             "excavation",
             "woodcutting",
