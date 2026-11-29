@@ -989,6 +989,11 @@
       "level": 30,
       "unlocks": [
         {
+          "id": "elders_bark",
+          "kind": "blueprint",
+          "name": "Elder's Bark"
+        },
+        {
           "id": "epic",
           "kind": "milestone_cache",
           "name": "Epic"
