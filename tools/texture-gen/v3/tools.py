@@ -2,7 +2,7 @@
 import os
 from pix import Pix, OUT, item, darken, hx
 from palettes import R
-from kit import (base, apply_rarity, honeycomb, recolor_cells, cells_handle, cells_knot, cells_grip, cells_pommel, finial, double_bit,
+from kit import (base, apply_rarity, honeycomb, recolor_cells, cells_handle, cells_knot, cells_grip, cells_pommel, finial, double_bit, GEM_PX,
                  heavy_head, SHOVEL_HANDLE, SHOVEL_INSIDE, OUT as OUTLINE)
 
 COPPER = [('copper', ''), ('copper_exposed', 'exposed_'), ('copper_weathered', 'weathered_'), ('copper_oxidized', 'oxidized_')]
@@ -365,17 +365,25 @@ def paint(p: Pix, rows, key, dx=0, dy=0):
     return cells
 
 
-def crescent(p: Pix, mat, dx=1, dy=0):
-    """Crescent-moon blade: a C opening toward the handle, thick on the left, thin horns. Lit on its outer rim."""
+def long_blade(p: Pix, mat, rows, dx, dy, back=None):
+    """Replace the hoe blade with a bigger one (ASCII rows: H/X/D = light..dark, n = back material) that still meets
+    the vanilla collar, so the item keeps reading as a hoe."""
     r = R(mat)
-    return paint(p, ['...HHHX..', '.HHXX..XD', 'HHX......', 'HX.......', 'HX.......', 'XXD......', '.XDD.....', '...DD....'],
-                 {'H': r[3], 'X': r[2], 'D': r[1]}, dx, dy)
+    hand = set(cells_handle('hoe'))
+    p.clear([(x, y) for y in range(0, 5) for x in range(0, 10)] + [(10, 0), (10, 1), (10, 2)])
+    key = {'H': r[3], 'X': r[2], 'D': r[1]}
+    if back:
+        key['n'] = R(back)[2]
+    cells = paint(p, rows, key, dx, dy)
+    outline(p, cells, darken(R(back or mat)[0], 0.45), avoid=hand | {(10, 3), (11, 4), (11, 5), (12, 5)})
+    return cells
 
 
-def heart_pommel(p: Pix, mat):
+def small_heart(p: Pix, mat):
+    """A 3x3 heart in place of the pommel."""
     h = R(mat)
-    cells = paint(p, ['HX.XD', 'HXXXD', '.XXD.', '..D..'], {'H': h[3], 'X': h[2], 'D': h[1]}, 0, 12)
-    outline(p, cells, darken(h[0], 0.45))
+    cells = paint(p, ['H.X', 'XXD', '.D.'], {'H': h[3], 'X': h[2], 'D': h[1]}, 1, 12)
+    outline(p, cells, darken(h[0], 0.45), avoid=set(cells_handle('hoe')))
     return cells
 
 
@@ -395,16 +403,11 @@ def post_hoe(p: Pix, name, head):
         p.put([(12, 9)], fl[3]); p.set(13, 9, fl[2]); p.put([(12, 10), (13, 10)], me[2]); p.set(11, 9, fl[1])
     elif name == 'spots':  # white mushroom spots on the red cap
         sp = hx('f0e8e0'); p.put([(7, 1), (9, 2), (10, 4)], sp)
-    elif name == 'sickle':  # Reaper's: a long blade curving down into a hook on the left
-        i_ = R('iron'); p.clear([c for c in HOE_BLADE if c not in hand])
-        cells = paint(p, ['...XXXX.', '.XHHHHXX', 'XHD.....', 'HD......', 'XD......', 'D.......'],
-                      {'H': i_[3], 'X': i_[2], 'D': i_[1]}, 3, 0)
-        outline(p, cells, darken(i_[0], 0.45), avoid=hand)
-    elif name == 'scythe':  # a long single-bit blade sweeping over the whole top, netherite back
-        i_, n = R('iron'), R('netherite'); p.clear([c for c in HOE_BLADE if c not in hand])
-        cells = paint(p, ['.....nnnnnn.', '..nnnXXXXXXn', 'nXXHHHHHHHHX', '..DDDDDDDXXX'],
-                      {'n': n[2], 'H': i_[3], 'X': i_[2], 'D': i_[1]}, 0, 0)
-        outline(p, cells, darken(n[0], 0.45), avoid=hand)
+    elif name == 'sickle':  # Reaper's: a longer blade whose tip hooks down, still a hoe
+        long_blade(p, 'iron', ['.XXXXXX.', 'HHHHHHHX', 'XD......', 'D.......'], 3, 1)
+    elif name == 'scythe':  # the biggest hoe blade: long, deep, netherite back, tip hooking down
+        long_blade(p, 'iron', ['..nnnnnnn.', '.nXXXXXXXX', 'HHHHHHHHHX', 'XD........', 'XD........', 'D.........'], 1, 0,
+                   back='netherite')
     elif name == 'horn':  # a golden horn on the collar, its mouth on the left spilling crops
         g = R('gold'); p.clear([c for c in HOE_BLADE if c not in hand])
         k = darken(g[0], 0.5)
@@ -418,31 +421,30 @@ def post_hoe(p: Pix, name, head):
     elif name == 'demeter':  # five gem inlays, one per Lands hoe it is built from
         for q, m in [((7, 1), 'leaves_green'), ((9, 1), 'amber'), ((10, 3), 'sea_lantern'), ((11, 5), 'nether_wart')]:
             p.set(*q, R(m)[3])
-    elif name in ('moon', 'eden'):  # crescent-moon blade; Eden: leaf tips + Verdant Heart's heart pommel
-        p.clear([c for c in HOE_BLADE if c not in hand])
-        cells = crescent(p, 'moon')
-        outline(p, cells, darken(R('moon')[0], 0.45), avoid=hand)
+    elif name in ('moon', 'eden'):  # a pale-gold hoe whose blade curves like a crescent; Eden adds leaves and the heart
+        long_blade(p, 'moon', ['..HHX...', '.HHXXXXX', 'HXXDDDDX', 'XD......', 'D.......'], 3, 0)
         recolor_cells(p, hand, 'oak_log')
         recolor_cells(p, cells_knot('hoe'), 'gold')
+        p.set(*GEM_PX['hoe'], R('star')[3])
         w = R('wheat')
         if name == 'moon':  # wheat-sheaf pommel
             recolor_cells(p, cells_pommel('hoe'), 'wheat')
             p.put([(1, 13), (2, 15)], w[3]); p.put([(1, 14), (1, 12)], w[2])
         else:
-            l, gl = R('leaves_green'), R('glow')
-            p.put([(3, 6), (10, 6)], gl[3]); p.put([(2, 5), (11, 7)], l[2])
+            l = R('leaves_green')
+            p.put([(5, 0), (9, 0)], l[3]); p.put([(4, 1)], l[2])  # leaf tips on the blade
             recolor_cells(p, hand, 'dark_oak_log'); recolor_cells(p, cells_knot('hoe'), 'gold')
-            p.set(10, 6, R('emerald')[3])
-            heart_pommel(p, 'leaves_green')
+            p.set(*GEM_PX['hoe'], R('emerald')[3])
+            small_heart(p, 'leaves_green')
             p.put([(7, 9), (5, 11)], l[2]); p.set(9, 7, l[1])
             finial(p, 'hoe')
-    elif name == 'verdant':  # a sprout for a head and a vine-wrapped green heart for a pommel
-        l, o = R('leaves_green'), R('oak_log'); p.clear([c for c in HOE_BLADE if c not in hand])
-        cells = paint(p, ['..HXX.....', '.HXXXD..h.', '..XDD.hxd.', '....d.xd..', '.....d....'],
-                      {'H': l[3], 'X': l[2], 'D': l[1], 'h': l[3], 'x': l[2], 'd': o[1]}, 2, 0)
-        outline(p, cells, darken(l[0], 0.45), avoid=hand)
+    elif name == 'verdant':  # a leaf-green hoe with a sprout on the blade, vines on the handle, a small heart pommel
+        l = R('leaves_green')
+        long_blade(p, 'leaves_green', ['.XXXXX.', 'HHHHHXX', 'XD.....', 'D......'], 4, 1)
+        p.set(6, 0, l[3]); p.set(7, 0, l[2]); p.set(5, 0, l[1])  # the sprout
         recolor_cells(p, hand, 'oak_log'); recolor_cells(p, cells_knot('hoe'), 'moss')
-        heart_pommel(p, 'leaves_green')
+        p.set(*GEM_PX['hoe'], R('emerald')[3])
+        small_heart(p, 'leaves_green')
         p.put([(7, 9), (5, 11), (9, 7)], l[2]); p.put([(8, 8), (6, 10)], l[1])
 
 
