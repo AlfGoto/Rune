@@ -93,13 +93,14 @@ class WikiExportTest {
 
         assertEquals("cache", caches.get("table").getAsString());
         assertEquals(5, caches.getAsJsonArray("rarities").size());
-        JsonObject common = caches.getAsJsonArray("rarities").get(0).getAsJsonObject();
-        assertEquals(1, common.get("rolls").getAsInt());
-        double total = 0;
-        for (var odds : common.getAsJsonArray("odds")) {
-            total += odds.getAsJsonObject().get("chancePercent").getAsDouble();
+        assertEquals(1, caches.getAsJsonArray("rarities").get(0).getAsJsonObject().get("rolls").getAsInt());
+        for (var rarity : caches.getAsJsonArray("rarities")) {
+            double total = 0;
+            for (var odds : rarity.getAsJsonObject().getAsJsonArray("odds")) {
+                total += odds.getAsJsonObject().get("chancePercent").getAsDouble();
+            }
+            assertEquals(100, total, 0.01);
         }
-        assertEquals(100, total, 0.01);
     }
 
     @Test

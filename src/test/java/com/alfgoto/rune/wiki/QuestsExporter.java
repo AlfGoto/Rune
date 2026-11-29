@@ -2,6 +2,7 @@ package com.alfgoto.rune.wiki;
 
 import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.gameplay.jobs.Job;
+import com.alfgoto.rune.gameplay.quests.QuestBook;
 import com.alfgoto.rune.gameplay.quests.QuestType;
 import com.alfgoto.rune.gameplay.quests.QuestTypeRegistry;
 import com.alfgoto.rune.text.Rarity;
@@ -63,7 +64,7 @@ public final class QuestsExporter implements WikiExporter {
             for (Rarity tier : Rarity.values()) {
                 JsonObject at = new JsonObject();
                 at.addProperty("tier", tier.id());
-                at.addProperty("target", target(config, type, tier));
+                at.addProperty("target", QuestBook.target(config, type, tier));
                 objective.add(at);
             }
             row.add("objective", objective);
@@ -92,11 +93,5 @@ public final class QuestsExporter implements WikiExporter {
         reroll.addProperty("earnedPerWorldDay", TOKENS_PER_WORLD_DAY);
         json.add("rerollTokens", reroll);
         return json;
-    }
-
-    /** Same rule as {@code QuestBook.target}: base size x Tier multiplier, rounded up, capped. */
-    static int target(RuneConfig config, QuestType type, Rarity tier) {
-        int size = (int) Math.ceil(type.baseSize() * config.questTierMultipliers().get(tier.ordinal()));
-        return Math.min(size, type.maxSize());
     }
 }

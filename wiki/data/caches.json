@@ -67,14 +67,32 @@
   "milestoneRule": {
     "epicEvery": 5,
     "legendaryEvery": 25,
-    "table": {
-      "10": "uncommon",
-      "15": "rare",
-      "20": "rare",
-      "25": "epic",
-      "30": "epic",
-      "5": "common"
-    }
+    "table": [
+      {
+        "level": 5,
+        "rarity": "common"
+      },
+      {
+        "level": 10,
+        "rarity": "uncommon"
+      },
+      {
+        "level": 15,
+        "rarity": "rare"
+      },
+      {
+        "level": 20,
+        "rarity": "rare"
+      },
+      {
+        "level": 25,
+        "rarity": "epic"
+      },
+      {
+        "level": 30,
+        "rarity": "epic"
+      }
+    ]
   },
   "rarities": [
     {

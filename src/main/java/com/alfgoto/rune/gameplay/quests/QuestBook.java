@@ -154,6 +154,11 @@ public final class QuestBook {
 
     /** Objective size: base size × Tier multiplier, rounded up. */
     public int target(QuestType type, Rarity tier) {
+        return target(config, type, tier);
+    }
+
+    /** Same rule from a config only (the wiki export has no Quest Book). */
+    public static int target(RuneConfig config, QuestType type, Rarity tier) {
         int size = (int) Math.ceil(type.baseSize() * config.questTierMultipliers().get(tier.ordinal()));
         return Math.min(size, type.maxSize());
     }

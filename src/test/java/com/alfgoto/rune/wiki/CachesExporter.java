@@ -149,8 +149,13 @@ public final class CachesExporter implements WikiExporter {
 
     private static JsonObject milestoneRule(CacheConfig caches) {
         JsonObject json = new JsonObject();
-        JsonObject table = new JsonObject();
-        caches.milestones().forEach((level, rarity) -> table.addProperty(String.valueOf(level), rarity));
+        JsonArray table = new JsonArray();
+        new java.util.TreeMap<>(caches.milestones()).forEach((level, rarity) -> {
+            JsonObject row = new JsonObject();
+            row.addProperty("level", level);
+            row.addProperty("rarity", rarity);
+            table.add(row);
+        });
         json.add("table", table);
         json.addProperty("epicEvery", caches.epicEvery());
         json.addProperty("legendaryEvery", caches.legendaryEvery());
