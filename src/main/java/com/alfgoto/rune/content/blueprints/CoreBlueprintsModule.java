@@ -34,8 +34,8 @@ public final class CoreBlueprintsModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        // No texture is drawn for the Blueprint yet: its item definition (assets/rune/items/blueprint.json)
-        // points to the test model. Replace it when the texture exists.
+        // Model "blueprint": paper + an ink drawing of the item, picked from the Blueprint id
+        // (BlueprintModelRenderer, tools/texture-gen/v3/blueprints.py). test_blueprint shows the plain paper.
         ctx.get(ItemRegistry.class)
                 .register(new RuneItem(Blueprints.ITEM_ID, Rarity.LEGENDARY, Material.NAME_TAG, "blueprint"));
         ctx.get(RecipeBook.class)

@@ -70,6 +70,51 @@
     },
     {
       "type": "bitmap",
+      "file": "rune:gui/menu/gear_1.png",
+      "height": 222,
+      "ascent": 13,
+      "chars": [
+        "\ue105"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/gear_2.png",
+      "height": 222,
+      "ascent": 13,
+      "chars": [
+        "\ue106"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/gear_3.png",
+      "height": 222,
+      "ascent": 13,
+      "chars": [
+        "\ue107"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/gear_4.png",
+      "height": 222,
+      "ascent": 13,
+      "chars": [
+        "\ue108"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/gear_5.png",
+      "height": 222,
+      "ascent": 13,
+      "chars": [
+        "\ue109"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "rune:gui/menu/note_common.png",
       "height": 93,
       "ascent": 0,
@@ -381,6 +426,60 @@
       "ascent": 0,
       "chars": [
         "\ue16c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/gear_gem_common.png",
+      "height": 7,
+      "ascent": 7,
+      "chars": [
+        "\ue170"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/gear_gem_uncommon.png",
+      "height": 7,
+      "ascent": 7,
+      "chars": [
+        "\ue171"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/gear_gem_rare.png",
+      "height": 7,
+      "ascent": 7,
+      "chars": [
+        "\ue172"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/gear_gem_epic.png",
+      "height": 7,
+      "ascent": 7,
+      "chars": [
+        "\ue173"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/gear_gem_legendary.png",
+      "height": 7,
+      "ascent": 7,
+      "chars": [
+        "\ue174"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/gear_active.png",
+      "height": 20,
+      "ascent": -3,
+      "chars": [
+        "\ue178"
       ]
     }
   ]

@@ -24,6 +24,21 @@ public final class AxeTraits {
     /** Jungle Axe: climbing speed on vines, ladders and scaffolding. The binding value is the percent. */
     public static final String CLIMB_SPEED = "climb_speed";
 
+    /** Pale Oak Axe: night vision in the Pale Garden while held. The binding value is 1 (on). */
+    public static final String PALE_NIGHT_VISION = "pale_night_vision";
+
+    /** Pale Oak Axe: Creakings lose track of the player in the Pale Garden. The binding value is 1 (on). */
+    public static final String CREAKING_LOSE_TRACK = "creaking_lose_track";
+
+    /** Pale Oak Axe: slower mining in daylight. The binding value is minus the percent. */
+    public static final String DAYLIGHT_SLOWER = "daylight_slower";
+
+    /** Chorus Axe: Slow Falling in the End while held. The binding value is 1 (on). */
+    public static final String END_SLOW_FALLING = "end_slow_falling";
+
+    /** Chorus Axe: shulker bullets cannot make the player levitate while held. The binding value is 1 (on). */
+    public static final String SHULKER_IMMUNITY = "shulker_immunity";
+
     /** Crimson Axe: fire resistance after each Crimson or Warped stem broken. The binding value is the duration in seconds. */
     public static final String STEM_FIRE_RESISTANCE = "stem_fire_resistance";
 

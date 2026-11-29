@@ -1,5 +1,7 @@
 package com.alfgoto.rune.gameplay.woodcutting;
 
+import com.alfgoto.rune.foundations.blocktracking.BlockTag;
+import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
@@ -32,10 +34,13 @@ final class LeafListener implements Listener {
     private final ItemRegistry items;
     private final ToolLoadout loadout;
     private final DoubleSupplier random;
+    private final BlockTracker tracker;
+    private Block placedLog;
 
-    LeafListener(ItemRegistry items, ToolLoadout loadout, DoubleSupplier random) {
+    LeafListener(ItemRegistry items, ToolLoadout loadout, BlockTracker tracker, DoubleSupplier random) {
         this.items = items;
         this.loadout = loadout;
+        this.tracker = tracker;
         this.random = random;
     }
 
@@ -51,11 +56,21 @@ final class LeafListener implements Listener {
         if (Tag.LEAVES.isTagged(block.getType())) {
             // Leaves a player placed give no bonus, same as for Leaf Fall.
             if (block.getBlockData() instanceof Leaves data && !data.isPersistent()) {
-                orchard(random, player, tool, sources, block);
+                leafDrops(random, player, tool, sources, block);
             }
         } else if (Tag.LOGS.isTagged(block.getType())) {
-            leafFall(player, tool, sources, block);
+            // A log a player placed does not make leaves fall: no free golden apples under a natural canopy.
+            if (!block.equals(placedLog)) {
+                leafFall(player, tool, sources, block);
+            }
         }
+        placedLog = null;
+    }
+
+    /** The block tracker clears its tags at MONITOR, so the PLACED tag is read before that, same as the drop listeners. */
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void rememberPlaced(BlockBreakEvent event) {
+        placedLog = tracker.has(event.getBlock(), BlockTag.PLACED) ? event.getBlock() : null;
     }
 
     private void leafFall(Player player, ItemStack tool, List<Stacking.Source> sources, Block log) {
@@ -67,14 +82,14 @@ final class LeafListener implements Listener {
             Block leaves = log.getRelative(offset.x(), offset.y(), offset.z());
             // Leaves a player placed do not decay in vanilla, so they do not fall either.
             if (leaves.getBlockData() instanceof Leaves data && !data.isPersistent()) {
-                orchard(random, player, tool, sources, leaves);
+                leafDrops(random, player, tool, sources, leaves);
                 leaves.breakNaturally();
             }
         }
     }
 
-    /** Rolls the vanilla loot of {@code leaves} again for each Orchard roll, and drops only apples and saplings. */
-    static void orchard(
+    /** Rolls the vanilla loot again for each Orchard roll (apples and saplings only), then the Golden Bough rolls. */
+    static void leafDrops(
             DoubleSupplier random, Player player, ItemStack tool, List<Stacking.Source> sources, Block leaves) {
         int rolls = Stacking.rolls(Stacking.total(LeafRules.ORCHARD, sources), random);
         for (int i = 0; i < rolls; i++) {
@@ -83,6 +98,19 @@ final class LeafListener implements Listener {
                     leaves.getWorld().dropItemNaturally(leaves.getLocation().add(0.5, 0.5, 0.5), drop);
                 }
             }
+        }
+        // Golden Bough: oak leaves can also give a golden apple, very rarely an enchanted one.
+        if (leaves.getType() == Material.OAK_LEAVES) {
+            dropRolled(random, leaves, sources, LeafRules.GOLDEN_APPLE, Material.GOLDEN_APPLE);
+            dropRolled(random, leaves, sources, LeafRules.ENCHANTED_GOLDEN_APPLE, Material.ENCHANTED_GOLDEN_APPLE);
+        }
+    }
+
+    private static void dropRolled(
+            DoubleSupplier random, Block leaves, List<Stacking.Source> sources, String effect, Material item) {
+        int count = Stacking.rolls(Stacking.total(effect, sources), random);
+        for (int i = 0; i < count; i++) {
+            leaves.getWorld().dropItemNaturally(leaves.getLocation().add(0.5, 0.5, 0.5), new ItemStack(item));
         }
     }
 

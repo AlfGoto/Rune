@@ -41,5 +41,12 @@ public final class AxeRulesModule implements RuneModule {
             boolean raining = world.hasStorm() && openSky;
             return AxeTraits.sunRainSpeed(night, raining, openSky, percent);
         });
+        // Pale Oak Axe: slower in daylight (day time and open sky).
+        speed.register(AxeTraits.DAYLIGHT_SLOWER, (player, block) -> {
+            World world = player.getWorld();
+            return world.getEnvironment() == World.Environment.NORMAL
+                    && world.isDayTime()
+                    && player.getEyeLocation().getBlock().getLightFromSky() >= FULL_SKY_LIGHT;
+        });
     }
 }

@@ -180,15 +180,61 @@ public final class CoreCraftingModule implements RuneModule {
                         'D', Ingredient.vanilla(Material.DIAMOND),
                         'G', Ingredient.rune("gem_setting"))));
         essenceAxes(book, woodcutting);
+        harvestAxes(book, woodcutting);
     }
 
     /**
-     * The Crimson (Woodcutting 10), Warped (10), Acacia (13) and Cherry (13) axes. The ingredients are the
-     * documented ones, except the Cherry Axe: 3 pink petals instead of 4, so it fits the 3x3 grid. The grid
-     * layouts are proposed.
+     * Orchard (Woodcutting 8), Golden Bough (12) and Verdant (22). The ingredients and levels are the documented
+     * ones; the grid layouts are proposed. Golden Bough and Verdant consume the previous axe (an Upgrade), so
+     * their Runes carry over.
+     */
+    private static void harvestAxes(RecipeBook book, Job woodcutting) {
+        book.register(new CraftingRecipe("orchard_axe", woodcutting, 8, "orchard_axe", 1,
+                List.of("AAI", "AHA", " SS"), Map.of(
+                        'A', Ingredient.vanilla(Material.APPLE),
+                        'S', Ingredient.vanilla(Material.OAK_SAPLING),
+                        'I', Ingredient.vanilla(Material.IRON_INGOT),
+                        'H', Ingredient.rune("reinforced_handle"))));
+        book.register(new CraftingRecipe("golden_bough", woodcutting, 12, "golden_bough", 1,
+                List.of("BBA", "OG "), Map.of(
+                        'B', Ingredient.vanilla(Material.GOLD_BLOCK),
+                        'A', Ingredient.vanilla(Material.GOLDEN_APPLE),
+                        'O', Ingredient.rune("orchard_axe"),
+                        'G', Ingredient.rune("gem_setting"))));
+        book.register(new CraftingRecipe("verdant_axe", woodcutting, 22, "verdant_axe", 1,
+                List.of("DDE", "PBP"), Map.of(
+                        'D', Ingredient.vanilla(Material.DIAMOND_BLOCK),
+                        'E', Ingredient.vanilla(Material.ENCHANTED_GOLDEN_APPLE),
+                        'P', Ingredient.rune("abyssal_plate"),
+                        'B', Ingredient.rune("golden_bough"))));
+    }
+
+    /**
+     * The Essence axes: Crimson (Woodcutting 10), Warped (10), Acacia (13), Cherry (13), Mangrove (14), Pale
+     * Oak (15) and Chorus (18). The ingredients are the documented ones, except the Cherry Axe: 3 pink petals
+     * instead of 4, so it fits the 3x3 grid. The grid layouts are decided (docs/design-decisions.md).
      */
     private static void essenceAxes(RecipeBook book, Job woodcutting) {
         Ingredient gem = Ingredient.rune("gem_setting");
+        Ingredient diamond = Ingredient.vanilla(Material.DIAMOND);
+        book.register(new CraftingRecipe("mangrove_axe", woodcutting, 14, "mangrove_axe", 1,
+                List.of("LLP", "LGD", "LP "), Map.of(
+                        'L', Ingredient.vanilla(Material.MANGROVE_LOG),
+                        'P', Ingredient.vanilla(Material.MANGROVE_PROPAGULE),
+                        'D', diamond,
+                        'G', gem)));
+        book.register(new CraftingRecipe("pale_oak_axe", woodcutting, 15, "pale_oak_axe", 1,
+                List.of("LLH", "LGD", "L  "), Map.of(
+                        'L', Ingredient.vanilla(Material.PALE_OAK_LOG),
+                        'H', Ingredient.vanilla(Material.CREAKING_HEART),
+                        'D', diamond,
+                        'G', gem)));
+        book.register(new CraftingRecipe("chorus_axe", woodcutting, 18, "chorus_axe", 1,
+                List.of("FSF", "DPD", "FSF"), Map.of(
+                        'F', Ingredient.vanilla(Material.CHORUS_FLOWER),
+                        'S', Ingredient.vanilla(Material.SHULKER_SHELL),
+                        'D', Ingredient.vanilla(Material.DIAMOND_BLOCK),
+                        'P', Ingredient.rune("abyssal_plate"))));
         book.register(new CraftingRecipe("crimson_axe", woodcutting, 10, "crimson_axe", 1,
                 List.of("LLS", "LGD", "LS "), Map.of(
                         'L', Ingredient.vanilla(Material.CRIMSON_STEM),
