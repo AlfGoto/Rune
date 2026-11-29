@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.items;
 
+import com.alfgoto.rune.foundations.config.ArmorConfig;
 import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.foundations.config.ToolConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
@@ -28,6 +29,7 @@ import com.alfgoto.rune.gameplay.woodcutting.RelicTraits;
 import com.alfgoto.rune.gameplay.woodcutting.ReplantRules;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
+import java.util.Map;
 import java.util.Set;
 import org.bukkit.Material;
 
@@ -57,10 +59,12 @@ public final class CoreItemsModule implements RuneModule {
                 ToolKind.PICKAXE,
                 "flint_pickaxe",
                 ToolSpec.DEFAULT.withTrait(
-                        "test_trait", -1, TraitBinding.always("smelt", 100), TraitBinding.always("haste", -20))));
+                        "test_trait", -1, TraitBinding.always("smelt", 100), TraitBinding.always("haste", -20))
+                        .described("smelt", 100)
+                        .described("slower", 20)));
         // Common helmet: leather protection, 1 slot, Capacity 3. Test item: keeps the test model.
         items.register(RuneItem.armor("test_helmet", Rarity.COMMON, "test_rune", ArmorSpec.of(ArmorKind.HELMET)));
-        miningArmor(items);
+        miningArmor(items, ctx.config().armor());
         // The Rune Codex (soulbound, opens the menus). Model: assets/rune/items/rune_codex.json.
         items.register(new RuneItem(Codex.ID, Rarity.COMMON, Material.BOOK, Codex.ID));
         startPickaxes(items, ctx.config());
@@ -76,13 +80,18 @@ public final class CoreItemsModule implements RuneModule {
         // Numbers are in config: runes.ore_sense.base (Bone's chance), runes.speed.affinity.per-rank (Deep Dark).
         double oreSense = ctx.config().runeNumber("ore_sense", "base").orElse(5);
         items.register(RuneItem.tool("bone_pickaxe", Rarity.UNCOMMON, ToolKind.PICKAXE, "bone_pickaxe",
-                ToolSpec.DEFAULT.withTrait("bone_pickaxe", 0, TraitBinding.always("ore_sense", oreSense))));
+                ToolSpec.DEFAULT.withTrait("bone_pickaxe", 0, TraitBinding.always("ore_sense", oreSense))
+                        .described("chance", oreSense)
+                        .described("radius", ctx.config().runeNumber("ore_sense", "radius").orElse(8))));
         // The Echo's Capacity modifier is runes.echo_ping.capacity-modifier (default 2).
         int echoCapacity = (int) ctx.config().runeNumber("echo_ping", "capacity-modifier").orElse(2);
         items.register(RuneItem.tool("echo_pickaxe", Rarity.RARE, ToolKind.PICKAXE, "echo_pickaxe",
                 ToolSpec.DEFAULT.withTierOffset(-1).withTrait("echo_pickaxe", echoCapacity,
                         TraitBinding.always("affinity_deep_dark", ctx.config().speedRunes().affinityPerRank()),
-                        TraitBinding.always("echo_ping", 1) /* on/off flag: any value above 0 */)));
+                        TraitBinding.always("echo_ping", 1) /* on/off flag: any value above 0 */)
+                        .described("affinity", ctx.config().speedRunes().affinityPerRank())
+                        .described("radius", ctx.config().runeNumber("echo_ping", "radius").orElse(12))
+                        .described("interval", ctx.config().runeNumber("echo_ping", "interval-seconds").orElse(10))));
         // The 7 Components (docs/jobs/mining.md). Rarity follows what each one is used by.
         // Paper base: vanilla Map/Book recipes would accept it as paper (open, see design-decisions.md).
         component(items, "reinforced_handle", Rarity.UNCOMMON);
@@ -102,20 +111,27 @@ public final class CoreItemsModule implements RuneModule {
         items.register(RuneItem.tool("lichen_pickaxe", Rarity.UNCOMMON, ToolKind.PICKAXE, "lichen_pickaxe",
                 ToolSpec.DEFAULT.withTierOffset(-1).withTrait("lichen_pickaxe", 1,
                         TraitBinding.always(BiomePickaxeTraits.AFFINITY_LUSH_CAVES, tools.traitAffinity()),
-                        TraitBinding.always(HeldTraits.GLOW, tools.traitGlowLight()))));
+                        TraitBinding.always(HeldTraits.GLOW, tools.traitGlowLight()))
+                        .described("affinity", tools.traitAffinity())
+                        .described("light", tools.traitGlowLight())));
         items.register(RuneItem.tool("fiery_pickaxe", Rarity.RARE, ToolKind.PICKAXE, "fiery_pickaxe",
                 ToolSpec.DEFAULT.withTrait("fiery_pickaxe", 0,
                         TraitBinding.always(BiomePickaxeTraits.AFFINITY_NETHER, tools.traitAffinity()),
-                        TraitBinding.always("smelt", tools.traitFierySmelt()))));
+                        TraitBinding.always("smelt", tools.traitFierySmelt()))
+                        .described("affinity", tools.traitAffinity())
+                        .described("smelt", tools.traitFierySmelt())));
         items.register(RuneItem.tool("emerald_pickaxe", Rarity.RARE, ToolKind.PICKAXE, "emerald_pickaxe",
                 ToolSpec.DEFAULT.withTrait("emerald_pickaxe", 0,
                         TraitBinding.always(BiomePickaxeTraits.AFFINITY_MOUNTAINS, tools.traitAffinity()),
-                        TraitBinding.always(BiomePickaxeTraits.MOUNTAIN_MOVE_SPEED, tools.traitMountainMoveSpeed()))));
+                        TraitBinding.always(BiomePickaxeTraits.MOUNTAIN_MOVE_SPEED, tools.traitMountainMoveSpeed()))
+                        .described("affinity", tools.traitAffinity())
+                        .described("speed", tools.traitMountainMoveSpeed())));
         items.register(RuneItem.tool("prismarine_pickaxe", Rarity.RARE, ToolKind.PICKAXE, "prismarine_pickaxe",
                 ToolSpec.DEFAULT.withTrait("prismarine_pickaxe", 0,
                         TraitBinding.always(BiomePickaxeTraits.AFFINITY_OCEAN, tools.traitAffinity()),
                         TraitBinding.always(HeldTraits.NO_WATER_PENALTY, 1),
-                        TraitBinding.always(HeldTraits.NO_AIR_PENALTY, 1))));
+                        TraitBinding.always(HeldTraits.NO_AIR_PENALTY, 1))
+                        .described("affinity", tools.traitAffinity())));
     }
 
     /**
@@ -129,12 +145,15 @@ public final class CoreItemsModule implements RuneModule {
         double obsidianSlower = config.traitNumber("obsidian_pickaxe", "slower_percent", 20);
         items.register(RuneItem.tool("obsidian_pickaxe", Rarity.EPIC, ToolKind.PICKAXE, "obsidian_pickaxe",
                 ToolSpec.DEFAULT.withTrait("obsidian_pickaxe", 3,
-                        TraitBinding.always("sturdy", sturdy), TraitBinding.always("haste", -obsidianSlower))));
+                        TraitBinding.always("sturdy", sturdy), TraitBinding.always("haste", -obsidianSlower))
+                        .described("sturdy", sturdy)
+                        .described("slower", obsidianSlower)));
         double tunnelerSlower = config.traitNumber("tunneler", "slower_percent", 20);
         items.register(RuneItem.tool("tunneler", Rarity.EPIC, ToolKind.PICKAXE, "tunneler",
                 ToolSpec.DEFAULT.withTrait("tunneler", -3,
                         TraitBinding.always(TunnelerListener.EFFECT_ID, 1) /* on/off flag */,
-                        TraitBinding.always("haste", -tunnelerSlower))));
+                        TraitBinding.always("haste", -tunnelerSlower))
+                        .described("slower", tunnelerSlower)));
     }
 
     /**
@@ -155,7 +174,10 @@ public final class CoreItemsModule implements RuneModule {
                         TraitBinding.always(HeldTraits.NO_WATER_PENALTY, 1),
                         TraitBinding.always(HeldTraits.NO_AIR_PENALTY, 1),
                         TraitBinding.always(BiomePickaxeTraits.EVERYWHERE_MOVE_SPEED,
-                                config.traitNumber("worldpick", "move-speed", 10)))));
+                                config.traitNumber("worldpick", "move-speed", 10)))
+                        .described("affinity", config.traitNumber("worldpick", "affinity", 25))
+                        .described("smelt", config.traitNumber("worldpick", "smelt", 50))
+                        .described("speed", config.traitNumber("worldpick", "move-speed", 10))));
         double tripled = config.traitNumber("briseroc", "triple-ores", 40);
         double speed = config.traitNumber("briseroc", "speed", 20);
         double sturdy = config.traitNumber("obsidian_pickaxe", "sturdy_percent", 95);
@@ -165,7 +187,10 @@ public final class CoreItemsModule implements RuneModule {
                         TraitBinding.always("sturdy", sturdy),
                         TraitBinding.always(TripleOresListener.ID, tripled),
                         TraitBinding.always("haste", speed),
-                        TraitBinding.always(DarknessRepair.ID, repair))));
+                        TraitBinding.always(DarknessRepair.ID, repair))
+                        .described("sturdy", sturdy)
+                        .described("triple", tripled)
+                        .described("speed", speed)));
     }
 
     /**
@@ -177,7 +202,8 @@ public final class CoreItemsModule implements RuneModule {
     private static void miningRelics(ItemRegistry items, RuneConfig config) {
         double radius = config.traitNumber("warden_pickaxe", "radius", 16);
         items.register(RuneItem.tool("warden_pickaxe", Rarity.LEGENDARY, ToolKind.PICKAXE, "warden_pickaxe",
-                ToolSpec.DEFAULT.withTrait("warden_pickaxe", 0, TraitBinding.always(SonarPing.EFFECT_ID, radius))));
+                ToolSpec.DEFAULT.withTrait("warden_pickaxe", 0, TraitBinding.always(SonarPing.EFFECT_ID, radius))
+                        .described("radius", radius)));
         items.register(RuneItem.tool("starbreaker", Rarity.LEGENDARY, ToolKind.PICKAXE, "starbreaker",
                 ToolSpec.DEFAULT.withTrait("starbreaker", 0,
                         TraitBinding.always(TunnelerListener.WIDE_EFFECT_ID, 1) /* on/off flag */)));
@@ -197,16 +223,16 @@ public final class CoreItemsModule implements RuneModule {
         double affinity = config.speedRunes().affinityPerRank();
         double birchSeconds = config.traitNumber(AxeTraits.FELLED_TREE_SPEED, "seconds", 5);
         double climbPercent = config.traitNumber(AxeTraits.CLIMB_SPEED, "percent", 50);
-        axe(items, "birch_axe", Rarity.UNCOMMON,
+        axe(items, "birch_axe", Rarity.UNCOMMON, Map.of("affinity", affinity, "seconds", birchSeconds),
                 TraitBinding.always("affinity_birch_forest", affinity),
                 TraitBinding.always(AxeTraits.FELLED_TREE_SPEED, birchSeconds));
-        axe(items, "spruce_axe", Rarity.UNCOMMON,
+        axe(items, "spruce_axe", Rarity.UNCOMMON, Map.of("affinity", affinity),
                 TraitBinding.always("affinity_taiga", affinity),
                 TraitBinding.always(AxeTraits.POWDER_SNOW_IMMUNITY, 1));
-        axe(items, "poplar_axe", Rarity.UNCOMMON,
+        axe(items, "poplar_axe", Rarity.UNCOMMON, Map.of("affinity", affinity),
                 TraitBinding.always("affinity_dappled_forest", affinity),
                 TraitBinding.always(AxeTraits.FELLED_TREE_LEAF_FALL, 1));
-        axe(items, "jungle_axe", Rarity.RARE,
+        axe(items, "jungle_axe", Rarity.RARE, Map.of("affinity", affinity, "climb", climbPercent),
                 TraitBinding.always("affinity_jungle", affinity),
                 TraitBinding.always(AxeTraits.CLIMB_SPEED, climbPercent));
         essenceAxes(items, config, affinity);
@@ -227,10 +253,13 @@ public final class CoreItemsModule implements RuneModule {
         int heartwoodCapacity = (int) config.traitNumber("heartwood_axe", "capacity_bonus", 3);
         items.register(RuneItem.tool("heartwood_axe", Rarity.EPIC, ToolKind.AXE, "heartwood_axe",
                 ToolSpec.DEFAULT.withTrait("heartwood_axe", heartwoodCapacity,
-                        TraitBinding.always("sturdy", sturdy), TraitBinding.always("haste", -slower))));
+                        TraitBinding.always("sturdy", sturdy), TraitBinding.always("haste", -slower))
+                        .described("sturdy", sturdy)
+                        .described("slower", slower)));
 
         // Yggdrasil mirrors Worldpick: Affinity everywhere (always on) and every extra of the 5 axes it consumes.
         axe(items, "yggdrasil", Rarity.LEGENDARY,
+                Map.of("affinity", config.traitNumber("yggdrasil", "affinity", 25)),
                 TraitBinding.always(BiomePickaxeTraits.AFFINITY_EVERYWHERE,
                         config.traitNumber("yggdrasil", "affinity", 25)),
                 TraitBinding.always(AxeTraits.CLIMB_SPEED, config.traitNumber(AxeTraits.CLIMB_SPEED, "percent", 50)),
@@ -244,6 +273,10 @@ public final class CoreItemsModule implements RuneModule {
 
         // Elder Axe mirrors Briseroc: the Heartwood Sturdy (not its slowness), triple logs, faster, self-repair.
         axe(items, "elder_axe", Rarity.LEGENDARY,
+                Map.of(
+                        "sturdy", sturdy,
+                        "triple", config.traitNumber("elder_axe", "triple_log_percent", 40),
+                        "speed", config.traitNumber("elder_axe", "speed", 20)),
                 TraitBinding.always("sturdy", sturdy),
                 TraitBinding.always(TripleLogsListener.ID, config.traitNumber("elder_axe", "triple_log_percent", 40)),
                 TraitBinding.always("haste", config.traitNumber("elder_axe", "speed", 20)),
@@ -260,11 +293,13 @@ public final class CoreItemsModule implements RuneModule {
         double orchard = config.traitNumber("orchard_axe", "orchard_percent", 1000);
         double golden = config.traitNumber("golden_bough", "golden_apple_percent", 5);
         double enchanted = config.traitNumber("golden_bough", "enchanted_golden_apple_percent", 0.1);
-        axe(items, "orchard_axe", Rarity.UNCOMMON, TraitBinding.always(LeafRules.ORCHARD, orchard));
+        axe(items, "orchard_axe", Rarity.UNCOMMON, Map.of("orchard", orchard),
+                TraitBinding.always(LeafRules.ORCHARD, orchard));
         axe(
                 items,
                 "golden_bough",
                 Rarity.RARE,
+                Map.of("golden", golden, "enchanted", enchanted),
                 TraitBinding.always(LeafRules.GOLDEN_APPLE, golden),
                 TraitBinding.always(LeafRules.ENCHANTED_GOLDEN_APPLE, enchanted));
         axe(items, "verdant_axe", Rarity.EPIC, TraitBinding.always(ReplantRules.REPLANT, 1));
@@ -277,11 +312,18 @@ public final class CoreItemsModule implements RuneModule {
     private static void woodcuttingRelics(ItemRegistry items, RuneConfig config) {
         // Timberfall: fells the whole tree (value = safety cap on blocks); drops go straight to the inventory.
         axe(items, "timberfall", Rarity.LEGENDARY,
+                Map.of("radius", config.traitNumber(RelicTraits.TIMBERFALL, "magnet_radius", 32)),
                 TraitBinding.always(
                         RelicTraits.TIMBERFALL, config.traitNumber(RelicTraits.TIMBERFALL, "max_blocks", 512)),
                 TraitBinding.always(MagnetListener.ID, config.traitNumber(RelicTraits.TIMBERFALL, "magnet_radius", 32)));
-        axe(items, "evokers_hatchet", Rarity.LEGENDARY, TraitBinding.always(RelicTraits.FANG_LINE, 1));
-        axe(items, "creaking_axe", Rarity.LEGENDARY, TraitBinding.always(RelicTraits.FREEZE_GAZERS, 1));
+        axe(items, "evokers_hatchet", Rarity.LEGENDARY,
+                Map.of(
+                        "range", config.traitNumber("evokers_hatchet", "range", 12),
+                        "cooldown", config.traitNumber("evokers_hatchet", "cooldown_seconds", 8)),
+                TraitBinding.always(RelicTraits.FANG_LINE, 1));
+        axe(items, "creaking_axe", Rarity.LEGENDARY,
+                Map.of("radius", config.traitNumber("freeze_gazers", "radius", 24)),
+                TraitBinding.always(RelicTraits.FREEZE_GAZERS, 1));
         axe(items, "motherroot", Rarity.LEGENDARY, TraitBinding.always(RelicTraits.REGROW, 1));
     }
 
@@ -291,7 +333,7 @@ public final class CoreItemsModule implements RuneModule {
      * config ({@code traits.pale_oak_axe}, {@code traits.chorus_axe}).
      */
     private static void essenceAxes(ItemRegistry items, RuneConfig config, double affinity) {
-        axe(items, "mangrove_axe", Rarity.RARE,
+        axe(items, "mangrove_axe", Rarity.RARE, Map.of("affinity", affinity),
                 TraitBinding.always("affinity_swamp", affinity),
                 TraitBinding.always(HeldTraits.WATER_STRIDE, 1),
                 TraitBinding.always(HeldTraits.NO_WATER_PENALTY, 1));
@@ -302,24 +344,35 @@ public final class CoreItemsModule implements RuneModule {
                         TraitBinding.always("affinity_pale_garden", affinity),
                         TraitBinding.always(AxeTraits.PALE_NIGHT_VISION, 1),
                         TraitBinding.always(AxeTraits.CREAKING_LOSE_TRACK, 1),
-                        TraitBinding.always(AxeTraits.DAYLIGHT_SLOWER, -daylightSlower))));
-        axe(items, "chorus_axe", Rarity.EPIC,
+                        TraitBinding.always(AxeTraits.DAYLIGHT_SLOWER, -daylightSlower))
+                        .described("affinity", affinity)
+                        .described("slower", daylightSlower)));
+        axe(items, "chorus_axe", Rarity.EPIC, Map.of("affinity", affinity),
                 TraitBinding.always("affinity_end", affinity),
                 TraitBinding.always(AxeTraits.END_SLOW_FALLING, 1),
                 TraitBinding.always(AxeTraits.SHULKER_IMMUNITY, 1));
         axe(items, "crimson_axe", Rarity.RARE,
+                Map.of(
+                        "affinity", affinity,
+                        "seconds", config.traitNumber(AxeTraits.STEM_FIRE_RESISTANCE, "seconds", 8)),
                 TraitBinding.always("affinity_crimson_forest", affinity),
                 TraitBinding.always(
                         AxeTraits.STEM_FIRE_RESISTANCE,
                         config.traitNumber(AxeTraits.STEM_FIRE_RESISTANCE, "seconds", 8)));
-        axe(items, "warped_axe", Rarity.RARE,
+        axe(items, "warped_axe", Rarity.RARE, Map.of("affinity", affinity),
                 TraitBinding.always("affinity_warped_forest", affinity),
                 TraitBinding.always(AxeTraits.ENDERMEN_NEUTRAL, 1));
         axe(items, "acacia_axe", Rarity.RARE,
+                Map.of(
+                        "affinity", affinity,
+                        "percent", config.traitNumber(AxeTraits.SUN_RAIN_SPEED, "percent", 20)),
                 TraitBinding.always("affinity_savanna", affinity),
                 TraitBinding.always(
                         AxeTraits.SUN_RAIN_SPEED, config.traitNumber(AxeTraits.SUN_RAIN_SPEED, "percent", 20)));
         axe(items, "cherry_axe", Rarity.RARE,
+                Map.of(
+                        "affinity", affinity,
+                        "seconds", config.traitNumber(AxeTraits.FELLED_TREE_REGENERATION, "seconds", 6)),
                 TraitBinding.always("affinity_cherry_grove", affinity),
                 TraitBinding.always(
                         AxeTraits.FELLED_TREE_REGENERATION,
@@ -336,17 +389,22 @@ public final class CoreItemsModule implements RuneModule {
         double slower = config.traitNumber("flint_pickaxe", "slower_percent", 10);
         items.register(RuneItem.tool("flint_pickaxe", Rarity.COMMON, ToolKind.PICKAXE, "flint_pickaxe",
                 ToolSpec.DEFAULT.withTrait("flint_pickaxe", 0,
-                        TraitBinding.always("fortune", fortune), TraitBinding.always("haste", -slower))));
+                        TraitBinding.always("fortune", fortune), TraitBinding.always("haste", -slower))
+                        .described("fortune", fortune)
+                        .described("slower", slower)));
         // Coal: Common, stone tier, Capacity 3 -1. Mines faster, lower durability.
         double faster = config.traitNumber("coal_pickaxe", "faster_percent", 15);
         int coalDurability = (int) config.traitNumber("coal_pickaxe", "durability", 100);
         items.register(RuneItem.tool("coal_pickaxe", Rarity.COMMON, ToolKind.PICKAXE, "coal_pickaxe",
-                withDurability(ToolSpec.DEFAULT.withTrait("coal_pickaxe", -1, TraitBinding.always("haste", faster)),
+                withDurability(ToolSpec.DEFAULT.withTrait("coal_pickaxe", -1, TraitBinding.always("haste", faster))
+                                .described("faster", faster)
+                                .described("durability", coalDurability),
                         coalDurability)));
         // Ironbound: Uncommon, iron tier, Capacity 6 +2. Plain, very durable.
         int ironboundDurability = (int) config.traitNumber("ironbound_pickaxe", "durability", 500);
         items.register(RuneItem.tool("ironbound_pickaxe", Rarity.UNCOMMON, ToolKind.PICKAXE, "ironbound_pickaxe",
-                withDurability(ToolSpec.DEFAULT.withTrait("ironbound_pickaxe", 2), ironboundDurability)));
+                withDurability(ToolSpec.DEFAULT.withTrait("ironbound_pickaxe", 2)
+                        .described("durability", ironboundDurability), ironboundDurability)));
     }
 
     /**
@@ -357,11 +415,13 @@ public final class CoreItemsModule implements RuneModule {
         // Magnetite: Uncommon, iron tier, Capacity 6. Magnet: drops are pulled to the inventory.
         double radius = config.traitNumber("magnetite_pickaxe", "radius", 4);
         items.register(RuneItem.tool("magnetite_pickaxe", Rarity.UNCOMMON, ToolKind.PICKAXE, "magnetite_pickaxe",
-                ToolSpec.DEFAULT.withTrait("magnetite_pickaxe", 0, TraitBinding.always(MagnetListener.ID, radius))));
+                ToolSpec.DEFAULT.withTrait("magnetite_pickaxe", 0, TraitBinding.always(MagnetListener.ID, radius))
+                        .described("radius", radius)));
         // Geode: Rare, diamond tier, Capacity 10. Chance for bonus gems.
         double gems = config.traitNumber("geode_pickaxe", "bonus_gem_percent", 15);
         items.register(RuneItem.tool("geode_pickaxe", Rarity.RARE, ToolKind.PICKAXE, "geode_pickaxe",
-                ToolSpec.DEFAULT.withTrait("geode_pickaxe", 0, TraitBinding.always(BonusGemsListener.ID, gems))));
+                ToolSpec.DEFAULT.withTrait("geode_pickaxe", 0, TraitBinding.always(BonusGemsListener.ID, gems))
+                        .described("gems", gems)));
         // Ender: Epic, diamond tier, Capacity 14. Drops go to the Ender Chest (on/off flag).
         items.register(RuneItem.tool("ender_pickaxe", Rarity.EPIC, ToolKind.PICKAXE, "ender_pickaxe",
                 ToolSpec.DEFAULT.withTrait("ender_pickaxe", 0, TraitBinding.always(MagnetListener.ENDER, 1))));
@@ -377,26 +437,40 @@ public final class CoreItemsModule implements RuneModule {
         double slower = config.traitNumber("flint_hatchet", "slower_percent", 10);
         items.register(RuneItem.tool("flint_hatchet", Rarity.COMMON, ToolKind.AXE, "flint_hatchet",
                 ToolSpec.DEFAULT.withTrait("flint_hatchet", 0,
-                        TraitBinding.always("fortune", fortune), TraitBinding.always("haste", -slower))));
+                        TraitBinding.always("fortune", fortune), TraitBinding.always("haste", -slower))
+                        .described("fortune", fortune)
+                        .described("slower", slower)));
         // Stone Hatchet: Common, stone tier, Capacity 3 -1. Faster, less durable.
         double faster = config.traitNumber("stone_hatchet", "faster_percent", 15);
         int stoneDurability = (int) config.traitNumber("stone_hatchet", "durability", 100);
         items.register(RuneItem.tool("stone_hatchet", Rarity.COMMON, ToolKind.AXE, "stone_hatchet",
-                withDurability(ToolSpec.DEFAULT.withTrait("stone_hatchet", -1, TraitBinding.always("haste", faster)),
+                withDurability(ToolSpec.DEFAULT.withTrait("stone_hatchet", -1, TraitBinding.always("haste", faster))
+                                .described("faster", faster)
+                                .described("durability", stoneDurability),
                         stoneDurability)));
         // Woodsman's Axe: Uncommon, iron tier, Capacity 6 +2. Plain, very durable.
         int woodsmanDurability = (int) config.traitNumber("woodsmans_axe", "durability", 500);
         items.register(RuneItem.tool("woodsmans_axe", Rarity.UNCOMMON, ToolKind.AXE, "woodsmans_axe",
-                withDurability(ToolSpec.DEFAULT.withTrait("woodsmans_axe", 2), woodsmanDurability)));
+                withDurability(ToolSpec.DEFAULT.withTrait("woodsmans_axe", 2)
+                        .described("durability", woodsmanDurability), woodsmanDurability)));
     }
 
     private static ToolSpec withDurability(ToolSpec spec, int durability) {
-        return new ToolSpec(spec.tierOffset(), spec.speed(), durability, spec.slots(), spec.capacity(), spec.trait(),
-                spec.traitBindings(), spec.capacityModifier());
+        return spec.withDurability(durability);
     }
 
     private static void axe(ItemRegistry items, String id, Rarity rarity, TraitBinding... bindings) {
-        items.register(RuneItem.tool(id, rarity, ToolKind.AXE, id, ToolSpec.DEFAULT.withTrait(id, 0, bindings)));
+        axe(items, id, rarity, Map.of(), bindings);
+    }
+
+    /** An axe whose Trait description uses {@code values} (name → number, from the config). */
+    private static void axe(
+            ItemRegistry items, String id, Rarity rarity, Map<String, Double> values, TraitBinding... bindings) {
+        ToolSpec spec = ToolSpec.DEFAULT.withTrait(id, 0, bindings);
+        for (Map.Entry<String, Double> value : values.entrySet()) {
+            spec = spec.described(value.getKey(), value.getValue());
+        }
+        items.register(RuneItem.tool(id, rarity, ToolKind.AXE, id, spec));
     }
 
     /**
@@ -404,7 +478,8 @@ public final class CoreItemsModule implements RuneModule {
      * the effect each slot gets, scaled by depth; the effects are not built yet. Each piece
      * uses its own icon (textures v3).
      */
-    private static void miningArmor(ItemRegistry items) {
+    private static void miningArmor(ItemRegistry registry, ArmorConfig armorConfig) {
+        MiningPieces items = new MiningPieces(registry, armorConfig);
         armor(items, "miners_helmet", Rarity.COMMON, ArmorKind.HELMET, "mining_light_radius");
         armor(items, "miners_vest", Rarity.COMMON, ArmorKind.CHESTPLATE, "mining_damage_reduction");
         armor(items, "miners_trousers", Rarity.COMMON, ArmorKind.LEGGINGS, "mining_sneak_speed");
@@ -428,11 +503,20 @@ public final class CoreItemsModule implements RuneModule {
         armor(items, "step_of_the_chasm", Rarity.LEGENDARY, ArmorKind.BOOTS, "mining_fall_reduction");
     }
 
-    private static void armor(ItemRegistry items, String id, Rarity rarity, ArmorKind kind, String trait) {
+    /** The registry and the depth line (config {@code armor.depth}) that the Mining armor Trait descriptions show. */
+    private record MiningPieces(ItemRegistry registry, ArmorConfig config) {}
+
+    private static void armor(MiningPieces items, String id, Rarity rarity, ArmorKind kind, String trait) {
         // The worn layer is one per set: rune:<job>_<rarity>. All armor here is Mining.
         String equipment = "rune:mining_" + rarity.name().toLowerCase(java.util.Locale.ROOT);
-        items.register(RuneItem.armor(
-                id, rarity, id, new ArmorSpec(kind, null, null, null, null, null, trait).withEquipment(equipment)));
+        items.registry().register(RuneItem.armor(
+                id,
+                rarity,
+                id,
+                new ArmorSpec(kind, null, null, null, null, null, trait)
+                        .withEquipment(equipment)
+                        .described("top", items.config().depthTopY())
+                        .described("bottom", items.config().depthBottomY())));
     }
 
     private static void component(ItemRegistry items, String id, Rarity rarity) {
