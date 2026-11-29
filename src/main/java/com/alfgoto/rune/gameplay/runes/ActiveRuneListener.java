@@ -10,4 +10,7 @@ public interface ActiveRuneListener {
 
     /** The click was refused: the Rune is still on cooldown for {@code secondsLeft}. */
     void onCooldown(Player player, Rune rune, double secondsLeft);
+
+    /** One click is done: every Rune of the tool was handled. Show one message for the whole click here. */
+    default void onClickDone(Player player) {}
 }

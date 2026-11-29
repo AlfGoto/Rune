@@ -4,6 +4,7 @@ import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.Triggers;
+import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -62,6 +63,13 @@ public final class DetectionModule implements RuneModule {
                 ctx.get(ToolLoadout.class),
                 (int) ctx.config().traitNumber("worldheart", "seconds", 8),
                 (int) ctx.config().traitNumber("worldheart", "max-ores", 64)));
+        BrokenToolListener brokenTools = ctx.get(BrokenToolListener.class);
+        ItemRegistry itemRegistry = ctx.get(ItemRegistry.class);
+        ToolLoadout toolLoadout = ctx.get(ToolLoadout.class);
+        // The pull click is on cooldown or not, a right-click on a block must not strip a log with this tool.
+        ctx.get(Triggers.class).addClickUse((player, tool) -> itemRegistry.of(tool).isPresent()
+                && !brokenTools.isBroken(tool)
+                && Stacking.total(OrePull.EFFECT_ID, toolLoadout.sources(tool, player)) > 0);
         ctx.listen(new OrePull(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),

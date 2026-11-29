@@ -6,7 +6,7 @@ import java.util.function.Function;
 import org.bukkit.entity.Player;
 
 /**
- * What starts an Effect: one kind of Rune event (block break, click in air…) and how to find the player
+ * What starts an Effect: one kind of Rune event (block break, right-click…) and how to find the player
  * it concerns.
  */
 public final class Trigger<E> implements Identified {

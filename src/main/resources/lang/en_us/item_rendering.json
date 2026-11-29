@@ -1,5 +1,6 @@
 {
   "rune.item.lore.stats_placeholder": "No stats yet",
+  "rune.item.lore.active_use": "Right-click to use",
   "rune.item.lore.rank": "Rank: %s",
   "rune.item.lore.rank_max": "Rank: %s / %s",
   "rune.item.lore.capacity_cost": "Capacity Cost: %s",

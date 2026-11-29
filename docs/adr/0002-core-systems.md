@@ -12,10 +12,10 @@ Build four core systems. Content is defined with small Java builders and registe
 
 2. **Items** — One `RuneItem` base for every custom item: Rune Tool, Rune Armor, Rune, Rune Cache, Blueprint, Rune Codex, and rare ingredients. The base handles the id, model, Rarity, PersistentDataContainer data, and name/lore rendering. Each item type adds only what is specific to it (slots and Capacity for gear, Rank for Runes, and so on).
 
-3. **Effects** — One system for "when X happens, do Y": triggers (block break, hit, click in air, tick…), conditions, and actions. Runes and Traits are both built on it:
+3. **Effects** — One system for "when X happens, do Y": triggers (block break, hit, right-click, tick…), conditions, and actions. Runes and Traits are both built on it:
    - Rune = Effect + Rune item data (Rarity, Rank, Max Rank, compatible places).
    - Trait = Effect built into a Rune Tool or Rune Armor piece.
-   - Active Rune = Effect triggered from an Active Slot, with a cooldown.
+   - Active Rune = Effect triggered by a right-click (air or block) from any Rune slot of the tool (no Active Slots), each Rune with its own cooldown.
    Effect parameters can vary per Rank: a base value plus a fixed step per Rank (amended 2026-11-14, was one value per Rank). Max Rank is optional; with none, the value grows with no limit. Max Rank is checked when ranking up, not at run time. There is no separate "skills" system: Runes are the skills.
 
 4. **Rewards** — One loot/reward system shared by Quest rewards, Rune Caches, Job Level milestones, and the loot that replaces enchanted books. It rolls tables of Runes, ingredients, Reroll Tokens, Blueprints, Job XP and Account XP.

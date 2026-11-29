@@ -7,6 +7,8 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.trees.TreeScan;
 import com.alfgoto.rune.foundations.trees.TreesModule;
 import com.alfgoto.rune.foundations.triggers.Triggers;
+import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.woodcutting.RelicTraits;
 import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -47,6 +49,11 @@ public final class RelicsModule implements RuneModule {
         Predicate<ItemStack> isBroken = ctx.get(BrokenToolListener.class)::isBroken;
         ctx.listen(new TimberfallListener(items, loadout, tracker, scan, multiBreak, isBroken));
         var config = ctx.config();
+        // A right-click on a block with a fang Trait must not strip a log, even on cooldown.
+        ctx.get(Triggers.class).addClickUse((player, tool) -> items.of(tool).isPresent()
+                && !isBroken.test(tool)
+                && (Stacking.total(RelicTraits.FANG_LINE, loadout.sources(tool, player)) > 0
+                        || Stacking.total(RelicTraits.FANG_WAVE, loadout.sources(tool, player)) > 0));
         ctx.listen(new FangLineListener(
                 ctx.plugin(),
                 items,

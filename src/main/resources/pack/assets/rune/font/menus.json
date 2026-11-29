@@ -472,15 +472,6 @@
       "chars": [
         "\ue174"
       ]
-    },
-    {
-      "type": "bitmap",
-      "file": "rune:gui/menu/gear_active.png",
-      "height": 20,
-      "ascent": -3,
-      "chars": [
-        "\ue178"
-      ]
     }
   ]
 }

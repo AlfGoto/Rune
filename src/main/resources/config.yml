@@ -620,7 +620,7 @@ traits:
     interval-seconds: 10
     seconds: 8
   # Worldheart (Fused Relic): ping-radius = sonar radius in blocks around every ore the player mines,
-  # seconds = how long that outline stays, pull-radius = range of the click in air that pulls outlined ores,
+  # seconds = how long that outline stays, pull-radius = range of the right-click that pulls outlined ores,
   # cooldown-seconds = time between two pulls (no cooldown when no outlined ore is in range)
   worldheart:
     ping-radius: 24

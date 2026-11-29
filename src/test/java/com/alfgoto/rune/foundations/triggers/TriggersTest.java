@@ -8,6 +8,7 @@ import java.util.List;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
@@ -84,28 +85,95 @@ class TriggersTest {
     }
 
     @Test
-    void leftAndRightClickInAirAreSeparate() {
+    void rightClickInAirFires() {
         player.getInventory().setItemInMainHand(new ItemStack(Material.WOODEN_SWORD));
-        interact(Action.LEFT_CLICK_AIR, EquipmentSlot.HAND);
-        interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.HAND);
-        assertEquals(
-                List.of(ClickType.LEFT, ClickType.RIGHT),
-                clicks.stream().map(RuneClickEvent::click).toList());
+        interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.HAND, null);
+        assertEquals(1, clicks.size());
+        assertEquals(ClickType.RIGHT, clicks.get(0).click());
         assertEquals(Material.WOODEN_SWORD, clicks.get(0).item().getType());
     }
 
     @Test
-    void blockClicksAndOffHandAreIgnored() {
-        interact(Action.LEFT_CLICK_BLOCK, EquipmentSlot.HAND);
-        interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND);
-        interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.OFF_HAND);
+    void rightClickOnABlockFires() {
+        interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
+        assertEquals(1, clicks.size());
+    }
+
+    @Test
+    void leftClicksAndOffHandEventsAreIgnored() {
+        interact(Action.LEFT_CLICK_AIR, EquipmentSlot.HAND, null);
+        interact(Action.LEFT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
+        interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.OFF_HAND, null);
         assertTrue(clicks.isEmpty());
     }
 
-    private void interact(Action action, EquipmentSlot hand) {
-        server.getPluginManager()
-                .callEvent(new PlayerInteractEvent(
-                        player, action, player.getInventory().getItemInMainHand(), null, BlockFace.SELF, hand));
+    @Test
+    void oneClickFiresOnceEvenWithABlockAndAnAirEvent() {
+        interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
+        interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.HAND, null);
+        assertEquals(1, clicks.size());
+        server.getScheduler().performOneTick();
+        interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.HAND, null);
+        assertEquals(2, clicks.size());
+    }
+
+    @Test
+    void offHandItemWithItsOwnUseBlocksTheSkill() {
+        player.getInventory().setItemInOffHand(new ItemStack(Material.TORCH));
+        interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.HAND, null);
+        interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
+        assertTrue(clicks.isEmpty());
+        player.getInventory().setItemInOffHand(new ItemStack(Material.STICK));
+        interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.HAND, null);
+        assertEquals(1, clicks.size());
+    }
+
+    @Test
+    void registeredOffHandItemBlocksTheSkill() {
+        triggers.addOffHandItem(item -> item.getType() == Material.STICK);
+        player.getInventory().setItemInOffHand(new ItemStack(Material.STICK));
+        interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.HAND, null);
+        assertTrue(clicks.isEmpty());
+    }
+
+    @Test
+    void interactableBlocksStayVanilla() {
+        Block chest = player.getWorld().getBlockAt(2, 64, 0);
+        chest.setType(Material.CHEST);
+        interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, chest);
+        assertTrue(clicks.isEmpty());
+        interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.HAND, null);
+        assertEquals(1, clicks.size());
+    }
+
+    @Test
+    void sneakingIsAPlainTool() {
+        player.setSneaking(true);
+        interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
+        interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.HAND, null);
+        assertTrue(clicks.isEmpty());
+    }
+
+    @Test
+    void blockClickIsCancelledOnlyWhenTheToolHasSomethingToFire() {
+        player.getInventory().setItemInMainHand(new ItemStack(Material.WOODEN_AXE));
+        PlayerInteractEvent plain = interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
+        assertEquals(Event.Result.ALLOW, plain.useInteractedBlock());
+        server.getScheduler().performOneTick();
+        triggers.addClickUse((p, tool) -> tool.getType() == Material.WOODEN_AXE);
+        PlayerInteractEvent used = interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
+        assertEquals(Event.Result.DENY, used.useInteractedBlock());
+        server.getScheduler().performOneTick();
+        player.setSneaking(true);
+        PlayerInteractEvent sneaking = interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
+        assertEquals(Event.Result.ALLOW, sneaking.useInteractedBlock(), "sneaking strips a log again");
+    }
+
+    private PlayerInteractEvent interact(Action action, EquipmentSlot hand, Block block) {
+        PlayerInteractEvent event = new PlayerInteractEvent(
+                player, action, player.getInventory().getItemInMainHand(), block, BlockFace.UP, hand);
+        server.getPluginManager().callEvent(event);
+        return event;
     }
 
     private final class Collector implements Listener {

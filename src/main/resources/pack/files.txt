@@ -881,7 +881,6 @@ assets/rune/textures/gui/menu/gear_gem_uncommon.png
 assets/rune/textures/gui/menu/gear_gem_rare.png
 assets/rune/textures/gui/menu/gear_gem_epic.png
 assets/rune/textures/gui/menu/gear_gem_legendary.png
-assets/rune/textures/gui/menu/gear_active.png
 assets/rune/textures/font/jobs.png
 assets/rune/textures/item/blueprint/paper.png
 assets/rune/models/item/blueprint.json

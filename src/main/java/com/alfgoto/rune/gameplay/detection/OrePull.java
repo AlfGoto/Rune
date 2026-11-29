@@ -27,7 +27,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * The Worldheart click (docs/jobs/mining.md): a right-click in air with a tool that has the {@code ore_pull} effect
+ * The Worldheart click (docs/jobs/mining.md): a right-click (in air or on a block) with a tool that has the {@code ore_pull} effect
  * pulls every outlined ore within the effect's value in blocks (16) straight into the inventory. Each ore is broken
  * as the player through {@link MultiBreak}: full Job XP, a Cache roll, Fortune/Smelt and tool wear. The drops go
  * into the inventory (what does not fit stays on the ground). Cooldown per player, in memory; with no outlined ore

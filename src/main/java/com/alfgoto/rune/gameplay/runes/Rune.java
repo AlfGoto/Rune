@@ -47,7 +47,7 @@ public final class Rune implements Identified {
     }
 
     /**
-     * An Active Rune: its Effect runs on a click in air from an Active Slot, then the Rune is on cooldown for
+     * An Active Rune: its Effect runs on a right-click from any slot, then the Rune is on cooldown for
      * {@code cooldownSeconds} (base + growth per Rank, in seconds).
      */
     public static Rune active(
@@ -98,7 +98,7 @@ public final class Rune implements Identified {
         return id().startsWith(TEST_PREFIX);
     }
 
-    /** True for an Active Rune: it runs on a click in air from an Active Slot and has a cooldown. */
+    /** True for an Active Rune: it runs on a right-click, from any slot, and has a cooldown. */
     public boolean isActive() {
         return cooldown != null;
     }
