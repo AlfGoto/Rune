@@ -1,0 +1,46 @@
+{
+  "fits": [
+    "player"
+  ],
+  "id": "vitality",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 5,
+  "name": "Vitality",
+  "ranks": [
+    {
+      "capacityCost": 3,
+      "description": "Adds 1 hearts of max health",
+      "rank": 1,
+      "value": 2
+    },
+    {
+      "capacityCost": 4,
+      "description": "Adds 2 hearts of max health",
+      "rank": 2,
+      "value": 4
+    },
+    {
+      "capacityCost": 5,
+      "description": "Adds 3 hearts of max health",
+      "rank": 3,
+      "value": 6
+    },
+    {
+      "capacityCost": 6,
+      "description": "Adds 4 hearts of max health",
+      "rank": 4,
+      "value": 8
+    },
+    {
+      "capacityCost": 7,
+      "description": "Adds 5 hearts of max health",
+      "rank": 5,
+      "value": 10
+    }
+  ],
+  "rarity": "rare",
+  "sources": {
+    "cacheRarity": "rare"
+  }
+}

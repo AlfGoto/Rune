@@ -320,6 +320,8 @@ abstract class LoadoutMenu extends Menu {
                     "Not enough Capacity: this Rune costs %s, %s left.",
                     Component.text(runes.capacityCost(rune, rank)),
                     Component.text(Math.max(0, capacity() - used())));
+            case ALREADY_INSTALLED -> error(
+                    "rune.menu.already_installed", "This Rune is already installed. Rank it up for more.");
             default -> cannotMessage();
         };
     }

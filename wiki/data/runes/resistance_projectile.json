@@ -1,0 +1,46 @@
+{
+  "fits": [
+    "player"
+  ],
+  "id": "resistance_projectile",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 5,
+  "name": "Resistance: Projectile",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "description": "Takes 8% less projectile damage",
+      "rank": 1,
+      "value": 8
+    },
+    {
+      "capacityCost": 3,
+      "description": "Takes 16% less projectile damage",
+      "rank": 2,
+      "value": 16
+    },
+    {
+      "capacityCost": 4,
+      "description": "Takes 24% less projectile damage",
+      "rank": 3,
+      "value": 24
+    },
+    {
+      "capacityCost": 5,
+      "description": "Takes 32% less projectile damage",
+      "rank": 4,
+      "value": 32
+    },
+    {
+      "capacityCost": 6,
+      "description": "Takes 40% less projectile damage",
+      "rank": 5,
+      "value": 40
+    }
+  ],
+  "rarity": "uncommon",
+  "sources": {
+    "cacheRarity": "uncommon"
+  }
+}

@@ -32,8 +32,8 @@ import org.jspecify.annotations.Nullable;
  * <p>Capacity is the base Capacity ({@link ToolStats#capacity()} or {@link ArmorStats#capacity()}).
  * It already includes the Trait's Capacity modifier. Mastery (Rune Tools only) is not counted here yet.
  *
- * <p>Rune Armor takes the passive Runes that fit the player (Armor Runes), or that list its own piece
- * ({@link Fit#HELMET}…) as a Fit.
+ * <p>Rune Armor takes only the Runes whose Fits name its piece ({@link Fit#HELMET}…). A Player Rune
+ * ({@link Fit#PLAYER}) never goes in armor.
  */
 public final class ToolLoadout {
 
@@ -52,7 +52,9 @@ public final class ToolLoadout {
         /** Every Rune slot of the tool is used. */
         NO_FREE_SLOT,
         /** The Capacity Cost would go over the tool's Capacity. */
-        OVER_CAPACITY
+        OVER_CAPACITY,
+        /** This Rune is already installed here, at any Rank: a Loadout holds one copy of each Rune. */
+        ALREADY_INSTALLED
     }
 
     private final ItemRegistry items;
@@ -109,7 +111,7 @@ public final class ToolLoadout {
             return new Limits(
                     s.slots(),
                     s.capacity(),
-                    rune -> rune.fits().contains(Fit.PLAYER) || rune.fits().contains(fit));
+                    rune -> rune.fits().contains(fit));
         });
     }
 
@@ -156,6 +158,11 @@ public final class ToolLoadout {
         return list;
     }
 
+    /** Whether {@code list} already holds {@code rune}, whatever its Rank (CONTEXT.md, One copy per Loadout). */
+    static boolean hasRune(List<Installed> list, Rune rune) {
+        return list.stream().anyMatch(i -> i.rune().id().equals(rune.id()));
+    }
+
     /** The Capacity used by the installed Runes. */
     public long used(ItemStack tool) {
         long sum = 0;
@@ -183,6 +190,9 @@ public final class ToolLoadout {
             return Result.BAD_RANK;
         }
         List<Installed> list = installed(tool);
+        if (hasRune(list, rune)) {
+            return Result.ALREADY_INSTALLED;
+        }
         if (list.size() >= limits.get().slots()) {
             return Result.NO_FREE_SLOT;
         }
