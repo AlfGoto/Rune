@@ -538,10 +538,16 @@ traits:
     sturdy_percent: 95
     slower_percent: 20
     capacity_bonus: 3
-  # Elder Axe: double_log_percent = % chance of +1 drop (a Fortune value, so logs double), repair_per_second =
-  # durability repaired each second while held under leaves, repair_reach = blocks above the head searched for leaves
+  # Yggdrasil (always on, no Place check): affinity = % mining speed. It also keeps the extras of its 5 axes
+  # (climb_speed, felled_tree_regeneration, stem_fire_resistance, powder snow, End slow falling, shulker immunity).
+  yggdrasil:
+    affinity: 25
+  # Elder Axe: triple_log_percent = % chance a log's drops are tripled, speed = % faster mining (always on),
+  # repair_per_second = durability repaired each second while held under leaves, repair_reach = blocks above the
+  # head searched for leaves. It also keeps heartwood_axe.sturdy_percent, without its slowness.
   elder_axe:
-    double_log_percent: 25
+    triple_log_percent: 40
+    speed: 20
     repair_per_second: 2
     repair_reach: 8
   # Worldpick (all always on, no Place check): affinity = % mining speed, smelt = % Smelt chance,
