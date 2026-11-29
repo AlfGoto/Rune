@@ -8,6 +8,7 @@ import com.alfgoto.rune.gameplay.items.GiveSubcommand;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
+import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.jobs.JobsModule;
 import com.alfgoto.rune.gameplay.runes.IndestructibleItems;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
@@ -21,6 +22,12 @@ import java.util.Set;
  */
 @AutoService(RuneModule.class)
 public final class BlueprintsModule implements RuneModule {
+
+    /**
+     * Milestone Blueprints also given on join to players already past the level (docs/design-decisions.md). Only
+     * Blueprints that were not live before: Briseroc, Elder Axe and Heart of the Mountain are never backfilled.
+     */
+    static final Set<String> BACKFILL_IDS = Set.of("elders_bark");
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
@@ -37,6 +44,9 @@ public final class BlueprintsModule implements RuneModule {
         ctx.get(GiveSubcommand.class).addVariant(new GiveBlueprintVariant(blueprints));
         ctx.get(IndestructibleItems.class).protect(stack -> blueprints.idOf(stack).isPresent());
         ctx.listen(new BlueprintListener(blueprints));
-        ctx.get(JobProgress.class).addLevelListener(new BlueprintMilestones(blueprints, ctx.config().blueprints()));
+        BlueprintMilestones milestones = new BlueprintMilestones(
+                blueprints, ctx.config().blueprints(), ctx.get(JobProgress.class), ctx.get(JobRegistry.class), BACKFILL_IDS);
+        ctx.get(JobProgress.class).addLevelListener(milestones);
+        ctx.listen(milestones);
     }
 }

@@ -155,7 +155,7 @@ public final class QuestTracker implements Listener {
         List<Drop> drops = new ArrayList<>();
         Optional<LootTable> table = tables.registry().find(LOOT_TABLE);
         if (table.isPresent()) {
-            RollContext context = new RollContext(player.getUniqueId(), quest.tier(), quest.type().job().id());
+            RollContext context = RollContext.quest(player.getUniqueId(), quest.tier(), quest.type().job().id());
             drops.addAll(roller.roll(table.get(), context, random));
         }
         drops.addAll(rollRelics(player, quest));

@@ -54,6 +54,10 @@ public final class WoodcuttingArmorModule implements RuneModule {
         piece(items, config, rhythm, "heartwood_cuirass", Rarity.EPIC, ArmorKind.CHESTPLATE);
         piece(items, config, rhythm, "heartwood_leggings", Rarity.EPIC, ArmorKind.LEGGINGS);
         piece(items, config, rhythm, "heartwood_boots", Rarity.EPIC, ArmorKind.BOOTS);
+        piece(items, config, rhythm, "crown_of_the_grove", Rarity.LEGENDARY, ArmorKind.HELMET);
+        piece(items, config, rhythm, "elders_bark", Rarity.LEGENDARY, ArmorKind.CHESTPLATE);
+        piece(items, config, rhythm, "treetop_stride", Rarity.LEGENDARY, ArmorKind.LEGGINGS);
+        piece(items, config, rhythm, "stags_hooves", Rarity.LEGENDARY, ArmorKind.BOOTS);
     }
 
     private static void piece(
