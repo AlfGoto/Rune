@@ -1,0 +1,34 @@
+{
+  "fits": [
+    "pickaxe"
+  ],
+  "id": "great_blast",
+  "jobs": [],
+  "kind": "active",
+  "maxRank": 3,
+  "name": "Rune of Great Blast",
+  "ranks": [
+    {
+      "capacityCost": 8,
+      "cooldownSeconds": 60,
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 9,
+      "cooldownSeconds": 40,
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 10,
+      "cooldownSeconds": 20,
+      "rank": 3,
+      "value": 3
+    }
+  ],
+  "rarity": "legendary",
+  "sources": {
+    "cacheRarity": "legendary"
+  }
+}

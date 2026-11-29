@@ -1,0 +1,38 @@
+{
+  "fits": [
+    "pickaxe",
+    "axe",
+    "shovel"
+  ],
+  "id": "sturdy",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 4,
+  "name": "Rune of Sturdiness",
+  "ranks": [
+    {
+      "capacityCost": 1,
+      "rank": 1,
+      "value": 25
+    },
+    {
+      "capacityCost": 2,
+      "rank": 2,
+      "value": 50
+    },
+    {
+      "capacityCost": 3,
+      "rank": 3,
+      "value": 75
+    },
+    {
+      "capacityCost": 4,
+      "rank": 4,
+      "value": 100
+    }
+  ],
+  "rarity": "common",
+  "sources": {
+    "cacheRarity": "common"
+  }
+}

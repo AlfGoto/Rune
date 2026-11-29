@@ -103,6 +103,46 @@ class WikiExportTest {
     }
 
     @Test
+    void veinminerHasValuesPerRankFromConfig() throws IOException {
+        JsonObject veinminer = json(WikiExport.render(WikiExport.defaultConfig()), "runes/veinminer.json");
+
+        assertEquals("legendary", veinminer.get("rarity").getAsString());
+        assertEquals(3, veinminer.get("maxRank").getAsInt());
+        JsonArray ranks = veinminer.getAsJsonArray("ranks");
+        assertEquals(3, ranks.size());
+        assertEquals(8, ranks.get(0).getAsJsonObject().get("value").getAsDouble());
+        assertEquals(16, ranks.get(1).getAsJsonObject().get("value").getAsDouble());
+        assertEquals(32, ranks.get(2).getAsJsonObject().get("value").getAsDouble());
+        assertEquals("pickaxe", veinminer.getAsJsonArray("fits").get(0).getAsString());
+    }
+
+    @Test
+    void runeDescriptionFollowsTheConfig() throws IOException {
+        JsonObject haste = json(WikiExport.render(WikiExport.defaultConfig()), "runes/haste.json");
+        assertEquals(
+                "Mines 24% faster",
+                haste.getAsJsonArray("ranks").get(2).getAsJsonObject().get("description").getAsString());
+
+        YamlConfiguration config = WikiExport.defaultConfig();
+        config.set("runes.speed.haste.per-rank", 10);
+        haste = json(WikiExport.render(config), "runes/haste.json");
+        assertEquals(
+                "Mines 30% faster",
+                haste.getAsJsonArray("ranks").get(2).getAsJsonObject().get("description").getAsString());
+    }
+
+    @Test
+    void variantsAreInsideTheirRuneFile() throws IOException {
+        Map<String, String> files = WikiExport.render(WikiExport.defaultConfig());
+        JsonObject specialist = json(files, "runes/specialist.json");
+
+        assertTrue(specialist.getAsJsonArray("variants").size() >= 8);
+        assertEquals("Specialist", specialist.get("name").getAsString());
+        assertFalse(files.containsKey("runes/specialist_coal.json"));
+        assertFalse(files.containsKey("runes/test_pickaxe.json"));
+    }
+
+    @Test
     void raritiesAreInOrderWithCapacityFromConfig() throws IOException {
         JsonArray rarities =
                 json(WikiExport.render(WikiExport.defaultConfig()), "rarities.json").getAsJsonArray("rarities");

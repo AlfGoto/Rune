@@ -1,0 +1,34 @@
+{
+  "fits": [
+    "axe"
+  ],
+  "id": "tree_dash",
+  "jobs": [],
+  "kind": "active",
+  "maxRank": 3,
+  "name": "Tree Dash",
+  "ranks": [
+    {
+      "capacityCost": 3,
+      "cooldownSeconds": 10,
+      "rank": 1,
+      "value": 8
+    },
+    {
+      "capacityCost": 4,
+      "cooldownSeconds": 10,
+      "rank": 2,
+      "value": 12
+    },
+    {
+      "capacityCost": 5,
+      "cooldownSeconds": 10,
+      "rank": 3,
+      "value": 16
+    }
+  ],
+  "rarity": "rare",
+  "sources": {
+    "cacheRarity": "rare"
+  }
+}

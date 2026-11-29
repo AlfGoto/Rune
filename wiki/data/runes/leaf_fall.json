@@ -1,0 +1,31 @@
+{
+  "fits": [
+    "axe"
+  ],
+  "id": "leaf_fall",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Leaf Fall",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "rank": 1,
+      "value": 2
+    },
+    {
+      "capacityCost": 3,
+      "rank": 2,
+      "value": 4
+    },
+    {
+      "capacityCost": 4,
+      "rank": 3,
+      "value": 6
+    }
+  ],
+  "rarity": "uncommon",
+  "sources": {
+    "cacheRarity": "uncommon"
+  }
+}

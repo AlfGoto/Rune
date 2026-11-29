@@ -1,0 +1,21 @@
+{
+  "fits": [
+    "axe"
+  ],
+  "id": "replant",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 1,
+  "name": "Replant",
+  "ranks": [
+    {
+      "capacityCost": 3,
+      "rank": 1,
+      "value": 1
+    }
+  ],
+  "rarity": "rare",
+  "sources": {
+    "cacheRarity": "rare"
+  }
+}

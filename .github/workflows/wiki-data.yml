@@ -1,0 +1,56 @@
+name: wiki-data
+
+# Keeps wiki/data/ in sync with the plugin (ADR 0005 §2): runs ./gradlew exportWiki and
+# commits the result to the same branch when it changed. Commits made with GITHUB_TOKEN
+# don't trigger workflows, so there is no loop.
+# Skipped when only the wiki site code (wiki/) changed.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - 'src/**'
+      - 'build.gradle.kts'
+      - '.github/workflows/wiki-data.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'build.gradle.kts'
+      - '.github/workflows/wiki-data.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiki-data-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  export:
+    # PRs from forks can't push to their branch with our token: skip them.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The PR branch itself (not the merge commit), so we can push to it.
+          ref: ${{ github.head_ref || github.ref_name }}
+      # Minecraft 26.1+ (and Paper) need Java 25, same as test.yml.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+      - run: ./gradlew exportWiki
+      - name: Commit wiki/data if it changed
+        run: |
+          git add -A wiki/data
+          if git diff --cached --quiet; then
+            echo "wiki/data is up to date, nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(wiki): regenerate data"
+          git push origin HEAD:${{ github.head_ref || github.ref_name }}

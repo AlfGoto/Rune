@@ -1,0 +1,33 @@
+{
+  "fits": [
+    "pickaxe",
+    "axe",
+    "shovel"
+  ],
+  "id": "cache_hunter",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Rune of Cache Hunting",
+  "ranks": [
+    {
+      "capacityCost": 3,
+      "rank": 1,
+      "value": 15
+    },
+    {
+      "capacityCost": 4,
+      "rank": 2,
+      "value": 30
+    },
+    {
+      "capacityCost": 5,
+      "rank": 3,
+      "value": 45
+    }
+  ],
+  "rarity": "rare",
+  "sources": {
+    "cacheRarity": "rare"
+  }
+}
