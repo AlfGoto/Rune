@@ -32,6 +32,8 @@ public final class BiomePickaxeRulesModule implements RuneModule {
         speed.register(BiomePickaxeTraits.AFFINITY_NETHER, (player, block) -> detector.isIn(player, "nether"));
         speed.register(BiomePickaxeTraits.AFFINITY_MOUNTAINS, (player, block) -> detector.isIn(player, "mountains"));
         speed.register(BiomePickaxeTraits.AFFINITY_OCEAN, (player, block) -> detector.isIn(player, "ocean"));
+        speed.register(BiomePickaxeTraits.AFFINITY_EVERYWHERE, (player, block) -> true);
+        held.registerMoveSpeed(BiomePickaxeTraits.EVERYWHERE_MOVE_SPEED, player -> true);
         held.registerMoveSpeed(BiomePickaxeTraits.MOUNTAIN_MOVE_SPEED, player -> detector.isIn(player, "mountains"));
     }
 }
