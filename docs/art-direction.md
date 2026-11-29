@@ -24,6 +24,14 @@ Validated on texture batch v2: pickaxes, axes, components, menu icons, first two
 - Gourd Cleaver (axe template): a square cleaver blade, pumpkin on top, melon rind below, a seed in the notch.
 - Crop palettes (`palettes.py`, "crops & Farming") are hand-picked, not sampled: crop textures mix hues (a carrot has green leaves).
 
+## Plain items (2026-11-29)
+- Rune items that are not tools, armor or Finds live in `v3/items.py`.
+- Everflow Bucket: the vanilla water bucket with a pale blue-ice rim, brighter water, a white glint and two extra highlights on the bucket (Epic, no gold).
+
+## Bounty armor (Farming, 2026-11-29)
+- `armor.py`, `FARMING`: Common leather with a straw cap and a patched vest; Uncommon chainmail + green cloth trim; Rare iron + gold trim, golden-carrot emblem; Epic diamond + vine trim; Legendary netherite + gold: a wheat-sheaf crown, crops spilling over the mantle's shoulders, a clover on each knee, a sprout on each boot.
+- Worn layers `rune:farming_<rarity>` are the base material, like the other sets.
+
 ## Fanciness ladder (same for every Job)
 | Rarity | What it adds |
 |---|---|
@@ -117,6 +125,7 @@ One 7×7 gem per Rarity, in the Rarity's name colour, in the `rune:glyphs` font 
 
 ## Job icons (2026-11-28)
 One 8×8 mini vanilla tool per Job in the `rune:glyphs` font, next to the Rarity icons (`\ue010` Mining = iron pickaxe, `\ue011` Woodcutting = iron axe; bitmap height 8, ascent 7). Drawn from `iron_pickaxe` / `iron_axe` shrunk to 8×8: same 45° handle in vanilla stick brown, iron head (pickaxe: arc with the long prong down the right; axe: wedge blade on the upper-left of the handle's top). Generator: `JOB_SHAPES` in `tools/texture-gen/v3/icons.py`. In code: `Glyphs.withJobIcon(jobId, text)` = icon + space + text, used on the Job XP action bar and the Job level-up subtitle. A Job with no icon yet shows its text alone; a new Job = one line in `JOB_SHAPES` and one in `Glyphs.JOBS`. Concepts: Design canvas "Rune — Gear loadout & icônes de Jobs" (https://claude.ai/artifact/AkfAwgEqUTW4SbcvGaWeLX).
+- Farming icon (``): a mini iron hoe (flat blade hooking down on the left, same 45° handle as the other Job icons).
 ## Blueprint (2026-11-28)
 A Blueprint is never drawn by hand: it is the paper plus an ink drawing of the item it unlocks, so a new craftable Legendary gets its Blueprint with no new art. One `minecraft:item/generated` model, two 16×16 layers. Generator: `tools/texture-gen/v3/blueprints.py`.
 

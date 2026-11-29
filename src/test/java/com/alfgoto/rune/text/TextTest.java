@@ -105,8 +105,8 @@ class TextTest {
 
     @Test
     void aJobWithNoIconKeepsItsTextAlone() {
-        Component text = Component.text("Farming");
-        assertEquals(text, Glyphs.withJobIcon("farming", text));
+        Component text = Component.text("Fishing");
+        assertEquals(text, Glyphs.withJobIcon("fishing", text));
         assertEquals(3, Glyphs.withJobIcon("mining", text).children().size());
     }
 }

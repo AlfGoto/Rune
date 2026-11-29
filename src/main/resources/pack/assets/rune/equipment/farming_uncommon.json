@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "rune:farming_uncommon"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "rune:farming_uncommon"
+      }
+    ]
+  }
+}

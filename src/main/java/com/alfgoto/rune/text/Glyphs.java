@@ -19,7 +19,7 @@ public final class Glyphs {
     static final char FIRST_RARITY = '\ue000';
 
     /** Job icons (a mini vanilla tool each), by Job id. A Job with no icon yet has none. */
-    static final Map<String, Character> JOBS = Map.of("mining", '\ue010', "woodcutting", '\ue011');
+    static final Map<String, Character> JOBS = Map.of("mining", '\ue010', "woodcutting", '\ue011', "farming", '\ue014');
 
     public static Component glyph(char character) {
         return Component.text(character).font(FONT);
