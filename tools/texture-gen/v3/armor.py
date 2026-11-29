@@ -39,7 +39,14 @@ EXCAVATION = {  # "Vein" set: leather + earth tones, from dirt to sand to amber
     'epic': ('deepslate', 'amber', 'raw_gold'),
     'legendary': ('sand', 'gold', 'amber'),
 }
-SETS = {'mining': MINING, 'woodcutting': WOODCUTTING, 'excavation': EXCAVATION}
+FARMING = {  # "Bounty" set (docs/jobs/farming.md): leather + straw, then green cloth, golden carrot, vines, a harvest crown
+    'common': ('leather', None, 'wheat'),
+    'uncommon': ('chain', 'leaves_green', 'wheat'),
+    'rare': ('iron', 'gold', 'carrot'),
+    'epic': ('diamond', 'leaves_green', 'glow_berry'),
+    'legendary': ('netherite', 'gold', 'wheat'),
+}
+SETS = {'mining': MINING, 'woodcutting': WOODCUTTING, 'excavation': EXCAVATION, 'farming': FARMING}
 JOBS = tuple(SETS)
 NAMES = {
     'mining': {
@@ -55,6 +62,13 @@ NAMES = {
         'rare': ["Geologist's Helm", "Geologist's Cuirass", "Geologist's Leggings", "Geologist's Boots"],
         'epic': ["Telluric Helm", "Telluric Cuirass", "Telluric Leggings", "Telluric Boots"],
         'legendary': ["Crown of the Deep Earth", "Heart of the Earth", "Dune Stride", "Sand Step"],
+    },
+    'farming': {
+        'common': ["Gardener's Cap", "Gardener's Vest", "Gardener's Trousers", "Gardener's Boots"],
+        'uncommon': ["Orchardist's Hat", "Orchardist's Jerkin", "Orchardist's Leggings", "Orchardist's Boots"],
+        'rare': ["Agronomist's Hood", "Agronomist's Cuirass", "Agronomist's Leggings", "Agronomist's Boots"],
+        'epic': ["Verdant Helm", "Verdant Cuirass", "Verdant Leggings", "Verdant Boots"],
+        'legendary': ["Crown of Plenty", "Mantle of the Harvest", "Meadow Stride", "Furrow Step"],
     },
     'woodcutting': {
         'common': ["Lumberjack's Cap", "Lumberjack's Vest", "Lumberjack's Trousers", "Lumberjack's Boots"],
@@ -121,6 +135,29 @@ def motif(p, job, slot, rank, acc):
             p.set(3, 10, a[2]); p.set(11, 10, a[2])
             if rank == 'legendary':
                 p.put([(3, 11), (11, 11)], a[3])
+    elif job == 'farming':
+        w, l = R('wheat'), R('leaves_green')
+        if slot == 'helmet':  # a wheat ear tucked in the band (Common: the whole cap is straw); Crown of Plenty: a wheat-sheaf crown
+            p.set(10, 5, a[3]); p.set(11, 4, a[2]); p.set(10, 4, l[2])
+            if rank == 'legendary':
+                crown(p, 'gold'); p.put([(5, 1), (7, 1), (8, 1), (10, 1)], w[3]); p.put([(6, 1), (9, 1)], w[2])
+        elif slot == 'chestplate':  # patched vest (Common), then a crop emblem on the chest
+            if rank == 'common':
+                p.put([(9, 9), (10, 9), (9, 10), (10, 10)], R('leather')[3]); p.set(10, 10, R('string')[1])
+            else:
+                p.set(7, 9, a[3]); p.set(8, 9, a[2]); p.set(7, 10, a[2]); p.set(8, 10, a[1]); p.set(8, 8, l[2])
+            if rank == 'legendary':  # Mantle of the Harvest: crops spilling over the shoulders
+                p.put([(2, 3), (13, 3)], w[3]); p.put([(3, 4), (12, 4)], R('carrot')[2]); p.put([(2, 5), (13, 5)], R('apple')[2])
+                p.put([(3, 3), (12, 3)], l[2])
+        elif slot == 'leggings':  # knee patches; Meadow Stride: a four-leaf clover on each knee
+            p.set(4, 8, a[2]); p.set(10, 8, a[2])
+            if rank == 'legendary':
+                for x in (4, 10):
+                    p.put([(x, 8), (x + 1, 9), (x - 1, 9) if x == 4 else (x + 1, 9), (x, 10)], l[2]); p.set(x, 9, l[3])
+        elif slot == 'boots':  # mud on the toes; Furrow Step: a sprout at the top of each boot
+            p.set(3, 10, a[2]); p.set(11, 10, a[2])
+            if rank == 'legendary':
+                p.put([(3, 3), (11, 3)], l[2]); p.put([(2, 2), (12, 2)], l[3]); p.put([(4, 2), (10, 2)], l[2])
     else:
         if slot == 'helmet':
             p.set(5, 5, a[2]); p.set(4, 5, a[1]); p.set(5, 4, a[3])  # leaf / sprig on the side
@@ -150,6 +187,8 @@ def crown(p, mat):
 
 def build_icon(job, rank, slot):
     base_mat, trim_mat, acc = SETS[job][rank]
+    if (job, rank, slot) == ('farming', 'common', 'helmet'):
+        base_mat = 'wheat'  # Gardener's Cap: a straw cap
     p = base(slot, base_mat)
     if trim_mat:
         trim(p, slot, trim_mat)

@@ -28,6 +28,10 @@ Validated on texture batch v2: pickaxes, axes, components, menu icons, first two
 - Rune items that are not tools, armor or Finds live in `v3/items.py`.
 - Everflow Bucket: the vanilla water bucket with a pale blue-ice rim, brighter water, a white glint and two extra highlights on the bucket (Epic, no gold).
 
+## Bounty armor (Farming, 2026-11-29)
+- `armor.py`, `FARMING`: Common leather with a straw cap and a patched vest; Uncommon chainmail + green cloth trim; Rare iron + gold trim, golden-carrot emblem; Epic diamond + vine trim; Legendary netherite + gold: a wheat-sheaf crown, crops spilling over the mantle's shoulders, a clover on each knee, a sprout on each boot.
+- Worn layers `rune:farming_<rarity>` are the base material, like the other sets.
+
 ## Fanciness ladder (same for every Job)
 | Rarity | What it adds |
 |---|---|
