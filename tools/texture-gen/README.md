@@ -12,7 +12,7 @@ MC_ASSETS=/path/to/26.x/assets/minecraft/textures python3 tools/texture-gen/expo
 - `pix.py`: 16×16 helper (remap, tint, ASCII grids, sprite sheets). Finds vanilla textures in `node_modules/minecraft-assets` or `$MC_ASSETS_26`.
 - `palettes.py`: one ramp `[dark, mid, light, highlight]` per material, sampled from a vanilla texture. A colour change is a one-line edit.
 - `kit.py`: vanilla pickaxe/axe templates and the Tinkers-style parts (head, knot, grip, pommel, finial, band, double-bit) + the Rarity ladder.
-- `tools.py`: declarative list of pickaxes and axes (`PICKAXES`, `AXES`), relic post-effects.
+- `tools.py`: declarative list of pickaxes, axes, shovels and hoes (`PICKAXES`, `AXES`, `SHOVELS`, `HOES`), relic post-effects.
 - `components.py`: the 7 shared components as ASCII grids.
 - `armor.py`: 2 Jobs × 5 Rarities × 4 slots of icons on the vanilla armor templates, plus one worn-layer pair per set.
 - `runes.py`: Runes as layers (stone per Rarity, logo per Rune, socket per variant, Roman Rank numeral), Legendary sparkles animation. Rules: `docs/art-direction.md`, "Runes".

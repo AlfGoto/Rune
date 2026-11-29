@@ -203,7 +203,7 @@ def main():
         os.makedirs(os.path.join(PACK, d), exist_ok=True)
     lines = []
     # tools (handheld)
-    for kind, specs in (('pickaxe', tools.PICKAXES), ('axe', tools.AXES), ('shovel', tools.SHOVELS)):
+    for kind, specs in (('pickaxe', tools.PICKAXES), ('axe', tools.AXES), ('shovel', tools.SHOVELS), ('hoe', tools.HOES)):
         for spec in specs:
             lines += item_files(spec[0], tools.build(kind, spec).im, 'minecraft:item/handheld')
     # components (generated)
