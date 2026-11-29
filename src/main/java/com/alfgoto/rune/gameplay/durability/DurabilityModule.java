@@ -25,5 +25,10 @@ public final class DurabilityModule implements RuneModule {
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),
                 () -> ThreadLocalRandom.current().nextDouble()));
+        ctx.plugin().getServer().getScheduler().runTaskTimer(
+                ctx.plugin(),
+                new DarknessRepair(ctx.plugin(), ctx.get(ItemRegistry.class), ctx.get(ToolLoadout.class)),
+                DarknessRepair.PERIOD_TICKS,
+                DarknessRepair.PERIOD_TICKS);
     }
 }

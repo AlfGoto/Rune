@@ -7,6 +7,7 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.MultiBreak;
 import com.alfgoto.rune.gameplay.veins.TunnelScan;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -27,13 +28,17 @@ import org.bukkit.util.Vector;
 
 /**
  * The Tunneler Pickaxe Trait (docs/jobs/mining.md): mining a block with a tool that has the {@code tunneler}
- * effect also mines the 3x3 square around it, facing the side the player mined. Only blocks a pickaxe mines are
- * taken (never bedrock). The 8 extra blocks go through {@link MultiBreak}, so each gives full Job XP, a Cache
- * roll and wears the tool.
+ * effect also mines the 3x3 square around it, facing the side the player mined. With the Starbreaker's
+ * {@code starbreaker} effect the square is 5x5, and when the player mines forward (a side face, not up or down)
+ * it is centered on the block above the mined one, so a 5x5 tunnel needs no aiming at the upper row.
+ * Only blocks a pickaxe mines are taken (never bedrock). The extra blocks go through {@link MultiBreak}, so
+ * each gives full Job XP, a Cache roll and wears the tool.
  */
 final class TunnelerListener implements Listener {
 
     static final String EFFECT_ID = "tunneler";
+    /** The Starbreaker Relic's Trait flag: the same tunnel, 5x5 (docs/jobs/mining.md). */
+    static final String WIDE_EFFECT_ID = "starbreaker";
 
     private final ItemRegistry items;
     private final ToolLoadout loadout;
@@ -68,13 +73,27 @@ final class TunnelerListener implements Listener {
             return;
         }
         BlockFace face = faces.remove(event.player().getUniqueId());
-        if (Stacking.total(EFFECT_ID, loadout.sources(event.item(), event.player())) <= 0) {
+        var sources = loadout.sources(event.item(), event.player());
+        int radius = Stacking.total(WIDE_EFFECT_ID, sources) > 0 ? 2 : 1;
+        if (radius == 1 && Stacking.total(EFFECT_ID, sources) <= 0) {
             return;
         }
         if (face == null) {
             face = lookFace(event.player());
         }
-        List<Block> square = TunnelScan.square(event.block(), face, TunnelerListener::isMineable);
+        Block mined = event.block();
+        List<Block> square;
+        if (radius == 2 && face.getModY() == 0) {
+            // Starbreaker mining forward: 5x5 around the block above (it holds the block above, not the mined one).
+            Block center = mined.getRelative(BlockFace.UP);
+            square = new ArrayList<>(TunnelScan.square(center, face, radius, TunnelerListener::isMineable));
+            if (isMineable(center)) {
+                square.add(center);
+            }
+            square.remove(mined);
+        } else {
+            square = TunnelScan.square(mined, face, radius, TunnelerListener::isMineable);
+        }
         multiBreak.breakAll(event.player(), square, tool -> items.of(tool).isPresent() && !isBroken.test(tool));
     }
 
