@@ -58,7 +58,7 @@ _Avoid_: enchantment
 
 **Rank** — A Rune's upgrade level. Three identical Runes of rank N combine at a smithing table into one of rank N+1. Each Rune has its own **Max Rank**, set by what makes sense for its effect; a Rune can also have no Max Rank (e.g. Deepstride), since each Rank costs three times more than the last. A Rune's value is a **base value** plus a **fixed step per Rank** (e.g. 5%, +5 per Rank: 5, 10, 15…). With no Max Rank the value keeps growing with no limit; going far past what is useful is allowed. The Max Rank is checked when ranking up, never at run time.
 
-**Rune description** — The line(s) in a Rune's tooltip that say its exact change at the item's Rank ("Mines 16% faster"). It is a lang template with named placeholders (`{value}`, `{cooldown}`…) filled from the Rune's values and `config.yml`, wrapped to 160 px per language. A Rune with no description key shows none.
+**Rune description** — The line(s) in a Rune's tooltip that say its exact change at the item's Rank ("Mines 16% faster"). It is a lang template with named placeholders (`{value}`, `{cooldown}`…) filled from the Rune's values and `config.yml`, wrapped to 160 px per language. A Rune with no description key shows none, but every registered non-test Rune must have one (a test checks it, in EN and FR, and that it wraps to 2 lines at most). Variant Runes (Specialist, Affinity, Sanctuary) share one template per family, with `{target}` (the ore, wood or Place name) as an extra placeholder.
 
 **Trait description** — The line(s) right under `Trait: <name>` on a Rune Tool or Rune Armor piece that say what the Trait does, with its numbers from `config.yml` ("Mines 15% faster, 100 durability"). Same engine as a Rune description (key `rune.trait.<id>.desc`). It says drawbacks too, and the rule and max of a Trait that changes in play.
 
@@ -81,6 +81,9 @@ _Avoid_: enchantment
 **Loot Table** — A named weighted list of rewards (Runes, items, Job XP, Account XP, Reroll Tokens). A Rarity (Cache Rarity or Quest Tier) shifts its odds and how many times it is rolled. Rolling gives nothing by itself: it returns the results, and the caller gives them. Details in `docs/rewards.md`. Test with `/rune loot roll <table> [rarity] [job]`.
 
 **Rune Codex** — The item every player carries that opens the Rune menus (Jobs, Quests, Runes).
+
+**Drawn menu** — How every Rune menu with a fixed layout looks: the whole window is a picture drawn for it, not a chest grid. The Rune Codex is an open book, the Runes page an altar, Quests a set of cards in the Tier colour, Jobs a wall of job cards, the Cache reel a vault. Buttons are part of the picture; invisible items over them carry the click and the tooltip. Live text, numbers, bars and images (a filling orb, a card in the Tier colour) are drawn too, in the player's language. A new menu should be designed freely around what it shows, then laid on the slot grid only for its clicks. How it works: `docs/art-direction.md`, "Menus".
+_Avoid_: glass-pane borders, plain chest grids for a menu with a fixed layout
 
 **Unlock Tree** — Rune's tab in the vanilla advancement screen (`L` key). One horizontal line per Job, one node per Job Level that unlocks something (recipe, Blueprint, Milestone Cache). Display only: Job Level is the source of truth.
 _Avoid_: skill tree (Job Levels never give passive stats)

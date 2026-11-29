@@ -535,6 +535,20 @@ traits:
     range: 12
     tree_cap: 300
     cooldown_seconds: 8
+  # Worldfeller (Fused Relic): range = cone length (blocks), half_angle_degrees = cone half width, tree_cap = cap
+  # on the blocks of each tree, max_blocks = cap on the blocks of one use, cooldown_seconds, magnet_radius = radius
+  # (blocks) in which the drops are pulled to the inventory
+  worldfeller:
+    range: 16
+    half_angle_degrees: 30
+    tree_cap: 300
+    max_blocks: 1500
+    cooldown_seconds: 12
+    magnet_radius: 32
+  # Grovewarden: effect levels while held in a forest Place (1 = I, 2 = II)
+  forest_guard:
+    regeneration_level: 2
+    resistance_level: 1
   # Creaking Axe: radius (blocks) in which mobs can freeze; min_dot = how centred in the view (1 = dead centre)
   freeze_gazers:
     radius: 24

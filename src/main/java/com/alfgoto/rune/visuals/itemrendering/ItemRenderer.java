@@ -227,11 +227,17 @@ public final class ItemRenderer implements ItemRedrawer {
      * has no description key, or if the template uses a value the Rune does not provide (logged at startup).
      */
     private static List<Component> description(Rune rune, int rank) {
-        return describe("rune.item." + rune.id() + ".desc", rune.descriptionValues(rank));
+        return describe(rune.descriptionKey(), rune.descriptionValues(rank), rune.descriptionTarget().orElse(null));
     }
 
     /** The lines of the description template {@code key} filled with {@code values}; empty if it cannot be. */
     private static List<Component> describe(String key, Map<String, Double> values) {
+        return describe(key, values, null);
+    }
+
+    /** Same, and {@code {target}} (if any) is the translation of {@code targetKey}. */
+    private static List<Component> describe(
+            String key, Map<String, Double> values, @org.jspecify.annotations.Nullable String targetKey) {
         Optional<LoreLines.Wrapped> found = LoreLines.find(key);
         if (found.isEmpty()) {
             return List.of();
@@ -239,6 +245,10 @@ public final class ItemRenderer implements ItemRedrawer {
         LoreLines.Wrapped wrapped = found.get();
         List<Component> args = new ArrayList<>();
         for (String name : wrapped.placeholders()) {
+            if (name.equals("target") && targetKey != null) {
+                args.add(Component.translatable(targetKey).color(NamedTextColor.WHITE));
+                continue;
+            }
             Double value = values.get(name);
             if (value == null) {
                 return List.of();

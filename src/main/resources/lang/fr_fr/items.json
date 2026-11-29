@@ -168,5 +168,9 @@
   "rune.item.creaking_axe": "Hache du Grinçant",
   "rune.trait.creaking_axe": "Tenue en main, les monstres que vous regardez se figent",
   "rune.item.motherroot": "Racine-Mère",
-  "rune.trait.motherroot": "Chaque arbre abattu repousse aussitôt (moins d'XP)"
+  "rune.trait.motherroot": "Chaque arbre abattu repousse aussitôt (moins d'XP)",
+  "rune.item.worldfeller": "Fléau des forêts",
+  "rune.trait.worldfeller": "Clic en l'air : une vague de crocs abat tous les arbres d'un cône · les objets vont dans l'inventaire",
+  "rune.item.grovewarden": "Gardien du Bosquet",
+  "rune.trait.grovewarden": "Régénération II et Résistance I en forêt · les monstres que vous regardez se figent · les arbres abattus repoussent"
 }

@@ -979,6 +979,16 @@
       "level": 25,
       "unlocks": [
         {
+          "id": "worldfeller",
+          "kind": "recipe",
+          "name": "Worldfeller"
+        },
+        {
+          "id": "grovewarden",
+          "kind": "recipe",
+          "name": "Grovewarden"
+        },
+        {
           "id": "epic",
           "kind": "milestone_cache",
           "name": "Epic"

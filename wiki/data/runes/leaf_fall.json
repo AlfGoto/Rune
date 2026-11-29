@@ -10,16 +10,19 @@
   "ranks": [
     {
       "capacityCost": 2,
+      "description": "Breaking a log makes the leaves fall within 2 blocks",
       "rank": 1,
       "value": 2
     },
     {
       "capacityCost": 3,
+      "description": "Breaking a log makes the leaves fall within 4 blocks",
       "rank": 2,
       "value": 4
     },
     {
       "capacityCost": 4,
+      "description": "Breaking a log makes the leaves fall within 6 blocks",
       "rank": 3,
       "value": 6
     }

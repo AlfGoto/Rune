@@ -10,16 +10,19 @@
   "ranks": [
     {
       "capacityCost": 2,
+      "description": "10% more apples and saplings from leaves",
       "rank": 1,
       "value": 10
     },
     {
       "capacityCost": 3,
+      "description": "20% more apples and saplings from leaves",
       "rank": 2,
       "value": 20
     },
     {
       "capacityCost": 4,
+      "description": "30% more apples and saplings from leaves",
       "rank": 3,
       "value": 30
     }

@@ -22,6 +22,20 @@ class RelicTraitsTest {
     }
 
     @Test
+    void theConeHoldsWhatIsAheadWithinRangeAndAngle() {
+        assertTrue(RelicTraits.inCone(0, 1, 0, 10, 16, 30));
+        assertTrue(RelicTraits.inCone(0, 1, 5, 10, 16, 30));
+        assertTrue(RelicTraits.inCone(0, 1, 0, 0, 16, 30));
+    }
+
+    @Test
+    void theConeLeavesOutWhatIsTooFarTooWideOrBehind() {
+        assertFalse(RelicTraits.inCone(0, 1, 0, 17, 16, 30));
+        assertFalse(RelicTraits.inCone(0, 1, 10, 5, 16, 30));
+        assertFalse(RelicTraits.inCone(0, 1, 0, -5, 16, 30));
+    }
+
+    @Test
     void aMobOnTheSpotCountsAsLookedAt() {
         assertTrue(RelicTraits.looksAt(LOOK, new double[] {0, 0, 0}, 0.9));
     }

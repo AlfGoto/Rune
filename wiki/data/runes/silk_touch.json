@@ -12,6 +12,7 @@
   "ranks": [
     {
       "capacityCost": 5,
+      "description": "Blocks drop as they are. No Fortune, Smelt or Ore Bloom",
       "rank": 1,
       "value": 1
     }

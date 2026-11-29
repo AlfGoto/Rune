@@ -327,6 +327,17 @@ public final class CoreItemsModule implements RuneModule {
                 Map.of("radius", config.traitNumber("freeze_gazers", "radius", 24)),
                 TraitBinding.always(RelicTraits.FREEZE_GAZERS, 1));
         axe(items, "motherroot", Rarity.LEGENDARY, TraitBinding.always(RelicTraits.REGROW, 1));
+
+        // Fused Relics (docs/jobs/woodcutting.md): Legendary, no Blueprint, made from two Relics.
+        // Worldfeller: a wave of fangs fells every tree in a cone; the drops go straight to the inventory.
+        axe(items, "worldfeller", Rarity.LEGENDARY,
+                TraitBinding.always(RelicTraits.FANG_WAVE, 1),
+                TraitBinding.always(MagnetListener.ID, config.traitNumber("worldfeller", "magnet_radius", 32)));
+        // Grovewarden: forest regeneration and resistance, frozen gazers, instant regrowth.
+        axe(items, "grovewarden", Rarity.LEGENDARY,
+                TraitBinding.always(RelicTraits.FOREST_GUARD, 1),
+                TraitBinding.always(RelicTraits.FREEZE_GAZERS, 1),
+                TraitBinding.always(RelicTraits.REGROW, 1));
     }
 
     /**

@@ -15,7 +15,37 @@ public final class RelicTraits {
     /** Motherroot: every Felled Tree regrows at once, as if bone-mealed (x0.25 XP). The value is 1 (on). */
     public static final String REGROW = "regrow";
 
+    /** Worldfeller: a click in air sends a wave of evoker fangs that fells every tree in a cone. The value is 1 (on). */
+    public static final String FANG_WAVE = "fang_wave";
+
+    /** Grovewarden: Regeneration II and Resistance I in forest Places while held. The value is 1 (on). */
+    public static final String FOREST_GUARD = "forest_guard";
+
     private RelicTraits() {}
+
+    /**
+     * Whether a block at the horizontal offset ({@code dx}, {@code dz}) from the player is in the cone that opens
+     * in the horizontal direction ({@code lookX}, {@code lookZ}).
+     *
+     * @param range the cone length in blocks (blocks further away are out)
+     * @param halfAngleDegrees the angle between the look and the cone's edge
+     */
+    public static boolean inCone(
+            double lookX, double lookZ, double dx, double dz, double range, double halfAngleDegrees) {
+        double distance = Math.sqrt(dx * dx + dz * dz);
+        if (distance > range) {
+            return false;
+        }
+        if (distance < 1.0E-6) {
+            return true;
+        }
+        double lookLength = Math.sqrt(lookX * lookX + lookZ * lookZ);
+        if (lookLength < 1.0E-6) {
+            return false;
+        }
+        double cos = (lookX * dx + lookZ * dz) / (lookLength * distance);
+        return cos >= Math.cos(Math.toRadians(halfAngleDegrees));
+    }
 
     /**
      * Whether a mob at {@code toMob} (a vector from the player's eyes) is in the player's view cone.
