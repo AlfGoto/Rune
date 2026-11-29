@@ -115,16 +115,6 @@ abstract class LoadoutMenu extends Menu {
         return Map.of();
     }
 
-    /** A short mark drawn on the socket of {@code index} (from 0), or null for a plain slot. */
-    protected String marker(int index) {
-        return null;
-    }
-
-    /** Extra tooltip lines of the slot {@code index} (from 0). */
-    protected List<Component> slotNotes(int index) {
-        return List.of();
-    }
-
     @Override
     protected int backSlot() {
         return BACK_SLOT;
@@ -175,19 +165,6 @@ abstract class LoadoutMenu extends Menu {
         }
         canvas.image(MenuImage.orb(used, max), ORB_X)
                 .text(88, 48, used + "/" + max, NamedTextColor.WHITE, MenuFont.SHADOW, Align.CENTER, 29);
-        for (int i = 0; i < slots; i++) {
-            String mark = marker(i);
-            if (mark != null) {
-                int socket = SOCKETS[i];
-                if (sealedSockets() && socket / 9 == 0) {
-                    // Active Slots are the first sockets (top row): the gold ring image sits at that row.
-                    canvas.image(MenuImage.GEAR_ACTIVE, 7 + 18 * (socket % 9) - 1);
-                }
-                canvas.text(7 + 18 * (socket % 9) + 2, 18 + 18 * (socket / 9) + 2, mark, NamedTextColor.GOLD,
-                        MenuFont.SHADOW, Align.LEFT);
-            }
-        }
-
         List<Stored> stored = new ArrayList<>(inventoryRunes().values());
         int pages = Math.max(1, (stored.size() + PAGE_SIZE - 1) / PAGE_SIZE);
         page = Math.max(0, Math.min(page, pages - 1));
@@ -218,7 +195,7 @@ abstract class LoadoutMenu extends Menu {
                 Button.EMPTY,
                 Text.translatable("rune.menu.runes.empty_slot", "Empty slot %s", Component.text(slot))
                         .color(NamedTextColor.DARK_GRAY),
-                slotNotes(slot - 1),
+                List.of(),
                 p -> {});
     }
 
@@ -233,15 +210,6 @@ abstract class LoadoutMenu extends Menu {
 
     private Button installedButton(ToolLoadout.Installed entry, int slot) {
         ItemStack icon = runes.create(entry.rune(), shownRank(entry.rune(), entry.rank()));
-        List<Component> notes = slotNotes(slot - 1);
-        if (!notes.isEmpty()) {
-            icon.editMeta(meta -> {
-                List<Component> lore = meta.lore() == null ? new ArrayList<>() : new ArrayList<>(meta.lore());
-                lore.add(Component.empty());
-                notes.forEach(note -> lore.add(note.decoration(TextDecoration.ITALIC, false)));
-                meta.lore(lore);
-            });
-        }
         withHint(icon, Text.translatable("rune.menu.runes.click_remove", "Click to remove")
                 .color(NamedTextColor.YELLOW));
         return new Button(icon, p -> remove(slot));
@@ -320,6 +288,8 @@ abstract class LoadoutMenu extends Menu {
                     "Not enough Capacity: this Rune costs %s, %s left.",
                     Component.text(runes.capacityCost(rune, rank)),
                     Component.text(Math.max(0, capacity() - used())));
+            case ALREADY_INSTALLED -> error(
+                    "rune.menu.already_installed", "This Rune is already installed. Rank it up for more.");
             default -> cannotMessage();
         };
     }

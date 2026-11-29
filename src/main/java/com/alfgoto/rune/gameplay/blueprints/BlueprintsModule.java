@@ -2,6 +2,8 @@ package com.alfgoto.rune.gameplay.blueprints;
 
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.foundations.triggers.Triggers;
+import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.crafting.CraftingModule;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.items.GiveSubcommand;
@@ -31,7 +33,7 @@ public final class BlueprintsModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, CraftingModule.class, JobsModule.class, RunesModule.class);
+        return Set.of(ItemsModule.class, CraftingModule.class, JobsModule.class, RunesModule.class, TriggersModule.class);
     }
 
     @Override
@@ -43,6 +45,7 @@ public final class BlueprintsModule implements RuneModule {
         book.setBlueprintCheck(blueprints::isUnlocked);
         ctx.get(GiveSubcommand.class).addVariant(new GiveBlueprintVariant(blueprints));
         ctx.get(IndestructibleItems.class).protect(stack -> blueprints.idOf(stack).isPresent());
+        ctx.get(Triggers.class).addOffHandItem(stack -> blueprints.idOf(stack).isPresent());
         ctx.listen(new BlueprintListener(blueprints));
         BlueprintMilestones milestones = new BlueprintMilestones(
                 blueprints, ctx.config().blueprints(), ctx.get(JobProgress.class), ctx.get(JobRegistry.class), BACKFILL_IDS);

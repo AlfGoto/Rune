@@ -40,7 +40,7 @@ public final class CoreRunesModule implements RuneModule {
                         effect.with(5, 5, 4),
                         Set.of(Fit.PLAYER, Fit.PICKAXE)));
         // The test Active Rune does nothing but start its cooldown (10 s, 2 s less per Rank), so the Active
-        // Slots and the action bar can be tested: /rune debug install test_active_rune, then click in air.
+        // Slots and the action bar can be tested: /rune debug install test_active_rune, then right-click.
         Effect<RuneClickEvent> active = ctx.get(EffectRegistry.class)
                 .register(Effect.builder("test_active_rune", EffectTriggers.CLICK).does(context -> {}));
         ctx.get(RuneRegistry.class)
@@ -66,7 +66,7 @@ public final class CoreRunesModule implements RuneModule {
 
         // Ore Runes (docs/jobs/mining.md), pickaxe only. Ore Sense is shown by visuals.reveal.OreSenseListener
         // and Ore Bloom is done by OreBloomListener.
-        configuredRune(ctx, "ore_sense", Rarity.UNCOMMON, Set.of(Fit.PICKAXE));
+        configuredRune(ctx, "ore_sense", Rarity.UNCOMMON, Set.of(Fit.PICKAXE), "radius", "seconds");
         configuredRune(ctx, "ore_bloom", Rarity.EPIC, Set.of(Fit.PICKAXE));
     }
 
@@ -74,7 +74,8 @@ public final class CoreRunesModule implements RuneModule {
      * Registers a Rune whose effect id is its id, with base, growth and Max Rank read from config ("runes").
      * A missing number logs an error and the Rune is not registered.
      */
-    private static void configuredRune(RuneContext ctx, String id, Rarity rarity, Set<Fit> fits) {
+    private static void configuredRune(
+            RuneContext ctx, String id, Rarity rarity, Set<Fit> fits, String... descriptionConfigKeys) {
         var config = ctx.config();
         var base = config.runeNumber(id, "base");
         var perRank = config.runeNumber(id, "per-rank");
@@ -89,10 +90,20 @@ public final class CoreRunesModule implements RuneModule {
                         // The drops are changed by gameplay.drops; this Effect only names the value.
                         .does(context -> {}));
         int max = (int) Math.max(1, maxRank.getAsDouble());
-        ctx.get(RuneRegistry.class)
-                .register(new Rune(
-                        new RuneItem(id, rarity, Material.PAPER, id),
-                        effect.with(base.getAsDouble(), perRank.getAsDouble(), max),
-                        fits));
+        Rune rune = new Rune(
+                new RuneItem(id, rarity, Material.PAPER, id),
+                effect.with(base.getAsDouble(), perRank.getAsDouble(), max),
+                fits);
+        // Extra numbers the description uses (a radius, a duration), read from the same config section.
+        for (String key : descriptionConfigKeys) {
+            var number = config.runeNumber(id, key);
+            if (number.isEmpty()) {
+                ctx.logger().severe("Config 'runes." + id + "." + key + "' is missing: the description of '" + id
+                        + "' cannot show it.");
+                continue;
+            }
+            rune.withDescriptionValue(key, RankValues.of(number.getAsDouble(), 0));
+        }
+        ctx.get(RuneRegistry.class).register(rune);
     }
 }

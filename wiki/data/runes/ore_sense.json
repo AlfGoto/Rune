@@ -10,16 +10,19 @@
   "ranks": [
     {
       "capacityCost": 2,
+      "description": "5% chance to outline ores within 8 blocks for 5 s",
       "rank": 1,
       "value": 5
     },
     {
       "capacityCost": 3,
+      "description": "10% chance to outline ores within 8 blocks for 5 s",
       "rank": 2,
       "value": 10
     },
     {
       "capacityCost": 4,
+      "description": "15% chance to outline ores within 8 blocks for 5 s",
       "rank": 3,
       "value": 15
     }

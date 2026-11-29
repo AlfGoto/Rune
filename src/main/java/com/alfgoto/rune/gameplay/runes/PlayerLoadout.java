@@ -17,6 +17,9 @@ import java.util.UUID;
  * so they belong to the player, not to an item: dying does not touch them. Slots are positions from 1;
  * uninstalling moves the next Runes up. Installing and uninstalling are free and possible anytime.
  *
+ * <p>A Loadout holds one copy of each Rune: installing a Rune that is already there is refused
+ * ({@link ToolLoadout.Result#ALREADY_INSTALLED}). Loadouts saved before this rule keep their duplicates.
+ *
  * <p>If the Account Level goes down, the installed Runes stay, even if they now cost more than the
  * Capacity: only new installs are checked.
  */
@@ -88,6 +91,9 @@ public final class PlayerLoadout {
             return ToolLoadout.Result.BAD_RANK;
         }
         List<ToolLoadout.Installed> list = installed(player);
+        if (ToolLoadout.hasRune(list, rune)) {
+            return ToolLoadout.Result.ALREADY_INSTALLED;
+        }
         if (list.size() >= SLOTS) {
             return ToolLoadout.Result.NO_FREE_SLOT;
         }

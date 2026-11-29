@@ -113,27 +113,27 @@ class RuneArmorTest {
         Rune boots = rune("light_step", Rarity.COMMON, Fit.BOOTS);
         Rune pickaxe = rune("ore_sense", Rarity.COMMON, Fit.PICKAXE);
 
-        assertEquals(Result.INSTALLED, loadout.install(helmet, player, 1));
+        // A PLAYER Rune never goes in armor; only Runes whose Fits name the piece do.
+        assertEquals(Result.DOES_NOT_FIT, loadout.install(helmet, player, 1));
         assertEquals(Result.INSTALLED, loadout.install(helmet, helmetOnly, 2));
         assertEquals(Result.DOES_NOT_FIT, loadout.install(helmet, boots, 1));
         assertEquals(Result.DOES_NOT_FIT, loadout.install(helmet, pickaxe, 1));
-        assertEquals(1 + 2, loadout.used(helmet));
+        assertEquals(2, loadout.used(helmet));
         assertEquals(10, loadout.capacity(helmet));
-        assertEquals(2, loadout.installed(helmet.clone()).size());
-        assertEquals(10.0, loadout.total(helmet, "speed"));
+        assertEquals(1, loadout.installed(helmet.clone()).size());
         assertEquals(20.0, loadout.total(helmet, "night_sight"));
 
-        assertEquals(1, loadout.uninstall(helmet, 1).orElseThrow().rank());
-        assertEquals(1, loadout.installed(helmet).size());
+        assertEquals(2, loadout.uninstall(helmet, 1).orElseThrow().rank());
+        assertEquals(0, loadout.installed(helmet).size());
     }
 
     @Test
     void armorLoadoutHonoursSlotsAndCapacity() {
         ItemStack helmet = items.create(piece("c_helmet", Rarity.COMMON, ArmorKind.HELMET), 1); // 1 slot, Capacity 3
-        Rune speed = rune("speed", Rarity.COMMON, Fit.PLAYER);
+        Rune speed = rune("speed", Rarity.COMMON, Fit.HELMET);
         assertEquals(Result.OVER_CAPACITY, loadout.install(helmet, speed, 5)); // cost 1 + 4 = 5 > 3
         assertEquals(Result.INSTALLED, loadout.install(helmet, speed, 1));
-        assertEquals(Result.NO_FREE_SLOT, loadout.install(helmet, speed, 1));
+        assertEquals(Result.NO_FREE_SLOT, loadout.install(helmet, rune("speed_b", Rarity.COMMON, Fit.HELMET), 1));
     }
 
     @Test

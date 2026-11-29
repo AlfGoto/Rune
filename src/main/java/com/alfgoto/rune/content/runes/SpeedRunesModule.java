@@ -23,6 +23,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import com.alfgoto.rune.gameplay.effects.RankValues;
+import org.jspecify.annotations.Nullable;
 import org.bukkit.Material;
 
 /**
@@ -78,7 +80,9 @@ public final class SpeedRunesModule implements RuneModule {
                 Rarity.COMMON,
                 config.hastePerRank(),
                 config.hasteMaxRank(),
-                Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL));
+                Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL),
+                null,
+                null);
 
         // Specialist: on one ore. Pickaxe only.
         for (Map.Entry<String, Set<Material>> ore : ORES.entrySet()) {
@@ -91,7 +95,9 @@ public final class SpeedRunesModule implements RuneModule {
                     Rarity.COMMON,
                     config.specialistPerRank(),
                     config.specialistMaxRank(),
-                    Set.of(Fit.PICKAXE));
+                    Set.of(Fit.PICKAXE),
+                    "specialist_ore",
+                    "rune.target.ore." + ore.getKey());
         }
 
         // Affinity: while the player stands in one Place. Pickaxe in cave and mining Places, axe in forest Places.
@@ -107,7 +113,9 @@ public final class SpeedRunesModule implements RuneModule {
                     Rarity.UNCOMMON,
                     config.affinityPerRank(),
                     config.affinityMaxRank(),
-                    FOREST_PLACES.contains(place) ? Set.of(Fit.AXE) : Set.of(Fit.PICKAXE));
+                    FOREST_PLACES.contains(place) ? Set.of(Fit.AXE) : Set.of(Fit.PICKAXE),
+                    "affinity",
+                    "rune.place." + place);
         }
 
         deepstride(ctx, runes, effects, speed);
@@ -134,9 +142,10 @@ public final class SpeedRunesModule implements RuneModule {
         Effect<RuneBlockBreakEvent> effect =
                 effects.register(Effect.builder("deepstride", EffectTriggers.BLOCK_BREAK).does(context -> {}));
         runes.register(new Rune(
-                new RuneItem("deepstride", Rarity.UNCOMMON, Material.PAPER, "deepstride"),
-                effect.with(base.getAsDouble(), perRank.getAsDouble()),
-                Set.of(Fit.PICKAXE)));
+                        new RuneItem("deepstride", Rarity.UNCOMMON, Material.PAPER, "deepstride"),
+                        effect.with(base.getAsDouble(), perRank.getAsDouble()),
+                        Set.of(Fit.PICKAXE))
+                .withDescriptionValue("speed", RankValues.of(bonus, 0)));
     }
 
     private static void register(
@@ -146,14 +155,19 @@ public final class SpeedRunesModule implements RuneModule {
             Rarity rarity,
             double perRank,
             int maxRank,
-            Set<Fit> fits) {
+            Set<Fit> fits,
+            @Nullable String templateId,
+            @Nullable String targetKey) {
         // The speed is applied by SpeedListener, so the Effect itself does nothing.
         Effect<RuneBlockBreakEvent> effect =
                 effects.register(Effect.builder(id, EffectTriggers.BLOCK_BREAK).does(context -> {}));
         // Model: assets/rune/items/<id>.json, layered with the Rank (docs/art-direction.md, "Runes").
-        runes.register(new Rune(
-                new RuneItem(id, rarity, Material.PAPER, id),
-                effect.with(perRank, perRank, maxRank),
-                fits));
+        Rune rune = new Rune(
+                new RuneItem(id, rarity, Material.PAPER, id), effect.with(perRank, perRank, maxRank), fits);
+        if (templateId != null && targetKey != null) {
+            // Variants share one description template; {target} is the ore or the Place.
+            rune.withDescriptionTemplate(templateId, targetKey);
+        }
+        runes.register(rune);
     }
 }

@@ -41,7 +41,19 @@ java {
 
 tasks {
     test {
-        useJUnitPlatform()
+        useJUnitPlatform {
+            // Tests that enable every module (like the wiki export) leave MockBukkit state behind that breaks
+            // the tests after them, so they run in their own JVM, right after this task.
+            excludeTags("everything-enabled")
+        }
+        finalizedBy("testEverythingEnabled")
+    }
+    register<Test>("testEverythingEnabled") {
+        group = "verification"
+        description = "Tests that enable every module (e.g. the Rune description coverage test)."
+        testClassesDirs = sourceSets.test.get().output.classesDirs
+        classpath = sourceSets.test.get().runtimeClasspath
+        useJUnitPlatform { includeTags("everything-enabled") }
     }
     processResources {
         val props = mapOf("version" to project.version, "minecraftVersion" to minecraftVersion)

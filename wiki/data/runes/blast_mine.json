@@ -11,18 +11,21 @@
     {
       "capacityCost": 5,
       "cooldownSeconds": 30,
+      "description": "For 3 s, mined blocks blast 3×3. Cooldown 30 s",
       "rank": 1,
       "value": 1
     },
     {
       "capacityCost": 6,
       "cooldownSeconds": 20,
+      "description": "For 3 s, mined blocks blast 3×3. Cooldown 20 s",
       "rank": 2,
       "value": 2
     },
     {
       "capacityCost": 7,
       "cooldownSeconds": 10,
+      "description": "For 3 s, mined blocks blast 3×3. Cooldown 10 s",
       "rank": 3,
       "value": 3
     }

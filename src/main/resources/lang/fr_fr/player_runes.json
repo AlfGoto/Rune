@@ -1,0 +1,16 @@
+{
+  "rune.item.vitality": "Vitalité",
+  "rune.item.vitality.desc": "Ajoute {hearts} cœurs de vie maximale",
+  "rune.item.resistance_fire": "Résistance : Feu",
+  "rune.item.resistance_fire.desc": "Subit {value} % de dégâts de feu et de lave en moins",
+  "rune.item.resistance_blast": "Résistance : Explosions",
+  "rune.item.resistance_blast.desc": "Subit {value} % de dégâts d'explosion en moins",
+  "rune.item.resistance_projectile": "Résistance : Projectiles",
+  "rune.item.resistance_projectile.desc": "Subit {value} % de dégâts de projectiles en moins",
+  "rune.item.resistance_fall": "Résistance : Chutes",
+  "rune.item.resistance_fall.desc": "Subit {value} % de dégâts de chute en moins",
+  "rune.item.swiftness": "Rapidité",
+  "rune.item.swiftness.desc": "Se déplace {value} % plus vite",
+  "rune.item.double_jump": "Double saut",
+  "rune.item.double_jump.desc": "Permet un saut de plus dans les airs"
+}

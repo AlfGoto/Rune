@@ -404,6 +404,42 @@ runes:
   canopy_stride:
     base: 10
     per-rank: 10
+  # General Player Runes (docs/player-runes.md). Value = base + per-rank x (Rank - 1).
+  # Vitality: extra max health in HP (2 HP = 1 heart).
+  vitality:
+    base: 2
+    per-rank: 2
+    max-rank: 5
+  # Resistances: % less damage of one type. The total of a type is capped at 80% in code.
+  resistance_fire:
+    base: 8
+    per-rank: 8
+    max-rank: 5
+  resistance_blast:
+    base: 8
+    per-rank: 8
+    max-rank: 5
+  resistance_projectile:
+    base: 8
+    per-rank: 8
+    max-rank: 5
+  resistance_fall:
+    base: 8
+    per-rank: 8
+    max-rank: 5
+  # Swiftness: % faster movement.
+  swiftness:
+    base: 5
+    per-rank: 5
+    max-rank: 5
+  # Double Jump: value = jumps in the air. upward = vertical speed of a jump (a normal jump is 0.42);
+  # horizontal-boost = share of the current horizontal speed added on a jump (0.15 = 15% more).
+  double_jump:
+    base: 1
+    per-rank: 0
+    max-rank: 1
+    upward: 0.5
+    horizontal-boost: 0.15
   # Sanctuary: <biome> (docs/jobs/woodcutting.md). Value = Rank (base 1, +1 per Rank). Total value 1 gives
   # Regeneration I, resistance-from adds Resistance I, regeneration-2-from makes it Regeneration II.
   # effect-seconds: how long each refresh lasts (the effect ends this long after leaving the biome).
@@ -584,7 +620,7 @@ traits:
     interval-seconds: 10
     seconds: 8
   # Worldheart (Fused Relic): ping-radius = sonar radius in blocks around every ore the player mines,
-  # seconds = how long that outline stays, pull-radius = range of the click in air that pulls outlined ores,
+  # seconds = how long that outline stays, pull-radius = range of the right-click that pulls outlined ores,
   # cooldown-seconds = time between two pulls (no cooldown when no outlined ore is in range)
   worldheart:
     ping-radius: 24

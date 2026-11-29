@@ -130,6 +130,14 @@ class TreefellerTest {
     }
 
     @Test
+    void aStrippedNaturalLogStillFellsTheTree() {
+        trunk(5, Material.OAK_LOG);
+        world.getBlockAt(0, 10, 0).setType(Material.STRIPPED_OAK_LOG);
+        chop(world.getBlockAt(0, 10, 0), axe(3), BreakCause.TOOL);
+        assertEquals(4, broken.size());
+    }
+
+    @Test
     void aSmallTreeIsFelledWholeAndItsCanopyJoins() {
         trunk(5, Material.BIRCH_LOG);
         world.getBlockAt(0, 15, 0).setType(Material.BIRCH_LEAVES);

@@ -98,18 +98,34 @@ class ActiveRunesTest {
     }
 
     @Test
-    void eachClickTriggersItsOwnActiveSlot() {
+    void everyActiveRuneFiresOnOneRightClickInAnySlot() {
         Player player = server.addPlayer();
         ItemStack tool = pick();
-        Rune right = activeRune("right_rune", true);
-        Rune left = activeRune("left_rune", true);
-        loadout.install(tool, right, 1); // slot 1 = right-click
-        loadout.install(tool, left, 1); // slot 2 = left-click
+        loadout.install(tool, passiveRune("passive_first"), 1);
+        loadout.install(tool, activeRune("slot_two", true), 1);
+        loadout.install(tool, activeRune("slot_three", true), 1);
 
         click(player, ClickType.RIGHT, tool);
-        assertEquals(List.of("used right_rune 10.0"), heard);
-        click(player, ClickType.LEFT, tool);
-        assertEquals(List.of("used right_rune 10.0", "used left_rune 10.0"), heard);
+        assertEquals(List.of("used slot_two 10.0", "used slot_three 10.0"), heard);
+        assertEquals(2, ran.get());
+        assertTrue(active.hasActiveRune(tool));
+    }
+
+    @Test
+    void aRuneOnCooldownDoesNotBlockTheOthers() {
+        Player player = server.addPlayer();
+        Rune first = activeRune("first_rune", true);
+        Rune second = activeRune("second_rune", true);
+        ItemStack firstOnly = pick();
+        ItemStack both = pick();
+        loadout.install(firstOnly, first, 1);
+        loadout.install(both, first, 1);
+        loadout.install(both, second, 1);
+
+        click(player, ClickType.RIGHT, firstOnly); // first_rune is now recharging
+        heard.clear();
+        click(player, ClickType.RIGHT, both);
+        assertEquals(List.of("cooldown first_rune 10.0", "used second_rune 10.0"), heard);
         assertEquals(2, ran.get());
     }
 
@@ -151,19 +167,15 @@ class ActiveRunesTest {
     }
 
     @Test
-    void onlyActiveSlotsWithActiveRunesAreTriggered() {
+    void aToolWithOnlyPassiveRunesFiresNothing() {
         Player player = server.addPlayer();
         ItemStack tool = pick();
-        loadout.install(tool, passiveRune("passive"), 1); // slot 1: passive
-        loadout.install(tool, activeRune("slot_two", true), 1); // slot 2: left
-        loadout.install(tool, activeRune("slot_three", true), 1); // slot 3: no click
+        loadout.install(tool, passiveRune("passive"), 1);
 
         click(player, ClickType.RIGHT, tool);
         assertEquals(0, ran.get());
-        click(player, ClickType.LEFT, tool);
-        assertEquals(1, ran.get());
-        assertTrue(active.inActiveSlot(tool, ClickType.RIGHT).isEmpty());
-        assertEquals("slot_two", active.inActiveSlot(tool, ClickType.LEFT).orElseThrow().rune().id());
+        assertTrue(active.activeRunes(tool).isEmpty());
+        assertTrue(!active.hasActiveRune(tool));
     }
 
     @Test

@@ -32,7 +32,9 @@ public final class Rune implements Identified {
     private final Set<Fit> fits;
     private final @Nullable Job job;
     private final @Nullable RankValues cooldown;
-    private final Map<String, RankValues> namedValues = new TreeMap<>();
+    private final Map<String, java.util.function.IntToDoubleFunction> namedValues = new TreeMap<>();
+    private String descriptionId;
+    private @Nullable String targetKey;
 
     /** A general Rune (no Job). */
     public Rune(RuneItem item, EffectBinding<?> effect, Set<Fit> fits) {
@@ -45,7 +47,7 @@ public final class Rune implements Identified {
     }
 
     /**
-     * An Active Rune: its Effect runs on a click in air from an Active Slot, then the Rune is on cooldown for
+     * An Active Rune: its Effect runs on a right-click from any slot, then the Rune is on cooldown for
      * {@code cooldownSeconds} (base + growth per Rank, in seconds).
      */
     public static Rune active(
@@ -66,6 +68,7 @@ public final class Rune implements Identified {
         this.job = job;
         this.cooldown = cooldown;
         this.item = Objects.requireNonNull(item, "item");
+        this.descriptionId = item.id();
         this.effect = Objects.requireNonNull(effect, "effect");
         Objects.requireNonNull(fits, "fits");
         if (fits.isEmpty()) {
@@ -95,7 +98,7 @@ public final class Rune implements Identified {
         return id().startsWith(TEST_PREFIX);
     }
 
-    /** True for an Active Rune: it runs on a click in air from an Active Slot and has a cooldown. */
+    /** True for an Active Rune: it runs on a right-click, from any slot, and has a cooldown. */
     public boolean isActive() {
         return cooldown != null;
     }
@@ -114,11 +117,50 @@ public final class Rune implements Identified {
      * and cannot be used as names. Call it before the Rune is registered.
      */
     public Rune withDescriptionValue(String name, RankValues values) {
+        Objects.requireNonNull(values, "values");
+        return withDescriptionValue(name, (java.util.function.IntToDoubleFunction) values::at);
+    }
+
+    /** Same as {@link #withDescriptionValue(String, RankValues)} for a value that is not linear in the Rank. */
+    public Rune withDescriptionValue(String name, java.util.function.IntToDoubleFunction valueAtRank) {
         if (!name.matches("[a-z][a-z0-9_]*") || name.equals("value") || name.equals("cooldown")) {
             throw new IllegalArgumentException("Bad description value name: " + name);
         }
-        namedValues.put(name, Objects.requireNonNull(values, "values"));
+        namedValues.put(name, Objects.requireNonNull(valueAtRank, "valueAtRank"));
         return this;
+    }
+
+    /**
+     * Makes this Rune a variant: its description is the shared template {@code rune.item.<templateId>.desc}
+     * (e.g. {@code specialist_ore}), and the placeholder {@code target} is the text of the lang key
+     * {@code targetLangKey} (an ore, a wood, a Place). Call it before the Rune is registered.
+     */
+    public Rune withDescriptionTemplate(String templateId, String targetLangKey) {
+        if (!templateId.matches("[a-z][a-z0-9_]*")) {
+            throw new IllegalArgumentException("Bad description template id: " + templateId);
+        }
+        this.descriptionId = templateId;
+        this.targetKey = Objects.requireNonNull(targetLangKey, "targetLangKey");
+        return this;
+    }
+
+    /** The lang key of this Rune's description template: its own id, or the shared template of a variant. */
+    public String descriptionKey() {
+        return "rune.item." + descriptionId + ".desc";
+    }
+
+    /** The lang key of the {@code target} text of a variant Rune, or empty. */
+    public Optional<String> descriptionTarget() {
+        return Optional.ofNullable(targetKey);
+    }
+
+    /** The placeholder names a description of this Rune may use: its values, plus {@code target} for a variant. */
+    public Set<String> descriptionNames() {
+        Set<String> names = new java.util.LinkedHashSet<>(descriptionValues(1).keySet());
+        if (targetKey != null) {
+            names.add("target");
+        }
+        return names;
     }
 
     /**
@@ -131,7 +173,7 @@ public final class Rune implements Identified {
         if (cooldown != null) {
             out.put("cooldown", cooldown.at(rank));
         }
-        namedValues.forEach((name, values) -> out.put(name, values.at(rank)));
+        namedValues.forEach((name, values) -> out.put(name, values.applyAsDouble(rank)));
         return out;
     }
 

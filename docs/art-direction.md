@@ -41,7 +41,7 @@ Menus are drawn as interfaces, not as chest grids (Alfred: "way better"). Every 
 |---|---|---|
 | Rune Codex | an open book: left page = player head (gold frame), name, Level, XP bar, Capacity bar; right page = 3 chapter buttons (Jobs oak, Quests parchment, Runes amethyst) with a 16 px icon, the name and a live value (Lv 14, 2 / 3, 5 / 8) | head 11; chapters 4 × 2 from 5 / 23 / 41 |
 | Runes | an altar: 8 sockets in a ring around a Capacity orb that fills up; a leather satchel with the Runes in the inventory (18 per page) | sockets 3, 5, 15, 24, 32, 30, 20, 11; orb 12–14, 21–23; satchel 36–53; Back 27, pages 26 / 35 |
-| Gear Loadout | the Runes altar again, for one Rune Tool or Rune Armor piece (right-click it in the inventory), **Niche** look (chosen 2026-11-28, "less crowded"): the opened item sits in a lit arched niche that replaces the left pillar (a display copy, gold ring); the title is the item's Rarity gem + its name in its Rarity colour; its sockets (1 to 5) are the first ones of the ring, the others are painted as sealed stone plugs (one background per slot count, `gear_1`…`gear_5`, no item on them); its own Capacity in the orb, only the Runes that fit; Active Slots get a live gold ring and the gold mark (EN "R" / "L", FR "D" / "G"). Concepts: Design canvas "Rune — Gear loadout & icônes de Jobs" (https://claude.ai/artifact/AkfAwgEqUTW4SbcvGaWeLX) | same sockets and satchel as Runes; item 9; no Back button, Esc closes |
+| Gear Loadout | the Runes altar again, for one Rune Tool or Rune Armor piece (right-click it in the inventory), **Niche** look (chosen 2026-11-28, "less crowded"): the opened item sits in a lit arched niche that replaces the left pillar (a display copy, gold ring); the title is the item's Rarity gem + its name in its Rarity colour; its sockets (1 to 5) are the first ones of the ring, the others are painted as sealed stone plugs (one background per slot count, `gear_1`…`gear_5`, no item on them); its own Capacity in the orb, only the Runes that fit; no slot is marked (no gold ring, no "R"/"D" letter, decided 2026-11-29: every Active Rune fires on right-click, in any slot; an Active Rune's tooltip says "Right-click to use"). Concepts: Design canvas "Rune — Gear loadout & icônes de Jobs" (https://claude.ai/artifact/AkfAwgEqUTW4SbcvGaWeLX) | same sockets and satchel as Runes; item 9; no Back button, Esc closes |
 | Quests | a notice board: 3 notes with a border and header in the Tier colour, icon, goal on 2 lines, progress bar, Tier; a copper reroll button under each | notes 3 × 5 from 0 / 3 / 6 (icon 10 / 13 / 16); reroll 46 / 49 / 52; Tokens 47; Back 53 |
 | Jobs | Account banner with its XP bar, then one card per planned Job, 6 per page (`JobsMenu.PLANNED`, design order): a playable Job shows icon, level, XP bar, name; a Job not built yet is a grey locked card (padlock, grey icon `menu_locked_<job>`, name, tooltip "Not playable yet"); "Coming soon" only fills spots past the last Job | banner 0–8; cards 3 × 2 from 9, 12, 15, 27, 30, 33; pages 48 / 50; Back 49 |
 | Cache reel | a vault: the opened Cache drawn x2 on top, a reel of 9 slots under gold pointers where Runes of random Rarities spin (fast, then slowing) and stop on the best reward, with a near miss next to it; then the frame lights up in the colour of that best Rarity and the rewards show centred, with "Rewards" under it; a sound per Rarity (firework for Legendary) | reel 18–26 (centre 22) |
@@ -55,7 +55,7 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 |---|---|---|---|
 | 0 stone | `item/rune/base/<rarity>.png` | Rarity | Common stone · Uncommon stone + copper corners · Rare deepslate + gold corners + diamond setting · Epic obsidian + crying obsidian rim + netherite corners · Legendary netherite + gold frame and finial, **animated sparkles** (12 frames × 2 ticks, `.mcmeta`) |
 | 1 logo | `item/rune/logo/<rune>.png` | Rune | 8×8 symbol in the centre (x4–11, y3–10) + 1px engraving shadow below-right |
-| 2 socket | `item/rune/socket/<rune>_<variant>.png` | variant | only Specialist, Affinity, Sanctuary: the logo has an empty socket, this layer paints the material in |
+| 2 socket | `item/rune/socket/<rune>_<variant>.png` | variant | only Specialist, Affinity, Sanctuary, Resistance: the logo has an empty socket, this layer paints the material in |
 | last numeral | `item/rune/rank/<n>[_max].png` | Rank | Roman numeral on the bottom strip, white with a dark edge; gold (`_max`) when Rank = Max Rank |
 
 **How a Rune gets its look**
@@ -94,6 +94,10 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 | Great Blast | Legendary | III | big flame burst, white core |
 | Veinminer | Legendary | III | diamond vein |
 | Great Fell | Legendary | III | three trees |
+| Vitality | Rare | V | red heart |
+| Resistance: <damage type> | Uncommon | V | iron-rimmed shield with a socket: fire = flame, blast = redstone, projectile = flint, fall = breeze |
+| Swiftness | Uncommon | V | double chevron in Swiftness-potion blue |
+| Double Jump | Epic | I | two white up-chevrons over a breeze puff |
 
 ## Rune Cache and Rune Codex (2026-11-22)
 - **Rune Cache** `rune_cache_<rarity>`: a sealed coffer (`caches.py`). Body wood + metal bands + a seal in the **Rarity's name colour** (white, green, aqua, magenta, gold): Common oak + cobblestone · Uncommon spruce + copper · Rare dark oak + gold · Epic obsidian + crying obsidian · Legendary netherite + gold, same animated sparkles as the Legendary stone.

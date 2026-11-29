@@ -57,6 +57,12 @@
   "rune.trait.chorus_axe.desc": "{affinity}% faster there, Slow Falling",
   "rune.trait.crimson_axe.desc": "{affinity}% faster there, Fire Resistance {seconds} s",
   "rune.trait.warped_axe.desc": "{affinity}% faster there, endermen stay calm",
+  "rune.trait.worldfeller.desc": "Right-click: fells every tree in a cone",
+  "rune.trait.grovewarden.desc": "Regeneration II and Resistance I in forests",
+  "rune.trait.worldheart.desc": "Right-click: pulls outlined ores into your inventory",
   "rune.trait.acacia_axe.desc": "{affinity}% faster there, ±{percent}% with sun and rain",
-  "rune.trait.cherry_axe.desc": "{affinity}% faster there, Regeneration {seconds} s"
+  "rune.trait.cherry_axe.desc": "{affinity}% faster there, Regeneration {seconds} s",
+  "rune.trait.worldfeller.desc": "Fang wave of {range} blocks, {cooldown} s cooldown",
+  "rune.trait.grovewarden.desc": "Forest Regen {regeneration}, Resistance {resistance}, freezes mobs",
+  "rune.trait.worldheart.desc": "Wide tunnel, sonar on every ore, click pulls ores"
 }

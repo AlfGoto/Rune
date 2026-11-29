@@ -34,7 +34,7 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
 
 /**
- * Worldfeller (docs/jobs/woodcutting.md): a right-click in air sends a wave of evoker fangs in a cone in front of
+ * Worldfeller (docs/jobs/woodcutting.md): a right-click (in air or on a block) sends a wave of evoker fangs in a cone in front of
  * the player and fells every whole tree that has a log in the cone (its connected logs of the same wood type, then
  * its canopy). Blocks go through {@link MultiBreak} (full Job XP, Cache roll, tool wear); the drops go to the
  * inventory through the Trait's Magnet binding. The fangs hurt mobs only (see {@link FangLineListener}).

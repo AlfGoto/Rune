@@ -6,7 +6,7 @@ public final class RelicTraits {
     /** Timberfall: fells the whole tree, no block cap. The binding value is the safety cap on blocks. */
     public static final String TIMBERFALL = "timberfall";
 
-    /** Evoker's Hatchet: a click in air sends a line of evoker fangs that fells trees. The value is 1 (on). */
+    /** Evoker's Hatchet: a right-click sends a line of evoker fangs that fells trees. The value is 1 (on). */
     public static final String FANG_LINE = "fang_line";
 
     /** Creaking Axe: hostile mobs the player looks at freeze while it is held. The value is 1 (on). */
@@ -15,7 +15,7 @@ public final class RelicTraits {
     /** Motherroot: every Felled Tree regrows at once, as if bone-mealed (x0.25 XP). The value is 1 (on). */
     public static final String REGROW = "regrow";
 
-    /** Worldfeller: a click in air sends a wave of evoker fangs that fells every tree in a cone. The value is 1 (on). */
+    /** Worldfeller: a right-click sends a wave of evoker fangs that fells every tree in a cone. The value is 1 (on). */
     public static final String FANG_WAVE = "fang_wave";
 
     /** Grovewarden: Regeneration II and Resistance I in forest Places while held. The value is 1 (on). */

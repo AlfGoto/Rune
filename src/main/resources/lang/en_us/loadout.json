@@ -5,6 +5,7 @@
   "rune.command.install.no_fit": "%s does not fit in this item.",
   "rune.command.install.no_slot": "No free Rune slot on this item.",
   "rune.command.install.over_capacity": "Not enough Capacity: this Rune costs %s, %s left.",
+  "rune.command.install.already": "%s is already installed here.",
   "rune.command.install.done": "Installed %s, Rank %s. Capacity: %s / %s.",
   "rune.command.install_player.usage": "Usage: /rune debug install_player <rune> [rank]",
   "rune.command.install_player.no_fit": "%s is not a passive Rune: it can't go on the player.",

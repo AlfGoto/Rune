@@ -36,7 +36,7 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
 
 /**
- * Evoker's Hatchet (docs/jobs/woodcutting.md): a right-click in air sends a line of evoker fangs in front of the
+ * Evoker's Hatchet (docs/jobs/woodcutting.md): a right-click (in air or on a block) sends a line of evoker fangs in front of the
  * player, over a set range. The fangs hurt mobs (vanilla fangs, the player is their owner) and every tree
  * touching the line is felled: its connected logs of the same wood type, then its canopy. Blocks go through
  * {@link MultiBreak} (full Job XP, Cache roll, tool wear). Cooldown per player, in memory.
