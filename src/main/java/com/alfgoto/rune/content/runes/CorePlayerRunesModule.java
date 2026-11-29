@@ -22,12 +22,13 @@ import org.bukkit.Material;
 
 /**
  * The general Player Runes of docs/player-runes.md: Vitality, the four Resistances, Swiftness and Double Jump.
- * They fit the player only for now. Numbers (base, per-rank, max-rank) are in config.yml under
- * {@code runes.<id>}; the effects run in {@code gameplay.playerrunes}. They have no Job, so Rune Caches
- * can give them with the other general passive Runes.
+ * They fit the player only and are marked {@link Rune#playerOnly()}, so Rune Armor refuses them. Numbers
+ * (base, per-rank, max-rank) are in config.yml under {@code runes.<id>}; the effects run in
+ * {@code gameplay.playerrunes}. They have no Job, so Rune Caches can give them with the other general passive
+ * Runes.
  */
 @AutoService(RuneModule.class)
-public final class PlayerRunesModule implements RuneModule {
+public final class CorePlayerRunesModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
@@ -44,8 +45,10 @@ public final class PlayerRunesModule implements RuneModule {
         register(ctx, runes, effects, PlayerRuneIds.RESISTANCE_BLAST, Rarity.UNCOMMON);
         register(ctx, runes, effects, PlayerRuneIds.RESISTANCE_PROJECTILE, Rarity.UNCOMMON);
         register(ctx, runes, effects, PlayerRuneIds.RESISTANCE_FALL, Rarity.UNCOMMON);
+        // Swiftness and Double Jump are Agility Runes (Agility = the future 13th Job, issue #296). They are general
+        // Runes (no Job) until the Agility Job exists, and will move there then.
         register(ctx, runes, effects, PlayerRuneIds.SWIFTNESS, Rarity.UNCOMMON);
-        register(ctx, runes, effects, PlayerRuneIds.DOUBLE_JUMP, Rarity.EPIC);
+        register(ctx, runes, effects, PlayerRuneIds.DOUBLE_JUMP, Rarity.EPIC); // Agility Rune too, see above
     }
 
     private static void register(RuneContext ctx, RuneRegistry runes, EffectRegistry effects, String id, Rarity rarity) {
@@ -68,6 +71,7 @@ public final class PlayerRunesModule implements RuneModule {
                 new RuneItem(id, rarity, Material.PAPER, "test_rune"),
                 effect.with(base.getAsDouble(), perRank.getAsDouble(), max),
                 Set.of(Fit.PLAYER));
+        rune.playerOnly();
         if (id.equals(PlayerRuneIds.VITALITY)) {
             // The description shows hearts: the value is in HP (2 HP = 1 heart).
             rune.withDescriptionValue("hearts", RankValues.of(base.getAsDouble() / 2, perRank.getAsDouble() / 2, max));

@@ -10,7 +10,7 @@ import java.util.Set;
 
 /**
  * The effects of the general Player Runes (docs/player-runes.md): Vitality, Swiftness, the four Resistances and
- * Double Jump. The Runes themselves are registered by {@code content.runes.PlayerRunesModule}. Double Jump
+ * Double Jump. The Runes themselves are registered by {@code content.runes.CorePlayerRunesModule}. Double Jump
  * numbers come from {@code runes.double_jump} in config.yml.
  */
 @AutoService(RuneModule.class)

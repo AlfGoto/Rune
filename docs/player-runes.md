@@ -35,7 +35,11 @@ They have no Job, so Rune Caches can give them with the other general passive Ru
 
 ## Fits and armor
 
-The Runes fit `PLAYER`. The code lets every Rune that fits the player go in armor too (Armor Runes), so these Runes can also be installed in a Rune Armor piece today, and then stack with the player's copy. Armor Runes made for one piece (boots: Double Jump, fall damage; helmet: night vision, water breathing) are designed later.
+The Runes fit `PLAYER` and are **player-only** (Alfred, #296): `Rune.playerOnly()`. Every other Rune that fits the player still goes in armor (Armor Runes, e.g. Sanctuary), but Rune Armor refuses a player-only Rune (`ToolLoadout.Result.PLAYER_ONLY`, message `rune.command.install.player_only` / `rune.menu.player_only`, EN + FR). Double Jump on boots comes later as its own decision, with Armor Runes made for one piece (boots: Double Jump, fall damage; helmet: night vision, water breathing).
+
+## Agility
+
+Swiftness and Double Jump are **Agility Runes**. Agility is the future 13th Job. Until it exists they are general Runes (no Job); they move to Agility then.
 
 ## Not in this version
 

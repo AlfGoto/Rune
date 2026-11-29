@@ -22,6 +22,7 @@
   "rune.menu.runes.click_remove": "Clique pour retirer",
   "rune.menu.runes.no_slot": "Les %s emplacements de Runes du joueur sont utilisés.",
   "rune.menu.runes.over_capacity": "Pas assez de Capacité : cette Rune coûte %s, il en reste %s.",
+  "rune.menu.player_only": "Cette Rune est réservée au joueur : elle ne peut pas aller dans une armure.",
   "rune.menu.already_installed": "Cette Rune est déjà installée. Montez-la de Rang pour plus d'effet.",
   "rune.menu.runes.cannot": "Cette Rune ne peut pas être installée sur le joueur.",
   "rune.menu.gear.title": "Équipement",

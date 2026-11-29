@@ -33,6 +33,7 @@ public final class Rune implements Identified {
     private final @Nullable Job job;
     private final @Nullable RankValues cooldown;
     private final Map<String, RankValues> namedValues = new TreeMap<>();
+    private boolean playerOnly;
 
     /** A general Rune (no Job). */
     public Rune(RuneItem item, EffectBinding<?> effect, Set<Fit> fits) {
@@ -119,6 +120,20 @@ public final class Rune implements Identified {
         }
         namedValues.put(name, Objects.requireNonNull(values, "values"));
         return this;
+    }
+
+    /**
+     * Marks this Rune as player-only: it fits the player but is refused by Rune Armor, even though other
+     * {@link Fit#PLAYER} Runes go in armor (Armor Runes). Call it before the Rune is registered.
+     */
+    public Rune playerOnly() {
+        this.playerOnly = true;
+        return this;
+    }
+
+    /** True if Rune Armor refuses this Rune (see {@link #playerOnly()}). */
+    public boolean isPlayerOnly() {
+        return playerOnly;
     }
 
     /**

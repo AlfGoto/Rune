@@ -138,12 +138,46 @@ class PlayerRunesTest {
     }
 
     @Test
-    void theSameRuneOnThePlayerAndOnArmorStacks() {
-        ItemStack helmet = armor(ArmorKind.HELMET);
-        assertEquals(Result.INSTALLED, toolLoadout.install(helmet, rune("swiftness"), 1));
-        player.getInventory().setHelmet(helmet);
-        installOk("swiftness", 2);
-        assertEquals(15, effects.total(player, PlayerRuneIds.SWIFTNESS)); // 5 + 10
+    void theSevenRunesArePlayerOnlyAndRuneArmorRefusesThem() {
+        for (String id : java.util.List.of(
+                "vitality",
+                "resistance_fire",
+                "resistance_blast",
+                "resistance_projectile",
+                "resistance_fall",
+                "swiftness",
+                "double_jump")) {
+            assertTrue(rune(id).isPlayerOnly(), id);
+            for (ArmorKind kind : ArmorKind.values()) {
+                ItemStack piece = armor(kind);
+                assertEquals(Result.PLAYER_ONLY, toolLoadout.install(piece, rune(id), 1), id);
+                assertFalse(toolLoadout.fits(piece, rune(id)), id);
+                assertEquals(0, toolLoadout.installed(piece).size());
+            }
+            installOk(id, 1); // the player still takes them
+            playerLoadout.uninstall(player.getUniqueId(), 1);
+        }
+    }
+
+    @Test
+    void otherPlayerRunesStillGoInArmor() {
+        // test_rune fits the player (like the Sanctuary Runes) and is not player-only.
+        assertFalse(rune("test_rune").isPlayerOnly());
+        assertEquals(Result.INSTALLED, toolLoadout.install(armor(ArmorKind.HELMET), rune("test_rune"), 1));
+    }
+
+    @Test
+    void theLangFilesTranslateThePlayerOnlyMessages() throws Exception {
+        for (String lang : new String[] {"en_us", "fr_fr"}) {
+            for (String file : new String[] {"loadout.json", "menu.json"}) {
+                try (var in = getClass().getResourceAsStream("/lang/" + lang + "/" + file)) {
+                    String text = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+                    assertTrue(
+                            text.contains(file.equals("menu.json") ? "rune.menu.player_only" : "rune.command.install.player_only"),
+                            lang + "/" + file);
+                }
+            }
+        }
     }
 
     // --- registration ---
@@ -228,18 +262,10 @@ class PlayerRunesTest {
         assertEquals(80, Resistances.clamp(120));
         assertEquals(0, Resistances.clamp(-5));
 
+        // The Runes are player-only, so one copy gives 40% at most today; the clamp guards future sources.
         installOk("resistance_fall", 5); // 40%
-        ItemStack helmet = armor(ArmorKind.HELMET);
-        ItemStack chest = armor(ArmorKind.CHESTPLATE);
-        ItemStack legs = armor(ArmorKind.LEGGINGS);
-        for (ItemStack piece : new ItemStack[] {helmet, chest, legs}) {
-            assertEquals(Result.INSTALLED, toolLoadout.install(piece, rune("resistance_fall"), 5));
-        }
-        player.getInventory().setHelmet(helmet);
-        player.getInventory().setChestplate(chest);
-        player.getInventory().setLeggings(legs);
-        assertEquals(160, effects.total(player, PlayerRuneIds.RESISTANCE_FALL));
-        assertEquals(2.0, damageAfter(DamageCause.FALL), 1e-9); // 80% off, not immune
+        assertEquals(40, effects.total(player, PlayerRuneIds.RESISTANCE_FALL));
+        assertEquals(6.0, damageAfter(DamageCause.FALL), 1e-9);
     }
 
     // --- Double Jump ---
@@ -276,19 +302,8 @@ class PlayerRunesTest {
     }
 
     @Test
-    void doubleJumpGivesTwoJumpsWhenPlayerAndBootsAddUp() {
-        installOk("double_jump", 1);
-        ItemStack boots = armor(ArmorKind.BOOTS);
-        assertEquals(Result.INSTALLED, toolLoadout.install(boots, rune("double_jump"), 1));
-        player.getInventory().setBoots(boots);
-        player.setGameMode(GameMode.SURVIVAL);
-        DoubleJump jump = doubleJump();
-
-        jump.tick(player, true);
-        jump.onToggleFlight(new PlayerToggleFlightEvent(player, true));
-        assertTrue(player.getAllowFlight()); // one left
-        jump.onToggleFlight(new PlayerToggleFlightEvent(player, true));
-        assertFalse(player.getAllowFlight());
+    void doubleJumpIsRefusedByBootsForNow() {
+        assertEquals(Result.PLAYER_ONLY, toolLoadout.install(armor(ArmorKind.BOOTS), rune("double_jump"), 1));
     }
 
     @Test

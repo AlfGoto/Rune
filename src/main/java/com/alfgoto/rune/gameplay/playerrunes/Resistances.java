@@ -15,23 +15,25 @@ public final class Resistances {
     /** The total reduction of one damage type never passes this, so stacked sources can never give immunity. */
     public static final double MAX_PERCENT = 80;
 
-    private static final Map<String, Set<DamageCause>> CAUSES = new LinkedHashMap<>();
+    private static final Map<String, Set<DamageCause>> CAUSES = buildCauses();
 
-    static {
-        CAUSES.put(
+    private static Map<String, Set<DamageCause>> buildCauses() {
+        Map<String, Set<DamageCause>> causes = new LinkedHashMap<>();
+        causes.put(
                 PlayerRuneIds.RESISTANCE_FIRE,
                 EnumSet.of(DamageCause.FIRE, DamageCause.FIRE_TICK, DamageCause.LAVA, DamageCause.HOT_FLOOR));
-        CAUSES.put(
+        causes.put(
                 PlayerRuneIds.RESISTANCE_BLAST, EnumSet.of(DamageCause.BLOCK_EXPLOSION, DamageCause.ENTITY_EXPLOSION));
-        CAUSES.put(PlayerRuneIds.RESISTANCE_PROJECTILE, EnumSet.of(DamageCause.PROJECTILE));
-        CAUSES.put(PlayerRuneIds.RESISTANCE_FALL, EnumSet.of(DamageCause.FALL));
+        causes.put(PlayerRuneIds.RESISTANCE_PROJECTILE, EnumSet.of(DamageCause.PROJECTILE));
+        causes.put(PlayerRuneIds.RESISTANCE_FALL, EnumSet.of(DamageCause.FALL));
+        return java.util.Collections.unmodifiableMap(causes);
     }
 
     private Resistances() {}
 
     /** The Resistance effect ids, each with the causes it reduces. */
     public static Map<String, Set<DamageCause>> causes() {
-        return Map.copyOf(CAUSES);
+        return CAUSES;
     }
 
     /** A stacked value in percent, kept between 0 and {@link #MAX_PERCENT}. */

@@ -22,6 +22,7 @@
   "rune.menu.runes.click_remove": "Click to remove",
   "rune.menu.runes.no_slot": "All %s Player Rune slots are used.",
   "rune.menu.runes.over_capacity": "Not enough Capacity: this Rune costs %s, %s left.",
+  "rune.menu.player_only": "This Rune is player-only: it can't go in armor.",
   "rune.menu.already_installed": "This Rune is already installed. Rank it up for more.",
   "rune.menu.runes.cannot": "This Rune can't be installed on the player.",
   "rune.menu.gear.title": "Gear Loadout",

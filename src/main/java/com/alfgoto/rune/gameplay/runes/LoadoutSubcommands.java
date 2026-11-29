@@ -70,6 +70,10 @@ final class LoadoutSubcommands {
                     case NO_FREE_SLOT -> error("rune.command.install.no_slot", "No free Rune slot on this item.");
                     case ALREADY_INSTALLED -> error(
                             "rune.command.install.already", "%s is already installed here.", runeName(rune));
+                    case PLAYER_ONLY -> error(
+                            "rune.command.install.player_only",
+                            "%s is player-only: it can't go in armor.",
+                            runeName(rune));
                     case OVER_CAPACITY -> error(
                             "rune.command.install.over_capacity",
                             "Not enough Capacity: this Rune costs %s, %s left.",
@@ -139,7 +143,7 @@ final class LoadoutSubcommands {
                             Component.text(rank),
                             Component.text(loadout.used(id)),
                             Component.text(loadout.capacity(id)));
-                    case DOES_NOT_FIT, NOT_A_TOOL -> error(
+                    case DOES_NOT_FIT, NOT_A_TOOL, PLAYER_ONLY -> error(
                             "rune.command.install_player.no_fit",
                             "%s is not a passive Rune: it can't go on the player.",
                             runeName(rune));
