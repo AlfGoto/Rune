@@ -156,6 +156,52 @@ class BlockTrackingTest {
         assertEquals(Set.of(BlockTag.PLACED), tracker.tags(block));
     }
 
+    private Set<BlockTag> placeWith(Block block, Material inHand) {
+        var player = MockBukkit.getMock().addPlayer();
+        listener.onPlace(new org.bukkit.event.block.BlockPlaceEvent(
+                block,
+                block.getState(),
+                world.getBlockAt(0, 64, 0),
+                new org.bukkit.inventory.ItemStack(inHand),
+                player,
+                true,
+                org.bukkit.inventory.EquipmentSlot.HAND));
+        return tracker.tags(block);
+    }
+
+    @Test
+    void strippingANaturalLogKeepsItUntagged() {
+        Block log = world.getBlockAt(0, 65, 0);
+        log.setType(Material.STRIPPED_OAK_LOG);
+        assertTrue(placeWith(log, Material.IRON_AXE).isEmpty());
+    }
+
+    @Test
+    void strippingAPlacedLogKeepsPlaced() {
+        Block log = world.getBlockAt(0, 65, 0);
+        tracker.add(log, BlockTag.PLACED);
+        assertEquals(Set.of(BlockTag.PLACED), placeWith(log, Material.IRON_AXE));
+    }
+
+    @Test
+    void strippingABoneMealLogKeepsGrownBonemeal() {
+        Block log = world.getBlockAt(0, 65, 0);
+        tracker.add(log, BlockTag.GROWN_BONEMEAL);
+        assertEquals(Set.of(BlockTag.GROWN_BONEMEAL), placeWith(log, Material.IRON_AXE));
+    }
+
+    @Test
+    void placingARealBlockItemStillTagsPlaced() {
+        Block log = world.getBlockAt(0, 65, 0);
+        assertEquals(Set.of(BlockTag.PLACED), placeWith(log, Material.OAK_LOG));
+    }
+
+    @Test
+    void plantingSeedsStillTagsPlaced() {
+        Block crop = world.getBlockAt(0, 65, 0);
+        assertEquals(Set.of(BlockTag.PLACED), placeWith(crop, Material.WHEAT_SEEDS));
+    }
+
     private Block eastFacingDispenser() {
         Block dispenser = world.getBlockAt(0, 64, 0);
         dispenser.setType(Material.DISPENSER);

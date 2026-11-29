@@ -331,10 +331,16 @@ public final class CoreItemsModule implements RuneModule {
         // Fused Relics (docs/jobs/woodcutting.md): Legendary, no Blueprint, made from two Relics.
         // Worldfeller: a wave of fangs fells every tree in a cone; the drops go straight to the inventory.
         axe(items, "worldfeller", Rarity.LEGENDARY,
+                Map.of(
+                        "range", config.traitNumber("worldfeller", "range", 16),
+                        "cooldown", config.traitNumber("worldfeller", "cooldown_seconds", 12)),
                 TraitBinding.always(RelicTraits.FANG_WAVE, 1),
                 TraitBinding.always(MagnetListener.ID, config.traitNumber("worldfeller", "magnet_radius", 32)));
         // Grovewarden: forest regeneration and resistance, frozen gazers, instant regrowth.
         axe(items, "grovewarden", Rarity.LEGENDARY,
+                Map.of(
+                        "regeneration", config.traitNumber("forest_guard", "regeneration_level", 2),
+                        "resistance", config.traitNumber("forest_guard", "resistance_level", 1)),
                 TraitBinding.always(RelicTraits.FOREST_GUARD, 1),
                 TraitBinding.always(RelicTraits.FREEZE_GAZERS, 1),
                 TraitBinding.always(RelicTraits.REGROW, 1));

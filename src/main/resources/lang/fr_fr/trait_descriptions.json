@@ -30,7 +30,6 @@
   "rune.trait.ender_pickaxe.desc": "Les butins vont dans ton coffre de l'Ender",
   "rune.trait.warden_pickaxe.desc": "Sonar automatique, {radius} blocs",
   "rune.trait.starbreaker.desc": "Mine un grand tunnel sans perte de vitesse",
-  "rune.trait.worldheart.desc": "Tunnel 5×5, sonar {ping}, attire à {pull} blocs",
   "rune.trait.flint_hatchet.desc": "{fortune} % de bûche en plus, {slower} % plus lent",
   "rune.trait.stone_hatchet.desc": "Coupe {faster} % plus vite, {durability} de durabilité",
   "rune.trait.woodsmans_axe.desc": "{durability} de durabilité",
@@ -60,6 +59,7 @@
   "rune.trait.warped_axe.desc": "{affinity} % plus vite là-bas, endermen calmes",
   "rune.trait.acacia_axe.desc": "{affinity} % plus vite là-bas, ±{percent} % selon soleil et pluie",
   "rune.trait.cherry_axe.desc": "{affinity} % plus vite là-bas, Régénération {seconds} s",
-  "rune.trait.worldfeller.desc": "Vague de crocs : abat un cône d'arbres",
-  "rune.trait.grovewarden.desc": "Régén. en forêt, fige les monstres, arbres repoussent"
+  "rune.trait.worldfeller.desc": "Vague de crocs de {range} blocs, recharge {cooldown} s",
+  "rune.trait.grovewarden.desc": "Régénération {regeneration}, Résistance {resistance}, fige les monstres",
+  "rune.trait.worldheart.desc": "Grand tunnel, sonar à chaque minerai, clic : attire-les"
 }

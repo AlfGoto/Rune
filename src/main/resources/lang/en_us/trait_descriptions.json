@@ -30,7 +30,6 @@
   "rune.trait.ender_pickaxe.desc": "Drops go to your Ender Chest",
   "rune.trait.warden_pickaxe.desc": "Sonar by itself, {radius} blocks",
   "rune.trait.starbreaker.desc": "Mines a wide tunnel with no speed loss",
-  "rune.trait.worldheart.desc": "Wide 5×5, ore sonar {ping}, pull {pull} blocks",
   "rune.trait.flint_hatchet.desc": "{fortune}% extra log chance, {slower}% slower",
   "rune.trait.stone_hatchet.desc": "Chops {faster}% faster, {durability} durability",
   "rune.trait.woodsmans_axe.desc": "{durability} durability",
@@ -60,6 +59,7 @@
   "rune.trait.warped_axe.desc": "{affinity}% faster there, endermen stay calm",
   "rune.trait.acacia_axe.desc": "{affinity}% faster there, ±{percent}% with sun and rain",
   "rune.trait.cherry_axe.desc": "{affinity}% faster there, Regeneration {seconds} s",
-  "rune.trait.worldfeller.desc": "Fang wave fells a cone of trees",
-  "rune.trait.grovewarden.desc": "Forest regen, freezes gazed mobs, trees regrow"
+  "rune.trait.worldfeller.desc": "Fang wave of {range} blocks, {cooldown} s cooldown",
+  "rune.trait.grovewarden.desc": "Forest Regen {regeneration}, Resistance {resistance}, freezes mobs",
+  "rune.trait.worldheart.desc": "Wide tunnel, sonar on every ore, click pulls ores"
 }
