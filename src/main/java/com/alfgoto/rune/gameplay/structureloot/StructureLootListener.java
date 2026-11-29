@@ -2,7 +2,12 @@ package com.alfgoto.rune.gameplay.structureloot;
 
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.Predicate;
+import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
 import org.bukkit.entity.Player;
+import org.bukkit.generator.structure.Structure;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.world.LootGenerateEvent;
@@ -27,8 +32,17 @@ final class StructureLootListener implements Listener {
         }
         String table = event.getLootTable().getKey().toString();
         List<ItemStack> loot = event.getLoot();
-        for (StructureLoot.Result result : structureLoot.roll(player.getUniqueId(), table, ThreadLocalRandom.current())) {
+        Location at = event.getLootContext().getLocation();
+        Predicate<String> inStructure = key -> inStructure(at, key);
+        for (StructureLoot.Result result :
+                structureLoot.roll(player.getUniqueId(), table, ThreadLocalRandom.current(), inStructure)) {
             loot.add(result.stack());
         }
+    }
+
+    /** Whether {@code at} is inside a piece of the structure with this key. An unknown key is never true. */
+    private static boolean inStructure(Location at, String key) {
+        Structure structure = Registry.STRUCTURE.get(NamespacedKey.minecraft(key));
+        return structure != null && at != null && at.getWorld() != null && at.getWorld().hasStructureAt(at, structure);
     }
 }

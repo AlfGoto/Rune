@@ -34,7 +34,9 @@ final class LeafRepairListener {
         for (Player player : plugin.getServer().getOnlinePlayers()) {
             int amount = (int) held.value(player, AxeTraits.LEAF_SELF_REPAIR);
             if (amount > 0 && underLeaves(player.getEyeLocation(), reach)) {
-                repair(player.getInventory().getItemInMainHand(), amount);
+                ItemStack tool = player.getInventory().getItemInMainHand();
+                repair(tool, amount);
+                player.getInventory().setItemInMainHand(tool);
             }
         }
     }

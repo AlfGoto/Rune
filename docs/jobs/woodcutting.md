@@ -112,10 +112,19 @@ Only for players at Woodcutting Level 25+. Each also drops, ultra-rarely, from L
 
 | Relic (EN / FR) | Trait | Structure source |
 |---|---|---|
-| Timberfall / Chute-des-Géants | Fells a whole tree with no block cap (same wood type); drops go straight to the inventory | Woodland Mansion chests, Abandoned Camp hidden chest |
+| Timberfall / Chute-des-Géants | Fells a whole tree with no block cap (same wood type); drops go straight to the inventory | Abandoned Camp hidden chest |
 | Evoker's Hatchet / Hachette de l'Évocateur | Click in air: a line of evoker fangs fells trees over 12 blocks and hurts mobs | Woodland Mansion chests |
-| Creaking Axe / Hache du Grinçant | While held, hostile mobs looking at you freeze | Abandoned Camps (Pale Garden variant) |
+| Creaking Axe / Hache du Grinçant | While held, hostile mobs you look at freeze | Abandoned Camps (Pale Garden variant) |
 | Motherroot / Racine-Mère | Every Felled Tree regrows instantly in place (×0.25 XP) | Buried treasure chests |
+
+#### Relic build notes (#96, 2026-11-28)
+Items in `content.items.CoreItemsModule`, listeners in `content.items.RelicsModule` and `gameplay.woodcutting`, numbers in config `traits.*`. All four are Legendary axes (diamond tier, Capacity 18, textures exist). Each Trait is one effect id (`RelicTraits`).
+- **Timberfall** (`timberfall`, value = safety cap 512 blocks, config `traits.timberfall.max_blocks`; "no cap" for normal trees): breaking a natural log fells the whole tree: all connected logs of that wood type in every direction (not only above the cut), then the canopy. Goes through `MultiBreak` (full XP, Cache roll). Drops go to the inventory through a Magnet binding of radius 32.
+- **Evoker's Hatchet** (`fang_line`): right-click in air sends one evoker fang per block over 12 blocks, in the horizontal look direction (a tick apart). The player owns the fangs, and damage from player-owned fangs to other players is cancelled, so they hurt mobs only. Every tree touching the line (1 block each side) is felled like Timberfall (cap 300 blocks per tree). Cooldown 8 s (own, in memory). A click during the cooldown shows "<name> is recharging: Xs" in the action bar (same message as Active Runes). It is not a Rune slot: the Trait is always on.
+- **Creaking Axe** (`freeze_gazers`): every 5 ticks, hostile mobs (`Monster`) within 24 blocks that the player looks at (dot product ≥ 0.9 and line of sight) get `setAware(false)`, and wake up when no longer looked at, when the axe is swapped or Broken, and when the plugin stops. "Looking at you" is read as "you look at", like a Creaking (decided). Known gap: a frozen mob can stay frozen after a crash or chunk unload (follow-up).
+- **Motherroot** (`regrow`): one tick after a Felled Tree, a sapling is planted on each base log position and bone meal is applied (up to 40 tries) until it grows. So the new tree is tagged bone-meal-grown (×0.25 XP). Where a sapling cannot stand, nothing happens; a 2x2 tree is planted only if all four bases can take a sapling. If Replant is also on the tool, Replant plants first and Motherroot's bone meal is skipped (Motherroot does nothing then).
+- Loot: Woodland Mansion and buried treasure were already configured (#63). New: Abandoned Camp secret chest (`minecraft:chests/abandoned_camp_secret_chest`): Timberfall 0.2% per chest. Creaking Axe: camp secret chest 0.2%, camp common chest 0.05%, **only in a Pale Garden camp**. Config `structure-loot` entries got an optional `structure` key (a structure key like `abandoned_camp_pale_garden`); the listener checks it with `World.hasStructureAt` at the chest. `/rune debug loot-chest` ignores the filter (the key is not known there).
+- **Not done: the Legendary Woodcutting Quest source.** Quest completion does not roll any loot table yet (only the Cache table exists), so there is nothing to add the Relics to. It comes with the Quest reward ticket.
 
 ### Fused Relics
 No Blueprint needed. Each recipe: the 2 Relics + 2 Legendary Cores + 4 netherite blocks + 2 beacons + 1 heavy core + 1 enchanted golden apple.
@@ -123,7 +132,7 @@ No Blueprint needed. Each recipe: the 2 Relics + 2 Legendary Cores + 4 netherite
 | Fused Relic (EN / FR) | Made from | Trait |
 |---|---|---|
 | Worldfeller / Fléau des forêts | Timberfall + Evoker's Hatchet | Click in air: a wave of fangs fells every whole tree in a 16-block cone; drops go to the inventory |
-| Grovewarden / Gardien du Bosquet | Creaking Axe + Motherroot | Regeneration II + Resistance I in forest biomes; hostile mobs looking at you freeze; Felled Trees regrow |
+| Grovewarden / Gardien du Bosquet | Creaking Axe + Motherroot | Regeneration II + Resistance I in forest biomes; hostile mobs you look at freeze; Felled Trees regrow |
 
 ## Axe recipes
 All axe-shaped, so they never clash with pickaxe recipes.
@@ -151,7 +160,7 @@ All axe-shaped, so they never clash with pickaxe recipes.
 | Chorus | 4 chorus flowers + 2 shulker shells + Abyssal Plate + 2 diamond blocks |
 | Tempest | Breeze Axe + 2 Abyssal Plates + 4 breeze rods + 2 diamond blocks (3×3 grid: 8 rods did not fit) |
 | Verdant | Golden Bough + 2 Abyssal Plates + 1 enchanted golden apple + 2 diamond blocks |
-| Yggdrasil | Spruce + Jungle + Cherry + Crimson + Chorus Axes + Legendary Core + 2 beacons (the 12 saplings of the first draft did not fit the 3×3 grid) |
+| Yggdrasil | Spruce + Jungle + Cherry + Crimson + Chorus Axes + Legendary Core + 2 beacons (the 12 saplings of the first draft did not fit the 3×3 grid). "Affinity everywhere" means the 11 forest Places, the only Places axes fit |
 | Elder Axe | Heartwood Axe + Legendary Core + 2 beacons + 2 netherite blocks + 1 creaking heart (Blueprint required) |
 
 ## Woodcutting Runes
@@ -167,13 +176,17 @@ Generic Mining Runes already fit axes: Haste, Sturdy, Fortune (+1 log / leaf dro
 | Replant / Replantation | Rare | 1 | Replants a sapling where a Felled Tree stood | axe |
 | Tree Dash / Bond forestier *(Active)* | Rare | 3 | Dash to the log you look at, range 8/12/16, cooldown 10 s | axe |
 | Treefeller / Abattage | Epic | 3 | Fells a tree: 16 / 32 / 64 blocks | axe |
-| Boomerang *(Active)* | Epic | 3 | Throws the axe up to 12/16/20 blocks; it breaks the first log hit (Treefeller included) and comes back; cooldown 30 → 10 s | axe |
-| Great Fell / Grand Abattage *(Active)* | Legendary | 3 | Fells every tree within radius 6 / 9 / 12; cooldown 90 → 30 s | axe |
+| Boomerang / Boomerang *(Active)* | Epic | 3 | Throws the axe up to 12/16/20 blocks; it breaks the first natural log hit (a log placed by a player stops the axe, nothing breaks; Treefeller included) and comes back; **no cooldown**: thrown again once the axe is back | axe |
+| Great Fell / Grand Abattage *(Active)* | Legendary | 3 | Fells every tree within radius 6 / 9 / 12; cooldown 60 → 20 s | axe |
 | Sanctuary: <biome> / Sanctuaire : <biome> | Rare | 3 | In that biome: Regeneration I → + Resistance I → Regeneration II | player, armor |
 
 **Treefeller rules** (also used by Tempest Axe, Great Fell, Boomerang; Felled Tree uses only the log scan, in every direction, see above): follows natural logs of **the same wood type** as the broken block, connected, **at or above** the broken block only, plus the canopy blocks touching them (leaves, wart blocks, shroomlight). Everything counts towards the block cap, so packed forests (Nether, jungle, dark oak) are never cut whole.
 
 **Treefeller build notes** (#84; `TreeScan.scanTree` + `content.runes.TreefellerListener`, numbers in config under `runes.treefeller`: base 16, ratio 2, max-rank 3, so `RankValues.multiplied`): Epic, axe only. The cap **includes the broken log**. Logs are taken first (nearest first), then the canopy (any leaves, wart blocks, shroomlight; touching a taken log by a face, then canopy touching that canopy by a face, up to 4 blocks away from a log; a huge fungus hat is wider than its stem) fills the rest of the cap. Blocks Block Tracking tagged `placed` are skipped. Only a `TOOL` break starts it (it never chains), it goes through the shared `MultiBreak` (full XP, Cache roll, drops, durability per block) and stops when the tool is Broken. It is always on. Felled Tree still counts via the log scan, whatever the cap. Rune model: `treefeller` (falling tree).
+
+**Boomerang build notes** (#87; `content.runes.BoomerangModule` + `gameplay.woodcutting.Boomerang`, config `runes.boomerang`: base 12, per-rank 4, max-rank 3; no cooldown): Epic, Active, axe only. The click looks along the player's view: the axe flies through air and leaves, and the first natural log in range is the target (a log placed by a player counts as a solid block: it stops the axe and nothing breaks). Any other solid block stops it. The log is broken at once as a normal tool break (`player.breakBlock`), so Treefeller on the same axe fells the tree, with full XP, Cache roll and durability. The flight is a display only (an item display of the held axe, 1.5 blocks per tick, out and back, caught within 1.5 blocks). **No cooldown** (decided after the first test: funnier): a click is ignored while the axe is in flight and works again as soon as it is caught (`fly` calls back when done). No log in range: nothing happens.
+
+**Great Fell build notes** (#87; `content.runes.GreatFellModule` + `TreeScan.scanForest`, config `runes.great_fell`: base 6, per-rank 3, max-rank 3 → radius 6 / 9 / 12; cooldown 60, cooldown-per-rank −20 → 60 / 40 / 20 s, shortened after the first test; `tree-cap` 200 blocks per tree; `max-blocks` 600 per use): Legendary, Active, axe only. Every natural log within the radius (a sphere around the player) starts a tree. Each tree is felled whole, from its lowest connected log, canopy included (same canopy rules as Treefeller), even where it reaches past the radius. Trees closest to the player go first, until `max-blocks` is reached. The blocks go through `MultiBreak` (full XP, Cache roll, durability per block, stops when the axe is Broken). Felled Tree counts through the log scan. On use: a wood-break and a wither-break sound, sweep and leaf particles around the player, and a ring of cloud particles at the radius. No tree in range: the action bar says "No tree within N blocks" (`rune.feedback.great_fell_none`), no cooldown.
 
 ## Woodcutting armor ("Rhythm")
 **Rhythm** (FR: Cadence): each Felled Tree adds one charge, max 10; all charges reset after 30 s without felling a tree. Each piece's Trait scales from 0% (no charge) to 100% (10 charges). Protection follows vanilla by Rarity, overridable. Capacity fixed (no Mastery).

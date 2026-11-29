@@ -22,6 +22,7 @@ import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.runes.HeldTraits;
 import com.alfgoto.rune.gameplay.woodcutting.AxeTraits;
 import com.alfgoto.rune.gameplay.woodcutting.LeafRules;
+import com.alfgoto.rune.gameplay.woodcutting.RelicTraits;
 import com.alfgoto.rune.gameplay.woodcutting.ReplantRules;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
@@ -70,6 +71,7 @@ public final class CoreItemsModule implements RuneModule {
         epicPickaxes(items, ctx.config());
         legendaryPickaxes(items, ctx.config());
         woodcuttingAxes(items, ctx.config());
+        woodcuttingRelics(items, ctx.config());
         miningRelics(items, ctx.config());
         // Detection pickaxes. Bone: Uncommon, iron tier, Capacity 6. Echo: Rare, iron tier (-1), Capacity 10 +2.
         // Numbers are in config: runes.ore_sense.base (Bone's chance), runes.speed.affinity.per-rank (Deep Dark).
@@ -251,6 +253,21 @@ public final class CoreItemsModule implements RuneModule {
                 TraitBinding.always(LeafRules.GOLDEN_APPLE, golden),
                 TraitBinding.always(LeafRules.ENCHANTED_GOLDEN_APPLE, enchanted));
         axe(items, "verdant_axe", Rarity.EPIC, TraitBinding.always(ReplantRules.REPLANT, 1));
+    }
+
+    /**
+     * The four Woodcutting Relics (docs/jobs/woodcutting.md): Legendary axes that cannot be crafted. Found in
+     * structure chests (config {@code structure-loot}). Numbers are in config under {@code traits}.
+     */
+    private static void woodcuttingRelics(ItemRegistry items, RuneConfig config) {
+        // Timberfall: fells the whole tree (value = safety cap on blocks); drops go straight to the inventory.
+        axe(items, "timberfall", Rarity.LEGENDARY,
+                TraitBinding.always(
+                        RelicTraits.TIMBERFALL, config.traitNumber(RelicTraits.TIMBERFALL, "max_blocks", 512)),
+                TraitBinding.always(MagnetListener.ID, config.traitNumber(RelicTraits.TIMBERFALL, "magnet_radius", 32)));
+        axe(items, "evokers_hatchet", Rarity.LEGENDARY, TraitBinding.always(RelicTraits.FANG_LINE, 1));
+        axe(items, "creaking_axe", Rarity.LEGENDARY, TraitBinding.always(RelicTraits.FREEZE_GAZERS, 1));
+        axe(items, "motherroot", Rarity.LEGENDARY, TraitBinding.always(RelicTraits.REGROW, 1));
     }
 
     /**

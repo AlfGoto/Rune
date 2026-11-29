@@ -117,6 +117,19 @@ class StructureLootTest {
     }
 
     @Test
+    void structureFilterOnlyRollsInsideThatStructure() {
+        progress.setJobLevel(player.getUniqueId(), mining, 25);
+        StructureLoot loot = loot(new Entry(TABLE, false, "relic", 1.0, "mining", 25, "abandoned_camp_pale_garden"));
+        assertTrue(loot.roll(player.getUniqueId(), TABLE, new Random(1), key -> false).isEmpty());
+        assertTrue(loot.roll(player.getUniqueId(), TABLE, new Random(1), key -> key.equals("abandoned_camp_forest"))
+                .isEmpty());
+        assertEquals(
+                1,
+                loot.roll(player.getUniqueId(), TABLE, new Random(1), key -> key.equals("abandoned_camp_pale_garden"))
+                        .size());
+    }
+
+    @Test
     void chanceIsRespected() {
         progress.setJobLevel(player.getUniqueId(), mining, 40);
         StructureLoot loot = loot(new Entry(TABLE, false, "relic", 0.25, "mining", 25));

@@ -287,6 +287,7 @@ structure-loot:
   # Relics and Blueprints added to structure chests (docs/design-decisions.md, Relics). One entry per item:
   #   table: loot table key of the chest; item: Rune item id (a Relic) or blueprint: Blueprint id (not both)
   #   chance: chance per generated chest, 0 to 1 (0.01 = 1%); job + min-level: the Job Level the player needs
+  #   structure (optional): the structure key the chest must be inside (e.g. abandoned_camp_pale_garden)
   # Only players who meet the gate get the item. An item that is not registered yet, or a Blueprint the player
   # already used, is skipped. Test: /rune debug loot-chest <loot table>
   - {table: "minecraft:chests/ancient_city", item: warden_pickaxe, chance: 0.01, job: mining, min-level: 25}
@@ -302,6 +303,11 @@ structure-loot:
   - {table: "minecraft:chests/woodland_mansion", item: evokers_hatchet, chance: 0.01, job: woodcutting, min-level: 25}
   - {table: "minecraft:chests/woodland_mansion", blueprint: stags_hooves, chance: 0.03, job: woodcutting, min-level: 20}
   - {table: "minecraft:chests/buried_treasure", item: motherroot, chance: 0.005, job: woodcutting, min-level: 25}
+  # Abandoned Camps are common, so the odds are tiny. The secret chest is the hidden chest. All 18 camp variants
+  # share the 3 camp tables, so structure: abandoned_camp_pale_garden keeps the Creaking Axe to the Pale Garden camp.
+  - {table: "minecraft:chests/abandoned_camp_secret_chest", item: timberfall, chance: 0.002, job: woodcutting, min-level: 25}
+  - {table: "minecraft:chests/abandoned_camp_secret_chest", item: creaking_axe, chance: 0.002, job: woodcutting, min-level: 25, structure: abandoned_camp_pale_garden}
+  - {table: "minecraft:chests/abandoned_camp_common_chest", item: creaking_axe, chance: 0.0005, job: woodcutting, min-level: 25, structure: abandoned_camp_pale_garden}
   # Test entries: no vanilla chest uses this key, so only /rune debug loot-chest rune:test_chest gives them.
   - {table: "rune:test_chest", item: test_item, chance: 1.0, job: mining, min-level: 25}
   - {table: "rune:test_chest", blueprint: test_blueprint, chance: 1.0, job: mining, min-level: 25}
@@ -424,6 +430,21 @@ runes:
     lift: 0.4
     # How far (blocks) the click looks for a log, to tell "out of range" from "not looking at a log".
     look-reach: 64
+  # Boomerang (Active): range in blocks (12 / 16 / 20). No cooldown: it is thrown again once the axe is back.
+  boomerang:
+    base: 12
+    per-rank: 4
+    max-rank: 3
+  # Great Fell (Active): radius in blocks (6 / 9 / 12), cooldown in seconds (60 / 40 / 20). tree-cap: most blocks
+  # per tree (logs and canopy); max-blocks: most blocks one use breaks, so a huge forest cannot freeze the server.
+  great_fell:
+    base: 6
+    per-rank: 3
+    max-rank: 3
+    cooldown: 60
+    cooldown-per-rank: -20
+    tree-cap: 200
+    max-blocks: 600
   # Ore Dash (Active): range in blocks (8 / 12 / 16), cooldown in seconds. It dashes to the ore the player looks at
   # (like Tree Dash: one ray trace, no scan), with a stronger push than Tree Dash. No ore in sight: no cooldown.
   ore_dash:
@@ -466,6 +487,20 @@ traits:
     blocks: 16
     extra_durability_percent: 50
     capacity_penalty: 3
+  # Woodcutting Relics (docs/jobs/woodcutting.md). Timberfall: safety cap on the blocks of one tree (no real cap),
+  # radius (blocks) in which the drops are pulled to the inventory.
+  timberfall:
+    max_blocks: 512
+    magnet_radius: 32
+  # Evoker's Hatchet: line length (blocks), cap on the blocks of each tree the line fells, cooldown (seconds)
+  evokers_hatchet:
+    range: 12
+    tree_cap: 300
+    cooldown_seconds: 8
+  # Creaking Axe: radius (blocks) in which mobs can freeze; min_dot = how centred in the view (1 = dead centre)
+  freeze_gazers:
+    radius: 24
+    min_dot: 0.9
   # Trait extras of the Woodcutting axes (docs/jobs/woodcutting.md). Starting values, tuned after playtests.
   # The Affinity Trait of every axe uses the Rank 1 value of runes.speed.affinity (per-rank).
   # Birch Axe: Speed I for some seconds after each Felled Tree

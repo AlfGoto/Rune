@@ -148,5 +148,13 @@
   "rune.item.yggdrasil": "Yggdrasil",
   "rune.trait.yggdrasil": "Affinité : toutes les forêts",
   "rune.item.elder_axe": "Hache de l'Ancien",
-  "rune.trait.elder_axe": "Chance de doubler les bûches · se répare sous les feuilles"
+  "rune.trait.elder_axe": "Chance de doubler les bûches · se répare sous les feuilles",
+  "rune.item.timberfall": "Chute-des-Géants",
+  "rune.trait.timberfall": "Abat un arbre entier sans limite de blocs · les objets vont direct dans l'inventaire",
+  "rune.item.evokers_hatchet": "Hachette de l'Évocateur",
+  "rune.trait.evokers_hatchet": "Clic dans le vide : une ligne de crocs d'évocateur abat les arbres et blesse les monstres",
+  "rune.item.creaking_axe": "Hache du Grinçant",
+  "rune.trait.creaking_axe": "Tenue en main, les monstres que vous regardez se figent",
+  "rune.item.motherroot": "Racine-Mère",
+  "rune.trait.motherroot": "Chaque arbre abattu repousse aussitôt (moins d'XP)"
 }

@@ -1,0 +1,62 @@
+package com.alfgoto.rune.content.items;
+
+import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
+import com.alfgoto.rune.foundations.blocktracking.BlockTrackingModule;
+import com.alfgoto.rune.foundations.module.RuneContext;
+import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.foundations.trees.TreeScan;
+import com.alfgoto.rune.foundations.trees.TreesModule;
+import com.alfgoto.rune.foundations.triggers.Triggers;
+import com.alfgoto.rune.foundations.triggers.TriggersModule;
+import com.alfgoto.rune.gameplay.items.BrokenToolListener;
+import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.items.ItemsModule;
+import com.alfgoto.rune.gameplay.runes.RunesModule;
+import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.google.auto.service.AutoService;
+import java.util.Set;
+import java.util.function.Predicate;
+import org.bukkit.inventory.ItemStack;
+
+/**
+ * Starts the Timberfall felling and the Evoker's Hatchet fang line. The Relics themselves are registered by
+ * {@link CoreItemsModule}; Motherroot and the Creaking Axe Traits live in {@code gameplay.woodcutting}.
+ */
+@AutoService(RuneModule.class)
+public final class RelicsModule implements RuneModule {
+
+    @Override
+    public Set<Class<? extends RuneModule>> dependsOn() {
+        return Set.of(
+                ItemsModule.class,
+                RunesModule.class,
+                TriggersModule.class,
+                TreesModule.class,
+                BlockTrackingModule.class,
+                CoreItemsModule.class);
+    }
+
+    @Override
+    public void enable(RuneContext ctx) {
+        ItemRegistry items = ctx.get(ItemRegistry.class);
+        ToolLoadout loadout = ctx.get(ToolLoadout.class);
+        BlockTracker tracker = ctx.get(BlockTracker.class);
+        TreeScan scan = ctx.get(TreeScan.class);
+        MultiBreak multiBreak = new MultiBreak(ctx.get(Triggers.class));
+        Predicate<ItemStack> isBroken = ctx.get(BrokenToolListener.class)::isBroken;
+        ctx.listen(new TimberfallListener(items, loadout, tracker, scan, multiBreak, isBroken));
+        var config = ctx.config();
+        ctx.listen(new FangLineListener(
+                ctx.plugin(),
+                items,
+                loadout,
+                tracker,
+                scan,
+                multiBreak,
+                isBroken,
+                (int) config.traitNumber("evokers_hatchet", "range", 12),
+                (int) config.traitNumber("evokers_hatchet", "tree_cap", 300),
+                config.traitNumber("evokers_hatchet", "cooldown_seconds", 8)));
+    }
+}
