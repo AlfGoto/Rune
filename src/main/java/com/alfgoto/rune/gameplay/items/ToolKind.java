@@ -7,6 +7,8 @@ import org.bukkit.Tag;
 /**
  * The kind of a Rune Tool: which blocks it mines fast. The item uses the vanilla wooden tool as
  * its base (wooden tools are not Locked Gear); its mining components are replaced.
+ * Bow, crossbow, trident, fishing rod and shield are not kinds: their right-click is already their use, so
+ * they have no Active Runes for now.
  */
 public enum ToolKind {
     PICKAXE(Material.WOODEN_PICKAXE, Tag.MINEABLE_PICKAXE),

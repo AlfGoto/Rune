@@ -46,8 +46,7 @@ public enum MenuImage {
     GEAR_GEM_UNCOMMON('\ue171', 7),
     GEAR_GEM_RARE('\ue172', 7),
     GEAR_GEM_EPIC('\ue173', 7),
-    GEAR_GEM_LEGENDARY('\ue174', 7),
-    GEAR_ACTIVE('\ue178', 20);
+    GEAR_GEM_LEGENDARY('\ue174', 7);
 
     private final char glyph;
     private final int width;

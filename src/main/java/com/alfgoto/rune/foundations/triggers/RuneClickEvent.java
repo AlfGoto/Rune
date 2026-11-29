@@ -6,7 +6,7 @@ import org.bukkit.event.HandlerList;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
-/** A player clicked in the air with the item in their main hand. */
+/** A player right-clicked (in air or on a block) with the item in their main hand. */
 public final class RuneClickEvent extends Event {
 
     private static final HandlerList HANDLERS = new HandlerList();
