@@ -1,0 +1,19 @@
+# Rune Wiki
+
+Static site generated from the plugin's exported JSON (`wiki/data/`). See `docs/adr/0005-generated-wiki.md` and `docs/wiki-design.md`.
+
+Next.js (App Router, static export) + Tailwind + shadcn/ui + Geist.
+
+## Run it locally
+
+```
+cd wiki
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static site in wiki/out/
+```
+
+## Notes
+- Pages never read files: they call `lib/data.ts`, the only reader of `wiki/data/**`.
+- Theme: light/dark follow the system (`prefers-color-scheme`). Tokens are in `app/globals.css`.
+- The short sha in the header: `WORKERS_CI_COMMIT_SHA` (Cloudflare), else `git rev-parse --short HEAD`, else `dev`.
