@@ -261,6 +261,26 @@ public final class CoreCraftingModule implements RuneModule {
                         'P', Ingredient.vanilla(Material.PINK_PETALS),
                         'D', Ingredient.vanilla(Material.DIAMOND),
                         'G', gem)));
+        // Heartwood (Woodcutting 18): Woodsman's Axe + 2 Abyssal Plates + 2 diamond blocks + totem of undying.
+        // An Upgrade: the Runes of the Woodsman's Axe carry over.
+        book.register(new CraftingRecipe("heartwood_axe", woodcutting, 18, "heartwood_axe", 1,
+                List.of("DPD", "TAP"), Map.of(
+                        'D', Ingredient.vanilla(Material.DIAMOND_BLOCK),
+                        'P', Ingredient.rune("abyssal_plate"),
+                        'T', Ingredient.vanilla(Material.TOTEM_OF_UNDYING),
+                        'A', Ingredient.rune("woodsmans_axe"))));
+        // Yggdrasil (Woodcutting 18, the level of its last ingredient, the Chorus Axe): the 5 essence axes + Legendary
+        // Core + 2 beacons. The 12 saplings of the docs do not fit the 3x3 grid (8 cells are already used), so they
+        // are left out (decided, docs/design-decisions.md). Every axe is consumed (an Upgrade line).
+        book.register(new CraftingRecipe("yggdrasil", woodcutting, 18, "yggdrasil", 1,
+                List.of("SJC", "BLB", "RH "), Map.of(
+                        'S', Ingredient.rune("spruce_axe"),
+                        'J', Ingredient.rune("jungle_axe"),
+                        'C', Ingredient.rune("cherry_axe"),
+                        'R', Ingredient.rune("crimson_axe"),
+                        'H', Ingredient.rune("chorus_axe"),
+                        'L', Ingredient.rune("legendary_core"),
+                        'B', Ingredient.vanilla(Material.BEACON))));
     }
 
     /**

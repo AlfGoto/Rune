@@ -7,6 +7,7 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.detection.SonarPing;
 import com.alfgoto.rune.gameplay.drops.BonusGemsListener;
 import com.alfgoto.rune.gameplay.drops.MagnetListener;
+import com.alfgoto.rune.gameplay.drops.TripleLogsListener;
 import com.alfgoto.rune.gameplay.drops.TripleOresListener;
 import com.alfgoto.rune.gameplay.durability.DarknessRepair;
 import com.alfgoto.rune.gameplay.items.ArmorKind;
@@ -202,6 +203,44 @@ public final class CoreItemsModule implements RuneModule {
                 TraitBinding.always(AxeTraits.CLIMB_SPEED, climbPercent));
         essenceAxes(items, config, affinity);
         harvestAxes(items, config);
+        sturdyLine(items, config);
+    }
+
+    /**
+     * Heartwood, Yggdrasil and Elder Axe (docs/jobs/woodcutting.md). Heartwood: Epic, diamond tier, Capacity 14 +3,
+     * nearly unbreakable (a big Sturdy) and slow. Yggdrasil (mirrors Worldpick): Legendary, Capacity 18, Affinity
+     * everywhere and the extras of its 5 axes. Elder Axe (mirrors Briseroc): Legendary, Capacity 18, the Heartwood
+     * Sturdy without its slowness, triple logs, faster, self-repair under leaves (see LeafRepairListener). Numbers:
+     * config {@code traits.heartwood_axe}, {@code traits.yggdrasil}, {@code traits.elder_axe}.
+     */
+    private static void sturdyLine(ItemRegistry items, RuneConfig config) {
+        double sturdy = config.traitNumber("heartwood_axe", "sturdy_percent", 95);
+        double slower = config.traitNumber("heartwood_axe", "slower_percent", 20);
+        int heartwoodCapacity = (int) config.traitNumber("heartwood_axe", "capacity_bonus", 3);
+        items.register(RuneItem.tool("heartwood_axe", Rarity.EPIC, ToolKind.AXE, "heartwood_axe",
+                ToolSpec.DEFAULT.withTrait("heartwood_axe", heartwoodCapacity,
+                        TraitBinding.always("sturdy", sturdy), TraitBinding.always("haste", -slower))));
+
+        // Yggdrasil mirrors Worldpick: Affinity everywhere (always on) and every extra of the 5 axes it consumes.
+        axe(items, "yggdrasil", Rarity.LEGENDARY,
+                TraitBinding.always(BiomePickaxeTraits.AFFINITY_EVERYWHERE,
+                        config.traitNumber("yggdrasil", "affinity", 25)),
+                TraitBinding.always(AxeTraits.CLIMB_SPEED, config.traitNumber(AxeTraits.CLIMB_SPEED, "percent", 50)),
+                TraitBinding.always(AxeTraits.FELLED_TREE_REGENERATION,
+                        config.traitNumber(AxeTraits.FELLED_TREE_REGENERATION, "seconds", 6)),
+                TraitBinding.always(AxeTraits.STEM_FIRE_RESISTANCE,
+                        config.traitNumber(AxeTraits.STEM_FIRE_RESISTANCE, "seconds", 8)),
+                TraitBinding.always(AxeTraits.END_SLOW_FALLING, 1),
+                TraitBinding.always(AxeTraits.SHULKER_IMMUNITY, 1),
+                TraitBinding.always(AxeTraits.POWDER_SNOW_IMMUNITY, 1));
+
+        // Elder Axe mirrors Briseroc: the Heartwood Sturdy (not its slowness), triple logs, faster, self-repair.
+        axe(items, "elder_axe", Rarity.LEGENDARY,
+                TraitBinding.always("sturdy", sturdy),
+                TraitBinding.always(TripleLogsListener.ID, config.traitNumber("elder_axe", "triple_log_percent", 40)),
+                TraitBinding.always("haste", config.traitNumber("elder_axe", "speed", 20)),
+                TraitBinding.always(AxeTraits.LEAF_SELF_REPAIR,
+                        config.traitNumber("elder_axe", "repair_per_second", 2)));
     }
 
     /**

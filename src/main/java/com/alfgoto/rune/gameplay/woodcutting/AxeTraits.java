@@ -51,6 +51,9 @@ public final class AxeTraits {
     /** Cherry Axe: Regeneration after each Felled Tree. The binding value is the duration in seconds. */
     public static final String FELLED_TREE_REGENERATION = "felled_tree_regeneration";
 
+    /** Elder Axe: self-repair under leaves while held. The binding value is the durability repaired per second. */
+    public static final String LEAF_SELF_REPAIR = "leaf_self_repair";
+
     /** Vanilla climbing speed, in blocks per tick (a player climbs 0.2 blocks per tick). */
     static final double VANILLA_CLIMB_SPEED = 0.2;
 
@@ -78,6 +81,11 @@ public final class AxeTraits {
             return -percent;
         }
         return sunlit ? percent : 0;
+    }
+
+    /** The damage left after repairing {@code amount} durability: never below 0 (a full tool). */
+    public static int repairedDamage(int damage, int amount) {
+        return Math.max(0, damage - Math.max(0, amount));
     }
 
     /** Upward speed while climbing with {@code percent} extra climbing speed. */

@@ -532,6 +532,24 @@ traits:
   obsidian_pickaxe:
     sturdy_percent: 95
     slower_percent: 20
+  # Heartwood Axe: sturdy_percent = % of durability use spared (95 = nearly unbreakable), slower_percent = % slower
+  # mining, capacity_bonus = Capacity added
+  heartwood_axe:
+    sturdy_percent: 95
+    slower_percent: 20
+    capacity_bonus: 3
+  # Yggdrasil (always on, no Place check): affinity = % mining speed. It also keeps the extras of its 5 axes
+  # (climb_speed, felled_tree_regeneration, stem_fire_resistance, powder snow, End slow falling, shulker immunity).
+  yggdrasil:
+    affinity: 25
+  # Elder Axe: triple_log_percent = % chance a log's drops are tripled, speed = % faster mining (always on),
+  # repair_per_second = durability repaired each second while held under leaves, repair_reach = blocks above the
+  # head searched for leaves. It also keeps heartwood_axe.sturdy_percent, without its slowness.
+  elder_axe:
+    triple_log_percent: 40
+    speed: 20
+    repair_per_second: 2
+    repair_reach: 8
   # Worldpick (all always on, no Place check): affinity = % mining speed, smelt = % Smelt chance,
   # move-speed = % walking speed. Glow uses tools.traits.glow-light.
   worldpick:
