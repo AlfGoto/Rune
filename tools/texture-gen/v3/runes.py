@@ -187,12 +187,22 @@ RUNES = {
         'HXXD....', 'HXXXD...', '.HXXD...', '..HXXD..', '..HXXD..', '.HXXD...', 'HXXD....', 'HXD.....']),
     'great_fell': ('Great Fell', 'legendary', 3, 'leaves_green', 'oak_log', [
         '.HX..HX.', 'HXXDHXXD', '.hd..hd.', '..HXXD..', '.HXXXXD.', '...hd...', '...hd...', '........']),
+    # ---- General Player Runes (docs/player-runes.md); Swiftness and Double Jump move to Agility later
+    'vitality': ('Vitality', 'rare', 5, 'apple', None, [
+        '.HX..HX.', 'HHXXHXXD', 'HXXXXXXD', 'HXXXXXXD', '.XXXXXD.', '..XXXD..', '...XD...', '........']),
+    'resistance': ('Resistance: <damage type>', 'uncommon', 5, 'iron', None, [
+        'HHHXXXXD', 'HSSSSSSD', 'HSSSSSSD', 'HSSSSSSD', '.HSSSSD.', '.HXSSXD.', '..HXXD..', '...XD...']),
+    'swiftness': ('Swiftness', 'uncommon', 5, 'diamond', None, [
+        '........', 'HX..HX..', '.HX..HX.', '..XD..XD', '..XD..XD', '.XD..XD.', 'XD..XD..', '........']),
+    'double_jump': ('Double Jump', 'epic', 1, 'feather', 'breeze', [
+        '...HX...', '..HXXD..', '.HX..XD.', '...HX...', '..HXXD..', '.HX..XD.', '........', '.hxxxxd.']),
 }
 
 MINING = ['haste', 'sturdy', 'specialist', 'fortune', 'magnet', 'ore_sense', 'affinity', 'deepstride', 'smelt',
           'cache_hunter', 'ore_dash', 'blast_mine', 'ore_bloom', 'silk_touch', 'great_blast', 'veinminer']
 WOODCUTTING = ['specialist', 'affinity', 'leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
                'sanctuary', 'treefeller', 'boomerang', 'great_fell']
+PLAYER = ['vitality', 'resistance', 'swiftness', 'double_jump']
 
 
 def _ramp_key(prim, sec):
@@ -235,6 +245,7 @@ VARIANTS = {
         'dripstone': 'dripstone', 'mountains': 'snow', 'jungle': 'jungle', 'crimson_forest': 'crimson',
         'birch_forest': 'birch', 'dappled_forest': 'poplar', 'warped_forest': 'warped',
         'savanna': 'acacia', 'cherry_grove': 'cherry'},
+    'resistance': {'fire': 'flame', 'blast': 'redstone', 'projectile': 'flint', 'fall': 'breeze'},
     'sanctuary': {'forest': 'leaves_green', 'cherry_grove': 'pink_petals', 'pale_garden': 'pale_moss',
                   'taiga': 'spruce', 'lush_caves': 'moss'},
 }
