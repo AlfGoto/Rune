@@ -115,6 +115,11 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 | Resistance: <damage type> | Uncommon | V | iron-rimmed shield with a socket: fire = flame, blast = redstone, projectile = flint, fall = breeze |
 | Swiftness | Uncommon | V | double chevron in Swiftness-potion blue |
 | Double Jump | Epic | I | two white up-chevrons over a breeze puff |
+| Sweep | Epic | IV | iron blade arc over three wheat stalks |
+| Bloom | Epic | III | green sprout inside a glowing ring |
+| Harvest Wave | Legendary | III | wheat ear over two diamond-blue wave lines |
+
+- Farming sockets (2026-11-29): Specialist gets one per crop (wheat, carrot, potato, beetroot, pumpkin, melon, nether wart, sugar cane, cactus, bamboo, cocoa, berries; crop palettes), Affinity gets Mushroom Fields (red mushroom).
 
 ## Rune Cache and Rune Codex (2026-11-22)
 - **Rune Cache** `rune_cache_<rarity>`: a sealed coffer (`caches.py`). Body wood + metal bands + a seal in the **Rarity's name colour** (white, green, aqua, magenta, gold): Common oak + cobblestone · Uncommon spruce + copper · Rare dark oak + gold · Epic obsidian + crying obsidian · Legendary netherite + gold, same animated sparkles as the Legendary stone.
@@ -138,7 +143,7 @@ A Blueprint is never drawn by hand: it is the paper plus an ink drawing of the i
 - Outline + one shading tone only: full shading muddies at 16 px.
 - **In the pack**: item definition `rune:blueprint` is a `select` on `custom_model_data` `strings[0]` = the Blueprint id; it picks model `rune:item/blueprint/<id>` (paper + ink). Any other id (e.g. `test_blueprint`) shows the plain paper (`rune:item/blueprint`). In the plugin, `BlueprintModelRenderer` writes the Blueprint id on every redraw.
 - **A new Blueprint**: its item texture must exist; add its id to `BLUEPRINTS` in `blueprints.py`, run `python3 tools/texture-gen/export_all.py blueprints` (only the Blueprints, no vanilla assets needed). `BlueprintModelsTest` fails if a drawing's model or ink is missing or not in `files.txt`.
-- Drawn: Briseroc, Elder Axe, Heart of the Mountain, Elder's Bark, Crown of the Depths, Stag's Hooves, Roots of the World, Treetop Stride, Step of the Chasm, Crown of the Grove.
+- Drawn: Briseroc, Elder Axe, Heart of the Mountain, Elder's Bark, Crown of the Depths, Stag's Hooves, Roots of the World, Treetop Stride, Step of the Chasm, Crown of the Grove; Farming (2026-11-29): Horn of Plenty, Crown of Plenty, Mantle of the Harvest, Meadow Stride, Furrow Step.
 
 ## Excavation (2026-11-29)
 All textures of the Excavation Job, same rules as Mining and Woodcutting. Generators: `v3/tools.py` (shovels), `v3/finds.py` (Finds), `v3/armor.py` (Vein armor), `v3/runes.py`, `v3/blueprints.py`, `v3/icons.py`.
