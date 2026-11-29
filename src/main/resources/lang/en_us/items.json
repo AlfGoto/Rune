@@ -142,5 +142,13 @@
   "rune.trait.redstone_pickaxe": "Momentum: faster per block in a row, resets after a short pause",
   "rune.trait.breeze_axe": "Momentum: faster per log in a row, resets after a short pause",
   "rune.item.tempest_axe": "Tempest Axe",
-  "rune.trait.tempest_axe": "Built-in Treefeller (16 blocks) · uses more durability"
+  "rune.trait.tempest_axe": "Built-in Treefeller (16 blocks) · uses more durability",
+  "rune.item.timberfall": "Timberfall",
+  "rune.trait.timberfall": "Fells a whole tree with no block cap · drops go straight to the inventory",
+  "rune.item.evokers_hatchet": "Evoker's Hatchet",
+  "rune.trait.evokers_hatchet": "Click in air: a line of evoker fangs fells trees and hurts mobs",
+  "rune.item.creaking_axe": "Creaking Axe",
+  "rune.trait.creaking_axe": "While held, hostile mobs you look at freeze",
+  "rune.item.motherroot": "Motherroot",
+  "rune.trait.motherroot": "Every Felled Tree regrows at once (less XP)"
 }
