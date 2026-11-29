@@ -35,7 +35,7 @@ They have no Job, so Rune Caches can give them with the other general passive Ru
 
 ## Fits and armor
 
-The Runes fit `PLAYER` only (Alfred, #296). A `PLAYER` Rune never goes in armor, for every Rune: armor only takes Runes whose Fits name that piece. Rune Armor refuses them with the usual "does not fit" message. No new flag. Double Jump on boots comes later as its own decision, with Armor Runes made for one piece (boots: Double Jump, fall damage; helmet: night vision, water breathing).
+The Runes fit `PLAYER` only (Alfred, #296). A `PLAYER` Rune never goes in armor, for every Rune: armor only takes Runes whose Fits name that piece. Rune Armor refuses them with the usual "does not fit" message. No new flag. Armor that already holds a Player Rune (installed before this rule) keeps it and it still counts; only new installs are refused. Double Jump on boots comes later as its own decision, with Armor Runes made for one piece (boots: Double Jump, fall damage; helmet: night vision, water breathing).
 
 ## Agility
 

@@ -60,5 +60,6 @@
   "rune.trait.warped_axe.desc": "{affinity}% faster there, endermen stay calm",
   "rune.trait.acacia_axe.desc": "{affinity}% faster there, ±{percent}% with sun and rain",
   "rune.trait.cherry_axe.desc": "{affinity}% faster there, Regeneration {seconds} s",
-  "rune.trait.worldheart.desc": "Wide tunnel, sonar on every ore, click pulls ores"
+  "rune.trait.worldfeller.desc": "Fang wave fells a cone of trees",
+  "rune.trait.grovewarden.desc": "Forest regen, freezes gazed mobs, trees regrow"
 }

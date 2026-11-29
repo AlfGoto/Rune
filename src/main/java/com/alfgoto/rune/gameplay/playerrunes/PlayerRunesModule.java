@@ -16,11 +16,6 @@ import java.util.Set;
 @AutoService(RuneModule.class)
 public final class PlayerRunesModule implements RuneModule {
 
-    /** Same as config.yml, used only if a number is missing there. */
-    private static final double DEFAULT_UPWARD = 0.5;
-
-    private static final double DEFAULT_HORIZONTAL_BOOST = 0.15;
-
     /** Checks twice a tick-pair (10 times a second). */
     private static final long PERIOD_TICKS = 2;
 
@@ -44,8 +39,8 @@ public final class PlayerRunesModule implements RuneModule {
 
         ctx.listen(new ResistanceListener(effects));
 
-        double upward = ctx.config().runeNumber("double_jump", "upward").orElse(DEFAULT_UPWARD);
-        double boost = ctx.config().runeNumber("double_jump", "horizontal-boost").orElse(DEFAULT_HORIZONTAL_BOOST);
+        double upward = ctx.config().runeNumber("double_jump", "upward").orElseThrow();
+        double boost = ctx.config().runeNumber("double_jump", "horizontal-boost").orElseThrow();
         doubleJump = new DoubleJump(ctx.plugin(), effects, upward, boost);
         ctx.listen(doubleJump);
         server.getScheduler().runTaskTimer(ctx.plugin(), doubleJump, PERIOD_TICKS, PERIOD_TICKS);

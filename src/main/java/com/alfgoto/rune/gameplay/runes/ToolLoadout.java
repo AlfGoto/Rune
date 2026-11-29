@@ -32,8 +32,8 @@ import org.jspecify.annotations.Nullable;
  * <p>Capacity is the base Capacity ({@link ToolStats#capacity()} or {@link ArmorStats#capacity()}).
  * It already includes the Trait's Capacity modifier. Mastery (Rune Tools only) is not counted here yet.
  *
- * <p>Rune Armor takes the passive Runes that fit the player (Armor Runes), or that list its own piece
- * ({@link Fit#HELMET}…) as a Fit.
+ * <p>Rune Armor takes only the Runes whose Fits name its piece ({@link Fit#HELMET}…). A Player Rune
+ * ({@link Fit#PLAYER}) never goes in armor.
  */
 public final class ToolLoadout {
 
