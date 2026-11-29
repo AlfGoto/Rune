@@ -3,11 +3,14 @@ package com.alfgoto.rune.gameplay.detection;
 import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.foundations.triggers.Triggers;
+import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.veins.MultiBreak;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 import java.util.logging.Logger;
@@ -25,7 +28,7 @@ public final class DetectionModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, TriggersModule.class);
     }
 
     @Override
@@ -51,6 +54,20 @@ public final class DetectionModule implements RuneModule {
                         () -> ctx.plugin().getServer().getOnlinePlayers().forEach(sonar::ping),
                         sonarTicks,
                         sonarTicks);
+        // Worldheart: an ore ping on every ore mined, and the click that pulls the outlined ores (traits.worldheart).
+        RevealedOres revealed = new RevealedOres(ctx.plugin().getServer()::getCurrentTick);
+        ctx.listen(revealed);
+        ctx.listen(new OrePing(
+                ctx.get(ItemRegistry.class),
+                ctx.get(ToolLoadout.class),
+                (int) ctx.config().traitNumber("worldheart", "seconds", 8)));
+        ctx.listen(new OrePull(
+                ctx.get(ItemRegistry.class),
+                ctx.get(ToolLoadout.class),
+                revealed,
+                new MultiBreak(ctx.get(Triggers.class)),
+                ctx.get(BrokenToolListener.class)::isBroken,
+                ctx.config().traitNumber("worldheart", "cooldown-seconds", 5)));
         task = ctx.plugin()
                 .getServer()
                 .getScheduler()

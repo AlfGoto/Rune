@@ -133,6 +133,8 @@
   "rune.trait.warden_pickaxe": "Lance un sonar de lui-même qui entoure tous les minerais à 16 blocs",
   "rune.item.starbreaker": "Fendeur d'étoiles",
   "rune.trait.starbreaker": "Mine en 5×5 sans perdre de vitesse",
+  "rune.item.worldheart": "Cœur du Monde",
+  "rune.trait.worldheart": "Mine en 5×5 sans perdre de vitesse · chaque minerai miné lance un sonar de 24 blocs · clic droit dans le vide : attire dans l'inventaire tous les minerais entourés à 16 blocs",
   "rune.item.copper_pickaxe": "Pioche en cuivre",
   "rune.item.flint_hatchet": "Hachette de silex",
   "rune.item.stone_hatchet": "Hachette de pierre",
