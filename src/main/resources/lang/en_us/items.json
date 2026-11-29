@@ -137,6 +137,8 @@
   "rune.trait.warden_pickaxe": "Pings a sonar by itself that outlines all ores within 16 blocks",
   "rune.item.starbreaker": "Starbreaker",
   "rune.trait.starbreaker": "Mines 5×5 with no speed loss",
+  "rune.item.worldheart": "Worldheart",
+  "rune.trait.worldheart": "Mines 5×5 with no speed loss · every ore mined pings a 24-block sonar · right-click in air: pulls every outlined ore within 16 blocks into your inventory",
   "rune.item.copper_pickaxe": "Copper Pickaxe",
   "rune.item.flint_hatchet": "Flint Hatchet",
   "rune.item.stone_hatchet": "Stone Hatchet",

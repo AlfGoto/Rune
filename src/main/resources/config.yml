@@ -569,6 +569,16 @@ traits:
     radius: 16
     interval-seconds: 10
     seconds: 8
+  # Worldheart (Fused Relic): ping-radius = sonar radius in blocks around every ore the player mines,
+  # seconds = how long that outline stays, pull-radius = range of the click in air that pulls outlined ores,
+  # cooldown-seconds = time between two pulls (no cooldown when no outlined ore is in range)
+  worldheart:
+    ping-radius: 24
+    seconds: 8
+    pull-radius: 16
+    cooldown-seconds: 5
+    # most ores one pull breaks, nearest first (all in one tick, which can lag the server); the rest stay outlined
+    max-ores: 64
   # Tunneler Pickaxe (mines 3x3): slower_percent = % slower mining. Every block of the 3x3 wears the tool.
   tunneler:
     slower_percent: 20

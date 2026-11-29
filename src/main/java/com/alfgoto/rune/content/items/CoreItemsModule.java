@@ -4,6 +4,8 @@ import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.foundations.config.ToolConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.gameplay.detection.OrePing;
+import com.alfgoto.rune.gameplay.detection.OrePull;
 import com.alfgoto.rune.gameplay.detection.SonarPing;
 import com.alfgoto.rune.gameplay.drops.BonusGemsListener;
 import com.alfgoto.rune.gameplay.drops.MagnetListener;
@@ -179,6 +181,12 @@ public final class CoreItemsModule implements RuneModule {
         items.register(RuneItem.tool("starbreaker", Rarity.LEGENDARY, ToolKind.PICKAXE, "starbreaker",
                 ToolSpec.DEFAULT.withTrait("starbreaker", 0,
                         TraitBinding.always(TunnelerListener.WIDE_EFFECT_ID, 1) /* on/off flag */)));
+        // The Fused Relic: the Starbreaker's 5x5, a sonar on every ore mined, and the click that pulls outlined ores.
+        items.register(RuneItem.tool("worldheart", Rarity.LEGENDARY, ToolKind.PICKAXE, "worldheart",
+                ToolSpec.DEFAULT.withTrait("worldheart", 0,
+                        TraitBinding.always(TunnelerListener.WIDE_EFFECT_ID, 1) /* on/off flag */,
+                        TraitBinding.always(OrePing.EFFECT_ID, config.traitNumber("worldheart", "ping-radius", 24)),
+                        TraitBinding.always(OrePull.EFFECT_ID, config.traitNumber("worldheart", "pull-radius", 16)))));
     }
 
     /**

@@ -1,11 +1,11 @@
 package com.alfgoto.rune.visuals.reveal;
 
 import com.alfgoto.rune.command.Subcommand;
+import com.alfgoto.rune.gameplay.detection.OreRevealEvent;
 import java.util.ArrayList;
 import java.util.List;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.command.CommandSender;
@@ -59,7 +59,8 @@ public final class RevealDebug implements Subcommand {
             return;
         }
         List<Block> ores = findOres(player, radius);
-        reveal.reveal(player, ores, REVEAL_TICKS, Color.AQUA);
+        // Through the event (drawn by OreRevealListener) so the Worldheart pull sees these ores too.
+        player.getServer().getPluginManager().callEvent(new OreRevealEvent(player, ores, REVEAL_TICKS));
         sender.sendMessage(Component.translatable(
                 "rune.reveal.revealed",
                 "Outlined %s ore blocks for %s seconds.",

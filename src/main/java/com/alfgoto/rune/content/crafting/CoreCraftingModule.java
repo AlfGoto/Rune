@@ -71,6 +71,7 @@ public final class CoreCraftingModule implements RuneModule {
                         'R', Ingredient.rune("redstone_pickaxe"))));
 
         legendaryPickaxes(book, mining);
+        fusedPickaxes(book, mining);
 
         // Ironbound (Mining 5): an Upgrade of the Flint Pickaxe, so its Runes carry over. Layout proposed.
         book.register(new CraftingRecipe("ironbound_pickaxe", mining, 5, "ironbound_pickaxe", 1,
@@ -334,6 +335,22 @@ public final class CoreCraftingModule implements RuneModule {
                         'B', beacon,
                         'C', core,
                         'O', Ingredient.rune("obsidian_pickaxe"))));
+    }
+
+    /**
+     * Worldheart (Mining 25, the Relic level): the two Mining Relics fuse. Both are consumed (an Upgrade, so Runes
+     * carry over). The 3x3 grid has 9 cells: the 16 echo shards and 2 of the 4 netherite blocks of the docs do not
+     * fit and are left out (the Legendary Cores already hold 4 echo shards). Grid in docs/jobs/mining.md.
+     */
+    private static void fusedPickaxes(RecipeBook book, Job mining) {
+        book.register(new CraftingRecipe("worldheart", mining, 25, "worldheart", 1,
+                List.of("NWN", "CHC", "BSB"), Map.of(
+                        'W', Ingredient.rune("warden_pickaxe"),
+                        'S', Ingredient.rune("starbreaker"),
+                        'C', Ingredient.rune("legendary_core"),
+                        'N', Ingredient.vanilla(Material.NETHERITE_BLOCK),
+                        'B', Ingredient.vanilla(Material.BEACON),
+                        'H', Ingredient.vanilla(Material.HEAVY_CORE))));
     }
 
     /**
