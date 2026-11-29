@@ -68,6 +68,8 @@ final class LoadoutSubcommands {
                                     Component.text(rune.maxRank().getAsInt()))
                             : error("rune.command.give_rune.bad_rank_min", "The Rank must be 1 or more.");
                     case NO_FREE_SLOT -> error("rune.command.install.no_slot", "No free Rune slot on this item.");
+                    case ALREADY_INSTALLED -> error(
+                            "rune.command.install.already", "%s is already installed here.", runeName(rune));
                     case OVER_CAPACITY -> error(
                             "rune.command.install.over_capacity",
                             "Not enough Capacity: this Rune costs %s, %s left.",
@@ -151,6 +153,8 @@ final class LoadoutSubcommands {
                             "rune.command.install_player.no_slot",
                             "All %s Player Rune slots are used.",
                             Component.text(PlayerLoadout.SLOTS));
+                    case ALREADY_INSTALLED -> error(
+                            "rune.command.install.already", "%s is already installed here.", runeName(rune));
                     case OVER_CAPACITY -> error(
                             "rune.command.install.over_capacity",
                             "Not enough Capacity: this Rune costs %s, %s left.",

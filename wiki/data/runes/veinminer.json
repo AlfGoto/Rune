@@ -10,16 +10,19 @@
   "ranks": [
     {
       "capacityCost": 8,
+      "description": "Mines a whole ore vein, up to 8 blocks",
       "rank": 1,
       "value": 8
     },
     {
       "capacityCost": 9,
+      "description": "Mines a whole ore vein, up to 16 blocks",
       "rank": 2,
       "value": 16
     },
     {
       "capacityCost": 10,
+      "description": "Mines a whole ore vein, up to 32 blocks",
       "rank": 3,
       "value": 32
     }

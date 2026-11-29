@@ -1,0 +1,47 @@
+# General Player Runes (2026-11-29, Alfred, #296)
+
+Four new general Player Runes (seven Runes in all). Fit: `PLAYER`. Numbers live in `config.yml` under `runes.<id>` (`base`, `per-rank`, `max-rank`) and are tuned later by playtests. Value at Rank N = base + per-rank x (N - 1).
+
+| Id | Effect | Rarity | Base / per Rank | Max Rank |
+|---|---|---|---|---|
+| `vitality` | Extra max health (`Attribute.MAX_HEALTH` modifier, own key) | Rare | +2 HP (1 heart) / +2 HP | 5 |
+| `resistance_fire`, `resistance_blast`, `resistance_projectile`, `resistance_fall` | Less damage of that type | Uncommon | 8% / +8% | 5 (40%) |
+| `swiftness` | Faster movement (`Attribute.MOVEMENT_SPEED`, `MULTIPLY_SCALAR_1`, own key) | Uncommon | 5% / +5% | 5 (25%) |
+| `double_jump` | One extra jump in the air | Epic | 1 jump | 1 |
+
+They have no Job, so Rune Caches can give them with the other general passive Runes. They use their own Rune id as model (textures: `tools/texture-gen/v3/runes.py`). Names and descriptions: `lang/<language>/player_runes.json`.
+
+## Resistances
+
+- One Rune per damage type (like Sanctuary / Affinity), one effect id each.
+- Causes (`EntityDamageEvent.DamageCause`): fire = FIRE, FIRE_TICK, LAVA, HOT_FLOOR; blast = BLOCK_EXPLOSION, ENTITY_EXPLOSION; projectile = PROJECTILE; fall = FALL.
+- The damage is multiplied by `1 - reduction`. The stacked reduction of a type is **clamped to 80% in code** (`Resistances.MAX_PERCENT`), so no future source can give immunity.
+- Not in this version: Poison/Wither, Freeze, Drowning, Magic.
+
+## Vitality and Swiftness
+
+- Transient attribute modifiers with their own keys (`rune:vitality`, `rune:swiftness`), so Swiftness does not fight the held-tool move speed (HeldTraits, Rhythm, Canopy Stride).
+- Set again 10 times a second, on join and on respawn. Removing the Rune (or the armor piece) removes the modifier. Lowering max health clamps current health. Raising it does not heal.
+
+## Double Jump
+
+- Count of jumps = stacked value of the effect (`Stacking.total`) over the player and the armor they wear. Player + boots will give 2 jumps when Double Jump comes to boots.
+- On the ground (Survival / Adventure only): `setAllowFlight(true)` while the player has jumps left.
+- Jump pressed in the air fires `PlayerToggleFlightEvent`: it is cancelled and the player is pushed up, one jump is used, `fallDistance` is reset to 0, and `setAllowFlight(false)` is set when no jump is left.
+- Push: vertical speed `runes.double_jump.upward` (0.5; a normal jump is 0.42), plus `runes.double_jump.horizontal-boost` (0.15 = 15%) of the current horizontal speed.
+- Landing gives the jumps back. A short delay (6 ticks) after a jump stops the client's late "on ground" from refilling them.
+- Feel of a wind charge: `Particle.GUST` and the wind charge burst sound under the feet.
+- Creative and Spectator are never touched, nor players who can fly for another reason: if `allowFlight` was already on, Double Jump does nothing for that player. It takes back only the flight it gave.
+
+## Fits and armor
+
+The Runes fit `PLAYER` only (Alfred, #296). A `PLAYER` Rune never goes in armor, for every Rune: armor only takes Runes whose Fits name that piece. Rune Armor refuses them with the usual "does not fit" message. No new flag. Armor that already holds a Player Rune (installed before this rule) keeps it and it still counts; only new installs are refused. Double Jump on boots comes later as its own decision, with Armor Runes made for one piece (boots: Double Jump, fall damage; helmet: night vision, water breathing).
+
+## Agility
+
+Swiftness and Double Jump are **Agility Runes**. Agility is the future 13th Job. Until it exists they are general Runes (no Job); they move to Agility then.
+
+## Not in this version
+
+- Armor Runes and Double Jump on boots.
+- Other damage types (Poison/Wither, Freeze, Drowning, Magic).

@@ -10,6 +10,7 @@
   "ranks": [
     {
       "capacityCost": 3,
+      "description": "Plants a sapling where a Felled Tree stood",
       "rank": 1,
       "value": 1
     }

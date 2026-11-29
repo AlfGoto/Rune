@@ -1,7 +1,8 @@
 name: wiki-data
 
-# Keeps wiki/data/ in sync with the plugin (ADR 0005 §2): runs ./gradlew exportWiki and
-# commits the result to the same branch when it changed. Commits made with GITHUB_TOKEN
+# Keeps wiki/data/ in sync with the plugin (ADR 0005 §2): runs ./gradlew exportWiki, regenerates
+# wiki/lib/data.generated.ts (the static imports of every wiki/data/ file, so the Worker never
+# reads the file system), and commits both to the same branch when they changed. Commits made with GITHUB_TOKEN
 # don't trigger workflows, so there is no loop.
 # Skipped when only the wiki site code (wiki/) changed.
 on:
@@ -10,12 +11,16 @@ on:
     paths:
       - 'src/**'
       - 'build.gradle.kts'
+      - 'wiki/data/**'
+      - 'wiki/scripts/generate-data-index.mjs'
       - '.github/workflows/wiki-data.yml'
   push:
     branches: [main]
     paths:
       - 'src/**'
       - 'build.gradle.kts'
+      - 'wiki/data/**'
+      - 'wiki/scripts/generate-data-index.mjs'
       - '.github/workflows/wiki-data.yml'
 
 permissions:
@@ -43,11 +48,13 @@ jobs:
           java-version: 25
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew exportWiki
-      - name: Commit wiki/data if it changed
+      - name: Regenerate the wiki data index
+        run: node wiki/scripts/generate-data-index.mjs
+      - name: Commit wiki/data and its index if they changed
         run: |
-          git add -A wiki/data
+          git add -A wiki/data wiki/lib/data.generated.ts
           if git diff --cached --quiet; then
-            echo "wiki/data is up to date, nothing to commit."
+            echo "wiki/data and its index are up to date, nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"

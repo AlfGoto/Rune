@@ -44,9 +44,9 @@ _Avoid_: enchantment
 
 **Condition** — A check an Effect makes after its Trigger fires. All Conditions must pass, or the action does not run. A Condition can read the event, the player, the Rank and the value.
 
-**Player Rune** — A Rune installed on the player. Always passive (e.g. Speed). Kept on death.
+**Player Rune** — A Rune installed on the player. Always passive (e.g. Speed). Kept on death. Every Player Rune is player-only: it fits `PLAYER` and never goes in armor (see `docs/player-runes.md`).
 
-**Armor Rune** — A Rune installed in a piece of Rune Armor. Always passive; the same passive Runes that fit on the player can go here, so armor works as extra passive slots. Travels with the armor.
+**Armor Rune** — A Rune installed in a piece of Rune Armor. Always passive. Only Runes whose Fits name that armor piece can go here; Player Runes (`PLAYER`) never do. Travels with the armor.
 
 **Tool Rune** — A Rune installed in a Rune Tool. Passive or Active. Travels with the tool.
 
@@ -58,11 +58,11 @@ _Avoid_: enchantment
 
 **Rank** — A Rune's upgrade level. Three identical Runes of rank N combine at a smithing table into one of rank N+1. Each Rune has its own **Max Rank**, set by what makes sense for its effect; a Rune can also have no Max Rank (e.g. Deepstride), since each Rank costs three times more than the last. A Rune's value is a **base value** plus a **fixed step per Rank** (e.g. 5%, +5 per Rank: 5, 10, 15…). With no Max Rank the value keeps growing with no limit; going far past what is useful is allowed. The Max Rank is checked when ranking up, never at run time.
 
-**Rune description** — The line(s) in a Rune's tooltip that say its exact change at the item's Rank ("Mines 16% faster"). It is a lang template with named placeholders (`{value}`, `{cooldown}`…) filled from the Rune's values and `config.yml`, wrapped to 160 px per language. A Rune with no description key shows none.
+**Rune description** — The line(s) in a Rune's tooltip that say its exact change at the item's Rank ("Mines 16% faster"). It is a lang template with named placeholders (`{value}`, `{cooldown}`…) filled from the Rune's values and `config.yml`, wrapped to 160 px per language. A Rune with no description key shows none, but every registered non-test Rune must have one (a test checks it, in EN and FR, and that it wraps to 2 lines at most). Variant Runes (Specialist, Affinity, Sanctuary) share one template per family, with `{target}` (the ore, wood or Place name) as an extra placeholder.
 
 **Trait description** — The line(s) right under `Trait: <name>` on a Rune Tool or Rune Armor piece that say what the Trait does, with its numbers from `config.yml` ("Mines 15% faster, 100 durability"). Same engine as a Rune description (key `rune.trait.<id>.desc`). It says drawbacks too, and the rule and max of a Trait that changes in play.
 
-**Stacking** — When the same effect comes from several sources (a Trait and Runes, or several Runes), their values add up. Every effect has a value, so everything stacks. Chance effects can go above 100%: each full 100% is a guaranteed trigger and the rest is the chance of one more (e.g. Smelt at 150% always smelts once and has a 50% chance to smelt the result again: cobblestone → stone → smooth stone). Exception: Silk Touch is on/off and turns off drop-changing effects (Fortune, Smelt, Ore Bloom) on its tool.
+**Stacking** — When the same effect comes from several sources (a Trait and a Rune, different Runes sharing an effect such as variants, or the same Rune in several Loadouts), their values add up. Every effect has a value, so everything stacks. Chance effects can go above 100%: each full 100% is a guaranteed trigger and the rest is the chance of one more (e.g. Smelt at 150% always smelts once and has a 50% chance to smelt the result again: cobblestone → stone → smooth stone). Exception: Silk Touch is on/off and turns off drop-changing effects (Fortune, Smelt, Ore Bloom) on its tool.
 
 **Capacity** — Budget limiting which Runes can be installed together. Player Capacity comes from Account Level (capped). A Rune Tool's or Rune Armor's Capacity comes from its Rarity, can be raised or lowered by its Trait, and for Rune Tools grows with Mastery.
 
@@ -70,7 +70,9 @@ _Avoid_: enchantment
 
 **Mastery** — Extra Capacity a Rune Tool earns through use: +1 each time it performs a set number of valuable Job Actions (e.g. ores mined for a pickaxe, logs for an axe), up to +75% of its base Capacity. Rune Armor has no Mastery.
 
-**Loadout** — The set of Runes currently installed on a player, a tool or an armor piece. Can be changed freely at any time. Players have 8 Player Rune slots. A Rune Tool's or Rune Armor piece's Loadout opens by right-clicking that item in the inventory.
+**Loadout** — The set of Runes currently installed on a player, a tool or an armor piece. Holds at most one copy of each Rune (see One copy per Loadout). Can be changed freely at any time. Players have 8 Player Rune slots. A Rune Tool's or Rune Armor piece's Loadout opens by right-clicking that item in the inventory.
+
+**One copy per Loadout** — A Loadout never holds the same Rune twice, whatever the Ranks. To get more of an effect, the player ranks the Rune up. Variants are different Runes, so they can sit together (Affinity: Lush Caves and Affinity: Mineshaft). The same Rune can still be in several Loadouts (the player and an armor piece) when its Fits allow it; those copies stack. A Loadout saved with a duplicate before this rule keeps it: only new installs are checked.
 
 **Rune Cache** — A sealed item containing a random reward (usually Runes). Dropped by Job Actions, found in loot, fishing and villager trades where vanilla had enchanted books, and given by Quests; the player opens it whenever they choose. Every Cache rolls the same loot table; the Cache's Rarity only shifts the odds and the quantity of what it gives (a Legendary Cache may give several Epic Runes instead of a Legendary one). A Cache dropped by a Job leans towards that Job's Runes.
 
@@ -79,6 +81,9 @@ _Avoid_: enchantment
 **Loot Table** — A named weighted list of rewards (Runes, items, Job XP, Account XP, Reroll Tokens). A Rarity (Cache Rarity or Quest Tier) shifts its odds and how many times it is rolled. Rolling gives nothing by itself: it returns the results, and the caller gives them. Details in `docs/rewards.md`. Test with `/rune loot roll <table> [rarity] [job]`.
 
 **Rune Codex** — The item every player carries that opens the Rune menus (Jobs, Quests, Runes).
+
+**Drawn menu** — How every Rune menu with a fixed layout looks: the whole window is a picture drawn for it, not a chest grid. The Rune Codex is an open book, the Runes page an altar, Quests a set of cards in the Tier colour, Jobs a wall of job cards, the Cache reel a vault. Buttons are part of the picture; invisible items over them carry the click and the tooltip. Live text, numbers, bars and images (a filling orb, a card in the Tier colour) are drawn too, in the player's language. A new menu should be designed freely around what it shows, then laid on the slot grid only for its clicks. How it works: `docs/art-direction.md`, "Menus".
+_Avoid_: glass-pane borders, plain chest grids for a menu with a fixed layout
 
 **Unlock Tree** — Rune's tab in the vanilla advancement screen (`L` key). One horizontal line per Job, one node per Job Level that unlocks something (recipe, Blueprint, Milestone Cache). Display only: Job Level is the source of truth.
 _Avoid_: skill tree (Job Levels never give passive stats)
