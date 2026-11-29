@@ -1,0 +1,49 @@
+# Wiki design (2026-11-29)
+
+How the wiki (ADR 0005) looks. Validated by Alfred on the Design canvas "Rune Wiki — concept" (Home, Mining Job page, Rarities guide).
+
+## Direction
+- Sober and modern, like Linear or Vercel docs. **Not** "Minecraft kitsch": no pixel fonts, no stone textures as backgrounds, no chest-grid UI.
+- The game shows through **its real sprites** (pixel art, `image-rendering: pixelated`) and **the Rarity colours**. Everything else is neutral.
+- Follows the `unslop-ui` rules (github.com/yuwen-lu/unslop-ui). In short:
+  - No icon or sprite inside a coloured rounded square. Sprites stand alone.
+  - No badge pills ("New", "Playable"…), no glassmorphism, no gradients, no coloured shadows, no entrance animations.
+  - No card inside a card. Prefer whitespace and 1px hairlines to boxes. At most one tinted panel per page.
+  - Never `border-left` on a rounded box.
+  - Hierarchy by size, weight and colour, not by containers.
+
+## Tokens
+Light and dark follow `prefers-color-scheme`. Use them as CSS variables (shadcn theme).
+
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--bg` | `#ffffff` | `#0b0b0d` | page |
+| `--bg2` | `#f4f4f5` | `#17171a` | active nav item, selected filter, the one tinted panel |
+| `--fg` | `#09090b` | `#f4f4f5` | text |
+| `--muted` | `#52525b` | `#a1a1aa` | secondary text |
+| `--line` | `#e4e4e7` | `#26262a` | hairlines, input border |
+| `--accent` | `#4338ca` | `#a5b4fc` | links only |
+| `--r-common` | `#52525b` | `#d4d4d8` | Rarity name colour |
+| `--r-uncommon` | `#15803d` | `#4ade80` | |
+| `--r-rare` | `#0e7490` | `#22d3ee` | |
+| `--r-epic` | `#a21caf` | `#e879f9` | |
+| `--r-legendary` | `#a16207` | `#fbbf24` | |
+
+Text contrast must pass WCAG AA in both modes (the light Rarity colours are darker for that reason).
+
+## Type
+- Geist (400 / 500 / 600) for everything, Geist Mono for numbers in tables, commit hash, level numbers.
+- Home title 44 px / 600 / −0.025em. Page title 36 px / 600. Section title 20 px / 600. Body 14–16 px. Small/secondary 12–13 px in `--muted`.
+
+## Sprite sizes
+16 px in the sidebar, 28 px in the Jobs list, 32 px in tables and upgrade lines, 40–48 px in feature spots. Always whole multiples of the source pixels.
+
+## Layout
+- **Sidebar** (232–260 px, hairline on the right): logo (Rune Codex sprite + "Rune Wiki"), then groups **Guide** (Overview, Rarities, Capacity & Ranks, Rune Caches), **Jobs** (playable Jobs with their icon, then "N more planned" in muted), **Browse** (All Runes, Rune Tools, Rune Armor, Quests). Active item: `--bg2`, `--fg`, weight 500.
+- **Header** (56 px, hairline below): breadcrumb on the left; on the right `synced from main · <short sha>` in Geist Mono 12 px and a GitHub link, both muted.
+- **Content**: max width 1040–1120 px, padding 56 px top, 40 px sides. On a phone the sidebar stacks above the content.
+
+## Pages (as validated)
+- **Home**: title + one-sentence intro + big search field (⌘K hint) + one line of counts ("25 Runes · 21 pickaxes · …"). A plain row of ~10 sprites. **Jobs**: 4-column grid, each Job = icon + name + one line; planned Jobs at 55% opacity, text "Planned". **How progression works**: 3 numbered columns with a hairline on top (Play a Job → Grow your Account → Install Runes). **Rarities**: 5 columns, each = Rune stone + Cache sprites, gem + name in its colour, Tool Capacity; links to the Rarities guide.
+- **Job page**: icon + title, description, one line of counts. Underlined tabs: Runes, Pickaxes (or the Job's tool), Armor, Quests, XP per block. **Runes tab**: Rarity filter (plain buttons, the selected one on `--bg2`, each with its gem; "All" first; count on the right) and a table with hairline rows: Rune (sprite 32 + name + "Active" in muted when it is one), Rarity (in its colour), Max Rank (mono), Per Rank, Fits. Right column: **Level unlocks** (mono level + text) and **Good to know** (muted paragraphs). **Upgrade lines**: one row per line, a label then sprite + name + Rarity per step, separated by `→` (or `+` when pieces are combined).
+- **Rarities guide**: one row per Rarity separated by hairlines: gem + name in colour + one sentence; the Rune stone, Cache and an example tool with captions; a 2×2 list of facts (Tool Capacity, Harvest Tier, Armor ≈, Quests). Then one tinted panel with 3 short notes.
