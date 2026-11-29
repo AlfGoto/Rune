@@ -124,6 +124,24 @@ class MiningArmorTest {
                 .isEmpty());
     }
 
+    @Test
+    void legendaryPiecesNeedABlueprintAndUpgradeTheEpicPiece() {
+        List<String> legendary =
+                List.of("crown_of_the_depths", "heart_of_the_mountain", "roots_of_the_world", "step_of_the_chasm");
+        List<String> epic = List.of("abyssal_helm", "abyssal_cuirass", "abyssal_leggings", "abyssal_boots");
+        for (int i = 0; i < 4; i++) {
+            String id = legendary.get(i);
+            assertEquals(Rarity.LEGENDARY, items.get(id).rarity());
+            assertTrue(items.get(id).armorSpec().isPresent(), id);
+            CraftingRecipe recipe = book.find(id).orElseThrow();
+            assertTrue(recipe.blueprint(), id + " needs its Blueprint");
+            assertNotNull(server.getRecipe(book.key(id)), id + " server recipe");
+            String previous = epic.get(i);
+            assertTrue(recipe.ingredients().values().stream().anyMatch(ing -> previous.equals(ing.itemId())));
+            assertTrue(recipe.ingredients().values().stream().anyMatch(ing -> "legendary_core".equals(ing.itemId())));
+        }
+    }
+
     private static List<String> concat(List<String> a, List<String> b) {
         return java.util.stream.Stream.concat(a.stream(), b.stream()).toList();
     }

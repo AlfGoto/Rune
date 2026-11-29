@@ -292,3 +292,11 @@ The first milestone the issues aim at:
 ## Test Runes never come from loot (2026-11-28, #265)
 - `Rune#isTest()` (id starts with `test_`) keeps test Runes out of `RuneReward`, so Rune Caches and Quest rewards never give them. The Cache opening reel uses the same check.
 - They stay available through `/rune debug install` and `/rune give`.
+
+## Rune descriptions and tooltip wrapping (2026-11-28, #268)
+- A Rune can have a **description** in its tooltip: lang key `rune.item.<rune id>.desc` (EN + FR), a template with named placeholders: `Mines {value}% faster`. No numbers in lang files. No key = no description line (and no blank line). Layout: name → Rarity → description → empty line → Rank, Capacity Cost, Fits.
+- Placeholders: `{value}` = Effect value at the stack's Rank (follows `config.yml`); Active Runes also get `{cooldown}` (seconds). A Rune declares more with `Rune#withDescriptionValue(name, RankValues)` (radius, seconds…). A template that uses a placeholder the Rune does not provide is logged at startup (`SEVERE`, with the lang key); the description is then not shown.
+- Numbers: no trailing `.0`, at most 1 decimal; white, the rest of the line gray.
+- Wrapping is done per language when the pack is built (`LoreLines`, used by `ResourcePackBuilder`): lines of at most **160 px** (`MenuFont.NORMAL` widths, a placeholder counts as `000.0`), balanced. Every language gets the same line count N (the most any language needs): pack keys `<key>.0 … <key>.N-1`, placeholders become `%1$s…` in the fixed order `value`, `cooldown`, then alphabetical. The plugin computes N the same way at load. A `%` or French `:` `;` `!` `?` never starts a line.
+- Same wrapper for the Trait line of tools and armor (pack keys `rune.item.lore.trait.<id>.<i>`, built from `rune.trait.<id>`; the whole line is gray now) and for the Fits line of a Rune (grouped by `LoreLines.wrapList`, a comma at the end of each wrapped line). Short stat lines stay as they are.
+- ADR 0005 (generated wiki) is not in the repo yet. When it is written, it must say Runes have a description key (`rune.item.<id>.desc`) and the wiki fills the placeholders from the same values.

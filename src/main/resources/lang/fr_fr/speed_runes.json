@@ -1,5 +1,6 @@
 {
   "rune.item.haste": "Hâte",
+  "rune.item.haste.desc": "Mine {value} % plus vite",
   "rune.item.specialist_coal": "Spécialiste : Charbon",
   "rune.item.specialist_copper": "Spécialiste : Cuivre",
   "rune.item.specialist_diamond": "Spécialiste : Diamant",
