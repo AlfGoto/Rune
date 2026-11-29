@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.blueprints;
 
+import com.alfgoto.rune.content.crafting.CoreCraftingModule;
 import com.alfgoto.rune.content.items.CoreItemsModule;
 import com.alfgoto.rune.content.jobs.CoreJobsModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
@@ -29,7 +30,8 @@ public final class CoreBlueprintsModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(BlueprintsModule.class, CoreItemsModule.class, CoreJobsModule.class);
+        return Set.of(
+                BlueprintsModule.class, CoreItemsModule.class, CoreJobsModule.class, CoreCraftingModule.class);
     }
 
     @Override
@@ -47,5 +49,7 @@ public final class CoreBlueprintsModule implements RuneModule {
                         List.of("SS", "SS"),
                         Map.of('S', Ingredient.vanilla(Material.STONE))));
         ctx.get(Blueprints.class).register(new Blueprint("test_blueprint"));
+        // Given at Mining 22 (config blueprints.milestones).
+        ctx.get(Blueprints.class).register(new Blueprint("briseroc"));
     }
 }

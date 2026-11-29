@@ -495,6 +495,19 @@ traits:
   obsidian_pickaxe:
     sturdy_percent: 95
     slower_percent: 20
+  # Worldpick (all always on, no Place check): affinity = % mining speed, smelt = % Smelt chance,
+  # move-speed = % walking speed. Glow uses tools.traits.glow-light.
+  worldpick:
+    affinity: 25
+    smelt: 50
+    move-speed: 10
+  # Briseroc Pickaxe: triple-ores = % chance an ore's drops are tripled, speed = % faster mining (always on),
+  # repair_per_second = durability points repaired each second while held in total darkness (light level 0).
+  # It also keeps the Obsidian Pickaxe's sturdy_percent (above), without its slowness.
+  briseroc:
+    triple-ores: 40
+    speed: 20
+    repair_per_second: 2
   # Warden Pickaxe (Relic): the sonar pings by itself while the tool is in hand. radius = sonar radius in blocks
   # (16 is the most), interval-seconds = time between pings, seconds = how long the outline stays
   warden_pickaxe:

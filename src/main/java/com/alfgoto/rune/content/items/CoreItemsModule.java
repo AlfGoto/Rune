@@ -7,6 +7,8 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.detection.SonarPing;
 import com.alfgoto.rune.gameplay.drops.BonusGemsListener;
 import com.alfgoto.rune.gameplay.drops.MagnetListener;
+import com.alfgoto.rune.gameplay.drops.TripleOresListener;
+import com.alfgoto.rune.gameplay.durability.DarknessRepair;
 import com.alfgoto.rune.gameplay.items.ArmorKind;
 import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.Codex;
@@ -62,6 +64,7 @@ public final class CoreItemsModule implements RuneModule {
         lootPickaxes(items, ctx.config());
         biomePickaxes(items, ctx.config().tools());
         epicPickaxes(items, ctx.config());
+        legendaryPickaxes(items, ctx.config());
         woodcuttingAxes(items, ctx.config());
         miningRelics(items, ctx.config());
         // Detection pickaxes. Bone: Uncommon, iron tier, Capacity 6. Echo: Rare, iron tier (-1), Capacity 10 +2.
@@ -127,6 +130,37 @@ public final class CoreItemsModule implements RuneModule {
                 ToolSpec.DEFAULT.withTrait("tunneler", -3,
                         TraitBinding.always(TunnelerListener.EFFECT_ID, 1) /* on/off flag */,
                         TraitBinding.always("haste", -tunnelerSlower))));
+    }
+
+    /**
+     * The Worldpick and Briseroc (docs/jobs/mining.md): Legendary, diamond tier, Capacity 18. Worldpick keeps every
+     * extra of its five biome pickaxes, always on: stronger Affinity everywhere, 50% Smelt, Glow, Echo ping, no
+     * water or air penalty, move speed. Numbers: config {@code traits.worldpick}. Briseroc keeps the Obsidian Sturdy (not
+     * its slowness), has a chance to triple ores, mines faster and repairs itself in total darkness. Numbers: config
+     * {@code traits.briseroc}.
+     */
+    private static void legendaryPickaxes(ItemRegistry items, RuneConfig config) {
+        items.register(RuneItem.tool("worldpick", Rarity.LEGENDARY, ToolKind.PICKAXE, "worldpick",
+                ToolSpec.DEFAULT.withTrait("worldpick", 0,
+                        TraitBinding.always(BiomePickaxeTraits.AFFINITY_EVERYWHERE,
+                                config.traitNumber("worldpick", "affinity", 25)),
+                        TraitBinding.always("smelt", config.traitNumber("worldpick", "smelt", 50)),
+                        TraitBinding.always(HeldTraits.GLOW, config.tools().traitGlowLight()),
+                        TraitBinding.always("echo_ping", 1) /* on/off flag, like the Echo Pickaxe */,
+                        TraitBinding.always(HeldTraits.NO_WATER_PENALTY, 1),
+                        TraitBinding.always(HeldTraits.NO_AIR_PENALTY, 1),
+                        TraitBinding.always(BiomePickaxeTraits.EVERYWHERE_MOVE_SPEED,
+                                config.traitNumber("worldpick", "move-speed", 10)))));
+        double tripled = config.traitNumber("briseroc", "triple-ores", 40);
+        double speed = config.traitNumber("briseroc", "speed", 20);
+        double sturdy = config.traitNumber("obsidian_pickaxe", "sturdy_percent", 95);
+        double repair = config.traitNumber("briseroc", "repair_per_second", 2);
+        items.register(RuneItem.tool("briseroc", Rarity.LEGENDARY, ToolKind.PICKAXE, "briseroc",
+                ToolSpec.DEFAULT.withTrait("briseroc", 0,
+                        TraitBinding.always("sturdy", sturdy),
+                        TraitBinding.always(TripleOresListener.ID, tripled),
+                        TraitBinding.always("haste", speed),
+                        TraitBinding.always(DarknessRepair.ID, repair))));
     }
 
     /**
