@@ -489,7 +489,7 @@ BACKGROUND_DRAW = {'codex': codex, 'runes': runes, 'quests': quests, 'jobs': job
                    **{'gear_%d' % n: gear(n) for n in range(1, GEAR_MAX_SLOTS + 1)}}
 BG_FIRST, NOTE_FIRST, ORB_FIRST, NAV_FIRST, CARD_FIRST, REROLL_CHAR = 0xE100, 0xE110, 0xE120, 0xE130, 0xE140, 0xE150
 GLOW_FIRST = 0xE160
-GEAR_FIRST = 0xE170                                  # title gems \ue170.., active ring \ue178
+GEAR_FIRST = 0xE170                                  # title gems \ue170..
 NAV = [('runes_prev', RUNES_PREV, 'left'), ('runes_next', RUNES_NEXT, 'right'),
        ('jobs_prev', JOBS_PREV, 'left'), ('jobs_next', JOBS_NEXT, 'right')]
 
@@ -547,8 +547,6 @@ def images():
         out.append(('reel_cache_' + t, big, CACHE_Y, chr(GLOW_FIRST + 8 + k)))
     for k, t in enumerate(TIERS):
         out.append(('gear_gem_' + t, title_gem(t), 6, chr(GEAR_FIRST + k)))
-    # Active Slots are the first sockets (3 and 5, top row): one ring image at their row
-    out.append(('gear_active', active_ring(), slot_xy(RUNES_SOCKETS[0])[1] - 1, chr(GEAR_FIRST + 8)))
     return out
 
 
