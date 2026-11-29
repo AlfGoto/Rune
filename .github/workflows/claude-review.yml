@@ -14,6 +14,7 @@ on:
     paths-ignore:
       - 'docs/**'
       - 'CONTEXT.md'
+      - 'CLAUDE.md'
       - 'README.md'
 
 concurrency:
@@ -75,21 +76,15 @@ jobs:
 
             You review a pull request on Rune, a Paper plugin (Java, Gradle) that adds an RPG layer to Minecraft.
             The PR branch is already checked out in the current directory.
-            First read CONTEXT.md (the glossary), docs/design-decisions.md and docs/adr/,
-            then the docs/ files that matter for this diff (e.g. docs/jobs/ for a Job).
+            Your rules are in CLAUDE.md (read it first). Then read CONTEXT.md (the glossary) and docs/adr/,
+            then ONLY the docs/ sections that matter for this diff (CLAUDE.md has the table of what to read).
+            Do not read all of docs/design-decisions.md.
 
             Read the linked issue too (`gh issue view <number> --comments`): what Alfred asked for there is approved.
 
-            Small vs big decisions. Alfred only wants the BIG questions.
-            - SMALL = you decide, never ask Alfred: balancing numbers and config values, recipe grids,
-              names and French translations, lore and Trait texts, visuals and sounds, timings, limits,
-              implementation details, edge-case rules that follow the existing docs.
-              Pick a sensible value (keep the PR's choice if it is fine), write it in the summary as
-              "Decided: ...", and make it a "fix" item for the agent: apply it and mark it as decided in docs/
-              (it can be tuned later). Never list a small decision as "needs Alfred's answer".
-            - BIG = only Alfred: a new feature or system (a new Rune, gear line, Quest Type, command, menu,
-              Job, dependency) that is in neither docs/ nor the issue; a change to a rule already decided in docs/;
-              anything hard to undo (stored player data, save format, removing content players own).
+            Small vs big decisions: see "Scope" in CLAUDE.md. Alfred only wants the BIG questions.
+            A small decision is never "needs Alfred's answer": write it in the summary as "Decided: ...",
+            and make it a "fix" item for the agent (apply it, mark it decided in docs/).
 
             Check, in this order:
             0. No unapproved scope: list anything BIG the PR adds that is NOT decided in docs/ or CONTEXT.md

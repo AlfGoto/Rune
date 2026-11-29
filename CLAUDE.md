@@ -1,0 +1,68 @@
+# Rune: rules for Claude
+
+Rune is a Paper plugin (Java 25, Gradle, base package `com.alfgoto.rune`) that adds an RPG layer to Minecraft.
+Alfred (the owner) has ADHD: **answer first, then details. Simple English, short sentences, lists, one idea per line, bold the key point. No walls of text, no filler.**
+
+## What to read (do not read everything)
+
+Always read, in this order:
+1. `CONTEXT.md` (glossary). Use its terms, never its _Avoid_ words.
+2. `docs/adr/` (short, 5 files). Dependency rule in ADR 0003: **Content → Gameplay → Foundations, nothing depends on Visuals.**
+
+Then read **only what the task touches** (use `grep -n '^## ' <file>` to find the section, then read that section):
+
+| Task touches | Read |
+|---|---|
+| Mining or Woodcutting content | `docs/jobs/<job>.md` |
+| Runes, Effects, Stacking, Loadouts, Capacity | `docs/design-decisions.md`: "Runes", "Capacity", "Items" |
+| Crafting, Components, Blueprints, Upgrades | `docs/design-decisions.md`: "Crafting", "Tools & armor" |
+| Quests, Caches, loot | `docs/design-decisions.md`: "Quests", "Rune Caches"; `docs/rewards.md` |
+| Job XP, anti-exploit, Block Tracking | `docs/design-decisions.md`: "Jobs", "Anti-exploit", "Platform & workflow" |
+| Player Runes | `docs/player-runes.md` |
+| Menus, textures, items shown to players | `docs/art-direction.md`; `docs/feedback.md` (and the Textures rule in "Items") |
+| Unlock Tree | `docs/design-decisions.md`: "Unlock Tree" |
+| Places | `docs/design-decisions.md`: "Places"; `docs/research/places.md` |
+| Wiki (`wiki/`) | `docs/adr/0005-generated-wiki.md`, `docs/wiki-design.md` |
+| Resource pack | `docs/research/resource-pack.md` |
+
+Real textures exist: check `src/main/resources/pack/assets/rune/items/` and use them. Never draw PNGs by hand (`tools/texture-gen/`).
+
+## Scope: small decisions vs BIG questions
+
+Build only what `docs/` decided or what Alfred asked for in the issue. Never add a Rune, gear piece, Quest Type, command, menu, dependency or example code on your own.
+
+- **SMALL = you decide, never ask:** balancing numbers, config values, recipe grids, names and French translations, lore and Trait texts, visuals, sounds, timings, implementation details. Pick a sensible value, build it, write it in `docs/` as decided (it can be tuned later).
+- **BIG = ask Alfred in a comment, do not build:** a new feature or system not in `docs/` or the issue; a change to a rule already decided in `docs/`; anything hard to undo (stored player data, save format).
+- If a change contradicts `docs/`, say so in a comment instead of doing it.
+- Update `docs/` or `CONTEXT.md` when you change a decision or a term.
+
+## Code rules
+
+- Balancing numbers go in `config.yml`. Player-facing text goes in language files (English + French), never hardcoded.
+- Adding a feature never edits a shared file (ADR 0004: self-registering modules).
+- Run `./gradlew test` before pushing. **Never wait for CI** (no `gh pr checks --watch`, no sleep loops: the runner is billed while it waits). Push once, at the end.
+
+## Pull requests
+
+- Push to the PR branch, **never to main**.
+- From an issue: after pushing, open the PR yourself as a **draft**: `gh pr create --draft` (base `main`, head = your branch, `--assignee AlfGoto`). Draft means "Alfred, don't look yet": the review workflow marks it ready when he should.
+- Never mark a PR ready yourself, except a PR that only changes `docs/`, `CONTEXT.md`, `README.md` or `CLAUDE.md` (no review runs on those): mark it ready with `gh pr ready` once pushed, and start its title with `5/5` (e.g. `5/5 Docs: ...`). Never add or change the `N/5` prefix on other PRs.
+- On an existing PR, before you push: `gh pr ready --undo`. If you finish **without** pushing and the PR is a draft: `gh pr ready` (that starts a new review).
+- PR body: write it to `pr-body.md` at the repo root with the Write tool, then `gh pr create --body-file pr-body.md` (never a multi-line `--body`, never a file in /tmp). Never commit `pr-body.md`. Use `.github/pull_request_template.md` and include `Fixes #<issue number>`.
+- When you push to an existing PR, update its body too: `gh pr edit --body-file pr-body.md`.
+- Then comment the PR link on the issue (never a "Create PR" link).
+- Do not merge: Alfred merges.
+
+### "How to test" (the only part Alfred reads)
+
+- It comes first. Everything else goes in the collapsed Details block.
+- Checkbox steps for someone who remembers no command: start with `/preview` and joining the server (as in the template), then every command written out in full and ready to copy, each followed by **→ the exact message or result to expect**.
+- Find real commands, item ids and messages in the code and the `en_us` lang files. Never guess.
+- Before writing a step, check it works on this branch: the item id exists, the Rune fits the tool, its Capacity Cost fits the tool's Capacity and free slots, the Harvest Tier can mine the block, the player is in Survival when drops matter.
+- Never list `./gradlew test` as a step (CI runs it).
+- What can't be tested in game goes under **Can't test in game**, with the reason and the test that covers it.
+- If a BIG question is open, add one **Needs your answer** line above Details, with your recommended answer.
+
+## Ending a reply
+
+If Alfred must do something, end with a clear **Next step for you** line.
