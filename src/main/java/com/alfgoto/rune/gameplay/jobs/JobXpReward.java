@@ -26,6 +26,11 @@ public final class JobXpReward implements Reward {
         this.amount = amount;
     }
 
+    /** The Job XP this reward gives. */
+    public double amount() {
+        return amount;
+    }
+
     @Override
     public boolean available(RollContext context) {
         return context.job().flatMap(id -> jobs.registry().find(id)).isPresent();

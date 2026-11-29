@@ -32,6 +32,11 @@ public final class RuneReward implements Reward {
         this.rarity = rarity;
     }
 
+    /** The Rarity of the Rune this reward gives. */
+    public Rarity rarity() {
+        return rarity;
+    }
+
     @Override
     public boolean available(RollContext context) {
         for (Rarity r = rarity; r != null; r = lower(r)) {

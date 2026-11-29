@@ -22,6 +22,11 @@ public final class RerollTokenReward implements Reward {
         this.amount = amount;
     }
 
+    /** How many Reroll Tokens this reward gives. */
+    public int amount() {
+        return amount;
+    }
+
     @Override
     public boolean available(RollContext context) {
         return true;

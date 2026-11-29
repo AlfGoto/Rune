@@ -678,5 +678,462 @@
     }
   ],
   "name": "Woodcutting",
-  "status": "playable"
+  "status": "playable",
+  "unlocks": [
+    {
+      "level": 2,
+      "unlocks": [
+        {
+          "id": "flint_hatchet",
+          "kind": "recipe",
+          "name": "Flint Hatchet"
+        },
+        {
+          "id": "stone_hatchet",
+          "kind": "recipe",
+          "name": "Stone Hatchet"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "unlocks": [
+        {
+          "id": "lumberjacks_cap",
+          "kind": "recipe",
+          "name": "Lumberjack's Cap"
+        },
+        {
+          "id": "lumberjacks_vest",
+          "kind": "recipe",
+          "name": "Lumberjack's Vest"
+        },
+        {
+          "id": "lumberjacks_trousers",
+          "kind": "recipe",
+          "name": "Lumberjack's Trousers"
+        },
+        {
+          "id": "lumberjacks_boots",
+          "kind": "recipe",
+          "name": "Lumberjack's Boots"
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "unlocks": [
+        {
+          "id": "copper_axe",
+          "kind": "recipe",
+          "name": "Copper Axe"
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "unlocks": [
+        {
+          "id": "woodsmans_axe",
+          "kind": "recipe",
+          "name": "Woodsman's Axe"
+        },
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "unlocks": [
+        {
+          "id": "birch_axe",
+          "kind": "recipe",
+          "name": "Birch Axe"
+        },
+        {
+          "id": "spruce_axe",
+          "kind": "recipe",
+          "name": "Spruce Axe"
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "unlocks": [
+        {
+          "id": "poplar_axe",
+          "kind": "recipe",
+          "name": "Poplar Axe"
+        },
+        {
+          "id": "fellers_hood",
+          "kind": "recipe",
+          "name": "Feller's Hood"
+        },
+        {
+          "id": "fellers_jerkin",
+          "kind": "recipe",
+          "name": "Feller's Jerkin"
+        },
+        {
+          "id": "fellers_leggings",
+          "kind": "recipe",
+          "name": "Feller's Leggings"
+        },
+        {
+          "id": "fellers_boots",
+          "kind": "recipe",
+          "name": "Feller's Boots"
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "unlocks": [
+        {
+          "id": "orchard_axe",
+          "kind": "recipe",
+          "name": "Orchard Axe"
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "unlocks": [
+        {
+          "id": "jungle_axe",
+          "kind": "recipe",
+          "name": "Jungle Axe"
+        },
+        {
+          "id": "crimson_axe",
+          "kind": "recipe",
+          "name": "Crimson Axe"
+        },
+        {
+          "id": "warped_axe",
+          "kind": "recipe",
+          "name": "Warped Axe"
+        },
+        {
+          "id": "uncommon",
+          "kind": "milestone_cache",
+          "name": "Uncommon"
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "unlocks": [
+        {
+          "id": "breeze_axe",
+          "kind": "recipe",
+          "name": "Breeze Axe"
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "unlocks": [
+        {
+          "id": "golden_bough",
+          "kind": "recipe",
+          "name": "Golden Bough"
+        },
+        {
+          "id": "sylvan_helm",
+          "kind": "recipe",
+          "name": "Sylvan Helm"
+        },
+        {
+          "id": "sylvan_cuirass",
+          "kind": "recipe",
+          "name": "Sylvan Cuirass"
+        },
+        {
+          "id": "sylvan_leggings",
+          "kind": "recipe",
+          "name": "Sylvan Leggings"
+        },
+        {
+          "id": "sylvan_boots",
+          "kind": "recipe",
+          "name": "Sylvan Boots"
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "unlocks": [
+        {
+          "id": "acacia_axe",
+          "kind": "recipe",
+          "name": "Acacia Axe"
+        },
+        {
+          "id": "cherry_axe",
+          "kind": "recipe",
+          "name": "Cherry Axe"
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "unlocks": [
+        {
+          "id": "mangrove_axe",
+          "kind": "recipe",
+          "name": "Mangrove Axe"
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "unlocks": [
+        {
+          "id": "pale_oak_axe",
+          "kind": "recipe",
+          "name": "Pale Oak Axe"
+        },
+        {
+          "id": "rare",
+          "kind": "milestone_cache",
+          "name": "Rare"
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "unlocks": [
+        {
+          "id": "chorus_axe",
+          "kind": "recipe",
+          "name": "Chorus Axe"
+        },
+        {
+          "id": "heartwood_axe",
+          "kind": "recipe",
+          "name": "Heartwood Axe"
+        },
+        {
+          "id": "yggdrasil",
+          "kind": "recipe",
+          "name": "Yggdrasil"
+        },
+        {
+          "id": "heartwood_helm",
+          "kind": "recipe",
+          "name": "Heartwood Helm"
+        },
+        {
+          "id": "heartwood_cuirass",
+          "kind": "recipe",
+          "name": "Heartwood Cuirass"
+        },
+        {
+          "id": "heartwood_leggings",
+          "kind": "recipe",
+          "name": "Heartwood Leggings"
+        },
+        {
+          "id": "heartwood_boots",
+          "kind": "recipe",
+          "name": "Heartwood Boots"
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "unlocks": [
+        {
+          "id": "tempest_axe",
+          "kind": "recipe",
+          "name": "Tempest Axe"
+        },
+        {
+          "id": "rare",
+          "kind": "milestone_cache",
+          "name": "Rare"
+        }
+      ]
+    },
+    {
+      "level": 22,
+      "unlocks": [
+        {
+          "id": "verdant_axe",
+          "kind": "recipe",
+          "name": "Verdant Axe"
+        },
+        {
+          "id": "elder_axe",
+          "kind": "blueprint",
+          "name": "Elder Axe"
+        }
+      ]
+    },
+    {
+      "level": 25,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 30,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 35,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 45,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 50,
+      "unlocks": [
+        {
+          "id": "legendary",
+          "kind": "milestone_cache",
+          "name": "Legendary"
+        }
+      ]
+    },
+    {
+      "level": 55,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 60,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 65,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 70,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 75,
+      "unlocks": [
+        {
+          "id": "legendary",
+          "kind": "milestone_cache",
+          "name": "Legendary"
+        }
+      ]
+    },
+    {
+      "level": 80,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 85,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 90,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 95,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 100,
+      "unlocks": [
+        {
+          "id": "legendary",
+          "kind": "milestone_cache",
+          "name": "Legendary"
+        }
+      ]
+    }
+  ]
 }
