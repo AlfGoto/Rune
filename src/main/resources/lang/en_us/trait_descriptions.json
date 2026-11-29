@@ -22,7 +22,7 @@
   "rune.trait.bone_pickaxe.desc": "{chance}% chance to outline ores within {radius} blocks",
   "rune.trait.echo_pickaxe.desc": "{affinity}% faster there, sonar every {interval} s, {radius} blocks",
   "rune.trait.obsidian_pickaxe.desc": "{sturdy}% less durability use, {slower}% slower mining",
-  "rune.trait.tunneler.desc": "Mines a tunnel,{slower}% slower mining",
+  "rune.trait.tunneler.desc": "Mines a tunnel, {slower}% slower mining",
   "rune.trait.worldpick.desc": "{affinity}% faster, {smelt}% smelt chance, {speed}% move speed",
   "rune.trait.briseroc.desc": "{sturdy}% less wear, {triple}% triple ores, {speed}% faster",
   "rune.trait.magnetite_pickaxe.desc": "Pulls drops from {radius} blocks away",

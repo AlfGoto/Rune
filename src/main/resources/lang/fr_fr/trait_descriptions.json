@@ -22,7 +22,7 @@
   "rune.trait.bone_pickaxe.desc": "{chance} % de chances d'entourer les minerais à {radius} blocs",
   "rune.trait.echo_pickaxe.desc": "{affinity} % plus vite là-bas, sonar toutes les {interval} s, {radius} blocs",
   "rune.trait.obsidian_pickaxe.desc": "{sturdy} % d'usure en moins, minage {slower} % plus lent",
-  "rune.trait.tunneler.desc": "Mine un tunnel,minage {slower} % plus lent",
+  "rune.trait.tunneler.desc": "Mine un tunnel, minage {slower} % plus lent",
   "rune.trait.worldpick.desc": "{affinity} % plus vite, {smelt} % de fusion, {speed} % de vitesse",
   "rune.trait.briseroc.desc": "{sturdy} % d'usure en moins, {triple} % de minerais triplés",
   "rune.trait.magnetite_pickaxe.desc": "Attire les butins à {radius} blocs",
