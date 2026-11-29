@@ -55,6 +55,54 @@ class WikiExportTest {
     }
 
     @Test
+    void miningLevel22UnlocksTheBriserocBlueprint() throws IOException {
+        JsonArray levels = json(WikiExport.render(WikiExport.defaultConfig()), "jobs/mining.json")
+                .getAsJsonArray("unlocks");
+
+        JsonObject level22 = null;
+        for (var row : levels) {
+            if (row.getAsJsonObject().get("level").getAsInt() == 22) {
+                level22 = row.getAsJsonObject();
+            }
+        }
+        assertTrue(level22 != null, "no unlocks at level 22");
+        boolean found = false;
+        for (var unlock : level22.getAsJsonArray("unlocks")) {
+            JsonObject u = unlock.getAsJsonObject();
+            found |= u.get("kind").getAsString().equals("blueprint")
+                    && u.get("id").getAsString().equals("briseroc");
+        }
+        assertTrue(found, "Briseroc Blueprint missing at level 22");
+    }
+
+    @Test
+    void miningQuestsHaveFourTypesAndEpicNeedsLevel15() throws IOException {
+        JsonObject quests = json(WikiExport.render(WikiExport.defaultConfig()), "quests/mining.json");
+
+        assertEquals(4, quests.getAsJsonArray("questTypes").size());
+        JsonArray tiers = quests.getAsJsonArray("tiers");
+        assertEquals("epic", tiers.get(3).getAsJsonObject().get("tier").getAsString());
+        assertEquals(15, tiers.get(3).getAsJsonObject().get("minJobLevel").getAsInt());
+        assertEquals(25, tiers.get(4).getAsJsonObject().get("minJobLevel").getAsInt());
+        assertEquals(3, quests.getAsJsonObject("rerollTokens").get("maxTokens").getAsInt());
+    }
+
+    @Test
+    void cachesExportUsesTheGameRoller() throws IOException {
+        JsonObject caches = json(WikiExport.render(WikiExport.defaultConfig()), "caches.json");
+
+        assertEquals("cache", caches.get("table").getAsString());
+        assertEquals(5, caches.getAsJsonArray("rarities").size());
+        JsonObject common = caches.getAsJsonArray("rarities").get(0).getAsJsonObject();
+        assertEquals(1, common.get("rolls").getAsInt());
+        double total = 0;
+        for (var odds : common.getAsJsonArray("odds")) {
+            total += odds.getAsJsonObject().get("chancePercent").getAsDouble();
+        }
+        assertEquals(100, total, 0.01);
+    }
+
+    @Test
     void veinminerHasValuesPerRankFromConfig() throws IOException {
         JsonObject veinminer = json(WikiExport.render(WikiExport.defaultConfig()), "runes/veinminer.json");
 

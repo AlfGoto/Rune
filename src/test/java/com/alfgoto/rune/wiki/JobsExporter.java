@@ -1,18 +1,27 @@
 package com.alfgoto.rune.wiki;
 
 import com.alfgoto.rune.foundations.config.RuneConfig;
+import com.alfgoto.rune.foundations.module.RuneContext;
+import com.alfgoto.rune.gameplay.blueprints.Blueprints;
 import com.alfgoto.rune.gameplay.caches.CacheDrops;
+import com.alfgoto.rune.gameplay.crafting.RecipeBook;
+import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.jobs.BlockAction;
 import com.alfgoto.rune.gameplay.jobs.BlockActions;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.jobs.LevelCurve;
 import com.alfgoto.rune.gameplay.jobs.PlannedJobs;
+import com.alfgoto.rune.visuals.unlocktree.Unlock;
+import com.alfgoto.rune.visuals.unlocktree.UnlockNode;
+import com.alfgoto.rune.visuals.unlocktree.UnlockNodes;
 import com.google.auto.service.AutoService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import net.kyori.adventure.text.TranslatableComponent;
 import org.bukkit.Material;
 
 /**
@@ -100,5 +109,49 @@ public final class JobsExporter implements WikiExporter {
             });
         }
         json.add("milestoneCaches", milestones);
+        json.add("unlocks", unlocks(context, job));
+    }
+
+    /** The Unlock Tree data of {@code job}: for each Job Level that unlocks something, what it unlocks. */
+    private static JsonArray unlocks(WikiContext context, Job job) {
+        RuneContext rune = context.rune();
+        CacheDrops caches = new CacheDrops(rune.config().caches());
+        Blueprints blueprints = rune.get(Blueprints.class);
+        List<UnlockNode> nodes = UnlockNodes.build(
+                job,
+                rune.get(RecipeBook.class).all(),
+                rune.config().blueprints().milestones(),
+                blueprints::find,
+                caches::milestone,
+                rune.get(ItemRegistry.class)::get,
+                MAX_LEVEL);
+        JsonArray levels = new JsonArray();
+        for (UnlockNode node : nodes) {
+            JsonArray list = new JsonArray();
+            for (Unlock unlock : node.unlocks()) {
+                list.add(unlock(context, unlock));
+            }
+            JsonObject row = new JsonObject();
+            row.addProperty("level", node.level());
+            row.add("unlocks", list);
+            levels.add(row);
+        }
+        return levels;
+    }
+
+    private static JsonObject unlock(WikiContext context, Unlock unlock) {
+        TranslatableComponent name = (TranslatableComponent) unlock.name();
+        String key = name.key();
+        JsonObject json = new JsonObject();
+        json.addProperty("kind", switch (unlock.kind()) {
+            case RECIPE -> "recipe";
+            case BLUEPRINT -> "blueprint";
+            case CACHE -> "milestone_cache";
+        });
+        // The translation key ends with the id: rune.item.<id>, rune.blueprint.<id>, rune.rarity.<id>.
+        json.addProperty("id", key.substring(key.lastIndexOf('.') + 1));
+        String fallback = name.fallback() == null ? key : name.fallback();
+        json.addProperty("name", context.text(key, fallback));
+        return json;
     }
 }

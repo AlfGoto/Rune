@@ -698,5 +698,442 @@
     }
   ],
   "name": "Mining",
-  "status": "playable"
+  "status": "playable",
+  "unlocks": [
+    {
+      "level": 2,
+      "unlocks": [
+        {
+          "id": "test_item",
+          "kind": "recipe",
+          "name": "Test Item"
+        },
+        {
+          "id": "flint_pickaxe",
+          "kind": "recipe",
+          "name": "Flint Pickaxe"
+        },
+        {
+          "id": "coal_pickaxe",
+          "kind": "recipe",
+          "name": "Coal Pickaxe"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "unlocks": [
+        {
+          "id": "miners_helmet",
+          "kind": "recipe",
+          "name": "Miner's Helmet"
+        },
+        {
+          "id": "miners_vest",
+          "kind": "recipe",
+          "name": "Miner's Vest"
+        },
+        {
+          "id": "miners_trousers",
+          "kind": "recipe",
+          "name": "Miner's Trousers"
+        },
+        {
+          "id": "miners_boots",
+          "kind": "recipe",
+          "name": "Miner's Boots"
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "unlocks": [
+        {
+          "id": "copper_pickaxe",
+          "kind": "recipe",
+          "name": "Copper Pickaxe"
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "unlocks": [
+        {
+          "id": "ironbound_pickaxe",
+          "kind": "recipe",
+          "name": "Ironbound Pickaxe"
+        },
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "unlocks": [
+        {
+          "id": "lichen_pickaxe",
+          "kind": "recipe",
+          "name": "Lichen Pickaxe"
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "unlocks": [
+        {
+          "id": "bone_pickaxe",
+          "kind": "recipe",
+          "name": "Bone Pickaxe"
+        },
+        {
+          "id": "cavers_helmet",
+          "kind": "recipe",
+          "name": "Caver's Helmet"
+        },
+        {
+          "id": "reinforced_chestplate",
+          "kind": "recipe",
+          "name": "Reinforced Chestplate"
+        },
+        {
+          "id": "cavers_leggings",
+          "kind": "recipe",
+          "name": "Caver's Leggings"
+        },
+        {
+          "id": "cavers_boots",
+          "kind": "recipe",
+          "name": "Caver's Boots"
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "unlocks": [
+        {
+          "id": "magnetite_pickaxe",
+          "kind": "recipe",
+          "name": "Magnetite Pickaxe"
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "unlocks": [
+        {
+          "id": "fiery_pickaxe",
+          "kind": "recipe",
+          "name": "Fiery Pickaxe"
+        },
+        {
+          "id": "uncommon",
+          "kind": "milestone_cache",
+          "name": "Uncommon"
+        }
+      ]
+    },
+    {
+      "level": 11,
+      "unlocks": [
+        {
+          "id": "redstone_pickaxe",
+          "kind": "recipe",
+          "name": "Redstone Pickaxe"
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "unlocks": [
+        {
+          "id": "geode_pickaxe",
+          "kind": "recipe",
+          "name": "Geode Pickaxe"
+        },
+        {
+          "id": "drillers_helm",
+          "kind": "recipe",
+          "name": "Driller's Helm"
+        },
+        {
+          "id": "drillers_cuirass",
+          "kind": "recipe",
+          "name": "Driller's Cuirass"
+        },
+        {
+          "id": "drillers_leggings",
+          "kind": "recipe",
+          "name": "Driller's Leggings"
+        },
+        {
+          "id": "drillers_boots",
+          "kind": "recipe",
+          "name": "Driller's Boots"
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "unlocks": [
+        {
+          "id": "emerald_pickaxe",
+          "kind": "recipe",
+          "name": "Emerald Pickaxe"
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "unlocks": [
+        {
+          "id": "prismarine_pickaxe",
+          "kind": "recipe",
+          "name": "Prismarine Pickaxe"
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "unlocks": [
+        {
+          "id": "echo_pickaxe",
+          "kind": "recipe",
+          "name": "Echo Pickaxe"
+        },
+        {
+          "id": "rare",
+          "kind": "milestone_cache",
+          "name": "Rare"
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "unlocks": [
+        {
+          "id": "obsidian_pickaxe",
+          "kind": "recipe",
+          "name": "Obsidian Pickaxe"
+        },
+        {
+          "id": "abyssal_helm",
+          "kind": "recipe",
+          "name": "Abyssal Helm"
+        },
+        {
+          "id": "abyssal_cuirass",
+          "kind": "recipe",
+          "name": "Abyssal Cuirass"
+        },
+        {
+          "id": "abyssal_leggings",
+          "kind": "recipe",
+          "name": "Abyssal Leggings"
+        },
+        {
+          "id": "abyssal_boots",
+          "kind": "recipe",
+          "name": "Abyssal Boots"
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "unlocks": [
+        {
+          "id": "tunneler",
+          "kind": "recipe",
+          "name": "Tunneler"
+        },
+        {
+          "id": "rare",
+          "kind": "milestone_cache",
+          "name": "Rare"
+        }
+      ]
+    },
+    {
+      "level": 22,
+      "unlocks": [
+        {
+          "id": "ender_pickaxe",
+          "kind": "recipe",
+          "name": "Ender Pickaxe"
+        },
+        {
+          "id": "briseroc",
+          "kind": "blueprint",
+          "name": "Briseroc"
+        }
+      ]
+    },
+    {
+      "level": 25,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 30,
+      "unlocks": [
+        {
+          "id": "heart_of_the_mountain",
+          "kind": "blueprint",
+          "name": "Heart of the Mountain"
+        },
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 35,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 45,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 50,
+      "unlocks": [
+        {
+          "id": "legendary",
+          "kind": "milestone_cache",
+          "name": "Legendary"
+        }
+      ]
+    },
+    {
+      "level": 55,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 60,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 65,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 70,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 75,
+      "unlocks": [
+        {
+          "id": "legendary",
+          "kind": "milestone_cache",
+          "name": "Legendary"
+        }
+      ]
+    },
+    {
+      "level": 80,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 85,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 90,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 95,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 100,
+      "unlocks": [
+        {
+          "id": "legendary",
+          "kind": "milestone_cache",
+          "name": "Legendary"
+        }
+      ]
+    }
+  ]
 }
