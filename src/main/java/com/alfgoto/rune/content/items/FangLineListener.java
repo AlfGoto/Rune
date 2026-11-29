@@ -19,6 +19,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Tag;
 import org.bukkit.World;
@@ -105,7 +107,15 @@ final class FangLineListener implements Listener {
             return;
         }
         long now = System.currentTimeMillis();
-        if (readyAt.getOrDefault(player.getUniqueId(), 0L) > now) {
+        long ready = readyAt.getOrDefault(player.getUniqueId(), 0L);
+        if (ready > now) {
+            double secondsLeft = Math.ceil((ready - now) / 100.0) / 10.0;
+            items.of(tool).ifPresent(item -> player.sendActionBar(Component.translatable(
+                            "rune.feedback.active_cooldown",
+                            "%s is recharging: %ss",
+                            Component.translatable(item.translationKey(), item.fallbackName()),
+                            Component.text(String.valueOf(secondsLeft)))
+                    .color(NamedTextColor.RED)));
             return;
         }
         readyAt.put(player.getUniqueId(), now + cooldownMillis);
