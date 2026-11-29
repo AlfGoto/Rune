@@ -81,7 +81,11 @@ public final class AttributeRunes implements Runnable, Listener {
     @EventHandler
     public void onRespawn(PlayerRespawnEvent event) {
         Player player = event.getPlayer();
-        plugin.getServer().getScheduler().runTask(plugin, () -> apply(player));
+        plugin.getServer().getScheduler().runTask(plugin, () -> {
+            if (player.isOnline()) {
+                apply(player);
+            }
+        });
     }
 
     /** Sets (or, with 0, removes) a transient modifier. Does nothing when it already has this amount. */

@@ -2,8 +2,6 @@ package com.alfgoto.rune.content.runes;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
@@ -327,7 +325,6 @@ class PlayerRunesTest {
         jump.onToggleFlight(other);
         assertFalse(other.isCancelled());
         assertTrue(player.getAllowFlight());
-        assertNotNull(player.getVelocity());
     }
 
     @Test
@@ -336,6 +333,5 @@ class PlayerRunesTest {
         DoubleJump jump = doubleJump();
         jump.tick(player, true);
         assertFalse(player.getAllowFlight());
-        assertNull(null);
     }
 }
