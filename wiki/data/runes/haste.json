@@ -1,0 +1,48 @@
+{
+  "fits": [
+    "pickaxe",
+    "axe",
+    "shovel"
+  ],
+  "id": "haste",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 5,
+  "name": "Haste",
+  "ranks": [
+    {
+      "capacityCost": 1,
+      "description": "Mines 8% faster",
+      "rank": 1,
+      "value": 8
+    },
+    {
+      "capacityCost": 2,
+      "description": "Mines 16% faster",
+      "rank": 2,
+      "value": 16
+    },
+    {
+      "capacityCost": 3,
+      "description": "Mines 24% faster",
+      "rank": 3,
+      "value": 24
+    },
+    {
+      "capacityCost": 4,
+      "description": "Mines 32% faster",
+      "rank": 4,
+      "value": 32
+    },
+    {
+      "capacityCost": 5,
+      "description": "Mines 40% faster",
+      "rank": 5,
+      "value": 40
+    }
+  ],
+  "rarity": "common",
+  "sources": {
+    "cacheRarity": "common"
+  }
+}

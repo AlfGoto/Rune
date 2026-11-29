@@ -1,0 +1,51 @@
+{
+  "fits": [
+    "player"
+  ],
+  "id": "sanctuary",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Sanctuary",
+  "ranks": [
+    {
+      "capacityCost": 3,
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 4,
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 5,
+      "rank": 3,
+      "value": 3
+    }
+  ],
+  "rarity": "rare",
+  "sources": {
+    "cacheRarity": "rare"
+  },
+  "variants": [
+    {
+      "fits": [
+        "player"
+      ],
+      "id": "sanctuary_lush_caves",
+      "name": "Sanctuary: Lush Caves",
+      "subject": "lush_caves",
+      "subjectType": "biome"
+    },
+    {
+      "fits": [
+        "player"
+      ],
+      "id": "sanctuary_taiga",
+      "name": "Sanctuary: Taiga",
+      "subject": "taiga",
+      "subjectType": "biome"
+    }
+  ]
+}
