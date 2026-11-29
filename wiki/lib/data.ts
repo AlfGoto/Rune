@@ -18,13 +18,6 @@ function readDir<T>(dir: string): T[] {
     .map(([, data]) => data as T);
 }
 
-/** One JSON file of data/ (e.g. "meta.json"). */
-function readFile<T>(file: string): T {
-  const data = dataFiles[file];
-  if (data === undefined) throw new Error(`wiki/data/${file} not found`);
-  return data as T;
-}
-
 /** All Jobs, sorted by name. */
 export function getJobs(): Job[] {
   return readDir<Job>("jobs").sort((a, b) => a.name.localeCompare(b.name));
