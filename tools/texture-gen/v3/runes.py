@@ -187,6 +187,15 @@ RUNES = {
         'HXXD....', 'HXXXD...', '.HXXD...', '..HXXD..', '..HXXD..', '.HXXD...', 'HXXD....', 'HXD.....']),
     'great_fell': ('Great Fell', 'legendary', 3, 'leaves_green', 'oak_log', [
         '.HX..HX.', 'HXXDHXXD', '.hd..hd.', '..HXXD..', '.HXXXXD.', '...hd...', '...hd...', '........']),
+    # ---- Excavation (Specialist and Affinity above are shared)
+    'prospector': ('Prospector', 'uncommon', 3, 'iron', 'diamond', [
+        '.HXXXD..', 'HX..XD..', 'X.hxXD..', 'X.xdXD..', 'HX..XD..', '.HXXXDXD', '......XD', '.......D']),
+    'dig_dash': ('Dig Dash', 'rare', 3, 'iron', 'sand', [
+        '.....HXX', '....HXXD', '...XXXD.', '..XD....', '.XD.hx..', 'XD.hxx..', '.hxx..hx', '...hxx..']),
+    'tunnel': ('Tunnel', 'epic', 3, 'dirt', 'flame', [
+        'HHHHHHHX', 'HXXXXXXD', 'HX....XD', 'HX.hx.XD', 'HX.xd.XD', 'HX....XD', 'XXXXXXXD', 'DDDDDDDD']),
+    'great_dig': ('Great Dig', 'legendary', 3, 'dirt', 'sand', [
+        '..HXXD..', '.HXXXXD.', 'HXXX..XD', 'HXX.hxXD', 'HX.hxxXD', 'HXXhxdXD', '.XXXXXD.', '..XXXD..']),
     # ---- General Player Runes (docs/player-runes.md); Swiftness and Double Jump move to Agility later
     'vitality': ('Vitality', 'rare', 5, 'apple', None, [
         '.HX..HX.', 'HHXXHXXD', 'HXXXXXXD', 'HXXXXXXD', '.XXXXXD.', '..XXXD..', '...XD...', '........']),
@@ -202,6 +211,7 @@ MINING = ['haste', 'sturdy', 'specialist', 'fortune', 'magnet', 'ore_sense', 'af
           'cache_hunter', 'ore_dash', 'blast_mine', 'ore_bloom', 'silk_touch', 'great_blast', 'veinminer']
 WOODCUTTING = ['specialist', 'affinity', 'leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
                'sanctuary', 'treefeller', 'boomerang', 'great_fell']
+EXCAVATION = ['specialist', 'affinity', 'prospector', 'dig_dash', 'tunnel', 'great_dig']
 PLAYER = ['vitality', 'resistance', 'swiftness', 'double_jump']
 
 
@@ -239,12 +249,16 @@ VARIANTS = {
         # Woodcutting (woods)
         'oak': 'oak', 'spruce': 'spruce', 'birch': 'birch', 'jungle': 'jungle', 'acacia': 'acacia',
         'dark_oak': 'dark_oak', 'mangrove': 'mangrove', 'cherry': 'cherry', 'pale_oak': 'pale_oak',
-        'poplar': 'poplar', 'crimson': 'crimson', 'warped': 'warped'},
+        'poplar': 'poplar', 'crimson': 'crimson', 'warped': 'warped',
+        # Excavation (soils)
+        'dirt': 'dirt', 'sand': 'sand', 'gravel': 'gravel', 'clay': 'clay', 'snow': 'snowball'},
     'affinity': {
         'lush_caves': 'moss', 'taiga': 'spruce', 'mineshaft': 'oak_log', 'deep_dark': 'sculk',
         'dripstone': 'dripstone', 'mountains': 'snow', 'jungle': 'jungle', 'crimson_forest': 'crimson',
         'birch_forest': 'birch', 'dappled_forest': 'poplar', 'warped_forest': 'warped',
-        'savanna': 'acacia', 'cherry_grove': 'cherry'},
+        'savanna': 'acacia', 'cherry_grove': 'cherry',
+        # Excavation biomes (soul_sand_valley: Soul Sand Valley)
+        'beach': 'sand', 'desert': 'red_sand', 'soul_sand_valley': 'soul_sand', 'frozen_peaks': 'packed_ice'},
     'resistance': {'fire': 'flame', 'blast': 'redstone', 'projectile': 'flint', 'fall': 'breeze'},
     'sanctuary': {'forest': 'leaves_green', 'cherry_grove': 'pink_petals', 'pale_garden': 'pale_moss',
                   'taiga': 'spruce', 'lush_caves': 'moss'},

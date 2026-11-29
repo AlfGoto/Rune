@@ -32,6 +32,15 @@ WOODCUTTING = {
     'epic': ('dark_oak', 'obsidian', 'resin'),
     'legendary': ('gold', 'dark_oak_log', 'leaves_green'),
 }
+EXCAVATION = {  # "Vein" set: leather + earth tones, from dirt to sand to amber
+    'common': ('leather', None, 'sand'),
+    'uncommon': ('dirt', 'iron', 'sand'),
+    'rare': ('red_sand', 'iron', 'raw_gold'),
+    'epic': ('deepslate', 'amber', 'raw_gold'),
+    'legendary': ('sand', 'gold', 'amber'),
+}
+SETS = {'mining': MINING, 'woodcutting': WOODCUTTING, 'excavation': EXCAVATION}
+JOBS = tuple(SETS)
 NAMES = {
     'mining': {
         'common': ["Miner's Helmet", "Miner's Vest", "Miner's Trousers", "Miner's Boots"],
@@ -39,6 +48,13 @@ NAMES = {
         'rare': ["Driller's Helm", "Driller's Cuirass", "Driller's Leggings", "Driller's Boots"],
         'epic': ["Abyssal Helm", "Abyssal Cuirass", "Abyssal Leggings", "Abyssal Boots"],
         'legendary': ["Crown of the Depths", "Heart of the Mountain", "Roots of the World", "Step of the Chasm"],
+    },
+    'excavation': {
+        'common': ["Digger's Cap", "Digger's Vest", "Digger's Trousers", "Digger's Boots"],
+        'uncommon': ["Delver's Hood", "Delver's Jerkin", "Delver's Leggings", "Delver's Boots"],
+        'rare': ["Geologist's Helm", "Geologist's Cuirass", "Geologist's Leggings", "Geologist's Boots"],
+        'epic': ["Telluric Helm", "Telluric Cuirass", "Telluric Leggings", "Telluric Boots"],
+        'legendary': ["Crown of the Deep Earth", "Heart of the Earth", "Dune Stride", "Sand Step"],
     },
     'woodcutting': {
         'common': ["Lumberjack's Cap", "Lumberjack's Vest", "Lumberjack's Trousers", "Lumberjack's Boots"],
@@ -88,6 +104,23 @@ def motif(p, job, slot, rank, acc):
                 p.set(5, 9, a[1]); p.set(9, 9, a[1])
         elif slot == 'boots':
             p.set(3, 10, a[2]); p.set(11, 10, a[2])
+    elif job == 'excavation':
+        if slot == 'helmet':  # a dust-brow band with a pebble stud (sand -> gold ore -> amber) and a lifted goggle strap
+            p.set(7, 6, a[3]); p.set(8, 6, a[2]); p.set(6, 6, a[1]); p.set(9, 6, a[1])
+            if rank == 'legendary':
+                crown(p, 'gold'); p.set(7, 6, a[3]); p.set(8, 6, a[2])
+        elif slot == 'chestplate':  # a strata stripe across the chest: layers of earth
+            p.put([(6, 9), (7, 9), (8, 9), (9, 9)], a[1]); p.put([(6, 10), (7, 10), (8, 10), (9, 10)], a[2])
+            if rank in ('epic', 'legendary'):
+                p.put([(7, 8), (8, 8)], a[3])
+        elif slot == 'leggings':  # knee pads
+            p.put([(4, 8), (5, 8)], a[2]); p.put([(9, 8), (10, 8)], a[2])
+            if rank in ('epic', 'legendary'):
+                p.set(5, 9, a[1]); p.set(9, 9, a[1])
+        elif slot == 'boots':  # toe caps
+            p.set(3, 10, a[2]); p.set(11, 10, a[2])
+            if rank == 'legendary':
+                p.put([(3, 11), (11, 11)], a[3])
     else:
         if slot == 'helmet':
             p.set(5, 5, a[2]); p.set(4, 5, a[1]); p.set(5, 4, a[3])  # leaf / sprig on the side
@@ -116,7 +149,7 @@ def crown(p, mat):
 
 
 def build_icon(job, rank, slot):
-    base_mat, trim_mat, acc = (MINING if job == 'mining' else WOODCUTTING)[rank]
+    base_mat, trim_mat, acc = SETS[job][rank]
     p = base(slot, base_mat)
     if trim_mat:
         trim(p, slot, trim_mat)
@@ -131,7 +164,7 @@ def layer_map(mat, trim_mat=None):
 
 
 def build_layers(job, rank):
-    base_mat, trim_mat, acc = (MINING if job == 'mining' else WOODCUTTING)[rank]
+    base_mat, trim_mat, acc = SETS[job][rank]
     ramp = layer_map(base_mat)
     l1 = Pix(img=vanilla('entity/equipment/humanoid/iron.png')).tint_ranked(ramp)
     l2 = Pix(img=vanilla('entity/equipment/humanoid_leggings/iron.png')).tint_ranked(ramp)
@@ -140,7 +173,7 @@ def build_layers(job, rank):
 
 def render(outdir):
     res = {}
-    for job in ('mining', 'woodcutting'):
+    for job in JOBS:
         for rank in RANKS:
             for i, slot in enumerate(SLOTS):
                 disp = NAMES[job][rank][i]

@@ -30,6 +30,12 @@ BLUEPRINTS = [
     'treetop_stride',  # Treetop Stride (Woodcutting Quest reward)
     'step_of_the_chasm',  # Step of the Chasm (Trial Chambers Ominous Vault)
     'crown_of_the_grove',  # Crown of the Grove (Abandoned Camp hidden chest)
+    'telluric_spade',  # Telluric Spade (Excavation Legendary Shovel)
+    'eldorado_shovel',  # Eldorado Shovel (Excavation Legendary Shovel)
+    'crown_of_the_deep_earth',  # Crown of the Deep Earth (desert pyramid)
+    'heart_of_the_earth',  # Heart of the Earth (Excavation 30 milestone)
+    'dune_stride',  # Dune Stride (Excavation Quest reward)
+    'sand_step',  # Sand Step (ocean ruin)
 ]
 
 # -- Paper: P paper, L light (highlight), e edge, c curl (back of the paper), s shadow under the curl,

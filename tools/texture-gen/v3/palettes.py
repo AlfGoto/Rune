@@ -82,6 +82,25 @@ _lit('soul', '1f5c63', '3ea0a8', '7fdbe0', 'c8f6f8')
 _lit('candle', 'b08a2a', 'e6c04a', 'f7df85', 'ffe9a8')
 _lit('flame', 'c24a10', 'f08020', 'ffc040', 'fff0a0')
 
+# -- earth & Excavation (shovels, Finds, Vein armor) ---------------------------
+_b('sand', 'sand', lo=0.0, hi=1.0, skip_dark=0.0)
+_b('red_sand', 'red_sand', lo=0.0, hi=1.0, skip_dark=0.0)
+_b('dirt', 'dirt', lo=0.0, hi=0.7, skip_dark=0.0)
+_b('podzol', 'podzol_top', lo=0.0, hi=1.0, skip_dark=0.0)
+_b('gravel', 'gravel', lo=0.0, hi=1.0, skip_dark=0.0)
+_b('clay', 'clay', lo=0.0, hi=1.0, skip_dark=0.0)
+_b('packed_ice', 'packed_ice', lo=0.0, hi=1.0, skip_dark=0.0)
+_b('blue_ice', 'blue_ice', lo=0.0, hi=1.0, skip_dark=0.0)
+_b('soul_sand', 'soul_sand', lo=0.0, hi=1.0, skip_dark=0.0)
+_b('jungle_log', 'jungle_log', lo=0.0, hi=1.0, skip_dark=0.0)
+_i('amber', 'resin_clump', lo=0.0, hi=1.0, skip_dark=0.0)
+_i('raw_gold', 'raw_gold', lo=0.0, hi=1.0, skip_dark=0.0)
+_i('shell', 'nautilus_shell', lo=0.0, hi=1.0, skip_dark=0.0)
+_i('snowball', 'snowball', lo=0.0, hi=1.0, skip_dark=0.0)
+_i('bone_item', 'bone', lo=0.0, hi=1.0, skip_dark=0.0)
+_i('heart', 'heart_of_the_sea', lo=0.0, hi=1.0, skip_dark=0.0)
+_i('quartz', 'quartz', lo=0.0, hi=1.0, skip_dark=0.0)
+
 
 def shade(name, i):
     return R(name)[i]
