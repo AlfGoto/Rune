@@ -294,10 +294,12 @@ structure-loot:
   # Trial Vault: the key is the vault's own loot table (normal and ominous vault), given when the vault opens.
   - {table: "minecraft:chests/trial_chambers/reward", item: starbreaker, chance: 0.005, job: mining, min-level: 25}
   - {table: "minecraft:chests/trial_chambers/reward_ominous", item: starbreaker, chance: 0.015, job: mining, min-level: 25}
+  - {table: "minecraft:chests/trial_chambers/reward_ominous", blueprint: step_of_the_chasm, chance: 0.015, job: mining, min-level: 20}
   # Legendary Quests: the key is rune:quests/<job id>, rolled once when a Legendary-tier Quest of that Job ends.
   # Pickaxe Relics only come from Mining Quests.
   - {table: "rune:quests/mining", item: warden_pickaxe, chance: 0.02, job: mining, min-level: 25}
   - {table: "rune:quests/mining", item: starbreaker, chance: 0.02, job: mining, min-level: 25}
+  - {table: "rune:quests/mining", blueprint: roots_of_the_world, chance: 0.02, job: mining, min-level: 25}
   - {table: "minecraft:chests/woodland_mansion", item: timberfall, chance: 0.01, job: woodcutting, min-level: 25}
   - {table: "minecraft:chests/woodland_mansion", item: evokers_hatchet, chance: 0.01, job: woodcutting, min-level: 25}
   - {table: "minecraft:chests/woodland_mansion", blueprint: stags_hooves, chance: 0.03, job: woodcutting, min-level: 20}
