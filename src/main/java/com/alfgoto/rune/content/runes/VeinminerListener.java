@@ -49,7 +49,9 @@ final class VeinminerListener implements Listener {
     @EventHandler
     public void onBlockBreak(RuneBlockBreakEvent event) {
         // Only the player's own break starts a vein: blocks broken by an effect never start another one.
-        if (event.cause() != BreakCause.TOOL || items.of(event.item()).isEmpty()) {
+        if (event.cause() != BreakCause.TOOL
+                || MultiBreak.isSingleBlock(event.player())
+                || items.of(event.item()).isEmpty()) {
             return;
         }
         Material ore = event.block().getType();

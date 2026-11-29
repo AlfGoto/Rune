@@ -108,6 +108,17 @@ class TreefellerTest {
     }
 
     @Test
+    void sneakingFellsOnlyTheBlockBrokenAndStandingUpFellsTheTree() {
+        trunk(5, Material.OAK_LOG);
+        player.setSneaking(true);
+        chop(world.getBlockAt(0, 10, 0), axe(3), BreakCause.TOOL);
+        assertEquals(0, broken.size());
+        player.setSneaking(false);
+        chop(world.getBlockAt(0, 10, 0), axe(3), BreakCause.TOOL);
+        assertEquals(4, broken.size());
+    }
+
+    @Test
     void theCapCountsTheFirstBlock() {
         trunk(100, Material.OAK_LOG);
         chop(world.getBlockAt(0, 10, 0), axe(1), BreakCause.TOOL);

@@ -103,6 +103,17 @@ class VeinminerTest {
     }
 
     @Test
+    void sneakingMinesOnlyTheBlockBrokenAndStandingUpMinesTheVein() {
+        line(5);
+        player.setSneaking(true);
+        mine(world.getBlockAt(0, 10, 0), pick(3), BreakCause.TOOL);
+        assertEquals(0, broken.size());
+        player.setSneaking(false);
+        mine(world.getBlockAt(0, 10, 0), pick(3), BreakCause.TOOL);
+        assertEquals(4, broken.size());
+    }
+
+    @Test
     void theCapCountsTheFirstBlock() {
         line(50);
         mine(world.getBlockAt(0, 10, 0), pick(1), BreakCause.TOOL);

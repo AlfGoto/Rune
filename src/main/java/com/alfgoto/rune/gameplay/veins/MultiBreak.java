@@ -31,6 +31,15 @@ public final class MultiBreak {
     }
 
     /**
+     * True while the player sneaks: every effect that breaks extra blocks from one block break stays off and the
+     * player mines only the block they broke (docs/design-decisions.md). Read at the moment of the break. Every
+     * listener that starts a multi-block break from a {@code RuneBlockBreakEvent} must check it first.
+     */
+    public static boolean isSingleBlock(Player player) {
+        return player.isSneaking();
+    }
+
+    /**
      * Breaks {@code blocks} one by one for {@code player}. Stops when the main-hand item is no longer {@code usable}
      * (the tool broke or was swapped).
      */

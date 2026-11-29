@@ -51,6 +51,7 @@ final class BlastListener implements Listener {
     public void onBlockBreak(RuneBlockBreakEvent event) {
         // Only the player's own break sets a blast off: blocks broken by an effect never start another one.
         if (event.cause() != BreakCause.TOOL
+                || MultiBreak.isSingleBlock(event.player())
                 || items.of(event.item()).isEmpty()
                 || !Tag.MINEABLE_PICKAXE.isTagged(event.block().getType())) {
             return;
