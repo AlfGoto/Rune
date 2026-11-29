@@ -60,7 +60,8 @@ public final class DetectionModule implements RuneModule {
         ctx.listen(new OrePing(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),
-                (int) ctx.config().traitNumber("worldheart", "seconds", 8)));
+                (int) ctx.config().traitNumber("worldheart", "seconds", 8),
+                (int) ctx.config().traitNumber("worldheart", "max-ores", 64)));
         ctx.listen(new OrePull(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),

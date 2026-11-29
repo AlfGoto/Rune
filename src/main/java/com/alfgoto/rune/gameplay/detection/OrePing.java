@@ -6,6 +6,7 @@ import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import java.util.Comparator;
 import java.util.List;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
@@ -23,8 +24,10 @@ public final class OrePing implements Listener {
     private final ItemRegistry items;
     private final ToolLoadout loadout;
     private final int ticks;
+    private final int maxOres;
 
-    public OrePing(ItemRegistry items, ToolLoadout loadout, int seconds) {
+    public OrePing(ItemRegistry items, ToolLoadout loadout, int seconds, int maxOres) {
+        this.maxOres = Math.max(1, maxOres);
         this.items = items;
         this.loadout = loadout;
         this.ticks = Math.max(1, seconds) * 20;
@@ -41,7 +44,12 @@ public final class OrePing implements Listener {
         if (radius < 1) {
             return;
         }
-        List<Block> ores = OreScan.find(event.block(), radius);
+        Block origin = event.block();
+        // Nearest first, capped: one entity per outlined ore is spawned on the main thread.
+        List<Block> ores = OreScan.find(origin, radius).stream()
+                .sorted(Comparator.comparingDouble((Block b) -> b.getLocation().distanceSquared(origin.getLocation())))
+                .limit(maxOres)
+                .toList();
         if (!ores.isEmpty()) {
             event.player().getServer().getPluginManager().callEvent(new OreRevealEvent(event.player(), ores, ticks));
         }
