@@ -118,7 +118,7 @@ class TraitTest {
         assertEquals(11, loadout.capacity(more));
 
         assertEquals(ToolLoadout.Result.INSTALLED, loadout.install(less, cheap, 2)); // cost 2
-        assertEquals(ToolLoadout.Result.OVER_CAPACITY, loadout.install(less, cheap, 1));
+        assertEquals(ToolLoadout.Result.OVER_CAPACITY, loadout.install(less, rune("cheap2", 1, Fit.PICKAXE), 1));
     }
 
     @Test

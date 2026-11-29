@@ -44,9 +44,9 @@ _Avoid_: enchantment
 
 **Condition** — A check an Effect makes after its Trigger fires. All Conditions must pass, or the action does not run. A Condition can read the event, the player, the Rank and the value.
 
-**Player Rune** — A Rune installed on the player. Always passive (e.g. Speed). Kept on death.
+**Player Rune** — A Rune installed on the player. Always passive (e.g. Speed). Kept on death. Some are player-only (Vitality, Resistances, Swiftness, Double Jump; see `docs/player-runes.md`).
 
-**Armor Rune** — A Rune installed in a piece of Rune Armor. Always passive; the same passive Runes that fit on the player can go here, so armor works as extra passive slots. Travels with the armor.
+**Armor Rune** — A Rune installed in a piece of Rune Armor. Always passive. Most passive Runes that fit on the player can go here too; each Rune's Fits decide (some are player-only, some may fit only one piece). Armor works as extra passive slots. Travels with the armor.
 
 **Tool Rune** — A Rune installed in a Rune Tool. Passive or Active. Travels with the tool.
 
@@ -60,7 +60,7 @@ _Avoid_: enchantment
 
 **Rune description** — The line(s) in a Rune's tooltip that say its exact change at the item's Rank ("Mines 16% faster"). It is a lang template with named placeholders (`{value}`, `{cooldown}`…) filled from the Rune's values and `config.yml`, wrapped to 160 px per language. A Rune with no description key shows none.
 
-**Stacking** — When the same effect comes from several sources (a Trait and Runes, or several Runes), their values add up. Every effect has a value, so everything stacks. Chance effects can go above 100%: each full 100% is a guaranteed trigger and the rest is the chance of one more (e.g. Smelt at 150% always smelts once and has a 50% chance to smelt the result again: cobblestone → stone → smooth stone). Exception: Silk Touch is on/off and turns off drop-changing effects (Fortune, Smelt, Ore Bloom) on its tool.
+**Stacking** — When the same effect comes from several sources (a Trait and a Rune, different Runes sharing an effect such as variants, or the same Rune in several Loadouts), their values add up. Every effect has a value, so everything stacks. Chance effects can go above 100%: each full 100% is a guaranteed trigger and the rest is the chance of one more (e.g. Smelt at 150% always smelts once and has a 50% chance to smelt the result again: cobblestone → stone → smooth stone). Exception: Silk Touch is on/off and turns off drop-changing effects (Fortune, Smelt, Ore Bloom) on its tool.
 
 **Capacity** — Budget limiting which Runes can be installed together. Player Capacity comes from Account Level (capped). A Rune Tool's or Rune Armor's Capacity comes from its Rarity, can be raised or lowered by its Trait, and for Rune Tools grows with Mastery.
 
@@ -68,7 +68,9 @@ _Avoid_: enchantment
 
 **Mastery** — Extra Capacity a Rune Tool earns through use: +1 each time it performs a set number of valuable Job Actions (e.g. ores mined for a pickaxe, logs for an axe), up to +75% of its base Capacity. Rune Armor has no Mastery.
 
-**Loadout** — The set of Runes currently installed on a player, a tool or an armor piece. Can be changed freely at any time. Players have 8 Player Rune slots. A Rune Tool's or Rune Armor piece's Loadout opens by right-clicking that item in the inventory.
+**Loadout** — The set of Runes currently installed on a player, a tool or an armor piece. Holds at most one copy of each Rune (see One copy per Loadout). Can be changed freely at any time. Players have 8 Player Rune slots. A Rune Tool's or Rune Armor piece's Loadout opens by right-clicking that item in the inventory.
+
+**One copy per Loadout** — A Loadout never holds the same Rune twice, whatever the Ranks. To get more of an effect, the player ranks the Rune up. Variants are different Runes, so they can sit together (Affinity: Lush Caves and Affinity: Mineshaft). The same Rune can still be in several Loadouts (the player and an armor piece) when its Fits allow it; those copies stack. A Loadout saved with a duplicate before this rule keeps it: only new installs are checked.
 
 **Rune Cache** — A sealed item containing a random reward (usually Runes). Dropped by Job Actions, found in loot, fishing and villager trades where vanilla had enchanted books, and given by Quests; the player opens it whenever they choose. Every Cache rolls the same loot table; the Cache's Rarity only shifts the odds and the quantity of what it gives (a Legendary Cache may give several Epic Runes instead of a Legendary one). A Cache dropped by a Job leans towards that Job's Runes.
 

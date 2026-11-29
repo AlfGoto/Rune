@@ -64,8 +64,10 @@ class ToolLoadoutTest {
         Rune speed = rune("speed", "speed", Rarity.COMMON, null, Fit.PICKAXE);
         ItemStack pick = tool("rare_pick", Rarity.RARE, ToolKind.PICKAXE); // 3 slots, Capacity 10
 
+        Rune speed2 = rune("speed2", "speed", Rarity.COMMON, null, Fit.PICKAXE);
+
         assertEquals(Result.INSTALLED, loadout.install(pick, speed, 1));
-        assertEquals(Result.INSTALLED, loadout.install(pick, speed, 3)); // cost 3
+        assertEquals(Result.INSTALLED, loadout.install(pick, speed2, 3)); // cost 3
         assertEquals(2, loadout.installed(pick).size());
         assertEquals(1 + 3, loadout.used(pick));
         assertEquals(10, loadout.capacity(pick));
@@ -100,7 +102,8 @@ class ToolLoadoutTest {
         ItemStack pick = tool("uncommon_pick", Rarity.UNCOMMON, ToolKind.PICKAXE); // 2 slots, Capacity 6
 
         assertEquals(Result.INSTALLED, loadout.install(pick, epic, 1)); // 5 of 6
-        assertEquals(Result.OVER_CAPACITY, loadout.install(pick, epic, 1));
+        Rune epic2 = rune("epic_rune2", "e2", Rarity.EPIC, null, Fit.PICKAXE);
+        assertEquals(Result.OVER_CAPACITY, loadout.install(pick, epic2, 1));
         assertEquals(1, loadout.installed(pick).size());
         // A Rune that costs more than the whole Capacity never fits (Common: Capacity 3).
         ItemStack common = tool("common_pick_cap", Rarity.COMMON, ToolKind.PICKAXE);
@@ -113,7 +116,8 @@ class ToolLoadoutTest {
         ItemStack pick = tool("wrap_pick", Rarity.RARE, ToolKind.PICKAXE);
 
         assertEquals(Result.INSTALLED, loadout.install(pick, cheap, 1));
-        assertEquals(Result.OVER_CAPACITY, loadout.install(pick, cheap, Integer.MAX_VALUE));
+        Rune cheap2 = rune("wrap_rune2", "w2", Rarity.COMMON, null, Fit.PICKAXE);
+        assertEquals(Result.OVER_CAPACITY, loadout.install(pick, cheap2, Integer.MAX_VALUE));
         assertEquals(1, loadout.installed(pick).size());
 
         // Rare cost at this Rank is above Integer.MAX_VALUE: it must not wrap negative.
@@ -130,7 +134,8 @@ class ToolLoadoutTest {
         ItemStack pick = tool("common_pick", Rarity.COMMON, ToolKind.PICKAXE); // 1 slot, Capacity 3
 
         assertEquals(Result.INSTALLED, loadout.install(pick, cheap, 1));
-        assertEquals(Result.NO_FREE_SLOT, loadout.install(pick, cheap, 1));
+        Rune other = rune("cheap2", "c2", Rarity.COMMON, null, Fit.PICKAXE);
+        assertEquals(Result.NO_FREE_SLOT, loadout.install(pick, other, 1));
     }
 
     @Test
@@ -147,12 +152,13 @@ class ToolLoadoutTest {
     @Test
     void effectTotalsStackWithRanksAndSilkTouchTurnsOffSmelt() {
         Rune smelt = rune("smelt_rune", "smelt", Rarity.COMMON, null, Fit.PICKAXE); // 10 + 10 per Rank above 1
+        Rune smelt2 = rune("smelt_rune2", "smelt", Rarity.COMMON, null, Fit.PICKAXE);
         Rune silk = rune("silk_rune", "silk_touch", Rarity.COMMON, 1, Fit.PICKAXE);
         ItemStack pick = tool("total_pick", Rarity.RARE, ToolKind.PICKAXE);
 
         assertEquals(0, loadout.total(pick, "smelt"));
         loadout.install(pick, smelt, 1); // 10
-        loadout.install(pick, smelt, 3); // 30
+        loadout.install(pick, smelt2, 3); // 30
         assertEquals(40, loadout.total(pick, "smelt"));
         assertEquals(0, loadout.total(pick, "fortune"));
 
@@ -169,7 +175,8 @@ class ToolLoadoutTest {
         ItemStack old = tool("old_pick", Rarity.RARE, ToolKind.PICKAXE); // 3 slots, Capacity 10
         loadout.install(old, speed, 1);
         loadout.install(old, smelt, 2);
-        loadout.install(old, speed, 3);
+        Rune speed2 = rune("speed_up2", "speed", Rarity.COMMON, null, Fit.PICKAXE);
+        loadout.install(old, speed2, 3);
         ItemStack next = tool("new_pick", Rarity.COMMON, ToolKind.PICKAXE); // 1 slot, Capacity 3
 
         var overflow = loadout.inherit(next, java.util.List.of(old));

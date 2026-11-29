@@ -133,7 +133,7 @@ class RuneArmorTest {
         Rune speed = rune("speed", Rarity.COMMON, Fit.PLAYER);
         assertEquals(Result.OVER_CAPACITY, loadout.install(helmet, speed, 5)); // cost 1 + 4 = 5 > 3
         assertEquals(Result.INSTALLED, loadout.install(helmet, speed, 1));
-        assertEquals(Result.NO_FREE_SLOT, loadout.install(helmet, speed, 1));
+        assertEquals(Result.NO_FREE_SLOT, loadout.install(helmet, rune("speed_b", Rarity.COMMON, Fit.PLAYER), 1));
     }
 
     @Test
