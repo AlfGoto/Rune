@@ -19,6 +19,13 @@ An RPG layer for Minecraft: players level Jobs by playing, and customise themsel
 **Agility** (FR: Parcours) — The Job for moving around the world: walking, sprinting, jumping, climbing, swimming, boats, elytra and mounts. XP comes from distance actually travelled, with diminishing returns inside a small area; minecarts and being carried or pushed give nothing. Its gear is a Rune Armor set and Rune Elytras, no tool. Adventuring keeps discovery and trading. Details in `docs/jobs/agility.md`.
 _Avoid_: Parkour, Travel, Traversal
 
+**Farming** (FR: Agriculture) — The Job for harvesting crops at full growth, by hand or with any tool. Crops are the one exception to the placed-block rule: a crop counts when it grew, not when it was planted. XP follows how long the crop takes to grow. Cooking is not part of it. Its gear is the Rune Hoe line, the Gourd Cleaver (a pumpkin and melon axe) and Bounty armor. Hoes also mine the vanilla hoe blocks (hay bales, leaves, wart blocks…), so speed effects work on them. Details in `docs/jobs/farming.md`.
+_Avoid_: Gardening
+
+**Harvest** — The Farming Job Action: breaking a crop at its last growth stage (or right-clicking a berry bush). Breaking a crop early gives nothing. Plants that grow in a stack (sugar cane, cactus, bamboo, kelp) give XP for every block that grew; when the player breaks one, the blocks above it fall and each gives its own XP. Bone meal and instant growth effects give ×0.25 XP.
+
+**Bounty** (FR: Abondance) — The Farming armor mechanic. The player has one charge for each distinct crop type harvested in the last 90 s, up to 10; a crop type's charge lasts 90 s after it was last harvested. A Bounty Trait goes from 0% (no charge) to its full value (10 charges): it is a Trait binding with the `bounty` Scale. Charges show in the action bar for a player who wears Bounty armor. The English name is a working name.
+
 **Woodcutting** — The Job for natural axe blocks (logs, wood, Nether stems, giant mushroom blocks, mangrove roots, structure planks…) plus leaves, whatever tool breaks them. Axe blocks that are crops (pumpkins, melons, cocoa, bamboo) belong to Farming; bee nests and beehives belong to Ranching.
 _Avoid_: Foraging, Lumberjack
 
@@ -26,7 +33,7 @@ _Avoid_: Foraging, Lumberjack
 
 **Rhythm** (FR: Cadence) — The Woodcutting armor mechanic. Each Felled Tree gives the player one charge, up to 10; every charge is lost after 30 s without a Felled Tree. A Rhythm Trait goes from 0% (no charge) to its full value (10 charges): it is a Trait binding with the `rhythm` Scale. Charges show in the action bar for a player who wears Rhythm armor.
 
-**Job Action** — An in-game action that grants Job XP to exactly one Job (e.g. breaking a diamond ore → Mining). Different actions grant different amounts (diamond ≫ stone). For blocks, the block decides the Job, not the tool (wood broken with a pickaxe → Woodcutting). For kills, the weapon decides (bow kill → Archery, sword kill → Combat). A block only counts when the player breaks it themselves (with a tool, a tool's effect, or by hand) — not by TNT or creepers. Blocks placed by a player, and blocks created by fluids (cobblestone/basalt generators), never give Job XP, in any Job; obsidian is the exception.
+**Job Action** — An in-game action that grants Job XP to exactly one Job (e.g. breaking a diamond ore → Mining). Different actions grant different amounts (diamond ≫ stone). For blocks, the block decides the Job, not the tool (wood broken with a pickaxe → Woodcutting). For kills, the weapon decides (bow kill → Archery, sword kill → Combat). A block only counts when the player breaks it themselves (with a tool, a tool's effect, or by hand) — not by TNT or creepers. Blocks placed by a player, and blocks created by fluids (cobblestone/basalt generators), never give Job XP, in any Job; obsidian is the exception, and Farming crops are the other (a crop counts when it grew, not when it was planted).
 
 **Job XP** — Points earned in a single Job. Not to be confused with vanilla XP.
 
@@ -73,7 +80,7 @@ _Avoid_: enchantment
 
 **Capacity Cost** — What a Rune consumes from Capacity; depends on its Rarity and Rank.
 
-**Mastery** — Extra Capacity a Rune Tool earns through use: +1 each time it performs a set number of valuable Job Actions (e.g. ores mined for a pickaxe, logs for an axe, natural blocks dug for a shovel), up to +75% of its base Capacity. Rune Armor has no Mastery.
+**Mastery** — Extra Capacity a Rune Tool earns through use: +1 each time it performs a set number of valuable Job Actions (e.g. ores mined for a pickaxe, logs for an axe, natural blocks dug for a shovel, crops harvested for a hoe), up to +75% of its base Capacity. Rune Armor has no Mastery.
 
 **Loadout** — The set of Runes currently installed on a player, a tool or an armor piece. Holds at most one copy of each Rune (see One copy per Loadout). Can be changed freely at any time. Players have 8 Player Rune slots. A Rune Tool's or Rune Armor piece's Loadout opens by right-clicking that item in the inventory.
 
