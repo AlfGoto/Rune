@@ -281,6 +281,39 @@ public final class CoreCraftingModule implements RuneModule {
                         'H', Ingredient.rune("chorus_axe"),
                         'L', Ingredient.rune("legendary_core"),
                         'B', Ingredient.vanilla(Material.BEACON))));
+        fusedRelics(book, woodcutting);
+    }
+
+    /**
+     * Worldfeller and Grovewarden (Woodcutting 25, the level a Relic can drop at; no Blueprint). Each consumes its
+     * two Relics. The docs listed 12 ingredients (2 Legendary Cores, 4 netherite blocks, 2 beacons...) but a grid has
+     * 9 cells, so it is 2 Relics + 2 Legendary Cores + 2 netherite blocks + 1 beacon + 1 heavy core + 1 enchanted
+     * golden apple (decided, docs/jobs/woodcutting.md).
+     */
+    private static void fusedRelics(RecipeBook book, Job woodcutting) {
+        Ingredient core = Ingredient.rune("legendary_core");
+        Ingredient netherite = Ingredient.vanilla(Material.NETHERITE_BLOCK);
+        Ingredient beacon = Ingredient.vanilla(Material.BEACON);
+        Ingredient heavy = Ingredient.vanilla(Material.HEAVY_CORE);
+        Ingredient apple = Ingredient.vanilla(Material.ENCHANTED_GOLDEN_APPLE);
+        book.register(new CraftingRecipe("worldfeller", woodcutting, 25, "worldfeller", 1,
+                List.of("TCE", "NBN", "CHA"), Map.of(
+                        'T', Ingredient.rune("timberfall"),
+                        'E', Ingredient.rune("evokers_hatchet"),
+                        'C', core,
+                        'N', netherite,
+                        'B', beacon,
+                        'H', heavy,
+                        'A', apple)));
+        book.register(new CraftingRecipe("grovewarden", woodcutting, 25, "grovewarden", 1,
+                List.of("KCM", "NBN", "CHA"), Map.of(
+                        'K', Ingredient.rune("creaking_axe"),
+                        'M', Ingredient.rune("motherroot"),
+                        'C', core,
+                        'N', netherite,
+                        'B', beacon,
+                        'H', heavy,
+                        'A', apple)));
     }
 
     /**

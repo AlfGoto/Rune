@@ -127,12 +127,19 @@ Items in `content.items.CoreItemsModule`, listeners in `content.items.RelicsModu
 - **Not done: the Legendary Woodcutting Quest source.** Quest completion does not roll any loot table yet (only the Cache table exists), so there is nothing to add the Relics to. It comes with the Quest reward ticket.
 
 ### Fused Relics
-No Blueprint needed. Each recipe: the 2 Relics + 2 Legendary Cores + 4 netherite blocks + 2 beacons + 1 heavy core + 1 enchanted golden apple.
+No Blueprint needed. Each recipe: the 2 Relics + 2 Legendary Cores + 2 netherite blocks + 1 beacon + 1 heavy core + 1 enchanted golden apple (cut from 4 netherite blocks and 2 beacons to fit the 3×3 grid, see the build notes below).
 
 | Fused Relic (EN / FR) | Made from | Trait |
 |---|---|---|
 | Worldfeller / Fléau des forêts | Timberfall + Evoker's Hatchet | Click in air: a wave of fangs fells every whole tree in a 16-block cone; drops go to the inventory |
 | Grovewarden / Gardien du Bosquet | Creaking Axe + Motherroot | Regeneration II + Resistance I in forest biomes; hostile mobs you look at freeze; Felled Trees regrow |
+
+#### Fused Relic build notes (#97, 2026-11-29)
+Items in `content.items.CoreItemsModule`, recipes in `CoreCraftingModule`, numbers in config `traits.worldfeller`. Both are Legendary axes (diamond tier, Capacity 18, textures exist), recipe unlocked at **Woodcutting Level 25** (the level a Relic can drop at; no Blueprint).
+- **Recipe (decided):** a 3×3 grid holds 9 items, not the 12 above, so it is **2 Relics + 2 Legendary Cores + 2 netherite blocks + 1 beacon + 1 heavy core + 1 enchanted golden apple**. Both Relics are consumed.
+- **Worldfeller** (`fang_wave` + a Magnet binding of radius 32): right-click in air sends rows of evoker fangs (one every 2 blocks, a tick apart) in a cone in the horizontal look direction: 16 blocks long, 30° half angle (config `range`, `half_angle_degrees`). Every tree with a log in the cone (from 2 below the player to 16 above) is felled whole like Timberfall (cap 300 blocks per tree, 1,500 per use), through `MultiBreak` (full XP, Cache roll). Own cooldown 12 s with the same "is recharging" action bar message. Fangs hurt mobs only (same rule as the Evoker's Hatchet).
+- **Grovewarden**: it carries `freeze_gazers` and `regrow` (the Creaking Axe and Motherroot Traits, same config) plus `forest_guard`: while held in a forest Place (Taiga, Birch Forest, Dappled Forest, Jungle, Crimson Forest, Warped Forest, Cherry Grove, Pale Garden, Swamp), Regeneration II and Resistance I, renewed every 10 ticks, never replacing a stronger effect.
+- Test: `/rune give worldfeller`, `/rune give grovewarden`.
 
 ## Axe recipes
 All axe-shaped, so they never clash with pickaxe recipes.

@@ -58,5 +58,18 @@ public final class RelicsModule implements RuneModule {
                 (int) config.traitNumber("evokers_hatchet", "range", 12),
                 (int) config.traitNumber("evokers_hatchet", "tree_cap", 300),
                 config.traitNumber("evokers_hatchet", "cooldown_seconds", 8)));
+        ctx.listen(new FangWaveListener(
+                ctx.plugin(),
+                items,
+                loadout,
+                tracker,
+                scan,
+                multiBreak,
+                isBroken,
+                (int) config.traitNumber("worldfeller", "range", 16),
+                config.traitNumber("worldfeller", "half_angle_degrees", 30),
+                (int) config.traitNumber("worldfeller", "tree_cap", 300),
+                (int) config.traitNumber("worldfeller", "max_blocks", 1500),
+                config.traitNumber("worldfeller", "cooldown_seconds", 12)));
     }
 }

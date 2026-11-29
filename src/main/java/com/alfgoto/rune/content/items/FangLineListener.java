@@ -149,7 +149,7 @@ final class FangLineListener implements Listener {
     }
 
     /** The first air block above solid ground near the point (2 up, 3 down), or the point itself. */
-    private static Location ground(Location point) {
+    static Location ground(Location point) {
         Block block = point.getBlock();
         for (int dy = 2; dy >= -3; dy--) {
             Block candidate = block.getRelative(0, dy, 0);

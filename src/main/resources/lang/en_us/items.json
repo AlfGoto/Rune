@@ -162,5 +162,9 @@
   "rune.item.creaking_axe": "Creaking Axe",
   "rune.trait.creaking_axe": "While held, hostile mobs you look at freeze",
   "rune.item.motherroot": "Motherroot",
-  "rune.trait.motherroot": "Every Felled Tree regrows at once (less XP)"
+  "rune.trait.motherroot": "Every Felled Tree regrows at once (less XP)",
+  "rune.item.worldfeller": "Worldfeller",
+  "rune.trait.worldfeller": "Click in air: a wave of fangs fells every tree in a cone · drops go straight to the inventory",
+  "rune.item.grovewarden": "Grovewarden",
+  "rune.trait.grovewarden": "Regeneration II and Resistance I in forests · hostile mobs you look at freeze · Felled Trees regrow"
 }
