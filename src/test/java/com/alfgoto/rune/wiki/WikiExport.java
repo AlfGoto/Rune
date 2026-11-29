@@ -52,7 +52,7 @@ public final class WikiExport {
         }
     }
 
-    /** Enables every module with {@code config}, runs every exporter, returns path to file content. */
+    /** Enables every module with {@code config}, runs every exporter, returns each file path under wiki/data mapped to its content. */
     public static Map<String, String> render(YamlConfiguration config) throws IOException {
         MockBukkit.mock();
         try {
