@@ -2,6 +2,7 @@ package com.alfgoto.rune.visuals.feedback;
 
 import com.alfgoto.rune.gameplay.jobs.JobXpGain;
 import com.alfgoto.rune.gameplay.jobs.JobXpListener;
+import com.alfgoto.rune.text.Glyphs;
 import java.time.Duration;
 import java.util.Locale;
 import net.kyori.adventure.key.Key;
@@ -24,18 +25,19 @@ public final class XpFeedback implements JobXpListener {
             return;
         }
         Component jobName = Component.translatable(gain.job().translationKey(), gain.job().fallbackName());
-        player.sendActionBar(Component.translatable(
+        String jobId = gain.job().id();
+        player.sendActionBar(Glyphs.withJobIcon(jobId, Component.translatable(
                         "rune.feedback.xp_gain", "+%s %s XP", Component.text(format(gain.amount())), jobName)
-                .color(NamedTextColor.GREEN));
+                .color(NamedTextColor.GREEN)));
         if (gain.jobLeveledUp()) {
             player.showTitle(Title.title(
                     Component.translatable("rune.feedback.level_up.title", "Level up!")
                             .color(NamedTextColor.GOLD),
-                    Component.translatable(
+                    Glyphs.withJobIcon(jobId, Component.translatable(
                             "rune.feedback.level_up.subtitle",
                             "%s is now level %s",
                             jobName,
-                            Component.text(gain.jobLevelAfter())),
+                            Component.text(gain.jobLevelAfter()))),
                     Title.Times.times(Duration.ofMillis(500), Duration.ofSeconds(2), Duration.ofMillis(500))));
             player.playSound(Sound.sound(LEVEL_UP_SOUND, Sound.Source.PLAYER, 1f, 1f));
         }

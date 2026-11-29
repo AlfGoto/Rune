@@ -163,22 +163,19 @@ RUNES_SATCHEL = list(range(36, 54))
 ORB_CX, ORB_CY, ORB_R = 88, 52, 15                   # live: orb fill image (top 37), number y 48 centred
 
 
-def runes():
-    b = Board(); d = b.d
-    ds, am, st, gold, le = ramp('deepslate'), ramp('amethyst'), ramp('stone'), ramp('gold'), ramp('leather')
+def altar(b, draw_sockets, pillars=(6, 158)):
+    """The altar shared by the Runes page and the Gear Loadout: dark stone, sockets (draw_sockets), orb, satchel."""
+    d = b.d
+    ds, st, gold, le = ramp('deepslate'), ramp('stone'), ramp('gold'), ramp('leather')
     d.rectangle((4, 3, 171, 89), fill=(28, 26, 36, 255))
     for rr, c in ((44, ds[0]), (42, ds[1]), (30, ds[0]), (28, (46, 42, 58, 255))):
         d.ellipse((ORB_CX - rr, ORB_CY - rr * 0.82, ORB_CX + rr, ORB_CY + rr * 0.82), fill=c)
-    for px in (6, 158):
+    for px in pillars:
         d.rectangle((px, 14, px + 11, 86), fill=st[1]); d.line((px, 14, px, 86), fill=st[3]); d.line((px + 11, 14, px + 11, 86), fill=st[0])
         for yy in range(20, 86, 9):
             d.line((px + 1, yy, px + 10, yy), fill=st[0])
         d.rectangle((px + 3, 6, px + 8, 12), fill=(255, 200, 80, 255)); d.point((px + 5, 7), fill=(255, 255, 220, 255))
-    for i in RUNES_SOCKETS:
-        x, y = slot_xy(i)
-        d.ellipse((x - 4, y - 4, x + 21, y + 21), fill=am[0])
-        d.ellipse((x - 3, y - 3, x + 20, y + 20), fill=ds[0])
-        b.hole(i, 'amethyst')
+    draw_sockets()
     d.ellipse((ORB_CX - ORB_R - 1, ORB_CY - ORB_R - 1, ORB_CX + ORB_R + 1, ORB_CY + ORB_R + 1), fill=gold[0])
     d.ellipse((ORB_CX - ORB_R, ORB_CY - ORB_R, ORB_CX + ORB_R, ORB_CY + ORB_R), fill=(24, 18, 36, 255))
     d.rectangle((4, 88, 171, 127), fill=le[1]); d.line((4, 88, 171, 88), fill=le[3]); d.line((4, 127, 171, 127), fill=le[0])
@@ -186,8 +183,81 @@ def runes():
         d.point((xx, 90), fill=le[0]); d.point((xx, 125), fill=le[0])
     for i in RUNES_SATCHEL:
         b.hole(i, 'leather')
+
+
+def socket(b, i):
+    """An open Rune socket: amethyst rim, cut-out slot."""
+    am, ds = ramp('amethyst'), ramp('deepslate')
+    x, y = slot_xy(i)
+    b.d.ellipse((x - 4, y - 4, x + 21, y + 21), fill=am[0])
+    b.d.ellipse((x - 3, y - 3, x + 20, y + 20), fill=ds[0])
+    b.hole(i, 'amethyst')
+
+
+def runes():
+    b = Board()
+    altar(b, lambda: [socket(b, i) for i in RUNES_SOCKETS])
     button(b, RUNES_BACK, arrow('back'), 'stone')
     return b.done()                                       # Previous / Next: live arrows, only when they lead somewhere
+
+
+# ================================================================= Gear Loadout: the altar with a niche
+# Same altar for one Rune Tool or Rune Armor piece (right-click it in the inventory). The item sits in a lit niche
+# that replaces the left pillar (GEAR_ITEM, cut out, gold ring). One background per slot count (1..5): the item's
+# sockets are the first ones of RUNES_SOCKETS, the others are painted as sealed stone plugs (no item on them).
+# No Back button (Esc closes). Live: title = Rarity gem + item name (y 6), Active Slots get the gold ring image.
+GEAR_ITEM = 9
+GEAR_MAX_SLOTS = 5
+
+
+def sealed(b, i):
+    """A socket this piece of gear does not have: a stone plug with a crack."""
+    d = b.d; ds, st = ramp('deepslate'), ramp('stone')
+    x, y = slot_xy(i)
+    d.ellipse((x - 4, y - 4, x + 21, y + 21), fill=ds[0])
+    d.ellipse((x - 1, y - 1, x + 18, y + 18), fill=st[0])
+    d.ellipse((x + 1, y + 1, x + 16, y + 16), fill=st[1])
+    d.line((x + 4, y + 6, x + 13, y + 11), fill=st[0]); d.line((x + 5, y + 12, x + 9, y + 9), fill=st[0])
+
+
+def niche(b, i):
+    """The opened item in a lit arched niche."""
+    d = b.d; st, gold = ramp('stone'), ramp('gold')
+    x, y = slot_xy(i)
+    d.rectangle((x - 3, y - 8, x + 20, y + 22), fill=st[1], outline=st[0])
+    d.pieslice((x - 3, y - 14, x + 20, y + 6), 180, 360, fill=st[1], outline=st[0])
+    d.rectangle((x - 1, y - 4, x + 18, y + 20), fill=(40, 30, 20, 255))
+    d.pieslice((x - 1, y - 10, x + 18, y + 4), 180, 360, fill=(40, 30, 20, 255))
+    d.rectangle((x + 6, y - 7, x + 11, y - 5), fill=(255, 200, 80, 255)); d.point((x + 8, y - 6), fill=(255, 255, 220, 255))
+    d.rectangle((x - 3, y + 21, x + 20, y + 23), fill=gold[1]); d.line((x - 3, y + 21, x + 20, y + 21), fill=gold[3])
+    b.hole(i, 'gold')
+
+
+def gear(slots):
+    def draw():
+        b = Board()
+        altar(b, lambda: [socket(b, i) if k < slots else sealed(b, i) for k, i in enumerate(RUNES_SOCKETS)],
+              pillars=(158,))
+        niche(b, GEAR_ITEM)
+        return b.done()
+    return draw
+
+
+def active_ring():
+    """Gold ring drawn live around an Active Slot (20x20 over the socket's 18x18 frame, inside the rim)."""
+    gold = ramp('gold')
+    im = Image.new('RGBA', (20, 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, 19, 19), outline=gold[1])
+    d.line((0, 0, 19, 0), fill=gold[3])
+    for p in ((0, 0), (19, 0), (0, 19), (19, 19)):
+        im.putpixel(p, gold[3])
+    return im
+
+
+def title_gem(tier):
+    """The Rarity gem of the rune:glyphs font, as a live menu image for the Gear Loadout title (top at y 6)."""
+    import icons
+    return icons.icon(tier).crop((0, 0, 7, 7))
 
 
 def orb_fill(step):
@@ -414,10 +484,12 @@ def reroll_icon():
 
 
 # ================================================================= font
-BACKGROUNDS = ['codex', 'runes', 'quests', 'jobs', 'reel']
-BACKGROUND_DRAW = {'codex': codex, 'runes': runes, 'quests': quests, 'jobs': jobs, 'reel': reel}
+BACKGROUNDS = ['codex', 'runes', 'quests', 'jobs', 'reel'] + ['gear_%d' % n for n in range(1, GEAR_MAX_SLOTS + 1)]
+BACKGROUND_DRAW = {'codex': codex, 'runes': runes, 'quests': quests, 'jobs': jobs, 'reel': reel,
+                   **{'gear_%d' % n: gear(n) for n in range(1, GEAR_MAX_SLOTS + 1)}}
 BG_FIRST, NOTE_FIRST, ORB_FIRST, NAV_FIRST, CARD_FIRST, REROLL_CHAR = 0xE100, 0xE110, 0xE120, 0xE130, 0xE140, 0xE150
 GLOW_FIRST = 0xE160
+GEAR_FIRST = 0xE170                                  # title gems \ue170.., active ring \ue178
 NAV = [('runes_prev', RUNES_PREV, 'left'), ('runes_next', RUNES_NEXT, 'right'),
        ('jobs_prev', JOBS_PREV, 'left'), ('jobs_next', JOBS_NEXT, 'right')]
 
@@ -473,6 +545,10 @@ def images():
     for k, t in enumerate(TIERS):
         big = caches.cache(t).im.resize((32, 32), Image.NEAREST)
         out.append(('reel_cache_' + t, big, CACHE_Y, chr(GLOW_FIRST + 8 + k)))
+    for k, t in enumerate(TIERS):
+        out.append(('gear_gem_' + t, title_gem(t), 6, chr(GEAR_FIRST + k)))
+    # Active Slots are the first sockets (3 and 5, top row): one ring image at their row
+    out.append(('gear_active', active_ring(), slot_xy(RUNES_SOCKETS[0])[1] - 1, chr(GEAR_FIRST + 8)))
     return out
 
 

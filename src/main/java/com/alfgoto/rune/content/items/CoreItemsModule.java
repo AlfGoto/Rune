@@ -4,8 +4,11 @@ import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.foundations.config.ToolConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.gameplay.detection.SonarPing;
 import com.alfgoto.rune.gameplay.drops.BonusGemsListener;
 import com.alfgoto.rune.gameplay.drops.MagnetListener;
+import com.alfgoto.rune.gameplay.drops.TripleOresListener;
+import com.alfgoto.rune.gameplay.durability.DarknessRepair;
 import com.alfgoto.rune.gameplay.items.ArmorKind;
 import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.Codex;
@@ -17,6 +20,8 @@ import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.runes.HeldTraits;
 import com.alfgoto.rune.gameplay.woodcutting.AxeTraits;
+import com.alfgoto.rune.gameplay.woodcutting.LeafRules;
+import com.alfgoto.rune.gameplay.woodcutting.ReplantRules;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.Set;
@@ -59,7 +64,9 @@ public final class CoreItemsModule implements RuneModule {
         lootPickaxes(items, ctx.config());
         biomePickaxes(items, ctx.config().tools());
         epicPickaxes(items, ctx.config());
+        legendaryPickaxes(items, ctx.config());
         woodcuttingAxes(items, ctx.config());
+        miningRelics(items, ctx.config());
         // Detection pickaxes. Bone: Uncommon, iron tier, Capacity 6. Echo: Rare, iron tier (-1), Capacity 10 +2.
         // Numbers are in config: runes.ore_sense.base (Bone's chance), runes.speed.affinity.per-rank (Deep Dark).
         double oreSense = ctx.config().runeNumber("ore_sense", "base").orElse(5);
@@ -126,6 +133,52 @@ public final class CoreItemsModule implements RuneModule {
     }
 
     /**
+     * The Worldpick and Briseroc (docs/jobs/mining.md): Legendary, diamond tier, Capacity 18. Worldpick keeps every
+     * extra of its five biome pickaxes, always on: stronger Affinity everywhere, 50% Smelt, Glow, Echo ping, no
+     * water or air penalty, move speed. Numbers: config {@code traits.worldpick}. Briseroc keeps the Obsidian Sturdy (not
+     * its slowness), has a chance to triple ores, mines faster and repairs itself in total darkness. Numbers: config
+     * {@code traits.briseroc}.
+     */
+    private static void legendaryPickaxes(ItemRegistry items, RuneConfig config) {
+        items.register(RuneItem.tool("worldpick", Rarity.LEGENDARY, ToolKind.PICKAXE, "worldpick",
+                ToolSpec.DEFAULT.withTrait("worldpick", 0,
+                        TraitBinding.always(BiomePickaxeTraits.AFFINITY_EVERYWHERE,
+                                config.traitNumber("worldpick", "affinity", 25)),
+                        TraitBinding.always("smelt", config.traitNumber("worldpick", "smelt", 50)),
+                        TraitBinding.always(HeldTraits.GLOW, config.tools().traitGlowLight()),
+                        TraitBinding.always("echo_ping", 1) /* on/off flag, like the Echo Pickaxe */,
+                        TraitBinding.always(HeldTraits.NO_WATER_PENALTY, 1),
+                        TraitBinding.always(HeldTraits.NO_AIR_PENALTY, 1),
+                        TraitBinding.always(BiomePickaxeTraits.EVERYWHERE_MOVE_SPEED,
+                                config.traitNumber("worldpick", "move-speed", 10)))));
+        double tripled = config.traitNumber("briseroc", "triple-ores", 40);
+        double speed = config.traitNumber("briseroc", "speed", 20);
+        double sturdy = config.traitNumber("obsidian_pickaxe", "sturdy_percent", 95);
+        double repair = config.traitNumber("briseroc", "repair_per_second", 2);
+        items.register(RuneItem.tool("briseroc", Rarity.LEGENDARY, ToolKind.PICKAXE, "briseroc",
+                ToolSpec.DEFAULT.withTrait("briseroc", 0,
+                        TraitBinding.always("sturdy", sturdy),
+                        TraitBinding.always(TripleOresListener.ID, tripled),
+                        TraitBinding.always("haste", speed),
+                        TraitBinding.always(DarknessRepair.ID, repair))));
+    }
+
+    /**
+     * The Mining Relics (docs/jobs/mining.md): Legendary, diamond tier, no recipe (found in loot only, see config
+     * {@code structure-loot}). Warden Pickaxe: pings a sonar by itself of {@code traits.warden_pickaxe.radius}
+     * blocks (done by {@code SonarPing}). Starbreaker: mines 5x5 (done by {@link TunnelerListener}) and, unlike
+     * the Tunneler, is not slower.
+     */
+    private static void miningRelics(ItemRegistry items, RuneConfig config) {
+        double radius = config.traitNumber("warden_pickaxe", "radius", 16);
+        items.register(RuneItem.tool("warden_pickaxe", Rarity.LEGENDARY, ToolKind.PICKAXE, "warden_pickaxe",
+                ToolSpec.DEFAULT.withTrait("warden_pickaxe", 0, TraitBinding.always(SonarPing.EFFECT_ID, radius))));
+        items.register(RuneItem.tool("starbreaker", Rarity.LEGENDARY, ToolKind.PICKAXE, "starbreaker",
+                ToolSpec.DEFAULT.withTrait("starbreaker", 0,
+                        TraitBinding.always(TunnelerListener.WIDE_EFFECT_ID, 1) /* on/off flag */)));
+    }
+
+    /**
      * The Birch, Spruce, Poplar and Jungle axes (docs/jobs/woodcutting.md). Each has the Affinity Trait of its
      * Place (the value of an Affinity Rune at Rank 1) and one extra. Tier and Capacity follow the Rarity.
      */
@@ -146,13 +199,50 @@ public final class CoreItemsModule implements RuneModule {
                 TraitBinding.always("affinity_jungle", affinity),
                 TraitBinding.always(AxeTraits.CLIMB_SPEED, climbPercent));
         essenceAxes(items, config, affinity);
+        harvestAxes(items, config);
     }
 
     /**
-     * The Crimson, Warped, Acacia and Cherry axes (docs/jobs/woodcutting.md), all Rare. Numbers are in config
-     * under {@code traits}.
+     * The harvest line (docs/jobs/woodcutting.md): Orchard (more apples and saplings), Golden Bough (golden
+     * apples from oak leaves) and Verdant (replants a sapling). Numbers in config
+     * ({@code traits.orchard_axe}, {@code traits.golden_bough}). Tier and Capacity follow the Rarity.
+     */
+    private static void harvestAxes(ItemRegistry items, RuneConfig config) {
+        double orchard = config.traitNumber("orchard_axe", "orchard_percent", 1000);
+        double golden = config.traitNumber("golden_bough", "golden_apple_percent", 5);
+        double enchanted = config.traitNumber("golden_bough", "enchanted_golden_apple_percent", 0.1);
+        axe(items, "orchard_axe", Rarity.UNCOMMON, TraitBinding.always(LeafRules.ORCHARD, orchard));
+        axe(
+                items,
+                "golden_bough",
+                Rarity.RARE,
+                TraitBinding.always(LeafRules.GOLDEN_APPLE, golden),
+                TraitBinding.always(LeafRules.ENCHANTED_GOLDEN_APPLE, enchanted));
+        axe(items, "verdant_axe", Rarity.EPIC, TraitBinding.always(ReplantRules.REPLANT, 1));
+    }
+
+    /**
+     * The Essence axes (docs/jobs/woodcutting.md). Crimson, Warped, Acacia and Cherry: all Rare. Mangrove: Rare, diamond tier, Capacity
+     * 10. Pale Oak: Rare, iron tier (-1), Capacity 10 +2. Chorus: Epic, diamond tier, Capacity 14. Numbers are in
+     * config ({@code traits.pale_oak_axe}, {@code traits.chorus_axe}).
      */
     private static void essenceAxes(ItemRegistry items, RuneConfig config, double affinity) {
+        axe(items, "mangrove_axe", Rarity.RARE,
+                TraitBinding.always("affinity_swamp", affinity),
+                TraitBinding.always(HeldTraits.WATER_STRIDE, 1),
+                TraitBinding.always(HeldTraits.NO_WATER_PENALTY, 1));
+        double daylightSlower = config.traitNumber("pale_oak_axe", "daylight_slower_percent", 20);
+        int paleCapacity = (int) config.traitNumber("pale_oak_axe", "capacity-modifier", 2);
+        items.register(RuneItem.tool("pale_oak_axe", Rarity.RARE, ToolKind.AXE, "pale_oak_axe",
+                ToolSpec.DEFAULT.withTierOffset(-1).withTrait("pale_oak_axe", paleCapacity,
+                        TraitBinding.always("affinity_pale_garden", affinity),
+                        TraitBinding.always(AxeTraits.PALE_NIGHT_VISION, 1),
+                        TraitBinding.always(AxeTraits.CREAKING_LOSE_TRACK, 1),
+                        TraitBinding.always(AxeTraits.DAYLIGHT_SLOWER, -daylightSlower))));
+        axe(items, "chorus_axe", Rarity.EPIC,
+                TraitBinding.always("affinity_end", affinity),
+                TraitBinding.always(AxeTraits.END_SLOW_FALLING, 1),
+                TraitBinding.always(AxeTraits.SHULKER_IMMUNITY, 1));
         axe(items, "crimson_axe", Rarity.RARE,
                 TraitBinding.always("affinity_crimson_forest", affinity),
                 TraitBinding.always(

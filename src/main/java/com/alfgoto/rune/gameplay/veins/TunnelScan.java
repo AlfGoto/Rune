@@ -17,12 +17,20 @@ public final class TunnelScan {
      * A face that is not one of the 6 sides gives nothing.
      */
     public static List<Block> square(Block origin, BlockFace face, Predicate<Block> accept) {
+        return square(origin, face, 1, accept);
+    }
+
+    /**
+     * Like {@link #square(Block, BlockFace, Predicate)} for a square that reaches {@code radius} blocks from
+     * {@code origin} on each side: radius 1 is 3x3 (8 blocks), radius 2 is 5x5 (24 blocks).
+     */
+    public static List<Block> square(Block origin, BlockFace face, int radius, Predicate<Block> accept) {
         List<Block> found = new ArrayList<>();
-        if (!face.isCartesian()) {
+        if (!face.isCartesian() || radius < 1) {
             return found;
         }
-        for (int a = -1; a <= 1; a++) {
-            for (int b = -1; b <= 1; b++) {
+        for (int a = -radius; a <= radius; a++) {
+            for (int b = -radius; b <= radius; b++) {
                 if (a == 0 && b == 0) {
                     continue;
                 }
