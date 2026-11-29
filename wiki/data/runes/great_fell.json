@@ -1,0 +1,34 @@
+{
+  "fits": [
+    "axe"
+  ],
+  "id": "great_fell",
+  "jobs": [],
+  "kind": "active",
+  "maxRank": 3,
+  "name": "Great Fell",
+  "ranks": [
+    {
+      "capacityCost": 8,
+      "cooldownSeconds": 60,
+      "rank": 1,
+      "value": 6
+    },
+    {
+      "capacityCost": 9,
+      "cooldownSeconds": 40,
+      "rank": 2,
+      "value": 9
+    },
+    {
+      "capacityCost": 10,
+      "cooldownSeconds": 20,
+      "rank": 3,
+      "value": 12
+    }
+  ],
+  "rarity": "legendary",
+  "sources": {
+    "cacheRarity": "legendary"
+  }
+}

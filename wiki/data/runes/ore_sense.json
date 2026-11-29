@@ -1,0 +1,31 @@
+{
+  "fits": [
+    "pickaxe"
+  ],
+  "id": "ore_sense",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Rune of Ore Sense",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "rank": 1,
+      "value": 5
+    },
+    {
+      "capacityCost": 3,
+      "rank": 2,
+      "value": 10
+    },
+    {
+      "capacityCost": 4,
+      "rank": 3,
+      "value": 15
+    }
+  ],
+  "rarity": "uncommon",
+  "sources": {
+    "cacheRarity": "uncommon"
+  }
+}

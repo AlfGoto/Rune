@@ -1,0 +1,65 @@
+{
+  "fits": [
+    "pickaxe"
+  ],
+  "id": "deepstride",
+  "jobs": [],
+  "kind": "passive",
+  "name": "Rune of Deepstride",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "rank": 1,
+      "value": 0
+    },
+    {
+      "capacityCost": 3,
+      "rank": 2,
+      "value": 16
+    },
+    {
+      "capacityCost": 4,
+      "rank": 3,
+      "value": 32
+    },
+    {
+      "capacityCost": 5,
+      "rank": 4,
+      "value": 48
+    },
+    {
+      "capacityCost": 6,
+      "rank": 5,
+      "value": 64
+    },
+    {
+      "capacityCost": 7,
+      "rank": 6,
+      "value": 80
+    },
+    {
+      "capacityCost": 8,
+      "rank": 7,
+      "value": 96
+    },
+    {
+      "capacityCost": 9,
+      "rank": 8,
+      "value": 112
+    },
+    {
+      "capacityCost": 10,
+      "rank": 9,
+      "value": 128
+    },
+    {
+      "capacityCost": 11,
+      "rank": 10,
+      "value": 144
+    }
+  ],
+  "rarity": "uncommon",
+  "sources": {
+    "cacheRarity": "uncommon"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "fits": [
+    "axe"
+  ],
+  "id": "orchard",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Orchard",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "rank": 1,
+      "value": 10
+    },
+    {
+      "capacityCost": 3,
+      "rank": 2,
+      "value": 20
+    },
+    {
+      "capacityCost": 4,
+      "rank": 3,
+      "value": 30
+    }
+  ],
+  "rarity": "uncommon",
+  "sources": {
+    "cacheRarity": "uncommon"
+  }
+}

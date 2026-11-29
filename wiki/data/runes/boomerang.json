@@ -1,0 +1,34 @@
+{
+  "fits": [
+    "axe"
+  ],
+  "id": "boomerang",
+  "jobs": [],
+  "kind": "active",
+  "maxRank": 3,
+  "name": "Boomerang",
+  "ranks": [
+    {
+      "capacityCost": 5,
+      "cooldownSeconds": 0,
+      "rank": 1,
+      "value": 12
+    },
+    {
+      "capacityCost": 6,
+      "cooldownSeconds": 0,
+      "rank": 2,
+      "value": 16
+    },
+    {
+      "capacityCost": 7,
+      "cooldownSeconds": 0,
+      "rank": 3,
+      "value": 20
+    }
+  ],
+  "rarity": "epic",
+  "sources": {
+    "cacheRarity": "epic"
+  }
+}
