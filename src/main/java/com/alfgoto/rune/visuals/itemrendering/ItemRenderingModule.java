@@ -30,6 +30,9 @@ public final class ItemRenderingModule implements RuneModule {
             for (String error : LoreLines.validate(runes.all())) {
                 ctx.logger().severe(error);
             }
+            for (String error : LoreLines.validateTraits(items.all())) {
+                ctx.logger().severe(error);
+            }
         });
         items.addRedrawer(new RuneModelRenderer(ctx.get(RuneRegistry.class)));
         items.addRedrawer(new BlueprintModelRenderer(ctx.get(Blueprints.class)::idOf));

@@ -65,7 +65,8 @@ public final class WoodcuttingArmorModule implements RuneModule {
                             .withTrait(
                                     "rhythm_helmet",
                                     0,
-                                    bind(RhythmRules.CHOP_SPEED, config.max(RhythmConfig.CHOP_SPEED, r), rhythm));
+                                    bind(RhythmRules.CHOP_SPEED, config.max(RhythmConfig.CHOP_SPEED, r), rhythm))
+                            .described("max", config.max(RhythmConfig.CHOP_SPEED, r));
                     case CHESTPLATE -> ArmorSpec.of(kind)
                             .withTrait(
                                     "rhythm_chestplate",
@@ -73,12 +74,14 @@ public final class WoodcuttingArmorModule implements RuneModule {
                                     bind(
                                             RhythmRules.DAMAGE_REDUCTION,
                                             config.max(RhythmConfig.DAMAGE_REDUCTION, r),
-                                            rhythm));
+                                            rhythm))
+                            .described("max", config.max(RhythmConfig.DAMAGE_REDUCTION, r));
                     case LEGGINGS -> ArmorSpec.of(kind)
                             .withTrait(
                                     "rhythm_leggings",
                                     0,
-                                    bind(RhythmRules.MOVE_SPEED, config.max(RhythmConfig.MOVE_SPEED, r), rhythm));
+                                    bind(RhythmRules.MOVE_SPEED, config.max(RhythmConfig.MOVE_SPEED, r), rhythm))
+                            .described("max", config.max(RhythmConfig.MOVE_SPEED, r));
                     case BOOTS -> ArmorSpec.of(kind)
                             .withTrait(
                                     "rhythm_boots",
@@ -87,8 +90,11 @@ public final class WoodcuttingArmorModule implements RuneModule {
                                     bind(
                                             RhythmRules.FALL_REDUCTION,
                                             config.max(RhythmConfig.FALL_REDUCTION, r),
-                                            rhythm));
+                                            rhythm))
+                            .described("max", config.max(RhythmConfig.JUMP, r))
+                            .described("fall", config.max(RhythmConfig.FALL_REDUCTION, r));
                 };
+        spec = spec.described("charges", config.maxCharges()).described("seconds", config.resetSeconds());
         // The worn layer is one per set: rune:woodcutting_<rarity>.
         items.register(RuneItem.armor(id, rarity, id, spec.withEquipment("rune:woodcutting_" + r)));
     }

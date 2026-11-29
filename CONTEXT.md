@@ -60,6 +60,8 @@ _Avoid_: enchantment
 
 **Rune description** — The line(s) in a Rune's tooltip that say its exact change at the item's Rank ("Mines 16% faster"). It is a lang template with named placeholders (`{value}`, `{cooldown}`…) filled from the Rune's values and `config.yml`, wrapped to 160 px per language. A Rune with no description key shows none.
 
+**Trait description** — The line(s) right under `Trait: <name>` on a Rune Tool or Rune Armor piece that say what the Trait does, with its numbers from `config.yml` ("Mines 15% faster, 100 durability"). Same engine as a Rune description (key `rune.trait.<id>.desc`). It says drawbacks too, and the rule and max of a Trait that changes in play.
+
 **Stacking** — When the same effect comes from several sources (a Trait and Runes, or several Runes), their values add up. Every effect has a value, so everything stacks. Chance effects can go above 100%: each full 100% is a guaranteed trigger and the rest is the chance of one more (e.g. Smelt at 150% always smelts once and has a 50% chance to smelt the result again: cobblestone → stone → smooth stone). Exception: Silk Touch is on/off and turns off drop-changing effects (Fortune, Smelt, Ore Bloom) on its tool.
 
 **Capacity** — Budget limiting which Runes can be installed together. Player Capacity comes from Account Level (capped). A Rune Tool's or Rune Armor's Capacity comes from its Rarity, can be raised or lowered by its Trait, and for Rune Tools grows with Mastery.
