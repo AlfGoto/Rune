@@ -6,6 +6,7 @@ import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobLevelListener;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
+import java.util.Set;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -19,8 +20,9 @@ import org.bukkit.event.player.PlayerJoinEvent;
  * Gives the Milestone Blueprints (config {@code blueprints.milestones}) when a Job Level goes up. A Blueprint the
  * player already used is not given again; one that is not registered yet is skipped.
  *
- * <p>Backfill: on join, a player already past a milestone level gets that Blueprint once (a stored flag per
- * Blueprint makes sure it never runs twice, and a Blueprint already used is not given).
+ * <p>Backfill: on join, a player already past a milestone level gets that Blueprint once, only for the ids in
+ * {@code backfillIds} (Blueprints that were not live before). A stored flag per Blueprint makes sure it never runs
+ * twice, and a Blueprint already used is not given.
  */
 final class BlueprintMilestones implements JobLevelListener, Listener {
 
@@ -28,12 +30,19 @@ final class BlueprintMilestones implements JobLevelListener, Listener {
     private final BlueprintConfig config;
     private final JobProgress progress;
     private final JobRegistry jobs;
+    private final Set<String> backfillIds;
 
-    BlueprintMilestones(Blueprints blueprints, BlueprintConfig config, JobProgress progress, JobRegistry jobs) {
+    BlueprintMilestones(
+            Blueprints blueprints,
+            BlueprintConfig config,
+            JobProgress progress,
+            JobRegistry jobs,
+            Set<String> backfillIds) {
         this.blueprints = blueprints;
         this.config = config;
         this.progress = progress;
         this.jobs = jobs;
+        this.backfillIds = Set.copyOf(backfillIds);
     }
 
     @EventHandler
@@ -41,6 +50,9 @@ final class BlueprintMilestones implements JobLevelListener, Listener {
         Player player = event.getPlayer();
         UUID uuid = player.getUniqueId();
         for (BlueprintConfig.Milestone milestone : config.milestones()) {
+            if (!backfillIds.contains(milestone.blueprint())) {
+                continue; // live before the backfill: players already got it by level-up
+            }
             Job job = jobs.registry().find(milestone.job()).orElse(null);
             Blueprint blueprint = blueprints.find(milestone.blueprint()).orElse(null);
             if (job == null || blueprint == null || blueprints.isBackfilled(uuid, blueprint.id())) {

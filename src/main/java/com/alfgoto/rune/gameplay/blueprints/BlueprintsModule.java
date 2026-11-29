@@ -23,6 +23,12 @@ import java.util.Set;
 @AutoService(RuneModule.class)
 public final class BlueprintsModule implements RuneModule {
 
+    /**
+     * Milestone Blueprints also given on join to players already past the level (docs/design-decisions.md). Only
+     * Blueprints that were not live before: Briseroc, Elder Axe and Heart of the Mountain are never backfilled.
+     */
+    static final Set<String> BACKFILL_IDS = Set.of("elders_bark");
+
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(ItemsModule.class, CraftingModule.class, JobsModule.class, RunesModule.class);
@@ -39,7 +45,7 @@ public final class BlueprintsModule implements RuneModule {
         ctx.get(IndestructibleItems.class).protect(stack -> blueprints.idOf(stack).isPresent());
         ctx.listen(new BlueprintListener(blueprints));
         BlueprintMilestones milestones = new BlueprintMilestones(
-                blueprints, ctx.config().blueprints(), ctx.get(JobProgress.class), ctx.get(JobRegistry.class));
+                blueprints, ctx.config().blueprints(), ctx.get(JobProgress.class), ctx.get(JobRegistry.class), BACKFILL_IDS);
         ctx.get(JobProgress.class).addLevelListener(milestones);
         ctx.listen(milestones);
     }

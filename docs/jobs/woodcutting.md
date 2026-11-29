@@ -215,7 +215,7 @@ Each piece above Common consumes the previous one (Upgrade). Uncommon adds a Rei
 |---|---|
 | Crown of the Grove | Abandoned Camp hidden chest (Woodcutting 20+) |
 | Elder's Bark | Guaranteed at Woodcutting Level 30 |
-| Treetop Stride | Legendary-tier Woodcutting Quest reward, very rare |
+| Treetop Stride | Woodcutting Quest reward, odds by Quest Tier (high Tiers most), very rare, never from a Cache |
 | Stag's Hooves | Woodland Mansion chests |
 
 ## Woodcutting Quests

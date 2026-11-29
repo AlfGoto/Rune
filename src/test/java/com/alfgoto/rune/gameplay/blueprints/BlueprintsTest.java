@@ -23,6 +23,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.logging.Logger;
 import org.bukkit.Material;
@@ -185,7 +186,23 @@ class BlueprintsTest {
     private BlueprintMilestones milestones(BlueprintConfig.Milestone... entries) {
         JobRegistry jobs = new JobRegistry();
         jobs.register(mining);
-        return new BlueprintMilestones(blueprints, new BlueprintConfig(List.of(entries)), progress, jobs);
+        return new BlueprintMilestones(blueprints, new BlueprintConfig(List.of(entries)), progress, jobs, Set.of("bp_recipe"));
+    }
+
+    @Test
+    void joinBackfillSkipsABlueprintThatIsNotInTheBackfillSet() {
+        JobRegistry jobs = new JobRegistry();
+        jobs.register(mining);
+        BlueprintMilestones milestones = new BlueprintMilestones(
+                blueprints,
+                new BlueprintConfig(List.of(new BlueprintConfig.Milestone("mining", 22, "bp_recipe"))),
+                progress,
+                jobs,
+                Set.of("elders_bark"));
+        progress.setJobLevel(player.getUniqueId(), mining, 30);
+        milestones.onJoin(new PlayerJoinEvent(player, net.kyori.adventure.text.Component.empty()));
+        assertTrue(player.getInventory().isEmpty());
+        assertFalse(blueprints.isBackfilled(player.getUniqueId(), "bp_recipe"));
     }
 
     @Test

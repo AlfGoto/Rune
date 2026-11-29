@@ -60,7 +60,7 @@ public final class CoreLootModule implements RuneModule {
     }
 
     /** A reward that is only available when a Quest roll is for one Job. */
-    private record JobOnly(String jobId, Reward inner) implements Reward {
+    record JobOnly(String jobId, Reward inner) implements Reward {
 
         @Override
         public boolean available(RollContext context) {
