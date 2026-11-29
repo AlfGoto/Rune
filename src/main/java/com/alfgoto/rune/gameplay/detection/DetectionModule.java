@@ -67,7 +67,8 @@ public final class DetectionModule implements RuneModule {
                 revealed,
                 new MultiBreak(ctx.get(Triggers.class)),
                 ctx.get(BrokenToolListener.class)::isBroken,
-                ctx.config().traitNumber("worldheart", "cooldown-seconds", 5)));
+                ctx.config().traitNumber("worldheart", "cooldown-seconds", 5),
+                (int) ctx.config().traitNumber("worldheart", "max-ores", 64)));
         task = ctx.plugin()
                 .getServer()
                 .getScheduler()

@@ -2,6 +2,7 @@ package com.alfgoto.rune.gameplay.detection;
 
 import com.alfgoto.rune.foundations.triggers.ClickType;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
+import com.alfgoto.rune.gameplay.drops.MagnetListener;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
@@ -9,7 +10,6 @@ import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.MultiBreak;
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -18,7 +18,6 @@ import java.util.function.Predicate;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.block.Block;
-import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -43,6 +42,7 @@ public final class OrePull implements Listener {
     private final RevealedOres revealed;
     private final MultiBreak multiBreak;
     private final Predicate<ItemStack> isBroken;
+    private final int maxOres;
     private final long cooldownMillis;
     private final Map<UUID, Long> readyAt = new HashMap<>();
     /** Players whose pull is running: their block drops go to the inventory. */
@@ -54,7 +54,9 @@ public final class OrePull implements Listener {
             RevealedOres revealed,
             MultiBreak multiBreak,
             Predicate<ItemStack> isBroken,
-            double cooldownSeconds) {
+            double cooldownSeconds,
+            int maxOres) {
+        this.maxOres = Math.max(1, maxOres);
         this.items = items;
         this.loadout = loadout;
         this.revealed = revealed;
@@ -94,6 +96,7 @@ public final class OrePull implements Listener {
         }
         List<Block> ores = revealed.within(player, radius).stream()
                 .filter(block -> StoneFamily.isOre(block.getType()))
+                .limit(maxOres) // nearest first; the rest stay outlined
                 .toList();
         if (ores.isEmpty()) {
             player.sendActionBar(Component.translatable("rune.feedback.no_revealed_ore", "No outlined ore in range")
@@ -115,12 +118,7 @@ public final class OrePull implements Listener {
         if (!pulling.contains(event.getPlayer().getUniqueId())) {
             return;
         }
-        Iterator<Item> iterator = event.getItems().iterator();
-        while (iterator.hasNext()) {
-            Item item = iterator.next();
-            if (event.getPlayer().getInventory().addItem(item.getItemStack()).isEmpty()) {
-                iterator.remove();
-            }
-        }
+        // Same loop as Magnet: what fits leaves the event, a partly fitting drop keeps only the leftover.
+        MagnetListener.pull(event.getPlayer().getInventory(), event.getItems().iterator(), true);
     }
 }
