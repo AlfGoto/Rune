@@ -23,7 +23,7 @@ import org.bukkit.inventory.SmithingTransformRecipe;
 import org.bukkit.plugin.Plugin;
 
 /**
- * Rank-up at the vanilla smithing table: 3 Runes in the 3 input slots show the next Rank in the output slot,
+ * Rank-up at the vanilla smithing table: 3 Runes in the 3 input slots show the next Rank in the output slot.
  * Taking it is free and uses one Rune from each slot. A click stacks results on the cursor; a shift-click
  * crafts as many as possible into the inventory.
  *

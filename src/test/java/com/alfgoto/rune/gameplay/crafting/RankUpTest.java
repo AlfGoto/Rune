@@ -23,7 +23,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 
-/** The rank-up rules: 3 identical Runes of Rank N, Max Rank, cost x3 per Rank. */
+/** The rank-up rules: 3 identical Runes of Rank N, Max Rank. */
 class RankUpTest {
 
     private RuneRegistry runes;
