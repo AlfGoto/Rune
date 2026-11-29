@@ -67,8 +67,8 @@ public final class CorePlayerRunesModule implements RuneModule {
         Effect<RuneBlockBreakEvent> effect =
                 effects.register(Effect.builder(id, EffectTriggers.BLOCK_BREAK).does(context -> {}));
         Rune rune = new Rune(
-                // No texture yet: the test model, like Sanctuary did (docs/design-decisions.md, Textures).
-                new RuneItem(id, rarity, Material.PAPER, "test_rune"),
+                // Model = the Rune id (textures from tools/texture-gen/v3/runes.py, docs/art-direction.md).
+                new RuneItem(id, rarity, Material.PAPER, id),
                 effect.with(base.getAsDouble(), perRank.getAsDouble(), max),
                 Set.of(Fit.PLAYER));
         if (id.equals(PlayerRuneIds.VITALITY)) {

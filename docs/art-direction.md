@@ -55,7 +55,7 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 |---|---|---|---|
 | 0 stone | `item/rune/base/<rarity>.png` | Rarity | Common stone · Uncommon stone + copper corners · Rare deepslate + gold corners + diamond setting · Epic obsidian + crying obsidian rim + netherite corners · Legendary netherite + gold frame and finial, **animated sparkles** (12 frames × 2 ticks, `.mcmeta`) |
 | 1 logo | `item/rune/logo/<rune>.png` | Rune | 8×8 symbol in the centre (x4–11, y3–10) + 1px engraving shadow below-right |
-| 2 socket | `item/rune/socket/<rune>_<variant>.png` | variant | only Specialist, Affinity, Sanctuary: the logo has an empty socket, this layer paints the material in |
+| 2 socket | `item/rune/socket/<rune>_<variant>.png` | variant | only Specialist, Affinity, Sanctuary, Resistance: the logo has an empty socket, this layer paints the material in |
 | last numeral | `item/rune/rank/<n>[_max].png` | Rank | Roman numeral on the bottom strip, white with a dark edge; gold (`_max`) when Rank = Max Rank |
 
 **How a Rune gets its look**
@@ -94,6 +94,10 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 | Great Blast | Legendary | III | big flame burst, white core |
 | Veinminer | Legendary | III | diamond vein |
 | Great Fell | Legendary | III | three trees |
+| Vitality | Rare | V | red heart |
+| Resistance: <damage type> | Uncommon | V | iron-rimmed shield with a socket: fire = flame, blast = redstone, projectile = flint, fall = breeze |
+| Swiftness | Uncommon | V | double chevron in Swiftness-potion blue |
+| Double Jump | Epic | I | two white up-chevrons over a breeze puff |
 
 ## Rune Cache and Rune Codex (2026-11-22)
 - **Rune Cache** `rune_cache_<rarity>`: a sealed coffer (`caches.py`). Body wood + metal bands + a seal in the **Rarity's name colour** (white, green, aqua, magenta, gold): Common oak + cobblestone · Uncommon spruce + copper · Rare dark oak + gold · Epic obsidian + crying obsidian · Legendary netherite + gold, same animated sparkles as the Legendary stone.
