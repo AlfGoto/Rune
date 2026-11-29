@@ -58,5 +58,8 @@
   "rune.trait.crimson_axe.desc": "{affinity}% faster there, Fire Resistance {seconds} s",
   "rune.trait.warped_axe.desc": "{affinity}% faster there, endermen stay calm",
   "rune.trait.acacia_axe.desc": "{affinity}% faster there, ±{percent}% with sun and rain",
-  "rune.trait.cherry_axe.desc": "{affinity}% faster there, Regeneration {seconds} s"
+  "rune.trait.cherry_axe.desc": "{affinity}% faster there, Regeneration {seconds} s",
+  "rune.trait.worldfeller.desc": "Fang wave of {range} blocks, {cooldown} s cooldown",
+  "rune.trait.grovewarden.desc": "Forest Regeneration {regeneration}, freezes mobs",
+  "rune.trait.worldheart.desc": "Ore sonar {ping} blocks, pulls ores {pull}"
 }

@@ -53,9 +53,10 @@ public final class BlockTrackingListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onPlace(BlockPlaceEvent event) {
-        // A tool that changes a block (axe strips, hoe tills, shovel paths, wax / scrape) fires a place event
-        // with a non-block item in hand. The block is transformed, not placed: its tags stay as they were.
-        if (!event.getItemInHand().getType().isBlock()) {
+        // A tool that changes a block (axe strips, hoe tills, shovel paths, wax) fires a place event.
+        // The block is transformed, not placed: its tags stay as they were. Seeds and other plant items
+        // are not tools: planting them is a real place and keeps the `placed` tag.
+        if (changesBlocks(event.getItemInHand().getType())) {
             return;
         }
         if (event instanceof BlockMultiPlaceEvent multi) {
@@ -64,6 +65,14 @@ public final class BlockTrackingListener implements Listener {
             }
         }
         markPlaced(event.getBlockPlaced());
+    }
+
+    private static boolean changesBlocks(Material item) {
+        String name = item.name();
+        return name.endsWith("_AXE")
+                || name.endsWith("_HOE")
+                || name.endsWith("_SHOVEL")
+                || item == Material.HONEYCOMB;
     }
 
     /**

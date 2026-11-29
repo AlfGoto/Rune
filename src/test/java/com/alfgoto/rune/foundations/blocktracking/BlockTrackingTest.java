@@ -196,6 +196,12 @@ class BlockTrackingTest {
         assertEquals(Set.of(BlockTag.PLACED), placeWith(log, Material.OAK_LOG));
     }
 
+    @Test
+    void plantingSeedsStillTagsPlaced() {
+        Block crop = world.getBlockAt(0, 65, 0);
+        assertEquals(Set.of(BlockTag.PLACED), placeWith(crop, Material.WHEAT_SEEDS));
+    }
+
     private Block eastFacingDispenser() {
         Block dispenser = world.getBlockAt(0, 64, 0);
         dispenser.setType(Material.DISPENSER);
