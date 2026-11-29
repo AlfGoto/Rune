@@ -9,10 +9,13 @@ import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.text.Rarity;
 import java.util.EnumSet;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Set;
+import java.util.TreeMap;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -29,6 +32,7 @@ public final class Rune implements Identified {
     private final Set<Fit> fits;
     private final @Nullable Job job;
     private final @Nullable RankValues cooldown;
+    private final Map<String, RankValues> namedValues = new TreeMap<>();
 
     /** A general Rune (no Job). */
     public Rune(RuneItem item, EffectBinding<?> effect, Set<Fit> fits) {
@@ -102,6 +106,33 @@ public final class Rune implements Identified {
             throw new IllegalStateException("Not an Active Rune: " + id());
         }
         return cooldown.at(rank);
+    }
+
+    /**
+     * Declares an extra named value for the description of this Rune (a radius, a duration...), per Rank. The
+     * description template reads it as {@code {name}}. {@code value} and {@code cooldown} are always provided
+     * and cannot be used as names. Call it before the Rune is registered.
+     */
+    public Rune withDescriptionValue(String name, RankValues values) {
+        if (!name.matches("[a-z][a-z0-9_]*") || name.equals("value") || name.equals("cooldown")) {
+            throw new IllegalArgumentException("Bad description value name: " + name);
+        }
+        namedValues.put(name, Objects.requireNonNull(values, "values"));
+        return this;
+    }
+
+    /**
+     * The named values a description template can use at {@code rank}: {@code value} (the Effect value),
+     * {@code cooldown} (Active Runes, in seconds) and the extras of {@link #withDescriptionValue}.
+     */
+    public Map<String, Double> descriptionValues(int rank) {
+        Map<String, Double> out = new LinkedHashMap<>();
+        out.put("value", effect.valueAt(rank));
+        if (cooldown != null) {
+            out.put("cooldown", cooldown.at(rank));
+        }
+        namedValues.forEach((name, values) -> out.put(name, values.at(rank)));
+        return out;
     }
 
     /** The Job this Rune belongs to, or empty for a general Rune. */

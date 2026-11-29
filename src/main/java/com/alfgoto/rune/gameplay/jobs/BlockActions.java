@@ -24,6 +24,11 @@ public final class BlockActions {
         return Optional.ofNullable(actions.get(material));
     }
 
+    /** Every registered block and its Job Action, in material order (read-only). */
+    public Map<Material, BlockAction> all() {
+        return java.util.Collections.unmodifiableMap(actions);
+    }
+
     public int size() {
         return actions.size();
     }

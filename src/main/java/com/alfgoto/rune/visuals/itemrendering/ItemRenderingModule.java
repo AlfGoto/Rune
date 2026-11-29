@@ -9,6 +9,7 @@ import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.items.ToolMastery;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
+import com.alfgoto.rune.visuals.lore.LoreLines;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 
@@ -23,6 +24,13 @@ public final class ItemRenderingModule implements RuneModule {
                         ctx.get(RuneRegistry.class), items::toolStats, ctx.get(ToolMastery.class)::status)
                 .withArmor(items::armorStats)
                 .withBlueprints(ctx.get(Blueprints.class)::idOf));
+        // Content modules fill the Rune registry after this one: check the descriptions once all are enabled.
+        RuneRegistry runes = ctx.get(RuneRegistry.class);
+        ctx.plugin().getServer().getScheduler().runTask(ctx.plugin(), () -> {
+            for (String error : LoreLines.validate(runes.all())) {
+                ctx.logger().severe(error);
+            }
+        });
         items.addRedrawer(new RuneModelRenderer(ctx.get(RuneRegistry.class)));
         items.addRedrawer(new BlueprintModelRenderer(ctx.get(Blueprints.class)::idOf));
     }

@@ -22,6 +22,10 @@ dependencies {
     compileOnly("com.google.auto.service:auto-service-annotations:1.1.1")
     annotationProcessor("com.google.auto.service:auto-service:1.1.1")
 
+    // The wiki exporters (ADR 0005) register themselves the same way, from the test source set.
+    testCompileOnly("com.google.auto.service:auto-service-annotations:1.1.1")
+    testAnnotationProcessor("com.google.auto.service:auto-service:1.1.1")
+
     testImplementation("io.papermc.paper:paper-api:$minecraftVersion.build.252-stable")
 
     // MockBukkit artifact name follows the Minecraft version (v26.3 for 26.3).
@@ -43,6 +47,16 @@ tasks {
         val props = mapOf("version" to project.version, "minecraftVersion" to minecraftVersion)
         inputs.properties(props)
         filesMatching("plugin.yml") { expand(props) }
+    }
+    register<JavaExec>("exportWiki") {
+        group = "documentation"
+        description = "Loads the plugin in MockBukkit and writes the wiki JSON to wiki/data (ADR 0005)."
+        dependsOn("testClasses")
+        classpath = sourceSets.test.get().runtimeClasspath
+        mainClass = "com.alfgoto.rune.wiki.WikiExport"
+        args(layout.projectDirectory.dir("wiki/data").asFile.absolutePath)
+        // Always run: the output is the committed JSON.
+        outputs.upToDateWhen { false }
     }
     runServer {
         minecraftVersion(minecraftVersion)

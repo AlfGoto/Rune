@@ -1,5 +1,6 @@
 {
   "rune.item.haste": "Haste",
+  "rune.item.haste.desc": "Mines {value}% faster",
   "rune.item.specialist_coal": "Specialist: Coal",
   "rune.item.specialist_copper": "Specialist: Copper",
   "rune.item.specialist_diamond": "Specialist: Diamond",
