@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.quests;
 
 import com.alfgoto.rune.foundations.config.RuneConfig;
+import com.alfgoto.rune.gameplay.items.GiveSubcommand;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
@@ -10,7 +11,10 @@ import com.alfgoto.rune.gameplay.rewards.LootRoller;
 import com.alfgoto.rune.gameplay.rewards.LootTable;
 import com.alfgoto.rune.gameplay.rewards.LootTableRegistry;
 import com.alfgoto.rune.gameplay.rewards.RollContext;
+import com.alfgoto.rune.gameplay.structureloot.StructureLoot;
+import com.alfgoto.rune.text.Rarity;
 import com.alfgoto.rune.text.Text;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -23,6 +27,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.inventory.ItemStack;
 
 /**
  * Counts Quest progress and completes Quests. Each {@link JobActionEvent} adds 1 to every active Quest of
@@ -44,6 +49,7 @@ public final class QuestTracker implements Listener {
     private final LootTableRegistry tables;
     private final LootRoller roller;
     private final RandomGenerator random;
+    private final StructureLoot relics;
 
     public QuestTracker(
             QuestBook book,
@@ -52,6 +58,19 @@ public final class QuestTracker implements Listener {
             LootTableRegistry tables,
             LootRoller roller,
             RandomGenerator random) {
+        this(book, jobProgress, config, tables, roller, random, null);
+    }
+
+    /** With {@code relics}: a Legendary Quest also rolls the Relics of its Job (see {@link #relicTable}). */
+    public QuestTracker(
+            QuestBook book,
+            JobProgress jobProgress,
+            RuneConfig config,
+            LootTableRegistry tables,
+            LootRoller roller,
+            RandomGenerator random,
+            StructureLoot relics) {
+        this.relics = relics;
         this.book = book;
         this.jobProgress = jobProgress;
         this.config = config;
@@ -133,11 +152,54 @@ public final class QuestTracker implements Listener {
     }
 
     private List<Drop> rollDrops(Player player, Quest quest) {
+        List<Drop> drops = new ArrayList<>();
         Optional<LootTable> table = tables.registry().find(LOOT_TABLE);
-        if (table.isEmpty()) {
+        if (table.isPresent()) {
+            RollContext context = new RollContext(player.getUniqueId(), quest.tier(), quest.type().job().id());
+            drops.addAll(roller.roll(table.get(), context, random));
+        }
+        drops.addAll(rollRelics(player, quest));
+        return drops;
+    }
+
+    /** The structure loot table that holds the Relics a Legendary Quest of {@code jobId} can reward. */
+    public static String relicTable(String jobId) {
+        return "rune:quests/" + jobId;
+    }
+
+    /**
+     * Relics are ultra-rare rewards of Legendary Quests only. The odds and the Job Level gate (25) are the entries
+     * of {@link #relicTable} in the {@code structure-loot} config, so a player under the gate gets nothing.
+     */
+    private List<Drop> rollRelics(Player player, Quest quest) {
+        if (relics == null || quest.tier() != Rarity.LEGENDARY) {
             return List.of();
         }
-        RollContext context = new RollContext(player.getUniqueId(), quest.tier(), quest.type().job().id());
-        return roller.roll(table.get(), context, random);
+        List<Drop> out = new ArrayList<>();
+        for (StructureLoot.Result result :
+                relics.roll(player.getUniqueId(), relicTable(quest.type().job().id()), random)) {
+            out.add(new Drop() {
+                @Override
+                public Component describe() {
+                    return result.name();
+                }
+
+                @Override
+                public Rarity rarity() {
+                    return Rarity.LEGENDARY;
+                }
+
+                @Override
+                public ItemStack icon() {
+                    return result.stack();
+                }
+
+                @Override
+                public void give(Player to) {
+                    GiveSubcommand.give(to, result.stack());
+                }
+            });
+        }
+        return out;
     }
 }

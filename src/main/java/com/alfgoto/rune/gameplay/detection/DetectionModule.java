@@ -21,6 +21,7 @@ import org.bukkit.scheduler.BukkitTask;
 public final class DetectionModule implements RuneModule {
 
     private BukkitTask task;
+    private BukkitTask sonarTask;
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
@@ -35,6 +36,21 @@ public final class DetectionModule implements RuneModule {
                 ctx.get(ToolLoadout.class),
                 settings,
                 ctx.get(BrokenToolListener.class)::isBroken);
+        // Warden Pickaxe sonar: numbers in config traits.warden_pickaxe (radius is the Trait value, seconds here).
+        SonarPing sonar = new SonarPing(
+                ctx.get(ItemRegistry.class),
+                ctx.get(ToolLoadout.class),
+                ctx.get(BrokenToolListener.class)::isBroken,
+                (int) ctx.config().traitNumber("warden_pickaxe", "seconds", 8));
+        int sonarTicks = (int) Math.max(1, ctx.config().traitNumber("warden_pickaxe", "interval-seconds", 10)) * 20;
+        sonarTask = ctx.plugin()
+                .getServer()
+                .getScheduler()
+                .runTaskTimer(
+                        ctx.plugin(),
+                        () -> ctx.plugin().getServer().getOnlinePlayers().forEach(sonar::ping),
+                        sonarTicks,
+                        sonarTicks);
         task = ctx.plugin()
                 .getServer()
                 .getScheduler()
@@ -49,6 +65,9 @@ public final class DetectionModule implements RuneModule {
     public void disable() {
         if (task != null) {
             task.cancel();
+        }
+        if (sonarTask != null) {
+            sonarTask.cancel();
         }
     }
 

@@ -10,7 +10,13 @@ public enum MenuBackground {
     RUNES('\ue101'),
     QUESTS('\ue102'),
     JOBS('\ue103'),
-    REEL('\ue104');
+    REEL('\ue104'),
+    /** Gear Loadout with 1 to 5 open sockets: the item in a niche, the other sockets sealed. */
+    GEAR_1('\ue105'),
+    GEAR_2('\ue106'),
+    GEAR_3('\ue107'),
+    GEAR_4('\ue108'),
+    GEAR_5('\ue109');
 
     /** Every background is a full 6-row chest window. */
     public static final int ROWS = 6;
@@ -26,5 +32,10 @@ public enum MenuBackground {
 
     char glyph() {
         return glyph;
+    }
+
+    /** The Gear Loadout background with {@code slots} open sockets (kept between 1 and 5). */
+    public static MenuBackground gear(int slots) {
+        return values()[GEAR_1.ordinal() + Math.max(1, Math.min(5, slots)) - 1];
     }
 }

@@ -291,6 +291,13 @@ structure-loot:
   # already used, is skipped. Test: /rune debug loot-chest <loot table>
   - {table: "minecraft:chests/ancient_city", item: warden_pickaxe, chance: 0.01, job: mining, min-level: 25}
   - {table: "minecraft:chests/ancient_city", blueprint: crown_of_the_depths, chance: 0.03, job: mining, min-level: 20}
+  # Trial Vault: the key is the vault's own loot table (normal and ominous vault), given when the vault opens.
+  - {table: "minecraft:chests/trial_chambers/reward", item: starbreaker, chance: 0.005, job: mining, min-level: 25}
+  - {table: "minecraft:chests/trial_chambers/reward_ominous", item: starbreaker, chance: 0.015, job: mining, min-level: 25}
+  # Legendary Quests: the key is rune:quests/<job id>, rolled once when a Legendary-tier Quest of that Job ends.
+  # Pickaxe Relics only come from Mining Quests.
+  - {table: "rune:quests/mining", item: warden_pickaxe, chance: 0.02, job: mining, min-level: 25}
+  - {table: "rune:quests/mining", item: starbreaker, chance: 0.02, job: mining, min-level: 25}
   - {table: "minecraft:chests/woodland_mansion", item: timberfall, chance: 0.01, job: woodcutting, min-level: 25}
   - {table: "minecraft:chests/woodland_mansion", item: evokers_hatchet, chance: 0.01, job: woodcutting, min-level: 25}
   - {table: "minecraft:chests/woodland_mansion", blueprint: stags_hooves, chance: 0.03, job: woodcutting, min-level: 20}
@@ -468,6 +475,13 @@ traits:
   felled_tree_leaf_fall:
     reach: 7
     max_leaves: 600
+  # Orchard Axe: % extra apple and sapling rolls on leaves (the Orchard Rune gives 10 per Rank)
+  orchard_axe:
+    orchard_percent: 1000
+  # Golden Bough: % chance of a golden apple (and, very rarely, an enchanted one) per oak leaf broken or made to fall
+  golden_bough:
+    golden_apple_percent: 5
+    enchanted_golden_apple_percent: 0.1
   # Crimson Axe: Fire Resistance for some seconds after each Crimson or Warped stem broken
   stem_fire_resistance:
     seconds: 8
@@ -494,6 +508,12 @@ traits:
     triple-ores: 40
     speed: 20
     repair_per_second: 2
+  # Warden Pickaxe (Relic): the sonar pings by itself while the tool is in hand. radius = sonar radius in blocks
+  # (16 is the most), interval-seconds = time between pings, seconds = how long the outline stays
+  warden_pickaxe:
+    radius: 16
+    interval-seconds: 10
+    seconds: 8
   # Tunneler Pickaxe (mines 3x3): slower_percent = % slower mining. Every block of the 3x3 wears the tool.
   tunneler:
     slower_percent: 20
@@ -528,6 +548,16 @@ traits:
   # Jungle Axe: % climbing speed on vines, ladders and scaffolding
   climb_speed:
     percent: 50
+  # Pale Oak Axe: night_vision_seconds = length of the night vision in the Pale Garden (renewed while held),
+  # daylight_slower_percent = % slower mining in daylight (day time, open sky),
+  # capacity-modifier = added to its Capacity (iron tier, Capacity 10 +2)
+  pale_oak_axe:
+    night_vision_seconds: 13
+    daylight_slower_percent: 20
+    capacity-modifier: 2
+  # Chorus Axe: Slow Falling in the End while held (renewed every 10 ticks, so 3 s never runs out)
+  chorus_axe:
+    slow_falling_seconds: 3
 tools:
   # Mining speed by Harvest Tier: stone, iron, diamond (vanilla values)
   speed-by-tier: [4, 6, 8]
