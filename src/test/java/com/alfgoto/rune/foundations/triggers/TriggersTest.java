@@ -147,10 +147,11 @@ class TriggersTest {
     }
 
     @Test
-    void sneakingChangesNothing() {
+    void sneakingIsAPlainTool() {
         player.setSneaking(true);
         interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
-        assertEquals(1, clicks.size());
+        interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.HAND, null);
+        assertTrue(clicks.isEmpty());
     }
 
     @Test
@@ -165,7 +166,7 @@ class TriggersTest {
         server.getScheduler().performOneTick();
         player.setSneaking(true);
         PlayerInteractEvent sneaking = interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
-        assertEquals(Event.Result.DENY, sneaking.useInteractedBlock(), "sneaking does not strip a log");
+        assertEquals(Event.Result.ALLOW, sneaking.useInteractedBlock(), "sneaking strips a log again");
     }
 
     private PlayerInteractEvent interact(Action action, EquipmentSlot hand, Block block) {
