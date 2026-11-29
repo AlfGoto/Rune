@@ -12,16 +12,19 @@
   "ranks": [
     {
       "capacityCost": 2,
+      "description": "Pulls drops within 2 blocks into your inventory",
       "rank": 1,
       "value": 2
     },
     {
       "capacityCost": 3,
+      "description": "Pulls drops within 4 blocks into your inventory",
       "rank": 2,
       "value": 4
     },
     {
       "capacityCost": 4,
+      "description": "Pulls drops within 6 blocks into your inventory",
       "rank": 3,
       "value": 6
     }

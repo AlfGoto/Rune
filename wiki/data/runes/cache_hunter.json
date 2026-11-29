@@ -12,16 +12,19 @@
   "ranks": [
     {
       "capacityCost": 3,
+      "description": "15% more Rune Cache chance",
       "rank": 1,
       "value": 15
     },
     {
       "capacityCost": 4,
+      "description": "30% more Rune Cache chance",
       "rank": 2,
       "value": 30
     },
     {
       "capacityCost": 5,
+      "description": "45% more Rune Cache chance",
       "rank": 3,
       "value": 45
     }

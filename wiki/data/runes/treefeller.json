@@ -10,16 +10,19 @@
   "ranks": [
     {
       "capacityCost": 5,
+      "description": "Fells a tree, up to 16 blocks",
       "rank": 1,
       "value": 16
     },
     {
       "capacityCost": 6,
+      "description": "Fells a tree, up to 32 blocks",
       "rank": 2,
       "value": 32
     },
     {
       "capacityCost": 7,
+      "description": "Fells a tree, up to 64 blocks",
       "rank": 3,
       "value": 64
     }
