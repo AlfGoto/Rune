@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.playerrunes;
 
+import java.util.Collections;
 import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -26,7 +27,7 @@ public final class Resistances {
                 PlayerRuneIds.RESISTANCE_BLAST, EnumSet.of(DamageCause.BLOCK_EXPLOSION, DamageCause.ENTITY_EXPLOSION));
         causes.put(PlayerRuneIds.RESISTANCE_PROJECTILE, EnumSet.of(DamageCause.PROJECTILE));
         causes.put(PlayerRuneIds.RESISTANCE_FALL, EnumSet.of(DamageCause.FALL));
-        return java.util.Collections.unmodifiableMap(causes);
+        return Collections.unmodifiableMap(causes);
     }
 
     private Resistances() {}

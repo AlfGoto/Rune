@@ -10,6 +10,7 @@ import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerRuneIds;
+import com.alfgoto.rune.gameplay.playerrunes.PlayerRunesModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
@@ -32,8 +33,7 @@ public final class CorePlayerRunesModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(
-                RunesModule.class, EffectsModule.class, com.alfgoto.rune.gameplay.playerrunes.PlayerRunesModule.class);
+        return Set.of(RunesModule.class, EffectsModule.class, PlayerRunesModule.class);
     }
 
     @Override

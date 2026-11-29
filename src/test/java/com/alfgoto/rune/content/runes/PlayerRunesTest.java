@@ -24,6 +24,7 @@ import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout.Result;
 import com.alfgoto.rune.storage.PlayerStorage;
 import com.alfgoto.rune.text.Rarity;
+import java.util.List;
 import org.bukkit.GameMode;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -129,7 +130,7 @@ class PlayerRunesTest {
                 1);
         toolLoadout.install(a, rune("haste"), 1);
         toolLoadout.install(b, rune("haste"), 2);
-        var overflow = toolLoadout.inherit(result, java.util.List.of(a, b));
+        var overflow = toolLoadout.inherit(result, List.of(a, b));
         assertEquals(1, toolLoadout.installed(result).size());
         assertEquals(1, overflow.size());
         assertEquals(2, overflow.get(0).rank());
@@ -137,7 +138,7 @@ class PlayerRunesTest {
 
     @Test
     void thePlayerRunesNeverGoInArmor() {
-        for (String id : java.util.List.of(
+        for (String id : List.of(
                 "vitality",
                 "resistance_fire",
                 "resistance_blast",

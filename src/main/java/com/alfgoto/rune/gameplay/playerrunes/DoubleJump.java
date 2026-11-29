@@ -42,7 +42,7 @@ public final class DoubleJump implements Runnable, Listener {
 
     /**
      * @param upward the vertical speed of a jump (a normal jump is about 0.42)
-     * @param horizontalBoost a share of the current horizontal speed added on a jump (0.2 = 20% more)
+     * @param horizontalBoost a share of the current horizontal speed added on a jump (0.15 = 15% more)
      */
     public DoubleJump(Plugin plugin, PlayerEffects effects, double upward, double horizontalBoost) {
         this.plugin = plugin;
