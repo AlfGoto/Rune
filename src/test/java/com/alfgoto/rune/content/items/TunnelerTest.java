@@ -118,6 +118,16 @@ class TunnelerTest {
     }
 
     @Test
+    void sneakingMinesOnlyTheBlockBrokenAndStandingUpMinesTheSquare() {
+        player.setSneaking(true);
+        mine("tunneler", BreakCause.TOOL);
+        assertEquals(0, broken.size());
+        player.setSneaking(false);
+        mine("tunneler", BreakCause.TOOL);
+        assertEquals(8, broken.size());
+    }
+
+    @Test
     void otherPickaxesAndEffectBreaksMineOnlyOneBlock() {
         mine("obsidian_pickaxe", BreakCause.TOOL);
         mine("tunneler", BreakCause.EFFECT);

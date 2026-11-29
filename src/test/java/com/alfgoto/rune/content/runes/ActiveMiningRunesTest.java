@@ -164,6 +164,21 @@ class ActiveMiningRunesTest {
     }
 
     @Test
+    void sneakingMinesOnlyTheBlockBrokenAndTheWindowStaysOpen() {
+        fillStone();
+        var id = player.getUniqueId();
+        charges.arm(id, "blast_mine", 20);
+        var tool = pickaxe("blast_mine", 1);
+        player.setSneaking(true);
+        mine(world.getBlockAt(0, 10, 0), tool, BreakCause.TOOL);
+        assertEquals(0, broken.size());
+        assertTrue(charges.isArmed(id, "blast_mine"));
+        player.setSneaking(false);
+        mine(world.getBlockAt(0, 10, 0), tool, BreakCause.TOOL);
+        assertEquals(8, broken.size());
+    }
+
+    @Test
     void blastMineBreaksAFlatSquareOfEightAroundTheMinedBlock() {
         fillStone();
         charges.arm(player.getUniqueId(), "blast_mine", 20);

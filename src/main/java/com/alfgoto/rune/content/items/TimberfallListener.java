@@ -53,7 +53,9 @@ final class TimberfallListener implements Listener {
     @EventHandler
     public void onBlockBreak(RuneBlockBreakEvent event) {
         // Only the player's own break starts a felling: blocks broken by an effect never start another one.
-        if (event.cause() != BreakCause.TOOL || items.of(event.item()).isEmpty()) {
+        if (event.cause() != BreakCause.TOOL
+                || MultiBreak.isSingleBlock(event.player())
+                || items.of(event.item()).isEmpty()) {
             return;
         }
         Block origin = event.block();

@@ -14,6 +14,7 @@ Requires Minecraft 26.3+ (Poplar trees, Dappled Forest, Abandoned Camps).
   - Grown by bone meal (by a player or a dispenser): **×0.25 XP**, and ×0.25 for Mastery too.
   - Motherroot's instant regrowth counts as bone meal (×0.25).
 - Spreading plants (vines, glow lichen, big dripleaf) follow the same rule; their base XP is tiny so farming them is pointless.
+- **Sneaking mines one block**: while the player sneaks, Treefeller (and the Tempest Axe's) and Timberfall fell only the broken log. See `design-decisions.md`.
 - Multi-block effects (Treefeller, Great Fell, Boomerang, Evoker's Hatchet, Worldfeller…): full XP and a Cache roll for every block.
 - Account Rate: **0.8**.
 
