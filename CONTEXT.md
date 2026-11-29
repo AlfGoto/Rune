@@ -8,11 +8,16 @@ An RPG layer for Minecraft: players level Jobs by playing, and customise themsel
 
 ## Progression
 
-**Job** — A line of activity that earns Job XP from specific in-game actions. There are 12: Mining, Excavation, Woodcutting, Farming, Ranching, Fishing, Combat, Archery, Smithing, Alchemy, Adventuring, Runesmithing.
+**Job** — A line of activity that earns Job XP from specific in-game actions. There are 13: Mining, Excavation, Woodcutting, Farming, Ranching, Fishing, Combat, Archery, Smithing, Alchemy, Adventuring, Agility, Runesmithing.
 
 **Mining** — The Job for natural pickaxe blocks (stone-family blocks and ores), whatever tool breaks them.
 
-**Excavation** — The Job for natural shovel blocks (dirt, sand, gravel, clay, snow, soul sand, mud…) and archaeology (brushing).
+**Excavation** (FR: Excavation) — The Job for every natural block a shovel mines (dirt, sand, gravel, clay, snow, soul sand, mud…), plus archaeology (brushing) as a small bonus that nothing requires. Finds supply its crafting ingredients.
+
+**Find** (FR: Trouvaille) — A rare custom item that can drop when the player digs a natural Excavation block. Each Find comes from certain blocks or places (e.g. amber from jungle dirt), and Finds are the ingredients of Excavation gear recipes. A Find gives no extra Job XP and no Cache roll: the block gives its normal XP. It drops with a sound and a particle so the player notices it.
+
+**Agility** (FR: Parcours) — The Job for moving around the world: walking, sprinting, jumping, climbing, swimming, boats, elytra and mounts. XP comes from distance actually travelled, with diminishing returns inside a small area; minecarts and being carried or pushed give nothing. Its gear is a Rune Armor set and Rune Elytras, no tool. Adventuring keeps discovery and trading. Details in `docs/jobs/agility.md`.
+_Avoid_: Parkour, Travel, Traversal
 
 **Woodcutting** — The Job for natural axe blocks (logs, wood, Nether stems, giant mushroom blocks, mangrove roots, structure planks…) plus leaves, whatever tool breaks them. Axe blocks that are crops (pumpkins, melons, cocoa, bamboo) belong to Farming; bee nests and beehives belong to Ranching.
 _Avoid_: Foraging, Lumberjack
@@ -68,7 +73,7 @@ _Avoid_: enchantment
 
 **Capacity Cost** — What a Rune consumes from Capacity; depends on its Rarity and Rank.
 
-**Mastery** — Extra Capacity a Rune Tool earns through use: +1 each time it performs a set number of valuable Job Actions (e.g. ores mined for a pickaxe, logs for an axe), up to +75% of its base Capacity. Rune Armor has no Mastery.
+**Mastery** — Extra Capacity a Rune Tool earns through use: +1 each time it performs a set number of valuable Job Actions (e.g. ores mined for a pickaxe, logs for an axe, natural blocks dug for a shovel), up to +75% of its base Capacity. Rune Armor has no Mastery.
 
 **Loadout** — The set of Runes currently installed on a player, a tool or an armor piece. Holds at most one copy of each Rune (see One copy per Loadout). Can be changed freely at any time. Players have 8 Player Rune slots. A Rune Tool's or Rune Armor piece's Loadout opens by right-clicking that item in the inventory.
 
@@ -112,7 +117,7 @@ _Avoid_: skill tree (Job Levels never give passive stats)
 
 **Harvest Tier** — Which blocks a Rune Tool can harvest (vanilla's stone / iron / diamond tiers). Defaults from the tool's Rarity (Common = stone-tier, Uncommon = iron-tier, Rare and above = diamond-tier); a tool can be one tier above or below its default as a bonus or drawback.
 
-**Upgrade** — Crafting a new, better-named Rune Tool or Rune Armor piece whose recipe consumes one or more existing pieces (e.g. Miner's Helmet → Caver's Helmet; every biome pickaxe → one Worldpick). The result keeps the installed Runes that fit its slots and Capacity; the rest go to the player's inventory, or drop on the ground if it is full. The result usually looks like a more advanced version of its ingredients. Pieces can also stand alone, outside any Upgrade line. Combining every biome piece (Worldpick, Yggdrasil) gives a craftable Legendary, not a Relic.
+**Upgrade** — Crafting a new, better-named Rune Tool or Rune Armor piece whose recipe consumes one or more existing pieces (e.g. Miner's Helmet → Caver's Helmet; every biome pickaxe → one Worldpick). The result keeps the installed Runes that fit its slots and Capacity; the rest go to the player's inventory, or drop on the ground if it is full. The result usually looks like a more advanced version of its ingredients. Pieces can also stand alone, outside any Upgrade line. Combining every biome piece (Worldpick, Yggdrasil) gives a craftable Legendary, not a Relic. A craftable Legendary or a Fused Relic keeps the bonuses of the Traits of the pieces it consumes, without their drawbacks, so it is never weaker than its ingredients (e.g. Briseroc keeps Obsidian's durability, not its slowness).
 
 **Evolve** — What a few special Rune Tools or Rune Armor pieces can do: move up to the next Rarity while keeping their identity (same name, same item). Each such piece has its own **Evolution** condition (materials, a usage milestone, or both). Unlike Upgrade, no new item is crafted.
 
