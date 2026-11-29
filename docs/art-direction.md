@@ -22,8 +22,11 @@ Validated on texture batch v2: pickaxes, axes, components, menu icons, first two
 - Concepts and validation: Design canvas "Rune textures — Farming" (https://claude.ai/artifact/9GbiEQ2npTTMbXHtrVp4nx), validated by Alfred 2026-11-29.
 - Lands hoes: blade in the place's material (Jungle leaf green, Ocean prismarine, Desert sand, Nether wart), handle in its plant (bamboo, kelp, cactus, crimson stem).
 - Gourd Cleaver (axe template): a square cleaver blade, pumpkin on top, melon rind below, a seed in the notch.
-- Everflow Bucket (`v3/items.py`, plain items): the vanilla water bucket with a pale blue-ice rim, brighter water, a white glint and two extra highlights on the bucket (Epic, no gold).
 - Crop palettes (`palettes.py`, "crops & Farming") are hand-picked, not sampled: crop textures mix hues (a carrot has green leaves).
+
+## Plain items (2026-11-29)
+- Rune items that are not tools, armor or Finds live in `v3/items.py`.
+- Everflow Bucket: the vanilla water bucket with a pale blue-ice rim, brighter water, a white glint and two extra highlights on the bucket (Epic, no gold).
 
 ## Fanciness ladder (same for every Job)
 | Rarity | What it adds |
