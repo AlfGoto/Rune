@@ -1,9 +1,9 @@
 package com.alfgoto.rune.visuals.resourcepack;
 
 import com.alfgoto.rune.text.LangFiles;
+import com.alfgoto.rune.visuals.lore.LoreLines;
 import com.alfgoto.rune.visuals.menu.MenuFont;
 import com.google.gson.Gson;
-import com.alfgoto.rune.visuals.lore.LoreLines;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import java.io.ByteArrayOutputStream;

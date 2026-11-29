@@ -9,8 +9,9 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.math.BigDecimal;
 import java.util.ArrayList;
-import java.util.Comparator;
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -197,7 +198,7 @@ public final class LoreLines {
         long[][] sumSq = new long[n + 1][m + 1];
         int[][] from = new int[n + 1][m + 1];
         for (long[] row : maxW) {
-            java.util.Arrays.fill(row, Long.MAX_VALUE);
+            Arrays.fill(row, Long.MAX_VALUE);
         }
         maxW[0][0] = 0;
         for (int k = 1; k <= n; k++) {

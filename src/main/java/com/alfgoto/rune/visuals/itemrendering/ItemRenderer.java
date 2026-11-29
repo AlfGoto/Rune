@@ -208,7 +208,8 @@ public final class ItemRenderer implements ItemRedrawer {
             for (String key : lines.get(i)) {
                 names.add(Text.translatable(key, byKey.get(key).englishName()));
             }
-            Component joined = Component.join(JoinConfiguration.commas(true), names);
+            // Plain ", " (commas(true) would add an English "and"); matches the width LoreLines measures.
+            Component joined = Component.join(JoinConfiguration.separator(Component.text(", ")), names);
             if (i < lines.size() - 1) {
                 joined = joined.append(Component.text(","));
             }

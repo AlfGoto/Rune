@@ -203,5 +203,23 @@ class LoreLinesTest {
         List<List<String>> lines = LoreLines.wrapList("rune.item.lore.fits", all);
         assertTrue(lines.size() >= 2);
         assertEquals(all, lines.stream().flatMap(List::stream).toList());
+        JsonObject en;
+        try (java.io.Reader reader = new java.io.InputStreamReader(
+                LoreLinesTest.class.getResourceAsStream("/lang/en_us/item_rendering.json"),
+                java.nio.charset.StandardCharsets.UTF_8)) {
+            en = com.google.gson.JsonParser.parseReader(reader).getAsJsonObject();
+        } catch (java.io.IOException e) {
+            throw new java.io.UncheckedIOException(e);
+        }
+        for (int i = 0; i < lines.size(); i++) {
+            String line = String.join(", ", lines.get(i).stream().map(k -> en.get(k).getAsString()).toList());
+            if (i < lines.size() - 1) {
+                line += ",";
+            }
+            if (i == 0) {
+                line = en.get("rune.item.lore.fits").getAsString().replace("%s", line);
+            }
+            assertTrue(LoreLines.width(line) <= LoreLines.MAX_WIDTH, line);
+        }
     }
 }
