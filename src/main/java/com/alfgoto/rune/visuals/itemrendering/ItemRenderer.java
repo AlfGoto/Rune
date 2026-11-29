@@ -223,7 +223,7 @@ public final class ItemRenderer implements ItemRedrawer {
      * has no description key, or if the template uses a value the Rune does not provide (logged at startup).
      */
     private static List<Component> description(Rune rune, int rank) {
-        Optional<LoreLines.Wrapped> found = LoreLines.find("rune.item." + rune.id() + ".desc");
+        Optional<LoreLines.Wrapped> found = LoreLines.find(rune.descriptionKey());
         if (found.isEmpty()) {
             return List.of();
         }
@@ -231,6 +231,10 @@ public final class ItemRenderer implements ItemRedrawer {
         Map<String, Double> values = rune.descriptionValues(rank);
         List<Component> args = new ArrayList<>();
         for (String name : wrapped.placeholders()) {
+            if (name.equals("target") && rune.descriptionTarget().isPresent()) {
+                args.add(Component.translatable(rune.descriptionTarget().get()).color(NamedTextColor.WHITE));
+                continue;
+            }
             Double value = values.get(name);
             if (value == null) {
                 return List.of();

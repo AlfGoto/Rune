@@ -155,10 +155,11 @@ public final class ActiveMiningRunesModule implements RuneModule {
         int max = (int) Math.max(1, maxRank.getAsDouble());
         ctx.get(RuneRegistry.class)
                 .register(Rune.active(
-                        new RuneItem(id, rarity, Material.PAPER, id),
-                        effect.with(1, 1, max),
-                        PICKAXE,
-                        null,
-                        RankValues.of(cooldown.getAsDouble(), cooldownPerRank.getAsDouble(), max)));
+                                new RuneItem(id, rarity, Material.PAPER, id),
+                                effect.with(1, 1, max),
+                                PICKAXE,
+                                null,
+                                RankValues.of(cooldown.getAsDouble(), cooldownPerRank.getAsDouble(), max))
+                        .withDescriptionValue("seconds", RankValues.of(armedSeconds.getAsDouble(), 0)));
     }
 }
