@@ -95,7 +95,7 @@ final class FelledTreeTraitListener implements Listener {
                     Block block = pending.next();
                     // Vanilla decay may have removed it already.
                     if (block.getBlockData() instanceof Leaves) {
-                        LeafListener.orchard(random, player, tool, sources, block);
+                        LeafListener.leafDrops(random, player, tool, sources, block);
                         block.breakNaturally();
                     }
                 }

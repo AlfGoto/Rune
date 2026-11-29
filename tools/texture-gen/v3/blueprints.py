@@ -22,6 +22,14 @@ PACK_TEXTURES = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '.
 BLUEPRINTS = [
     'briseroc',  # Briseroc (Mining 22 milestone)
     'elder_axe',  # Elder Axe (Woodcutting 22 milestone)
+    'heart_of_the_mountain',  # Heart of the Mountain (Mining 30 milestone)
+    'elders_bark',  # Elder's Bark (Woodcutting 30 milestone)
+    'crown_of_the_depths',  # Crown of the Depths (Ancient City chests)
+    'stags_hooves',  # Stag's Hooves (Woodland Mansion chests)
+    'roots_of_the_world',  # Roots of the World (Mining Quest reward)
+    'treetop_stride',  # Treetop Stride (Woodcutting Quest reward)
+    'step_of_the_chasm',  # Step of the Chasm (Trial Chambers Ominous Vault)
+    'crown_of_the_grove',  # Crown of the Grove (Abandoned Camp hidden chest)
 ]
 
 # -- Paper: P paper, L light (highlight), e edge, c curl (back of the paper), s shadow under the curl,

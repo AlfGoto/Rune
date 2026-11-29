@@ -45,6 +45,10 @@ public record StructureLootConfig(List<Entry> entries) {
         return new StructureLootConfig(List.of(
                 new Entry("minecraft:chests/ancient_city", false, "warden_pickaxe", 0.01, "mining", 25),
                 new Entry("minecraft:chests/ancient_city", true, "crown_of_the_depths", 0.03, "mining", 20),
+                new Entry("minecraft:chests/trial_chambers/reward", false, "starbreaker", 0.005, "mining", 25),
+                new Entry("minecraft:chests/trial_chambers/reward_ominous", false, "starbreaker", 0.015, "mining", 25),
+                new Entry("rune:quests/mining", false, "warden_pickaxe", 0.02, "mining", 25),
+                new Entry("rune:quests/mining", false, "starbreaker", 0.02, "mining", 25),
                 new Entry("minecraft:chests/woodland_mansion", false, "timberfall", 0.01, "woodcutting", 25),
                 new Entry("minecraft:chests/woodland_mansion", false, "evokers_hatchet", 0.01, "woodcutting", 25),
                 new Entry("minecraft:chests/woodland_mansion", true, "stags_hooves", 0.03, "woodcutting", 20),
