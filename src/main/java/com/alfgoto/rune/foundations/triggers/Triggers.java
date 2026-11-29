@@ -77,8 +77,8 @@ public final class Triggers implements Listener {
 
     /**
      * Right-click, in air or on a block, fires one {@link RuneClickEvent}. Nothing fires when the off-hand item has
-     * its own use, when the block is interactable (chest, door...), or when sneaking on a block (vanilla: strip,
-     * path, till). Paper can send a block and an air interact for one click, so one tick fires at most one event.
+     * its own use, or when the block is interactable (chest, door...). Sneaking changes nothing: a tool with
+     * something to fire never strips, paths or tills. Paper can send a block and an air interact for one click, so one tick fires at most one event.
      */
     @EventHandler(priority = EventPriority.HIGH)
     public void onInteract(PlayerInteractEvent event) {
@@ -97,7 +97,7 @@ public final class Triggers implements Listener {
         }
         if (block) {
             Block clicked = event.getClickedBlock();
-            if (clicked == null || clicked.getType().isInteractable() || player.isSneaking()) {
+            if (clicked == null || clicked.getType().isInteractable()) {
                 return;
             }
         }

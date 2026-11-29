@@ -27,8 +27,6 @@
   "rune.menu.gear.locked_slot": "No slot",
   "rune.menu.gear.no_slot": "All %s Rune slots of this item are used.",
   "rune.menu.gear.cannot": "This Rune doesn't fit this item.",
-  "rune.menu.gear.active_right": "Active Slot: right-click",
-  "rune.menu.gear.mark_right": "R",
   "rune.menu.jobs.title": "Jobs",
   "rune.menu.jobs.account": "Account Level %s",
   "rune.menu.jobs.capacity": "Player Capacity: %s",

@@ -189,6 +189,11 @@ public final class ItemRenderer implements ItemRedrawer {
             lore.addAll(description);
             lore.add(Component.empty());
         }
+        if (rune.isActive()) {
+            lore.add(Text.translatable("rune.item.lore.active_use", "Right-click to use")
+                    .color(NamedTextColor.GOLD)
+                    .decoration(TextDecoration.ITALIC, false));
+        }
         lore.add(gray(rankText));
         lore.add(gray(Text.translatable(
                 "rune.item.lore.capacity_cost", "Capacity Cost: %s", Component.text(runes.capacityCost(rune, rank)))));

@@ -1,14 +1,11 @@
 package com.alfgoto.rune.visuals.codex;
 
-import com.alfgoto.rune.foundations.triggers.ClickType;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
-import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.text.Rarity;
-import com.alfgoto.rune.text.Text;
 import com.alfgoto.rune.visuals.menu.Button;
 import com.alfgoto.rune.visuals.menu.MenuBackground;
 import com.alfgoto.rune.visuals.menu.MenuStrings;
@@ -17,7 +14,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -25,8 +21,7 @@ import org.bukkit.inventory.ItemStack;
  * The Loadout of a Rune Tool or Rune Armor piece, opened by right-clicking it in the inventory: the same altar as
  * the Runes page, with that item's slots and Capacity, and only the Runes that fit it. It edits the item that is
  * in the clicked inventory slot, so the change stays on the item (also when it is worn). When that item leaves
- * the slot, the menu closes on the next click. The one Active Slot of a tool (slot 1) is marked with a letter (EN "R",
- * FR "D") for right-click and says so in its tooltip.
+ * the slot, the menu closes on the next click. No slot is marked: every Active Rune of a tool fires on right-click.
  */
 final class GearMenu extends LoadoutMenu {
 
@@ -142,28 +137,5 @@ final class GearMenu extends LoadoutMenu {
     @Override
     protected Component cannotMessage() {
         return error("rune.menu.gear.cannot", "This Rune doesn't fit this item.");
-    }
-
-    /** The click of the Active Slot {@code index} (from 0), if this is a tool and the slot is an Active Slot. */
-    private Optional<ClickType> activeClick(int index) {
-        List<ClickType> clicks =
-                loadout.stats(gear()).map(ToolStats::kind).map(k -> k.activeClicks()).orElse(List.of());
-        return index < clicks.size() ? Optional.of(clicks.get(index)) : Optional.empty();
-    }
-
-    @Override
-    protected String marker(int index) {
-        MenuStrings text = MenuStrings.of(player);
-        return activeClick(index).map(click -> text.get("rune.menu.gear.mark_right", "R")).orElse(null);
-    }
-
-    @Override
-    protected List<Component> slotNotes(int index) {
-        Optional<ClickType> click = activeClick(index);
-        if (click.isEmpty()) {
-            return List.of();
-        }
-        Component note = Text.translatable("rune.menu.gear.active_right", "Active Slot: right-click");
-        return List.of(note.color(NamedTextColor.GOLD));
     }
 }

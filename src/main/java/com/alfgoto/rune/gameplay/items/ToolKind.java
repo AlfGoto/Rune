@@ -1,7 +1,5 @@
 package com.alfgoto.rune.gameplay.items;
 
-import com.alfgoto.rune.foundations.triggers.ClickType;
-import java.util.List;
 import java.util.Optional;
 import org.bukkit.Material;
 import org.bukkit.Tag;
@@ -26,15 +24,6 @@ public enum ToolKind {
     /** The vanilla material a Rune Tool of this kind is made on. */
     public Material material() {
         return material;
-    }
-
-    /**
-     * The clicks of the Active Slots, in Rune slot order. One Active Slot per tool: slot 1, bound to right-click
-     * (in air or on a block). Tools whose right-click is already their use (bow, crossbow, trident, rod, shield)
-     * get no Active Slot for now: revisit when Archery, Fishing and Combat are designed.
-     */
-    public List<ClickType> activeClicks() {
-        return List.of(ClickType.RIGHT);
     }
 
     /** The vanilla tag of blocks this kind of tool mines. */

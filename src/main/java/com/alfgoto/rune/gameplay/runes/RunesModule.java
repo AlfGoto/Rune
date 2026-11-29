@@ -40,7 +40,7 @@ public final class RunesModule implements RuneModule {
         ActiveRunes activeRunes = ctx.provide(
                 ActiveRunes.class, new ActiveRunes(loadout, ctx.get(BrokenToolListener.class)::isBroken));
         ctx.listen(activeRunes);
-        // A right-click on a block with an Active Rune in the Active Slot must not also strip a log.
+        // A right-click on a block with an Active Rune must not also strip a log.
         ctx.get(Triggers.class).addClickUse((player, tool) -> activeRunes.hasActiveRune(tool));
         ctx.debug(LoadoutSubcommands.install(loadout, registry));
         ctx.debug(LoadoutSubcommands.uninstall(loadout));
