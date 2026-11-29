@@ -304,7 +304,7 @@ The first milestone the issues aim at:
 - Numbers: no trailing `.0`, at most 1 decimal; white, the rest of the line gray.
 - Wrapping is done per language when the pack is built (`LoreLines`, used by `ResourcePackBuilder`): lines of at most **160 px** (`MenuFont.NORMAL` widths, a placeholder counts as `000.0`), balanced. Every language gets the same line count N (the most any language needs): pack keys `<key>.0 … <key>.N-1`, placeholders become `%1$s…` in the fixed order `value`, `cooldown`, then alphabetical. The plugin computes N the same way at load. A `%` or French `:` `;` `!` `?` never starts a line.
 - Same wrapper for the Trait line of tools and armor (pack keys `rune.item.lore.trait.<id>.<i>`, built from `rune.trait.<id>`; the whole line is gray now) and for the Fits line of a Rune (grouped by `LoreLines.wrapList`, a comma at the end of each wrapped line). Short stat lines stay as they are.
-- ADR 0005 (generated wiki) is not in the repo yet. When it is written, it must say Runes have a description key (`rune.item.<id>.desc`) and the wiki fills the placeholders from the same values.
+- ADR 0005 (generated wiki) says the wiki fills the same description templates (`rune.item.<id>.desc`) from the same values.
 
 ## Trait descriptions (2026-11-29, #270)
 - A Trait has a **description** under its `Trait: <name>` line: lang key `rune.trait.<trait id>.desc` (EN + FR), same engine as the Rune descriptions (named placeholders, wrapped to 160 px per language at pack build, pack keys `rune.trait.<id>.desc.<i>`). No number in a lang file or in the renderer.
