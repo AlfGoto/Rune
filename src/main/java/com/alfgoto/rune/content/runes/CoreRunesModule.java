@@ -40,7 +40,7 @@ public final class CoreRunesModule implements RuneModule {
                         effect.with(5, 5, 4),
                         Set.of(Fit.PLAYER, Fit.PICKAXE)));
         // The test Active Rune does nothing but start its cooldown (10 s, 2 s less per Rank), so the Active
-        // Slots and the action bar can be tested: /rune debug install test_active_rune, then click in air.
+        // Slots and the action bar can be tested: /rune debug install test_active_rune, then right-click.
         Effect<RuneClickEvent> active = ctx.get(EffectRegistry.class)
                 .register(Effect.builder("test_active_rune", EffectTriggers.CLICK).does(context -> {}));
         ctx.get(RuneRegistry.class)

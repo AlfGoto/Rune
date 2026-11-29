@@ -21,9 +21,10 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Runs Active Runes. A click in air with a Rune Tool triggers the Rune in the matching Active Slot (see
- * {@link ToolKind#activeClicks()}): the first Rune slots of the Loadout, one per click. A click on a block never
- * reaches here, so it stays vanilla. A Rune in any other slot, or a passive Rune in an Active Slot, does nothing.
+ * Runs Active Runes. A right-click (in air or on a block) with a Rune Tool triggers the Rune in the Active Slot
+ * (see {@link ToolKind#activeClicks()}): Rune slot 1 of the Loadout. Right-clicks on interactable blocks, while
+ * sneaking on a block, or with a usable off-hand item never reach here (see {@code Triggers}). A Rune in any other
+ * slot, or a passive Rune in the Active Slot, does nothing.
  *
  * <p>The cooldown is per player and per Rune, so moving the Rune to another tool does not skip it. It is kept
  * in memory: it resets when the server restarts or the player leaves. It starts only when the Effect ran (all
@@ -80,6 +81,11 @@ public final class ActiveRunes implements Listener {
             return Optional.empty();
         }
         return Optional.of(installed.get(slot));
+    }
+
+    /** True when a right-click with {@code tool} would trigger an Active Rune (so not Broken, Rune in slot 1). */
+    public boolean hasActiveRune(ItemStack tool) {
+        return !broken.test(tool) && inActiveSlot(tool, ClickType.RIGHT).isPresent();
     }
 
     @EventHandler(priority = EventPriority.NORMAL)

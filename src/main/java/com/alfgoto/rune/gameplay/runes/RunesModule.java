@@ -2,6 +2,8 @@ package com.alfgoto.rune.gameplay.runes;
 
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.foundations.triggers.Triggers;
+import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.GiveSubcommand;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -18,7 +20,7 @@ public final class RunesModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, JobsModule.class);
+        return Set.of(ItemsModule.class, JobsModule.class, TriggersModule.class);
     }
 
     @Override
@@ -35,7 +37,11 @@ public final class RunesModule implements RuneModule {
                 IndestructibleItems.class, new IndestructibleItems(ctx.get(ItemRegistry.class), registry)));
         ToolLoadout loadout =
                 ctx.provide(ToolLoadout.class, new ToolLoadout(ctx.plugin(), ctx.get(ItemRegistry.class), registry));
-        ctx.listen(ctx.provide(ActiveRunes.class, new ActiveRunes(loadout, ctx.get(BrokenToolListener.class)::isBroken)));
+        ActiveRunes activeRunes = ctx.provide(
+                ActiveRunes.class, new ActiveRunes(loadout, ctx.get(BrokenToolListener.class)::isBroken));
+        ctx.listen(activeRunes);
+        // A right-click on a block with an Active Rune in the Active Slot must not also strip a log.
+        ctx.get(Triggers.class).addClickUse((player, tool) -> activeRunes.hasActiveRune(tool));
         ctx.debug(LoadoutSubcommands.install(loadout, registry));
         ctx.debug(LoadoutSubcommands.uninstall(loadout));
         ctx.debug(LoadoutSubcommands.installPlayer(playerLoadout, registry));

@@ -2,6 +2,8 @@ package com.alfgoto.rune.gameplay.caches;
 
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.foundations.triggers.Triggers;
+import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.items.GiveSubcommand;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
@@ -24,7 +26,7 @@ public final class CachesModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RewardsModule.class, JobsModule.class, RunesModule.class);
+        return Set.of(ItemsModule.class, RewardsModule.class, JobsModule.class, RunesModule.class, TriggersModule.class);
     }
 
     @Override
@@ -40,6 +42,7 @@ public final class CachesModule implements RuneModule {
                         ThreadLocalRandom.current()));
         ctx.get(GiveSubcommand.class).addVariant(new GiveCacheVariant(caches, ctx.get(JobRegistry.class)));
         ctx.get(IndestructibleItems.class).protect(stack -> caches.rarityOf(stack).isPresent());
+        ctx.get(Triggers.class).addOffHandItem(stack -> caches.rarityOf(stack).isPresent());
         ctx.listen(new CacheListener(caches));
         CacheDropListener drops = new CacheDropListener(
                 caches,

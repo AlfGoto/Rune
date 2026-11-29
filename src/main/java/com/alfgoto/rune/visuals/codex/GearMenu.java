@@ -25,8 +25,8 @@ import org.bukkit.inventory.ItemStack;
  * The Loadout of a Rune Tool or Rune Armor piece, opened by right-clicking it in the inventory: the same altar as
  * the Runes page, with that item's slots and Capacity, and only the Runes that fit it. It edits the item that is
  * in the clicked inventory slot, so the change stays on the item (also when it is worn). When that item leaves
- * the slot, the menu closes on the next click. The Active Slots of a tool are marked with a letter (EN "R" / "L",
- * FR "D" / "G") for right-click / left-click in air and say so in their tooltip.
+ * the slot, the menu closes on the next click. The one Active Slot of a tool (slot 1) is marked with a letter (EN "R",
+ * FR "D") for right-click and says so in its tooltip.
  */
 final class GearMenu extends LoadoutMenu {
 
@@ -154,9 +154,7 @@ final class GearMenu extends LoadoutMenu {
     @Override
     protected String marker(int index) {
         MenuStrings text = MenuStrings.of(player);
-        return activeClick(index).map(click -> click == ClickType.RIGHT
-                ? text.get("rune.menu.gear.mark_right", "R")
-                : text.get("rune.menu.gear.mark_left", "L")).orElse(null);
+        return activeClick(index).map(click -> text.get("rune.menu.gear.mark_right", "R")).orElse(null);
     }
 
     @Override
@@ -165,9 +163,7 @@ final class GearMenu extends LoadoutMenu {
         if (click.isEmpty()) {
             return List.of();
         }
-        Component note = click.get() == ClickType.RIGHT
-                ? Text.translatable("rune.menu.gear.active_right", "Active Slot: right-click in air")
-                : Text.translatable("rune.menu.gear.active_left", "Active Slot: left-click in air");
+        Component note = Text.translatable("rune.menu.gear.active_right", "Active Slot: right-click");
         return List.of(note.color(NamedTextColor.GOLD));
     }
 }

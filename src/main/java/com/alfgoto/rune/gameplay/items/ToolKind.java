@@ -29,12 +29,12 @@ public enum ToolKind {
     }
 
     /**
-     * The clicks of the Active Slots, in Rune slot order: slot 1 is the first click, slot 2 the second.
-     * Today's kinds all have two. Tools whose right-click in air is already used (bow, crossbow, trident,
-     * rod, shield) will have only {@link ClickType#LEFT} when they are built.
+     * The clicks of the Active Slots, in Rune slot order. One Active Slot per tool: slot 1, bound to right-click
+     * (in air or on a block). Tools whose right-click is already their use (bow, crossbow, trident, rod, shield)
+     * get no Active Slot for now: revisit when Archery, Fishing and Combat are designed.
      */
     public List<ClickType> activeClicks() {
-        return List.of(ClickType.RIGHT, ClickType.LEFT);
+        return List.of(ClickType.RIGHT);
     }
 
     /** The vanilla tag of blocks this kind of tool mines. */

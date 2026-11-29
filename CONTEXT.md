@@ -50,9 +50,9 @@ _Avoid_: enchantment
 
 **Tool Rune** — A Rune installed in a Rune Tool. Passive or Active. Travels with the tool.
 
-**Active Rune** — A Tool Rune triggered by a click in the air with its tool, then goes on cooldown.
+**Active Rune** — A Tool Rune triggered by a right-click (air or block) with its tool, then goes on cooldown.
 
-**Active Slot** — One of up to two Tool Rune slots bound to a click: right-click in air or left-click in air. Tools whose right-click-in-air is already used (bow, crossbow, trident, fishing rod, shield) have only the left-click Active Slot.
+**Active Slot** — The one Tool Rune slot (slot 1) bound to right-click, in air or on a block. Slot 2 is a normal slot. Left-click triggers nothing. Not fired on interactable blocks, while sneaking on a block, or with a usable off-hand item. Tools whose right-click is already their use (bow, crossbow, trident, fishing rod, shield) have no Active Slot for now.
 
 **Rarity** — Tier shared by Runes, Rune Tools, Rune Armor, Rune Caches and Quests (as Quest Tier): Common, Uncommon, Rare, Epic, Legendary. Legendary is reserved for game-changing effects (e.g. Veinminer). On a Rune Cache, Rarity does not guarantee the Rarity of its contents (see Rune Cache).
 

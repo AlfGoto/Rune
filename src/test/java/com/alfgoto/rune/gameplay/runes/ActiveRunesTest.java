@@ -98,19 +98,20 @@ class ActiveRunesTest {
     }
 
     @Test
-    void eachClickTriggersItsOwnActiveSlot() {
+    void onlySlotOneIsActive() {
         Player player = server.addPlayer();
         ItemStack tool = pick();
         Rune right = activeRune("right_rune", true);
-        Rune left = activeRune("left_rune", true);
+        Rune second = activeRune("second_rune", true);
         loadout.install(tool, right, 1); // slot 1 = right-click
-        loadout.install(tool, left, 1); // slot 2 = left-click
+        loadout.install(tool, second, 1); // slot 2 = a normal slot
 
         click(player, ClickType.RIGHT, tool);
         assertEquals(List.of("used right_rune 10.0"), heard);
         click(player, ClickType.LEFT, tool);
-        assertEquals(List.of("used right_rune 10.0", "used left_rune 10.0"), heard);
-        assertEquals(2, ran.get());
+        assertEquals(1, ran.get());
+        assertEquals(List.of(ClickType.RIGHT), ToolKind.PICKAXE.activeClicks());
+        assertTrue(active.hasActiveRune(tool));
     }
 
     @Test
@@ -155,15 +156,13 @@ class ActiveRunesTest {
         Player player = server.addPlayer();
         ItemStack tool = pick();
         loadout.install(tool, passiveRune("passive"), 1); // slot 1: passive
-        loadout.install(tool, activeRune("slot_two", true), 1); // slot 2: left
-        loadout.install(tool, activeRune("slot_three", true), 1); // slot 3: no click
+        loadout.install(tool, activeRune("slot_two", true), 1); // slot 2: a normal slot, does nothing
 
         click(player, ClickType.RIGHT, tool);
         assertEquals(0, ran.get());
-        click(player, ClickType.LEFT, tool);
-        assertEquals(1, ran.get());
         assertTrue(active.inActiveSlot(tool, ClickType.RIGHT).isEmpty());
-        assertEquals("slot_two", active.inActiveSlot(tool, ClickType.LEFT).orElseThrow().rune().id());
+        assertTrue(active.inActiveSlot(tool, ClickType.LEFT).isEmpty());
+        assertTrue(!active.hasActiveRune(tool));
     }
 
     @Test
