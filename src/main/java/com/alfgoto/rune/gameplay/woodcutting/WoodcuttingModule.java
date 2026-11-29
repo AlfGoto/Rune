@@ -74,7 +74,10 @@ public final class WoodcuttingModule implements RuneModule {
         chorus.start();
         ctx.listen(chorus);
 
-        new ForestGuardListener(ctx.plugin(), heldAxe, ctx.get(PlaceDetector.class)).start();
+        int regenLevel = (int) ctx.config().traitNumber(RelicTraits.FOREST_GUARD, "regeneration_level", 2);
+        int resistLevel = (int) ctx.config().traitNumber(RelicTraits.FOREST_GUARD, "resistance_level", 1);
+        new ForestGuardListener(ctx.plugin(), heldAxe, ctx.get(PlaceDetector.class), regenLevel, resistLevel)
+                .start();
 
         int repairReach = (int) ctx.config().traitNumber("elder_axe", "repair_reach", 8);
         new LeafRepairListener(ctx.plugin(), heldAxe, repairReach).start();

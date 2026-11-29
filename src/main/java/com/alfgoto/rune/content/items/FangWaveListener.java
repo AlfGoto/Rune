@@ -157,7 +157,7 @@ final class FangWaveListener implements Listener {
                 if (!RelicTraits.inCone(direction.getX(), direction.getZ(), dx, dz, range, halfAngle)) {
                     continue;
                 }
-                for (int dy = -BELOW; dy <= range; dy++) {
+                for (int dy = -BELOW; dy <= range && out.size() < maxBlocks; dy++) {
                     Block log = center.getRelative(dx, dy, dz);
                     if (!Tag.LOGS.isTagged(log.getType())
                             || tracker.has(log, BlockTag.PLACED)
@@ -172,6 +172,7 @@ final class FangWaveListener implements Listener {
                 }
             }
         }
-        return List.copyOf(out);
+        List<Block> all = List.copyOf(out);
+        return all.size() > maxBlocks ? all.subList(0, maxBlocks) : all;
     }
 }

@@ -25,8 +25,14 @@ final class ForestGuardListener {
     private final Plugin plugin;
     private final HeldAxe held;
     private final PlaceDetector places;
+    private final int regenerationAmplifier;
+    private final int resistanceAmplifier;
 
-    ForestGuardListener(Plugin plugin, HeldAxe held, PlaceDetector places) {
+    /** The levels are the config levels (1 = I, 2 = II). */
+    ForestGuardListener(
+            Plugin plugin, HeldAxe held, PlaceDetector places, int regenerationLevel, int resistanceLevel) {
+        this.regenerationAmplifier = Math.max(0, regenerationLevel - 1);
+        this.resistanceAmplifier = Math.max(0, resistanceLevel - 1);
         this.plugin = plugin;
         this.held = held;
         this.places = places;
@@ -40,8 +46,8 @@ final class ForestGuardListener {
     private void tick() {
         for (Player player : plugin.getServer().getOnlinePlayers()) {
             if (held.value(player, RelicTraits.FOREST_GUARD) > 0 && inForest(player)) {
-                give(player, PotionEffectType.REGENERATION, 1);
-                give(player, PotionEffectType.RESISTANCE, 0);
+                give(player, PotionEffectType.REGENERATION, regenerationAmplifier);
+                give(player, PotionEffectType.RESISTANCE, resistanceAmplifier);
             }
         }
     }
