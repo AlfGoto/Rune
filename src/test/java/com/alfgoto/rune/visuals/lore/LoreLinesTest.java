@@ -115,7 +115,8 @@ class LoreLinesTest {
 
     @Test
     void runeWithoutDescriptionKeyShowsNoDescriptionLine() {
-        List<Component> lore = lore("sturdy", 1);
+        add("quiet", Rarity.COMMON, 5, 5, 3); // no .desc key in the lang files
+        List<Component> lore = lore("quiet", 1);
         assertEquals(4, lore.size(), lore.toString()); // Rarity, Rank, Capacity Cost, Fits
         assertEquals("rune.item.lore.rank_max", ((TranslatableComponent) lore.get(1)).key());
     }

@@ -58,5 +58,6 @@
   "rune.trait.crimson_axe.desc": "{affinity} % plus vite là-bas, Résistance au feu {seconds} s",
   "rune.trait.warped_axe.desc": "{affinity} % plus vite là-bas, endermen calmes",
   "rune.trait.acacia_axe.desc": "{affinity} % plus vite là-bas, ±{percent} % selon soleil et pluie",
-  "rune.trait.cherry_axe.desc": "{affinity} % plus vite là-bas, Régénération {seconds} s"
+  "rune.trait.cherry_axe.desc": "{affinity} % plus vite là-bas, Régénération {seconds} s",
+  "rune.trait.worldheart.desc": "Grand tunnel, sonar à chaque minerai, clic : attire-les"
 }

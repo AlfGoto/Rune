@@ -4,6 +4,8 @@ Starting values for the Woodcutting Job. Every number lives in config and will b
 
 Requires Minecraft 26.3+ (Poplar trees, Dappled Forest, Abandoned Camps).
 
+Woodcutting Runes have descriptions too (EN + FR, one per Rune, checked by a test): see `mining.md`.
+
 ## Scope & XP rules
 - Woodcutting = natural blocks of the vanilla axe tag (`mineable/axe`), **minus** crops (pumpkins, melons, cocoa, bamboo → Farming) and bee nests / beehives (→ Ranching), **plus** leaves and the Nether "leaves" (nether wart block, warped wart block, shroomlight), which are hoe blocks in vanilla. **The block decides the Job, not the tool.**
 - Crafted-looking blocks generated in structures (planks in villages and mineshafts…) count. Anything placed by a player gives 0.

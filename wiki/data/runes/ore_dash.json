@@ -11,18 +11,21 @@
     {
       "capacityCost": 3,
       "cooldownSeconds": 10,
+      "description": "Dash to the ore you look at, 8 blocks. Cooldown 10 s",
       "rank": 1,
       "value": 8
     },
     {
       "capacityCost": 4,
       "cooldownSeconds": 10,
+      "description": "Dash to the ore you look at, 12 blocks. Cooldown 10 s",
       "rank": 2,
       "value": 12
     },
     {
       "capacityCost": 5,
       "cooldownSeconds": 10,
+      "description": "Dash to the ore you look at, 16 blocks. Cooldown 10 s",
       "rank": 3,
       "value": 16
     }

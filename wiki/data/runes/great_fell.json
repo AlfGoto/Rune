@@ -11,18 +11,21 @@
     {
       "capacityCost": 8,
       "cooldownSeconds": 60,
+      "description": "Fells every tree within 6 blocks. Cooldown 60 s",
       "rank": 1,
       "value": 6
     },
     {
       "capacityCost": 9,
       "cooldownSeconds": 40,
+      "description": "Fells every tree within 9 blocks. Cooldown 40 s",
       "rank": 2,
       "value": 9
     },
     {
       "capacityCost": 10,
       "cooldownSeconds": 20,
+      "description": "Fells every tree within 12 blocks. Cooldown 20 s",
       "rank": 3,
       "value": 12
     }

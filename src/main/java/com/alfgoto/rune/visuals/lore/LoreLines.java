@@ -121,7 +121,7 @@ public final class LoreLines {
     public static List<String> validate(Collection<Rune> runes) {
         List<String> errors = new ArrayList<>();
         for (Rune rune : runes) {
-            String key = "rune.item." + rune.id() + ".desc";
+            String key = rune.descriptionKey();
             find(key).ifPresent(wrapped -> errors.addAll(missing(key, wrapped.placeholders(), rune)));
         }
         return errors;
@@ -169,7 +169,7 @@ public final class LoreLines {
     /** Errors for the placeholders of {@code key} that {@code rune} does not provide. */
     public static List<String> missing(String key, List<String> placeholders, Rune rune) {
         List<String> errors = new ArrayList<>();
-        Set<String> provided = rune.descriptionValues(1).keySet();
+        Set<String> provided = rune.descriptionNames();
         for (String name : placeholders) {
             if (!provided.contains(name)) {
                 errors.add("Lang key '" + key + "' uses {" + name + "} but Rune '" + rune.id()

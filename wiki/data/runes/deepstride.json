@@ -9,51 +9,61 @@
   "ranks": [
     {
       "capacityCost": 2,
+      "description": "Mines 20% faster below Y 0",
       "rank": 1,
       "value": 0
     },
     {
       "capacityCost": 3,
+      "description": "Mines 20% faster below Y 16",
       "rank": 2,
       "value": 16
     },
     {
       "capacityCost": 4,
+      "description": "Mines 20% faster below Y 32",
       "rank": 3,
       "value": 32
     },
     {
       "capacityCost": 5,
+      "description": "Mines 20% faster below Y 48",
       "rank": 4,
       "value": 48
     },
     {
       "capacityCost": 6,
+      "description": "Mines 20% faster below Y 64",
       "rank": 5,
       "value": 64
     },
     {
       "capacityCost": 7,
+      "description": "Mines 20% faster below Y 80",
       "rank": 6,
       "value": 80
     },
     {
       "capacityCost": 8,
+      "description": "Mines 20% faster below Y 96",
       "rank": 7,
       "value": 96
     },
     {
       "capacityCost": 9,
+      "description": "Mines 20% faster below Y 112",
       "rank": 8,
       "value": 112
     },
     {
       "capacityCost": 10,
+      "description": "Mines 20% faster below Y 128",
       "rank": 9,
       "value": 128
     },
     {
       "capacityCost": 11,
+      "description": "Mines 20% faster below Y 144",
       "rank": 10,
       "value": 144
     }
