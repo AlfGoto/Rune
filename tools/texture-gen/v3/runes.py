@@ -2,7 +2,7 @@
 
   layer0  base/<rarity>.png        the rune stone, one per Rarity
   layer1  logo/<rune>.png          the engraved symbol, one per Rune (variants share it)
-  layer2  socket/<rune>_<v>.png    only for variant Runes (Specialist, Affinity, Sanctuary): the material in the socket
+  layer2  socket/<rune>_<v>.png    only for variant Runes (Specialist, Affinity, Sanctuary, Resistance): the material in the socket
   layer3  rank/<n>[_max].png       Roman numeral Rank, I..XX; gold when the Rune is at its Max Rank
 
 A Rune at a Rank is just `item/generated` with those layers, so no per-Rank PNG is ever drawn.
