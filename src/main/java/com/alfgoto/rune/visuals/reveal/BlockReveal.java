@@ -89,6 +89,9 @@ public final class BlockReveal {
      * same tick share one cleanup task.
      */
     public void forget(Block block) {
+        if (active.isEmpty()) {
+            return;
+        }
         boolean first = pending.isEmpty();
         pending.add(BlockKey.of(block));
         if (first) {
