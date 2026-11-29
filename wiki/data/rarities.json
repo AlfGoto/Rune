@@ -1,0 +1,49 @@
+{
+  "rarities": [
+    {
+      "colour": "#FFFFFF",
+      "harvestTier": "stone",
+      "id": "common",
+      "name": "Common",
+      "order": 1,
+      "questTierMinJobLevel": 1,
+      "toolCapacity": 3
+    },
+    {
+      "colour": "#55FF55",
+      "harvestTier": "iron",
+      "id": "uncommon",
+      "name": "Uncommon",
+      "order": 2,
+      "questTierMinJobLevel": 1,
+      "toolCapacity": 6
+    },
+    {
+      "colour": "#55FFFF",
+      "harvestTier": "diamond",
+      "id": "rare",
+      "name": "Rare",
+      "order": 3,
+      "questTierMinJobLevel": 1,
+      "toolCapacity": 10
+    },
+    {
+      "colour": "#FF55FF",
+      "harvestTier": "diamond",
+      "id": "epic",
+      "name": "Epic",
+      "order": 4,
+      "questTierMinJobLevel": 15,
+      "toolCapacity": 14
+    },
+    {
+      "colour": "#FFAA00",
+      "harvestTier": "diamond",
+      "id": "legendary",
+      "name": "Legendary",
+      "order": 5,
+      "questTierMinJobLevel": 25,
+      "toolCapacity": 18
+    }
+  ]
+}

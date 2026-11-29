@@ -1,5 +1,7 @@
 {
   "rune.job.mining": "Minage",
+  "rune.job.mining.desc": "Cassez la pierre, les minerais et les autres blocs naturels de pioche.",
+  "rune.job.woodcutting.desc": "Coupez les bûches, le bois et les feuilles.",
   "rune.job.woodcutting": "Bûcheronnage",
   "rune.command.xp.header": "XP de métier de %s",
   "rune.command.xp.job": "%s : niveau %s (%s / %s XP)",
