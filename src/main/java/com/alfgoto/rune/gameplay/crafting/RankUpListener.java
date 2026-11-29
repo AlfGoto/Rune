@@ -136,7 +136,14 @@ public final class RankUpListener implements Listener {
             }
             ItemStack given = result.clone();
             given.setAmount(made);
-            player.getInventory().addItem(given);
+            // Only consume inputs for what was really given.
+            made -= player.getInventory().addItem(given).values().stream()
+                    .mapToInt(ItemStack::getAmount)
+                    .sum();
+            if (made <= 0) {
+                say(player, "rune.rank_up.inventory_full", "Your inventory is full.");
+                return;
+            }
         } else {
             return; // number keys, drop, double-click, middle-click stay refused
         }
