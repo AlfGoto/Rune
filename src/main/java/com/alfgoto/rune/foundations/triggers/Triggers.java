@@ -108,6 +108,7 @@ public final class Triggers implements Listener {
         ItemStack item = player.getInventory().getItemInMainHand();
         if (block && clickUses.stream().anyMatch(use -> use.test(player, item))) {
             event.setUseInteractedBlock(Event.Result.DENY);
+            event.setUseItemInHand(Event.Result.DENY);
         }
         int tick = server.getCurrentTick();
         Integer last = lastClick.put(player.getUniqueId(), tick);

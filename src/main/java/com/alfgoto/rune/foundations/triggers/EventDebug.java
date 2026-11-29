@@ -57,7 +57,7 @@ public final class EventDebug implements Listener {
     @EventHandler
     public void onClick(RuneClickEvent event) {
         if (enabled) {
-            logger.info("[events] %s %s-clicked in air with %s"
+            logger.info("[events] %s %s-clicked with %s"
                     .formatted(event.player().getName(), event.click(), event.item().getType()));
         }
     }
