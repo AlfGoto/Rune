@@ -44,9 +44,9 @@ _Avoid_: enchantment
 
 **Condition** — A check an Effect makes after its Trigger fires. All Conditions must pass, or the action does not run. A Condition can read the event, the player, the Rank and the value.
 
-**Player Rune** — A Rune installed on the player. Always passive (e.g. Speed). Kept on death. Some are player-only (Vitality, Resistances, Swiftness, Double Jump; see `docs/player-runes.md`).
+**Player Rune** — A Rune installed on the player. Always passive (e.g. Speed). Kept on death. Every Player Rune is player-only: it fits `PLAYER` and never goes in armor (see `docs/player-runes.md`).
 
-**Armor Rune** — A Rune installed in a piece of Rune Armor. Always passive. Most passive Runes that fit on the player can go here too; each Rune's Fits decide (some are player-only, some may fit only one piece). Armor works as extra passive slots. Travels with the armor.
+**Armor Rune** — A Rune installed in a piece of Rune Armor. Always passive. Only Runes whose Fits name that armor piece can go here; Player Runes (`PLAYER`) never do. Travels with the armor.
 
 **Tool Rune** — A Rune installed in a Rune Tool. Passive or Active. Travels with the tool.
 

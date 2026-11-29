@@ -136,7 +136,7 @@ class PlayerRunesTest {
     }
 
     @Test
-    void theSevenRunesArePlayerOnlyAndRuneArmorRefusesThem() {
+    void thePlayerRunesNeverGoInArmor() {
         for (String id : java.util.List.of(
                 "vitality",
                 "resistance_fire",
@@ -145,10 +145,9 @@ class PlayerRunesTest {
                 "resistance_fall",
                 "swiftness",
                 "double_jump")) {
-            assertTrue(rune(id).isPlayerOnly(), id);
             for (ArmorKind kind : ArmorKind.values()) {
                 ItemStack piece = armor(kind);
-                assertEquals(Result.PLAYER_ONLY, toolLoadout.install(piece, rune(id), 1), id);
+                assertEquals(Result.DOES_NOT_FIT, toolLoadout.install(piece, rune(id), 1), id);
                 assertFalse(toolLoadout.fits(piece, rune(id)), id);
                 assertEquals(0, toolLoadout.installed(piece).size());
             }
@@ -158,23 +157,13 @@ class PlayerRunesTest {
     }
 
     @Test
-    void otherPlayerRunesStillGoInArmor() {
-        // test_rune fits the player (like the Sanctuary Runes) and is not player-only.
-        assertFalse(rune("test_rune").isPlayerOnly());
-        assertEquals(Result.INSTALLED, toolLoadout.install(armor(ArmorKind.HELMET), rune("test_rune"), 1));
-    }
-
-    @Test
-    void theLangFilesTranslateThePlayerOnlyMessages() throws Exception {
-        for (String lang : new String[] {"en_us", "fr_fr"}) {
-            for (String file : new String[] {"loadout.json", "menu.json"}) {
-                try (var in = getClass().getResourceAsStream("/lang/" + lang + "/" + file)) {
-                    String text = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
-                    assertTrue(
-                            text.contains(file.equals("menu.json") ? "rune.menu.player_only" : "rune.command.install.player_only"),
-                            lang + "/" + file);
-                }
-            }
+    void aSanctuaryRuneIsRefusedInArmorToo() {
+        Rune sanctuary = runes.all().stream()
+                .filter(r -> r.id().startsWith("sanctuary_"))
+                .findFirst()
+                .orElseThrow();
+        for (ArmorKind kind : ArmorKind.values()) {
+            assertEquals(Result.DOES_NOT_FIT, toolLoadout.install(armor(kind), sanctuary, 1));
         }
     }
 
@@ -301,7 +290,7 @@ class PlayerRunesTest {
 
     @Test
     void doubleJumpIsRefusedByBootsForNow() {
-        assertEquals(Result.PLAYER_ONLY, toolLoadout.install(armor(ArmorKind.BOOTS), rune("double_jump"), 1));
+        assertEquals(Result.DOES_NOT_FIT, toolLoadout.install(armor(ArmorKind.BOOTS), rune("double_jump"), 1));
     }
 
     @Test

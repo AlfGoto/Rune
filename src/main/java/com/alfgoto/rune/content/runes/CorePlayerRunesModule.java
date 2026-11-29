@@ -22,7 +22,7 @@ import org.bukkit.Material;
 
 /**
  * The general Player Runes of docs/player-runes.md: Vitality, the four Resistances, Swiftness and Double Jump.
- * They fit the player only and are marked {@link Rune#playerOnly()}, so Rune Armor refuses them. Numbers
+ * They fit the player only ({@link Fit#PLAYER}), so Rune Armor never takes them. Numbers
  * (base, per-rank, max-rank) are in config.yml under {@code runes.<id>}; the effects run in
  * {@code gameplay.playerrunes}. They have no Job, so Rune Caches can give them with the other general passive
  * Runes.
@@ -71,7 +71,6 @@ public final class CorePlayerRunesModule implements RuneModule {
                 new RuneItem(id, rarity, Material.PAPER, "test_rune"),
                 effect.with(base.getAsDouble(), perRank.getAsDouble(), max),
                 Set.of(Fit.PLAYER));
-        rune.playerOnly();
         if (id.equals(PlayerRuneIds.VITALITY)) {
             // The description shows hearts: the value is in HP (2 HP = 1 heart).
             rune.withDescriptionValue("hearts", RankValues.of(base.getAsDouble() / 2, perRank.getAsDouble() / 2, max));

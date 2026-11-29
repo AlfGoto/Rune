@@ -322,8 +322,6 @@ abstract class LoadoutMenu extends Menu {
                     Component.text(Math.max(0, capacity() - used())));
             case ALREADY_INSTALLED -> error(
                     "rune.menu.already_installed", "This Rune is already installed. Rank it up for more.");
-            case PLAYER_ONLY -> error(
-                    "rune.menu.player_only", "This Rune is player-only: it can't go in armor.");
             default -> cannotMessage();
         };
     }

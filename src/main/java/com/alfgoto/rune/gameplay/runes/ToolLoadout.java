@@ -54,9 +54,7 @@ public final class ToolLoadout {
         /** The Capacity Cost would go over the tool's Capacity. */
         OVER_CAPACITY,
         /** This Rune is already installed here, at any Rank: a Loadout holds one copy of each Rune. */
-        ALREADY_INSTALLED,
-        /** The Rune is player-only: Rune Armor refuses it (see {@link Rune#playerOnly()}). */
-        PLAYER_ONLY
+        ALREADY_INSTALLED
     }
 
     private final ItemRegistry items;
@@ -113,8 +111,7 @@ public final class ToolLoadout {
             return new Limits(
                     s.slots(),
                     s.capacity(),
-                    rune -> (rune.fits().contains(Fit.PLAYER) && !rune.isPlayerOnly())
-                            || rune.fits().contains(fit));
+                    rune -> rune.fits().contains(fit));
         });
     }
 
@@ -187,9 +184,6 @@ public final class ToolLoadout {
             return Result.NOT_A_TOOL;
         }
         if (!limits.get().fits().test(rune)) {
-            if (rune.isPlayerOnly() && rune.fits().contains(Fit.PLAYER) && armorStats(tool).isPresent()) {
-                return Result.PLAYER_ONLY;
-            }
             return Result.DOES_NOT_FIT;
         }
         if (!rune.allowsRank(rank)) {
