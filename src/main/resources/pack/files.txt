@@ -905,3 +905,13 @@ assets/rune/textures/item/blueprint/ink/step_of_the_chasm.png
 assets/rune/models/item/blueprint/step_of_the_chasm.json
 assets/rune/textures/item/blueprint/ink/crown_of_the_grove.png
 assets/rune/models/item/blueprint/crown_of_the_grove.json
+assets/rune/textures/item/rune/socket/affinity_birch_forest.png
+assets/rune/textures/item/rune/socket/affinity_dappled_forest.png
+assets/rune/models/item/rune/affinity_birch_forest_1.json
+assets/rune/models/item/rune/affinity_birch_forest_2.json
+assets/rune/models/item/rune/affinity_birch_forest_3.json
+assets/rune/items/affinity_birch_forest.json
+assets/rune/models/item/rune/affinity_dappled_forest_1.json
+assets/rune/models/item/rune/affinity_dappled_forest_2.json
+assets/rune/models/item/rune/affinity_dappled_forest_3.json
+assets/rune/items/affinity_dappled_forest.json
