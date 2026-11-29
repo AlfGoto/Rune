@@ -7,7 +7,7 @@
   "rune.item.specialist_wood.desc": "Mines {value}% faster on {target}",
   "rune.item.affinity.desc": "Mines {value}% faster in {target}",
   "rune.item.deepstride.desc": "Mines {speed}% faster below Y {value}",
-  "rune.item.ore_sense.desc": "{value}% chance to outline ores within {radius} blocks",
+  "rune.item.ore_sense.desc": "{value}% chance to outline ores within {radius} blocks for {seconds} s",
   "rune.item.ore_bloom.desc": "Mined ore: {value}% chance to turn a nearby stone into it",
   "rune.item.veinminer.desc": "Mines a whole ore vein, up to {value} blocks",
   "rune.item.ore_dash.desc": "Dash to the ore you look at, {value} blocks. Cooldown {cooldown} s",

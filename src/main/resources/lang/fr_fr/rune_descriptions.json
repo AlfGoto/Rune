@@ -7,7 +7,7 @@
   "rune.item.specialist_wood.desc": "Mine {value} % plus vite : {target}",
   "rune.item.affinity.desc": "Mine {value} % plus vite : {target}",
   "rune.item.deepstride.desc": "Mine {speed} % plus vite sous Y {value}",
-  "rune.item.ore_sense.desc": "{value} % de chances de montrer les minerais à {radius} blocs",
+  "rune.item.ore_sense.desc": "{value} % de chances de voir les minerais à {radius} blocs, {seconds} s",
   "rune.item.ore_bloom.desc": "Miner un minerai : {value} % de chances d'en créer un voisin",
   "rune.item.veinminer.desc": "Mine toute une veine de minerai, jusqu'à {value} blocs",
   "rune.item.ore_dash.desc": "Bondis vers le minerai visé, {value} blocs. Recharge {cooldown} s",

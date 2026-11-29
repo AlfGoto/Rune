@@ -13,9 +13,8 @@ import com.alfgoto.rune.storage.PdcPlayerStorage;
 import com.alfgoto.rune.storage.PlayerStorage;
 import com.alfgoto.rune.text.LangFiles;
 import com.alfgoto.rune.visuals.lore.LoreLines;
+import com.alfgoto.rune.wiki.WikiExport;
 import com.google.gson.JsonObject;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
@@ -93,10 +92,7 @@ class RuneDescriptionCoverageTest {
     }
 
     private static RuneRegistry enableEverything() throws Exception {
-        YamlConfiguration config;
-        try (var stream = RuneDescriptionCoverageTest.class.getResourceAsStream("/config.yml")) {
-            config = YamlConfiguration.loadConfiguration(new InputStreamReader(stream, StandardCharsets.UTF_8));
-        }
+        YamlConfiguration config = WikiExport.defaultConfig();
         JavaPlugin plugin = MockBukkit.createMockPlugin("Rune");
         RuneConfig runeConfig = RuneConfig.load(config, Logger.getAnonymousLogger());
         RuneCommand command = new RuneCommand(List.of());
