@@ -16,6 +16,9 @@
       "service": "rune-wiki",
     },
   ],
+  // Required by `npx wrangler preview`, the deploy command Workers Builds runs on non-production
+  // branches (PRs). Empty: assets, compat settings and bindings stay at the top level.
+  "previews": {},
   "images": {
     // Enable image optimization
     // see https://opennext.js.org/cloudflare/howtos/image
