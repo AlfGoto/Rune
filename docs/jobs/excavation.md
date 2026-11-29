@@ -1,0 +1,188 @@
+# Excavation — design (grilling session, 2026-11-29)
+
+Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in config and will be tuned by playtesting. Names are translated (English default + French).
+
+**Excavation** (FR: **Excavation**) — the Job for everything a shovel mines, plus archaeology as a small bonus.
+
+## Scope & XP rules (decided by Alfred, 2026-11-29)
+- Excavation = every natural block of the vanilla shovel tag (`mineable/shovel`), no carve-outs. **The block decides the Job, not the tool.** Player-made blocks (farmland, dirt paths, placed blocks) give 0 through Block Tracking.
+- Snow golem trails = 0 XP (tagged like placed blocks). Snow layers from snowfall: tiny XP, so farming them is pointless. Grass and mycelium that spread onto dirt stay natural (normal XP).
+- **Archaeology is a minor bonus, never central**: the vanilla brush stays (no Rune Brushes). Brushing a suspicious block gives a lot of XP, as a way to progress faster. No mechanic, tool, Rune or Quest may require it.
+- Account Rate: **0.7**.
+
+## Job XP per block
+| Block | XP |
+|---|---|
+| Snow layer (fallen) | 0.02 |
+| Dirt, coarse dirt, rooted dirt, grass block, sand, red sand, gravel, mud, snow block | 0.3 |
+| Soul sand, soul soil, muddy mangrove roots | 0.3 |
+| Podzol, mycelium | 0.4 |
+| Clay | 3 |
+| Suspicious sand / gravel, brushed | 25 |
+| Suspicious sand / gravel, broken with a shovel | 0 |
+
+## Finds (FR: Trouvailles)
+- A Find is a rare custom item that can drop when the player digs a natural Excavation block. Each Find comes from certain blocks or places.
+- Finds are the ingredients of Excavation gear recipes.
+- A Find gives no extra Job XP and no Cache roll; the block gives its normal XP.
+- A Find drops with a sound and a particle so the player notices it.
+- Multi-block effects (Excavator, Sandworm, Tidecarver, Rift): every block gives full XP and counts for Mastery, but blocks broken by the effect (not the one the player broke) roll Finds at **×0.25**, so area digging does not flood the game with Finds.
+
+| Find (EN / FR) | Rarity | Where | Chance per block |
+|---|---|---|---|
+| Ancient Bone / Os ancien | Common | dirt, gravel, anywhere | 1/200 |
+| Seashell / Coquillage | Common | beach and ocean sand | 1/200 |
+| Raw Nugget / Pépite brute | Uncommon | river gravel | 1/800 |
+| Truffle / Truffe | Uncommon | podzol (taiga, dark forest) | 1/800 |
+| Amber / Ambre | Rare | jungle dirt and podzol | 1/3,000 |
+| Fulgurite | Rare | desert or badlands sand, **during a thunderstorm** | 1/3,000 |
+| Frost Crystal / Cristal de givre | Rare | snow in frozen peaks | 1/3,000 |
+| Fossil / Fossile | Rare | gravel or clay below Y 0 | 1/3,000 |
+| Crystallized Soul / Âme cristallisée | Epic | soul sand and soul soil | 1/10,000 |
+
+## Rune Caches from digging
+Same rule as every gathering Job: drop chance per block = `XP × 0.05%` (dirt ≈ 1/6,700, clay 0.15%, brushed suspicious block 1.25%). Contents: 60% Excavation Runes, 40% general passive Runes.
+
+## Shovel base stats
+Default by Harvest Tier, overridable per shovel. Damage follows vanilla shovels. Relics may exceed these.
+
+| | Speed | Durability | Damage / attack speed |
+|---|---|---|---|
+| stone-tier | 4 | 131 | 3.5 / 1.0 |
+| iron-tier | 6 | 250 | 4.5 / 1.0 |
+| diamond-tier (Rare) | 8 | 1,561 | 5.5 / 1.0 |
+| Epic / Legendary | 12 | 2,031 | 6.5 / 1.0 |
+
+## Mastery
++1 Capacity every **5,000 natural blocks** dug with the shovel, up to +75% of base Capacity.
+
+## Shovels
+Players start with the vanilla wooden shovel (no Capacity). First Rune shovels unlock at Excavation Level 2. No Starter Recipe.
+
+### Upgrade lines
+```
+STURDY       Flint Spade (C) ─► Ironbound (U) ─► Sapper's (E) ─► Telluric Spade (L, Blueprint)
+SPEED        Stone Spade (C) ─► Copper (U) ─► Sirocco (R) ─► Excavator (E, digs 3×3)
+PROSPECTING  Prospector's (U) ─► Panner's (R) ─► Dowser's (E) ─► Eldorado (L, Blueprint)   (Finds)
+LANDS        Beach (U) + Amber (R) + Fulgurite (R) + Frost (R) + Soul (E) ─► Gaia's Shovel (L)
+RELICS       Sandworm, Tidecarver
+FUSED        Sandworm + Tidecarver ─► Rift
+```
+Like every craftable Legendary, the line's Legendary keeps the bonuses of the Traits it consumes, without their drawbacks.
+
+### List (in progress)
+| Lvl | Shovel (EN / FR) | Rarity | Tier | Capacity | Trait |
+|---|---|---|---|---|---|
+| 2 | Flint Spade / Bêche de silex | Common | stone | 3 | Chance of +1 drop · digs slower |
+| 5 | Ironbound Shovel / Pelle cerclée de fer | Uncommon | iron | 6 +2 | Plain, very durable |
+| 2 | Stone Spade / Bêche de pierre | Common | stone | 3 −1 | Faster · less durable |
+| 4 | Copper Shovel / Pelle de cuivre | Uncommon | stone | 6 | Oxidation: faster at each stage; wax to lock it |
+| 10 | Amber Shovel / Pelle d'ambre | Rare | diamond | 10 | Affinity: Jungle; poison immunity |
+| 11 | Sirocco Shovel / Pelle du sirocco | Rare | diamond | 10 −2 | Momentum: faster per block in a row, resets after 2 s |
+| 20 | Excavator / Excavatrice | Epic | diamond | 14 −3 | Digs 3×3 · slower, more durability use; sneaking digs one block |
+| 6 | Beach Shovel / Pelle des plages | Uncommon | iron | 6 | Affinity: Beach; Dolphin's Grace in water |
+| 8 | Prospector's Shovel / Pelle de prospecteur | Uncommon | iron | 6 | +50% Find chance |
+| 12 | Panner's Shovel / Pelle d'orpailleur | Rare | diamond | 10 | Gravel and sand have a chance to drop gold or iron nuggets |
+| 13 | Fulgurite Shovel / Pelle de fulgurite | Rare | diamond | 10 | Affinity: Desert + Badlands; lightning immunity, faster during thunderstorms |
+| 14 | Frost Shovel / Pelle de givre | Rare | diamond | 10 | Affinity: Frozen Peaks; water freezes under your feet (Frost Walker) |
+| 18 | Soul Shovel / Pelle des âmes | Epic | diamond | 14 | Affinity: Soul Sand Valley; fast and never slowed on soul sand and soul soil |
+| 18 | Sapper's Shovel / Pelle de sapeur | Epic | diamond | 14 +3 | Nearly unbreakable · slow |
+| 22 | Dowser's Shovel / Pelle du sourcier | Epic | diamond | 14 | Every 10 s, nearby blocks (8 blocks) that **will** drop a Find glow (Block Reveal); a block's Find roll is decided in advance so it can be shown |
+| 22 (Blueprint) | Telluric Spade / Pelle tellurique | Legendary | diamond | 18 | Keeps Sturdy 95% (no slowness); 40% chance to triple a Find; +20% digging speed, always on; self-repairs under open sky in daylight |
+
+| — | Gaia's Shovel / Pelle de Gaïa | Legendary | diamond | 18 | Affinity +25% everywhere + every extra of its 5 shovels, always on (mirrors Worldpick and Yggdrasil) |
+| Blueprint | Eldorado Shovel / Pelle de l'Eldorado | Legendary | diamond | 18 | Keeps the Dowser's glow, stronger (radius 12, every 5 s); gravel and sand drop gold or iron nuggets; +100% Find chance |
+
+- Eldorado recipe: Dowser's Shovel + Legendary Core + 2 beacons + 2 netherite blocks + Finds (set with the recipes). Blueprint in desert pyramid chests (Excavation 20+).
+- Telluric Spade Blueprint: guaranteed at Excavation Level 22 (mirrors Briseroc and Elder Axe).
+
+### Relics
+Only for players at Excavation Level 25+. Each also drops, ultra-rarely, from Legendary-tier Excavation Quests.
+
+| Relic (EN / FR) | Trait | Source |
+|---|---|---|
+| Sandworm / Ver des sables | Right-click: digs a 3×3 tunnel 16 blocks ahead (shovel blocks only), drops go to the inventory; cooldown 20 s | Desert pyramid chests |
+| Tidecarver / Taille-marée | Digs a radius-2 sphere of shovel blocks with no speed loss, underwater or not | Ocean ruin chests |
+
+### Fused Relic
+| Fused Relic (EN / FR) | Made from | Trait |
+|---|---|---|
+| Rift / Faille | Sandworm + Tidecarver + extreme materials (no Blueprint) | Radius-2 sphere with no speed loss + right-click: 5×5 tunnel 24 blocks ahead; drops go to the inventory |
+
+Full XP and a Cache roll on every block. Sneaking digs one block (decision #310).
+
+### Shovel recipes
+Components are shared with every Job (see `mining.md`).
+
+| Shovel | Recipe |
+|---|---|
+| Flint Spade | 3 flint + 2 sticks |
+| Stone Spade | 2 cobblestone + 1 flint + 2 sticks |
+| Copper | Stone Spade + 3 copper ingots + Reinforced Handle |
+| Ironbound | Flint Spade + 3 iron ingots + Reinforced Handle |
+| Beach | 4 sand + 2 Seashells + 1 nautilus shell + Reinforced Handle |
+| Prospector's | 3 Ancient Bones + 2 gravel + 1 iron ingot + Reinforced Handle |
+| Amber | 3 Ambers + 2 jungle logs + 1 diamond + Gem Setting |
+| Fulgurite | 3 Fulgurites + 2 lightning rods + 1 diamond + Gem Setting |
+| Frost | 3 Frost Crystals + 2 packed ice + 1 diamond + Gem Setting |
+| Panner's | Prospector's + 3 Raw Nuggets + 1 diamond + Gem Setting |
+| Sirocco | Copper + 3 breeze rods + 1 diamond + Gem Setting |
+| Sapper's | Ironbound + 2 Abyssal Plates + 2 diamond blocks + 1 totem of undying |
+| Soul | 3 Crystallized Souls + 4 soul sand + 2 Abyssal Plates + 2 diamond blocks |
+| Excavator | Sirocco + 2 Abyssal Plates + 1 sticky piston + 2 diamond blocks |
+| Dowser's | Panner's + 3 Fossils + Echo Lens + 2 diamond blocks |
+| Gaia's | Beach + Amber + Fulgurite + Frost + Soul + Legendary Core + 2 beacons + 1 emerald block |
+| Telluric (Blueprint) | Sapper's + Legendary Core + 2 beacons + 2 netherite blocks + 1 heart of the sea |
+| Eldorado (Blueprint) | Dowser's + Legendary Core + 2 beacons + 2 netherite blocks + 4 Raw Nuggets |
+| Rift (Fused) | Sandworm + Tidecarver + 2 Legendary Cores + 4 netherite blocks + 2 beacons + 1 heavy core + 1 enchanted golden apple |
+
+## Excavation Runes
+Generic Runes already fit shovels: Haste, Sturdy, Fortune, Magnet, Smelt, Cache Hunter, Silk Touch. No archaeology Rune (it is only a bonus).
+
+| Rune (EN / FR) | Rarity | Max Rank | Per Rank | Fits |
+|---|---|---|---|---|
+| Specialist: <block> / Spécialiste : <bloc> | Common | 3 | +20% speed on one block (dirt, sand, gravel, clay, snow…) | shovel |
+| Affinity: <place> | Uncommon | 3 | +10% speed in one place (Beach, Desert, Jungle, Frozen Peaks…) | pickaxe, axe, shovel |
+| Prospector / Prospecteur | Uncommon | 3 | +15% Find chance | shovel |
+| Dig Dash / Bond fouisseur *(Active)* | Rare | 3 | Dash to the nearest visible shovel block, range 8/12/16, cooldown 20 s | shovel |
+| Tunnel / Galerie | Epic | 3 | Digs 1×2, 2×2, 3×3 | shovel |
+| Great Dig / Grand creusement *(Active)* | Legendary | 3 | Digs a sphere of radius 2 / 3 / 4, cooldown 90 → 30 s | shovel |
+
+Tunnel and Great Dig follow "sneaking mines one block" and the ×0.25 Find roll for area blocks.
+
+## Excavation armor ("Vein")
+**Vein** (FR: **Veine**): each Find picked up adds one charge, max 10; all charges reset after 60 s without a Find (longer than Rhythm because Finds are rare). Each piece's Trait scales from 0% (no charge) to 100% (10 charges). Protection follows vanilla by Rarity, overridable. Capacity fixed (no Mastery). The English name is a working name.
+
+Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
+
+| Slot | Trait | Common | Uncommon | Rare | Epic | Legendary |
+|---|---|---|---|---|---|---|
+| Helmet | Digging speed | Digger's Cap / Casque de terrassier | Delver's Hood / Capuche de fouilleur | Geologist's Helm / Heaume de géologue | Telluric Helm / Heaume tellurique | Crown of the Deep Earth / Couronne des Profondeurs de la Terre |
+| Chestplate | Damage reduction | Digger's Vest / Veste de terrassier | Delver's Jerkin / Gilet de fouilleur | Geologist's Cuirass / Cuirasse de géologue | Telluric Cuirass / Cuirasse tellurique | Heart of the Earth / Cœur de la Terre |
+| Leggings | Move speed | Digger's Trousers / Pantalon de terrassier | Delver's Leggings / Jambières de fouilleur | Geologist's Leggings / Jambières de géologue | Telluric Leggings / Jambières telluriques | Dune Stride / Foulée des Dunes |
+| Boots | Jump height + less fall damage | Digger's Boots / Bottes de terrassier | Delver's Boots / Bottes de fouilleur | Geologist's Boots / Bottes de géologue | Telluric Boots / Bottes telluriques | Sand Step / Pas du Sable |
+
+Armor recipes: each piece above Common consumes the previous one (Upgrade). Uncommon adds a Reinforced Lining, Rare a Gem Setting, Epic an Abyssal Plate + 2 diamond blocks, Legendary a Legendary Core + 2 netherite blocks, plus one Find per piece. Finds per piece: Uncommon = Ancient Bone (helmet), Truffle (chestplate), Raw Nugget (leggings), Seashell (boots); Rare = Amber (helmet), Fulgurite (chestplate), Frost Crystal (leggings), Fossil (boots). Epic and Legendary use no Find.
+
+### Legendary armor Blueprints
+| Piece | Blueprint source |
+|---|---|
+| Crown of the Deep Earth | Desert pyramid chests (Excavation 20+) |
+| Heart of the Earth | Guaranteed at Excavation Level 30 |
+| Dune Stride | Rare Excavation Quest reward (high Quest Tier) |
+| Sand Step | Ocean ruin chests |
+
+## Excavation Quests
+Quest Types at launch (the Tier multiplies the objective, see `design-decisions.md`):
+
+| Type | Example |
+|---|---|
+| Collect | "Dig 200 sand" |
+| Place | "Dig 100 blocks in a Desert" |
+| Variety | "Dig 6 different block types" |
+| Tool | "Dig 300 blocks with a Copper Shovel" |
+
+No archaeology Quest (it is only a bonus) and no Find Quest. Later: Challenge ("without leaving the desert"). Legendary-tier Excavation Quests can, ultra-rarely, reward Relics and the Dune Stride Blueprint.
+
+## Open points
+- None left from the grilling session; numbers are starting values for playtests. English name of the armor charge (Vein) is a working name.
