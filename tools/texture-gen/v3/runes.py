@@ -199,10 +199,10 @@ RUNES = {
     # ---- Farming (Specialist, Affinity and Replant above are shared)
     'sweep': ('Sweep', 'epic', 4, 'iron', 'wheat', [
         '.HXXXXD.', 'HX....XD', 'X......D', '........', '.h.h.h..', '.x.x.x..', '.x.x.x..', '.d.d.d..']),
-    'bloom': ('Bloom', 'epic', 3, 'leaves_green', 'glow', [
-        '..hxxd..', '.h.HX.d.', 'h.HXXD.d', 'x...D..d', 'x.XD...d', '.x..D.d.', '..xddd..', '........']),
+    'bloom': ('Bloom', 'epic', 3, 'leaves_green', 'emerald', [
+        '.x......', 'xhx..HX.', '.x.HXXD.', '..HXXD..', '....D..x', '....D.xh', '...DD..x', '........']),
     'harvest_wave': ('Harvest Wave', 'legendary', 3, 'wheat', 'diamond', [
-        '...HX...', '..HXXD..', '..XHXD..', '..HXXD..', '...XD...', '...D....', 'hx.hx.hx', '.dx.dx.d']),
+        '..hxxd..', '.h....d.', 'h..HX..d', 'x.HXXD.d', 'x..XDxxd', 'x...D..d', '.d....d.', '..dddd..']),
     # ---- General Player Runes (docs/player-runes.md); Swiftness and Double Jump move to Agility later
     'vitality': ('Vitality', 'rare', 5, 'apple', None, [
         '.HX..HX.', 'HHXXHXXD', 'HXXXXXXD', 'HXXXXXXD', '.XXXXXD.', '..XXXD..', '...XD...', '........']),

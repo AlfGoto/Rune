@@ -116,8 +116,8 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 | Swiftness | Uncommon | V | double chevron in Swiftness-potion blue |
 | Double Jump | Epic | I | two white up-chevrons over a breeze puff |
 | Sweep | Epic | IV | iron blade arc over three wheat stalks |
-| Bloom | Epic | III | green sprout inside a glowing ring |
-| Harvest Wave | Legendary | III | wheat ear over two diamond-blue wave lines |
+| Bloom | Epic | III | a plant with bright green bone-meal particles |
+| Harvest Wave | Legendary | III | wheat ear inside a blue ring, with a radius line to the ring |
 
 - Farming sockets (2026-11-29): Specialist gets one per crop (wheat, carrot, potato, beetroot, pumpkin, melon, nether wart, sugar cane, cactus, bamboo, cocoa, berries; crop palettes), Affinity gets Mushroom Fields (red mushroom).
 
