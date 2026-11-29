@@ -9,7 +9,7 @@ Four new general Player Runes (seven Runes in all). Fit: `PLAYER`. Numbers live 
 | `swiftness` | Faster movement (`Attribute.MOVEMENT_SPEED`, `MULTIPLY_SCALAR_1`, own key) | Uncommon | 5% / +5% | 5 (25%) |
 | `double_jump` | One extra jump in the air | Epic | 1 jump | 1 |
 
-They have no Job, so Rune Caches can give them with the other general passive Runes. They use the `test_rune` model until a texture exists. Names and descriptions: `lang/<language>/player_runes.json`.
+They have no Job, so Rune Caches can give them with the other general passive Runes. They use their own Rune id as model (textures: `tools/texture-gen/v3/runes.py`). Names and descriptions: `lang/<language>/player_runes.json`.
 
 ## Resistances
 
