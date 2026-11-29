@@ -7,6 +7,9 @@ import org.bukkit.Tag;
 /**
  * The kind of a Rune Tool: which blocks it mines fast. The item uses the vanilla wooden tool as
  * its base (wooden tools are not Locked Gear); its mining components are replaced.
+ *
+ * <p>Bow, crossbow, trident, fishing rod and shield have no Active Runes for now (revisit with Archery /
+ * Fishing / Combat). A right-click with any Rune Tool triggers all its Active Runes: there are no Active Slots.
  */
 public enum ToolKind {
     PICKAXE(Material.WOODEN_PICKAXE, Tag.MINEABLE_PICKAXE),

@@ -83,6 +83,7 @@ public final class ActiveRunes implements Listener {
         for (Installed installed : activeRunes(event.item())) {
             use(event, installed.rune(), installed.rank());
         }
+        listeners.forEach(l -> l.onClickDone(event.player()));
     }
 
     /** One Rune: a cooldown skips only this one (action bar), the others of the tool still fire. */
