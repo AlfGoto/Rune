@@ -1,6 +1,6 @@
 # Rune Wiki
 
-Static site generated from the plugin's exported JSON (`wiki/data/`). See ADR 0005 (not written yet) and `docs/design-decisions.md`.
+Static site generated from the plugin's exported JSON (`wiki/data/`). See docs/adr/0005-generated-wiki.md, docs/wiki-design.md and docs/design-decisions.md.
 
 Next.js (App Router, static export) + Tailwind + shadcn/ui + Geist.
 
