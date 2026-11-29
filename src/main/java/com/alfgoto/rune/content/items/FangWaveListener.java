@@ -152,12 +152,13 @@ final class FangWaveListener implements Listener {
         Set<Block> done = new HashSet<>();
         Set<Block> out = new LinkedHashSet<>();
         Block center = origin.getBlock();
-        for (int dx = -range; dx <= range && out.size() < maxBlocks; dx++) {
-            for (int dz = -range; dz <= range && out.size() < maxBlocks; dz++) {
+        search:
+        for (int dx = -range; dx <= range; dx++) {
+            for (int dz = -range; dz <= range; dz++) {
                 if (!RelicTraits.inCone(direction.getX(), direction.getZ(), dx, dz, range, halfAngle)) {
                     continue;
                 }
-                for (int dy = -BELOW; dy <= range && out.size() < maxBlocks; dy++) {
+                for (int dy = -BELOW; dy <= range; dy++) {
                     Block log = center.getRelative(dx, dy, dz);
                     if (!Tag.LOGS.isTagged(log.getType())
                             || tracker.has(log, BlockTag.PLACED)
@@ -166,13 +167,20 @@ final class FangWaveListener implements Listener {
                     }
                     List<Block> logs = scan.scan(log, treeCap);
                     done.addAll(logs);
-                    out.add(log);
-                    out.addAll(logs);
-                    out.addAll(scan.scanTree(log, treeCap));
+                    // A tree is felled whole or not at all: it is added only if all its blocks fit under the cap.
+                    Set<Block> tree = new LinkedHashSet<>();
+                    tree.add(log);
+                    tree.addAll(logs);
+                    tree.addAll(scan.scanTree(log, treeCap));
+                    Set<Block> extra = new LinkedHashSet<>(tree);
+                    extra.removeAll(out);
+                    if (out.size() + extra.size() > maxBlocks) {
+                        break search;
+                    }
+                    out.addAll(extra);
                 }
             }
         }
-        List<Block> all = List.copyOf(out);
-        return all.size() > maxBlocks ? all.subList(0, maxBlocks) : all;
+        return List.copyOf(out);
     }
 }
