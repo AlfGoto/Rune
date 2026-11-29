@@ -42,6 +42,7 @@ class ActiveRunesTest {
     private boolean broken;
     private final AtomicInteger ran = new AtomicInteger();
     private final List<String> heard = new ArrayList<>();
+    private final AtomicInteger feedbackCalls = new AtomicInteger();
 
     private Rune activeRune(String id, boolean passes) {
         Effect<RuneClickEvent> effect = Effect.builder(id, EffectTriggers.CLICK)
@@ -81,13 +82,10 @@ class ActiveRunesTest {
         active = new ActiveRunes(loadout, stack -> broken, now::get);
         active.addListener(new ActiveRuneListener() {
             @Override
-            public void onUsed(Player player, Rune rune, double seconds) {
-                heard.add("used " + rune.id() + " " + seconds);
-            }
-
-            @Override
-            public void onCooldown(Player player, Rune rune, double secondsLeft) {
-                heard.add("cooldown " + rune.id() + " " + secondsLeft);
+            public void onClick(Player player, List<Used> used, List<Recharging> recharging) {
+                feedbackCalls.incrementAndGet();
+                used.forEach(u -> heard.add("used " + u.rune().id() + " " + u.seconds()));
+                recharging.forEach(r -> heard.add("cooldown " + r.rune().id() + " " + r.secondsLeft()));
             }
         });
     }
@@ -124,8 +122,10 @@ class ActiveRunesTest {
 
         click(player, ClickType.RIGHT, firstOnly); // first_rune is now recharging
         heard.clear();
+        feedbackCalls.set(0);
         click(player, ClickType.RIGHT, both);
-        assertEquals(List.of("cooldown first_rune 10.0", "used second_rune 10.0"), heard);
+        assertEquals(List.of("used second_rune 10.0", "cooldown first_rune 10.0"), heard);
+        assertEquals(1, feedbackCalls.get(), "one message per click");
         assertEquals(2, ran.get());
     }
 

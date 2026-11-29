@@ -1,13 +1,20 @@
 package com.alfgoto.rune.gameplay.runes;
 
+import java.util.List;
 import org.bukkit.entity.Player;
 
-/** Hears what happens to Active Runes, to show it to the player. Registered with {@link ActiveRunes#addListener}. */
+/**
+ * Hears what a right-click did to the Active Runes, to show it to the player. Registered with
+ * {@link ActiveRunes#addListener}.
+ */
 public interface ActiveRuneListener {
 
-    /** The Rune ran and is now on cooldown for {@code seconds}. */
-    void onUsed(Player player, Rune rune, double seconds);
+    /** A Rune that ran and is now on cooldown for {@code seconds}. */
+    record Used(Rune rune, double seconds) {}
 
-    /** The click was refused: the Rune is still on cooldown for {@code secondsLeft}. */
-    void onCooldown(Player player, Rune rune, double secondsLeft);
+    /** A Rune that was skipped: still on cooldown for {@code secondsLeft}. */
+    record Recharging(Rune rune, double secondsLeft) {}
+
+    /** One call per click, with every Rune that ran and every Rune that was skipped, so one message shows both. */
+    void onClick(Player player, List<Used> used, List<Recharging> recharging);
 }

@@ -52,7 +52,7 @@ _Avoid_: enchantment
 
 **Active Rune** — A Tool Rune triggered by a right-click (air or block) with its tool, then goes on cooldown.
 
-**Active Rune right-click** — Every Active Rune on a Rune Tool fires on the same right-click, in air or on a block, in any Rune slot. There are no Active Slots. Each Rune has its own cooldown; one that is recharging is skipped, the others still fire. Left-click triggers nothing. Not fired on interactable blocks or with a usable off-hand item. Sneaking changes nothing: a tool with an active skill never strips, paths or tills. Tools whose right-click is already their use (bow, crossbow, trident, fishing rod, shield) have no Active Runes for now.
+**Active Rune right-click** — Every Active Rune on a Rune Tool fires on the same right-click, in air or on a block, in any Rune slot. There are no Active Slots. Each Rune has its own cooldown; one that is recharging is skipped, the others still fire. Left-click triggers nothing. Not fired on interactable blocks or with a usable off-hand item. Sneaking = plain tool: while sneaking no skill fires and the vanilla action comes back (Shift + right-click strips, paths, tills). Without Shift, a tool with an active skill never strips, paths or tills. Tools whose right-click is already their use (bow, crossbow, trident, fishing rod, shield) have no Active Runes for now.
 
 **Rarity** — Tier shared by Runes, Rune Tools, Rune Armor, Rune Caches and Quests (as Quest Tier): Common, Uncommon, Rare, Epic, Legendary. Legendary is reserved for game-changing effects (e.g. Veinminer). On a Rune Cache, Rarity does not guarantee the Rarity of its contents (see Rune Cache).
 

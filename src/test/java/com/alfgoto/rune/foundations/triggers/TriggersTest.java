@@ -1,6 +1,7 @@
 package com.alfgoto.rune.foundations.triggers;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
@@ -147,10 +148,11 @@ class TriggersTest {
     }
 
     @Test
-    void sneakingChangesNothing() {
+    void sneakingFiresNoSkill() {
         player.setSneaking(true);
         interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
-        assertEquals(1, clicks.size());
+        interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.HAND, null);
+        assertTrue(clicks.isEmpty());
     }
 
     @Test
@@ -162,10 +164,12 @@ class TriggersTest {
         triggers.addClickUse((p, tool) -> tool.getType() == Material.WOODEN_AXE);
         PlayerInteractEvent used = interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
         assertEquals(Event.Result.DENY, used.useInteractedBlock());
+        assertEquals(Event.Result.DENY, used.useItemInHand(), "the axe does not strip");
         server.getScheduler().performOneTick();
         player.setSneaking(true);
         PlayerInteractEvent sneaking = interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
-        assertEquals(Event.Result.DENY, sneaking.useInteractedBlock(), "sneaking does not strip a log");
+        assertNotEquals(Event.Result.DENY, sneaking.useInteractedBlock(), "sneaking = plain tool: strips");
+        assertNotEquals(Event.Result.DENY, sneaking.useItemInHand());
     }
 
     private PlayerInteractEvent interact(Action action, EquipmentSlot hand, Block block) {

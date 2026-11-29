@@ -14,7 +14,7 @@ final class OffHandPriority {
     private static final Set<Material> OTHERS = Set.of(
             Material.SHIELD, Material.BOW, Material.CROSSBOW, Material.TRIDENT, Material.FISHING_ROD,
             Material.POTION, Material.SPLASH_POTION, Material.LINGERING_POTION,
-            Material.BUCKET, Material.WATER_BUCKET, Material.LAVA_BUCKET, Material.POWDER_SNOW_BUCKET,
+            Material.BUCKET, Material.MILK_BUCKET, Material.WATER_BUCKET, Material.LAVA_BUCKET, Material.POWDER_SNOW_BUCKET,
             Material.AXOLOTL_BUCKET, Material.COD_BUCKET, Material.SALMON_BUCKET,
             Material.PUFFERFISH_BUCKET, Material.TROPICAL_FISH_BUCKET, Material.TADPOLE_BUCKET,
             Material.ENDER_PEARL, Material.ENDER_EYE, Material.SNOWBALL, Material.EGG, Material.WIND_CHARGE,

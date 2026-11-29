@@ -1,7 +1,7 @@
 {
   "rune.item.lore.stats_placeholder": "Pas encore de stats",
   "rune.item.lore.active_use": "Clic droit pour utiliser",
-  "rune.item.lore.rank":"Rang : %s",
+  "rune.item.lore.rank": "Rang : %s",
   "rune.item.lore.rank_max": "Rang : %s / %s",
   "rune.item.lore.capacity_cost": "Coût de capacité : %s",
   "rune.item.lore.fits": "Compatible : %s",

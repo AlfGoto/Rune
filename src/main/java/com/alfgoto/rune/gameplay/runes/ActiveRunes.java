@@ -3,6 +3,7 @@ package com.alfgoto.rune.gameplay.runes;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.effects.EffectBinding;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout.Installed;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -80,17 +81,27 @@ public final class ActiveRunes implements Listener {
         if (broken.test(event.item())) {
             return;
         }
+        List<ActiveRuneListener.Used> used = new ArrayList<>();
+        List<ActiveRuneListener.Recharging> recharging = new ArrayList<>();
         for (Installed installed : activeRunes(event.item())) {
-            use(event, installed.rune(), installed.rank());
+            use(event, installed.rune(), installed.rank(), used, recharging);
+        }
+        if (!used.isEmpty() || !recharging.isEmpty()) {
+            listeners.forEach(l -> l.onClick(event.player(), used, recharging));
         }
     }
 
-    /** One Rune: a cooldown skips only this one (action bar), the others of the tool still fire. */
+    /** One Rune: a cooldown skips only this one, the others of the tool still fire. */
     @SuppressWarnings("unchecked")
-    private void use(RuneClickEvent event, Rune rune, int rank) {
+    private void use(
+            RuneClickEvent event,
+            Rune rune,
+            int rank,
+            List<ActiveRuneListener.Used> used,
+            List<ActiveRuneListener.Recharging> recharging) {
         double left = secondsLeft(event.player().getUniqueId(), rune);
         if (left > 0) {
-            listeners.forEach(l -> l.onCooldown(event.player(), rune, left));
+            recharging.add(new ActiveRuneListener.Recharging(rune, left));
             return;
         }
         // An Active Rune always has a click Effect: Rune checks it when it is built.
@@ -103,7 +114,7 @@ public final class ActiveRunes implements Listener {
             readyAt.computeIfAbsent(event.player().getUniqueId(), id -> new HashMap<>())
                     .put(rune.id(), millis.getAsLong() + Math.round(seconds * 1000));
         }
-        listeners.forEach(l -> l.onUsed(event.player(), rune, seconds));
+        used.add(new ActiveRuneListener.Used(rune, seconds));
     }
 
     @EventHandler
