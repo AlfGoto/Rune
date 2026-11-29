@@ -129,8 +129,6 @@ class RuneConfigTest {
                 vanilla-overrides:
                   book-cache-rarity: uncommon
                 runes:
-                  rank-up:
-                    cost-multiplier: 3
                   speed:
                     haste:
                       per-rank: 9
@@ -311,8 +309,6 @@ class RuneConfigTest {
                 vanilla-overrides:
                   book-cache-rarity: uncommon
                 runes:
-                  rank-up:
-                    cost-multiplier: 3
                   speed:
                     haste:
                       per-rank: 8
@@ -343,11 +339,10 @@ class RuneConfigTest {
     @Test
     void missingValuesLogAndFallBack() throws Exception {
         RuneConfig c = load("");
-        assertEquals(65, errors.size()); // includes the missing armor.rhythm section
+        assertEquals(64, errors.size()); // includes the missing armor.rhythm section
         assertEquals(RhythmConfig.defaults(), c.rhythm());
         assertTrue(errors.stream().anyMatch(e -> e.contains("vanilla-overrides.book-cache-rarity")));
         assertEquals(TraitConfig.defaults(), c.traits());
-        assertEquals(3, c.rankUpCostMultiplier());
         assertEquals(5, c.playerCapacityBase());
         assertEquals(1, c.playerCapacityPerLevel());
         assertEquals(40, c.playerCapacityMax());
@@ -489,8 +484,6 @@ class RuneConfigTest {
                 vanilla-overrides:
                   book-cache-rarity: uncommon
                 runes:
-                  rank-up:
-                    cost-multiplier: 3
                   speed:
                     haste:
                       per-rank: 8

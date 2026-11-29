@@ -23,8 +23,9 @@ import org.bukkit.inventory.SmithingTransformRecipe;
 import org.bukkit.plugin.Plugin;
 
 /**
- * Rank-up at the vanilla smithing table: 3 Runes in the 3 input slots show the next Rank in the output slot,
- * with the cost in its lore. Taking it costs vanilla XP levels and uses one Rune from each slot.
+ * Rank-up at the vanilla smithing table: 3 Runes in the 3 input slots show the next Rank in the output slot.
+ * Taking it is free and uses one Rune from each slot. A click stacks results on the cursor; a shift-click
+ * crafts as many as possible into the inventory.
  *
  * <p>The smithing table only accepts items that some smithing recipe accepts, so one hidden smithing recipe
  * accepts every material a Rune is built on in all 3 slots. Its result is never shown: this listener
@@ -80,8 +81,7 @@ public final class RankUpListener implements Listener {
             event.setResult(null);
             return;
         }
-        int levels = event.getView().getPlayer() instanceof Player p ? p.getLevel() : 0;
-        event.setResult(rankUp.preview(plan, levels));
+        event.setResult(rankUp.preview(plan));
     }
 
     @EventHandler
@@ -107,41 +107,71 @@ public final class RankUpListener implements Listener {
             say(player, "rune.rank_up.max_rank", "This Rune is already at its Max Rank.");
             return;
         }
-        // Simplest rule: a plain click with an empty cursor. No shift-click, no number keys, no drop.
-        if (event.getClick() != ClickType.LEFT && event.getClick() != ClickType.RIGHT) {
-            return;
+        ItemStack result = rankUp.result(plan);
+        int made;
+        ClickType click = event.getClick();
+        if (click == ClickType.LEFT || click == ClickType.RIGHT) {
+            // Plain click: 1 Rune on the cursor, which must be empty or hold the same Rune at the same Rank.
+            ItemStack cursor = event.getCursor();
+            if (cursor.isEmpty()) {
+                player.setItemOnCursor(result);
+            } else if (cursor.isSimilar(result) && cursor.getAmount() < cursor.getMaxStackSize()) {
+                ItemStack stacked = cursor.clone();
+                stacked.setAmount(cursor.getAmount() + 1);
+                player.setItemOnCursor(stacked);
+            } else {
+                say(player, "rune.rank_up.cursor_full", "Your cursor holds another item.");
+                return;
+            }
+            made = 1;
+        } else if (click == ClickType.SHIFT_LEFT || click == ClickType.SHIFT_RIGHT) {
+            // Shift-click: as many as the 3 slots and the inventory allow, straight into the inventory.
+            int most = Math.min(
+                    inventory.getItem(0).getAmount(),
+                    Math.min(inventory.getItem(1).getAmount(), inventory.getItem(2).getAmount()));
+            made = Math.min(most, roomFor(player, result));
+            if (made <= 0) {
+                say(player, "rune.rank_up.inventory_full", "Your inventory is full.");
+                return;
+            }
+            ItemStack given = result.clone();
+            given.setAmount(made);
+            // Only consume inputs for what was really given.
+            made -= player.getInventory().addItem(given).values().stream()
+                    .mapToInt(ItemStack::getAmount)
+                    .sum();
+            if (made <= 0) {
+                say(player, "rune.rank_up.inventory_full", "Your inventory is full.");
+                return;
+            }
+        } else {
+            return; // number keys, drop, double-click, middle-click stay refused
         }
-        if (!event.getCursor().isEmpty()) {
-            say(player, "rune.rank_up.cursor_full", "Empty your cursor first.");
-            return;
-        }
-        if (player.getLevel() < plan.cost()) {
-            player.sendMessage(Text.translatable(
-                            "rune.rank_up.not_enough", "You need %s XP levels.", Component.text(plan.cost()))
-                    .color(NamedTextColor.RED));
-            return;
-        }
-        player.giveExpLevels(-plan.cost());
         for (int slot = 0; slot < 3; slot++) {
             ItemStack stack = inventory.getItem(slot);
-            if (stack.getAmount() <= 1) {
+            if (stack.getAmount() <= made) {
                 inventory.setItem(slot, null);
             } else {
-                stack.setAmount(stack.getAmount() - 1);
+                stack.setAmount(stack.getAmount() - made);
                 inventory.setItem(slot, stack);
             }
         }
-        player.setItemOnCursor(rankUp.result(plan));
-        player.sendMessage(Text.translatable(
-                "rune.rank_up.done",
-                "Ranked up %s to Rank %s for %s XP levels.",
-                Component.translatable(Text.key("item", plan.rune().id())),
-                Component.text(plan.fromRank() + 1),
-                Component.text(plan.cost())));
+        Component runeName = Component.translatable(Text.key("item", plan.rune().id()));
+        if (made > 1) {
+            player.sendMessage(Text.translatable(
+                    "rune.rank_up.done_many",
+                    "Ranked up %s to Rank %s (x%s).",
+                    runeName,
+                    Component.text(plan.fromRank() + 1),
+                    Component.text(made)));
+        } else {
+            player.sendMessage(Text.translatable(
+                    "rune.rank_up.done", "Ranked up %s to Rank %s.", runeName, Component.text(plan.fromRank() + 1)));
+        }
         // The inputs changed and no prepare event fires: show the next preview now (stacked Runes can
         // still rank up), or clear the slot when nothing is left to rank up.
         RankUp.Plan next = plan(inventory);
-        inventory.setResult(next.valid() ? rankUp.preview(next, player.getLevel()) : null);
+        inventory.setResult(next.valid() ? rankUp.preview(next) : null);
         player.updateInventory();
     }
 
@@ -157,6 +187,19 @@ public final class RankUpListener implements Listener {
             }
         }
         return true;
+    }
+
+    /** How many of {@code result} fit in the player's inventory (free slots and partial stacks). */
+    private static int roomFor(Player player, ItemStack result) {
+        int room = 0;
+        for (ItemStack slot : player.getInventory().getStorageContents()) {
+            if (slot == null || slot.isEmpty()) {
+                room += result.getMaxStackSize();
+            } else if (slot.isSimilar(result)) {
+                room += Math.max(0, slot.getMaxStackSize() - slot.getAmount());
+            }
+        }
+        return room;
     }
 
     private RankUp.Plan plan(SmithingInventory inventory) {
