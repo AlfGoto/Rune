@@ -30,6 +30,7 @@
   "rune.trait.ender_pickaxe.desc": "Drops go to your Ender Chest",
   "rune.trait.warden_pickaxe.desc": "Sonar by itself, {radius} blocks",
   "rune.trait.starbreaker.desc": "Mines a wide tunnel with no speed loss",
+  "rune.trait.worldheart.desc": "Wide 5×5, ore sonar {ping}, pull {pull} blocks",
   "rune.trait.flint_hatchet.desc": "{fortune}% extra log chance, {slower}% slower",
   "rune.trait.stone_hatchet.desc": "Chops {faster}% faster, {durability} durability",
   "rune.trait.woodsmans_axe.desc": "{durability} durability",

@@ -212,7 +212,9 @@ public final class CoreItemsModule implements RuneModule {
                 ToolSpec.DEFAULT.withTrait("worldheart", 0,
                         TraitBinding.always(TunnelerListener.WIDE_EFFECT_ID, 1) /* on/off flag */,
                         TraitBinding.always(OrePing.EFFECT_ID, config.traitNumber("worldheart", "ping-radius", 24)),
-                        TraitBinding.always(OrePull.EFFECT_ID, config.traitNumber("worldheart", "pull-radius", 16)))));
+                        TraitBinding.always(OrePull.EFFECT_ID, config.traitNumber("worldheart", "pull-radius", 16)))
+                        .described("ping", config.traitNumber("worldheart", "ping-radius", 24))
+                        .described("pull", config.traitNumber("worldheart", "pull-radius", 16))));
     }
 
     /**
