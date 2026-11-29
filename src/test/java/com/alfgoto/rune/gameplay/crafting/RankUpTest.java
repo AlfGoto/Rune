@@ -1,7 +1,7 @@
 package com.alfgoto.rune.gameplay.crafting;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
@@ -47,7 +47,7 @@ class RankUpTest {
         runes = new RuneRegistry(plugin, items, new CapacityCost(RuneConfig.defaults()));
         capped = runes.register(rune("capped", 3));
         other = runes.register(rune("other", 3));
-        rankUp = new RankUp(runes, RuneConfig.defaults());
+        rankUp = new RankUp(runes);
     }
 
     @AfterEach
@@ -60,17 +60,9 @@ class RankUpTest {
     }
 
     @Test
-    void costIsThreeTimesMoreEachRank() {
-        assertEquals(3, rankUp.cost(1));
-        assertEquals(9, rankUp.cost(2));
-        assertEquals(27, rankUp.cost(3));
-    }
-
-    @Test
     void threeIdenticalRunesGiveTheNextRank() {
         RankUp.Plan plan = rankUp.plan(stack(capped, 1), stack(capped, 1), stack(capped, 1));
         assertTrue(plan.valid());
-        assertEquals(3, plan.cost());
         assertEquals(2, runes.rankOf(rankUp.result(plan)));
         assertEquals(capped, runes.of(rankUp.result(plan)).orElseThrow());
     }
@@ -102,11 +94,17 @@ class RankUpTest {
     }
 
     @Test
-    void previewShowsTheCostAndTheMissingLevelsInTheLore() {
+    void previewIsThePlainResultWithNoCostLore() {
         RankUp.Plan plan = rankUp.plan(stack(capped, 1), stack(capped, 1), stack(capped, 1));
-        int withEnough = rankUp.preview(plan, 30).lore().size();
-        int withTooFew = rankUp.preview(plan, 2).lore().size();
-        assertEquals(withEnough + 1, withTooFew);
-        assertNull(rankUp.result(plan).lore(), "the real result has no cost lines");
+        assertEquals(rankUp.result(plan), rankUp.preview(plan));
+        assertEquals(rankUp.result(plan).lore(), rankUp.preview(plan).lore());
+    }
+
+    @Test
+    void runesOfTheSameRuneAndRankStack() {
+        ItemStack a = stack(capped, 2);
+        assertTrue(a.getMaxStackSize() > 1);
+        assertTrue(a.isSimilar(stack(capped, 2)));
+        assertFalse(a.isSimilar(stack(capped, 1)));
     }
 }

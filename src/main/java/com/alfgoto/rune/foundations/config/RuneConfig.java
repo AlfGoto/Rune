@@ -30,8 +30,6 @@ public final class RuneConfig {
     public static final String QUEST_REWARD_JOB_XP = "quests.reward-job-xp";
     public static final String QUEST_REWARD_ACCOUNT_XP = "quests.reward-account-xp";
     public static final String RUNE_COST_BASE = "capacity.rune-cost.base";
-    public static final String RANK_UP_COST_MULTIPLIER = "runes.rank-up.cost-multiplier";
-    public static final double DEFAULT_RANK_UP_COST_MULTIPLIER = 3;
     public static final String RUNE_COST_PER_RANK = "capacity.rune-cost.per-rank";
     public static final String PLAYER_CAPACITY_BASE = "capacity.player.base";
     public static final String PLAYER_CAPACITY_PER_LEVEL = "capacity.player.per-account-level";
@@ -95,7 +93,6 @@ public final class RuneConfig {
     private StructureLootConfig structureLoot = StructureLootConfig.defaults();
     private ConfigurationSection runes; // the 'runes' section, null when there is none
     private ConfigurationSection traitSection; // the 'traits' section, null when there is none
-    private double rankUpCostMultiplier = DEFAULT_RANK_UP_COST_MULTIPLIER;
     private Rarity bookCacheRarity = DEFAULT_BOOK_CACHE_RARITY;
     private TraitConfig traits = TraitConfig.defaults();
 
@@ -251,8 +248,6 @@ public final class RuneConfig {
         loaded.blueprints = BlueprintConfig.load(section, logger);
         loaded.structureLoot = StructureLootConfig.load(section, logger);
         loaded.traits = TraitConfig.load(section, logger);
-        loaded.rankUpCostMultiplier =
-                readPositive(section, logger, RANK_UP_COST_MULTIPLIER, DEFAULT_RANK_UP_COST_MULTIPLIER);
         String bookRarity = section.getString(BOOK_CACHE_RARITY);
         if (bookRarity == null) {
             logger.severe("Config '" + BOOK_CACHE_RARITY + "' is missing. Using default "
@@ -273,11 +268,6 @@ public final class RuneConfig {
     /** Rarity of the Rune Cache that replaces each enchanted book in loot, fishing and trades. */
     public Rarity bookCacheRarity() {
         return bookCacheRarity;
-    }
-
-    /** Rank-up cost in vanilla XP levels: going up from Rank N costs this number to the power N (3: 3, 9, 27…). */
-    public double rankUpCostMultiplier() {
-        return rankUpCostMultiplier;
     }
 
     /** Rune Cache drop chance and Milestone Cache table. */

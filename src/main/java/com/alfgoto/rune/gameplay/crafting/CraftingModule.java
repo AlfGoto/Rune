@@ -38,7 +38,7 @@ public final class CraftingModule implements RuneModule {
         // Rank-up at the smithing table. The hidden recipe is registered one tick later, once every module
         // has registered its Runes.
         RuneRegistry runeRegistry = ctx.get(RuneRegistry.class);
-        RankUp rankUp = ctx.provide(RankUp.class, new RankUp(runeRegistry, ctx.config()));
+        RankUp rankUp = ctx.provide(RankUp.class, new RankUp(runeRegistry));
         rankUpListener = new RankUpListener(
                 ctx.plugin(),
                 rankUp,
