@@ -3,6 +3,7 @@ package com.alfgoto.rune.visuals.reveal;
 import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
+import com.alfgoto.rune.gameplay.detection.OreRevealEvent;
 import com.alfgoto.rune.gameplay.detection.OreScan;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -59,6 +60,10 @@ final class OreSenseListener implements Listener {
         if (Stacking.rolls(Stacking.total(EFFECT_ID, loadout.sources(event.item())), random) < 1) {
             return;
         }
-        reveal.reveal(event.player(), OreScan.find(event.block(), radius), ticks, COLOR);
+        // Through the event (drawn by OreRevealListener, same colour) so the Worldheart pull sees these ores too.
+        event.player()
+                .getServer()
+                .getPluginManager()
+                .callEvent(new OreRevealEvent(event.player(), OreScan.find(event.block(), radius), ticks));
     }
 }

@@ -1,5 +1,8 @@
 package com.alfgoto.rune.visuals.lore;
 
+import com.alfgoto.rune.gameplay.items.ArmorSpec;
+import com.alfgoto.rune.gameplay.items.RuneItem;
+import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.text.LangFiles;
 import com.alfgoto.rune.visuals.menu.MenuFont;
@@ -120,6 +123,45 @@ public final class LoreLines {
         for (Rune rune : runes) {
             String key = "rune.item." + rune.id() + ".desc";
             find(key).ifPresent(wrapped -> errors.addAll(missing(key, wrapped.placeholders(), rune)));
+        }
+        return errors;
+    }
+
+    /**
+     * Checks the Trait of every Rune Tool and Rune Armor piece in {@code items}: its {@code rune.trait.<id>.desc}
+     * must exist (in every language) and only use placeholders the piece provides ({@code traitValues}). One
+     * message per problem, each naming the lang key. Empty if everything is fine.
+     */
+    public static List<String> validateTraits(Collection<RuneItem> items) {
+        List<String> errors = new ArrayList<>();
+        for (RuneItem item : items) {
+            Optional<String> trait = item.toolSpec().flatMap(ToolSpec::traitId);
+            Map<String, Double> values =
+                    item.toolSpec().map(ToolSpec::traitValues).orElse(Map.of());
+            if (item.armorSpec().isPresent()) {
+                trait = item.armorSpec().flatMap(ArmorSpec::traitId);
+                values = item.armorSpec().get().traitValues();
+            }
+            if (trait.isEmpty()) {
+                continue;
+            }
+            String key = "rune.trait." + trait.get() + ".desc";
+            Optional<Wrapped> wrapped = find(key);
+            if (wrapped.isEmpty()) {
+                errors.add("Lang key '" + key + "' is missing (Trait of '" + item.id() + "')");
+                continue;
+            }
+            for (String language : LangFiles.LANGUAGES) {
+                if (!wrapped.get().parts().containsKey(language)) {
+                    errors.add("Lang key '" + key + "' is missing in " + language);
+                }
+            }
+            for (String name : wrapped.get().placeholders()) {
+                if (!values.containsKey(name)) {
+                    errors.add("Lang key '" + key + "' uses {" + name + "} but '" + item.id()
+                            + "' does not provide it (it provides " + values.keySet() + ")");
+                }
+            }
         }
         return errors;
     }

@@ -101,8 +101,8 @@ FUSED      Timberfall + Evoker's Hatchet ─► Worldfeller
 | 18 | Chorus Axe / Hache de chorus | Epic | diamond | 14 | Affinity: End; Slow Falling in the End; shulker bullets cannot make you levitate |
 | 20 | Tempest Axe / Hache-tempête | Epic | diamond | 14 −3 | Built-in Treefeller (16 blocks) · more durability use |
 | 22 | Verdant Axe / Hache verdoyante | Epic | diamond | 14 | Replants a sapling where a Felled Tree stood |
-| — | Yggdrasil | Legendary | diamond | 18 | Affinity everywhere |
-| 22 (Blueprint) | Elder Axe / Hache de l'Ancien | Legendary | diamond | 18 | Chance to double logs; self-repairs under leaves |
+| — | Yggdrasil | Legendary | diamond | 18 | Affinity +25% everywhere (always on) + every extra of its 5 axes (climb, Regeneration, Fire Resistance, End Slow Falling, shulker immunity, powder snow immunity) |
+| 22 (Blueprint) | Elder Axe / Hache de l'Ancien | Legendary | diamond | 18 | Sturdy 95% (no slowness); 40% chance to triple logs; +20% mining speed; self-repairs under leaves |
 
 - Elder Axe Blueprint: guaranteed at Woodcutting Level 22.
 - The other essence axes are standalone collectibles, like Affinity Runes.
@@ -160,8 +160,8 @@ All axe-shaped, so they never clash with pickaxe recipes.
 | Chorus | 4 chorus flowers + 2 shulker shells + Abyssal Plate + 2 diamond blocks |
 | Tempest | Breeze Axe + 2 Abyssal Plates + 4 breeze rods + 2 diamond blocks (3×3 grid: 8 rods did not fit) |
 | Verdant | Golden Bough + 2 Abyssal Plates + 1 enchanted golden apple + 2 diamond blocks |
-| Yggdrasil | Spruce + Jungle + Cherry + Crimson + Chorus Axes + Legendary Core + 2 beacons + 1 sapling of every essence (oak, spruce, birch, jungle, acacia, dark oak, mangrove propagule, cherry, pale oak, poplar, crimson fungus, warped fungus) |
-| Elder Axe | Heartwood Axe + Legendary Core + 2 beacons + 2 netherite blocks + 1 creaking heart (Blueprint required) |
+| Yggdrasil | Spruce + Jungle + Cherry + Crimson + Chorus Axes + Legendary Core + 2 beacons. Mirrors the Worldpick: Affinity +25% everywhere (always on, no Place check) and every extra of the 5 axes, always on |
+| Elder Axe | Heartwood Axe + Legendary Core + 2 beacons + 2 netherite blocks + 1 creaking heart (Blueprint required). Mirrors the Briseroc: Heartwood Sturdy 95% without its slowness, 40% chance to triple a log's drops, +20% mining speed, self-repair under leaves |
 
 ## Woodcutting Runes
 Generic Mining Runes already fit axes: Haste, Sturdy, Fortune (+1 log / leaf drop), Magnet, Smelt (log → charcoal), Cache Hunter, Silk Touch. Veinminer is pickaxe-only (ores); the axe equivalent is Treefeller.
@@ -215,7 +215,7 @@ Each piece above Common consumes the previous one (Upgrade). Uncommon adds a Rei
 |---|---|
 | Crown of the Grove | Abandoned Camp hidden chest (Woodcutting 20+) |
 | Elder's Bark | Guaranteed at Woodcutting Level 30 |
-| Treetop Stride | Rare Woodcutting Quest reward (high Quest Tier) |
+| Treetop Stride | Woodcutting Quest reward, odds by Quest Tier (high Tiers most), very rare, never from a Cache |
 | Stag's Hooves | Woodland Mansion chests |
 
 ## Woodcutting Quests

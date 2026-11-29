@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
+import com.alfgoto.rune.gameplay.blueprints.Blueprints;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.items.ArmorKind;
@@ -34,6 +35,7 @@ class WoodcuttingArmorTest {
     private RecipeBook book;
     private ToolLoadout loadout;
     private Rhythm rhythm;
+    private Blueprints blueprints;
 
     @BeforeEach
     void setUp() {
@@ -43,6 +45,7 @@ class WoodcuttingArmorTest {
         book = plugin.context().get(RecipeBook.class);
         loadout = plugin.context().get(ToolLoadout.class);
         rhythm = plugin.context().get(Rhythm.class);
+        blueprints = plugin.context().get(Blueprints.class);
         server.getScheduler().performOneTick(); // Rune recipes reach the server one tick later
     }
 
@@ -98,6 +101,23 @@ class WoodcuttingArmorTest {
         }
         assertEquals("rune:woodcutting_rare", items.get("sylvan_helm").armorSpec().orElseThrow().equipment());
         assertEquals("rune:woodcutting_epic", items.get("heartwood_boots").armorSpec().orElseThrow().equipment());
+    }
+
+    @Test
+    void legendaryPiecesNeedABlueprintAndUpgradeFromTheEpicPiece() {
+        List<String> legendary = List.of("crown_of_the_grove", "elders_bark", "treetop_stride", "stags_hooves");
+        List<String> epic = List.of("heartwood_helm", "heartwood_cuirass", "heartwood_leggings", "heartwood_boots");
+        for (int i = 0; i < 4; i++) {
+            String id = legendary.get(i);
+            String previous = epic.get(i);
+            assertEquals(Rarity.LEGENDARY, items.get(id).rarity());
+            CraftingRecipe recipe = book.find(id).orElseThrow();
+            assertTrue(recipe.blueprint(), id + " is a Blueprint recipe");
+            assertTrue(recipe.ingredients().values().stream().anyMatch(ing -> previous.equals(ing.itemId())));
+            assertTrue(recipe.ingredients().values().stream().anyMatch(ing -> "legendary_core".equals(ing.itemId())));
+            assertTrue(blueprints.find(id).isPresent(), id + " Blueprint");
+        }
+        assertEquals("rune:woodcutting_legendary", items.get("stags_hooves").armorSpec().orElseThrow().equipment());
     }
 
     @Test

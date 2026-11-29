@@ -26,6 +26,7 @@ public final class Blueprints {
     public static final String ITEM_ID = "blueprint";
 
     private static final String KEY_PREFIX = "blueprint/";
+    private static final String BACKFILL_PREFIX = "blueprint-backfill/";
 
     private final ItemRegistry items;
     private final RecipeBook book;
@@ -83,6 +84,16 @@ public final class Blueprints {
     /** True when the player has used this Blueprint. */
     public boolean isUnlocked(UUID player, String blueprintId) {
         return storage.get(player, KEY_PREFIX + blueprintId).isPresent();
+    }
+
+    /** True when the join backfill already handled this Milestone Blueprint for the player (given or not). */
+    public boolean isBackfilled(UUID player, String blueprintId) {
+        return storage.get(player, BACKFILL_PREFIX + blueprintId).isPresent();
+    }
+
+    /** Remembers that the backfill handled this Milestone Blueprint, so it never runs twice. */
+    public void markBackfilled(UUID player, String blueprintId) {
+        storage.set(player, BACKFILL_PREFIX + blueprintId, "1");
     }
 
     /** Unlocks the recipe for good and syncs the player's recipe book. False when it was already unlocked. */

@@ -52,7 +52,7 @@ public final class SpeedRunesModule implements RuneModule {
      * Woodcutting Places (forests, swamp, Pale Garden, End): their Affinity fits axes only. Other Places fit
      * pickaxes only (docs/jobs/mining.md).
      */
-    static final Set<String> FOREST_PLACES = Set.of(
+    public static final Set<String> FOREST_PLACES = Set.of(
             "taiga", "birch_forest", "dappled_forest", "jungle", "swamp", "pale_garden", "end", "crimson_forest",
             "warped_forest", "savanna", "cherry_grove");
 

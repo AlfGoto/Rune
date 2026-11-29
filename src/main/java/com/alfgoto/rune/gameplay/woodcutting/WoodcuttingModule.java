@@ -74,6 +74,9 @@ public final class WoodcuttingModule implements RuneModule {
         chorus.start();
         ctx.listen(chorus);
 
+        int repairReach = (int) ctx.config().traitNumber("elder_axe", "repair_reach", 8);
+        new LeafRepairListener(ctx.plugin(), heldAxe, repairReach).start();
+
         RhythmConfig config = ctx.config().rhythm();
         Rhythm rhythm = ctx.provide(
                 Rhythm.class, new Rhythm(config.maxCharges(), config.resetSeconds() * 1000L, System::currentTimeMillis));

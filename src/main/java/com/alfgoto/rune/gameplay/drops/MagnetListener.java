@@ -68,7 +68,7 @@ public final class MagnetListener implements Listener {
      * Puts each item in the inventory. When it all fits, it is taken away; else it keeps the part that did not fit.
      * Items of the event are not in the world yet, so they leave the event's list (never dropped, never pulled twice).
      */
-    private static void pull(Inventory inventory, Iterator<Item> iterator, boolean fromEvent) {
+    public static void pull(Inventory inventory, Iterator<Item> iterator, boolean fromEvent) {
         while (iterator.hasNext()) {
             Item item = iterator.next();
             Map<Integer, ItemStack> left = inventory.addItem(item.getItemStack());

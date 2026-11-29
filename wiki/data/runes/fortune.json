@@ -1,0 +1,36 @@
+{
+  "fits": [
+    "pickaxe",
+    "axe",
+    "shovel"
+  ],
+  "id": "fortune",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Rune of Fortune",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "description": "15% chance of one extra drop",
+      "rank": 1,
+      "value": 15
+    },
+    {
+      "capacityCost": 3,
+      "description": "30% chance of one extra drop",
+      "rank": 2,
+      "value": 30
+    },
+    {
+      "capacityCost": 4,
+      "description": "45% chance of one extra drop",
+      "rank": 3,
+      "value": 45
+    }
+  ],
+  "rarity": "uncommon",
+  "sources": {
+    "cacheRarity": "uncommon"
+  }
+}

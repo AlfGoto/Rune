@@ -1,6 +1,8 @@
 package com.alfgoto.rune.gameplay.items;
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 
@@ -16,6 +18,7 @@ import org.jspecify.annotations.Nullable;
  * @param trait id of the tool's Trait (shown in the lore), or {@code null} for none
  * @param traitBindings the Trait bindings: what the Trait does (empty for none)
  * @param capacityModifier added to the Capacity (negative = drawback)
+ * @param traitValues the named values the Trait description can use (see {@link #described}), by name
  */
 public record ToolSpec(
         int tierOffset,
@@ -25,7 +28,8 @@ public record ToolSpec(
         @Nullable Integer capacity,
         @Nullable String trait,
         List<TraitBinding> traitBindings,
-        int capacityModifier) {
+        int capacityModifier,
+        Map<String, Double> traitValues) {
 
     /** A plain tool: every stat from its Rarity. */
     public static final ToolSpec DEFAULT = new ToolSpec(0, null, null, null, null, null);
@@ -38,11 +42,12 @@ public record ToolSpec(
             @Nullable Integer slots,
             @Nullable Integer capacity,
             @Nullable String trait) {
-        this(tierOffset, speed, durability, slots, capacity, trait, List.of(), 0);
+        this(tierOffset, speed, durability, slots, capacity, trait, List.of(), 0, Map.of());
     }
 
     public ToolSpec {
         traitBindings = List.copyOf(traitBindings);
+        traitValues = Map.copyOf(traitValues);
         if (tierOffset < -1 || tierOffset > 1) {
             throw new IllegalArgumentException("Harvest Tier offset must be -1, 0 or 1: " + tierOffset);
         }
@@ -65,11 +70,31 @@ public record ToolSpec(
     }
 
     public ToolSpec withTierOffset(int offset) {
-        return new ToolSpec(offset, speed, durability, slots, capacity, trait, traitBindings, capacityModifier);
+        return new ToolSpec(
+                offset, speed, durability, slots, capacity, trait, traitBindings, capacityModifier, traitValues);
     }
 
     /** The same tool with a Trait: its id, its Capacity modifier and its bindings. */
     public ToolSpec withTrait(String id, int capacityModifier, TraitBinding... bindings) {
-        return new ToolSpec(tierOffset, speed, durability, slots, capacity, id, List.of(bindings), capacityModifier);
+        return new ToolSpec(
+                tierOffset, speed, durability, slots, capacity, id, List.of(bindings), capacityModifier, traitValues);
+    }
+
+    /** The same tool with another durability. */
+    public ToolSpec withDurability(int newDurability) {
+        return new ToolSpec(
+                tierOffset, speed, newDurability, slots, capacity, trait, traitBindings, capacityModifier, traitValues);
+    }
+
+    /**
+     * The same tool with one more named value for its Trait description ({@code rune.trait.<id>.desc}), e.g.
+     * {@code described("fortune", 15)} fills {@code {fortune}}. The numbers come from the config, like the Trait
+     * bindings: they are never written in a lang file.
+     */
+    public ToolSpec described(String name, double value) {
+        Map<String, Double> values = new LinkedHashMap<>(traitValues);
+        values.put(name, value);
+        return new ToolSpec(
+                tierOffset, speed, durability, slots, capacity, trait, traitBindings, capacityModifier, values);
     }
 }

@@ -39,6 +39,11 @@ public final class DropsModule implements RuneModule {
                 ctx.get(ToolLoadout.class),
                 ctx.get(BlockTracker.class),
                 () -> ThreadLocalRandom.current().nextDouble()));
+        ctx.listen(new TripleLogsListener(
+                ctx.get(ItemRegistry.class),
+                ctx.get(ToolLoadout.class),
+                ctx.get(BlockTracker.class),
+                () -> ThreadLocalRandom.current().nextDouble()));
         ctx.listen(new MagnetListener(ctx.get(ItemRegistry.class), ctx.get(ToolLoadout.class)));
     }
 }

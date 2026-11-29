@@ -55,6 +55,94 @@ class WikiExportTest {
     }
 
     @Test
+    void miningLevel22UnlocksTheBriserocBlueprint() throws IOException {
+        JsonArray levels = json(WikiExport.render(WikiExport.defaultConfig()), "jobs/mining.json")
+                .getAsJsonArray("unlocks");
+
+        JsonObject level22 = null;
+        for (var row : levels) {
+            if (row.getAsJsonObject().get("level").getAsInt() == 22) {
+                level22 = row.getAsJsonObject();
+            }
+        }
+        assertTrue(level22 != null, "no unlocks at level 22");
+        boolean found = false;
+        for (var unlock : level22.getAsJsonArray("unlocks")) {
+            JsonObject u = unlock.getAsJsonObject();
+            found |= u.get("kind").getAsString().equals("blueprint")
+                    && u.get("id").getAsString().equals("briseroc");
+        }
+        assertTrue(found, "Briseroc Blueprint missing at level 22");
+    }
+
+    @Test
+    void miningQuestsHaveFourTypesAndEpicNeedsLevel15() throws IOException {
+        JsonObject quests = json(WikiExport.render(WikiExport.defaultConfig()), "quests/mining.json");
+
+        assertEquals(4, quests.getAsJsonArray("questTypes").size());
+        JsonArray tiers = quests.getAsJsonArray("tiers");
+        assertEquals("epic", tiers.get(3).getAsJsonObject().get("tier").getAsString());
+        assertEquals(15, tiers.get(3).getAsJsonObject().get("minJobLevel").getAsInt());
+        assertEquals(25, tiers.get(4).getAsJsonObject().get("minJobLevel").getAsInt());
+        assertEquals(3, quests.getAsJsonObject("rerollTokens").get("maxTokens").getAsInt());
+    }
+
+    @Test
+    void cachesExportUsesTheGameRoller() throws IOException {
+        JsonObject caches = json(WikiExport.render(WikiExport.defaultConfig()), "caches.json");
+
+        assertEquals("cache", caches.get("table").getAsString());
+        assertEquals(5, caches.getAsJsonArray("rarities").size());
+        JsonObject common = caches.getAsJsonArray("rarities").get(0).getAsJsonObject();
+        assertEquals(1, common.get("rolls").getAsInt());
+        double total = 0;
+        for (var odds : common.getAsJsonArray("odds")) {
+            total += odds.getAsJsonObject().get("chancePercent").getAsDouble();
+        }
+        assertEquals(100, total, 0.01);
+    }
+
+    @Test
+    void veinminerHasValuesPerRankFromConfig() throws IOException {
+        JsonObject veinminer = json(WikiExport.render(WikiExport.defaultConfig()), "runes/veinminer.json");
+
+        assertEquals("legendary", veinminer.get("rarity").getAsString());
+        assertEquals(3, veinminer.get("maxRank").getAsInt());
+        JsonArray ranks = veinminer.getAsJsonArray("ranks");
+        assertEquals(3, ranks.size());
+        assertEquals(8, ranks.get(0).getAsJsonObject().get("value").getAsDouble());
+        assertEquals(16, ranks.get(1).getAsJsonObject().get("value").getAsDouble());
+        assertEquals(32, ranks.get(2).getAsJsonObject().get("value").getAsDouble());
+        assertEquals("pickaxe", veinminer.getAsJsonArray("fits").get(0).getAsString());
+    }
+
+    @Test
+    void runeDescriptionFollowsTheConfig() throws IOException {
+        JsonObject haste = json(WikiExport.render(WikiExport.defaultConfig()), "runes/haste.json");
+        assertEquals(
+                "Mines 24% faster",
+                haste.getAsJsonArray("ranks").get(2).getAsJsonObject().get("description").getAsString());
+
+        YamlConfiguration config = WikiExport.defaultConfig();
+        config.set("runes.speed.haste.per-rank", 10);
+        haste = json(WikiExport.render(config), "runes/haste.json");
+        assertEquals(
+                "Mines 30% faster",
+                haste.getAsJsonArray("ranks").get(2).getAsJsonObject().get("description").getAsString());
+    }
+
+    @Test
+    void variantsAreInsideTheirRuneFile() throws IOException {
+        Map<String, String> files = WikiExport.render(WikiExport.defaultConfig());
+        JsonObject specialist = json(files, "runes/specialist.json");
+
+        assertTrue(specialist.getAsJsonArray("variants").size() >= 8);
+        assertEquals("Specialist", specialist.get("name").getAsString());
+        assertFalse(files.containsKey("runes/specialist_coal.json"));
+        assertFalse(files.containsKey("runes/test_pickaxe.json"));
+    }
+
+    @Test
     void raritiesAreInOrderWithCapacityFromConfig() throws IOException {
         JsonArray rarities =
                 json(WikiExport.render(WikiExport.defaultConfig()), "rarities.json").getAsJsonArray("rarities");

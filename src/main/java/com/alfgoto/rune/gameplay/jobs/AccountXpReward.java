@@ -24,6 +24,11 @@ public final class AccountXpReward implements Reward {
         this.amount = amount;
     }
 
+    /** The Account XP this reward gives. */
+    public double amount() {
+        return amount;
+    }
+
     @Override
     public boolean available(RollContext context) {
         return true;
