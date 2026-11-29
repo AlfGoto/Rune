@@ -53,6 +53,11 @@ public final class BlockTrackingListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onPlace(BlockPlaceEvent event) {
+        // A tool that changes a block (axe strips, hoe tills, shovel paths, wax / scrape) fires a place event
+        // with a non-block item in hand. The block is transformed, not placed: its tags stay as they were.
+        if (!event.getItemInHand().getType().isBlock()) {
+            return;
+        }
         if (event instanceof BlockMultiPlaceEvent multi) {
             for (BlockState state : multi.getReplacedBlockStates()) {
                 markPlaced(state.getBlock());
