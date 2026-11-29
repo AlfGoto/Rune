@@ -9,51 +9,61 @@
   "ranks": [
     {
       "capacityCost": 2,
+      "description": "Move 10% faster on leaves and logs",
       "rank": 1,
       "value": 10
     },
     {
       "capacityCost": 3,
+      "description": "Move 20% faster on leaves and logs",
       "rank": 2,
       "value": 20
     },
     {
       "capacityCost": 4,
+      "description": "Move 30% faster on leaves and logs",
       "rank": 3,
       "value": 30
     },
     {
       "capacityCost": 5,
+      "description": "Move 40% faster on leaves and logs",
       "rank": 4,
       "value": 40
     },
     {
       "capacityCost": 6,
+      "description": "Move 50% faster on leaves and logs",
       "rank": 5,
       "value": 50
     },
     {
       "capacityCost": 7,
+      "description": "Move 60% faster on leaves and logs",
       "rank": 6,
       "value": 60
     },
     {
       "capacityCost": 8,
+      "description": "Move 70% faster on leaves and logs",
       "rank": 7,
       "value": 70
     },
     {
       "capacityCost": 9,
+      "description": "Move 80% faster on leaves and logs",
       "rank": 8,
       "value": 80
     },
     {
       "capacityCost": 10,
+      "description": "Move 90% faster on leaves and logs",
       "rank": 9,
       "value": 90
     },
     {
       "capacityCost": 11,
+      "description": "Move 100% faster on leaves and logs",
       "rank": 10,
       "value": 100
     }

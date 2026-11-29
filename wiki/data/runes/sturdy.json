@@ -12,21 +12,25 @@
   "ranks": [
     {
       "capacityCost": 1,
+      "description": "Uses 25% less durability",
       "rank": 1,
       "value": 25
     },
     {
       "capacityCost": 2,
+      "description": "Uses 50% less durability",
       "rank": 2,
       "value": 50
     },
     {
       "capacityCost": 3,
+      "description": "Uses 75% less durability",
       "rank": 3,
       "value": 75
     },
     {
       "capacityCost": 4,
+      "description": "Uses 100% less durability",
       "rank": 4,
       "value": 100
     }

@@ -61,10 +61,19 @@ public final class SanctuaryRunesModule implements RuneModule {
                     effects.register(Effect.builder(id, EffectTriggers.BLOCK_BREAK).does(context -> {}));
             // Real texture when one exists, else the test model (see docs/design-decisions.md, Textures).
             String model = TEXTURED.contains(biome) ? id : "test_rune";
-            runes.register(new Rune(
+            Rune rune = new Rune(
                     new RuneItem(id, Rarity.RARE, Material.PAPER, model),
                     effect.with(base.getAsDouble(), perRank.getAsDouble(), (int) Math.max(1, maxRank.getAsDouble())),
-                    Set.of(Fit.PLAYER)));
+                    Set.of(Fit.PLAYER));
+            rune.withDescriptionTemplate("sanctuary", "rune.place." + biome);
+            // The levels at this Rank: Resistance I from Rank resistance-from, Regeneration II from
+            // regeneration-2-from (config runes.sanctuary). The value of the Rune is the Rank.
+            double resistanceFrom = config.runeNumber("sanctuary", "resistance-from").orElse(Double.MAX_VALUE);
+            double regenerationTwoFrom =
+                    config.runeNumber("sanctuary", "regeneration-2-from").orElse(Double.MAX_VALUE);
+            rune.withDescriptionValue("resistance", rank -> rank >= resistanceFrom ? 1 : 0);
+            rune.withDescriptionValue("regeneration", rank -> rank >= regenerationTwoFrom ? 2 : 1);
+            runes.register(rune);
         }
     }
 }

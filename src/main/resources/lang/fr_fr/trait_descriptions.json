@@ -61,5 +61,5 @@
   "rune.trait.cherry_axe.desc": "{affinity} % plus vite là-bas, Régénération {seconds} s",
   "rune.trait.worldfeller.desc": "Vague de crocs de {range} blocs, recharge {cooldown} s",
   "rune.trait.grovewarden.desc": "Régénération {regeneration}, Résistance {resistance}, fige les monstres",
-  "rune.trait.worldheart.desc": "Sonar de {ping} blocs, attire les minerais à {pull} blocs"
+  "rune.trait.worldheart.desc": "Grand tunnel, sonar à chaque minerai, clic : attire-les"
 }

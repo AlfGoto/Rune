@@ -74,7 +74,9 @@ public final class WoodcuttingRunesModule implements RuneModule {
                     value -> value.with(
                             speedConfig.specialistPerRank(),
                             speedConfig.specialistPerRank(),
-                            speedConfig.specialistMaxRank()));
+                            speedConfig.specialistMaxRank()),
+                    "specialist_wood",
+                    "rune.target.wood." + wood.getKey());
         }
 
         // Leaf Fall, Orchard and Canopy Stride: numbers from config.yml ("runes"). Canopy Stride has no Max Rank.
@@ -180,7 +182,9 @@ public final class WoodcuttingRunesModule implements RuneModule {
                                 base.getAsDouble(),
                                 perRank.getAsDouble(),
                                 (int) Math.max(1, maxRank.getAsDouble()))
-                        : effect.with(base.getAsDouble(), perRank.getAsDouble()));
+                        : effect.with(base.getAsDouble(), perRank.getAsDouble()),
+                null,
+                null);
     }
 
     private static void register(
@@ -188,12 +192,19 @@ public final class WoodcuttingRunesModule implements RuneModule {
             EffectRegistry effects,
             String id,
             Rarity rarity,
-            java.util.function.Function<Effect<RuneBlockBreakEvent>, EffectBinding<RuneBlockBreakEvent>> bind) {
+            java.util.function.Function<Effect<RuneBlockBreakEvent>, EffectBinding<RuneBlockBreakEvent>> bind,
+            @org.jspecify.annotations.Nullable String templateId,
+            @org.jspecify.annotations.Nullable String targetKey) {
         // The effect is applied elsewhere (SpeedListener, gameplay.woodcutting), so the Effect itself does nothing.
         Effect<RuneBlockBreakEvent> effect =
                 effects.register(Effect.builder(id, EffectTriggers.BLOCK_BREAK).does(context -> {}));
         // Model: assets/rune/items/<id>.json, layered with the Rank (docs/art-direction.md, "Runes").
-        runes.register(new Rune(new RuneItem(id, rarity, Material.PAPER, id), bind.apply(effect), AXE));
+        Rune rune = new Rune(new RuneItem(id, rarity, Material.PAPER, id), bind.apply(effect), AXE);
+        if (templateId != null && targetKey != null) {
+            // Variants share one description template; {target} is the wood.
+            rune.withDescriptionTemplate(templateId, targetKey);
+        }
+        runes.register(rune);
     }
 
     private static Map<String, Set<Material>> woods() {
