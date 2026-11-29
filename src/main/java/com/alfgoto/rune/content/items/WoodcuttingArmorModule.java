@@ -94,7 +94,7 @@ public final class WoodcuttingArmorModule implements RuneModule {
                             .described("max", config.max(RhythmConfig.JUMP, r))
                             .described("fall", config.max(RhythmConfig.FALL_REDUCTION, r));
                 };
-        spec = spec.described("charges", config.maxCharges()).described("seconds", config.resetSeconds());
+        spec = spec.described("charges", config.maxCharges());
         // The worn layer is one per set: rune:woodcutting_<rarity>.
         items.register(RuneItem.armor(id, rarity, id, spec.withEquipment("rune:woodcutting_" + r)));
     }

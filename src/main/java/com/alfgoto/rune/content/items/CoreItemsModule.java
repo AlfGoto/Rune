@@ -188,8 +188,7 @@ public final class CoreItemsModule implements RuneModule {
                         TraitBinding.always(DarknessRepair.ID, repair))
                         .described("sturdy", sturdy)
                         .described("triple", tripled)
-                        .described("speed", speed)
-                        .described("repair", repair)));
+                        .described("speed", speed)));
     }
 
     /**
@@ -269,8 +268,7 @@ public final class CoreItemsModule implements RuneModule {
                 Map.of(
                         "sturdy", sturdy,
                         "triple", config.traitNumber("elder_axe", "triple_log_percent", 40),
-                        "speed", config.traitNumber("elder_axe", "speed", 20),
-                        "repair", config.traitNumber("elder_axe", "repair_per_second", 2)),
+                        "speed", config.traitNumber("elder_axe", "speed", 20)),
                 TraitBinding.always("sturdy", sturdy),
                 TraitBinding.always(TripleLogsListener.ID, config.traitNumber("elder_axe", "triple_log_percent", 40)),
                 TraitBinding.always("haste", config.traitNumber("elder_axe", "speed", 20)),

@@ -74,14 +74,12 @@ public final class SpeedToolsModule implements RuneModule {
                 ToolSpec.DEFAULT.withTrait("redstone_pickaxe", capacityModifier,
                         new TraitBinding("haste", config.momentumSpeed(), momentum))
                         .described("speed", config.momentumSpeed())
-                        .described("blocks", config.momentumMaxBlocks())
-                        .described("seconds", config.momentumResetSeconds())));
+                        .described("blocks", config.momentumMaxBlocks())));
         items.register(RuneItem.tool("breeze_axe", Rarity.RARE, ToolKind.AXE, "breeze_axe",
                 ToolSpec.DEFAULT.withTrait("breeze_axe", capacityModifier,
                         new TraitBinding("haste", config.momentumSpeed(), momentum))
                         .described("speed", config.momentumSpeed())
-                        .described("blocks", config.momentumMaxBlocks())
-                        .described("seconds", config.momentumResetSeconds())));
+                        .described("blocks", config.momentumMaxBlocks())));
 
         // Epic, diamond tier, Capacity 14 -3 (docs/jobs/woodcutting.md): a built-in Treefeller and more durability
         // use (a negative Sturdy). Numbers: config traits.tempest_axe.
