@@ -87,6 +87,22 @@ class LoreLinesTest {
     }
 
     @Test
+    void descriptionFollowsTheRuneValuesWhenTheConfigChanges() {
+        // A Rune built from other numbers (as if runes.speed.haste.per-rank were 5): the line follows them.
+        RunePlugin plugin = (RunePlugin) MockBukkit.getMock().getPluginManager().getPlugin("Rune");
+        ItemRegistry otherItems = new ItemRegistry(plugin);
+        RuneRegistry other = new RuneRegistry(plugin, otherItems, new CapacityCost(RuneConfig.defaults()));
+        other.register(new Rune(
+                new RuneItem("haste", Rarity.COMMON, Material.PAPER, "haste"),
+                Effect.builder("haste", EffectTriggers.BLOCK_BREAK).does(c -> {}).with(5, 5, 5),
+                Set.of(Fit.PICKAXE)));
+        otherItems.addRedrawer(new ItemRenderer(other, otherItems::toolStats));
+        TranslatableComponent first = (TranslatableComponent)
+                other.create(other.get("haste"), 3).getItemMeta().lore().get(1);
+        assertEquals(Component.text("15").color(NamedTextColor.WHITE), first.arguments().get(0).asComponent());
+    }
+
+    @Test
     void descriptionIsFollowedByAnEmptyLineThenTheStats() {
         List<Component> lore = lore("smelt", 3);
         int lines = LoreLines.find("rune.item.smelt.desc").orElseThrow().count();
