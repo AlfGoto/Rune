@@ -21,12 +21,4 @@
     // see https://opennext.js.org/cloudflare/howtos/image
     "binding": "IMAGES",
   },
-  "find_additional_modules": true,
-  "preserve_file_names": true,
-  "rules": [
-    {
-      "type": "Data",
-      "globs": ["server-functions/default/data/**/*.json"],
-    },
-  ],
 }
