@@ -25,9 +25,19 @@ SHOVEL_INSIDE = [(11, 3), (12, 3), (13, 3), (10, 4), (11, 4), (12, 4), (13, 4), 
 SHOVEL_EDGE = [(11, 2), (12, 2), (13, 2), (10, 3), (14, 3), (9, 4), (14, 4), (8, 5), (14, 5), (13, 6), (12, 7), (11, 8)]
 
 
+# iron_hoe template: blade on top (x6..11, y1..4), collar at (10..12, 3..5), stick tip above it at (12..13, 3..4),
+# then the vanilla 45° handle (outline 181818, no 281e0b).
+HOE_TIP = [(12, 3), (13, 3), (12, 4), (13, 4)]
+
+
 def cells_handle(kind):
     if kind == 'shovel':
         return list(SHOVEL_HANDLE)
+    if kind == 'hoe':
+        c = HOE_TIP + [(10, 5), (9, 6), (10, 6), (11, 6)]
+        for y in range(7, 14):
+            c += [(15 - y, y), (16 - y, y), (17 - y, y)]
+        return c + [(2, 14), (3, 14)]
     if kind == 'pickaxe':
         c = [(12, 3), (13, 3), (12, 4), (13, 4)]
         for y in range(5, 14):
@@ -43,7 +53,7 @@ def cells_handle(kind):
 def cells_knot(kind):
     if kind == 'shovel':
         return list(SHOVEL_KNOT)
-    if kind == 'pickaxe':
+    if kind in ('pickaxe', 'hoe'):
         return [(12, 3), (13, 3), (12, 4), (13, 4), (10, 5), (9, 6), (10, 6), (11, 6)]
     return [(11, 4), (12, 4), (12, 5), (9, 6), (8, 7), (9, 7), (10, 7)]
 
@@ -51,7 +61,7 @@ def cells_knot(kind):
 def cells_grip(kind):
     if kind == 'shovel':
         return list(SHOVEL_GRIP)
-    rows = (9, 10, 11) if kind == 'pickaxe' else (10, 11, 12)
+    rows = (9, 10, 11) if kind in ('pickaxe', 'hoe') else (10, 11, 12)
     return [(15 - y, y) for y in rows] + [(16 - y, y) for y in rows] + [(17 - y, y) for y in rows]
 
 
@@ -71,18 +81,18 @@ def recolor_cells(p: Pix, cells, mat, flat=False):
         if c[3] == 0:
             continue
         k = '%02x%02x%02x' % c[:3]
-        i = STICK.get(k, 2)
+        i = STICK.get(k, 0 if k == OUT else 2)  # the hoe's handle outline is the dark 181818
         p.set(x, y, r[idx[i]])
     return p
 
 
 def base(kind, mat, outline=None):
-    p = Pix(img=item({'pickaxe': 'iron_pickaxe', 'axe': 'iron_axe', 'shovel': 'iron_shovel'}[kind]))
+    p = Pix(img=item({'pickaxe': 'iron_pickaxe', 'axe': 'iron_axe', 'shovel': 'iron_shovel', 'hoe': 'iron_hoe'}[kind]))
     p.remap(head_map(mat, outline))
     return p
 
 
-GEM_PX = {'pickaxe': (10, 6), 'axe': (9, 7), 'shovel': (9, 7)}
+GEM_PX = {'pickaxe': (10, 6), 'axe': (9, 7), 'shovel': (9, 7), 'hoe': (10, 6)}
 
 
 def apply_rarity(p: Pix, kind, rarity, head, *, knot=None, handle=None, gem='diamond', band=None,
@@ -136,7 +146,10 @@ def apply_rarity(p: Pix, kind, rarity, head, *, knot=None, handle=None, gem='dia
 def sharpen(p, kind, head, edge=None):
     r = R(edge or head)
     out = darken(R(head)[0], 0.45)
-    if kind == 'shovel':
+    if kind == 'hoe':
+        # the blade's left end hooks down into a lit cutting edge
+        p.set(6, 2, r[2]); p.set(5, 2, out); p.set(6, 3, r[1]); p.set(5, 3, out); p.set(6, 4, OUT)
+    elif kind == 'shovel':
         # lit cutting edge along the top right and a pointed tip
         p.set(14, 2, out); p.set(13, 3, r[3]); p.set(13, 4, r[2]); p.set(12, 3, r[2]); p.set(13, 5, r[1])
     elif kind == 'pickaxe':
@@ -150,7 +163,11 @@ def sharpen(p, kind, head, edge=None):
 def heavy_head(p, kind, head):
     r = R(head)
     out = darken(r[0], 0.45)
-    if kind == 'shovel':
+    if kind == 'hoe':
+        # deeper blade: the top outline becomes metal, a new outline one pixel higher
+        p.put([(7, 1), (8, 1)], r[3]); p.set(9, 1, r[2]); p.set(6, 1, out)
+        p.put([(7, 0), (8, 0), (9, 0)], out); p.set(10, 1, out)
+    elif kind == 'shovel':
         # wider blade: the right/bottom outline becomes metal and a new outline wraps it one pixel further out
         for (x, y), c in zip([(14, 3), (14, 4), (14, 5), (13, 6), (12, 7), (11, 8)], [r[0], r[0], r[1], r[0], r[0], r[0]]):
             p.set(x, y, c)
@@ -167,7 +184,9 @@ def heavy_head(p, kind, head):
 
 def add_band(p, kind, band):
     r = R(band)
-    if kind == 'shovel':
+    if kind == 'hoe':
+        p.set(10, 3, r[2]); p.set(11, 4, r[1]); p.set(11, 5, r[2])
+    elif kind == 'shovel':
         p.put([(10, 6), (11, 7)], r[2]); p.put([(11, 6), (10, 5)], r[1])
     elif kind == 'pickaxe':
         p.put([(10, 3), (10, 4)], r[2]); p.put([(11, 3), (11, 4)], r[1])
@@ -177,7 +196,9 @@ def add_band(p, kind, band):
 
 def finial(p, kind):
     g = R('gold')
-    if kind == 'shovel':
+    if kind == 'hoe':  # on the stick tip, above the collar
+        p.set(12, 2, g[1]); p.set(13, 2, g[2]); p.set(13, 1, g[3])
+    elif kind == 'shovel':
         p.set(12, 1, g[1]); p.set(13, 1, g[2]); p.set(13, 0, g[3]); p.set(14, 1, g[1])
     elif kind == 'pickaxe':
         p.set(7, 1, g[1]); p.set(8, 1, g[2]); p.set(8, 0, g[3])
@@ -187,7 +208,9 @@ def finial(p, kind):
 
 def filigree(p, kind):
     g = R('gold')
-    if kind == 'shovel':
+    if kind == 'hoe':
+        p.set(9, 2, g[2]); p.set(8, 8, g[2])
+    elif kind == 'shovel':
         p.set(12, 4, g[2]); p.set(7, 9, g[2])
     elif kind == 'pickaxe':
         p.set(8, 3, g[2]); p.set(13, 8, g[2])
@@ -205,7 +228,9 @@ def double_bit(p, head):
 def honeycomb(p, kind):
     """Waxed tell: two honey pixels on the head."""
     h = R('honey')
-    if kind == 'shovel':
+    if kind == 'hoe':
+        p.set(8, 2, h[3]); p.set(10, 4, h[2])
+    elif kind == 'shovel':
         p.set(12, 3, h[3]); p.set(12, 5, h[2])
     elif kind == 'pickaxe':
         p.set(9, 3, h[3]); p.set(13, 6, h[2])

@@ -15,6 +15,15 @@ Validated on texture batch v2: pickaxes, axes, components, menu icons, first two
 - Tools use `minecraft:item/handheld`; other items `minecraft:item/generated`.
 - File names: snake_case English; tools with their own name have no suffix (`tunneler.png`, `briseroc.png`, `worldpick.png`, `starbreaker.png`, `worldheart.png`, `yggdrasil.png`, `timberfall.png`…).
 
+## Hoes (Farming, 2026-11-29)
+- Template: vanilla 26.x `iron_hoe` (blade on top, collar where it wraps the stick, the stick tip above the collar, 45° handle). Its handle outline is `181818` (the pickaxe's is `281e0b`): the kit treats both as the darkest stick shade.
+- Same ladder as the other tools. Rare sharpens the blade into a hooked tip; Epic deepens the blade one pixel up; Legendary puts its gold finial on the stick tip.
+- **Every hoe still reads as a hoe** (Alfred, 2026-11-29): a special hoe is a better hoe, never another object. Bigger blades keep the vanilla head (blade on top, meeting the collar) and grow from it (`long_blade`): Reaper's Hoe = a longer blade whose tip hooks down; Scythe = the biggest blade, netherite back, dark handle; Harvest Moon = a pale-gold curved blade, star gem, wheat pommel; Verdant Heart = a leaf-green blade with a sprout, vines on the handle, a small heart pommel; Eden = the Harvest Moon hoe + leaf tips, vines, the small heart and a gold finial. Horn of Plenty = a ribbed gold horn spilling crops on the collar.
+- Concepts and validation: Design canvas "Rune textures — Farming" (https://claude.ai/artifact/9GbiEQ2npTTMbXHtrVp4nx), validated by Alfred 2026-11-29.
+- Lands hoes: blade in the place's material (Jungle leaf green, Ocean prismarine, Desert sand, Nether wart), handle in its plant (bamboo, kelp, cactus, crimson stem).
+- Gourd Cleaver (axe template): a square cleaver blade, pumpkin on top, melon rind below, a seed in the notch.
+- Crop palettes (`palettes.py`, "crops & Farming") are hand-picked, not sampled: crop textures mix hues (a carrot has green leaves).
+
 ## Fanciness ladder (same for every Job)
 | Rarity | What it adds |
 |---|---|

@@ -101,6 +101,28 @@ _i('bone_item', 'bone', lo=0.0, hi=1.0, skip_dark=0.0)
 _i('heart', 'heart_of_the_sea', lo=0.0, hi=1.0, skip_dark=0.0)
 _i('quartz', 'quartz', lo=0.0, hi=1.0, skip_dark=0.0)
 
+# -- crops & Farming (hoes, Farming armor, Specialist sockets) ------------------
+# Hand-picked from the vanilla crop textures: their own pixels mix hues (a carrot has green leaves), so a
+# luminance sample would mix them too.
+_lit('wheat', '7a5e12', 'b08d1e', 'd6b43a', 'f0d870')  # hay bale / wheat ear gold
+_lit('carrot', '8a3a00', 'c75b00', 'f08a1a', 'ffb24a')
+_lit('potato', '6d4a1a', '9d772e', 'c8973a', 'e9ba62')
+_lit('beetroot', '5a0f12', '8c1c22', 'b6343c', 'd86068')
+_lit('pumpkin', '7e3d0e', 'a0560b', 'd07a14', 'eda238')
+_lit('melon', '24501a', '34791e', '52a028', '7cc040')  # melon rind
+_lit('melon_flesh', '8a1c10', 'bf3123', 'e0503a', 'f08a70')
+_lit('berry', '5a0f10', '8c1814', 'c22a22', 'e85a4a')  # sweet berries
+_lit('glow_berry', '9a5a10', 'd57219', 'f4a73a', 'f4d27e')
+_lit('cocoa', '301a0a', '4c2b13', '704425', '946038')
+_lit('cane', '2a4c0d', '3b6318', '60a028', '8ad048')  # sugar cane
+_lit('cactus', '2b4a14', '3f6a1c', '5b8c2b', '7fae46')
+_lit('bamboo_stalk', '3d5a1f', '568112', '78a030', 'a4c860')  # green bamboo ('bamboo' = bamboo planks)
+_lit('kelp', '2c3c0c', '415011', '5c7a22', '7a9e3a')
+_lit('nether_wart', '4e1116', '7a1c24', 'a62530', 'cc4450')
+_lit('mushroom_red', '7a1414', 'a82220', 'ce2d2b', 'e85a50')
+_lit('mushroom_brown', '5e4432', '806050', '977251', 'b89272')
+_lit('moon', 'a89a5a', 'd8cc8a', 'efe6b4', 'fffbe6')  # Harvest Moon: pale gold
+
 
 def shade(name, i):
     return R(name)[i]

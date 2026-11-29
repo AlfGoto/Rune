@@ -2,7 +2,7 @@
 import os
 from pix import Pix, OUT, item, darken, hx
 from palettes import R
-from kit import (base, apply_rarity, honeycomb, recolor_cells, cells_handle, cells_knot, cells_grip, cells_pommel, finial, double_bit,
+from kit import (base, apply_rarity, honeycomb, recolor_cells, cells_handle, cells_knot, cells_grip, cells_pommel, finial, double_bit, GEM_PX,
                  heavy_head, SHOVEL_HANDLE, SHOVEL_INSIDE, OUT as OUTLINE)
 
 COPPER = [('copper', ''), ('copper_exposed', 'exposed_'), ('copper_weathered', 'weathered_'), ('copper_oxidized', 'oxidized_')]
@@ -63,6 +63,8 @@ AXES = [
     ('motherroot', 'Motherroot', 'relic', 'mangrove', {'post': 'roots'}),
     ('worldfeller', 'Worldfeller', 'relic', 'netherite', {'post': 'worldfeller'}),
     ('grovewarden', 'Grovewarden', 'relic', 'pale_oak', {'post': 'grovewarden'}),
+    # Farming (docs/jobs/farming.md): an axe that only veins pumpkins and melons
+    ('gourd_cleaver', 'Gourd Cleaver', 'rare', 'pumpkin', {'gem': 'melon_flesh', 'post': 'gourd'}),
 ]
 for mat, pre in COPPER:
     AXES.insert(3, (f'{pre}copper_axe', f'{pre.replace("_", " ").title()}Copper Axe', 'uncommon', mat, {}))
@@ -93,6 +95,31 @@ SHOVELS = [
     ('tidecarver', 'Tidecarver', 'relic', 'prismarine', {'gem': 'heart', 'post': 'tidecarver'}),
     ('rift', 'Rift', 'relic', 'deepslate', {'gem': 'magma', 'post': 'rift'}),
 ]
+# Hoes (Farming, docs/jobs/farming.md): vanilla iron_hoe template. Upgrade lines:
+#   SPEED stone_hoe > copper_hoe > reapers_hoe > scythe     YIELD flint_hoe > farmers_hoe > cornucopia_hoe > horn_of_plenty
+#   LANDS jungle + desert + nether + ocean + mushroom > demeters_hoe     RELICS harvest_moon, verdant_heart > eden
+HOES = [
+    ('flint_hoe', 'Flint Hoe', 'common', 'flint', {'knot': 'string'}),
+    ('stone_hoe', 'Stone Hoe', 'common', 'cobble', {'knot': 'string'}),
+    ('farmers_hoe', "Farmer's Hoe", 'uncommon', 'iron', {'post': 'wheat_ear'}),
+    ('jungle_hoe', 'Jungle Hoe', 'rare', 'leaves_green', {'handle': 'bamboo_stalk', 'gem': 'cocoa', 'post': 'cocoa'}),
+    ('reapers_hoe', "Reaper's Hoe", 'rare', 'iron', {'handle': 'breeze', 'gem': 'amber', 'post': 'sickle'}),
+    ('cornucopia_hoe', 'Cornucopia Hoe', 'rare', 'iron', {'gem': 'emerald', 'post': 'gourds'}),
+    ('ocean_hoe', 'Ocean Hoe', 'rare', 'prismarine', {'handle': 'kelp', 'gem': 'sea_lantern'}),
+    ('desert_hoe', 'Desert Hoe', 'rare', 'sand', {'handle': 'cactus', 'gem': 'amber', 'post': 'spines'}),
+    ('nether_hoe', 'Nether Hoe', 'rare', 'nether_wart', {'handle': 'crimson', 'gem': 'magma'}),
+    ('mushroom_hoe', 'Mushroom Hoe', 'epic', 'mushroom_red', {'band': 'mushroom_brown', 'gem': 'glow', 'post': 'spots'}),
+    ('scythe', 'Scythe', 'epic', 'iron', {'band': 'netherite', 'gem': 'amber', 'post': 'scythe'}),
+    ('horn_of_plenty', 'Horn of Plenty', 'legendary', 'gold', {'gem': 'emerald', 'pommel_gem': 'apple', 'post': 'horn'}),
+    ('demeters_hoe', "Demeter's Hoe", 'legendary', 'gold', {'band': 'wheat', 'gem': 'mushroom_red', 'pommel_gem': 'emerald', 'post': 'demeter'}),
+    ('harvest_moon', 'Harvest Moon', 'relic', 'moon', {'post': 'moon'}),
+    ('verdant_heart', 'Verdant Heart', 'relic', 'leaves_green', {'post': 'verdant'}),
+    ('eden', 'Eden', 'relic', 'moon', {'post': 'eden'}),
+]
+for mat, pre in COPPER:
+    HOES.insert(3, (f'{pre}copper_hoe', f'{pre.replace("_", " ").title()}Copper Hoe', 'uncommon', mat, {}))
+    HOES.insert(4, (f'waxed_{pre}copper_hoe', f'Waxed {pre.replace("_", " ").title()}Copper Hoe', 'uncommon', mat, {'wax': True}))
+
 for mat, pre in COPPER:
     SHOVELS.insert(3, (f'{pre}copper_shovel', f'{pre.replace("_", " ").title()}Copper Shovel', 'uncommon', mat, {}))
     SHOVELS.insert(4, (f'waxed_{pre}copper_shovel', f'Waxed {pre.replace("_", " ").title()}Copper Shovel', 'uncommon', mat, {'wax': True}))
@@ -310,6 +337,126 @@ def post_shovel(p: Pix, name, head):
         auto_outline(p, body, darken(d[0], 0.45))
 
 
+# --- hoe post effects ---------------------------------------------------------
+HOE_BLADE = [(x, y) for y in range(0, 5) for x in range(0, 12)]  # the blade area, left of the collar
+
+
+def outline(p: Pix, body, light, dark=None, avoid=()):
+    """1px outline around drawn cells: top / left neighbours in light, bottom / right in dark."""
+    dark = hx(dark or OUTLINE) if isinstance(dark or OUTLINE, str) else dark
+    body, avoid = set(body), set(avoid)
+    for x, y in body:
+        for dx, dy in ((0, -1), (-1, 0), (1, 0), (0, 1)):
+            q = (x + dx, y + dy)
+            if q in body or q in avoid or not (0 <= q[0] < 16 and 0 <= q[1] < 16) or p.get(*q)[3]:
+                continue
+            p.set(*q, light if dx < 0 or dy < 0 else dark)
+    return p
+
+
+def paint(p: Pix, rows, key, dx=0, dy=0):
+    """ASCII rows -> cells; returns the drawn cells (for outline)."""
+    cells = []
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            if ch != '.':
+                p.set(x + dx, y + dy, key[ch])
+                cells.append((x + dx, y + dy))
+    return cells
+
+
+def long_blade(p: Pix, mat, rows, dx, dy, back=None):
+    """Replace the hoe blade with a bigger one (ASCII rows: H/X/D = light..dark, n = back material) that still meets
+    the vanilla collar, so the item keeps reading as a hoe."""
+    r = R(mat)
+    hand = set(cells_handle('hoe'))
+    p.clear([(x, y) for y in range(0, 5) for x in range(0, 10)] + [(10, 0), (10, 1), (10, 2)])
+    key = {'H': r[3], 'X': r[2], 'D': r[1]}
+    if back:
+        key['n'] = R(back)[2]
+    cells = paint(p, rows, key, dx, dy)
+    outline(p, cells, darken(R(back or mat)[0], 0.45), avoid=hand | {(10, 3), (11, 4), (11, 5), (12, 5)})
+    return cells
+
+
+def small_heart(p: Pix, mat):
+    """A 3x3 heart in place of the pommel."""
+    h = R(mat)
+    cells = paint(p, ['H.X', 'XXD', '.D.'], {'H': h[3], 'X': h[2], 'D': h[1]}, 1, 12)
+    outline(p, cells, darken(h[0], 0.45), avoid=set(cells_handle('hoe')))
+    return cells
+
+
+def post_hoe(p: Pix, name, head):
+    hand = cells_handle('hoe')
+    if name == 'wheat_ear':  # Farmer's: a wheat ear tied under the collar with string
+        w = R('wheat')
+        p.set(13, 6, R('string')[1]); p.put([(14, 7), (13, 8)], w[3]); p.put([(13, 7), (14, 8)], w[2]); p.set(13, 9, w[1])
+    elif name == 'cocoa':  # a cocoa pod hanging from the collar
+        c = R('cocoa'); p.set(13, 6, R('leaves_green')[1]); p.put([(13, 7), (14, 7)], c[3]); p.put([(13, 8), (14, 8)], c[2])
+    elif name == 'spines':  # cactus spines on the sand blade
+        p.put([(8, 1), (10, 2)], R('cactus')[3]); p.set(7, 3, R('cactus')[1])
+    elif name == 'gourds':  # a small pumpkin and a melon slice hang from the knot
+        pu, me, fl = R('pumpkin'), R('melon'), R('melon_flesh')
+        p.set(13, 6, R('leaves_green')[1])
+        p.put([(13, 7)], pu[3]); p.put([(14, 7), (13, 8)], pu[2]); p.set(14, 8, pu[1])
+        p.put([(12, 9)], fl[3]); p.set(13, 9, fl[2]); p.put([(12, 10), (13, 10)], me[2]); p.set(11, 9, fl[1])
+    elif name == 'spots':  # white mushroom spots on the red cap
+        sp = hx('f0e8e0'); p.put([(7, 1), (9, 2), (10, 4)], sp)
+    elif name == 'sickle':  # Reaper's: a longer blade whose tip hooks down, still a hoe
+        long_blade(p, 'iron', ['.XXXXXX.', 'HHHHHHHX', 'XD......', 'D.......'], 3, 1)
+    elif name == 'scythe':  # the biggest hoe blade: long, deep, netherite back, tip hooking down
+        long_blade(p, 'iron', ['..nnnnnnn.', '.nXXXXXXXX', 'HHHHHHHHHX', 'XD........', 'XD........', 'D.........'], 1, 0,
+                   back='netherite')
+    elif name == 'horn':  # a golden horn on the collar, its mouth on the left spilling crops
+        g = R('gold'); p.clear([c for c in HOE_BLADE if c not in hand])
+        k = darken(g[0], 0.5)
+        cells = paint(p, ['.HXXr.....', 'HkkXrXD...', 'HkkXrXXrD.', 'HkXXrXDrDD', '.XXDr.....'],
+                      {'H': g[3], 'X': g[2], 'D': g[1], 'r': g[0], 'k': k}, 2, 0)
+        outline(p, cells, darken(g[0], 0.45), avoid=hand)
+        spray = {(1, 0): R('wheat')[3], (2, 0): R('wheat')[2], (1, 1): R('carrot')[2], (0, 2): R('apple')[2],
+                 (1, 3): R('melon_flesh')[2], (0, 1): R('leaves_green')[2], (1, 4): R('carrot')[3], (0, 4): R('wheat')[2]}
+        for q, c in spray.items():
+            p.set(*q, c)
+    elif name == 'demeter':  # five gem inlays, one per Lands hoe it is built from
+        for q, m in [((7, 1), 'leaves_green'), ((9, 1), 'amber'), ((10, 3), 'sea_lantern'), ((11, 5), 'nether_wart')]:
+            p.set(*q, R(m)[3])
+    elif name in ('moon', 'eden'):  # a pale-gold hoe whose blade curves like a crescent; Eden adds leaves and the heart
+        long_blade(p, 'moon', ['..HHX...', '.HHXXXXX', 'HXXDDDDX', 'XD......', 'D.......'], 3, 0)
+        recolor_cells(p, hand, 'oak_log')
+        recolor_cells(p, cells_knot('hoe'), 'gold')
+        p.set(*GEM_PX['hoe'], R('star')[3])
+        w = R('wheat')
+        if name == 'moon':  # wheat-sheaf pommel
+            recolor_cells(p, cells_pommel('hoe'), 'wheat')
+            p.put([(1, 13), (2, 15)], w[3]); p.put([(1, 14), (1, 12)], w[2])
+        else:
+            l = R('leaves_green')
+            p.put([(5, 0), (9, 0)], l[3]); p.put([(4, 1)], l[2])  # leaf tips on the blade
+            recolor_cells(p, hand, 'dark_oak_log'); recolor_cells(p, cells_knot('hoe'), 'gold')
+            p.set(*GEM_PX['hoe'], R('emerald')[3])
+            small_heart(p, 'leaves_green')
+            p.put([(7, 9), (5, 11)], l[2]); p.set(9, 7, l[1])
+            finial(p, 'hoe')
+    elif name == 'verdant':  # a leaf-green hoe with a sprout on the blade, vines on the handle, a small heart pommel
+        l = R('leaves_green')
+        long_blade(p, 'leaves_green', ['.XXXXX.', 'HHHHHXX', 'XD.....', 'D......'], 4, 1)
+        p.set(6, 0, l[3]); p.set(7, 0, l[2]); p.set(5, 0, l[1])  # the sprout
+        recolor_cells(p, hand, 'oak_log'); recolor_cells(p, cells_knot('hoe'), 'moss')
+        p.set(*GEM_PX['hoe'], R('emerald')[3])
+        small_heart(p, 'leaves_green')
+        p.put([(7, 9), (5, 11), (9, 7)], l[2]); p.put([(8, 8), (6, 10)], l[1])
+
+
+def post_gourd(p: Pix):
+    """Gourd Cleaver: a broad square cleaver blade, pumpkin on top (ribs), melon rind below (stripes), a seed notch."""
+    pu, me = R('pumpkin'), R('melon')
+    p.clear([(x, y) for y in range(0, 9) for x in range(3, 14) if (x, y) not in set(cells_handle('axe'))])
+    cells = paint(p, ['.PPpPPq', 'PPPpPPq', 'PPPpPpq', 'MMnMMn.', 'MnMMnm.', '.ms.m..'],
+                  {'P': pu[3], 'p': pu[2], 'q': pu[1], 'M': me[3], 'm': me[2], 'n': me[1], 's': hx('1a1208')}, 5, 1)
+    outline(p, cells, darken(pu[0], 0.45), avoid=cells_handle('axe'))
+
+
 def roots(p):
     rt = R('dark_oak_log'); l = R('leaves_green')
     p.set(6, 7, rt[1]); p.set(6, 8, rt[0]); p.set(5, 9, rt[1])
@@ -324,6 +471,8 @@ def build(kind, spec):
         p = apply_rarity(p, kind, 'epic', head, handle=o.get('handle'), gem=o.get('gem', 'diamond'), band=o.get('band'))
         if kind == 'shovel':
             post_shovel(p, o['post'], head)
+        elif kind == 'hoe':
+            post_hoe(p, o['post'], head)
         else:
             post(p, kind, o['post'], head)
     else:
@@ -332,6 +481,10 @@ def build(kind, spec):
         if o.get('post'):
             if kind == 'shovel':
                 post_shovel(p, o['post'], head)
+            elif kind == 'hoe':
+                post_hoe(p, o['post'], head)
+            elif o['post'] == 'gourd':
+                post_gourd(p)
             else:
                 post(p, kind, o['post'], head)
     if o.get('wax'):
@@ -341,7 +494,7 @@ def build(kind, spec):
 
 def render(outdir):
     res = {}
-    for kind, specs in (('pickaxe', PICKAXES), ('axe', AXES), ('shovel', SHOVELS)):
+    for kind, specs in (('pickaxe', PICKAXES), ('axe', AXES), ('shovel', SHOVELS), ('hoe', HOES)):
         for spec in specs:
             p = build(kind, spec)
             p.save(os.path.join(outdir, 'items', spec[0] + '.png'))
