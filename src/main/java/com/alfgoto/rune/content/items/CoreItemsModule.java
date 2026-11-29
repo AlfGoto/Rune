@@ -374,6 +374,11 @@ public final class CoreItemsModule implements RuneModule {
         armor(items, "abyssal_cuirass", Rarity.EPIC, ArmorKind.CHESTPLATE, "mining_damage_reduction");
         armor(items, "abyssal_leggings", Rarity.EPIC, ArmorKind.LEGGINGS, "mining_sneak_speed");
         armor(items, "abyssal_boots", Rarity.EPIC, ArmorKind.BOOTS, "mining_fall_reduction");
+        // Legendary: crafted with a Blueprint (CoreBlueprintsModule), no Job Level.
+        armor(items, "crown_of_the_depths", Rarity.LEGENDARY, ArmorKind.HELMET, "mining_light_radius");
+        armor(items, "heart_of_the_mountain", Rarity.LEGENDARY, ArmorKind.CHESTPLATE, "mining_damage_reduction");
+        armor(items, "roots_of_the_world", Rarity.LEGENDARY, ArmorKind.LEGGINGS, "mining_sneak_speed");
+        armor(items, "step_of_the_chasm", Rarity.LEGENDARY, ArmorKind.BOOTS, "mining_fall_reduction");
     }
 
     private static void armor(ItemRegistry items, String id, Rarity rarity, ArmorKind kind, String trait) {
