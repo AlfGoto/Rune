@@ -509,11 +509,11 @@ traits:
     max_blocks: 1500
     cooldown_seconds: 12
     magnet_radius: 32
-  # Creaking Axe: radius (blocks) in which mobs can freeze; min_dot = how centred in the view (1 = dead centre)
   # Grovewarden: effect levels while held in a forest Place (1 = I, 2 = II)
   forest_guard:
     regeneration_level: 2
     resistance_level: 1
+  # Creaking Axe: radius (blocks) in which mobs can freeze; min_dot = how centred in the view (1 = dead centre)
   freeze_gazers:
     radius: 24
     min_dot: 0.9
