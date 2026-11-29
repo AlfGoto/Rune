@@ -1,9 +1,7 @@
-import fs from "node:fs";
-import path from "node:path";
+import { dataFiles } from "./data.generated";
 
-// The only place that reads wiki/data/** (build time). Pages use these functions.
-
-const DATA_DIR = path.join(process.cwd(), "data");
+// The only place that reads wiki/data/**. The files are bundled at build time through
+// lib/data.generated.ts (see scripts/generate-data-index.mjs): no fs at runtime.
 
 export type Job = {
   id: string;
@@ -12,16 +10,15 @@ export type Job = {
   status: "playable" | "planned";
 };
 
-function readJson<T>(...parts: string[]): T {
-  return JSON.parse(fs.readFileSync(path.join(DATA_DIR, ...parts), "utf8")) as T;
+/** Every JSON file of one data/ folder (e.g. "jobs"), not recursive. */
+function readDir<T>(dir: string): T[] {
+  const prefix = `${dir}/`;
+  return Object.entries(dataFiles)
+    .filter(([file]) => file.startsWith(prefix) && !file.slice(prefix.length).includes("/"))
+    .map(([, data]) => data as T);
 }
 
 /** All Jobs, sorted by name. */
 export function getJobs(): Job[] {
-  const dir = path.join(DATA_DIR, "jobs");
-  return fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith(".json"))
-    .map((f) => readJson<Job>("jobs", f))
-    .sort((a, b) => a.name.localeCompare(b.name));
+  return readDir<Job>("jobs").sort((a, b) => a.name.localeCompare(b.name));
 }
