@@ -22,6 +22,8 @@ Validated on texture batch v2: pickaxes, axes, components, menu icons, first two
 - Concepts and validation: Design canvas "Rune textures — Farming" (https://claude.ai/artifact/9GbiEQ2npTTMbXHtrVp4nx), validated by Alfred 2026-11-29.
 - Lands hoes: blade in the place's material (Jungle leaf green, Ocean prismarine, Desert sand, Nether wart), handle in its plant (bamboo, kelp, cactus, crimson stem).
 - Gourd Cleaver (axe template): a square cleaver blade, pumpkin on top, melon rind below, a seed in the notch.
+- Everflow Bucket (`v3/items.py`, plain items): the vanilla water bucket with a pale blue-ice rim, brighter water, a white glint and two extra highlights on the bucket (Epic, no gold).
+- Farming Job icon `\ue014`: a mini iron hoe (flat blade hooking down on the left, same 45° handle as the other Job icons).
 - Crop palettes (`palettes.py`, "crops & Farming") are hand-picked, not sampled: crop textures mix hues (a carrot has green leaves).
 
 ## Fanciness ladder (same for every Job)

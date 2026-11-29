@@ -1301,3 +1301,6 @@ assets/rune/textures/item/verdant_heart.png
 assets/rune/items/eden.json
 assets/rune/models/item/eden.json
 assets/rune/textures/item/eden.png
+assets/rune/items/everflow_bucket.json
+assets/rune/models/item/everflow_bucket.json
+assets/rune/textures/item/everflow_bucket.png

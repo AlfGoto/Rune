@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.join(HERE, 'v3'))
 import blueprints  # noqa: E402  (v3, needs no vanilla assets)
 if sys.argv[1:] != ['blueprints']:
     import gui  # noqa: E402  (v2 kit/pix: menus)
-    import tools, components, finds, armor, runes, caches, icons, menus  # noqa: E402  (v3)
+    import tools, components, finds, items, armor, runes, caches, icons, menus  # noqa: E402  (v3)
 
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', 'src', 'main', 'resources', 'pack'))
 PACK = os.path.join(ROOT, 'assets', 'rune')
@@ -212,6 +212,9 @@ def main():
     # Excavation Finds (v3 finds.py)
     for key, draw in finds.FINDS.items():
         lines += item_files(key, draw(), 'minecraft:item/generated')
+    # plain Rune items (v3 items.py: Everflow Bucket)
+    for key, draw in items.ITEMS.items():
+        lines += item_files(key, draw().im, 'minecraft:item/generated')
     # armor icons + one equipment asset per set
     for job in armor.JOBS:
         for rank in armor.RANKS:
