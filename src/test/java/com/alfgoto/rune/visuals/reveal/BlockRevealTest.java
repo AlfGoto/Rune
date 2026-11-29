@@ -8,6 +8,7 @@ import org.bukkit.Color;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.BlockDisplay;
+import org.bukkit.event.entity.EntityExplodeEvent;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -93,6 +94,21 @@ class BlockRevealTest {
         assertEquals(0, reveal().count(player.getUniqueId()));
         assertEquals(0, reveal().count(other.getUniqueId()));
         assertEquals(0, displays());
+    }
+
+    @Test
+    void explosionRemovesOutlineOfDestroyedBlocks() {
+        Block other = ore(5);
+        reveal().reveal(player, List.of(block, other), 400, Color.AQUA);
+
+        new BlockRevealModule.BreakListener(reveal())
+                .onEntityExplode(new EntityExplodeEvent(
+                        player, block.getLocation(), new java.util.ArrayList<>(List.of(block)), 1f,
+                        org.bukkit.ExplosionResult.DESTROY));
+        server.getScheduler().performOneTick();
+
+        assertEquals(1, reveal().count(player.getUniqueId()));
+        assertEquals(1, displays());
     }
 
     @Test

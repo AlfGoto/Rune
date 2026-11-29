@@ -6,6 +6,8 @@ import com.google.auto.service.AutoService;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockExplodeEvent;
+import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 
@@ -31,11 +33,21 @@ public final class BlockRevealModule implements RuneModule {
         }
     }
 
-    /** Any real break (any player, Veinminer, Blast Mine...) removes that block's outline. */
-    private record BreakListener(BlockReveal reveal) implements Listener {
+    /** Any real break (any player, Veinminer, Blast Mine, explosion...) removes that block's outline. */
+    record BreakListener(BlockReveal reveal) implements Listener {
         @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
         public void onBreak(BlockBreakEvent event) {
             reveal.forget(event.getBlock());
+        }
+
+        @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+        public void onBlockExplode(BlockExplodeEvent event) {
+            event.blockList().forEach(reveal::forget);
+        }
+
+        @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+        public void onEntityExplode(EntityExplodeEvent event) {
+            event.blockList().forEach(reveal::forget);
         }
     }
 
