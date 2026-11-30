@@ -52,10 +52,10 @@ One PR at a time. Never stack them without saying so.
 - Open it as a **draft**: `gh pr create --draft` (base `main`, `--assignee AlfGoto`).
 - PR body: write `pr-body.md` at the repo root with the Write tool, use `.github/pull_request_template.md`, include `Fixes #<issue>`, then `gh pr create --body-file pr-body.md`. Never commit `pr-body.md`.
 - **"How to test" comes first** (the only part Alfred reads):
-  - checkbox steps for someone who remembers no command: start with `/preview` and joining the server;
+  - follow the "How to test" rules in `CLAUDE.md` (no server steps, one command per line, Runes given then installed from the Loadout menu, the action not the setup);
   - every command written in full, ready to copy, each followed by **→ the exact message or result to expect**;
   - take real item ids and messages from the code and the `en_us` lang files, never guess;
-  - before each step, check it works on this branch (item id exists, Rune fits the tool, Capacity fits, player in Survival when drops matter);
+  - before each step, check it works on this branch (item id exists, Rune fits the tool, Capacity fits);
   - a step per kind of texture: `/give` one of each Rune tool and look at it in hand and in inventory; the 4 copper stages and waxed; the Everflow Bucket; each armor set worn (all 5 Rarities); the Rune logos on a Rune item; the Job icon in the Farming XP action bar; the Blueprint inks;
   - never list `./gradlew test`;
   - what cannot be tested in game goes under **Can't test in game**, with the reason.

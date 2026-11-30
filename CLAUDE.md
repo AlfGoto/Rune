@@ -56,9 +56,16 @@ Build only what `docs/` decided or what Alfred asked for in the issue. Never add
 ### "How to test" (the only part Alfred reads)
 
 - It comes first. Everything else goes in the collapsed Details block.
-- Checkbox steps for someone who remembers no command: start with `/preview` and joining the server (as in the template), then every command written out in full and ready to copy, each followed by **→ the exact message or result to expect**.
+- Checkbox steps. Each step = one action, followed by **→ the exact message or result to expect**.
+- **No server steps.** Alfred knows how to start `/preview` and join. He is op and in Survival: never say it.
+- **One command per line**, alone in its own code span, on one line, ready to copy. Never chain commands, never put two in one step.
+- **Runes: give them, then install them like a player.** `/rune give rune <id> <rank>`, then:
+  - on a Rune Tool or Rune Armor: right-click the item in the inventory → click the Rune in the satchel;
+  - on the player: open the Rune Codex → Runes → click the Rune in the satchel.
+  - Never `/rune debug install` or `/rune debug install_player` (unless the PR changes those commands).
+- **Say the action, not the setup.** "Mine an iron ore with the pickaxe", not "run `/setblock`… then mine it". Alfred sets up the world himself. Commands are only for what he can't get by playing (`/rune give …`, Job levels, Quests).
 - Find real commands, item ids and messages in the code and the `en_us` lang files. Never guess.
-- Before writing a step, check it works on this branch: the item id exists, the Rune fits the tool, its Capacity Cost fits the tool's Capacity and free slots, the Harvest Tier can mine the block, the player is in Survival when drops matter.
+- Before writing a step, check it works on this branch: the item id exists, the Rune fits the tool, its Capacity Cost fits the tool's Capacity and free slots, the Harvest Tier can mine the block.
 - Never list `./gradlew test` as a step (CI runs it).
 - What can't be tested in game goes under **Can't test in game**, with the reason and the test that covers it.
 - If a BIG question is open, add one **Needs your answer** line above Details, with your recommended answer.
