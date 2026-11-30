@@ -1,5 +1,4 @@
 {
-  "canEvolve": false,
   "capacity": 18,
   "category": "relic",
   "durability": 2031,
@@ -29,7 +28,8 @@
         "chancePercent": 1,
         "job": "woodcutting",
         "minJobLevel": 25,
-        "table": "minecraft:chests/woodland_mansion"
+        "table": "minecraft:chests/woodland_mansion",
+        "via": "chest"
       }
     ],
     "type": "found"

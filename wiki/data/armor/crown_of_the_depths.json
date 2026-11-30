@@ -1,5 +1,4 @@
 {
-  "canEvolve": false,
   "capacity": 18,
   "category": "craftable_legendary",
   "durability": 407,
@@ -61,7 +60,8 @@
         "chancePercent": 3,
         "job": "mining",
         "minJobLevel": 20,
-        "table": "minecraft:chests/ancient_city"
+        "table": "minecraft:chests/ancient_city",
+        "via": "chest"
       }
     ],
     "type": "blueprint"

@@ -1,5 +1,4 @@
 {
-  "canEvolve": false,
   "capacity": 18,
   "category": "relic",
   "durability": 2031,
@@ -30,14 +29,16 @@
         "job": "woodcutting",
         "minJobLevel": 25,
         "structure": "abandoned_camp_pale_garden",
-        "table": "minecraft:chests/abandoned_camp_common_chest"
+        "table": "minecraft:chests/abandoned_camp_common_chest",
+        "via": "chest"
       },
       {
         "chancePercent": 0.2,
         "job": "woodcutting",
         "minJobLevel": 25,
         "structure": "abandoned_camp_pale_garden",
-        "table": "minecraft:chests/abandoned_camp_secret_chest"
+        "table": "minecraft:chests/abandoned_camp_secret_chest",
+        "via": "chest"
       }
     ],
     "type": "found"

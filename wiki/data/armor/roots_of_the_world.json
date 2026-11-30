@@ -1,5 +1,4 @@
 {
-  "canEvolve": false,
   "capacity": 18,
   "category": "craftable_legendary",
   "durability": 555,
@@ -62,7 +61,8 @@
         "chancePercent": 2,
         "job": "mining",
         "minJobLevel": 25,
-        "table": "rune:quests/mining"
+        "table": "rune:quests/mining",
+        "via": "quest"
       }
     ],
     "type": "blueprint"

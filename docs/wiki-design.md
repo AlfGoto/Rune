@@ -50,6 +50,5 @@ Text contrast must pass WCAG AA in both modes (the light Rarity colours are dark
 
 ## Gear export
 
-- `canEvolve` is `false` for every Rune Tool and Rune Armor piece.
-- Reason: Evolve has no mechanism yet ("Not decided yet" in `design-decisions.md`).
-- Flip it when the first Evolution is built.
+- Evolve is not exported until the first Evolution exists.
+- Relic sources list every loot table, each with `via`: `chest` (structure loot) or `quest` (Legendary Quest of the Job, table `rune:quests/<job>`).

@@ -1,5 +1,4 @@
 {
-  "canEvolve": false,
   "capacity": 18,
   "category": "relic",
   "durability": 2031,
@@ -29,19 +28,22 @@
         "chancePercent": 0.5,
         "job": "mining",
         "minJobLevel": 25,
-        "table": "minecraft:chests/trial_chambers/reward"
+        "table": "minecraft:chests/trial_chambers/reward",
+        "via": "chest"
       },
       {
         "chancePercent": 1.5,
         "job": "mining",
         "minJobLevel": 25,
-        "table": "minecraft:chests/trial_chambers/reward_ominous"
+        "table": "minecraft:chests/trial_chambers/reward_ominous",
+        "via": "chest"
       },
       {
         "chancePercent": 2,
         "job": "mining",
         "minJobLevel": 25,
-        "table": "rune:quests/mining"
+        "table": "rune:quests/mining",
+        "via": "quest"
       }
     ],
     "type": "found"

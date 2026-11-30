@@ -1,5 +1,4 @@
 {
-  "canEvolve": false,
   "capacity": 18,
   "category": "relic",
   "durability": 2031,
@@ -29,7 +28,8 @@
         "chancePercent": 0.5,
         "job": "woodcutting",
         "minJobLevel": 25,
-        "table": "minecraft:chests/buried_treasure"
+        "table": "minecraft:chests/buried_treasure",
+        "via": "chest"
       }
     ],
     "type": "found"

@@ -35,13 +35,15 @@ import java.util.regex.Pattern;
  * Armor piece and Component. Relics and Fused Relics are exported like the rest. Test items are left out.
  *
  * <p>Upgrade lines are derived from the recipes: an item whose recipe consumes another Rune Tool or Rune Armor piece
- * upgrades from it. A Component is any non-gear item that a recipe makes. There is no Evolve mechanism in the game
- * yet (docs/design-decisions.md, "Not decided yet"), so {@code canEvolve} is false for every piece.
+ * upgrades from it. A Component is any non-gear item that a recipe makes. Evolve is not exported until the first
+ * Evolution exists.
  */
 @AutoService(WikiExporter.class)
 public final class GearExporter implements WikiExporter {
 
     private static final String TEST_PREFIX = "test_";
+    /** Legendary Quest rewards live in the structure-loot tables {@code rune:quests/<job>} (QuestTracker.relicTable). */
+    private static final String QUEST_TABLE_PREFIX = "rune:quests/";
     private static final Pattern PLACEHOLDER = Pattern.compile("\\{([a-z][a-z0-9_]*)}");
 
     @Override
@@ -178,13 +180,11 @@ public final class GearExporter implements WikiExporter {
                         .sorted()
                         .forEach(upgradesFrom::add);
             }
-            long relicsConsumed = upgradesFrom.stream()
-                    .filter(id -> recipes.get(id) == null)
-                    .count();
+            boolean consumesRelic = upgradesFrom.stream().anyMatch(id -> recipes.get(id) == null);
             String category;
             if (recipe == null) {
                 category = "relic";
-            } else if (relicsConsumed >= 1) {
+            } else if (consumesRelic) {
                 category = "fused_relic";
             } else if (item.rarity() == Rarity.LEGENDARY) {
                 category = "craftable_legendary";
@@ -199,7 +199,6 @@ public final class GearExporter implements WikiExporter {
                     .filter(this::isGear)
                     .forEach(into::add);
             json.add("upgradesInto", refs(into));
-            json.addProperty("canEvolve", false);
 
             if (recipe != null) {
                 json.add("recipe", recipe(recipe));
@@ -306,6 +305,7 @@ public final class GearExporter implements WikiExporter {
             for (StructureLootConfig.Entry entry : entries) {
                 JsonObject row = new JsonObject();
                 row.addProperty("table", entry.table());
+                row.addProperty("via", entry.table().startsWith(QUEST_TABLE_PREFIX) ? "quest" : "chest");
                 row.add("chancePercent", WikiJson.number(entry.chance() * 100));
                 row.addProperty("job", entry.job());
                 row.addProperty("minJobLevel", entry.minLevel());

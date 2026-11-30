@@ -1,5 +1,4 @@
 {
-  "canEvolve": false,
   "capacity": 18,
   "category": "relic",
   "durability": 2031,
@@ -29,13 +28,15 @@
         "chancePercent": 1,
         "job": "mining",
         "minJobLevel": 25,
-        "table": "minecraft:chests/ancient_city"
+        "table": "minecraft:chests/ancient_city",
+        "via": "chest"
       },
       {
         "chancePercent": 2,
         "job": "mining",
         "minJobLevel": 25,
-        "table": "rune:quests/mining"
+        "table": "rune:quests/mining",
+        "via": "quest"
       }
     ],
     "type": "found"

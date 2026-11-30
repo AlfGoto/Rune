@@ -1,5 +1,4 @@
 {
-  "canEvolve": false,
   "capacity": 18,
   "category": "craftable_legendary",
   "durability": 481,
@@ -61,7 +60,8 @@
         "chancePercent": 3,
         "job": "woodcutting",
         "minJobLevel": 20,
-        "table": "minecraft:chests/woodland_mansion"
+        "table": "minecraft:chests/woodland_mansion",
+        "via": "chest"
       }
     ],
     "type": "blueprint"
