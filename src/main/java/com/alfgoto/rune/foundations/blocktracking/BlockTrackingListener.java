@@ -111,11 +111,11 @@ public final class BlockTrackingListener implements Listener {
         }
     }
 
-    /** Bone meal on glow lichen and big dripleaf. Other bone meal results are ignored. */
+    /** Bone meal on glow lichen, big dripleaf and Farming crops. Other bone meal results are ignored. */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onFertilize(BlockFertilizeEvent event) {
         for (BlockState state : event.getBlocks()) {
-            if (SPREADING.contains(state.getType())) {
+            if (SPREADING.contains(state.getType()) || FarmingCrops.growsWithBonemeal(state.getType())) {
                 markGrown(state.getBlock(), BlockTag.GROWN_BONEMEAL);
             }
         }

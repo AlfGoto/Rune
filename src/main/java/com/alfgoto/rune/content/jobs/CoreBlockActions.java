@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.jobs;
 
+import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.gameplay.jobs.BlockAction;
 import com.alfgoto.rune.gameplay.jobs.BlockActions;
 import com.alfgoto.rune.gameplay.jobs.Job;
@@ -20,16 +21,6 @@ import org.bukkit.Tag;
  * A block with no XP value in the config gives no Job XP.
  */
 public final class CoreBlockActions {
-
-    /** Age crops owned by Farming (a Harvest is one broken at its last stage; see {@code BlockXpRules}). */
-    static final Set<Material> FARMING_CROPS = Set.of(
-            Material.WHEAT,
-            Material.CARROTS,
-            Material.POTATOES,
-            Material.BEETROOTS,
-            Material.NETHER_WART,
-            Material.TORCHFLOWER,
-            Material.PITCHER_PLANT);
 
     /** Axe-tag blocks owned by Farming (crops). */
     static final Set<Material> FARMING_CARVE_OUTS = Set.of(
@@ -52,7 +43,7 @@ public final class CoreBlockActions {
 
     /** The id of the Job that owns this block, if any. */
     public static Optional<String> jobIdOf(Material material) {
-        if (FARMING_CROPS.contains(material)) {
+        if (FarmingCrops.AGE_CROPS.contains(material) || FarmingCrops.GROWN_PLANTS.contains(material)) {
             return Optional.of("farming");
         }
         if (Tag.LEAVES.isTagged(material) || WOODCUTTING_ADDITIONS.contains(material)) {
