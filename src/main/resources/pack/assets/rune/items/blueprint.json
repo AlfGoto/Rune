@@ -73,6 +73,83 @@
           "type": "minecraft:model",
           "model": "rune:item/blueprint/crown_of_the_grove"
         }
+      },
+      {
+        "when": "telluric_spade",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/telluric_spade"
+        }
+      },
+      {
+        "when": "eldorado_shovel",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/eldorado_shovel"
+        }
+      },
+      {
+        "when": "crown_of_the_deep_earth",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/crown_of_the_deep_earth"
+        }
+      },
+      {
+        "when": "heart_of_the_earth",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/heart_of_the_earth"
+        }
+      },
+      {
+        "when": "dune_stride",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/dune_stride"
+        }
+      },
+      {
+        "when": "sand_step",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/sand_step"
+        }
+      },
+      {
+        "when": "horn_of_plenty",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/horn_of_plenty"
+        }
+      },
+      {
+        "when": "crown_of_plenty",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/crown_of_plenty"
+        }
+      },
+      {
+        "when": "mantle_of_the_harvest",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/mantle_of_the_harvest"
+        }
+      },
+      {
+        "when": "meadow_stride",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/meadow_stride"
+        }
+      },
+      {
+        "when": "furrow_step",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/furrow_step"
+        }
       }
     ],
     "fallback": {

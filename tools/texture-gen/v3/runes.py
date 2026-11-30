@@ -196,6 +196,13 @@ RUNES = {
         'HHHHHHHX', 'HXXXXXXD', 'HX....XD', 'HX.hx.XD', 'HX.xd.XD', 'HX....XD', 'XXXXXXXD', 'DDDDDDDD']),
     'great_dig': ('Great Dig', 'legendary', 3, 'dirt', 'sand', [
         '..HXXD..', '.HXXXXD.', 'HXXX..XD', 'HXX.hxXD', 'HX.hxxXD', 'HXXhxdXD', '.XXXXXD.', '..XXXD..']),
+    # ---- Farming (Specialist, Affinity and Replant above are shared)
+    'sweep': ('Sweep', 'epic', 4, 'iron', 'wheat', [
+        '.HXXXXD.', 'HX....XD', 'X......D', '........', '.h.h.h..', '.x.x.x..', '.x.x.x..', '.d.d.d..']),
+    'bloom': ('Bloom', 'epic', 3, 'leaves_green', 'emerald', [
+        '.x......', 'xhx..HX.', '.x.HXXD.', '..HXXD..', '....D..x', '....D.xh', '...DD..x', '........']),
+    'harvest_wave': ('Harvest Wave', 'legendary', 3, 'wheat', 'diamond', [
+        '..hxxd..', '.h....d.', 'h..HX..d', 'x.HXXD.d', 'x..XDxxd', 'x...D..d', '.d....d.', '..dddd..']),
     # ---- General Player Runes (docs/player-runes.md); Swiftness and Double Jump move to Agility later
     'vitality': ('Vitality', 'rare', 5, 'apple', None, [
         '.HX..HX.', 'HHXXHXXD', 'HXXXXXXD', 'HXXXXXXD', '.XXXXXD.', '..XXXD..', '...XD...', '........']),
@@ -212,6 +219,7 @@ MINING = ['haste', 'sturdy', 'specialist', 'fortune', 'magnet', 'ore_sense', 'af
 WOODCUTTING = ['specialist', 'affinity', 'leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
                'sanctuary', 'treefeller', 'boomerang', 'great_fell']
 EXCAVATION = ['specialist', 'affinity', 'prospector', 'dig_dash', 'tunnel', 'great_dig']
+FARMING = ['specialist', 'affinity', 'replant', 'sweep', 'bloom', 'harvest_wave']
 PLAYER = ['vitality', 'resistance', 'swiftness', 'double_jump']
 
 
@@ -251,14 +259,20 @@ VARIANTS = {
         'dark_oak': 'dark_oak', 'mangrove': 'mangrove', 'cherry': 'cherry', 'pale_oak': 'pale_oak',
         'poplar': 'poplar', 'crimson': 'crimson', 'warped': 'warped',
         # Excavation (soils)
-        'dirt': 'dirt', 'sand': 'sand', 'gravel': 'gravel', 'clay': 'clay', 'snow': 'snowball'},
+        'dirt': 'dirt', 'sand': 'sand', 'gravel': 'gravel', 'clay': 'clay', 'snow': 'snowball',
+        # Farming (crops)
+        'wheat': 'wheat', 'carrot': 'carrot', 'potato': 'potato', 'beetroot': 'beetroot', 'pumpkin': 'pumpkin',
+        'melon': 'melon', 'nether_wart': 'nether_wart', 'sugar_cane': 'cane', 'cactus': 'cactus',
+        'bamboo': 'bamboo_stalk', 'cocoa': 'cocoa', 'berries': 'berry'},
     'affinity': {
         'lush_caves': 'moss', 'taiga': 'spruce', 'mineshaft': 'oak_log', 'deep_dark': 'sculk',
         'dripstone': 'dripstone', 'mountains': 'snow', 'jungle': 'jungle', 'crimson_forest': 'crimson',
         'birch_forest': 'birch', 'dappled_forest': 'poplar', 'warped_forest': 'warped',
         'savanna': 'acacia', 'cherry_grove': 'cherry',
         # Excavation biomes (soul_sand_valley: Soul Sand Valley)
-        'beach': 'sand', 'desert': 'red_sand', 'soul_sand_valley': 'soul_sand', 'frozen_peaks': 'packed_ice'},
+        'beach': 'sand', 'desert': 'red_sand', 'soul_sand_valley': 'soul_sand', 'frozen_peaks': 'packed_ice',
+        # Farming Place (Mushroom Hoe)
+        'mushroom_fields': 'mushroom_red'},
     'resistance': {'fire': 'flame', 'blast': 'redstone', 'projectile': 'flint', 'fall': 'breeze'},
     'sanctuary': {'forest': 'leaves_green', 'cherry_grove': 'pink_petals', 'pale_garden': 'pale_moss',
                   'taiga': 'spruce', 'lush_caves': 'moss'},
