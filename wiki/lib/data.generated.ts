@@ -17,38 +17,39 @@ import d13 from "../data/meta.json";
 import d14 from "../data/quests/mining.json";
 import d15 from "../data/quests/woodcutting.json";
 import d16 from "../data/rarities.json";
-import d17 from "../data/runes/affinity.json";
-import d18 from "../data/runes/blast_mine.json";
-import d19 from "../data/runes/boomerang.json";
-import d20 from "../data/runes/cache_hunter.json";
-import d21 from "../data/runes/canopy_stride.json";
-import d22 from "../data/runes/deepstride.json";
-import d23 from "../data/runes/double_jump.json";
-import d24 from "../data/runes/fortune.json";
-import d25 from "../data/runes/great_blast.json";
-import d26 from "../data/runes/great_fell.json";
-import d27 from "../data/runes/haste.json";
-import d28 from "../data/runes/leaf_fall.json";
-import d29 from "../data/runes/magnet.json";
-import d30 from "../data/runes/orchard.json";
-import d31 from "../data/runes/ore_bloom.json";
-import d32 from "../data/runes/ore_dash.json";
-import d33 from "../data/runes/ore_sense.json";
-import d34 from "../data/runes/replant.json";
-import d35 from "../data/runes/resistance_blast.json";
-import d36 from "../data/runes/resistance_fall.json";
-import d37 from "../data/runes/resistance_fire.json";
-import d38 from "../data/runes/resistance_projectile.json";
-import d39 from "../data/runes/sanctuary.json";
-import d40 from "../data/runes/silk_touch.json";
-import d41 from "../data/runes/smelt.json";
-import d42 from "../data/runes/specialist.json";
-import d43 from "../data/runes/sturdy.json";
-import d44 from "../data/runes/swiftness.json";
-import d45 from "../data/runes/tree_dash.json";
-import d46 from "../data/runes/treefeller.json";
-import d47 from "../data/runes/veinminer.json";
-import d48 from "../data/runes/vitality.json";
+import d17 from "../data/runes/aegis.json";
+import d18 from "../data/runes/affinity.json";
+import d19 from "../data/runes/blast_mine.json";
+import d20 from "../data/runes/boomerang.json";
+import d21 from "../data/runes/cache_hunter.json";
+import d22 from "../data/runes/canopy_stride.json";
+import d23 from "../data/runes/deepstride.json";
+import d24 from "../data/runes/double_jump.json";
+import d25 from "../data/runes/fortune.json";
+import d26 from "../data/runes/great_blast.json";
+import d27 from "../data/runes/great_fell.json";
+import d28 from "../data/runes/haste.json";
+import d29 from "../data/runes/leaf_fall.json";
+import d30 from "../data/runes/magnet.json";
+import d31 from "../data/runes/orchard.json";
+import d32 from "../data/runes/ore_bloom.json";
+import d33 from "../data/runes/ore_dash.json";
+import d34 from "../data/runes/ore_sense.json";
+import d35 from "../data/runes/replant.json";
+import d36 from "../data/runes/resistance_blast.json";
+import d37 from "../data/runes/resistance_fall.json";
+import d38 from "../data/runes/resistance_fire.json";
+import d39 from "../data/runes/resistance_projectile.json";
+import d40 from "../data/runes/sanctuary.json";
+import d41 from "../data/runes/silk_touch.json";
+import d42 from "../data/runes/smelt.json";
+import d43 from "../data/runes/specialist.json";
+import d44 from "../data/runes/sturdy.json";
+import d45 from "../data/runes/swiftness.json";
+import d46 from "../data/runes/tree_dash.json";
+import d47 from "../data/runes/treefeller.json";
+import d48 from "../data/runes/veinminer.json";
+import d49 from "../data/runes/vitality.json";
 
 /** Every file of wiki/data/, keyed by its path relative to data/ (e.g. "jobs/mining.json"). */
 export const dataFiles: Record<string, unknown> = {
@@ -69,36 +70,37 @@ export const dataFiles: Record<string, unknown> = {
   "quests/mining.json": d14,
   "quests/woodcutting.json": d15,
   "rarities.json": d16,
-  "runes/affinity.json": d17,
-  "runes/blast_mine.json": d18,
-  "runes/boomerang.json": d19,
-  "runes/cache_hunter.json": d20,
-  "runes/canopy_stride.json": d21,
-  "runes/deepstride.json": d22,
-  "runes/double_jump.json": d23,
-  "runes/fortune.json": d24,
-  "runes/great_blast.json": d25,
-  "runes/great_fell.json": d26,
-  "runes/haste.json": d27,
-  "runes/leaf_fall.json": d28,
-  "runes/magnet.json": d29,
-  "runes/orchard.json": d30,
-  "runes/ore_bloom.json": d31,
-  "runes/ore_dash.json": d32,
-  "runes/ore_sense.json": d33,
-  "runes/replant.json": d34,
-  "runes/resistance_blast.json": d35,
-  "runes/resistance_fall.json": d36,
-  "runes/resistance_fire.json": d37,
-  "runes/resistance_projectile.json": d38,
-  "runes/sanctuary.json": d39,
-  "runes/silk_touch.json": d40,
-  "runes/smelt.json": d41,
-  "runes/specialist.json": d42,
-  "runes/sturdy.json": d43,
-  "runes/swiftness.json": d44,
-  "runes/tree_dash.json": d45,
-  "runes/treefeller.json": d46,
-  "runes/veinminer.json": d47,
-  "runes/vitality.json": d48,
+  "runes/aegis.json": d17,
+  "runes/affinity.json": d18,
+  "runes/blast_mine.json": d19,
+  "runes/boomerang.json": d20,
+  "runes/cache_hunter.json": d21,
+  "runes/canopy_stride.json": d22,
+  "runes/deepstride.json": d23,
+  "runes/double_jump.json": d24,
+  "runes/fortune.json": d25,
+  "runes/great_blast.json": d26,
+  "runes/great_fell.json": d27,
+  "runes/haste.json": d28,
+  "runes/leaf_fall.json": d29,
+  "runes/magnet.json": d30,
+  "runes/orchard.json": d31,
+  "runes/ore_bloom.json": d32,
+  "runes/ore_dash.json": d33,
+  "runes/ore_sense.json": d34,
+  "runes/replant.json": d35,
+  "runes/resistance_blast.json": d36,
+  "runes/resistance_fall.json": d37,
+  "runes/resistance_fire.json": d38,
+  "runes/resistance_projectile.json": d39,
+  "runes/sanctuary.json": d40,
+  "runes/silk_touch.json": d41,
+  "runes/smelt.json": d42,
+  "runes/specialist.json": d43,
+  "runes/sturdy.json": d44,
+  "runes/swiftness.json": d45,
+  "runes/tree_dash.json": d46,
+  "runes/treefeller.json": d47,
+  "runes/veinminer.json": d48,
+  "runes/vitality.json": d49,
 };
