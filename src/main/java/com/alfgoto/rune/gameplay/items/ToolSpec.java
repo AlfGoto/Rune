@@ -19,6 +19,8 @@ import org.jspecify.annotations.Nullable;
  * @param traitBindings the Trait bindings: what the Trait does (empty for none)
  * @param capacityModifier added to the Capacity (negative = drawback)
  * @param traitValues the named values the Trait description can use (see {@link #described}), by name
+ * @param particles what a Relic shows around the player while held in the main hand (empty for none)
+ * @param particles what a Relic shows around the player while held in the main hand (empty for none)
  */
 public record ToolSpec(
         int tierOffset,
@@ -29,7 +31,8 @@ public record ToolSpec(
         @Nullable String trait,
         List<TraitBinding> traitBindings,
         int capacityModifier,
-        Map<String, Double> traitValues) {
+        Map<String, Double> traitValues,
+        List<RelicParticle> particles) {
 
     /** A plain tool: every stat from its Rarity. */
     public static final ToolSpec DEFAULT = new ToolSpec(0, null, null, null, null, null);
@@ -42,10 +45,11 @@ public record ToolSpec(
             @Nullable Integer slots,
             @Nullable Integer capacity,
             @Nullable String trait) {
-        this(tierOffset, speed, durability, slots, capacity, trait, List.of(), 0, Map.of());
+        this(tierOffset, speed, durability, slots, capacity, trait, List.of(), 0, Map.of(), List.of());
     }
 
     public ToolSpec {
+        particles = List.copyOf(particles);
         traitBindings = List.copyOf(traitBindings);
         traitValues = Map.copyOf(traitValues);
         if (tierOffset < -1 || tierOffset > 1) {
@@ -71,19 +75,46 @@ public record ToolSpec(
 
     public ToolSpec withTierOffset(int offset) {
         return new ToolSpec(
-                offset, speed, durability, slots, capacity, trait, traitBindings, capacityModifier, traitValues);
+                offset,
+                speed,
+                durability,
+                slots,
+                capacity,
+                trait,
+                traitBindings,
+                capacityModifier,
+                traitValues,
+                particles);
     }
 
     /** The same tool with a Trait: its id, its Capacity modifier and its bindings. */
     public ToolSpec withTrait(String id, int capacityModifier, TraitBinding... bindings) {
         return new ToolSpec(
-                tierOffset, speed, durability, slots, capacity, id, List.of(bindings), capacityModifier, traitValues);
+                tierOffset,
+                speed,
+                durability,
+                slots,
+                capacity,
+                id,
+                List.of(bindings),
+                capacityModifier,
+                traitValues,
+                particles);
     }
 
     /** The same tool with another durability. */
     public ToolSpec withDurability(int newDurability) {
         return new ToolSpec(
-                tierOffset, speed, newDurability, slots, capacity, trait, traitBindings, capacityModifier, traitValues);
+                tierOffset,
+                speed,
+                newDurability,
+                slots,
+                capacity,
+                trait,
+                traitBindings,
+                capacityModifier,
+                traitValues,
+                particles);
     }
 
     /**
@@ -95,6 +126,21 @@ public record ToolSpec(
         Map<String, Double> values = new LinkedHashMap<>(traitValues);
         values.put(name, value);
         return new ToolSpec(
-                tierOffset, speed, durability, slots, capacity, trait, traitBindings, capacityModifier, values);
+                tierOffset, speed, durability, slots, capacity, trait, traitBindings, capacityModifier, values, particles);
+    }
+
+    /** The same tool with Relic particles: what it shows around the player while held in the main hand. */
+    public ToolSpec withParticles(RelicParticle... shown) {
+        return new ToolSpec(
+                tierOffset,
+                speed,
+                durability,
+                slots,
+                capacity,
+                trait,
+                traitBindings,
+                capacityModifier,
+                traitValues,
+                List.of(shown));
     }
 }
