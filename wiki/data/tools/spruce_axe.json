@@ -1,0 +1,64 @@
+{
+  "canEvolve": false,
+  "capacity": 6,
+  "category": "standard",
+  "durability": 250,
+  "harvestTier": "iron",
+  "id": "spruce_axe",
+  "job": "woodcutting",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 1000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 4
+  },
+  "name": "Spruce Axe",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "powder_snow_bucket",
+        "type": "vanilla"
+      },
+      {
+        "count": 4,
+        "id": "spruce_log",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "LLB",
+      "LH ",
+      " L "
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 6,
+  "toolType": "axe",
+  "trait": {
+    "description": "10% faster there, immune to powder snow",
+    "id": "spruce_axe",
+    "name": "Affinity: Taiga · no slowdown or freezing in powder snow"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 6,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "yggdrasil",
+      "name": "Yggdrasil"
+    }
+  ]
+}

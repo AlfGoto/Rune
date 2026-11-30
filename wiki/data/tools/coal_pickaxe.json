@@ -1,0 +1,63 @@
+{
+  "canEvolve": false,
+  "capacity": 2,
+  "category": "standard",
+  "durability": 100,
+  "harvestTier": "stone",
+  "id": "coal_pickaxe",
+  "job": "mining",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 500,
+    "counts": "ores mined",
+    "enabled": true,
+    "maxBonus": 1
+  },
+  "name": "Coal Pickaxe",
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "coal",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "cobblestone",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "stick",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "CCB",
+      " S ",
+      " S "
+    ]
+  },
+  "runeSlots": 1,
+  "speed": 4,
+  "toolType": "pickaxe",
+  "trait": {
+    "description": "Mines 15% faster, 100 durability",
+    "id": "coal_pickaxe",
+    "name": "Mines faster · lower durability"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 2,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "copper_pickaxe",
+      "name": "Copper Pickaxe"
+    }
+  ]
+}

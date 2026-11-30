@@ -1,0 +1,68 @@
+{
+  "canEvolve": false,
+  "capacity": 10,
+  "category": "standard",
+  "durability": 225,
+  "id": "sylvan_leggings",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Sylvan Leggings",
+  "protection": 5,
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "fellers_leggings",
+        "name": "Feller's Leggings",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "gem_setting",
+        "name": "Gem Setting",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "breeze_rod",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "diamond",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "DLD",
+      "BGB"
+    ]
+  },
+  "runeSlots": 3,
+  "slot": "leggings",
+  "toughness": 0,
+  "trait": {
+    "description": "Up to 16% faster movement at 10 charges",
+    "id": "rhythm_leggings",
+    "name": "Rhythm: moves faster"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 12,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "fellers_leggings",
+      "name": "Feller's Leggings"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "heartwood_leggings",
+      "name": "Heartwood Leggings"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "canEvolve": false,
+  "capacity": 6,
+  "category": "standard",
+  "durability": 165,
+  "id": "fellers_hood",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Feller's Hood",
+  "protection": 2,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "lumberjacks_cap",
+        "name": "Lumberjack's Cap",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_lining",
+        "name": "Reinforced Lining",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "iron_ingot",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "shears",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "IHI",
+      "SR "
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "helmet",
+  "toughness": 0,
+  "trait": {
+    "description": "Up to 25% faster chopping at 10 charges",
+    "id": "rhythm_helmet",
+    "name": "Rhythm: chops faster"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 7,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "lumberjacks_cap",
+      "name": "Lumberjack's Cap"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "sylvan_helm",
+      "name": "Sylvan Helm"
+    }
+  ]
+}

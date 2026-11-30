@@ -1,0 +1,52 @@
+{
+  "canEvolve": false,
+  "capacity": 3,
+  "category": "standard",
+  "durability": 55,
+  "id": "miners_helmet",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Miner's Helmet",
+  "protection": 1,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "candle",
+        "type": "vanilla"
+      },
+      {
+        "count": 4,
+        "id": "leather",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      " C ",
+      "LLL",
+      "L  "
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "helmet",
+  "toughness": 0,
+  "trait": {
+    "description": "Stronger the deeper you go: 0% at Y 64, 100% at Y -64",
+    "id": "mining_light_radius",
+    "name": "Depth light"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 3,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "cavers_helmet",
+      "name": "Caver's Helmet"
+    }
+  ]
+}

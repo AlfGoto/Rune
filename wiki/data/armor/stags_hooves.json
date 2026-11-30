@@ -1,0 +1,76 @@
+{
+  "canEvolve": false,
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 481,
+  "id": "stags_hooves",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Stag's Hooves",
+  "protection": 3,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "heartwood_boots",
+        "name": "Heartwood Boots",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "sniffer_egg",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NBN",
+      "CKE"
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "boots",
+  "toughness": 3,
+  "trait": {
+    "description": "Up to 35% higher jump, 80% less fall damage",
+    "id": "rhythm_boots",
+    "name": "Rhythm: jumps higher · less fall damage"
+  },
+  "unlock": {
+    "blueprint": "stags_hooves",
+    "milestones": [],
+    "sources": [
+      {
+        "chancePercent": 3,
+        "job": "woodcutting",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/woodland_mansion"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "heartwood_boots",
+      "name": "Heartwood Boots"
+    }
+  ],
+  "upgradesInto": []
+}

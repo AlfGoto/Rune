@@ -1,0 +1,64 @@
+{
+  "canEvolve": false,
+  "capacity": 6,
+  "category": "standard",
+  "durability": 250,
+  "harvestTier": "iron",
+  "id": "bone_pickaxe",
+  "job": "mining",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 500,
+    "counts": "ores mined",
+    "enabled": true,
+    "maxBonus": 4
+  },
+  "name": "Bone Pickaxe",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "bone_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "skeleton_skull",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "BBB",
+      " K ",
+      " H "
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 6,
+  "toolType": "pickaxe",
+  "trait": {
+    "description": "5% chance to outline ores within 8 blocks",
+    "id": "bone_pickaxe",
+    "name": "Breaking stone may reveal ores"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 7,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "echo_pickaxe",
+      "name": "Echo Pickaxe"
+    }
+  ]
+}

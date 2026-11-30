@@ -1,0 +1,75 @@
+{
+  "canEvolve": false,
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 592,
+  "id": "elders_bark",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Elder's Bark",
+  "protection": 8,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "heartwood_cuirass",
+        "name": "Heartwood Cuirass",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "heart_of_the_sea",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NVN",
+      "CBB",
+      " H "
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "chestplate",
+  "toughness": 3,
+  "trait": {
+    "description": "Up to 25% less damage taken at 10 charges",
+    "id": "rhythm_chestplate",
+    "name": "Rhythm: takes less damage"
+  },
+  "unlock": {
+    "blueprint": "elders_bark",
+    "milestones": [
+      {
+        "job": "woodcutting",
+        "level": 30
+      }
+    ],
+    "sources": [],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "heartwood_cuirass",
+      "name": "Heartwood Cuirass"
+    }
+  ],
+  "upgradesInto": []
+}

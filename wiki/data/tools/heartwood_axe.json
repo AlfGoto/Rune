@@ -1,0 +1,74 @@
+{
+  "canEvolve": false,
+  "capacity": 17,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "heartwood_axe",
+  "job": "woodcutting",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 1000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 12
+  },
+  "name": "Heartwood Axe",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "woodsmans_axe",
+        "name": "Woodsman's Axe",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "totem_of_undying",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "DPD",
+      "TAP"
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "axe",
+  "trait": {
+    "description": "95% less durability use, 20% slower chopping",
+    "id": "heartwood_axe",
+    "name": "Nearly unbreakable · mines slowly"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "woodsmans_axe",
+      "name": "Woodsman's Axe"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "elder_axe",
+      "name": "Elder Axe"
+    }
+  ]
+}

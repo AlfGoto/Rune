@@ -1,0 +1,63 @@
+{
+  "canEvolve": false,
+  "capacity": 6,
+  "category": "standard",
+  "durability": 240,
+  "id": "reinforced_chestplate",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Reinforced Chestplate",
+  "protection": 5,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "miners_vest",
+        "name": "Miner's Vest",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_lining",
+        "name": "Reinforced Lining",
+        "type": "item"
+      },
+      {
+        "count": 4,
+        "id": "iron_ingot",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "IVI",
+      "IRI"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "chestplate",
+  "toughness": 0,
+  "trait": {
+    "description": "Stronger the deeper you go: 0% at Y 64, 100% at Y -64",
+    "id": "mining_damage_reduction",
+    "name": "Depth armor"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 7,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "miners_vest",
+      "name": "Miner's Vest"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "drillers_cuirass",
+      "name": "Driller's Cuirass"
+    }
+  ]
+}

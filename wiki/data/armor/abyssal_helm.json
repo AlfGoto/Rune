@@ -1,0 +1,74 @@
+{
+  "canEvolve": false,
+  "capacity": 14,
+  "category": "standard",
+  "durability": 363,
+  "id": "abyssal_helm",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Abyssal Helm",
+  "protection": 3,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "drillers_helm",
+        "name": "Driller's Helm",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "echo_lens",
+        "name": "Echo Lens",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "sea_lantern",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "DSD",
+      "HPE"
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "helmet",
+  "toughness": 2,
+  "trait": {
+    "description": "Stronger the deeper you go: 0% at Y 64, 100% at Y -64",
+    "id": "mining_light_radius",
+    "name": "Depth light"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "drillers_helm",
+      "name": "Driller's Helm"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "crown_of_the_depths",
+      "name": "Crown of the Depths"
+    }
+  ]
+}

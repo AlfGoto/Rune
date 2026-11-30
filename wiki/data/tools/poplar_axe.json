@@ -1,0 +1,69 @@
+{
+  "canEvolve": false,
+  "capacity": 6,
+  "category": "standard",
+  "durability": 250,
+  "harvestTier": "iron",
+  "id": "poplar_axe",
+  "job": "woodcutting",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 1000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 4
+  },
+  "name": "Poplar Axe",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "orange_poplar_leaves",
+        "type": "vanilla"
+      },
+      {
+        "count": 4,
+        "id": "poplar_log",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "red_poplar_leaves",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "yellow_poplar_leaves",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "LRO",
+      "LHY",
+      "LL "
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 6,
+  "toolType": "axe",
+  "trait": {
+    "description": "10% faster there, leaves fall fast",
+    "id": "poplar_axe",
+    "name": "Affinity: Dappled Forest · a Felled Tree's leaves fall within about a second"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 7,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}

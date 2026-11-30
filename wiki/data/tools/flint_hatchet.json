@@ -1,0 +1,58 @@
+{
+  "canEvolve": false,
+  "capacity": 3,
+  "category": "standard",
+  "durability": 131,
+  "harvestTier": "stone",
+  "id": "flint_hatchet",
+  "job": "woodcutting",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 1000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 2
+  },
+  "name": "Flint Hatchet",
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 3,
+        "id": "flint",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "stick",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "FF",
+      "FS",
+      " S"
+    ]
+  },
+  "runeSlots": 1,
+  "speed": 4,
+  "toolType": "axe",
+  "trait": {
+    "description": "15% extra log chance, 10% slower",
+    "id": "flint_hatchet",
+    "name": "Chance of +1 log · mines slower"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 2,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "woodsmans_axe",
+      "name": "Woodsman's Axe"
+    }
+  ]
+}

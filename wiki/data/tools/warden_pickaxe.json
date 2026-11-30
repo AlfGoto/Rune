@@ -1,0 +1,50 @@
+{
+  "canEvolve": false,
+  "capacity": 18,
+  "category": "relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "warden_pickaxe",
+  "job": "mining",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 500,
+    "counts": "ores mined",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Warden Pickaxe",
+  "rarity": "legendary",
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "pickaxe",
+  "trait": {
+    "description": "Sonar by itself, 16 blocks",
+    "id": "warden_pickaxe",
+    "name": "Pings a sonar by itself that outlines all ores within 16 blocks"
+  },
+  "unlock": {
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "mining",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/ancient_city"
+      },
+      {
+        "chancePercent": 2,
+        "job": "mining",
+        "minJobLevel": 25,
+        "table": "rune:quests/mining"
+      }
+    ],
+    "type": "found"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "worldheart",
+      "name": "Worldheart"
+    }
+  ]
+}

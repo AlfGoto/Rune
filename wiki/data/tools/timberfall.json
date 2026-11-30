@@ -1,0 +1,50 @@
+{
+  "canEvolve": false,
+  "capacity": 18,
+  "category": "relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "timberfall",
+  "job": "woodcutting",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 1000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Timberfall",
+  "rarity": "legendary",
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "axe",
+  "trait": {
+    "description": "Fells the whole tree, drops pulled from 32 blocks",
+    "id": "timberfall",
+    "name": "Fells a whole tree with no block cap · drops go straight to the inventory"
+  },
+  "unlock": {
+    "sources": [
+      {
+        "chancePercent": 0.2,
+        "job": "woodcutting",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/abandoned_camp_secret_chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "woodcutting",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/woodland_mansion"
+      }
+    ],
+    "type": "found"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "worldfeller",
+      "name": "Worldfeller"
+    }
+  ]
+}

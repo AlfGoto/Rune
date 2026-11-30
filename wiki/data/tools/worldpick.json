@@ -1,0 +1,110 @@
+{
+  "canEvolve": false,
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "worldpick",
+  "job": "mining",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 500,
+    "counts": "ores mined",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Worldpick",
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "echo_pickaxe",
+        "name": "Echo Pickaxe",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "emerald_pickaxe",
+        "name": "Emerald Pickaxe",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "fiery_pickaxe",
+        "name": "Fiery Pickaxe",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "lichen_pickaxe",
+        "name": "Lichen Pickaxe",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "prismarine_pickaxe",
+        "name": "Prismarine Pickaxe",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "emerald_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "LPE",
+      "BCB",
+      "FXM"
+    ]
+  },
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "pickaxe",
+  "trait": {
+    "description": "25% faster, 50% smelt chance, 10% move speed",
+    "id": "worldpick",
+    "name": "Affinity in every Place · Smelt chance · Glow · Echo ping · no water or air penalty · move speed"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 1,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "echo_pickaxe",
+      "name": "Echo Pickaxe"
+    },
+    {
+      "id": "emerald_pickaxe",
+      "name": "Emerald Pickaxe"
+    },
+    {
+      "id": "fiery_pickaxe",
+      "name": "Fiery Pickaxe"
+    },
+    {
+      "id": "lichen_pickaxe",
+      "name": "Lichen Pickaxe"
+    },
+    {
+      "id": "prismarine_pickaxe",
+      "name": "Prismarine Pickaxe"
+    }
+  ],
+  "upgradesInto": []
+}

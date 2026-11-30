@@ -1,0 +1,76 @@
+{
+  "canEvolve": false,
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 481,
+  "id": "step_of_the_chasm",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Step of the Chasm",
+  "protection": 3,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "abyssal_boots",
+        "name": "Abyssal Boots",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "honey_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NYN",
+      "FCB"
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "boots",
+  "toughness": 3,
+  "trait": {
+    "description": "Stronger the deeper you go: 0% at Y 64, 100% at Y -64",
+    "id": "mining_fall_reduction",
+    "name": "Depth landing"
+  },
+  "unlock": {
+    "blueprint": "step_of_the_chasm",
+    "milestones": [],
+    "sources": [
+      {
+        "chancePercent": 1.5,
+        "job": "mining",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/trial_chambers/reward_ominous"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "abyssal_boots",
+      "name": "Abyssal Boots"
+    }
+  ],
+  "upgradesInto": []
+}

@@ -1,0 +1,56 @@
+{
+  "canEvolve": false,
+  "capacity": 18,
+  "category": "relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "starbreaker",
+  "job": "mining",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 500,
+    "counts": "ores mined",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Starbreaker",
+  "rarity": "legendary",
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "pickaxe",
+  "trait": {
+    "description": "Mines a wide tunnel with no speed loss",
+    "id": "starbreaker",
+    "name": "Mines 5×5 with no speed loss"
+  },
+  "unlock": {
+    "sources": [
+      {
+        "chancePercent": 0.5,
+        "job": "mining",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/trial_chambers/reward"
+      },
+      {
+        "chancePercent": 1.5,
+        "job": "mining",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/trial_chambers/reward_ominous"
+      },
+      {
+        "chancePercent": 2,
+        "job": "mining",
+        "minJobLevel": 25,
+        "table": "rune:quests/mining"
+      }
+    ],
+    "type": "found"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "worldheart",
+      "name": "Worldheart"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "canEvolve": false,
+  "capacity": 14,
+  "category": "standard",
+  "durability": 363,
+  "id": "heartwood_helm",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Heartwood Helm",
+  "protection": 3,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "sylvan_helm",
+        "name": "Sylvan Helm",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "creaking_heart",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "XHX",
+      "PC "
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "helmet",
+  "toughness": 2,
+  "trait": {
+    "description": "Up to 50% faster chopping at 10 charges",
+    "id": "rhythm_helmet",
+    "name": "Rhythm: chops faster"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "sylvan_helm",
+      "name": "Sylvan Helm"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "crown_of_the_grove",
+      "name": "Crown of the Grove"
+    }
+  ]
+}

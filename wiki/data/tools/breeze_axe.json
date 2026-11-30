@@ -1,0 +1,74 @@
+{
+  "canEvolve": false,
+  "capacity": 8,
+  "category": "standard",
+  "durability": 1561,
+  "harvestTier": "diamond",
+  "id": "breeze_axe",
+  "job": "woodcutting",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 1000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 6
+  },
+  "name": "Breeze Axe",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "copper_axe",
+        "name": "Copper Axe",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "gem_setting",
+        "name": "Gem Setting",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "breeze_rod",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "diamond",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "BBB",
+      "DAG"
+    ]
+  },
+  "runeSlots": 3,
+  "speed": 8,
+  "toolType": "axe",
+  "trait": {
+    "description": "Up to 50% faster over 10 logs in a row",
+    "id": "breeze_axe",
+    "name": "Momentum: faster per log in a row, resets after a short pause"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 11,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "copper_axe",
+      "name": "Copper Axe"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "tempest_axe",
+      "name": "Tempest Axe"
+    }
+  ]
+}

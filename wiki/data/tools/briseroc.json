@@ -1,0 +1,81 @@
+{
+  "canEvolve": false,
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "briseroc",
+  "job": "mining",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 500,
+    "counts": "ores mined",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Briseroc",
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "obsidian_pickaxe",
+        "name": "Obsidian Pickaxe",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "heart_of_the_sea",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NHN",
+      "BCB",
+      " O "
+    ]
+  },
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "pickaxe",
+  "trait": {
+    "description": "95% less wear, 40% triple ores, 20% faster",
+    "id": "briseroc",
+    "name": "Nearly unbreakable · chance to triple ores · mines faster · self-repairs in total darkness"
+  },
+  "unlock": {
+    "blueprint": "briseroc",
+    "milestones": [
+      {
+        "job": "mining",
+        "level": 22
+      }
+    ],
+    "sources": [],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "obsidian_pickaxe",
+      "name": "Obsidian Pickaxe"
+    }
+  ],
+  "upgradesInto": []
+}

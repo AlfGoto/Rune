@@ -1,0 +1,68 @@
+{
+  "canEvolve": false,
+  "capacity": 10,
+  "category": "standard",
+  "durability": 240,
+  "id": "drillers_cuirass",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Driller's Cuirass",
+  "protection": 6,
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gem_setting",
+        "name": "Gem Setting",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_chestplate",
+        "name": "Reinforced Chestplate",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "diamond",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "shield",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "DDD",
+      "CSG"
+    ]
+  },
+  "runeSlots": 3,
+  "slot": "chestplate",
+  "toughness": 0,
+  "trait": {
+    "description": "Stronger the deeper you go: 0% at Y 64, 100% at Y -64",
+    "id": "mining_damage_reduction",
+    "name": "Depth armor"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 12,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "reinforced_chestplate",
+      "name": "Reinforced Chestplate"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "abyssal_cuirass",
+      "name": "Abyssal Cuirass"
+    }
+  ]
+}

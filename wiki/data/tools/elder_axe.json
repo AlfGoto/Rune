@@ -1,0 +1,81 @@
+{
+  "canEvolve": false,
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "elder_axe",
+  "job": "woodcutting",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 1000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Elder Axe",
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "heartwood_axe",
+        "name": "Heartwood Axe",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "creaking_heart",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NBN",
+      "LAB",
+      "C  "
+    ]
+  },
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "axe",
+  "trait": {
+    "description": "95% less wear, 40% triple logs, 20% faster",
+    "id": "elder_axe",
+    "name": "Nearly unbreakable · chance to triple logs · mines faster · repairs itself under leaves"
+  },
+  "unlock": {
+    "blueprint": "elder_axe",
+    "milestones": [
+      {
+        "job": "woodcutting",
+        "level": 22
+      }
+    ],
+    "sources": [],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "heartwood_axe",
+      "name": "Heartwood Axe"
+    }
+  ],
+  "upgradesInto": []
+}

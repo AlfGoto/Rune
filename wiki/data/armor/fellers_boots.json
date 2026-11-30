@@ -1,0 +1,68 @@
+{
+  "canEvolve": false,
+  "capacity": 6,
+  "category": "standard",
+  "durability": 195,
+  "id": "fellers_boots",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Feller's Boots",
+  "protection": 1,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "lumberjacks_boots",
+        "name": "Lumberjack's Boots",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_lining",
+        "name": "Reinforced Lining",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "iron_ingot",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "slime_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "IBI",
+      "SR "
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "boots",
+  "toughness": 0,
+  "trait": {
+    "description": "Up to 15% higher jump, 35% less fall damage",
+    "id": "rhythm_boots",
+    "name": "Rhythm: jumps higher · less fall damage"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 7,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "lumberjacks_boots",
+      "name": "Lumberjack's Boots"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "sylvan_boots",
+      "name": "Sylvan Boots"
+    }
+  ]
+}

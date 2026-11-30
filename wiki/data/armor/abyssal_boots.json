@@ -1,0 +1,68 @@
+{
+  "canEvolve": false,
+  "capacity": 14,
+  "category": "standard",
+  "durability": 429,
+  "id": "abyssal_boots",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Abyssal Boots",
+  "protection": 3,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "drillers_boots",
+        "name": "Driller's Boots",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "phantom_membrane",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "DPD",
+      "BMM"
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "boots",
+  "toughness": 2,
+  "trait": {
+    "description": "Stronger the deeper you go: 0% at Y 64, 100% at Y -64",
+    "id": "mining_fall_reduction",
+    "name": "Depth landing"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "drillers_boots",
+      "name": "Driller's Boots"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "step_of_the_chasm",
+      "name": "Step of the Chasm"
+    }
+  ]
+}

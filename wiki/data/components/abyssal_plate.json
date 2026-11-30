@@ -1,0 +1,90 @@
+{
+  "id": "abyssal_plate",
+  "job": "mining",
+  "name": "Abyssal Plate",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 4,
+        "id": "crying_obsidian",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "netherite_scrap",
+        "type": "vanilla"
+      },
+      {
+        "count": 4,
+        "id": "obsidian",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "OCO",
+      "CSC",
+      "OCO"
+    ]
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 1,
+    "type": "job_level"
+  },
+  "usedBy": [
+    {
+      "id": "abyssal_boots",
+      "name": "Abyssal Boots"
+    },
+    {
+      "id": "abyssal_cuirass",
+      "name": "Abyssal Cuirass"
+    },
+    {
+      "id": "abyssal_helm",
+      "name": "Abyssal Helm"
+    },
+    {
+      "id": "abyssal_leggings",
+      "name": "Abyssal Leggings"
+    },
+    {
+      "id": "chorus_axe",
+      "name": "Chorus Axe"
+    },
+    {
+      "id": "heartwood_axe",
+      "name": "Heartwood Axe"
+    },
+    {
+      "id": "heartwood_boots",
+      "name": "Heartwood Boots"
+    },
+    {
+      "id": "heartwood_cuirass",
+      "name": "Heartwood Cuirass"
+    },
+    {
+      "id": "heartwood_helm",
+      "name": "Heartwood Helm"
+    },
+    {
+      "id": "heartwood_leggings",
+      "name": "Heartwood Leggings"
+    },
+    {
+      "id": "obsidian_pickaxe",
+      "name": "Obsidian Pickaxe"
+    },
+    {
+      "id": "tempest_axe",
+      "name": "Tempest Axe"
+    },
+    {
+      "id": "verdant_axe",
+      "name": "Verdant Axe"
+    }
+  ]
+}

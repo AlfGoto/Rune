@@ -1,0 +1,76 @@
+{
+  "canEvolve": false,
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 407,
+  "id": "crown_of_the_depths",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Crown of the Depths",
+  "protection": 3,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "abyssal_helm",
+        "name": "Abyssal Helm",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "wither_skeleton_skull",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NWN",
+      "HCB"
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "helmet",
+  "toughness": 3,
+  "trait": {
+    "description": "Stronger the deeper you go: 0% at Y 64, 100% at Y -64",
+    "id": "mining_light_radius",
+    "name": "Depth light"
+  },
+  "unlock": {
+    "blueprint": "crown_of_the_depths",
+    "milestones": [],
+    "sources": [
+      {
+        "chancePercent": 3,
+        "job": "mining",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/ancient_city"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "abyssal_helm",
+      "name": "Abyssal Helm"
+    }
+  ],
+  "upgradesInto": []
+}

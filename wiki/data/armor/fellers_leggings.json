@@ -1,0 +1,68 @@
+{
+  "canEvolve": false,
+  "capacity": 6,
+  "category": "standard",
+  "durability": 225,
+  "id": "fellers_leggings",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Feller's Leggings",
+  "protection": 4,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "lumberjacks_trousers",
+        "name": "Lumberjack's Trousers",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_lining",
+        "name": "Reinforced Lining",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "iron_ingot",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "rabbit_foot",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "ITI",
+      "RFI"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "leggings",
+  "toughness": 0,
+  "trait": {
+    "description": "Up to 12% faster movement at 10 charges",
+    "id": "rhythm_leggings",
+    "name": "Rhythm: moves faster"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 7,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "lumberjacks_trousers",
+      "name": "Lumberjack's Trousers"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "sylvan_leggings",
+      "name": "Sylvan Leggings"
+    }
+  ]
+}

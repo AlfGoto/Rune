@@ -1,0 +1,74 @@
+{
+  "canEvolve": false,
+  "capacity": 10,
+  "category": "standard",
+  "durability": 1561,
+  "harvestTier": "diamond",
+  "id": "geode_pickaxe",
+  "job": "mining",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 500,
+    "counts": "ores mined",
+    "enabled": true,
+    "maxBonus": 7
+  },
+  "name": "Geode Pickaxe",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gem_setting",
+        "name": "Gem Setting",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "magnetite_pickaxe",
+        "name": "Magnetite Pickaxe",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "amethyst_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "diamond",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "AAA",
+      "DPG"
+    ]
+  },
+  "runeSlots": 3,
+  "speed": 8,
+  "toolType": "pickaxe",
+  "trait": {
+    "description": "15% chance of bonus gems",
+    "id": "geode_pickaxe",
+    "name": "Chance for bonus gems"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 12,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "magnetite_pickaxe",
+      "name": "Magnetite Pickaxe"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "ender_pickaxe",
+      "name": "Ender Pickaxe"
+    }
+  ]
+}

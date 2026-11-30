@@ -1,0 +1,51 @@
+{
+  "canEvolve": false,
+  "capacity": 3,
+  "category": "standard",
+  "durability": 65,
+  "id": "miners_boots",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Miner's Boots",
+  "protection": 1,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 4,
+        "id": "leather",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "white_wool",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "L L",
+      "LWL"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "boots",
+  "toughness": 0,
+  "trait": {
+    "description": "Stronger the deeper you go: 0% at Y 64, 100% at Y -64",
+    "id": "mining_fall_reduction",
+    "name": "Depth landing"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 3,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "cavers_boots",
+      "name": "Caver's Boots"
+    }
+  ]
+}

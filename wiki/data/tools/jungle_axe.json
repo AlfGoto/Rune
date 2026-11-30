@@ -1,0 +1,69 @@
+{
+  "canEvolve": false,
+  "capacity": 10,
+  "category": "standard",
+  "durability": 1561,
+  "harvestTier": "diamond",
+  "id": "jungle_axe",
+  "job": "woodcutting",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 1000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 7
+  },
+  "name": "Jungle Axe",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gem_setting",
+        "name": "Gem Setting",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "cocoa_beans",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "diamond",
+        "type": "vanilla"
+      },
+      {
+        "count": 4,
+        "id": "jungle_log",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "LLC",
+      "LGD",
+      "LC "
+    ]
+  },
+  "runeSlots": 3,
+  "speed": 8,
+  "toolType": "axe",
+  "trait": {
+    "description": "10% faster there, climbs 50% faster",
+    "id": "jungle_axe",
+    "name": "Affinity: Jungle · climb faster"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 10,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "yggdrasil",
+      "name": "Yggdrasil"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "canEvolve": false,
+  "capacity": 11,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "tunneler",
+  "job": "mining",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 500,
+    "counts": "ores mined",
+    "enabled": true,
+    "maxBonus": 8
+  },
+  "name": "Tunneler",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "deep_core",
+        "name": "Deep Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "redstone_pickaxe",
+        "name": "Redstone Pickaxe",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "sticky_piston",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "DKD",
+      "SRK"
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "pickaxe",
+  "trait": {
+    "description": "Mines a tunnel, 20% slower mining",
+    "id": "tunneler",
+    "name": "Mines 3×3 · slower, wears faster"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 20,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "redstone_pickaxe",
+      "name": "Redstone Pickaxe"
+    }
+  ],
+  "upgradesInto": []
+}

@@ -1,0 +1,51 @@
+{
+  "canEvolve": false,
+  "capacity": 3,
+  "category": "standard",
+  "durability": 55,
+  "id": "lumberjacks_cap",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Lumberjack's Cap",
+  "protection": 1,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 4,
+        "id": "leather",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "oak_leaves",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "LOL",
+      "L L"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "helmet",
+  "toughness": 0,
+  "trait": {
+    "description": "Up to 15% faster chopping at 10 charges",
+    "id": "rhythm_helmet",
+    "name": "Rhythm: chops faster"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 3,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "fellers_hood",
+      "name": "Feller's Hood"
+    }
+  ]
+}

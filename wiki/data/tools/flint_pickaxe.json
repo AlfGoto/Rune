@@ -1,0 +1,58 @@
+{
+  "canEvolve": false,
+  "capacity": 3,
+  "category": "standard",
+  "durability": 131,
+  "harvestTier": "stone",
+  "id": "flint_pickaxe",
+  "job": "mining",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 500,
+    "counts": "ores mined",
+    "enabled": true,
+    "maxBonus": 2
+  },
+  "name": "Flint Pickaxe",
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 3,
+        "id": "flint",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "stick",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "FFF",
+      " S ",
+      " S "
+    ]
+  },
+  "runeSlots": 1,
+  "speed": 4,
+  "toolType": "pickaxe",
+  "trait": {
+    "description": "15% extra drop chance, 10% slower",
+    "id": "flint_pickaxe",
+    "name": "Fortune · mines slower"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 2,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "ironbound_pickaxe",
+      "name": "Ironbound Pickaxe"
+    }
+  ]
+}
