@@ -1,0 +1,89 @@
+{
+  "capacity": 18,
+  "category": "fused_relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "grovewarden",
+  "job": "woodcutting",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 1000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Grovewarden",
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "creaking_axe",
+        "name": "Creaking Axe",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "motherroot",
+        "name": "Motherroot",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "enchanted_golden_apple",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "heavy_core",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "KCM",
+      "NBN",
+      "CHA"
+    ]
+  },
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "axe",
+  "trait": {
+    "description": "Forest Regen 2, Resistance 1, freezes mobs",
+    "id": "grovewarden",
+    "name": "Regeneration II and Resistance I in forests · hostile mobs you look at freeze · Felled Trees regrow"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 25,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "creaking_axe",
+      "name": "Creaking Axe"
+    },
+    {
+      "id": "motherroot",
+      "name": "Motherroot"
+    }
+  ],
+  "upgradesInto": []
+}

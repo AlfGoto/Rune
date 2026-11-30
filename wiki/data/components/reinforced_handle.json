@@ -1,0 +1,81 @@
+{
+  "id": "reinforced_handle",
+  "job": "mining",
+  "name": "Reinforced Handle",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "iron_ingot",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "leather",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "stick",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "IL",
+      "SS"
+    ]
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 1,
+    "type": "job_level"
+  },
+  "usedBy": [
+    {
+      "id": "birch_axe",
+      "name": "Birch Axe"
+    },
+    {
+      "id": "bone_pickaxe",
+      "name": "Bone Pickaxe"
+    },
+    {
+      "id": "copper_axe",
+      "name": "Copper Axe"
+    },
+    {
+      "id": "copper_pickaxe",
+      "name": "Copper Pickaxe"
+    },
+    {
+      "id": "ironbound_pickaxe",
+      "name": "Ironbound Pickaxe"
+    },
+    {
+      "id": "lichen_pickaxe",
+      "name": "Lichen Pickaxe"
+    },
+    {
+      "id": "magnetite_pickaxe",
+      "name": "Magnetite Pickaxe"
+    },
+    {
+      "id": "orchard_axe",
+      "name": "Orchard Axe"
+    },
+    {
+      "id": "poplar_axe",
+      "name": "Poplar Axe"
+    },
+    {
+      "id": "spruce_axe",
+      "name": "Spruce Axe"
+    },
+    {
+      "id": "woodsmans_axe",
+      "name": "Woodsman's Axe"
+    }
+  ]
+}

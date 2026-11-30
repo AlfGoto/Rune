@@ -1,0 +1,62 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 240,
+  "id": "fellers_jerkin",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Feller's Jerkin",
+  "protection": 5,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "lumberjacks_vest",
+        "name": "Lumberjack's Vest",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_lining",
+        "name": "Reinforced Lining",
+        "type": "item"
+      },
+      {
+        "count": 4,
+        "id": "iron_ingot",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "IVI",
+      "IRI"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "chestplate",
+  "toughness": 0,
+  "trait": {
+    "description": "Up to 12% less damage taken at 10 charges",
+    "id": "rhythm_chestplate",
+    "name": "Rhythm: takes less damage"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 7,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "lumberjacks_vest",
+      "name": "Lumberjack's Vest"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "sylvan_cuirass",
+      "name": "Sylvan Cuirass"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "capacity": 2,
+  "category": "standard",
+  "durability": 100,
+  "harvestTier": "stone",
+  "id": "stone_hatchet",
+  "job": "woodcutting",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 1000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 1
+  },
+  "name": "Stone Hatchet",
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "cobblestone",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "flint",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "stick",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "CF",
+      "CS",
+      " S"
+    ]
+  },
+  "runeSlots": 1,
+  "speed": 4,
+  "toolType": "axe",
+  "trait": {
+    "description": "Chops 15% faster, 100 durability",
+    "id": "stone_hatchet",
+    "name": "Mines faster · less durable"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 2,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "copper_axe",
+      "name": "Copper Axe"
+    }
+  ]
+}

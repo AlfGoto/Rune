@@ -1,0 +1,51 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 80,
+  "id": "lumberjacks_vest",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Lumberjack's Vest",
+  "protection": 3,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 6,
+        "id": "leather",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "stripped_oak_log",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "L L",
+      "SLS",
+      "LLL"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "chestplate",
+  "toughness": 0,
+  "trait": {
+    "description": "Up to 8% less damage taken at 10 charges",
+    "id": "rhythm_chestplate",
+    "name": "Rhythm: takes less damage"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 3,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "fellers_jerkin",
+      "name": "Feller's Jerkin"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 250,
+  "harvestTier": "iron",
+  "id": "magnetite_pickaxe",
+  "job": "mining",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 500,
+    "counts": "ores mined",
+    "enabled": true,
+    "maxBonus": 4
+  },
+  "name": "Magnetite Pickaxe",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "compass",
+        "type": "vanilla"
+      },
+      {
+        "count": 3,
+        "id": "raw_iron_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "RCR",
+      " R ",
+      " H "
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 6,
+  "toolType": "pickaxe",
+  "trait": {
+    "description": "Pulls drops from 4 blocks away",
+    "id": "magnetite_pickaxe",
+    "name": "Magnet: drops are pulled to your inventory"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 8,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "geode_pickaxe",
+      "name": "Geode Pickaxe"
+    }
+  ]
+}

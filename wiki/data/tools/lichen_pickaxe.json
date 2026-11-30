@@ -1,0 +1,67 @@
+{
+  "capacity": 7,
+  "category": "standard",
+  "durability": 131,
+  "harvestTier": "stone",
+  "id": "lichen_pickaxe",
+  "job": "mining",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 500,
+    "counts": "ores mined",
+    "enabled": true,
+    "maxBonus": 5
+  },
+  "name": "Lichen Pickaxe",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "glow_berries",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "glow_lichen",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "moss_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MLM",
+      "BHB"
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 4,
+  "toolType": "pickaxe",
+  "trait": {
+    "description": "10% faster there, light level 12",
+    "id": "lichen_pickaxe",
+    "name": "Affinity: Lush Caves · glows"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 6,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "worldpick",
+      "name": "Worldpick"
+    }
+  ]
+}

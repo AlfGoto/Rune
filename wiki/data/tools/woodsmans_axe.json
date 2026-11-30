@@ -1,0 +1,68 @@
+{
+  "capacity": 8,
+  "category": "standard",
+  "durability": 500,
+  "harvestTier": "iron",
+  "id": "woodsmans_axe",
+  "job": "woodcutting",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 1000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 6
+  },
+  "name": "Woodsman's Axe",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "flint_hatchet",
+        "name": "Flint Hatchet",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "iron_ingot",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "III",
+      "HA "
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 6,
+  "toolType": "axe",
+  "trait": {
+    "description": "500 durability",
+    "id": "woodsmans_axe",
+    "name": "Plain · very durable"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 5,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "flint_hatchet",
+      "name": "Flint Hatchet"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "heartwood_axe",
+      "name": "Heartwood Axe"
+    }
+  ]
+}

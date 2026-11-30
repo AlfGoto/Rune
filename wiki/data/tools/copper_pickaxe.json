@@ -1,0 +1,68 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 131,
+  "harvestTier": "stone",
+  "id": "copper_pickaxe",
+  "job": "mining",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 500,
+    "counts": "ores mined",
+    "enabled": true,
+    "maxBonus": 4
+  },
+  "name": "Copper Pickaxe",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "coal_pickaxe",
+        "name": "Coal Pickaxe",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "copper_ingot",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "CCC",
+      "HP "
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 4,
+  "toolType": "pickaxe",
+  "trait": {
+    "description": "Up to 30% faster as it oxidizes",
+    "id": "copper_pickaxe",
+    "name": "Faster as it oxidizes · wax locks the stage"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 4,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "coal_pickaxe",
+      "name": "Coal Pickaxe"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "redstone_pickaxe",
+      "name": "Redstone Pickaxe"
+    }
+  ]
+}

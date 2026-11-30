@@ -1,0 +1,45 @@
+{
+  "id": "echo_lens",
+  "job": "mining",
+  "name": "Echo Lens",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "amethyst_shard",
+        "type": "vanilla"
+      },
+      {
+        "count": 4,
+        "id": "echo_shard",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "tinted_glass",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "EAE",
+      "ETE"
+    ]
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 1,
+    "type": "job_level"
+  },
+  "usedBy": [
+    {
+      "id": "abyssal_helm",
+      "name": "Abyssal Helm"
+    },
+    {
+      "id": "echo_pickaxe",
+      "name": "Echo Pickaxe"
+    }
+  ]
+}

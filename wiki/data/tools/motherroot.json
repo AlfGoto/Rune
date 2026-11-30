@@ -1,0 +1,44 @@
+{
+  "capacity": 18,
+  "category": "relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "motherroot",
+  "job": "woodcutting",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 1000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Motherroot",
+  "rarity": "legendary",
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "axe",
+  "trait": {
+    "description": "Every Felled Tree regrows at once",
+    "id": "motherroot",
+    "name": "Every Felled Tree regrows at once (less XP)"
+  },
+  "unlock": {
+    "sources": [
+      {
+        "chancePercent": 0.5,
+        "job": "woodcutting",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/buried_treasure",
+        "via": "chest"
+      }
+    ],
+    "type": "found"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "grovewarden",
+      "name": "Grovewarden"
+    }
+  ]
+}
