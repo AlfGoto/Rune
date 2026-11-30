@@ -74,6 +74,7 @@ _lit('stick_dark', '281e0b', '493615', '684e1e', '896727')  # vanilla stick outl
 _lit('dark_handle', '0e0b06', '1f1710', '352a19', '4e3f27')
 _lit('pink_petals', 'a24d6f', 'd877a1', 'f0a0c6', 'ffd1e6')
 _lit('apple', '7a1515', 'c22a2a', 'e83c3c', 'ff7b7b')
+_lit('absorb', 'b07a00', 'e8b81a', 'ffd93a', 'fff29a')  # the yellow absorption heart
 _lit('star', 'c7b25a', 'f2e38a', 'fff6c2', 'ffffff')
 _lit('fang', '55524a', '9c988c', 'd6d2c4', 'f5f2ea')
 _lit('creaking_eye', 'c43d00', 'ff6a00', 'ffa040', 'ffd27a')

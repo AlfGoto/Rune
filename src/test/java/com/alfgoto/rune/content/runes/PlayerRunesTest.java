@@ -12,6 +12,7 @@ import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.jobs.LevelCurve;
+import com.alfgoto.rune.gameplay.playerrunes.AegisRune;
 import com.alfgoto.rune.gameplay.playerrunes.AttributeRunes;
 import com.alfgoto.rune.gameplay.playerrunes.DoubleJump;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerEffects;
@@ -140,6 +141,7 @@ class PlayerRunesTest {
     void thePlayerRunesNeverGoInArmor() {
         for (String id : List.of(
                 "vitality",
+                "aegis",
                 "resistance_fire",
                 "resistance_blast",
                 "resistance_projectile",
@@ -213,6 +215,91 @@ class PlayerRunesTest {
         playerLoadout.uninstall(player.getUniqueId(), 1);
         attributes.apply(player);
         assertEquals(base, player.getAttribute(Attribute.MOVEMENT_SPEED).getValue(), 1e-9);
+    }
+
+    // --- Aegis ---
+
+    private AegisRune aegis() {
+        // MockBukkit has no MAX_ABSORPTION attribute (a real server has it, base 0): the modifier is checked in game.
+        return new AegisRune(plugin, effects, new AegisRune.Settings(2, 2, 10, -1, 4));
+    }
+
+    @Test
+    void aegisIsRegisteredWithTheIssueValues() {
+        assertEquals(Rarity.RARE, rune("aegis").rarity());
+        assertEquals(7, rune("aegis").maxRank().getAsInt());
+        assertEquals(14, rune("aegis").effect().valueAt(7)); // 7 hearts
+        assertTrue(rune("aegis").job().isEmpty()); // general: in the Rune Cache pool
+        AegisRune.Settings settings = new AegisRune.Settings(2, 2, 10, -1, 4);
+        assertEquals(10, settings.delaySeconds(1));
+        assertEquals(4, settings.delaySeconds(7));
+        assertEquals(4, settings.delaySeconds(12)); // never below the minimum
+        assertEquals(7, settings.rankOf(14));
+    }
+
+    @Test
+    void aegisRankOneGivesOneHeartAfterTenSecondsAndNeverASecond() {
+        installOk("aegis", 1);
+        AegisRune aegis = aegis();
+        aegis.tick(player, 0);
+        assertEquals(0, player.getAbsorptionAmount());
+
+        aegis.tick(player, 199);
+        assertEquals(0, player.getAbsorptionAmount());
+        aegis.tick(player, 1); // 10 s
+        assertEquals(2, player.getAbsorptionAmount());
+        aegis.tick(player, 20 * 60); // a minute later: still the max
+        assertEquals(2, player.getAbsorptionAmount());
+    }
+
+    @Test
+    void aegisRankSevenRefillsOneHeartEveryFourSecondsUpToSeven() {
+        installOk("aegis", 7);
+        AegisRune aegis = aegis();
+        aegis.tick(player, 0);
+        for (int heart = 1; heart <= 7; heart++) {
+            aegis.tick(player, 79);
+            assertEquals((heart - 1) * 2, player.getAbsorptionAmount(), "before heart " + heart);
+            aegis.tick(player, 1); // 4 s
+            assertEquals(heart * 2, player.getAbsorptionAmount(), "heart " + heart);
+        }
+        aegis.tick(player, 400);
+        assertEquals(14, player.getAbsorptionAmount());
+    }
+
+    @Test
+    void aegisTimerKeepsRunningWhenTheHeartsAreTaken() {
+        installOk("aegis", 7);
+        AegisRune aegis = aegis();
+        aegis.tick(player, 0);
+        aegis.tick(player, 160);
+        assertEquals(4, player.getAbsorptionAmount());
+        player.setAbsorptionAmount(0); // hit
+        aegis.tick(player, 80);
+        assertEquals(2, player.getAbsorptionAmount());
+    }
+
+    @Test
+    void aegisLeavesAbsorptionAboveItsMaxAlone() {
+        installOk("aegis", 1); // max 1 heart
+        AegisRune aegis = aegis();
+        aegis.tick(player, 0);
+        player.setAbsorptionAmount(4); // golden apple
+        aegis.tick(player, 200);
+        assertEquals(4, player.getAbsorptionAmount());
+    }
+
+    @Test
+    void uninstallingAegisRemovesTheModifierAndItsAbsorption() {
+        installOk("aegis", 3);
+        AegisRune aegis = aegis();
+        aegis.tick(player, 0);
+        aegis.tick(player, 160);
+        assertEquals(2, player.getAbsorptionAmount());
+
+        playerLoadout.uninstall(player.getUniqueId(), 1);
+        aegis.tick(player, 20);
+        assertEquals(0, player.getAbsorptionAmount());
     }
 
     // --- Resistances ---

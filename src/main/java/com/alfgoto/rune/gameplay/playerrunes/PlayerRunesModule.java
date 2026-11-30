@@ -9,8 +9,8 @@ import com.google.auto.service.AutoService;
 import java.util.Set;
 
 /**
- * The effects of the general Player Runes (docs/player-runes.md): Vitality, Swiftness, the four Resistances and
- * Double Jump. The Runes themselves are registered by {@code content.runes.CorePlayerRunesModule}. Double Jump
+ * The effects of the general Player Runes (docs/player-runes.md): Vitality, Aegis, Swiftness, the four Resistances
+ * and Double Jump. The Runes themselves are registered by {@code content.runes.CorePlayerRunesModule}. Double Jump
  * numbers come from {@code runes.double_jump} in config.yml.
  */
 @AutoService(RuneModule.class)
@@ -21,6 +21,7 @@ public final class PlayerRunesModule implements RuneModule {
 
     private AttributeRunes attributes;
     private DoubleJump doubleJump;
+    private AegisRune aegis;
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
@@ -37,6 +38,12 @@ public final class PlayerRunesModule implements RuneModule {
         ctx.listen(attributes);
         server.getScheduler().runTaskTimer(ctx.plugin(), attributes, PERIOD_TICKS, PERIOD_TICKS);
 
+        AegisRune.Settings.from(ctx.config()).ifPresentOrElse(settings -> {
+            aegis = new AegisRune(ctx.plugin(), effects, settings);
+            ctx.listen(aegis);
+            server.getScheduler().runTaskTimer(ctx.plugin(), () -> aegis.run((int) PERIOD_TICKS), PERIOD_TICKS, PERIOD_TICKS);
+        }, () -> ctx.logger().severe("Config 'runes.aegis' needs base, per-rank, delay-base, delay-per-rank and delay-min numbers. Aegis does nothing."));
+
         ctx.listen(new ResistanceListener(effects));
 
         double upward = ctx.config().runeNumber("double_jump", "upward").orElseThrow();
@@ -50,6 +57,9 @@ public final class PlayerRunesModule implements RuneModule {
     public void disable() {
         if (attributes != null) {
             attributes.clear();
+        }
+        if (aegis != null) {
+            aegis.clear();
         }
         if (doubleJump != null) {
             doubleJump.clear();

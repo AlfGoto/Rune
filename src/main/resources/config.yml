@@ -406,6 +406,15 @@ runes:
     base: 2
     per-rank: 2
     max-rank: 5
+  # Aegis: max absorption in HP (2 HP = 1 heart), base + per-rank x (Rank - 1). Every delay seconds it adds
+  # 1 heart up to the max: delay = delay-base + delay-per-rank x (Rank - 1), never below delay-min (seconds).
+  aegis:
+    base: 2
+    per-rank: 2
+    max-rank: 7
+    delay-base: 10
+    delay-per-rank: -1
+    delay-min: 4
   # Resistances: % less damage of one type. The total of a type is capped at 80% in code.
   resistance_fire:
     base: 8

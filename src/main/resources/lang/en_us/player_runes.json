@@ -1,7 +1,9 @@
 {
   "rune.item.vitality": "Vitality",
   "rune.item.vitality.desc": "Adds {hearts} hearts of max health",
-  "rune.item.resistance_fire": "Resistance: Fire",
+  "rune.item.aegis": "Aegis",
+  "rune.item.aegis.desc": "Up to {hearts} absorption hearts, one more every {delay} s",
+  "rune.item.resistance_fire":"Resistance: Fire",
   "rune.item.resistance_fire.desc": "Takes {value}% less fire and lava damage",
   "rune.item.resistance_blast": "Resistance: Blast",
   "rune.item.resistance_blast.desc": "Takes {value}% less explosion damage",
