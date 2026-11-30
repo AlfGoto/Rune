@@ -252,13 +252,7 @@ def main():
     else:
         print('MC_ASSETS not set or generic_54.png missing: menu backgrounds skipped')
     lines += blueprint_files()  # last: reads the item textures written above
-    listed = os.path.join(ROOT, 'files.txt')
-    have = set(open(listed).read().split())
-    missing = [l for l in lines if l not in have]
-    if missing:
-        with open(listed, 'a') as f:
-            f.write('\n'.join(missing) + '\n')
-    print('%d files written, %d new lines in files.txt' % (len(lines), len(missing)))
+    print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
 
 
 if __name__ == '__main__':

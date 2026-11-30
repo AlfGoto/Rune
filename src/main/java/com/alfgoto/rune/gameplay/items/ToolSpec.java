@@ -20,7 +20,6 @@ import org.jspecify.annotations.Nullable;
  * @param capacityModifier added to the Capacity (negative = drawback)
  * @param traitValues the named values the Trait description can use (see {@link #described}), by name
  * @param particles what a Relic shows around the player while held in the main hand (empty for none)
- * @param particles what a Relic shows around the player while held in the main hand (empty for none)
  */
 public record ToolSpec(
         int tierOffset,
