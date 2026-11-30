@@ -13,6 +13,7 @@ import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolMastery;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.ToolStats;
+import com.alfgoto.rune.text.Rarity;
 import com.alfgoto.rune.visuals.lore.LoreLines;
 import com.google.auto.service.AutoService;
 import com.google.gson.JsonArray;
@@ -185,7 +186,7 @@ public final class GearExporter implements WikiExporter {
                 category = "relic";
             } else if (relicsConsumed >= 1) {
                 category = "fused_relic";
-            } else if (item.rarity().ordinal() == com.alfgoto.rune.text.Rarity.LEGENDARY.ordinal()) {
+            } else if (item.rarity() == Rarity.LEGENDARY) {
                 category = "craftable_legendary";
             } else {
                 category = "standard";
@@ -216,22 +217,20 @@ public final class GearExporter implements WikiExporter {
             trait.addProperty("name", context.text("rune.trait." + traitId, traitId));
             String key = "rune.trait." + traitId + ".desc";
             if (context.english().has(key)) {
-                String description = fill(context.english().get(key).getAsString(), values);
-                if (description != null) {
-                    trait.addProperty("description", description);
-                }
+                trait.addProperty("description", fill(traitId, context.english().get(key).getAsString(), values));
             }
             json.add("trait", trait);
         }
 
-        /** The template with each placeholder replaced like the tooltip does, or null if a value is missing. */
-        private static String fill(String template, Map<String, Double> values) {
+        /** The template with each placeholder replaced like the tooltip does. A missing value fails the export. */
+        private static String fill(String traitId, String template, Map<String, Double> values) {
             Matcher m = PLACEHOLDER.matcher(template);
             StringBuilder out = new StringBuilder();
             while (m.find()) {
                 Double value = values.get(m.group(1));
                 if (value == null) {
-                    return null;
+                    throw new IllegalStateException(
+                            "Trait " + traitId + " has no value for placeholder " + m.group(1));
                 }
                 m.appendReplacement(out, Matcher.quoteReplacement(LoreLines.number(value)));
             }

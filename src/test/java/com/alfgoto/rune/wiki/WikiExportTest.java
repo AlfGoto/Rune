@@ -156,4 +156,27 @@ class WikiExportTest {
         assertEquals("common", rarities.get(0).getAsJsonObject().get("id").getAsString());
         assertEquals("legendary", rarities.get(4).getAsJsonObject().get("id").getAsString());
     }
+
+    private static java.util.Set<String> ids(JsonObject gear, String field) {
+        java.util.Set<String> out = new java.util.HashSet<>();
+        for (var ref : gear.getAsJsonArray(field)) {
+            out.add(ref.getAsJsonObject().get("id").getAsString());
+        }
+        return out;
+    }
+
+    @Test
+    void ironboundPickaxeUpgradesFromFlintIntoObsidian() throws IOException {
+        JsonObject ironbound = json(WikiExport.render(WikiExport.defaultConfig()), "tools/ironbound_pickaxe.json");
+
+        assertEquals(java.util.Set.of("flint_pickaxe"), ids(ironbound, "upgradesFrom"));
+        assertTrue(ids(ironbound, "upgradesInto").contains("obsidian_pickaxe"));
+    }
+
+    @Test
+    void worldheartConsumesWardenPickaxeAndStarbreaker() throws IOException {
+        JsonObject worldheart = json(WikiExport.render(WikiExport.defaultConfig()), "tools/worldheart.json");
+
+        assertTrue(ids(worldheart, "upgradesFrom").containsAll(java.util.Set.of("warden_pickaxe", "starbreaker")));
+    }
 }
