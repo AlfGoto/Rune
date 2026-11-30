@@ -1,0 +1,73 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "ender_pickaxe",
+  "job": "mining",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 500,
+    "counts": "ores mined",
+    "enabled": true,
+    "maxBonus": 10
+  },
+  "name": "Ender Pickaxe",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "geode_pickaxe",
+        "name": "Geode Pickaxe",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "ender_chest",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "ender_eye",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "shulker_shell",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "ESE",
+      "BPB",
+      " C "
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "pickaxe",
+  "trait": {
+    "description": "Drops go to your Ender Chest",
+    "id": "ender_pickaxe",
+    "name": "Drops go to your Ender Chest"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 22,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "geode_pickaxe",
+      "name": "Geode Pickaxe"
+    }
+  ],
+  "upgradesInto": []
+}

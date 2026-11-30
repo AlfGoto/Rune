@@ -8,7 +8,9 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import java.io.IOException;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 
@@ -155,5 +157,28 @@ class WikiExportTest {
         }
         assertEquals("common", rarities.get(0).getAsJsonObject().get("id").getAsString());
         assertEquals("legendary", rarities.get(4).getAsJsonObject().get("id").getAsString());
+    }
+
+    private static Set<String> ids(JsonObject gear, String field) {
+        Set<String> out = new HashSet<>();
+        for (var ref : gear.getAsJsonArray(field)) {
+            out.add(ref.getAsJsonObject().get("id").getAsString());
+        }
+        return out;
+    }
+
+    @Test
+    void ironboundPickaxeUpgradesFromFlintIntoObsidian() throws IOException {
+        JsonObject ironbound = json(WikiExport.render(WikiExport.defaultConfig()), "tools/ironbound_pickaxe.json");
+
+        assertEquals(Set.of("flint_pickaxe"), ids(ironbound, "upgradesFrom"));
+        assertTrue(ids(ironbound, "upgradesInto").contains("obsidian_pickaxe"));
+    }
+
+    @Test
+    void worldheartConsumesWardenPickaxeAndStarbreaker() throws IOException {
+        JsonObject worldheart = json(WikiExport.render(WikiExport.defaultConfig()), "tools/worldheart.json");
+
+        assertTrue(ids(worldheart, "upgradesFrom").containsAll(Set.of("warden_pickaxe", "starbreaker")));
     }
 }

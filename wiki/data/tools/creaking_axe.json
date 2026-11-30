@@ -1,0 +1,53 @@
+{
+  "capacity": 18,
+  "category": "relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "creaking_axe",
+  "job": "woodcutting",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 1000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Creaking Axe",
+  "rarity": "legendary",
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "axe",
+  "trait": {
+    "description": "Freezes mobs you look at within 24 blocks",
+    "id": "creaking_axe",
+    "name": "While held, hostile mobs you look at freeze"
+  },
+  "unlock": {
+    "sources": [
+      {
+        "chancePercent": 0.05,
+        "job": "woodcutting",
+        "minJobLevel": 25,
+        "structure": "abandoned_camp_pale_garden",
+        "table": "minecraft:chests/abandoned_camp_common_chest",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 0.2,
+        "job": "woodcutting",
+        "minJobLevel": 25,
+        "structure": "abandoned_camp_pale_garden",
+        "table": "minecraft:chests/abandoned_camp_secret_chest",
+        "via": "chest"
+      }
+    ],
+    "type": "found"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "grovewarden",
+      "name": "Grovewarden"
+    }
+  ]
+}

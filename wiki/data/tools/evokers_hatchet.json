@@ -1,0 +1,44 @@
+{
+  "capacity": 18,
+  "category": "relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "evokers_hatchet",
+  "job": "woodcutting",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 1000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Evoker's Hatchet",
+  "rarity": "legendary",
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "axe",
+  "trait": {
+    "description": "Fang line of 12 blocks, 8 s cooldown",
+    "id": "evokers_hatchet",
+    "name": "Right-click: a line of evoker fangs fells trees and hurts mobs"
+  },
+  "unlock": {
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "woodcutting",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/woodland_mansion",
+        "via": "chest"
+      }
+    ],
+    "type": "found"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "worldfeller",
+      "name": "Worldfeller"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "id": "legendary_core",
+  "job": "mining",
+  "name": "Legendary Core",
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 4,
+        "id": "diamond_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "dragon_head",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "echo_shard",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "nether_star",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "netherite_ingot",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "DND",
+      "EHE",
+      "DID"
+    ]
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 1,
+    "type": "job_level"
+  },
+  "usedBy": [
+    {
+      "id": "briseroc",
+      "name": "Briseroc"
+    },
+    {
+      "id": "crown_of_the_depths",
+      "name": "Crown of the Depths"
+    },
+    {
+      "id": "crown_of_the_grove",
+      "name": "Crown of the Grove"
+    },
+    {
+      "id": "elder_axe",
+      "name": "Elder Axe"
+    },
+    {
+      "id": "elders_bark",
+      "name": "Elder's Bark"
+    },
+    {
+      "id": "grovewarden",
+      "name": "Grovewarden"
+    },
+    {
+      "id": "heart_of_the_mountain",
+      "name": "Heart of the Mountain"
+    },
+    {
+      "id": "roots_of_the_world",
+      "name": "Roots of the World"
+    },
+    {
+      "id": "stags_hooves",
+      "name": "Stag's Hooves"
+    },
+    {
+      "id": "step_of_the_chasm",
+      "name": "Step of the Chasm"
+    },
+    {
+      "id": "treetop_stride",
+      "name": "Treetop Stride"
+    },
+    {
+      "id": "worldfeller",
+      "name": "Worldfeller"
+    },
+    {
+      "id": "worldheart",
+      "name": "Worldheart"
+    },
+    {
+      "id": "worldpick",
+      "name": "Worldpick"
+    },
+    {
+      "id": "yggdrasil",
+      "name": "Yggdrasil"
+    }
+  ]
+}

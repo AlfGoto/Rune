@@ -1,0 +1,67 @@
+{
+  "capacity": 10,
+  "category": "standard",
+  "durability": 1561,
+  "harvestTier": "diamond",
+  "id": "prismarine_pickaxe",
+  "job": "mining",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 500,
+    "counts": "ores mined",
+    "enabled": true,
+    "maxBonus": 7
+  },
+  "name": "Prismarine Pickaxe",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gem_setting",
+        "name": "Gem Setting",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "nautilus_shell",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "prismarine",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "PNP",
+      "DGD"
+    ]
+  },
+  "runeSlots": 3,
+  "speed": 8,
+  "toolType": "pickaxe",
+  "trait": {
+    "description": "10% faster there, no water or air penalty",
+    "id": "prismarine_pickaxe",
+    "name": "Affinity: Ocean · no water or air mining penalty"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 14,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "worldpick",
+      "name": "Worldpick"
+    }
+  ]
+}

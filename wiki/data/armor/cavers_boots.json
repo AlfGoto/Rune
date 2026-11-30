@@ -1,0 +1,67 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 195,
+  "id": "cavers_boots",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Caver's Boots",
+  "protection": 1,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "miners_boots",
+        "name": "Miner's Boots",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_lining",
+        "name": "Reinforced Lining",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "iron_ingot",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "slime_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "IBI",
+      "SR "
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "boots",
+  "toughness": 0,
+  "trait": {
+    "description": "Stronger the deeper you go: 0% at Y 64, 100% at Y -64",
+    "id": "mining_fall_reduction",
+    "name": "Depth landing"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 7,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "miners_boots",
+      "name": "Miner's Boots"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "drillers_boots",
+      "name": "Driller's Boots"
+    }
+  ]
+}

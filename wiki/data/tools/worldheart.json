@@ -1,0 +1,84 @@
+{
+  "capacity": 18,
+  "category": "fused_relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "worldheart",
+  "job": "mining",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 500,
+    "counts": "ores mined",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Worldheart",
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "starbreaker",
+        "name": "Starbreaker",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "warden_pickaxe",
+        "name": "Warden Pickaxe",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "heavy_core",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NWN",
+      "CHC",
+      "BSB"
+    ]
+  },
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "pickaxe",
+  "trait": {
+    "description": "Wide tunnel, sonar on every ore, click pulls ores",
+    "id": "worldheart",
+    "name": "Mines 5×5 with no speed loss · every ore mined pings a 24-block sonar · right-click: pulls every outlined ore within 16 blocks into your inventory"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 25,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "starbreaker",
+      "name": "Starbreaker"
+    },
+    {
+      "id": "warden_pickaxe",
+      "name": "Warden Pickaxe"
+    }
+  ],
+  "upgradesInto": []
+}

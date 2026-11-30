@@ -1,0 +1,68 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "chorus_axe",
+  "job": "woodcutting",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 1000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 10
+  },
+  "name": "Chorus Axe",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 4,
+        "id": "chorus_flower",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "shulker_shell",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "FSF",
+      "DPD",
+      "FSF"
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "axe",
+  "trait": {
+    "description": "10% faster there, Slow Falling",
+    "id": "chorus_axe",
+    "name": "Affinity: End · Slow Falling there · shulker bullets cannot lift you"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "yggdrasil",
+      "name": "Yggdrasil"
+    }
+  ]
+}
