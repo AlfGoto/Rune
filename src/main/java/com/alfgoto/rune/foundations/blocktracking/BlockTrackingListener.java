@@ -43,7 +43,9 @@ public final class BlockTrackingListener implements Listener {
             Material.BIG_DRIPLEAF,
             Material.BIG_DRIPLEAF_STEM,
             Material.CHORUS_PLANT,
-            Material.CHORUS_FLOWER);
+            Material.CHORUS_FLOWER,
+            Material.TORCHFLOWER,
+            Material.PITCHER_PLANT);
 
     private final BlockTracker tracker;
 

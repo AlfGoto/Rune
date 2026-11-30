@@ -11,15 +11,25 @@ import org.bukkit.Material;
 import org.bukkit.Tag;
 
 /**
- * Block → Job mapping for Mining and Woodcutting, from {@code docs/jobs/mining.md} and
- * {@code docs/jobs/woodcutting.md}. The XP per block lives in the config ({@code jobs.block-xp}).
+ * Block → Job mapping for Mining, Woodcutting and Farming, from {@code docs/jobs/mining.md},
+ * {@code docs/jobs/woodcutting.md} and {@code docs/jobs/farming.md}. The XP per block lives in the config ({@code jobs.block-xp}).
  *
  * <p>The block decides the Job, never the tool: {@link #jobIdOf} starts from the vanilla tool tags, with
  * carve-outs (axe crops → Farming, bee nests → Ranching) and additions (leaves → Woodcutting).
- * Jobs that do not exist yet (Excavation, Farming, Ranching) simply give nothing for now.
+ * Jobs that do not exist yet (Excavation, Ranching) simply give nothing for now.
  * A block with no XP value in the config gives no Job XP.
  */
 public final class CoreBlockActions {
+
+    /** Age crops owned by Farming (a Harvest is one broken at its last stage; see {@code BlockXpRules}). */
+    static final Set<Material> FARMING_CROPS = Set.of(
+            Material.WHEAT,
+            Material.CARROTS,
+            Material.POTATOES,
+            Material.BEETROOTS,
+            Material.NETHER_WART,
+            Material.TORCHFLOWER,
+            Material.PITCHER_PLANT);
 
     /** Axe-tag blocks owned by Farming (crops). */
     static final Set<Material> FARMING_CARVE_OUTS = Set.of(
@@ -42,6 +52,9 @@ public final class CoreBlockActions {
 
     /** The id of the Job that owns this block, if any. */
     public static Optional<String> jobIdOf(Material material) {
+        if (FARMING_CROPS.contains(material)) {
+            return Optional.of("farming");
+        }
         if (Tag.LEAVES.isTagged(material) || WOODCUTTING_ADDITIONS.contains(material)) {
             return Optional.of("woodcutting");
         }

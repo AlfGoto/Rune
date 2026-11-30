@@ -8,7 +8,7 @@ import com.alfgoto.rune.gameplay.jobs.JobsModule;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 
-/** Puts Mining and Woodcutting into the shared Job registry. */
+/** Puts Mining, Woodcutting and Farming into the shared Job registry. */
 @AutoService(RuneModule.class)
 public final class CoreJobsModule implements RuneModule {
 

@@ -9,7 +9,6 @@ public final class PlannedJobs {
             "mining",
             "excavation",
             "woodcutting",
-            "farming",
             "ranching",
             "fishing",
             "combat",
