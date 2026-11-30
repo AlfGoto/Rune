@@ -3,7 +3,7 @@
   "rune.item.vitality.desc": "Ajoute {hearts} cœurs de vie maximale",
   "rune.item.aegis": "Égide",
   "rune.item.aegis.desc": "{hearts} cœurs d'absorption max, +1 toutes les {delay} s",
-  "rune.item.resistance_fire":"Résistance : Feu",
+  "rune.item.resistance_fire": "Résistance : Feu",
   "rune.item.resistance_fire.desc": "Subit {value} % de dégâts de feu et de lave en moins",
   "rune.item.resistance_blast": "Résistance : Explosions",
   "rune.item.resistance_blast.desc": "Subit {value} % de dégâts d'explosion en moins",
