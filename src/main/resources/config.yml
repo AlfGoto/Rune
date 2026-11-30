@@ -309,6 +309,7 @@ structure-loot:
   # share the 3 camp tables, so structure: abandoned_camp_pale_garden keeps the Creaking Axe to the Pale Garden camp.
   - {table: "minecraft:chests/abandoned_camp_secret_chest", item: timberfall, chance: 0.002, job: woodcutting, min-level: 25}
   - {table: "minecraft:chests/abandoned_camp_secret_chest", item: creaking_axe, chance: 0.002, job: woodcutting, min-level: 25, structure: abandoned_camp_pale_garden}
+  - {table: "minecraft:chests/abandoned_camp_secret_chest", blueprint: crown_of_the_grove, chance: 0.01, job: woodcutting, min-level: 20}
   - {table: "minecraft:chests/abandoned_camp_common_chest", item: creaking_axe, chance: 0.0005, job: woodcutting, min-level: 25, structure: abandoned_camp_pale_garden}
   # Test entries: no vanilla chest uses this key, so only /rune debug loot-chest rune:test_chest gives them.
   - {table: "rune:test_chest", item: test_item, chance: 1.0, job: mining, min-level: 25}
