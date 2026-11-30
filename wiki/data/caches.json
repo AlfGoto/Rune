@@ -3,6 +3,10 @@
     "dropRarity": "common",
     "jobBias": 0.6,
     "perJob": {
+      "farming": {
+        "maxChancePercent": 0.075,
+        "minChancePercent": 0.025
+      },
       "mining": {
         "maxChancePercent": 5,
         "minChancePercent": 0.0025
