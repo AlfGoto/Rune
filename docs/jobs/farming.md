@@ -235,7 +235,7 @@ Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json` and
 - 10 worn layers: `rune:farming_<rarity>` × (humanoid, humanoid_leggings), wired through the `equippable` asset like the other armor sets.
 
 ### Runes (new layers, `tools/texture-gen/v3/runes.py`)
-- Logos (8×8 symbol): **Sweep** (a curved blade with a wide arc), **Bloom** (a sprout in a glowing ring), **Harvest Wave** (a wheat ear with wave lines). Replant already has its sapling logo.
+- Logos (8×8 symbol): **Sweep** (a curved blade with a wide arc), **Bloom** (a plant with bright green bone-meal particles), **Harvest Wave** (a wheat ear inside a blue ring, with a radius line). Replant already has its sapling logo.
 - Sockets (`VARIANTS`) for Specialist: wheat, carrot, potato, beetroot, pumpkin, melon, nether wart, sugar cane, cactus, bamboo, cocoa, berries; and for Affinity: Mushroom Fields (the other Places have theirs or reuse an existing socket until the generator runs).
 - Rank numerals: nothing new. Max Ranks to bake in `RUNES`: Sweep IV, Bloom III, Harvest Wave III.
 
