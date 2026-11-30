@@ -1,14 +1,18 @@
 ## How to test
-<!-- The only part Alfred reads. Step by step, for someone who remembers no command.
-     Every command written out in full, ready to copy, then → what he should see.
+<!-- The only part Alfred reads. Rules: CLAUDE.md, "How to test".
+     - No server steps: he knows /preview and how to join. He is op and in Survival: don't say it.
+     - One command per line, alone, ready to copy. Then → what he should see.
+     - Runes: /rune give rune <id> <rank>, then install them from the Loadout menu. Never /rune debug install.
+     - The action, not the setup ("Mine an iron ore", not "/setblock ... then mine it").
      Check each step works on this branch (item exists, Rune fits, Capacity, slots, Harvest Tier). -->
 
-**Start the server**
-- [ ] Comment `/preview` on this PR. Wait for the 🟢 **Preview live** comment (a few minutes).
-- [ ] Minecraft → Multiplayer → Direct Connection → `impairment-weakness.tun.ply.gg`. Accept the resource pack. (You are op.)
+**Get the gear**
+- [ ] `/rune give <item id>`
+- [ ] `/rune give rune <rune id> <rank>`
+- [ ] Right-click the item in your inventory → click the Rune in the satchel → it sits in a socket
 
 **Test**
-- [ ] `/command ...` → what you should see
+- [ ] The action to do → what you should see
 
 **Can't test in game**
 <!-- What can't be tested, and why. Or remove this block. -->
