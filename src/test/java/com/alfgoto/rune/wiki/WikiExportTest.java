@@ -47,10 +47,10 @@ class WikiExportTest {
 
     @Test
     void plannedJobsOnlyHaveIdAndName() throws IOException {
-        JsonObject excavation = json(WikiExport.render(WikiExport.defaultConfig()), "jobs/excavation.json");
+        JsonObject excavation = json(WikiExport.render(WikiExport.defaultConfig()), "jobs/farming.json");
 
         assertEquals("planned", excavation.get("status").getAsString());
-        assertEquals("Excavation", excavation.get("name").getAsString());
+        assertEquals("Farming", excavation.get("name").getAsString());
         assertFalse(excavation.has("blockXp"));
     }
 
