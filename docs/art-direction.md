@@ -112,7 +112,7 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 | Veinminer | Legendary | III | diamond vein |
 | Great Fell | Legendary | III | three trees |
 | Vitality | Rare | V | red heart |
-| Aegis | Rare | VII | round gold buckler with a yellow absorption-heart centre |
+| Aegis | Rare | VII | yellow absorption heart (same shape as Vitality, gold instead of red) |
 | Resistance: <damage type> | Uncommon | V | iron-rimmed shield with a socket: fire = flame, blast = redstone, projectile = flint, fall = breeze |
 | Swiftness | Uncommon | V | double chevron in Swiftness-potion blue |
 | Double Jump | Epic | I | two white up-chevrons over a breeze puff |

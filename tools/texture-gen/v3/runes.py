@@ -206,8 +206,8 @@ RUNES = {
     # ---- General Player Runes (docs/player-runes.md); Swiftness and Double Jump move to Agility later
     'vitality': ('Vitality', 'rare', 5, 'apple', None, [
         '.HX..HX.', 'HHXXHXXD', 'HXXXXXXD', 'HXXXXXXD', '.XXXXXD.', '..XXXD..', '...XD...', '........']),
-    'aegis': ('Aegis', 'rare', 7, 'gold', 'absorb', [
-        '..HXXX..', '.HXXXXD.', 'HXhhXhhD', 'HXhhhhhD', 'HXXhhhXD', '.HXXhXD.', '..DDDD..', '........']),
+    'aegis': ('Aegis', 'rare', 7, 'absorb', None, [  # yellow absorption heart (Vitality's heart, in gold)
+        '.HX..HX.', 'HHXXHXXD', 'HXXXXXXD', 'HXXXXXXD', '.XXXXXD.', '..XXXD..', '...XD...', '........']),
     'resistance': ('Resistance: <damage type>', 'uncommon', 5, 'iron', None, [
         'HHHXXXXD', 'HSSSSSSD', 'HSSSSSSD', 'HSSSSSSD', '.HSSSSD.', '.HXSSXD.', '..HXXD..', '...XD...']),
     'swiftness': ('Swiftness', 'uncommon', 5, 'diamond', None, [
