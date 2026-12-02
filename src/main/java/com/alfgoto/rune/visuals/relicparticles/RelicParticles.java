@@ -47,6 +47,9 @@ public final class RelicParticles implements Runnable {
 
     @Override
     public void run() {
+        if (!plugin.getConfig().getBoolean(RelicParticlesModule.ENABLED, true)) {
+            return;
+        }
         for (Player player : plugin.getServer().getOnlinePlayers()) {
             pulse(player);
         }

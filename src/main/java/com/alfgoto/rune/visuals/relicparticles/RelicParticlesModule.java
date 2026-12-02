@@ -10,7 +10,8 @@ import org.bukkit.configuration.ConfigurationSection;
 
 /**
  * Starts the Relic particle task (config {@code visuals.relic-particles}): one task for the whole server.
- * With {@code enabled: false} no task starts, so no Relic shows particles (applies after /reload or restart).
+ * The task always runs and checks {@code enabled} on every pulse, so {@code false} stops all Relic particles
+ * after /reload.
  */
 @AutoService(RuneModule.class)
 public final class RelicParticlesModule implements RuneModule {
@@ -27,9 +28,6 @@ public final class RelicParticlesModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         ConfigurationSection config = ctx.plugin().getConfig();
-        if (!config.getBoolean(ENABLED, true)) {
-            return;
-        }
         long interval = Math.max(1, config.getLong(INTERVAL_TICKS, DEFAULT_INTERVAL));
         var task = new RelicParticles(ctx.plugin(), ctx.get(ItemRegistry.class));
         ctx.plugin().getServer().getScheduler().runTaskTimer(ctx.plugin(), task, interval, interval);

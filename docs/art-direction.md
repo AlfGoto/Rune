@@ -157,7 +157,7 @@ All textures of the Excavation Job, same rules as Mining and Woodcutting. Genera
 - **Job icons**: `` Excavation = iron shovel (blade upper right), `` Agility = iron boot with a feather (8×8, same ramp as the pickaxe and axe). Agility also has a locked menu icon (`menu_locked_agility`).
 
 ## Relic animations (2026-11-30)
-Every Relic and Fused Relic (9) has an **animated texture** and **particles while held**.
+Every Relic and Fused Relic (9) has **particles while held**. The **animated texture** is planned: the strips are not generated yet (`tools/texture-gen/export_all.py`).
 
 **Texture.** Vanilla animation: a vertical strip of 16×16 frames + a `.mcmeta` next to the PNG.
 - Frame 0 = the still texture. 6 frames, `frametime: 5` (30-tick loop), `interpolate: false`.
