@@ -48,7 +48,8 @@ public final class ExcavationFindsModule implements RuneModule {
         // Paper base, like the Components. The model is assets/rune/items/<id>.json.
         items.register(new RuneItem(id, rarity, Material.PAPER, id));
         ConfigurationSection section = config == null ? null : config.getConfigurationSection(id);
-        if (section == null || !(section.get("chance") instanceof Number chance) || chance.doubleValue() < 0) {
+        if (section == null || !(section.get("chance") instanceof Number chance) || chance.doubleValue() < 0
+                || chance.doubleValue() > 1) {
             ctx.logger().severe("Config 'finds." + id + ".chance' must be a number from 0 to 1. This Find never drops.");
             return;
         }

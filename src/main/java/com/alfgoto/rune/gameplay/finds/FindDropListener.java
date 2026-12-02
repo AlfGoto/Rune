@@ -7,6 +7,7 @@ import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import java.util.List;
 import java.util.function.DoubleSupplier;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -48,6 +49,9 @@ public final class FindDropListener implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onBreak(RuneBlockBreakEvent event) {
         Block block = event.block();
+        if (event.player().getGameMode() == GameMode.CREATIVE) {
+            return; // creative breaks drop nothing
+        }
         if (tracker.has(block, BlockTag.PLACED) || tracker.has(block, BlockTag.FLUID)) {
             return; // player-made blocks never give a Find
         }

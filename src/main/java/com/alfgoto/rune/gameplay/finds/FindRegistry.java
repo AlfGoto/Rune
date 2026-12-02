@@ -1,7 +1,6 @@
 package com.alfgoto.rune.gameplay.finds;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -16,10 +15,6 @@ public final class FindRegistry {
         if (finds.putIfAbsent(def.id(), def) != null) {
             throw new IllegalStateException("Find '" + def.id() + "' is registered twice");
         }
-    }
-
-    public Collection<FindDef> all() {
-        return finds.values();
     }
 
     public boolean isFind(String id) {
