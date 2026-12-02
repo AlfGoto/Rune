@@ -214,6 +214,22 @@ jobs:
     WARPED_HYPHAE: 4
     STRIPPED_WARPED_STEM: 4
     STRIPPED_WARPED_HYPHAE: 4
+    # Excavation: shovel blocks (docs/jobs/excavation.md). Suspicious sand / gravel are not listed: 0 XP with a shovel.
+    DIRT: 0.1
+    COARSE_DIRT: 0.1
+    ROOTED_DIRT: 0.1
+    GRASS_BLOCK: 0.3
+    SAND: 0.2
+    RED_SAND: 0.2
+    GRAVEL: 0.2
+    MUD: 0.2
+    SNOW_BLOCK: 0.2
+    SOUL_SAND: 0.2
+    SOUL_SOIL: 0.2
+    MUDDY_MANGROVE_ROOTS: 0.2
+    PODZOL: 0.4
+    MYCELIUM: 0.4
+    CLAY: 3
 account:
   level-curve:
     # XP to next Account Level = base * level ^ exponent

@@ -1,6 +1,7 @@
 {
   "rune.job.mining": "Mining",
   "rune.job.woodcutting": "Woodcutting",
+  "rune.job.excavation.desc": "Dig dirt, sand, gravel, clay and other natural shovel blocks.",
   "rune.job.mining.desc": "Break stone, ores and other natural pickaxe blocks.",
   "rune.job.woodcutting.desc": "Cut logs, wood and leaves.",
   "rune.command.xp.header": "Job XP of %s",

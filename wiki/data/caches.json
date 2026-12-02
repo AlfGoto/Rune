@@ -3,6 +3,10 @@
     "dropRarity": "common",
     "jobBias": 0.6,
     "perJob": {
+      "excavation": {
+        "maxChancePercent": 0.15,
+        "minChancePercent": 0.005
+      },
       "mining": {
         "maxChancePercent": 5,
         "minChancePercent": 0.0025

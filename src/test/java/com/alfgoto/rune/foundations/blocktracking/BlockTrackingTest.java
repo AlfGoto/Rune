@@ -169,6 +169,34 @@ class BlockTrackingTest {
         return tracker.tags(block);
     }
 
+    /** The listener only checks the entity type, so a bare proxy is enough. */
+    private static org.bukkit.entity.FallingBlock fallingBlock() {
+        return (org.bukkit.entity.FallingBlock) java.lang.reflect.Proxy.newProxyInstance(
+                BlockTrackingTest.class.getClassLoader(),
+                new Class<?>[] {org.bukkit.entity.FallingBlock.class},
+                (proxy, method, args) -> null);
+    }
+
+    @Test
+    void aLandedFallingBlockIsTaggedPlaced() {
+        Block sand = world.getBlockAt(0, 65, 0);
+        sand.setType(Material.SAND);
+        var falling = fallingBlock();
+        listener.onFallingBlock(new org.bukkit.event.entity.EntityChangeBlockEvent(
+                falling, sand, Material.SAND.createBlockData()));
+        assertEquals(Set.of(BlockTag.PLACED), tracker.tags(sand));
+    }
+
+    @Test
+    void aFallingBlockLeavingItsSpotClearsTheTag() {
+        Block sand = world.getBlockAt(0, 65, 0);
+        tracker.add(sand, BlockTag.PLACED);
+        var falling = fallingBlock();
+        listener.onFallingBlock(new org.bukkit.event.entity.EntityChangeBlockEvent(
+                falling, sand, Material.AIR.createBlockData()));
+        assertTrue(tracker.tags(sand).isEmpty());
+    }
+
     @Test
     void strippingANaturalLogKeepsItUntagged() {
         Block log = world.getBlockAt(0, 65, 0);

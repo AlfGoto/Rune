@@ -1,5 +1,810 @@
 {
+  "accountRate": 0.7,
+  "blockXp": {
+    "clay": 3,
+    "coarse_dirt": 0.1,
+    "dirt": 0.1,
+    "grass_block": 0.3,
+    "gravel": 0.2,
+    "mud": 0.2,
+    "muddy_mangrove_roots": 0.2,
+    "mycelium": 0.4,
+    "podzol": 0.4,
+    "red_sand": 0.2,
+    "rooted_dirt": 0.1,
+    "sand": 0.2,
+    "snow_block": 0.2,
+    "soul_sand": 0.2,
+    "soul_soil": 0.2
+  },
+  "description": "Dig dirt, sand, gravel, clay and other natural shovel blocks.",
   "id": "excavation",
+  "levels": [
+    {
+      "level": 1,
+      "totalXp": 0,
+      "xpToNext": 50
+    },
+    {
+      "level": 2,
+      "totalXp": 50,
+      "xpToNext": 123.1144
+    },
+    {
+      "level": 3,
+      "totalXp": 173.1144,
+      "xpToNext": 208.5584
+    },
+    {
+      "level": 4,
+      "totalXp": 381.6728,
+      "xpToNext": 303.1433
+    },
+    {
+      "level": 5,
+      "totalXp": 684.8161,
+      "xpToNext": 405.1641
+    },
+    {
+      "level": 6,
+      "totalXp": 1089.9803,
+      "xpToNext": 513.531
+    },
+    {
+      "level": 7,
+      "totalXp": 1603.5112,
+      "xpToNext": 627.4765
+    },
+    {
+      "level": 8,
+      "totalXp": 2230.9877,
+      "xpToNext": 746.4264
+    },
+    {
+      "level": 9,
+      "totalXp": 2977.4141,
+      "xpToNext": 869.9319
+    },
+    {
+      "level": 10,
+      "totalXp": 3847.346,
+      "xpToNext": 997.6312
+    },
+    {
+      "level": 11,
+      "totalXp": 4844.9772,
+      "xpToNext": 1129.225
+    },
+    {
+      "level": 12,
+      "totalXp": 5974.2022,
+      "xpToNext": 1264.4615
+    },
+    {
+      "level": 13,
+      "totalXp": 7238.6638,
+      "xpToNext": 1403.125
+    },
+    {
+      "level": 14,
+      "totalXp": 8641.7888,
+      "xpToNext": 1545.0283
+    },
+    {
+      "level": 15,
+      "totalXp": 10186.8171,
+      "xpToNext": 1690.0075
+    },
+    {
+      "level": 16,
+      "totalXp": 11876.8246,
+      "xpToNext": 1837.9174
+    },
+    {
+      "level": 17,
+      "totalXp": 13714.742,
+      "xpToNext": 1988.6282
+    },
+    {
+      "level": 18,
+      "totalXp": 15703.3702,
+      "xpToNext": 2142.0236
+    },
+    {
+      "level": 19,
+      "totalXp": 17845.3939,
+      "xpToNext": 2297.9982
+    },
+    {
+      "level": 20,
+      "totalXp": 20143.3921,
+      "xpToNext": 2456.4561
+    },
+    {
+      "level": 21,
+      "totalXp": 22599.8482,
+      "xpToNext": 2617.3095
+    },
+    {
+      "level": 22,
+      "totalXp": 25217.1577,
+      "xpToNext": 2780.4782
+    },
+    {
+      "level": 23,
+      "totalXp": 27997.6359,
+      "xpToNext": 2945.8877
+    },
+    {
+      "level": 24,
+      "totalXp": 30943.5236,
+      "xpToNext": 3113.4695
+    },
+    {
+      "level": 25,
+      "totalXp": 34056.9931,
+      "xpToNext": 3283.1598
+    },
+    {
+      "level": 26,
+      "totalXp": 37340.1529,
+      "xpToNext": 3454.899
+    },
+    {
+      "level": 27,
+      "totalXp": 40795.0519,
+      "xpToNext": 3628.6318
+    },
+    {
+      "level": 28,
+      "totalXp": 44423.6836,
+      "xpToNext": 3804.306
+    },
+    {
+      "level": 29,
+      "totalXp": 48227.9897,
+      "xpToNext": 3981.873
+    },
+    {
+      "level": 30,
+      "totalXp": 52209.8626,
+      "xpToNext": 4161.2867
+    },
+    {
+      "level": 31,
+      "totalXp": 56371.1493,
+      "xpToNext": 4342.5038
+    },
+    {
+      "level": 32,
+      "totalXp": 60713.6531,
+      "xpToNext": 4525.4834
+    },
+    {
+      "level": 33,
+      "totalXp": 65239.1365,
+      "xpToNext": 4710.1867
+    },
+    {
+      "level": 34,
+      "totalXp": 69949.3232,
+      "xpToNext": 4896.5771
+    },
+    {
+      "level": 35,
+      "totalXp": 74845.9003,
+      "xpToNext": 5084.6195
+    },
+    {
+      "level": 36,
+      "totalXp": 79930.5199,
+      "xpToNext": 5274.2809
+    },
+    {
+      "level": 37,
+      "totalXp": 85204.8008,
+      "xpToNext": 5465.5295
+    },
+    {
+      "level": 38,
+      "totalXp": 90670.3303,
+      "xpToNext": 5658.3353
+    },
+    {
+      "level": 39,
+      "totalXp": 96328.6656,
+      "xpToNext": 5852.6694
+    },
+    {
+      "level": 40,
+      "totalXp": 102181.335,
+      "xpToNext": 6048.5043
+    },
+    {
+      "level": 41,
+      "totalXp": 108229.8393,
+      "xpToNext": 6245.8136
+    },
+    {
+      "level": 42,
+      "totalXp": 114475.6529,
+      "xpToNext": 6444.572
+    },
+    {
+      "level": 43,
+      "totalXp": 120920.2249,
+      "xpToNext": 6644.7554
+    },
+    {
+      "level": 44,
+      "totalXp": 127564.9803,
+      "xpToNext": 6846.3403
+    },
+    {
+      "level": 45,
+      "totalXp": 134411.3206,
+      "xpToNext": 7049.3045
+    },
+    {
+      "level": 46,
+      "totalXp": 141460.6251,
+      "xpToNext": 7253.6264
+    },
+    {
+      "level": 47,
+      "totalXp": 148714.2516,
+      "xpToNext": 7459.2853
+    },
+    {
+      "level": 48,
+      "totalXp": 156173.5369,
+      "xpToNext": 7666.2612
+    },
+    {
+      "level": 49,
+      "totalXp": 163839.7981,
+      "xpToNext": 7874.5348
+    },
+    {
+      "level": 50,
+      "totalXp": 171714.3329,
+      "xpToNext": 8084.0876
+    },
+    {
+      "level": 51,
+      "totalXp": 179798.4205,
+      "xpToNext": 8294.9015
+    },
+    {
+      "level": 52,
+      "totalXp": 188093.322,
+      "xpToNext": 8506.9592
+    },
+    {
+      "level": 53,
+      "totalXp": 196600.2813,
+      "xpToNext": 8720.244
+    },
+    {
+      "level": 54,
+      "totalXp": 205320.5252,
+      "xpToNext": 8934.7394
+    },
+    {
+      "level": 55,
+      "totalXp": 214255.2647,
+      "xpToNext": 9150.4299
+    },
+    {
+      "level": 56,
+      "totalXp": 223405.6946,
+      "xpToNext": 9367.3002
+    },
+    {
+      "level": 57,
+      "totalXp": 232772.9948,
+      "xpToNext": 9585.3355
+    },
+    {
+      "level": 58,
+      "totalXp": 242358.3303,
+      "xpToNext": 9804.5213
+    },
+    {
+      "level": 59,
+      "totalXp": 252162.8516,
+      "xpToNext": 10024.8439
+    },
+    {
+      "level": 60,
+      "totalXp": 262187.6955,
+      "xpToNext": 10246.2897
+    },
+    {
+      "level": 61,
+      "totalXp": 272433.9852,
+      "xpToNext": 10468.8455
+    },
+    {
+      "level": 62,
+      "totalXp": 282902.8307,
+      "xpToNext": 10692.4986
+    },
+    {
+      "level": 63,
+      "totalXp": 293595.3293,
+      "xpToNext": 10917.2365
+    },
+    {
+      "level": 64,
+      "totalXp": 304512.5658,
+      "xpToNext": 11143.0472
+    },
+    {
+      "level": 65,
+      "totalXp": 315655.613,
+      "xpToNext": 11369.9189
+    },
+    {
+      "level": 66,
+      "totalXp": 327025.5319,
+      "xpToNext": 11597.8402
+    },
+    {
+      "level": 67,
+      "totalXp": 338623.3721,
+      "xpToNext": 11826.7999
+    },
+    {
+      "level": 68,
+      "totalXp": 350450.172,
+      "xpToNext": 12056.7871
+    },
+    {
+      "level": 69,
+      "totalXp": 362506.959,
+      "xpToNext": 12287.7912
+    },
+    {
+      "level": 70,
+      "totalXp": 374794.7502,
+      "xpToNext": 12519.8019
+    },
+    {
+      "level": 71,
+      "totalXp": 387314.5521,
+      "xpToNext": 12752.8091
+    },
+    {
+      "level": 72,
+      "totalXp": 400067.3612,
+      "xpToNext": 12986.8029
+    },
+    {
+      "level": 73,
+      "totalXp": 413054.1641,
+      "xpToNext": 13221.7738
+    },
+    {
+      "level": 74,
+      "totalXp": 426275.9379,
+      "xpToNext": 13457.7123
+    },
+    {
+      "level": 75,
+      "totalXp": 439733.6502,
+      "xpToNext": 13694.6093
+    },
+    {
+      "level": 76,
+      "totalXp": 453428.2595,
+      "xpToNext": 13932.4558
+    },
+    {
+      "level": 77,
+      "totalXp": 467360.7153,
+      "xpToNext": 14171.2431
+    },
+    {
+      "level": 78,
+      "totalXp": 481531.9584,
+      "xpToNext": 14410.9625
+    },
+    {
+      "level": 79,
+      "totalXp": 495942.9208,
+      "xpToNext": 14651.6057
+    },
+    {
+      "level": 80,
+      "totalXp": 510594.5266,
+      "xpToNext": 14893.1645
+    },
+    {
+      "level": 81,
+      "totalXp": 525487.6911,
+      "xpToNext": 15135.6309
+    },
+    {
+      "level": 82,
+      "totalXp": 540623.322,
+      "xpToNext": 15378.997
+    },
+    {
+      "level": 83,
+      "totalXp": 556002.319,
+      "xpToNext": 15623.2551
+    },
+    {
+      "level": 84,
+      "totalXp": 571625.5741,
+      "xpToNext": 15868.3977
+    },
+    {
+      "level": 85,
+      "totalXp": 587493.9718,
+      "xpToNext": 16114.4174
+    },
+    {
+      "level": 86,
+      "totalXp": 603608.3892,
+      "xpToNext": 16361.3069
+    },
+    {
+      "level": 87,
+      "totalXp": 619969.6961,
+      "xpToNext": 16609.0592
+    },
+    {
+      "level": 88,
+      "totalXp": 636578.7553,
+      "xpToNext": 16857.6673
+    },
+    {
+      "level": 89,
+      "totalXp": 653436.4226,
+      "xpToNext": 17107.1244
+    },
+    {
+      "level": 90,
+      "totalXp": 670543.5469,
+      "xpToNext": 17357.4238
+    },
+    {
+      "level": 91,
+      "totalXp": 687900.9707,
+      "xpToNext": 17608.5589
+    },
+    {
+      "level": 92,
+      "totalXp": 705509.5296,
+      "xpToNext": 17860.5233
+    },
+    {
+      "level": 93,
+      "totalXp": 723370.0529,
+      "xpToNext": 18113.3107
+    },
+    {
+      "level": 94,
+      "totalXp": 741483.3637,
+      "xpToNext": 18366.9149
+    },
+    {
+      "level": 95,
+      "totalXp": 759850.2786,
+      "xpToNext": 18621.3298
+    },
+    {
+      "level": 96,
+      "totalXp": 778471.6083,
+      "xpToNext": 18876.5493
+    },
+    {
+      "level": 97,
+      "totalXp": 797348.1577,
+      "xpToNext": 19132.5677
+    },
+    {
+      "level": 98,
+      "totalXp": 816480.7254,
+      "xpToNext": 19389.3791
+    },
+    {
+      "level": 99,
+      "totalXp": 835870.1045,
+      "xpToNext": 19646.9779
+    },
+    {
+      "level": 100,
+      "totalXp": 855517.0824,
+      "xpToNext": 19905.3585
+    }
+  ],
+  "milestoneCaches": [
+    {
+      "level": 5,
+      "rarity": "common"
+    },
+    {
+      "level": 10,
+      "rarity": "uncommon"
+    },
+    {
+      "level": 15,
+      "rarity": "rare"
+    },
+    {
+      "level": 20,
+      "rarity": "rare"
+    },
+    {
+      "level": 25,
+      "rarity": "epic"
+    },
+    {
+      "level": 30,
+      "rarity": "epic"
+    },
+    {
+      "level": 35,
+      "rarity": "epic"
+    },
+    {
+      "level": 40,
+      "rarity": "epic"
+    },
+    {
+      "level": 45,
+      "rarity": "epic"
+    },
+    {
+      "level": 50,
+      "rarity": "legendary"
+    },
+    {
+      "level": 55,
+      "rarity": "epic"
+    },
+    {
+      "level": 60,
+      "rarity": "epic"
+    },
+    {
+      "level": 65,
+      "rarity": "epic"
+    },
+    {
+      "level": 70,
+      "rarity": "epic"
+    },
+    {
+      "level": 75,
+      "rarity": "legendary"
+    },
+    {
+      "level": 80,
+      "rarity": "epic"
+    },
+    {
+      "level": 85,
+      "rarity": "epic"
+    },
+    {
+      "level": 90,
+      "rarity": "epic"
+    },
+    {
+      "level": 95,
+      "rarity": "epic"
+    },
+    {
+      "level": 100,
+      "rarity": "legendary"
+    }
+  ],
   "name": "Excavation",
-  "status": "planned"
+  "status": "playable",
+  "unlocks": [
+    {
+      "level": 5,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "unlocks": [
+        {
+          "id": "uncommon",
+          "kind": "milestone_cache",
+          "name": "Uncommon"
+        }
+      ]
+    },
+    {
+      "level": 15,
+      "unlocks": [
+        {
+          "id": "rare",
+          "kind": "milestone_cache",
+          "name": "Rare"
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "unlocks": [
+        {
+          "id": "rare",
+          "kind": "milestone_cache",
+          "name": "Rare"
+        }
+      ]
+    },
+    {
+      "level": 25,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 30,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 35,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 45,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 50,
+      "unlocks": [
+        {
+          "id": "legendary",
+          "kind": "milestone_cache",
+          "name": "Legendary"
+        }
+      ]
+    },
+    {
+      "level": 55,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 60,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 65,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 70,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 75,
+      "unlocks": [
+        {
+          "id": "legendary",
+          "kind": "milestone_cache",
+          "name": "Legendary"
+        }
+      ]
+    },
+    {
+      "level": 80,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 85,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 90,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 95,
+      "unlocks": [
+        {
+          "id": "epic",
+          "kind": "milestone_cache",
+          "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 100,
+      "unlocks": [
+        {
+          "id": "legendary",
+          "kind": "milestone_cache",
+          "name": "Legendary"
+        }
+      ]
+    }
+  ]
 }
