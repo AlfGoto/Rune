@@ -22,8 +22,8 @@ A wiki **generated from the plugin**. Nobody edits game data by hand. The look i
 - **The JSON is committed, and CI keeps it fresh**: `.github/workflows/wiki-data.yml` runs on every push to a PR. It runs the export and, if the JSON changed, commits it to the PR branch. It also runs on push to `main` as a safety net (two PRs can each be fresh but stale together) and commits only if something changed. Commits made with the workflow token don't re-trigger workflows (no loop).
 
 ### 3. Sprites (Node script, at build time)
-- `wiki/scripts/sprites.mjs` (with `sharp`) runs before `next build` and writes `wiki/public/sprites/` (git-ignored) from the pack PNGs in `src/main/resources/pack/`.
-- Upscaled ×8 with nearest-neighbour, shown with `image-rendering: pixelated`.
+- `wiki/scripts/sprites.mjs` runs before `next build` and copies the pack PNGs (no image library) from `src/main/resources/pack/` into `wiki/public/sprites/` (git-ignored), keeping the pack's folder layout.
+- The wiki stacks, crops and upscales them in CSS (`image-rendering: pixelated`), at whole multiples of the 16×16 source.
 - Rune icons are composed like the pack: Rarity stone + logo + socket (variants) + Rank numeral (gold at Max Rank).
 - Job icons: `font/jobs.png` (white 8×8 glyphs → used as a CSS mask so they take the text colour in light and dark mode). Planned Jobs use `item/menu_locked_<job>.png`.
 - Rarity icons: `font/rarity.png`, 5 glyphs of 8×8. Caches, tools, armor, Components, Codex: their item PNG. Animated textures (`.mcmeta`, e.g. Legendary stone and Cache): first frame for now.

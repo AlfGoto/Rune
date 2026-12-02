@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { JobIcon } from "@/components/job-icon";
+import { RuneIcon } from "@/components/rune-icon";
+import { RarityGem } from "@/components/rarity-gem";
 import { getJobs } from "@/lib/data";
 
 export default function Home() {
@@ -10,6 +12,11 @@ export default function Home() {
       <p className="mt-3 max-w-xl text-base text-muted-foreground">
         Every Job, Rune, tool, armor piece and Quest of Rune. Generated from the plugin, so it always matches the game.
       </p>
+      {/* Temporary: one Rune strip to check the sprites (Veinminer shows a gold III). */}
+      <div className="mt-8 flex items-center gap-3">
+        <RuneIcon id="veinminer" rarity="legendary" maxRank={3} scale={4} />
+        <RarityGem id="legendary" />
+      </div>
       <h2 className="mt-12 text-xl font-semibold">Jobs</h2>
       <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 md:grid-cols-4">
         {jobs.map((job) => (

@@ -36,8 +36,17 @@ export function Sidebar({ jobs }: { jobs: Job[] }) {
   return (
     <aside className="w-full shrink-0 border-b md:sticky md:top-0 md:h-screen md:w-[240px] md:overflow-y-auto md:border-b-0 md:border-r">
       <Link href="/" className="flex h-14 items-center gap-2 px-5 text-[15px] font-semibold tracking-tight">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/sprites/items/rune_codex.png" alt="" width={24} height={24} className="size-6" style={{ imageRendering: "pixelated" }} />
+        <span
+          aria-hidden
+          className="inline-block size-6 shrink-0"
+          style={{
+            backgroundImage: "url(/sprites/item/rune_codex.png)",
+            backgroundSize: "24px auto",
+            backgroundPosition: "0 0",
+            backgroundRepeat: "no-repeat",
+            imageRendering: "pixelated",
+          }}
+        />
         Rune Wiki
       </Link>
       <SidebarNav groups={groups} />
