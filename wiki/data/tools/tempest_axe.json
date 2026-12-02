@@ -1,0 +1,69 @@
+{
+  "capacity": 11,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "tempest_axe",
+  "job": "woodcutting",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 1000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 8
+  },
+  "name": "Tempest Axe",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "breeze_axe",
+        "name": "Breeze Axe",
+        "type": "item"
+      },
+      {
+        "count": 4,
+        "id": "breeze_rod",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "BDB",
+      "PAP",
+      "BDB"
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "axe",
+  "trait": {
+    "description": "Fells up to 16 blocks, 50% more durability use",
+    "id": "tempest_axe",
+    "name": "Built-in Treefeller (16 blocks) · uses more durability"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 20,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "breeze_axe",
+      "name": "Breeze Axe"
+    }
+  ],
+  "upgradesInto": []
+}

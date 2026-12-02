@@ -1,0 +1,68 @@
+{
+  "capacity": 8,
+  "category": "standard",
+  "durability": 500,
+  "harvestTier": "iron",
+  "id": "ironbound_pickaxe",
+  "job": "mining",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 500,
+    "counts": "ores mined",
+    "enabled": true,
+    "maxBonus": 6
+  },
+  "name": "Ironbound Pickaxe",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "flint_pickaxe",
+        "name": "Flint Pickaxe",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "iron_ingot",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "III",
+      "HP "
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 6,
+  "toolType": "pickaxe",
+  "trait": {
+    "description": "500 durability",
+    "id": "ironbound_pickaxe",
+    "name": "Plain · very durable"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 5,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "flint_pickaxe",
+      "name": "Flint Pickaxe"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "obsidian_pickaxe",
+      "name": "Obsidian Pickaxe"
+    }
+  ]
+}

@@ -56,6 +56,7 @@ public record StructureLootConfig(List<Entry> entries) {
                 new Entry("minecraft:chests/abandoned_camp_secret_chest", false, "timberfall", 0.002, "woodcutting", 25),
                 new Entry("minecraft:chests/abandoned_camp_secret_chest", false, "creaking_axe", 0.002, "woodcutting", 25,
                         "abandoned_camp_pale_garden"),
+                new Entry("minecraft:chests/abandoned_camp_secret_chest", true, "crown_of_the_grove", 0.01, "woodcutting", 20),
                 new Entry("minecraft:chests/abandoned_camp_common_chest", false, "creaking_axe", 0.0005, "woodcutting", 25,
                         "abandoned_camp_pale_garden"),
                 new Entry("rune:test_chest", false, "test_item", 1.0, "mining", 25),

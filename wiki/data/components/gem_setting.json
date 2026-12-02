@@ -1,0 +1,121 @@
+{
+  "id": "gem_setting",
+  "job": "mining",
+  "name": "Gem Setting",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gold_ingot",
+        "type": "vanilla"
+      },
+      {
+        "count": 4,
+        "id": "gold_nugget",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      " N ",
+      "NGN",
+      " N "
+    ]
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 1,
+    "type": "job_level"
+  },
+  "usedBy": [
+    {
+      "id": "acacia_axe",
+      "name": "Acacia Axe"
+    },
+    {
+      "id": "breeze_axe",
+      "name": "Breeze Axe"
+    },
+    {
+      "id": "cherry_axe",
+      "name": "Cherry Axe"
+    },
+    {
+      "id": "crimson_axe",
+      "name": "Crimson Axe"
+    },
+    {
+      "id": "drillers_boots",
+      "name": "Driller's Boots"
+    },
+    {
+      "id": "drillers_cuirass",
+      "name": "Driller's Cuirass"
+    },
+    {
+      "id": "drillers_helm",
+      "name": "Driller's Helm"
+    },
+    {
+      "id": "drillers_leggings",
+      "name": "Driller's Leggings"
+    },
+    {
+      "id": "emerald_pickaxe",
+      "name": "Emerald Pickaxe"
+    },
+    {
+      "id": "fiery_pickaxe",
+      "name": "Fiery Pickaxe"
+    },
+    {
+      "id": "geode_pickaxe",
+      "name": "Geode Pickaxe"
+    },
+    {
+      "id": "golden_bough",
+      "name": "Golden Bough"
+    },
+    {
+      "id": "jungle_axe",
+      "name": "Jungle Axe"
+    },
+    {
+      "id": "mangrove_axe",
+      "name": "Mangrove Axe"
+    },
+    {
+      "id": "pale_oak_axe",
+      "name": "Pale Oak Axe"
+    },
+    {
+      "id": "prismarine_pickaxe",
+      "name": "Prismarine Pickaxe"
+    },
+    {
+      "id": "redstone_pickaxe",
+      "name": "Redstone Pickaxe"
+    },
+    {
+      "id": "sylvan_boots",
+      "name": "Sylvan Boots"
+    },
+    {
+      "id": "sylvan_cuirass",
+      "name": "Sylvan Cuirass"
+    },
+    {
+      "id": "sylvan_helm",
+      "name": "Sylvan Helm"
+    },
+    {
+      "id": "sylvan_leggings",
+      "name": "Sylvan Leggings"
+    },
+    {
+      "id": "warped_axe",
+      "name": "Warped Axe"
+    }
+  ]
+}

@@ -223,6 +223,22 @@ jobs:
     WARPED_HYPHAE: 4
     STRIPPED_WARPED_STEM: 4
     STRIPPED_WARPED_HYPHAE: 4
+    # Excavation: shovel blocks (docs/jobs/excavation.md). Suspicious sand / gravel are not listed: 0 XP with a shovel.
+    DIRT: 0.1
+    COARSE_DIRT: 0.1
+    ROOTED_DIRT: 0.1
+    GRASS_BLOCK: 0.3
+    SAND: 0.2
+    RED_SAND: 0.2
+    GRAVEL: 0.2
+    MUD: 0.2
+    SNOW_BLOCK: 0.2
+    SOUL_SAND: 0.2
+    SOUL_SOIL: 0.2
+    MUDDY_MANGROVE_ROOTS: 0.2
+    PODZOL: 0.4
+    MYCELIUM: 0.4
+    CLAY: 3
 account:
   level-curve:
     # XP to next Account Level = base * level ^ exponent
@@ -318,6 +334,7 @@ structure-loot:
   # share the 3 camp tables, so structure: abandoned_camp_pale_garden keeps the Creaking Axe to the Pale Garden camp.
   - {table: "minecraft:chests/abandoned_camp_secret_chest", item: timberfall, chance: 0.002, job: woodcutting, min-level: 25}
   - {table: "minecraft:chests/abandoned_camp_secret_chest", item: creaking_axe, chance: 0.002, job: woodcutting, min-level: 25, structure: abandoned_camp_pale_garden}
+  - {table: "minecraft:chests/abandoned_camp_secret_chest", blueprint: crown_of_the_grove, chance: 0.01, job: woodcutting, min-level: 20}
   - {table: "minecraft:chests/abandoned_camp_common_chest", item: creaking_axe, chance: 0.0005, job: woodcutting, min-level: 25, structure: abandoned_camp_pale_garden}
   # Test entries: no vanilla chest uses this key, so only /rune debug loot-chest rune:test_chest gives them.
   - {table: "rune:test_chest", item: test_item, chance: 1.0, job: mining, min-level: 25}
@@ -415,6 +432,15 @@ runes:
     base: 2
     per-rank: 2
     max-rank: 5
+  # Aegis: max absorption in HP (2 HP = 1 heart), base + per-rank x (Rank - 1). Every delay seconds it adds
+  # 1 heart up to the max: delay = delay-base + delay-per-rank x (Rank - 1), never below delay-min (seconds).
+  aegis:
+    base: 2
+    per-rank: 2
+    max-rank: 7
+    delay-base: 10
+    delay-per-rank: -1
+    delay-min: 4
   # Resistances: % less damage of one type. The total of a type is capped at 80% in code.
   resistance_fire:
     base: 8

@@ -928,6 +928,15 @@ assets/rune/models/item/rune/vitality_3.json
 assets/rune/models/item/rune/vitality_4.json
 assets/rune/models/item/rune/vitality_5.json
 assets/rune/items/vitality.json
+assets/rune/textures/item/rune/logo/aegis.png
+assets/rune/models/item/rune/aegis_1.json
+assets/rune/models/item/rune/aegis_2.json
+assets/rune/models/item/rune/aegis_3.json
+assets/rune/models/item/rune/aegis_4.json
+assets/rune/models/item/rune/aegis_5.json
+assets/rune/models/item/rune/aegis_6.json
+assets/rune/models/item/rune/aegis_7.json
+assets/rune/items/aegis.json
 assets/rune/models/item/rune/resistance_fire_1.json
 assets/rune/models/item/rune/resistance_fire_2.json
 assets/rune/models/item/rune/resistance_fire_3.json

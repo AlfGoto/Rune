@@ -1,0 +1,73 @@
+{
+  "capacity": 17,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "obsidian_pickaxe",
+  "job": "mining",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 500,
+    "counts": "ores mined",
+    "enabled": true,
+    "maxBonus": 12
+  },
+  "name": "Obsidian Pickaxe",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "ironbound_pickaxe",
+        "name": "Ironbound Pickaxe",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "ghast_tear",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "DPD",
+      "GIP"
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "pickaxe",
+  "trait": {
+    "description": "95% less durability use, 20% slower mining",
+    "id": "obsidian_pickaxe",
+    "name": "Nearly unbreakable · mines slowly"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "ironbound_pickaxe",
+      "name": "Ironbound Pickaxe"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "briseroc",
+      "name": "Briseroc"
+    }
+  ]
+}

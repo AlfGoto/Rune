@@ -12,12 +12,13 @@ import org.bukkit.Material;
 import org.bukkit.Tag;
 
 /**
- * Block → Job mapping for Mining, Woodcutting and Farming, from {@code docs/jobs/mining.md},
- * {@code docs/jobs/woodcutting.md} and {@code docs/jobs/farming.md}. The XP per block lives in the config ({@code jobs.block-xp}).
+ * Block → Job mapping for Mining, Woodcutting, Excavation and Farming, from {@code docs/jobs/mining.md},
+ * {@code docs/jobs/woodcutting.md}, {@code docs/jobs/excavation.md} and {@code docs/jobs/farming.md}.
+ * The XP per block lives in the config ({@code jobs.block-xp}).
  *
  * <p>The block decides the Job, never the tool: {@link #jobIdOf} starts from the vanilla tool tags, with
  * carve-outs (axe crops → Farming, bee nests → Ranching) and additions (leaves → Woodcutting).
- * Jobs that do not exist yet (Excavation, Ranching) simply give nothing for now.
+ * Jobs that do not exist yet (Ranching) simply give nothing for now.
  * A block with no XP value in the config gives no Job XP.
  */
 public final class CoreBlockActions {

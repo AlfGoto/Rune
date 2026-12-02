@@ -199,6 +199,29 @@ class CoreBlockActionsTest {
     }
 
     @Test
+    void excavationTableFollowsTheDocs() throws Exception {
+        BlockActions actions = shippedActions();
+        Map<Material, Double> table = new LinkedHashMap<>();
+        for (Material m : List.of(Material.DIRT, Material.COARSE_DIRT, Material.ROOTED_DIRT)) {
+            table.put(m, 0.1);
+        }
+        table.put(Material.GRASS_BLOCK, 0.3);
+        for (Material m : List.of(
+                Material.SAND, Material.RED_SAND, Material.GRAVEL, Material.MUD, Material.SNOW_BLOCK,
+                Material.SOUL_SAND, Material.SOUL_SOIL, Material.MUDDY_MANGROVE_ROOTS)) {
+            table.put(m, 0.2);
+        }
+        table.put(Material.PODZOL, 0.4);
+        table.put(Material.MYCELIUM, 0.4);
+        table.put(Material.CLAY, 3.0);
+        table.forEach((material, xp) -> {
+            assertSame(CoreJobs.EXCAVATION, actions.get(material).orElseThrow().job(), material.name());
+            assertEquals(xp, xp(actions, material), material.name());
+        });
+        assertEquals(0.7, CoreJobs.EXCAVATION.accountRate());
+    }
+
+    @Test
     void cropsAndBeeBlocksGiveNoWoodcuttingXp() throws Exception {
         BlockActions actions = shippedActions();
         for (Material material : List.of(
@@ -280,7 +303,8 @@ class CoreBlockActionsTest {
     void blocksWithoutAConfiguredValueGiveNothing() throws Exception {
         BlockActions actions = shippedActions();
         assertFalse(actions.get(Material.FURNACE).isPresent());
-        assertFalse(actions.get(Material.DIRT).isPresent());
+        assertFalse(actions.get(Material.SUSPICIOUS_SAND).isPresent());
+        assertFalse(actions.get(Material.SUSPICIOUS_GRAVEL).isPresent());
     }
 
     @Test
@@ -302,6 +326,6 @@ class CoreBlockActionsTest {
         assertSame(CoreJobs.WOODCUTTING, actions.get(Material.OAK_LEAVES).orElseThrow().job());
         assertSame(CoreJobs.FARMING, actions.get(Material.PUMPKIN).orElseThrow().job());
         assertEquals(Optional.empty(), actions.get(Material.BEEHIVE)); // Ranching does not exist yet
-        assertEquals(Optional.empty(), actions.get(Material.DIRT)); // Excavation does not exist yet
+        assertSame(CoreJobs.EXCAVATION, actions.get(Material.DIRT).orElseThrow().job());
     }
 }

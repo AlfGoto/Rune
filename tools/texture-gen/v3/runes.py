@@ -206,6 +206,8 @@ RUNES = {
     # ---- General Player Runes (docs/player-runes.md); Swiftness and Double Jump move to Agility later
     'vitality': ('Vitality', 'rare', 5, 'apple', None, [
         '.HX..HX.', 'HHXXHXXD', 'HXXXXXXD', 'HXXXXXXD', '.XXXXXD.', '..XXXD..', '...XD...', '........']),
+    'aegis': ('Aegis', 'rare', 7, 'absorb', None, [  # yellow absorption heart (Vitality's heart, in gold)
+        '.HX..HX.', 'HHXXHXXD', 'HXXXXXXD', 'HXXXXXXD', '.XXXXXD.', '..XXXD..', '...XD...', '........']),
     'resistance': ('Resistance: <damage type>', 'uncommon', 5, 'iron', None, [
         'HHHXXXXD', 'HSSSSSSD', 'HSSSSSSD', 'HSSSSSSD', '.HSSSSD.', '.HXSSXD.', '..HXXD..', '...XD...']),
     'swiftness': ('Swiftness', 'uncommon', 5, 'diamond', None, [
@@ -220,7 +222,7 @@ WOODCUTTING = ['specialist', 'affinity', 'leaf_fall', 'orchard', 'canopy_stride'
                'sanctuary', 'treefeller', 'boomerang', 'great_fell']
 EXCAVATION = ['specialist', 'affinity', 'prospector', 'dig_dash', 'tunnel', 'great_dig']
 FARMING = ['specialist', 'affinity', 'replant', 'sweep', 'bloom', 'harvest_wave']
-PLAYER = ['vitality', 'resistance', 'swiftness', 'double_jump']
+PLAYER = ['vitality', 'aegis', 'resistance', 'swiftness', 'double_jump']
 
 
 def _ramp_key(prim, sec):

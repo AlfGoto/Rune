@@ -1,0 +1,69 @@
+{
+  "id": "reinforced_lining",
+  "job": "mining",
+  "name": "Reinforced Lining",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "iron_ingot",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "leather",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "white_wool",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "LW",
+      "LI"
+    ]
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 1,
+    "type": "job_level"
+  },
+  "usedBy": [
+    {
+      "id": "cavers_boots",
+      "name": "Caver's Boots"
+    },
+    {
+      "id": "cavers_helmet",
+      "name": "Caver's Helmet"
+    },
+    {
+      "id": "cavers_leggings",
+      "name": "Caver's Leggings"
+    },
+    {
+      "id": "fellers_boots",
+      "name": "Feller's Boots"
+    },
+    {
+      "id": "fellers_hood",
+      "name": "Feller's Hood"
+    },
+    {
+      "id": "fellers_jerkin",
+      "name": "Feller's Jerkin"
+    },
+    {
+      "id": "fellers_leggings",
+      "name": "Feller's Leggings"
+    },
+    {
+      "id": "reinforced_chestplate",
+      "name": "Reinforced Chestplate"
+    }
+  ]
+}

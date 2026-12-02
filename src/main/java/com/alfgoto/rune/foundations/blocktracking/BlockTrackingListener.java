@@ -8,6 +8,7 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.data.Directional;
+import org.bukkit.entity.FallingBlock;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -21,6 +22,7 @@ import org.bukkit.event.block.BlockPistonExtendEvent;
 import org.bukkit.event.block.BlockPistonRetractEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.BlockSpreadEvent;
+import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.world.StructureGrowEvent;
 
 /**
@@ -148,6 +150,22 @@ public final class BlockTrackingListener implements Listener {
     public void onForm(BlockFormEvent event) {
         if (FLUID_MADE.contains(event.getNewState().getType())) {
             tracker.add(event.getBlock(), BlockTag.FLUID);
+        }
+    }
+
+    /**
+     * Sand, gravel and other falling blocks: the block turns into an entity (tag cleared), then lands as a new
+     * block. The landed block is tagged {@code placed}, so placing sand and breaking it again gives no Job XP.
+     */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onFallingBlock(EntityChangeBlockEvent event) {
+        if (!(event.getEntity() instanceof FallingBlock)) {
+            return;
+        }
+        if (event.getTo().isAir()) {
+            tracker.clear(event.getBlock());
+        } else {
+            markPlaced(event.getBlock());
         }
     }
 

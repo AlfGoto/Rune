@@ -1,0 +1,58 @@
+{
+  "fits": [
+    "player"
+  ],
+  "id": "aegis",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 7,
+  "name": "Aegis",
+  "ranks": [
+    {
+      "capacityCost": 3,
+      "description": "Up to 1 absorption hearts, one more every 10 s",
+      "rank": 1,
+      "value": 2
+    },
+    {
+      "capacityCost": 4,
+      "description": "Up to 2 absorption hearts, one more every 9 s",
+      "rank": 2,
+      "value": 4
+    },
+    {
+      "capacityCost": 5,
+      "description": "Up to 3 absorption hearts, one more every 8 s",
+      "rank": 3,
+      "value": 6
+    },
+    {
+      "capacityCost": 6,
+      "description": "Up to 4 absorption hearts, one more every 7 s",
+      "rank": 4,
+      "value": 8
+    },
+    {
+      "capacityCost": 7,
+      "description": "Up to 5 absorption hearts, one more every 6 s",
+      "rank": 5,
+      "value": 10
+    },
+    {
+      "capacityCost": 8,
+      "description": "Up to 6 absorption hearts, one more every 5 s",
+      "rank": 6,
+      "value": 12
+    },
+    {
+      "capacityCost": 9,
+      "description": "Up to 7 absorption hearts, one more every 4 s",
+      "rank": 7,
+      "value": 14
+    }
+  ],
+  "rarity": "rare",
+  "sources": {
+    "cacheRarity": "rare"
+  }
+}

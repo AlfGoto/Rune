@@ -1,0 +1,73 @@
+{
+  "capacity": 10,
+  "category": "standard",
+  "durability": 1561,
+  "harvestTier": "diamond",
+  "id": "golden_bough",
+  "job": "woodcutting",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 1000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 7
+  },
+  "name": "Golden Bough",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gem_setting",
+        "name": "Gem Setting",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "orchard_axe",
+        "name": "Orchard Axe",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "gold_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "golden_apple",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "BBA",
+      "OG "
+    ]
+  },
+  "runeSlots": 3,
+  "speed": 8,
+  "toolType": "axe",
+  "trait": {
+    "description": "5% golden apple, 0.1% enchanted, from oak leaves",
+    "id": "golden_bough",
+    "name": "Golden apples from oak leaves, rarely an enchanted one"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 12,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "orchard_axe",
+      "name": "Orchard Axe"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "verdant_axe",
+      "name": "Verdant Axe"
+    }
+  ]
+}

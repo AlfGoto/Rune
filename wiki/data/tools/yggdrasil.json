@@ -1,0 +1,104 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "yggdrasil",
+  "job": "woodcutting",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 1000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Yggdrasil",
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "cherry_axe",
+        "name": "Cherry Axe",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "chorus_axe",
+        "name": "Chorus Axe",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "crimson_axe",
+        "name": "Crimson Axe",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "jungle_axe",
+        "name": "Jungle Axe",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "spruce_axe",
+        "name": "Spruce Axe",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "beacon",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "SJC",
+      "BLB",
+      "RH "
+    ]
+  },
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "axe",
+  "trait": {
+    "description": "25% faster everywhere, keeps the extras of its 5 axes",
+    "id": "yggdrasil",
+    "name": "Affinity: everywhere · keeps the extras of its 5 axes"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "cherry_axe",
+      "name": "Cherry Axe"
+    },
+    {
+      "id": "chorus_axe",
+      "name": "Chorus Axe"
+    },
+    {
+      "id": "crimson_axe",
+      "name": "Crimson Axe"
+    },
+    {
+      "id": "jungle_axe",
+      "name": "Jungle Axe"
+    },
+    {
+      "id": "spruce_axe",
+      "name": "Spruce Axe"
+    }
+  ],
+  "upgradesInto": []
+}

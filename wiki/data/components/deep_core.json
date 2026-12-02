@@ -1,0 +1,50 @@
+{
+  "id": "deep_core",
+  "job": "mining",
+  "name": "Deep Core",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 4,
+        "id": "amethyst_shard",
+        "type": "vanilla"
+      },
+      {
+        "count": 4,
+        "id": "deepslate",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "diamond",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "DAD",
+      "AXA",
+      "DAD"
+    ]
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 1,
+    "type": "job_level"
+  },
+  "usedBy": [
+    {
+      "id": "abyssal_cuirass",
+      "name": "Abyssal Cuirass"
+    },
+    {
+      "id": "abyssal_leggings",
+      "name": "Abyssal Leggings"
+    },
+    {
+      "id": "tunneler",
+      "name": "Tunneler"
+    }
+  ]
+}

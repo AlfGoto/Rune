@@ -49,7 +49,8 @@ class CoreJobsModuleTest {
         CoreJobsModule module = new CoreJobsModule();
         module.enable(ctx);
 
-        assertEquals(3, jobs.registry().size());
+        assertEquals(4, jobs.registry().size());
+        assertSame(CoreJobs.EXCAVATION, jobs.registry().get("excavation"));
         assertSame(CoreJobs.FARMING, jobs.registry().get("farming"));
         assertSame(CoreJobs.MINING, jobs.registry().get("mining"));
         assertSame(CoreJobs.WOODCUTTING, jobs.registry().get("woodcutting"));

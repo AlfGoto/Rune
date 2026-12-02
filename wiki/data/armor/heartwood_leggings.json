@@ -1,0 +1,67 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 495,
+  "id": "heartwood_leggings",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Heartwood Leggings",
+  "protection": 6,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "sylvan_leggings",
+        "name": "Sylvan Leggings",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "ominous_trial_key",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "XLX",
+      "PK "
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "leggings",
+  "toughness": 2,
+  "trait": {
+    "description": "Up to 20% faster movement at 10 charges",
+    "id": "rhythm_leggings",
+    "name": "Rhythm: moves faster"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "sylvan_leggings",
+      "name": "Sylvan Leggings"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "treetop_stride",
+      "name": "Treetop Stride"
+    }
+  ]
+}

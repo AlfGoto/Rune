@@ -1,0 +1,76 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 407,
+  "id": "crown_of_the_grove",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Crown of the Grove",
+  "protection": 3,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "heartwood_helm",
+        "name": "Heartwood Helm",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "enchanted_golden_apple",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NHN",
+      "CBE"
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "helmet",
+  "toughness": 3,
+  "trait": {
+    "description": "Up to 70% faster chopping at 10 charges",
+    "id": "rhythm_helmet",
+    "name": "Rhythm: chops faster"
+  },
+  "unlock": {
+    "blueprint": "crown_of_the_grove",
+    "milestones": [],
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "woodcutting",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/abandoned_camp_secret_chest",
+        "via": "chest"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "heartwood_helm",
+      "name": "Heartwood Helm"
+    }
+  ],
+  "upgradesInto": []
+}

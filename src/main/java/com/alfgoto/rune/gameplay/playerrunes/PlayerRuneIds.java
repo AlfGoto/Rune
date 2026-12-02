@@ -4,6 +4,7 @@ package com.alfgoto.rune.gameplay.playerrunes;
 public final class PlayerRuneIds {
 
     public static final String VITALITY = "vitality";
+    public static final String AEGIS = "aegis";
     public static final String SWIFTNESS = "swiftness";
     public static final String DOUBLE_JUMP = "double_jump";
     public static final String RESISTANCE_FIRE = "resistance_fire";
