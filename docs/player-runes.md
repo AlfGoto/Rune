@@ -5,6 +5,7 @@ Four new general Player Runes (seven Runes in all). Fit: `PLAYER`. Numbers live 
 | Id | Effect | Rarity | Base / per Rank | Max Rank |
 |---|---|---|---|---|
 | `vitality` | Extra max health (`Attribute.MAX_HEALTH` modifier, own key) | Rare | +2 HP (1 heart) / +2 HP | 5 |
+| `aegis` | Absorption hearts that refill (`Attribute.MAX_ABSORPTION` modifier, own key) | Rare | +2 HP (1 heart) / +2 HP, one heart every 10 s / -1 s (min 4 s) | 7 |
 | `resistance_fire`, `resistance_blast`, `resistance_projectile`, `resistance_fall` | Less damage of that type | Uncommon | 8% / +8% | 5 (40%) |
 | `swiftness` | Faster movement (`Attribute.MOVEMENT_SPEED`, `MULTIPLY_SCALAR_1`, own key) | Uncommon | 5% / +5% | 5 (25%) |
 | `double_jump` | One extra jump in the air | Epic | 1 jump | 1 |
@@ -22,6 +23,29 @@ They have no Job, so Rune Caches can give them with the other general passive Ru
 
 - Transient attribute modifiers with their own keys (`rune:vitality`, `rune:swiftness`), so Swiftness does not fight the held-tool move speed (HeldTraits, Rhythm, Canopy Stride).
 - Set again 10 times a second, on join and on respawn. Removing the Rune (or the armor piece) removes the modifier. Lowering max health clamps current health. Raising it does not heal.
+
+## Aegis (2026-11-29, Alfred, #312)
+
+Named Aegis (FR: Égide) so it does not clash with the vanilla shield (`Fit.SHIELD`).
+
+| Rank | Max hearts | Refill delay |
+|---|---|---|
+| 1 | 1 | 10 s |
+| 2 | 2 | 9 s |
+| 3 | 3 | 8 s |
+| 4 | 4 | 7 s |
+| 5 | 5 | 6 s |
+| 6 | 6 | 5 s |
+| 7 | 7 | 4 s |
+
+- Config `runes.aegis`: `base` 2 / `per-rank` 2 (HP), `max-rank` 7, `delay-base` 10, `delay-per-rank` -1, `delay-min` 4 (seconds).
+- Raises `Attribute.MAX_ABSORPTION` with its own modifier (`rune:aegis`), so the hearts can exist.
+- Every delay, +1 heart (2 HP), up to the Rune's max. The timer runs whether or not the player takes damage. It starts when the Rune is installed, on join and on respawn.
+- It only tops up to its own max. Absorption above it (golden apple) is left alone and never lowered.
+- Uninstalling removes the modifier and the absorption above what other sources still allow.
+- Checked 10 times a second, like Vitality. Code: `gameplay.playerrunes.AegisRune`.
+- Description: max hearts and delay, from the same config (`{hearts}`, `{delay}`).
+- MockBukkit has no `MAX_ABSORPTION` attribute: tests cover the refill and the absorption, the modifier is checked in game.
 
 ## Double Jump
 

@@ -9,6 +9,7 @@ import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.items.RuneItem;
+import com.alfgoto.rune.gameplay.playerrunes.AegisRune;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerRuneIds;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerRunesModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
@@ -41,6 +42,7 @@ public final class CorePlayerRunesModule implements RuneModule {
         RuneRegistry runes = ctx.get(RuneRegistry.class);
         EffectRegistry effects = ctx.get(EffectRegistry.class);
         register(ctx, runes, effects, PlayerRuneIds.VITALITY, Rarity.RARE);
+        register(ctx, runes, effects, PlayerRuneIds.AEGIS, Rarity.RARE);
         register(ctx, runes, effects, PlayerRuneIds.RESISTANCE_FIRE, Rarity.UNCOMMON);
         register(ctx, runes, effects, PlayerRuneIds.RESISTANCE_BLAST, Rarity.UNCOMMON);
         register(ctx, runes, effects, PlayerRuneIds.RESISTANCE_PROJECTILE, Rarity.UNCOMMON);
@@ -74,6 +76,12 @@ public final class CorePlayerRunesModule implements RuneModule {
         if (id.equals(PlayerRuneIds.VITALITY)) {
             // The description shows hearts: the value is in HP (2 HP = 1 heart).
             rune.withDescriptionValue("hearts", RankValues.of(base.getAsDouble() / 2, perRank.getAsDouble() / 2, max));
+        }
+        if (id.equals(PlayerRuneIds.AEGIS)) {
+            // The description shows the max in hearts (value in HP) and the seconds between two refills.
+            rune.withDescriptionValue("hearts", RankValues.of(base.getAsDouble() / 2, perRank.getAsDouble() / 2, max));
+            AegisRune.Settings.from(config)
+                    .ifPresent(settings -> rune.withDescriptionValue("delay", rank -> settings.delaySeconds(rank)));
         }
         runes.register(rune);
     }
