@@ -55,7 +55,15 @@
   "unlock": {
     "blueprint": "crown_of_the_grove",
     "milestones": [],
-    "sources": [],
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "woodcutting",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/abandoned_camp_secret_chest",
+        "via": "chest"
+      }
+    ],
     "type": "blueprint"
   },
   "upgradesFrom": [
