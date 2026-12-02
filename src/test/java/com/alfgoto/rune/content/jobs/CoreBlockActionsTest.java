@@ -188,11 +188,14 @@ class CoreBlockActionsTest {
     void excavationTableFollowsTheDocs() throws Exception {
         BlockActions actions = shippedActions();
         Map<Material, Double> table = new LinkedHashMap<>();
+        for (Material m : List.of(Material.DIRT, Material.COARSE_DIRT, Material.ROOTED_DIRT)) {
+            table.put(m, 0.1);
+        }
+        table.put(Material.GRASS_BLOCK, 0.3);
         for (Material m : List.of(
-                Material.DIRT, Material.COARSE_DIRT, Material.ROOTED_DIRT, Material.GRASS_BLOCK, Material.SAND,
-                Material.RED_SAND, Material.GRAVEL, Material.MUD, Material.SNOW_BLOCK, Material.SOUL_SAND,
-                Material.SOUL_SOIL, Material.MUDDY_MANGROVE_ROOTS)) {
-            table.put(m, 0.3);
+                Material.SAND, Material.RED_SAND, Material.GRAVEL, Material.MUD, Material.SNOW_BLOCK,
+                Material.SOUL_SAND, Material.SOUL_SOIL, Material.MUDDY_MANGROVE_ROOTS)) {
+            table.put(m, 0.2);
         }
         table.put(Material.PODZOL, 0.4);
         table.put(Material.MYCELIUM, 0.4);
