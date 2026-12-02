@@ -129,6 +129,7 @@ public final class CoreCraftingModule implements RuneModule {
         miningArmor(book, mining);
         woodcuttingAxes(ctx, book, ctx.get(JobRegistry.class).registry().get("woodcutting"));
         startAxes(book, ctx.get(JobRegistry.class).registry().get("woodcutting"));
+        startShovels(book, ctx.get(JobRegistry.class).registry().get("excavation"));
     }
 
     /**
@@ -151,6 +152,21 @@ public final class CoreCraftingModule implements RuneModule {
                         'I', Ingredient.vanilla(Material.IRON_INGOT),
                         'H', handle,
                         'A', Ingredient.rune("flint_hatchet"))));
+    }
+
+    /**
+     * Flint Spade and Stone Spade (Excavation 2). The ingredients are the documented ones; the grid layouts are
+     * proposed (a vertical shovel shape, one head item on top).
+     */
+    private static void startShovels(RecipeBook book, Job excavation) {
+        Ingredient stick = Ingredient.vanilla(Material.STICK);
+        book.register(new CraftingRecipe("flint_spade", excavation, 2, "flint_spade", 1,
+                List.of(" F ", " S ", " S "), Map.of('F', Ingredient.vanilla(Material.FLINT), 'S', stick)));
+        book.register(new CraftingRecipe("stone_spade", excavation, 2, "stone_spade", 1,
+                List.of(" C ", " F ", " S "), Map.of(
+                        'C', Ingredient.vanilla(Material.COBBLESTONE),
+                        'F', Ingredient.vanilla(Material.FLINT),
+                        'S', stick)));
     }
 
     /**

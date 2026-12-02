@@ -607,6 +607,21 @@
   "status": "playable",
   "unlocks": [
     {
+      "level": 2,
+      "unlocks": [
+        {
+          "id": "flint_spade",
+          "kind": "recipe",
+          "name": "Flint Spade"
+        },
+        {
+          "id": "stone_spade",
+          "kind": "recipe",
+          "name": "Stone Spade"
+        }
+      ]
+    },
+    {
       "level": 5,
       "unlocks": [
         {

@@ -1,0 +1,49 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 131,
+  "harvestTier": "stone",
+  "id": "flint_spade",
+  "job": "excavation",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Flint Spade",
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "flint",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "stick",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      " F ",
+      " S ",
+      " S "
+    ]
+  },
+  "runeSlots": 1,
+  "speed": 4,
+  "toolType": "shovel",
+  "trait": {
+    "description": "15% extra drop chance, 10% slower",
+    "id": "flint_spade",
+    "name": "Chance of +1 drop · digs slower"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 2,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}

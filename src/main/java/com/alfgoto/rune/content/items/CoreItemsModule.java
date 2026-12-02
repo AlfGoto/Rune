@@ -70,6 +70,7 @@ public final class CoreItemsModule implements RuneModule {
         items.register(new RuneItem(Codex.ID, Rarity.COMMON, Material.BOOK, Codex.ID));
         startPickaxes(items, ctx.config());
         startAxes(items, ctx.config());
+        startShovels(items, ctx.config());
         lootPickaxes(items, ctx.config());
         biomePickaxes(items, ctx.config().tools());
         epicPickaxes(items, ctx.config());
@@ -482,6 +483,28 @@ public final class CoreItemsModule implements RuneModule {
         items.register(RuneItem.tool("woodsmans_axe", Rarity.UNCOMMON, ToolKind.AXE, "woodsmans_axe",
                 withDurability(ToolSpec.DEFAULT.withTrait("woodsmans_axe", 2)
                         .described("durability", woodsmanDurability), woodsmanDurability)));
+    }
+
+    /**
+     * The first shovels (docs/jobs/excavation.md), same shape as the first axes. Flint Spade: Common, stone tier,
+     * Capacity 3, chance of +1 drop (Fortune), digs slower. Stone Spade: Capacity 3 -1, faster, less durable.
+     * Numbers: config traits.flint_spade and traits.stone_spade.
+     */
+    private static void startShovels(ItemRegistry items, RuneConfig config) {
+        double fortune = config.traitNumber("flint_spade", "fortune", 15);
+        double slower = config.traitNumber("flint_spade", "slower_percent", 10);
+        items.register(RuneItem.tool("flint_spade", Rarity.COMMON, ToolKind.SHOVEL, "flint_spade",
+                ToolSpec.DEFAULT.withTrait("flint_spade", 0,
+                        TraitBinding.always("fortune", fortune), TraitBinding.always("haste", -slower))
+                        .described("fortune", fortune)
+                        .described("slower", slower)));
+        double faster = config.traitNumber("stone_spade", "faster_percent", 15);
+        int durability = (int) config.traitNumber("stone_spade", "durability", 100);
+        items.register(RuneItem.tool("stone_spade", Rarity.COMMON, ToolKind.SHOVEL, "stone_spade",
+                withDurability(ToolSpec.DEFAULT.withTrait("stone_spade", -1, TraitBinding.always("haste", faster))
+                                .described("faster", faster)
+                                .described("durability", durability),
+                        durability)));
     }
 
     private static ToolSpec withDurability(ToolSpec spec, int durability) {

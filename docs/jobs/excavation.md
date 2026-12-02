@@ -55,6 +55,10 @@ Default by Harvest Tier, overridable per shovel. Damage follows vanilla shovels.
 | diamond-tier (Rare) | 8 | 1,561 | 5.5 / 1.0 |
 | Epic / Legendary | 12 | 2,031 | 6.5 / 1.0 |
 
+Built (config `tools.shovel-damage-by-tier`, `tools.epic-shovel-damage`, `tools.shovel-attack-speed`; speed and durability reuse `tools.speed-by-tier` and `tools.durability-by-tier`). Damage and attack speed are set on every shovel as item attributes.
+
+First shovels (config `traits.flint_spade`, `traits.stone_spade`): Flint Spade = +15% chance of +1 drop (Fortune), 10% slower. Stone Spade = 15% faster, durability 100. Recipes (shovel shape, one head on top): Flint `F/S/S` (1 flint + 2 sticks), Stone `C/F/S` (1 cobblestone + 1 flint + 1 stick). Unlock: Excavation 2.
+
 ## Mastery
 +1 Capacity every **5,000 natural blocks** dug with the shovel, up to +75% of base Capacity.
 
@@ -118,8 +122,8 @@ Components are shared with every Job (see `mining.md`).
 
 | Shovel | Recipe |
 |---|---|
-| Flint Spade | 3 flint + 2 sticks |
-| Stone Spade | 2 cobblestone + 1 flint + 2 sticks |
+| Flint Spade | 1 flint + 2 sticks |
+| Stone Spade | 1 cobblestone + 1 flint + 1 stick |
 | Copper | Stone Spade + 3 copper ingots + Reinforced Handle |
 | Ironbound | Flint Spade + 3 iron ingots + Reinforced Handle |
 | Beach | 4 sand + 2 Seashells + 1 nautilus shell + Reinforced Handle |
