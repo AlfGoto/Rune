@@ -312,7 +312,7 @@ The first milestone the issues aim at:
 - They stay available through `/rune debug install` and `/rune give`.
 
 ## Rune descriptions and tooltip wrapping (2026-11-28, #268)
-- A Rune can have a **description** in its tooltip: lang key `rune.item.<rune id>.desc` (EN + FR), a template with named placeholders: `Mines {value}% faster`. No numbers in lang files. No key = no description line (and no blank line). Layout: name → Rarity → description → empty line → Rank, Capacity Cost, Fits.
+- A Rune can have a **description** in its tooltip: lang key `rune.item.<rune id>.desc` (EN + FR), a template with named placeholders: `Mines {value}% faster`. No numbers in lang files. No key = no description line (and no blank line). Layout: name → Rarity → description → empty line → Max Rank (gold, only at max Rank), Capacity Cost, Fits.
 - Placeholders: `{value}` = Effect value at the stack's Rank (follows `config.yml`); Active Runes also get `{cooldown}` (seconds). A Rune declares more with `Rune#withDescriptionValue(name, RankValues)` (radius, seconds…). A template that uses a placeholder the Rune does not provide is logged at startup (`SEVERE`, with the lang key); the description is then not shown.
 - Numbers: no trailing `.0`, at most 1 decimal; white, the rest of the line gray.
 - Wrapping is done per language when the pack is built (`LoreLines`, used by `ResourcePackBuilder`): lines of at most **160 px** (`MenuFont.NORMAL` widths, a placeholder counts as `000.0`), balanced. Every language gets the same line count N (the most any language needs): pack keys `<key>.0 … <key>.N-1`, placeholders become `%1$s…` in the fixed order `value`, `cooldown`, then alphabetical. The plugin computes N the same way at load. A `%` or French `:` `;` `!` `?` never starts a line.
