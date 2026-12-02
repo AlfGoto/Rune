@@ -40,7 +40,8 @@ public final class BlockActionListener implements Listener {
         if (action.isEmpty()) {
             return;
         }
-        // A pitcher plant is two blocks and growth tags the lower one
+        // A two-block block (pitcher plant, door) keeps its tags on the lower half.
+        // Read the lower half's tags for a top half.
         Block tagged = block.getBlockData() instanceof Bisected bisected && bisected.getHalf() == Bisected.Half.TOP
                 ? block.getRelative(BlockFace.DOWN)
                 : block;
