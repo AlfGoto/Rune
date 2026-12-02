@@ -7,6 +7,10 @@
         "maxChancePercent": 0.15,
         "minChancePercent": 0.005
       },
+      "farming": {
+        "maxChancePercent": 0.075,
+        "minChancePercent": 0.025
+      },
       "mining": {
         "maxChancePercent": 5,
         "minChancePercent": 0.0025

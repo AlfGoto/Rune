@@ -122,6 +122,15 @@ jobs:
     WAXED_OXIDIZED_COPPER_BULB: 6
     WAXED_OXIDIZED_COPPER_DOOR: 6
     WAXED_OXIDIZED_COPPER_TRAPDOOR: 6
+    # Farming: one Harvest = a crop broken at its last growth stage (docs/jobs/farming.md). Earlier = 0.
+    BEETROOTS: 0.5
+    WHEAT: 1
+    CARROTS: 1
+    POTATOES: 1
+    NETHER_WART: 1.5
+    COCOA: 0.5
+    TORCHFLOWER: 0.5
+    PITCHER_PLANT: 1
     # Woodcutting: plants and leaves
     VINE: 0.05
     NETHER_WART_BLOCK: 0.1

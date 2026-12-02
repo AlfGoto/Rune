@@ -5,6 +5,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import java.util.Set;
 import org.bukkit.Material;
+import org.bukkit.block.data.Ageable;
+import org.bukkit.block.data.BlockData;
+import org.mockbukkit.mockbukkit.MockBukkit;
 import org.junit.jupiter.api.Test;
 
 class BlockXpRulesTest {
@@ -46,5 +49,37 @@ class BlockXpRulesTest {
     void boneMealGrownBlockGivesTheConfiguredFraction() {
         assertEquals(0.25, rules.multiplier(Material.OAK_LOG, Set.of(BlockTag.GROWN_BONEMEAL)));
         assertEquals(0.5, new BlockXpRules(0.5).multiplier(Material.OAK_LOG, Set.of(BlockTag.GROWN_BONEMEAL)));
+    }
+
+    @Test
+    void youngCropGivesNothingAndGrownCropGivesFullXpEvenWhenPlanted() {
+        MockBukkit.mock();
+        try {
+            Ageable wheat = (Ageable) Material.WHEAT.createBlockData();
+            wheat.setAge(wheat.getMaximumAge() - 1);
+            assertEquals(0, rules.multiplier(wheat, Set.of(BlockTag.PLACED)));
+            wheat.setAge(wheat.getMaximumAge());
+            assertEquals(1, rules.multiplier(wheat, Set.of(BlockTag.PLACED)));
+            assertEquals(0.25, rules.multiplier(wheat, Set.of(BlockTag.GROWN_BONEMEAL)));
+            Ageable wart = (Ageable) Material.NETHER_WART.createBlockData();
+            assertEquals(0, rules.multiplier(wart, Set.of()));
+            wart.setAge(wart.getMaximumAge());
+            assertEquals(1, rules.multiplier(wart, Set.of(BlockTag.PLACED)));
+        } finally {
+            MockBukkit.unmock();
+        }
+    }
+
+    @Test
+    void flowerPlantsNeedGrowthNotPlacing() {
+        MockBukkit.mock();
+        try {
+            BlockData data = Material.TORCHFLOWER.createBlockData();
+            assertEquals(0, rules.multiplier(data, Set.of(BlockTag.PLACED)));
+            assertEquals(0, rules.multiplier(data, Set.of()));
+            assertEquals(1, rules.multiplier(data, Set.of(BlockTag.GROWN_NATURAL)));
+        } finally {
+            MockBukkit.unmock();
+        }
     }
 }

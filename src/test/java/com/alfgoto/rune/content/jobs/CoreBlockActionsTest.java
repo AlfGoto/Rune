@@ -72,6 +72,20 @@ class CoreBlockActionsTest {
     }
 
     @Test
+    void ageCropsGoToFarming() {
+        for (Material crop : List.of(
+                Material.WHEAT,
+                Material.CARROTS,
+                Material.POTATOES,
+                Material.BEETROOTS,
+                Material.NETHER_WART,
+                Material.TORCHFLOWER,
+                Material.PITCHER_PLANT)) {
+            assertEquals("farming", job(crop));
+        }
+    }
+
+    @Test
     void axeCropsGoToFarmingAndBeesToRanching() {
         assertEquals("farming", job(Material.PUMPKIN));
         assertEquals("farming", job(Material.MELON));
@@ -211,10 +225,29 @@ class CoreBlockActionsTest {
     void cropsAndBeeBlocksGiveNoWoodcuttingXp() throws Exception {
         BlockActions actions = shippedActions();
         for (Material material : List.of(
-                Material.PUMPKIN, Material.CARVED_PUMPKIN, Material.MELON, Material.COCOA, Material.BAMBOO,
+                Material.PUMPKIN, Material.CARVED_PUMPKIN, Material.MELON, Material.BAMBOO,
                 Material.BEE_NEST, Material.BEEHIVE)) {
             assertFalse(actions.get(material).isPresent(), material.name());
         }
+    }
+
+    @Test
+    void everyRowOfTheFarmingTableGivesItsXpToFarming() throws Exception {
+        BlockActions actions = shippedActions();
+        Map<Material, Double> table = Map.of(
+                Material.BEETROOTS, 0.5,
+                Material.WHEAT, 1.0,
+                Material.CARROTS, 1.0,
+                Material.POTATOES, 1.0,
+                Material.NETHER_WART, 1.5,
+                Material.COCOA, 0.5,
+                Material.TORCHFLOWER, 0.5,
+                Material.PITCHER_PLANT, 1.0);
+        table.forEach((material, xp) -> {
+            assertSame(CoreJobs.FARMING, actions.get(material).orElseThrow().job(), material.name());
+            assertEquals(xp, xp(actions, material), material.name());
+        });
+        assertEquals(1.0, CoreJobs.FARMING.accountRate());
     }
 
     @Test
@@ -291,7 +324,7 @@ class CoreBlockActionsTest {
 
         assertSame(CoreJobs.MINING, actions.get(Material.IRON_ORE).orElseThrow().job());
         assertSame(CoreJobs.WOODCUTTING, actions.get(Material.OAK_LEAVES).orElseThrow().job());
-        assertEquals(Optional.empty(), actions.get(Material.PUMPKIN)); // Farming does not exist yet
+        assertSame(CoreJobs.FARMING, actions.get(Material.PUMPKIN).orElseThrow().job());
         assertEquals(Optional.empty(), actions.get(Material.BEEHIVE)); // Ranching does not exist yet
         assertSame(CoreJobs.EXCAVATION, actions.get(Material.DIRT).orElseThrow().job());
     }

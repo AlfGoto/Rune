@@ -4,6 +4,7 @@
   "rune.job.excavation.desc": "Dig dirt, sand, gravel, clay and other natural shovel blocks.",
   "rune.job.mining.desc": "Break stone, ores and other natural pickaxe blocks.",
   "rune.job.woodcutting.desc": "Cut logs, wood and leaves.",
+  "rune.job.farming.desc": "Harvest crops at full growth.",
   "rune.command.xp.header": "Job XP of %s",
   "rune.command.xp.job": "%s: level %s (%s / %s XP)",
   "rune.command.xp.account": "Account: level %s (%s / %s XP)",

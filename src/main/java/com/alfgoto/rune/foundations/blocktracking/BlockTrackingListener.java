@@ -45,7 +45,9 @@ public final class BlockTrackingListener implements Listener {
             Material.BIG_DRIPLEAF,
             Material.BIG_DRIPLEAF_STEM,
             Material.CHORUS_PLANT,
-            Material.CHORUS_FLOWER);
+            Material.CHORUS_FLOWER,
+            Material.TORCHFLOWER,
+            Material.PITCHER_PLANT);
 
     private final BlockTracker tracker;
 
@@ -111,11 +113,11 @@ public final class BlockTrackingListener implements Listener {
         }
     }
 
-    /** Bone meal on glow lichen and big dripleaf. Other bone meal results are ignored. */
+    /** Bone meal on glow lichen, big dripleaf and Farming crops. Other bone meal results are ignored. */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onFertilize(BlockFertilizeEvent event) {
         for (BlockState state : event.getBlocks()) {
-            if (SPREADING.contains(state.getType())) {
+            if (SPREADING.contains(state.getType()) || FarmingCrops.growsWithBonemeal(state.getType())) {
                 markGrown(state.getBlock(), BlockTag.GROWN_BONEMEAL);
             }
         }
