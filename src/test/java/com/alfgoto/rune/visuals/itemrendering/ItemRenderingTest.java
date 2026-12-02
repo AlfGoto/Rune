@@ -74,21 +74,27 @@ class ItemRenderingTest {
     }
 
     @Test
-    void runeLoreShowsRarityRankCostAndFits() {
+    void runeLoreShowsRarityCostAndFitsWithNoRankLineBelowMax() {
         ItemStack stack = runes.create(runes.get("test_rune"), 2);
         List<Component> lore = stack.getItemMeta().lore();
-        assertEquals(4, lore.size());
+        assertEquals(3, lore.size());
         assertEquals("rune.rarity.rare", ((TranslatableComponent) lore.get(0).children().get(2)).key());
-        TranslatableComponent rank = (TranslatableComponent) lore.get(1);
-        assertEquals("rune.item.lore.rank_max", rank.key());
-        assertEquals(List.of(Component.text(2), Component.text(4)), rank.arguments().stream()
-                .map(a -> a.asComponent())
-                .toList());
-        TranslatableComponent cost = (TranslatableComponent) lore.get(2);
+        TranslatableComponent cost = (TranslatableComponent) lore.get(1);
         assertEquals("rune.item.lore.capacity_cost", cost.key());
         assertEquals(Component.text(4), cost.arguments().get(0).asComponent()); // Rare 3 + 1 per Rank above 1
-        TranslatableComponent fits = (TranslatableComponent) lore.get(3);
+        TranslatableComponent fits = (TranslatableComponent) lore.get(2);
         assertEquals("rune.item.lore.fits", fits.key());
+    }
+
+    @Test
+    void runeLoreShowsMaxRankLineAtMaxRank() {
+        ItemStack stack = runes.create(runes.get("test_rune"), 4);
+        List<Component> lore = stack.getItemMeta().lore();
+        assertEquals(4, lore.size());
+        TranslatableComponent max = (TranslatableComponent) lore.get(1);
+        assertEquals("rune.item.lore.max_rank", max.key());
+        assertEquals(NamedTextColor.GOLD, max.color());
+        assertEquals("rune.item.lore.capacity_cost", ((TranslatableComponent) lore.get(2)).key());
     }
 
     @Test

@@ -107,7 +107,7 @@ class LoreLinesTest {
         List<Component> lore = lore("smelt", 3);
         int lines = LoreLines.find("rune.item.smelt.desc").orElseThrow().count();
         assertEquals(Component.empty(), lore.get(1 + lines));
-        assertEquals("rune.item.lore.rank_max", ((TranslatableComponent) lore.get(2 + lines)).key());
+        assertEquals("rune.item.lore.max_rank", ((TranslatableComponent) lore.get(2 + lines)).key());
         TranslatableComponent smelt = (TranslatableComponent) lore.get(1);
         assertEquals(
                 Component.text("75").color(NamedTextColor.WHITE), smelt.arguments().get(0).asComponent());
@@ -117,8 +117,8 @@ class LoreLinesTest {
     void runeWithoutDescriptionKeyShowsNoDescriptionLine() {
         add("quiet", Rarity.COMMON, 5, 5, 3); // no .desc key in the lang files
         List<Component> lore = lore("quiet", 1);
-        assertEquals(4, lore.size(), lore.toString()); // Rarity, Rank, Capacity Cost, Fits
-        assertEquals("rune.item.lore.rank_max", ((TranslatableComponent) lore.get(1)).key());
+        assertEquals(3, lore.size(), lore.toString()); // Rarity, Capacity Cost, Fits (rank 1 of 3: no rank line)
+        assertEquals("rune.item.lore.capacity_cost", ((TranslatableComponent) lore.get(1)).key());
     }
 
     @Test

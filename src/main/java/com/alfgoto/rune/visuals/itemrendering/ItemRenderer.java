@@ -175,13 +175,6 @@ public final class ItemRenderer implements ItemRedrawer {
     }
 
     private List<Component> runeLore(Rune rune, int rank) {
-        Component rankText = rune.maxRank().isPresent()
-                ? Text.translatable(
-                        "rune.item.lore.rank_max",
-                        "Rank: %s / %s",
-                        Component.text(rank),
-                        Component.text(rune.maxRank().getAsInt()))
-                : Text.translatable("rune.item.lore.rank", "Rank: %s", Component.text(rank));
         List<Component> lore = new ArrayList<>();
         lore.add(Text.rarityLine(rune.rarity()).decoration(TextDecoration.ITALIC, false));
         List<Component> description = description(rune, rank);
@@ -194,7 +187,11 @@ public final class ItemRenderer implements ItemRedrawer {
                     .color(NamedTextColor.GOLD)
                     .decoration(TextDecoration.ITALIC, false));
         }
-        lore.add(gray(rankText));
+        if (rune.maxRank().isPresent() && rank >= rune.maxRank().getAsInt()) {
+            lore.add(Text.translatable("rune.item.lore.max_rank", "Max Rank")
+                    .color(NamedTextColor.GOLD)
+                    .decoration(TextDecoration.ITALIC, false));
+        }
         lore.add(gray(Text.translatable(
                 "rune.item.lore.capacity_cost", "Capacity Cost: %s", Component.text(runes.capacityCost(rune, rank)))));
         lore.addAll(fitsLines(rune));
