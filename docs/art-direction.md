@@ -179,6 +179,7 @@ Every Relic and Fused Relic (9) has an **animated texture** and **particles whil
 - One repeating task for the server (`visuals/relicparticles`), every `visuals.relic-particles.interval-ticks` (default 10). `visuals.relic-particles.enabled: false` starts no task (after `/reload` or restart).
 - The choice lives on the Relic's definition: `ToolSpec.withParticles(...)`, constants in `content/items/RelicLooks`. A new Relic adds one constant.
 - "Rare" = a chance per pulse, not every pulse.
+- Counts per pulse: 3 per particle (6 for witch). Tripled from the first version (2026-12-02), tune in `RelicLooks`.
 
 | Relic | Particles |
 |---|---|
