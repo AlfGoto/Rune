@@ -95,6 +95,23 @@ class StarterShovelsTest {
         }
     }
 
+    @Test
+    void gridsMatchTheSpadeRecipes() {
+        ItemStack f = new ItemStack(Material.FLINT);
+        ItemStack s = new ItemStack(Material.STICK);
+        ItemStack c = new ItemStack(Material.COBBLESTONE);
+        ItemStack[] flint = new ItemStack[9];
+        flint[1] = f;
+        flint[4] = s;
+        flint[7] = s;
+        assertEquals("flint_spade", book.match(flint).orElseThrow().id());
+        ItemStack[] stone = new ItemStack[9];
+        stone[0] = c;
+        stone[3] = f;
+        stone[6] = s;
+        assertEquals("stone_spade", book.match(stone).orElseThrow().id());
+    }
+
     private Map<Material, Long> counts(String id) {
         ShapedRecipe recipe = (ShapedRecipe) server.getRecipe(book.key(id));
         Map<Material, Long> counts = new HashMap<>();
