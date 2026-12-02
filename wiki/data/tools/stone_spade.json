@@ -15,7 +15,7 @@
     "amount": 1,
     "ingredients": [
       {
-        "count": 2,
+        "count": 1,
         "id": "cobblestone",
         "type": "vanilla"
       },
@@ -25,14 +25,14 @@
         "type": "vanilla"
       },
       {
-        "count": 2,
+        "count": 1,
         "id": "stick",
         "type": "vanilla"
       }
     ],
     "shape": [
-      "CFC",
-      " S ",
+      " C ",
+      " F ",
       " S "
     ]
   },

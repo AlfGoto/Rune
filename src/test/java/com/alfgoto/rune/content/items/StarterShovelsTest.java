@@ -63,9 +63,9 @@ class StarterShovelsTest {
 
     @Test
     void recipesUseTheIngredientsOfTheDocs() {
-        assertEquals(Map.of(Material.FLINT, 3L, Material.STICK, 2L), counts("flint_spade"));
+        assertEquals(Map.of(Material.FLINT, 1L, Material.STICK, 2L), counts("flint_spade"));
         assertEquals(
-                Map.of(Material.COBBLESTONE, 2L, Material.FLINT, 1L, Material.STICK, 2L), counts("stone_spade"));
+                Map.of(Material.COBBLESTONE, 1L, Material.FLINT, 1L, Material.STICK, 1L), counts("stone_spade"));
     }
 
     @Test

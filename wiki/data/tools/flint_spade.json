@@ -15,7 +15,7 @@
     "amount": 1,
     "ingredients": [
       {
-        "count": 3,
+        "count": 1,
         "id": "flint",
         "type": "vanilla"
       },
@@ -26,7 +26,7 @@
       }
     ],
     "shape": [
-      "FFF",
+      " F ",
       " S ",
       " S "
     ]

@@ -156,14 +156,14 @@ public final class CoreCraftingModule implements RuneModule {
 
     /**
      * Flint Spade and Stone Spade (Excavation 2). The ingredients are the documented ones; the grid layouts are
-     * proposed (a T shape, so they never clash with the hatchet recipes).
+     * proposed (a vertical shovel shape, one head item on top).
      */
     private static void startShovels(RecipeBook book, Job excavation) {
         Ingredient stick = Ingredient.vanilla(Material.STICK);
         book.register(new CraftingRecipe("flint_spade", excavation, 2, "flint_spade", 1,
-                List.of("FFF", " S ", " S "), Map.of('F', Ingredient.vanilla(Material.FLINT), 'S', stick)));
+                List.of(" F ", " S ", " S "), Map.of('F', Ingredient.vanilla(Material.FLINT), 'S', stick)));
         book.register(new CraftingRecipe("stone_spade", excavation, 2, "stone_spade", 1,
-                List.of("CFC", " S ", " S "), Map.of(
+                List.of(" C ", " F ", " S "), Map.of(
                         'C', Ingredient.vanilla(Material.COBBLESTONE),
                         'F', Ingredient.vanilla(Material.FLINT),
                         'S', stick)));
