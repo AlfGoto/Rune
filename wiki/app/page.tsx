@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { JobIcon } from "@/components/job-icon";
 import { getJobs } from "@/lib/data";
 
 export default function Home() {
@@ -13,7 +14,8 @@ export default function Home() {
       <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 md:grid-cols-4">
         {jobs.map((job) => (
           <li key={job.id} className={job.status === "planned" ? "opacity-55" : undefined}>
-            <Link href={`/jobs/${job.id}`} className="text-link hover:underline">
+            <Link href={`/jobs/${job.id}`} className="inline-flex items-center gap-2 text-link hover:underline">
+              <JobIcon id={job.id} />
               {job.name}
             </Link>
           </li>

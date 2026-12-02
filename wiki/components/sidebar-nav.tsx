@@ -1,12 +1,13 @@
 "use client";
 
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
 export type NavGroup = {
   title: string;
-  items: { href: string; label: string }[];
+  items: { href: string; label: string; icon?: ReactNode }[];
   note?: string;
 };
 
@@ -26,10 +27,11 @@ export function SidebarNav({ groups }: { groups: NavGroup[] }) {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "block rounded-md px-2 py-1.5 text-sm text-muted-foreground",
+                      "flex items-center gap-2 rounded-md px-2 py-1.5 text-sm text-muted-foreground",
                       active && "bg-muted font-medium text-foreground",
                     )}
                   >
+                    {item.icon}
                     {item.label}
                   </Link>
                 </li>
