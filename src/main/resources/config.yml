@@ -679,6 +679,14 @@ traits:
   stone_hatchet:
     faster_percent: 15
     durability: 100
+  # Flint Spade: fortune = % chance of +1 drop, slower_percent = % slower digging
+  flint_spade:
+    fortune: 15
+    slower_percent: 10
+  # Stone Spade: faster_percent = % faster digging, durability = max durability (stone tier default is 131)
+  stone_spade:
+    faster_percent: 15
+    durability: 100
   # Woodsman's Axe: durability = max durability (iron tier default is 250)
   woodsmans_axe:
     durability: 500
@@ -704,6 +712,11 @@ tools:
   durability-by-tier: [131, 250, 1561]
   # Epic and Legendary tools use netherite durability whatever their tier
   epic-durability: 2031
+  # Shovel attack damage by Harvest Tier: stone, iron, diamond (docs/jobs/excavation.md); Epic and Legendary shovels
+  # use epic-shovel-damage. Attack speed is the same for every shovel.
+  shovel-damage-by-tier: [3.5, 4.5, 5.5]
+  epic-shovel-damage: 6.5
+  shovel-attack-speed: 1.0
   # Rune slots by Rarity, lowest first
   slots-by-rarity: [1, 2, 3, 4, 5]
   # Capacity by Rarity, lowest first

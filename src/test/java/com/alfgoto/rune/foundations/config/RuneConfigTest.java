@@ -82,6 +82,9 @@ class RuneConfigTest {
                 tools:
                   speed-by-tier: [1, 2, 3.5]
                   epic-speed: 9
+                  shovel-damage-by-tier: [3.5, 4.5, 5.5]
+                  epic-shovel-damage: 6.5
+                  shovel-attack-speed: 1.0
                   traits:
                     affinity: 12
                     glow-light: 9
@@ -262,6 +265,9 @@ class RuneConfigTest {
                 tools:
                   speed-by-tier: [4, 6, 8]
                   epic-speed: 12
+                  shovel-damage-by-tier: [3.5, 4.5, 5.5]
+                  epic-shovel-damage: 6.5
+                  shovel-attack-speed: 1.0
                   traits:
                     affinity: 10
                     glow-light: 12
@@ -339,7 +345,7 @@ class RuneConfigTest {
     @Test
     void missingValuesLogAndFallBack() throws Exception {
         RuneConfig c = load("");
-        assertEquals(64, errors.size()); // includes the missing armor.rhythm section
+        assertEquals(67, errors.size()); // includes the missing armor.rhythm section
         assertEquals(RhythmConfig.defaults(), c.rhythm());
         assertTrue(errors.stream().anyMatch(e -> e.contains("vanilla-overrides.book-cache-rarity")));
         assertEquals(TraitConfig.defaults(), c.traits());
@@ -437,6 +443,9 @@ class RuneConfigTest {
                 tools:
                   speed-by-tier: [4, 6, 8]
                   epic-speed: 12
+                  shovel-damage-by-tier: [3.5, 4.5, 5.5]
+                  epic-shovel-damage: 6.5
+                  shovel-attack-speed: 1.0
                   traits:
                     affinity: 10
                     glow-light: 12

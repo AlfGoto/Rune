@@ -23,7 +23,10 @@ public record ToolConfig(
         double traitAffinity,
         int traitGlowLight,
         double traitFierySmelt,
-        double traitMountainMoveSpeed) {
+        double traitMountainMoveSpeed,
+        List<Double> shovelDamageByTier,
+        double epicShovelDamage,
+        double shovelAttackSpeed) {
 
     public static final String SPEED_BY_TIER = "tools.speed-by-tier";
     public static final String EPIC_SPEED = "tools.epic-speed";
@@ -34,6 +37,9 @@ public record ToolConfig(
     public static final String PICKAXE_MASTERY_ACTIONS = "tools.mastery.pickaxe-actions";
     public static final String AXE_MASTERY_ACTIONS = "tools.mastery.axe-actions";
     public static final String MASTERY_MAX_BONUS = "tools.mastery.max-bonus";
+    public static final String SHOVEL_DAMAGE_BY_TIER = "tools.shovel-damage-by-tier";
+    public static final String EPIC_SHOVEL_DAMAGE = "tools.epic-shovel-damage";
+    public static final String SHOVEL_ATTACK_SPEED = "tools.shovel-attack-speed";
     public static final String TRAIT_AFFINITY = "tools.traits.affinity";
     public static final String TRAIT_GLOW_LIGHT = "tools.traits.glow-light";
     public static final String TRAIT_FIERY_SMELT = "tools.traits.fiery-smelt";
@@ -49,6 +55,7 @@ public record ToolConfig(
         durabilityByTier = List.copyOf(durabilityByTier);
         slotsByRarity = List.copyOf(slotsByRarity);
         capacityByRarity = List.copyOf(capacityByRarity);
+        shovelDamageByTier = List.copyOf(shovelDamageByTier);
     }
 
     /** Vanilla values (docs/design-decisions.md, Gear): stone/iron/diamond, gold speed, netherite durability. */
@@ -66,7 +73,10 @@ public record ToolConfig(
                 10,
                 12,
                 25,
-                10);
+                10,
+                List.of(3.5, 4.5, 5.5),
+                6.5,
+                1.0);
     }
 
     /** Reads the {@code tools} section. Bad or missing values are logged and replaced by defaults. */
@@ -92,7 +102,10 @@ public record ToolConfig(
                 readNumber(section, logger, TRAIT_AFFINITY, d.traitAffinity),
                 (int) light,
                 readNumber(section, logger, TRAIT_FIERY_SMELT, d.traitFierySmelt),
-                readNumber(section, logger, TRAIT_MOUNTAIN_MOVE_SPEED, d.traitMountainMoveSpeed));
+                readNumber(section, logger, TRAIT_MOUNTAIN_MOVE_SPEED, d.traitMountainMoveSpeed),
+                readNumbers(section, logger, SHOVEL_DAMAGE_BY_TIER, TIER_COUNT, d.shovelDamageByTier, false),
+                readNumber(section, logger, EPIC_SHOVEL_DAMAGE, d.epicShovelDamage),
+                readNumber(section, logger, SHOVEL_ATTACK_SPEED, d.shovelAttackSpeed));
     }
 
     private static double readNumber(ConfigurationSection s, Logger log, String path, double fallback) {

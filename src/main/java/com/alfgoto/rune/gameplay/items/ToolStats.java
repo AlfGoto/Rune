@@ -16,7 +16,9 @@ public record ToolStats(
         int durability,
         int slots,
         int capacity,
-        Optional<String> trait) {
+        Optional<String> trait,
+        double damage,
+        double attackSpeed) {
 
     /** Resolves the stats of {@code item}, or empty when it is not a Rune Tool. */
     public static Optional<ToolStats> of(RuneItem item, ToolConfig config) {
@@ -38,6 +40,11 @@ public record ToolStats(
         int capacity = TraitBinding.adjustedCapacity(
                 spec.capacity() != null ? spec.capacity() : config.capacityByRarity().get(item.rarity().ordinal()),
                 spec.capacityModifier());
-        return new ToolStats(kind, tier, speed, durability, slots, capacity, spec.traitId());
+        // Only shovels set their attack stats (docs/jobs/excavation.md); other kinds keep the vanilla wooden values.
+        double damage = kind == ToolKind.SHOVEL
+                ? (epicPlus ? config.epicShovelDamage() : config.shovelDamageByTier().get(tier.ordinal()))
+                : 0;
+        double attackSpeed = kind == ToolKind.SHOVEL ? config.shovelAttackSpeed() : 0;
+        return new ToolStats(kind, tier, speed, durability, slots, capacity, spec.traitId(), damage, attackSpeed);
     }
 }
