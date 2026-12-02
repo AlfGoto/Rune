@@ -38,10 +38,10 @@ export function Sidebar({ jobs }: { jobs: Job[] }) {
       <Link href="/" className="flex h-14 items-center gap-2 px-5 text-[15px] font-semibold tracking-tight">
         <span
           aria-hidden
-          className="inline-block size-6 shrink-0"
+          className="inline-block size-8 shrink-0"
           style={{
             backgroundImage: "url(/sprites/item/rune_codex.png)",
-            backgroundSize: "24px auto",
+            backgroundSize: "32px auto",
             backgroundPosition: "0 0",
             backgroundRepeat: "no-repeat",
             imageRendering: "pixelated",

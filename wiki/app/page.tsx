@@ -22,7 +22,7 @@ export default function Home() {
         {jobs.map((job) => (
           <li key={job.id} className={job.status === "planned" ? "opacity-55" : undefined}>
             <Link href={`/jobs/${job.id}`} className="inline-flex items-center gap-2 text-link hover:underline">
-              <JobIcon id={job.id} />
+              <JobIcon id={job.id} planned={job.status === "planned"} />
               {job.name}
             </Link>
           </li>

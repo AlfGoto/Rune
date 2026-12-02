@@ -27,7 +27,7 @@ export function RuneIcon({
   // CSS stacks the first layer on top, so list top to bottom.
   const layers = [
     numeral && p(`rank/${numeral}`),
-    p(`socket/${id}`),
+    logo && p(`socket/${id}`), // only variants have a socket
     p(`logo/${logo ?? id}`),
     p(`base/${rarity}`),
   ].filter(Boolean) as string[];
