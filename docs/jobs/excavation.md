@@ -13,14 +13,14 @@ Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in
 ## Job XP per block
 | Block | XP |
 |---|---|
-| Snow layer (fallen) | 0.02 |
+| Snow layer (fallen) | 0.02 (not built yet: needs snow golem trails tagged first) |
 | Dirt, coarse dirt, rooted dirt | 0.1 |
 | Grass block | 0.3 |
 | Sand, red sand, gravel, mud, snow block | 0.2 |
 | Soul sand, soul soil, muddy mangrove roots | 0.2 |
 | Podzol, mycelium | 0.4 |
 | Clay | 3 |
-| Suspicious sand / gravel, brushed | 25 |
+| Suspicious sand / gravel, brushed | 25 (not built yet: own ticket) |
 | Suspicious sand / gravel, broken with a shovel | 0 |
 
 ## Finds (FR: Trouvailles)

@@ -134,6 +134,7 @@ Working log of settled decisions. Terms are defined in `CONTEXT.md`.
 - Blocks only count when the player breaks them (tool, tool effect, hand); TNT, creepers and natural decay (leaves) give 0.
 - Grown blocks (trees, giant mushrooms, huge fungi, chorus, spreading plants…) are tagged when they grow. Grown over time: full XP. Grown by bone meal (player or dispenser), or by an instant-regrowth effect: ×0.25 XP and ×0.25 Mastery. One rule for every Job.
 - Blocks that spread on their own (vines, glow lichen) keep tiny base XP so farms are pointless.
+- Falling blocks (decided 2026-12-02, #324): a sand or gravel block that lands is tagged `placed` (0 XP), so place-fall-break cannot farm Excavation XP. Natural gravel that collapses also gives 0 XP. A falling block leaving its spot clears the tag there.
 - Filler blocks' XP follows hardness, scaled ×0.2 (issue #141): netherrack 0.05, stone 0.2, deepslate 0.3, end stone 0.4.
 - Diminishing returns on farms: spawner/grinder mobs and repeated kills in a small area give less XP.
 - Quest objectives that could be looped count results, not actions (e.g. "grow 10 trees" counts successful growths, not saplings planted).
