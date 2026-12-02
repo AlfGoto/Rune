@@ -18,6 +18,7 @@ import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.Codex;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
+import com.alfgoto.rune.gameplay.items.RelicParticle;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
@@ -203,10 +204,12 @@ public final class CoreItemsModule implements RuneModule {
         double radius = config.traitNumber("warden_pickaxe", "radius", 16);
         items.register(RuneItem.tool("warden_pickaxe", Rarity.LEGENDARY, ToolKind.PICKAXE, "warden_pickaxe",
                 ToolSpec.DEFAULT.withTrait("warden_pickaxe", 0, TraitBinding.always(SonarPing.EFFECT_ID, radius))
-                        .described("radius", radius)));
+                        .described("radius", radius)
+                        .withParticles(RelicLooks.WARDEN_PICKAXE)));
         items.register(RuneItem.tool("starbreaker", Rarity.LEGENDARY, ToolKind.PICKAXE, "starbreaker",
                 ToolSpec.DEFAULT.withTrait("starbreaker", 0,
-                        TraitBinding.always(TunnelerListener.WIDE_EFFECT_ID, 1) /* on/off flag */)));
+                        TraitBinding.always(TunnelerListener.WIDE_EFFECT_ID, 1) /* on/off flag */)
+                        .withParticles(RelicLooks.STARBREAKER)));
         // The Fused Relic: the Starbreaker's 5x5, a sonar on every ore mined, and the click that pulls outlined ores.
         items.register(RuneItem.tool("worldheart", Rarity.LEGENDARY, ToolKind.PICKAXE, "worldheart",
                 ToolSpec.DEFAULT.withTrait("worldheart", 0,
@@ -214,7 +217,8 @@ public final class CoreItemsModule implements RuneModule {
                         TraitBinding.always(OrePing.EFFECT_ID, config.traitNumber("worldheart", "ping-radius", 24)),
                         TraitBinding.always(OrePull.EFFECT_ID, config.traitNumber("worldheart", "pull-radius", 16)))
                         .described("ping", config.traitNumber("worldheart", "ping-radius", 24))
-                        .described("pull", config.traitNumber("worldheart", "pull-radius", 16))));
+                        .described("pull", config.traitNumber("worldheart", "pull-radius", 16))
+                        .withParticles(RelicLooks.WORLDHEART)));
     }
 
     /**
@@ -315,6 +319,7 @@ public final class CoreItemsModule implements RuneModule {
         // Timberfall: fells the whole tree (value = safety cap on blocks); drops go straight to the inventory.
         axe(items, "timberfall", Rarity.LEGENDARY,
                 Map.of("radius", config.traitNumber(RelicTraits.TIMBERFALL, "magnet_radius", 32)),
+                RelicLooks.TIMBERFALL,
                 TraitBinding.always(
                         RelicTraits.TIMBERFALL, config.traitNumber(RelicTraits.TIMBERFALL, "max_blocks", 512)),
                 TraitBinding.always(MagnetListener.ID, config.traitNumber(RelicTraits.TIMBERFALL, "magnet_radius", 32)));
@@ -322,11 +327,14 @@ public final class CoreItemsModule implements RuneModule {
                 Map.of(
                         "range", config.traitNumber("evokers_hatchet", "range", 12),
                         "cooldown", config.traitNumber("evokers_hatchet", "cooldown_seconds", 8)),
+                RelicLooks.EVOKERS_HATCHET,
                 TraitBinding.always(RelicTraits.FANG_LINE, 1));
         axe(items, "creaking_axe", Rarity.LEGENDARY,
                 Map.of("radius", config.traitNumber("freeze_gazers", "radius", 24)),
+                RelicLooks.CREAKING_AXE,
                 TraitBinding.always(RelicTraits.FREEZE_GAZERS, 1));
-        axe(items, "motherroot", Rarity.LEGENDARY, TraitBinding.always(RelicTraits.REGROW, 1));
+        axe(items, "motherroot", Rarity.LEGENDARY, Map.of(), RelicLooks.MOTHERROOT,
+                TraitBinding.always(RelicTraits.REGROW, 1));
 
         // Fused Relics (docs/jobs/woodcutting.md): Legendary, no Blueprint, made from two Relics.
         // Worldfeller: a wave of fangs fells every tree in a cone; the drops go straight to the inventory.
@@ -334,6 +342,7 @@ public final class CoreItemsModule implements RuneModule {
                 Map.of(
                         "range", config.traitNumber("worldfeller", "range", 16),
                         "cooldown", config.traitNumber("worldfeller", "cooldown_seconds", 12)),
+                RelicLooks.WORLDFELLER,
                 TraitBinding.always(RelicTraits.FANG_WAVE, 1),
                 TraitBinding.always(MagnetListener.ID, config.traitNumber("worldfeller", "magnet_radius", 32)));
         // Grovewarden: forest regeneration and resistance, frozen gazers, instant regrowth.
@@ -341,6 +350,7 @@ public final class CoreItemsModule implements RuneModule {
                 Map.of(
                         "regeneration", config.traitNumber("forest_guard", "regeneration_level", 2),
                         "resistance", config.traitNumber("forest_guard", "resistance_level", 1)),
+                RelicLooks.GROVEWARDEN,
                 TraitBinding.always(RelicTraits.FOREST_GUARD, 1),
                 TraitBinding.always(RelicTraits.FREEZE_GAZERS, 1),
                 TraitBinding.always(RelicTraits.REGROW, 1));
@@ -485,7 +495,18 @@ public final class CoreItemsModule implements RuneModule {
     /** An axe whose Trait description uses {@code values} (name → number, from the config). */
     private static void axe(
             ItemRegistry items, String id, Rarity rarity, Map<String, Double> values, TraitBinding... bindings) {
-        ToolSpec spec = ToolSpec.DEFAULT.withTrait(id, 0, bindings);
+        axe(items, id, rarity, values, new RelicParticle[0], bindings);
+    }
+
+    /** A Relic axe: like {@link #axe} with the particles it shows while held. */
+    private static void axe(
+            ItemRegistry items,
+            String id,
+            Rarity rarity,
+            Map<String, Double> values,
+            RelicParticle[] particles,
+            TraitBinding... bindings) {
+        ToolSpec spec = ToolSpec.DEFAULT.withTrait(id, 0, bindings).withParticles(particles);
         for (Map.Entry<String, Double> value : values.entrySet()) {
             spec = spec.described(value.getKey(), value.getValue());
         }

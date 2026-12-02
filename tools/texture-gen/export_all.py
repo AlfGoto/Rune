@@ -19,7 +19,7 @@ sys.path.insert(0, os.path.join(HERE, 'v3'))
 import blueprints  # noqa: E402  (v3, needs no vanilla assets)
 if sys.argv[1:] != ['blueprints']:
     import gui  # noqa: E402  (v2 kit/pix: menus)
-    import tools, components, finds, items, armor, runes, caches, icons, menus  # noqa: E402  (v3)
+    import tools, components, finds, items, armor, runes, caches, icons, menus, relic_animations  # noqa: E402  (v3)
 
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', 'src', 'main', 'resources', 'pack'))
 PACK = os.path.join(ROOT, 'assets', 'rune')
@@ -41,7 +41,7 @@ def item_files(key, img, parent):
             'assets/rune/textures/item/%s.png' % key]
 
 
-def save_frames(frames, rel):
+def save_frames(frames, rel, frametime=None, interpolate=None):
     """One PNG; several frames = a vertical strip + .mcmeta (animated texture)."""
     from pix import Pix
     path = os.path.join(PACK, 'textures', rel + '.png')
@@ -52,8 +52,11 @@ def save_frames(frames, rel):
     strip.save(path)
     out = ['assets/rune/textures/%s.png' % rel]
     if len(frames) > 1:
-        with open(path + '.mcmeta', 'w') as f:
-            f.write('{"animation": {"frametime": %d}}\n' % runes.FRAMETIME)
+        meta = {"frametime": frametime or runes.FRAMETIME}
+        if interpolate is not None:
+            meta["interpolate"] = interpolate
+        with open(path + '.mcmeta', 'w') as f:   # one line: same bytes as before for the Rune bases
+            f.write(json.dumps({"animation": meta}) + '\n')
         out.append('assets/rune/textures/%s.png.mcmeta' % rel)
     return out
 
@@ -205,7 +208,11 @@ def main():
     # tools (handheld)
     for kind, specs in (('pickaxe', tools.PICKAXES), ('axe', tools.AXES), ('shovel', tools.SHOVELS), ('hoe', tools.HOES)):
         for spec in specs:
-            lines += item_files(spec[0], tools.build(kind, spec).im, 'minecraft:item/handheld')
+            still = tools.build(kind, spec)
+            lines += item_files(spec[0], still.im, 'minecraft:item/handheld')
+            anim = relic_animations.frames_for(spec[0], still)   # Relics: strip + .mcmeta over the still
+            if anim:
+                lines += save_frames(anim, 'item/' + spec[0], relic_animations.FRAMETIME, interpolate=False)
     # components (generated)
     for key, (disp, rows, k) in components.COMPONENTS.items():
         lines += item_files(key, components.Pix().grid(rows, k).im, 'minecraft:item/generated')
@@ -245,13 +252,7 @@ def main():
     else:
         print('MC_ASSETS not set or generic_54.png missing: menu backgrounds skipped')
     lines += blueprint_files()  # last: reads the item textures written above
-    listed = os.path.join(ROOT, 'files.txt')
-    have = set(open(listed).read().split())
-    missing = [l for l in lines if l not in have]
-    if missing:
-        with open(listed, 'a') as f:
-            f.write('\n'.join(missing) + '\n')
-    print('%d files written, %d new lines in files.txt' % (len(lines), len(missing)))
+    print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
 
 
 if __name__ == '__main__':

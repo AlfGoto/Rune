@@ -782,3 +782,10 @@ resource-pack:
   # Leave empty to use the built-in server. Otherwise players download the pack from this URL,
   # which must serve the file the plugin builds (plugins/Rune/rune-pack.zip). Nothing is served then.
   external-url: ""
+visuals:
+  relic-particles:
+    # A few vanilla particles around a Relic held in the main hand, seen by nearby players.
+    # false = no Relic particles at all (applies after /reload or a restart).
+    enabled: true
+    # Ticks between two pulses of particles (20 ticks = 1 second)
+    interval-ticks: 10
