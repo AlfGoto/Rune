@@ -117,7 +117,9 @@ public final class BlockTrackingListener implements Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onFertilize(BlockFertilizeEvent event) {
         for (BlockState state : event.getBlocks()) {
-            if (SPREADING.contains(state.getType()) || FarmingCrops.growsWithBonemeal(state.getType())) {
+            if (FarmingCrops.growsWithBonemeal(state.getType())) {
+                CropGrowth.markBoosted(tracker, state.getBlock());
+            } else if (SPREADING.contains(state.getType())) {
                 markGrown(state.getBlock(), BlockTag.GROWN_BONEMEAL);
             }
         }
