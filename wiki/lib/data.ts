@@ -23,16 +23,6 @@ export type JobDetail = Job & {
   blockXp?: Record<string, number>;
 };
 
-export type Rune = {
-  id: string;
-  name: string;
-  rarity: string;
-  kind: "passive" | "active";
-  maxRank?: number | null;
-  fits: string[];
-  ranks: { rank: number; value?: number; description?: string; capacityCost?: number }[];
-};
-
 export const RARITY_IDS = ["common", "uncommon", "rare", "epic", "legendary"];
 
 /** The tool whose Runes a Job page lists. A Job with no entry here lists none. */
@@ -70,8 +60,43 @@ export function getJobs(): Job[] {
   return readDir<Job>("jobs").sort((a, b) => a.name.localeCompare(b.name));
 }
 
-export function getJob(id: string): Job | undefined {
-  return getJobs().find((j) => j.id === id);
+export type RuneRank = {
+  rank: number;
+  value: number;
+  capacityCost: number;
+  description?: string;
+  cooldownSeconds?: number;
+};
+
+export type RuneVariant = {
+  id: string;
+  name: string;
+  fits: string[];
+  subject: string;
+  subjectType: "ore" | "wood" | "place" | "biome";
+};
+
+export type Rune = {
+  id: string;
+  name: string;
+  rarity: string;
+  kind: "passive" | "active";
+  /** Absent = no Max Rank. */
+  maxRank?: number;
+  jobs: string[];
+  fits: string[];
+  ranks: RuneRank[];
+  sources: { cacheRarity?: string; [k: string]: unknown };
+  variants?: RuneVariant[];
+};
+
+/** All Runes, sorted by name. */
+export function getRunes(): Rune[] {
+  return readDir<Rune>("runes").sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function getRune(id: string): Rune | undefined {
+  return getRunes().find((r) => r.id === id);
 }
 
 // ---- Gear: Rune Tools, Rune Armor pieces, Components ----
@@ -162,3 +187,44 @@ export function getRarity(id: string): Rarity | undefined {
   const file = dataFiles["rarities.json"] as unknown as { rarities: Rarity[] };
   return file.rarities.find((r) => r.id === id);
 }
+
+// ---- Guide pages: Rarities, Capacity & Ranks, Rune Caches ----
+
+export type RarityFull = Rarity & { colour: string; armorPoints: number; order: number; questTierMinJobLevel: number };
+
+/** The five Rarities, lowest first. */
+export function getRarities(): RarityFull[] {
+  const file = dataFiles["rarities.json"] as unknown as { rarities: RarityFull[] };
+  return [...file.rarities].sort((a, b) => a.order - b.order);
+}
+
+export type CapacityData = {
+  account: { curveBase: number; curveExponent: number };
+  axeMasteryActions: number;
+  pickaxeMasteryActions: number;
+  player: { base: number; max: number; perAccountLevel: number };
+  rarities: { id: string; masteryMaxBonus: number; runeCostRank1: number; toolCapacity: number }[];
+  runeCostPerRank: number;
+};
+
+export function getCapacity(): CapacityData {
+  return dataFiles["capacity.json"] as unknown as CapacityData;
+}
+
+export type CachesData = {
+  dropRule: {
+    dropRarity: string;
+    jobBias: number;
+    percentPerJobXp: number;
+    perJob: Record<string, { maxChancePercent: number; minChancePercent: number }>;
+  };
+  entries: { baseWeight: number; entryRarity: string; kind: string; runeRarity?: string; amount?: number }[];
+  milestoneRule: { epicEvery: number; legendaryEvery: number; table: Record<string, string> };
+  rarities: { id: string; name: string; boost: number; rolls: number; odds: { chancePercent: number; entry: number }[] }[];
+  table: string;
+};
+
+export function getCaches(): CachesData {
+  return dataFiles["caches.json"] as unknown as CachesData;
+}
+

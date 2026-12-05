@@ -1479,3 +1479,12 @@ assets/rune/textures/item/blueprint/ink/meadow_stride.png
 assets/rune/models/item/blueprint/meadow_stride.json
 assets/rune/textures/item/blueprint/ink/furrow_step.png
 assets/rune/models/item/blueprint/furrow_step.json
+assets/rune/textures/item/warden_pickaxe.png.mcmeta
+assets/rune/textures/item/starbreaker.png.mcmeta
+assets/rune/textures/item/worldheart.png.mcmeta
+assets/rune/textures/item/timberfall.png.mcmeta
+assets/rune/textures/item/evokers_hatchet.png.mcmeta
+assets/rune/textures/item/creaking_axe.png.mcmeta
+assets/rune/textures/item/motherroot.png.mcmeta
+assets/rune/textures/item/worldfeller.png.mcmeta
+assets/rune/textures/item/grovewarden.png.mcmeta
