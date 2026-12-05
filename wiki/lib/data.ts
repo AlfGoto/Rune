@@ -274,6 +274,7 @@ export function getJobUnlockRows(jobId: string): { level: number; items: string[
   const add = (level: number, text: string) => byLevel.set(level, [...(byLevel.get(level) ?? []), text]);
   for (const row of job?.unlocks ?? []) {
     for (const u of row.unlocks) {
+      if (u.id.startsWith("test_")) continue; // test content never shows publicly
       add(
         row.level,
         u.kind === "blueprint" ? `${u.name} Blueprint` : u.kind === "milestone_cache" ? `${u.name} Rune Cache` : u.name,
