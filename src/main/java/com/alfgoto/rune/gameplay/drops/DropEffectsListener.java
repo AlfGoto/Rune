@@ -11,6 +11,7 @@ import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.DoubleSupplier;
+import java.util.function.Predicate;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.Ageable;
@@ -34,6 +35,8 @@ public final class DropEffectsListener implements Listener {
     private final Smelting smelting;
     private final DoubleSupplier random;
     private final BlockTracker tracker;
+    /** True for a Custom Block (ADR 0006): it makes its own drops, so Silk Touch leaves it alone. */
+    private final Predicate<Block> customBlock;
 
     /** The block just broken, if it was tagged {@code placed}. The drop event follows the break event at once. */
     private Block placedBreak;
@@ -47,11 +50,22 @@ public final class DropEffectsListener implements Listener {
             Smelting smelting,
             DoubleSupplier random,
             BlockTracker tracker) {
+        this(items, loadout, smelting, random, tracker, block -> false);
+    }
+
+    public DropEffectsListener(
+            ItemRegistry items,
+            ToolLoadout loadout,
+            Smelting smelting,
+            DoubleSupplier random,
+            BlockTracker tracker,
+            Predicate<Block> customBlock) {
         this.items = items;
         this.loadout = loadout;
         this.smelting = smelting;
         this.random = random;
         this.tracker = tracker;
+        this.customBlock = customBlock;
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -94,7 +108,8 @@ public final class DropEffectsListener implements Listener {
         // Read the tag here: Block Tracking clears it at MONITOR, before the drop event.
         placedBreak = tracker.has(event.getBlock(), BlockTag.PLACED) ? event.getBlock() : null;
         bonemealBreak = tracker.has(event.getBlock(), BlockTag.GROWN_BONEMEAL) ? event.getBlock() : null;
-        if (items.of(tool).isEmpty() || DropRules.mode(loadout.sources(tool, event.getPlayer())) != Mode.SILK) {
+        if (items.of(tool).isEmpty() || customBlock.test(event.getBlock())
+                || DropRules.mode(loadout.sources(tool, event.getPlayer())) != Mode.SILK) {
             return;
         }
         ItemStack silkTool = tool.clone();
