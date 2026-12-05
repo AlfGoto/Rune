@@ -20,10 +20,12 @@ export default function Home() {
   const armor = gear.filter((g) => g.kind === "armor");
   const playable = jobs.filter((j) => j.status === "playable");
 
+  const runeOf = (rarity: string) => runes.find((x) => x.rarity === rarity && x.maxRank != null);
+
   // A plain row of sprites: one pickaxe and one Rune per Rarity.
   const sprites = rarities.flatMap((r) => {
     const tool = pickaxes.find((t) => t.rarity === r.id && t.category === "standard") ?? pickaxes.find((t) => t.rarity === r.id);
-    const rune = runes.find((x) => x.rarity === r.id && x.maxRank != null);
+    const rune = runeOf(r.id);
     return [
       tool && <ItemSprite key={`t-${tool.id}`} id={tool.id} scale={3} />,
       rune && <RuneIcon key={`r-${rune.id}`} id={rune.id} rarity={r.id} maxRank={rune.maxRank} scale={3} />,
@@ -86,7 +88,7 @@ export default function Home() {
       <h2 className="mt-16 text-xl font-semibold">Rarities</h2>
       <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
         {rarities.map((r) => {
-          const rune = runes.find((x) => x.rarity === r.id && x.maxRank != null);
+          const rune = runeOf(r.id);
           return (
             <div key={r.id}>
               <div className="flex items-center gap-3">
