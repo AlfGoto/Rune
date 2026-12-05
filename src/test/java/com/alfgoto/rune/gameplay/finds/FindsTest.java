@@ -112,7 +112,13 @@ class FindsTest {
         assertTrue(items.find("ancient_bone").isPresent());
         assertTrue(items.find("seashell").isPresent());
         assertEquals(1, finds.candidates(Material.DIRT, "plains", 64).size());
-        assertEquals(1, finds.candidates(Material.GRAVEL, "river", 64).size());
+        assertEquals(2, finds.candidates(Material.GRAVEL, "river", 64).size());
+        assertEquals(1, finds.candidates(Material.GRAVEL, "plains", 64).size());
+        assertTrue(items.find("raw_nugget").isPresent());
+        assertTrue(items.find("truffle").isPresent());
+        assertEquals(1, finds.candidates(Material.PODZOL, "taiga", 64).size());
+        assertEquals(1, finds.candidates(Material.PODZOL, "dark_forest", 64).size());
+        assertTrue(finds.candidates(Material.PODZOL, "plains", 64).isEmpty());
         assertEquals(0.005, finds.candidates(Material.DIRT, "plains", 64).getFirst().chance());
         assertEquals(1, finds.candidates(Material.SAND, "beach", 64).size());
         assertEquals(1, finds.candidates(Material.SAND, "warm_ocean", 64).size());

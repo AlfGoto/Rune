@@ -3,8 +3,11 @@
   "blockXp": {
     "bamboo": 0.5,
     "beetroots": 0.5,
+    "brown_mushroom": 0.5,
     "cactus": 1,
     "carrots": 1,
+    "cave_vines": 0.5,
+    "cave_vines_plant": 0.5,
     "cocoa": 0.5,
     "kelp": 0.5,
     "kelp_plant": 0.5,
@@ -13,7 +16,10 @@
     "pitcher_plant": 1,
     "potatoes": 1,
     "pumpkin": 1,
+    "red_mushroom": 0.5,
+    "sea_pickle": 0.5,
     "sugar_cane": 1,
+    "sweet_berry_bush": 0.5,
     "torchflower": 0.5,
     "wheat": 1
   },

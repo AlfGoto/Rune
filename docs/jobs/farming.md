@@ -16,8 +16,9 @@ Terms are defined in `../../CONTEXT.md`. Every number lives in config and will b
 - **Sneaking harvests one block** (decision #310): every area effect below does nothing while sneaking.
 - Tilling farmland, planting and wax/hoe actions give no XP.
 - **Cooking is not part of Farming** (decided 2026-11-29). It has no Job for now.
-- **Wild plants count only when they become harvestable** (berries, nether wart, mushrooms, kelp, sea pickles, torchflower, pitcher plant). Flowers, grass and ferns give 0. Vines stay with Woodcutting.
+- **Wild plants count only when they become harvestable** (berries, nether wart, mushrooms, kelp, sea pickles, torchflower, pitcher plant). Flowers, grass and ferns give 0. Regular vines stay with Woodcutting; cave vines are berries (Farming).
 - **Berry bushes**: a right-click harvest of a fully grown bush (last stage) is one Harvest. The bush then goes back to an early stage and regrows, so each regrow cycle gives one Harvest. A right-click on a young bush gives nothing.
+- Built: a berry Harvest is `PlayerHarvestBlockEvent` (right-click). Sweet berry bush at age 3 = 0.5 XP; age 2 also yields berries in vanilla but gives 0. Cave vines with berries = 0.5. **Breaking** a berry plant gives 0. A Harvest that gives XP clears the tag, so each regrow cycle starts clean. Bone-meal-grown berries are ×0.25. Brown and red mushrooms and sea pickles: a placed one gives 0; one that spread, generated or grew gives 0.5 (XP in `jobs.block-xp`).
 - Account Rate: **1.0** (same as Mining; growing takes waiting time).
 - **Hoes also mine** (decided by Alfred, 2026-11-29): a hoe breaks the vanilla hoe blocks (hay bales, dried kelp blocks, leaves, nether and warped wart blocks, shroomlight, sculk, moss, sponge, target blocks) and is the right tool for the slow crops (pumpkin, melon, cocoa, cactus, bamboo). So **speed Traits, Haste and Momentum are useful on hoes**. These blocks keep their own Job's XP (leaves, wart blocks, shroomlight → Woodcutting; the rest 0). Only the Harvest gives Farming XP.
 

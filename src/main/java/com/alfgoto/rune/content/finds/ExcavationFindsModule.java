@@ -36,6 +36,8 @@ public final class ExcavationFindsModule implements RuneModule {
         ConfigurationSection config = ctx.plugin().getConfig().getConfigurationSection("finds");
         find(ctx, items, finds, config, "ancient_bone", Rarity.COMMON);
         find(ctx, items, finds, config, "seashell", Rarity.COMMON);
+        find(ctx, items, finds, config, "raw_nugget", Rarity.UNCOMMON);
+        find(ctx, items, finds, config, "truffle", Rarity.UNCOMMON);
         find(ctx, items, finds, config, "amber", Rarity.RARE);
         find(ctx, items, finds, config, "frost_crystal", Rarity.RARE);
         find(ctx, items, finds, config, "fossil", Rarity.RARE);
