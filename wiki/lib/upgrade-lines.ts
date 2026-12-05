@@ -41,12 +41,17 @@ export function buildUpgradeLines(tools: Gear[]): { lines: UpgradeLine[]; standa
   const parents = (t: Gear) => t.upgradesFrom.map((r) => byId.get(r.id)).filter((g): g is Gear => !!g);
   const children = (t: Gear) => tools.filter((c) => parents(c).some((p) => p.id === t.id));
 
+  // A piece that feeds a fusion is shown in that fusion line, so chains stop before it.
+  const fusionParents = new Set(
+    tools.filter((t) => parents(t).length >= 2).flatMap((t) => parents(t).map((p) => p.id)),
+  );
+
   const follow = (start: Gear): Gear[][] => {
     const steps = [[start]];
     let cur = start;
     for (;;) {
       const next = children(cur)
-        .filter((c) => parents(c).length === 1)
+        .filter((c) => parents(c).length === 1 && !fusionParents.has(c.id))
         .sort(byRarityThenName)[0];
       if (!next) return steps;
       steps.push([next]);
@@ -60,18 +65,15 @@ export function buildUpgradeLines(tools: Gear[]): { lines: UpgradeLine[]; standa
   for (const t of tools) {
     if (parents(t).length !== 0) continue;
     const steps = follow(t);
-    // A lone piece is either shown in a fusion line or listed as standalone.
-    if (steps.length === 1) continue;
+    // A lone piece is shown in a fusion line or listed as standalone, unless a chain piece follows it.
+    if (steps.length === 1 && (fusionParents.has(t.id) || children(t).length === 0)) continue;
     built.push({ key: t.id, steps, fusion: false });
     steps.flat().forEach((g) => inLine.add(g.id));
   }
-  // Each piece appears once: a fusion parent already shown in a chain is not repeated.
+  // A fusion shows its full recipe. Its parents are not in a chain, so each piece appears once.
   for (const t of tools) {
     if (parents(t).length < 2) continue;
-    const ps = parents(t)
-      .filter((p) => !inLine.has(p.id))
-      .sort(byRarityThenName);
-    const steps = [...(ps.length ? [ps] : []), [t], ...follow(t).slice(1)];
+    const steps = [parents(t).sort(byRarityThenName), [t], ...follow(t).slice(1)];
     built.push({ key: t.id, steps, fusion: true });
     steps.flat().forEach((g) => inLine.add(g.id));
   }
