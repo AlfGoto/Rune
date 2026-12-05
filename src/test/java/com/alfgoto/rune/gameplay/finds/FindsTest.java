@@ -107,7 +107,7 @@ class FindsTest {
     }
 
     @Test
-    void theConfigDefinesTheTwoCommonFinds() {
+    void theConfigDefinesAllFourFinds() {
         var finds = plugin.context().get(FindRegistry.class);
         assertTrue(items.find("ancient_bone").isPresent());
         assertTrue(items.find("seashell").isPresent());
