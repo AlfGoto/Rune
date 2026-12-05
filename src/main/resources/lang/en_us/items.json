@@ -151,6 +151,8 @@
   "rune.trait.stone_hatchet": "Mines faster · less durable",
   "rune.trait.woodsmans_axe": "Plain · very durable",
   "rune.item.copper_axe": "Copper Axe",
+  "rune.item.copper_shovel": "Copper Shovel",
+  "rune.trait.copper_shovel": "Faster as it oxidizes · wax locks the stage",
   "rune.item.redstone_pickaxe": "Redstone Pickaxe",
   "rune.item.breeze_axe": "Breeze Axe",
   "rune.trait.copper_pickaxe": "Faster as it oxidizes · wax locks the stage",
