@@ -334,6 +334,13 @@ structure-loot:
   - {table: "rune:quests/mining", item: warden_pickaxe, chance: 0.02, job: mining, min-level: 25}
   - {table: "rune:quests/mining", item: starbreaker, chance: 0.02, job: mining, min-level: 25}
   - {table: "rune:quests/mining", blueprint: roots_of_the_world, chance: 0.02, job: mining, min-level: 25}
+  # Tidecarver (Excavation Relic): ocean ruin chests, and Legendary Excavation Quests.
+  - {table: "minecraft:chests/underwater_ruin_small", item: tidecarver, chance: 0.01, job: excavation, min-level: 25}
+  - {table: "minecraft:chests/underwater_ruin_big", item: tidecarver, chance: 0.02, job: excavation, min-level: 25}
+  - {table: "rune:quests/excavation", item: tidecarver, chance: 0.02, job: excavation, min-level: 25}
+  # Excavation Relics: desert pyramid chests, and Legendary Excavation Quests (docs/jobs/excavation.md)
+  - {table: "minecraft:chests/desert_pyramid", item: sandworm, chance: 0.02, job: excavation, min-level: 25}
+  - {table: "rune:quests/excavation", item: sandworm, chance: 0.01, job: excavation, min-level: 25}
   - {table: "minecraft:chests/woodland_mansion", item: timberfall, chance: 0.01, job: woodcutting, min-level: 25}
   - {table: "minecraft:chests/woodland_mansion", item: evokers_hatchet, chance: 0.01, job: woodcutting, min-level: 25}
   - {table: "minecraft:chests/woodland_mansion", blueprint: stags_hooves, chance: 0.03, job: woodcutting, min-level: 20}
@@ -575,6 +582,11 @@ traits:
   timberfall:
     max_blocks: 512
     magnet_radius: 32
+  # Sandworm (Excavation Relic, docs/jobs/excavation.md): right-click digs a 3x3 tunnel of length blocks, cooldown
+  # in seconds. Drops go to the inventory. The extra blocks roll Finds at finds.area-multiplier.
+  sandworm:
+    length: 16
+    cooldown_seconds: 20
   # Evoker's Hatchet: line length (blocks), cap on the blocks of each tree the line fells, cooldown (seconds)
   evokers_hatchet:
     range: 12
@@ -674,6 +686,9 @@ traits:
     cooldown-seconds: 5
     # most ores one pull breaks, nearest first (all in one tick, which can lag the server); the rest stay outlined
     max-ores: 64
+  # Tidecarver (Relic shovel): radius = radius in blocks of the digging sphere
+  tidecarver:
+    radius: 2
   # Tunneler Pickaxe (mines 3x3): slower_percent = % slower mining. Every block of the 3x3 wears the tool.
   tunneler:
     slower_percent: 20

@@ -126,6 +126,10 @@ Only for players at Excavation Level 25+. Each also drops, ultra-rarely, from Le
 
 Full XP and a Cache roll on every block. Sneaking digs one block (decision #310).
 
+**Tidecarver built** (config `traits.tidecarver.radius` = 2; `structure-loot`): Legendary diamond-tier shovel. Ocean ruin chests (small 1%, big 2% per chest) and Legendary Excavation Quests (2%), Excavation 25+. No speed loss underwater is the `no_water_penalty` Trait. The ×0.25 Find roll for extra blocks waits for the Finds system (not built yet).
+
+**Sandworm (built, `SandwormListener`)**: Legendary, diamond tier, `ToolKind.SHOVEL`, no Capacity modifier. Right-click (air or block, not while sneaking) digs a 3×3 tunnel `traits.sandworm.length` (16) blocks long, cooldown `traits.sandworm.cooldown_seconds` (20). It runs along the strongest axis of the look; a level tunnel is centered one block above the feet (head height is opened too), an up tunnel starts above the head, a down tunnel under the feet. Only `mineable/shovel` blocks are taken (bedrock never). Blocks go through `MultiBreak`: full XP, Cache roll, Mastery, tool wear, Finds at ×0.25. Drops go to the inventory (what does not fit stays on the ground). The right-click never paths a block, even on cooldown. Found in desert pyramid chests (2% per chest, Excavation 25+) and, ultra-rarely, Legendary Excavation Quests (1%, table `rune:quests/excavation`; no Excavation Quests exist yet). Test: `/rune give sandworm`, `/rune debug loot-chest chests/desert_pyramid`.
+
 ### Shovel recipes
 Components are shared with every Job (see `mining.md`).
 
@@ -162,6 +166,8 @@ Generic Runes already fit shovels: Haste, Sturdy, Fortune, Magnet, Smelt, Cache 
 | Dig Dash / Bond fouisseur *(Active)* | Rare | 3 | Dash to the nearest visible shovel block, range 8/12/16, cooldown 20 s | shovel |
 | Tunnel / Galerie | Epic | 3 | Digs 1×2, 2×2, 3×3 | shovel |
 | Great Dig / Grand creusement *(Active)* | Legendary | 3 | Digs a sphere of radius 2 / 3 / 4, cooldown 90 → 30 s | shovel |
+
+Affinity (decided, #332): every Affinity Rune fits shovels too. New Places: **Beach** (beach, snowy beach), **Desert** (desert + the badlands biomes), **Frozen Peaks**, **Soul Sand Valley**. Their Affinity fits shovels only.
 
 Tunnel and Great Dig follow "sneaking mines one block" and the ×0.25 Find roll for area blocks.
 

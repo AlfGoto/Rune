@@ -122,7 +122,7 @@ export default async function RunePage({ params }: Props) {
           </>
         ) : null}
         Combine 3 of the same Rank at a smithing table to make the next Rank. See{" "}
-        <Link href="/guide/capacity-and-ranks" className="text-link hover:underline">
+        <Link href="/capacity-and-ranks" className="text-link hover:underline">
           Capacity &amp; Ranks
         </Link>
         .

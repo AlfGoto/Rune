@@ -25,12 +25,14 @@ class RelicParticlesTest {
             "warden_pickaxe",
             "starbreaker",
             "worldheart",
+            "sandworm",
             "timberfall",
             "evokers_hatchet",
             "creaking_axe",
             "motherroot",
             "worldfeller",
-            "grovewarden");
+            "grovewarden",
+            "tidecarver");
 
     private ServerMock server;
     private RunePlugin plugin;

@@ -41,116 +41,119 @@ import d37 from "../data/armor/sylvan_helm.json";
 import d38 from "../data/armor/sylvan_leggings.json";
 import d39 from "../data/armor/treetop_stride.json";
 import d40 from "../data/caches.json";
-import d41 from "../data/components/abyssal_plate.json";
-import d42 from "../data/components/deep_core.json";
-import d43 from "../data/components/echo_lens.json";
-import d44 from "../data/components/gem_setting.json";
-import d45 from "../data/components/legendary_core.json";
-import d46 from "../data/components/reinforced_handle.json";
-import d47 from "../data/components/reinforced_lining.json";
-import d48 from "../data/jobs/adventuring.json";
-import d49 from "../data/jobs/alchemy.json";
-import d50 from "../data/jobs/archery.json";
-import d51 from "../data/jobs/combat.json";
-import d52 from "../data/jobs/excavation.json";
-import d53 from "../data/jobs/farming.json";
-import d54 from "../data/jobs/fishing.json";
-import d55 from "../data/jobs/mining.json";
-import d56 from "../data/jobs/ranching.json";
-import d57 from "../data/jobs/runesmithing.json";
-import d58 from "../data/jobs/smithing.json";
-import d59 from "../data/jobs/woodcutting.json";
-import d60 from "../data/meta.json";
-import d61 from "../data/quests/mining.json";
-import d62 from "../data/quests/woodcutting.json";
-import d63 from "../data/rarities.json";
-import d64 from "../data/runes/aegis.json";
-import d65 from "../data/runes/affinity.json";
-import d66 from "../data/runes/blast_mine.json";
-import d67 from "../data/runes/boomerang.json";
-import d68 from "../data/runes/cache_hunter.json";
-import d69 from "../data/runes/canopy_stride.json";
-import d70 from "../data/runes/deepstride.json";
-import d71 from "../data/runes/double_jump.json";
-import d72 from "../data/runes/fortune.json";
-import d73 from "../data/runes/great_blast.json";
-import d74 from "../data/runes/great_fell.json";
-import d75 from "../data/runes/haste.json";
-import d76 from "../data/runes/leaf_fall.json";
-import d77 from "../data/runes/magnet.json";
-import d78 from "../data/runes/orchard.json";
-import d79 from "../data/runes/ore_bloom.json";
-import d80 from "../data/runes/ore_dash.json";
-import d81 from "../data/runes/ore_sense.json";
-import d82 from "../data/runes/recharge.json";
-import d83 from "../data/runes/replant.json";
-import d84 from "../data/runes/resistance_blast.json";
-import d85 from "../data/runes/resistance_fall.json";
-import d86 from "../data/runes/resistance_fire.json";
-import d87 from "../data/runes/resistance_projectile.json";
-import d88 from "../data/runes/sanctuary.json";
-import d89 from "../data/runes/silk_touch.json";
-import d90 from "../data/runes/smelt.json";
-import d91 from "../data/runes/specialist.json";
-import d92 from "../data/runes/sturdy.json";
-import d93 from "../data/runes/swiftness.json";
-import d94 from "../data/runes/tree_dash.json";
-import d95 from "../data/runes/treefeller.json";
-import d96 from "../data/runes/veinminer.json";
-import d97 from "../data/runes/vitality.json";
-import d98 from "../data/tools/acacia_axe.json";
-import d99 from "../data/tools/birch_axe.json";
-import d100 from "../data/tools/bone_pickaxe.json";
-import d101 from "../data/tools/breeze_axe.json";
-import d102 from "../data/tools/briseroc.json";
-import d103 from "../data/tools/cherry_axe.json";
-import d104 from "../data/tools/chorus_axe.json";
-import d105 from "../data/tools/coal_pickaxe.json";
-import d106 from "../data/tools/copper_axe.json";
-import d107 from "../data/tools/copper_pickaxe.json";
-import d108 from "../data/tools/copper_shovel.json";
-import d109 from "../data/tools/creaking_axe.json";
-import d110 from "../data/tools/crimson_axe.json";
-import d111 from "../data/tools/echo_pickaxe.json";
-import d112 from "../data/tools/elder_axe.json";
-import d113 from "../data/tools/emerald_pickaxe.json";
-import d114 from "../data/tools/ender_pickaxe.json";
-import d115 from "../data/tools/evokers_hatchet.json";
-import d116 from "../data/tools/fiery_pickaxe.json";
-import d117 from "../data/tools/flint_hatchet.json";
-import d118 from "../data/tools/flint_pickaxe.json";
-import d119 from "../data/tools/flint_spade.json";
-import d120 from "../data/tools/geode_pickaxe.json";
-import d121 from "../data/tools/golden_bough.json";
-import d122 from "../data/tools/grovewarden.json";
-import d123 from "../data/tools/heartwood_axe.json";
-import d124 from "../data/tools/ironbound_pickaxe.json";
-import d125 from "../data/tools/jungle_axe.json";
-import d126 from "../data/tools/lichen_pickaxe.json";
-import d127 from "../data/tools/magnetite_pickaxe.json";
-import d128 from "../data/tools/mangrove_axe.json";
-import d129 from "../data/tools/motherroot.json";
-import d130 from "../data/tools/obsidian_pickaxe.json";
-import d131 from "../data/tools/orchard_axe.json";
-import d132 from "../data/tools/pale_oak_axe.json";
-import d133 from "../data/tools/poplar_axe.json";
-import d134 from "../data/tools/prismarine_pickaxe.json";
-import d135 from "../data/tools/redstone_pickaxe.json";
-import d136 from "../data/tools/spruce_axe.json";
-import d137 from "../data/tools/starbreaker.json";
-import d138 from "../data/tools/stone_hatchet.json";
-import d139 from "../data/tools/stone_spade.json";
-import d140 from "../data/tools/tempest_axe.json";
-import d141 from "../data/tools/timberfall.json";
-import d142 from "../data/tools/tunneler.json";
-import d143 from "../data/tools/verdant_axe.json";
-import d144 from "../data/tools/warden_pickaxe.json";
-import d145 from "../data/tools/warped_axe.json";
-import d146 from "../data/tools/woodsmans_axe.json";
-import d147 from "../data/tools/worldfeller.json";
-import d148 from "../data/tools/worldheart.json";
-import d149 from "../data/tools/worldpick.json";
-import d150 from "../data/tools/yggdrasil.json";
+import d41 from "../data/capacity.json";
+import d42 from "../data/components/abyssal_plate.json";
+import d43 from "../data/components/deep_core.json";
+import d44 from "../data/components/echo_lens.json";
+import d45 from "../data/components/gem_setting.json";
+import d46 from "../data/components/legendary_core.json";
+import d47 from "../data/components/reinforced_handle.json";
+import d48 from "../data/components/reinforced_lining.json";
+import d49 from "../data/jobs/adventuring.json";
+import d50 from "../data/jobs/alchemy.json";
+import d51 from "../data/jobs/archery.json";
+import d52 from "../data/jobs/combat.json";
+import d53 from "../data/jobs/excavation.json";
+import d54 from "../data/jobs/farming.json";
+import d55 from "../data/jobs/fishing.json";
+import d56 from "../data/jobs/mining.json";
+import d57 from "../data/jobs/ranching.json";
+import d58 from "../data/jobs/runesmithing.json";
+import d59 from "../data/jobs/smithing.json";
+import d60 from "../data/jobs/woodcutting.json";
+import d61 from "../data/meta.json";
+import d62 from "../data/quests/mining.json";
+import d63 from "../data/quests/woodcutting.json";
+import d64 from "../data/rarities.json";
+import d65 from "../data/runes/aegis.json";
+import d66 from "../data/runes/affinity.json";
+import d67 from "../data/runes/blast_mine.json";
+import d68 from "../data/runes/boomerang.json";
+import d69 from "../data/runes/cache_hunter.json";
+import d70 from "../data/runes/canopy_stride.json";
+import d71 from "../data/runes/deepstride.json";
+import d72 from "../data/runes/double_jump.json";
+import d73 from "../data/runes/fortune.json";
+import d74 from "../data/runes/great_blast.json";
+import d75 from "../data/runes/great_fell.json";
+import d76 from "../data/runes/haste.json";
+import d77 from "../data/runes/leaf_fall.json";
+import d78 from "../data/runes/magnet.json";
+import d79 from "../data/runes/orchard.json";
+import d80 from "../data/runes/ore_bloom.json";
+import d81 from "../data/runes/ore_dash.json";
+import d82 from "../data/runes/ore_sense.json";
+import d83 from "../data/runes/recharge.json";
+import d84 from "../data/runes/replant.json";
+import d85 from "../data/runes/resistance_blast.json";
+import d86 from "../data/runes/resistance_fall.json";
+import d87 from "../data/runes/resistance_fire.json";
+import d88 from "../data/runes/resistance_projectile.json";
+import d89 from "../data/runes/sanctuary.json";
+import d90 from "../data/runes/silk_touch.json";
+import d91 from "../data/runes/smelt.json";
+import d92 from "../data/runes/specialist.json";
+import d93 from "../data/runes/sturdy.json";
+import d94 from "../data/runes/swiftness.json";
+import d95 from "../data/runes/tree_dash.json";
+import d96 from "../data/runes/treefeller.json";
+import d97 from "../data/runes/veinminer.json";
+import d98 from "../data/runes/vitality.json";
+import d99 from "../data/tools/acacia_axe.json";
+import d100 from "../data/tools/birch_axe.json";
+import d101 from "../data/tools/bone_pickaxe.json";
+import d102 from "../data/tools/breeze_axe.json";
+import d103 from "../data/tools/briseroc.json";
+import d104 from "../data/tools/cherry_axe.json";
+import d105 from "../data/tools/chorus_axe.json";
+import d106 from "../data/tools/coal_pickaxe.json";
+import d107 from "../data/tools/copper_axe.json";
+import d108 from "../data/tools/copper_pickaxe.json";
+import d109 from "../data/tools/copper_shovel.json";
+import d110 from "../data/tools/creaking_axe.json";
+import d111 from "../data/tools/crimson_axe.json";
+import d112 from "../data/tools/echo_pickaxe.json";
+import d113 from "../data/tools/elder_axe.json";
+import d114 from "../data/tools/emerald_pickaxe.json";
+import d115 from "../data/tools/ender_pickaxe.json";
+import d116 from "../data/tools/evokers_hatchet.json";
+import d117 from "../data/tools/fiery_pickaxe.json";
+import d118 from "../data/tools/flint_hatchet.json";
+import d119 from "../data/tools/flint_pickaxe.json";
+import d120 from "../data/tools/flint_spade.json";
+import d121 from "../data/tools/geode_pickaxe.json";
+import d122 from "../data/tools/golden_bough.json";
+import d123 from "../data/tools/grovewarden.json";
+import d124 from "../data/tools/heartwood_axe.json";
+import d125 from "../data/tools/ironbound_pickaxe.json";
+import d126 from "../data/tools/jungle_axe.json";
+import d127 from "../data/tools/lichen_pickaxe.json";
+import d128 from "../data/tools/magnetite_pickaxe.json";
+import d129 from "../data/tools/mangrove_axe.json";
+import d130 from "../data/tools/motherroot.json";
+import d131 from "../data/tools/obsidian_pickaxe.json";
+import d132 from "../data/tools/orchard_axe.json";
+import d133 from "../data/tools/pale_oak_axe.json";
+import d134 from "../data/tools/poplar_axe.json";
+import d135 from "../data/tools/prismarine_pickaxe.json";
+import d136 from "../data/tools/redstone_pickaxe.json";
+import d137 from "../data/tools/sandworm.json";
+import d138 from "../data/tools/spruce_axe.json";
+import d139 from "../data/tools/starbreaker.json";
+import d140 from "../data/tools/stone_hatchet.json";
+import d141 from "../data/tools/stone_spade.json";
+import d142 from "../data/tools/tempest_axe.json";
+import d143 from "../data/tools/tidecarver.json";
+import d144 from "../data/tools/timberfall.json";
+import d145 from "../data/tools/tunneler.json";
+import d146 from "../data/tools/verdant_axe.json";
+import d147 from "../data/tools/warden_pickaxe.json";
+import d148 from "../data/tools/warped_axe.json";
+import d149 from "../data/tools/woodsmans_axe.json";
+import d150 from "../data/tools/worldfeller.json";
+import d151 from "../data/tools/worldheart.json";
+import d152 from "../data/tools/worldpick.json";
+import d153 from "../data/tools/yggdrasil.json";
 
 /** Every file of wiki/data/, keyed by its path relative to data/ (e.g. "jobs/mining.json"). */
 export const dataFiles: Record<string, unknown> = {
@@ -195,114 +198,117 @@ export const dataFiles: Record<string, unknown> = {
   "armor/sylvan_leggings.json": d38,
   "armor/treetop_stride.json": d39,
   "caches.json": d40,
-  "components/abyssal_plate.json": d41,
-  "components/deep_core.json": d42,
-  "components/echo_lens.json": d43,
-  "components/gem_setting.json": d44,
-  "components/legendary_core.json": d45,
-  "components/reinforced_handle.json": d46,
-  "components/reinforced_lining.json": d47,
-  "jobs/adventuring.json": d48,
-  "jobs/alchemy.json": d49,
-  "jobs/archery.json": d50,
-  "jobs/combat.json": d51,
-  "jobs/excavation.json": d52,
-  "jobs/farming.json": d53,
-  "jobs/fishing.json": d54,
-  "jobs/mining.json": d55,
-  "jobs/ranching.json": d56,
-  "jobs/runesmithing.json": d57,
-  "jobs/smithing.json": d58,
-  "jobs/woodcutting.json": d59,
-  "meta.json": d60,
-  "quests/mining.json": d61,
-  "quests/woodcutting.json": d62,
-  "rarities.json": d63,
-  "runes/aegis.json": d64,
-  "runes/affinity.json": d65,
-  "runes/blast_mine.json": d66,
-  "runes/boomerang.json": d67,
-  "runes/cache_hunter.json": d68,
-  "runes/canopy_stride.json": d69,
-  "runes/deepstride.json": d70,
-  "runes/double_jump.json": d71,
-  "runes/fortune.json": d72,
-  "runes/great_blast.json": d73,
-  "runes/great_fell.json": d74,
-  "runes/haste.json": d75,
-  "runes/leaf_fall.json": d76,
-  "runes/magnet.json": d77,
-  "runes/orchard.json": d78,
-  "runes/ore_bloom.json": d79,
-  "runes/ore_dash.json": d80,
-  "runes/ore_sense.json": d81,
-  "runes/recharge.json": d82,
-  "runes/replant.json": d83,
-  "runes/resistance_blast.json": d84,
-  "runes/resistance_fall.json": d85,
-  "runes/resistance_fire.json": d86,
-  "runes/resistance_projectile.json": d87,
-  "runes/sanctuary.json": d88,
-  "runes/silk_touch.json": d89,
-  "runes/smelt.json": d90,
-  "runes/specialist.json": d91,
-  "runes/sturdy.json": d92,
-  "runes/swiftness.json": d93,
-  "runes/tree_dash.json": d94,
-  "runes/treefeller.json": d95,
-  "runes/veinminer.json": d96,
-  "runes/vitality.json": d97,
-  "tools/acacia_axe.json": d98,
-  "tools/birch_axe.json": d99,
-  "tools/bone_pickaxe.json": d100,
-  "tools/breeze_axe.json": d101,
-  "tools/briseroc.json": d102,
-  "tools/cherry_axe.json": d103,
-  "tools/chorus_axe.json": d104,
-  "tools/coal_pickaxe.json": d105,
-  "tools/copper_axe.json": d106,
-  "tools/copper_pickaxe.json": d107,
-  "tools/copper_shovel.json": d108,
-  "tools/creaking_axe.json": d109,
-  "tools/crimson_axe.json": d110,
-  "tools/echo_pickaxe.json": d111,
-  "tools/elder_axe.json": d112,
-  "tools/emerald_pickaxe.json": d113,
-  "tools/ender_pickaxe.json": d114,
-  "tools/evokers_hatchet.json": d115,
-  "tools/fiery_pickaxe.json": d116,
-  "tools/flint_hatchet.json": d117,
-  "tools/flint_pickaxe.json": d118,
-  "tools/flint_spade.json": d119,
-  "tools/geode_pickaxe.json": d120,
-  "tools/golden_bough.json": d121,
-  "tools/grovewarden.json": d122,
-  "tools/heartwood_axe.json": d123,
-  "tools/ironbound_pickaxe.json": d124,
-  "tools/jungle_axe.json": d125,
-  "tools/lichen_pickaxe.json": d126,
-  "tools/magnetite_pickaxe.json": d127,
-  "tools/mangrove_axe.json": d128,
-  "tools/motherroot.json": d129,
-  "tools/obsidian_pickaxe.json": d130,
-  "tools/orchard_axe.json": d131,
-  "tools/pale_oak_axe.json": d132,
-  "tools/poplar_axe.json": d133,
-  "tools/prismarine_pickaxe.json": d134,
-  "tools/redstone_pickaxe.json": d135,
-  "tools/spruce_axe.json": d136,
-  "tools/starbreaker.json": d137,
-  "tools/stone_hatchet.json": d138,
-  "tools/stone_spade.json": d139,
-  "tools/tempest_axe.json": d140,
-  "tools/timberfall.json": d141,
-  "tools/tunneler.json": d142,
-  "tools/verdant_axe.json": d143,
-  "tools/warden_pickaxe.json": d144,
-  "tools/warped_axe.json": d145,
-  "tools/woodsmans_axe.json": d146,
-  "tools/worldfeller.json": d147,
-  "tools/worldheart.json": d148,
-  "tools/worldpick.json": d149,
-  "tools/yggdrasil.json": d150,
+  "capacity.json": d41,
+  "components/abyssal_plate.json": d42,
+  "components/deep_core.json": d43,
+  "components/echo_lens.json": d44,
+  "components/gem_setting.json": d45,
+  "components/legendary_core.json": d46,
+  "components/reinforced_handle.json": d47,
+  "components/reinforced_lining.json": d48,
+  "jobs/adventuring.json": d49,
+  "jobs/alchemy.json": d50,
+  "jobs/archery.json": d51,
+  "jobs/combat.json": d52,
+  "jobs/excavation.json": d53,
+  "jobs/farming.json": d54,
+  "jobs/fishing.json": d55,
+  "jobs/mining.json": d56,
+  "jobs/ranching.json": d57,
+  "jobs/runesmithing.json": d58,
+  "jobs/smithing.json": d59,
+  "jobs/woodcutting.json": d60,
+  "meta.json": d61,
+  "quests/mining.json": d62,
+  "quests/woodcutting.json": d63,
+  "rarities.json": d64,
+  "runes/aegis.json": d65,
+  "runes/affinity.json": d66,
+  "runes/blast_mine.json": d67,
+  "runes/boomerang.json": d68,
+  "runes/cache_hunter.json": d69,
+  "runes/canopy_stride.json": d70,
+  "runes/deepstride.json": d71,
+  "runes/double_jump.json": d72,
+  "runes/fortune.json": d73,
+  "runes/great_blast.json": d74,
+  "runes/great_fell.json": d75,
+  "runes/haste.json": d76,
+  "runes/leaf_fall.json": d77,
+  "runes/magnet.json": d78,
+  "runes/orchard.json": d79,
+  "runes/ore_bloom.json": d80,
+  "runes/ore_dash.json": d81,
+  "runes/ore_sense.json": d82,
+  "runes/recharge.json": d83,
+  "runes/replant.json": d84,
+  "runes/resistance_blast.json": d85,
+  "runes/resistance_fall.json": d86,
+  "runes/resistance_fire.json": d87,
+  "runes/resistance_projectile.json": d88,
+  "runes/sanctuary.json": d89,
+  "runes/silk_touch.json": d90,
+  "runes/smelt.json": d91,
+  "runes/specialist.json": d92,
+  "runes/sturdy.json": d93,
+  "runes/swiftness.json": d94,
+  "runes/tree_dash.json": d95,
+  "runes/treefeller.json": d96,
+  "runes/veinminer.json": d97,
+  "runes/vitality.json": d98,
+  "tools/acacia_axe.json": d99,
+  "tools/birch_axe.json": d100,
+  "tools/bone_pickaxe.json": d101,
+  "tools/breeze_axe.json": d102,
+  "tools/briseroc.json": d103,
+  "tools/cherry_axe.json": d104,
+  "tools/chorus_axe.json": d105,
+  "tools/coal_pickaxe.json": d106,
+  "tools/copper_axe.json": d107,
+  "tools/copper_pickaxe.json": d108,
+  "tools/copper_shovel.json": d109,
+  "tools/creaking_axe.json": d110,
+  "tools/crimson_axe.json": d111,
+  "tools/echo_pickaxe.json": d112,
+  "tools/elder_axe.json": d113,
+  "tools/emerald_pickaxe.json": d114,
+  "tools/ender_pickaxe.json": d115,
+  "tools/evokers_hatchet.json": d116,
+  "tools/fiery_pickaxe.json": d117,
+  "tools/flint_hatchet.json": d118,
+  "tools/flint_pickaxe.json": d119,
+  "tools/flint_spade.json": d120,
+  "tools/geode_pickaxe.json": d121,
+  "tools/golden_bough.json": d122,
+  "tools/grovewarden.json": d123,
+  "tools/heartwood_axe.json": d124,
+  "tools/ironbound_pickaxe.json": d125,
+  "tools/jungle_axe.json": d126,
+  "tools/lichen_pickaxe.json": d127,
+  "tools/magnetite_pickaxe.json": d128,
+  "tools/mangrove_axe.json": d129,
+  "tools/motherroot.json": d130,
+  "tools/obsidian_pickaxe.json": d131,
+  "tools/orchard_axe.json": d132,
+  "tools/pale_oak_axe.json": d133,
+  "tools/poplar_axe.json": d134,
+  "tools/prismarine_pickaxe.json": d135,
+  "tools/redstone_pickaxe.json": d136,
+  "tools/sandworm.json": d137,
+  "tools/spruce_axe.json": d138,
+  "tools/starbreaker.json": d139,
+  "tools/stone_hatchet.json": d140,
+  "tools/stone_spade.json": d141,
+  "tools/tempest_axe.json": d142,
+  "tools/tidecarver.json": d143,
+  "tools/timberfall.json": d144,
+  "tools/tunneler.json": d145,
+  "tools/verdant_axe.json": d146,
+  "tools/warden_pickaxe.json": d147,
+  "tools/warped_axe.json": d148,
+  "tools/woodsmans_axe.json": d149,
+  "tools/worldfeller.json": d150,
+  "tools/worldheart.json": d151,
+  "tools/worldpick.json": d152,
+  "tools/yggdrasil.json": d153,
 };

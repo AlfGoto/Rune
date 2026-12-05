@@ -133,6 +133,15 @@ class BlockTrackingTest {
     }
 
     @Test
+    void markBoostedTagsACropAndDropsStaleTags() {
+        Block crop = world.getBlockAt(0, 65, 0);
+        tracker.add(crop, BlockTag.PLACED);
+        CropGrowth.markBoosted(tracker, crop);
+        assertEquals(Set.of(BlockTag.GROWN_BONEMEAL), tracker.tags(crop));
+        assertTrue(CropGrowth.isBoosted(tracker, crop));
+    }
+
+    @Test
     void breakingAGrownBlockClearsItsTag() {
         Block log = world.getBlockAt(0, 65, 0);
         tracker.add(log, BlockTag.GROWN_NATURAL);
