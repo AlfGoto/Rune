@@ -116,7 +116,16 @@ class FindsTest {
         assertEquals(0.005, finds.candidates(Material.DIRT, "plains").getFirst().chance());
         assertEquals(1, finds.candidates(Material.SAND, "beach").size());
         assertEquals(1, finds.candidates(Material.SAND, "warm_ocean").size());
-        assertTrue(finds.candidates(Material.SAND, "desert").isEmpty());
+        var fulgurite = finds.candidates(Material.SAND, "desert");
+        assertEquals(1, fulgurite.size());
+        assertTrue(fulgurite.getFirst().thunderstorm());
+        assertEquals(1, finds.candidates(Material.RED_SAND, "badlands").size());
+        assertTrue(finds.candidates(Material.SAND, "plains").isEmpty());
+        assertEquals(1, finds.candidates(Material.SOUL_SAND, "nether_wastes").size());
+        assertEquals(1, finds.candidates(Material.SOUL_SOIL, "soul_sand_valley").size());
+        assertEquals(0.0001, finds.candidates(Material.SOUL_SAND, "soul_sand_valley").getFirst().chance());
+        assertTrue(items.find("fulgurite").isPresent());
+        assertTrue(items.find("crystallized_soul").isPresent());
         assertTrue(finds.candidates(Material.DIRT, "beach").stream().noneMatch(d -> d.id().equals("seashell")));
         assertTrue(finds.candidates(Material.STONE, "plains").isEmpty());
     }
@@ -169,6 +178,21 @@ class FindsTest {
             dig(half, block, BreakCause.TOOL);
             assertEquals(first, droppedBones() - before - first, "position " + x);
         }
+    }
+
+    @Test
+    void aThunderstormFindDropsOnlyInAThunderstorm() {
+        FindRegistry registry = new FindRegistry();
+        registry.register(new FindDef("ancient_bone", 1, Set.of(Material.DIRT), Set.of(), true));
+        FindChance chance = new FindChance(
+                plugin.context().get(ToolLoadout.class), plugin.context().get(PlayerEffects.class));
+        FindDropListener storm = new FindDropListener(registry, items, tracker, chance, () -> 0.25);
+        world.setThundering(false);
+        dig(storm, dirt(0), BreakCause.TOOL);
+        assertEquals(0, droppedBones());
+        world.setThundering(true);
+        dig(storm, dirt(1), BreakCause.TOOL);
+        assertEquals(1, droppedBones());
     }
 
     @Test
