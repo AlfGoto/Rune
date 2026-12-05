@@ -182,7 +182,7 @@ function Content({
                       {tiers.map((t, i) => (
                         <span key={t}>
                           {i > 0 && <span className="text-muted-foreground"> / </span>}
-                          <span style={{ color: `var(--r-${t})` }}>{r.targets?.[t] ?? "—"}</span>
+                          <span title={cap(t)} style={{ color: `var(--r-${t})` }}>{r.targets?.[t] ?? "—"}</span>
                         </span>
                       ))}
                     </td>
