@@ -1,13 +1,14 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { JobIcon } from "@/components/job-icon";
-import { JOB_TOOL, getJobGearCounts, getJobQuests, getJobRunes, getJobUnlockRows, type JobDetail } from "@/lib/data";
+import { JOB_TOOL, getJobArmor, getJobGearCounts, getJobQuests, getJobRunes, getJobUnlockRows, type JobDetail } from "@/lib/data";
 
 function plural(n: number, one: string, many = `${one}s`) {
   return `${n} ${n === 1 ? one : many}`;
 }
 
-export type JobTab = "runes" | "quests" | "xp";
+/** "runes", "quests", "xp", "armor", or the tool tab (its plural, e.g. "pickaxes"). */
+export type JobTab = string;
 
 /** Header, tabs and the Level unlocks column shared by every tab of a Job page. */
 export function JobShell({
@@ -32,6 +33,11 @@ export function JobShell({
   ].filter(Boolean);
 
   const tabs: { id: JobTab; label: string; href: string }[] = [{ id: "runes", label: "Runes", href: `/jobs/${job.id}` }];
+  if (tool && tools > 0) {
+    const label = tool.plural.charAt(0).toUpperCase() + tool.plural.slice(1);
+    tabs.push({ id: tool.plural, label, href: `/jobs/${job.id}/${tool.plural}` });
+  }
+  if (getJobArmor(job.id).length > 0) tabs.push({ id: "armor", label: "Armor", href: `/jobs/${job.id}/armor` });
   if (getJobQuests(job.id)) tabs.push({ id: "quests", label: "Quests", href: `/jobs/${job.id}/quests` });
   if (job.blockXp) tabs.push({ id: "xp", label: "XP per block", href: `/jobs/${job.id}/xp` });
 

@@ -99,7 +99,7 @@ public final class ActiveRunes implements Listener {
         if (!binding.run(event, rank)) {
             return;
         }
-        double seconds = rune.cooldownSeconds(rank);
+        double seconds = Cooldowns.reduced(rune.cooldownSeconds(rank), loadout, event.item());
         if (seconds > 0) {
             readyAt.computeIfAbsent(event.player().getUniqueId(), id -> new HashMap<>())
                     .put(rune.id(), millis.getAsLong() + Math.round(seconds * 1000));

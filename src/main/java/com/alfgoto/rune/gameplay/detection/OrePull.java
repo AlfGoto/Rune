@@ -5,6 +5,7 @@ import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.drops.MagnetListener;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.runes.Cooldowns;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.MultiBreak;
@@ -43,7 +44,7 @@ public final class OrePull implements Listener {
     private final MultiBreak multiBreak;
     private final Predicate<ItemStack> isBroken;
     private final int maxOres;
-    private final long cooldownMillis;
+    private final double cooldownSeconds;
     private final Map<UUID, Long> readyAt = new HashMap<>();
     /** Players whose pull is running: their block drops go to the inventory. */
     private final Set<UUID> pulling = new HashSet<>();
@@ -62,7 +63,7 @@ public final class OrePull implements Listener {
         this.revealed = revealed;
         this.multiBreak = multiBreak;
         this.isBroken = isBroken;
-        this.cooldownMillis = Math.round(cooldownSeconds * 1000);
+        this.cooldownSeconds = cooldownSeconds;
     }
 
     @EventHandler
@@ -103,7 +104,8 @@ public final class OrePull implements Listener {
                     .color(NamedTextColor.RED));
             return;
         }
-        readyAt.put(player.getUniqueId(), now + cooldownMillis);
+        readyAt.put(
+                player.getUniqueId(), now + Math.round(Cooldowns.reduced(cooldownSeconds, loadout, tool) * 1000));
         pulling.add(player.getUniqueId());
         try {
             multiBreak.breakAll(player, ores, held -> items.of(held).isPresent() && !isBroken.test(held));
