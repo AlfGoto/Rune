@@ -1,0 +1,34 @@
+{
+  "fits": [
+    "shovel"
+  ],
+  "id": "tunnel",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Tunnel",
+  "ranks": [
+    {
+      "capacityCost": 5,
+      "description": "Digs a 1×2 tunnel",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 6,
+      "description": "Digs a 2×2 tunnel",
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 7,
+      "description": "Digs a 3×3 tunnel",
+      "rank": 3,
+      "value": 3
+    }
+  ],
+  "rarity": "epic",
+  "sources": {
+    "cacheRarity": "epic"
+  }
+}

@@ -4,7 +4,9 @@ import type { Metadata } from "next";
 import { JobIcon } from "@/components/job-icon";
 import { RarityGem } from "@/components/rarity-gem";
 import { RuneIcon } from "@/components/rune-icon";
+import { JsonLd } from "@/components/json-ld";
 import { getJobs, getRune, getRunes, type Rune } from "@/lib/data";
+import { breadcrumbJsonLd, runeMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return getRunes().map((r) => ({ id: r.id }));
@@ -13,10 +15,7 @@ export function generateStaticParams() {
 type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const rune = getRune((await params).id);
-  if (!rune) return {};
-  const description = rune.ranks[0]?.description ?? `${rune.name}: a ${rune.rarity} Rune.`;
-  return { title: rune.name, description, openGraph: { title: rune.name, description } };
+  return runeMeta((await params).id);
 }
 
 // Full class names so Tailwind can see them.
@@ -48,8 +47,16 @@ export default async function RunePage({ params }: Props) {
     .slice(0, 6);
   const cacheRarity = rune.sources.cacheRarity;
 
+  const firstJob = jobOf(rune.jobs[0] ?? "");
+
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          ...(firstJob ? [{ name: firstJob.name, path: `/jobs/${firstJob.id}` }] : []),
+          { name: rune.name, path: `/runes/${rune.id}` },
+        ])}
+      />
       <div className="flex items-center gap-4">
         <RuneIcon id={rune.id} rarity={rune.rarity} maxRank={rune.maxRank} scale={3} />
         <div>

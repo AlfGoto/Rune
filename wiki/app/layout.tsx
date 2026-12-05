@@ -7,10 +7,16 @@ import { Header } from "@/components/header";
 import { SearchDialog } from "@/components/search-dialog";
 import { getJobs } from "@/lib/data";
 import { shortSha } from "@/lib/sha";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { default: "Rune Wiki", template: "%s · Rune Wiki" },
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s — ${SITE_NAME}` },
   description: "Every Job, Rune, tool, armor piece and Quest of Rune, generated from the plugin.",
+  // Every other page sets its own canonical; this one is the Home page's.
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: SITE_NAME },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

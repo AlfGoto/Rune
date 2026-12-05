@@ -426,6 +426,9 @@ runes:
     base: 16
     ratio: 2
     max-rank: 3
+  # Tunnel (Excavation): Rank 1 digs 1x2, Rank 2 2x2, Rank 3 3x3 (the shapes are fixed in code; max 3).
+  tunnel:
+    max-rank: 3
   # Woodcutting Runes (docs/jobs/woodcutting.md). Starting values, tuned after playtests.
   # Leaf Fall: radius in blocks (2 / 4 / 6)
   leaf_fall:
