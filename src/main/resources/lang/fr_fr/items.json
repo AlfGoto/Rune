@@ -148,6 +148,8 @@
   "rune.item.stone_hatchet": "Hachette de pierre",
   "rune.item.flint_spade": "Bêche de silex",
   "rune.item.stone_spade": "Bêche de pierre",
+  "rune.item.prospectors_shovel": "Pelle de prospecteur",
+  "rune.trait.prospectors_shovel": "Trouve plus de Trouvailles",
   "rune.item.ironbound_shovel": "Pelle cerclée de fer",
   "rune.trait.ironbound_shovel": "Simple · très durable",
   "rune.trait.flint_spade": "Chance de +1 butin · creuse plus lentement",
