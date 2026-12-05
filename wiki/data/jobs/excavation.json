@@ -642,6 +642,16 @@
       ]
     },
     {
+      "level": 8,
+      "unlocks": [
+        {
+          "id": "prospectors_shovel",
+          "kind": "recipe",
+          "name": "Prospector's Shovel"
+        }
+      ]
+    },
+    {
       "level": 10,
       "unlocks": [
         {
