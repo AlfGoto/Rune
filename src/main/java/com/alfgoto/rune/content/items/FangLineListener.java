@@ -7,6 +7,7 @@ import com.alfgoto.rune.foundations.triggers.ClickType;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.runes.Cooldowns;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.MultiBreak;
 import com.alfgoto.rune.gameplay.woodcutting.RelicTraits;
@@ -55,7 +56,7 @@ final class FangLineListener implements Listener {
     private final Predicate<ItemStack> isBroken;
     private final int range;
     private final int treeCap;
-    private final long cooldownMillis;
+    private final double cooldownSeconds;
     private final Map<UUID, Long> readyAt = new HashMap<>();
 
     FangLineListener(
@@ -78,7 +79,7 @@ final class FangLineListener implements Listener {
         this.isBroken = isBroken;
         this.range = range;
         this.treeCap = treeCap;
-        this.cooldownMillis = Math.round(cooldownSeconds * 1000);
+        this.cooldownSeconds = cooldownSeconds;
     }
 
     @EventHandler
@@ -118,7 +119,8 @@ final class FangLineListener implements Listener {
                     .color(NamedTextColor.RED)));
             return;
         }
-        readyAt.put(player.getUniqueId(), now + cooldownMillis);
+        readyAt.put(
+                player.getUniqueId(), now + Math.round(Cooldowns.reduced(cooldownSeconds, loadout, tool) * 1000));
         Vector direction = player.getEyeLocation().getDirection().setY(0);
         if (direction.lengthSquared() < 1.0E-6) {
             direction = player.getLocation().getDirection().setY(0);

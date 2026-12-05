@@ -1,5 +1,6 @@
 {
   "rune.item.sturdy.desc": "Uses {value}% less durability",
+  "rune.item.recharge.desc": "Active skills of this tool recharge {value}% faster",
   "rune.item.magnet.desc": "Pulls drops within {value} blocks into your inventory",
   "rune.item.cache_hunter.desc": "{value}% more Rune Cache chance",
   "rune.item.silk_touch.desc": "Blocks drop as they are. No Fortune, Smelt or Ore Bloom",
