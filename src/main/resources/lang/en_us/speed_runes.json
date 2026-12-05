@@ -22,5 +22,9 @@
   "rune.item.affinity_savanna": "Affinity: Savanna",
   "rune.item.affinity_cherry_grove": "Affinity: Cherry Grove",
   "rune.item.affinity_mineshaft": "Affinity: Mineshaft",
-  "rune.item.affinity_deep_dark": "Affinity: Deep Dark"
+  "rune.item.affinity_deep_dark": "Affinity: Deep Dark",
+  "rune.item.affinity_beach": "Affinity: Beach",
+  "rune.item.affinity_desert": "Affinity: Desert",
+  "rune.item.affinity_frozen_peaks": "Affinity: Frozen Peaks",
+  "rune.item.affinity_soul_sand_valley": "Affinity: Soul Sand Valley"
 }
