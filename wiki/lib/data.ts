@@ -228,3 +228,61 @@ export function getCaches(): CachesData {
   return dataFiles["caches.json"] as unknown as CachesData;
 }
 
+// ---- Job page: Quests, XP per block, Level unlocks ----
+
+export type JobUnlock = { id: string; kind: "recipe" | "blueprint" | "milestone_cache"; name: string };
+
+export type JobLevel = { level: number; totalXp: number; xpToNext: number };
+
+export type JobFull = JobDetail & {
+  levels?: JobLevel[];
+  unlocks?: { level: number; unlocks: JobUnlock[] }[];
+};
+
+export type QuestTier = { tier: string; name: string; minJobLevel: number; multiplier: number };
+
+export type QuestType = {
+  id: string;
+  name: string;
+  baseSize: number;
+  objective: { tier: string; target: number }[];
+};
+
+export type JobQuests = {
+  job: string;
+  questMinJobLevel: number;
+  questTypes: QuestType[];
+  rerollTokens: { earnedPerWorldDay: number; maxTokens: number };
+  tiers: QuestTier[];
+};
+
+/** The Job's Quest data, or undefined when it has no Quests yet. */
+export function getJobQuests(jobId: string): JobQuests | undefined {
+  return dataFiles[`quests/${jobId}.json`] as unknown as JobQuests | undefined;
+}
+
+/** "iron_ore" becomes "Iron ore". */
+export function blockName(key: string): string {
+  const s = key.replace(/_/g, " ");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+/** Level to what it unlocks, one text each. Quest Tiers that need a level are added. */
+export function getJobUnlockRows(jobId: string): { level: number; items: string[] }[] {
+  const job = getJob(jobId) as JobFull | undefined;
+  const byLevel = new Map<number, string[]>();
+  const add = (level: number, text: string) => byLevel.set(level, [...(byLevel.get(level) ?? []), text]);
+  for (const row of job?.unlocks ?? []) {
+    for (const u of row.unlocks) {
+      add(
+        row.level,
+        u.kind === "blueprint" ? `${u.name} Blueprint` : u.kind === "milestone_cache" ? `${u.name} Rune Cache` : u.name,
+      );
+    }
+  }
+  for (const t of getJobQuests(jobId)?.tiers ?? []) {
+    if (t.minJobLevel > 1) add(t.minJobLevel, `${t.name} Quests`);
+  }
+  return [...byLevel.entries()].sort((a, b) => a[0] - b[0]).map(([level, items]) => ({ level, items }));
+}
+
