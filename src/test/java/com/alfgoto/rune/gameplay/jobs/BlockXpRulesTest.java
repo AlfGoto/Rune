@@ -96,9 +96,28 @@ class BlockXpRulesTest {
             assertEquals(0, rules.harvestMultiplier(vines, Set.of()));
             vines.setBerries(true);
             assertEquals(1, rules.harvestMultiplier(vines, Set.of()));
+            // The lower part of the vine must count too
+            // MockBukkit's plant data has no berries property, so use a stub of the interface
+            assertEquals(1, rules.harvestMultiplier(vinesPlant(true), Set.of()));
+            assertEquals(0, rules.harvestMultiplier(vinesPlant(false), Set.of()));
         } finally {
             MockBukkit.unmock();
         }
+    }
+
+    private static org.bukkit.block.data.type.CaveVinesPlant vinesPlant(boolean berries) {
+        return (org.bukkit.block.data.type.CaveVinesPlant) java.lang.reflect.Proxy.newProxyInstance(
+                getClass0().getClassLoader(),
+                new Class<?>[] {org.bukkit.block.data.type.CaveVinesPlant.class},
+                (proxy, method, args) -> switch (method.getName()) {
+                    case "isBerries" -> berries;
+                    case "getMaterial" -> Material.CAVE_VINES_PLANT;
+                    default -> throw new UnsupportedOperationException(method.getName());
+                });
+    }
+
+    private static Class<?> getClass0() {
+        return BlockXpRulesTest.class;
     }
 
     @Test

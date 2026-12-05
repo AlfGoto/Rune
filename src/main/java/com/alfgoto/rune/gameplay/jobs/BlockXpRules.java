@@ -7,6 +7,7 @@ import org.bukkit.Material;
 import org.bukkit.block.data.Ageable;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.type.CaveVines;
+import org.bukkit.block.data.type.CaveVinesPlant;
 
 /**
  * Anti-exploit rules for block Job XP (docs/design-decisions.md, "Anti-exploit"):
@@ -55,6 +56,7 @@ public final class BlockXpRules {
             case Ageable ageable when data.getMaterial() == Material.SWEET_BERRY_BUSH ->
                     ageable.getAge() >= ageable.getMaximumAge();
             case CaveVines vines -> vines.isBerries();
+            case CaveVinesPlant vines -> vines.isBerries(); // the lower part is a different data type
             default -> false;
         };
         if (!grown) {
