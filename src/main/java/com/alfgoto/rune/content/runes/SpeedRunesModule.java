@@ -52,7 +52,7 @@ public final class SpeedRunesModule implements RuneModule {
             "beach", "desert", "frozen_peaks", "soul_sand_valley");
 
     /** Excavation Places: their Affinity fits shovels only (docs/jobs/excavation.md). */
-    public static final Set<String> SHOVEL_PLACES = Set.of("beach", "desert", "frozen_peaks", "soul_sand_valley");
+    static final Set<String> SHOVEL_PLACES = Set.of("beach", "desert", "frozen_peaks", "soul_sand_valley");
 
     /**
      * Woodcutting Places (forests, swamp, Pale Garden, End): their Affinity fits axes only. Other Places fit
