@@ -99,6 +99,27 @@ export function getRune(id: string): Rune | undefined {
   return getRunes().find((r) => r.id === id);
 }
 
+/** The Jobs a Rune belongs to: its own `jobs`, plus the Jobs whose tool it fits. */
+export function getRuneJobs(r: Rune): string[] {
+  const jobs = new Set(r.jobs);
+  for (const [job, { fit }] of Object.entries(JOB_TOOL)) if (r.fits.includes(fit)) jobs.add(job);
+  return [...jobs].sort();
+}
+
+export type QuestType = {
+  baseSize: number;
+  id: string;
+  name: string;
+  objective: { target: number; tier: string }[];
+};
+
+export type JobQuests = { job: string; name: string; questTypes: QuestType[] };
+
+/** Quest Types of every Job that has a quests file, sorted by Job name. */
+export function getQuests(): JobQuests[] {
+  return readDir<JobQuests>("quests").sort((a, b) => a.name.localeCompare(b.name));
+}
+
 // ---- Gear: Rune Tools, Rune Armor pieces, Components ----
 
 export type Ref = { id: string; name: string };
