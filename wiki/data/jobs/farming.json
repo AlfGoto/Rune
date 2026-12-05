@@ -641,6 +641,11 @@
       "level": 5,
       "unlocks": [
         {
+          "id": "farmers_hoe",
+          "kind": "recipe",
+          "name": "Farmer's Hoe"
+        },
+        {
           "id": "common",
           "kind": "milestone_cache",
           "name": "Common"

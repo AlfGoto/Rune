@@ -59,6 +59,8 @@ Default by Harvest Tier, overridable per hoe. Damage and attack speed follow van
 
 First hoes (config `traits.flint_hoe`, `traits.stone_hoe`): Flint Hoe = +15% chance of +1 drop (Fortune), 10% slower. Stone Hoe = 15% faster, durability 100. Recipes (hoe shape, head on top, two sticks below): Flint `FF/ S/ S` (2 flint + 2 sticks), Stone `CCF/ S / S ` (2 cobblestone + 1 flint + 2 sticks). Unlock: Farming 2. The Unlock Tree Farming line uses the Reaper's Hoe model as its icon.
 
+Farmer's Hoe (config `traits.farmers_hoe.durability` = 500, iron tier default is 250): Uncommon, Capacity 6 +2, plain, very durable. Farming 5. An Upgrade of the Flint Hoe (Runes carry over). Grid: `III/HAB` = 3 iron ingots on top; Reinforced Handle, Flint Hoe, hay bale below.
+
 Copper Hoe (Farming 4, Upgrade of the Stone Hoe, Runes carry over): Uncommon, stone tier, Capacity 6, `CopperOxidation` like the Copper Pickaxe (300 crops per stage, config `tools.copper`, haste 0 / +10 / +20 / +30%, wax with a honeycomb). Only a Harvest counts (a crop at full growth; bone-meal ×0.25). Recipe (Claude's grid, same shape as the other Copper tools): `CCC` / `HS ` (C = copper ingot, H = Reinforced Handle, S = Stone Hoe).
 
 ## Mastery (proposed by Claude)
