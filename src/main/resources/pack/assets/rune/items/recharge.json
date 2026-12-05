@@ -31,6 +31,34 @@
           "type": "minecraft:model",
           "model": "rune:item/rune/recharge_5"
         }
+      },
+      {
+        "threshold": 6,
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/rune/recharge_6"
+        }
+      },
+      {
+        "threshold": 7,
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/rune/recharge_7"
+        }
+      },
+      {
+        "threshold": 8,
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/rune/recharge_8"
+        }
+      },
+      {
+        "threshold": 9,
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/rune/recharge_9"
+        }
       }
     ],
     "fallback": {

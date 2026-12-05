@@ -156,7 +156,7 @@ RUNES = {
         '...H....', '...HX...', '..HXX.H.', '..HXXDX.', '.HXHXXXD', '.HXHHXXD', '.HXHHXXD', '..XXXXD.']),
     'cache_hunter': ('Cache Hunter', 'rare', 3, 'gold', None, [
         '.HXXD...', 'HX..XD..', 'HX..XD..', '.XXXD...', '..XD....', '..XXD...', '..XD....', '..XXD...']),
-    'recharge': ('Recharge', 'common', 5, 'diamond', None, [  # a circular arrow: the cooldown winding back
+    'recharge': ('Recharge', 'common', 9, 'diamond', None, [  # a circular arrow: the cooldown winding back
         '..HXXXH.', '.HX..XXX', 'HX....XD', 'HX......', 'XD......', 'XD....XD', '.XD..XD.', '..XDDD..']),
     'ore_dash': ('Ore Dash', 'rare', 3, 'breeze', None, [
         '....H...', 'HX..HX..', '...HXXX.', 'HXXXXXXD', '...XXXD.', 'HX..XD..', '....D...', '........']),
