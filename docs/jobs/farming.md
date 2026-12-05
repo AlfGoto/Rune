@@ -153,8 +153,6 @@ Components are shared with every Job (see `mining.md`). **No custom Find items: 
 ## Farming Runes
 Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fortune, Magnet, Smelt, Cache Hunter. Silk Touch does not fit hoes (nothing to change on crops). Fortune and Smelt only work on a mature crop (the `placed` check is replaced by the growth rule above). Haste speeds up the hoe blocks and slow crops (see Scope). The Gourd Cleaver takes the axe Fits.
 
-Built: the Fit was added with the hoes (#433). `DropEffectsListener` now checks the age of any `Ageable` block: below max age = no Fortune, no Smelt; a planted (`placed`) crop still counts when mature.
-
 **Area rules, shared by every effect below**: only **mature** crops are harvested, young crops are never touched or trampled; every block gives full XP, a Cache roll and a Mastery count; each crop harvested by an area effect is replanted when the hoe carries **Replant**; sneaking harvests one block.
 
 | Rune (EN / FR) | Rarity | Max Rank | Per Rank | Fits |

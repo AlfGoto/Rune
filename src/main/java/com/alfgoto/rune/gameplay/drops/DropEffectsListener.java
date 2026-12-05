@@ -2,6 +2,7 @@ package com.alfgoto.rune.gameplay.drops;
 
 import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
+import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.gameplay.drops.DropRules.Mode;
 import com.alfgoto.rune.gameplay.drops.DropRules.Stack;
 import com.alfgoto.rune.gameplay.effects.Stacking;
@@ -58,7 +59,8 @@ public final class DropEffectsListener implements Listener {
         }
         boolean placed = placedBreak != null && placedBreak.equals(event.getBlock());
         placedBreak = null;
-        if (event.getBlockState().getBlockData() instanceof Ageable crop) {
+        if (FarmingCrops.AGE_CROPS.contains(event.getBlockState().getType())
+                && event.getBlockState().getBlockData() instanceof Ageable crop) {
             // Crops follow the growth rule, not the placed rule (docs/jobs/farming.md): a planted crop counts,
             // a young one gives no Fortune and no Smelt.
             if (crop.getAge() < crop.getMaximumAge()) {
