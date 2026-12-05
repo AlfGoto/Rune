@@ -507,6 +507,11 @@ public final class CoreItemsModule implements RuneModule {
                                 .described("faster", faster)
                                 .described("durability", durability),
                         durability)));
+        // Ironbound Shovel: Uncommon, iron tier, Capacity 6 +2. Plain, very durable.
+        int ironboundDurability = (int) config.traitNumber("ironbound_shovel", "durability", 500);
+        items.register(RuneItem.tool("ironbound_shovel", Rarity.UNCOMMON, ToolKind.SHOVEL, "ironbound_shovel",
+                withDurability(ToolSpec.DEFAULT.withTrait("ironbound_shovel", 2)
+                        .described("durability", ironboundDurability), ironboundDurability)));
     }
 
     /**

@@ -190,6 +190,12 @@ public final class CoreCraftingModule implements RuneModule {
                         'C', Ingredient.vanilla(Material.COBBLESTONE),
                         'F', Ingredient.vanilla(Material.FLINT),
                         'S', stick)));
+        // Ironbound Shovel (Excavation 5): an Upgrade of the Flint Spade, so its Runes carry over. Layout proposed.
+        book.register(new CraftingRecipe("ironbound_shovel", excavation, 5, "ironbound_shovel", 1,
+                List.of("III", "HS "), Map.of(
+                        'I', Ingredient.vanilla(Material.IRON_INGOT),
+                        'H', Ingredient.rune("reinforced_handle"),
+                        'S', Ingredient.rune("flint_spade"))));
     }
 
     /**

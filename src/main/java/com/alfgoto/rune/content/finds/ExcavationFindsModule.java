@@ -36,6 +36,9 @@ public final class ExcavationFindsModule implements RuneModule {
         ConfigurationSection config = ctx.plugin().getConfig().getConfigurationSection("finds");
         find(ctx, items, finds, config, "ancient_bone", Rarity.COMMON);
         find(ctx, items, finds, config, "seashell", Rarity.COMMON);
+        find(ctx, items, finds, config, "amber", Rarity.RARE);
+        find(ctx, items, finds, config, "frost_crystal", Rarity.RARE);
+        find(ctx, items, finds, config, "fossil", Rarity.RARE);
         find(ctx, items, finds, config, "fulgurite", Rarity.RARE);
         find(ctx, items, finds, config, "crystallized_soul", Rarity.EPIC);
     }
@@ -69,6 +72,13 @@ public final class ExcavationFindsModule implements RuneModule {
             biomes.add(biome.toLowerCase(Locale.ROOT));
         }
         boolean thunderstorm = section.getBoolean("thunderstorm", false);
-        finds.register(new FindDef(id, chance.doubleValue(), blocks, biomes, thunderstorm));
+        finds.register(new FindDef(
+                id,
+                chance.doubleValue(),
+                blocks,
+                biomes,
+                thunderstorm,
+                section.getInt("min-y", Integer.MIN_VALUE),
+                section.getInt("max-y", Integer.MAX_VALUE)));
     }
 }

@@ -12,8 +12,17 @@ import org.bukkit.Material;
  * @param blocks the blocks that can drop it
  * @param biomes biome keys (e.g. {@code beach}) the block must be in; empty = anywhere
  * @param thunderstorm true = drops only while the world has a thunderstorm
+ * @param minY lowest block Y that can drop it (inclusive)
+ * @param maxY highest block Y that can drop it (inclusive); -1 = "below Y 0"
  */
-public record FindDef(String id, double chance, Set<Material> blocks, Set<String> biomes, boolean thunderstorm) {
+public record FindDef(
+        String id,
+        double chance,
+        Set<Material> blocks,
+        Set<String> biomes,
+        boolean thunderstorm,
+        int minY,
+        int maxY) {
 
     public FindDef {
         blocks = Set.copyOf(blocks);
@@ -21,11 +30,11 @@ public record FindDef(String id, double chance, Set<Material> blocks, Set<String
     }
 
     public FindDef(String id, double chance, Set<Material> blocks, Set<String> biomes) {
-        this(id, chance, blocks, biomes, false);
+        this(id, chance, blocks, biomes, false, Integer.MIN_VALUE, Integer.MAX_VALUE);
     }
 
     /** True when {@code block} at a place with biome key {@code biome} can drop this Find. */
-    public boolean accepts(Material block, String biome) {
-        return blocks.contains(block) && (biomes.isEmpty() || biomes.contains(biome));
+    public boolean accepts(Material block, String biome, int y) {
+        return blocks.contains(block) && (biomes.isEmpty() || biomes.contains(biome)) && y >= minY && y <= maxY;
     }
 }
