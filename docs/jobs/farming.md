@@ -56,8 +56,6 @@ Default by Harvest Tier, overridable per hoe. Damage and attack speed follow van
 | diamond-tier (Rare) | 8 | 1,561 |
 | Epic / Legendary | 12 | 2,031 |
 
-Built (speed and durability reuse `tools.speed-by-tier` and `tools.durability-by-tier`; config `tools.hoe-damage` = 1, `tools.hoe-attack-speed-by-tier` = [2, 3, 4], Epic and Legendary use the diamond attack speed). Damage and attack speed are set on every hoe as item attributes. The hoe kind mines the vanilla hoe tag plus pumpkin, melon, cocoa, cactus and bamboo at its speed. Hoes take the Haste, Sturdy, Fortune, Magnet, Smelt and Cache Hunter Runes (not Silk Touch). Hoes have no Mastery yet.
-
 First hoes (config `traits.flint_hoe`, `traits.stone_hoe`): Flint Hoe = +15% chance of +1 drop (Fortune), 10% slower. Stone Hoe = 15% faster, durability 100. Recipes (hoe shape, head on top, two sticks below): Flint `FF/ S/ S` (2 flint + 2 sticks), Stone `CCF/ S / S ` (2 cobblestone + 1 flint + 2 sticks). Unlock: Farming 2. The Unlock Tree Farming line uses the Reaper's Hoe model as its icon.
 
 ## Mastery (proposed by Claude)
@@ -151,7 +149,7 @@ Components are shared with every Job (see `mining.md`). **No custom Find items: 
 | Eden (Fused) | Harvest Moon + Verdant Heart + 2 Legendary Cores + 4 netherite blocks + 2 beacons + 1 heavy core + 1 enchanted golden apple |
 
 ## Farming Runes
-Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fortune, Magnet, Smelt, Cache Hunter. Silk Touch does not fit hoes (nothing to change on crops). Fortune and Smelt only work on a mature crop (the `placed` check is replaced by the growth rule above). Haste speeds up the hoe blocks and slow crops (see Scope). The Gourd Cleaver takes the axe Fits.
+Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fortune, Magnet, Smelt, Cache Hunter. Silk Touch does not fit hoes (nothing to change on crops). Fortune and Smelt only work on a mature crop (the `placed` check is replaced by the growth rule above). A bone-meal crop (tag `grown-bonemeal`) gets neither, like its ×0.25 XP. Haste speeds up the hoe blocks and slow crops (see Scope). The Gourd Cleaver takes the axe Fits.
 
 **Area rules, shared by every effect below**: only **mature** crops are harvested, young crops are never touched or trampled; every block gives full XP, a Cache roll and a Mastery count; each crop harvested by an area effect is replanted when the hoe carries **Replant**; sneaking harvests one block.
 
