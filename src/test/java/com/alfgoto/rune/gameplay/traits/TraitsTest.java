@@ -18,6 +18,8 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.block.data.Ageable;
+import org.bukkit.block.data.BlockData;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
@@ -81,6 +83,8 @@ class TraitsTest {
         assertEquals(6, loadout.capacity(tool("copper_axe")));
         assertEquals(Rarity.UNCOMMON, items.get("copper_shovel").rarity());
         assertEquals(6, loadout.capacity(tool("copper_shovel")));
+        assertEquals(Rarity.UNCOMMON, items.get("copper_hoe").rarity());
+        assertEquals(6, loadout.capacity(tool("copper_hoe")));
         assertEquals(8, loadout.capacity(tool("redstone_pickaxe")));
         assertEquals(8, loadout.capacity(tool("breeze_axe")));
     }
@@ -128,7 +132,7 @@ class TraitsTest {
 
     @Test
     void everyCopperModelHasAnItemDefinition() {
-        for (String tool : new String[] {"copper_pickaxe", "copper_axe", "copper_shovel"}) {
+        for (String tool : new String[] {"copper_pickaxe", "copper_axe", "copper_shovel", "copper_hoe"}) {
             RuneItem item = items.get(tool);
             for (int stage = 0; stage <= CopperOxidation.LAST_STAGE; stage++) {
                 for (boolean waxed : new boolean[] {false, true}) {
@@ -150,6 +154,47 @@ class TraitsTest {
         assertTrue(copper.wax(held));
         breakWith(held, Material.STONE);
         assertEquals(1, copper.blocks(player.getInventory().getItemInMainHand()), 1e-9, "waxed: no more aging");
+    }
+
+    private void breakWith(ItemStack tool, BlockData data) {
+        player.getInventory().setItemInMainHand(tool);
+        Block block = world.getBlockAt(1, 64, 1);
+        block.setBlockData(data);
+        server.getPluginManager().callEvent(new BlockBreakEvent(block, player));
+    }
+
+    @Test
+    void copperHoeCountsGrownCropsOnly() {
+        Ageable wheat = (Ageable) Material.WHEAT.createBlockData();
+        wheat.setAge(0);
+        breakWith(tool("copper_hoe"), wheat);
+        assertEquals(0, copper.blocks(player.getInventory().getItemInMainHand()), 1e-9, "young wheat");
+        wheat.setAge(wheat.getMaximumAge());
+        breakWith(player.getInventory().getItemInMainHand(), wheat);
+        assertEquals(1, copper.blocks(player.getInventory().getItemInMainHand()), 1e-9, "grown wheat");
+        breakWith(player.getInventory().getItemInMainHand(), Material.HAY_BLOCK);
+        assertEquals(1, copper.blocks(player.getInventory().getItemInMainHand()), 1e-9, "hay bale");
+        breakWith(tool("copper_pickaxe"), Material.STONE);
+        assertEquals(1, copper.blocks(player.getInventory().getItemInMainHand()), 1e-9, "pickaxe, stone");
+    }
+
+    @Test
+    void copperHoeCountsGrownMelonButNotPlacedOne() {
+        breakWith(tool("copper_hoe"), Material.MELON.createBlockData());
+        assertEquals(1, copper.blocks(player.getInventory().getItemInMainHand()), 1e-9, "grown melon");
+        Block block = world.getBlockAt(1, 64, 1);
+        server.getPluginManager()
+                .callEvent(new org.bukkit.event.block.BlockPlaceEvent(
+                        block,
+                        block.getState(),
+                        world.getBlockAt(1, 63, 1),
+                        new ItemStack(Material.MELON),
+                        player,
+                        true,
+                        org.bukkit.inventory.EquipmentSlot.HAND));
+        block.setType(Material.MELON);
+        server.getPluginManager().callEvent(new BlockBreakEvent(block, player));
+        assertEquals(1, copper.blocks(player.getInventory().getItemInMainHand()), 1e-9, "placed melon");
     }
 
     @Test
@@ -196,11 +241,11 @@ class TraitsTest {
     }
 
     @Test
-    void theWaxRecipeAcceptsPickaxeAxeAndShovel() {
+    void theWaxRecipeAcceptsEveryWoodenBase() {
         var recipe = WaxListener.recipe(new NamespacedKey(plugin, WaxListener.RECIPE_KEY));
         var choice = (org.bukkit.inventory.RecipeChoice.MaterialChoice) recipe.getChoiceList().get(1);
         for (Material material : new Material[] {
-            Material.WOODEN_PICKAXE, Material.WOODEN_AXE, Material.WOODEN_SHOVEL}) {
+            Material.WOODEN_PICKAXE, Material.WOODEN_AXE, Material.WOODEN_SHOVEL, Material.WOODEN_HOE}) {
             assertTrue(choice.test(new ItemStack(material)), material.name());
         }
     }

@@ -44,6 +44,7 @@
   "rune.trait.copper_pickaxe.desc": "Jusqu'à {speed} % plus vite en s'oxydant",
   "rune.trait.copper_axe.desc": "Jusqu'à {speed} % plus vite en s'oxydant",
   "rune.trait.copper_shovel.desc": "Jusqu'à {speed} % plus vite en s'oxydant",
+  "rune.trait.copper_hoe.desc": "Jusqu'à {speed} % plus vite en s'oxydant",
   "rune.trait.redstone_pickaxe.desc": "Jusqu'à {speed} % plus vite sur {blocks} blocs d'affilée",
   "rune.trait.breeze_axe.desc": "Jusqu'à {speed} % plus vite sur {blocks} bûches d'affilée",
   "rune.trait.tempest_axe.desc": "Abat jusqu'à {blocks} blocs, {extra} % d'usure en plus",

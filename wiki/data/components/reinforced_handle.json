@@ -46,6 +46,10 @@
       "name": "Copper Axe"
     },
     {
+      "id": "copper_hoe",
+      "name": "Copper Hoe"
+    },
+    {
       "id": "copper_pickaxe",
       "name": "Copper Pickaxe"
     },
