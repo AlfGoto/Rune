@@ -1,0 +1,46 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 65,
+  "id": "diggers_boots",
+  "job": "excavation",
+  "kind": "armor",
+  "name": "Digger's Boots",
+  "protection": 1,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "flint",
+        "type": "vanilla"
+      },
+      {
+        "count": 4,
+        "id": "leather",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "L L",
+      "L L",
+      "F F"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "boots",
+  "toughness": 0,
+  "trait": {
+    "description": "Up to 10% higher jump, 20% less fall damage",
+    "id": "vein_boots",
+    "name": "Vein: jumps higher · less fall damage"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 3,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}
