@@ -70,6 +70,9 @@ public final class SpeedToolsModule implements RuneModule {
         items.register(RuneItem.tool("copper_shovel", Rarity.UNCOMMON, ToolKind.SHOVEL, "copper_shovel",
                 copper.withTrait("copper_shovel", 0, new TraitBinding("haste", config.copperSpeed(), copperStage))
                         .described("speed", config.copperSpeed())));
+        items.register(RuneItem.tool("copper_hoe", Rarity.UNCOMMON, ToolKind.HOE, "copper_hoe",
+                copper.withTrait("copper_hoe", 0, new TraitBinding("haste", config.copperSpeed(), copperStage))
+                        .described("speed", config.copperSpeed())));
 
         // Rare, diamond tier, Capacity 10 plus the modifier (tools.momentum.capacity-modifier, -2 by default).
         int capacityModifier = config.momentumCapacityModifier();
@@ -111,6 +114,7 @@ public final class SpeedToolsModule implements RuneModule {
         Job mining = jobs.registry().get("mining");
         Job woodcutting = jobs.registry().get("woodcutting");
         Job excavation = jobs.registry().get("excavation");
+        Job farming = jobs.registry().get("farming");
 
         book.register(new CraftingRecipe("copper_pickaxe", mining, 4, "copper_pickaxe", 1,
                 List.of("CCC", "HP "), Map.of(
@@ -127,6 +131,11 @@ public final class SpeedToolsModule implements RuneModule {
                         'C', Ingredient.vanilla(Material.COPPER_INGOT),
                         'H', Ingredient.rune("reinforced_handle"),
                         'S', Ingredient.rune("stone_spade"))));
+        book.register(new CraftingRecipe("copper_hoe", farming, 4, "copper_hoe", 1,
+                List.of("CCC", "HS "), Map.of(
+                        'C', Ingredient.vanilla(Material.COPPER_INGOT),
+                        'H', Ingredient.rune("reinforced_handle"),
+                        'S', Ingredient.rune("stone_hoe"))));
         book.register(new CraftingRecipe("redstone_pickaxe", mining, 11, "redstone_pickaxe", 1,
                 List.of("RDR", "GP "), Map.of(
                         'R', Ingredient.vanilla(Material.REDSTONE_BLOCK),
