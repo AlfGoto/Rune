@@ -56,8 +56,6 @@ Default by Harvest Tier, overridable per hoe. Damage and attack speed follow van
 | diamond-tier (Rare) | 8 | 1,561 |
 | Epic / Legendary | 12 | 2,031 |
 
-Built (speed and durability reuse `tools.speed-by-tier` and `tools.durability-by-tier`; config `tools.hoe-damage` = 1, `tools.hoe-attack-speed-by-tier` = [2, 3, 4], Epic and Legendary use the diamond attack speed). Damage and attack speed are set on every hoe as item attributes. The hoe kind mines the vanilla hoe tag plus pumpkin, melon, cocoa, cactus and bamboo at its speed. Hoes take the Haste, Sturdy, Fortune, Magnet, Smelt and Cache Hunter Runes (not Silk Touch). Hoes have no Mastery yet.
-
 First hoes (config `traits.flint_hoe`, `traits.stone_hoe`): Flint Hoe = +15% chance of +1 drop (Fortune), 10% slower. Stone Hoe = 15% faster, durability 100. Recipes (hoe shape, head on top, two sticks below): Flint `FF/ S/ S` (2 flint + 2 sticks), Stone `CCF/ S / S ` (2 cobblestone + 1 flint + 2 sticks). Unlock: Farming 2. The Unlock Tree Farming line uses the Reaper's Hoe model as its icon.
 
 ## Mastery (proposed by Claude)
