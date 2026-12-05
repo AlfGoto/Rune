@@ -55,11 +55,6 @@ public final class CorePlayerRunesModule implements RuneModule {
         register(ctx, runes, effects, PlayerRuneIds.SHRINK, Rarity.COMMON);
     }
 
-    /** Growth and Shrink have no texture yet: they use the test model (assets/rune/items/test_rune.json). */
-    private static String model(String id) {
-        return id.equals(PlayerRuneIds.GROWTH) || id.equals(PlayerRuneIds.SHRINK) ? "test_rune" : id;
-    }
-
     private static void register(RuneContext ctx, RuneRegistry runes, EffectRegistry effects, String id, Rarity rarity) {
         var config = ctx.config();
         OptionalDouble base = config.runeNumber(id, "base");
@@ -77,7 +72,7 @@ public final class CorePlayerRunesModule implements RuneModule {
                 effects.register(Effect.builder(id, EffectTriggers.BLOCK_BREAK).does(context -> {}));
         Rune rune = new Rune(
                 // Model = the Rune id (textures from tools/texture-gen/v3/runes.py, docs/art-direction.md).
-                new RuneItem(id, rarity, Material.PAPER, model(id)),
+                new RuneItem(id, rarity, Material.PAPER, id),
                 effect.with(base.getAsDouble(), perRank.getAsDouble(), max),
                 Set.of(Fit.PLAYER));
         if (id.equals(PlayerRuneIds.VITALITY)) {

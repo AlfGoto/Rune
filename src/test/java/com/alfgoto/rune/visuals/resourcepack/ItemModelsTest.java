@@ -42,8 +42,6 @@ class ItemModelsTest {
     void onlyTestItemsUseTheTestModel() {
         List<String> wrong = items.all().stream()
                 .filter(item -> item.model().equals("test_rune") && !item.id().startsWith("test_"))
-                // Growth and Shrink wait for a texture (issue #457): they use the test model until then.
-                .filter(item -> !List.of("growth", "shrink").contains(item.id()))
                 .map(RuneItem::id)
                 .toList();
         assertTrue(wrong.isEmpty(), "Real items still on the test model (draw them in tools/texture-gen): " + wrong);

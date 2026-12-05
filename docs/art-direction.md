@@ -116,6 +116,8 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 | Resistance: <damage type> | Uncommon | V | iron-rimmed shield with a socket: fire = flame, blast = redstone, projectile = flint, fall = breeze |
 | Swiftness | Uncommon | V | double chevron in Swiftness-potion blue |
 | Double Jump | Epic | I | two white up-chevrons over a breeze puff |
+| Growth | Common | 150 (Ranks above XX show XX, gold at 150) | grey player, big green arrow up |
+| Shrink | Common | IX | grey player (same as Growth), big red arrow down |
 | Sweep | Epic | IV | iron blade arc over three wheat stalks |
 | Bloom | Epic | III | a plant with bright green bone-meal particles |
 | Harvest Wave | Legendary | III | wheat ear inside a blue ring, with a radius line to the ring |

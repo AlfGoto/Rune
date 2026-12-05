@@ -216,6 +216,11 @@ RUNES = {
         '........', 'HX..HX..', '.HX..HX.', '..XD..XD', '..XD..XD', '.XD..XD.', 'XD..XD..', '........']),
     'double_jump': ('Double Jump', 'epic', 1, 'feather', 'breeze', [
         '...HX...', '..HXXD..', '.HX..XD.', '...HX...', '..HXXD..', '.HX..XD.', '........', '.hxxxxd.']),
+    # Size Runes (#457): the same full-size grey player, a big arrow up (green) or down (red)
+    'growth': ('Growth', 'common', 150, 'leaves_green', 'iron', [
+        '.hx..HX.', '.xd.HXXD', 'hxxdHXXD', 'hxxd.XD.', 'hxxd.XD.', '.xd..XD.', '.xd..XD.', '........']),
+    'shrink': ('Shrink', 'common', 9, 'apple', 'iron', [
+        '.hx..XD.', '.xd..XD.', 'hxxd.XD.', 'hxxd.XD.', 'hxxdHXXD', '.xd.HXXD', '.xd..XD.', '........']),
 }
 
 MINING = ['haste', 'sturdy', 'specialist', 'fortune', 'magnet', 'ore_sense', 'affinity', 'deepstride', 'smelt',
@@ -225,7 +230,7 @@ WOODCUTTING = ['specialist', 'affinity', 'leaf_fall', 'orchard', 'canopy_stride'
                'sanctuary', 'treefeller', 'boomerang', 'great_fell']
 EXCAVATION = ['specialist', 'affinity', 'prospector', 'dig_dash', 'tunnel', 'great_dig']
 FARMING = ['specialist', 'affinity', 'replant', 'sweep', 'bloom', 'harvest_wave']
-PLAYER = ['vitality', 'aegis', 'resistance', 'swiftness', 'double_jump']
+PLAYER = ['vitality', 'aegis', 'resistance', 'swiftness', 'double_jump', 'growth', 'shrink']
 
 
 def _ramp_key(prim, sec):
