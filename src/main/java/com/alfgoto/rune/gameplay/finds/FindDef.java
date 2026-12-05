@@ -11,12 +11,17 @@ import org.bukkit.Material;
  * @param chance chance per natural block dug, from 0 to 1 (1/200 = 0.005)
  * @param blocks the blocks that can drop it
  * @param biomes biome keys (e.g. {@code beach}) the block must be in; empty = anywhere
+ * @param thunderstorm true = drops only while the world has a thunderstorm
  */
-public record FindDef(String id, double chance, Set<Material> blocks, Set<String> biomes) {
+public record FindDef(String id, double chance, Set<Material> blocks, Set<String> biomes, boolean thunderstorm) {
 
     public FindDef {
         blocks = Set.copyOf(blocks);
         biomes = Set.copyOf(biomes);
+    }
+
+    public FindDef(String id, double chance, Set<Material> blocks, Set<String> biomes) {
+        this(id, chance, blocks, biomes, false);
     }
 
     /** True when {@code block} at a place with biome key {@code biome} can drop this Find. */
