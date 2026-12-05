@@ -46,6 +46,10 @@
       "name": "Copper Axe"
     },
     {
+      "id": "copper_hoe",
+      "name": "Copper Hoe"
+    },
+    {
       "id": "copper_pickaxe",
       "name": "Copper Pickaxe"
     },
@@ -76,6 +80,10 @@
     {
       "id": "poplar_axe",
       "name": "Poplar Axe"
+    },
+    {
+      "id": "prospectors_shovel",
+      "name": "Prospector's Shovel"
     },
     {
       "id": "spruce_axe",

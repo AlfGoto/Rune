@@ -106,15 +106,6 @@ export function getRuneJobs(r: Rune): string[] {
   return [...jobs].sort();
 }
 
-export type QuestType = {
-  baseSize: number;
-  id: string;
-  name: string;
-  objective: { target: number; tier: string }[];
-};
-
-export type JobQuests = { job: string; name: string; questTypes: QuestType[] };
-
 /** Quest Types of every Job that has a quests file, sorted by Job name. */
 export function getQuests(): JobQuests[] {
   return readDir<JobQuests>("quests").sort((a, b) => a.name.localeCompare(b.name));
@@ -185,6 +176,16 @@ export function getGear(): Gear[] {
 export function getGearById(id: string): Gear | undefined {
   return getGear().find((g) => g.id === id);
 }
+
+/** The Job's Rune Tools / Rune Armor pieces, sorted by Rarity then name. */
+function jobGear(jobId: string, kind: "tool" | "armor"): Gear[] {
+  return getGear()
+    .filter((g) => g.job === jobId && g.kind === kind)
+    .sort((a, b) => RARITY_IDS.indexOf(a.rarity) - RARITY_IDS.indexOf(b.rarity) || a.name.localeCompare(b.name));
+}
+
+export const getJobTools = (jobId: string) => jobGear(jobId, "tool");
+export const getJobArmor = (jobId: string) => jobGear(jobId, "armor");
 
 /** Every Component, sorted by name. */
 export function getComponents(): Component[] {
@@ -271,6 +272,7 @@ export type QuestType = {
 
 export type JobQuests = {
   job: string;
+  name: string;
   questMinJobLevel: number;
   questTypes: QuestType[];
   rerollTokens: { earnedPerWorldDay: number; maxTokens: number };

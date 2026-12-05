@@ -1,0 +1,60 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 131,
+  "harvestTier": "stone",
+  "id": "copper_hoe",
+  "job": "farming",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Copper Hoe",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "stone_hoe",
+        "name": "Stone Hoe",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "copper_ingot",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "CCC",
+      "HS "
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 4,
+  "toolType": "hoe",
+  "trait": {
+    "description": "Up to 30% faster as it oxidizes",
+    "id": "copper_hoe",
+    "name": "Faster as it oxidizes (by crops harvested) · wax locks the stage"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 4,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "stone_hoe",
+      "name": "Stone Hoe"
+    }
+  ],
+  "upgradesInto": []
+}

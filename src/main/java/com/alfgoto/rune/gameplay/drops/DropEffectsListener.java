@@ -2,6 +2,7 @@ package com.alfgoto.rune.gameplay.drops;
 
 import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
+import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.gameplay.drops.DropRules.Mode;
 import com.alfgoto.rune.gameplay.drops.DropRules.Stack;
 import com.alfgoto.rune.gameplay.effects.Stacking;
@@ -13,6 +14,7 @@ import java.util.function.DoubleSupplier;
 import java.util.function.Predicate;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.block.data.Ageable;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Item;
 import org.bukkit.event.EventHandler;
@@ -38,6 +40,9 @@ public final class DropEffectsListener implements Listener {
 
     /** The block just broken, if it was tagged {@code placed}. The drop event follows the break event at once. */
     private Block placedBreak;
+
+    /** The block just broken, if it was tagged {@code grown-bonemeal}. Read in the break event, like the one above. */
+    private Block bonemealBreak;
 
     public DropEffectsListener(
             ItemRegistry items,
@@ -71,7 +76,17 @@ public final class DropEffectsListener implements Listener {
         }
         boolean placed = placedBreak != null && placedBreak.equals(event.getBlock());
         placedBreak = null;
-        if (placed) {
+        boolean bonemeal = bonemealBreak != null && bonemealBreak.equals(event.getBlock());
+        bonemealBreak = null;
+        if (FarmingCrops.AGE_CROPS.contains(event.getBlockState().getType())
+                && event.getBlockState().getBlockData() instanceof Ageable crop) {
+            // Crops follow the growth rule, not the placed rule (docs/jobs/farming.md): a planted crop counts,
+            // a young one gives no Fortune and no Smelt.
+            // A bone-meal crop gets neither: same idea as its x0.25 XP (docs/design-decisions.md, "Anti-exploit").
+            if (bonemeal || crop.getAge() < crop.getMaximumAge()) {
+                return;
+            }
+        } else if (placed) {
             return; // a block the player placed: no Fortune, no Smelt (Silk Touch is handled in onBreak)
         }
         List<Stacking.Source> sources = loadout.sources(tool, event.getPlayer());
@@ -92,6 +107,7 @@ public final class DropEffectsListener implements Listener {
         ItemStack tool = event.getPlayer().getInventory().getItemInMainHand();
         // Read the tag here: Block Tracking clears it at MONITOR, before the drop event.
         placedBreak = tracker.has(event.getBlock(), BlockTag.PLACED) ? event.getBlock() : null;
+        bonemealBreak = tracker.has(event.getBlock(), BlockTag.GROWN_BONEMEAL) ? event.getBlock() : null;
         if (items.of(tool).isEmpty() || customBlock.test(event.getBlock())
                 || DropRules.mode(loadout.sources(tool, event.getPlayer())) != Mode.SILK) {
             return;

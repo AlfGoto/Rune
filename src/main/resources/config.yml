@@ -131,6 +131,13 @@ jobs:
     COCOA: 0.5
     TORCHFLOWER: 0.5
     PITCHER_PLANT: 1
+    # Farming: berries (right-click Harvest only) and wild plants (a placed one gives 0)
+    SWEET_BERRY_BUSH: 0.5
+    CAVE_VINES: 0.5
+    CAVE_VINES_PLANT: 0.5
+    BROWN_MUSHROOM: 0.5
+    RED_MUSHROOM: 0.5
+    SEA_PICKLE: 0.5
     # Farming: stem fruits and stacking plants (per grown block). The placed fruit or base gives 0.
     PUMPKIN: 1
     MELON: 1
@@ -722,6 +729,9 @@ traits:
   stone_spade:
     faster_percent: 15
     durability: 100
+  # Prospector's Shovel: find_chance_percent = % added to every Find chance (50 = x1.5)
+  prospectors_shovel:
+    find_chance_percent: 50
   # Ironbound Shovel: durability = max durability (iron tier default is 250)
   ironbound_shovel:
     durability: 500
@@ -853,6 +863,14 @@ finds:
     chance: 0.005
     blocks: [SAND]
     biomes: [beach, snowy_beach, ocean, deep_ocean, cold_ocean, deep_cold_ocean, lukewarm_ocean, deep_lukewarm_ocean, warm_ocean, frozen_ocean, deep_frozen_ocean]
+  raw_nugget:
+    chance: 0.00125
+    blocks: [GRAVEL]
+    biomes: [river, frozen_river]
+  truffle:
+    chance: 0.00125
+    blocks: [PODZOL]
+    biomes: [taiga, snowy_taiga, old_growth_pine_taiga, old_growth_spruce_taiga, dark_forest]
   # Optional min-y / max-y (block Y, both included) limit a Find by height.
   amber:
     chance: 0.000333
