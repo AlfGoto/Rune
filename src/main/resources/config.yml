@@ -494,6 +494,16 @@ runes:
     base: 5
     per-rank: 5
     max-rank: 5
+  # Growth / Shrink: % bigger / smaller player (Attribute.SCALE). Shrink is stored as a positive number (-10% at Rank 1).
+  # Total = Growth - Shrink, clamped in code to -90% .. +1500% (scale 0.1 .. 16). Growth max-rank 150 reaches x16.
+  growth:
+    base: 10
+    per-rank: 10
+    max-rank: 150
+  shrink:
+    base: 10
+    per-rank: 10
+    max-rank: 9
   # Double Jump: value = jumps in the air. upward = vertical speed of a jump (a normal jump is 0.42);
   # horizontal-boost = share of the current horizontal speed added on a jump (0.15 = 15% more).
   double_jump:
