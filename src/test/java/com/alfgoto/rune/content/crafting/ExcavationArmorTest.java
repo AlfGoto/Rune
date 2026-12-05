@@ -14,13 +14,12 @@ import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.text.Rarity;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
-import net.kyori.adventure.text.Component;
-import org.bukkit.damage.DamageSource;
-import org.bukkit.damage.DamageType;
+import java.util.function.Consumer;
+import org.bukkit.NamespacedKey;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
-import org.bukkit.event.entity.ItemSpawnEvent;
-import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.entity.EntityPickupItemEvent;
+import org.bukkit.persistence.PersistentDataType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -84,32 +83,36 @@ class ExcavationArmorTest {
         assertEquals(0, v.charges(id));
     }
 
-    @Test
-    void aFindPickupAddsACharge() {
-        Player player = server.addPlayer();
+    private int pickup(Player player, Consumer<Item> setup) {
         var drop = player.getWorld().dropItem(player.getLocation(), items.create(items.get("ancient_bone"), 1));
+        setup.accept(drop);
         server.getPluginManager().callEvent(new EntityPickupItemEvent(player, drop, 0));
-        assertEquals(1, vein.charges(player.getUniqueId()));
+        return vein.charges(player.getUniqueId());
+    }
+
+    @Test
+    void aFindFromADigGivesACharge() {
+        assertEquals(1, pickup(server.addPlayer(), d -> d.getPersistentDataContainer()
+                .set(NamespacedKey.fromString("rune:find_natural"), PersistentDataType.BYTE, (byte) 1)));
+    }
+
+    @Test
+    void aFindWithNoTagAndNoThrowerGivesNoCharge() {
+        // dispenser, dropper and death drops look like this
+        assertEquals(0, pickup(server.addPlayer(), d -> {}));
     }
 
     @Test
     void aFindThePlayerDroppedThemselvesGivesNoCharge() {
         Player player = server.addPlayer();
-        var drop = player.getWorld().dropItem(player.getLocation(), items.create(items.get("ancient_bone"), 1));
-        drop.setThrower(player.getUniqueId());
-        server.getPluginManager().callEvent(new EntityPickupItemEvent(player, drop, 0));
-        assertEquals(0, vein.charges(player.getUniqueId()));
+        assertEquals(0, pickup(player, d -> d.setThrower(player.getUniqueId())));
     }
 
     @Test
-    void aFindFromThePlayersOwnDeathDropGivesNoCharge() {
+    void aFindThrownByAnotherPlayerGivesACharge() {
         Player player = server.addPlayer();
-        var death = new PlayerDeathEvent(player, DamageSource.builder(DamageType.GENERIC).build(), List.of(), 0, (Component) null, false);
-        server.getPluginManager().callEvent(death);
-        var drop = player.getWorld().dropItem(player.getLocation(), items.create(items.get("ancient_bone"), 1));
-        server.getPluginManager().callEvent(new ItemSpawnEvent(drop));
-        server.getPluginManager().callEvent(new EntityPickupItemEvent(player, drop, 0));
-        assertEquals(0, vein.charges(player.getUniqueId()));
+        Player other = server.addPlayer();
+        assertEquals(1, pickup(player, d -> d.setThrower(other.getUniqueId())));
     }
 
     @Test

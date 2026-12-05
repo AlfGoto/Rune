@@ -38,6 +38,6 @@ public final class FindsModule implements RuneModule {
         FindChance chance = new FindChance(ctx.get(ToolLoadout.class), ctx.get(PlayerEffects.class));
         double area = ctx.plugin().getConfig().getDouble("finds.area-multiplier", DEFAULT_AREA_MULTIPLIER);
         ctx.listen(new FindDropListener(registry, items, ctx.get(BlockTracker.class), chance, () -> area));
-        ctx.listen(new FindPickupListener(registry, items, ctx.plugin()));
+        ctx.listen(new FindPickupListener(registry, items));
     }
 }
