@@ -3,6 +3,8 @@ package com.alfgoto.rune.gameplay.jobs;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.blocktracking.BlockTrackingModule;
 import com.alfgoto.rune.foundations.config.RuneConfig;
+import com.alfgoto.rune.foundations.customblocks.CustomBlocks;
+import com.alfgoto.rune.foundations.customblocks.CustomBlocksModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.storage.PlayerStorage;
@@ -30,7 +32,8 @@ public final class JobsModule implements RuneModule {
                 blockActions,
                 rules,
                 ctx.get(BlockTracker.class),
-                progress));
+                progress,
+                ctx.get(CustomBlocks.class)));
         // The commands read the registry when they run, so Jobs added later by content show up.
         ctx.subcommand(new XpSubcommand(jobs.registry(), progress));
         ctx.subcommand(new LevelSubcommand(jobs.registry(), progress));
@@ -38,6 +41,6 @@ public final class JobsModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(BlockTrackingModule.class);
+        return Set.of(BlockTrackingModule.class, CustomBlocksModule.class);
     }
 }

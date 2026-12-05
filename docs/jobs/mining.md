@@ -58,6 +58,14 @@ Job Levels give recipes, Blueprints and milestone Rune Caches — never passive 
 
 **Milestone Caches** (may be raised later): one every 5 levels — Lvl 5 Common, 10 Uncommon, 15 Rare, 20 Rare, 25 Epic, 30 Epic, then Epic every 5 levels with a Legendary Cache every 25 levels (50, 75, 100…).
 
+## Tungsten ore (2026-12-05, Alfred, ADR 0006)
+A Custom ore (a note block on note 20 with its own texture).
+- **80 XP** (ancient debris 60). Hardness 10: mined with an **iron pickaxe or better**; anything else is slow and drops nothing.
+- Drops itself (Epic item), like ancient debris. Placing it gives a `placed` block: no XP.
+- Ore sonars see it. Explosions do not break it.
+- Generates in new chunks only: Overworld Y −64 to −58 (deepslate, tuff), 8% of chunks, 1–3 blocks; Nether Y 8 to 22 (netherrack, basalt, blackstone), 10% of chunks, 1–2 blocks, rarer than ancient debris.
+- Numbers in `custom-blocks.tungsten_ore` (config). No use in recipes yet.
+
 ## Rune Caches from mining
 - Drop chance per block = `XP × 0.05%` (stone ≈ 1/10,000, diamond 1.5%, emerald 2%).
 - Contents: 60% Mining Runes, 40% general passive Runes (Player/Armor Runes).

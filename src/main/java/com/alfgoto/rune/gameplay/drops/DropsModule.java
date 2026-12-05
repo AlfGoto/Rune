@@ -2,6 +2,8 @@ package com.alfgoto.rune.gameplay.drops;
 
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.blocktracking.BlockTrackingModule;
+import com.alfgoto.rune.foundations.customblocks.CustomBlocks;
+import com.alfgoto.rune.foundations.customblocks.CustomBlocksModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -18,17 +20,19 @@ public final class DropsModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class, BlockTrackingModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, BlockTrackingModule.class, CustomBlocksModule.class);
     }
 
     @Override
     public void enable(RuneContext ctx) {
+        CustomBlocks customBlocks = ctx.get(CustomBlocks.class);
         ctx.listen(new DropEffectsListener(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),
                 new Smelting(),
                 () -> ThreadLocalRandom.current().nextDouble(),
-                ctx.get(BlockTracker.class)));
+                ctx.get(BlockTracker.class),
+                block -> customBlocks.at(block).isPresent()));
         ctx.listen(new BonusGemsListener(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),

@@ -12,4 +12,4 @@ Rune is a Paper server plugin, paired with a server resource pack for custom ite
 - Players join with a vanilla client; the resource pack is sent on join.
 - Other servers install one `.jar`.
 - Version bumps are mostly a one-line change.
-- No genuinely new blocks, mobs or keybinds: custom items are vanilla items with custom models, and Active Runes use clicks in the air instead of new keys.
+- No genuinely new blocks, mobs or keybinds: custom items are vanilla items with custom models, and Active Runes use clicks in the air instead of new keys. New blocks are vanilla blocks in disguise: see ADR 0006 (Custom Blocks).

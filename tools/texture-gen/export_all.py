@@ -10,6 +10,7 @@ Writes PNGs, item definitions, models and equipment definitions under src/main/r
 and appends any missing line to src/main/resources/pack/files.txt.
 
     python3 tools/texture-gen/export_all.py blueprints   # only the Blueprints (v3/blueprints.py)
+    python3 tools/texture-gen/export_all.py blocks       # only the Custom Blocks (v3/blocks.py)
 """
 import json, os, sys
 
@@ -17,7 +18,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'v3'))
 import blueprints  # noqa: E402  (v3, needs no vanilla assets)
-if sys.argv[1:] != ['blueprints']:
+if sys.argv[1:] not in (['blueprints'], ['blocks']):
     import gui  # noqa: E402  (v2 kit/pix: menus)
     import tools, components, finds, items, armor, runes, caches, icons, menus, relic_animations  # noqa: E402  (v3)
 
@@ -186,6 +187,31 @@ def blueprint_files():
     return out
 
 
+def block_files():
+    """Custom Blocks (ADR 0006): texture, cube_all block model and an item definition that shows the block."""
+    import blocks
+    for d in ('textures/block', 'models/block', 'items'):
+        os.makedirs(os.path.join(PACK, d), exist_ok=True)
+    out = []
+    for key, draw in blocks.BLOCKS.items():
+        draw().im.save(os.path.join(PACK, 'textures', 'block', key + '.png'))
+        write_json(os.path.join(PACK, 'models', 'block', key + '.json'),
+                   {"parent": "minecraft:block/cube_all", "textures": {"all": "rune:block/" + key}})
+        write_json(os.path.join(PACK, 'items', key + '.json'),
+                   {"model": {"type": "minecraft:model", "model": "rune:block/" + key}})
+        out += ['assets/rune/items/%s.json' % key, 'assets/rune/models/block/%s.json' % key,
+                'assets/rune/textures/block/%s.png' % key]
+    # Note block: notes 0-24 keyed on the note only (instrument and powered do not matter, ADR 0006).
+    by_note = {note: key for key, note in blocks.NOTES.items()}
+    variants = {'note=%d' % n: {"model": ("rune:block/" + by_note[n]) if n in by_note else "minecraft:block/note_block"}
+                for n in range(25)}
+    states = os.path.join(ROOT, 'assets', 'minecraft', 'blockstates')
+    os.makedirs(states, exist_ok=True)
+    write_json(os.path.join(states, 'note_block.json'), {"variants": variants})
+    out.append('assets/minecraft/blockstates/note_block.json')
+    return out
+
+
 def append_listed(lines):
     listed = os.path.join(ROOT, 'files.txt')
     have = set(open(listed).read().split())
@@ -199,6 +225,10 @@ def append_listed(lines):
 def main():
     if sys.argv[1:] == ['blueprints']:   # only the Blueprints (no vanilla assets needed)
         lines = blueprint_files()
+        print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
+        return
+    if sys.argv[1:] == ['blocks']:   # only the Custom Blocks
+        lines = block_files()
         print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
         return
     for d in ('textures/item', 'items', 'models/item', 'textures/gui', 'equipment',
@@ -251,6 +281,7 @@ def main():
             lines.append('assets/rune/textures/gui/%s.png' % name)
     else:
         print('MC_ASSETS not set or generic_54.png missing: menu backgrounds skipped')
+    lines += block_files()
     lines += blueprint_files()  # last: reads the item textures written above
     print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
 

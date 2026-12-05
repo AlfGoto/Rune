@@ -95,7 +95,7 @@ public final class OrePull implements Listener {
             return;
         }
         List<Block> ores = revealed.within(player, radius).stream()
-                .filter(block -> StoneFamily.isOre(block.getType()))
+                .filter(block -> StoneFamily.isOre(block))
                 .limit(maxOres) // nearest first; the rest stay outlined
                 .toList();
         if (ores.isEmpty()) {

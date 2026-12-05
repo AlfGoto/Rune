@@ -1,6 +1,9 @@
 package com.alfgoto.rune.gameplay.jobs;
 
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
+import com.alfgoto.rune.foundations.customblocks.CustomBlock;
+import com.alfgoto.rune.foundations.customblocks.CustomBlocks;
+import com.alfgoto.rune.text.Text;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import java.util.Optional;
 import org.bukkit.Bukkit;
@@ -24,19 +27,34 @@ public final class BlockActionListener implements Listener {
     private final BlockXpRules rules;
     private final BlockTracker tracker;
     private final JobProgress progress;
+    private final CustomBlocks customBlocks;
 
     public BlockActionListener(
             BlockActions actions, BlockXpRules rules, BlockTracker tracker, JobProgress progress) {
+        this(actions, rules, tracker, progress, new CustomBlocks(Text.NAMESPACE));
+    }
+
+    public BlockActionListener(
+            BlockActions actions,
+            BlockXpRules rules,
+            BlockTracker tracker,
+            JobProgress progress,
+            CustomBlocks customBlocks) {
         this.actions = actions;
         this.rules = rules;
         this.tracker = tracker;
         this.progress = progress;
+        this.customBlocks = customBlocks;
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onBlockBreak(RuneBlockBreakEvent event) {
         Block block = event.block();
-        Optional<BlockAction> action = actions.get(block.getType());
+        // A Custom Block has its own entry and never uses its disguise's (ADR 0006).
+        Optional<CustomBlock> custom = customBlocks.at(block);
+        Optional<BlockAction> action = custom.isPresent()
+                ? actions.getCustom(custom.get().id())
+                : actions.get(block.getType());
         if (action.isEmpty()) {
             return;
         }

@@ -1488,3 +1488,7 @@ assets/rune/textures/item/creaking_axe.png.mcmeta
 assets/rune/textures/item/motherroot.png.mcmeta
 assets/rune/textures/item/worldfeller.png.mcmeta
 assets/rune/textures/item/grovewarden.png.mcmeta
+assets/rune/items/tungsten_ore.json
+assets/rune/models/block/tungsten_ore.json
+assets/rune/textures/block/tungsten_ore.png
+assets/minecraft/blockstates/note_block.json
