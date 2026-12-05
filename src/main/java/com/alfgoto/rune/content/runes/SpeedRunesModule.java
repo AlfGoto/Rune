@@ -46,13 +46,16 @@ public final class SpeedRunesModule implements RuneModule {
             "emerald", Set.of(Material.EMERALD_ORE, Material.DEEPSLATE_EMERALD_ORE)));
 
     /** Affinity places: the Places that exist today (see CorePlaces). More come with their Places. */
-    static final List<String> PLACES = List.of(
-            "lush_caves", "taiga", "birch_forest", "dappled_forest", "jungle", "swamp", "pale_garden", "end",
-            "crimson_forest", "warped_forest", "savanna", "cherry_grove", "mineshaft", "deep_dark",
-            "beach", "desert", "frozen_peaks", "soul_sand_valley");
-
     /** Excavation Places: their Affinity fits shovels only (docs/jobs/excavation.md). */
-    static final Set<String> SHOVEL_PLACES = Set.of("beach", "desert", "frozen_peaks", "soul_sand_valley");
+    static final List<String> SHOVEL_PLACES = List.of("beach", "desert", "frozen_peaks", "soul_sand_valley");
+
+    static final List<String> PLACES = java.util.stream.Stream.concat(
+                    java.util.stream.Stream.of(
+                            "lush_caves", "taiga", "birch_forest", "dappled_forest", "jungle", "swamp",
+                            "pale_garden", "end", "crimson_forest", "warped_forest", "savanna", "cherry_grove",
+                            "mineshaft", "deep_dark"),
+                    SHOVEL_PLACES.stream())
+            .toList();
 
     /**
      * Woodcutting Places (forests, swamp, Pale Garden, End): their Affinity fits axes only. Other Places fit
