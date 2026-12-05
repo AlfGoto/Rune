@@ -493,6 +493,12 @@ assets/rune/models/item/rune/haste_3.json
 assets/rune/models/item/rune/haste_4.json
 assets/rune/models/item/rune/haste_5.json
 assets/rune/items/haste.json
+assets/rune/models/item/rune/recharge_1.json
+assets/rune/models/item/rune/recharge_2.json
+assets/rune/models/item/rune/recharge_3.json
+assets/rune/models/item/rune/recharge_4.json
+assets/rune/models/item/rune/recharge_5.json
+assets/rune/items/recharge.json
 assets/rune/models/item/rune/sturdy_1.json
 assets/rune/models/item/rune/sturdy_2.json
 assets/rune/models/item/rune/sturdy_3.json
@@ -1479,6 +1485,7 @@ assets/rune/textures/item/blueprint/ink/meadow_stride.png
 assets/rune/models/item/blueprint/meadow_stride.json
 assets/rune/textures/item/blueprint/ink/furrow_step.png
 assets/rune/models/item/blueprint/furrow_step.json
+assets/rune/textures/item/rune/logo/recharge.png
 assets/rune/textures/item/warden_pickaxe.png.mcmeta
 assets/rune/textures/item/starbreaker.png.mcmeta
 assets/rune/textures/item/worldheart.png.mcmeta

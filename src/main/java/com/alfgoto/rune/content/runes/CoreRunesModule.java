@@ -7,6 +7,7 @@ import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.items.RuneItem;
+import com.alfgoto.rune.gameplay.runes.Cooldowns;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
@@ -66,6 +67,10 @@ public final class CoreRunesModule implements RuneModule {
         configuredRune(ctx, "magnet", Rarity.UNCOMMON, diggersAndHoes);
         configuredRune(ctx, "cache_hunter", Rarity.RARE, diggersAndHoes);
 
+        // Recharge: shorter cooldowns for the active skills of its tool (gameplay.runes.Cooldowns). Its effect id
+        // is cooldown_reduction, so a Trait can add to it later.
+        configuredRune(ctx, Cooldowns.EFFECT_ID, "recharge", Rarity.COMMON, diggers);
+
         // Ore Runes (docs/jobs/mining.md), pickaxe only. Ore Sense is shown by visuals.reveal.OreSenseListener
         // and Ore Bloom is done by OreBloomListener.
         configuredRune(ctx, "ore_sense", Rarity.UNCOMMON, Set.of(Fit.PICKAXE), "radius", "seconds");
@@ -78,6 +83,17 @@ public final class CoreRunesModule implements RuneModule {
      */
     private static void configuredRune(
             RuneContext ctx, String id, Rarity rarity, Set<Fit> fits, String... descriptionConfigKeys) {
+        configuredRune(ctx, id, id, rarity, fits, descriptionConfigKeys);
+    }
+
+    /** Same, for a Rune whose effect id differs from its id: config is {@code runes.<id>}. */
+    private static void configuredRune(
+            RuneContext ctx,
+            String effectId,
+            String id,
+            Rarity rarity,
+            Set<Fit> fits,
+            String... descriptionConfigKeys) {
         var config = ctx.config();
         var base = config.runeNumber(id, "base");
         var perRank = config.runeNumber(id, "per-rank");
@@ -88,7 +104,7 @@ public final class CoreRunesModule implements RuneModule {
             return;
         }
         Effect<RuneBlockBreakEvent> effect = ctx.get(EffectRegistry.class)
-                .register(Effect.builder(id, EffectTriggers.BLOCK_BREAK)
+                .register(Effect.builder(effectId, EffectTriggers.BLOCK_BREAK)
                         // The drops are changed by gameplay.drops; this Effect only names the value.
                         .does(context -> {}));
         int max = (int) Math.max(1, maxRank.getAsDouble());
