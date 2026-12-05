@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ItemSprite, RarityName, Section, humanize } from "@/components/gear-parts";
 import { getCaches, getJob, getRarities } from "@/lib/data";
+import { guideMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Rune Caches",
-  description: "Where Rune Caches come from, what is inside, and how their Rarity changes the odds.",
-};
+export const metadata: Metadata = guideMeta(
+  "/rune-caches",
+  "Where Rune Caches come from, what is inside, and how their Rarity changes the odds.",
+);
 
 const th = "py-2 pr-6 text-left text-xs font-medium text-muted-foreground";
 const td = "py-2.5 pr-6 font-mono";
