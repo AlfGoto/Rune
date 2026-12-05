@@ -14,6 +14,7 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
+import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.text.Rarity;
 import java.util.ArrayList;
 import java.util.List;
@@ -85,6 +86,22 @@ class CooldownsTest {
         ItemStack axe = tool("epic_axe", ToolKind.AXE);
         loadout.install(pick, recharge, 5);
         assertEquals(10, Cooldowns.reduced(10, loadout, axe), 1e-9);
+    }
+
+    @Test
+    void aTraitCooldownReductionShortensTheClickTraitCooldown() {
+        // Fang Line, Fang Wave and Ore Pull all call Cooldowns.reduced with the tool's Loadout.
+        ItemStack pick = items.create(
+                items.register(RuneItem.tool(
+                        "trait_pick",
+                        Rarity.EPIC,
+                        ToolKind.PICKAXE,
+                        "test_rune",
+                        ToolSpec.DEFAULT.withTrait("quick", 0, TraitBinding.always(Cooldowns.EFFECT_ID, 25)))),
+                1);
+        assertEquals(7.5, Cooldowns.reduced(10, loadout, pick), 1e-9);
+        loadout.install(pick, recharge, 5); // 25 + 40 = 65, clamped to 60
+        assertEquals(4, Cooldowns.reduced(10, loadout, pick), 1e-9);
     }
 
     @Test
