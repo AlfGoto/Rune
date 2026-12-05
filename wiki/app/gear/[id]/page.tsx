@@ -12,7 +12,9 @@ import {
   humanize,
 } from "@/components/gear-parts";
 import { JobIcon } from "@/components/job-icon";
+import { JsonLd } from "@/components/json-ld";
 import { getGear, getGearById, getJob, getRarity } from "@/lib/data";
+import { breadcrumbJsonLd, gearMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -21,12 +23,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
-  const gear = getGearById(id);
-  if (!gear) return {};
-  const title = `${gear.name} · Rune Wiki`;
-  const description = gear.trait.description;
-  return { title, description, openGraph: { title, description } };
+  return gearMeta((await params).id);
 }
 
 const CATEGORY: Record<string, string> = {
@@ -74,6 +71,12 @@ export default async function GearPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: job?.name ?? humanize(gear.job), path: `/jobs/${gear.job}` },
+          { name: gear.name, path: `/gear/${gear.id}` },
+        ])}
+      />
       <div className="flex items-center gap-4">
         <ItemSprite id={gear.id} scale={3} />
         <div>

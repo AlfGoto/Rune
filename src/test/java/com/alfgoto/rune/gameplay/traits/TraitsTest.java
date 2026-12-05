@@ -241,7 +241,7 @@ class TraitsTest {
     }
 
     @Test
-    void theWaxRecipeAcceptsPickaxeAxeAndShovel() {
+    void theWaxRecipeAcceptsEveryWoodenBase() {
         var recipe = WaxListener.recipe(new NamespacedKey(plugin, WaxListener.RECIPE_KEY));
         var choice = (org.bukkit.inventory.RecipeChoice.MaterialChoice) recipe.getChoiceList().get(1);
         for (Material material : new Material[] {
