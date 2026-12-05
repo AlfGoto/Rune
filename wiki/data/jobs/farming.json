@@ -600,6 +600,21 @@
   "status": "playable",
   "unlocks": [
     {
+      "level": 2,
+      "unlocks": [
+        {
+          "id": "flint_hoe",
+          "kind": "recipe",
+          "name": "Flint Hoe"
+        },
+        {
+          "id": "stone_hoe",
+          "kind": "recipe",
+          "name": "Stone Hoe"
+        }
+      ]
+    },
+    {
       "level": 5,
       "unlocks": [
         {
