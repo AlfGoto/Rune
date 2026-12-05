@@ -34,7 +34,7 @@
   "rune.trait.flint_spade.desc": "{fortune}% extra drop chance, {slower}% slower",
   "rune.trait.stone_spade.desc": "Digs {faster}% faster, {durability} durability",
   "rune.trait.flint_hoe.desc": "{fortune}% extra drop chance, {slower}% slower",
-  "rune.trait.stone_hoe.desc": "{faster}% faster on crops, {durability} durability",
+  "rune.trait.stone_hoe.desc": "{faster}% faster on hoe blocks and crops, {durability} dur.",
   "rune.trait.stone_hatchet.desc": "Chops {faster}% faster, {durability} durability",
   "rune.trait.woodsmans_axe.desc": "{durability} durability",
   "rune.trait.copper_pickaxe.desc": "Up to {speed}% faster as it oxidizes",
