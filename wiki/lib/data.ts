@@ -23,16 +23,6 @@ export type JobDetail = Job & {
   blockXp?: Record<string, number>;
 };
 
-export type Rune = {
-  id: string;
-  name: string;
-  rarity: string;
-  kind: "passive" | "active";
-  maxRank?: number | null;
-  fits: string[];
-  ranks: { rank: number; value?: number; description?: string; capacityCost?: number }[];
-};
-
 export const RARITY_IDS = ["common", "uncommon", "rare", "epic", "legendary"];
 
 /** The tool whose Runes a Job page lists. A Job with no entry here lists none. */
