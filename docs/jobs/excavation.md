@@ -96,7 +96,7 @@ Like every craftable Legendary, the line's Legendary keeps the bonuses of the Tr
 | 11 | Sirocco Shovel / Pelle du sirocco | Rare | diamond | 10 −2 | Momentum: faster per block in a row, resets after 2 s |
 | 20 | Excavator / Excavatrice | Epic | diamond | 14 −3 | Digs 3×3 · slower, more durability use; sneaking digs one block |
 | 6 | Beach Shovel / Pelle des plages | Uncommon | iron | 6 | Affinity: Beach; Dolphin's Grace in water |
-| 8 | Prospector's Shovel / Pelle de prospecteur | Uncommon | iron | 6 | +50% Find chance |
+| 8 | Prospector's Shovel / Pelle de prospecteur | Uncommon | iron | 6 | +50% Find chance (Trait name: "Finds more Finds" / "Trouve plus de Trouvailles") |
 | 12 | Panner's Shovel / Pelle d'orpailleur | Rare | diamond | 10 | Gravel and sand have a chance to drop gold or iron nuggets |
 | 13 | Fulgurite Shovel / Pelle de fulgurite | Rare | diamond | 10 | Affinity: Desert + Badlands; lightning immunity, faster during thunderstorms |
 | 14 | Frost Shovel / Pelle de givre | Rare | diamond | 10 | Affinity: Frozen Peaks; water freezes under your feet (Frost Walker) |
