@@ -1,6 +1,8 @@
 package com.alfgoto.rune.gameplay.items;
 
+import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
 import org.bukkit.Material;
 import org.bukkit.Tag;
 
@@ -14,14 +16,25 @@ import org.bukkit.Tag;
 public enum ToolKind {
     PICKAXE(Material.WOODEN_PICKAXE, Tag.MINEABLE_PICKAXE),
     AXE(Material.WOODEN_AXE, Tag.MINEABLE_AXE),
-    SHOVEL(Material.WOODEN_SHOVEL, Tag.MINEABLE_SHOVEL);
+    SHOVEL(Material.WOODEN_SHOVEL, Tag.MINEABLE_SHOVEL),
+    /** Hoes also mine the slow crops, which vanilla gives to the axe (docs/jobs/farming.md, "Hoes also mine"). */
+    HOE(
+            Material.WOODEN_HOE,
+            Tag.MINEABLE_HOE,
+            Material.PUMPKIN,
+            Material.MELON,
+            Material.COCOA,
+            Material.CACTUS,
+            Material.BAMBOO);
 
     private final Material material;
-    private final Tag<Material> mineable;
+    private final Set<Material> mineable;
 
-    ToolKind(Material material, Tag<Material> mineable) {
+    ToolKind(Material material, Tag<Material> mineable, Material... extra) {
         this.material = material;
-        this.mineable = mineable;
+        Set<Material> blocks = new HashSet<>(mineable.getValues());
+        blocks.addAll(Set.of(extra));
+        this.mineable = Set.copyOf(blocks);
     }
 
     /** The vanilla material a Rune Tool of this kind is made on. */
@@ -29,8 +42,8 @@ public enum ToolKind {
         return material;
     }
 
-    /** The vanilla tag of blocks this kind of tool mines. */
-    public Tag<Material> mineable() {
+    /** The blocks this kind of tool mines at its speed: the vanilla tag plus the kind's own additions. */
+    public Set<Material> mineable() {
         return mineable;
     }
 

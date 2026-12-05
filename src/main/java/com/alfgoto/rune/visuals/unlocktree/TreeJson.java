@@ -29,7 +29,8 @@ final class TreeJson {
     /** Job icon: vanilla material + Rune item model. Jobs not listed show paper. */
     private static final Map<String, String[]> JOB_ICONS = Map.of(
             "mining", new String[] {"wooden_pickaxe", "flint_pickaxe"},
-            "woodcutting", new String[] {"wooden_axe", "flint_hatchet"});
+            "woodcutting", new String[] {"wooden_axe", "flint_hatchet"},
+            "farming", new String[] {"wooden_hoe", "reapers_hoe"});
 
     private TreeJson() {}
 

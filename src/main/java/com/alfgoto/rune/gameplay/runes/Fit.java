@@ -8,6 +8,7 @@ public enum Fit {
     PICKAXE,
     AXE,
     SHOVEL,
+    HOE,
     SWORD,
     BOW,
     CROSSBOW,
