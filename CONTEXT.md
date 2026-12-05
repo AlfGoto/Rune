@@ -110,6 +110,8 @@ _Avoid_: skill tree (Job Levels never give passive stats)
 
 ## Gear
 
+**Cascade** — When a player breaks a sugar cane, cactus, bamboo or kelp block, the blocks above it are broken as the player, top down. Each gives full XP, a Cache roll and a Mastery count. Sneaking stops it. Piston, water, TNT and villager breaks are not player breaks and give nothing.
+
 **Rune Tool** — A named tool or weapon obtained through Jobs (e.g. Lichen Pickaxe). Has a fixed Rarity, a Trait, a Harvest Tier, Rune slots and Capacity that grow with Rarity.
 
 **Rune Armor** — A named armor piece, the armor counterpart of a Rune Tool: fixed Rarity, Trait, Rune slots (for Armor Runes), Capacity.

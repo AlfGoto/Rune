@@ -69,6 +69,14 @@ class CascadeBreakTest {
     }
 
     @Test
+    void sneakingStopsTheCascade() {
+        stack(Material.SUGAR_CANE, 3);
+        player.setSneaking(true);
+        breakAt(1);
+        assertTrue(broken.isEmpty());
+    }
+
+    @Test
     void breakingTheBottomBreaksEveryBlockAboveTopDown() {
         stack(Material.CACTUS, 4);
         breakAt(0);

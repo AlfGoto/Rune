@@ -46,7 +46,7 @@ public final class FarmingCrops {
     /** Blocks that gain one block at a time: tagged {@code grown-natural} when they grow. */
     public static boolean growsOneBlock(Material material) {
         return STEM_FRUITS.contains(material)
-                || STACK_PLANTS.contains(material) && material != Material.KELP_PLANT;
+                || (STACK_PLANTS.contains(material) && material != Material.KELP_PLANT);
     }
 
     /** Every block bone meal can grow for Farming: tagged {@code grown-bonemeal}. */

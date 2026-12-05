@@ -18,7 +18,7 @@ import org.bukkit.event.Listener;
  * a Mastery count. Blocks that fall by a piston, water, TNT or a villager are not player breaks and give nothing.
  *
  * <p>The blocks are broken from the top down, so none of them has a block left above it: a cascade never starts
- * another one. Sneaking does not stop it: the blocks fall in vanilla anyway.
+ * another one. Sneaking stops it (decision #310): the player breaks only the block they hit.
  */
 public final class CascadeBreakListener implements Listener {
 
@@ -33,7 +33,8 @@ public final class CascadeBreakListener implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onBlockBreak(RuneBlockBreakEvent event) {
         Block broken = event.block();
-        if (!FarmingCrops.STACK_PLANTS.contains(broken.getType())) {
+        if (MultiBreak.isSingleBlock(event.player())
+                || !FarmingCrops.STACK_PLANTS.contains(broken.getType())) {
             return;
         }
         List<Block> falling = new ArrayList<>();
