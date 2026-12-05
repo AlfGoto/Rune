@@ -24,6 +24,8 @@ _Avoid_: Gardening
 
 **Harvest** — The Farming Job Action: breaking a crop at its last growth stage (or right-clicking a berry bush). Breaking a crop early gives nothing. Plants that grow in a stack (sugar cane, cactus, bamboo, kelp) give XP for every block that grew; when the player breaks one, the blocks above it fall and each gives its own XP. Bone meal and instant growth effects give ×0.25 XP.
 
+**Cascade** — When a player breaks a sugar cane, cactus, bamboo or kelp block, the blocks above it are broken as the player, top down. Each gives full XP, a Cache roll and a Mastery count. Sneaking stops it. Piston, water, TNT and villager breaks are not player breaks and give nothing.
+
 **Bounty** (FR: Abondance) — The Farming armor mechanic. The player has one charge for each distinct crop type harvested in the last 90 s, up to 10; a crop type's charge lasts 90 s after it was last harvested. A Bounty Trait goes from 0% (no charge) to its full value (10 charges): it is a Trait binding with the `bounty` Scale. Charges show in the action bar for a player who wears Bounty armor. The English name is a working name.
 
 **Woodcutting** — The Job for natural axe blocks (logs, wood, Nether stems, giant mushroom blocks, mangrove roots, structure planks…) plus leaves, whatever tool breaks them. Axe blocks that are crops (pumpkins, melons, cocoa, bamboo) belong to Farming; bee nests and beehives belong to Ranching.
@@ -109,8 +111,6 @@ _Avoid_: skill tree (Job Levels never give passive stats)
 **Place** — A biome or a structure a player can stand in (Lush Caves, Taiga, Mineshaft…). A Place matches one or more Minecraft biome or structure keys. Affinity Runes and Place Quests are built on Places. Structure Places count only inside the structure's pieces, not its whole bounding box. `/rune where` lists the Places the player is in.
 
 ## Gear
-
-**Cascade** — When a player breaks a sugar cane, cactus, bamboo or kelp block, the blocks above it are broken as the player, top down. Each gives full XP, a Cache roll and a Mastery count. Sneaking stops it. Piston, water, TNT and villager breaks are not player breaks and give nothing.
 
 **Rune Tool** — A named tool or weapon obtained through Jobs (e.g. Lichen Pickaxe). Has a fixed Rarity, a Trait, a Harvest Tier, Rune slots and Capacity that grow with Rarity.
 
