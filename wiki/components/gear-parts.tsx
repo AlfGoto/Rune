@@ -12,7 +12,7 @@ export function humanize(id: string) {
     .join(" ");
 }
 
-/** A tool, armor, Component or Blueprint-less item sprite from the pack, first frame, whole-multiple scale. */
+/** A tool, armor or Component sprite from the pack, first frame, whole-multiple scale. */
 export function ItemSprite({ id, scale = 2, className }: { id: string; scale?: number; className?: string }) {
   const px = 16 * scale;
   return (
