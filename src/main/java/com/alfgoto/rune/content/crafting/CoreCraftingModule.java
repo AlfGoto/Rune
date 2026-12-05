@@ -130,6 +130,22 @@ public final class CoreCraftingModule implements RuneModule {
         woodcuttingAxes(ctx, book, ctx.get(JobRegistry.class).registry().get("woodcutting"));
         startAxes(book, ctx.get(JobRegistry.class).registry().get("woodcutting"));
         startShovels(book, ctx.get(JobRegistry.class).registry().get("excavation"));
+        startHoes(book, ctx.get(JobRegistry.class).registry().get("farming"));
+    }
+
+    /**
+     * Flint Hoe and Stone Hoe (Farming 2). The ingredients are the documented ones; the grid layouts are
+     * proposed (a hoe shape: head on top, two sticks below).
+     */
+    private static void startHoes(RecipeBook book, Job farming) {
+        Ingredient stick = Ingredient.vanilla(Material.STICK);
+        book.register(new CraftingRecipe("flint_hoe", farming, 2, "flint_hoe", 1,
+                List.of("FF", " S", " S"), Map.of('F', Ingredient.vanilla(Material.FLINT), 'S', stick)));
+        book.register(new CraftingRecipe("stone_hoe", farming, 2, "stone_hoe", 1,
+                List.of("CCF", " S ", " S "), Map.of(
+                        'C', Ingredient.vanilla(Material.COBBLESTONE),
+                        'F', Ingredient.vanilla(Material.FLINT),
+                        'S', stick)));
     }
 
     /**

@@ -2,7 +2,8 @@
   "fits": [
     "pickaxe",
     "axe",
-    "shovel"
+    "shovel",
+    "hoe"
   ],
   "id": "smelt",
   "jobs": [],

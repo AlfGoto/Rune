@@ -719,6 +719,14 @@ traits:
   stone_spade:
     faster_percent: 15
     durability: 100
+  # Flint Hoe: fortune = % chance of +1 drop, slower_percent = % slower mining
+  flint_hoe:
+    fortune: 15
+    slower_percent: 10
+  # Stone Hoe: faster_percent = % faster mining, durability = max durability (stone tier default is 131)
+  stone_hoe:
+    faster_percent: 15
+    durability: 100
   # Woodsman's Axe: durability = max durability (iron tier default is 250)
   woodsmans_axe:
     durability: 500
@@ -749,6 +757,10 @@ tools:
   shovel-damage-by-tier: [3.5, 4.5, 5.5]
   epic-shovel-damage: 6.5
   shovel-attack-speed: 1.0
+  # Hoe attack damage (every hoe) and attack speed by Harvest Tier: stone, iron, diamond (vanilla hoes,
+  # docs/jobs/farming.md); Epic and Legendary hoes use the diamond attack speed.
+  hoe-damage: 1.0
+  hoe-attack-speed-by-tier: [2.0, 3.0, 4.0]
   # Rune slots by Rarity, lowest first
   slots-by-rarity: [1, 2, 3, 4, 5]
   # Capacity by Rarity, lowest first

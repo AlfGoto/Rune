@@ -87,7 +87,7 @@ public final class SpeedRunesModule implements RuneModule {
                 Rarity.COMMON,
                 config.hastePerRank(),
                 config.hasteMaxRank(),
-                Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL),
+                Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL, Fit.HOE),
                 null,
                 null);
 

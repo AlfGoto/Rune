@@ -1,0 +1,54 @@
+{
+  "capacity": 2,
+  "category": "standard",
+  "durability": 100,
+  "harvestTier": "stone",
+  "id": "stone_hoe",
+  "job": "farming",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Stone Hoe",
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "cobblestone",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "flint",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "stick",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "CCF",
+      " S ",
+      " S "
+    ]
+  },
+  "runeSlots": 1,
+  "speed": 4,
+  "toolType": "hoe",
+  "trait": {
+    "description": "15% faster on hoe blocks and crops, 100 dur.",
+    "id": "stone_hoe",
+    "name": "Faster on hoe blocks and slow crops · less durable"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 2,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}

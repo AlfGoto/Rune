@@ -35,6 +35,8 @@
   "rune.trait.flint_hatchet.desc": "{fortune} % de bûche en plus, {slower} % plus lent",
   "rune.trait.flint_spade.desc": "{fortune} % de butin en plus, {slower} % plus lent",
   "rune.trait.stone_spade.desc": "Creuse {faster} % plus vite, {durability} de durabilité",
+  "rune.trait.flint_hoe.desc": "{fortune} % de butin en plus, {slower} % plus lent",
+  "rune.trait.stone_hoe.desc": "{faster} % plus vite sur blocs de houe et cultures, {durability} dur.",
   "rune.trait.stone_hatchet.desc": "Coupe {faster} % plus vite, {durability} de durabilité",
   "rune.trait.woodsmans_axe.desc": "{durability} de durabilité",
   "rune.trait.copper_pickaxe.desc": "Jusqu'à {speed} % plus vite en s'oxydant",

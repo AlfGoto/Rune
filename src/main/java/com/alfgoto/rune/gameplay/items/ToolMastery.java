@@ -32,7 +32,7 @@ public final class ToolMastery {
         return switch (kind) {
             case PICKAXE -> config.pickaxeMasteryActions();
             case AXE -> config.axeMasteryActions();
-            case SHOVEL -> 0;
+            case SHOVEL, HOE -> 0;
         };
     }
 
@@ -41,7 +41,7 @@ public final class ToolMastery {
         return switch (kind) {
             case PICKAXE -> isOre(block);
             case AXE -> isLog(block);
-            case SHOVEL -> false;
+            case SHOVEL, HOE -> false;
         };
     }
 

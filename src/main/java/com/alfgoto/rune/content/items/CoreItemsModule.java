@@ -71,6 +71,7 @@ public final class CoreItemsModule implements RuneModule {
         startPickaxes(items, ctx.config());
         startAxes(items, ctx.config());
         startShovels(items, ctx.config());
+        startHoes(items, ctx.config());
         lootPickaxes(items, ctx.config());
         biomePickaxes(items, ctx.config().tools());
         epicPickaxes(items, ctx.config());
@@ -503,6 +504,28 @@ public final class CoreItemsModule implements RuneModule {
         int durability = (int) config.traitNumber("stone_spade", "durability", 100);
         items.register(RuneItem.tool("stone_spade", Rarity.COMMON, ToolKind.SHOVEL, "stone_spade",
                 withDurability(ToolSpec.DEFAULT.withTrait("stone_spade", -1, TraitBinding.always("haste", faster))
+                                .described("faster", faster)
+                                .described("durability", durability),
+                        durability)));
+    }
+
+    /**
+     * The first hoes (docs/jobs/farming.md), same shape as the first shovels. Flint Hoe: Common, stone tier,
+     * Capacity 3, chance of +1 drop (Fortune), mines slower. Stone Hoe: Capacity 3 -1, faster, less durable.
+     * Numbers: config traits.flint_hoe and traits.stone_hoe.
+     */
+    private static void startHoes(ItemRegistry items, RuneConfig config) {
+        double fortune = config.traitNumber("flint_hoe", "fortune", 15);
+        double slower = config.traitNumber("flint_hoe", "slower_percent", 10);
+        items.register(RuneItem.tool("flint_hoe", Rarity.COMMON, ToolKind.HOE, "flint_hoe",
+                ToolSpec.DEFAULT.withTrait("flint_hoe", 0,
+                        TraitBinding.always("fortune", fortune), TraitBinding.always("haste", -slower))
+                        .described("fortune", fortune)
+                        .described("slower", slower)));
+        double faster = config.traitNumber("stone_hoe", "faster_percent", 15);
+        int durability = (int) config.traitNumber("stone_hoe", "durability", 100);
+        items.register(RuneItem.tool("stone_hoe", Rarity.COMMON, ToolKind.HOE, "stone_hoe",
+                withDurability(ToolSpec.DEFAULT.withTrait("stone_hoe", -1, TraitBinding.always("haste", faster))
                                 .described("faster", faster)
                                 .described("durability", durability),
                         durability)));

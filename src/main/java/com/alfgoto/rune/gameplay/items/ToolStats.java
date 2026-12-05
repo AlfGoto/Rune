@@ -40,11 +40,17 @@ public record ToolStats(
         int capacity = TraitBinding.adjustedCapacity(
                 spec.capacity() != null ? spec.capacity() : config.capacityByRarity().get(item.rarity().ordinal()),
                 spec.capacityModifier());
-        // Only shovels set their attack stats (docs/jobs/excavation.md); other kinds keep the vanilla wooden values.
-        double damage = kind == ToolKind.SHOVEL
-                ? (epicPlus ? config.epicShovelDamage() : config.shovelDamageByTier().get(tier.ordinal()))
-                : 0;
-        double attackSpeed = kind == ToolKind.SHOVEL ? config.shovelAttackSpeed() : 0;
+        // Shovels and hoes set their attack stats (docs/jobs/excavation.md, farming.md); other kinds keep the
+        // vanilla wooden values. Epic and Legendary hoes use the diamond attack speed.
+        double damage = 0;
+        double attackSpeed = 0;
+        if (kind == ToolKind.SHOVEL) {
+            damage = epicPlus ? config.epicShovelDamage() : config.shovelDamageByTier().get(tier.ordinal());
+            attackSpeed = config.shovelAttackSpeed();
+        } else if (kind == ToolKind.HOE) {
+            damage = config.hoeDamage();
+            attackSpeed = config.hoeAttackSpeedByTier().get(epicPlus ? 2 : tier.ordinal());
+        }
         return new ToolStats(kind, tier, speed, durability, slots, capacity, spec.traitId(), damage, attackSpeed);
     }
 }
