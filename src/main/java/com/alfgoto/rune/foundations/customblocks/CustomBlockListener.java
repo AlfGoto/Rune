@@ -104,12 +104,16 @@ public final class CustomBlockListener implements Listener {
      */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBreak(BlockBreakEvent event) {
-        blocks.clear(event.getBlock());
+        if (blocks.isCropType(event.getBlock().getType())) { // skip the chunk read for every other block
+            blocks.clear(event.getBlock());
+        }
     }
 
     /** Planting a vanilla seed where a Custom crop was (it was trampled, washed away...) makes a vanilla crop. */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onPlace(BlockPlaceEvent event) {
-        blocks.clear(event.getBlockPlaced());
+        if (blocks.isCropType(event.getBlockPlaced().getType())) {
+            blocks.clear(event.getBlockPlaced());
+        }
     }
 }

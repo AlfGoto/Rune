@@ -129,6 +129,16 @@ public final class CustomBlocks {
         pdc.set(key, PersistentDataType.LONG_ARRAY, grown);
     }
 
+    /** True when {@code type} is the vanilla crop of a Custom crop (only those blocks can carry a crop tag). */
+    public boolean isCropType(Material type) {
+        for (CustomBlock custom : byId.values()) {
+            if (custom.isCrop() && custom.crop() == type) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** Removes every crop tag at this position. A solid needs no clearing: breaking it removes it. */
     public void clear(Block block) {
         PersistentDataContainer pdc = null;

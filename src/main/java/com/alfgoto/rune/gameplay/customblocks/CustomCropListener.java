@@ -55,7 +55,7 @@ final class CustomCropListener implements Listener {
     }
 
     /** Right-click on the top of farmland with the seed: plants the crop. Too low a level: the seed is not used. */
-    @EventHandler(priority = EventPriority.NORMAL)
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void onPlant(PlayerInteractEvent event) {
         Block soil = event.getClickedBlock();
         ItemStack seed = event.getItem();
