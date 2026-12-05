@@ -199,7 +199,7 @@ def build(outdir, url=None):
     boards['Logos'] = board('Rune · Logos (layer1)', 'One engraved symbol per Rune, drawn on an 8×8 grid in the stone\'s centre with a 1px shadow. '
                             'Each logo has its own colour so Runes read at a glance; the stone still tells the Rarity. '
                             'Specialist, Affinity and Sanctuary have an empty socket that the variant layer fills. Shown without a Rank.',
-                            [logo_sec('Mining', R.MINING), logo_sec('Woodcutting', [r for r in R.WOODCUTTING if r not in ('specialist', 'affinity')])],
+                            [logo_sec('Mining', R.MINING), logo_sec('General', R.GENERAL), logo_sec('Woodcutting', [r for r in R.WOODCUTTING if r not in ('specialist', 'affinity')])],
                             css, url, 1840, 1500)
 
     # -- Variants
@@ -225,7 +225,7 @@ def build(outdir, url=None):
 
     # -- Every rank
     rows = []
-    for rid in R.MINING + [r for r in R.WOODCUTTING if r not in ('specialist', 'affinity')]:
+    for rid in R.MINING + R.GENERAL + [r for r in R.WOODCUTTING if r not in ('specialist', 'affinity')]:
         name, rarity, mr = R.RUNES[rid][:3]
         cells = ''.join(f'<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">{slot(f"rank_{rid}_{n}", 80, "j", f"{name} {R.roman(n)}")}'
                         f'<span style="font-size: 12px; color: #b4b4b4; font-family: \'JetBrains Mono\', monospace">{R.roman(n)}</span></div>'
