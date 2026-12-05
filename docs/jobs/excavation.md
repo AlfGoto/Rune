@@ -42,6 +42,15 @@ Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in
 | Fossil / Fossile | Rare | gravel or clay below Y 0 | 1/3,000 |
 | Crystallized Soul / Âme cristallisée | Epic | soul sand and soul soil | 1/10,000 |
 
+### Find engine (built)
+- Config: `finds.area-multiplier` (0.25) and `finds.<id>.chance` (0 to 1), `blocks` (Material names), `biomes` (biome keys, empty = anywhere). Built so far: Ancient Bone (`DIRT`, `GRAVEL`) and Seashell (`SAND` in beach and ocean biomes).
+- **Pre-decided roll**: `FindRoll` decides from a stable hash of (world, x, y, z, Find id). No random number. Same natural block, same answer, so the Dowser's Shovel can peek. Every roll goes through `FindRoll.drops`.
+- Chance used = base × `find_chance` multiplier × area multiplier. A block that drops at ×0.25 also drops at full chance.
+- `find_chance` Effect (`FindChance.ID`): a percent that stacks (Stacking) from the tool, the worn armor and the player. 50 = ×1.5. No Rune or Trait binds it yet.
+- Creative breaks give no Find. Placed blocks and fluid-made blocks never roll. Blocks broken with `BreakCause.EFFECT` (through `MultiBreak`) use the area multiplier.
+- Drop: the item with a sound (orb pickup) and a particle (end rod).
+- Picking a Find up fires `FindPickupEvent` (player, Find id) for the Vein armor.
+
 ## Rune Caches from digging
 Same rule as every gathering Job: drop chance per block = `XP × 0.05%` (dirt ≈ 1/6,700, clay 0.15%, brushed suspicious block 1.25%). Contents: 60% Excavation Runes, 40% general passive Runes.
 

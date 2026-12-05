@@ -224,11 +224,26 @@ class CoreBlockActionsTest {
     @Test
     void cropsAndBeeBlocksGiveNoWoodcuttingXp() throws Exception {
         BlockActions actions = shippedActions();
-        for (Material material : List.of(
-                Material.PUMPKIN, Material.CARVED_PUMPKIN, Material.MELON, Material.BAMBOO,
-                Material.BEE_NEST, Material.BEEHIVE)) {
+        for (Material material : List.of(Material.CARVED_PUMPKIN, Material.BEE_NEST, Material.BEEHIVE)) {
             assertFalse(actions.get(material).isPresent(), material.name());
         }
+    }
+
+    @Test
+    void stemFruitsAndStackingPlantsGiveFarmingXp() throws Exception {
+        BlockActions actions = shippedActions();
+        Map<Material, Double> table = Map.of(
+                Material.PUMPKIN, 1.0,
+                Material.MELON, 1.0,
+                Material.SUGAR_CANE, 1.0,
+                Material.CACTUS, 1.0,
+                Material.BAMBOO, 0.5,
+                Material.KELP, 0.5,
+                Material.KELP_PLANT, 0.5);
+        table.forEach((material, xp) -> {
+            assertSame(CoreJobs.FARMING, actions.get(material).orElseThrow().job(), material.name());
+            assertEquals(xp, xp(actions, material), material.name());
+        });
     }
 
     @Test

@@ -32,6 +32,11 @@ public final class RaritiesExporter implements WikiExporter {
             json.addProperty("order", index + 1);
             json.addProperty("toolCapacity", config.tools().capacityByRarity().get(index));
             json.addProperty("harvestTier", HarvestTier.defaultFor(rarity).id());
+            int armorPoints = 0;
+            for (java.util.List<Integer> pieces : config.armor().defenseByRarity().values()) {
+                armorPoints += pieces.get(index);
+            }
+            json.addProperty("armorPoints", armorPoints);
             json.add("questTierMinJobLevel", WikiJson.number(config.questTierMinLevels().get(index)));
             list.add(json);
         }

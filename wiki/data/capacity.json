@@ -1,0 +1,46 @@
+{
+  "account": {
+    "curveBase": 200,
+    "curveExponent": 1.3
+  },
+  "axeMasteryActions": 1000,
+  "pickaxeMasteryActions": 500,
+  "player": {
+    "base": 5,
+    "max": 40,
+    "perAccountLevel": 1
+  },
+  "rarities": [
+    {
+      "id": "common",
+      "masteryMaxBonus": 2,
+      "runeCostRank1": 1,
+      "toolCapacity": 3
+    },
+    {
+      "id": "uncommon",
+      "masteryMaxBonus": 4,
+      "runeCostRank1": 2,
+      "toolCapacity": 6
+    },
+    {
+      "id": "rare",
+      "masteryMaxBonus": 7,
+      "runeCostRank1": 3,
+      "toolCapacity": 10
+    },
+    {
+      "id": "epic",
+      "masteryMaxBonus": 10,
+      "runeCostRank1": 5,
+      "toolCapacity": 14
+    },
+    {
+      "id": "legendary",
+      "masteryMaxBonus": 13,
+      "runeCostRank1": 8,
+      "toolCapacity": 18
+    }
+  ],
+  "runeCostPerRank": 1
+}
