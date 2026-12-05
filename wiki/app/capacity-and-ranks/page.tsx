@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { RarityName, Section } from "@/components/gear-parts";
-import { getCapacity, getGear, getRuneById } from "@/lib/data";
+import { getCapacity, getGear, getRune } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Capacity & Ranks",
@@ -23,7 +23,7 @@ export default function CapacityPage() {
   const cost = (base: number, rank: number) => base + cap.runeCostPerRank * (rank - 1);
 
   // Stacking example: the Smelt Rune at its top Rank plus the smelt chance of the Fiery Pickaxe Trait.
-  const smelt = getRuneById("smelt");
+  const smelt = getRune("smelt");
   const smeltTop = smelt?.ranks[smelt.ranks.length - 1];
   const fiery = getGear().find((g) => g.id === "fiery_pickaxe");
   const traitChance = Number(fiery?.trait.description.match(/(\d+)% smelt chance/)?.[1]);

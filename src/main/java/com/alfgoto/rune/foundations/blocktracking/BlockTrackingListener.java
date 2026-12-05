@@ -131,10 +131,15 @@ public final class BlockTrackingListener implements Listener {
         }
     }
 
-    /** Chorus plants and flowers growing over time. */
+    /** Chorus plants and flowers, stem fruits, cane, cactus, bamboo and kelp growing over time. */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onGrow(BlockGrowEvent event) {
-        if (SPREADING.contains(event.getNewState().getType())) {
+        Material grown = event.getNewState().getType();
+        // A planted bamboo sapling turns into bamboo: that base block was placed, it did not grow.
+        if (grown == Material.BAMBOO && event.getBlock().getType() == Material.BAMBOO_SAPLING) {
+            return;
+        }
+        if (SPREADING.contains(grown) || FarmingCrops.growsOneBlock(grown)) {
             markGrown(event.getBlock(), BlockTag.GROWN_NATURAL);
         }
     }
