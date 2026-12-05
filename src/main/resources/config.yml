@@ -759,6 +759,10 @@ traits:
   stone_hoe:
     faster_percent: 15
     durability: 100
+  # Farmer's Hoe: capacity = Capacity bonus, durability = max durability (iron tier default is 250)
+  farmers_hoe:
+    capacity: 2
+    durability: 500
   # Woodsman's Axe: durability = max durability (iron tier default is 250)
   woodsmans_axe:
     durability: 500

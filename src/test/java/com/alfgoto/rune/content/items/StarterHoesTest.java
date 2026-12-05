@@ -133,6 +133,28 @@ class StarterHoesTest {
         assertEquals("stone_hoe", book.match(stone).orElseThrow().id());
     }
 
+    @Test
+    void farmersHoeIsAPlainVeryDurableUpgradeOfTheFlintHoe() {
+        assertEquals(Rarity.UNCOMMON, items.get("farmers_hoe").rarity());
+        assertEquals(5, book.find("farmers_hoe").orElseThrow().level());
+        assertEquals("farming", book.find("farmers_hoe").orElseThrow().job().id());
+        assertNotNull(server.getRecipe(book.key("farmers_hoe")));
+        assertEquals(8, loadout.capacity(hoe("farmers_hoe")));
+        ToolStats stats = items.toolStats(items.get("farmers_hoe")).orElseThrow();
+        assertEquals(ToolKind.HOE, stats.kind());
+        assertEquals(500, stats.durability());
+        assertEquals(6f, stats.speed());
+        assertEquals(3.0, stats.attackSpeed());
+        ItemStack grid[] = new ItemStack[9];
+        grid[0] = new ItemStack(Material.IRON_INGOT);
+        grid[1] = new ItemStack(Material.IRON_INGOT);
+        grid[2] = new ItemStack(Material.IRON_INGOT);
+        grid[3] = items.create(items.get("reinforced_handle"), 1);
+        grid[4] = hoe("flint_hoe");
+        grid[5] = new ItemStack(Material.HAY_BLOCK);
+        assertEquals("farmers_hoe", book.match(grid).orElseThrow().id());
+    }
+
     private Map<Material, Long> counts(String id) {
         ShapedRecipe recipe = (ShapedRecipe) server.getRecipe(book.key(id));
         Map<Material, Long> counts = new HashMap<>();
