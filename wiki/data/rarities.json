@@ -1,6 +1,7 @@
 {
   "rarities": [
     {
+      "armorPoints": 7,
       "colour": "#FFFFFF",
       "harvestTier": "stone",
       "id": "common",
@@ -10,6 +11,7 @@
       "toolCapacity": 3
     },
     {
+      "armorPoints": 12,
       "colour": "#55FF55",
       "harvestTier": "iron",
       "id": "uncommon",
@@ -19,6 +21,7 @@
       "toolCapacity": 6
     },
     {
+      "armorPoints": 15,
       "colour": "#55FFFF",
       "harvestTier": "diamond",
       "id": "rare",
@@ -28,6 +31,7 @@
       "toolCapacity": 10
     },
     {
+      "armorPoints": 20,
       "colour": "#FF55FF",
       "harvestTier": "diamond",
       "id": "epic",
@@ -37,6 +41,7 @@
       "toolCapacity": 14
     },
     {
+      "armorPoints": 20,
       "colour": "#FFAA00",
       "harvestTier": "diamond",
       "id": "legendary",
