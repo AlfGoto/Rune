@@ -77,6 +77,14 @@ class CascadeBreakTest {
     }
 
     @Test
+    void effectBreaksNeverStartACascade() {
+        stack(Material.SUGAR_CANE, 3);
+        listener.onBlockBreak(new RuneBlockBreakEvent(
+                player, world.getBlockAt(0, 11, 0), BreakCause.EFFECT, new ItemStack(Material.AIR)));
+        assertTrue(broken.isEmpty());
+    }
+
+    @Test
     void breakingTheBottomBreaksEveryBlockAboveTopDown() {
         stack(Material.CACTUS, 4);
         breakAt(0);

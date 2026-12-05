@@ -11,7 +11,7 @@ Terms are defined in `../../CONTEXT.md`. Every number lives in config and will b
   - Pumpkins and melons: the fruit block grown by a stem. A fruit a player placed is `placed` (0).
   - Sugar cane, cactus, bamboo, kelp: every block that **grew** above the placed base counts; the placed base block gives 0.
   - Crops that generated with the world (villages…) count.
-- **Cascade breaks count.** Breaking a plant block makes the blocks above it fall (cane, cactus, bamboo, kelp): each of them gives its own full XP, Cache roll and Mastery count, like a multi-block effect. Blocks broken by something other than the player (pistons, water, TNT, villagers) give 0.
+- **Cascade breaks count.** Breaking a plant block makes the blocks above it fall (cane, cactus, bamboo, kelp): each of them gives its own full XP, Cache roll and Mastery count, like a multi-block effect. Blocks broken by something other than the player (pistons, water, TNT, villagers) give 0. Effect breaks (Tunneler, Veinminer…) never start a cascade.
 - **Bone meal and instant growth: ×0.25 XP and ×0.25 Mastery** (the shared rule). That covers Bloom and Verdant Heart too: a crop pushed by them is tagged like a bone-meal crop.
 - **Sneaking harvests one block** (decision #310): every area effect below does nothing while sneaking.
 - Tilling farmland, planting and wax/hoe actions give no XP.

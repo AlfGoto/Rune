@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.jobs;
 
 import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
+import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.veins.MultiBreak;
 import java.util.ArrayList;
@@ -19,6 +20,7 @@ import org.bukkit.event.Listener;
  *
  * <p>The blocks are broken from the top down, so none of them has a block left above it: a cascade never starts
  * another one. Sneaking stops it (decision #310): the player breaks only the block they hit.
+ * Effect breaks (Tunneler, Veinminer…) never start a cascade.
  */
 public final class CascadeBreakListener implements Listener {
 
@@ -33,7 +35,8 @@ public final class CascadeBreakListener implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onBlockBreak(RuneBlockBreakEvent event) {
         Block broken = event.block();
-        if (MultiBreak.isSingleBlock(event.player())
+        if (event.cause() == BreakCause.EFFECT
+                || MultiBreak.isSingleBlock(event.player())
                 || !FarmingCrops.STACK_PLANTS.contains(broken.getType())) {
             return;
         }
