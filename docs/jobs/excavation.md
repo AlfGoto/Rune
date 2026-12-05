@@ -46,7 +46,7 @@ Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in
 - Config: `finds.area-multiplier` (0.25) and `finds.<id>.chance` (0 to 1), `blocks` (Material names), `biomes` (biome keys, empty = anywhere). Optional `thunderstorm: true` = drops only while the world has a thunderstorm. Optional `min-y` / `max-y` (block Y, both included) limit a Find by height. Built so far: Ancient Bone (`DIRT`, `GRAVEL`), Seashell (`SAND` in beach and ocean biomes), Amber (`DIRT`, `PODZOL` in the 3 jungle biomes), Frost Crystal (`SNOW_BLOCK`, `SNOW` in `frozen_peaks`), Fossil (`GRAVEL`, `CLAY`, `max-y: -1` = below Y 0), Fulgurite (`SAND`, `RED_SAND` in `desert`, `badlands`, `eroded_badlands`, `wooded_badlands`; thunderstorm only. Red sand counts as badlands) and Crystallized Soul (`SOUL_SAND`, `SOUL_SOIL`, any biome). The Rare ones are 1/3,000 (`0.000333`).
 - **Pre-decided roll**: `FindRoll` decides from a stable hash of (world, x, y, z, Find id). No random number. Same natural block, same answer, so the Dowser's Shovel can peek. Every roll goes through `FindRoll.drops`.
 - Chance used = base × `find_chance` multiplier × area multiplier. A block that drops at ×0.25 also drops at full chance.
-- `find_chance` Effect (`FindChance.ID`): a percent that stacks (Stacking) from the tool, the worn armor and the player. 50 = ×1.5. No Rune or Trait binds it yet.
+- `find_chance` Effect (`FindChance.ID`): a percent that stacks (Stacking) from the tool, the worn armor and the player. 50 = ×1.5. The Prospector's Shovel binds it (config `traits.prospectors_shovel.find_chance_percent` = 50). No Rune binds it yet.
 - Creative breaks give no Find. Placed blocks and fluid-made blocks never roll. Blocks broken with `BreakCause.EFFECT` (through `MultiBreak`) use the area multiplier.
 - Drop: the item with a sound (orb pickup) and a particle (end rod).
 - Picking a Find up fires `FindPickupEvent` (player, Find id) for the Vein armor.
@@ -96,7 +96,7 @@ Like every craftable Legendary, the line's Legendary keeps the bonuses of the Tr
 | 11 | Sirocco Shovel / Pelle du sirocco | Rare | diamond | 10 −2 | Momentum: faster per block in a row, resets after 2 s |
 | 20 | Excavator / Excavatrice | Epic | diamond | 14 −3 | Digs 3×3 · slower, more durability use; sneaking digs one block |
 | 6 | Beach Shovel / Pelle des plages | Uncommon | iron | 6 | Affinity: Beach; Dolphin's Grace in water |
-| 8 | Prospector's Shovel / Pelle de prospecteur | Uncommon | iron | 6 | +50% Find chance |
+| 8 | Prospector's Shovel / Pelle de prospecteur | Uncommon | iron | 6 | +50% Find chance (Trait name: "Finds more Finds" / "Trouve plus de Trouvailles") |
 | 12 | Panner's Shovel / Pelle d'orpailleur | Rare | diamond | 10 | Gravel and sand have a chance to drop gold or iron nuggets |
 | 13 | Fulgurite Shovel / Pelle de fulgurite | Rare | diamond | 10 | Affinity: Desert + Badlands; lightning immunity, faster during thunderstorms |
 | 14 | Frost Shovel / Pelle de givre | Rare | diamond | 10 | Affinity: Frozen Peaks; water freezes under your feet (Frost Walker) |
@@ -142,7 +142,7 @@ Components are shared with every Job (see `mining.md`).
 | Copper | Stone Spade + 3 copper ingots + Reinforced Handle |
 | Ironbound | Flint Spade + 3 iron ingots + Reinforced Handle |
 | Beach | 4 sand + 2 Seashells + 1 nautilus shell + Reinforced Handle |
-| Prospector's | 3 Ancient Bones + 2 gravel + 1 iron ingot + Reinforced Handle |
+| Prospector's | 3 Ancient Bones + 2 gravel + 1 iron ingot + Reinforced Handle (Excavation 8; grid: bones on top, gravel-iron-gravel, handle at the bottom) |
 | Amber | 3 Ambers + 2 jungle logs + 1 diamond + Gem Setting |
 | Fulgurite | 3 Fulgurites + 2 lightning rods + 1 diamond + Gem Setting |
 | Frost | 3 Frost Crystals + 2 packed ice + 1 diamond + Gem Setting |
