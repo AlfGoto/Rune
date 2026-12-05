@@ -58,17 +58,23 @@ export function buildUpgradeLines(tools: Gear[]): { lines: UpgradeLine[]; standa
   const built: { key: string; steps: Gear[][]; fusion: boolean }[] = [];
 
   for (const t of tools) {
-    if (parents(t).length === 0) {
-      const steps = follow(t);
-      // A lone piece is either shown in a fusion line or listed as standalone.
-      if (steps.length === 1) continue;
-      built.push({ key: t.id, steps, fusion: false });
-    } else if (parents(t).length >= 2) {
-      const ps = parents(t).sort(byRarityThenName);
-      built.push({ key: t.id, steps: [ps, [t], ...follow(t).slice(1)], fusion: true });
-    }
+    if (parents(t).length !== 0) continue;
+    const steps = follow(t);
+    // A lone piece is either shown in a fusion line or listed as standalone.
+    if (steps.length === 1) continue;
+    built.push({ key: t.id, steps, fusion: false });
+    steps.flat().forEach((g) => inLine.add(g.id));
   }
-  for (const b of built) b.steps.flat().forEach((g) => inLine.add(g.id));
+  // Each piece appears once: a fusion parent already shown in a chain is not repeated.
+  for (const t of tools) {
+    if (parents(t).length < 2) continue;
+    const ps = parents(t)
+      .filter((p) => !inLine.has(p.id))
+      .sort(byRarityThenName);
+    const steps = [...(ps.length ? [ps] : []), [t], ...follow(t).slice(1)];
+    built.push({ key: t.id, steps, fusion: true });
+    steps.flat().forEach((g) => inLine.add(g.id));
+  }
 
   const order = (key: string) => {
     const i = LINE_LABELS.findIndex(([k]) => k === key);
