@@ -156,6 +156,8 @@ RUNES = {
         '...H....', '...HX...', '..HXX.H.', '..HXXDX.', '.HXHXXXD', '.HXHHXXD', '.HXHHXXD', '..XXXXD.']),
     'cache_hunter': ('Cache Hunter', 'rare', 3, 'gold', None, [
         '.HXXD...', 'HX..XD..', 'HX..XD..', '.XXXD...', '..XD....', '..XXD...', '..XD....', '..XXD...']),
+    'recharge': ('Recharge', 'common', 5, 'diamond', None, [  # a circular arrow: the cooldown winding back
+        '..HXXXH.', '.HX..XXX', 'HX....XD', 'HX......', 'XD......', 'XD....XD', '.XD..XD.', '..XDDD..']),
     'ore_dash': ('Ore Dash', 'rare', 3, 'breeze', None, [
         '....H...', 'HX..HX..', '...HXXX.', 'HXXXXXXD', '...XXXD.', 'HX..XD..', '....D...', '........']),
     'blast_mine': ('Blast Mine', 'epic', 3, 'redstone', 'flame', [
@@ -214,15 +216,21 @@ RUNES = {
         '........', 'HX..HX..', '.HX..HX.', '..XD..XD', '..XD..XD', '.XD..XD.', 'XD..XD..', '........']),
     'double_jump': ('Double Jump', 'epic', 1, 'feather', 'breeze', [
         '...HX...', '..HXXD..', '.HX..XD.', '...HX...', '..HXXD..', '.HX..XD.', '........', '.hxxxxd.']),
+    # Size Runes (#457): the same full-size grey player, a big arrow up (green) or down (red)
+    'growth': ('Growth', 'common', 150, 'leaves_green', 'iron', [
+        '.hx..HX.', '.xd.HXXD', 'hxxdHXXD', 'hxxd.XD.', 'hxxd.XD.', '.xd..XD.', '.xd..XD.', '........']),
+    'shrink': ('Shrink', 'common', 9, 'apple', 'iron', [
+        '.hx..XD.', '.xd..XD.', 'hxxd.XD.', 'hxxd.XD.', 'hxxdHXXD', '.xd.HXXD', '.xd..XD.', '........']),
 }
 
 MINING = ['haste', 'sturdy', 'specialist', 'fortune', 'magnet', 'ore_sense', 'affinity', 'deepstride', 'smelt',
           'cache_hunter', 'ore_dash', 'blast_mine', 'ore_bloom', 'silk_touch', 'great_blast', 'veinminer']
+GENERAL = ['recharge']  # Tool Runes with no Job
 WOODCUTTING = ['specialist', 'affinity', 'leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
                'sanctuary', 'treefeller', 'boomerang', 'great_fell']
 EXCAVATION = ['specialist', 'affinity', 'prospector', 'dig_dash', 'tunnel', 'great_dig']
 FARMING = ['specialist', 'affinity', 'replant', 'sweep', 'bloom', 'harvest_wave']
-PLAYER = ['vitality', 'aegis', 'resistance', 'swiftness', 'double_jump']
+PLAYER = ['vitality', 'aegis', 'resistance', 'swiftness', 'double_jump', 'growth', 'shrink']
 
 
 def _ramp_key(prim, sec):

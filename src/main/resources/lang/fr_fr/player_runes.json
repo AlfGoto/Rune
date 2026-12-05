@@ -14,5 +14,9 @@
   "rune.item.swiftness": "Rapidité",
   "rune.item.swiftness.desc": "Se déplace {value} % plus vite",
   "rune.item.double_jump": "Double saut",
-  "rune.item.double_jump.desc": "Permet un saut de plus dans les airs"
+  "rune.item.double_jump.desc": "Permet un saut de plus dans les airs",
+  "rune.item.growth": "Croissance",
+  "rune.item.growth.desc": "Vous rend {value} % plus grand",
+  "rune.item.shrink": "Rétrécissement",
+  "rune.item.shrink.desc": "Vous rend {value} % plus petit"
 }

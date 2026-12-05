@@ -147,6 +147,8 @@ class PlayerRunesTest {
                 "resistance_projectile",
                 "resistance_fall",
                 "swiftness",
+                "growth",
+                "shrink",
                 "double_jump")) {
             for (ArmorKind kind : ArmorKind.values()) {
                 ItemStack piece = armor(kind);
@@ -215,6 +217,69 @@ class PlayerRunesTest {
         playerLoadout.uninstall(player.getUniqueId(), 1);
         attributes.apply(player);
         assertEquals(base, player.getAttribute(Attribute.MOVEMENT_SPEED).getValue(), 1e-9);
+    }
+
+    // --- Growth and Shrink ---
+
+    /** The size as a scale (1 = normal). MockBukkit has no SCALE attribute (a real server does): the modifier is checked. */
+    private double scale() {
+        return 1 + attributes.scaleModifier(player);
+    }
+
+    @Test
+    void growthAloneMakesThePlayerBigger() {
+        assertEquals(Rarity.COMMON, rune("growth").rarity());
+        installOk("growth", 3); // +30%
+        attributes.apply(player);
+        assertEquals(1.3, scale(), 1e-9);
+    }
+
+    @Test
+    void shrinkAloneMakesThePlayerSmaller() {
+        assertEquals(Rarity.COMMON, rune("shrink").rarity());
+        installOk("shrink", 5); // -50%
+        attributes.apply(player);
+        assertEquals(0.5, scale(), 1e-9);
+    }
+
+    @Test
+    void growthAndShrinkTogetherAddUp() {
+        installOk("growth", 3); // +30%
+        installOk("shrink", 5); // -50%, so -20% in all
+        attributes.apply(player);
+        assertEquals(0.8, scale(), 1e-9);
+    }
+
+    @Test
+    void theScaleStaysBetweenTenPercentAndSixteen() {
+        // Growth 150 (+1500%) costs 150 Capacity and a player has 40 at most, so the clamp is tested on its own.
+        assertEquals(-0.9, AttributeRunes.clampScale(-2), 1e-9);
+        assertEquals(-0.9, AttributeRunes.clampScale(-0.9), 1e-9);
+        assertEquals(0.3, AttributeRunes.clampScale(0.3), 1e-9);
+        assertEquals(15, AttributeRunes.clampScale(15), 1e-9); // scale 16
+        assertEquals(15, AttributeRunes.clampScale(40), 1e-9);
+        assertEquals(15, rune("growth").effect().valueAt(150) / 100, 1e-9);
+    }
+
+    @Test
+    void shrinkAtItsMaxRankGivesTenPercentSize() {
+        installOk("shrink", 9); // -90%
+        installOk("growth", 1); // +10%: -80%
+        attributes.apply(player);
+        assertEquals(0.2, scale(), 1e-9);
+        playerLoadout.uninstall(player.getUniqueId(), 2); // Growth out
+        attributes.apply(player);
+        assertEquals(0.1, scale(), 1e-9);
+    }
+
+    @Test
+    void removingTheRuneRemovesTheScaleModifier() {
+        installOk("growth", 4); // +40%
+        attributes.apply(player);
+        assertEquals(1.4, scale(), 1e-9);
+        playerLoadout.uninstall(player.getUniqueId(), 1);
+        attributes.apply(player);
+        assertEquals(1, scale(), 1e-9);
     }
 
     // --- Aegis ---
