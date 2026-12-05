@@ -33,6 +33,7 @@
   "rune.trait.starbreaker.desc": "Mines a wide tunnel with no speed loss",
   "rune.trait.tidecarver.desc": "Digs a {radius}-block sphere, no water slowdown",
   "rune.trait.flint_hatchet.desc": "{fortune}% extra log chance, {slower}% slower",
+  "rune.trait.prospectors_shovel.desc": "+{chance}% Find chance",
   "rune.trait.flint_spade.desc": "{fortune}% extra drop chance, {slower}% slower",
   "rune.trait.ironbound_shovel.desc": "{durability} durability",
   "rune.trait.stone_spade.desc": "Digs {faster}% faster, {durability} durability",

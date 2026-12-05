@@ -71,6 +71,62 @@ class BlockXpRulesTest {
     }
 
     @Test
+    void berryBushHarvestNeedsTheLastStageAndBreakingGivesNothing() {
+        MockBukkit.mock();
+        try {
+            Ageable bush = (Ageable) Material.SWEET_BERRY_BUSH.createBlockData();
+            bush.setAge(2);
+            assertEquals(0, rules.harvestMultiplier(bush, Set.of()));
+            bush.setAge(bush.getMaximumAge());
+            assertEquals(1, rules.harvestMultiplier(bush, Set.of(BlockTag.PLACED)));
+            assertEquals(0.25, rules.harvestMultiplier(bush, Set.of(BlockTag.GROWN_BONEMEAL)));
+            assertEquals(0, rules.multiplier(bush, Set.of()));
+        } finally {
+            MockBukkit.unmock();
+        }
+    }
+
+    @Test
+    void glowBerriesCountOnlyWithBerries() {
+        MockBukkit.mock();
+        try {
+            org.bukkit.block.data.type.CaveVines vines =
+                    (org.bukkit.block.data.type.CaveVines) Material.CAVE_VINES.createBlockData();
+            vines.setBerries(false);
+            assertEquals(0, rules.harvestMultiplier(vines, Set.of()));
+            vines.setBerries(true);
+            assertEquals(1, rules.harvestMultiplier(vines, Set.of()));
+            // The lower part of the vine must count too
+            // MockBukkit's plant data has no berries property, so use a stub of the interface
+            assertEquals(1, rules.harvestMultiplier(vinesPlant(true), Set.of()));
+            assertEquals(0, rules.harvestMultiplier(vinesPlant(false), Set.of()));
+        } finally {
+            MockBukkit.unmock();
+        }
+    }
+
+    private static org.bukkit.block.data.type.CaveVinesPlant vinesPlant(boolean berries) {
+        return (org.bukkit.block.data.type.CaveVinesPlant) java.lang.reflect.Proxy.newProxyInstance(
+                getClass0().getClassLoader(),
+                new Class<?>[] {org.bukkit.block.data.type.CaveVinesPlant.class},
+                (proxy, method, args) -> switch (method.getName()) {
+                    case "isBerries" -> berries;
+                    case "getMaterial" -> Material.CAVE_VINES_PLANT;
+                    default -> throw new UnsupportedOperationException(method.getName());
+                });
+    }
+
+    private static Class<?> getClass0() {
+        return BlockXpRulesTest.class;
+    }
+
+    @Test
+    void placedMushroomGivesNothingAndSpreadOneGivesXp() {
+        assertEquals(0, rules.multiplier(Material.RED_MUSHROOM, Set.of(BlockTag.PLACED)));
+        assertEquals(1, rules.multiplier(Material.RED_MUSHROOM, Set.of(BlockTag.GROWN_NATURAL)));
+    }
+
+    @Test
     void flowerPlantsNeedGrowthNotPlacing() {
         MockBukkit.mock();
         try {
