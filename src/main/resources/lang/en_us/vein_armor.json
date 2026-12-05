@@ -1,0 +1,16 @@
+{
+  "rune.item.diggers_cap": "Digger's Cap",
+  "rune.item.diggers_vest": "Digger's Vest",
+  "rune.item.diggers_trousers": "Digger's Trousers",
+  "rune.item.diggers_boots": "Digger's Boots",
+  "rune.trait.vein_helmet": "Vein: digs faster",
+  "rune.trait.vein_chestplate": "Vein: takes less damage",
+  "rune.trait.vein_leggings": "Vein: moves faster",
+  "rune.trait.vein_boots": "Vein: jumps higher · less fall damage",
+  "rune.trait.vein_helmet.desc": "Up to {max}% faster digging at {charges} charges",
+  "rune.trait.vein_chestplate.desc": "Up to {max}% less damage taken at {charges} charges",
+  "rune.trait.vein_leggings.desc": "Up to {max}% faster movement at {charges} charges",
+  "rune.trait.vein_boots.desc": "Up to {max}% higher jump, {fall}% less fall damage",
+  "rune.feedback.vein": "Vein: %s/%s",
+  "rune.feedback.vein_lost": "Vein lost"
+}

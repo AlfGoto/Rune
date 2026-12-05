@@ -176,6 +176,12 @@ Tunnel and Great Dig follow "sneaking mines one block" and the ×0.25 Find roll 
 
 Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
 
+**Built so far (#359): the Vein mechanic and the four Common pieces.**
+- Code: `gameplay.finds.Vein` (charges, 60 s reset, in memory), `VeinListener` (one charge per `FindPickupEvent`), `VeinScale` (`vein` Scale), `VeinArmorListener` (effects), `VeinChangeEvent`. Items in `content.items.ExcavationArmorModule`, recipes in `content.crafting.ExcavationArmorCraftingModule`, action bar in `visuals.feedback.VeinFeedback` (shown only while wearing Vein gear).
+- Config `armor.vein`: `max-charges` 10, `reset-seconds` 60, and per Trait the value at full charges by Rarity (`dig-speed`, `damage-reduction`, `move-speed`, `jump`, `fall-reduction`). Common starting values: 15% digging speed (shovel blocks), 8% less damage, 8% move speed, 10% jump, 20% less fall damage. Higher Rarities are filled in config for later tickets.
+- Common recipes (Excavation 3, no Find, small decision): Cap `LFL`/`L L` (4 leather + 1 flint); Vest `L L`/`CLC`/`LLL` (6 leather + 2 clay balls); Trousers `LLL`/`L L`/`S S` (5 leather + 2 string); Boots `L L`/`L L`/`F F` (4 leather + 2 flint).
+- Armor protection and Capacity follow `armor.*` by Rarity (leather for Common).
+
 | Slot | Trait | Common | Uncommon | Rare | Epic | Legendary |
 |---|---|---|---|---|---|---|
 | Helmet | Digging speed | Digger's Cap / Casque de terrassier | Delver's Hood / Capuche de fouilleur | Geologist's Helm / Heaume de géologue | Telluric Helm / Heaume tellurique | Crown of the Deep Earth / Couronne des Profondeurs de la Terre |
