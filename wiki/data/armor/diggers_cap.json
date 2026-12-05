@@ -32,8 +32,8 @@
   "toughness": 0,
   "trait": {
     "description": "Up to 15% faster digging at 10 charges",
-    "id": "vein_helmet",
-    "name": "Vein: digs faster"
+    "id": "trove_helmet",
+    "name": "Trove: digs faster"
   },
   "unlock": {
     "job": "excavation",

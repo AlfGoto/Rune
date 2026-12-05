@@ -7,7 +7,7 @@ import java.util.logging.Logger;
 import org.bukkit.configuration.ConfigurationSection;
 
 /**
- * Balancing numbers of Excavation armor ("Vein", docs/jobs/excavation.md), read from {@code armor.vein} in
+ * Balancing numbers of Excavation armor ("Trove", docs/jobs/excavation.md), read from {@code armor.trove} in
  * config.yml: the most charges, the reset time, and for each Trait the value it reaches at the most charges,
  * by Rarity. A bad value logs a clear error and falls back to the default.
  *
@@ -15,9 +15,9 @@ import org.bukkit.configuration.ConfigurationSection;
  * @param resetSeconds seconds without a Find after which every charge is lost (60)
  * @param maxValues Trait key -> Rarity (lower case) -> value in percent at the most charges
  */
-public record VeinConfig(int maxCharges, int resetSeconds, Map<String, Map<String, Double>> maxValues) {
+public record TroveConfig(int maxCharges, int resetSeconds, Map<String, Map<String, Double>> maxValues) {
 
-    public static final String PATH = "armor.vein";
+    public static final String PATH = "armor.trove";
     public static final String DIG_SPEED = "dig-speed";
     public static final String DAMAGE_REDUCTION = "damage-reduction";
     public static final String MOVE_SPEED = "move-speed";
@@ -27,7 +27,7 @@ public record VeinConfig(int maxCharges, int resetSeconds, Map<String, Map<Strin
     static final List<String> KEYS = List.of(DIG_SPEED, DAMAGE_REDUCTION, MOVE_SPEED, JUMP, FALL_REDUCTION);
     static final List<String> RARITIES = List.of("common", "uncommon", "rare", "epic", "legendary");
 
-    public VeinConfig {
+    public TroveConfig {
         if (maxCharges < 1) {
             throw new IllegalArgumentException("Max charges must be at least 1: " + maxCharges);
         }
@@ -40,8 +40,8 @@ public record VeinConfig(int maxCharges, int resetSeconds, Map<String, Map<Strin
     }
 
     /** Starting values (small decision, tuned in playtests): the same as Rhythm, with a 60 s reset. */
-    public static VeinConfig defaults() {
-        return new VeinConfig(
+    public static TroveConfig defaults() {
+        return new TroveConfig(
                 10,
                 60,
                 Map.of(
@@ -64,9 +64,9 @@ public record VeinConfig(int maxCharges, int resetSeconds, Map<String, Map<Strin
         return maxValues.getOrDefault(key, Map.of()).getOrDefault(rarity, 0.0);
     }
 
-    /** Reads {@code armor.vein}. Bad or missing values are logged and replaced by defaults. */
-    public static VeinConfig load(ConfigurationSection root, Logger logger) {
-        VeinConfig d = defaults();
+    /** Reads {@code armor.trove}. Bad or missing values are logged and replaced by defaults. */
+    public static TroveConfig load(ConfigurationSection root, Logger logger) {
+        TroveConfig d = defaults();
         ConfigurationSection section = root.getConfigurationSection(PATH);
         if (section == null) {
             logger.severe("Config '" + PATH + "' is missing. Using defaults.");
@@ -91,7 +91,7 @@ public record VeinConfig(int maxCharges, int resetSeconds, Map<String, Map<Strin
             }
             values.put(key, byRarity);
         }
-        return new VeinConfig(charges, reset, values);
+        return new TroveConfig(charges, reset, values);
     }
 
     private static int readWhole(ConfigurationSection s, Logger log, String path, int fallback) {

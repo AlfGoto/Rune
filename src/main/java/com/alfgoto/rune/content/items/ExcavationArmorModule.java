@@ -4,10 +4,10 @@ import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.effects.Scale;
 import com.alfgoto.rune.gameplay.effects.ScaleRegistry;
-import com.alfgoto.rune.gameplay.finds.VeinConfig;
-import com.alfgoto.rune.gameplay.finds.VeinModule;
-import com.alfgoto.rune.gameplay.finds.VeinRules;
-import com.alfgoto.rune.gameplay.finds.VeinScale;
+import com.alfgoto.rune.gameplay.finds.TroveConfig;
+import com.alfgoto.rune.gameplay.finds.TroveModule;
+import com.alfgoto.rune.gameplay.finds.TroveRules;
+import com.alfgoto.rune.gameplay.finds.TroveScale;
 import com.alfgoto.rune.gameplay.items.ArmorKind;
 import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -20,8 +20,8 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * The Common Excavation armor with the Vein Trait (docs/jobs/excavation.md). Each piece's Trait values come
- * from {@code armor.vein} in config.yml and follow the {@code vein} Scale. Capacity is the Rarity's, with no
+ * The Common Excavation armor with the Trove Trait (docs/jobs/excavation.md). Each piece's Trait values come
+ * from {@code armor.trove} in config.yml and follow the {@code trove} Scale. Capacity is the Rarity's, with no
  * Trait modifier. Uncommon and up come in later tickets.
  */
 @AutoService(RuneModule.class)
@@ -29,49 +29,49 @@ public final class ExcavationArmorModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, VeinModule.class);
+        return Set.of(ItemsModule.class, TroveModule.class);
     }
 
     @Override
     public void enable(RuneContext ctx) {
         ItemRegistry items = ctx.get(ItemRegistry.class);
-        Scale vein = ctx.get(ScaleRegistry.class).get(VeinScale.ID);
-        VeinConfig config = ctx.get(VeinConfig.class);
+        Scale trove = ctx.get(ScaleRegistry.class).get(TroveScale.ID);
+        TroveConfig config = ctx.get(TroveConfig.class);
 
-        piece(items, config, vein, "diggers_cap", Rarity.COMMON, ArmorKind.HELMET);
-        piece(items, config, vein, "diggers_vest", Rarity.COMMON, ArmorKind.CHESTPLATE);
-        piece(items, config, vein, "diggers_trousers", Rarity.COMMON, ArmorKind.LEGGINGS);
-        piece(items, config, vein, "diggers_boots", Rarity.COMMON, ArmorKind.BOOTS);
+        piece(items, config, trove, "diggers_cap", Rarity.COMMON, ArmorKind.HELMET);
+        piece(items, config, trove, "diggers_vest", Rarity.COMMON, ArmorKind.CHESTPLATE);
+        piece(items, config, trove, "diggers_trousers", Rarity.COMMON, ArmorKind.LEGGINGS);
+        piece(items, config, trove, "diggers_boots", Rarity.COMMON, ArmorKind.BOOTS);
     }
 
     private static void piece(
-            ItemRegistry items, VeinConfig config, Scale vein, String id, Rarity rarity, ArmorKind kind) {
+            ItemRegistry items, TroveConfig config, Scale trove, String id, Rarity rarity, ArmorKind kind) {
         String r = rarity.name().toLowerCase(Locale.ROOT);
         ArmorSpec spec =
                 switch (kind) {
                     case HELMET -> ArmorSpec.of(kind)
-                            .withTrait("vein_helmet", 0, bind(VeinRules.DIG_SPEED, config.max(VeinConfig.DIG_SPEED, r), vein))
-                            .described("max", config.max(VeinConfig.DIG_SPEED, r));
+                            .withTrait("trove_helmet", 0, bind(TroveRules.DIG_SPEED, config.max(TroveConfig.DIG_SPEED, r), trove))
+                            .described("max", config.max(TroveConfig.DIG_SPEED, r));
                     case CHESTPLATE -> ArmorSpec.of(kind)
                             .withTrait(
-                                    "vein_chestplate",
+                                    "trove_chestplate",
                                     0,
-                                    bind(VeinRules.DAMAGE_REDUCTION, config.max(VeinConfig.DAMAGE_REDUCTION, r), vein))
-                            .described("max", config.max(VeinConfig.DAMAGE_REDUCTION, r));
+                                    bind(TroveRules.DAMAGE_REDUCTION, config.max(TroveConfig.DAMAGE_REDUCTION, r), trove))
+                            .described("max", config.max(TroveConfig.DAMAGE_REDUCTION, r));
                     case LEGGINGS -> ArmorSpec.of(kind)
                             .withTrait(
-                                    "vein_leggings",
+                                    "trove_leggings",
                                     0,
-                                    bind(VeinRules.MOVE_SPEED, config.max(VeinConfig.MOVE_SPEED, r), vein))
-                            .described("max", config.max(VeinConfig.MOVE_SPEED, r));
+                                    bind(TroveRules.MOVE_SPEED, config.max(TroveConfig.MOVE_SPEED, r), trove))
+                            .described("max", config.max(TroveConfig.MOVE_SPEED, r));
                     case BOOTS -> ArmorSpec.of(kind)
                             .withTrait(
-                                    "vein_boots",
+                                    "trove_boots",
                                     0,
-                                    bind(VeinRules.JUMP, config.max(VeinConfig.JUMP, r), vein),
-                                    bind(VeinRules.FALL_REDUCTION, config.max(VeinConfig.FALL_REDUCTION, r), vein))
-                            .described("max", config.max(VeinConfig.JUMP, r))
-                            .described("fall", config.max(VeinConfig.FALL_REDUCTION, r));
+                                    bind(TroveRules.JUMP, config.max(TroveConfig.JUMP, r), trove),
+                                    bind(TroveRules.FALL_REDUCTION, config.max(TroveConfig.FALL_REDUCTION, r), trove))
+                            .described("max", config.max(TroveConfig.JUMP, r))
+                            .described("fall", config.max(TroveConfig.FALL_REDUCTION, r));
                 };
         spec = spec.described("charges", config.maxCharges());
         // The worn layer is one per set: rune:excavation_<rarity>.

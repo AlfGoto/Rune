@@ -33,8 +33,8 @@
   "toughness": 0,
   "trait": {
     "description": "Up to 8% less damage taken at 10 charges",
-    "id": "vein_chestplate",
-    "name": "Vein: takes less damage"
+    "id": "trove_chestplate",
+    "name": "Trove: takes less damage"
   },
   "unlock": {
     "job": "excavation",

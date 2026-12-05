@@ -33,8 +33,8 @@
   "toughness": 0,
   "trait": {
     "description": "Up to 10% higher jump, 20% less fall damage",
-    "id": "vein_boots",
-    "name": "Vein: jumps higher · less fall damage"
+    "id": "trove_boots",
+    "name": "Trove: jumps higher · less fall damage"
   },
   "unlock": {
     "job": "excavation",

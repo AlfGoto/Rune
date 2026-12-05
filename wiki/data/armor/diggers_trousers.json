@@ -33,8 +33,8 @@
   "toughness": 0,
   "trait": {
     "description": "Up to 8% faster movement at 10 charges",
-    "id": "vein_leggings",
-    "name": "Vein: moves faster"
+    "id": "trove_leggings",
+    "name": "Trove: moves faster"
   },
   "unlock": {
     "job": "excavation",

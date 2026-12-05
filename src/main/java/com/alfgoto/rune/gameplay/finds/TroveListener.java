@@ -14,20 +14,20 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitTask;
 
 /**
- * Adds a Vein charge for each Find picked up and clears them after the reset time. Both changes fire a
- * {@link VeinChangeEvent}. Charges are counted for everyone; the Traits only read them on worn Vein gear.
+ * Adds a Trove charge for each Find picked up and clears them after the reset time. Both changes fire a
+ * {@link TroveChangeEvent}. Charges are counted for everyone; the Traits only read them on worn Trove gear.
  */
-final class VeinListener implements Listener {
+final class TroveListener implements Listener {
 
     private final Plugin plugin;
-    private final Vein vein;
+    private final Trove trove;
     private final ToolLoadout loadout;
     private final long resetTicks;
     private final Map<UUID, BukkitTask> resets = new HashMap<>();
 
-    VeinListener(Plugin plugin, Vein vein, ToolLoadout loadout, int resetSeconds) {
+    TroveListener(Plugin plugin, Trove trove, ToolLoadout loadout, int resetSeconds) {
         this.plugin = plugin;
-        this.vein = vein;
+        this.trove = trove;
         this.loadout = loadout;
         this.resetTicks = resetSeconds * 20L;
     }
@@ -36,14 +36,14 @@ final class VeinListener implements Listener {
     public void onFind(FindPickupEvent event) {
         Player player = event.player();
         UUID id = player.getUniqueId();
-        int charges = vein.add(id);
+        int charges = trove.add(id);
         BukkitTask old = resets.remove(id);
         if (old != null) {
             old.cancel();
         }
         resets.put(id, plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
             resets.remove(id);
-            vein.reset(id);
+            trove.reset(id);
             if (player.isOnline()) {
                 fire(player, 0);
             }
@@ -58,15 +58,15 @@ final class VeinListener implements Listener {
         if (task != null) {
             task.cancel();
         }
-        vein.reset(id);
+        trove.reset(id);
     }
 
     private void fire(Player player, int charges) {
         boolean worn = loadout.wornSources(player).stream()
                 .map(Stacking.Source::effectId)
-                .anyMatch(VeinRules::isVeinEffect);
+                .anyMatch(TroveRules::isTroveEffect);
         plugin.getServer()
                 .getPluginManager()
-                .callEvent(new VeinChangeEvent(player, charges, vein.maxCharges(), worn));
+                .callEvent(new TroveChangeEvent(player, charges, trove.maxCharges(), worn));
     }
 }

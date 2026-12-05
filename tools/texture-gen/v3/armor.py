@@ -32,7 +32,7 @@ WOODCUTTING = {
     'epic': ('dark_oak', 'obsidian', 'resin'),
     'legendary': ('gold', 'dark_oak_log', 'leaves_green'),
 }
-EXCAVATION = {  # "Vein" set: leather + earth tones, from dirt to sand to amber
+EXCAVATION = {  # "Trove" set: leather + earth tones, from dirt to sand to amber
     'common': ('leather', None, 'sand'),
     'uncommon': ('dirt', 'iron', 'sand'),
     'rare': ('red_sand', 'iron', 'raw_gold'),

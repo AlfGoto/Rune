@@ -30,7 +30,7 @@ import org.bukkit.persistence.PersistentDataType;
  */
 public final class FindDropListener implements Listener {
 
-    /** Marks a Find entity that came from a dig: only those give a Vein charge when picked up. */
+    /** Marks a Find entity that came from a dig: only those give a Trove charge when picked up. */
     static final NamespacedKey NATURAL = Objects.requireNonNull(NamespacedKey.fromString("rune:find_natural"));
 
     private final FindRegistry finds;

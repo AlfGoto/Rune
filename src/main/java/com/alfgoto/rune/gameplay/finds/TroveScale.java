@@ -5,15 +5,15 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.jspecify.annotations.Nullable;
 
-/** The {@code vein} Scale: the player's charges divided by the most charges (0 with no player). */
-public final class VeinScale implements Scale {
+/** The {@code trove} Scale: the player's charges divided by the most charges (0 with no player). */
+public final class TroveScale implements Scale {
 
-    public static final String ID = "vein";
+    public static final String ID = "trove";
 
-    private final Vein vein;
+    private final Trove trove;
 
-    public VeinScale(Vein vein) {
-        this.vein = vein;
+    public TroveScale(Trove trove) {
+        this.trove = trove;
     }
 
     @Override
@@ -23,6 +23,6 @@ public final class VeinScale implements Scale {
 
     @Override
     public double at(@Nullable Player player, @Nullable ItemStack stack) {
-        return player == null ? 0 : vein.fraction(player.getUniqueId());
+        return player == null ? 0 : trove.fraction(player.getUniqueId());
     }
 }

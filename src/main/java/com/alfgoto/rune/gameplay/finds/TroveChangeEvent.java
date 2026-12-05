@@ -6,23 +6,23 @@ import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * A player's Vein charges changed: one more after a Find, or all lost after the reset time.
- * The flag tells if the player wears a piece with a Vein Trait (only then is it shown).
+ * A player's Trove charges changed: one more after a Find, or all lost after the reset time.
+ * The flag tells if the player wears a piece with a Trove Trait (only then is it shown).
  */
-public final class VeinChangeEvent extends Event {
+public final class TroveChangeEvent extends Event {
 
     private static final HandlerList HANDLERS = new HandlerList();
 
     private final Player player;
     private final int charges;
     private final int maxCharges;
-    private final boolean wearingVeinGear;
+    private final boolean wearingTroveGear;
 
-    public VeinChangeEvent(Player player, int charges, int maxCharges, boolean wearingVeinGear) {
+    public TroveChangeEvent(Player player, int charges, int maxCharges, boolean wearingTroveGear) {
         this.player = player;
         this.charges = charges;
         this.maxCharges = maxCharges;
-        this.wearingVeinGear = wearingVeinGear;
+        this.wearingTroveGear = wearingTroveGear;
     }
 
     public Player player() {
@@ -38,8 +38,8 @@ public final class VeinChangeEvent extends Event {
         return maxCharges;
     }
 
-    public boolean wearingVeinGear() {
-        return wearingVeinGear;
+    public boolean wearingTroveGear() {
+        return wearingTroveGear;
     }
 
     @Override

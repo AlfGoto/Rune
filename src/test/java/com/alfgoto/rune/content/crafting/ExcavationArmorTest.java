@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
-import com.alfgoto.rune.gameplay.finds.Vein;
-import com.alfgoto.rune.gameplay.finds.VeinRules;
+import com.alfgoto.rune.gameplay.finds.Trove;
+import com.alfgoto.rune.gameplay.finds.TroveRules;
 import com.alfgoto.rune.gameplay.items.ArmorKind;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
@@ -34,7 +34,7 @@ class ExcavationArmorTest {
     private ItemRegistry items;
     private RecipeBook book;
     private ToolLoadout loadout;
-    private Vein vein;
+    private Trove trove;
 
     @BeforeEach
     void setUp() {
@@ -43,7 +43,7 @@ class ExcavationArmorTest {
         items = plugin.context().get(ItemRegistry.class);
         book = plugin.context().get(RecipeBook.class);
         loadout = plugin.context().get(ToolLoadout.class);
-        vein = plugin.context().get(Vein.class);
+        trove = plugin.context().get(Trove.class);
         server.getScheduler().performOneTick(); // Rune recipes reach the server one tick later
     }
 
@@ -71,7 +71,7 @@ class ExcavationArmorTest {
     @Test
     void chargesGoUpPerFindCapAtTenAndResetAfterSixtySeconds() {
         AtomicLong now = new AtomicLong(1_000);
-        Vein v = new Vein(10, 60_000, now::get);
+        Trove v = new Trove(10, 60_000, now::get);
         var id = java.util.UUID.randomUUID();
         for (int i = 0; i < 15; i++) {
             v.add(id);
@@ -87,7 +87,7 @@ class ExcavationArmorTest {
         var drop = player.getWorld().dropItem(player.getLocation(), items.create(items.get("ancient_bone"), 1));
         setup.accept(drop);
         server.getPluginManager().callEvent(new EntityPickupItemEvent(player, drop, 0));
-        return vein.charges(player.getUniqueId());
+        return trove.charges(player.getUniqueId());
     }
 
     @Test
@@ -121,17 +121,17 @@ class ExcavationArmorTest {
         player.getInventory().setHelmet(items.create(items.get("diggers_cap"), 1));
         player.getInventory().setBoots(items.create(items.get("diggers_boots"), 1));
 
-        assertEquals(0, loadout.wornTotal(player, VeinRules.DIG_SPEED), 1e-9, "no charge, no bonus");
+        assertEquals(0, loadout.wornTotal(player, TroveRules.DIG_SPEED), 1e-9, "no charge, no bonus");
         for (int i = 0; i < 5; i++) {
-            vein.add(player.getUniqueId());
+            trove.add(player.getUniqueId());
         }
-        assertEquals(7.5, loadout.wornTotal(player, VeinRules.DIG_SPEED), 1e-9, "common 15% x 5/10");
-        assertEquals(5, loadout.wornTotal(player, VeinRules.JUMP), 1e-9, "common 10% x 5/10");
-        assertEquals(10, loadout.wornTotal(player, VeinRules.FALL_REDUCTION), 1e-9, "common 20% x 5/10");
+        assertEquals(7.5, loadout.wornTotal(player, TroveRules.DIG_SPEED), 1e-9, "common 15% x 5/10");
+        assertEquals(5, loadout.wornTotal(player, TroveRules.JUMP), 1e-9, "common 10% x 5/10");
+        assertEquals(10, loadout.wornTotal(player, TroveRules.FALL_REDUCTION), 1e-9, "common 20% x 5/10");
         for (int i = 0; i < 10; i++) {
-            vein.add(player.getUniqueId());
+            trove.add(player.getUniqueId());
         }
-        assertEquals(15, loadout.wornTotal(player, VeinRules.DIG_SPEED), 1e-9, "full charges");
-        assertEquals(0, loadout.wornTotal(player, VeinRules.DAMAGE_REDUCTION), 1e-9, "no chestplate");
+        assertEquals(15, loadout.wornTotal(player, TroveRules.DIG_SPEED), 1e-9, "full charges");
+        assertEquals(0, loadout.wornTotal(player, TroveRules.DAMAGE_REDUCTION), 1e-9, "no chestplate");
     }
 }

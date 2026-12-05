@@ -865,9 +865,9 @@ armor:
     move-speed: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}         # leggings: movement speed
     jump: {common: 10, uncommon: 15, rare: 20, epic: 25, legendary: 35}              # boots: jump strength
     fall-reduction: {common: 20, uncommon: 35, rare: 50, epic: 65, legendary: 80}    # boots: fall damage taken
-  # Excavation armor ("Vein", docs/jobs/excavation.md): each Find picked up adds one charge, up to
+  # Excavation armor ("Trove", docs/jobs/excavation.md): each Find picked up adds one charge, up to
   # max-charges. Every charge is lost after reset-seconds without a Find. Same rules as rhythm above.
-  vein:
+  trove:
     max-charges: 10
     reset-seconds: 60
     dig-speed: {common: 15, uncommon: 25, rare: 35, epic: 50, legendary: 70}         # helmet: shovel block breaking speed

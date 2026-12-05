@@ -21,11 +21,11 @@ import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.plugin.Plugin;
 
 /**
- * Applies the Vein armor Traits of the worn pieces (their values already follow the charges):
+ * Applies the Trove armor Traits of the worn pieces (their values already follow the charges):
  * shovel block breaking speed (a modifier set when a block starts breaking), damage and fall damage reduction
  * (on damage), and movement speed and jump strength (modifiers refreshed when charges or armor change).
  */
-final class VeinArmorListener implements Listener {
+final class TroveArmorListener implements Listener {
 
     private final Plugin plugin;
     private final ToolLoadout loadout;
@@ -33,12 +33,12 @@ final class VeinArmorListener implements Listener {
     private final NamespacedKey moveKey;
     private final NamespacedKey jumpKey;
 
-    VeinArmorListener(Plugin plugin, ToolLoadout loadout) {
+    TroveArmorListener(Plugin plugin, ToolLoadout loadout) {
         this.plugin = plugin;
         this.loadout = loadout;
-        this.digKey = new NamespacedKey(plugin, "vein_dig_speed");
-        this.moveKey = new NamespacedKey(plugin, "vein_move_speed");
-        this.jumpKey = new NamespacedKey(plugin, "vein_jump");
+        this.digKey = new NamespacedKey(plugin, "trove_dig_speed");
+        this.moveKey = new NamespacedKey(plugin, "trove_move_speed");
+        this.jumpKey = new NamespacedKey(plugin, "trove_jump");
     }
 
     @EventHandler
@@ -52,7 +52,7 @@ final class VeinArmorListener implements Listener {
         if (!Tag.MINEABLE_SHOVEL.isTagged(event.getBlock().getType())) {
             return;
         }
-        apply(speed, digKey, loadout.wornTotal(player, VeinRules.DIG_SPEED));
+        apply(speed, digKey, loadout.wornTotal(player, TroveRules.DIG_SPEED));
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -60,9 +60,9 @@ final class VeinArmorListener implements Listener {
         if (!(event.getEntity() instanceof Player player)) {
             return;
         }
-        double factor = 1 - fraction(loadout.wornTotal(player, VeinRules.DAMAGE_REDUCTION));
+        double factor = 1 - fraction(loadout.wornTotal(player, TroveRules.DAMAGE_REDUCTION));
         if (event.getCause() == EntityDamageEvent.DamageCause.FALL) {
-            factor *= 1 - fraction(loadout.wornTotal(player, VeinRules.FALL_REDUCTION));
+            factor *= 1 - fraction(loadout.wornTotal(player, TroveRules.FALL_REDUCTION));
         }
         if (factor < 1) {
             event.setDamage(event.getDamage() * factor);
@@ -70,7 +70,7 @@ final class VeinArmorListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void onVeinChange(VeinChangeEvent event) {
+    public void onTroveChange(TroveChangeEvent event) {
         refresh(event.player());
     }
 
@@ -127,12 +127,12 @@ final class VeinArmorListener implements Listener {
         AttributeInstance move = player.getAttribute(Attribute.MOVEMENT_SPEED);
         if (move != null) {
             move.removeModifier(moveKey);
-            apply(move, moveKey, loadout.wornTotal(player, VeinRules.MOVE_SPEED));
+            apply(move, moveKey, loadout.wornTotal(player, TroveRules.MOVE_SPEED));
         }
         AttributeInstance jump = player.getAttribute(Attribute.JUMP_STRENGTH);
         if (jump != null) {
             jump.removeModifier(jumpKey);
-            apply(jump, jumpKey, loadout.wornTotal(player, VeinRules.JUMP));
+            apply(jump, jumpKey, loadout.wornTotal(player, TroveRules.JUMP));
         }
     }
 
