@@ -60,7 +60,7 @@ Built (speed and durability reuse `tools.speed-by-tier` and `tools.durability-by
 
 First hoes (config `traits.flint_hoe`, `traits.stone_hoe`): Flint Hoe = +15% chance of +1 drop (Fortune), 10% slower. Stone Hoe = 15% faster, durability 100. Recipes (hoe shape, head on top, two sticks below): Flint `FF/ S/ S` (2 flint + 2 sticks), Stone `CCF/ S / S ` (2 cobblestone + 1 flint + 2 sticks). Unlock: Farming 2. The Unlock Tree Farming line uses the Reaper's Hoe model as its icon.
 
-Copper Hoe (Farming 4, Upgrade of the Stone Hoe, Runes carry over): Uncommon, stone tier, Capacity 6, `CopperOxidation` like the Copper Pickaxe (300 crops per stage, config `copper`, haste 0 / +10 / +20 / +30%, wax with a honeycomb). Only a Harvest counts (a crop at full growth; bone-meal ×0.25). Recipe (Claude's grid, same shape as the other Copper tools): `CCC` / `HS ` (C = copper ingot, H = Reinforced Handle, S = Stone Hoe).
+Copper Hoe (Farming 4, Upgrade of the Stone Hoe, Runes carry over): Uncommon, stone tier, Capacity 6, `CopperOxidation` like the Copper Pickaxe (300 crops per stage, config `tools.copper`, haste 0 / +10 / +20 / +30%, wax with a honeycomb). Only a Harvest counts (a crop at full growth; bone-meal ×0.25). Recipe (Claude's grid, same shape as the other Copper tools): `CCC` / `HS ` (C = copper ingot, H = Reinforced Handle, S = Stone Hoe).
 
 ## Mastery (proposed by Claude)
 +1 Capacity every **2,000 crops harvested** with the hoe (those that gave full XP; bone-meal ones count ×0.25), up to +75% of base Capacity. The Gourd Cleaver counts every 500 pumpkins and melons.

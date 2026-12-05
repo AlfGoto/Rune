@@ -18,6 +18,8 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.block.data.Ageable;
+import org.bukkit.block.data.BlockData;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
@@ -152,6 +154,28 @@ class TraitsTest {
         assertTrue(copper.wax(held));
         breakWith(held, Material.STONE);
         assertEquals(1, copper.blocks(player.getInventory().getItemInMainHand()), 1e-9, "waxed: no more aging");
+    }
+
+    private void breakWith(ItemStack tool, BlockData data) {
+        player.getInventory().setItemInMainHand(tool);
+        Block block = world.getBlockAt(1, 64, 1);
+        block.setBlockData(data);
+        server.getPluginManager().callEvent(new BlockBreakEvent(block, player));
+    }
+
+    @Test
+    void copperHoeCountsGrownCropsOnly() {
+        Ageable wheat = (Ageable) Material.WHEAT.createBlockData();
+        wheat.setAge(0);
+        breakWith(tool("copper_hoe"), wheat);
+        assertEquals(0, copper.blocks(player.getInventory().getItemInMainHand()), 1e-9, "young wheat");
+        wheat.setAge(wheat.getMaximumAge());
+        breakWith(player.getInventory().getItemInMainHand(), wheat);
+        assertEquals(1, copper.blocks(player.getInventory().getItemInMainHand()), 1e-9, "grown wheat");
+        breakWith(player.getInventory().getItemInMainHand(), Material.HAY_BLOCK);
+        assertEquals(1, copper.blocks(player.getInventory().getItemInMainHand()), 1e-9, "hay bale");
+        breakWith(tool("copper_pickaxe"), Material.STONE);
+        assertEquals(1, copper.blocks(player.getInventory().getItemInMainHand()), 1e-9, "pickaxe, stone");
     }
 
     @Test
