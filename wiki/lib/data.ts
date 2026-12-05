@@ -23,16 +23,6 @@ export type JobDetail = Job & {
   blockXp?: Record<string, number>;
 };
 
-export type Rune = {
-  id: string;
-  name: string;
-  rarity: string;
-  kind: "passive" | "active";
-  maxRank?: number | null;
-  fits: string[];
-  ranks: { rank: number; value?: number; description?: string; capacityCost?: number }[];
-};
-
 export const RARITY_IDS = ["common", "uncommon", "rare", "epic", "legendary"];
 
 /** The tool whose Runes a Job page lists. A Job with no entry here lists none. */
@@ -70,8 +60,43 @@ export function getJobs(): Job[] {
   return readDir<Job>("jobs").sort((a, b) => a.name.localeCompare(b.name));
 }
 
-export function getJob(id: string): Job | undefined {
-  return getJobs().find((j) => j.id === id);
+export type RuneRank = {
+  rank: number;
+  value: number;
+  capacityCost: number;
+  description?: string;
+  cooldownSeconds?: number;
+};
+
+export type RuneVariant = {
+  id: string;
+  name: string;
+  fits: string[];
+  subject: string;
+  subjectType: "ore" | "wood" | "place" | "biome";
+};
+
+export type Rune = {
+  id: string;
+  name: string;
+  rarity: string;
+  kind: "passive" | "active";
+  /** Absent = no Max Rank. */
+  maxRank?: number;
+  jobs: string[];
+  fits: string[];
+  ranks: RuneRank[];
+  sources: { cacheRarity?: string; [k: string]: unknown };
+  variants?: RuneVariant[];
+};
+
+/** All Runes, sorted by name. */
+export function getRunes(): Rune[] {
+  return readDir<Rune>("runes").sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function getRune(id: string): Rune | undefined {
+  return getRunes().find((r) => r.id === id);
 }
 
 // ---- Gear: Rune Tools, Rune Armor pieces, Components ----
