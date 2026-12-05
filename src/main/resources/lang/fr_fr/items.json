@@ -162,6 +162,8 @@
   "rune.trait.woodsmans_axe": "Simple · très durable",
   "rune.item.copper_axe": "Hache de cuivre",
   "rune.item.copper_shovel": "Pelle de cuivre",
+  "rune.item.copper_hoe": "Houe en cuivre",
+  "rune.trait.copper_hoe": "Plus rapide en s'oxydant (selon les cultures récoltées) · la cire fige le stade",
   "rune.trait.copper_shovel": "Plus rapide en s'oxydant · la cire fige le stade",
   "rune.item.redstone_pickaxe": "Pioche en redstone",
   "rune.item.breeze_axe": "Hache des vents",
