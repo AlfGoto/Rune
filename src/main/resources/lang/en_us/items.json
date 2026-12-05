@@ -133,6 +133,8 @@
   "rune.trait.obsidian_pickaxe": "Nearly unbreakable · mines slowly",
   "rune.item.tunneler": "Tunneler",
   "rune.trait.tunneler": "Mines 3×3 · slower, wears faster",
+  "rune.item.sandworm": "Sandworm",
+  "rune.trait.sandworm": "Right-click: digs a 3×3 tunnel ahead, drops go to the inventory",
   "rune.item.warden_pickaxe": "Warden Pickaxe",
   "rune.trait.warden_pickaxe": "Pings a sonar by itself that outlines all ores within 16 blocks",
   "rune.item.starbreaker": "Starbreaker",
