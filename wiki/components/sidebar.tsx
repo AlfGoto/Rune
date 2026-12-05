@@ -26,8 +26,8 @@ export function Sidebar({ jobs }: { jobs: Job[] }) {
       title: "Browse",
       items: [
         { href: "/runes", label: "All Runes" },
-        { href: "/tools", label: "Rune Tools" },
-        { href: "/armor", label: "Rune Armor" },
+        { href: "/gear/tools", label: "Rune Tools" },
+        { href: "/gear/armor", label: "Rune Armor" },
         { href: "/quests", label: "Quests" },
       ],
     },

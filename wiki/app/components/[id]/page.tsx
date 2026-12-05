@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Facts, HowToGet, ItemSprite, RARITY_TEXT, RarityName, RecipeList, RefRow, Section, humanize } from "@/components/gear-parts";
 import { JobIcon } from "@/components/job-icon";
+import { JsonLd } from "@/components/json-ld";
 import { getComponentById, getComponents, getJob } from "@/lib/data";
+import { breadcrumbJsonLd, componentMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -11,12 +13,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
-  const c = getComponentById(id);
-  if (!c) return {};
-  const title = `${c.name} · Rune Wiki`;
-  const description = `${c.name}, a Component used in Rune gear recipes.`;
-  return { title, description, openGraph: { title, description } };
+  return componentMeta((await params).id);
 }
 
 export default async function ComponentPage({ params }: Props) {
@@ -27,6 +24,12 @@ export default async function ComponentPage({ params }: Props) {
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: job?.name ?? humanize(c.job), path: `/jobs/${c.job}` },
+          { name: c.name, path: `/components/${c.id}` },
+        ])}
+      />
       <div className="flex items-center gap-4">
         <ItemSprite id={c.id} scale={3} />
         <div>

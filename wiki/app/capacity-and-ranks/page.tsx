@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { RarityName, Section } from "@/components/gear-parts";
 import { getCapacity, getGear, getRune } from "@/lib/data";
+import { guideMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Capacity & Ranks",
-  description: "How much a player, a tool or an armor piece can hold, what a Rune costs, and how Ranks and Stacking work.",
-};
+export const metadata: Metadata = guideMeta(
+  "/capacity-and-ranks",
+  "How much a player, a tool or an armor piece can hold, what a Rune costs, and how Ranks and Stacking work.",
+);
 
 const th = "py-2 pr-6 text-left text-xs font-medium text-muted-foreground";
 const td = "py-2.5 pr-6 font-mono";
