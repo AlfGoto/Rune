@@ -37,10 +37,11 @@ public final class BerryHarvestListener implements Listener {
         }
         // The event fires before the block changes: its data is still the grown stage.
         double multiplier = rules.harvestMultiplier(block.getBlockData(), tracker.tags(block));
-        // The plant regrows from scratch: a bone-meal tag must not carry over to the next cycle.
-        tracker.clear(block);
         double xp = action.get().xp() * multiplier;
         if (xp > 0) {
+            // The plant regrows from scratch: a bone-meal tag must not carry over to the next cycle.
+            // Only a Harvest that pays clears it: a 0 XP Harvest (age 2) keeps the tag.
+            tracker.clear(block);
             progress.addJobXp(event.getPlayer().getUniqueId(), action.get().job(), xp);
             if (multiplier >= 1) { // Quests count natural harvests only
                 Bukkit.getPluginManager().callEvent(new JobActionEvent(
