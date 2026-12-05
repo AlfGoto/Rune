@@ -21,10 +21,40 @@ public final class FarmingCrops {
     /** Young crop blocks that bone meal can grow into a {@link #GROWN_PLANTS} block. */
     public static final Set<Material> YOUNG_PLANTS = Set.of(Material.TORCHFLOWER_CROP, Material.PITCHER_CROP);
 
+    /** Fruits a stem grows. A fruit that grew counts; one a player placed is {@code placed} (0). */
+    public static final Set<Material> STEM_FRUITS = Set.of(Material.PUMPKIN, Material.MELON);
+
+    /**
+     * Plants that grow in a stack. Every block that grew above the placed base counts, and breaking one makes the
+     * blocks above it fall (see {@link #fallsWith(Material, Material)}).
+     */
+    public static final Set<Material> STACK_PLANTS =
+            Set.of(Material.SUGAR_CANE, Material.CACTUS, Material.BAMBOO, Material.KELP, Material.KELP_PLANT);
+
     private FarmingCrops() {}
+
+    /** True when {@code above} falls if the {@code broken} block under it is broken (same stack). */
+    public static boolean fallsWith(Material broken, Material above) {
+        if (!STACK_PLANTS.contains(broken) || !STACK_PLANTS.contains(above)) {
+            return false;
+        }
+        boolean kelp = broken == Material.KELP || broken == Material.KELP_PLANT;
+        boolean aboveKelp = above == Material.KELP || above == Material.KELP_PLANT;
+        return kelp ? aboveKelp : broken == above;
+    }
+
+    /** Blocks that gain one block at a time: tagged {@code grown-natural} when they grow. */
+    public static boolean growsOneBlock(Material material) {
+        return STEM_FRUITS.contains(material)
+                || STACK_PLANTS.contains(material) && material != Material.KELP_PLANT;
+    }
 
     /** Every block bone meal can grow for Farming: tagged {@code grown-bonemeal}. */
     public static boolean growsWithBonemeal(Material material) {
-        return AGE_CROPS.contains(material) || GROWN_PLANTS.contains(material) || YOUNG_PLANTS.contains(material);
+        return AGE_CROPS.contains(material)
+                || GROWN_PLANTS.contains(material)
+                || YOUNG_PLANTS.contains(material)
+                || material == Material.KELP
+                || material == Material.BAMBOO;
     }
 }

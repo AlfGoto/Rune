@@ -1,0 +1,51 @@
+package com.alfgoto.rune.gameplay.jobs;
+
+import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
+import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
+import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+
+/**
+ * Cascade breaks (docs/jobs/farming.md): breaking a sugar cane, cactus, bamboo or kelp block makes the blocks above
+ * it fall. The player breaks each of them through {@link MultiBreak}, so every one gives full XP, a Cache roll and
+ * a Mastery count. Blocks that fall by a piston, water, TNT or a villager are not player breaks and give nothing.
+ *
+ * <p>The blocks are broken from the top down, so none of them has a block left above it: a cascade never starts
+ * another one. Sneaking does not stop it: the blocks fall in vanilla anyway.
+ */
+public final class CascadeBreakListener implements Listener {
+
+    private static final int MAX_HEIGHT = 384;
+
+    private final MultiBreak multiBreak;
+
+    public CascadeBreakListener(MultiBreak multiBreak) {
+        this.multiBreak = multiBreak;
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onBlockBreak(RuneBlockBreakEvent event) {
+        Block broken = event.block();
+        if (!FarmingCrops.STACK_PLANTS.contains(broken.getType())) {
+            return;
+        }
+        List<Block> falling = new ArrayList<>();
+        Block above = broken.getRelative(BlockFace.UP);
+        while (falling.size() < MAX_HEIGHT && FarmingCrops.fallsWith(broken.getType(), above.getType())) {
+            falling.add(above);
+            above = above.getRelative(BlockFace.UP);
+        }
+        if (falling.isEmpty()) {
+            return;
+        }
+        Collections.reverse(falling);
+        multiBreak.breakAll(event.player(), falling, item -> true);
+    }
+}

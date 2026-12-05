@@ -131,6 +131,14 @@ jobs:
     COCOA: 0.5
     TORCHFLOWER: 0.5
     PITCHER_PLANT: 1
+    # Farming: stem fruits and stacking plants (per grown block). The placed fruit or base gives 0.
+    PUMPKIN: 1
+    MELON: 1
+    SUGAR_CANE: 1
+    CACTUS: 1
+    BAMBOO: 0.5
+    KELP: 0.5
+    KELP_PLANT: 0.5
     # Woodcutting: plants and leaves
     VINE: 0.05
     NETHER_WART_BLOCK: 0.1
