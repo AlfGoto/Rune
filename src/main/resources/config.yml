@@ -920,20 +920,6 @@ custom-blocks:
     harvest-tier: iron
     # Mining XP (ancient debris gives 60)
     xp: 80
-    # Generation, new chunks only. chance = chance that a chunk has one vein.
-    veins:
-      overworld:
-        min-y: -64
-        max-y: -58
-        chance: 0.08
-        min-size: 1
-        max-size: 3
-      nether:
-        min-y: 8
-        max-y: 22
-        chance: 0.1
-        min-size: 1
-        max-size: 2
 visuals:
   relic-particles:
     # A few vanilla particles around a Relic held in the main hand, seen by nearby players.

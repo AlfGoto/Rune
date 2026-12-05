@@ -14,11 +14,12 @@ A **Custom Block** is a vanilla block in disguise. Two kinds:
 - **The note alone says which block it is.** Nothing is stored. Instrument and powered flag do not matter (the block below or redstone can change them).
 - The resource pack overrides `minecraft:blockstates/note_block.json`: each reserved note points to its own model. Notes 0–19 keep the vanilla model.
 - A reserved note block never changes: no tuning, no sound, no redstone or neighbour update. Explosions do not break it (like ancient debris).
+- Right-clicking it uses the held item as on any other block (a block in hand is placed against it).
 - **Mining:** the game thinks it is a note block (hardness 0.8, axe). While the player mines one, a temporary `block_break_speed` modifier turns that into the Custom Block's time: `pickaxe speed / hardness / 30` with a pickaxe of the right Harvest Tier, `/ 100` and **no drops** otherwise. It stacks with the speed Runes.
 - **Drops:** replaced first (LOWEST), so Fortune and Magnet work on them. Silk Touch leaves Custom Blocks alone.
-- **Item:** a Rune item on a note block base. Placing it puts the Custom Block back, tagged `placed` (no Job XP).
+- **Item:** a Rune item on a **paper** base (not a block item). Right-click on a block: the server places the Custom Block and fires a `BlockPlaceEvent` (protections can refuse it; Block Tracking tags it `placed`, so no Job XP). A note block base was refused: the client predicts the placement and shows a note block for a moment.
 - **Sonars:** a solid marked "ore" counts as an ore for Ore Sense, Echo, Warden Pickaxe and Worldheart (`StoneFamily.isOre(Block)`).
-- **Known limit:** the client plays wood sounds (note block) when mining or walking on it. Fixing it needs the wood sounds muted in the pack and replayed by the server: later, if it bothers players.
+- **Known limit: it sounds like a note block (wood)** when mined, placed or walked on. The client picks sounds from the vanilla block, and the pack can only change a sound for every block that uses it. The only fix: mute every wood sound in the pack, then have the server play them again for every real wood block (hits, breaks, places, footsteps of every player). Possible, but costly and risky: not done (Alfred, 2026-12-05).
 - **Known limit:** a note block a player tuned to 20–24 *before* this change now shows as that Custom Block.
 
 ### 2. Crop: a vanilla crop with a tag
@@ -30,7 +31,8 @@ A **Custom Block** is a vanilla block in disguise. Two kinds:
 - Known limit: a crop broken by something else than a player (trampled, water) drops the vanilla crop's drops.
 
 ### 3. Generation
-- Solids can generate in **new chunks** with a `BlockPopulator` (small clumps, Y range, chance per chunk, in config). Old chunks are never changed.
+- Solids **can** generate in **new chunks** with a `BlockPopulator` (`OreVeins`: small clumps, Y range, chance per chunk). Old chunks are never changed.
+- No Custom Block generates for now (Alfred, 2026-12-05).
 
 ### 4. Code (ADR 0003 families)
 - **Foundations** `foundations.customblocks`: `CustomBlock`, `ReservedNotes`, the `CustomBlocks` service (which Custom Block is at a position) and its guard listener.
@@ -43,7 +45,7 @@ A **Custom Block** is a vanilla block in disguise. Two kinds:
 | Block | Kind | Rules (config `custom-blocks.<id>`) |
 |---|---|---|
 | Golden carrot | crop on carrots | Planted with a golden carrot on farmland, **Farming Level 20**. Grows **×10 slower**. **10 XP** (carrot ×10). Ripe: 2–4 golden carrots; young: its golden carrot back. |
-| Tungsten ore | solid, **note 20** | Epic item. Hardness 10, iron pickaxe or better. **80 Mining XP** (ancient debris 60). Overworld: Y −64 to −58 in deepslate/tuff, 8% of chunks, 1–3 blocks. Nether: Y 8 to 22 in netherrack/basalt/blackstone, 10% of chunks, 1–2 blocks (rarer than ancient debris). Drops itself, like ancient debris. Texture: deepslate iron ore with steel-blue spots. |
+| Tungsten ore | solid, **note 20** | **A test ore** that proves Custom ores work: no world generation, only `/rune give tungsten_ore`. Epic item. Hardness 10, iron pickaxe or better. 80 Mining XP if natural. Drops itself. Texture: deepslate iron ore with steel-blue spots. |
 
 ## Consequences
 - New ores and crops without a client mod.

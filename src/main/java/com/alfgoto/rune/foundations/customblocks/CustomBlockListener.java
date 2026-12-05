@@ -45,8 +45,11 @@ public final class CustomBlockListener implements Listener {
             return;
         }
         if (ReservedNotes.isReserved(noteBlock)) {
-            // A Custom Block is not a note block: no tuning. Placing a block against it still works.
+            // A Custom Block is not a note block: no tuning, and the held item is used as on any other block
+            // (a block in hand is placed against it). ALLOW is needed: with the block use denied, Paper only
+            // uses the item when told so.
             event.setUseInteractedBlock(Event.Result.DENY);
+            event.setUseItemInHand(Event.Result.ALLOW);
             return;
         }
         if (noteBlock.getNote().getId() != ReservedNotes.LAST_VANILLA || !tunes(event.getPlayer())) {

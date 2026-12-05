@@ -47,7 +47,7 @@ public final class CustomBlockRulesModule implements RuneModule {
                 ctx.get(JobProgress.class),
                 items,
                 () -> ThreadLocalRandom.current().nextDouble()));
-        ctx.listen(new CustomPlaceListener(ctx.plugin(), blocks, rules, items));
+        ctx.listen(new CustomPlaceListener(blocks, rules, items));
         // Ore generation: one populator per world, for the worlds already loaded and those loaded later.
         OreVeins veins = ctx.provide(OreVeins.class, new OreVeins(blocks));
         for (World world : ctx.plugin().getServer().getWorlds()) {

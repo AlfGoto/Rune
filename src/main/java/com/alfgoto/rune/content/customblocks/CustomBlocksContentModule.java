@@ -10,8 +10,6 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.customblocks.CropRules;
 import com.alfgoto.rune.gameplay.customblocks.CustomBlockRules;
 import com.alfgoto.rune.gameplay.customblocks.CustomBlockRulesModule;
-import com.alfgoto.rune.gameplay.customblocks.OreVein;
-import com.alfgoto.rune.gameplay.customblocks.OreVeins;
 import com.alfgoto.rune.gameplay.customblocks.SolidRules;
 import com.alfgoto.rune.gameplay.items.HarvestTier;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -22,12 +20,10 @@ import com.alfgoto.rune.gameplay.jobs.BlockActions;
 import com.alfgoto.rune.gameplay.jobs.JobsModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
-import java.util.EnumSet;
 import java.util.Locale;
 import java.util.Set;
 import java.util.logging.Logger;
 import org.bukkit.Material;
-import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.MemoryConfiguration;
 
@@ -63,7 +59,6 @@ public final class CustomBlocksContentModule implements RuneModule {
         CustomBlockRules rules = ctx.get(CustomBlockRules.class);
         BlockActions actions = ctx.get(BlockActions.class);
         ItemRegistry items = ctx.get(ItemRegistry.class);
-        OreVeins veins = ctx.get(OreVeins.class);
 
         // Golden carrot: carrots x10 slower, x10 XP, planted with a golden carrot by a high-level farmer.
         Numbers carrot = new Numbers(root, "golden_carrot", logger);
@@ -79,11 +74,11 @@ public final class CustomBlocksContentModule implements RuneModule {
                 carrot.whole("max-drops", 4, minDrops, 64)));
         actions.registerCustom("golden_carrot", new BlockAction(CoreJobs.FARMING, carrot.positive("xp", 10)));
 
-        // Tungsten ore: a very rare ore near the bedrock, and even rarer than ancient debris in the Nether.
+        // Tungsten ore: a test Custom ore (no world generation for now).
         Numbers tungsten = new Numbers(root, "tungsten_ore", logger);
         blocks.register(CustomBlock.solid("tungsten_ore", TUNGSTEN_NOTE));
-        // A note block underneath, so the item places like a block (then becomes the ore).
-        items.register(new RuneItem("tungsten_ore", Rarity.EPIC, Material.NOTE_BLOCK, "tungsten_ore"));
+        // Paper underneath, like the Finds: not a block item, so the client never shows a note block when placing.
+        items.register(new RuneItem("tungsten_ore", Rarity.EPIC, Material.PAPER, "tungsten_ore"));
         rules.addSolid(new SolidRules(
                 "tungsten_ore",
                 tungsten.positive("hardness", 10),
@@ -91,36 +86,10 @@ public final class CustomBlocksContentModule implements RuneModule {
                 "tungsten_ore",
                 true));
         actions.registerCustom("tungsten_ore", new BlockAction(CoreJobs.MINING, tungsten.positive("xp", 80)));
-        veins.add(vein(tungsten, "overworld", World.Environment.NORMAL,
-                EnumSet.of(Material.DEEPSLATE, Material.TUFF), -64, -58, 0.08, 1, 3));
-        veins.add(vein(tungsten, "nether", World.Environment.NETHER,
-                EnumSet.of(Material.NETHERRACK, Material.BASALT, Material.BLACKSTONE), 8, 22, 0.1, 1, 2));
+        // No world generation (Alfred, 2026-12-05): tungsten only proves that Custom ores work. OreVeins can
+        // generate a solid in new chunks when an ore needs it.
 
         CustomBlockRulesModule.registerOres(blocks, rules);
-    }
-
-    private static OreVein vein(
-            Numbers numbers,
-            String name,
-            World.Environment environment,
-            Set<Material> replaces,
-            int minY,
-            int maxY,
-            double chance,
-            int minSize,
-            int maxSize) {
-        Numbers vein = numbers.child("veins." + name);
-        int low = vein.whole("min-y", minY, -2048, 2048);
-        int size = vein.whole("min-size", minSize, 1, 64);
-        return new OreVein(
-                numbers.id(),
-                environment,
-                replaces,
-                low,
-                vein.whole("max-y", maxY, low, 2048),
-                vein.chance("chance", chance),
-                size,
-                vein.whole("max-size", maxSize, size, 64));
     }
 
     private static HarvestTier tier(String name, Logger logger) {
@@ -138,10 +107,6 @@ public final class CustomBlocksContentModule implements RuneModule {
 
         Numbers(ConfigurationSection root, String id, Logger logger) {
             this(root, id, id, logger);
-        }
-
-        Numbers child(String sub) {
-            return new Numbers(root, id, path + "." + sub, logger);
         }
 
         ConfigurationSection section() {
@@ -170,18 +135,6 @@ public final class CustomBlocksContentModule implements RuneModule {
                 return number.doubleValue();
             }
             error(key, "a number above 0", fallback);
-            return fallback;
-        }
-
-        double chance(String key, double fallback) {
-            Object value = section().get(key);
-            if (value == null) {
-                return fallback;
-            }
-            if (value instanceof Number number && number.doubleValue() >= 0 && number.doubleValue() <= 1) {
-                return number.doubleValue();
-            }
-            error(key, "a number from 0 to 1", fallback);
             return fallback;
         }
 
