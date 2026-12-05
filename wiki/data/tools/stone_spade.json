@@ -50,5 +50,10 @@
     "type": "job_level"
   },
   "upgradesFrom": [],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "copper_shovel",
+      "name": "Copper Shovel"
+    }
+  ]
 }

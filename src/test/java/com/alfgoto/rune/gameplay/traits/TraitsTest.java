@@ -79,6 +79,8 @@ class TraitsTest {
         // Capacity: Uncommon 6, Rare 10 - 2 for Redstone and Breeze.
         assertEquals(6, loadout.capacity(tool("copper_pickaxe")));
         assertEquals(6, loadout.capacity(tool("copper_axe")));
+        assertEquals(Rarity.UNCOMMON, items.get("copper_shovel").rarity());
+        assertEquals(6, loadout.capacity(tool("copper_shovel")));
         assertEquals(8, loadout.capacity(tool("redstone_pickaxe")));
         assertEquals(8, loadout.capacity(tool("breeze_axe")));
     }
@@ -126,7 +128,7 @@ class TraitsTest {
 
     @Test
     void everyCopperModelHasAnItemDefinition() {
-        for (String tool : new String[] {"copper_pickaxe", "copper_axe"}) {
+        for (String tool : new String[] {"copper_pickaxe", "copper_axe", "copper_shovel"}) {
             RuneItem item = items.get(tool);
             for (int stage = 0; stage <= CopperOxidation.LAST_STAGE; stage++) {
                 for (boolean waxed : new boolean[] {false, true}) {
