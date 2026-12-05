@@ -55,13 +55,17 @@ public final class FindDropListener implements Listener {
         if (tracker.has(block, BlockTag.PLACED) || tracker.has(block, BlockTag.FLUID)) {
             return; // player-made blocks never give a Find
         }
-        List<FindDef> candidates = finds.candidates(block.getType(), block.getBiome().getKey().getKey());
+        List<FindDef> candidates = finds.candidates(block.getType(), block.getBiome().getKey().getKey(), block.getY());
         if (candidates.isEmpty()) {
             return;
         }
         double area = event.cause() == BreakCause.EFFECT ? areaMultiplier.getAsDouble() : 1;
         double multiplier = findChance.multiplier(event.player(), event.item());
+        boolean thundering = block.getWorld().isThundering();
         for (FindDef def : candidates) {
+            if (def.thunderstorm() && !thundering) {
+                continue; // e.g. Fulgurite: only in a thunderstorm
+            }
             double chance = FindRoll.chance(def.chance(), multiplier, area);
             if (FindRoll.drops(block.getWorld().getUID(), block.getX(), block.getY(), block.getZ(), def.id(), chance)) {
                 drop(block, def);
