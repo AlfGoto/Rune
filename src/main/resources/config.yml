@@ -131,6 +131,13 @@ jobs:
     COCOA: 0.5
     TORCHFLOWER: 0.5
     PITCHER_PLANT: 1
+    # Farming: berries (right-click Harvest only) and wild plants (a placed one gives 0)
+    SWEET_BERRY_BUSH: 0.5
+    CAVE_VINES: 0.5
+    CAVE_VINES_PLANT: 0.5
+    BROWN_MUSHROOM: 0.5
+    RED_MUSHROOM: 0.5
+    SEA_PICKLE: 0.5
     # Farming: stem fruits and stacking plants (per grown block). The placed fruit or base gives 0.
     PUMPKIN: 1
     MELON: 1

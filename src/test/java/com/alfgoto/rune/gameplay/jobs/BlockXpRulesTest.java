@@ -71,6 +71,43 @@ class BlockXpRulesTest {
     }
 
     @Test
+    void berryBushHarvestNeedsTheLastStageAndBreakingGivesNothing() {
+        MockBukkit.mock();
+        try {
+            Ageable bush = (Ageable) Material.SWEET_BERRY_BUSH.createBlockData();
+            bush.setAge(2);
+            assertEquals(0, rules.harvestMultiplier(bush, Set.of()));
+            bush.setAge(bush.getMaximumAge());
+            assertEquals(1, rules.harvestMultiplier(bush, Set.of(BlockTag.PLACED)));
+            assertEquals(0.25, rules.harvestMultiplier(bush, Set.of(BlockTag.GROWN_BONEMEAL)));
+            assertEquals(0, rules.multiplier(bush, Set.of()));
+        } finally {
+            MockBukkit.unmock();
+        }
+    }
+
+    @Test
+    void glowBerriesCountOnlyWithBerries() {
+        MockBukkit.mock();
+        try {
+            org.bukkit.block.data.type.CaveVines vines =
+                    (org.bukkit.block.data.type.CaveVines) Material.CAVE_VINES.createBlockData();
+            vines.setBerries(false);
+            assertEquals(0, rules.harvestMultiplier(vines, Set.of()));
+            vines.setBerries(true);
+            assertEquals(1, rules.harvestMultiplier(vines, Set.of()));
+        } finally {
+            MockBukkit.unmock();
+        }
+    }
+
+    @Test
+    void placedMushroomGivesNothingAndSpreadOneGivesXp() {
+        assertEquals(0, rules.multiplier(Material.RED_MUSHROOM, Set.of(BlockTag.PLACED)));
+        assertEquals(1, rules.multiplier(Material.RED_MUSHROOM, Set.of(BlockTag.GROWN_NATURAL)));
+    }
+
+    @Test
     void flowerPlantsNeedGrowthNotPlacing() {
         MockBukkit.mock();
         try {

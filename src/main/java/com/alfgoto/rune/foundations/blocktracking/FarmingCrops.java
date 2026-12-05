@@ -31,6 +31,14 @@ public final class FarmingCrops {
     public static final Set<Material> STACK_PLANTS =
             Set.of(Material.SUGAR_CANE, Material.CACTUS, Material.BAMBOO, Material.KELP, Material.KELP_PLANT);
 
+    /** Berry plants harvested by right-click. Breaking one gives 0: only the right-click Harvest counts. */
+    public static final Set<Material> BERRY_PLANTS =
+            Set.of(Material.SWEET_BERRY_BUSH, Material.CAVE_VINES, Material.CAVE_VINES_PLANT);
+
+    /** Wild spreading plants: a placed one gives 0, one that spread or generated gives XP. */
+    public static final Set<Material> WILD_PLANTS =
+            Set.of(Material.BROWN_MUSHROOM, Material.RED_MUSHROOM, Material.SEA_PICKLE);
+
     private FarmingCrops() {}
 
     /** True when {@code above} falls if the {@code broken} block under it is broken (same stack). */
@@ -55,6 +63,7 @@ public final class FarmingCrops {
                 || GROWN_PLANTS.contains(material)
                 || YOUNG_PLANTS.contains(material)
                 || material == Material.KELP
-                || material == Material.BAMBOO;
+                || material == Material.BAMBOO
+                || BERRY_PLANTS.contains(material);
     }
 }

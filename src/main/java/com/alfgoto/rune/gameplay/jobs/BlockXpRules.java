@@ -6,6 +6,7 @@ import java.util.Set;
 import org.bukkit.Material;
 import org.bukkit.block.data.Ageable;
 import org.bukkit.block.data.BlockData;
+import org.bukkit.block.data.type.CaveVines;
 
 /**
  * Anti-exploit rules for block Job XP (docs/design-decisions.md, "Anti-exploit"):
@@ -27,6 +28,9 @@ public final class BlockXpRules {
      */
     public double multiplier(BlockData data, Set<BlockTag> tags) {
         Material material = data.getMaterial();
+        if (FarmingCrops.BERRY_PLANTS.contains(material)) {
+            return 0; // Berries count on right-click only: see harvestMultiplier
+        }
         if (FarmingCrops.AGE_CROPS.contains(material)) {
             if (!(data instanceof Ageable ageable) || ageable.getAge() < ageable.getMaximumAge()) {
                 return 0;
@@ -40,6 +44,23 @@ public final class BlockXpRules {
             return tags.contains(BlockTag.GROWN_NATURAL) ? 1 : 0;
         }
         return multiplier(material, tags);
+    }
+
+    /**
+     * The factor for a right-click Harvest of a berry plant (the exception to {@code placed}, like crops): a sweet
+     * berry bush at its last stage, or a cave vine that has berries. Anything younger gives 0.
+     */
+    public double harvestMultiplier(BlockData data, Set<BlockTag> tags) {
+        boolean grown = switch (data) {
+            case Ageable ageable when data.getMaterial() == Material.SWEET_BERRY_BUSH ->
+                    ageable.getAge() >= ageable.getMaximumAge();
+            case CaveVines vines -> vines.isBerries();
+            default -> false;
+        };
+        if (!grown) {
+            return 0;
+        }
+        return tags.contains(BlockTag.GROWN_BONEMEAL) ? bonemealMultiplier : 1;
     }
 
     /** The factor to apply to a block's base Job XP, given its tags. 0 means no XP. */
