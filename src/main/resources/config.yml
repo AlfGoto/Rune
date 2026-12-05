@@ -847,6 +847,20 @@ finds:
     chance: 0.005
     blocks: [SAND]
     biomes: [beach, snowy_beach, ocean, deep_ocean, cold_ocean, deep_cold_ocean, lukewarm_ocean, deep_lukewarm_ocean, warm_ocean, frozen_ocean, deep_frozen_ocean]
+  # Optional min-y / max-y (block Y, both included) limit a Find by height.
+  amber:
+    chance: 0.000333
+    blocks: [DIRT, PODZOL]
+    biomes: [jungle, sparse_jungle, bamboo_jungle]
+  frost_crystal:
+    chance: 0.000333
+    blocks: [SNOW_BLOCK, SNOW]
+    biomes: [frozen_peaks]
+  fossil:
+    chance: 0.000333
+    blocks: [GRAVEL, CLAY]
+    biomes: []
+    max-y: -1
 resource-pack:
   # Port of the built-in HTTP server that serves the pack. Open it to players (TCP).
   port: 8123

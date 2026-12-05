@@ -55,7 +55,7 @@ public final class FindDropListener implements Listener {
         if (tracker.has(block, BlockTag.PLACED) || tracker.has(block, BlockTag.FLUID)) {
             return; // player-made blocks never give a Find
         }
-        List<FindDef> candidates = finds.candidates(block.getType(), block.getBiome().getKey().getKey());
+        List<FindDef> candidates = finds.candidates(block.getType(), block.getBiome().getKey().getKey(), block.getY());
         if (candidates.isEmpty()) {
             return;
         }

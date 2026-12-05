@@ -11,8 +11,14 @@ import org.bukkit.Material;
  * @param chance chance per natural block dug, from 0 to 1 (1/200 = 0.005)
  * @param blocks the blocks that can drop it
  * @param biomes biome keys (e.g. {@code beach}) the block must be in; empty = anywhere
+ * @param minY lowest block Y that can drop it (inclusive)
+ * @param maxY highest block Y that can drop it (inclusive); -1 = "below Y 0"
  */
-public record FindDef(String id, double chance, Set<Material> blocks, Set<String> biomes) {
+public record FindDef(String id, double chance, Set<Material> blocks, Set<String> biomes, int minY, int maxY) {
+
+    public FindDef(String id, double chance, Set<Material> blocks, Set<String> biomes) {
+        this(id, chance, blocks, biomes, Integer.MIN_VALUE, Integer.MAX_VALUE);
+    }
 
     public FindDef {
         blocks = Set.copyOf(blocks);
@@ -20,7 +26,7 @@ public record FindDef(String id, double chance, Set<Material> blocks, Set<String
     }
 
     /** True when {@code block} at a place with biome key {@code biome} can drop this Find. */
-    public boolean accepts(Material block, String biome) {
-        return blocks.contains(block) && (biomes.isEmpty() || biomes.contains(biome));
+    public boolean accepts(Material block, String biome, int y) {
+        return blocks.contains(block) && (biomes.isEmpty() || biomes.contains(biome)) && y >= minY && y <= maxY;
     }
 }

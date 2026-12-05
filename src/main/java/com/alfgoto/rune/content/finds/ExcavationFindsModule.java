@@ -36,6 +36,9 @@ public final class ExcavationFindsModule implements RuneModule {
         ConfigurationSection config = ctx.plugin().getConfig().getConfigurationSection("finds");
         find(ctx, items, finds, config, "ancient_bone", Rarity.COMMON);
         find(ctx, items, finds, config, "seashell", Rarity.COMMON);
+        find(ctx, items, finds, config, "amber", Rarity.RARE);
+        find(ctx, items, finds, config, "frost_crystal", Rarity.RARE);
+        find(ctx, items, finds, config, "fossil", Rarity.RARE);
     }
 
     private static void find(
@@ -66,6 +69,12 @@ public final class ExcavationFindsModule implements RuneModule {
         for (String biome : section.getStringList("biomes")) {
             biomes.add(biome.toLowerCase(Locale.ROOT));
         }
-        finds.register(new FindDef(id, chance.doubleValue(), blocks, biomes));
+        finds.register(new FindDef(
+                id,
+                chance.doubleValue(),
+                blocks,
+                biomes,
+                section.getInt("min-y", Integer.MIN_VALUE),
+                section.getInt("max-y", Integer.MAX_VALUE)));
     }
 }

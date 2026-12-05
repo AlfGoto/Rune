@@ -43,7 +43,7 @@ Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in
 | Crystallized Soul / Âme cristallisée | Epic | soul sand and soul soil | 1/10,000 |
 
 ### Find engine (built)
-- Config: `finds.area-multiplier` (0.25) and `finds.<id>.chance` (0 to 1), `blocks` (Material names), `biomes` (biome keys, empty = anywhere). Built so far: Ancient Bone (`DIRT`, `GRAVEL`) and Seashell (`SAND` in beach and ocean biomes).
+- Config: `finds.area-multiplier` (0.25) and `finds.<id>.chance` (0 to 1), `blocks` (Material names), `biomes` (biome keys, empty = anywhere). Optional `min-y` / `max-y` (block Y, both included) limit a Find by height. Built so far: Ancient Bone (`DIRT`, `GRAVEL`), Seashell (`SAND` in beach and ocean biomes), Amber (`DIRT`, `PODZOL` in the 3 jungle biomes), Frost Crystal (`SNOW_BLOCK`, `SNOW` in `frozen_peaks`) and Fossil (`GRAVEL`, `CLAY`, `max-y: -1` = below Y 0). The Rare ones are 1/3,000 (`0.000333`).
 - **Pre-decided roll**: `FindRoll` decides from a stable hash of (world, x, y, z, Find id). No random number. Same natural block, same answer, so the Dowser's Shovel can peek. Every roll goes through `FindRoll.drops`.
 - Chance used = base × `find_chance` multiplier × area multiplier. A block that drops at ×0.25 also drops at full chance.
 - `find_chance` Effect (`FindChance.ID`): a percent that stacks (Stacking) from the tool, the worn armor and the player. 50 = ×1.5. No Rune or Trait binds it yet.
