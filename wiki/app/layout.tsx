@@ -4,6 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import { Sidebar } from "@/components/sidebar";
 import { Header } from "@/components/header";
+import { SearchDialog } from "@/components/search-dialog";
 import { getJobs } from "@/lib/data";
 import { shortSha } from "@/lib/sha";
 
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </main>
           </div>
         </div>
+        <SearchDialog />
       </body>
     </html>
   );
