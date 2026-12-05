@@ -1,6 +1,6 @@
 # General Player Runes (2026-11-29, Alfred, #296)
 
-Four new general Player Runes (seven Runes in all). Fit: `PLAYER`. Numbers live in `config.yml` under `runes.<id>` (`base`, `per-rank`, `max-rank`) and are tuned later by playtests. Value at Rank N = base + per-rank x (N - 1).
+General Player Runes (ten Runes in this table; Aegis also has its own section below). Fit: `PLAYER`. Numbers live in `config.yml` under `runes.<id>` (`base`, `per-rank`, `max-rank`) and are tuned later by playtests. Value at Rank N = base + per-rank x (N - 1).
 
 | Id | Effect | Rarity | Base / per Rank | Max Rank |
 |---|---|---|---|---|
@@ -9,6 +9,8 @@ Four new general Player Runes (seven Runes in all). Fit: `PLAYER`. Numbers live 
 | `resistance_fire`, `resistance_blast`, `resistance_projectile`, `resistance_fall` | Less damage of that type | Uncommon | 8% / +8% | 5 (40%) |
 | `swiftness` | Faster movement (`Attribute.MOVEMENT_SPEED`, `MULTIPLY_SCALAR_1`, own key) | Uncommon | 5% / +5% | 5 (25%) |
 | `double_jump` | One extra jump in the air | Epic | 1 jump | 1 |
+| `growth` | Bigger player (`Attribute.SCALE`, see "Growth and Shrink") | Common | +10% / +10% | 150 (x16) |
+| `shrink` | Smaller player (`Attribute.SCALE`) | Common | -10% / -10% | 9 (-90%) |
 
 They have no Job, so Rune Caches can give them with the other general passive Runes. They use their own Rune id as model (textures: `tools/texture-gen/v3/runes.py`). Names and descriptions: `lang/<language>/player_runes.json`.
 
@@ -23,6 +25,27 @@ They have no Job, so Rune Caches can give them with the other general passive Ru
 
 - Transient attribute modifiers with their own keys (`rune:vitality`, `rune:swiftness`), so Swiftness does not fight the held-tool move speed (HeldTraits, Rhythm, Canopy Stride).
 - Set again 10 times a second, on join and on respawn. Removing the Rune (or the armor piece) removes the modifier. Lowering max health clamps current health. Raising it does not heal.
+
+## Growth and Shrink (2026-12-05, Alfred, #457)
+
+Two cosmetic Player Runes that change the player's size. Common. Fit: `PLAYER`.
+
+- One shared transient modifier on `Attribute.SCALE`, key `rune:scale`, `MULTIPLY_SCALAR_1`.
+- Value = Growth total - Shrink total (`Stacking.total` of each). Growth 3 + Shrink 5 = -20%.
+- **Clamped in code**: never below -90% (scale 0.1), never above +1500% (scale 16, the vanilla max of `SCALE`).
+- Growth has no design cap ("it would be funny"). Max Rank 150 is only the technical cap where it reaches x16.
+- In `config.yml` Shrink is a positive number (`base: 10`, `per-rank: 10`); the code subtracts it.
+- **Always on**, no toggle.
+- **Only the size changes**: reach, step height, speed and jump do not follow.
+- Same refresh as Vitality / Swiftness (10 times a second, join, respawn). Removing the Rune removes the modifier.
+- They use the `test_rune` model until a texture exists.
+- Capacity: a Rune costs 1 + (Rank - 1) for Common, and Player Capacity is 40 at most. So **Growth tops out at Rank 40 (x5)** in practice; x16 needs more Capacity (decided: Capacity rules apply to every Rune).
+
+Open (playtests decide, not built):
+
+- Shrink gives a tiny hitbox (PvP, mobs, small gaps). No limit for now.
+- A player who grows inside a cave can get stuck in blocks (maybe suffocate).
+- Not in this version: a toggle, combat rules, reach / step height scaling.
 
 ## Aegis (2026-11-29, Alfred, #312)
 

@@ -1,0 +1,916 @@
+{
+  "fits": [
+    "player"
+  ],
+  "id": "growth",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 150,
+  "name": "Growth",
+  "ranks": [
+    {
+      "capacityCost": 1,
+      "description": "Makes you 10% bigger",
+      "rank": 1,
+      "value": 10
+    },
+    {
+      "capacityCost": 2,
+      "description": "Makes you 20% bigger",
+      "rank": 2,
+      "value": 20
+    },
+    {
+      "capacityCost": 3,
+      "description": "Makes you 30% bigger",
+      "rank": 3,
+      "value": 30
+    },
+    {
+      "capacityCost": 4,
+      "description": "Makes you 40% bigger",
+      "rank": 4,
+      "value": 40
+    },
+    {
+      "capacityCost": 5,
+      "description": "Makes you 50% bigger",
+      "rank": 5,
+      "value": 50
+    },
+    {
+      "capacityCost": 6,
+      "description": "Makes you 60% bigger",
+      "rank": 6,
+      "value": 60
+    },
+    {
+      "capacityCost": 7,
+      "description": "Makes you 70% bigger",
+      "rank": 7,
+      "value": 70
+    },
+    {
+      "capacityCost": 8,
+      "description": "Makes you 80% bigger",
+      "rank": 8,
+      "value": 80
+    },
+    {
+      "capacityCost": 9,
+      "description": "Makes you 90% bigger",
+      "rank": 9,
+      "value": 90
+    },
+    {
+      "capacityCost": 10,
+      "description": "Makes you 100% bigger",
+      "rank": 10,
+      "value": 100
+    },
+    {
+      "capacityCost": 11,
+      "description": "Makes you 110% bigger",
+      "rank": 11,
+      "value": 110
+    },
+    {
+      "capacityCost": 12,
+      "description": "Makes you 120% bigger",
+      "rank": 12,
+      "value": 120
+    },
+    {
+      "capacityCost": 13,
+      "description": "Makes you 130% bigger",
+      "rank": 13,
+      "value": 130
+    },
+    {
+      "capacityCost": 14,
+      "description": "Makes you 140% bigger",
+      "rank": 14,
+      "value": 140
+    },
+    {
+      "capacityCost": 15,
+      "description": "Makes you 150% bigger",
+      "rank": 15,
+      "value": 150
+    },
+    {
+      "capacityCost": 16,
+      "description": "Makes you 160% bigger",
+      "rank": 16,
+      "value": 160
+    },
+    {
+      "capacityCost": 17,
+      "description": "Makes you 170% bigger",
+      "rank": 17,
+      "value": 170
+    },
+    {
+      "capacityCost": 18,
+      "description": "Makes you 180% bigger",
+      "rank": 18,
+      "value": 180
+    },
+    {
+      "capacityCost": 19,
+      "description": "Makes you 190% bigger",
+      "rank": 19,
+      "value": 190
+    },
+    {
+      "capacityCost": 20,
+      "description": "Makes you 200% bigger",
+      "rank": 20,
+      "value": 200
+    },
+    {
+      "capacityCost": 21,
+      "description": "Makes you 210% bigger",
+      "rank": 21,
+      "value": 210
+    },
+    {
+      "capacityCost": 22,
+      "description": "Makes you 220% bigger",
+      "rank": 22,
+      "value": 220
+    },
+    {
+      "capacityCost": 23,
+      "description": "Makes you 230% bigger",
+      "rank": 23,
+      "value": 230
+    },
+    {
+      "capacityCost": 24,
+      "description": "Makes you 240% bigger",
+      "rank": 24,
+      "value": 240
+    },
+    {
+      "capacityCost": 25,
+      "description": "Makes you 250% bigger",
+      "rank": 25,
+      "value": 250
+    },
+    {
+      "capacityCost": 26,
+      "description": "Makes you 260% bigger",
+      "rank": 26,
+      "value": 260
+    },
+    {
+      "capacityCost": 27,
+      "description": "Makes you 270% bigger",
+      "rank": 27,
+      "value": 270
+    },
+    {
+      "capacityCost": 28,
+      "description": "Makes you 280% bigger",
+      "rank": 28,
+      "value": 280
+    },
+    {
+      "capacityCost": 29,
+      "description": "Makes you 290% bigger",
+      "rank": 29,
+      "value": 290
+    },
+    {
+      "capacityCost": 30,
+      "description": "Makes you 300% bigger",
+      "rank": 30,
+      "value": 300
+    },
+    {
+      "capacityCost": 31,
+      "description": "Makes you 310% bigger",
+      "rank": 31,
+      "value": 310
+    },
+    {
+      "capacityCost": 32,
+      "description": "Makes you 320% bigger",
+      "rank": 32,
+      "value": 320
+    },
+    {
+      "capacityCost": 33,
+      "description": "Makes you 330% bigger",
+      "rank": 33,
+      "value": 330
+    },
+    {
+      "capacityCost": 34,
+      "description": "Makes you 340% bigger",
+      "rank": 34,
+      "value": 340
+    },
+    {
+      "capacityCost": 35,
+      "description": "Makes you 350% bigger",
+      "rank": 35,
+      "value": 350
+    },
+    {
+      "capacityCost": 36,
+      "description": "Makes you 360% bigger",
+      "rank": 36,
+      "value": 360
+    },
+    {
+      "capacityCost": 37,
+      "description": "Makes you 370% bigger",
+      "rank": 37,
+      "value": 370
+    },
+    {
+      "capacityCost": 38,
+      "description": "Makes you 380% bigger",
+      "rank": 38,
+      "value": 380
+    },
+    {
+      "capacityCost": 39,
+      "description": "Makes you 390% bigger",
+      "rank": 39,
+      "value": 390
+    },
+    {
+      "capacityCost": 40,
+      "description": "Makes you 400% bigger",
+      "rank": 40,
+      "value": 400
+    },
+    {
+      "capacityCost": 41,
+      "description": "Makes you 410% bigger",
+      "rank": 41,
+      "value": 410
+    },
+    {
+      "capacityCost": 42,
+      "description": "Makes you 420% bigger",
+      "rank": 42,
+      "value": 420
+    },
+    {
+      "capacityCost": 43,
+      "description": "Makes you 430% bigger",
+      "rank": 43,
+      "value": 430
+    },
+    {
+      "capacityCost": 44,
+      "description": "Makes you 440% bigger",
+      "rank": 44,
+      "value": 440
+    },
+    {
+      "capacityCost": 45,
+      "description": "Makes you 450% bigger",
+      "rank": 45,
+      "value": 450
+    },
+    {
+      "capacityCost": 46,
+      "description": "Makes you 460% bigger",
+      "rank": 46,
+      "value": 460
+    },
+    {
+      "capacityCost": 47,
+      "description": "Makes you 470% bigger",
+      "rank": 47,
+      "value": 470
+    },
+    {
+      "capacityCost": 48,
+      "description": "Makes you 480% bigger",
+      "rank": 48,
+      "value": 480
+    },
+    {
+      "capacityCost": 49,
+      "description": "Makes you 490% bigger",
+      "rank": 49,
+      "value": 490
+    },
+    {
+      "capacityCost": 50,
+      "description": "Makes you 500% bigger",
+      "rank": 50,
+      "value": 500
+    },
+    {
+      "capacityCost": 51,
+      "description": "Makes you 510% bigger",
+      "rank": 51,
+      "value": 510
+    },
+    {
+      "capacityCost": 52,
+      "description": "Makes you 520% bigger",
+      "rank": 52,
+      "value": 520
+    },
+    {
+      "capacityCost": 53,
+      "description": "Makes you 530% bigger",
+      "rank": 53,
+      "value": 530
+    },
+    {
+      "capacityCost": 54,
+      "description": "Makes you 540% bigger",
+      "rank": 54,
+      "value": 540
+    },
+    {
+      "capacityCost": 55,
+      "description": "Makes you 550% bigger",
+      "rank": 55,
+      "value": 550
+    },
+    {
+      "capacityCost": 56,
+      "description": "Makes you 560% bigger",
+      "rank": 56,
+      "value": 560
+    },
+    {
+      "capacityCost": 57,
+      "description": "Makes you 570% bigger",
+      "rank": 57,
+      "value": 570
+    },
+    {
+      "capacityCost": 58,
+      "description": "Makes you 580% bigger",
+      "rank": 58,
+      "value": 580
+    },
+    {
+      "capacityCost": 59,
+      "description": "Makes you 590% bigger",
+      "rank": 59,
+      "value": 590
+    },
+    {
+      "capacityCost": 60,
+      "description": "Makes you 600% bigger",
+      "rank": 60,
+      "value": 600
+    },
+    {
+      "capacityCost": 61,
+      "description": "Makes you 610% bigger",
+      "rank": 61,
+      "value": 610
+    },
+    {
+      "capacityCost": 62,
+      "description": "Makes you 620% bigger",
+      "rank": 62,
+      "value": 620
+    },
+    {
+      "capacityCost": 63,
+      "description": "Makes you 630% bigger",
+      "rank": 63,
+      "value": 630
+    },
+    {
+      "capacityCost": 64,
+      "description": "Makes you 640% bigger",
+      "rank": 64,
+      "value": 640
+    },
+    {
+      "capacityCost": 65,
+      "description": "Makes you 650% bigger",
+      "rank": 65,
+      "value": 650
+    },
+    {
+      "capacityCost": 66,
+      "description": "Makes you 660% bigger",
+      "rank": 66,
+      "value": 660
+    },
+    {
+      "capacityCost": 67,
+      "description": "Makes you 670% bigger",
+      "rank": 67,
+      "value": 670
+    },
+    {
+      "capacityCost": 68,
+      "description": "Makes you 680% bigger",
+      "rank": 68,
+      "value": 680
+    },
+    {
+      "capacityCost": 69,
+      "description": "Makes you 690% bigger",
+      "rank": 69,
+      "value": 690
+    },
+    {
+      "capacityCost": 70,
+      "description": "Makes you 700% bigger",
+      "rank": 70,
+      "value": 700
+    },
+    {
+      "capacityCost": 71,
+      "description": "Makes you 710% bigger",
+      "rank": 71,
+      "value": 710
+    },
+    {
+      "capacityCost": 72,
+      "description": "Makes you 720% bigger",
+      "rank": 72,
+      "value": 720
+    },
+    {
+      "capacityCost": 73,
+      "description": "Makes you 730% bigger",
+      "rank": 73,
+      "value": 730
+    },
+    {
+      "capacityCost": 74,
+      "description": "Makes you 740% bigger",
+      "rank": 74,
+      "value": 740
+    },
+    {
+      "capacityCost": 75,
+      "description": "Makes you 750% bigger",
+      "rank": 75,
+      "value": 750
+    },
+    {
+      "capacityCost": 76,
+      "description": "Makes you 760% bigger",
+      "rank": 76,
+      "value": 760
+    },
+    {
+      "capacityCost": 77,
+      "description": "Makes you 770% bigger",
+      "rank": 77,
+      "value": 770
+    },
+    {
+      "capacityCost": 78,
+      "description": "Makes you 780% bigger",
+      "rank": 78,
+      "value": 780
+    },
+    {
+      "capacityCost": 79,
+      "description": "Makes you 790% bigger",
+      "rank": 79,
+      "value": 790
+    },
+    {
+      "capacityCost": 80,
+      "description": "Makes you 800% bigger",
+      "rank": 80,
+      "value": 800
+    },
+    {
+      "capacityCost": 81,
+      "description": "Makes you 810% bigger",
+      "rank": 81,
+      "value": 810
+    },
+    {
+      "capacityCost": 82,
+      "description": "Makes you 820% bigger",
+      "rank": 82,
+      "value": 820
+    },
+    {
+      "capacityCost": 83,
+      "description": "Makes you 830% bigger",
+      "rank": 83,
+      "value": 830
+    },
+    {
+      "capacityCost": 84,
+      "description": "Makes you 840% bigger",
+      "rank": 84,
+      "value": 840
+    },
+    {
+      "capacityCost": 85,
+      "description": "Makes you 850% bigger",
+      "rank": 85,
+      "value": 850
+    },
+    {
+      "capacityCost": 86,
+      "description": "Makes you 860% bigger",
+      "rank": 86,
+      "value": 860
+    },
+    {
+      "capacityCost": 87,
+      "description": "Makes you 870% bigger",
+      "rank": 87,
+      "value": 870
+    },
+    {
+      "capacityCost": 88,
+      "description": "Makes you 880% bigger",
+      "rank": 88,
+      "value": 880
+    },
+    {
+      "capacityCost": 89,
+      "description": "Makes you 890% bigger",
+      "rank": 89,
+      "value": 890
+    },
+    {
+      "capacityCost": 90,
+      "description": "Makes you 900% bigger",
+      "rank": 90,
+      "value": 900
+    },
+    {
+      "capacityCost": 91,
+      "description": "Makes you 910% bigger",
+      "rank": 91,
+      "value": 910
+    },
+    {
+      "capacityCost": 92,
+      "description": "Makes you 920% bigger",
+      "rank": 92,
+      "value": 920
+    },
+    {
+      "capacityCost": 93,
+      "description": "Makes you 930% bigger",
+      "rank": 93,
+      "value": 930
+    },
+    {
+      "capacityCost": 94,
+      "description": "Makes you 940% bigger",
+      "rank": 94,
+      "value": 940
+    },
+    {
+      "capacityCost": 95,
+      "description": "Makes you 950% bigger",
+      "rank": 95,
+      "value": 950
+    },
+    {
+      "capacityCost": 96,
+      "description": "Makes you 960% bigger",
+      "rank": 96,
+      "value": 960
+    },
+    {
+      "capacityCost": 97,
+      "description": "Makes you 970% bigger",
+      "rank": 97,
+      "value": 970
+    },
+    {
+      "capacityCost": 98,
+      "description": "Makes you 980% bigger",
+      "rank": 98,
+      "value": 980
+    },
+    {
+      "capacityCost": 99,
+      "description": "Makes you 990% bigger",
+      "rank": 99,
+      "value": 990
+    },
+    {
+      "capacityCost": 100,
+      "description": "Makes you 1000% bigger",
+      "rank": 100,
+      "value": 1000
+    },
+    {
+      "capacityCost": 101,
+      "description": "Makes you 1010% bigger",
+      "rank": 101,
+      "value": 1010
+    },
+    {
+      "capacityCost": 102,
+      "description": "Makes you 1020% bigger",
+      "rank": 102,
+      "value": 1020
+    },
+    {
+      "capacityCost": 103,
+      "description": "Makes you 1030% bigger",
+      "rank": 103,
+      "value": 1030
+    },
+    {
+      "capacityCost": 104,
+      "description": "Makes you 1040% bigger",
+      "rank": 104,
+      "value": 1040
+    },
+    {
+      "capacityCost": 105,
+      "description": "Makes you 1050% bigger",
+      "rank": 105,
+      "value": 1050
+    },
+    {
+      "capacityCost": 106,
+      "description": "Makes you 1060% bigger",
+      "rank": 106,
+      "value": 1060
+    },
+    {
+      "capacityCost": 107,
+      "description": "Makes you 1070% bigger",
+      "rank": 107,
+      "value": 1070
+    },
+    {
+      "capacityCost": 108,
+      "description": "Makes you 1080% bigger",
+      "rank": 108,
+      "value": 1080
+    },
+    {
+      "capacityCost": 109,
+      "description": "Makes you 1090% bigger",
+      "rank": 109,
+      "value": 1090
+    },
+    {
+      "capacityCost": 110,
+      "description": "Makes you 1100% bigger",
+      "rank": 110,
+      "value": 1100
+    },
+    {
+      "capacityCost": 111,
+      "description": "Makes you 1110% bigger",
+      "rank": 111,
+      "value": 1110
+    },
+    {
+      "capacityCost": 112,
+      "description": "Makes you 1120% bigger",
+      "rank": 112,
+      "value": 1120
+    },
+    {
+      "capacityCost": 113,
+      "description": "Makes you 1130% bigger",
+      "rank": 113,
+      "value": 1130
+    },
+    {
+      "capacityCost": 114,
+      "description": "Makes you 1140% bigger",
+      "rank": 114,
+      "value": 1140
+    },
+    {
+      "capacityCost": 115,
+      "description": "Makes you 1150% bigger",
+      "rank": 115,
+      "value": 1150
+    },
+    {
+      "capacityCost": 116,
+      "description": "Makes you 1160% bigger",
+      "rank": 116,
+      "value": 1160
+    },
+    {
+      "capacityCost": 117,
+      "description": "Makes you 1170% bigger",
+      "rank": 117,
+      "value": 1170
+    },
+    {
+      "capacityCost": 118,
+      "description": "Makes you 1180% bigger",
+      "rank": 118,
+      "value": 1180
+    },
+    {
+      "capacityCost": 119,
+      "description": "Makes you 1190% bigger",
+      "rank": 119,
+      "value": 1190
+    },
+    {
+      "capacityCost": 120,
+      "description": "Makes you 1200% bigger",
+      "rank": 120,
+      "value": 1200
+    },
+    {
+      "capacityCost": 121,
+      "description": "Makes you 1210% bigger",
+      "rank": 121,
+      "value": 1210
+    },
+    {
+      "capacityCost": 122,
+      "description": "Makes you 1220% bigger",
+      "rank": 122,
+      "value": 1220
+    },
+    {
+      "capacityCost": 123,
+      "description": "Makes you 1230% bigger",
+      "rank": 123,
+      "value": 1230
+    },
+    {
+      "capacityCost": 124,
+      "description": "Makes you 1240% bigger",
+      "rank": 124,
+      "value": 1240
+    },
+    {
+      "capacityCost": 125,
+      "description": "Makes you 1250% bigger",
+      "rank": 125,
+      "value": 1250
+    },
+    {
+      "capacityCost": 126,
+      "description": "Makes you 1260% bigger",
+      "rank": 126,
+      "value": 1260
+    },
+    {
+      "capacityCost": 127,
+      "description": "Makes you 1270% bigger",
+      "rank": 127,
+      "value": 1270
+    },
+    {
+      "capacityCost": 128,
+      "description": "Makes you 1280% bigger",
+      "rank": 128,
+      "value": 1280
+    },
+    {
+      "capacityCost": 129,
+      "description": "Makes you 1290% bigger",
+      "rank": 129,
+      "value": 1290
+    },
+    {
+      "capacityCost": 130,
+      "description": "Makes you 1300% bigger",
+      "rank": 130,
+      "value": 1300
+    },
+    {
+      "capacityCost": 131,
+      "description": "Makes you 1310% bigger",
+      "rank": 131,
+      "value": 1310
+    },
+    {
+      "capacityCost": 132,
+      "description": "Makes you 1320% bigger",
+      "rank": 132,
+      "value": 1320
+    },
+    {
+      "capacityCost": 133,
+      "description": "Makes you 1330% bigger",
+      "rank": 133,
+      "value": 1330
+    },
+    {
+      "capacityCost": 134,
+      "description": "Makes you 1340% bigger",
+      "rank": 134,
+      "value": 1340
+    },
+    {
+      "capacityCost": 135,
+      "description": "Makes you 1350% bigger",
+      "rank": 135,
+      "value": 1350
+    },
+    {
+      "capacityCost": 136,
+      "description": "Makes you 1360% bigger",
+      "rank": 136,
+      "value": 1360
+    },
+    {
+      "capacityCost": 137,
+      "description": "Makes you 1370% bigger",
+      "rank": 137,
+      "value": 1370
+    },
+    {
+      "capacityCost": 138,
+      "description": "Makes you 1380% bigger",
+      "rank": 138,
+      "value": 1380
+    },
+    {
+      "capacityCost": 139,
+      "description": "Makes you 1390% bigger",
+      "rank": 139,
+      "value": 1390
+    },
+    {
+      "capacityCost": 140,
+      "description": "Makes you 1400% bigger",
+      "rank": 140,
+      "value": 1400
+    },
+    {
+      "capacityCost": 141,
+      "description": "Makes you 1410% bigger",
+      "rank": 141,
+      "value": 1410
+    },
+    {
+      "capacityCost": 142,
+      "description": "Makes you 1420% bigger",
+      "rank": 142,
+      "value": 1420
+    },
+    {
+      "capacityCost": 143,
+      "description": "Makes you 1430% bigger",
+      "rank": 143,
+      "value": 1430
+    },
+    {
+      "capacityCost": 144,
+      "description": "Makes you 1440% bigger",
+      "rank": 144,
+      "value": 1440
+    },
+    {
+      "capacityCost": 145,
+      "description": "Makes you 1450% bigger",
+      "rank": 145,
+      "value": 1450
+    },
+    {
+      "capacityCost": 146,
+      "description": "Makes you 1460% bigger",
+      "rank": 146,
+      "value": 1460
+    },
+    {
+      "capacityCost": 147,
+      "description": "Makes you 1470% bigger",
+      "rank": 147,
+      "value": 1470
+    },
+    {
+      "capacityCost": 148,
+      "description": "Makes you 1480% bigger",
+      "rank": 148,
+      "value": 1480
+    },
+    {
+      "capacityCost": 149,
+      "description": "Makes you 1490% bigger",
+      "rank": 149,
+      "value": 1490
+    },
+    {
+      "capacityCost": 150,
+      "description": "Makes you 1500% bigger",
+      "rank": 150,
+      "value": 1500
+    }
+  ],
+  "rarity": "common",
+  "sources": {
+    "cacheRarity": "common"
+  }
+}

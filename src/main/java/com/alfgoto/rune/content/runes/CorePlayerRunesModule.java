@@ -23,7 +23,8 @@ import java.util.Set;
 import org.bukkit.Material;
 
 /**
- * The general Player Runes of docs/player-runes.md: Vitality, the four Resistances, Swiftness and Double Jump.
+ * The general Player Runes of docs/player-runes.md: Vitality, Aegis, the four Resistances, Swiftness,
+ * Double Jump, Growth and Shrink.
  * They fit the player only ({@link Fit#PLAYER}), so Rune Armor never takes them. Numbers
  * (base, per-rank, max-rank) are in config.yml under {@code runes.<id>}; the effects run in
  * {@code gameplay.playerrunes}. They have no Job, so Rune Caches can give them with the other general passive
@@ -51,6 +52,8 @@ public final class CorePlayerRunesModule implements RuneModule {
         // Runes (no Job) until the Agility Job exists, and will move there then.
         register(ctx, runes, effects, PlayerRuneIds.SWIFTNESS, Rarity.UNCOMMON);
         register(ctx, runes, effects, PlayerRuneIds.DOUBLE_JUMP, Rarity.EPIC); // Agility Rune too, see above
+        register(ctx, runes, effects, PlayerRuneIds.GROWTH, Rarity.COMMON);
+        register(ctx, runes, effects, PlayerRuneIds.SHRINK, Rarity.COMMON);
     }
 
     private static void register(RuneContext ctx, RuneRegistry runes, EffectRegistry effects, String id, Rarity rarity) {

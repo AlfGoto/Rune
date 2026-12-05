@@ -1,0 +1,70 @@
+{
+  "fits": [
+    "player"
+  ],
+  "id": "shrink",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 9,
+  "name": "Shrink",
+  "ranks": [
+    {
+      "capacityCost": 1,
+      "description": "Makes you 10% smaller",
+      "rank": 1,
+      "value": 10
+    },
+    {
+      "capacityCost": 2,
+      "description": "Makes you 20% smaller",
+      "rank": 2,
+      "value": 20
+    },
+    {
+      "capacityCost": 3,
+      "description": "Makes you 30% smaller",
+      "rank": 3,
+      "value": 30
+    },
+    {
+      "capacityCost": 4,
+      "description": "Makes you 40% smaller",
+      "rank": 4,
+      "value": 40
+    },
+    {
+      "capacityCost": 5,
+      "description": "Makes you 50% smaller",
+      "rank": 5,
+      "value": 50
+    },
+    {
+      "capacityCost": 6,
+      "description": "Makes you 60% smaller",
+      "rank": 6,
+      "value": 60
+    },
+    {
+      "capacityCost": 7,
+      "description": "Makes you 70% smaller",
+      "rank": 7,
+      "value": 70
+    },
+    {
+      "capacityCost": 8,
+      "description": "Makes you 80% smaller",
+      "rank": 8,
+      "value": 80
+    },
+    {
+      "capacityCost": 9,
+      "description": "Makes you 90% smaller",
+      "rank": 9,
+      "value": 90
+    }
+  ],
+  "rarity": "common",
+  "sources": {
+    "cacheRarity": "common"
+  }
+}
