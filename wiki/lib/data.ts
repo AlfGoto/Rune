@@ -40,6 +40,7 @@ export const JOB_TOOL: Record<string, { fit: string; plural: string }> = {
   mining: { fit: "pickaxe", plural: "pickaxes" },
   woodcutting: { fit: "axe", plural: "axes" },
   farming: { fit: "hoe", plural: "hoes" },
+  excavation: { fit: "shovel", plural: "shovels" },
 };
 
 export function getJob(id: string): JobDetail | undefined {

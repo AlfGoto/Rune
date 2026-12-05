@@ -35,7 +35,7 @@ function blockName(key: string) {
 /** The Job's XP rules in plain sentences. */
 function goodToKnow(job: JobDetail): string[] {
   const lines = [
-    "Only blocks you break yourself give Job XP. Explosions you did not cause give none.",
+    "Only blocks you break yourself give Job XP. Explosions (TNT, creepers) give none.",
     "Blocks you placed give no XP. Blocks made by water or lava give none, except obsidian.",
   ];
   if (job.id === "farming") lines.push("A crop gives XP when it has grown, not when you planted it.");
