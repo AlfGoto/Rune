@@ -31,6 +31,7 @@ public final class JobsModule implements RuneModule {
                 rules,
                 ctx.get(BlockTracker.class),
                 progress));
+        ctx.listen(new BerryHarvestListener(blockActions, rules, ctx.get(BlockTracker.class), progress));
         // The commands read the registry when they run, so Jobs added later by content show up.
         ctx.subcommand(new XpSubcommand(jobs.registry(), progress));
         ctx.subcommand(new LevelSubcommand(jobs.registry(), progress));

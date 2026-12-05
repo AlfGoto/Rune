@@ -13,7 +13,8 @@ public final class FarmingCrops {
             Material.POTATOES,
             Material.BEETROOTS,
             Material.NETHER_WART,
-            Material.COCOA);
+            Material.COCOA,
+            Material.SWEET_BERRY_BUSH);
 
     /** Plants whose grown form is its own block (they have a young crop block before). */
     public static final Set<Material> GROWN_PLANTS = Set.of(Material.TORCHFLOWER, Material.PITCHER_PLANT);
@@ -31,7 +32,23 @@ public final class FarmingCrops {
     public static final Set<Material> STACK_PLANTS =
             Set.of(Material.SUGAR_CANE, Material.CACTUS, Material.BAMBOO, Material.KELP, Material.KELP_PLANT);
 
+    /** Berry plants harvested by right-click. Breaking one gives 0: only the right-click Harvest counts. */
+    public static final Set<Material> BERRY_PLANTS =
+            Set.of(Material.SWEET_BERRY_BUSH, Material.CAVE_VINES, Material.CAVE_VINES_PLANT);
+
+    /** Wild spreading plants: a placed one gives 0, one that spread or generated gives XP. */
+    public static final Set<Material> WILD_PLANTS =
+            Set.of(Material.BROWN_MUSHROOM, Material.RED_MUSHROOM, Material.SEA_PICKLE);
+
     private FarmingCrops() {}
+
+    /** True for every crop block that gives Job XP when harvested (not a young plant, which gives 0). */
+    public static boolean isCrop(Material material) {
+        return AGE_CROPS.contains(material)
+                || GROWN_PLANTS.contains(material)
+                || STEM_FRUITS.contains(material)
+                || STACK_PLANTS.contains(material);
+    }
 
     /** True when {@code above} falls if the {@code broken} block under it is broken (same stack). */
     public static boolean fallsWith(Material broken, Material above) {
@@ -55,6 +72,7 @@ public final class FarmingCrops {
                 || GROWN_PLANTS.contains(material)
                 || YOUNG_PLANTS.contains(material)
                 || material == Material.KELP
-                || material == Material.BAMBOO;
+                || material == Material.BAMBOO
+                || BERRY_PLANTS.contains(material);
     }
 }

@@ -16,8 +16,9 @@ Terms are defined in `../../CONTEXT.md`. Every number lives in config and will b
 - **Sneaking harvests one block** (decision #310): every area effect below does nothing while sneaking.
 - Tilling farmland, planting and wax/hoe actions give no XP.
 - **Cooking is not part of Farming** (decided 2026-11-29). It has no Job for now.
-- **Wild plants count only when they become harvestable** (berries, nether wart, mushrooms, kelp, sea pickles, torchflower, pitcher plant). Flowers, grass and ferns give 0. Vines stay with Woodcutting.
+- **Wild plants count only when they become harvestable** (berries, nether wart, mushrooms, kelp, sea pickles, torchflower, pitcher plant). Flowers, grass and ferns give 0. Regular vines stay with Woodcutting; cave vines are berries (Farming).
 - **Berry bushes**: a right-click harvest of a fully grown bush (last stage) is one Harvest. The bush then goes back to an early stage and regrows, so each regrow cycle gives one Harvest. A right-click on a young bush gives nothing.
+- Built: a berry Harvest is `PlayerHarvestBlockEvent` (right-click). Sweet berry bush at age 3 = 0.5 XP; age 2 also yields berries in vanilla but gives 0. Cave vines with berries = 0.5. **Breaking** a berry plant gives 0. A Harvest that gives XP clears the tag, so each regrow cycle starts clean. Bone-meal-grown berries are ×0.25. Brown and red mushrooms and sea pickles: a placed one gives 0; one that spread, generated or grew gives 0.5 (XP in `jobs.block-xp`).
 - Account Rate: **1.0** (same as Mining; growing takes waiting time).
 - **Hoes also mine** (decided by Alfred, 2026-11-29): a hoe breaks the vanilla hoe blocks (hay bales, dried kelp blocks, leaves, nether and warped wart blocks, shroomlight, sculk, moss, sponge, target blocks) and is the right tool for the slow crops (pumpkin, melon, cocoa, cactus, bamboo). So **speed Traits, Haste and Momentum are useful on hoes**. These blocks keep their own Job's XP (leaves, wart blocks, shroomlight → Woodcutting; the rest 0). Only the Harvest gives Farming XP.
 
@@ -56,9 +57,9 @@ Default by Harvest Tier, overridable per hoe. Damage and attack speed follow van
 | diamond-tier (Rare) | 8 | 1,561 |
 | Epic / Legendary | 12 | 2,031 |
 
-Built (speed and durability reuse `tools.speed-by-tier` and `tools.durability-by-tier`; config `tools.hoe-damage` = 1, `tools.hoe-attack-speed-by-tier` = [2, 3, 4], Epic and Legendary use the diamond attack speed). Damage and attack speed are set on every hoe as item attributes. The hoe kind mines the vanilla hoe tag plus pumpkin, melon, cocoa, cactus and bamboo at its speed. Hoes take the Haste, Sturdy, Fortune, Magnet, Smelt and Cache Hunter Runes (not Silk Touch). Hoes have no Mastery yet.
-
 First hoes (config `traits.flint_hoe`, `traits.stone_hoe`): Flint Hoe = +15% chance of +1 drop (Fortune), 10% slower. Stone Hoe = 15% faster, durability 100. Recipes (hoe shape, head on top, two sticks below): Flint `FF/ S/ S` (2 flint + 2 sticks), Stone `CCF/ S / S ` (2 cobblestone + 1 flint + 2 sticks). Unlock: Farming 2. The Unlock Tree Farming line uses the Reaper's Hoe model as its icon.
+
+Copper Hoe (Farming 4, Upgrade of the Stone Hoe, Runes carry over): Uncommon, stone tier, Capacity 6, `CopperOxidation` like the Copper Pickaxe (300 crops per stage, config `tools.copper`, haste 0 / +10 / +20 / +30%, wax with a honeycomb). Only a Harvest counts (a crop at full growth; bone-meal ×0.25). Recipe (Claude's grid, same shape as the other Copper tools): `CCC` / `HS ` (C = copper ingot, H = Reinforced Handle, S = Stone Hoe).
 
 ## Mastery (proposed by Claude)
 +1 Capacity every **2,000 crops harvested** with the hoe (those that gave full XP; bone-meal ones count ×0.25), up to +75% of base Capacity. The Gourd Cleaver counts every 500 pumpkins and melons.
@@ -151,7 +152,7 @@ Components are shared with every Job (see `mining.md`). **No custom Find items: 
 | Eden (Fused) | Harvest Moon + Verdant Heart + 2 Legendary Cores + 4 netherite blocks + 2 beacons + 1 heavy core + 1 enchanted golden apple |
 
 ## Farming Runes
-Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fortune, Magnet, Smelt, Cache Hunter. Silk Touch does not fit hoes (nothing to change on crops). Fortune and Smelt only work on a mature crop (the `placed` check is replaced by the growth rule above). Haste speeds up the hoe blocks and slow crops (see Scope). The Gourd Cleaver takes the axe Fits.
+Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fortune, Magnet, Smelt, Cache Hunter. Silk Touch does not fit hoes (nothing to change on crops). Fortune and Smelt only work on a mature crop (the `placed` check is replaced by the growth rule above). A bone-meal crop (tag `grown-bonemeal`) gets neither, like its ×0.25 XP. Haste speeds up the hoe blocks and slow crops (see Scope). The Gourd Cleaver takes the axe Fits.
 
 **Area rules, shared by every effect below**: only **mature** crops are harvested, young crops are never touched or trampled; every block gives full XP, a Cache roll and a Mastery count; each crop harvested by an area effect is replanted when the hoe carries **Replant**; sneaking harvests one block.
 
