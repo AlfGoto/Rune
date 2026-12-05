@@ -22,13 +22,13 @@ export default function CapacityPage() {
   const ranks = [1, 2, 3, 4, 5];
   const cost = (base: number, rank: number) => base + cap.runeCostPerRank * (rank - 1);
 
-  // Stacking example: the Smelt Rune at its top Rank plus the smelt chance of the Fiery Pickaxe Trait.
+  // Stacking example: the Smelt Rune at its top Rank plus the smelt chance of the Worldpick Trait.
   const smelt = getRune("smelt");
   const smeltTop = smelt?.ranks[smelt.ranks.length - 1];
-  const fiery = getGear().find((g) => g.id === "worldpick");
-  const traitChance = Number(fiery?.trait.description.match(/(\d+)% smelt chance/)?.[1]);
+  const worldpick = getGear().find((g) => g.id === "worldpick");
+  const traitChance = Number(worldpick?.trait.description.match(/(\d+)% smelt chance/)?.[1]);
   const total = (smeltTop?.value ?? 0) + traitChance;
-  const example = smelt && smeltTop?.value != null && fiery && traitChance > 0 && total > 100;
+  const example = smelt && smeltTop?.value != null && worldpick && traitChance > 0 && total > 100;
 
   return (
     <>
@@ -143,7 +143,7 @@ export default function CapacityPage() {
             <span className="font-medium">Example:</span> {smelt.name} at Rank {smelt.ranks.length} gives {smeltTop.value}%
             to smelt. A{" "}
             <Link href="/gear/worldpick" className="text-link hover:underline">
-              {fiery.name}
+              {worldpick.name}
             </Link>{" "}
             adds {traitChance}% from its Trait. That is {total}%: the pickaxe always smelts once, and has a {total - 100}%
             chance to smelt the result again.

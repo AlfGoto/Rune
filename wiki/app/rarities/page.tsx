@@ -14,7 +14,7 @@ const SENTENCE: Record<string, string> = {
   common: "The starting point. Cheap gear and simple Runes, everywhere in the early game.",
   uncommon: "A real step up. Better tools, more room for Runes and the first useful effects.",
   rare: "Strong gear and Runes. Tools mine like diamond and hold a full Loadout.",
-  epic: "Late-game gear and powerful Runes. Epic Quests only start once a Job has some levels.",
+  epic: "Late-game gear and powerful Runes.",
   legendary: "Game-changing effects. The best gear, the biggest Caches and the hardest Quests.",
 };
 
