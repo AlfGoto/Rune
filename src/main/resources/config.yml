@@ -719,6 +719,9 @@ traits:
   stone_spade:
     faster_percent: 15
     durability: 100
+  # Ironbound Shovel: durability = max durability (iron tier default is 250)
+  ironbound_shovel:
+    durability: 500
   # Flint Hoe: fortune = % chance of +1 drop, slower_percent = % slower mining
   flint_hoe:
     fortune: 15
@@ -855,6 +858,20 @@ finds:
     chance: 0.00125
     blocks: [PODZOL]
     biomes: [taiga, snowy_taiga, old_growth_pine_taiga, old_growth_spruce_taiga, dark_forest]
+  # Optional min-y / max-y (block Y, both included) limit a Find by height.
+  amber:
+    chance: 0.000333
+    blocks: [DIRT, PODZOL]
+    biomes: [jungle, sparse_jungle, bamboo_jungle]
+  frost_crystal:
+    chance: 0.000333
+    blocks: [SNOW_BLOCK, SNOW]
+    biomes: [frozen_peaks]
+  fossil:
+    chance: 0.000333
+    blocks: [GRAVEL, CLAY]
+    biomes: []
+    max-y: -1
   fulgurite:
     chance: 0.000333333
     blocks: [SAND, RED_SAND]
