@@ -1,9 +1,22 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JobArmor, JobTools } from "@/components/job-gear";
 import { JobIcon } from "@/components/job-icon";
 import { JobRunes, type RuneRow } from "@/components/job-runes";
-import { JOB_TOOL, getJob, getJobGearCounts, getJobRunes, getJobs, type JobDetail, type Rune } from "@/lib/data";
+import { JobTabs, type JobTab } from "@/components/job-tabs";
+import {
+  JOB_TOOL,
+  getJob,
+  getJobArmor,
+  getJobGearCounts,
+  getJobRunes,
+  getJobTools,
+  getJobs,
+  type JobDetail,
+  type Rune,
+} from "@/lib/data";
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function generateStaticParams() {
   return getJobs().map((j) => ({ id: j.id }));
@@ -87,34 +100,33 @@ export default async function JobPage({ params }: { params: Promise<{ id: string
     fits: r.fits,
   }));
 
+  const toolRows = getJobTools(job.id);
+  const armorRows = getJobArmor(job.id);
+  const tabs: JobTab[] = [{ id: "runes", label: "Runes", content: <JobRunes runes={rows} /> }];
+  if (tool && toolRows.length > 0) {
+    tabs.push({ id: tool.plural, label: cap(tool.plural), content: <JobTools tools={toolRows} /> });
+  }
+  if (armorRows.length > 0) tabs.push({ id: "armor", label: "Armor", content: <JobArmor armor={armorRows} /> });
+
   return (
     <>
       {header}
       {job.description && <p className="mt-3 max-w-2xl text-base text-muted-foreground">{job.description}</p>}
       <p className="mt-2 font-mono text-sm text-muted-foreground">{counts.join(" · ")}</p>
 
-      {/* Only the Runes tab exists for now; the other tabs come with their tickets. */}
-      <nav aria-label="Job tabs" className="mt-8 flex gap-6 border-b">
-        <Link
-          href={`/jobs/${job.id}`}
-          aria-current="page"
-          className="-mb-px border-b-2 border-foreground pb-2 text-sm font-medium"
-        >
-          Runes
-        </Link>
-      </nav>
-
-      <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_260px]">
-        <JobRunes runes={rows} />
-        <aside>
-          <h2 className="text-xl font-semibold">Good to know</h2>
-          <div className="mt-3 space-y-3 text-sm text-muted-foreground">
-            {goodToKnow(job).map((line) => (
-              <p key={line}>{line}</p>
-            ))}
-          </div>
-        </aside>
-      </div>
+      <JobTabs
+        tabs={tabs}
+        aside={
+          <aside>
+            <h2 className="text-xl font-semibold">Good to know</h2>
+            <div className="mt-3 space-y-3 text-sm text-muted-foreground">
+              {goodToKnow(job).map((line) => (
+                <p key={line}>{line}</p>
+              ))}
+            </div>
+          </aside>
+        }
+      />
     </>
   );
 }

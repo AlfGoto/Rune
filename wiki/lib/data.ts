@@ -165,6 +165,16 @@ export function getGearById(id: string): Gear | undefined {
   return getGear().find((g) => g.id === id);
 }
 
+/** The Job's Rune Tools / Rune Armor pieces, sorted by Rarity then name. */
+function jobGear(jobId: string, kind: "tool" | "armor"): Gear[] {
+  return getGear()
+    .filter((g) => g.job === jobId && g.kind === kind)
+    .sort((a, b) => RARITY_IDS.indexOf(a.rarity) - RARITY_IDS.indexOf(b.rarity) || a.name.localeCompare(b.name));
+}
+
+export const getJobTools = (jobId: string) => jobGear(jobId, "tool");
+export const getJobArmor = (jobId: string) => jobGear(jobId, "armor");
+
 /** Every Component, sorted by name. */
 export function getComponents(): Component[] {
   return readDir<Component>("components").sort((a, b) => a.name.localeCompare(b.name));
