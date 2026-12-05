@@ -1,6 +1,6 @@
 # General Player Runes (2026-11-29, Alfred, #296)
 
-Six new general Player Runes (nine Runes in all). Fit: `PLAYER`. Numbers live in `config.yml` under `runes.<id>` (`base`, `per-rank`, `max-rank`) and are tuned later by playtests. Value at Rank N = base + per-rank x (N - 1).
+General Player Runes (ten Runes in this table; Aegis also has its own section below). Fit: `PLAYER`. Numbers live in `config.yml` under `runes.<id>` (`base`, `per-rank`, `max-rank`) and are tuned later by playtests. Value at Rank N = base + per-rank x (N - 1).
 
 | Id | Effect | Rarity | Base / per Rank | Max Rank |
 |---|---|---|---|---|
