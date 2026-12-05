@@ -46,9 +46,16 @@ public final class SpeedRunesModule implements RuneModule {
             "emerald", Set.of(Material.EMERALD_ORE, Material.DEEPSLATE_EMERALD_ORE)));
 
     /** Affinity places: the Places that exist today (see CorePlaces). More come with their Places. */
-    static final List<String> PLACES = List.of(
-            "lush_caves", "taiga", "birch_forest", "dappled_forest", "jungle", "swamp", "pale_garden", "end",
-            "crimson_forest", "warped_forest", "savanna", "cherry_grove", "mineshaft", "deep_dark");
+    /** Excavation Places: their Affinity fits shovels only (docs/jobs/excavation.md). */
+    static final List<String> SHOVEL_PLACES = List.of("beach", "desert", "frozen_peaks", "soul_sand_valley");
+
+    static final List<String> PLACES = java.util.stream.Stream.concat(
+                    java.util.stream.Stream.of(
+                            "lush_caves", "taiga", "birch_forest", "dappled_forest", "jungle", "swamp",
+                            "pale_garden", "end", "crimson_forest", "warped_forest", "savanna", "cherry_grove",
+                            "mineshaft", "deep_dark"),
+                    SHOVEL_PLACES.stream())
+            .toList();
 
     /**
      * Woodcutting Places (forests, swamp, Pale Garden, End): their Affinity fits axes only. Other Places fit
@@ -113,12 +120,22 @@ public final class SpeedRunesModule implements RuneModule {
                     Rarity.UNCOMMON,
                     config.affinityPerRank(),
                     config.affinityMaxRank(),
-                    FOREST_PLACES.contains(place) ? Set.of(Fit.AXE) : Set.of(Fit.PICKAXE),
+                    affinityFits(place),
                     "affinity",
                     "rune.place." + place);
         }
 
         deepstride(ctx, runes, effects, speed);
+    }
+
+    /** Every older Affinity also fits shovels; the Excavation Places fit shovels only. */
+    private static Set<Fit> affinityFits(String place) {
+        if (SHOVEL_PLACES.contains(place)) {
+            return Set.of(Fit.SHOVEL);
+        }
+        return FOREST_PLACES.contains(place)
+                ? Set.of(Fit.AXE, Fit.SHOVEL)
+                : Set.of(Fit.PICKAXE, Fit.SHOVEL);
     }
 
     /**

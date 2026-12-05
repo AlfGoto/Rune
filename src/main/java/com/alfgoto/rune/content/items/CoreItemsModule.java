@@ -79,6 +79,7 @@ public final class CoreItemsModule implements RuneModule {
         woodcuttingAxes(items, ctx.config());
         woodcuttingRelics(items, ctx.config());
         miningRelics(items, ctx.config());
+        excavationRelics(items, ctx.config());
         // Detection pickaxes. Bone: Uncommon, iron tier, Capacity 6. Echo: Rare, iron tier (-1), Capacity 10 +2.
         // Numbers are in config: runes.ore_sense.base (Bone's chance), runes.speed.affinity.per-rank (Deep Dark).
         double oreSense = ctx.config().runeNumber("ore_sense", "base").orElse(5);
@@ -528,6 +529,21 @@ public final class CoreItemsModule implements RuneModule {
                                 .described("faster", faster)
                                 .described("durability", durability),
                         durability)));
+    }
+
+    /**
+     * The Excavation Relics (docs/jobs/excavation.md): Legendary, diamond tier, no recipe (found in loot only, see
+     * config {@code structure-loot}). Tidecarver: digs a sphere of {@code traits.tidecarver.radius} (done by
+     * {@link SphereDigListener}) and is not slowed underwater.
+     */
+    private static void excavationRelics(ItemRegistry items, RuneConfig config) {
+        double radius = config.traitNumber("tidecarver", "radius", 2);
+        items.register(RuneItem.tool("tidecarver", Rarity.LEGENDARY, ToolKind.SHOVEL, "tidecarver",
+                ToolSpec.DEFAULT.withTrait("tidecarver", 0,
+                        TraitBinding.always(SphereDigListener.EFFECT_ID, radius),
+                        TraitBinding.always(HeldTraits.NO_WATER_PENALTY, 1))
+                        .described("radius", radius)
+                        .withParticles(RelicLooks.TIDECARVER)));
     }
 
     private static ToolSpec withDurability(ToolSpec spec, int durability) {

@@ -18,5 +18,9 @@
   "rune.place.mountains": "Montagnes",
   "rune.place.ocean": "Océan",
   "rune.place.nether": "Nether",
-  "rune.place.deep_dark": "Abysses"
+  "rune.place.deep_dark": "Abysses",
+  "rune.place.beach": "Plage",
+  "rune.place.desert": "Désert",
+  "rune.place.frozen_peaks": "Pics gelés",
+  "rune.place.soul_sand_valley": "Vallée des âmes"
 }

@@ -64,6 +64,16 @@ public final class CorePlaces {
                 "minecraft:end_barrens"));
         registry.register(Place.biome("dark_forest", "minecraft:dark_forest"));
         registry.register(Place.biome("deep_dark", "minecraft:deep_dark"));
+        // Excavation Places (docs/jobs/excavation.md): Affinity Runes for shovels.
+        registry.register(Place.biome("beach", "minecraft:beach", "minecraft:snowy_beach"));
+        registry.register(Place.biome(
+                "desert",
+                "minecraft:desert",
+                "minecraft:badlands",
+                "minecraft:eroded_badlands",
+                "minecraft:wooded_badlands"));
+        registry.register(Place.biome("frozen_peaks", "minecraft:frozen_peaks"));
+        registry.register(Place.biome("soul_sand_valley", "minecraft:soul_sand_valley"));
         registry.register(Place.structure("mineshaft", "minecraft:mineshaft", "minecraft:mineshaft_mesa"));
     }
 }
