@@ -3,11 +3,12 @@ import Link from "next/link";
 import { ItemSprite, RarityName } from "@/components/gear-parts";
 import { RuneIcon } from "@/components/rune-icon";
 import { getGear, getRarities, getRunes } from "@/lib/data";
+import { guideMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Rarities",
-  description: "Common, Uncommon, Rare, Epic and Legendary: what a Rarity changes for Runes, tools, armor, Caches and Quests.",
-};
+export const metadata: Metadata = guideMeta(
+  "/rarities",
+  "Common, Uncommon, Rare, Epic and Legendary: what a Rarity changes for Runes, tools, armor, Caches and Quests.",
+);
 
 // Hand-written, no numbers: every number on the page comes from the JSON.
 const SENTENCE: Record<string, string> = {
