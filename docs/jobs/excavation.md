@@ -126,6 +126,8 @@ Only for players at Excavation Level 25+. Each also drops, ultra-rarely, from Le
 
 Full XP and a Cache roll on every block. Sneaking digs one block (decision #310).
 
+**Sandworm (built, `SandwormListener`)**: Legendary, diamond tier, `ToolKind.SHOVEL`, no Capacity modifier. Right-click (air or block, not while sneaking) digs a 3×3 tunnel `traits.sandworm.length` (16) blocks long, cooldown `traits.sandworm.cooldown_seconds` (20). It runs along the strongest axis of the look; a level tunnel is centered one block above the feet (head height is opened too), an up tunnel starts above the head, a down tunnel under the feet. Only `mineable/shovel` blocks are taken (bedrock never). Blocks go through `MultiBreak`: full XP, Cache roll, Mastery, tool wear, Finds at ×0.25. Drops go to the inventory (what does not fit stays on the ground). The right-click never paths a block, even on cooldown. Found in desert pyramid chests (2% per chest, Excavation 25+) and, ultra-rarely, Legendary Excavation Quests (1%, table `rune:quests/excavation`; no Excavation Quests exist yet). Test: `/rune give sandworm`, `/rune debug loot-chest chests/desert_pyramid`.
+
 ### Shovel recipes
 Components are shared with every Job (see `mining.md`).
 

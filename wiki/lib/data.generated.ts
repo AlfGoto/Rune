@@ -136,21 +136,22 @@ import d132 from "../data/tools/pale_oak_axe.json";
 import d133 from "../data/tools/poplar_axe.json";
 import d134 from "../data/tools/prismarine_pickaxe.json";
 import d135 from "../data/tools/redstone_pickaxe.json";
-import d136 from "../data/tools/spruce_axe.json";
-import d137 from "../data/tools/starbreaker.json";
-import d138 from "../data/tools/stone_hatchet.json";
-import d139 from "../data/tools/stone_spade.json";
-import d140 from "../data/tools/tempest_axe.json";
-import d141 from "../data/tools/timberfall.json";
-import d142 from "../data/tools/tunneler.json";
-import d143 from "../data/tools/verdant_axe.json";
-import d144 from "../data/tools/warden_pickaxe.json";
-import d145 from "../data/tools/warped_axe.json";
-import d146 from "../data/tools/woodsmans_axe.json";
-import d147 from "../data/tools/worldfeller.json";
-import d148 from "../data/tools/worldheart.json";
-import d149 from "../data/tools/worldpick.json";
-import d150 from "../data/tools/yggdrasil.json";
+import d136 from "../data/tools/sandworm.json";
+import d137 from "../data/tools/spruce_axe.json";
+import d138 from "../data/tools/starbreaker.json";
+import d139 from "../data/tools/stone_hatchet.json";
+import d140 from "../data/tools/stone_spade.json";
+import d141 from "../data/tools/tempest_axe.json";
+import d142 from "../data/tools/timberfall.json";
+import d143 from "../data/tools/tunneler.json";
+import d144 from "../data/tools/verdant_axe.json";
+import d145 from "../data/tools/warden_pickaxe.json";
+import d146 from "../data/tools/warped_axe.json";
+import d147 from "../data/tools/woodsmans_axe.json";
+import d148 from "../data/tools/worldfeller.json";
+import d149 from "../data/tools/worldheart.json";
+import d150 from "../data/tools/worldpick.json";
+import d151 from "../data/tools/yggdrasil.json";
 
 /** Every file of wiki/data/, keyed by its path relative to data/ (e.g. "jobs/mining.json"). */
 export const dataFiles: Record<string, unknown> = {
@@ -290,19 +291,20 @@ export const dataFiles: Record<string, unknown> = {
   "tools/poplar_axe.json": d133,
   "tools/prismarine_pickaxe.json": d134,
   "tools/redstone_pickaxe.json": d135,
-  "tools/spruce_axe.json": d136,
-  "tools/starbreaker.json": d137,
-  "tools/stone_hatchet.json": d138,
-  "tools/stone_spade.json": d139,
-  "tools/tempest_axe.json": d140,
-  "tools/timberfall.json": d141,
-  "tools/tunneler.json": d142,
-  "tools/verdant_axe.json": d143,
-  "tools/warden_pickaxe.json": d144,
-  "tools/warped_axe.json": d145,
-  "tools/woodsmans_axe.json": d146,
-  "tools/worldfeller.json": d147,
-  "tools/worldheart.json": d148,
-  "tools/worldpick.json": d149,
-  "tools/yggdrasil.json": d150,
+  "tools/sandworm.json": d136,
+  "tools/spruce_axe.json": d137,
+  "tools/starbreaker.json": d138,
+  "tools/stone_hatchet.json": d139,
+  "tools/stone_spade.json": d140,
+  "tools/tempest_axe.json": d141,
+  "tools/timberfall.json": d142,
+  "tools/tunneler.json": d143,
+  "tools/verdant_axe.json": d144,
+  "tools/warden_pickaxe.json": d145,
+  "tools/warped_axe.json": d146,
+  "tools/woodsmans_axe.json": d147,
+  "tools/worldfeller.json": d148,
+  "tools/worldheart.json": d149,
+  "tools/worldpick.json": d150,
+  "tools/yggdrasil.json": d151,
 };
