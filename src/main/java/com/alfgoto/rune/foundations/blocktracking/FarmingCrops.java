@@ -13,7 +13,8 @@ public final class FarmingCrops {
             Material.POTATOES,
             Material.BEETROOTS,
             Material.NETHER_WART,
-            Material.COCOA);
+            Material.COCOA,
+            Material.SWEET_BERRY_BUSH);
 
     /** Plants whose grown form is its own block (they have a young crop block before). */
     public static final Set<Material> GROWN_PLANTS = Set.of(Material.TORCHFLOWER, Material.PITCHER_PLANT);
@@ -32,6 +33,14 @@ public final class FarmingCrops {
             Set.of(Material.SUGAR_CANE, Material.CACTUS, Material.BAMBOO, Material.KELP, Material.KELP_PLANT);
 
     private FarmingCrops() {}
+
+    /** True for every crop block that gives Job XP when harvested (not a young plant, which gives 0). */
+    public static boolean isCrop(Material material) {
+        return AGE_CROPS.contains(material)
+                || GROWN_PLANTS.contains(material)
+                || STEM_FRUITS.contains(material)
+                || STACK_PLANTS.contains(material);
+    }
 
     /** True when {@code above} falls if the {@code broken} block under it is broken (same stack). */
     public static boolean fallsWith(Material broken, Material above) {
