@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ItemSprite, RarityName } from "@/components/gear-parts";
 import { JobIcon } from "@/components/job-icon";
 import { RuneIcon } from "@/components/rune-icon";
+import { SearchTrigger } from "@/components/search-trigger";
 import { getGear, getJobs, getRarities, getRunes } from "@/lib/data";
 
 // Hand-written prose. Every number on the page is read from the JSON.
@@ -40,15 +41,7 @@ export default function Home() {
       <p className="mt-3 max-w-xl text-base text-muted-foreground">
         This wiki is rebuilt from the plugin on every release, so it always matches the game.
       </p>
-      <div className="mt-8 flex h-12 max-w-2xl items-center gap-3 rounded-lg border px-4">
-        <input
-          type="search"
-          aria-label="Search the wiki"
-          placeholder="Search Runes, tools, Jobs…"
-          className="h-full min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground"
-        />
-        <kbd className="hidden font-mono text-xs text-muted-foreground sm:inline">⌘K</kbd>
-      </div>
+      <SearchTrigger />
       <p className="mt-4 text-sm text-muted-foreground">
         <span className="font-mono">{runes.length}</span> Runes · <span className="font-mono">{pickaxes.length}</span> pickaxes ·{" "}
         <span className="font-mono">{armor.length}</span> armor pieces · <span className="font-mono">{playable.length}</span> of{" "}
