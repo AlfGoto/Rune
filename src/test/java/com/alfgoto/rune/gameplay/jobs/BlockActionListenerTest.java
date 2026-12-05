@@ -64,7 +64,9 @@ class BlockActionListenerTest {
         server.getPluginManager().registerEvents(new BlockTrackingListener(tracker), plugin);
         server.getPluginManager()
                 .registerEvents(
-                        new BlockActionListener(actions, new BlockXpRules(0.25), tracker, progress), plugin);
+                        new BlockActionListener(actions, new BlockXpRules(0.25), tracker, progress,
+                                new com.alfgoto.rune.foundations.customblocks.CustomBlocks("rune")),
+                        plugin);
     }
 
     @AfterEach

@@ -921,6 +921,25 @@ resource-pack:
   # Leave empty to use the built-in server. Otherwise players download the pack from this URL,
   # which must serve the file the plugin builds (plugins/Rune/rune-pack.zip). Nothing is served then.
   external-url: ""
+custom-blocks:
+  # Custom Blocks (docs/adr/0006-custom-blocks.md). A bad value is logged and the default is used.
+  golden_carrot:
+    # Farming Level needed to plant one (right-click farmland with a golden carrot)
+    farming-level: 20
+    # Grows this many times slower than a carrot. Bone meal does nothing on it.
+    growth-slowdown: 10
+    # Farming XP per ripe golden carrot harvested (carrots give 1)
+    xp: 10
+    # Golden carrots dropped by a ripe one (a young one gives its golden carrot back)
+    min-drops: 2
+    max-drops: 4
+  tungsten_ore:
+    # Like a vanilla hardness (deepslate ores 4.5, obsidian 50): mining time = hardness / pickaxe speed
+    hardness: 10
+    # Lowest pickaxe Harvest Tier that gets drops (stone, iron, diamond). Other tools: slow, no drops.
+    harvest-tier: iron
+    # Mining XP (ancient debris gives 60)
+    xp: 80
 visuals:
   relic-particles:
     # A few vanilla particles around a Relic held in the main hand, seen by nearby players.
@@ -928,3 +947,13 @@ visuals:
     enabled: true
     # Ticks between two pulses of particles (20 ticks = 1 second)
     interval-ticks: 10
+  crop-sparkles:
+    # Gold sparkles on Custom crops (golden carrots) near each player, so they stand out from vanilla crops.
+    enabled: true
+    # Ticks between two pulses (20 ticks = 1 second)
+    interval-ticks: 20
+    # Chunks around the player that are checked
+    chunk-radius: 2
+    # Chance that one crop sparkles in a pulse, and the most sparkles one player sees per pulse
+    chance: 0.1
+    max-per-player: 12
