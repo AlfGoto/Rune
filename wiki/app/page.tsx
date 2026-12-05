@@ -6,7 +6,7 @@ import { getGear, getJobs, getRarities, getRunes } from "@/lib/data";
 
 // Hand-written prose. Every number on the page is read from the JSON.
 const STEPS = [
-  { title: "Play a Job", text: "Mine, cut, dig and harvest. Every action earns Job XP, and Job Levels unlock recipes, Blueprints and Rune Caches." },
+  { title: "Play a Job", text: "Mine, cut, dig and harvest. Those actions earn Job XP, and Job Levels unlock recipes, Blueprints and Rune Caches." },
   { title: "Grow your Account", text: "Every Job feeds one Account Level. It raises your Capacity, the room you have for Runes." },
   { title: "Install Runes", text: "Put Runes in your tools, your armor and yourself. Your Loadout fits within its Capacity." },
 ];
