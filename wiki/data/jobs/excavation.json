@@ -622,6 +622,16 @@
       ]
     },
     {
+      "level": 4,
+      "unlocks": [
+        {
+          "id": "copper_shovel",
+          "kind": "recipe",
+          "name": "Copper Shovel"
+        }
+      ]
+    },
+    {
       "level": 5,
       "unlocks": [
         {

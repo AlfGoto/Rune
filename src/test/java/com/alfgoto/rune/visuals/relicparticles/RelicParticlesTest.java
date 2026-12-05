@@ -25,6 +25,7 @@ class RelicParticlesTest {
             "warden_pickaxe",
             "starbreaker",
             "worldheart",
+            "sandworm",
             "timberfall",
             "evokers_hatchet",
             "creaking_axe",

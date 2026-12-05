@@ -42,6 +42,15 @@ Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in
 | Fossil / Fossile | Rare | gravel or clay below Y 0 | 1/3,000 |
 | Crystallized Soul / Âme cristallisée | Epic | soul sand and soul soil | 1/10,000 |
 
+### Find engine (built)
+- Config: `finds.area-multiplier` (0.25) and `finds.<id>.chance` (0 to 1), `blocks` (Material names), `biomes` (biome keys, empty = anywhere). Built so far: Ancient Bone (`DIRT`, `GRAVEL`) and Seashell (`SAND` in beach and ocean biomes).
+- **Pre-decided roll**: `FindRoll` decides from a stable hash of (world, x, y, z, Find id). No random number. Same natural block, same answer, so the Dowser's Shovel can peek. Every roll goes through `FindRoll.drops`.
+- Chance used = base × `find_chance` multiplier × area multiplier. A block that drops at ×0.25 also drops at full chance.
+- `find_chance` Effect (`FindChance.ID`): a percent that stacks (Stacking) from the tool, the worn armor and the player. 50 = ×1.5. No Rune or Trait binds it yet.
+- Creative breaks give no Find. Placed blocks and fluid-made blocks never roll. Blocks broken with `BreakCause.EFFECT` (through `MultiBreak`) use the area multiplier.
+- Drop: the item with a sound (orb pickup) and a particle (end rod).
+- Picking a Find up fires `FindPickupEvent` (player, Find id) for the Vein armor.
+
 ## Rune Caches from digging
 Same rule as every gathering Job: drop chance per block = `XP × 0.05%` (dirt ≈ 1/6,700, clay 0.15%, brushed suspicious block 1.25%). Contents: 60% Excavation Runes, 40% general passive Runes.
 
@@ -118,6 +127,8 @@ Only for players at Excavation Level 25+. Each also drops, ultra-rarely, from Le
 Full XP and a Cache roll on every block. Sneaking digs one block (decision #310).
 
 **Tidecarver built** (config `traits.tidecarver.radius` = 2; `structure-loot`): Legendary diamond-tier shovel. Ocean ruin chests (small 1%, big 2% per chest) and Legendary Excavation Quests (2%), Excavation 25+. No speed loss underwater is the `no_water_penalty` Trait. The ×0.25 Find roll for extra blocks waits for the Finds system (not built yet).
+
+**Sandworm (built, `SandwormListener`)**: Legendary, diamond tier, `ToolKind.SHOVEL`, no Capacity modifier. Right-click (air or block, not while sneaking) digs a 3×3 tunnel `traits.sandworm.length` (16) blocks long, cooldown `traits.sandworm.cooldown_seconds` (20). It runs along the strongest axis of the look; a level tunnel is centered one block above the feet (head height is opened too), an up tunnel starts above the head, a down tunnel under the feet. Only `mineable/shovel` blocks are taken (bedrock never). Blocks go through `MultiBreak`: full XP, Cache roll, Mastery, tool wear, Finds at ×0.25. Drops go to the inventory (what does not fit stays on the ground). The right-click never paths a block, even on cooldown. Found in desert pyramid chests (2% per chest, Excavation 25+) and, ultra-rarely, Legendary Excavation Quests (1%, table `rune:quests/excavation`; no Excavation Quests exist yet). Test: `/rune give sandworm`, `/rune debug loot-chest chests/desert_pyramid`.
 
 ### Shovel recipes
 Components are shared with every Job (see `mining.md`).
