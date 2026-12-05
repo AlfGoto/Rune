@@ -40,7 +40,7 @@
   "speed": 4,
   "toolType": "hoe",
   "trait": {
-    "description": "15% faster on crops, 100 durability",
+    "description": "15% faster on hoe blocks and crops, 100 dur.",
     "id": "stone_hoe",
     "name": "Faster on hoe blocks and slow crops · less durable"
   },
