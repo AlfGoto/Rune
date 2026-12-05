@@ -31,6 +31,7 @@
   "rune.trait.sandworm.desc": "Tunnel of {length} blocks, {cooldown} s cooldown",
   "rune.trait.warden_pickaxe.desc": "Sonar by itself, {radius} blocks",
   "rune.trait.starbreaker.desc": "Mines a wide tunnel with no speed loss",
+  "rune.trait.tidecarver.desc": "Digs a {radius}-block sphere, no water slowdown",
   "rune.trait.flint_hatchet.desc": "{fortune}% extra log chance, {slower}% slower",
   "rune.trait.flint_spade.desc": "{fortune}% extra drop chance, {slower}% slower",
   "rune.trait.stone_spade.desc": "Digs {faster}% faster, {durability} durability",

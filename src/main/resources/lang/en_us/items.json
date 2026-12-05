@@ -141,6 +141,8 @@
   "rune.trait.starbreaker": "Mines 5×5 with no speed loss",
   "rune.item.worldheart": "Worldheart",
   "rune.trait.worldheart": "Mines 5×5 with no speed loss · every ore mined pings a 24-block sonar · right-click: pulls every outlined ore within 16 blocks into your inventory",
+  "rune.item.tidecarver": "Tidecarver",
+  "rune.trait.tidecarver": "Digs a sphere with no speed loss, even underwater",
   "rune.item.copper_pickaxe": "Copper Pickaxe",
   "rune.item.flint_hatchet": "Flint Hatchet",
   "rune.item.stone_hatchet": "Stone Hatchet",
