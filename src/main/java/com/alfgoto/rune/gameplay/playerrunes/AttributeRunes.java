@@ -25,12 +25,19 @@ public final class AttributeRunes implements Runnable, Listener {
     private final PlayerEffects effects;
     private final NamespacedKey vitalityKey;
     private final NamespacedKey swiftnessKey;
+    private final NamespacedKey scaleKey;
+
+    /** Lowest (-90%) and highest (+1500%, scale 16, the vanilla max of {@code Attribute.SCALE}) scale modifier. */
+    static final double MIN_SCALE_MODIFIER = -0.9;
+
+    static final double MAX_SCALE_MODIFIER = 15;
 
     public AttributeRunes(Plugin plugin, PlayerEffects effects) {
         this.plugin = plugin;
         this.effects = effects;
         this.vitalityKey = new NamespacedKey(plugin, "vitality");
         this.swiftnessKey = new NamespacedKey(plugin, "swiftness");
+        this.scaleKey = new NamespacedKey(plugin, "scale");
     }
 
     @Override
@@ -51,13 +58,35 @@ public final class AttributeRunes implements Runnable, Listener {
                 swiftnessKey,
                 speed,
                 AttributeModifier.Operation.MULTIPLY_SCALAR_1);
+        // Size: Growth minus Shrink, clamped. Only the size changes (reach, step height, speed and jump do not follow).
+        set(
+                player.getAttribute(Attribute.SCALE),
+                scaleKey,
+                scaleModifier(sources),
+                AttributeModifier.Operation.MULTIPLY_SCALAR_1);
         AttributeInstance max = player.getAttribute(Attribute.MAX_HEALTH);
         if (max != null && player.getHealth() > max.getValue()) {
             player.setHealth(max.getValue());
         }
     }
 
-    /** Removes both modifiers from every online player (on shutdown). */
+    /** The size modifier {@code player} has now (0.3 = +30%): Growth minus Shrink, clamped. */
+    public double scaleModifier(Player player) {
+        return scaleModifier(effects.sources(player));
+    }
+
+    private static double scaleModifier(List<Stacking.Source> sources) {
+        double growth = Stacking.total(PlayerRuneIds.GROWTH, sources);
+        double shrink = Stacking.total(PlayerRuneIds.SHRINK, sources);
+        return clampScale((growth - shrink) / 100);
+    }
+
+    /** The scale modifier (0.3 = +30%), kept between -90% and +1500%. */
+    public static double clampScale(double modifier) {
+        return Math.max(MIN_SCALE_MODIFIER, Math.min(MAX_SCALE_MODIFIER, modifier));
+    }
+
+    /** Removes all modifiers from every online player (on shutdown). */
     public void clear() {
         for (Player player : plugin.getServer().getOnlinePlayers()) {
             set(player.getAttribute(Attribute.MAX_HEALTH), vitalityKey, 0, AttributeModifier.Operation.ADD_NUMBER);
@@ -66,6 +95,7 @@ public final class AttributeRunes implements Runnable, Listener {
                     swiftnessKey,
                     0,
                     AttributeModifier.Operation.MULTIPLY_SCALAR_1);
+            set(player.getAttribute(Attribute.SCALE), scaleKey, 0, AttributeModifier.Operation.MULTIPLY_SCALAR_1);
             AttributeInstance max = player.getAttribute(Attribute.MAX_HEALTH);
             if (max != null && player.getHealth() > max.getValue()) {
                 player.setHealth(max.getValue());
