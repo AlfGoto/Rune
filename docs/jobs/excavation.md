@@ -176,9 +176,15 @@ Affinity (decided, #332): every Affinity Rune fits shovels too. New Places: **Be
 Tunnel and Great Dig follow "sneaking mines one block" and the ×0.25 Find roll for area blocks.
 
 ## Excavation armor ("Vein")
-**Vein** (FR: **Veine**): each Find picked up adds one charge, max 10; all charges reset after 60 s without a Find (longer than Rhythm because Finds are rare). Each piece's Trait scales from 0% (no charge) to 100% (10 charges). Protection follows vanilla by Rarity, overridable. Capacity fixed (no Mastery). The English name is a working name.
+**Vein** (FR: **Veine**): each Find picked up adds one charge, max 10; all charges reset after 60 s without a Find (longer than Rhythm because Finds are rare). Each piece's Trait scales from 0% (no charge) to 100% (10 charges). Protection follows vanilla by Rarity, overridable. Capacity fixed (no Mastery). Only a Find that comes from a dig (the dropped item is tagged `rune:find_natural`), or one thrown by another player, gives a charge. A Find the player dropped, got back from their own death drop, or got out of a dispenser or dropper gives none (no drop-and-pickup loop). The English name is a working name.
 
 Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
+
+**Built so far (#359): the Vein mechanic and the four Common pieces.**
+- Code: `gameplay.finds.Vein` (charges, 60 s reset, in memory), `VeinListener` (one charge per `FindPickupEvent`), `VeinScale` (`vein` Scale), `VeinArmorListener` (effects), `VeinChangeEvent`. Items in `content.items.ExcavationArmorModule`, recipes in `content.crafting.ExcavationArmorCraftingModule`, action bar in `visuals.feedback.VeinFeedback` (shown only while wearing Vein gear).
+- Config `armor.vein`: `max-charges` 10, `reset-seconds` 60, and per Trait the value at full charges by Rarity (`dig-speed`, `damage-reduction`, `move-speed`, `jump`, `fall-reduction`). Common starting values: 15% digging speed (shovel blocks), 8% less damage, 8% move speed, 10% jump, 20% less fall damage. Higher Rarities are filled in config for later tickets.
+- Common recipes (Excavation 3, no Find, small decision): Cap `LFL`/`L L` (4 leather + 1 flint); Vest `L L`/`CLC`/`LLL` (6 leather + 2 clay balls); Trousers `LLL`/`L L`/`S S` (5 leather + 2 string); Boots `L L`/`L L`/`F F` (4 leather + 2 flint).
+- Armor protection and Capacity follow `armor.*` by Rarity (leather for Common).
 
 | Slot | Trait | Common | Uncommon | Rare | Epic | Legendary |
 |---|---|---|---|---|---|---|

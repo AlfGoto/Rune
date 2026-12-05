@@ -1,0 +1,45 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 55,
+  "id": "diggers_cap",
+  "job": "excavation",
+  "kind": "armor",
+  "name": "Digger's Cap",
+  "protection": 1,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "flint",
+        "type": "vanilla"
+      },
+      {
+        "count": 4,
+        "id": "leather",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "LFL",
+      "L L"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "helmet",
+  "toughness": 0,
+  "trait": {
+    "description": "Up to 15% faster digging at 10 charges",
+    "id": "vein_helmet",
+    "name": "Vein: digs faster"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 3,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}

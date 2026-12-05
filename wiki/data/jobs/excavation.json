@@ -622,6 +622,31 @@
       ]
     },
     {
+      "level": 3,
+      "unlocks": [
+        {
+          "id": "diggers_cap",
+          "kind": "recipe",
+          "name": "Digger's Cap"
+        },
+        {
+          "id": "diggers_vest",
+          "kind": "recipe",
+          "name": "Digger's Vest"
+        },
+        {
+          "id": "diggers_trousers",
+          "kind": "recipe",
+          "name": "Digger's Trousers"
+        },
+        {
+          "id": "diggers_boots",
+          "kind": "recipe",
+          "name": "Digger's Boots"
+        }
+      ]
+    },
+    {
       "level": 4,
       "unlocks": [
         {
