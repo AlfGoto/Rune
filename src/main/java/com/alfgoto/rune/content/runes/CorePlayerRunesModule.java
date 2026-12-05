@@ -23,7 +23,8 @@ import java.util.Set;
 import org.bukkit.Material;
 
 /**
- * The general Player Runes of docs/player-runes.md: Vitality, Aegis, the four Resistances, Swiftness, Double Jump, Growth and Shrink.
+ * The general Player Runes of docs/player-runes.md: Vitality, Aegis, the four Resistances, Swiftness,
+ * Double Jump, Growth and Shrink.
  * They fit the player only ({@link Fit#PLAYER}), so Rune Armor never takes them. Numbers
  * (base, per-rank, max-rank) are in config.yml under {@code runes.<id>}; the effects run in
  * {@code gameplay.playerrunes}. They have no Job, so Rune Caches can give them with the other general passive

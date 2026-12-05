@@ -59,7 +59,8 @@ public final class AttributeRunes implements Runnable, Listener {
                 swiftnessKey,
                 speed,
                 AttributeModifier.Operation.MULTIPLY_SCALAR_1);
-        // Size: Growth minus Shrink, clamped. Only the size changes (reach, step height, speed and jump do not follow).
+        // Size: Growth minus Shrink, clamped.
+        // Only the size changes (reach, step height, speed and jump do not follow).
         set(
                 player.getAttribute(Attribute.SCALE),
                 scaleKey,
