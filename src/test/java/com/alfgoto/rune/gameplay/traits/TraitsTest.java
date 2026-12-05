@@ -81,6 +81,8 @@ class TraitsTest {
         assertEquals(6, loadout.capacity(tool("copper_axe")));
         assertEquals(Rarity.UNCOMMON, items.get("copper_shovel").rarity());
         assertEquals(6, loadout.capacity(tool("copper_shovel")));
+        assertEquals(Rarity.UNCOMMON, items.get("copper_hoe").rarity());
+        assertEquals(6, loadout.capacity(tool("copper_hoe")));
         assertEquals(8, loadout.capacity(tool("redstone_pickaxe")));
         assertEquals(8, loadout.capacity(tool("breeze_axe")));
     }
@@ -128,7 +130,7 @@ class TraitsTest {
 
     @Test
     void everyCopperModelHasAnItemDefinition() {
-        for (String tool : new String[] {"copper_pickaxe", "copper_axe", "copper_shovel"}) {
+        for (String tool : new String[] {"copper_pickaxe", "copper_axe", "copper_shovel", "copper_hoe"}) {
             RuneItem item = items.get(tool);
             for (int stage = 0; stage <= CopperOxidation.LAST_STAGE; stage++) {
                 for (boolean waxed : new boolean[] {false, true}) {
@@ -200,7 +202,7 @@ class TraitsTest {
         var recipe = WaxListener.recipe(new NamespacedKey(plugin, WaxListener.RECIPE_KEY));
         var choice = (org.bukkit.inventory.RecipeChoice.MaterialChoice) recipe.getChoiceList().get(1);
         for (Material material : new Material[] {
-            Material.WOODEN_PICKAXE, Material.WOODEN_AXE, Material.WOODEN_SHOVEL}) {
+            Material.WOODEN_PICKAXE, Material.WOODEN_AXE, Material.WOODEN_SHOVEL, Material.WOODEN_HOE}) {
             assertTrue(choice.test(new ItemStack(material)), material.name());
         }
     }
