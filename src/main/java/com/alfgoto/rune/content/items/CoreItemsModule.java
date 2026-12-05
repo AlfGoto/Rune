@@ -530,9 +530,10 @@ public final class CoreItemsModule implements RuneModule {
                                 .described("durability", durability),
                         durability)));
         // Farmer's Hoe: Uncommon, iron tier, Capacity 6 +2. Plain, very durable.
+        int farmersCapacity = (int) config.traitNumber("farmers_hoe", "capacity", 2);
         int farmersDurability = (int) config.traitNumber("farmers_hoe", "durability", 500);
         items.register(RuneItem.tool("farmers_hoe", Rarity.UNCOMMON, ToolKind.HOE, "farmers_hoe",
-                withDurability(ToolSpec.DEFAULT.withTrait("farmers_hoe", 2)
+                withDurability(ToolSpec.DEFAULT.withTrait("farmers_hoe", farmersCapacity)
                         .described("durability", farmersDurability), farmersDurability)));
     }
 
