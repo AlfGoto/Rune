@@ -112,7 +112,7 @@ export function SearchDialog() {
   const onKeyDown = (ev: React.KeyboardEvent) => {
     if (ev.key === "ArrowDown") {
       ev.preventDefault();
-      setActive((a) => Math.min(a + 1, results.length - 1));
+      setActive((a) => Math.max(Math.min(a + 1, results.length - 1), 0));
     } else if (ev.key === "ArrowUp") {
       ev.preventDefault();
       setActive((a) => Math.max(a - 1, 0));
