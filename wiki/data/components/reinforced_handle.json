@@ -54,6 +54,10 @@
       "name": "Copper Shovel"
     },
     {
+      "id": "farmers_hoe",
+      "name": "Farmer's Hoe"
+    },
+    {
       "id": "ironbound_pickaxe",
       "name": "Ironbound Pickaxe"
     },

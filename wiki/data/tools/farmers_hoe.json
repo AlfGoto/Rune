@@ -1,0 +1,65 @@
+{
+  "capacity": 8,
+  "category": "standard",
+  "durability": 500,
+  "harvestTier": "iron",
+  "id": "farmers_hoe",
+  "job": "farming",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Farmer's Hoe",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "flint_hoe",
+        "name": "Flint Hoe",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "hay_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 3,
+        "id": "iron_ingot",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "III",
+      "HAB"
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 6,
+  "toolType": "hoe",
+  "trait": {
+    "description": "500 durability",
+    "id": "farmers_hoe",
+    "name": "Plain · very durable"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 5,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "flint_hoe",
+      "name": "Flint Hoe"
+    }
+  ],
+  "upgradesInto": []
+}
