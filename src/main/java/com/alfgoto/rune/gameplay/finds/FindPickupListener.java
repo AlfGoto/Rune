@@ -23,6 +23,9 @@ public final class FindPickupListener implements Listener {
         if (!(event.getEntity() instanceof Player player)) {
             return;
         }
+        if (player.getUniqueId().equals(event.getItem().getThrower())) {
+            return; // a Find the player dropped themselves is not a new Find (drop-and-pickup exploit)
+        }
         var stack = event.getItem().getItemStack();
         items.of(stack)
                 .filter(item -> finds.isFind(item.id()))

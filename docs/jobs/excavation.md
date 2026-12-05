@@ -172,7 +172,7 @@ Affinity (decided, #332): every Affinity Rune fits shovels too. New Places: **Be
 Tunnel and Great Dig follow "sneaking mines one block" and the ×0.25 Find roll for area blocks.
 
 ## Excavation armor ("Vein")
-**Vein** (FR: **Veine**): each Find picked up adds one charge, max 10; all charges reset after 60 s without a Find (longer than Rhythm because Finds are rare). Each piece's Trait scales from 0% (no charge) to 100% (10 charges). Protection follows vanilla by Rarity, overridable. Capacity fixed (no Mastery). The English name is a working name.
+**Vein** (FR: **Veine**): each Find picked up adds one charge, max 10; all charges reset after 60 s without a Find (longer than Rhythm because Finds are rare). Each piece's Trait scales from 0% (no charge) to 100% (10 charges). Protection follows vanilla by Rarity, overridable. Capacity fixed (no Mastery). A Find the player dropped themselves gives no charge (no drop-and-pickup loop); a Find thrown by another player still counts. The English name is a working name.
 
 Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
 

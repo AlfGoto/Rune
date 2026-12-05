@@ -35,6 +35,8 @@ _Avoid_: Foraging, Lumberjack
 
 **Rhythm** (FR: Cadence) — The Woodcutting armor mechanic. Each Felled Tree gives the player one charge, up to 10; every charge is lost after 30 s without a Felled Tree. A Rhythm Trait goes from 0% (no charge) to its full value (10 charges): it is a Trait binding with the `rhythm` Scale. Charges show in the action bar for a player who wears Rhythm armor.
 
+**Vein** (FR: Veine) — The Excavation armor mechanic. Each Find picked up gives the player one charge, up to 10; every charge is lost after 60 s without a Find. A Find the player dropped themselves gives no charge. A Vein Trait goes from 0% (no charge) to its full value (10 charges): it is a Trait binding with the `vein` Scale. Charges show in the action bar for a player who wears Vein armor.
+
 **Job Action** — An in-game action that grants Job XP to exactly one Job (e.g. breaking a diamond ore → Mining). Different actions grant different amounts (diamond ≫ stone). For blocks, the block decides the Job, not the tool (wood broken with a pickaxe → Woodcutting). For kills, the weapon decides (bow kill → Archery, sword kill → Combat). A block only counts when the player breaks it themselves (with a tool, a tool's effect, or by hand) — not by TNT or creepers. Blocks placed by a player, and blocks created by fluids (cobblestone/basalt generators), never give Job XP, in any Job; obsidian is the exception, and Farming crops are the other (a crop counts when it grew, not when it was planted).
 
 **Job XP** — Points earned in a single Job. Not to be confused with vanilla XP.

@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
-import com.alfgoto.rune.gameplay.finds.FindPickupEvent;
 import com.alfgoto.rune.gameplay.finds.Vein;
 import com.alfgoto.rune.gameplay.finds.VeinRules;
 import com.alfgoto.rune.gameplay.items.ArmorKind;
@@ -16,6 +15,7 @@ import com.alfgoto.rune.text.Rarity;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
 import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -82,9 +82,18 @@ class ExcavationArmorTest {
     @Test
     void aFindPickupAddsACharge() {
         Player player = server.addPlayer();
-        server.getPluginManager()
-                .callEvent(new FindPickupEvent(player, "ancient_bone", items.create(items.get("ancient_bone"), 1)));
+        var drop = player.getWorld().dropItem(player.getLocation(), items.create(items.get("ancient_bone"), 1));
+        server.getPluginManager().callEvent(new EntityPickupItemEvent(player, drop, 0));
         assertEquals(1, vein.charges(player.getUniqueId()));
+    }
+
+    @Test
+    void aFindThePlayerDroppedThemselvesGivesNoCharge() {
+        Player player = server.addPlayer();
+        var drop = player.getWorld().dropItem(player.getLocation(), items.create(items.get("ancient_bone"), 1));
+        drop.setThrower(player.getUniqueId());
+        server.getPluginManager().callEvent(new EntityPickupItemEvent(player, drop, 0));
+        assertEquals(0, vein.charges(player.getUniqueId()));
     }
 
     @Test
