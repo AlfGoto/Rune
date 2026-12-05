@@ -622,6 +622,16 @@
       ]
     },
     {
+      "level": 4,
+      "unlocks": [
+        {
+          "id": "copper_hoe",
+          "kind": "recipe",
+          "name": "Copper Hoe"
+        }
+      ]
+    },
+    {
       "level": 5,
       "unlocks": [
         {
