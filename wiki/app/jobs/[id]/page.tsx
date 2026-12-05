@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JobIcon } from "@/components/job-icon";
+import { jobMeta } from "@/lib/seo";
 import { JobRunes, type RuneRow } from "@/components/job-runes";
 import { JOB_TOOL, getJob, getJobGearCounts, getJobRunes, getJobs, type JobDetail, type Rune } from "@/lib/data";
 
@@ -10,8 +11,7 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-  const job = getJob((await params).id);
-  return job ? { title: job.name, description: job.description } : {};
+  return jobMeta((await params).id);
 }
 
 /** Short "Per Rank" text: the Rank I description, else the value step. */
