@@ -20,8 +20,6 @@ export function generateStaticParams() {
   return getGear().map((g) => ({ id: g.id }));
 }
 
-export const dynamicParams = false;
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const gear = getGearById(id);

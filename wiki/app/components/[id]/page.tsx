@@ -10,8 +10,6 @@ export function generateStaticParams() {
   return getComponents().map((c) => ({ id: c.id }));
 }
 
-export const dynamicParams = false;
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const c = getComponentById(id);
