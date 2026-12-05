@@ -38,6 +38,7 @@ function goodToKnow(job: JobDetail): string[] {
     "Only blocks you break yourself give Job XP. Explosions you did not cause give none.",
     "Blocks you placed give no XP. Blocks made by water or lava give none, except obsidian.",
   ];
+  if (job.id === "farming") lines.push("A crop gives XP when it has grown, not when you planted it.");
   const top = Object.entries(job.blockXp ?? {}).sort((a, b) => b[1] - a[1])[0];
   if (top) lines.push(`The best block is ${blockName(top[0]).toLowerCase()}: ${top[1]} XP.`);
   if (job.accountRate != null) {
