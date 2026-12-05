@@ -133,6 +133,8 @@
   "rune.trait.obsidian_pickaxe": "Presque incassable · mine lentement",
   "rune.item.tunneler": "Tunnelier",
   "rune.trait.tunneler": "Mine en 3×3 · plus lent, s'use plus vite",
+  "rune.item.sandworm": "Ver des sables",
+  "rune.trait.sandworm": "Clic droit : creuse un tunnel 3×3 devant vous, les objets vont dans l'inventaire",
   "rune.item.warden_pickaxe": "Pioche du Gardien",
   "rune.trait.warden_pickaxe": "Lance un sonar de lui-même qui entoure tous les minerais à 16 blocs",
   "rune.item.starbreaker": "Fendeur d'étoiles",

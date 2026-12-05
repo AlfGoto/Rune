@@ -35,5 +35,8 @@ final class RelicLooks {
         RelicParticle.of(Particle.PALE_OAK_LEAVES, 3), RelicParticle.of(Particle.SPORE_BLOSSOM_AIR, 3)
     };
 
+    /** Pale sand dust drifting around the shovel. */
+    static final RelicParticle[] SANDWORM = {RelicParticle.of(Particle.WHITE_ASH, 6)};
+
     private RelicLooks() {}
 }
