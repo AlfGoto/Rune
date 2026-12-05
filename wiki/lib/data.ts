@@ -18,6 +18,53 @@ function readDir<T>(dir: string): T[] {
     .map(([, data]) => data as T);
 }
 
+export type JobDetail = Job & {
+  accountRate?: number;
+  blockXp?: Record<string, number>;
+};
+
+export type Rune = {
+  id: string;
+  name: string;
+  rarity: string;
+  kind: "passive" | "active";
+  maxRank?: number | null;
+  fits: string[];
+  ranks: { rank: number; value?: number; description?: string; capacityCost?: number }[];
+};
+
+export const RARITY_IDS = ["common", "uncommon", "rare", "epic", "legendary"];
+
+/** The tool whose Runes a Job page lists. A Job with no entry here lists none. */
+export const JOB_TOOL: Record<string, { fit: string; plural: string }> = {
+  mining: { fit: "pickaxe", plural: "pickaxes" },
+  woodcutting: { fit: "axe", plural: "axes" },
+  farming: { fit: "hoe", plural: "hoes" },
+  excavation: { fit: "shovel", plural: "shovels" },
+};
+
+export function getJob(id: string): JobDetail | undefined {
+  return dataFiles[`jobs/${id}.json`] as JobDetail | undefined;
+}
+
+/** Runes that fit the Job's tool, sorted by Rarity then name. */
+export function getJobRunes(jobId: string): Rune[] {
+  const fit = JOB_TOOL[jobId]?.fit;
+  if (!fit) return [];
+  return readDir<Rune>("runes")
+    .filter((r) => r.fits.includes(fit))
+    .sort(
+      (a, b) =>
+        RARITY_IDS.indexOf(a.rarity) - RARITY_IDS.indexOf(b.rarity) || a.name.localeCompare(b.name),
+    );
+}
+
+/** How many tools and armor pieces belong to the Job. */
+export function getJobGearCounts(jobId: string): { tools: number; armor: number } {
+  const count = (dir: string) => readDir<{ job?: string }>(dir).filter((g) => g.job === jobId).length;
+  return { tools: count("tools"), armor: count("armor") };
+}
+
 /** All Jobs, sorted by name. */
 export function getJobs(): Job[] {
   return readDir<Job>("jobs").sort((a, b) => a.name.localeCompare(b.name));
