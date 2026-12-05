@@ -46,7 +46,7 @@ Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in
 - Config: `finds.area-multiplier` (0.25) and `finds.<id>.chance` (0 to 1), `blocks` (Material names), `biomes` (biome keys, empty = anywhere). Built so far: Ancient Bone (`DIRT`, `GRAVEL`) and Seashell (`SAND` in beach and ocean biomes).
 - **Pre-decided roll**: `FindRoll` decides from a stable hash of (world, x, y, z, Find id). No random number. Same natural block, same answer, so the Dowser's Shovel can peek. Every roll goes through `FindRoll.drops`.
 - Chance used = base × `find_chance` multiplier × area multiplier. A block that drops at ×0.25 also drops at full chance.
-- `find_chance` Effect (`FindChance.ID`): a percent that stacks (Stacking) from the tool, the worn armor and the player. 50 = ×1.5. No Rune or Trait binds it yet.
+- `find_chance` Effect (`FindChance.ID`): a percent that stacks (Stacking) from the tool, the worn armor and the player. 50 = ×1.5. The Prospector's Shovel binds it (config `traits.prospectors_shovel.find_chance_percent` = 50). No Rune binds it yet.
 - Creative breaks give no Find. Placed blocks and fluid-made blocks never roll. Blocks broken with `BreakCause.EFFECT` (through `MultiBreak`) use the area multiplier.
 - Drop: the item with a sound (orb pickup) and a particle (end rod).
 - Picking a Find up fires `FindPickupEvent` (player, Find id) for the Vein armor.
@@ -140,7 +140,7 @@ Components are shared with every Job (see `mining.md`).
 | Copper | Stone Spade + 3 copper ingots + Reinforced Handle |
 | Ironbound | Flint Spade + 3 iron ingots + Reinforced Handle |
 | Beach | 4 sand + 2 Seashells + 1 nautilus shell + Reinforced Handle |
-| Prospector's | 3 Ancient Bones + 2 gravel + 1 iron ingot + Reinforced Handle |
+| Prospector's | 3 Ancient Bones + 2 gravel + 1 iron ingot + Reinforced Handle (Excavation 8; grid: bones on top, gravel-iron-gravel, handle at the bottom) |
 | Amber | 3 Ambers + 2 jungle logs + 1 diamond + Gem Setting |
 | Fulgurite | 3 Fulgurites + 2 lightning rods + 1 diamond + Gem Setting |
 | Frost | 3 Frost Crystals + 2 packed ice + 1 diamond + Gem Setting |

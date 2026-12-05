@@ -148,6 +148,8 @@
   "rune.item.stone_hatchet": "Stone Hatchet",
   "rune.item.flint_spade": "Flint Spade",
   "rune.item.stone_spade": "Stone Spade",
+  "rune.item.prospectors_shovel": "Prospector's Shovel",
+  "rune.trait.prospectors_shovel": "Finds more Finds",
   "rune.trait.flint_spade": "Chance of +1 drop · digs slower",
   "rune.trait.stone_spade": "Digs faster · less durable",
   "rune.item.flint_hoe": "Flint Hoe",

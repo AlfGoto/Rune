@@ -719,6 +719,9 @@ traits:
   stone_spade:
     faster_percent: 15
     durability: 100
+  # Prospector's Shovel: find_chance_percent = % added to every Find chance (50 = x1.5)
+  prospectors_shovel:
+    find_chance_percent: 50
   # Flint Hoe: fortune = % chance of +1 drop, slower_percent = % slower mining
   flint_hoe:
     fortune: 15
