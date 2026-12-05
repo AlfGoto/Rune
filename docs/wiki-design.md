@@ -50,6 +50,7 @@ Text contrast must pass WCAG AA in both modes (the light Rarity colours are dark
 - **Rarities guide**: one row per Rarity separated by hairlines: gem + name in colour + one sentence; the Rune stone, Cache and an example tool with captions; a 2×2 list of facts (Tool Capacity, Harvest Tier, Armor ≈, Quests). Then one tinted panel with 3 short notes.
 
 - **Guide pages (decided 2026-12-05):** `/rarities`, `/capacity-and-ranks`, `/rune-caches` (no `/guide` prefix). Short hand-written prose; every number is read from the JSON (`rarities.json`, `capacity.json`, `caches.json`). `capacity.json` holds Player Capacity, Rune Capacity Cost, tool Capacity and Mastery, and the Account XP curve. `rarities.json` also has `armorPoints` (protection of a full set, the "Armor ≈" fact).
+- **Search (decided 2026-12-05):** Ctrl+K / ⌘K opens a search dialog on every page; the Home search field opens the same one. Client-side index at `/search-index.json`, loaded on first open. Groups in order: Runes, Tools, Armor, Components, Jobs, Guides. Max 6 results per group. Empty query shows Jobs and Guides (also max 6 per group). Each result has its sprite and Rarity colour. Built as a native `<dialog>` styled like shadcn Command (no `cmdk` yet: packages can't be installed by the agent).
 
 ## Gear export
 

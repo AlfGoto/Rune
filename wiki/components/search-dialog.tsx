@@ -33,7 +33,9 @@ function search(index: SearchEntry[], query: string): SearchEntry[] {
   if (words.length === 0) {
     // No query: suggest Jobs and guides.
     for (const e of index) {
-      if (e.group === "Jobs" || e.group === "Guides") byGroup.set(e.group, [...(byGroup.get(e.group) ?? []), e]);
+      if (e.group !== "Jobs" && e.group !== "Guides") continue;
+      const list = byGroup.get(e.group) ?? [];
+      if (list.length < PER_GROUP) byGroup.set(e.group, [...list, e]);
     }
   } else {
     const scored = index
