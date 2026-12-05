@@ -17,7 +17,7 @@
   "trait": {
     "description": "Digs a 2-block sphere, no water slowdown",
     "id": "tidecarver",
-    "name": "Digs a radius-2 sphere with no speed loss, even underwater"
+    "name": "Digs a sphere with no speed loss, even underwater"
   },
   "unlock": {
     "sources": [
