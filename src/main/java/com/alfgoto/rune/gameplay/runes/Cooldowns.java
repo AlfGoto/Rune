@@ -13,7 +13,7 @@ public final class Cooldowns {
     public static final String EFFECT_ID = "cooldown_reduction";
 
     /** The most a cooldown can be shortened, in percent. */
-    public static final double MAX_PERCENT = 90;
+    public static final double MAX_PERCENT = 60;
 
     private Cooldowns() {}
 

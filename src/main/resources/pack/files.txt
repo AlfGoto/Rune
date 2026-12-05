@@ -1486,10 +1486,6 @@ assets/rune/models/item/blueprint/meadow_stride.json
 assets/rune/textures/item/blueprint/ink/furrow_step.png
 assets/rune/models/item/blueprint/furrow_step.json
 assets/rune/textures/item/rune/logo/recharge.png
-assets/rune/models/item/rune/recharge_6.json
-assets/rune/models/item/rune/recharge_7.json
-assets/rune/models/item/rune/recharge_8.json
-assets/rune/models/item/rune/recharge_9.json
 assets/rune/textures/item/warden_pickaxe.png.mcmeta
 assets/rune/textures/item/starbreaker.png.mcmeta
 assets/rune/textures/item/worldheart.png.mcmeta

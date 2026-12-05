@@ -397,11 +397,11 @@ runes:
     per-rank: 15
     max-rank: 3
   # Recharge: % shorter cooldown for the active skills of its tool (Active Runes and click Traits). The total
-  # from all sources is capped at 90% in code (Cooldowns.MAX_PERCENT).
+  # from all sources is capped at 60% in code (Cooldowns.MAX_PERCENT).
   recharge:
-    base: 10
-    per-rank: 10
-    max-rank: 9
+    base: 8
+    per-rank: 8
+    max-rank: 5
   # Deepstride: no Max Rank. The value is the depth line (Y): Rank 1 = below Y 0, each Rank moves it up by
   # per-rank. speed = % mining speed below the line.
   deepstride:

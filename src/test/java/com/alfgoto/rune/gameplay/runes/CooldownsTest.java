@@ -47,7 +47,7 @@ class CooldownsTest {
         Effect<?> effect = Effect.builder(Cooldowns.EFFECT_ID, EffectTriggers.BLOCK_BREAK).does(context -> {});
         recharge = runes.register(new Rune(
                 new RuneItem("recharge", Rarity.COMMON, Material.PAPER, "test_rune"),
-                effect.with(10, 10, 9),
+                effect.with(8, 8, 5),
                 Set.of(Fit.PICKAXE, Fit.AXE)));
     }
 
@@ -65,17 +65,17 @@ class CooldownsTest {
         ItemStack pick = tool("epic_pick", ToolKind.PICKAXE);
         assertEquals(10, Cooldowns.reduced(10, loadout, pick), 1e-9);
         loadout.install(pick, recharge, 1);
-        assertEquals(9, Cooldowns.reduced(10, loadout, pick), 1e-9);
+        assertEquals(9.2, Cooldowns.reduced(10, loadout, pick), 1e-9);
 
         ItemStack other = tool("epic_pick_2", ToolKind.PICKAXE);
-        loadout.install(other, recharge, 9);
-        assertEquals(1, Cooldowns.reduced(10, loadout, other), 1e-9);
+        loadout.install(other, recharge, 5);
+        assertEquals(6, Cooldowns.reduced(10, loadout, other), 1e-9);
     }
 
     @Test
-    void reductionIsClampedTo90Percent() {
-        assertEquals(1, Cooldowns.reduce(10, 100), 1e-9);
-        assertEquals(1, Cooldowns.reduce(10, 90), 1e-9);
+    void reductionIsClampedTo60Percent() {
+        assertEquals(4, Cooldowns.reduce(10, 100), 1e-9);
+        assertEquals(4, Cooldowns.reduce(10, 60), 1e-9);
         // A negative total never makes a cooldown longer.
         assertEquals(10, Cooldowns.reduce(10, -20), 1e-9);
     }
@@ -100,8 +100,8 @@ class CooldownsTest {
                         ToolSpec.DEFAULT.withTrait("quick", 0, TraitBinding.always(Cooldowns.EFFECT_ID, 25)))),
                 1);
         assertEquals(7.5, Cooldowns.reduced(10, loadout, pick), 1e-9);
-        loadout.install(pick, recharge, 9); // 25 + 90 = 115, clamped to 90
-        assertEquals(1, Cooldowns.reduced(10, loadout, pick), 1e-9);
+        loadout.install(pick, recharge, 5); // 25 + 40 = 65, clamped to 60
+        assertEquals(4, Cooldowns.reduced(10, loadout, pick), 1e-9);
     }
 
     @Test
@@ -130,7 +130,7 @@ class CooldownsTest {
 
         runner.onClick(new RuneClickEvent(player, ClickType.RIGHT, pick));
         assertEquals(1, heard.size());
-        assertEquals(8, heard.get(0), 1e-9);
-        assertEquals(8, runner.secondsLeft(player.getUniqueId(), active), 1e-9);
+        assertEquals(8.4, heard.get(0), 1e-9);
+        assertEquals(8.4, runner.secondsLeft(player.getUniqueId(), active), 1e-9);
     }
 }

@@ -7,62 +7,38 @@
   "id": "recharge",
   "jobs": [],
   "kind": "passive",
-  "maxRank": 9,
+  "maxRank": 5,
   "name": "Recharge",
   "ranks": [
     {
       "capacityCost": 1,
-      "description": "Active skills of this tool recharge 10% faster",
+      "description": "Active skills of this tool recharge 8% faster",
       "rank": 1,
-      "value": 10
+      "value": 8
     },
     {
       "capacityCost": 2,
-      "description": "Active skills of this tool recharge 20% faster",
+      "description": "Active skills of this tool recharge 16% faster",
       "rank": 2,
-      "value": 20
+      "value": 16
     },
     {
       "capacityCost": 3,
-      "description": "Active skills of this tool recharge 30% faster",
+      "description": "Active skills of this tool recharge 24% faster",
       "rank": 3,
-      "value": 30
+      "value": 24
     },
     {
       "capacityCost": 4,
-      "description": "Active skills of this tool recharge 40% faster",
+      "description": "Active skills of this tool recharge 32% faster",
       "rank": 4,
-      "value": 40
+      "value": 32
     },
     {
       "capacityCost": 5,
-      "description": "Active skills of this tool recharge 50% faster",
+      "description": "Active skills of this tool recharge 40% faster",
       "rank": 5,
-      "value": 50
-    },
-    {
-      "capacityCost": 6,
-      "description": "Active skills of this tool recharge 60% faster",
-      "rank": 6,
-      "value": 60
-    },
-    {
-      "capacityCost": 7,
-      "description": "Active skills of this tool recharge 70% faster",
-      "rank": 7,
-      "value": 70
-    },
-    {
-      "capacityCost": 8,
-      "description": "Active skills of this tool recharge 80% faster",
-      "rank": 8,
-      "value": 80
-    },
-    {
-      "capacityCost": 9,
-      "description": "Active skills of this tool recharge 90% faster",
-      "rank": 9,
-      "value": 90
+      "value": 40
     }
   ],
   "rarity": "common",
