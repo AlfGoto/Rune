@@ -18,5 +18,9 @@
   "rune.place.mountains": "Mountains",
   "rune.place.ocean": "Ocean",
   "rune.place.nether": "Nether",
-  "rune.place.deep_dark": "Deep Dark"
+  "rune.place.deep_dark": "Deep Dark",
+  "rune.place.beach": "Beach",
+  "rune.place.desert": "Desert",
+  "rune.place.frozen_peaks": "Frozen Peaks",
+  "rune.place.soul_sand_valley": "Soul Sand Valley"
 }

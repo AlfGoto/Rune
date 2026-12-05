@@ -22,5 +22,9 @@
   "rune.item.affinity_savanna": "Affinité : Savane",
   "rune.item.affinity_cherry_grove": "Affinité : Cerisaie",
   "rune.item.affinity_mineshaft": "Affinité : Mine abandonnée",
-  "rune.item.affinity_deep_dark": "Affinité : Abysses"
+  "rune.item.affinity_deep_dark": "Affinité : Abysses",
+  "rune.item.affinity_beach": "Affinité : Plage",
+  "rune.item.affinity_desert": "Affinité : Désert",
+  "rune.item.affinity_frozen_peaks": "Affinité : Pics gelés",
+  "rune.item.affinity_soul_sand_valley": "Affinité : Vallée des âmes"
 }
