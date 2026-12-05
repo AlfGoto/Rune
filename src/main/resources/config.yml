@@ -863,6 +863,14 @@ finds:
     chance: 0.005
     blocks: [SAND]
     biomes: [beach, snowy_beach, ocean, deep_ocean, cold_ocean, deep_cold_ocean, lukewarm_ocean, deep_lukewarm_ocean, warm_ocean, frozen_ocean, deep_frozen_ocean]
+  raw_nugget:
+    chance: 0.00125
+    blocks: [GRAVEL]
+    biomes: [river, frozen_river]
+  truffle:
+    chance: 0.00125
+    blocks: [PODZOL]
+    biomes: [taiga, snowy_taiga, old_growth_pine_taiga, old_growth_spruce_taiga, dark_forest]
   # Optional min-y / max-y (block Y, both included) limit a Find by height.
   amber:
     chance: 0.000333
