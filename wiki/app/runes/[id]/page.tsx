@@ -32,7 +32,6 @@ const RARITY_TEXT: Record<string, string> = {
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const label = (s: string) => cap(s.replace(/_/g, " "));
-const SUBJECT_TYPE: Record<string, string> = { ore: "Ore", wood: "Wood", place: "Place", biome: "Biome" };
 
 export default async function RunePage({ params }: Props) {
   const rune = getRune((await params).id);
@@ -141,7 +140,7 @@ export default async function RunePage({ params }: Props) {
                 <span>
                   <span className="block text-sm font-medium">{v.name}</span>
                   <span className="block text-xs text-muted-foreground">
-                    {SUBJECT_TYPE[v.subjectType] ?? label(v.subjectType)} · {v.fits.map(label).join(", ")}
+                    {label(v.subjectType)} · {v.fits.map(label).join(", ")}
                   </span>
                 </span>
               </li>
