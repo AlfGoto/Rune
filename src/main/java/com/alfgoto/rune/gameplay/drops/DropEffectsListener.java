@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.function.DoubleSupplier;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.block.data.Ageable;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Item;
 import org.bukkit.event.EventHandler;
@@ -57,7 +58,13 @@ public final class DropEffectsListener implements Listener {
         }
         boolean placed = placedBreak != null && placedBreak.equals(event.getBlock());
         placedBreak = null;
-        if (placed) {
+        if (event.getBlockState().getBlockData() instanceof Ageable crop) {
+            // Crops follow the growth rule, not the placed rule (docs/jobs/farming.md): a planted crop counts,
+            // a young one gives no Fortune and no Smelt.
+            if (crop.getAge() < crop.getMaximumAge()) {
+                return;
+            }
+        } else if (placed) {
             return; // a block the player placed: no Fortune, no Smelt (Silk Touch is handled in onBreak)
         }
         List<Stacking.Source> sources = loadout.sources(tool, event.getPlayer());
