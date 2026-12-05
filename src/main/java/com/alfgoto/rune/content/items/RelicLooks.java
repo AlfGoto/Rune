@@ -35,5 +35,8 @@ final class RelicLooks {
         RelicParticle.of(Particle.PALE_OAK_LEAVES, 3), RelicParticle.of(Particle.SPORE_BLOSSOM_AIR, 3)
     };
 
+    /** Bubbles around the Tidecarver. */
+    static final RelicParticle[] TIDECARVER = {RelicParticle.of(Particle.BUBBLE_POP, 3)};
+
     private RelicLooks() {}
 }

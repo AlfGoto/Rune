@@ -117,6 +117,8 @@ Only for players at Excavation Level 25+. Each also drops, ultra-rarely, from Le
 
 Full XP and a Cache roll on every block. Sneaking digs one block (decision #310).
 
+**Tidecarver built** (config `traits.tidecarver.radius` = 2; `structure-loot`): Legendary diamond-tier shovel. Ocean ruin chests (small 1%, big 2% per chest) and Legendary Excavation Quests (2%), Excavation 25+. No speed loss underwater is the `no_water_penalty` Trait. The ×0.25 Find roll for extra blocks waits for the Finds system (not built yet).
+
 ### Shovel recipes
 Components are shared with every Job (see `mining.md`).
 

@@ -30,7 +30,8 @@ class RelicParticlesTest {
             "creaking_axe",
             "motherroot",
             "worldfeller",
-            "grovewarden");
+            "grovewarden",
+            "tidecarver");
 
     private ServerMock server;
     private RunePlugin plugin;
