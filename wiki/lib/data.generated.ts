@@ -41,6 +41,7 @@ import d37 from "../data/armor/sylvan_helm.json";
 import d38 from "../data/armor/sylvan_leggings.json";
 import d39 from "../data/armor/treetop_stride.json";
 import d40 from "../data/caches.json";
+import dCapacity from "../data/capacity.json";
 import d41 from "../data/components/abyssal_plate.json";
 import d42 from "../data/components/deep_core.json";
 import d43 from "../data/components/echo_lens.json";
@@ -194,6 +195,7 @@ export const dataFiles: Record<string, unknown> = {
   "armor/sylvan_leggings.json": d38,
   "armor/treetop_stride.json": d39,
   "caches.json": d40,
+  "capacity.json": dCapacity,
   "components/abyssal_plate.json": d41,
   "components/deep_core.json": d42,
   "components/echo_lens.json": d43,
