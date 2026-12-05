@@ -78,6 +78,7 @@ final class CustomCropListener implements Listener {
         }
         Player player = event.getPlayer();
         if (progress.jobLevel(player.getUniqueId(), crop.get().job()) < crop.get().minLevel()) {
+            event.setUseItemInHand(org.bukkit.event.Event.Result.DENY); // no eating the golden carrot
             Bukkit.getPluginManager().callEvent(
                     new CustomCropRefusedEvent(player, crop.get(), CustomCropRefusedEvent.Reason.LEVEL_TOO_LOW));
             return;
