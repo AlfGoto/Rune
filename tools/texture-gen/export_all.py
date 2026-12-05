@@ -93,8 +93,11 @@ def rune_files():
             definition = model(item_id, [])
         else:
             top = max_rank or runes.MAX_NUMERAL
-            ranks = {n: model('%s_%d' % (item_id, n), ['rune:item/rune/rank/%d%s' % (n, '_max' if n == max_rank else '')])
-                     for n in range(1, top + 1)}
+            # Ranks above XX show XX: one model per Rank up to XX, plus the Max Rank (gold XX) when it is higher
+            shown = list(range(1, min(top, runes.MAX_NUMERAL) + 1)) + ([top] if top > runes.MAX_NUMERAL else [])
+            ranks = {n: model('%s_%d' % (item_id, n), ['rune:item/rune/rank/%d%s' % (min(n, runes.MAX_NUMERAL),
+                                                                                        '_max' if n == max_rank else '')])
+                     for n in shown}
             definition = {"type": "minecraft:range_dispatch", "property": "minecraft:custom_model_data", "index": 0,
                           "entries": [{"threshold": n, "model": m} for n, m in ranks.items() if n > 1],
                           "fallback": ranks[1]}
