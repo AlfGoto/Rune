@@ -3,7 +3,6 @@ package com.alfgoto.rune.gameplay.jobs;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.customblocks.CustomBlock;
 import com.alfgoto.rune.foundations.customblocks.CustomBlocks;
-import com.alfgoto.rune.text.Text;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import java.util.Optional;
 import org.bukkit.Bukkit;
@@ -28,11 +27,6 @@ public final class BlockActionListener implements Listener {
     private final BlockTracker tracker;
     private final JobProgress progress;
     private final CustomBlocks customBlocks;
-
-    public BlockActionListener(
-            BlockActions actions, BlockXpRules rules, BlockTracker tracker, JobProgress progress) {
-        this(actions, rules, tracker, progress, new CustomBlocks(Text.NAMESPACE));
-    }
 
     public BlockActionListener(
             BlockActions actions,

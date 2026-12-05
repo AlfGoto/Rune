@@ -14,6 +14,8 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.block.BlockState;
+import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -81,6 +83,16 @@ final class CustomCropListener implements Listener {
             return;
         }
         event.setCancelled(true); // no eating the seed on this click
+        // Fire a BlockPlaceEvent first, so claims and protection plugins can refuse it. The tag is added after:
+        // CustomBlockListener clears crop tags on a place event.
+        BlockState replaced = above.getState();
+        above.setType(custom.get().crop(), false);
+        BlockPlaceEvent place = new BlockPlaceEvent(above, replaced, soil, seed, player, true, hand);
+        Bukkit.getPluginManager().callEvent(place);
+        if (place.isCancelled() || !place.canBuild()) {
+            replaced.update(true, false);
+            return;
+        }
         blocks.place(above, custom.get());
         // Planted like a vanilla seed: a crop counts when it grew, not when it was planted.
         tracker.clear(above);
