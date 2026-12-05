@@ -14,7 +14,12 @@ import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.text.Rarity;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicLong;
+import net.kyori.adventure.text.Component;
+import org.bukkit.damage.DamageSource;
+import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Player;
+import org.bukkit.event.entity.ItemSpawnEvent;
+import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -92,6 +97,17 @@ class ExcavationArmorTest {
         Player player = server.addPlayer();
         var drop = player.getWorld().dropItem(player.getLocation(), items.create(items.get("ancient_bone"), 1));
         drop.setThrower(player.getUniqueId());
+        server.getPluginManager().callEvent(new EntityPickupItemEvent(player, drop, 0));
+        assertEquals(0, vein.charges(player.getUniqueId()));
+    }
+
+    @Test
+    void aFindFromThePlayersOwnDeathDropGivesNoCharge() {
+        Player player = server.addPlayer();
+        var death = new PlayerDeathEvent(player, DamageSource.builder(DamageType.GENERIC).build(), List.of(), 0, (Component) null, false);
+        server.getPluginManager().callEvent(death);
+        var drop = player.getWorld().dropItem(player.getLocation(), items.create(items.get("ancient_bone"), 1));
+        server.getPluginManager().callEvent(new ItemSpawnEvent(drop));
         server.getPluginManager().callEvent(new EntityPickupItemEvent(player, drop, 0));
         assertEquals(0, vein.charges(player.getUniqueId()));
     }
