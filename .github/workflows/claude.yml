@@ -123,8 +123,10 @@ jobs:
           # Git: fetch + pull + merge (to update the branch from main) + add/commit (to finish a merge with conflicts) + read-only commands.
           # No rebase, no reset, no force push. The action pushes itself.
           # No gh pr merge: Alfred merges.
+          # node: only the wiki data index generator, so a merge conflict in the generated
+          # wiki/lib/data.generated.ts can be fixed (take main's file, rerun the generator).
           claude_args: |
             --model claude-sonnet-5-5
             --max-turns 60
-            --allowedTools "Bash(git fetch:*),Bash(git pull:*),Bash(git merge:*),Bash(git add:*),Bash(git commit:*),Bash(./gradlew:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr checks:*),Bash(gh pr comment:*),Bash(gh issue view:*),Bash(gh issue comment:*),Bash(cd:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(gradle:*),Bash(java:*),Bash(javap:*),Bash(jar:*),Bash(unzip:*),Bash(git checkout:*),Bash(git switch:*),Bash(git branch:*),Bash(git show:*),Bash(git rm:*),Bash(git mv:*),Bash(git restore:*),Bash(git rebase:*),Bash(ls:*),Bash(mkdir:*),Bash(chmod:*),Bash(mv:*),Bash(cp:*),Bash(rm:*),Bash(gh pr edit:*),Bash(gh pr ready:*),Bash(gh issue list:*),WebSearch,WebFetch"
+            --allowedTools "Bash(git fetch:*),Bash(git pull:*),Bash(git merge:*),Bash(git add:*),Bash(git commit:*),Bash(./gradlew:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr checks:*),Bash(gh pr comment:*),Bash(gh issue view:*),Bash(gh issue comment:*),Bash(cd:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(gradle:*),Bash(java:*),Bash(javap:*),Bash(jar:*),Bash(unzip:*),Bash(git checkout:*),Bash(git switch:*),Bash(git branch:*),Bash(git show:*),Bash(git rm:*),Bash(git mv:*),Bash(git restore:*),Bash(git rebase:*),Bash(ls:*),Bash(mkdir:*),Bash(chmod:*),Bash(mv:*),Bash(cp:*),Bash(rm:*),Bash(gh pr edit:*),Bash(gh pr ready:*),Bash(gh issue list:*),Bash(node wiki/scripts/generate-data-index.mjs),WebSearch,WebFetch"
             --append-system-prompt "Your rules are in CLAUDE.md at the repo root: follow them. Read only the docs your task touches (CLAUDE.md has the table)."

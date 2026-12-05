@@ -107,18 +107,49 @@ class FindsTest {
     }
 
     @Test
-    void theConfigDefinesTheTwoCommonFinds() {
+    void theConfigDefinesAllFourFinds() {
         var finds = plugin.context().get(FindRegistry.class);
         assertTrue(items.find("ancient_bone").isPresent());
         assertTrue(items.find("seashell").isPresent());
-        assertEquals(1, finds.candidates(Material.DIRT, "plains").size());
-        assertEquals(1, finds.candidates(Material.GRAVEL, "river").size());
-        assertEquals(0.005, finds.candidates(Material.DIRT, "plains").getFirst().chance());
-        assertEquals(1, finds.candidates(Material.SAND, "beach").size());
-        assertEquals(1, finds.candidates(Material.SAND, "warm_ocean").size());
-        assertTrue(finds.candidates(Material.SAND, "desert").isEmpty());
-        assertTrue(finds.candidates(Material.DIRT, "beach").stream().noneMatch(d -> d.id().equals("seashell")));
-        assertTrue(finds.candidates(Material.STONE, "plains").isEmpty());
+        assertEquals(1, finds.candidates(Material.DIRT, "plains", 64).size());
+        assertEquals(1, finds.candidates(Material.GRAVEL, "river", 64).size());
+        assertEquals(0.005, finds.candidates(Material.DIRT, "plains", 64).getFirst().chance());
+        assertEquals(1, finds.candidates(Material.SAND, "beach", 64).size());
+        assertEquals(1, finds.candidates(Material.SAND, "warm_ocean", 64).size());
+        var fulgurite = finds.candidates(Material.SAND, "desert", 64);
+        assertEquals(1, fulgurite.size());
+        assertTrue(fulgurite.getFirst().thunderstorm());
+        assertEquals(1, finds.candidates(Material.RED_SAND, "badlands", 64).size());
+        assertTrue(finds.candidates(Material.SAND, "plains", 64).isEmpty());
+        assertEquals(1, finds.candidates(Material.SOUL_SAND, "nether_wastes", 64).size());
+        assertEquals(1, finds.candidates(Material.SOUL_SOIL, "soul_sand_valley", 64).size());
+        assertEquals(0.0001, finds.candidates(Material.SOUL_SAND, "soul_sand_valley", 64).getFirst().chance());
+        assertTrue(items.find("fulgurite").isPresent());
+        assertTrue(items.find("crystallized_soul").isPresent());
+        assertTrue(finds.candidates(Material.DIRT, "beach", 64).stream().noneMatch(d -> d.id().equals("seashell")));
+        assertTrue(finds.candidates(Material.STONE, "plains", 64).isEmpty());
+    }
+
+    @Test
+    void theRareFindsDropOnlyInTheirPlace() {
+        var finds = plugin.context().get(FindRegistry.class);
+        for (String id : new String[] {"amber", "frost_crystal", "fossil"}) {
+            assertTrue(items.find(id).isPresent(), id);
+        }
+        assertTrue(has(finds, Material.DIRT, "jungle", 64, "amber"));
+        assertTrue(has(finds, Material.PODZOL, "bamboo_jungle", 64, "amber"));
+        assertFalse(has(finds, Material.DIRT, "plains", 64, "amber"));
+        assertFalse(has(finds, Material.SAND, "jungle", 64, "amber"));
+        assertTrue(has(finds, Material.SNOW_BLOCK, "frozen_peaks", 200, "frost_crystal"));
+        assertFalse(has(finds, Material.SNOW_BLOCK, "snowy_plains", 64, "frost_crystal"));
+        assertTrue(has(finds, Material.GRAVEL, "plains", -1, "fossil"));
+        assertTrue(has(finds, Material.CLAY, "river", -40, "fossil"));
+        assertFalse(has(finds, Material.GRAVEL, "plains", 0, "fossil"));
+        assertFalse(has(finds, Material.CLAY, "river", 60, "fossil"));
+    }
+
+    private static boolean has(FindRegistry finds, Material block, String biome, int y, String id) {
+        return finds.candidates(block, biome, y).stream().anyMatch(d -> d.id().equals(id));
     }
 
     // --- the listener, with a Find that always drops ---
@@ -169,6 +200,21 @@ class FindsTest {
             dig(half, block, BreakCause.TOOL);
             assertEquals(first, droppedBones() - before - first, "position " + x);
         }
+    }
+
+    @Test
+    void aThunderstormFindDropsOnlyInAThunderstorm() {
+        FindRegistry registry = new FindRegistry();
+        registry.register(new FindDef("ancient_bone", 1, Set.of(Material.DIRT), Set.of(), true, Integer.MIN_VALUE, Integer.MAX_VALUE));
+        FindChance chance = new FindChance(
+                plugin.context().get(ToolLoadout.class), plugin.context().get(PlayerEffects.class));
+        FindDropListener storm = new FindDropListener(registry, items, tracker, chance, () -> 0.25);
+        world.setThundering(false);
+        dig(storm, dirt(0), BreakCause.TOOL);
+        assertEquals(0, droppedBones());
+        world.setThundering(true);
+        dig(storm, dirt(1), BreakCause.TOOL);
+        assertEquals(1, droppedBones());
     }
 
     @Test
