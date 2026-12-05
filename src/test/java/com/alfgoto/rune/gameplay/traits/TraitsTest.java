@@ -179,6 +179,25 @@ class TraitsTest {
     }
 
     @Test
+    void copperHoeCountsGrownMelonButNotPlacedOne() {
+        breakWith(tool("copper_hoe"), Material.MELON.createBlockData());
+        assertEquals(1, copper.blocks(player.getInventory().getItemInMainHand()), 1e-9, "grown melon");
+        Block block = world.getBlockAt(1, 64, 1);
+        server.getPluginManager()
+                .callEvent(new org.bukkit.event.block.BlockPlaceEvent(
+                        block,
+                        block.getState(),
+                        world.getBlockAt(1, 63, 1),
+                        new ItemStack(Material.MELON),
+                        player,
+                        true,
+                        org.bukkit.inventory.EquipmentSlot.HAND));
+        block.setType(Material.MELON);
+        server.getPluginManager().callEvent(new BlockBreakEvent(block, player));
+        assertEquals(1, copper.blocks(player.getInventory().getItemInMainHand()), 1e-9, "placed melon");
+    }
+
+    @Test
     void placedBlocksDoNotAgeTheTool() {
         ItemStack pickaxe = tool("copper_pickaxe");
         player.getInventory().setItemInMainHand(pickaxe);

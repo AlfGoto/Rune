@@ -73,7 +73,7 @@ final class TraitListener implements Listener {
     private double cropWeight(Block block) {
         BlockData data = block.getBlockData();
         Material material = data.getMaterial();
-        if (!FarmingCrops.AGE_CROPS.contains(material) && !FarmingCrops.GROWN_PLANTS.contains(material)) {
+        if (!FarmingCrops.isCrop(material)) {
             return 0;
         }
         // A two-block crop (pitcher plant) keeps its tags on the lower half, like Job XP does.
