@@ -7,6 +7,7 @@ import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.TunnelScan;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -98,8 +99,11 @@ final class SandwormListener implements Listener {
                     .color(NamedTextColor.RED)));
             return;
         }
-        readyAt.put(player.getUniqueId(), now + cooldownMillis);
         List<Block> tunnel = tunnel(player, length);
+        if (tunnel.isEmpty()) {
+            return; // nothing to dig: no cooldown
+        }
+        readyAt.put(player.getUniqueId(), now + cooldownMillis);
         digging.add(player.getUniqueId());
         try {
             multiBreak.breakAll(player, tunnel, held -> items.of(held).isPresent() && !isBroken.test(held));
@@ -131,17 +135,10 @@ final class SandwormListener implements Listener {
         List<Block> blocks = new ArrayList<>();
         for (int i = 1; i <= length; i++) {
             Block center = start.getRelative(face.getModX() * i, face.getModY() * i, face.getModZ() * i);
-            for (int a = -1; a <= 1; a++) {
-                for (int b = -1; b <= 1; b++) {
-                    int dx = face.getModX() != 0 ? 0 : a;
-                    int dy = face.getModY() != 0 ? 0 : (face.getModX() != 0 ? a : b);
-                    int dz = face.getModZ() != 0 ? 0 : b;
-                    Block block = center.getRelative(dx, dy, dz);
-                    if (isShovelBlock(block)) {
-                        blocks.add(block);
-                    }
-                }
+            if (isShovelBlock(center)) {
+                blocks.add(center);
             }
+            blocks.addAll(TunnelScan.square(center, face, SandwormListener::isShovelBlock));
         }
         return blocks;
     }
