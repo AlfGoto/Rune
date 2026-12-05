@@ -107,48 +107,49 @@ import d103 from "../data/tools/chorus_axe.json";
 import d104 from "../data/tools/coal_pickaxe.json";
 import d105 from "../data/tools/copper_axe.json";
 import d106 from "../data/tools/copper_pickaxe.json";
-import d107 from "../data/tools/creaking_axe.json";
-import d108 from "../data/tools/crimson_axe.json";
-import d109 from "../data/tools/echo_pickaxe.json";
-import d110 from "../data/tools/elder_axe.json";
-import d111 from "../data/tools/emerald_pickaxe.json";
-import d112 from "../data/tools/ender_pickaxe.json";
-import d113 from "../data/tools/evokers_hatchet.json";
-import d114 from "../data/tools/fiery_pickaxe.json";
-import d115 from "../data/tools/flint_hatchet.json";
-import d116 from "../data/tools/flint_pickaxe.json";
-import d117 from "../data/tools/flint_spade.json";
-import d118 from "../data/tools/geode_pickaxe.json";
-import d119 from "../data/tools/golden_bough.json";
-import d120 from "../data/tools/grovewarden.json";
-import d121 from "../data/tools/heartwood_axe.json";
-import d122 from "../data/tools/ironbound_pickaxe.json";
-import d123 from "../data/tools/jungle_axe.json";
-import d124 from "../data/tools/lichen_pickaxe.json";
-import d125 from "../data/tools/magnetite_pickaxe.json";
-import d126 from "../data/tools/mangrove_axe.json";
-import d127 from "../data/tools/motherroot.json";
-import d128 from "../data/tools/obsidian_pickaxe.json";
-import d129 from "../data/tools/orchard_axe.json";
-import d130 from "../data/tools/pale_oak_axe.json";
-import d131 from "../data/tools/poplar_axe.json";
-import d132 from "../data/tools/prismarine_pickaxe.json";
-import d133 from "../data/tools/redstone_pickaxe.json";
-import d134 from "../data/tools/spruce_axe.json";
-import d135 from "../data/tools/starbreaker.json";
-import d136 from "../data/tools/stone_hatchet.json";
-import d137 from "../data/tools/stone_spade.json";
-import d138 from "../data/tools/tempest_axe.json";
-import d139 from "../data/tools/timberfall.json";
-import d140 from "../data/tools/tunneler.json";
-import d141 from "../data/tools/verdant_axe.json";
-import d142 from "../data/tools/warden_pickaxe.json";
-import d143 from "../data/tools/warped_axe.json";
-import d144 from "../data/tools/woodsmans_axe.json";
-import d145 from "../data/tools/worldfeller.json";
-import d146 from "../data/tools/worldheart.json";
-import d147 from "../data/tools/worldpick.json";
-import d148 from "../data/tools/yggdrasil.json";
+import d107 from "../data/tools/copper_shovel.json";
+import d108 from "../data/tools/creaking_axe.json";
+import d109 from "../data/tools/crimson_axe.json";
+import d110 from "../data/tools/echo_pickaxe.json";
+import d111 from "../data/tools/elder_axe.json";
+import d112 from "../data/tools/emerald_pickaxe.json";
+import d113 from "../data/tools/ender_pickaxe.json";
+import d114 from "../data/tools/evokers_hatchet.json";
+import d115 from "../data/tools/fiery_pickaxe.json";
+import d116 from "../data/tools/flint_hatchet.json";
+import d117 from "../data/tools/flint_pickaxe.json";
+import d118 from "../data/tools/flint_spade.json";
+import d119 from "../data/tools/geode_pickaxe.json";
+import d120 from "../data/tools/golden_bough.json";
+import d121 from "../data/tools/grovewarden.json";
+import d122 from "../data/tools/heartwood_axe.json";
+import d123 from "../data/tools/ironbound_pickaxe.json";
+import d124 from "../data/tools/jungle_axe.json";
+import d125 from "../data/tools/lichen_pickaxe.json";
+import d126 from "../data/tools/magnetite_pickaxe.json";
+import d127 from "../data/tools/mangrove_axe.json";
+import d128 from "../data/tools/motherroot.json";
+import d129 from "../data/tools/obsidian_pickaxe.json";
+import d130 from "../data/tools/orchard_axe.json";
+import d131 from "../data/tools/pale_oak_axe.json";
+import d132 from "../data/tools/poplar_axe.json";
+import d133 from "../data/tools/prismarine_pickaxe.json";
+import d134 from "../data/tools/redstone_pickaxe.json";
+import d135 from "../data/tools/spruce_axe.json";
+import d136 from "../data/tools/starbreaker.json";
+import d137 from "../data/tools/stone_hatchet.json";
+import d138 from "../data/tools/stone_spade.json";
+import d139 from "../data/tools/tempest_axe.json";
+import d140 from "../data/tools/timberfall.json";
+import d141 from "../data/tools/tunneler.json";
+import d142 from "../data/tools/verdant_axe.json";
+import d143 from "../data/tools/warden_pickaxe.json";
+import d144 from "../data/tools/warped_axe.json";
+import d145 from "../data/tools/woodsmans_axe.json";
+import d146 from "../data/tools/worldfeller.json";
+import d147 from "../data/tools/worldheart.json";
+import d148 from "../data/tools/worldpick.json";
+import d149 from "../data/tools/yggdrasil.json";
 
 /** Every file of wiki/data/, keyed by its path relative to data/ (e.g. "jobs/mining.json"). */
 export const dataFiles: Record<string, unknown> = {
@@ -259,46 +260,47 @@ export const dataFiles: Record<string, unknown> = {
   "tools/coal_pickaxe.json": d104,
   "tools/copper_axe.json": d105,
   "tools/copper_pickaxe.json": d106,
-  "tools/creaking_axe.json": d107,
-  "tools/crimson_axe.json": d108,
-  "tools/echo_pickaxe.json": d109,
-  "tools/elder_axe.json": d110,
-  "tools/emerald_pickaxe.json": d111,
-  "tools/ender_pickaxe.json": d112,
-  "tools/evokers_hatchet.json": d113,
-  "tools/fiery_pickaxe.json": d114,
-  "tools/flint_hatchet.json": d115,
-  "tools/flint_pickaxe.json": d116,
-  "tools/flint_spade.json": d117,
-  "tools/geode_pickaxe.json": d118,
-  "tools/golden_bough.json": d119,
-  "tools/grovewarden.json": d120,
-  "tools/heartwood_axe.json": d121,
-  "tools/ironbound_pickaxe.json": d122,
-  "tools/jungle_axe.json": d123,
-  "tools/lichen_pickaxe.json": d124,
-  "tools/magnetite_pickaxe.json": d125,
-  "tools/mangrove_axe.json": d126,
-  "tools/motherroot.json": d127,
-  "tools/obsidian_pickaxe.json": d128,
-  "tools/orchard_axe.json": d129,
-  "tools/pale_oak_axe.json": d130,
-  "tools/poplar_axe.json": d131,
-  "tools/prismarine_pickaxe.json": d132,
-  "tools/redstone_pickaxe.json": d133,
-  "tools/spruce_axe.json": d134,
-  "tools/starbreaker.json": d135,
-  "tools/stone_hatchet.json": d136,
-  "tools/stone_spade.json": d137,
-  "tools/tempest_axe.json": d138,
-  "tools/timberfall.json": d139,
-  "tools/tunneler.json": d140,
-  "tools/verdant_axe.json": d141,
-  "tools/warden_pickaxe.json": d142,
-  "tools/warped_axe.json": d143,
-  "tools/woodsmans_axe.json": d144,
-  "tools/worldfeller.json": d145,
-  "tools/worldheart.json": d146,
-  "tools/worldpick.json": d147,
-  "tools/yggdrasil.json": d148,
+  "tools/copper_shovel.json": d107,
+  "tools/creaking_axe.json": d108,
+  "tools/crimson_axe.json": d109,
+  "tools/echo_pickaxe.json": d110,
+  "tools/elder_axe.json": d111,
+  "tools/emerald_pickaxe.json": d112,
+  "tools/ender_pickaxe.json": d113,
+  "tools/evokers_hatchet.json": d114,
+  "tools/fiery_pickaxe.json": d115,
+  "tools/flint_hatchet.json": d116,
+  "tools/flint_pickaxe.json": d117,
+  "tools/flint_spade.json": d118,
+  "tools/geode_pickaxe.json": d119,
+  "tools/golden_bough.json": d120,
+  "tools/grovewarden.json": d121,
+  "tools/heartwood_axe.json": d122,
+  "tools/ironbound_pickaxe.json": d123,
+  "tools/jungle_axe.json": d124,
+  "tools/lichen_pickaxe.json": d125,
+  "tools/magnetite_pickaxe.json": d126,
+  "tools/mangrove_axe.json": d127,
+  "tools/motherroot.json": d128,
+  "tools/obsidian_pickaxe.json": d129,
+  "tools/orchard_axe.json": d130,
+  "tools/pale_oak_axe.json": d131,
+  "tools/poplar_axe.json": d132,
+  "tools/prismarine_pickaxe.json": d133,
+  "tools/redstone_pickaxe.json": d134,
+  "tools/spruce_axe.json": d135,
+  "tools/starbreaker.json": d136,
+  "tools/stone_hatchet.json": d137,
+  "tools/stone_spade.json": d138,
+  "tools/tempest_axe.json": d139,
+  "tools/timberfall.json": d140,
+  "tools/tunneler.json": d141,
+  "tools/verdant_axe.json": d142,
+  "tools/warden_pickaxe.json": d143,
+  "tools/warped_axe.json": d144,
+  "tools/woodsmans_axe.json": d145,
+  "tools/worldfeller.json": d146,
+  "tools/worldheart.json": d147,
+  "tools/worldpick.json": d148,
+  "tools/yggdrasil.json": d149,
 };
