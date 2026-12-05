@@ -1,6 +1,6 @@
 {
   "rune.item.sturdy.desc": "Use {value} % de durabilité en moins",
-  "rune.item.recharge.desc": "Les compétences actives de cet outil se rechargent {value}% plus vite",
+  "rune.item.recharge.desc": "Compétences actives de l'outil rechargées {value}% plus vite",
   "rune.item.magnet.desc": "Attire les objets à {value} blocs dans ton inventaire",
   "rune.item.cache_hunter.desc": "{value} % de chances en plus de trouver une Cache de Runes",
   "rune.item.silk_touch.desc": "Blocs intacts. Désactive Fortune, Fusion, Éclosion",
