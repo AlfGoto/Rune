@@ -39,7 +39,11 @@ export default async function JobXpPage({ params }: { params: Promise<{ id: stri
         {(MULTIPLIERS[job.id] ?? []).map((line) => (
           <p key={line}>{line}</p>
         ))}
-        <p>Blocks you placed give 0 XP.</p>
+        {job.id === "farming" ? (
+          <p>Crops count when they grow, not when planted.</p>
+        ) : (
+          <p>Blocks you placed give 0 XP. Obsidian is the exception.</p>
+        )}
         <p>Blocks made by water or lava (cobblestone, stone or basalt generators) give 0 XP. Obsidian is the exception.</p>
         <p>Blocks broken by TNT or creepers give 0 XP.</p>
       </div>
