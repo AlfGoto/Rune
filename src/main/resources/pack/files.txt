@@ -493,6 +493,12 @@ assets/rune/models/item/rune/haste_3.json
 assets/rune/models/item/rune/haste_4.json
 assets/rune/models/item/rune/haste_5.json
 assets/rune/items/haste.json
+assets/rune/models/item/rune/recharge_1.json
+assets/rune/models/item/rune/recharge_2.json
+assets/rune/models/item/rune/recharge_3.json
+assets/rune/models/item/rune/recharge_4.json
+assets/rune/models/item/rune/recharge_5.json
+assets/rune/items/recharge.json
 assets/rune/models/item/rune/sturdy_1.json
 assets/rune/models/item/rune/sturdy_2.json
 assets/rune/models/item/rune/sturdy_3.json
