@@ -50,6 +50,10 @@
       "name": "Copper Pickaxe"
     },
     {
+      "id": "copper_shovel",
+      "name": "Copper Shovel"
+    },
+    {
       "id": "ironbound_pickaxe",
       "name": "Ironbound Pickaxe"
     },

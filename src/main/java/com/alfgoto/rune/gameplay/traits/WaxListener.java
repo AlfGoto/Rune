@@ -17,9 +17,9 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Wax: a honeycomb and a Copper tool in the crafting grid (shapeless) give the same tool, waxed. The stage is then
- * locked for good, there is no way to remove the wax. The server recipe only accepts a wooden pickaxe or axe (the
- * base of Copper tools) with a honeycomb; this listener gives the result, and none when the tool is not an unwaxed
- * Copper tool. The tool is copied as it is, so its Runes and its count stay.
+ * locked for good, there is no way to remove the wax. The server recipe only accepts a wooden pickaxe, axe or shovel
+ * (the base of Copper tools) with a honeycomb; this listener gives the result, and none when the tool is not an
+ * unwaxed Copper tool. The tool is copied as it is, so its Runes and its count stay.
  */
 final class WaxListener implements Listener {
 
@@ -34,11 +34,12 @@ final class WaxListener implements Listener {
         this.copper = copper;
     }
 
-    /** The server recipe: 1 honeycomb + 1 wooden pickaxe or axe, in any place of the grid. */
+    /** The server recipe: 1 honeycomb + 1 wooden pickaxe, axe or shovel, in any place of the grid. */
     static ShapelessRecipe recipe(NamespacedKey key) {
         ShapelessRecipe recipe = new ShapelessRecipe(key, new ItemStack(Material.WOODEN_PICKAXE));
         recipe.addIngredient(Material.HONEYCOMB);
-        recipe.addIngredient(new RecipeChoice.MaterialChoice(Material.WOODEN_PICKAXE, Material.WOODEN_AXE));
+        recipe.addIngredient(new RecipeChoice.MaterialChoice(Material.WOODEN_PICKAXE, Material.WOODEN_AXE,
+                Material.WOODEN_SHOVEL));
         return recipe;
     }
 

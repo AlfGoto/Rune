@@ -82,32 +82,33 @@ import d78 from "../data/runes/orchard.json";
 import d79 from "../data/runes/ore_bloom.json";
 import d80 from "../data/runes/ore_dash.json";
 import d81 from "../data/runes/ore_sense.json";
-import d82 from "../data/runes/recharge.json";
-import d83 from "../data/runes/replant.json";
-import d84 from "../data/runes/resistance_blast.json";
-import d85 from "../data/runes/resistance_fall.json";
-import d86 from "../data/runes/resistance_fire.json";
-import d87 from "../data/runes/resistance_projectile.json";
-import d88 from "../data/runes/sanctuary.json";
-import d89 from "../data/runes/silk_touch.json";
-import d90 from "../data/runes/smelt.json";
-import d91 from "../data/runes/specialist.json";
-import d92 from "../data/runes/sturdy.json";
-import d93 from "../data/runes/swiftness.json";
-import d94 from "../data/runes/tree_dash.json";
-import d95 from "../data/runes/treefeller.json";
-import d96 from "../data/runes/veinminer.json";
-import d97 from "../data/runes/vitality.json";
-import d98 from "../data/tools/acacia_axe.json";
-import d99 from "../data/tools/birch_axe.json";
-import d100 from "../data/tools/bone_pickaxe.json";
-import d101 from "../data/tools/breeze_axe.json";
-import d102 from "../data/tools/briseroc.json";
-import d103 from "../data/tools/cherry_axe.json";
-import d104 from "../data/tools/chorus_axe.json";
-import d105 from "../data/tools/coal_pickaxe.json";
-import d106 from "../data/tools/copper_axe.json";
-import d107 from "../data/tools/copper_pickaxe.json";
+import dRecharge from "../data/runes/recharge.json";
+import d82 from "../data/runes/replant.json";
+import d83 from "../data/runes/resistance_blast.json";
+import d84 from "../data/runes/resistance_fall.json";
+import d85 from "../data/runes/resistance_fire.json";
+import d86 from "../data/runes/resistance_projectile.json";
+import d87 from "../data/runes/sanctuary.json";
+import d88 from "../data/runes/silk_touch.json";
+import d89 from "../data/runes/smelt.json";
+import d90 from "../data/runes/specialist.json";
+import d91 from "../data/runes/sturdy.json";
+import d92 from "../data/runes/swiftness.json";
+import d93 from "../data/runes/tree_dash.json";
+import d94 from "../data/runes/treefeller.json";
+import d95 from "../data/runes/veinminer.json";
+import d96 from "../data/runes/vitality.json";
+import d97 from "../data/tools/acacia_axe.json";
+import d98 from "../data/tools/birch_axe.json";
+import d99 from "../data/tools/bone_pickaxe.json";
+import d100 from "../data/tools/breeze_axe.json";
+import d101 from "../data/tools/briseroc.json";
+import d102 from "../data/tools/cherry_axe.json";
+import d103 from "../data/tools/chorus_axe.json";
+import d104 from "../data/tools/coal_pickaxe.json";
+import d105 from "../data/tools/copper_axe.json";
+import d106 from "../data/tools/copper_pickaxe.json";
+import d107 from "../data/tools/copper_shovel.json";
 import d108 from "../data/tools/creaking_axe.json";
 import d109 from "../data/tools/crimson_axe.json";
 import d110 from "../data/tools/echo_pickaxe.json";
@@ -235,32 +236,33 @@ export const dataFiles: Record<string, unknown> = {
   "runes/ore_bloom.json": d79,
   "runes/ore_dash.json": d80,
   "runes/ore_sense.json": d81,
-  "runes/recharge.json": d82,
-  "runes/replant.json": d83,
-  "runes/resistance_blast.json": d84,
-  "runes/resistance_fall.json": d85,
-  "runes/resistance_fire.json": d86,
-  "runes/resistance_projectile.json": d87,
-  "runes/sanctuary.json": d88,
-  "runes/silk_touch.json": d89,
-  "runes/smelt.json": d90,
-  "runes/specialist.json": d91,
-  "runes/sturdy.json": d92,
-  "runes/swiftness.json": d93,
-  "runes/tree_dash.json": d94,
-  "runes/treefeller.json": d95,
-  "runes/veinminer.json": d96,
-  "runes/vitality.json": d97,
-  "tools/acacia_axe.json": d98,
-  "tools/birch_axe.json": d99,
-  "tools/bone_pickaxe.json": d100,
-  "tools/breeze_axe.json": d101,
-  "tools/briseroc.json": d102,
-  "tools/cherry_axe.json": d103,
-  "tools/chorus_axe.json": d104,
-  "tools/coal_pickaxe.json": d105,
-  "tools/copper_axe.json": d106,
-  "tools/copper_pickaxe.json": d107,
+  "runes/recharge.json": dRecharge,
+  "runes/replant.json": d82,
+  "runes/resistance_blast.json": d83,
+  "runes/resistance_fall.json": d84,
+  "runes/resistance_fire.json": d85,
+  "runes/resistance_projectile.json": d86,
+  "runes/sanctuary.json": d87,
+  "runes/silk_touch.json": d88,
+  "runes/smelt.json": d89,
+  "runes/specialist.json": d90,
+  "runes/sturdy.json": d91,
+  "runes/swiftness.json": d92,
+  "runes/tree_dash.json": d93,
+  "runes/treefeller.json": d94,
+  "runes/veinminer.json": d95,
+  "runes/vitality.json": d96,
+  "tools/acacia_axe.json": d97,
+  "tools/birch_axe.json": d98,
+  "tools/bone_pickaxe.json": d99,
+  "tools/breeze_axe.json": d100,
+  "tools/briseroc.json": d101,
+  "tools/cherry_axe.json": d102,
+  "tools/chorus_axe.json": d103,
+  "tools/coal_pickaxe.json": d104,
+  "tools/copper_axe.json": d105,
+  "tools/copper_pickaxe.json": d106,
+  "tools/copper_shovel.json": d107,
   "tools/creaking_axe.json": d108,
   "tools/crimson_axe.json": d109,
   "tools/echo_pickaxe.json": d110,

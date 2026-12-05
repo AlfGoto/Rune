@@ -1,0 +1,60 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 131,
+  "harvestTier": "stone",
+  "id": "copper_shovel",
+  "job": "excavation",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Copper Shovel",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "stone_spade",
+        "name": "Stone Spade",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "copper_ingot",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "CCC",
+      "HS "
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 4,
+  "toolType": "shovel",
+  "trait": {
+    "description": "Up to 30% faster as it oxidizes",
+    "id": "copper_shovel",
+    "name": "Faster as it oxidizes · wax locks the stage"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 4,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "stone_spade",
+      "name": "Stone Spade"
+    }
+  ],
+  "upgradesInto": []
+}
