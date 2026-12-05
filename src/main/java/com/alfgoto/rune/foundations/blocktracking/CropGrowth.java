@@ -5,7 +5,7 @@ import org.bukkit.block.Block;
 /**
  * The shared rule for crops pushed to growth by force (bone meal, Bloom, Verdant Heart, any instant growth).
  * A boosted crop is tagged {@link BlockTag#GROWN_BONEMEAL}: its Harvest gives x{@code jobs.bonemeal-multiplier}
- * XP and Mastery, and it never counts for Quests. Every such effect calls this one helper.
+ * XP (and Mastery once a hoe Mastery exists), and it never counts for Quests. Every such effect calls this one helper.
  */
 public final class CropGrowth {
 
