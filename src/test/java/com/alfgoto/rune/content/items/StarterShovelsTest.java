@@ -112,6 +112,17 @@ class StarterShovelsTest {
         assertEquals("stone_spade", book.match(stone).orElseThrow().id());
     }
 
+    @Test
+    void ironboundShovelIsAnUpgradeOfTheFlintSpade() {
+        assertEquals(Rarity.UNCOMMON, items.get("ironbound_shovel").rarity());
+        assertEquals(5, book.find("ironbound_shovel").orElseThrow().level());
+        assertEquals("excavation", book.find("ironbound_shovel").orElseThrow().job().id());
+        assertEquals(8, loadout.capacity(shovel("ironbound_shovel")));
+        assertEquals(500, items.toolStats(items.get("ironbound_shovel")).orElseThrow().durability());
+        assertEquals(4.5, items.toolStats(items.get("ironbound_shovel")).orElseThrow().damage());
+        assertEquals(3L, counts("ironbound_shovel").get(Material.IRON_INGOT));
+    }
+
     private Map<Material, Long> counts(String id) {
         ShapedRecipe recipe = (ShapedRecipe) server.getRecipe(book.key(id));
         Map<Material, Long> counts = new HashMap<>();

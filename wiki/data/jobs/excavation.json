@@ -660,6 +660,11 @@
       "level": 5,
       "unlocks": [
         {
+          "id": "ironbound_shovel",
+          "kind": "recipe",
+          "name": "Ironbound Shovel"
+        },
+        {
           "id": "common",
           "kind": "milestone_cache",
           "name": "Common"

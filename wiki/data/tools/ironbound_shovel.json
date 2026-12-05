@@ -1,0 +1,60 @@
+{
+  "capacity": 8,
+  "category": "standard",
+  "durability": 500,
+  "harvestTier": "iron",
+  "id": "ironbound_shovel",
+  "job": "excavation",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Ironbound Shovel",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "flint_spade",
+        "name": "Flint Spade",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "iron_ingot",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "III",
+      "HS "
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 6,
+  "toolType": "shovel",
+  "trait": {
+    "description": "500 durability",
+    "id": "ironbound_shovel",
+    "name": "Plain · very durable"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 5,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "flint_spade",
+      "name": "Flint Spade"
+    }
+  ],
+  "upgradesInto": []
+}

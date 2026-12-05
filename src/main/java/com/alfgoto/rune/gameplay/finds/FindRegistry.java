@@ -22,10 +22,10 @@ public final class FindRegistry {
     }
 
     /** The Finds a block of this type in this biome can drop. */
-    public List<FindDef> candidates(Material block, String biome) {
+    public List<FindDef> candidates(Material block, String biome, int y) {
         List<FindDef> result = new ArrayList<>();
         for (FindDef def : finds.values()) {
-            if (def.accepts(block, biome)) {
+            if (def.accepts(block, biome, y)) {
                 result.add(def);
             }
         }

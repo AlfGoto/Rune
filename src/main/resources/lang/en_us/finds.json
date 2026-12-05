@@ -1,6 +1,9 @@
 {
+  "rune.item.amber": "Amber",
   "rune.item.ancient_bone": "Ancient Bone",
-  "rune.item.seashell": "Seashell",
+  "rune.item.crystallized_soul": "Crystallized Soul",
+  "rune.item.fossil": "Fossil",
+  "rune.item.frost_crystal": "Frost Crystal",
   "rune.item.fulgurite": "Fulgurite",
-  "rune.item.crystallized_soul": "Crystallized Soul"
+  "rune.item.seashell": "Seashell"
 }
