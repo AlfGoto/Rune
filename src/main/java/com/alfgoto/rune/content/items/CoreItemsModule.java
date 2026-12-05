@@ -78,7 +78,6 @@ public final class CoreItemsModule implements RuneModule {
         woodcuttingAxes(items, ctx.config());
         woodcuttingRelics(items, ctx.config());
         miningRelics(items, ctx.config());
-        excavationRelics(items, ctx.config());
         // Detection pickaxes. Bone: Uncommon, iron tier, Capacity 6. Echo: Rare, iron tier (-1), Capacity 10 +2.
         // Numbers are in config: runes.ore_sense.base (Bone's chance), runes.speed.affinity.per-rank (Deep Dark).
         double oreSense = ctx.config().runeNumber("ore_sense", "base").orElse(5);
@@ -194,21 +193,6 @@ public final class CoreItemsModule implements RuneModule {
                         .described("sturdy", sturdy)
                         .described("triple", tripled)
                         .described("speed", speed)));
-    }
-
-    /**
-     * The Excavation Relics (docs/jobs/excavation.md): Legendary, diamond tier, no recipe (found in loot only, see
-     * config {@code structure-loot}). Sandworm: a right-click digs a tunnel (done by {@link SandwormListener}).
-     */
-    private static void excavationRelics(ItemRegistry items, RuneConfig config) {
-        double length = config.traitNumber("sandworm", "length", 16);
-        double cooldown = config.traitNumber("sandworm", "cooldown_seconds", 20);
-        items.register(RuneItem.tool("sandworm", Rarity.LEGENDARY, ToolKind.SHOVEL, "sandworm",
-                ToolSpec.DEFAULT.withTrait("sandworm", 0,
-                        TraitBinding.always(SandwormListener.EFFECT_ID, 1) /* on/off flag */)
-                        .described("length", length)
-                        .described("cooldown", cooldown)
-                        .withParticles(RelicLooks.SANDWORM)));
     }
 
     /**

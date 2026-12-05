@@ -54,15 +54,6 @@ public final class RelicsModule implements RuneModule {
                 && !isBroken.test(tool)
                 && (Stacking.total(RelicTraits.FANG_LINE, loadout.sources(tool, player)) > 0
                         || Stacking.total(RelicTraits.FANG_WAVE, loadout.sources(tool, player)) > 0));
-        SandwormListener sandworm = new SandwormListener(
-                items,
-                loadout,
-                multiBreak,
-                isBroken,
-                (int) config.traitNumber("sandworm", "length", 16),
-                config.traitNumber("sandworm", "cooldown_seconds", 20));
-        ctx.listen(sandworm);
-        ctx.get(Triggers.class).addClickUse(sandworm::hasTunnel);
         ctx.listen(new FangLineListener(
                 ctx.plugin(),
                 items,
