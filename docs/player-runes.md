@@ -1,6 +1,6 @@
 # General Player Runes (2026-11-29, Alfred, #296)
 
-Four new general Player Runes (seven Runes in all). Fit: `PLAYER`. Numbers live in `config.yml` under `runes.<id>` (`base`, `per-rank`, `max-rank`) and are tuned later by playtests. Value at Rank N = base + per-rank x (N - 1).
+Six new general Player Runes (nine Runes in all). Fit: `PLAYER`. Numbers live in `config.yml` under `runes.<id>` (`base`, `per-rank`, `max-rank`) and are tuned later by playtests. Value at Rank N = base + per-rank x (N - 1).
 
 | Id | Effect | Rarity | Base / per Rank | Max Rank |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ Two cosmetic Player Runes that change the player's size. Common. Fit: `PLAYER`.
 - **Only the size changes**: reach, step height, speed and jump do not follow.
 - Same refresh as Vitality / Swiftness (10 times a second, join, respawn). Removing the Rune removes the modifier.
 - They use the `test_rune` model until a texture exists.
-- Capacity: a Rune costs 1 + (Rank - 1) for Common, and Player Capacity is 40 at most. So **Growth tops out at Rank 40 (x5)** in practice; x16 needs more Capacity (open question, see the PR).
+- Capacity: a Rune costs 1 + (Rank - 1) for Common, and Player Capacity is 40 at most. So **Growth tops out at Rank 40 (x5)** in practice; x16 needs more Capacity (decided: Capacity rules apply to every Rune).
 
 Open (playtests decide, not built):
 
