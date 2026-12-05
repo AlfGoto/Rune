@@ -861,6 +861,16 @@ finds:
     blocks: [GRAVEL, CLAY]
     biomes: []
     max-y: -1
+  fulgurite:
+    chance: 0.000333333
+    blocks: [SAND, RED_SAND]
+    biomes: [desert, badlands, eroded_badlands, wooded_badlands]
+    # Only drops while the world has a thunderstorm.
+    thunderstorm: true
+  crystallized_soul:
+    chance: 0.0001
+    blocks: [SOUL_SAND, SOUL_SOIL]
+    biomes: []
 resource-pack:
   # Port of the built-in HTTP server that serves the pack. Open it to players (TCP).
   port: 8123
