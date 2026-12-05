@@ -22,7 +22,7 @@ _Avoid_: Parkour, Travel, Traversal
 **Farming** (FR: Agriculture) — The Job for harvesting crops at full growth, by hand or with any tool. Crops are the one exception to the placed-block rule: a crop counts when it grew, not when it was planted. XP follows how long the crop takes to grow. Cooking is not part of it. Its gear is the Rune Hoe line, the Gourd Cleaver (a pumpkin and melon axe) and Bounty armor. Hoes also mine the vanilla hoe blocks (hay bales, leaves, wart blocks…), so speed effects work on them. Details in `docs/jobs/farming.md`.
 _Avoid_: Gardening
 
-**Harvest** — The Farming Job Action: breaking a crop at its last growth stage (or right-clicking a berry bush). Breaking a crop early gives nothing. Plants that grow in a stack (sugar cane, cactus, bamboo, kelp) give XP for every block that grew; when the player breaks one, the blocks above it fall and each gives its own XP. Bone meal and instant growth effects give ×0.25 XP.
+**Harvest** — The Farming Job Action: breaking a crop at its last growth stage (or right-clicking a berry bush or glow berries). Breaking a crop early gives nothing. Plants that grow in a stack (sugar cane, cactus, bamboo, kelp) give XP for every block that grew; when the player breaks one, the blocks above it fall and each gives its own XP. Bone meal and instant growth effects give ×0.25 XP.
 
 **Cascade** — When a player breaks a sugar cane, cactus, bamboo or kelp block, the blocks above it are broken as the player, top down. Each gives full XP, a Cache roll and a Mastery count. Sneaking stops it. Piston, water, TNT and villager breaks are not player breaks and give nothing.
 
