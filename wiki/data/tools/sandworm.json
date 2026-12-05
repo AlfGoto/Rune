@@ -1,0 +1,43 @@
+{
+  "capacity": 18,
+  "category": "relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "sandworm",
+  "job": "excavation",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Sandworm",
+  "rarity": "legendary",
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "shovel",
+  "trait": {
+    "description": "Tunnel of 16 blocks, 20 s cooldown",
+    "id": "sandworm",
+    "name": "Right-click: digs a 3×3 tunnel ahead, drops go to the inventory"
+  },
+  "unlock": {
+    "sources": [
+      {
+        "chancePercent": 2,
+        "job": "excavation",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/desert_pyramid",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "excavation",
+        "minJobLevel": 25,
+        "table": "rune:quests/excavation",
+        "via": "quest"
+      }
+    ],
+    "type": "found"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}
