@@ -131,6 +131,14 @@ jobs:
     COCOA: 0.5
     TORCHFLOWER: 0.5
     PITCHER_PLANT: 1
+    # Farming: stem fruits and stacking plants (per grown block). The placed fruit or base gives 0.
+    PUMPKIN: 1
+    MELON: 1
+    SUGAR_CANE: 1
+    CACTUS: 1
+    BAMBOO: 0.5
+    KELP: 0.5
+    KELP_PLANT: 0.5
     # Woodcutting: plants and leaves
     VINE: 0.05
     NETHER_WART_BLOCK: 0.1
@@ -804,6 +812,20 @@ armor:
     move-speed: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}         # leggings: movement speed
     jump: {common: 10, uncommon: 15, rare: 20, epic: 25, legendary: 35}              # boots: jump strength
     fall-reduction: {common: 20, uncommon: 35, rare: 50, epic: 65, legendary: 80}    # boots: fall damage taken
+finds:
+  # Finds (docs/jobs/excavation.md): rare items that drop when a player digs a natural block.
+  # Blocks broken by a multi-block effect (not the one the player broke) roll at this multiplier.
+  area-multiplier: 0.25
+  # chance = per natural block dug (0.005 = 1/200). blocks = Material names. biomes = biome keys, empty = anywhere.
+  # No extra Job XP and no Cache roll. Traits and Runes can raise it with the find_chance effect (a percent).
+  ancient_bone:
+    chance: 0.005
+    blocks: [DIRT, GRAVEL]
+    biomes: []
+  seashell:
+    chance: 0.005
+    blocks: [SAND]
+    biomes: [beach, snowy_beach, ocean, deep_ocean, cold_ocean, deep_cold_ocean, lukewarm_ocean, deep_lukewarm_ocean, warm_ocean, frozen_ocean, deep_frozen_ocean]
 resource-pack:
   # Port of the built-in HTTP server that serves the pack. Open it to players (TCP).
   port: 8123

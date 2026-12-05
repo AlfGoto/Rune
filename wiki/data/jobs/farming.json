@@ -1,12 +1,19 @@
 {
   "accountRate": 1,
   "blockXp": {
+    "bamboo": 0.5,
     "beetroots": 0.5,
+    "cactus": 1,
     "carrots": 1,
     "cocoa": 0.5,
+    "kelp": 0.5,
+    "kelp_plant": 0.5,
+    "melon": 1,
     "nether_wart": 1.5,
     "pitcher_plant": 1,
     "potatoes": 1,
+    "pumpkin": 1,
+    "sugar_cane": 1,
     "torchflower": 0.5,
     "wheat": 1
   },

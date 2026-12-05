@@ -44,7 +44,10 @@ public final class CoreBlockActions {
 
     /** The id of the Job that owns this block, if any. */
     public static Optional<String> jobIdOf(Material material) {
-        if (FarmingCrops.AGE_CROPS.contains(material) || FarmingCrops.GROWN_PLANTS.contains(material)) {
+        if (FarmingCrops.AGE_CROPS.contains(material)
+                || FarmingCrops.GROWN_PLANTS.contains(material)
+                || FarmingCrops.STEM_FRUITS.contains(material)
+                || FarmingCrops.STACK_PLANTS.contains(material)) {
             return Optional.of("farming");
         }
         if (Tag.LEAVES.isTagged(material) || WOODCUTTING_ADDITIONS.contains(material)) {

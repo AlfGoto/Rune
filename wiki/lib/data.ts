@@ -18,7 +18,172 @@ function readDir<T>(dir: string): T[] {
     .map(([, data]) => data as T);
 }
 
+export type JobDetail = Job & {
+  accountRate?: number;
+  blockXp?: Record<string, number>;
+};
+
+export const RARITY_IDS = ["common", "uncommon", "rare", "epic", "legendary"];
+
+/** The tool whose Runes a Job page lists. A Job with no entry here lists none. */
+export const JOB_TOOL: Record<string, { fit: string; plural: string }> = {
+  mining: { fit: "pickaxe", plural: "pickaxes" },
+  woodcutting: { fit: "axe", plural: "axes" },
+  farming: { fit: "hoe", plural: "hoes" },
+  excavation: { fit: "shovel", plural: "shovels" },
+};
+
+export function getJob(id: string): JobDetail | undefined {
+  return dataFiles[`jobs/${id}.json`] as JobDetail | undefined;
+}
+
+/** Runes that fit the Job's tool, sorted by Rarity then name. */
+export function getJobRunes(jobId: string): Rune[] {
+  const fit = JOB_TOOL[jobId]?.fit;
+  if (!fit) return [];
+  return readDir<Rune>("runes")
+    .filter((r) => r.fits.includes(fit))
+    .sort(
+      (a, b) =>
+        RARITY_IDS.indexOf(a.rarity) - RARITY_IDS.indexOf(b.rarity) || a.name.localeCompare(b.name),
+    );
+}
+
+/** How many tools and armor pieces belong to the Job. */
+export function getJobGearCounts(jobId: string): { tools: number; armor: number } {
+  const count = (dir: string) => readDir<{ job?: string }>(dir).filter((g) => g.job === jobId).length;
+  return { tools: count("tools"), armor: count("armor") };
+}
+
 /** All Jobs, sorted by name. */
 export function getJobs(): Job[] {
   return readDir<Job>("jobs").sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export type RuneRank = {
+  rank: number;
+  value: number;
+  capacityCost: number;
+  description?: string;
+  cooldownSeconds?: number;
+};
+
+export type RuneVariant = {
+  id: string;
+  name: string;
+  fits: string[];
+  subject: string;
+  subjectType: "ore" | "wood" | "place" | "biome";
+};
+
+export type Rune = {
+  id: string;
+  name: string;
+  rarity: string;
+  kind: "passive" | "active";
+  /** Absent = no Max Rank. */
+  maxRank?: number;
+  jobs: string[];
+  fits: string[];
+  ranks: RuneRank[];
+  sources: { cacheRarity?: string; [k: string]: unknown };
+  variants?: RuneVariant[];
+};
+
+/** All Runes, sorted by name. */
+export function getRunes(): Rune[] {
+  return readDir<Rune>("runes").sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function getRune(id: string): Rune | undefined {
+  return getRunes().find((r) => r.id === id);
+}
+
+// ---- Gear: Rune Tools, Rune Armor pieces, Components ----
+
+export type Ref = { id: string; name: string };
+
+export type Ingredient = { count: number; id: string; name?: string; type: "item" | "vanilla" };
+
+export type Recipe = { amount: number; ingredients: Ingredient[]; shape: string[] };
+
+export type Source = {
+  chancePercent: number;
+  job: string;
+  minJobLevel: number;
+  table: string;
+  via: "chest" | "quest";
+};
+
+export type Unlock =
+  | { type: "job_level"; job: string; level: number }
+  | { type: "blueprint"; blueprint: string; milestones: { job: string; level: number }[]; sources: Source[] }
+  | { type: "found"; sources: Source[] };
+
+export type Gear = {
+  id: string;
+  kind: "tool" | "armor";
+  name: string;
+  job: string;
+  rarity: string;
+  category: "standard" | "craftable_legendary" | "relic" | "fused_relic";
+  capacity: number;
+  runeSlots: number;
+  durability: number;
+  trait: { id: string; name: string; description: string };
+  recipe?: Recipe;
+  unlock: Unlock;
+  upgradesFrom: Ref[];
+  upgradesInto: Ref[];
+  // tools
+  toolType?: string;
+  harvestTier?: string;
+  speed?: number;
+  mastery?: { actionsPerCapacity: number; counts: string; enabled: boolean; maxBonus: number };
+  // armor
+  slot?: string;
+  protection?: number;
+  toughness?: number;
+};
+
+export type Component = {
+  id: string;
+  name: string;
+  job: string;
+  rarity: string;
+  recipe?: Recipe;
+  unlock: Unlock;
+  usedBy: Ref[];
+};
+
+/** Every Rune Tool and Rune Armor piece, sorted by name. */
+export function getGear(): Gear[] {
+  return [...readDir<Gear>("tools"), ...readDir<Gear>("armor")].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function getGearById(id: string): Gear | undefined {
+  return getGear().find((g) => g.id === id);
+}
+
+/** Every Component, sorted by name. */
+export function getComponents(): Component[] {
+  return readDir<Component>("components").sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function getComponentById(id: string): Component | undefined {
+  return getComponents().find((c) => c.id === id);
+}
+
+/** Where a gear id or Component id has its page, or undefined for a vanilla item. */
+export function pageOf(id: string): string | undefined {
+  if (getGearById(id)) return `/gear/${id}`;
+  if (getComponentById(id)) return `/components/${id}`;
+  return undefined;
+}
+
+export type Rarity = { id: string; name: string; toolCapacity: number; harvestTier: string };
+
+export function getRarity(id: string): Rarity | undefined {
+  const file = dataFiles["rarities.json"] as unknown as { rarities: Rarity[] };
+  return file.rarities.find((r) => r.id === id);
 }
