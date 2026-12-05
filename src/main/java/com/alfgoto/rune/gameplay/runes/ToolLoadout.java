@@ -73,6 +73,7 @@ public final class ToolLoadout {
             case PICKAXE -> Fit.PICKAXE;
             case AXE -> Fit.AXE;
             case SHOVEL -> Fit.SHOVEL;
+            case HOE -> Fit.HOE;
         };
     }
 

@@ -6,11 +6,11 @@ import io.papermc.paper.datacomponent.item.Tool;
 import io.papermc.paper.registry.RegistryKey;
 import io.papermc.paper.registry.set.RegistryKeySet;
 import io.papermc.paper.registry.set.RegistrySet;
+import java.util.Collection;
 import java.util.List;
 import net.kyori.adventure.util.TriState;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.Tag;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.block.BlockType;
@@ -31,7 +31,7 @@ final class ToolComponents {
         Tool tool = Tool.tool()
                 .defaultMiningSpeed(1.0f)
                 .damagePerBlock(1)
-                .addRule(Tool.rule(blocks(stats.tier().incorrectBlocks()), null, TriState.FALSE))
+                .addRule(Tool.rule(blocks(stats.tier().incorrectBlocks().getValues()), null, TriState.FALSE))
                 .addRule(Tool.rule(blocks(stats.kind().mineable()), stats.speed(), TriState.TRUE))
                 .build();
         stack.setData(DataComponentTypes.TOOL, tool);
@@ -55,8 +55,8 @@ final class ToolComponents {
                 EquipmentSlotGroup.MAINHAND);
     }
 
-    private static RegistryKeySet<BlockType> blocks(Tag<Material> tag) {
-        List<BlockType> types = tag.getValues().stream().map(Material::asBlockType).toList();
+    private static RegistryKeySet<BlockType> blocks(Collection<Material> materials) {
+        List<BlockType> types = materials.stream().map(Material::asBlockType).toList();
         return RegistrySet.keySetFromValues(RegistryKey.BLOCK, types);
     }
 }

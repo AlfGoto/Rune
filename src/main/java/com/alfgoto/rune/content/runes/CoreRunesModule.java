@@ -54,16 +54,18 @@ public final class CoreRunesModule implements RuneModule {
 
         // Drop-changing Runes (docs/jobs/mining.md). Numbers come from config.yml ("runes"). Model: assets/rune/items/<id>.json
         // (docs/art-direction.md, "Runes").
+        // Hoes take every digger Rune but Silk Touch (docs/jobs/farming.md: nothing to change on crops).
         Set<Fit> diggers = Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL);
-        configuredRune(ctx, "fortune", Rarity.UNCOMMON, diggers);
-        configuredRune(ctx, "smelt", Rarity.RARE, diggers);
+        Set<Fit> diggersAndHoes = Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL, Fit.HOE);
+        configuredRune(ctx, "fortune", Rarity.UNCOMMON, diggersAndHoes);
+        configuredRune(ctx, "smelt", Rarity.RARE, diggersAndHoes);
         configuredRune(ctx, "silk_touch", Rarity.EPIC, diggers);
 
         // Tool Runes (docs/jobs/mining.md): Sturdy is done by gameplay.durability, Magnet by gameplay.drops and
         // Cache Hunter by gameplay.caches. Each only names its value here.
-        configuredRune(ctx, "sturdy", Rarity.COMMON, diggers);
-        configuredRune(ctx, "magnet", Rarity.UNCOMMON, diggers);
-        configuredRune(ctx, "cache_hunter", Rarity.RARE, diggers);
+        configuredRune(ctx, "sturdy", Rarity.COMMON, diggersAndHoes);
+        configuredRune(ctx, "magnet", Rarity.UNCOMMON, diggersAndHoes);
+        configuredRune(ctx, "cache_hunter", Rarity.RARE, diggersAndHoes);
 
         // Recharge: shorter cooldowns for the active skills of its tool (gameplay.runes.Cooldowns). Its effect id
         // is cooldown_reduction, so a Trait can add to it later.

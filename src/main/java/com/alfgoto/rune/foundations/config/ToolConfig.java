@@ -26,7 +26,9 @@ public record ToolConfig(
         double traitMountainMoveSpeed,
         List<Double> shovelDamageByTier,
         double epicShovelDamage,
-        double shovelAttackSpeed) {
+        double shovelAttackSpeed,
+        double hoeDamage,
+        List<Double> hoeAttackSpeedByTier) {
 
     public static final String SPEED_BY_TIER = "tools.speed-by-tier";
     public static final String EPIC_SPEED = "tools.epic-speed";
@@ -40,6 +42,8 @@ public record ToolConfig(
     public static final String SHOVEL_DAMAGE_BY_TIER = "tools.shovel-damage-by-tier";
     public static final String EPIC_SHOVEL_DAMAGE = "tools.epic-shovel-damage";
     public static final String SHOVEL_ATTACK_SPEED = "tools.shovel-attack-speed";
+    public static final String HOE_DAMAGE = "tools.hoe-damage";
+    public static final String HOE_ATTACK_SPEED_BY_TIER = "tools.hoe-attack-speed-by-tier";
     public static final String TRAIT_AFFINITY = "tools.traits.affinity";
     public static final String TRAIT_GLOW_LIGHT = "tools.traits.glow-light";
     public static final String TRAIT_FIERY_SMELT = "tools.traits.fiery-smelt";
@@ -56,6 +60,7 @@ public record ToolConfig(
         slotsByRarity = List.copyOf(slotsByRarity);
         capacityByRarity = List.copyOf(capacityByRarity);
         shovelDamageByTier = List.copyOf(shovelDamageByTier);
+        hoeAttackSpeedByTier = List.copyOf(hoeAttackSpeedByTier);
     }
 
     /** Vanilla values (docs/design-decisions.md, Gear): stone/iron/diamond, gold speed, netherite durability. */
@@ -76,7 +81,9 @@ public record ToolConfig(
                 10,
                 List.of(3.5, 4.5, 5.5),
                 6.5,
-                1.0);
+                1.0,
+                1.0,
+                List.of(2.0, 3.0, 4.0));
     }
 
     /** Reads the {@code tools} section. Bad or missing values are logged and replaced by defaults. */
@@ -105,7 +112,9 @@ public record ToolConfig(
                 readNumber(section, logger, TRAIT_MOUNTAIN_MOVE_SPEED, d.traitMountainMoveSpeed),
                 readNumbers(section, logger, SHOVEL_DAMAGE_BY_TIER, TIER_COUNT, d.shovelDamageByTier, false),
                 readNumber(section, logger, EPIC_SHOVEL_DAMAGE, d.epicShovelDamage),
-                readNumber(section, logger, SHOVEL_ATTACK_SPEED, d.shovelAttackSpeed));
+                readNumber(section, logger, SHOVEL_ATTACK_SPEED, d.shovelAttackSpeed),
+                readNumber(section, logger, HOE_DAMAGE, d.hoeDamage),
+                readNumbers(section, logger, HOE_ATTACK_SPEED_BY_TIER, TIER_COUNT, d.hoeAttackSpeedByTier, false));
     }
 
     private static double readNumber(ConfigurationSection s, Logger log, String path, double fallback) {
