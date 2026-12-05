@@ -25,7 +25,7 @@ export default function CapacityPage() {
   // Stacking example: the Smelt Rune at its top Rank plus the smelt chance of the Fiery Pickaxe Trait.
   const smelt = getRune("smelt");
   const smeltTop = smelt?.ranks[smelt.ranks.length - 1];
-  const fiery = getGear().find((g) => g.id === "fiery_pickaxe");
+  const fiery = getGear().find((g) => g.id === "worldpick");
   const traitChance = Number(fiery?.trait.description.match(/(\d+)% smelt chance/)?.[1]);
   const total = (smeltTop?.value ?? 0) + traitChance;
   const example = smelt && smeltTop?.value != null && fiery && traitChance > 0 && total > 100;
@@ -126,7 +126,7 @@ export default function CapacityPage() {
 
       <Section title="Ranking up">
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-          Combine <span className="font-medium text-foreground">identical Runes of Rank N</span> at a smithing table
+          Combine <span className="font-medium text-foreground">3 identical Runes of Rank N</span> at a smithing table
           to get one Rune of Rank N+1. Each Rune has its own Max Rank. Some have none and can be ranked up for ever.
           A higher Rank is stronger, but costs more Capacity.
         </p>
@@ -142,7 +142,7 @@ export default function CapacityPage() {
           <p className="mt-3 max-w-2xl text-sm">
             <span className="font-medium">Example:</span> {smelt.name} at Rank {smelt.ranks.length} gives {smeltTop.value}%
             to smelt. A{" "}
-            <Link href="/gear/fiery_pickaxe" className="text-link hover:underline">
+            <Link href="/gear/worldpick" className="text-link hover:underline">
               {fiery.name}
             </Link>{" "}
             adds {traitChance}% from its Trait. That is {total}%: the pickaxe always smelts once, and has a {total - 100}%
