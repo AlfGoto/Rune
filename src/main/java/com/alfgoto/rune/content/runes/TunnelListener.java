@@ -62,13 +62,15 @@ final class TunnelListener implements Listener {
 
     @EventHandler
     public void onBlockBreak(RuneBlockBreakEvent event) {
-        // Only the player's own break starts a tunnel: blocks broken by an effect never start another one.
+        // Always forget the seen face, even when this break starts no tunnel (no stale face left behind).
+        BlockFace face = faces.remove(event.player().getUniqueId());
+        // Only the player's own break of a shovel block starts a tunnel: blocks broken by an effect never start another.
         if (event.cause() != BreakCause.TOOL
                 || MultiBreak.isSingleBlock(event.player())
-                || items.of(event.item()).isEmpty()) {
+                || items.of(event.item()).isEmpty()
+                || !isDiggable(event.block())) {
             return;
         }
-        BlockFace face = faces.remove(event.player().getUniqueId());
         int rank = (int) Math.round(Stacking.total(EFFECT_ID, loadout.sources(event.item(), event.player())));
         if (rank < 1) {
             return;
