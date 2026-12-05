@@ -196,6 +196,16 @@ class TraitsTest {
     }
 
     @Test
+    void theWaxRecipeAcceptsPickaxeAxeAndShovel() {
+        var recipe = WaxListener.recipe(new NamespacedKey(plugin, WaxListener.RECIPE_KEY));
+        var choice = (org.bukkit.inventory.RecipeChoice.MaterialChoice) recipe.getChoiceList().get(1);
+        for (Material material : new Material[] {
+            Material.WOODEN_PICKAXE, Material.WOODEN_AXE, Material.WOODEN_SHOVEL}) {
+            assertTrue(choice.test(new ItemStack(material)), material.name());
+        }
+    }
+
+    @Test
     void redstoneAndBreezeHasteFollowMomentum() {
         Momentum momentum = plugin.context().get(Momentum.class);
         ItemStack pickaxe = tool("redstone_pickaxe");
