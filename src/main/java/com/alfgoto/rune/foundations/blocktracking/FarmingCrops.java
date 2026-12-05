@@ -34,6 +34,14 @@ public final class FarmingCrops {
 
     private FarmingCrops() {}
 
+    /** True for every crop block that gives Job XP when harvested (not a young plant, which gives 0). */
+    public static boolean isCrop(Material material) {
+        return AGE_CROPS.contains(material)
+                || GROWN_PLANTS.contains(material)
+                || STEM_FRUITS.contains(material)
+                || STACK_PLANTS.contains(material);
+    }
+
     /** True when {@code above} falls if the {@code broken} block under it is broken (same stack). */
     public static boolean fallsWith(Material broken, Material above) {
         if (!STACK_PLANTS.contains(broken) || !STACK_PLANTS.contains(above)) {
