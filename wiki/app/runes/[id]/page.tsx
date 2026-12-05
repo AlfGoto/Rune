@@ -6,8 +6,6 @@ import { RarityGem } from "@/components/rarity-gem";
 import { RuneIcon } from "@/components/rune-icon";
 import { getJobs, getRune, getRunes, type Rune } from "@/lib/data";
 
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return getRunes().map((r) => ({ id: r.id }));
 }
