@@ -154,6 +154,8 @@
   "rune.item.stone_hoe": "Houe en pierre",
   "rune.trait.flint_hoe": "Chance de +1 butin · mine plus lentement",
   "rune.trait.stone_hoe": "Plus rapide sur les blocs de houe et les cultures lentes · moins durable",
+  "rune.item.farmers_hoe": "Houe du fermier",
+  "rune.trait.farmers_hoe": "Simple · très durable",
   "rune.item.woodsmans_axe": "Hache de forestier",
   "rune.trait.flint_hatchet": "Chance de +1 bûche · coupe plus lentement",
   "rune.trait.stone_hatchet": "Coupe plus vite · moins durable",

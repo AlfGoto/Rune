@@ -154,6 +154,8 @@
   "rune.item.stone_hoe": "Stone Hoe",
   "rune.trait.flint_hoe": "Chance of +1 drop · mines slower",
   "rune.trait.stone_hoe": "Faster on hoe blocks and slow crops · less durable",
+  "rune.item.farmers_hoe": "Farmer's Hoe",
+  "rune.trait.farmers_hoe": "Plain · very durable",
   "rune.item.woodsmans_axe": "Woodsman's Axe",
   "rune.trait.flint_hatchet": "Chance of +1 log · mines slower",
   "rune.trait.stone_hatchet": "Mines faster · less durable",
