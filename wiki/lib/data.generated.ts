@@ -123,6 +123,7 @@ import d119 from "../data/tools/ender_pickaxe.json";
 import d120 from "../data/tools/evokers_hatchet.json";
 import d121 from "../data/tools/fiery_pickaxe.json";
 import d122 from "../data/tools/flint_hatchet.json";
+import dFarmersHoe from "../data/tools/farmers_hoe.json";
 import d123 from "../data/tools/flint_hoe.json";
 import d124 from "../data/tools/flint_pickaxe.json";
 import d125 from "../data/tools/flint_spade.json";
@@ -288,6 +289,7 @@ export const dataFiles: Record<string, unknown> = {
   "tools/evokers_hatchet.json": d120,
   "tools/fiery_pickaxe.json": d121,
   "tools/flint_hatchet.json": d122,
+  "tools/farmers_hoe.json": dFarmersHoe,
   "tools/flint_hoe.json": d123,
   "tools/flint_pickaxe.json": d124,
   "tools/flint_spade.json": d125,

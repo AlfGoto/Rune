@@ -146,6 +146,13 @@ public final class CoreCraftingModule implements RuneModule {
                         'C', Ingredient.vanilla(Material.COBBLESTONE),
                         'F', Ingredient.vanilla(Material.FLINT),
                         'S', stick)));
+        // Farmer's Hoe (Farming 5): an Upgrade of the Flint Hoe, so its Runes carry over.
+        book.register(new CraftingRecipe("farmers_hoe", farming, 5, "farmers_hoe", 1,
+                List.of("III", "HAB"), Map.of(
+                        'I', Ingredient.vanilla(Material.IRON_INGOT),
+                        'B', Ingredient.vanilla(Material.HAY_BLOCK),
+                        'H', Ingredient.rune("reinforced_handle"),
+                        'A', Ingredient.rune("flint_hoe"))));
     }
 
     /**

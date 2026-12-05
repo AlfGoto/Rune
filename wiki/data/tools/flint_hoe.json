@@ -45,5 +45,10 @@
     "type": "job_level"
   },
   "upgradesFrom": [],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "farmers_hoe",
+      "name": "Farmer's Hoe"
+    }
+  ]
 }
