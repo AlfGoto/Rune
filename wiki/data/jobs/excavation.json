@@ -667,6 +667,16 @@
       ]
     },
     {
+      "level": 11,
+      "unlocks": [
+        {
+          "id": "sirocco_shovel",
+          "kind": "recipe",
+          "name": "Sirocco Shovel"
+        }
+      ]
+    },
+    {
       "level": 15,
       "unlocks": [
         {
