@@ -320,7 +320,8 @@ class TraitsTest {
 
     @Test
     void recipesUseTheDocumentedIngredients() {
-        for (String id : new String[] {"copper_pickaxe", "copper_axe", "redstone_pickaxe", "breeze_axe", "sirocco_shovel"}) {
+        String[] ids = {"copper_pickaxe", "copper_axe", "redstone_pickaxe", "breeze_axe", "sirocco_shovel"};
+        for (String id : ids) {
             assertNotNull(server.getRecipe(plugin.context().get(com.alfgoto.rune.gameplay.crafting.RecipeBook.class).key(id)), id);
         }
     }
