@@ -149,26 +149,27 @@ import d145 from "../data/tools/poplar_axe.json";
 import d146 from "../data/tools/prismarine_pickaxe.json";
 import d147 from "../data/tools/prospectors_shovel.json";
 import d148 from "../data/tools/redstone_pickaxe.json";
-import d149 from "../data/tools/sandworm.json";
-import d150 from "../data/tools/sappers_shovel.json";
-import d151 from "../data/tools/sirocco_shovel.json";
-import d152 from "../data/tools/spruce_axe.json";
-import d153 from "../data/tools/starbreaker.json";
-import d154 from "../data/tools/stone_hatchet.json";
-import d155 from "../data/tools/stone_hoe.json";
-import d156 from "../data/tools/stone_spade.json";
-import d157 from "../data/tools/tempest_axe.json";
-import d158 from "../data/tools/tidecarver.json";
-import d159 from "../data/tools/timberfall.json";
-import d160 from "../data/tools/tunneler.json";
-import d161 from "../data/tools/verdant_axe.json";
-import d162 from "../data/tools/warden_pickaxe.json";
-import d163 from "../data/tools/warped_axe.json";
-import d164 from "../data/tools/woodsmans_axe.json";
-import d165 from "../data/tools/worldfeller.json";
-import d166 from "../data/tools/worldheart.json";
-import d167 from "../data/tools/worldpick.json";
-import d168 from "../data/tools/yggdrasil.json";
+import d149 from "../data/tools/rift.json";
+import d150 from "../data/tools/sandworm.json";
+import d151 from "../data/tools/sappers_shovel.json";
+import d152 from "../data/tools/sirocco_shovel.json";
+import d153 from "../data/tools/spruce_axe.json";
+import d154 from "../data/tools/starbreaker.json";
+import d155 from "../data/tools/stone_hatchet.json";
+import d156 from "../data/tools/stone_hoe.json";
+import d157 from "../data/tools/stone_spade.json";
+import d158 from "../data/tools/tempest_axe.json";
+import d159 from "../data/tools/tidecarver.json";
+import d160 from "../data/tools/timberfall.json";
+import d161 from "../data/tools/tunneler.json";
+import d162 from "../data/tools/verdant_axe.json";
+import d163 from "../data/tools/warden_pickaxe.json";
+import d164 from "../data/tools/warped_axe.json";
+import d165 from "../data/tools/woodsmans_axe.json";
+import d166 from "../data/tools/worldfeller.json";
+import d167 from "../data/tools/worldheart.json";
+import d168 from "../data/tools/worldpick.json";
+import d169 from "../data/tools/yggdrasil.json";
 
 /** Every file of wiki/data/, keyed by its path relative to data/ (e.g. "jobs/mining.json"). */
 export const dataFiles: Record<string, unknown> = {
@@ -321,24 +322,25 @@ export const dataFiles: Record<string, unknown> = {
   "tools/prismarine_pickaxe.json": d146,
   "tools/prospectors_shovel.json": d147,
   "tools/redstone_pickaxe.json": d148,
-  "tools/sandworm.json": d149,
-  "tools/sappers_shovel.json": d150,
-  "tools/sirocco_shovel.json": d151,
-  "tools/spruce_axe.json": d152,
-  "tools/starbreaker.json": d153,
-  "tools/stone_hatchet.json": d154,
-  "tools/stone_hoe.json": d155,
-  "tools/stone_spade.json": d156,
-  "tools/tempest_axe.json": d157,
-  "tools/tidecarver.json": d158,
-  "tools/timberfall.json": d159,
-  "tools/tunneler.json": d160,
-  "tools/verdant_axe.json": d161,
-  "tools/warden_pickaxe.json": d162,
-  "tools/warped_axe.json": d163,
-  "tools/woodsmans_axe.json": d164,
-  "tools/worldfeller.json": d165,
-  "tools/worldheart.json": d166,
-  "tools/worldpick.json": d167,
-  "tools/yggdrasil.json": d168,
+  "tools/rift.json": d149,
+  "tools/sandworm.json": d150,
+  "tools/sappers_shovel.json": d151,
+  "tools/sirocco_shovel.json": d152,
+  "tools/spruce_axe.json": d153,
+  "tools/starbreaker.json": d154,
+  "tools/stone_hatchet.json": d155,
+  "tools/stone_hoe.json": d156,
+  "tools/stone_spade.json": d157,
+  "tools/tempest_axe.json": d158,
+  "tools/tidecarver.json": d159,
+  "tools/timberfall.json": d160,
+  "tools/tunneler.json": d161,
+  "tools/verdant_axe.json": d162,
+  "tools/warden_pickaxe.json": d163,
+  "tools/warped_axe.json": d164,
+  "tools/woodsmans_axe.json": d165,
+  "tools/worldfeller.json": d166,
+  "tools/worldheart.json": d167,
+  "tools/worldpick.json": d168,
+  "tools/yggdrasil.json": d169,
 };
