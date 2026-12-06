@@ -195,15 +195,17 @@ Armor recipes: each piece above Common consumes the previous one (Upgrade). Unco
 
 Sources confirmed by Alfred (2026-11-29).
 
-## Farming Quests (proposed by Claude, same approach as the other Jobs)
+## Farming Quests (decided in #409)
 Quest Types at launch (the Tier multiplies the objective); all count only harvests that gave full XP (bone-meal ones never count):
 
 | Type (id) | Example | Base size (Common) |
 |---|---|---|
 | Collect (`farm_collect`) | "Harvest carrots" | 64 |
-| Place (`farm_place`) | "Harvest crops in a Jungle" | 40 |
-| Variety (`farm_variety`) | "Harvest 5 different crops" (capped at 12) | 5 |
-| Tool (`farm_tool`) | "Harvest crops with a Copper Hoe" | 100 |
+| Place (`farm_place`) | "Harvest in a Jungle" | 40 |
+| Variety (`farm_variety`) | "Harvest crop types" (capped at 12) | 5 |
+| Tool (`farm_tool`) | "Harvest, Copper Hoe" | 100 |
+
+Golden carrot crops (ADR 0006) are vanilla carrot blocks, so they count for "Harvest carrots".
 
 Later: Challenge Quests. Legendary-tier Farming Quests can, ultra-rarely, reward the Relics and the Meadow Stride Blueprint.
 
