@@ -37,11 +37,15 @@ public final class MasteryListener implements Listener {
         if (stats.isEmpty()) {
             return;
         }
+        ToolKind kind = stats.get().kind();
         Material type = event.block().getType();
-        if (!ToolMastery.counts(stats.get().kind(), type)) {
+        if (!ToolMastery.counts(kind, type)) {
             return;
         }
-        double weight = rules.multiplier(type, tracker.tags(event.block()));
+        // A hoe counts Harvests only: a crop at full growth (the Job XP crop rule), bone-meal ones weigh less.
+        double weight = kind == ToolKind.HOE
+                ? rules.cropMultiplier(event.block(), tracker)
+                : rules.multiplier(type, tracker.tags(event.block()));
         if (weight > 0) {
             mastery.add(tool, weight);
         }

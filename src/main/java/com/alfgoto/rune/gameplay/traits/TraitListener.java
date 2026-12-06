@@ -1,7 +1,6 @@
 package com.alfgoto.rune.gameplay.traits;
 
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
-import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
@@ -9,10 +8,6 @@ import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolMastery;
 import com.alfgoto.rune.gameplay.jobs.BlockXpRules;
 import org.bukkit.Material;
-import org.bukkit.block.Block;
-import org.bukkit.block.BlockFace;
-import org.bukkit.block.data.Bisected;
-import org.bukkit.block.data.BlockData;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -59,7 +54,7 @@ final class TraitListener implements Listener {
         Material type = event.block().getType();
         if (CopperOxidation.hasScale(item, CopperOxidation.SCALE_ID)) {
             boolean hoe = items.toolStats(item).map(stats -> stats.kind() == ToolKind.HOE).orElse(false);
-            double weight = hoe ? cropWeight(event.block()) : rules.multiplier(type, tracker.tags(event.block()));
+            double weight = hoe ? rules.cropMultiplier(event.block(), tracker) : rules.multiplier(type, tracker.tags(event.block()));
             if (weight > 0) {
                 copper.add(tool, weight);
             }
@@ -67,20 +62,6 @@ final class TraitListener implements Listener {
         if (CopperOxidation.hasScale(item, Momentum.SCALE_ID) && countsForMomentum(item, type)) {
             momentum.hit(event.player().getUniqueId());
         }
-    }
-
-    /** A hoe counts crops only, and a crop only at full growth (the Job XP crop rule). Other blocks give 0. */
-    private double cropWeight(Block block) {
-        BlockData data = block.getBlockData();
-        Material material = data.getMaterial();
-        if (!FarmingCrops.isCrop(material)) {
-            return 0;
-        }
-        // A two-block crop (pitcher plant) keeps its tags on the lower half, like Job XP does.
-        Block tagged = data instanceof Bisected bisected && bisected.getHalf() == Bisected.Half.TOP
-                ? block.getRelative(BlockFace.DOWN)
-                : block;
-        return rules.multiplier(data, tracker.tags(tagged));
     }
 
     private boolean countsForMomentum(RuneItem item, Material block) {

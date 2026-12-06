@@ -808,10 +808,11 @@ tools:
   # Capacity by Rarity, lowest first
   capacity-by-rarity: [3, 6, 10, 14, 18]
   mastery:
-    # Valuable Job Actions for +1 Capacity: pickaxe = ores mined, axe = logs cut
-    # (bone-meal-grown logs count x jobs.bonemeal-multiplier). Other tools have no Mastery yet.
+    # Valuable Job Actions for +1 Capacity: pickaxe = ores mined, axe = logs cut, hoe = crops harvested
+    # (bone-meal-grown ones count x jobs.bonemeal-multiplier). The shovel has no Mastery yet.
     pickaxe-actions: 500
     axe-actions: 1000
+    hoe-actions: 2000
     # Mastery stops at this share of the tool's base Capacity (0.75 = +75%, rounded down)
     max-bonus: 0.75
   # Biome pickaxe Traits (docs/jobs/mining.md). Starting values, tuned after playtests.

@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.items;
 
+import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.foundations.config.ToolConfig;
 import java.util.Optional;
 import org.bukkit.Material;
@@ -32,7 +33,8 @@ public final class ToolMastery {
         return switch (kind) {
             case PICKAXE -> config.pickaxeMasteryActions();
             case AXE -> config.axeMasteryActions();
-            case SHOVEL, HOE -> 0;
+            case HOE -> config.hoeMasteryActions();
+            case SHOVEL -> 0;
         };
     }
 
@@ -41,7 +43,8 @@ public final class ToolMastery {
         return switch (kind) {
             case PICKAXE -> isOre(block);
             case AXE -> isLog(block);
-            case SHOVEL, HOE -> false;
+            case HOE -> FarmingCrops.isCrop(block);
+            case SHOVEL -> false;
         };
     }
 
