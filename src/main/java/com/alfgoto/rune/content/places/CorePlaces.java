@@ -74,6 +74,8 @@ public final class CorePlaces {
                 "minecraft:wooded_badlands"));
         registry.register(Place.biome("frozen_peaks", "minecraft:frozen_peaks"));
         registry.register(Place.biome("soul_sand_valley", "minecraft:soul_sand_valley"));
+        // Farming Place (docs/jobs/farming.md): Affinity for the Mushroom Hoe.
+        registry.register(Place.biome("mushroom_fields", "minecraft:mushroom_fields"));
         registry.register(Place.structure("mineshaft", "minecraft:mineshaft", "minecraft:mineshaft_mesa"));
     }
 }

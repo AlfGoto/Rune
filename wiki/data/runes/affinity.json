@@ -2,7 +2,8 @@
   "fits": [
     "pickaxe",
     "axe",
-    "shovel"
+    "shovel",
+    "hoe"
   ],
   "id": "affinity",
   "jobs": [],
@@ -34,7 +35,8 @@
     {
       "fits": [
         "pickaxe",
-        "shovel"
+        "shovel",
+        "hoe"
       ],
       "id": "affinity_lush_caves",
       "name": "Affinity: Lush Caves",
@@ -44,7 +46,8 @@
     {
       "fits": [
         "axe",
-        "shovel"
+        "shovel",
+        "hoe"
       ],
       "id": "affinity_taiga",
       "name": "Affinity: Taiga",
@@ -54,7 +57,8 @@
     {
       "fits": [
         "axe",
-        "shovel"
+        "shovel",
+        "hoe"
       ],
       "id": "affinity_birch_forest",
       "name": "Affinity: Birch Forest",
@@ -64,7 +68,8 @@
     {
       "fits": [
         "axe",
-        "shovel"
+        "shovel",
+        "hoe"
       ],
       "id": "affinity_dappled_forest",
       "name": "Affinity: Dappled Forest",
@@ -74,7 +79,8 @@
     {
       "fits": [
         "axe",
-        "shovel"
+        "shovel",
+        "hoe"
       ],
       "id": "affinity_jungle",
       "name": "Affinity: Jungle",
@@ -84,7 +90,8 @@
     {
       "fits": [
         "axe",
-        "shovel"
+        "shovel",
+        "hoe"
       ],
       "id": "affinity_swamp",
       "name": "Affinity: Swamp",
@@ -94,7 +101,8 @@
     {
       "fits": [
         "axe",
-        "shovel"
+        "shovel",
+        "hoe"
       ],
       "id": "affinity_pale_garden",
       "name": "Affinity: Pale Garden",
@@ -104,7 +112,8 @@
     {
       "fits": [
         "axe",
-        "shovel"
+        "shovel",
+        "hoe"
       ],
       "id": "affinity_end",
       "name": "Affinity: End",
@@ -114,7 +123,8 @@
     {
       "fits": [
         "axe",
-        "shovel"
+        "shovel",
+        "hoe"
       ],
       "id": "affinity_crimson_forest",
       "name": "Affinity: Crimson Forest",
@@ -124,7 +134,8 @@
     {
       "fits": [
         "axe",
-        "shovel"
+        "shovel",
+        "hoe"
       ],
       "id": "affinity_warped_forest",
       "name": "Affinity: Warped Forest",
@@ -134,7 +145,8 @@
     {
       "fits": [
         "axe",
-        "shovel"
+        "shovel",
+        "hoe"
       ],
       "id": "affinity_savanna",
       "name": "Affinity: Savanna",
@@ -144,7 +156,8 @@
     {
       "fits": [
         "axe",
-        "shovel"
+        "shovel",
+        "hoe"
       ],
       "id": "affinity_cherry_grove",
       "name": "Affinity: Cherry Grove",
@@ -154,7 +167,8 @@
     {
       "fits": [
         "pickaxe",
-        "shovel"
+        "shovel",
+        "hoe"
       ],
       "id": "affinity_mineshaft",
       "name": "Affinity: Mineshaft",
@@ -164,11 +178,21 @@
     {
       "fits": [
         "pickaxe",
-        "shovel"
+        "shovel",
+        "hoe"
       ],
       "id": "affinity_deep_dark",
       "name": "Affinity: Deep Dark",
       "subject": "deep_dark",
+      "subjectType": "place"
+    },
+    {
+      "fits": [
+        "hoe"
+      ],
+      "id": "affinity_mushroom_fields",
+      "name": "Affinity: Mushroom Fields",
+      "subject": "mushroom_fields",
       "subjectType": "place"
     },
     {
