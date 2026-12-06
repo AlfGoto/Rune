@@ -141,6 +141,8 @@
   "rune.trait.starbreaker": "Mine en 5×5 sans perdre de vitesse",
   "rune.item.worldheart": "Cœur du Monde",
   "rune.trait.worldheart": "Mine en 5×5 sans perdre de vitesse · chaque minerai miné lance un sonar de 24 blocs · clic droit : attire dans l'inventaire tous les minerais entourés à 16 blocs",
+  "rune.item.rift": "Faille",
+  "rune.trait.rift": "Creuse une sphère sans perdre de vitesse · clic droit : creuse un tunnel 5×5 devant vous, les objets vont dans l'inventaire",
   "rune.item.tidecarver": "Taille-marée",
   "rune.trait.tidecarver": "Creuse une sphère sans perdre de vitesse, même sous l'eau",
   "rune.item.copper_pickaxe": "Pioche en cuivre",

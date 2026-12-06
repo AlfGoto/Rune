@@ -6,7 +6,7 @@
   "rune.item.silk_touch.desc": "Blocs intacts. Désactive Fortune, Fusion, Éclosion",
   "rune.item.specialist_ore.desc": "Mine {value} % plus vite : {target}",
   "rune.item.specialist_wood.desc": "Mine {value} % plus vite : {target}",
-  "rune.item.affinity.desc": "Mine {value} % plus vite : {target}",
+  "rune.item.affinity.desc": "{target} : {value} % vite (houe : {value} % drop)",
   "rune.item.deepstride.desc": "Mine {speed} % plus vite sous Y {value}",
   "rune.item.ore_sense.desc": "{value} % de chances de voir les minerais à {radius} blocs, {seconds} s",
   "rune.item.ore_bloom.desc": "Miner un minerai : {value} % de chances d'en créer un voisin",
