@@ -123,6 +123,20 @@ class StarterShovelsTest {
         assertEquals(3L, counts("ironbound_shovel").get(Material.IRON_INGOT));
     }
 
+    @Test
+    void beachShovelHasBeachAffinityAndDolphinsGrace() {
+        assertEquals(Rarity.UNCOMMON, items.get("beach_shovel").rarity());
+        assertEquals(6, book.find("beach_shovel").orElseThrow().level());
+        assertEquals("excavation", book.find("beach_shovel").orElseThrow().job().id());
+        assertNotNull(server.getRecipe(book.key("beach_shovel")));
+        assertEquals(6, loadout.capacity(shovel("beach_shovel")));
+        assertEquals(250, items.toolStats(items.get("beach_shovel")).orElseThrow().durability());
+        assertTrue(Stacking.total("affinity_beach", loadout.sources(shovel("beach_shovel"))) > 0);
+        assertEquals(1, Stacking.total("water_stride", loadout.sources(shovel("beach_shovel"))));
+        assertEquals(4L, counts("beach_shovel").get(Material.SAND));
+        assertEquals(1L, counts("beach_shovel").get(Material.NAUTILUS_SHELL));
+    }
+
     private Map<Material, Long> counts(String id) {
         ShapedRecipe recipe = (ShapedRecipe) server.getRecipe(book.key(id));
         Map<Material, Long> counts = new HashMap<>();

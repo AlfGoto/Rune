@@ -196,6 +196,13 @@ public final class CoreCraftingModule implements RuneModule {
                         'I', Ingredient.vanilla(Material.IRON_INGOT),
                         'H', Ingredient.rune("reinforced_handle"),
                         'S', Ingredient.rune("flint_spade"))));
+        // Beach Shovel (Excavation 6): 4 sand + 2 Seashells + 1 nautilus shell + Reinforced Handle. Layout proposed.
+        book.register(new CraftingRecipe("beach_shovel", excavation, 6, "beach_shovel", 1,
+                List.of("SNS", "SES", "EH "), Map.of(
+                        'S', Ingredient.vanilla(Material.SAND),
+                        'N', Ingredient.vanilla(Material.NAUTILUS_SHELL),
+                        'E', Ingredient.rune("seashell"),
+                        'H', Ingredient.rune("reinforced_handle"))));
     }
 
     /**

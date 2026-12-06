@@ -512,6 +512,14 @@ public final class CoreItemsModule implements RuneModule {
         items.register(RuneItem.tool("ironbound_shovel", Rarity.UNCOMMON, ToolKind.SHOVEL, "ironbound_shovel",
                 withDurability(ToolSpec.DEFAULT.withTrait("ironbound_shovel", 2)
                         .described("durability", ironboundDurability), ironboundDurability)));
+        // Beach Shovel: Uncommon, iron tier, Capacity 6. Affinity: Beach (the value of an Affinity Rune at Rank 1);
+        // Dolphin's Grace in water = water does not slow swimming.
+        double beachAffinity = config.speedRunes().affinityPerRank();
+        items.register(RuneItem.tool("beach_shovel", Rarity.UNCOMMON, ToolKind.SHOVEL, "beach_shovel",
+                ToolSpec.DEFAULT.withTrait("beach_shovel", 0,
+                        TraitBinding.always("affinity_beach", beachAffinity),
+                        TraitBinding.always(HeldTraits.WATER_STRIDE, 1))
+                        .described("affinity", beachAffinity)));
     }
 
     /**
