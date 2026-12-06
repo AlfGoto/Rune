@@ -40,7 +40,11 @@ class FarmingQuestsModuleTest {
     }
 
     private Block block(Material type) {
-        Block block = world.getBlockAt(0, 60, 0);
+        return block(type, 0);
+    }
+
+    private Block block(Material type, int x) {
+        Block block = world.getBlockAt(x, 60, 0);
         block.setType(type);
         return block;
     }
@@ -69,8 +73,8 @@ class FarmingQuestsModuleTest {
 
     @Test
     void varietyKeysDifferPerCrop() {
-        var wheat = new JobActionEvent(player, CoreJobs.FARMING, block(Material.WHEAT), null);
-        var carrots = new JobActionEvent(player, CoreJobs.FARMING, block(Material.CARROTS), null);
+        var wheat = new JobActionEvent(player, CoreJobs.FARMING, block(Material.WHEAT, 0), null);
+        var carrots = new JobActionEvent(player, CoreJobs.FARMING, block(Material.CARROTS, 1), null);
         assertNotEquals(FarmingQuestsModule.cropKey(wheat), FarmingQuestsModule.cropKey(carrots));
     }
 

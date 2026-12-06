@@ -205,6 +205,8 @@ Quest Types at launch (the Tier multiplies the objective); all count only harves
 | Variety (`farm_variety`) | "Harvest crop types" (capped at 12) | 5 |
 | Tool (`farm_tool`) | "Harvest, Copper Hoe" | 100 |
 
+Golden carrot crops (ADR 0006) are vanilla carrot blocks, so they count for "Harvest carrots".
+
 Later: Challenge Quests. Legendary-tier Farming Quests can, ultra-rarely, reward the Relics and the Meadow Stride Blueprint.
 
 ## Places added
