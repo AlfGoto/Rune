@@ -682,6 +682,16 @@
       ]
     },
     {
+      "level": 13,
+      "unlocks": [
+        {
+          "id": "fulgurite_shovel",
+          "kind": "recipe",
+          "name": "Fulgurite Shovel"
+        }
+      ]
+    },
+    {
       "level": 15,
       "unlocks": [
         {

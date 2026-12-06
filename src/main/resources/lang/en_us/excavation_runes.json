@@ -1,4 +1,15 @@
 {
+  "rune.item.specialist_dirt": "Specialist: Dirt",
+  "rune.item.specialist_sand": "Specialist: Sand",
+  "rune.item.specialist_gravel": "Specialist: Gravel",
+  "rune.item.specialist_clay": "Specialist: Clay",
+  "rune.item.specialist_snow": "Specialist: Snow",
+  "rune.item.specialist_block.desc": "Mines {value}% faster on {target}",
+  "rune.target.block.dirt": "dirt and grass",
+  "rune.target.block.sand": "sand",
+  "rune.target.block.gravel": "gravel",
+  "rune.target.block.clay": "clay",
+  "rune.target.block.snow": "snow",
   "rune.item.tunnel": "Tunnel",
   "rune.item.tunnel.desc": "Digs a {width}×{height} tunnel"
 }

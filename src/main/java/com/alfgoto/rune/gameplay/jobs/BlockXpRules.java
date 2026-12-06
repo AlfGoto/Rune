@@ -1,9 +1,13 @@
 package com.alfgoto.rune.gameplay.jobs;
 
 import com.alfgoto.rune.foundations.blocktracking.BlockTag;
+import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import java.util.Set;
 import org.bukkit.Material;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
+import org.bukkit.block.data.Bisected;
 import org.bukkit.block.data.Ageable;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.type.CaveVines;
@@ -45,6 +49,21 @@ public final class BlockXpRules {
             return tags.contains(BlockTag.GROWN_NATURAL) ? 1 : 0;
         }
         return multiplier(material, tags);
+    }
+
+    /**
+     * The factor of a broken block for a hoe: crops only, and a crop only at full growth (the Job XP crop rule).
+     * Any other block gives 0. A two-block crop (pitcher plant) keeps its tags on the lower half.
+     */
+    public double cropMultiplier(Block block, BlockTracker tracker) {
+        BlockData data = block.getBlockData();
+        if (!FarmingCrops.isCrop(data.getMaterial())) {
+            return 0;
+        }
+        Block tagged = data instanceof Bisected bisected && bisected.getHalf() == Bisected.Half.TOP
+                ? block.getRelative(BlockFace.DOWN)
+                : block;
+        return multiplier(data, tracker.tags(tagged));
     }
 
     /**

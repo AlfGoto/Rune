@@ -44,7 +44,7 @@ A **Custom Block** is a vanilla block in disguise. Two kinds:
 ## First Custom Blocks (2026-12-05)
 | Block | Kind | Rules (config `custom-blocks.<id>`) |
 |---|---|---|
-| Golden carrot | crop on carrots | Planted with a golden carrot on farmland, **Farming Level 20**. Grows **×10 slower**. **10 XP** (carrot ×10). Ripe: 2–4 golden carrots; young: its golden carrot back. |
+| Golden carrot | crop on carrots | Planted with a golden carrot on farmland, **Farming Level 20**. Grows **×10 slower**. **10 XP** (carrot ×10). Ripe: 2–4 golden carrots; young: its golden carrot back. Replant (hoe) skips it: it would come back as a plain carrot. |
 | Tungsten ore | solid, **note 20** | **A test ore** that proves Custom ores work: no world generation, only `/rune give tungsten_ore`. Epic item. Hardness 10, iron pickaxe or better. 80 Mining XP if natural. Drops itself. Texture: deepslate iron ore with steel-blue spots. |
 
 ## Consequences
