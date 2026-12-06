@@ -56,5 +56,10 @@
       "name": "Stone Spade"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "sirocco_shovel",
+      "name": "Sirocco Shovel"
+    }
+  ]
 }

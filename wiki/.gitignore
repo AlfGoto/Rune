@@ -4,6 +4,8 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 public/sprites/
+# Built by scripts/generate-data-index.mjs before build/dev/lint (never committed: it caused merge conflicts)
+lib/data.generated.ts
 
 # OpenNext
 .open-next

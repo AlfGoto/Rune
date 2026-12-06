@@ -667,6 +667,16 @@
       ]
     },
     {
+      "level": 11,
+      "unlocks": [
+        {
+          "id": "sirocco_shovel",
+          "kind": "recipe",
+          "name": "Sirocco Shovel"
+        }
+      ]
+    },
+    {
       "level": 15,
       "unlocks": [
         {
@@ -689,6 +699,11 @@
     {
       "level": 25,
       "unlocks": [
+        {
+          "id": "rift",
+          "kind": "recipe",
+          "name": "Rift"
+        },
         {
           "id": "epic",
           "kind": "milestone_cache",
