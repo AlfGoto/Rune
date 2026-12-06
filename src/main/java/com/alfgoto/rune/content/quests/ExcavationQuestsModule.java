@@ -59,7 +59,11 @@ public final class ExcavationQuestsModule implements RuneModule {
 
     /** Base size from {@code quests.excavation-sizes.<id>} in config.yml. */
     private static int size(RuneContext ctx, String id) {
-        return ctx.plugin().getConfig().getInt("quests.excavation-sizes." + id);
+        String path = "quests.excavation-sizes." + id;
+        if (!ctx.plugin().getConfig().isInt(path)) {
+            throw new IllegalStateException("Missing config.yml key: " + path);
+        }
+        return ctx.plugin().getConfig().getInt(path);
     }
 
     static boolean isCollectBlock(Block block) {
