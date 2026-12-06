@@ -32,7 +32,8 @@ public final class CodexModule implements RuneModule {
                 ctx.get(QuestBook.class),
                 ctx.config(),
                 ctx.get(PlayerLoadout.class),
-                ctx.get(RuneRegistry.class));
+                ctx.get(RuneRegistry.class),
+                ctx.get(ItemRegistry.class));
         ctx.listen(new CodexClickListener(ctx.plugin(), ctx.get(Codex.class), menus));
         ctx.listen(new GearLoadoutListener(
                 ctx.plugin(),
