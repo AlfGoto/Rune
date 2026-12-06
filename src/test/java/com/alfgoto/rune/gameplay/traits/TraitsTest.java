@@ -73,7 +73,7 @@ class TraitsTest {
     }
 
     @Test
-    void theFourToolsAreRegisteredWithTheirStats() {
+    void theSpeedToolsAreRegisteredWithTheirStats() {
         assertEquals(Rarity.UNCOMMON, items.get("copper_pickaxe").rarity());
         assertEquals(Rarity.UNCOMMON, items.get("copper_axe").rarity());
         assertEquals(Rarity.RARE, items.get("redstone_pickaxe").rarity());
