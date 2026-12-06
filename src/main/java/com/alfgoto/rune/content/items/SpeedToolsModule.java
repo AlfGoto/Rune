@@ -86,6 +86,11 @@ public final class SpeedToolsModule implements RuneModule {
                         new TraitBinding("haste", config.momentumSpeed(), momentum))
                         .described("speed", config.momentumSpeed())
                         .described("blocks", config.momentumMaxBlocks())));
+        items.register(RuneItem.tool("sirocco_shovel", Rarity.RARE, ToolKind.SHOVEL, "sirocco_shovel",
+                ToolSpec.DEFAULT.withTrait("sirocco_shovel", capacityModifier,
+                        new TraitBinding("haste", config.momentumSpeed(), momentum))
+                        .described("speed", config.momentumSpeed())
+                        .described("blocks", config.momentumMaxBlocks())));
 
         // Epic, diamond tier, Capacity 14 -3 (docs/jobs/woodcutting.md): a built-in Treefeller and more durability
         // use (a negative Sturdy). Numbers: config traits.tempest_axe.
@@ -148,6 +153,12 @@ public final class SpeedToolsModule implements RuneModule {
                         'D', Ingredient.vanilla(Material.DIAMOND),
                         'G', Ingredient.rune("gem_setting"),
                         'A', Ingredient.rune("copper_axe"))));
+        book.register(new CraftingRecipe("sirocco_shovel", excavation, 11, "sirocco_shovel", 1,
+                List.of("BBB", "DSG"), Map.of(
+                        'B', Ingredient.vanilla(Material.BREEZE_ROD),
+                        'D', Ingredient.vanilla(Material.DIAMOND),
+                        'G', Ingredient.rune("gem_setting"),
+                        'S', Ingredient.rune("copper_shovel"))));
         // Tempest Axe (Woodcutting 20): the grid has 9 cells, so 4 breeze rods (the doc said 8).
         book.register(new CraftingRecipe("tempest_axe", woodcutting, 20, "tempest_axe", 1,
                 List.of("BDB", "PAP", "BDB"), Map.of(
