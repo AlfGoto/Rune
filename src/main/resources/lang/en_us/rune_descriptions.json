@@ -17,7 +17,7 @@
   "rune.item.leaf_fall.desc": "Breaking a log makes the leaves fall within {value} blocks",
   "rune.item.orchard.desc": "{value}% more apples and saplings from leaves",
   "rune.item.canopy_stride.desc": "Move {value}% faster on leaves and logs",
-  "rune.item.replant.desc": "Plants a sapling where a Felled Tree stood",
+  "rune.item.replant.desc": "Replants felled trees; replants crops using a seed",
   "rune.item.tree_dash.desc": "Dash to the log you look at, {value} blocks. Cooldown {cooldown} s",
   "rune.item.treefeller.desc": "Fells a tree, up to {value} blocks",
   "rune.item.boomerang.desc": "Throws your axe {value} blocks to break a log, then it returns",

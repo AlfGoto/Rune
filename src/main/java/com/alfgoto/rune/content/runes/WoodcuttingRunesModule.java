@@ -48,6 +48,8 @@ public final class WoodcuttingRunesModule implements RuneModule {
     static final Map<String, Set<Material>> WOODS = woods();
 
     private static final Set<Fit> AXE = Set.of(Fit.AXE);
+    /** Replant fits axes (trees) and hoes (crops, docs/jobs/farming.md). */
+    private static final Set<Fit> REPLANT_FITS = Set.of(Fit.AXE, Fit.HOE);
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
@@ -199,7 +201,8 @@ public final class WoodcuttingRunesModule implements RuneModule {
         Effect<RuneBlockBreakEvent> effect =
                 effects.register(Effect.builder(id, EffectTriggers.BLOCK_BREAK).does(context -> {}));
         // Model: assets/rune/items/<id>.json, layered with the Rank (docs/art-direction.md, "Runes").
-        Rune rune = new Rune(new RuneItem(id, rarity, Material.PAPER, id), bind.apply(effect), AXE);
+        Rune rune = new Rune(new RuneItem(id, rarity, Material.PAPER, id), bind.apply(effect),
+                id.equals(ReplantRules.REPLANT) ? REPLANT_FITS : AXE);
         if (templateId != null && targetKey != null) {
             // Variants share one description template; {target} is the wood.
             rune.withDescriptionTemplate(templateId, targetKey);
