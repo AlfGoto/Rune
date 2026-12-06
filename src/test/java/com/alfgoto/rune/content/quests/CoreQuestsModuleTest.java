@@ -215,6 +215,53 @@ class CoreQuestsModuleTest {
     }
 
     @Test
+    void excavationTypesAreRegistered() {
+        var types = plugin.context().get(QuestTypeRegistry.class).registry();
+        assertEquals(200, types.get("dig_collect").baseSize());
+        assertEquals(100, types.get("dig_place").baseSize());
+        assertEquals(6, types.get("dig_variety").baseSize());
+        assertEquals(300, types.get("dig_tool").baseSize());
+        for (String id : new String[] {"dig_collect", "dig_place", "dig_variety", "dig_tool"}) {
+            assertEquals(CoreJobs.EXCAVATION, types.get(id).job());
+        }
+    }
+
+    @Test
+    void digCollectCountsSandOnly() {
+        assertTrue(ExcavationQuestsModule.isCollectBlock(block(Material.SAND, 60)));
+        assertTrue(ExcavationQuestsModule.isCollectBlock(block(Material.RED_SAND, 60)));
+        assertFalse(ExcavationQuestsModule.isCollectBlock(block(Material.GRAVEL, 60)));
+        assertFalse(ExcavationQuestsModule.isCollectBlock(null));
+    }
+
+    @Test
+    void digVarietyKeysByBlockType() {
+        QuestType variety = plugin.context().get(QuestTypeRegistry.class).registry().get("dig_variety");
+        JobActionEvent dirt = new JobActionEvent(player, CoreJobs.EXCAVATION, block(Material.DIRT, 60), null);
+        JobActionEvent sand = new JobActionEvent(player, CoreJobs.EXCAVATION, block(Material.SAND, 61), null);
+        assertEquals("DIRT", variety.distinct().apply(dirt));
+        assertEquals("SAND", variety.distinct().apply(sand));
+    }
+
+    @Test
+    void digPlaceNeedsTheDesert() {
+        QuestType place = plugin.context().get(QuestTypeRegistry.class).registry().get("dig_place");
+        // The test world is not a desert.
+        assertFalse(place.objective().counts(
+                new JobActionEvent(player, CoreJobs.EXCAVATION, block(Material.SAND, 60), null)));
+    }
+
+    @Test
+    void digToolCountsTheCopperShovelOnly() {
+        ItemRegistry items = new ItemRegistry(plugin);
+        RuneItem copper = items.register(
+                RuneItem.tool("copper_shovel", Rarity.UNCOMMON, ToolKind.SHOVEL, "copper_shovel", ToolSpec.DEFAULT));
+        assertTrue(CoreQuestsModule.isHeldItem(items, items.create(copper, 1), ExcavationQuestsModule.TOOL_ITEM_ID));
+        assertFalse(CoreQuestsModule.isHeldItem(
+                items, new ItemStack(Material.WOODEN_SHOVEL), ExcavationQuestsModule.TOOL_ITEM_ID));
+    }
+
+    @Test
     void toolQuestSkipsBoneMealTreesButCountsNaturalOnes() {
         BlockTracker tracker = plugin.context().get(BlockTracker.class);
         List<QuestActionEvent> seen = new ArrayList<>();
