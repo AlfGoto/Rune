@@ -528,7 +528,7 @@ runes:
     resistance-from: 2
     regeneration-2-from: 3
     effect-seconds: 3
-  # Replant: on/off (Max Rank 1). Plants a sapling where a Felled Tree stood.
+  # Replant: on/off (Max Rank 1). Axe: plants a sapling where a Felled Tree stood. Hoe: replants a harvested crop, using one seed from the inventory.
   replant:
     base: 1
     per-rank: 0
@@ -774,6 +774,9 @@ traits:
   # Panner's Shovel: nugget_chance_percent = % chance that digging gravel or sand drops a gold or iron nugget
   panners_shovel:
     nugget_chance_percent: 3
+  # Fulgurite Shovel: thunder_percent = % faster digging during a thunderstorm (Affinity uses the Affinity Rune value)
+  fulgurite_shovel:
+    thunder_percent: 30
   # Ironbound Shovel: durability = max durability (iron tier default is 250)
   ironbound_shovel:
     durability: 500
@@ -837,10 +840,11 @@ tools:
   # Capacity by Rarity, lowest first
   capacity-by-rarity: [3, 6, 10, 14, 18]
   mastery:
-    # Valuable Job Actions for +1 Capacity: pickaxe = ores mined, axe = logs cut
-    # (bone-meal-grown logs count x jobs.bonemeal-multiplier). Other tools have no Mastery yet.
+    # Valuable Job Actions for +1 Capacity: pickaxe = ores mined, axe = logs cut, hoe = crops harvested
+    # (bone-meal-grown ones count x jobs.bonemeal-multiplier). The shovel has no Mastery yet.
     pickaxe-actions: 500
     axe-actions: 1000
+    hoe-actions: 2000
     # Mastery stops at this share of the tool's base Capacity (0.75 = +75%, rounded down)
     max-bonus: 0.75
   # Biome pickaxe Traits (docs/jobs/mining.md). Starting values, tuned after playtests.

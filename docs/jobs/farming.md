@@ -65,8 +65,8 @@ Cornucopia Hoe (config `traits.cornucopia_hoe.extra_percent` = 50): Rare, diamon
 
 Copper Hoe (Farming 4, Upgrade of the Stone Hoe, Runes carry over): Uncommon, stone tier, Capacity 6, `CopperOxidation` like the Copper Pickaxe (300 crops per stage, config `tools.copper`, haste 0 / +10 / +20 / +30%, wax with a honeycomb). Only a Harvest counts (a crop at full growth; bone-meal ×0.25). Recipe (Claude's grid, same shape as the other Copper tools): `CCC` / `HS ` (C = copper ingot, H = Reinforced Handle, S = Stone Hoe).
 
-## Mastery (proposed by Claude)
-+1 Capacity every **2,000 crops harvested** with the hoe (those that gave full XP; bone-meal ones count ×0.25), up to +75% of base Capacity. The Gourd Cleaver counts every 500 pumpkins and melons.
+## Mastery (decided 2026-12-06, issue #380)
++1 Capacity every **2,000 crops harvested** with the hoe (those that gave full XP; bone-meal ones count ×0.25), up to +75% of base Capacity. Config `tools.mastery.hoe-actions` (2000). The Gourd Cleaver counts every 500 pumpkins and melons: its own ticket adds its own count (the step is per tool kind in `ToolMastery.actionsPerCapacity`). Code: `ToolMastery.counts` (a hoe counts crops, `FarmingCrops`) and `BlockXpRules.cropMultiplier` (same crop rule as Job XP and the Copper Hoe). Berry right-click Harvests do not count yet (they are not block breaks).
 
 ## Hoes
 Players start with the vanilla wooden hoe (no Capacity). First Rune hoes unlock at Farming Level 2. No Starter Recipe. Right-click rules are the shared ones (sneaking = plain hoe, so Shift + right-click still tills).
@@ -164,7 +164,7 @@ Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fo
 |---|---|---|---|---|
 | Specialist: <crop> / Spécialiste : <culture> | Common | 3 | +10% chance of +1 drop on one crop *(speed means nothing on instant-break crops)* | hoe |
 | Affinity: <place> | Uncommon | 3 | +10% chance of +1 drop in one place, on a hoe | pickaxe, axe, shovel, hoe |
-| Replant / Replantation | Rare | 1 | Harvesting a mature crop replants it, free. The existing Rune gets the Fit `HOE` (it already replants trees for axes) | axe, hoe |
+| Replant / Replantation | Rare | 1 | Harvesting a mature crop replants it, using one seed from your inventory (none, no replant). The existing Rune gets the Fit `HOE` (it already replants trees for axes) | axe, hoe |
 | Sweep / Fauchage | Epic | 4 | Also harvests mature crops around: 2×2, 3×3, 4×4, 5×5 (a 2×2 or 4×4 is anchored on the broken block and extends toward the direction you face) | hoe |
 | Bloom / Floraison *(Active)* | Epic | 3 | Every crop within radius 3 / 5 / 7 grows +1 stage (×0.25 XP); cooldown 60 / 45 / 30 s (config `runes.bloom`; a click with nothing to grow costs no cooldown). Also grows cane, cactus and nether wart, one block at a time | hoe |
 | Harvest Wave / Vague de moisson *(Active)* | Legendary | 3 | Harvests every mature crop in radius 5 / 7 / 9; cooldown 50 s → 25 s | hoe |
@@ -259,7 +259,7 @@ Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json` and
 
 ## Decided for Alfred (2026-11-29, Claude's calls, tunable)
 - **Speed**: kept on hoes (they mine hoe blocks and slow crops). Specialist and Affinity stay extra-drop chance, since speed means nothing on instant-break crops.
-- **Replant**: the existing Rune gets the `HOE` Fit (no separate Rune).
+- **Replant**: the existing Rune gets the `HOE` Fit (no separate Rune). Built: a mature wheat, carrot, potato, beetroot, nether wart or cocoa broken with a Replant hoe is set back at age 0 one tick later, only where it can stand. It uses one seed from the player's inventory (wheat seeds, carrot, potato, beetroot seeds, nether wart, cocoa beans); with none, nothing is replanted (Alfred's call, 2026-12-06). Creative pays nothing. Cane, cactus, bamboo, kelp and stems keep their base, so nothing to replant.
 - **Mastery** 2,000 crops per +1 Capacity (500 gourds on the Cleaver), the compact-crop recipes and Demeter's Hoe at 8 cells are accepted.
 - **Mushroom Hoe** recipe is a standalone piece.
 - **XP values** follow the growth-time table above; berries give one Harvest per regrow.
@@ -272,6 +272,7 @@ A slow Custom crop that rewards big fields: Bloom-style speed effects make small
 - Grows **×10 slower** than a carrot. **Bone meal does nothing** (and every future instant-growth effect must skip it).
 - Harvest: **10 XP** (carrot ×10, the growth-time rule). Ripe: drops **2–4 golden carrots**; young: its golden carrot back.
 - Numbers in `custom-blocks.golden_carrot` (config).
+- Replant never replants a golden carrot (decided, Claude, small): it would come back as a plain carrot and lose its tag.
 
 ## Still to do
 - Check the estimated XP values in game when the config table is built.
