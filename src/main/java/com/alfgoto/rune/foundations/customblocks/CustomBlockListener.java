@@ -16,7 +16,6 @@ import org.bukkit.block.data.Orientable;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.util.BoundingBox;
 import org.bukkit.block.data.type.NoteBlock;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -31,6 +30,7 @@ import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.NotePlayEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.util.BoundingBox;
 
 /**
  * Keeps Custom Blocks what they are (ADR 0006).
@@ -63,7 +63,6 @@ public final class CustomBlockListener implements Listener {
             // uses the item when told so.
             event.setUseInteractedBlock(Event.Result.DENY);
             event.setUseItemInHand(Event.Result.ALLOW);
-            placeAgainst(event, block);
             return;
         }
         if (noteBlock.getNote().getId() != ReservedNotes.LAST_VANILLA || !tunes(event.getPlayer())) {
@@ -74,6 +73,17 @@ public final class CustomBlockListener implements Listener {
         event.setUseItemInHand(Event.Result.DENY);
         noteBlock.setNote(new Note(0));
         block.setBlockData(noteBlock);
+    }
+
+    /** Runs after protection plugins: if one cancelled the click, the item use is DENY again and nothing is placed. */
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onInteractPlace(PlayerInteractEvent event) {
+        Block block = event.getClickedBlock();
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK || block == null || block.getType() != Material.NOTE_BLOCK
+                || !ReservedNotes.isReserved(block.getBlockData()) || event.useItemInHand() != Event.Result.ALLOW) {
+            return;
+        }
+        placeAgainst(event, block);
     }
 
     /**
