@@ -212,7 +212,7 @@ Golden carrot crops (ADR 0006) are vanilla carrot blocks, so they count for "Har
 Later: Challenge Quests. Legendary-tier Farming Quests can, ultra-rarely, reward the Relics and the Meadow Stride Blueprint.
 
 ## Places added
-Mushroom Fields (`mushroom_fields`) for the Mushroom Hoe's Affinity. Jungle, Desert + Badlands, Nether and Ocean already exist or come with their Jobs.
+Mushroom Fields (`mushroom_fields`) for the Mushroom Hoe's Affinity: **built** (#385), with Affinity: Mushroom Fields (hoe only). Built too: Affinity on a hoe is `SpeedBonuses.registerAffinity` + `HoeAffinityListener` (on a hoe: no speed, +1 drop chance per Rank in the Place, mature crops only, none for bone-meal or young crops). Jungle, Desert + Badlands, Nether and Ocean already exist or come with their Jobs.
 
 ## Textures needed (art direction: `../art-direction.md`)
 Textures are never drawn by hand: each item below is a line in `tools/texture-gen/v3/` plus a re-export. The agent prompt is `../prompts/farming-textures.md`. Strict 16×16, vanilla 26.x hoe template (T-shaped head on the 45° diagonal handle), 1 px dark outline, 3–4 shade ramps, fanciness ladder by Rarity. New palettes to add to `palettes.py`: hay/wheat gold, carrot orange, potato tan, beetroot red, pumpkin orange, melon green + red, berry red, glow-berry yellow, cocoa brown, cane green, cactus green, bamboo green, kelp dark green, nether wart red, mushroom red/brown.
