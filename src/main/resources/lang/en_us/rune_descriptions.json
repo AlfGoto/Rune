@@ -6,7 +6,7 @@
   "rune.item.silk_touch.desc": "Blocks drop as they are. No Fortune, Smelt or Ore Bloom",
   "rune.item.specialist_ore.desc": "Mines {value}% faster on {target}",
   "rune.item.specialist_wood.desc": "Mines {value}% faster on {target}",
-  "rune.item.affinity.desc": "{target}: {value}% faster, or on a hoe {value}% +1 drop",
+  "rune.item.affinity.desc": "{target}: {value}% faster (hoe: {value}% +1 drop)",
   "rune.item.deepstride.desc": "Mines {speed}% faster below Y {value}",
   "rune.item.ore_sense.desc": "{value}% chance to outline ores within {radius} blocks for {seconds} s",
   "rune.item.ore_bloom.desc": "Mined ore: {value}% chance to turn a nearby stone into it",

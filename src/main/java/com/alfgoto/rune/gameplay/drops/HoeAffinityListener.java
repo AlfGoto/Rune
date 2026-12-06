@@ -56,12 +56,13 @@ public final class HoeAffinityListener implements Listener {
         if (!FarmingCrops.isCrop(type) || bonemeal || event.getItems().isEmpty()) {
             return;
         }
-        if (event.getBlockState().getBlockData() instanceof Ageable crop) {
-            if (crop.getAge() < crop.getMaximumAge()) {
+        if (FarmingCrops.AGE_CROPS.contains(type)) {
+            if (!(event.getBlockState().getBlockData() instanceof Ageable crop)
+                    || crop.getAge() < crop.getMaximumAge()) {
                 return; // a young crop gives nothing
             }
         } else if (placed) {
-            return; // a pumpkin, melon, cane or cactus the player placed
+            return; // a placed pumpkin, melon, cane, cactus or pitcher plant
         }
         ItemStack tool = event.getPlayer().getInventory().getItemInMainHand();
         double chance = bonuses.hoeDropPercent(tool, event.getPlayer(), event.getBlock());
