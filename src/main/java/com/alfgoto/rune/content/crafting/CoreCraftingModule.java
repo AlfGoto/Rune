@@ -153,6 +153,14 @@ public final class CoreCraftingModule implements RuneModule {
                         'B', Ingredient.vanilla(Material.HAY_BLOCK),
                         'H', Ingredient.rune("reinforced_handle"),
                         'A', Ingredient.rune("flint_hoe"))));
+        // Cornucopia Hoe (Farming 12): an Upgrade of the Farmer's Hoe, so its Runes carry over. Grid decided here.
+        book.register(new CraftingRecipe("cornucopia_hoe", farming, 12, "cornucopia_hoe", 1,
+                List.of("MDP", "GAM", " P "), Map.of(
+                        'M', Ingredient.vanilla(Material.MELON),
+                        'P', Ingredient.vanilla(Material.PUMPKIN),
+                        'D', Ingredient.vanilla(Material.DIAMOND),
+                        'G', Ingredient.rune("gem_setting"),
+                        'A', Ingredient.rune("farmers_hoe"))));
     }
 
     /**
