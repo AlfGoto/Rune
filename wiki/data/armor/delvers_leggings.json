@@ -1,0 +1,57 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 225,
+  "id": "delvers_leggings",
+  "job": "excavation",
+  "kind": "armor",
+  "name": "Delver's Leggings",
+  "protection": 4,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "diggers_trousers",
+        "name": "Digger's Trousers",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "raw_nugget",
+        "name": "Raw Nugget",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_lining",
+        "name": "Reinforced Lining",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "CFR"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "leggings",
+  "toughness": 0,
+  "trait": {
+    "description": "Up to 12% faster movement at 10 charges",
+    "id": "trove_leggings",
+    "name": "Trove: moves faster"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 7,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "diggers_trousers",
+      "name": "Digger's Trousers"
+    }
+  ],
+  "upgradesInto": []
+}
