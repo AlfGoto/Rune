@@ -781,6 +781,9 @@ traits:
   farmers_hoe:
     capacity: 2
     durability: 500
+  # Cornucopia Hoe: extra_percent = % more drops from a grown pumpkin or melon (50 = a pumpkin has a 50% chance of a second one)
+  cornucopia_hoe:
+    extra_percent: 50
   # Woodsman's Axe: durability = max durability (iron tier default is 250)
   woodsmans_axe:
     durability: 500
