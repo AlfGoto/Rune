@@ -53,10 +53,10 @@ final class CropReplantListener implements Listener {
         // Same data (cocoa keeps its facing), back to age 0.
         Ageable young = (Ageable) ageable.clone();
         young.setAge(0);
-        plugin.getServer().getScheduler().runTask(plugin, () -> plant(block, type, young));
+        plugin.getServer().getScheduler().runTask(plugin, () -> plant(block, young));
     }
 
-    private static void plant(Block block, Material type, BlockData young) {
+    private static void plant(Block block, BlockData young) {
         if (!block.getType().isAir() || !young.isSupported(block)) {
             return;
         }
