@@ -777,6 +777,12 @@ traits:
   # Ironbound Shovel: durability = max durability (iron tier default is 250)
   ironbound_shovel:
     durability: 500
+  # Sapper's Shovel: sturdy_percent = % of durability use spared (95 = nearly unbreakable), slower_percent = % slower
+  # digging, capacity_bonus = Capacity added
+  sappers_shovel:
+    sturdy_percent: 95
+    slower_percent: 20
+    capacity_bonus: 3
   # Flint Hoe: fortune = % chance of +1 drop, slower_percent = % slower mining
   flint_hoe:
     fortune: 15
