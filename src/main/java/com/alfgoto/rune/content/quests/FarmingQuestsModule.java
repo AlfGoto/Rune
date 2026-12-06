@@ -45,10 +45,7 @@ public final class FarmingQuestsModule implements RuneModule {
         PlaceDetector places = ctx.get(PlaceDetector.class);
         types.register(new QuestType("farm_collect", CoreJobs.FARMING, 64, event -> isCollectCrop(event.block())));
         types.register(new QuestType(
-                "farm_place",
-                CoreJobs.FARMING,
-                40,
-                event -> event.block() != null && CoreQuestsModule.isInPlace(places, event, PLACE_ID)));
+                "farm_place", CoreJobs.FARMING, 40, event -> CoreQuestsModule.isInPlace(places, event, PLACE_ID)));
         types.register(new QuestType("farm_variety", CoreJobs.FARMING, 5, event -> event.block() != null)
                 .distinctBy(FarmingQuestsModule::cropKey)
                 .cappedAt(MAX_VARIETY));
