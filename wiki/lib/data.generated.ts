@@ -129,26 +129,26 @@ import d125 from "../data/tools/flint_hatchet.json";
 import d126 from "../data/tools/flint_hoe.json";
 import d127 from "../data/tools/flint_pickaxe.json";
 import d128 from "../data/tools/flint_spade.json";
-import d129 from "../data/tools/fulgurite_shovel.json";
-import d130 from "../data/tools/geode_pickaxe.json";
-import d131 from "../data/tools/golden_bough.json";
-import d132 from "../data/tools/grovewarden.json";
-import d133 from "../data/tools/heartwood_axe.json";
-import d134 from "../data/tools/ironbound_pickaxe.json";
-import d135 from "../data/tools/ironbound_shovel.json";
-import d136 from "../data/tools/jungle_axe.json";
-import d137 from "../data/tools/lichen_pickaxe.json";
-import d138 from "../data/tools/magnetite_pickaxe.json";
-import d139 from "../data/tools/mangrove_axe.json";
-import d140 from "../data/tools/motherroot.json";
-import d141 from "../data/tools/obsidian_pickaxe.json";
-import d142 from "../data/tools/orchard_axe.json";
-import d143 from "../data/tools/pale_oak_axe.json";
-import d144 from "../data/tools/poplar_axe.json";
-import d145 from "../data/tools/prismarine_pickaxe.json";
-import d146 from "../data/tools/prospectors_shovel.json";
-import d147 from "../data/tools/redstone_pickaxe.json";
-import d148 from "../data/tools/sandworm.json";
+import d129 from "../data/tools/geode_pickaxe.json";
+import d130 from "../data/tools/golden_bough.json";
+import d131 from "../data/tools/grovewarden.json";
+import d132 from "../data/tools/heartwood_axe.json";
+import d133 from "../data/tools/ironbound_pickaxe.json";
+import d134 from "../data/tools/ironbound_shovel.json";
+import d135 from "../data/tools/jungle_axe.json";
+import d136 from "../data/tools/lichen_pickaxe.json";
+import d137 from "../data/tools/magnetite_pickaxe.json";
+import d138 from "../data/tools/mangrove_axe.json";
+import d139 from "../data/tools/motherroot.json";
+import d140 from "../data/tools/obsidian_pickaxe.json";
+import d141 from "../data/tools/orchard_axe.json";
+import d142 from "../data/tools/pale_oak_axe.json";
+import d143 from "../data/tools/poplar_axe.json";
+import d144 from "../data/tools/prismarine_pickaxe.json";
+import d145 from "../data/tools/prospectors_shovel.json";
+import d146 from "../data/tools/redstone_pickaxe.json";
+import d147 from "../data/tools/sandworm.json";
+import d148 from "../data/tools/sirocco_shovel.json";
 import d149 from "../data/tools/spruce_axe.json";
 import d150 from "../data/tools/starbreaker.json";
 import d151 from "../data/tools/stone_hatchet.json";
@@ -298,26 +298,26 @@ export const dataFiles: Record<string, unknown> = {
   "tools/flint_hoe.json": d126,
   "tools/flint_pickaxe.json": d127,
   "tools/flint_spade.json": d128,
-  "tools/fulgurite_shovel.json": d129,
-  "tools/geode_pickaxe.json": d130,
-  "tools/golden_bough.json": d131,
-  "tools/grovewarden.json": d132,
-  "tools/heartwood_axe.json": d133,
-  "tools/ironbound_pickaxe.json": d134,
-  "tools/ironbound_shovel.json": d135,
-  "tools/jungle_axe.json": d136,
-  "tools/lichen_pickaxe.json": d137,
-  "tools/magnetite_pickaxe.json": d138,
-  "tools/mangrove_axe.json": d139,
-  "tools/motherroot.json": d140,
-  "tools/obsidian_pickaxe.json": d141,
-  "tools/orchard_axe.json": d142,
-  "tools/pale_oak_axe.json": d143,
-  "tools/poplar_axe.json": d144,
-  "tools/prismarine_pickaxe.json": d145,
-  "tools/prospectors_shovel.json": d146,
-  "tools/redstone_pickaxe.json": d147,
-  "tools/sandworm.json": d148,
+  "tools/geode_pickaxe.json": d129,
+  "tools/golden_bough.json": d130,
+  "tools/grovewarden.json": d131,
+  "tools/heartwood_axe.json": d132,
+  "tools/ironbound_pickaxe.json": d133,
+  "tools/ironbound_shovel.json": d134,
+  "tools/jungle_axe.json": d135,
+  "tools/lichen_pickaxe.json": d136,
+  "tools/magnetite_pickaxe.json": d137,
+  "tools/mangrove_axe.json": d138,
+  "tools/motherroot.json": d139,
+  "tools/obsidian_pickaxe.json": d140,
+  "tools/orchard_axe.json": d141,
+  "tools/pale_oak_axe.json": d142,
+  "tools/poplar_axe.json": d143,
+  "tools/prismarine_pickaxe.json": d144,
+  "tools/prospectors_shovel.json": d145,
+  "tools/redstone_pickaxe.json": d146,
+  "tools/sandworm.json": d147,
+  "tools/sirocco_shovel.json": d148,
   "tools/spruce_axe.json": d149,
   "tools/starbreaker.json": d150,
   "tools/stone_hatchet.json": d151,

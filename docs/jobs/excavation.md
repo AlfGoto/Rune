@@ -134,6 +134,8 @@ Full XP and a Cache roll on every block. Sneaking digs one block (decision #310)
 
 **Fulgurite Shovel (built, `FulguriteShovelModule`, config `traits.fulgurite_shovel.thunder_percent` = 30)**: Rare, diamond tier, Capacity 10, Excavation 13. Trait: the Affinity: Desert effect (Desert + Badlands Place, Rank 1 value), **lightning immunity** (no lightning damage and no fire while it is in the main hand and not Broken) and **+30% digging speed while the world has a thunderstorm**. Recipe grid `FFF` / `RDR` / ` G ` (3 Fulgurites, 2 lightning rods, 1 diamond, Gem Setting).
 
+**Sirocco Shovel (built, config `tools.momentum`, shared with the Redstone Pickaxe and Breeze Axe)**: Rare, diamond tier, Capacity 10 −2 (8). Haste rises +5% per block in a row (any block), up to +50% at 10 blocks; 2 s without a break resets it. Excavation 11. Recipe is an Upgrade (it keeps the Copper Shovel's Runes), grid `BBB` / `DSG` (3 breeze rods, diamond, Copper Shovel, Gem Setting).
+
 ### Shovel recipes
 Components are shared with every Job (see `mining.md`).
 

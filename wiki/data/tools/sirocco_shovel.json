@@ -1,0 +1,65 @@
+{
+  "capacity": 8,
+  "category": "standard",
+  "durability": 1561,
+  "harvestTier": "diamond",
+  "id": "sirocco_shovel",
+  "job": "excavation",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Sirocco Shovel",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "copper_shovel",
+        "name": "Copper Shovel",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "gem_setting",
+        "name": "Gem Setting",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "breeze_rod",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "diamond",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "BBB",
+      "DSG"
+    ]
+  },
+  "runeSlots": 3,
+  "speed": 8,
+  "toolType": "shovel",
+  "trait": {
+    "description": "Up to 50% faster over 10 blocks in a row",
+    "id": "sirocco_shovel",
+    "name": "Momentum: faster per block in a row, resets after a short pause"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 11,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "copper_shovel",
+      "name": "Copper Shovel"
+    }
+  ],
+  "upgradesInto": []
+}
