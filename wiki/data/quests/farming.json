@@ -1,0 +1,172 @@
+{
+  "job": "farming",
+  "name": "Farming",
+  "questMinJobLevel": 1,
+  "questTypes": [
+    {
+      "baseSize": 64,
+      "id": "farm_collect",
+      "name": "Harvest carrots",
+      "objective": [
+        {
+          "target": 64,
+          "tier": "common"
+        },
+        {
+          "target": 96,
+          "tier": "uncommon"
+        },
+        {
+          "target": 128,
+          "tier": "rare"
+        },
+        {
+          "target": 192,
+          "tier": "epic"
+        },
+        {
+          "target": 320,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 40,
+      "id": "farm_place",
+      "name": "Harvest in a Jungle",
+      "objective": [
+        {
+          "target": 40,
+          "tier": "common"
+        },
+        {
+          "target": 60,
+          "tier": "uncommon"
+        },
+        {
+          "target": 80,
+          "tier": "rare"
+        },
+        {
+          "target": 120,
+          "tier": "epic"
+        },
+        {
+          "target": 200,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 5,
+      "id": "farm_variety",
+      "maxSize": 12,
+      "name": "Harvest crop types",
+      "objective": [
+        {
+          "target": 5,
+          "tier": "common"
+        },
+        {
+          "target": 8,
+          "tier": "uncommon"
+        },
+        {
+          "target": 10,
+          "tier": "rare"
+        },
+        {
+          "target": 12,
+          "tier": "epic"
+        },
+        {
+          "target": 12,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 100,
+      "id": "farm_tool",
+      "name": "Harvest, Copper Hoe",
+      "objective": [
+        {
+          "target": 100,
+          "tier": "common"
+        },
+        {
+          "target": 150,
+          "tier": "uncommon"
+        },
+        {
+          "target": 200,
+          "tier": "rare"
+        },
+        {
+          "target": 300,
+          "tier": "epic"
+        },
+        {
+          "target": 500,
+          "tier": "legendary"
+        }
+      ]
+    }
+  ],
+  "rerollTokens": {
+    "earnedPerWorldDay": 1,
+    "maxTokens": 3
+  },
+  "tiers": [
+    {
+      "minJobLevel": 1,
+      "multiplier": 1,
+      "name": "Common",
+      "rewardAccountXp": 25,
+      "rewardJobXp": 50,
+      "tier": "common",
+      "weightBase": 100,
+      "weightPerJobLevel": -1.2
+    },
+    {
+      "minJobLevel": 1,
+      "multiplier": 1.5,
+      "name": "Uncommon",
+      "rewardAccountXp": 40,
+      "rewardJobXp": 75,
+      "tier": "uncommon",
+      "weightBase": 60,
+      "weightPerJobLevel": 0
+    },
+    {
+      "minJobLevel": 1,
+      "multiplier": 2,
+      "name": "Rare",
+      "rewardAccountXp": 50,
+      "rewardJobXp": 100,
+      "tier": "rare",
+      "weightBase": 30,
+      "weightPerJobLevel": 0.6
+    },
+    {
+      "minJobLevel": 15,
+      "multiplier": 3,
+      "name": "Epic",
+      "rewardAccountXp": 75,
+      "rewardJobXp": 150,
+      "tier": "epic",
+      "weightBase": 10,
+      "weightPerJobLevel": 0.5
+    },
+    {
+      "minJobLevel": 25,
+      "multiplier": 5,
+      "name": "Legendary",
+      "rewardAccountXp": 125,
+      "rewardJobXp": 250,
+      "tier": "legendary",
+      "weightBase": 5,
+      "weightPerJobLevel": 0.2
+    }
+  ]
+}

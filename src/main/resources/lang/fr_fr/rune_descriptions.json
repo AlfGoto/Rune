@@ -21,6 +21,7 @@
   "rune.item.tree_dash.desc": "Bondis vers la bûche visée, {value} blocs. Recharge {cooldown} s",
   "rune.item.treefeller.desc": "Abat un arbre, jusqu'à {value} blocs",
   "rune.item.boomerang.desc": "Lance la hache à {value} blocs : casse une bûche",
+  "rune.item.bloom.desc": "Cultures à {value} blocs : +1 stade. Recharge {cooldown} s",
   "rune.item.great_fell.desc": "Abat tous les arbres dans {value} blocs. Recharge {cooldown} s",
   "rune.item.sanctuary.desc": "{target} : Régén. {regeneration}, Résist. {resistance}",
   "rune.target.ore.coal": "minerai de charbon",

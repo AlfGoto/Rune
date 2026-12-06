@@ -132,6 +132,8 @@ Full XP and a Cache roll on every block. Sneaking digs one block (decision #310)
 
 **Ironbound Shovel (built, config `traits.ironbound_shovel.durability` = 500)**: Uncommon, iron tier, Capacity 6 +2 (8), plain Trait, 500 durability (iron default 250). Excavation 5. Recipe is an Upgrade (it keeps the Flint Spade's Runes), grid `III` / `HS ` (3 iron ingots, Reinforced Handle, Flint Spade).
 
+**Sirocco Shovel (built, config `tools.momentum`, shared with the Redstone Pickaxe and Breeze Axe)**: Rare, diamond tier, Capacity 10 −2 (8). Haste rises +5% per block in a row (any block), up to +50% at 10 blocks; 2 s without a break resets it. Excavation 11. Recipe is an Upgrade (it keeps the Copper Shovel's Runes), grid `BBB` / `DSG` (3 breeze rods, diamond, Copper Shovel, Gem Setting).
+
 ### Shovel recipes
 Components are shared with every Job (see `mining.md`).
 
@@ -206,6 +208,8 @@ Quest Types at launch (the Tier multiplies the objective, see `design-decisions.
 | Place | "Dig 100 blocks in a Desert" |
 | Variety | "Dig 6 different block types" |
 | Tool | "Dig 300 blocks with a Copper Shovel" |
+
+**Built (`ExcavationQuestsModule`, ids `dig_collect`, `dig_place`, `dig_variety`, `dig_tool`).** Base sizes 200 / 100 / 6 / 300. Collect counts sand and red sand. Place counts the Desert Place (desert + badlands biomes): the dug block OR the player must be inside it (same rule as Mining). Variety counts each block type once per Quest. Tool counts the Copper Shovel. Only natural blocks count (full Excavation XP), like every block Quest.
 
 No archaeology Quest (it is only a bonus) and no Find Quest. Later: Challenge ("without leaving the desert"). Legendary-tier Excavation Quests can, ultra-rarely, reward Relics and the Dune Stride Blueprint.
 
