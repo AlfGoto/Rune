@@ -123,6 +123,15 @@ class MasteryTest {
         assertFalse(ToolMastery.counts(ToolKind.SHOVEL, Material.DIRT));
     }
 
+    @Test
+    void hoeCountsCropsOnly() {
+        assertTrue(ToolMastery.counts(ToolKind.HOE, Material.WHEAT));
+        assertTrue(ToolMastery.counts(ToolKind.HOE, Material.SUGAR_CANE));
+        assertFalse(ToolMastery.counts(ToolKind.HOE, Material.HAY_BLOCK));
+        assertFalse(ToolMastery.counts(ToolKind.HOE, Material.OAK_LEAVES));
+        assertEquals(2000, mastery.actionsPerCapacity(ToolKind.HOE));
+    }
+
     // --- on a stack ---
 
     @Test
