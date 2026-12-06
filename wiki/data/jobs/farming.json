@@ -673,6 +673,16 @@
       ]
     },
     {
+      "level": 12,
+      "unlocks": [
+        {
+          "id": "cornucopia_hoe",
+          "kind": "recipe",
+          "name": "Cornucopia Hoe"
+        }
+      ]
+    },
+    {
       "level": 15,
       "unlocks": [
         {
