@@ -63,6 +63,8 @@ Farmer's Hoe (config `traits.farmers_hoe.durability` = 500, iron tier default is
 
 Copper Hoe (Farming 4, Upgrade of the Stone Hoe, Runes carry over): Uncommon, stone tier, Capacity 6, `CopperOxidation` like the Copper Pickaxe (300 crops per stage, config `tools.copper`, haste 0 / +10 / +20 / +30%, wax with a honeycomb). Only a Harvest counts (a crop at full growth; bone-meal ×0.25). Recipe (Claude's grid, same shape as the other Copper tools): `CCC` / `HS ` (C = copper ingot, H = Reinforced Handle, S = Stone Hoe).
 
+Reaper's Hoe (Farming 11, Upgrade of the Copper Hoe, Runes carry over): Rare, diamond tier, Capacity 10 −2. Momentum with the shared numbers (`tools.momentum`: up to +50% haste over 10 in a row, resets after 2 s). Every block it breaks counts (crops and hoe blocks). Recipe (Claude's grid, same shape as the Breeze Axe): `BBB` / `DHG` (B = breeze rod, D = diamond, H = Copper Hoe, G = Gem Setting).
+
 ## Mastery (proposed by Claude)
 +1 Capacity every **2,000 crops harvested** with the hoe (those that gave full XP; bone-meal ones count ×0.25), up to +75% of base Capacity. The Gourd Cleaver counts every 500 pumpkins and melons.
 
