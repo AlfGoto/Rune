@@ -75,12 +75,17 @@ public final class CustomBlockListener implements Listener {
         block.setBlockData(noteBlock);
     }
 
-    /** Runs after protection plugins: if one cancelled the click, the item use is DENY again and nothing is placed. */
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    /**
+     * Runs after protection plugins. No {@code ignoreCancelled}: our LOW handler sets the block use to DENY, which
+     * already counts as cancelled. A plugin that cancels the click sets the item use to DENY too, so nothing is
+     * placed. The {@link BlockPlaceEvent} lets protections refuse the placement as well.
+     */
+    @EventHandler(priority = EventPriority.HIGH)
     public void onInteractPlace(PlayerInteractEvent event) {
         Block block = event.getClickedBlock();
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK || block == null || block.getType() != Material.NOTE_BLOCK
-                || !ReservedNotes.isReserved(block.getBlockData())) {
+                || !ReservedNotes.isReserved(block.getBlockData())
+                || event.useItemInHand() == Event.Result.DENY) {
             return;
         }
         placeAgainst(event, block);
