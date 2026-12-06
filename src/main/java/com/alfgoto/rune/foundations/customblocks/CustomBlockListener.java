@@ -80,7 +80,7 @@ public final class CustomBlockListener implements Listener {
     public void onInteractPlace(PlayerInteractEvent event) {
         Block block = event.getClickedBlock();
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK || block == null || block.getType() != Material.NOTE_BLOCK
-                || !ReservedNotes.isReserved(block.getBlockData()) || event.useItemInHand() != Event.Result.ALLOW) {
+                || !ReservedNotes.isReserved(block.getBlockData())) {
             return;
         }
         placeAgainst(event, block);
@@ -133,6 +133,9 @@ public final class CustomBlockListener implements Listener {
             player.getInventory().setItem(hand, stack.getAmount() > 0 ? stack : null);
         }
         player.swingHand(hand);
+        // The client predicted (sneaking) or refused (not sneaking) the placement: send the real state.
+        player.sendBlockChange(target.getLocation(), data);
+        player.updateInventory();
         Sound sound = data.getSoundGroup().getPlaceSound();
         target.getWorld().playSound(target.getLocation().add(0.5, 0.5, 0.5), sound, 1f, 0.8f);
     }
