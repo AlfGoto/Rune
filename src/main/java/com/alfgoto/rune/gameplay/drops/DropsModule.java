@@ -9,6 +9,8 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
+import com.alfgoto.rune.gameplay.runes.SpeedBonuses;
+import com.alfgoto.rune.gameplay.runes.SpeedModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.google.auto.service.AutoService;
 import java.util.Set;
@@ -20,7 +22,8 @@ public final class DropsModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class, BlockTrackingModule.class, CustomBlocksModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, BlockTrackingModule.class,
+                CustomBlocksModule.class, SpeedModule.class);
     }
 
     @Override
@@ -46,6 +49,10 @@ public final class DropsModule implements RuneModule {
         ctx.listen(new TripleLogsListener(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),
+                ctx.get(BlockTracker.class),
+                () -> ThreadLocalRandom.current().nextDouble()));
+        ctx.listen(new HoeAffinityListener(
+                ctx.get(SpeedBonuses.class),
                 ctx.get(BlockTracker.class),
                 () -> ThreadLocalRandom.current().nextDouble()));
         ctx.listen(new MagnetListener(ctx.get(ItemRegistry.class), ctx.get(ToolLoadout.class)));
