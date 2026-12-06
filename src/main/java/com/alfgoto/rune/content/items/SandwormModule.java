@@ -12,6 +12,7 @@ import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
+import com.alfgoto.rune.gameplay.runes.HeldTraits;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.MultiBreak;
@@ -38,19 +39,34 @@ public final class SandwormModule implements RuneModule {
         ItemRegistry items = ctx.get(ItemRegistry.class);
         int length = (int) config.traitNumber("sandworm", "length", 16);
         double cooldown = config.traitNumber("sandworm", "cooldown_seconds", 20);
+        int riftLength = (int) config.traitNumber("rift", "length", 24);
+        double riftCooldown = config.traitNumber("rift", "cooldown_seconds", 20);
+        double radius = config.traitNumber("tidecarver", "radius", 2);
         items.register(RuneItem.tool("sandworm", Rarity.LEGENDARY, ToolKind.SHOVEL, "sandworm",
                 ToolSpec.DEFAULT.withTrait("sandworm", 0,
                         TraitBinding.always(SandwormListener.EFFECT_ID, 1) /* on/off flag */)
                         .described("length", length)
                         .described("cooldown", cooldown)
                         .withParticles(RelicLooks.SANDWORM)));
+        // Rift (Fused Relic): the Tidecarver sphere and speed (same effect ids) + the Sandworm tunnel, 5x5 and longer.
+        items.register(RuneItem.tool("rift", Rarity.LEGENDARY, ToolKind.SHOVEL, "rift",
+                ToolSpec.DEFAULT.withTrait("rift", 0,
+                        TraitBinding.always(SandwormListener.RIFT_ID, 1) /* on/off flag */,
+                        TraitBinding.always(SphereDigListener.EFFECT_ID, radius),
+                        TraitBinding.always(HeldTraits.NO_WATER_PENALTY, 1))
+                        .described("radius", radius)
+                        .described("length", riftLength)
+                        .described("cooldown", riftCooldown)
+                        .withParticles(RelicLooks.RIFT)));
         SandwormListener sandworm = new SandwormListener(
                 items,
                 ctx.get(ToolLoadout.class),
                 new MultiBreak(ctx.get(Triggers.class)),
                 ctx.get(BrokenToolListener.class)::isBroken,
                 length,
-                cooldown);
+                cooldown,
+                riftLength,
+                riftCooldown);
         ctx.listen(sandworm);
         ctx.get(Triggers.class).addClickUse(sandworm::hasTunnel);
     }

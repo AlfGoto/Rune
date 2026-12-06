@@ -145,11 +145,12 @@ import d141 from "../data/tools/motherroot.json";
 import d142 from "../data/tools/obsidian_pickaxe.json";
 import d143 from "../data/tools/orchard_axe.json";
 import d144 from "../data/tools/pale_oak_axe.json";
-import d145 from "../data/tools/panners_shovel.json";
-import d146 from "../data/tools/poplar_axe.json";
-import d147 from "../data/tools/prismarine_pickaxe.json";
-import d148 from "../data/tools/prospectors_shovel.json";
-import d149 from "../data/tools/redstone_pickaxe.json";
+import d144b from "../data/tools/panners_shovel.json";
+import d145 from "../data/tools/poplar_axe.json";
+import d146 from "../data/tools/prismarine_pickaxe.json";
+import d147 from "../data/tools/prospectors_shovel.json";
+import d148 from "../data/tools/redstone_pickaxe.json";
+import d149 from "../data/tools/rift.json";
 import d150 from "../data/tools/sandworm.json";
 import d151 from "../data/tools/sirocco_shovel.json";
 import d152 from "../data/tools/spruce_axe.json";
@@ -317,11 +318,12 @@ export const dataFiles: Record<string, unknown> = {
   "tools/obsidian_pickaxe.json": d142,
   "tools/orchard_axe.json": d143,
   "tools/pale_oak_axe.json": d144,
-  "tools/panners_shovel.json": d145,
-  "tools/poplar_axe.json": d146,
-  "tools/prismarine_pickaxe.json": d147,
-  "tools/prospectors_shovel.json": d148,
-  "tools/redstone_pickaxe.json": d149,
+  "tools/panners_shovel.json": d144b,
+  "tools/poplar_axe.json": d145,
+  "tools/prismarine_pickaxe.json": d146,
+  "tools/prospectors_shovel.json": d147,
+  "tools/redstone_pickaxe.json": d148,
+  "tools/rift.json": d149,
   "tools/sandworm.json": d150,
   "tools/sirocco_shovel.json": d151,
   "tools/spruce_axe.json": d152,
