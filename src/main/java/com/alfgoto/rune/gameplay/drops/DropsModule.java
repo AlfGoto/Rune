@@ -22,7 +22,8 @@ public final class DropsModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class, BlockTrackingModule.class, CustomBlocksModule.class, SpeedModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, BlockTrackingModule.class,
+                CustomBlocksModule.class, SpeedModule.class);
     }
 
     @Override
