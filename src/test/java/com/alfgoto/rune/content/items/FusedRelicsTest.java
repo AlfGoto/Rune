@@ -9,6 +9,7 @@ import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.drops.MagnetListener;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.runes.HeldTraits;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.woodcutting.RelicTraits;
 import com.alfgoto.rune.text.Rarity;
@@ -71,7 +72,7 @@ class FusedRelicsTest {
         assertEquals(2, total("rift", SphereDigListener.EFFECT_ID));
         assertEquals(1, total("rift", SandwormListener.RIFT_ID));
         assertEquals(0, total("rift", SandwormListener.EFFECT_ID));
-        assertTrue(total("rift", com.alfgoto.rune.gameplay.runes.HeldTraits.NO_WATER_PENALTY) > 0);
+        assertTrue(total("rift", HeldTraits.NO_WATER_PENALTY) > 0);
     }
 
     @Test

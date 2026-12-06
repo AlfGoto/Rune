@@ -157,7 +157,7 @@ Components are shared with every Job (see `mining.md`).
 | Gaia's | Beach + Amber + Fulgurite + Frost + Soul + Legendary Core + 2 beacons + 1 emerald block |
 | Telluric (Blueprint) | Sapper's + Legendary Core + 2 beacons + 2 netherite blocks + 1 heart of the sea |
 | Eldorado (Blueprint) | Dowser's + Legendary Core + 2 beacons + 2 netherite blocks + 4 Raw Nuggets |
-| Rift (Fused) | Sandworm + Tidecarver + 2 Legendary Cores + 4 netherite blocks + 2 beacons + 1 heavy core + 1 enchanted golden apple |
+| Rift (Fused) | Sandworm + Tidecarver + 2 Legendary Cores + 2 netherite blocks + 1 beacon + 1 heavy core + 1 enchanted golden apple (a 3×3 grid has 9 cells) |
 
 ## Excavation Runes
 Generic Runes already fit shovels: Haste, Sturdy, Fortune, Magnet, Smelt, Cache Hunter, Silk Touch. No archaeology Rune (it is only a bonus).

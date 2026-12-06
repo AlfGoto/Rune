@@ -139,11 +139,6 @@ final class SandwormListener implements Listener {
      * level tunnel is centered one block above the player's feet (so it opens the head height too), starting in
      * front of them; an up tunnel starts above the head, a down tunnel under the feet.
      */
-    static List<Block> tunnel(Player player, int length) {
-        return tunnel(player, length, 1);
-    }
-
-    /** Like {@link #tunnel(Player, int)} with a square that reaches {@code radius} blocks from the center. */
     static List<Block> tunnel(Player player, int length, int radius) {
         BlockFace face = lookFace(player.getEyeLocation().getDirection());
         Block feet = player.getLocation().getBlock();
