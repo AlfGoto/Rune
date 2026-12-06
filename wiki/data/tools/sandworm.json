@@ -39,5 +39,10 @@
     "type": "found"
   },
   "upgradesFrom": [],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "rift",
+      "name": "Rift"
+    }
+  ]
 }

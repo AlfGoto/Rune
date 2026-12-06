@@ -9,6 +9,7 @@ import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.drops.MagnetListener;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.runes.HeldTraits;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.woodcutting.RelicTraits;
 import com.alfgoto.rune.text.Rarity;
@@ -63,6 +64,24 @@ class FusedRelicsTest {
         assertEquals(1, total("grovewarden", RelicTraits.FOREST_GUARD));
         assertEquals(1, total("grovewarden", RelicTraits.FREEZE_GAZERS));
         assertEquals(1, total("grovewarden", RelicTraits.REGROW));
+    }
+
+    @Test
+    void riftHasTheSphereTheSpeedAndTheTunnel() {
+        assertEquals(Rarity.LEGENDARY, items.get("rift").rarity());
+        assertEquals(2, total("rift", SphereDigListener.EFFECT_ID));
+        assertEquals(1, total("rift", SandwormListener.RIFT_ID));
+        assertEquals(0, total("rift", SandwormListener.EFFECT_ID));
+        assertTrue(total("rift", HeldTraits.NO_WATER_PENALTY) > 0);
+    }
+
+    @Test
+    void riftIsCraftedFromSandwormAndTidecarverAtLevel25() {
+        CraftingRecipe rift = book.find("rift").orElseThrow();
+        assertEquals(25, rift.level());
+        assertEquals(7, rift.ingredients().size());
+        assertTrue(String.join("", rift.shape()).contains("S"));
+        assertTrue(String.join("", rift.shape()).contains("T"));
     }
 
     @Test

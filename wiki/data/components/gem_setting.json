@@ -42,6 +42,10 @@
       "name": "Cherry Axe"
     },
     {
+      "id": "cornucopia_hoe",
+      "name": "Cornucopia Hoe"
+    },
+    {
       "id": "crimson_axe",
       "name": "Crimson Axe"
     },
@@ -96,6 +100,10 @@
     {
       "id": "redstone_pickaxe",
       "name": "Redstone Pickaxe"
+    },
+    {
+      "id": "sirocco_shovel",
+      "name": "Sirocco Shovel"
     },
     {
       "id": "sylvan_boots",
