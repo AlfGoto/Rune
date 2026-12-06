@@ -143,28 +143,29 @@ import d139 from "../data/tools/motherroot.json";
 import d140 from "../data/tools/obsidian_pickaxe.json";
 import d141 from "../data/tools/orchard_axe.json";
 import d142 from "../data/tools/pale_oak_axe.json";
-import d143 from "../data/tools/poplar_axe.json";
-import d144 from "../data/tools/prismarine_pickaxe.json";
-import d145 from "../data/tools/prospectors_shovel.json";
-import d146 from "../data/tools/redstone_pickaxe.json";
-import d147 from "../data/tools/sandworm.json";
-import d148 from "../data/tools/spruce_axe.json";
-import d149 from "../data/tools/starbreaker.json";
-import d150 from "../data/tools/stone_hatchet.json";
-import d151 from "../data/tools/stone_hoe.json";
-import d152 from "../data/tools/stone_spade.json";
-import d153 from "../data/tools/tempest_axe.json";
-import d154 from "../data/tools/tidecarver.json";
-import d155 from "../data/tools/timberfall.json";
-import d156 from "../data/tools/tunneler.json";
-import d157 from "../data/tools/verdant_axe.json";
-import d158 from "../data/tools/warden_pickaxe.json";
-import d159 from "../data/tools/warped_axe.json";
-import d160 from "../data/tools/woodsmans_axe.json";
-import d161 from "../data/tools/worldfeller.json";
-import d162 from "../data/tools/worldheart.json";
-import d163 from "../data/tools/worldpick.json";
-import d164 from "../data/tools/yggdrasil.json";
+import d143 from "../data/tools/panners_shovel.json";
+import d144 from "../data/tools/poplar_axe.json";
+import d145 from "../data/tools/prismarine_pickaxe.json";
+import d146 from "../data/tools/prospectors_shovel.json";
+import d147 from "../data/tools/redstone_pickaxe.json";
+import d148 from "../data/tools/sandworm.json";
+import d149 from "../data/tools/spruce_axe.json";
+import d150 from "../data/tools/starbreaker.json";
+import d151 from "../data/tools/stone_hatchet.json";
+import d152 from "../data/tools/stone_hoe.json";
+import d153 from "../data/tools/stone_spade.json";
+import d154 from "../data/tools/tempest_axe.json";
+import d155 from "../data/tools/tidecarver.json";
+import d156 from "../data/tools/timberfall.json";
+import d157 from "../data/tools/tunneler.json";
+import d158 from "../data/tools/verdant_axe.json";
+import d159 from "../data/tools/warden_pickaxe.json";
+import d160 from "../data/tools/warped_axe.json";
+import d161 from "../data/tools/woodsmans_axe.json";
+import d162 from "../data/tools/worldfeller.json";
+import d163 from "../data/tools/worldheart.json";
+import d164 from "../data/tools/worldpick.json";
+import d165 from "../data/tools/yggdrasil.json";
 
 /** Every file of wiki/data/, keyed by its path relative to data/ (e.g. "jobs/mining.json"). */
 export const dataFiles: Record<string, unknown> = {
@@ -311,26 +312,27 @@ export const dataFiles: Record<string, unknown> = {
   "tools/obsidian_pickaxe.json": d140,
   "tools/orchard_axe.json": d141,
   "tools/pale_oak_axe.json": d142,
-  "tools/poplar_axe.json": d143,
-  "tools/prismarine_pickaxe.json": d144,
-  "tools/prospectors_shovel.json": d145,
-  "tools/redstone_pickaxe.json": d146,
-  "tools/sandworm.json": d147,
-  "tools/spruce_axe.json": d148,
-  "tools/starbreaker.json": d149,
-  "tools/stone_hatchet.json": d150,
-  "tools/stone_hoe.json": d151,
-  "tools/stone_spade.json": d152,
-  "tools/tempest_axe.json": d153,
-  "tools/tidecarver.json": d154,
-  "tools/timberfall.json": d155,
-  "tools/tunneler.json": d156,
-  "tools/verdant_axe.json": d157,
-  "tools/warden_pickaxe.json": d158,
-  "tools/warped_axe.json": d159,
-  "tools/woodsmans_axe.json": d160,
-  "tools/worldfeller.json": d161,
-  "tools/worldheart.json": d162,
-  "tools/worldpick.json": d163,
-  "tools/yggdrasil.json": d164,
+  "tools/panners_shovel.json": d143,
+  "tools/poplar_axe.json": d144,
+  "tools/prismarine_pickaxe.json": d145,
+  "tools/prospectors_shovel.json": d146,
+  "tools/redstone_pickaxe.json": d147,
+  "tools/sandworm.json": d148,
+  "tools/spruce_axe.json": d149,
+  "tools/starbreaker.json": d150,
+  "tools/stone_hatchet.json": d151,
+  "tools/stone_hoe.json": d152,
+  "tools/stone_spade.json": d153,
+  "tools/tempest_axe.json": d154,
+  "tools/tidecarver.json": d155,
+  "tools/timberfall.json": d156,
+  "tools/tunneler.json": d157,
+  "tools/verdant_axe.json": d158,
+  "tools/warden_pickaxe.json": d159,
+  "tools/warped_axe.json": d160,
+  "tools/woodsmans_axe.json": d161,
+  "tools/worldfeller.json": d162,
+  "tools/worldheart.json": d163,
+  "tools/worldpick.json": d164,
+  "tools/yggdrasil.json": d165,
 };
