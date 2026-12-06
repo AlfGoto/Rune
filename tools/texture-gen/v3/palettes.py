@@ -83,7 +83,7 @@ _lit('soul', '1f5c63', '3ea0a8', '7fdbe0', 'c8f6f8')
 _lit('candle', 'b08a2a', 'e6c04a', 'f7df85', 'ffe9a8')
 _lit('flame', 'c24a10', 'f08020', 'ffc040', 'fff0a0')
 
-# -- earth & Excavation (shovels, Finds, Vein armor) ---------------------------
+# -- earth & Excavation (shovels, Finds, Trove armor) ---------------------------
 _b('sand', 'sand', lo=0.0, hi=1.0, skip_dark=0.0)
 _b('red_sand', 'red_sand', lo=0.0, hi=1.0, skip_dark=0.0)
 _b('dirt', 'dirt', lo=0.0, hi=0.7, skip_dark=0.0)

@@ -875,6 +875,16 @@ armor:
     move-speed: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}         # leggings: movement speed
     jump: {common: 10, uncommon: 15, rare: 20, epic: 25, legendary: 35}              # boots: jump strength
     fall-reduction: {common: 20, uncommon: 35, rare: 50, epic: 65, legendary: 80}    # boots: fall damage taken
+  # Excavation armor ("Trove", docs/jobs/excavation.md): each Find picked up adds one charge, up to
+  # max-charges. Every charge is lost after reset-seconds without a Find. Same rules as rhythm above.
+  trove:
+    max-charges: 10
+    reset-seconds: 60
+    dig-speed: {common: 15, uncommon: 25, rare: 35, epic: 50, legendary: 70}         # helmet: shovel block breaking speed
+    damage-reduction: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}   # chestplate: damage taken
+    move-speed: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}         # leggings: movement speed
+    jump: {common: 10, uncommon: 15, rare: 20, epic: 25, legendary: 35}              # boots: jump strength
+    fall-reduction: {common: 20, uncommon: 35, rare: 50, epic: 65, legendary: 80}    # boots: fall damage taken
 finds:
   # Finds (docs/jobs/excavation.md): rare items that drop when a player digs a natural block.
   # Blocks broken by a multi-block effect (not the one the player broke) roll at this multiplier.
