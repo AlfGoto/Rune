@@ -1,0 +1,37 @@
+{
+  "fits": [
+    "hoe"
+  ],
+  "id": "bloom",
+  "jobs": [],
+  "kind": "active",
+  "maxRank": 3,
+  "name": "Rune of Bloom",
+  "ranks": [
+    {
+      "capacityCost": 5,
+      "cooldownSeconds": 60,
+      "description": "Crops within 3 blocks grow +1 stage. Cooldown 60 s",
+      "rank": 1,
+      "value": 3
+    },
+    {
+      "capacityCost": 6,
+      "cooldownSeconds": 45,
+      "description": "Crops within 5 blocks grow +1 stage. Cooldown 45 s",
+      "rank": 2,
+      "value": 5
+    },
+    {
+      "capacityCost": 7,
+      "cooldownSeconds": 30,
+      "description": "Crops within 7 blocks grow +1 stage. Cooldown 30 s",
+      "rank": 3,
+      "value": 7
+    }
+  ],
+  "rarity": "epic",
+  "sources": {
+    "cacheRarity": "epic"
+  }
+}
