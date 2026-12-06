@@ -61,5 +61,10 @@
       "name": "Flint Hoe"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "cornucopia_hoe",
+      "name": "Cornucopia Hoe"
+    }
+  ]
 }
