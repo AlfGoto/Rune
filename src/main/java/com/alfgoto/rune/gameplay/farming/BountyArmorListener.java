@@ -72,11 +72,11 @@ final class BountyArmorListener implements Listener {
             return;
         }
         // One extra of the crop's main drop (the first stack).
-        for (Item item : event.getItems()) {
+        if (!event.getItems().isEmpty()) {
+            Item item = event.getItems().get(0);
             ItemStack stack = item.getItemStack();
             stack.setAmount(stack.getAmount() + 1);
             item.setItemStack(stack);
-            return;
         }
     }
 
