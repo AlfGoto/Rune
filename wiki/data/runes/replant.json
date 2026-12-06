@@ -11,7 +11,7 @@
   "ranks": [
     {
       "capacityCost": 3,
-      "description": "Replants felled trees and harvested crops",
+      "description": "Replants felled trees; replants crops using a seed",
       "rank": 1,
       "value": 1
     }
