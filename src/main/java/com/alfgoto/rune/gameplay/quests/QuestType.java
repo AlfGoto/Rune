@@ -6,6 +6,7 @@ import com.alfgoto.rune.text.Text;
 import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
 import java.util.Objects;
 import java.util.function.Function;
+import org.bukkit.Material;
 
 /**
  * The kind of objective a Quest asks for, owned by one Job: an id and a base size.
@@ -20,6 +21,7 @@ public final class QuestType implements Identified {
     private final QuestAction action;
     private final Function<JobActionEvent, String> distinct;
     private final int maxSize;
+    private final QuestIcon icon;
 
     /** A Quest Type where every Job Action of the Job counts. */
     public QuestType(String id, Job job, int baseSize) {
@@ -28,7 +30,7 @@ public final class QuestType implements Identified {
 
     /** A Quest Type where only the Job Actions accepted by {@code objective} count. */
     public QuestType(String id, Job job, int baseSize, QuestObjective objective) {
-        this(id, job, baseSize, objective, QuestAction.BLOCK, null, Integer.MAX_VALUE);
+        this(id, job, baseSize, objective, QuestAction.BLOCK, null, Integer.MAX_VALUE, null);
     }
 
     private QuestType(
@@ -38,13 +40,15 @@ public final class QuestType implements Identified {
             QuestObjective objective,
             QuestAction action,
             Function<JobActionEvent, String> distinct,
-            int maxSize) {
+            int maxSize,
+            QuestIcon icon) {
         if (maxSize < 1) {
             throw new IllegalArgumentException("Max size must be 1 or more, got " + maxSize);
         }
         this.action = Objects.requireNonNull(action, "action");
         this.distinct = distinct;
         this.maxSize = maxSize;
+        this.icon = icon;
         if (id == null || id.isBlank()) {
             throw new IllegalArgumentException("Quest Type id must not be blank");
         }
@@ -59,7 +63,22 @@ public final class QuestType implements Identified {
 
     /** The same Quest Type, counting {@code action} instead of block breaks (felled or grown trees). */
     public QuestType counting(QuestAction action) {
-        return new QuestType(id, job, baseSize, objective, action, distinct, maxSize);
+        return new QuestType(id, job, baseSize, objective, action, distinct, maxSize, icon);
+    }
+
+    /** The same Quest Type, shown in the Quests menu as a vanilla item. Every Quest Type should declare an icon. */
+    public QuestType shownAs(Material material) {
+        return new QuestType(id, job, baseSize, objective, action, distinct, maxSize, QuestIcon.of(material));
+    }
+
+    /** The same Quest Type, shown in the Quests menu as the Rune item {@code itemId} (e.g. a Rune Tool). */
+    public QuestType shownAsRuneItem(String itemId) {
+        return new QuestType(id, job, baseSize, objective, action, distinct, maxSize, QuestIcon.ofRuneItem(itemId));
+    }
+
+    /** The icon of this Quest Type in the Quests menu, or null (the menu then shows the Tier dye). */
+    public QuestIcon icon() {
+        return icon;
     }
 
     /**
@@ -67,12 +86,12 @@ public final class QuestType implements Identified {
      * (a null key never counts). Used by Variety: "5 different wood types".
      */
     public QuestType distinctBy(Function<JobActionEvent, String> key) {
-        return new QuestType(id, job, baseSize, objective, action, Objects.requireNonNull(key, "key"), maxSize);
+        return new QuestType(id, job, baseSize, objective, action, Objects.requireNonNull(key, "key"), maxSize, icon);
     }
 
     /** The same Quest Type, with a target never above {@code maxSize} (e.g. only 12 wood types exist). */
     public QuestType cappedAt(int maxSize) {
-        return new QuestType(id, job, baseSize, objective, action, distinct, maxSize);
+        return new QuestType(id, job, baseSize, objective, action, distinct, maxSize, icon);
     }
 
     /** Which kind of action this Quest Type counts. */
