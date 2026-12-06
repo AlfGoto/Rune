@@ -522,7 +522,7 @@ runes:
     resistance-from: 2
     regeneration-2-from: 3
     effect-seconds: 3
-  # Replant: on/off (Max Rank 1). Plants a sapling where a Felled Tree stood.
+  # Replant: on/off (Max Rank 1). Axe: plants a sapling where a Felled Tree stood. Hoe: replants a harvested crop.
   replant:
     base: 1
     per-rank: 0
