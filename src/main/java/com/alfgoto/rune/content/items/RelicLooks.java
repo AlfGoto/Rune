@@ -41,5 +41,10 @@ final class RelicLooks {
     /** Pale ash dust drifting around the shovel. */
     static final RelicParticle[] SANDWORM = {RelicParticle.of(Particle.WHITE_ASH, 6)};
 
+    /** Ash and bubbles: the Sandworm and the Tidecarver together. */
+    static final RelicParticle[] RIFT = {
+        RelicParticle.of(Particle.WHITE_ASH, 6), RelicParticle.of(Particle.BUBBLE_POP, 3)
+    };
+
     private RelicLooks() {}
 }

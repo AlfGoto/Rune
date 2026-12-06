@@ -1,5 +1,5 @@
 // Scans wiki/data/** and writes lib/data.generated.ts with static JSON imports.
-// Run by the wiki-data workflow right after ./gradlew exportWiki; it commits the result with wiki/data/.
+// Run before npm run build / dev / lint (package.json). The output is git-ignored: never commit it.
 // Locally: node wiki/scripts/generate-data-index.mjs. A new data/jobs/x.json is picked up automatically
 // and nothing reads the file system at runtime (Cloudflare Workers has no real fs).
 import fs from "node:fs";

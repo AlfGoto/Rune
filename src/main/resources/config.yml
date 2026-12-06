@@ -571,6 +571,18 @@ runes:
     speed-per-block: 0.3
     max-speed: 3.0
     lift: 0.5
+  # Bloom (Active, hoe): radius in blocks (3 / 5 / 7). The click grows every crop in the disc by one stage (cane and
+  # cactus gain one block, up to 3 tall). height: blocks searched up and down; max-blocks: most crops one use grows.
+  # Cooldown in seconds: 60 / 45 / 30. Nothing to grow: no cooldown. Grown crops are tagged like bone meal.
+  bloom:
+    base: 3
+    per-rank: 2
+    max-rank: 3
+    cooldown: 60
+    cooldown-per-rank: -15
+    height: 2
+    max-blocks: 400
+    max-height: 3
   # Blast Mine (Active): the click opens a window of armed-seconds. Every pickaxe block mined in the window also
   # breaks a 3x3 square around it. Cooldown in seconds (from the click): 30 / 20 / 10.
   blast_mine:
@@ -612,6 +624,11 @@ traits:
   # in seconds. Drops go to the inventory. The extra blocks roll Finds at finds.area-multiplier.
   sandworm:
     length: 16
+    cooldown_seconds: 20
+  # Rift (Excavation Fused Relic): right-click digs a 5x5 tunnel of length blocks, cooldown in seconds. The sphere
+  # is traits.tidecarver.radius.
+  rift:
+    length: 24
     cooldown_seconds: 20
   # Evoker's Hatchet: line length (blocks), cap on the blocks of each tree the line fells, cooldown (seconds)
   evokers_hatchet:
@@ -769,6 +786,9 @@ traits:
   farmers_hoe:
     capacity: 2
     durability: 500
+  # Cornucopia Hoe: extra_percent = % more drops from a grown pumpkin or melon (50 = a pumpkin has a 50% chance of a second one)
+  cornucopia_hoe:
+    extra_percent: 50
   # Woodsman's Axe: durability = max durability (iron tier default is 250)
   woodsmans_axe:
     durability: 500
@@ -831,7 +851,7 @@ tools:
     blocks-per-stage: 300
     # Haste in % at the last stage: 0, +10, +20, +30% across the stages
     speed: 30
-  # Redstone Pickaxe and Breeze Axe: faster per block in a row (a log for the axe)
+  # Redstone Pickaxe, Breeze Axe and Sirocco Shovel: faster per block in a row (a log for the axe)
   momentum:
     # Haste in % at full Momentum (+5% per block with 10 blocks)
     speed: 50
@@ -839,7 +859,7 @@ tools:
     max-blocks: 10
     # Seconds between two breaks before Momentum resets
     reset-seconds: 2
-    # Capacity added to the Redstone Pickaxe and Breeze Axe (negative: a drawback)
+    # Capacity added to the Redstone Pickaxe, Breeze Axe and Sirocco Shovel (negative: a drawback)
     capacity-modifier: -2
 armor:
   # Rune Armor follows vanilla by Rarity: Common = leather, Uncommon = chainmail, Rare = iron,
