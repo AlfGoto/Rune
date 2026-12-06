@@ -1,0 +1,7 @@
+{
+  "rune.item.tungsten_ore": "Tungsten Ore",
+  "rune.custom_block.golden_carrot": "Golden carrot",
+  "rune.custom_block.tungsten_ore": "Tungsten ore",
+  "rune.feedback.custom_crop.level": "%s needs %s level %s to plant",
+  "rune.feedback.custom_crop.no_boost": "%s cannot be grown faster"
+}

@@ -260,5 +260,13 @@ Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json` and
 - **Mushroom Hoe** recipe is a standalone piece.
 - **XP values** follow the growth-time table above; berries give one Harvest per regrow.
 
+## Golden carrot (2026-12-05, Alfred, ADR 0006)
+A slow Custom crop that rewards big fields: Bloom-style speed effects make small fields enough for vanilla crops, so this one cannot be boosted.
+- Planted by right-clicking the top of farmland with a **golden carrot** (vanilla item). Needs **Farming Level 20**; below, an action bar says so and the golden carrot is not used.
+- It is a carrot block with a tag: it looks like carrots, with gold sparkles.
+- Grows **×10 slower** than a carrot. **Bone meal does nothing** (and every future instant-growth effect must skip it).
+- Harvest: **10 XP** (carrot ×10, the growth-time rule). Ripe: drops **2–4 golden carrots**; young: its golden carrot back.
+- Numbers in `custom-blocks.golden_carrot` (config).
+
 ## Still to do
 - Check the estimated XP values in game when the config table is built.

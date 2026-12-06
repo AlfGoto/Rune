@@ -109,10 +109,10 @@ class ExcavationArmorTest {
     }
 
     @Test
-    void aFindThrownByAnotherPlayerGivesACharge() {
+    void aFindThrownByAnotherPlayerGivesNoCharge() {
         Player player = server.addPlayer();
         Player other = server.addPlayer();
-        assertEquals(1, pickup(player, d -> d.setThrower(other.getUniqueId())));
+        assertEquals(0, pickup(player, d -> d.setThrower(other.getUniqueId())));
     }
 
     @Test

@@ -18,7 +18,7 @@ public final class VisibleOre {
         Location eye = player.getEyeLocation();
         RayTraceResult hit =
                 player.getWorld().rayTraceBlocks(eye, eye.getDirection(), range, FluidCollisionMode.NEVER, true);
-        if (hit == null || hit.getHitBlock() == null || !StoneFamily.isOre(hit.getHitBlock().getType())) {
+        if (hit == null || hit.getHitBlock() == null || !StoneFamily.isOre(hit.getHitBlock())) {
             return Optional.empty();
         }
         return Optional.of(hit.getHitBlock());

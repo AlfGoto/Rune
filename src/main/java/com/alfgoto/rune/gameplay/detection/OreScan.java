@@ -17,7 +17,7 @@ public final class OreScan {
             for (int y = -radius; y <= radius; y++) {
                 for (int z = -radius; z <= radius; z++) {
                     Block block = center.getRelative(x, y, z);
-                    if (StoneFamily.isOre(block.getType())) {
+                    if (StoneFamily.isOre(block)) {
                         ores.add(block);
                     }
                 }

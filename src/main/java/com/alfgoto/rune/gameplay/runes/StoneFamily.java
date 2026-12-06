@@ -2,7 +2,11 @@ package com.alfgoto.rune.gameplay.runes;
 
 import java.util.Optional;
 import java.util.Set;
+import java.util.concurrent.CopyOnWriteArraySet;
 import org.bukkit.Material;
+import org.bukkit.block.Block;
+import org.bukkit.block.data.BlockData;
+import org.bukkit.block.data.type.NoteBlock;
 
 /**
  * The stone-family blocks and ores that the ore Runes (Ore Sense, Ore Bloom) work with
@@ -20,7 +24,33 @@ public final class StoneFamily {
 
     private static final Set<Material> NETHER_ORES = Set.of(Material.NETHER_GOLD_ORE, Material.NETHER_QUARTZ_ORE);
 
+    /**
+     * Notes of the solid Custom Blocks that are ores (ADR 0006), added by {@code CustomBlockRulesModule}. Static
+     * because this class is a static rule set read from static helpers (OreScan).
+     */
+    private static final Set<Integer> CUSTOM_ORE_NOTES = new CopyOnWriteArraySet<>();
+
     private StoneFamily() {}
+
+    /** Makes the solid Custom Block on {@code note} an ore for the sonars. */
+    public static void addCustomOre(int note) {
+        CUSTOM_ORE_NOTES.add(note);
+    }
+
+    /** Forgets the Custom ores (module disabled). */
+    public static void clearCustomOres() {
+        CUSTOM_ORE_NOTES.clear();
+    }
+
+    /** True for a vanilla ore ({@link #isOre(Material)}) and for a Custom ore (a note block on an ore's note). */
+    public static boolean isOre(Block block) {
+        Material type = block.getType();
+        return isOre(type) || (type == Material.NOTE_BLOCK && isCustomOre(block.getBlockData()));
+    }
+
+    private static boolean isCustomOre(BlockData data) {
+        return data instanceof NoteBlock noteBlock && CUSTOM_ORE_NOTES.contains((int) noteBlock.getNote().getId());
+    }
 
     /** True for stone, deepslate, granite, diorite, andesite, tuff and netherrack. */
     public static boolean isStone(Material material) {

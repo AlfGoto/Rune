@@ -1,0 +1,7 @@
+{
+  "rune.item.tungsten_ore": "Minerai de tungstène",
+  "rune.custom_block.golden_carrot": "La carotte dorée",
+  "rune.custom_block.tungsten_ore": "Le minerai de tungstène",
+  "rune.feedback.custom_crop.level": "%s demande %s niveau %s pour être plantée",
+  "rune.feedback.custom_crop.no_boost": "%s ne peut pas pousser plus vite"
+}

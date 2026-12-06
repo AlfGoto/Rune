@@ -36,7 +36,7 @@ public final class OrePing implements Listener {
     @EventHandler
     public void onBlockBreak(RuneBlockBreakEvent event) {
         if (event.cause() != BreakCause.TOOL
-                || !StoneFamily.isOre(event.block().getType())
+                || !StoneFamily.isOre(event.block())
                 || items.of(event.item()).isEmpty()) {
             return;
         }
