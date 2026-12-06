@@ -667,6 +667,16 @@
       ]
     },
     {
+      "level": 12,
+      "unlocks": [
+        {
+          "id": "panners_shovel",
+          "kind": "recipe",
+          "name": "Panner's Shovel"
+        }
+      ]
+    },
+    {
       "level": 15,
       "unlocks": [
         {
