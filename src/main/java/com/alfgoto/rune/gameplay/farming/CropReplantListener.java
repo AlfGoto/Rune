@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.farming;
 
 import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
+import com.alfgoto.rune.foundations.customblocks.CustomBlocks;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -28,11 +29,13 @@ final class CropReplantListener implements Listener {
     private final Plugin plugin;
     private final ItemRegistry items;
     private final ToolLoadout loadout;
+    private final CustomBlocks customBlocks;
 
-    CropReplantListener(Plugin plugin, ItemRegistry items, ToolLoadout loadout) {
+    CropReplantListener(Plugin plugin, ItemRegistry items, ToolLoadout loadout, CustomBlocks customBlocks) {
         this.plugin = plugin;
         this.items = items;
         this.loadout = loadout;
+        this.customBlocks = customBlocks;
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -41,6 +44,10 @@ final class CropReplantListener implements Listener {
         Material type = block.getType();
         // Berry bushes are harvested by right-click and are not broken: they are not replanted here.
         if (!FarmingCrops.AGE_CROPS.contains(type) || type == Material.SWEET_BERRY_BUSH) {
+            return;
+        }
+        // A Custom Block crop (golden carrot) is never replanted as the plain vanilla crop (ADR 0006).
+        if (customBlocks.at(block).isPresent()) {
             return;
         }
         if (!(block.getBlockData() instanceof Ageable ageable) || ageable.getAge() < ageable.getMaximumAge()) {

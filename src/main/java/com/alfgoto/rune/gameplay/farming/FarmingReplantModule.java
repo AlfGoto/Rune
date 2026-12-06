@@ -1,5 +1,7 @@
 package com.alfgoto.rune.gameplay.farming;
 
+import com.alfgoto.rune.foundations.customblocks.CustomBlocks;
+import com.alfgoto.rune.foundations.customblocks.CustomBlocksModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
@@ -16,11 +18,12 @@ public final class FarmingReplantModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class, EffectsModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, EffectsModule.class, CustomBlocksModule.class);
     }
 
     @Override
     public void enable(RuneContext ctx) {
-        ctx.listen(new CropReplantListener(ctx.plugin(), ctx.get(ItemRegistry.class), ctx.get(ToolLoadout.class)));
+        ctx.listen(new CropReplantListener(ctx.plugin(), ctx.get(ItemRegistry.class), ctx.get(ToolLoadout.class),
+                ctx.get(CustomBlocks.class)));
     }
 }

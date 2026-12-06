@@ -267,6 +267,7 @@ A slow Custom crop that rewards big fields: Bloom-style speed effects make small
 - Grows **×10 slower** than a carrot. **Bone meal does nothing** (and every future instant-growth effect must skip it).
 - Harvest: **10 XP** (carrot ×10, the growth-time rule). Ripe: drops **2–4 golden carrots**; young: its golden carrot back.
 - Numbers in `custom-blocks.golden_carrot` (config).
+- Replant never replants a golden carrot (decided, Claude, small): it would come back as a plain carrot and lose its tag.
 
 ## Still to do
 - Check the estimated XP values in game when the config table is built.
