@@ -255,7 +255,7 @@ Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json` and
 
 ## Decided for Alfred (2026-11-29, Claude's calls, tunable)
 - **Speed**: kept on hoes (they mine hoe blocks and slow crops). Specialist and Affinity stay extra-drop chance, since speed means nothing on instant-break crops.
-- **Replant**: the existing Rune gets the `HOE` Fit (no separate Rune).
+- **Replant**: the existing Rune gets the `HOE` Fit (no separate Rune). Built: a mature wheat, carrot, potato, beetroot, nether wart or cocoa broken with a Replant hoe is set back at age 0 one tick later (free, only where it can stand). Cane, cactus, bamboo, kelp and stems keep their base, so nothing to replant.
 - **Mastery** 2,000 crops per +1 Capacity (500 gourds on the Cleaver), the compact-crop recipes and Demeter's Hoe at 8 cells are accepted.
 - **Mushroom Hoe** recipe is a standalone piece.
 - **XP values** follow the growth-time table above; berries give one Harvest per regrow.
@@ -267,6 +267,7 @@ A slow Custom crop that rewards big fields: Bloom-style speed effects make small
 - Grows **×10 slower** than a carrot. **Bone meal does nothing** (and every future instant-growth effect must skip it).
 - Harvest: **10 XP** (carrot ×10, the growth-time rule). Ripe: drops **2–4 golden carrots**; young: its golden carrot back.
 - Numbers in `custom-blocks.golden_carrot` (config).
+- Replant never replants a golden carrot (decided, Claude, small): it would come back as a plain carrot and lose its tag.
 
 ## Still to do
 - Check the estimated XP values in game when the config table is built.
