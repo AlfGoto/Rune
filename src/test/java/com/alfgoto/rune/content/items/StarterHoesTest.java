@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
+import com.alfgoto.rune.gameplay.drops.BountifulGourdsListener;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ToolKind;
@@ -153,6 +154,27 @@ class StarterHoesTest {
         grid[4] = hoe("flint_hoe");
         grid[5] = new ItemStack(Material.HAY_BLOCK);
         assertEquals("farmers_hoe", book.match(grid).orElseThrow().id());
+    }
+
+    @Test
+    void cornucopiaHoeIsARareUpgradeOfTheFarmersHoe() {
+        assertEquals(Rarity.RARE, items.get("cornucopia_hoe").rarity());
+        assertEquals(12, book.find("cornucopia_hoe").orElseThrow().level());
+        assertEquals("farming", book.find("cornucopia_hoe").orElseThrow().job().id());
+        assertNotNull(server.getRecipe(book.key("cornucopia_hoe")));
+        assertEquals(10, loadout.capacity(hoe("cornucopia_hoe")));
+        assertEquals(ToolKind.HOE, items.toolStats(items.get("cornucopia_hoe")).orElseThrow().kind());
+        assertEquals(
+                50, Stacking.total(BountifulGourdsListener.ID, loadout.sources(hoe("cornucopia_hoe"))));
+        ItemStack[] grid = new ItemStack[9];
+        grid[0] = new ItemStack(Material.MELON);
+        grid[1] = new ItemStack(Material.DIAMOND);
+        grid[2] = new ItemStack(Material.PUMPKIN);
+        grid[3] = items.create(items.get("gem_setting"), 1);
+        grid[4] = hoe("farmers_hoe");
+        grid[5] = new ItemStack(Material.MELON);
+        grid[7] = new ItemStack(Material.PUMPKIN);
+        assertEquals("cornucopia_hoe", book.match(grid).orElseThrow().id());
     }
 
     private Map<Material, Long> counts(String id) {

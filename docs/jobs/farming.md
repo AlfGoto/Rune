@@ -61,6 +61,8 @@ First hoes (config `traits.flint_hoe`, `traits.stone_hoe`): Flint Hoe = +15% cha
 
 Farmer's Hoe (config `traits.farmers_hoe.durability` = 500, iron tier default is 250): Uncommon, Capacity 6 +2, plain, very durable. Farming 5. An Upgrade of the Flint Hoe (Runes carry over). Grid: `III/HAB` = 3 iron ingots on top; Reinforced Handle, Flint Hoe, hay bale below.
 
+Cornucopia Hoe (config `traits.cornucopia_hoe.extra_percent` = 50): Rare, diamond tier, Capacity 10, Farming 12. An Upgrade of the Farmer's Hoe (Runes carry over). A grown pumpkin or melon drops +50% (each drop stack, rounded by a random roll: a pumpkin has a 50% chance of a second one). A fruit the player placed gives no bonus. Grid (Claude's, tunable): `MDP` / `GAM` / ` P ` (M = melon block, P = pumpkin, D = diamond, G = Gem Setting, A = Farmer's Hoe).
+
 Copper Hoe (Farming 4, Upgrade of the Stone Hoe, Runes carry over): Uncommon, stone tier, Capacity 6, `CopperOxidation` like the Copper Pickaxe (300 crops per stage, config `tools.copper`, haste 0 / +10 / +20 / +30%, wax with a honeycomb). Only a Harvest counts (a crop at full growth; bone-meal ×0.25). Recipe (Claude's grid, same shape as the other Copper tools): `CCC` / `HS ` (C = copper ingot, H = Reinforced Handle, S = Stone Hoe).
 
 ## Mastery (proposed by Claude)
