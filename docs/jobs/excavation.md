@@ -134,6 +134,8 @@ Full XP and a Cache roll on every block. Sneaking digs one block (decision #310)
 
 **Amber Shovel (built, `AmberShovelModule`; poison listener in `gameplay.excavation`)**: Rare, diamond tier, Capacity 10. Trait: Affinity Jungle (same value as an Affinity Rune at Rank 1, `runes.speed.affinity.per-rank` in `config.yml`) and poison immunity (`poison_immunity` binding): while it is in the main hand and not Broken, Poison cannot be applied and Poison already on the player is removed (checked every 10 ticks). Excavation 10. Grid `AAA` / `LGL` / ` D ` (3 Ambers, 2 jungle logs, Gem Setting, diamond).
 
+**Sirocco Shovel (built, config `tools.momentum`, shared with the Redstone Pickaxe and Breeze Axe)**: Rare, diamond tier, Capacity 10 −2 (8). Haste rises +5% per block in a row (any block), up to +50% at 10 blocks; 2 s without a break resets it. Excavation 11. Recipe is an Upgrade (it keeps the Copper Shovel's Runes), grid `BBB` / `DSG` (3 breeze rods, diamond, Copper Shovel, Gem Setting).
+
 ### Shovel recipes
 Components are shared with every Job (see `mining.md`).
 
