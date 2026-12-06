@@ -46,7 +46,7 @@
   "speed": 8,
   "toolType": "hoe",
   "trait": {
-    "description": "Up to 50% faster over 10 crops in a row",
+    "description": "Up to 50% faster over 10 crops or hoe blocks in a row",
     "id": "reapers_hoe",
     "name": "Momentum: faster per crop or hoe block in a row, resets after a short pause"
   },
