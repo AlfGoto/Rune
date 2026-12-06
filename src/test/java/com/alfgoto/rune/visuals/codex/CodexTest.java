@@ -319,7 +319,9 @@ class CodexTest {
 
         assertEquals(Material.CARROT, page.getInventory().getItem(QuestsMenu.QUEST_SLOTS[0]).getType());
         ItemStack tool = page.getInventory().getItem(QuestsMenu.QUEST_SLOTS[1]);
-        assertTrue(ctx.get(com.alfgoto.rune.gameplay.items.ItemRegistry.class).of(tool).isPresent());
+        var item = ctx.get(com.alfgoto.rune.gameplay.items.ItemRegistry.class).of(tool);
+        assertTrue(item.isPresent());
+        assertEquals("coal_pickaxe", item.get().id());
     }
 
     @Test
