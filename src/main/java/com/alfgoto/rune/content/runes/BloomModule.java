@@ -4,6 +4,9 @@ import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.blocktracking.BlockTrackingModule;
 import com.alfgoto.rune.foundations.blocktracking.CropGrowth;
 import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
+import com.alfgoto.rune.foundations.customblocks.CustomBlock;
+import com.alfgoto.rune.foundations.customblocks.CustomBlocks;
+import com.alfgoto.rune.foundations.customblocks.CustomBlocksModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
@@ -52,7 +55,8 @@ public final class BloomModule implements RuneModule {
                 ItemsModule.class,
                 EffectsModule.class,
                 TriggersModule.class,
-                BlockTrackingModule.class);
+                BlockTrackingModule.class,
+                CustomBlocksModule.class);
     }
 
     @Override
@@ -79,6 +83,7 @@ public final class BloomModule implements RuneModule {
             return;
         }
         BlockTracker tracker = ctx.get(BlockTracker.class);
+        CustomBlocks custom = ctx.get(CustomBlocks.class);
         // `when` checks there is something to grow, `does` scans again and grows it.
         // Nothing to grow: a message and no cooldown.
         int scanHeight = (int) height.getAsDouble();
@@ -93,7 +98,8 @@ public final class BloomModule implements RuneModule {
                                     (int) context.value(),
                                     scanHeight,
                                     scanMax,
-                                    stackMax);
+                                    stackMax,
+                                    custom);
                             if (crops.isEmpty()) {
                                 player.sendActionBar(Component.translatable(
                                                 "rune.feedback.bloom_none",
@@ -111,7 +117,8 @@ public final class BloomModule implements RuneModule {
                                     (int) context.value(),
                                     scanHeight,
                                     scanMax,
-                                    stackMax)) {
+                                    stackMax,
+                                    custom)) {
                                 grow(tracker, crop);
                             }
                             announce(player);
@@ -127,7 +134,8 @@ public final class BloomModule implements RuneModule {
     }
 
     /** The crops around {@code centre} that can grow now: a disc of {@code radius}, {@code height} blocks up and down. */
-    static List<Block> scan(Block centre, int radius, int height, int maxBlocks, int maxStack) {
+    static List<Block> scan(
+            Block centre, int radius, int height, int maxBlocks, int maxStack, CustomBlocks custom) {
         List<Block> crops = new ArrayList<>();
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
@@ -136,7 +144,7 @@ public final class BloomModule implements RuneModule {
                 }
                 for (int dy = -height; dy <= height; dy++) {
                     Block block = centre.getRelative(dx, dy, dz);
-                    if (canGrow(block, maxStack)) {
+                    if (canGrow(block, maxStack, custom)) {
                         crops.add(block);
                         if (crops.size() >= maxBlocks) {
                             return crops;
@@ -149,9 +157,13 @@ public final class BloomModule implements RuneModule {
     }
 
     /** An age crop below its last stage, or the top of a cane or cactus stack that is under {@code maxStack} blocks tall. */
-    static boolean canGrow(Block block, int maxStack) {
+    static boolean canGrow(Block block, int maxStack, CustomBlocks custom) {
         Material type = block.getType();
         if (FarmingCrops.AGE_CROPS.contains(type)) {
+            // Custom crops (golden carrot) cannot be boosted: skip them (docs/jobs/farming.md, ADR 0006).
+            if (custom.at(block).filter(CustomBlock::isCrop).isPresent()) {
+                return false;
+            }
             return block.getBlockData() instanceof Ageable age && age.getAge() < age.getMaximumAge();
         }
         if (type == Material.SUGAR_CANE || type == Material.CACTUS) {

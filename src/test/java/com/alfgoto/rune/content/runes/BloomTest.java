@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.blocktracking.CropGrowth;
+import com.alfgoto.rune.foundations.customblocks.CustomBlocks;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.text.Rarity;
@@ -28,6 +29,7 @@ class BloomTest {
     private RunePlugin plugin;
     private World world;
     private BlockTracker tracker;
+    private CustomBlocks custom;
 
     @BeforeEach
     void setUp() {
@@ -35,6 +37,7 @@ class BloomTest {
         plugin = MockBukkit.load(RunePlugin.class);
         world = server.addSimpleWorld("bloom");
         tracker = plugin.context().get(BlockTracker.class);
+        custom = plugin.context().get(CustomBlocks.class);
     }
 
     @AfterEach
@@ -67,7 +70,7 @@ class BloomTest {
     @Test
     void anAgeCropGrowsOneStageAndIsTaggedLikeBoneMeal() {
         Block wheat = crop(1, 3);
-        assertTrue(BloomModule.canGrow(wheat, 3));
+        assertTrue(BloomModule.canGrow(wheat, 3, custom));
         BloomModule.grow(tracker, wheat);
         assertEquals(4, ((Ageable) wheat.getBlockData()).getAge());
         assertTrue(CropGrowth.isBoosted(tracker, wheat));
@@ -76,16 +79,24 @@ class BloomTest {
     @Test
     void aFullyGrownCropIsLeftAlone() {
         Block wheat = crop(1, 7);
-        assertFalse(BloomModule.canGrow(wheat, 3));
+        assertFalse(BloomModule.canGrow(wheat, 3, custom));
     }
 
     @Test
     void scanFindsCropsInTheRadiusOnly() {
         Block near = crop(2, 0);
         Block far = crop(6, 0);
-        List<Block> found = BloomModule.scan(world.getBlockAt(0, 64, 0), 3, 2, 100, 3);
+        List<Block> found = BloomModule.scan(world.getBlockAt(0, 64, 0), 3, 2, 100, 3, custom);
         assertTrue(found.contains(near));
         assertFalse(found.contains(far));
+    }
+
+    @Test
+    void aGoldenCarrotIsSkipped() {
+        Block carrot = world.getBlockAt(1, 64, 0);
+        custom.place(carrot, custom.find("golden_carrot").orElseThrow());
+        assertFalse(BloomModule.canGrow(carrot, 3, custom));
+        assertTrue(BloomModule.scan(world.getBlockAt(0, 64, 0), 3, 2, 100, 3, custom).isEmpty());
     }
 
     @Test
@@ -93,15 +104,15 @@ class BloomTest {
         world.getBlockAt(0, 63, 5).setType(Material.SAND);
         Block base = world.getBlockAt(0, 64, 5);
         base.setType(Material.SUGAR_CANE);
-        assertTrue(BloomModule.canGrow(base, 3));
+        assertTrue(BloomModule.canGrow(base, 3, custom));
         BloomModule.grow(tracker, base);
         Block second = world.getBlockAt(0, 65, 5);
         assertEquals(Material.SUGAR_CANE, second.getType());
         assertTrue(CropGrowth.isBoosted(tracker, second));
-        assertFalse(BloomModule.canGrow(base, 3));
+        assertFalse(BloomModule.canGrow(base, 3, custom));
         BloomModule.grow(tracker, second);
         Block third = world.getBlockAt(0, 66, 5);
         assertEquals(Material.SUGAR_CANE, third.getType());
-        assertFalse(BloomModule.canGrow(third, 3));
+        assertFalse(BloomModule.canGrow(third, 3, custom));
     }
 }

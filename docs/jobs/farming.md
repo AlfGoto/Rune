@@ -259,7 +259,7 @@ Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json` and
 - **Mastery** 2,000 crops per +1 Capacity (500 gourds on the Cleaver), the compact-crop recipes and Demeter's Hoe at 8 cells are accepted.
 - **Mushroom Hoe** recipe is a standalone piece.
 - **XP values** follow the growth-time table above; berries give one Harvest per regrow.
-- **Bloom limits** (2026-12-06): scan height ±2 blocks (`runes.bloom.height`), cap of 400 crops per click (`runes.bloom.max-blocks`), sugar cane and cactus grow up to 3 tall (`runes.bloom.max-height`).
+- **Bloom limits** (2026-12-06): scan height ±2 blocks (`runes.bloom.height`), cap of 400 crops per click (`runes.bloom.max-blocks`), sugar cane and cactus grow up to 3 tall (`runes.bloom.max-height`). The golden carrot is skipped (it cannot be boosted).
 
 ## Golden carrot (2026-12-05, Alfred, ADR 0006)
 A slow Custom crop that rewards big fields: Bloom-style speed effects make small fields enough for vanilla crops, so this one cannot be boosted.
