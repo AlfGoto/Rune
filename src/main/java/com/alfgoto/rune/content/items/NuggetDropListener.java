@@ -2,6 +2,7 @@ package com.alfgoto.rune.content.items;
 
 import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
+import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -20,7 +21,8 @@ import org.bukkit.inventory.ItemStack;
 /**
  * Panner's Shovel Trait: digging natural gravel or sand has a chance to drop a gold or an iron nugget (50/50). The
  * chance is the stacked {@link #ID} Effect, in percent (above 100% gives several). Placed and fluid-made blocks
- * give nothing; creative breaks give nothing.
+ * give nothing; creative breaks give nothing. Blocks broken by an effect (Excavator, etc.) roll at
+ * {@code finds.area-multiplier}, like Finds.
  */
 public final class NuggetDropListener implements Listener {
 
@@ -32,16 +34,23 @@ public final class NuggetDropListener implements Listener {
     private final ItemRegistry items;
     private final ToolLoadout loadout;
     private final BlockTracker tracker;
+    private final DoubleSupplier areaMultiplier;
     private final DoubleSupplier random;
 
-    public NuggetDropListener(ItemRegistry items, ToolLoadout loadout, BlockTracker tracker, DoubleSupplier random) {
+    public NuggetDropListener(
+            ItemRegistry items,
+            ToolLoadout loadout,
+            BlockTracker tracker,
+            DoubleSupplier areaMultiplier,
+            DoubleSupplier random) {
         this.items = items;
         this.loadout = loadout;
         this.tracker = tracker;
+        this.areaMultiplier = areaMultiplier;
         this.random = random;
     }
 
-    // MONITOR: Block Tracking clears its tags at MONITOR too, but RuneBlockBreakEvent is fired from that handler.
+    // MONITOR: Block Tracking clears its tags at MONITOR too; the module depends on it, so we read the tags first.
     @EventHandler(priority = EventPriority.MONITOR)
     public void onBreak(RuneBlockBreakEvent event) {
         Block block = event.block();
@@ -55,7 +64,8 @@ public final class NuggetDropListener implements Listener {
         if (tracker.has(block, BlockTag.PLACED) || tracker.has(block, BlockTag.FLUID)) {
             return;
         }
-        double chance = Stacking.total(ID, loadout.sources(tool, event.player()));
+        double area = event.cause() == BreakCause.EFFECT ? areaMultiplier.getAsDouble() : 1;
+        double chance = Stacking.total(ID, loadout.sources(tool, event.player())) * area;
         int count = Stacking.rolls(chance, random);
         Location at = block.getLocation().add(0.5, 0.5, 0.5);
         for (int i = 0; i < count; i++) {

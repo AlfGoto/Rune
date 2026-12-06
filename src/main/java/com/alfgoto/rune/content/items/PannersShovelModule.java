@@ -63,10 +63,12 @@ public final class PannersShovelModule implements RuneModule {
                         'D', Ingredient.vanilla(Material.DIAMOND),
                         'G', Ingredient.rune("gem_setting"))));
 
+        double area = ctx.plugin().getConfig().getDouble("finds.area-multiplier", 0.25);
         ctx.listen(new NuggetDropListener(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),
                 ctx.get(BlockTracker.class),
+                () -> area,
                 () -> ThreadLocalRandom.current().nextDouble()));
     }
 }
