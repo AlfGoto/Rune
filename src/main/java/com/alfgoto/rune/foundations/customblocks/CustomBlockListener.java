@@ -1,10 +1,20 @@
 package com.alfgoto.rune.foundations.customblocks;
 
 import java.util.List;
+import org.bukkit.Axis;
+import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.Note;
+import org.bukkit.Sound;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
+import org.bukkit.block.BlockState;
+import org.bukkit.block.data.BlockData;
+import org.bukkit.block.data.Directional;
+import org.bukkit.block.data.Orientable;
 import org.bukkit.block.data.type.NoteBlock;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
@@ -18,6 +28,9 @@ import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.NotePlayEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.util.BoundingBox;
 
 /**
  * Keeps Custom Blocks what they are (ADR 0006).
@@ -60,6 +73,71 @@ public final class CustomBlockListener implements Listener {
         event.setUseItemInHand(Event.Result.DENY);
         noteBlock.setNote(new Note(0));
         block.setBlockData(noteBlock);
+    }
+
+    /** Runs after protection plugins: if one cancelled the click, the item use is DENY again and nothing is placed. */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onInteractPlace(PlayerInteractEvent event) {
+        Block block = event.getClickedBlock();
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK || block == null || block.getType() != Material.NOTE_BLOCK
+                || !ReservedNotes.isReserved(block.getBlockData())) {
+            return;
+        }
+        placeAgainst(event, block);
+    }
+
+    /**
+     * The client thinks it clicked an interactable note block, so it never predicts a placement and the vanilla
+     * item use did not place anything in game. A full solid block in hand is therefore placed by the server
+     * (with a {@link BlockPlaceEvent}). Other items keep the vanilla path.
+     */
+    private static void placeAgainst(PlayerInteractEvent event, Block clicked) {
+        ItemStack stack = event.getItem();
+        EquipmentSlot hand = event.getHand();
+        BlockFace face = event.getBlockFace();
+        if (stack == null || hand == null || !stack.getType().isBlock() || !stack.getType().isOccluding()) {
+            return;
+        }
+        Player player = event.getPlayer();
+        BlockData data = stack.getType().createBlockData();
+        if (data instanceof Orientable orientable) {
+            orientable.setAxis(switch (face) {
+                case EAST, WEST -> Axis.X;
+                case NORTH, SOUTH -> Axis.Z;
+                default -> Axis.Y;
+            });
+        } else if (data instanceof Directional directional) {
+            BlockFace facing = player.getFacing().getOppositeFace();
+            if (directional.getFaces().contains(facing)) {
+                directional.setFacing(facing);
+            }
+        }
+        event.setUseItemInHand(Event.Result.DENY); // placed here: the vanilla item use must not run too
+        Block target = clicked.getRelative(face);
+        if (!target.isReplaceable() || target.getY() < target.getWorld().getMinHeight()
+                || target.getY() >= target.getWorld().getMaxHeight()
+                || !target.getWorld().getNearbyEntities(BoundingBox.of(target), e -> e instanceof LivingEntity)
+                        .isEmpty()) {
+            return;
+        }
+        BlockState replaced = target.getState();
+        target.setBlockData(data, true);
+        BlockPlaceEvent place = new BlockPlaceEvent(target, replaced, clicked, stack, player, true, hand);
+        Bukkit.getPluginManager().callEvent(place);
+        if (place.isCancelled() || !place.canBuild()) {
+            replaced.update(true, false);
+            return;
+        }
+        if (player.getGameMode() != GameMode.CREATIVE) {
+            stack.setAmount(stack.getAmount() - 1);
+            player.getInventory().setItem(hand, stack.getAmount() > 0 ? stack : null);
+        }
+        player.swingHand(hand);
+        // The client predicted (sneaking) or refused (not sneaking) the placement: send the real state.
+        player.sendBlockChange(target.getLocation(), data);
+        player.updateInventory();
+        Sound sound = data.getSoundGroup().getPlaceSound();
+        target.getWorld().playSound(target.getLocation().add(0.5, 0.5, 0.5), sound, 1f, 0.8f);
     }
 
     /** Vanilla tunes on a right-click, except while sneaking with something in a hand. */
