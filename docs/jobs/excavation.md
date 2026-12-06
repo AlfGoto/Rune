@@ -132,6 +132,8 @@ Full XP and a Cache roll on every block. Sneaking digs one block (decision #310)
 
 **Ironbound Shovel (built, config `traits.ironbound_shovel.durability` = 500)**: Uncommon, iron tier, Capacity 6 +2 (8), plain Trait, 500 durability (iron default 250). Excavation 5. Recipe is an Upgrade (it keeps the Flint Spade's Runes), grid `III` / `HS ` (3 iron ingots, Reinforced Handle, Flint Spade).
 
+**Sapper's Shovel (built, config `traits.sappers_shovel`)**: Epic, diamond tier, Capacity 14 +3 (17). Trait: Sturdy 95% (`sturdy_percent`, nearly unbreakable) and 20% slower (`slower_percent`), same numbers as the Heartwood Axe. Excavation 18. Recipe is an Upgrade (it keeps the Ironbound Shovel's Runes), grid `DPD` / `TSP` (2 diamond blocks, 2 Abyssal Plates, totem of undying, Ironbound Shovel).
+
 ### Shovel recipes
 Components are shared with every Job (see `mining.md`).
 

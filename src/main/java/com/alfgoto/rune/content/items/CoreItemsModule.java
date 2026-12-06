@@ -512,6 +512,15 @@ public final class CoreItemsModule implements RuneModule {
         items.register(RuneItem.tool("ironbound_shovel", Rarity.UNCOMMON, ToolKind.SHOVEL, "ironbound_shovel",
                 withDurability(ToolSpec.DEFAULT.withTrait("ironbound_shovel", 2)
                         .described("durability", ironboundDurability), ironboundDurability)));
+        // Sapper's Shovel: Epic, diamond tier, Capacity 14 +3. Nearly unbreakable (Sturdy) and slow (negative haste).
+        double sapperSturdy = config.traitNumber("sappers_shovel", "sturdy_percent", 95);
+        double sapperSlower = config.traitNumber("sappers_shovel", "slower_percent", 20);
+        int sapperCapacity = (int) config.traitNumber("sappers_shovel", "capacity_bonus", 3);
+        items.register(RuneItem.tool("sappers_shovel", Rarity.EPIC, ToolKind.SHOVEL, "sappers_shovel",
+                ToolSpec.DEFAULT.withTrait("sappers_shovel", sapperCapacity,
+                        TraitBinding.always("sturdy", sapperSturdy), TraitBinding.always("haste", -sapperSlower))
+                        .described("sturdy", sapperSturdy)
+                        .described("slower", sapperSlower)));
     }
 
     /**

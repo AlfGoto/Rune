@@ -152,6 +152,8 @@
   "rune.trait.prospectors_shovel": "Finds more Finds",
   "rune.item.ironbound_shovel": "Ironbound Shovel",
   "rune.trait.ironbound_shovel": "Plain · very durable",
+  "rune.item.sappers_shovel": "Sapper's Shovel",
+  "rune.trait.sappers_shovel": "Nearly unbreakable · digs slowly",
   "rune.trait.flint_spade": "Chance of +1 drop · digs slower",
   "rune.trait.stone_spade": "Digs faster · less durable",
   "rune.item.flint_hoe": "Flint Hoe",
