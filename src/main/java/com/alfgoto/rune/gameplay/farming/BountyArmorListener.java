@@ -45,6 +45,9 @@ final class BountyArmorListener implements Listener {
     /** The block just broken, if it was tagged {@code placed}. The drop event follows the break event at once. */
     private Block placedBreak;
 
+    /** The block just broken, if it was tagged {@code grown-bonemeal}. */
+    private Block bonemealBreak;
+
     BountyArmorListener(Plugin plugin, ToolLoadout loadout, BlockTracker tracker, DoubleSupplier random) {
         this.plugin = plugin;
         this.loadout = loadout;
@@ -58,13 +61,17 @@ final class BountyArmorListener implements Listener {
     public void onBreak(BlockBreakEvent event) {
         // Read the tag here: Block Tracking clears it at MONITOR, before the drop event.
         placedBreak = tracker.has(event.getBlock(), BlockTag.PLACED) ? event.getBlock() : null;
+        bonemealBreak = tracker.has(event.getBlock(), BlockTag.GROWN_BONEMEAL) ? event.getBlock() : null;
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
     public void onDrops(BlockDropItemEvent event) {
         boolean placed = placedBreak != null && placedBreak.equals(event.getBlock());
         placedBreak = null;
-        if (!isNaturalHarvest(event, placed)) {
+        boolean bonemeal = bonemealBreak != null && bonemealBreak.equals(event.getBlock());
+        bonemealBreak = null;
+        // A bone-meal crop gives no extra drop, like it gives no charge.
+        if (bonemeal || !isNaturalHarvest(event, placed)) {
             return;
         }
         double chance = loadout.wornTotal(event.getPlayer(), BountyRules.EXTRA_DROP);

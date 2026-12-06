@@ -179,7 +179,7 @@ Sweep and Harvest Wave combo with Replant. Harvest Wave is stronger than Sweep a
 **Built so far (#404): the Bounty mechanic and the four Common pieces.**
 - Code: `gameplay.farming.Bounty` (one timestamp per crop type, in memory), `BountyListener` (a charge per Farming `JobActionEvent` on a block, so only natural Harvests count; area harvests give one per type), `BountyScale` (`bounty` Scale), `BountyArmorListener` (effects), `BountyChangeEvent`. Items in `content.items.FarmingArmorModule`, recipes in `content.crafting.FarmingArmorCraftingModule`, action bar in `visuals.feedback.BountyFeedback` (shown only while wearing Bounty gear).
 - Config `armor.bounty`: `max-charges` 10, `reset-seconds` 90, and per Trait the value at full charges by Rarity (`extra-drop`, `damage-reduction`, `move-speed`, `jump`, `fall-reduction`). Higher Rarities are filled in config for later tickets.
-- Extra drop (helmet): on a mature age crop or a stem-grown pumpkin or melon, the chance rolls once and adds one to the first drop stack.
+- Extra drop (helmet): on a mature age crop or a stem-grown pumpkin or melon, the chance rolls once and adds one to the first drop stack. Bone-meal crops give no extra drop.
 - Common recipes (small decision): leather + wheat. Cap 4 leather + 1 wheat, Vest 6 + 2, Trousers 5 + 2, Boots 4 + 2.
 
 Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
