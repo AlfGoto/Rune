@@ -31,7 +31,7 @@ import org.bukkit.Material;
 
 /**
  * The tools of the Copper and Momentum Traits (docs/jobs/mining.md, woodcutting.md): Copper Pickaxe, Copper Axe,
- * Redstone Pickaxe and Breeze Axe. Copper is faster as it oxidizes (0, +10, +20, +30%); Momentum is faster per
+ * Redstone Pickaxe, Breeze Axe and Sirocco Shovel. Copper is faster as it oxidizes (0, +10, +20, +30%); Momentum is faster per
  * block in a row (+5% per block, up to +50%). Both are a {@code haste} Trait binding on a Scale. Numbers: config
  * {@code tools.copper} and {@code tools.momentum}.
  *
