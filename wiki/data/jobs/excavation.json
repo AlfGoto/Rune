@@ -697,6 +697,16 @@
       ]
     },
     {
+      "level": 18,
+      "unlocks": [
+        {
+          "id": "sappers_shovel",
+          "kind": "recipe",
+          "name": "Sapper's Shovel"
+        }
+      ]
+    },
+    {
       "level": 20,
       "unlocks": [
         {

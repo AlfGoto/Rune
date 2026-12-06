@@ -1,0 +1,65 @@
+{
+  "capacity": 17,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "sappers_shovel",
+  "job": "excavation",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Sapper's Shovel",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "ironbound_shovel",
+        "name": "Ironbound Shovel",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "totem_of_undying",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "DPD",
+      "TSP"
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "shovel",
+  "trait": {
+    "description": "95% less durability use, 20% slower digging",
+    "id": "sappers_shovel",
+    "name": "Nearly unbreakable · digs slowly"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "ironbound_shovel",
+      "name": "Ironbound Shovel"
+    }
+  ],
+  "upgradesInto": []
+}

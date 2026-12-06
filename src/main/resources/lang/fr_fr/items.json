@@ -156,6 +156,8 @@
   "rune.trait.panners_shovel": "Orpaillage",
   "rune.item.ironbound_shovel": "Pelle cerclée de fer",
   "rune.trait.ironbound_shovel": "Simple · très durable",
+  "rune.item.sappers_shovel": "Pelle de sapeur",
+  "rune.trait.sappers_shovel": "Presque incassable · creuse lentement",
   "rune.trait.flint_spade": "Chance de +1 butin · creuse plus lentement",
   "rune.trait.stone_spade": "Creuse plus vite · moins durable",
   "rune.item.flint_hoe": "Houe en silex",
