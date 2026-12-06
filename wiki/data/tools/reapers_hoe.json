@@ -1,0 +1,65 @@
+{
+  "capacity": 8,
+  "category": "standard",
+  "durability": 1561,
+  "harvestTier": "diamond",
+  "id": "reapers_hoe",
+  "job": "farming",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Reaper's Hoe",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "copper_hoe",
+        "name": "Copper Hoe",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "gem_setting",
+        "name": "Gem Setting",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "breeze_rod",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "diamond",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "BBB",
+      "DHG"
+    ]
+  },
+  "runeSlots": 3,
+  "speed": 8,
+  "toolType": "hoe",
+  "trait": {
+    "description": "Up to 50% faster over 10 crops",
+    "id": "reapers_hoe",
+    "name": "Momentum: faster per crop or hoe block in a row, resets after a short pause"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 11,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "copper_hoe",
+      "name": "Copper Hoe"
+    }
+  ],
+  "upgradesInto": []
+}
