@@ -96,9 +96,10 @@ class TraitsTest {
     }
 
     @Test
-    void reapersHoeBuildsMomentumOnEveryBlock() {
+    void reapersHoeBuildsMomentumOnCropsAndHoeBlocks() {
         Momentum momentum = plugin.context().get(Momentum.class);
         breakWith(tool("reapers_hoe"), Material.HAY_BLOCK);
+        breakWith(tool("reapers_hoe"), Material.STONE);
         breakWith(tool("reapers_hoe"), Material.HAY_BLOCK);
         assertEquals(2, momentum.blocks(player.getUniqueId()));
         assertEquals(10, haste(tool("reapers_hoe")), 1e-9, "2 blocks = +10%");

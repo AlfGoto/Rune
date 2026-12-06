@@ -84,7 +84,12 @@ final class TraitListener implements Listener {
     }
 
     private boolean countsForMomentum(RuneItem item, Material block) {
-        return items.toolStats(item).map(stats -> stats.kind() != ToolKind.AXE || ToolMastery.isLog(block)).orElse(false);
+        return items.toolStats(item).map(stats -> switch (stats.kind()) {
+            case AXE -> ToolMastery.isLog(block);
+            // Crops count even when unripe: Momentum is speed, not XP.
+            case HOE -> FarmingCrops.isCrop(block) || stats.kind().mineable().contains(block);
+            default -> true;
+        }).orElse(false);
     }
 
     @EventHandler
