@@ -76,7 +76,7 @@ public final class CustomBlockListener implements Listener {
     }
 
     /** Runs after protection plugins: if one cancelled the click, the item use is DENY again and nothing is placed. */
-    @EventHandler(priority = EventPriority.HIGH)
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onInteractPlace(PlayerInteractEvent event) {
         Block block = event.getClickedBlock();
         if (event.getAction() != Action.RIGHT_CLICK_BLOCK || block == null || block.getType() != Material.NOTE_BLOCK
