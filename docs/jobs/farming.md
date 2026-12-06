@@ -164,7 +164,7 @@ Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fo
 | Affinity: <place> | Uncommon | 3 | +10% chance of +1 drop in one place, on a hoe | pickaxe, axe, shovel, hoe |
 | Replant / Replantation | Rare | 1 | Harvesting a mature crop replants it, free. The existing Rune gets the Fit `HOE` (it already replants trees for axes) | axe, hoe |
 | Sweep / Fauchage | Epic | 4 | Also harvests mature crops around: 2×2, 3×3, 4×4, 5×5 (a 2×2 or 4×4 is anchored on the broken block and extends toward the direction you face) | hoe |
-| Bloom / Floraison *(Active)* | Epic | 3 | Every crop within radius 3 / 5 / 7 grows +1 stage (×0.25 XP); cooldown 60 s → 30 s. Also grows cane, cactus and nether wart, one block at a time | hoe |
+| Bloom / Floraison *(Active)* | Epic | 3 | Every crop within radius 3 / 5 / 7 grows +1 stage (×0.25 XP); cooldown 60 / 45 / 30 s (config `runes.bloom`; a click with nothing to grow costs no cooldown). Also grows cane, cactus and nether wart, one block at a time | hoe |
 | Harvest Wave / Vague de moisson *(Active)* | Legendary | 3 | Harvests every mature crop in radius 5 / 7 / 9; cooldown 50 s → 25 s | hoe |
 
 Sweep and Harvest Wave combo with Replant. Harvest Wave is stronger than Sweep and reloads faster than Bloom.
@@ -261,6 +261,7 @@ Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json` and
 - **Mastery** 2,000 crops per +1 Capacity (500 gourds on the Cleaver), the compact-crop recipes and Demeter's Hoe at 8 cells are accepted.
 - **Mushroom Hoe** recipe is a standalone piece.
 - **XP values** follow the growth-time table above; berries give one Harvest per regrow.
+- **Bloom limits** (2026-12-06): scan height ±2 blocks (`runes.bloom.height`), cap of 400 crops per click (`runes.bloom.max-blocks`), sugar cane and cactus grow up to 3 tall (`runes.bloom.max-height`). The golden carrot is skipped (it cannot be boosted).
 
 ## Golden carrot (2026-12-05, Alfred, ADR 0006)
 A slow Custom crop that rewards big fields: Bloom-style speed effects make small fields enough for vanilla crops, so this one cannot be boosted.
