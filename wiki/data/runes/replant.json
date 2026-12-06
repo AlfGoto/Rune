@@ -1,6 +1,7 @@
 {
   "fits": [
-    "axe"
+    "axe",
+    "hoe"
   ],
   "id": "replant",
   "jobs": [],
@@ -10,7 +11,7 @@
   "ranks": [
     {
       "capacityCost": 3,
-      "description": "Plants a sapling where a Felled Tree stood",
+      "description": "Replants felled trees and harvested crops",
       "rank": 1,
       "value": 1
     }
