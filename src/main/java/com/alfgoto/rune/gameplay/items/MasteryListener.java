@@ -12,7 +12,7 @@ import org.bukkit.inventory.ItemStack;
 
 /**
  * Counts a valuable Job Action for the Rune Tool in the player's hand: an ore for a pickaxe, a log
- * for an axe. The same rules as Job XP apply (placed and fluid-made blocks count 0, bone-meal-grown
+ * for an axe, a crop for a hoe. The same rules as Job XP apply (placed and fluid-made blocks count 0, bone-meal-grown
  * blocks count ×multiplier), so it reads the tags before Block Tracking clears them: see
  * {@code MasteryModule}.
  */

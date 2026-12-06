@@ -8,7 +8,7 @@
   "kind": "tool",
   "mastery": {
     "actionsPerCapacity": 2000,
-    "counts": "logs cut",
+    "counts": "crops harvested",
     "enabled": true,
     "maxBonus": 4
   },

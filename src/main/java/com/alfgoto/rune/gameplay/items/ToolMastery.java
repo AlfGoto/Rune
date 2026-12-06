@@ -13,8 +13,8 @@ import org.bukkit.plugin.Plugin;
 /**
  * Mastery (docs/jobs/mining.md, woodcutting.md): a Rune Tool gains +1 Capacity every N valuable Job
  * Actions, up to a share of its base Capacity. The count is kept on the stack in its PDC under
- * {@code rune:mastery}, so it travels with the tool. Pickaxes count ores, axes count logs; other
- * tools have no Mastery until their Job is designed.
+ * {@code rune:mastery}, so it travels with the tool. Pickaxes count ores, axes count logs, hoes
+ * count crops; other tools have no Mastery.
  */
 public final class ToolMastery {
 
