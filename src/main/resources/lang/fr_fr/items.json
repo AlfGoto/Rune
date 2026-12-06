@@ -160,6 +160,8 @@
   "rune.trait.stone_hoe": "Plus rapide sur les blocs de houe et les cultures lentes · moins durable",
   "rune.item.farmers_hoe": "Houe du fermier",
   "rune.trait.farmers_hoe": "Simple · très durable",
+  "rune.item.cornucopia_hoe": "Houe d'abondance",
+  "rune.trait.cornucopia_hoe": "Les citrouilles et pastèques mûres donnent plus",
   "rune.item.woodsmans_axe": "Hache de forestier",
   "rune.trait.flint_hatchet": "Chance de +1 bûche · coupe plus lentement",
   "rune.trait.stone_hatchet": "Coupe plus vite · moins durable",

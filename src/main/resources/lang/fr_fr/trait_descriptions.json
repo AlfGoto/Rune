@@ -41,6 +41,7 @@
   "rune.trait.stone_hoe.desc": "{faster} % plus vite sur blocs de houe et cultures, {durability} dur.",
   "rune.trait.stone_hatchet.desc": "Coupe {faster} % plus vite, {durability} de durabilité",
   "rune.trait.farmers_hoe.desc": "{durability} de durabilité",
+  "rune.trait.cornucopia_hoe.desc": "{extra} % de plus sur les citrouilles et pastèques mûres",
   "rune.trait.woodsmans_axe.desc": "{durability} de durabilité",
   "rune.trait.copper_pickaxe.desc": "Jusqu'à {speed} % plus vite en s'oxydant",
   "rune.trait.copper_axe.desc": "Jusqu'à {speed} % plus vite en s'oxydant",
