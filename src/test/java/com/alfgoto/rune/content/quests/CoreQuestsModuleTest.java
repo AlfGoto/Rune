@@ -244,9 +244,9 @@ class CoreQuestsModuleTest {
     }
 
     @Test
-    void digPlaceNeedsTheDesert() {
+    void digPlaceIgnoresBlocksOutsideTheDesert() {
         QuestType place = plugin.context().get(QuestTypeRegistry.class).registry().get("dig_place");
-        // The test world is not a desert.
+        // Negative case only: the test world cannot be a desert, so the positive case is checked in game.
         assertFalse(place.objective().counts(
                 new JobActionEvent(player, CoreJobs.EXCAVATION, block(Material.SAND, 60), null)));
     }
