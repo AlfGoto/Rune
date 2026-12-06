@@ -126,6 +126,8 @@ Only for players at Excavation Level 25+. Each also drops, ultra-rarely, from Le
 
 Full XP and a Cache roll on every block. Sneaking digs one block (decision #310).
 
+**Rift built** (`SandwormListener`, `SphereDigListener`; config `traits.rift`: `length` 24, `cooldown_seconds` 20): Legendary, diamond tier shovel. It has the Tidecarver sphere (radius `traits.tidecarver.radius`) and speed (`no_water_penalty`), and the Sandworm right-click tunnel made 5×5 and 24 blocks long. Same rules as the Sandworm (strongest axis, shovel blocks only, `MultiBreak`, drops to the inventory, no pathing on click). Recipe: Excavation 25, no Blueprint, 3×3 grid: Sandworm + Tidecarver + 2 Legendary Cores + 2 netherite blocks + 1 beacon + 1 heavy core + 1 enchanted golden apple (the 4 netherite blocks and 2 beacons do not fit the grid; decided, same as the Woodcutting Fused Relics). Test: `/rune give rift`.
+
 **Tidecarver built** (config `traits.tidecarver.radius` = 2; `structure-loot`): Legendary diamond-tier shovel. Ocean ruin chests (small 1%, big 2% per chest) and Legendary Excavation Quests (2%), Excavation 25+. No speed loss underwater is the `no_water_penalty` Trait. The ×0.25 Find roll for extra blocks waits for the Finds system (not built yet).
 
 **Sandworm (built, `SandwormListener`)**: Legendary, diamond tier, `ToolKind.SHOVEL`, no Capacity modifier. Right-click (air or block, not while sneaking) digs a 3×3 tunnel `traits.sandworm.length` (16) blocks long, cooldown `traits.sandworm.cooldown_seconds` (20). It runs along the strongest axis of the look; a level tunnel is centered one block above the feet (head height is opened too), an up tunnel starts above the head, a down tunnel under the feet. Only `mineable/shovel` blocks are taken (bedrock never). Blocks go through `MultiBreak`: full XP, Cache roll, Mastery, tool wear, Finds at ×0.25. Drops go to the inventory (what does not fit stays on the ground). The right-click never paths a block, even on cooldown. Found in desert pyramid chests (2% per chest, Excavation 25+) and, ultra-rarely, Legendary Excavation Quests (1%, table `rune:quests/excavation`; no Excavation Quests exist yet). Test: `/rune give sandworm`, `/rune debug loot-chest chests/desert_pyramid`.
@@ -155,7 +157,7 @@ Components are shared with every Job (see `mining.md`).
 | Gaia's | Beach + Amber + Fulgurite + Frost + Soul + Legendary Core + 2 beacons + 1 emerald block |
 | Telluric (Blueprint) | Sapper's + Legendary Core + 2 beacons + 2 netherite blocks + 1 heart of the sea |
 | Eldorado (Blueprint) | Dowser's + Legendary Core + 2 beacons + 2 netherite blocks + 4 Raw Nuggets |
-| Rift (Fused) | Sandworm + Tidecarver + 2 Legendary Cores + 4 netherite blocks + 2 beacons + 1 heavy core + 1 enchanted golden apple |
+| Rift (Fused) | Sandworm + Tidecarver + 2 Legendary Cores + 2 netherite blocks + 1 beacon + 1 heavy core + 1 enchanted golden apple (a 3×3 grid has 9 cells) |
 
 ## Excavation Runes
 Generic Runes already fit shovels: Haste, Sturdy, Fortune, Magnet, Smelt, Cache Hunter, Silk Touch. No archaeology Rune (it is only a bonus).
