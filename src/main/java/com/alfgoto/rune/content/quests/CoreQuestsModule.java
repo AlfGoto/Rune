@@ -36,7 +36,7 @@ import org.bukkit.inventory.ItemStack;
 @AutoService(RuneModule.class)
 public final class CoreQuestsModule implements RuneModule {
 
-    public static final QuestType TEST = new QuestType("test", CoreJobs.MINING, 10);
+    public static final QuestType TEST = new QuestType("test", CoreJobs.MINING, 10); // no icon: the menu shows the Tier dye
 
     /** Collect: "mine 20 iron" (iron ore and deepslate iron ore). */
     static final Set<Material> COLLECT_BLOCKS = Set.of(Material.IRON_ORE, Material.DEEPSLATE_IRON_ORE);
@@ -62,11 +62,14 @@ public final class CoreQuestsModule implements RuneModule {
         ItemRegistry items = ctx.get(ItemRegistry.class);
         PlaceDetector places = ctx.get(PlaceDetector.class);
         types.register(TEST);
-        types.register(new QuestType("collect", CoreJobs.MINING, 20, event -> isCollectBlock(event.block())));
-        types.register(new QuestType("depth", CoreJobs.MINING, 10, event -> isDeepOre(event.block())));
-        types.register(new QuestType("tool", CoreJobs.MINING, 100, event -> isHeldItem(items, event.tool())));
+        types.register(new QuestType("collect", CoreJobs.MINING, 20, event -> isCollectBlock(event.block()))
+                .shownAs(Material.IRON_ORE));
+        types.register(new QuestType("depth", CoreJobs.MINING, 10, event -> isDeepOre(event.block()))
+                .shownAs(Material.DEEPSLATE_DIAMOND_ORE));
+        types.register(new QuestType("tool", CoreJobs.MINING, 100, event -> isHeldItem(items, event.tool()))
+                .shownAsRuneItem(TOOL_ITEM_ID));
         QuestObjective inPlace = event -> isInPlace(places, event);
-        types.register(new QuestType("place", CoreJobs.MINING, 50, inPlace));
+        types.register(new QuestType("place", CoreJobs.MINING, 50, inPlace).shownAs(Material.RAIL));
         registerWoodcutting(ctx, types, items, places);
     }
 
@@ -77,14 +80,16 @@ public final class CoreQuestsModule implements RuneModule {
     private void registerWoodcutting(
             RuneContext ctx, QuestTypeRegistry types, ItemRegistry items, PlaceDetector places) {
         types.register(new QuestType(
-                "wood_collect", CoreJobs.WOODCUTTING, 64, event -> isSpruceLog(event.block())));
+                        "wood_collect", CoreJobs.WOODCUTTING, 64, event -> isSpruceLog(event.block()))
+                .shownAs(Material.SPRUCE_LOG));
         types.register(new QuestType(
-                "wood_place",
-                CoreJobs.WOODCUTTING,
-                40,
-                event -> event.block() != null
-                        && WoodTypes.isLog(event.block().getType())
-                        && isInPlace(places, event, WOOD_PLACE_ID)));
+                        "wood_place",
+                        CoreJobs.WOODCUTTING,
+                        40,
+                        event -> event.block() != null
+                                && WoodTypes.isLog(event.block().getType())
+                                && isInPlace(places, event, WOOD_PLACE_ID))
+                .shownAs(Material.DARK_OAK_LOG));
         // Only 12 wood types exist, so a high Tier cannot ask for more than that.
         types.register(new QuestType(
                         "wood_variety",
@@ -92,11 +97,15 @@ public final class CoreQuestsModule implements RuneModule {
                         5,
                         event -> event.block() != null && WoodTypes.isLog(event.block().getType()))
                 .distinctBy(event -> WoodTypes.of(event.block().getType()))
-                .cappedAt(WoodTypes.IDS.size()));
+                .cappedAt(WoodTypes.IDS.size())
+                .shownAs(Material.OAK_LOG));
         types.register(new QuestType(
                         "wood_tool", CoreJobs.WOODCUTTING, 20, event -> isHeldItem(items, event.tool(), WOOD_TOOL_ID))
-                .counting(QuestAction.TREE_FELLED));
-        types.register(new QuestType("reforestation", CoreJobs.WOODCUTTING, 25).counting(QuestAction.TREE_GROWN));
+                .counting(QuestAction.TREE_FELLED)
+                .shownAsRuneItem(WOOD_TOOL_ID));
+        types.register(new QuestType("reforestation", CoreJobs.WOODCUTTING, 25)
+                .counting(QuestAction.TREE_GROWN)
+                .shownAs(Material.OAK_SAPLING));
         ctx.listen(new TreeQuestListener(
                 ctx.plugin().getServer(), ctx.get(SaplingPlanters.class), ctx.get(BlockTracker.class)));
     }
