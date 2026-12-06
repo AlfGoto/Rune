@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.farming;
 
+import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
@@ -43,9 +44,14 @@ final class BountyListener implements Listener {
         if (block == null || !"farming".equals(event.job().id())) {
             return;
         }
+        // Only crops and berry plants count: spread mushrooms and sea pickles give XP but no charge.
+        Material type = block.getType();
+        if (!FarmingCrops.isCrop(type) && !FarmingCrops.BERRY_PLANTS.contains(type)) {
+            return;
+        }
         Player player = event.player();
         UUID id = player.getUniqueId();
-        bounty.harvest(id, cropType(block.getType()));
+        bounty.harvest(id, cropType(type));
         announce(player);
         // Check again once this type's charge has run out (one tick after, so it is really out).
         plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
