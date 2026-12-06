@@ -130,6 +130,7 @@ public final class CoreCraftingModule implements RuneModule {
         woodcuttingAxes(ctx, book, ctx.get(JobRegistry.class).registry().get("woodcutting"));
         startAxes(book, ctx.get(JobRegistry.class).registry().get("woodcutting"));
         startShovels(book, ctx.get(JobRegistry.class).registry().get("excavation"));
+        excavationFusedRelic(book, ctx.get(JobRegistry.class).registry().get("excavation"));
         startHoes(book, ctx.get(JobRegistry.class).registry().get("farming"));
     }
 
@@ -336,6 +337,24 @@ public final class CoreCraftingModule implements RuneModule {
                         'L', Ingredient.rune("legendary_core"),
                         'B', Ingredient.vanilla(Material.BEACON))));
         fusedRelics(book, woodcutting);
+    }
+
+    /**
+     * Rift (Excavation 25, the level a Relic can drop at; no Blueprint): Sandworm + Tidecarver + 2 Legendary Cores +
+     * netherite blocks + beacon + heavy core + enchanted golden apple. The docs listed 4 netherite blocks and 2
+     * beacons, but a grid has 9 cells, so it is 2 + 2 + 2 + 1 + 1 + 1 (decided, docs/jobs/excavation.md), like the
+     * Woodcutting Fused Relics.
+     */
+    private static void excavationFusedRelic(RecipeBook book, Job excavation) {
+        book.register(new CraftingRecipe("rift", excavation, 25, "rift", 1,
+                List.of("STC", "NBN", "CHA"), Map.of(
+                        'S', Ingredient.rune("sandworm"),
+                        'T', Ingredient.rune("tidecarver"),
+                        'C', Ingredient.rune("legendary_core"),
+                        'N', Ingredient.vanilla(Material.NETHERITE_BLOCK),
+                        'B', Ingredient.vanilla(Material.BEACON),
+                        'H', Ingredient.vanilla(Material.HEAVY_CORE),
+                        'A', Ingredient.vanilla(Material.ENCHANTED_GOLDEN_APPLE))));
     }
 
     /**

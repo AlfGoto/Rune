@@ -32,7 +32,8 @@ class RelicParticlesTest {
             "motherroot",
             "worldfeller",
             "grovewarden",
-            "tidecarver");
+            "tidecarver",
+            "rift");
 
     private ServerMock server;
     private RunePlugin plugin;
