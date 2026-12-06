@@ -152,6 +152,8 @@
   "rune.item.stone_spade": "Bêche de pierre",
   "rune.item.prospectors_shovel": "Pelle de prospecteur",
   "rune.trait.prospectors_shovel": "Trouve plus de Trouvailles",
+  "rune.item.panners_shovel": "Pelle d'orpailleur",
+  "rune.trait.panners_shovel": "Orpaillage",
   "rune.item.fulgurite_shovel": "Pelle de fulgurite",
   "rune.trait.fulgurite_shovel": "Affinité : Désert + Badlands · insensible à la foudre · plus rapide pendant les orages",
   "rune.item.ironbound_shovel": "Pelle cerclée de fer",

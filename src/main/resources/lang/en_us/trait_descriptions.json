@@ -35,6 +35,7 @@
   "rune.trait.tidecarver.desc": "Digs a {radius}-block sphere, no water slowdown",
   "rune.trait.flint_hatchet.desc": "{fortune}% extra log chance, {slower}% slower",
   "rune.trait.prospectors_shovel.desc": "+{chance}% Find chance",
+  "rune.trait.panners_shovel.desc": "Gravel and sand drop a nugget {chance}% of the time",
   "rune.trait.fulgurite_shovel.desc": "{affinity}% faster there, {thunder}% in storms, lightning-proof",
   "rune.trait.flint_spade.desc": "{fortune}% extra drop chance, {slower}% slower",
   "rune.trait.ironbound_shovel.desc": "{durability} durability",
