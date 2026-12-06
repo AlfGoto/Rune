@@ -37,7 +37,10 @@ import org.bukkit.inventory.ItemStack;
  */
 public final class QuestsMenu extends Menu {
 
-    /** The icon of each Quest (the item it is about, else a dye in its Tier colour); the rest of the note shows the same tooltip. */
+    /**
+     * The icon of each Quest (the item it is about, else a dye in its Tier colour);
+     * the rest of the note shows the same tooltip.
+     */
     static final int[] QUEST_SLOTS = {10, 13, 16};
 
     /** The reroll button under each note. */
