@@ -19,6 +19,7 @@ public record ToolConfig(
         List<Integer> capacityByRarity,
         int pickaxeMasteryActions,
         int axeMasteryActions,
+        int hoeMasteryActions,
         double masteryMaxBonus,
         double traitAffinity,
         int traitGlowLight,
@@ -38,6 +39,7 @@ public record ToolConfig(
     public static final String CAPACITY_BY_RARITY = "tools.capacity-by-rarity";
     public static final String PICKAXE_MASTERY_ACTIONS = "tools.mastery.pickaxe-actions";
     public static final String AXE_MASTERY_ACTIONS = "tools.mastery.axe-actions";
+    public static final String HOE_MASTERY_ACTIONS = "tools.mastery.hoe-actions";
     public static final String MASTERY_MAX_BONUS = "tools.mastery.max-bonus";
     public static final String SHOVEL_DAMAGE_BY_TIER = "tools.shovel-damage-by-tier";
     public static final String EPIC_SHOVEL_DAMAGE = "tools.epic-shovel-damage";
@@ -74,6 +76,7 @@ public record ToolConfig(
                 List.of(3, 6, 10, 14, 18),
                 500,
                 1000,
+                2000,
                 0.75,
                 10,
                 12,
@@ -105,6 +108,7 @@ public record ToolConfig(
                         section, logger, CAPACITY_BY_RARITY, RARITY_COUNT, toDoubles(d.capacityByRarity), true)),
                 (int) readNumber(section, logger, PICKAXE_MASTERY_ACTIONS, d.pickaxeMasteryActions),
                 (int) readNumber(section, logger, AXE_MASTERY_ACTIONS, d.axeMasteryActions),
+                (int) readNumber(section, logger, HOE_MASTERY_ACTIONS, d.hoeMasteryActions),
                 Math.min(1.0, readNumber(section, logger, MASTERY_MAX_BONUS, d.masteryMaxBonus)),
                 readNumber(section, logger, TRAIT_AFFINITY, d.traitAffinity),
                 (int) light,

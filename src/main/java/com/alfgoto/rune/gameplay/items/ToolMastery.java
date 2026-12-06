@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.items;
 
+import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.foundations.config.ToolConfig;
 import java.util.Optional;
 import org.bukkit.Material;
@@ -12,8 +13,8 @@ import org.bukkit.plugin.Plugin;
 /**
  * Mastery (docs/jobs/mining.md, woodcutting.md): a Rune Tool gains +1 Capacity every N valuable Job
  * Actions, up to a share of its base Capacity. The count is kept on the stack in its PDC under
- * {@code rune:mastery}, so it travels with the tool. Pickaxes count ores, axes count logs; other
- * tools have no Mastery until their Job is designed.
+ * {@code rune:mastery}, so it travels with the tool. Pickaxes count ores, axes count logs, hoes
+ * count crops; other tools have no Mastery.
  */
 public final class ToolMastery {
 
@@ -32,7 +33,8 @@ public final class ToolMastery {
         return switch (kind) {
             case PICKAXE -> config.pickaxeMasteryActions();
             case AXE -> config.axeMasteryActions();
-            case SHOVEL, HOE -> 0;
+            case HOE -> config.hoeMasteryActions();
+            case SHOVEL -> 0;
         };
     }
 
@@ -41,7 +43,8 @@ public final class ToolMastery {
         return switch (kind) {
             case PICKAXE -> isOre(block);
             case AXE -> isLog(block);
-            case SHOVEL, HOE -> false;
+            case HOE -> FarmingCrops.isCrop(block);
+            case SHOVEL -> false;
         };
     }
 

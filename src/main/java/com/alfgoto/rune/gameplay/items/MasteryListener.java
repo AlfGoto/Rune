@@ -12,7 +12,7 @@ import org.bukkit.inventory.ItemStack;
 
 /**
  * Counts a valuable Job Action for the Rune Tool in the player's hand: an ore for a pickaxe, a log
- * for an axe. The same rules as Job XP apply (placed and fluid-made blocks count 0, bone-meal-grown
+ * for an axe, a crop for a hoe. The same rules as Job XP apply (placed and fluid-made blocks count 0, bone-meal-grown
  * blocks count ×multiplier), so it reads the tags before Block Tracking clears them: see
  * {@code MasteryModule}.
  */
@@ -37,11 +37,15 @@ public final class MasteryListener implements Listener {
         if (stats.isEmpty()) {
             return;
         }
+        ToolKind kind = stats.get().kind();
         Material type = event.block().getType();
-        if (!ToolMastery.counts(stats.get().kind(), type)) {
+        if (!ToolMastery.counts(kind, type)) {
             return;
         }
-        double weight = rules.multiplier(type, tracker.tags(event.block()));
+        // A hoe counts Harvests only: a crop at full growth (the Job XP crop rule), bone-meal ones weigh less.
+        double weight = kind == ToolKind.HOE
+                ? rules.cropMultiplier(event.block(), tracker)
+                : rules.multiplier(type, tracker.tags(event.block()));
         if (weight > 0) {
             mastery.add(tool, weight);
         }
