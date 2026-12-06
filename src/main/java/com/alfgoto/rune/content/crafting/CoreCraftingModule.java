@@ -196,6 +196,14 @@ public final class CoreCraftingModule implements RuneModule {
                         'I', Ingredient.vanilla(Material.IRON_INGOT),
                         'H', Ingredient.rune("reinforced_handle"),
                         'S', Ingredient.rune("flint_spade"))));
+        // Sapper's Shovel (Excavation 18): Ironbound Shovel + 2 Abyssal Plates + 2 diamond blocks + totem of undying.
+        // An Upgrade: the Runes of the Ironbound Shovel carry over. Layout mirrors the Heartwood Axe.
+        book.register(new CraftingRecipe("sappers_shovel", excavation, 18, "sappers_shovel", 1,
+                List.of("DPD", "TSP"), Map.of(
+                        'D', Ingredient.vanilla(Material.DIAMOND_BLOCK),
+                        'P', Ingredient.rune("abyssal_plate"),
+                        'T', Ingredient.vanilla(Material.TOTEM_OF_UNDYING),
+                        'S', Ingredient.rune("ironbound_shovel"))));
     }
 
     /**

@@ -79,6 +79,10 @@
       "name": "Obsidian Pickaxe"
     },
     {
+      "id": "sappers_shovel",
+      "name": "Sapper's Shovel"
+    },
+    {
       "id": "tempest_axe",
       "name": "Tempest Axe"
     },
