@@ -1,0 +1,86 @@
+{
+  "capacity": 18,
+  "category": "fused_relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "rift",
+  "job": "excavation",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Rift",
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "sandworm",
+        "name": "Sandworm",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "tidecarver",
+        "name": "Tidecarver",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "enchanted_golden_apple",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "heavy_core",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "STC",
+      "NBN",
+      "CHA"
+    ]
+  },
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "shovel",
+  "trait": {
+    "description": "Sphere 2, tunnel 24, 20 s cooldown",
+    "id": "rift",
+    "name": "Digs a sphere with no speed loss · right-click: digs a 5×5 tunnel ahead, drops go to the inventory"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 25,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "sandworm",
+      "name": "Sandworm"
+    },
+    {
+      "id": "tidecarver",
+      "name": "Tidecarver"
+    }
+  ],
+  "upgradesInto": []
+}

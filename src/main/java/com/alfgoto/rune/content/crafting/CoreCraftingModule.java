@@ -130,6 +130,7 @@ public final class CoreCraftingModule implements RuneModule {
         woodcuttingAxes(ctx, book, ctx.get(JobRegistry.class).registry().get("woodcutting"));
         startAxes(book, ctx.get(JobRegistry.class).registry().get("woodcutting"));
         startShovels(book, ctx.get(JobRegistry.class).registry().get("excavation"));
+        excavationFusedRelic(book, ctx.get(JobRegistry.class).registry().get("excavation"));
         startHoes(book, ctx.get(JobRegistry.class).registry().get("farming"));
     }
 
@@ -153,6 +154,14 @@ public final class CoreCraftingModule implements RuneModule {
                         'B', Ingredient.vanilla(Material.HAY_BLOCK),
                         'H', Ingredient.rune("reinforced_handle"),
                         'A', Ingredient.rune("flint_hoe"))));
+        // Cornucopia Hoe (Farming 12): an Upgrade of the Farmer's Hoe, so its Runes carry over. Grid decided here.
+        book.register(new CraftingRecipe("cornucopia_hoe", farming, 12, "cornucopia_hoe", 1,
+                List.of("MDP", "GAM", " P "), Map.of(
+                        'M', Ingredient.vanilla(Material.MELON),
+                        'P', Ingredient.vanilla(Material.PUMPKIN),
+                        'D', Ingredient.vanilla(Material.DIAMOND),
+                        'G', Ingredient.rune("gem_setting"),
+                        'A', Ingredient.rune("farmers_hoe"))));
     }
 
     /**
@@ -328,6 +337,24 @@ public final class CoreCraftingModule implements RuneModule {
                         'L', Ingredient.rune("legendary_core"),
                         'B', Ingredient.vanilla(Material.BEACON))));
         fusedRelics(book, woodcutting);
+    }
+
+    /**
+     * Rift (Excavation 25, the level a Relic can drop at; no Blueprint): Sandworm + Tidecarver + 2 Legendary Cores +
+     * netherite blocks + beacon + heavy core + enchanted golden apple. The docs listed 4 netherite blocks and 2
+     * beacons, but a grid has 9 cells, so it is 2 + 2 + 2 + 1 + 1 + 1 (decided, docs/jobs/excavation.md), like the
+     * Woodcutting Fused Relics.
+     */
+    private static void excavationFusedRelic(RecipeBook book, Job excavation) {
+        book.register(new CraftingRecipe("rift", excavation, 25, "rift", 1,
+                List.of("STC", "NBN", "CHA"), Map.of(
+                        'S', Ingredient.rune("sandworm"),
+                        'T', Ingredient.rune("tidecarver"),
+                        'C', Ingredient.rune("legendary_core"),
+                        'N', Ingredient.vanilla(Material.NETHERITE_BLOCK),
+                        'B', Ingredient.vanilla(Material.BEACON),
+                        'H', Ingredient.vanilla(Material.HEAVY_CORE),
+                        'A', Ingredient.vanilla(Material.ENCHANTED_GOLDEN_APPLE))));
     }
 
     /**

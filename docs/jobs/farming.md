@@ -61,6 +61,8 @@ First hoes (config `traits.flint_hoe`, `traits.stone_hoe`): Flint Hoe = +15% cha
 
 Farmer's Hoe (config `traits.farmers_hoe.durability` = 500, iron tier default is 250): Uncommon, Capacity 6 +2, plain, very durable. Farming 5. An Upgrade of the Flint Hoe (Runes carry over). Grid: `III/HAB` = 3 iron ingots on top; Reinforced Handle, Flint Hoe, hay bale below.
 
+Cornucopia Hoe (config `traits.cornucopia_hoe.extra_percent` = 50): Rare, diamond tier, Capacity 10, Farming 12. An Upgrade of the Farmer's Hoe (Runes carry over). A grown pumpkin or melon drops +50% (each drop stack, rounded by a random roll: a pumpkin has a 50% chance of a second one). A fruit the player placed gives no bonus. Grid (Claude's, tunable): `MDP` / `GAM` / ` P ` (M = melon block, P = pumpkin, D = diamond, G = Gem Setting, A = Farmer's Hoe).
+
 Copper Hoe (Farming 4, Upgrade of the Stone Hoe, Runes carry over): Uncommon, stone tier, Capacity 6, `CopperOxidation` like the Copper Pickaxe (300 crops per stage, config `tools.copper`, haste 0 / +10 / +20 / +30%, wax with a honeycomb). Only a Harvest counts (a crop at full growth; bone-meal ×0.25). Recipe (Claude's grid, same shape as the other Copper tools): `CCC` / `HS ` (C = copper ingot, H = Reinforced Handle, S = Stone Hoe).
 
 ## Mastery (decided 2026-12-06, issue #380)
@@ -164,7 +166,7 @@ Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fo
 | Affinity: <place> | Uncommon | 3 | +10% chance of +1 drop in one place, on a hoe | pickaxe, axe, shovel, hoe |
 | Replant / Replantation | Rare | 1 | Harvesting a mature crop replants it, free. The existing Rune gets the Fit `HOE` (it already replants trees for axes) | axe, hoe |
 | Sweep / Fauchage | Epic | 4 | Also harvests mature crops around: 2×2, 3×3, 4×4, 5×5 (a 2×2 or 4×4 is anchored on the broken block and extends toward the direction you face) | hoe |
-| Bloom / Floraison *(Active)* | Epic | 3 | Every crop within radius 3 / 5 / 7 grows +1 stage (×0.25 XP); cooldown 60 s → 30 s. Also grows cane, cactus and nether wart, one block at a time | hoe |
+| Bloom / Floraison *(Active)* | Epic | 3 | Every crop within radius 3 / 5 / 7 grows +1 stage (×0.25 XP); cooldown 60 / 45 / 30 s (config `runes.bloom`; a click with nothing to grow costs no cooldown). Also grows cane, cactus and nether wart, one block at a time | hoe |
 | Harvest Wave / Vague de moisson *(Active)* | Legendary | 3 | Harvests every mature crop in radius 5 / 7 / 9; cooldown 50 s → 25 s | hoe |
 
 Sweep and Harvest Wave combo with Replant. Harvest Wave is stronger than Sweep and reloads faster than Bloom.
@@ -210,7 +212,7 @@ Golden carrot crops (ADR 0006) are vanilla carrot blocks, so they count for "Har
 Later: Challenge Quests. Legendary-tier Farming Quests can, ultra-rarely, reward the Relics and the Meadow Stride Blueprint.
 
 ## Places added
-Mushroom Fields (`mushroom_fields`) for the Mushroom Hoe's Affinity. Jungle, Desert + Badlands, Nether and Ocean already exist or come with their Jobs.
+Mushroom Fields (`mushroom_fields`) for the Mushroom Hoe's Affinity: **built** (#385), with Affinity: Mushroom Fields (hoe only). Built too: Affinity on a hoe is `SpeedBonuses.registerAffinity` + `HoeAffinityListener` (on a hoe: no speed, +1 drop chance per Rank in the Place, mature crops only, none for bone-meal or young crops). Jungle, Desert + Badlands, Nether and Ocean already exist or come with their Jobs.
 
 ## Textures needed (art direction: `../art-direction.md`)
 Textures are never drawn by hand: each item below is a line in `tools/texture-gen/v3/` plus a re-export. The agent prompt is `../prompts/farming-textures.md`. Strict 16×16, vanilla 26.x hoe template (T-shaped head on the 45° diagonal handle), 1 px dark outline, 3–4 shade ramps, fanciness ladder by Rarity. New palettes to add to `palettes.py`: hay/wheat gold, carrot orange, potato tan, beetroot red, pumpkin orange, melon green + red, berry red, glow-berry yellow, cocoa brown, cane green, cactus green, bamboo green, kelp dark green, nether wart red, mushroom red/brown.
@@ -261,6 +263,7 @@ Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json` and
 - **Mastery** 2,000 crops per +1 Capacity (500 gourds on the Cleaver), the compact-crop recipes and Demeter's Hoe at 8 cells are accepted.
 - **Mushroom Hoe** recipe is a standalone piece.
 - **XP values** follow the growth-time table above; berries give one Harvest per regrow.
+- **Bloom limits** (2026-12-06): scan height ±2 blocks (`runes.bloom.height`), cap of 400 crops per click (`runes.bloom.max-blocks`), sugar cane and cactus grow up to 3 tall (`runes.bloom.max-height`). The golden carrot is skipped (it cannot be boosted).
 
 ## Golden carrot (2026-12-05, Alfred, ADR 0006)
 A slow Custom crop that rewards big fields: Bloom-style speed effects make small fields enough for vanilla crops, so this one cannot be boosted.
