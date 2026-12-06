@@ -9,6 +9,7 @@ import com.alfgoto.rune.gameplay.detection.OrePing;
 import com.alfgoto.rune.gameplay.detection.OrePull;
 import com.alfgoto.rune.gameplay.detection.SonarPing;
 import com.alfgoto.rune.gameplay.drops.BonusGemsListener;
+import com.alfgoto.rune.gameplay.drops.BountifulGourdsListener;
 import com.alfgoto.rune.gameplay.drops.MagnetListener;
 import com.alfgoto.rune.gameplay.drops.TripleLogsListener;
 import com.alfgoto.rune.gameplay.drops.TripleOresListener;
@@ -549,6 +550,12 @@ public final class CoreItemsModule implements RuneModule {
         items.register(RuneItem.tool("farmers_hoe", Rarity.UNCOMMON, ToolKind.HOE, "farmers_hoe",
                 withDurability(ToolSpec.DEFAULT.withTrait("farmers_hoe", farmersCapacity)
                         .described("durability", farmersDurability), farmersDurability)));
+        // Cornucopia Hoe: Rare, diamond tier, Capacity 10. Grown pumpkins and melons drop extra.
+        double gourds = config.traitNumber("cornucopia_hoe", "extra_percent", 50);
+        items.register(RuneItem.tool("cornucopia_hoe", Rarity.RARE, ToolKind.HOE, "cornucopia_hoe",
+                ToolSpec.DEFAULT.withTrait("cornucopia_hoe", 0,
+                        TraitBinding.always(BountifulGourdsListener.ID, gourds))
+                        .described("extra", gourds)));
     }
 
     /**
