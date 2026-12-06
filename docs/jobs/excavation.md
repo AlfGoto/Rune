@@ -207,6 +207,8 @@ Quest Types at launch (the Tier multiplies the objective, see `design-decisions.
 | Variety | "Dig 6 different block types" |
 | Tool | "Dig 300 blocks with a Copper Shovel" |
 
+**Built (`ExcavationQuestsModule`, ids `dig_collect`, `dig_place`, `dig_variety`, `dig_tool`).** Base sizes 200 / 100 / 6 / 300. Collect counts sand and red sand. Place counts the Desert Place (desert + badlands biomes): the dug block OR the player must be inside it (same rule as Mining). Variety counts each block type once per Quest. Tool counts the Copper Shovel. Only natural blocks count (full Excavation XP), like every block Quest.
+
 No archaeology Quest (it is only a bonus) and no Find Quest. Later: Challenge ("without leaving the desert"). Legendary-tier Excavation Quests can, ultra-rarely, reward Relics and the Dune Stride Blueprint.
 
 ## Open points
