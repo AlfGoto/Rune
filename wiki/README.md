@@ -14,6 +14,6 @@ npm run build    # static site in wiki/out/
 ```
 
 ## Notes
-- Pages never read files: they call `lib/data.ts`, the only reader of `wiki/data/**`. It reads `lib/data.generated.ts` (static imports of every data file, regenerated and committed by the `wiki-data` workflow), so nothing touches the file system on Cloudflare Workers. After adding a data file by hand: `node scripts/generate-data-index.mjs`.
+- Pages never read files: they call `lib/data.ts`, the only reader of `wiki/data/**`. It reads `lib/data.generated.ts` (static imports of every data file), so nothing touches the file system on Cloudflare Workers. That file is git-ignored: `npm run build`, `npm run dev` and `npm run lint` regenerate it first. To regenerate it by hand: `node scripts/generate-data-index.mjs`.
 - Theme: light/dark follow the system (`prefers-color-scheme`). Tokens are in `app/globals.css`.
 - The short sha in the header: `WORKERS_CI_COMMIT_SHA` (Cloudflare), else `git rev-parse --short HEAD`, else `dev`.

@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "prebuild": "node scripts/sprites.mjs",
+    "prebuild": "node scripts/generate-data-index.mjs && node scripts/sprites.mjs",
+    "predev": "node scripts/generate-data-index.mjs",
+    "prelint": "node scripts/generate-data-index.mjs",
     "sprites": "node scripts/sprites.mjs",
     "build": "next build",
     "dev": "next dev",
