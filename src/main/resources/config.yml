@@ -576,6 +576,7 @@ runes:
     cooldown-per-rank: -15
     height: 2
     max-blocks: 400
+    max-height: 3
   # Blast Mine (Active): the click opens a window of armed-seconds. Every pickaxe block mined in the window also
   # breaks a 3x3 square around it. Cooldown in seconds (from the click): 30 / 20 / 10.
   blast_mine:

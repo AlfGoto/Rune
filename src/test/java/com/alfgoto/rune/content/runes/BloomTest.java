@@ -67,7 +67,7 @@ class BloomTest {
     @Test
     void anAgeCropGrowsOneStageAndIsTaggedLikeBoneMeal() {
         Block wheat = crop(1, 3);
-        assertTrue(BloomModule.canGrow(wheat));
+        assertTrue(BloomModule.canGrow(wheat, 3));
         BloomModule.grow(tracker, wheat);
         assertEquals(4, ((Ageable) wheat.getBlockData()).getAge());
         assertTrue(CropGrowth.isBoosted(tracker, wheat));
@@ -76,14 +76,14 @@ class BloomTest {
     @Test
     void aFullyGrownCropIsLeftAlone() {
         Block wheat = crop(1, 7);
-        assertFalse(BloomModule.canGrow(wheat));
+        assertFalse(BloomModule.canGrow(wheat, 3));
     }
 
     @Test
     void scanFindsCropsInTheRadiusOnly() {
         Block near = crop(2, 0);
         Block far = crop(6, 0);
-        List<Block> found = BloomModule.scan(world.getBlockAt(0, 64, 0), 3, 2, 100);
+        List<Block> found = BloomModule.scan(world.getBlockAt(0, 64, 0), 3, 2, 100, 3);
         assertTrue(found.contains(near));
         assertFalse(found.contains(far));
     }
@@ -93,15 +93,15 @@ class BloomTest {
         world.getBlockAt(0, 63, 5).setType(Material.SAND);
         Block base = world.getBlockAt(0, 64, 5);
         base.setType(Material.SUGAR_CANE);
-        assertTrue(BloomModule.canGrow(base));
+        assertTrue(BloomModule.canGrow(base, 3));
         BloomModule.grow(tracker, base);
         Block second = world.getBlockAt(0, 65, 5);
         assertEquals(Material.SUGAR_CANE, second.getType());
         assertTrue(CropGrowth.isBoosted(tracker, second));
-        assertFalse(BloomModule.canGrow(base));
+        assertFalse(BloomModule.canGrow(base, 3));
         BloomModule.grow(tracker, second);
         Block third = world.getBlockAt(0, 66, 5);
         assertEquals(Material.SUGAR_CANE, third.getType());
-        assertFalse(BloomModule.canGrow(third));
+        assertFalse(BloomModule.canGrow(third, 3));
     }
 }

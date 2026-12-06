@@ -22,11 +22,8 @@ import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
@@ -46,7 +43,6 @@ import org.bukkit.entity.Player;
 public final class BloomModule implements RuneModule {
 
     private static final String ID = "bloom";
-    private static final int STACK_HEIGHT = 3;
     private static final BlockFace[] SIDES = {BlockFace.NORTH, BlockFace.SOUTH, BlockFace.EAST, BlockFace.WEST};
 
     @Override
@@ -69,20 +65,25 @@ public final class BloomModule implements RuneModule {
         var cooldownPerRank = config.runeNumber(ID, "cooldown-per-rank");
         var height = config.runeNumber(ID, "height");
         var maxBlocks = config.runeNumber(ID, "max-blocks");
+        var maxHeight = config.runeNumber(ID, "max-height");
         if (base.isEmpty()
                 || perRank.isEmpty()
                 || maxRank.isEmpty()
                 || cooldown.isEmpty()
                 || cooldownPerRank.isEmpty()
                 || height.isEmpty()
-                || maxBlocks.isEmpty()) {
+                || maxBlocks.isEmpty()
+                || maxHeight.isEmpty()) {
             ctx.logger().severe("Config 'runes." + ID + "' needs base, per-rank, max-rank, cooldown,"
-                    + " cooldown-per-rank, height and max-blocks numbers. Rune '" + ID + "' is not registered.");
+                    + " cooldown-per-rank, height, max-blocks and max-height numbers. Rune '" + ID + "' is not registered.");
             return;
         }
         BlockTracker tracker = ctx.get(BlockTracker.class);
-        // `when` finds the crops (same click), `does` grows them. Nothing to grow: a message and no cooldown.
-        Map<UUID, List<Block>> found = new HashMap<>();
+        // `when` checks there is something to grow, `does` scans again and grows it.
+        // Nothing to grow: a message and no cooldown.
+        int scanHeight = (int) height.getAsDouble();
+        int scanMax = (int) maxBlocks.getAsDouble();
+        int stackMax = (int) maxHeight.getAsDouble();
         Effect<RuneClickEvent> effect = ctx.get(EffectRegistry.class)
                 .register(Effect.builder(ID, EffectTriggers.CLICK)
                         .when(context -> {
@@ -90,10 +91,10 @@ public final class BloomModule implements RuneModule {
                             List<Block> crops = scan(
                                     player.getLocation().getBlock(),
                                     (int) context.value(),
-                                    (int) height.getAsDouble(),
-                                    (int) maxBlocks.getAsDouble());
+                                    scanHeight,
+                                    scanMax,
+                                    stackMax);
                             if (crops.isEmpty()) {
-                                found.remove(player.getUniqueId());
                                 player.sendActionBar(Component.translatable(
                                                 "rune.feedback.bloom_none",
                                                 "No crop to grow within %s blocks",
@@ -101,17 +102,19 @@ public final class BloomModule implements RuneModule {
                                         .color(NamedTextColor.RED));
                                 return false;
                             }
-                            found.put(player.getUniqueId(), crops);
                             return true;
                         })
                         .does(context -> {
-                            List<Block> crops = found.remove(context.player().getUniqueId());
-                            if (crops != null) {
-                                for (Block crop : crops) {
-                                    grow(tracker, crop);
-                                }
-                                announce(context.player());
+                            Player player = context.player();
+                            for (Block crop : scan(
+                                    player.getLocation().getBlock(),
+                                    (int) context.value(),
+                                    scanHeight,
+                                    scanMax,
+                                    stackMax)) {
+                                grow(tracker, crop);
                             }
+                            announce(player);
                         }));
         int max = (int) Math.max(1, maxRank.getAsDouble());
         ctx.get(RuneRegistry.class)
@@ -124,7 +127,7 @@ public final class BloomModule implements RuneModule {
     }
 
     /** The crops around {@code centre} that can grow now: a disc of {@code radius}, {@code height} blocks up and down. */
-    static List<Block> scan(Block centre, int radius, int height, int maxBlocks) {
+    static List<Block> scan(Block centre, int radius, int height, int maxBlocks, int maxStack) {
         List<Block> crops = new ArrayList<>();
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
@@ -133,7 +136,7 @@ public final class BloomModule implements RuneModule {
                 }
                 for (int dy = -height; dy <= height; dy++) {
                     Block block = centre.getRelative(dx, dy, dz);
-                    if (canGrow(block)) {
+                    if (canGrow(block, maxStack)) {
                         crops.add(block);
                         if (crops.size() >= maxBlocks) {
                             return crops;
@@ -145,15 +148,15 @@ public final class BloomModule implements RuneModule {
         return crops;
     }
 
-    /** An age crop below its last stage, or the top of a cane or cactus stack that is under 3 blocks tall. */
-    static boolean canGrow(Block block) {
+    /** An age crop below its last stage, or the top of a cane or cactus stack that is under {@code maxStack} blocks tall. */
+    static boolean canGrow(Block block, int maxStack) {
         Material type = block.getType();
         if (FarmingCrops.AGE_CROPS.contains(type)) {
             return block.getBlockData() instanceof Ageable age && age.getAge() < age.getMaximumAge();
         }
         if (type == Material.SUGAR_CANE || type == Material.CACTUS) {
             Block above = block.getRelative(BlockFace.UP);
-            return above.getType().isAir() && stackHeight(block, type) < STACK_HEIGHT && roomAbove(above, type);
+            return above.getType().isAir() && stackHeight(block, type) < maxStack && roomAbove(above, type);
         }
         return false;
     }

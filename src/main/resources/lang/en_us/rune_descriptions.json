@@ -22,7 +22,7 @@
   "rune.item.treefeller.desc": "Fells a tree, up to {value} blocks",
   "rune.item.boomerang.desc": "Throws your axe {value} blocks to break a log, then it returns",
   "rune.item.bloom.desc": "Crops within {value} blocks grow +1 stage. Cooldown {cooldown} s",
-  "rune.item.great_fell.desc":"Fells every tree within {value} blocks. Cooldown {cooldown} s",
+  "rune.item.great_fell.desc": "Fells every tree within {value} blocks. Cooldown {cooldown} s",
   "rune.item.sanctuary.desc": "In {target}: Regeneration {regeneration}, Resistance {resistance}",
   "rune.target.ore.coal": "coal ore",
   "rune.target.ore.copper": "copper ore",
