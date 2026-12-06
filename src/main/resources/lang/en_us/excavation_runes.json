@@ -1,4 +1,9 @@
 {
+  "rune.item.specialist_dirt": "Specialist: Dirt",
+  "rune.item.specialist_sand": "Specialist: Sand",
+  "rune.item.specialist_gravel": "Specialist: Gravel",
+  "rune.item.specialist_clay": "Specialist: Clay",
+  "rune.item.specialist_snow": "Specialist: Snow",
   "rune.item.tunnel": "Tunnel",
   "rune.item.tunnel.desc": "Digs a {width}×{height} tunnel"
 }

@@ -42,5 +42,11 @@
   "rune.target.wood.pale_oak": "bûches de chêne pâle",
   "rune.target.wood.poplar": "bûches de peuplier",
   "rune.target.wood.crimson": "tiges écarlates",
-  "rune.target.wood.warped": "tiges biscornues"
+  "rune.target.wood.warped": "tiges biscornues",
+  "rune.item.specialist_block.desc": "Mine {value} % plus vite : {target}",
+  "rune.target.block.dirt": "terre et herbe",
+  "rune.target.block.sand": "sable",
+  "rune.target.block.gravel": "gravier",
+  "rune.target.block.clay": "argile",
+  "rune.target.block.snow": "neige"
 }

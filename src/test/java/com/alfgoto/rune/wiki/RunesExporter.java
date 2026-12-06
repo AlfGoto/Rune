@@ -105,6 +105,9 @@ public final class RunesExporter implements WikiExporter {
         if (rune.id().startsWith("sanctuary_")) {
             return "biome";
         }
+        if (rune.fits().contains(Fit.SHOVEL) && !rune.fits().contains(Fit.PICKAXE)) {
+            return "block";
+        }
         return rune.fits().contains(Fit.AXE) ? "wood" : "ore";
     }
 

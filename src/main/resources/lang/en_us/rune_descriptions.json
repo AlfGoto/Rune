@@ -42,5 +42,11 @@
   "rune.target.wood.pale_oak": "pale oak logs",
   "rune.target.wood.poplar": "poplar logs",
   "rune.target.wood.crimson": "crimson stems",
-  "rune.target.wood.warped": "warped stems"
+  "rune.target.wood.warped": "warped stems",
+  "rune.item.specialist_block.desc": "Mines {value}% faster on {target}",
+  "rune.target.block.dirt": "dirt and grass",
+  "rune.target.block.sand": "sand",
+  "rune.target.block.gravel": "gravel",
+  "rune.target.block.clay": "clay",
+  "rune.target.block.snow": "snow"
 }
