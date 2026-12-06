@@ -10,6 +10,6 @@
   "rune.target.block.gravel": "gravel",
   "rune.target.block.clay": "clay",
   "rune.target.block.snow": "snow",
-  "rune.item.tunnel":"Tunnel",
+  "rune.item.tunnel": "Tunnel",
   "rune.item.tunnel.desc": "Digs a {width}×{height} tunnel"
 }

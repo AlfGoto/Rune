@@ -1,8 +1,7 @@
 {
   "fits": [
     "pickaxe",
-    "axe",
-    "shovel"
+    "axe"
   ],
   "id": "specialist",
   "jobs": [],
@@ -31,51 +30,6 @@
     "cacheRarity": "common"
   },
   "variants": [
-    {
-      "fits": [
-        "shovel"
-      ],
-      "id": "specialist_dirt",
-      "name": "Specialist: Dirt",
-      "subject": "dirt",
-      "subjectType": "block"
-    },
-    {
-      "fits": [
-        "shovel"
-      ],
-      "id": "specialist_sand",
-      "name": "Specialist: Sand",
-      "subject": "sand",
-      "subjectType": "block"
-    },
-    {
-      "fits": [
-        "shovel"
-      ],
-      "id": "specialist_gravel",
-      "name": "Specialist: Gravel",
-      "subject": "gravel",
-      "subjectType": "block"
-    },
-    {
-      "fits": [
-        "shovel"
-      ],
-      "id": "specialist_clay",
-      "name": "Specialist: Clay",
-      "subject": "clay",
-      "subjectType": "block"
-    },
-    {
-      "fits": [
-        "shovel"
-      ],
-      "id": "specialist_snow",
-      "name": "Specialist: Snow",
-      "subject": "snow",
-      "subjectType": "block"
-    },
     {
       "fits": [
         "pickaxe"
