@@ -8,6 +8,7 @@ import com.alfgoto.rune.gameplay.crafting.CraftingModule;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.Ingredient;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
+import com.alfgoto.rune.gameplay.excavation.PoisonImmunityListener;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
@@ -23,15 +24,7 @@ import com.google.auto.service.AutoService;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Predicate;
 import org.bukkit.Material;
-import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.Listener;
-import org.bukkit.event.entity.EntityPotionEffectEvent;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.potion.PotionEffectType;
 
 /**
  * The Amber Shovel (docs/jobs/excavation.md): Rare, diamond tier, Capacity 10. Trait: Affinity Jungle (the value of
@@ -40,9 +33,6 @@ import org.bukkit.potion.PotionEffectType;
  */
 @AutoService(RuneModule.class)
 public final class AmberShovelModule implements RuneModule {
-
-    /** The effect id of the poison immunity Trait binding. The binding value is 1 (on). */
-    public static final String POISON_IMMUNITY = "poison_immunity";
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
@@ -62,7 +52,7 @@ public final class AmberShovelModule implements RuneModule {
         items.register(RuneItem.tool("amber_shovel", Rarity.RARE, ToolKind.SHOVEL, "amber_shovel",
                 ToolSpec.DEFAULT.withTrait("amber_shovel", 0,
                                 TraitBinding.always("affinity_jungle", affinity),
-                                TraitBinding.always(POISON_IMMUNITY, 1))
+                                TraitBinding.always(PoisonImmunityListener.POISON_IMMUNITY, 1))
                         .described("affinity", affinity)));
 
         ctx.get(RecipeBook.class).register(new CraftingRecipe("amber_shovel",
@@ -73,48 +63,9 @@ public final class AmberShovelModule implements RuneModule {
                         'G', Ingredient.rune("gem_setting"),
                         'D', Ingredient.vanilla(Material.DIAMOND))));
 
-        ToolLoadout loadout = ctx.get(ToolLoadout.class);
-        PoisonImmunity immunity = new PoisonImmunity(items, loadout, ctx.get(BrokenToolListener.class)::isBroken);
+        PoisonImmunityListener immunity = new PoisonImmunityListener(
+                ctx.plugin(), items, ctx.get(ToolLoadout.class), ctx.get(BrokenToolListener.class)::isBroken);
         ctx.listen(immunity);
-        // Poison already on the player (shovel taken in hand after) is removed too.
-        ctx.plugin().getServer().getScheduler().runTaskTimer(ctx.plugin(), () -> {
-            for (Player player : ctx.plugin().getServer().getOnlinePlayers()) {
-                if (immunity.immune(player)) {
-                    player.removePotionEffect(PotionEffectType.POISON);
-                }
-            }
-        }, 10L, 10L);
-    }
-
-    /** While an unbroken tool with {@link #POISON_IMMUNITY} is in the main hand, Poison cannot be applied. */
-    static final class PoisonImmunity implements Listener {
-
-        private final ItemRegistry items;
-        private final ToolLoadout loadout;
-        private final Predicate<ItemStack> isBroken;
-
-        PoisonImmunity(ItemRegistry items, ToolLoadout loadout, Predicate<ItemStack> isBroken) {
-            this.items = items;
-            this.loadout = loadout;
-            this.isBroken = isBroken;
-        }
-
-        boolean immune(Player player) {
-            ItemStack tool = player.getInventory().getItemInMainHand();
-            return tool != null
-                    && items.of(tool).isPresent()
-                    && !isBroken.test(tool)
-                    && loadout.total(tool, POISON_IMMUNITY) > 0;
-        }
-
-        @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
-        public void onPotion(EntityPotionEffectEvent event) {
-            if (event.getEntity() instanceof Player player
-                    && event.getNewEffect() != null
-                    && event.getNewEffect().getType().equals(PotionEffectType.POISON)
-                    && immune(player)) {
-                event.setCancelled(true);
-            }
-        }
+        immunity.start();
     }
 }

@@ -132,7 +132,7 @@ Full XP and a Cache roll on every block. Sneaking digs one block (decision #310)
 
 **Ironbound Shovel (built, config `traits.ironbound_shovel.durability` = 500)**: Uncommon, iron tier, Capacity 6 +2 (8), plain Trait, 500 durability (iron default 250). Excavation 5. Recipe is an Upgrade (it keeps the Flint Spade's Runes), grid `III` / `HS ` (3 iron ingots, Reinforced Handle, Flint Spade).
 
-**Amber Shovel (built, `AmberShovelModule`)**: Rare, diamond tier, Capacity 10. Trait: Affinity Jungle (same value as an Affinity Rune at Rank 1, `speed-runes.affinity-per-rank`) and poison immunity (`poison_immunity` binding): while it is in the main hand and not Broken, Poison cannot be applied and Poison already on the player is removed (checked every 10 ticks). Excavation 10. Grid `AAA` / `LGL` / ` D ` (3 Ambers, 2 jungle logs, Gem Setting, diamond).
+**Amber Shovel (built, `AmberShovelModule`; poison listener in `gameplay.excavation`)**: Rare, diamond tier, Capacity 10. Trait: Affinity Jungle (same value as an Affinity Rune at Rank 1, `runes.speed.affinity.per-rank` in `config.yml`) and poison immunity (`poison_immunity` binding): while it is in the main hand and not Broken, Poison cannot be applied and Poison already on the player is removed (checked every 10 ticks). Excavation 10. Grid `AAA` / `LGL` / ` D ` (3 Ambers, 2 jungle logs, Gem Setting, diamond).
 
 ### Shovel recipes
 Components are shared with every Job (see `mining.md`).

@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.excavation.PoisonImmunityListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.text.Rarity;
@@ -50,7 +51,7 @@ class AmberShovelTest {
     void hasAffinityJungleAndPoisonImmunityWithCapacityTen() {
         ItemStack shovel = items.create(items.get("amber_shovel"), 1);
         assertEquals(10, loadout.capacity(shovel));
-        assertEquals(1, Stacking.total(AmberShovelModule.POISON_IMMUNITY, loadout.sources(shovel)));
+        assertEquals(1, Stacking.total(PoisonImmunityListener.POISON_IMMUNITY, loadout.sources(shovel)));
         assertEquals(1, loadout.sources(shovel).stream()
                 .filter(s -> s.effectId().equals("affinity_jungle")).count());
     }
