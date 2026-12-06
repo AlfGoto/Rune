@@ -130,7 +130,8 @@ class CodexTest {
                 plugin.context().get(com.alfgoto.rune.gameplay.quests.QuestBook.class),
                 plugin.runeConfig(),
                 plugin.context().get(com.alfgoto.rune.gameplay.runes.PlayerLoadout.class),
-                plugin.context().get(com.alfgoto.rune.gameplay.runes.RuneRegistry.class));
+                plugin.context().get(com.alfgoto.rune.gameplay.runes.RuneRegistry.class),
+                plugin.context().get(com.alfgoto.rune.gameplay.items.ItemRegistry.class));
 
         Menu page = menus.jobsPage(player, menus.main(player));
 
@@ -259,7 +260,8 @@ class CodexTest {
                 ctx.get(com.alfgoto.rune.gameplay.quests.QuestBook.class),
                 plugin.runeConfig(),
                 ctx.get(com.alfgoto.rune.gameplay.runes.PlayerLoadout.class),
-                ctx.get(com.alfgoto.rune.gameplay.runes.RuneRegistry.class));
+                ctx.get(com.alfgoto.rune.gameplay.runes.RuneRegistry.class),
+                ctx.get(com.alfgoto.rune.gameplay.items.ItemRegistry.class));
         return menus.questsPage(player, menus.main(player));
     }
 
@@ -302,6 +304,22 @@ class CodexTest {
         String later = PlainTextComponentSerializer.plainText()
                 .serialize(page.getInventory().getItem(QuestsMenu.QUEST_SLOTS[0]).lore().get(3));
         assertTrue(later.startsWith("3 / "), later);
+    }
+
+    @Test
+    void questsPageShowsTheItemOfTheQuestType() {
+        var ctx = plugin.context();
+        var book = ctx.get(com.alfgoto.rune.gameplay.quests.QuestBook.class);
+        var types = ctx.get(com.alfgoto.rune.gameplay.quests.QuestTypeRegistry.class).registry();
+        var common = com.alfgoto.rune.text.Rarity.COMMON;
+        book.set(player.getUniqueId(), 1, types.find("farm_collect").orElseThrow(), common);
+        book.set(player.getUniqueId(), 2, types.find("tool").orElseThrow(), common);
+
+        QuestsMenu page = questsPage();
+
+        assertEquals(Material.CARROT, page.getInventory().getItem(QuestsMenu.QUEST_SLOTS[0]).getType());
+        ItemStack tool = page.getInventory().getItem(QuestsMenu.QUEST_SLOTS[1]);
+        assertTrue(ctx.get(com.alfgoto.rune.gameplay.items.ItemRegistry.class).of(tool).isPresent());
     }
 
     @Test

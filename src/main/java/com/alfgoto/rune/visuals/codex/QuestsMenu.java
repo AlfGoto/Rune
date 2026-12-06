@@ -1,7 +1,10 @@
 package com.alfgoto.rune.visuals.codex;
 
 import com.alfgoto.rune.foundations.config.RuneConfig;
+import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.quests.Quest;
+import com.alfgoto.rune.gameplay.quests.QuestIcon;
 import com.alfgoto.rune.gameplay.quests.QuestBook;
 import com.alfgoto.rune.text.Rarity;
 import com.alfgoto.rune.text.Text;
@@ -16,12 +19,14 @@ import com.alfgoto.rune.visuals.menu.MenuImage;
 import com.alfgoto.rune.visuals.menu.MenuStrings;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 
 /**
@@ -32,7 +37,7 @@ import org.bukkit.inventory.ItemStack;
  */
 public final class QuestsMenu extends Menu {
 
-    /** The icon of each Quest (a dye in its Tier colour); the rest of the note shows the same tooltip. */
+    /** The icon of each Quest (the item it is about, else a dye in its Tier colour); the rest of the note shows the same tooltip. */
     static final int[] QUEST_SLOTS = {10, 13, 16};
 
     /** The reroll button under each note. */
@@ -47,13 +52,15 @@ public final class QuestsMenu extends Menu {
 
     private final QuestBook book;
     private final RuneConfig config;
+    private final ItemRegistry items;
     private final UUID owner;
     private final MenuStrings text;
 
-    public QuestsMenu(QuestBook book, RuneConfig config, Player player, Menu parent) {
+    public QuestsMenu(QuestBook book, RuneConfig config, ItemRegistry items, Player player, Menu parent) {
         super(Component.empty(), MenuBackground.ROWS, parent);
         this.book = book;
         this.config = config;
+        this.items = items;
         this.owner = player.getUniqueId();
         this.text = MenuStrings.of(player);
         refresh();
@@ -122,8 +129,9 @@ public final class QuestsMenu extends Menu {
                                 Component.text(done),
                                 Component.text(quest.target()))
                         .color(NamedTextColor.GRAY)));
-        ItemStack icon = new ItemStack(material(quest.tier()));
+        ItemStack icon = icon(quest);
         icon.editMeta(meta -> {
+            meta.addItemFlags(ItemFlag.values());
             meta.displayName(name);
             meta.lore(lore);
         });
@@ -166,6 +174,21 @@ public final class QuestsMenu extends Menu {
             return;
         }
         refresh();
+    }
+
+    /** The item of the Quest Type, or the Tier dye when it declares none (or its Rune item is missing). */
+    private ItemStack icon(Quest quest) {
+        QuestIcon icon = quest.type().icon();
+        if (icon != null) {
+            if (icon.material() != null) {
+                return new ItemStack(icon.material());
+            }
+            Optional<RuneItem> item = items.find(icon.runeItemId());
+            if (item.isPresent()) {
+                return items.create(item.get(), 1);
+            }
+        }
+        return new ItemStack(material(quest.tier()));
     }
 
     /** One coloured dye per Tier, matching the Rarity colour. */
