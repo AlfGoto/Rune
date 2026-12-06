@@ -92,6 +92,13 @@ public final class SpeedToolsModule implements RuneModule {
                         .described("speed", config.momentumSpeed())
                         .described("blocks", config.momentumMaxBlocks())));
 
+        // Reaper's Hoe: same Momentum numbers; every crop or hoe block it breaks counts.
+        items.register(RuneItem.tool("reapers_hoe", Rarity.RARE, ToolKind.HOE, "reapers_hoe",
+                ToolSpec.DEFAULT.withTrait("reapers_hoe", capacityModifier,
+                        new TraitBinding("haste", config.momentumSpeed(), momentum))
+                        .described("speed", config.momentumSpeed())
+                        .described("blocks", config.momentumMaxBlocks())));
+
         // Epic, diamond tier, Capacity 14 -3 (docs/jobs/woodcutting.md): a built-in Treefeller and more durability
         // use (a negative Sturdy). Numbers: config traits.tempest_axe.
         var cfg = ctx.config();
@@ -153,6 +160,13 @@ public final class SpeedToolsModule implements RuneModule {
                         'D', Ingredient.vanilla(Material.DIAMOND),
                         'G', Ingredient.rune("gem_setting"),
                         'A', Ingredient.rune("copper_axe"))));
+        // Reaper's Hoe (Farming 11): an Upgrade of the Copper Hoe, so its Runes carry over.
+        book.register(new CraftingRecipe("reapers_hoe", farming, 11, "reapers_hoe", 1,
+                List.of("BBB", "DHG"), Map.of(
+                        'B', Ingredient.vanilla(Material.BREEZE_ROD),
+                        'D', Ingredient.vanilla(Material.DIAMOND),
+                        'G', Ingredient.rune("gem_setting"),
+                        'H', Ingredient.rune("copper_hoe"))));
         book.register(new CraftingRecipe("sirocco_shovel", excavation, 11, "sirocco_shovel", 1,
                 List.of("BBB", "DSG"), Map.of(
                         'B', Ingredient.vanilla(Material.BREEZE_ROD),

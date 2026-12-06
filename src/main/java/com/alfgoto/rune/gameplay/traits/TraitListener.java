@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.traits;
 
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
+import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
@@ -21,7 +22,7 @@ import org.bukkit.inventory.ItemStack;
  * less, so a player cannot age the tool by placing and breaking blocks. A Copper Hoe counts crops only, and a
  * crop only at full growth (a hoe oxidizes by crops harvested). It reads the tags before Block
  * Tracking clears them (see {@code TraitsModule}). Momentum counts every block for a pickaxe and a shovel, and logs
- * only for an axe ("per log in a row").
+ * only for an axe ("per log in a row"), crops and hoe blocks only for a hoe.
  */
 final class TraitListener implements Listener {
 
@@ -65,7 +66,12 @@ final class TraitListener implements Listener {
     }
 
     private boolean countsForMomentum(RuneItem item, Material block) {
-        return items.toolStats(item).map(stats -> stats.kind() != ToolKind.AXE || ToolMastery.isLog(block)).orElse(false);
+        return items.toolStats(item).map(stats -> switch (stats.kind()) {
+            case AXE -> ToolMastery.isLog(block);
+            // Crops count even when unripe: Momentum is speed, not XP.
+            case HOE -> FarmingCrops.isCrop(block) || stats.kind().mineable().contains(block);
+            default -> true;
+        }).orElse(false);
     }
 
     @EventHandler

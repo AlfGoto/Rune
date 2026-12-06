@@ -663,6 +663,16 @@
       ]
     },
     {
+      "level": 11,
+      "unlocks": [
+        {
+          "id": "reapers_hoe",
+          "kind": "recipe",
+          "name": "Reaper's Hoe"
+        }
+      ]
+    },
+    {
       "level": 12,
       "unlocks": [
         {

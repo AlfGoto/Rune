@@ -59,5 +59,10 @@
       "name": "Stone Hoe"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "reapers_hoe",
+      "name": "Reaper's Hoe"
+    }
+  ]
 }

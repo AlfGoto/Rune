@@ -124,7 +124,7 @@ _Avoid_: skill tree (Job Levels never give passive stats)
 
 **Oxidation** — The Copper Trait: a Copper tool goes through 4 stages (Copper, Exposed, Weathered, Oxidized) as it breaks blocks, and is faster at each. **Wax** (a honeycomb and the tool in the crafting grid) locks the stage for good.
 
-**Momentum** — A Trait: the more blocks (logs, for an axe) the player breaks in a row, the faster the tool, up to a cap. A pause of 2 seconds resets it.
+**Momentum** — A Trait: the more blocks (logs, for an axe; crops and hoe blocks, for a hoe) the player breaks in a row, the faster the tool, up to a cap. A pause of 2 seconds resets it.
 
 **Harvest Tier** — Which blocks a Rune Tool can harvest (vanilla's stone / iron / diamond tiers). Defaults from the tool's Rarity (Common = stone-tier, Uncommon = iron-tier, Rare and above = diamond-tier); a tool can be one tier above or below its default as a bonus or drawback.
 

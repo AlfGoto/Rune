@@ -89,6 +89,22 @@ class TraitsTest {
         assertEquals(8, loadout.capacity(tool("breeze_axe")));
         assertEquals(Rarity.RARE, items.get("sirocco_shovel").rarity());
         assertEquals(8, loadout.capacity(tool("sirocco_shovel")));
+        assertEquals(Rarity.RARE, items.get("reapers_hoe").rarity());
+        assertEquals(8, loadout.capacity(tool("reapers_hoe")));
+        var recipe = plugin.context().get(com.alfgoto.rune.gameplay.crafting.RecipeBook.class)
+                .find("reapers_hoe").orElseThrow();
+        assertEquals("farming", recipe.job().id());
+        assertEquals(11, recipe.level());
+    }
+
+    @Test
+    void reapersHoeBuildsMomentumOnCropsAndHoeBlocks() {
+        Momentum momentum = plugin.context().get(Momentum.class);
+        breakWith(tool("reapers_hoe"), Material.HAY_BLOCK);
+        breakWith(tool("reapers_hoe"), Material.STONE);
+        breakWith(tool("reapers_hoe"), Material.HAY_BLOCK);
+        assertEquals(2, momentum.blocks(player.getUniqueId()));
+        assertEquals(10, haste(tool("reapers_hoe")), 1e-9, "2 blocks = +10%");
     }
 
     @Test
