@@ -2,6 +2,7 @@ package com.alfgoto.rune.visuals.codex;
 
 import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.foundations.registry.Registry;
+import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.LevelCurve;
@@ -63,6 +64,7 @@ public final class CodexMenus {
     private final RuneConfig config;
     private final PlayerLoadout loadout;
     private final RuneRegistry runes;
+    private final ItemRegistry items;
 
     public CodexMenus(
             Registry<Job> jobs,
@@ -71,7 +73,8 @@ public final class CodexMenus {
             QuestBook quests,
             RuneConfig config,
             PlayerLoadout loadout,
-            RuneRegistry runes) {
+            RuneRegistry runes,
+            ItemRegistry items) {
         this.jobs = jobs;
         this.progress = progress;
         this.capacity = capacity;
@@ -79,11 +82,12 @@ public final class CodexMenus {
         this.config = config;
         this.loadout = loadout;
         this.runes = runes;
+        this.items = items;
     }
 
     /** The Quests page: the 3 active Quests as notes in their Tier colour, a reroll button under each. */
     public QuestsMenu questsPage(Player player, Menu parent) {
-        return new QuestsMenu(quests, config, player, parent);
+        return new QuestsMenu(quests, config, items, player, parent);
     }
 
     /** The Runes page: the Player Rune sockets around the Capacity orb, and the Runes in the inventory. */
