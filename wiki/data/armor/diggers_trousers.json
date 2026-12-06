@@ -1,0 +1,46 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 75,
+  "id": "diggers_trousers",
+  "job": "excavation",
+  "kind": "armor",
+  "name": "Digger's Trousers",
+  "protection": 2,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 5,
+        "id": "leather",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "string",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "LLL",
+      "L L",
+      "S S"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "leggings",
+  "toughness": 0,
+  "trait": {
+    "description": "Up to 8% faster movement at 10 charges",
+    "id": "trove_leggings",
+    "name": "Trove: moves faster"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 3,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}

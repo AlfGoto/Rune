@@ -6,9 +6,11 @@ import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.DoubleSupplier;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
@@ -16,6 +18,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
 
 /**
  * Drops a Find when the player digs a natural block (docs/jobs/excavation.md). A Find gives no Job XP and no Cache
@@ -26,6 +29,9 @@ import org.bukkit.inventory.ItemStack;
  * event, while the tags are still there), like the Job XP listener.
  */
 public final class FindDropListener implements Listener {
+
+    /** Marks a Find entity that came from a dig: only those give a Trove charge when picked up. */
+    static final NamespacedKey NATURAL = Objects.requireNonNull(NamespacedKey.fromString("rune:find_natural"));
 
     private final FindRegistry finds;
     private final ItemRegistry items;
@@ -76,7 +82,8 @@ public final class FindDropListener implements Listener {
     private void drop(Block block, FindDef def) {
         ItemStack stack = items.create(items.get(def.id()), 1);
         Location at = block.getLocation().add(0.5, 0.5, 0.5);
-        block.getWorld().dropItemNaturally(at, stack);
+        block.getWorld().dropItemNaturally(at, stack, dropped ->
+                dropped.getPersistentDataContainer().set(NATURAL, PersistentDataType.BYTE, (byte) 1));
         block.getWorld().playSound(at, Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.4f);
         block.getWorld().spawnParticle(Particle.END_ROD, at, 12, 0.3, 0.3, 0.3, 0.02);
     }

@@ -6,7 +6,7 @@ import org.bukkit.event.HandlerList;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
-/** A player picked a Find up. The Vein armor listens to it. */
+/** A player picked a Find up. The Trove armor listens to it. */
 public final class FindPickupEvent extends Event {
 
     private static final HandlerList HANDLERS = new HandlerList();

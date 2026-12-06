@@ -1,0 +1,16 @@
+{
+  "rune.item.diggers_cap": "Casque de terrassier",
+  "rune.item.diggers_vest": "Veste de terrassier",
+  "rune.item.diggers_trousers": "Pantalon de terrassier",
+  "rune.item.diggers_boots": "Bottes de terrassier",
+  "rune.trait.trove_helmet": "Trésor : creuse plus vite",
+  "rune.trait.trove_chestplate": "Trésor : subit moins de dégâts",
+  "rune.trait.trove_leggings": "Trésor : se déplace plus vite",
+  "rune.trait.trove_boots": "Trésor : saute plus haut · moins de dégâts de chute",
+  "rune.trait.trove_helmet.desc": "Jusqu'à {max} % de creusage en plus à {charges} charges",
+  "rune.trait.trove_chestplate.desc": "Jusqu'à {max} % de dégâts en moins à {charges} charges",
+  "rune.trait.trove_leggings.desc": "Jusqu'à {max} % de vitesse en plus à {charges} charges",
+  "rune.trait.trove_boots.desc": "Jusqu'à {max} % de saut, {fall} % de chute en moins",
+  "rune.feedback.trove": "Trésor : %s/%s",
+  "rune.feedback.trove_lost": "Trésor perdu"
+}
