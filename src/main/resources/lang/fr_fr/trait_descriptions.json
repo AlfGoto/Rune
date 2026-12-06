@@ -37,6 +37,7 @@
   "rune.trait.prospectors_shovel.desc": "+{chance} % de chance de Trouvaille",
   "rune.trait.flint_spade.desc": "{fortune} % de butin en plus, {slower} % plus lent",
   "rune.trait.ironbound_shovel.desc": "{durability} de durabilité",
+  "rune.trait.sappers_shovel.desc": "{sturdy} % d'usure en moins, creuse {slower} % plus lentement",
   "rune.trait.stone_spade.desc": "Creuse {faster} % plus vite, {durability} de durabilité",
   "rune.trait.flint_hoe.desc": "{fortune} % de butin en plus, {slower} % plus lent",
   "rune.trait.stone_hoe.desc": "{faster} % plus vite sur blocs de houe et cultures, {durability} dur.",
