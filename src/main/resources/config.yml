@@ -571,6 +571,18 @@ runes:
     speed-per-block: 0.3
     max-speed: 3.0
     lift: 0.5
+  # Bloom (Active, hoe): radius in blocks (3 / 5 / 7). The click grows every crop in the disc by one stage (cane and
+  # cactus gain one block, up to 3 tall). height: blocks searched up and down; max-blocks: most crops one use grows.
+  # Cooldown in seconds: 60 / 45 / 30. Nothing to grow: no cooldown. Grown crops are tagged like bone meal.
+  bloom:
+    base: 3
+    per-rank: 2
+    max-rank: 3
+    cooldown: 60
+    cooldown-per-rank: -15
+    height: 2
+    max-blocks: 400
+    max-height: 3
   # Blast Mine (Active): the click opens a window of armed-seconds. Every pickaxe block mined in the window also
   # breaks a 3x3 square around it. Cooldown in seconds (from the click): 30 / 20 / 10.
   blast_mine:
@@ -772,6 +784,9 @@ traits:
   farmers_hoe:
     capacity: 2
     durability: 500
+  # Cornucopia Hoe: extra_percent = % more drops from a grown pumpkin or melon (50 = a pumpkin has a 50% chance of a second one)
+  cornucopia_hoe:
+    extra_percent: 50
   # Woodsman's Axe: durability = max durability (iron tier default is 250)
   woodsmans_axe:
     durability: 500
