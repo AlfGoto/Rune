@@ -771,6 +771,9 @@ traits:
   # Prospector's Shovel: find_chance_percent = % added to every Find chance (50 = x1.5)
   prospectors_shovel:
     find_chance_percent: 50
+  # Panner's Shovel: nugget_chance_percent = % chance that digging gravel or sand drops a gold or iron nugget
+  panners_shovel:
+    nugget_chance_percent: 3
   # Fulgurite Shovel: thunder_percent = % faster digging during a thunderstorm (Affinity uses the Affinity Rune value)
   fulgurite_shovel:
     thunder_percent: 30

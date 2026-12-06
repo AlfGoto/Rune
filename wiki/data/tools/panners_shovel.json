@@ -1,0 +1,66 @@
+{
+  "capacity": 10,
+  "category": "standard",
+  "durability": 1561,
+  "harvestTier": "diamond",
+  "id": "panners_shovel",
+  "job": "excavation",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Panner's Shovel",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gem_setting",
+        "name": "Gem Setting",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "prospectors_shovel",
+        "name": "Prospector's Shovel",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "raw_nugget",
+        "name": "Raw Nugget",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "diamond",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NNN",
+      "PDG"
+    ]
+  },
+  "runeSlots": 3,
+  "speed": 8,
+  "toolType": "shovel",
+  "trait": {
+    "description": "Gravel and sand drop a nugget 3% of the time",
+    "id": "panners_shovel",
+    "name": "Gold Panning"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 12,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "prospectors_shovel",
+      "name": "Prospector's Shovel"
+    }
+  ],
+  "upgradesInto": []
+}
