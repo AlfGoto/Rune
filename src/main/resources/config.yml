@@ -843,7 +843,7 @@ tools:
     blocks-per-stage: 300
     # Haste in % at the last stage: 0, +10, +20, +30% across the stages
     speed: 30
-  # Redstone Pickaxe and Breeze Axe: faster per block in a row (a log for the axe)
+  # Redstone Pickaxe, Breeze Axe and Sirocco Shovel: faster per block in a row (a log for the axe)
   momentum:
     # Haste in % at full Momentum (+5% per block with 10 blocks)
     speed: 50
@@ -851,7 +851,7 @@ tools:
     max-blocks: 10
     # Seconds between two breaks before Momentum resets
     reset-seconds: 2
-    # Capacity added to the Redstone Pickaxe and Breeze Axe (negative: a drawback)
+    # Capacity added to the Redstone Pickaxe, Breeze Axe and Sirocco Shovel (negative: a drawback)
     capacity-modifier: -2
 armor:
   # Rune Armor follows vanilla by Rarity: Common = leather, Uncommon = chainmail, Rare = iron,
