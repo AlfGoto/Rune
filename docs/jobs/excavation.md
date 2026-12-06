@@ -134,6 +134,8 @@ Full XP and a Cache roll on every block. Sneaking digs one block (decision #310)
 
 **Ironbound Shovel (built, config `traits.ironbound_shovel.durability` = 500)**: Uncommon, iron tier, Capacity 6 +2 (8), plain Trait, 500 durability (iron default 250). Excavation 5. Recipe is an Upgrade (it keeps the Flint Spade's Runes), grid `III` / `HS ` (3 iron ingots, Reinforced Handle, Flint Spade).
 
+**Beach Shovel (built)**: Uncommon, iron tier, Capacity 6. Excavation 6. Affinity: Beach (same value as an Affinity Rune at Rank 1, `runes.speed.affinity.per-rank`) and Dolphin's Grace in water (the `water_stride` Trait: water does not slow swimming; same Trait as the Mangrove Axe). Both work while the shovel is in the main hand. Grid (Claude's layout): `SNS` / `SES` / `EH ` (S = sand, N = nautilus shell, E = Seashell, H = Reinforced Handle).
+
 **Fulgurite Shovel (built, `FulguriteShovelModule`, config `traits.fulgurite_shovel.thunder_percent` = 30)**: Rare, diamond tier, Capacity 10, Excavation 13. Trait: the Affinity: Desert effect (Desert + Badlands Place, Rank 1 value), **lightning immunity** (no lightning damage and no fire while it is in the main hand and not Broken) and **+30% digging speed while the world has a thunderstorm**. Recipe grid `FFF` / `RDR` / ` G ` (3 Fulgurites, 2 lightning rods, 1 diamond, Gem Setting).
 
 **Sapper's Shovel (built, config `traits.sappers_shovel`)**: Epic, diamond tier, Capacity 14 +3 (17). Trait: Sturdy 95% (`sturdy_percent`, nearly unbreakable) and 20% slower (`slower_percent`), same numbers as the Heartwood Axe. Excavation 18. Recipe is an Upgrade (it keeps the Ironbound Shovel's Runes), grid `DPD` / `TSP` (2 diamond blocks, 2 Abyssal Plates, totem of undying, Ironbound Shovel).
