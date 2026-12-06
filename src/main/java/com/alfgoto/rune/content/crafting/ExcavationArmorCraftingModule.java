@@ -45,10 +45,23 @@ public final class ExcavationArmorCraftingModule implements RuneModule {
                 'L', leather, 'S', Ingredient.vanilla(Material.STRING)));
         recipe(book, excavation, "diggers_boots", List.of("L L", "L L", "F F"), Map.of(
                 'L', leather, 'F', Ingredient.vanilla(Material.FLINT)));
+
+        // Uncommon (Excavation 7): the Common piece + a Reinforced Lining + one Find. Each is an Upgrade.
+        Ingredient lining = Ingredient.rune("reinforced_lining");
+        upgrade(book, excavation, "delvers_hood", "diggers_cap", "ancient_bone", lining);
+        upgrade(book, excavation, "delvers_jerkin", "diggers_vest", "truffle", lining);
+        upgrade(book, excavation, "delvers_leggings", "diggers_trousers", "raw_nugget", lining);
+        upgrade(book, excavation, "delvers_boots", "diggers_boots", "seashell", lining);
     }
 
     private static void recipe(
             RecipeBook book, Job job, String id, List<String> shape, Map<Character, Ingredient> ing) {
         book.register(new CraftingRecipe(id, job, 3, id, 1, shape, ing));
+    }
+
+    private static void upgrade(
+            RecipeBook book, Job job, String id, String common, String find, Ingredient lining) {
+        book.register(new CraftingRecipe(id, job, 7, id, 1, List.of("CFR"), Map.of(
+                'C', Ingredient.rune(common), 'F', Ingredient.rune(find), 'R', lining)));
     }
 }
