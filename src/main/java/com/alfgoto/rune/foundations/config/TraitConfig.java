@@ -12,7 +12,8 @@ import org.bukkit.configuration.ConfigurationSection;
  * @param momentumSpeed haste in % at full Momentum (the Trait value, scaled by blocks in a row / max)
  * @param momentumMaxBlocks blocks in a row at full Momentum
  * @param momentumResetSeconds seconds between two breaks that reset Momentum
- * @param momentumCapacityModifier Capacity added to the Redstone Pickaxe and Breeze Axe (negative: a drawback)
+ * @param momentumCapacityModifier Capacity added to the Redstone Pickaxe, Breeze Axe and Sirocco Shovel
+ *     (negative: a drawback)
  */
 public record TraitConfig(
         int copperBlocksPerStage,

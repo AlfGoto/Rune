@@ -49,6 +49,7 @@
   "rune.trait.redstone_pickaxe.desc": "Up to {speed}% faster over {blocks} blocks in a row",
   "rune.trait.breeze_axe.desc": "Up to {speed}% faster over {blocks} logs in a row",
   "rune.trait.reapers_hoe.desc": "Up to {speed}% faster over {blocks} crops",
+  "rune.trait.sirocco_shovel.desc": "Up to {speed}% faster over {blocks} blocks in a row",
   "rune.trait.tempest_axe.desc": "Fells up to {blocks} blocks, {extra}% more durability use",
   "rune.trait.heartwood_axe.desc": "{sturdy}% less durability use, {slower}% slower chopping",
   "rune.trait.yggdrasil.desc": "{affinity}% faster everywhere, keeps the extras of its 5 axes",

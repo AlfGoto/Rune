@@ -73,7 +73,7 @@ class TraitsTest {
     }
 
     @Test
-    void theFourToolsAreRegisteredWithTheirStats() {
+    void theSpeedToolsAreRegisteredWithTheirStats() {
         assertEquals(Rarity.UNCOMMON, items.get("copper_pickaxe").rarity());
         assertEquals(Rarity.UNCOMMON, items.get("copper_axe").rarity());
         assertEquals(Rarity.RARE, items.get("redstone_pickaxe").rarity());
@@ -87,6 +87,8 @@ class TraitsTest {
         assertEquals(6, loadout.capacity(tool("copper_hoe")));
         assertEquals(8, loadout.capacity(tool("redstone_pickaxe")));
         assertEquals(8, loadout.capacity(tool("breeze_axe")));
+        assertEquals(Rarity.RARE, items.get("sirocco_shovel").rarity());
+        assertEquals(8, loadout.capacity(tool("sirocco_shovel")));
         assertEquals(Rarity.RARE, items.get("reapers_hoe").rarity());
         assertEquals(8, loadout.capacity(tool("reapers_hoe")));
         var recipe = plugin.context().get(com.alfgoto.rune.gameplay.crafting.RecipeBook.class)
@@ -296,6 +298,15 @@ class TraitsTest {
     }
 
     @Test
+    void siroccoShovelCountsEveryBlock() {
+        Momentum momentum = plugin.context().get(Momentum.class);
+        breakWith(tool("sirocco_shovel"), Material.DIRT);
+        breakWith(tool("sirocco_shovel"), Material.SAND);
+        assertEquals(2, momentum.blocks(player.getUniqueId()));
+        assertEquals(10, haste(tool("sirocco_shovel")), 1e-9, "2 blocks = +10%");
+    }
+
+    @Test
     void momentumResetsAfterTwoSecondsWithoutABreak() {
         AtomicLong now = new AtomicLong(1_000);
         Momentum momentum = new Momentum(TraitConfig.defaults(), now::get);
@@ -325,7 +336,8 @@ class TraitsTest {
 
     @Test
     void recipesUseTheDocumentedIngredients() {
-        for (String id : new String[] {"copper_pickaxe", "copper_axe", "redstone_pickaxe", "breeze_axe"}) {
+        String[] ids = {"copper_pickaxe", "copper_axe", "redstone_pickaxe", "breeze_axe", "sirocco_shovel"};
+        for (String id : ids) {
             assertNotNull(server.getRecipe(plugin.context().get(com.alfgoto.rune.gameplay.crafting.RecipeBook.class).key(id)), id);
         }
     }

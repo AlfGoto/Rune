@@ -31,9 +31,9 @@ import org.bukkit.Material;
 
 /**
  * The tools of the Copper and Momentum Traits (docs/jobs/mining.md, woodcutting.md): Copper Pickaxe, Copper Axe,
- * Redstone Pickaxe and Breeze Axe. Copper is faster as it oxidizes (0, +10, +20, +30%); Momentum is faster per
- * block in a row (+5% per block, up to +50%). Both are a {@code haste} Trait binding on a Scale. Numbers: config
- * {@code tools.copper} and {@code tools.momentum}.
+ * Redstone Pickaxe, Breeze Axe and Sirocco Shovel. Copper is faster as it oxidizes (0, +10, +20, +30%); Momentum
+ * is faster per block in a row (+5% per block, up to +50%). Both are a {@code haste} Trait binding on a Scale.
+ * Numbers: config {@code tools.copper} and {@code tools.momentum}.
  *
  * <p>Recipes are the documented ones. The Copper Axe upgrades the Stone Hatchet (Woodcutting 4).
  */
@@ -83,6 +83,11 @@ public final class SpeedToolsModule implements RuneModule {
                         .described("blocks", config.momentumMaxBlocks())));
         items.register(RuneItem.tool("breeze_axe", Rarity.RARE, ToolKind.AXE, "breeze_axe",
                 ToolSpec.DEFAULT.withTrait("breeze_axe", capacityModifier,
+                        new TraitBinding("haste", config.momentumSpeed(), momentum))
+                        .described("speed", config.momentumSpeed())
+                        .described("blocks", config.momentumMaxBlocks())));
+        items.register(RuneItem.tool("sirocco_shovel", Rarity.RARE, ToolKind.SHOVEL, "sirocco_shovel",
+                ToolSpec.DEFAULT.withTrait("sirocco_shovel", capacityModifier,
                         new TraitBinding("haste", config.momentumSpeed(), momentum))
                         .described("speed", config.momentumSpeed())
                         .described("blocks", config.momentumMaxBlocks())));
@@ -162,6 +167,12 @@ public final class SpeedToolsModule implements RuneModule {
                         'D', Ingredient.vanilla(Material.DIAMOND),
                         'G', Ingredient.rune("gem_setting"),
                         'H', Ingredient.rune("copper_hoe"))));
+        book.register(new CraftingRecipe("sirocco_shovel", excavation, 11, "sirocco_shovel", 1,
+                List.of("BBB", "DSG"), Map.of(
+                        'B', Ingredient.vanilla(Material.BREEZE_ROD),
+                        'D', Ingredient.vanilla(Material.DIAMOND),
+                        'G', Ingredient.rune("gem_setting"),
+                        'S', Ingredient.rune("copper_shovel"))));
         // Tempest Axe (Woodcutting 20): the grid has 9 cells, so 4 breeze rods (the doc said 8).
         book.register(new CraftingRecipe("tempest_axe", woodcutting, 20, "tempest_axe", 1,
                 List.of("BDB", "PAP", "BDB"), Map.of(

@@ -25,8 +25,8 @@ import org.bukkit.inventory.ItemStack;
  * <p>Copper counts a block like Job XP does: placed and fluid-made blocks count 0, bone-meal-grown blocks count
  * less, so a player cannot age the tool by placing and breaking blocks. A Copper Hoe counts crops only, and a
  * crop only at full growth (a hoe oxidizes by crops harvested). It reads the tags before Block
- * Tracking clears them (see {@code TraitsModule}). Momentum counts every block for a pickaxe, and logs only for
- * an axe ("per log in a row").
+ * Tracking clears them (see {@code TraitsModule}). Momentum counts every block for a pickaxe and a shovel, and logs
+ * only for an axe ("per log in a row").
  */
 final class TraitListener implements Listener {
 
