@@ -40,26 +40,26 @@ public final class ExcavationQuestsModule implements RuneModule {
         ItemRegistry items = ctx.get(ItemRegistry.class);
         PlaceDetector places = ctx.get(PlaceDetector.class);
         types.register(new QuestType(
-                "dig_collect", CoreJobs.EXCAVATION, size(ctx, "dig_collect", 200), event -> isCollectBlock(event.block())));
+                "dig_collect", CoreJobs.EXCAVATION, size(ctx, "dig_collect"), event -> isCollectBlock(event.block())));
         types.register(new QuestType(
                 "dig_place",
                 CoreJobs.EXCAVATION,
-                size(ctx, "dig_place", 100),
+                size(ctx, "dig_place"),
                 event -> CoreQuestsModule.isInPlace(places, event, PLACE_ID)));
         // Variety: "dig N different block types"; each block type counts once per Quest.
         types.register(new QuestType(
-                        "dig_variety", CoreJobs.EXCAVATION, size(ctx, "dig_variety", 6), event -> event.block() != null)
+                        "dig_variety", CoreJobs.EXCAVATION, size(ctx, "dig_variety"), event -> event.block() != null)
                 .distinctBy(event -> event.block().getType().name()));
         types.register(new QuestType(
                 "dig_tool",
                 CoreJobs.EXCAVATION,
-                size(ctx, "dig_tool", 300),
+                size(ctx, "dig_tool"),
                 event -> CoreQuestsModule.isHeldItem(items, event.tool(), TOOL_ITEM_ID)));
     }
 
     /** Base size from {@code quests.excavation-sizes.<id>} in config.yml. */
-    private static int size(RuneContext ctx, String id, int fallback) {
-        return ctx.plugin().getConfig().getInt("quests.excavation-sizes." + id, fallback);
+    private static int size(RuneContext ctx, String id) {
+        return ctx.plugin().getConfig().getInt("quests.excavation-sizes." + id);
     }
 
     static boolean isCollectBlock(Block block) {
