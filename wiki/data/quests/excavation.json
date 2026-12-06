@@ -1,0 +1,171 @@
+{
+  "job": "excavation",
+  "name": "Excavation",
+  "questMinJobLevel": 1,
+  "questTypes": [
+    {
+      "baseSize": 200,
+      "id": "dig_collect",
+      "name": "Dig sand",
+      "objective": [
+        {
+          "target": 200,
+          "tier": "common"
+        },
+        {
+          "target": 300,
+          "tier": "uncommon"
+        },
+        {
+          "target": 400,
+          "tier": "rare"
+        },
+        {
+          "target": 600,
+          "tier": "epic"
+        },
+        {
+          "target": 1000,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 100,
+      "id": "dig_place",
+      "name": "Dig in a Desert",
+      "objective": [
+        {
+          "target": 100,
+          "tier": "common"
+        },
+        {
+          "target": 150,
+          "tier": "uncommon"
+        },
+        {
+          "target": 200,
+          "tier": "rare"
+        },
+        {
+          "target": 300,
+          "tier": "epic"
+        },
+        {
+          "target": 500,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 6,
+      "id": "dig_variety",
+      "name": "Dig block types",
+      "objective": [
+        {
+          "target": 6,
+          "tier": "common"
+        },
+        {
+          "target": 9,
+          "tier": "uncommon"
+        },
+        {
+          "target": 12,
+          "tier": "rare"
+        },
+        {
+          "target": 18,
+          "tier": "epic"
+        },
+        {
+          "target": 30,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 300,
+      "id": "dig_tool",
+      "name": "Dig with a Copper Shovel",
+      "objective": [
+        {
+          "target": 300,
+          "tier": "common"
+        },
+        {
+          "target": 450,
+          "tier": "uncommon"
+        },
+        {
+          "target": 600,
+          "tier": "rare"
+        },
+        {
+          "target": 900,
+          "tier": "epic"
+        },
+        {
+          "target": 1500,
+          "tier": "legendary"
+        }
+      ]
+    }
+  ],
+  "rerollTokens": {
+    "earnedPerWorldDay": 1,
+    "maxTokens": 3
+  },
+  "tiers": [
+    {
+      "minJobLevel": 1,
+      "multiplier": 1,
+      "name": "Common",
+      "rewardAccountXp": 25,
+      "rewardJobXp": 50,
+      "tier": "common",
+      "weightBase": 100,
+      "weightPerJobLevel": -1.2
+    },
+    {
+      "minJobLevel": 1,
+      "multiplier": 1.5,
+      "name": "Uncommon",
+      "rewardAccountXp": 40,
+      "rewardJobXp": 75,
+      "tier": "uncommon",
+      "weightBase": 60,
+      "weightPerJobLevel": 0
+    },
+    {
+      "minJobLevel": 1,
+      "multiplier": 2,
+      "name": "Rare",
+      "rewardAccountXp": 50,
+      "rewardJobXp": 100,
+      "tier": "rare",
+      "weightBase": 30,
+      "weightPerJobLevel": 0.6
+    },
+    {
+      "minJobLevel": 15,
+      "multiplier": 3,
+      "name": "Epic",
+      "rewardAccountXp": 75,
+      "rewardJobXp": 150,
+      "tier": "epic",
+      "weightBase": 10,
+      "weightPerJobLevel": 0.5
+    },
+    {
+      "minJobLevel": 25,
+      "multiplier": 5,
+      "name": "Legendary",
+      "rewardAccountXp": 125,
+      "rewardJobXp": 250,
+      "tier": "legendary",
+      "weightBase": 5,
+      "weightPerJobLevel": 0.2
+    }
+  ]
+}
