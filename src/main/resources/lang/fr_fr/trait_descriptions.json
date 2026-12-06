@@ -28,6 +28,7 @@
   "rune.trait.magnetite_pickaxe.desc": "Attire les butins à {radius} blocs",
   "rune.trait.geode_pickaxe.desc": "{gems} % de chances d'obtenir des gemmes en plus",
   "rune.trait.ender_pickaxe.desc": "Les butins vont dans ton coffre de l'Ender",
+  "rune.trait.rift.desc": "Sphère {radius}, tunnel {length}, recharge {cooldown} s",
   "rune.trait.sandworm.desc": "Tunnel de {length} blocs, recharge de {cooldown} s",
   "rune.trait.warden_pickaxe.desc": "Sonar automatique, {radius} blocs",
   "rune.trait.starbreaker.desc": "Mine un grand tunnel sans perte de vitesse",

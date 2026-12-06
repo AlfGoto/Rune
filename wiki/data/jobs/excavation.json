@@ -705,6 +705,11 @@
       "level": 25,
       "unlocks": [
         {
+          "id": "rift",
+          "kind": "recipe",
+          "name": "Rift"
+        },
+        {
           "id": "epic",
           "kind": "milestone_cache",
           "name": "Epic"

@@ -53,7 +53,7 @@ public final class SpeedRunesModule implements RuneModule {
                     java.util.stream.Stream.of(
                             "lush_caves", "taiga", "birch_forest", "dappled_forest", "jungle", "swamp",
                             "pale_garden", "end", "crimson_forest", "warped_forest", "savanna", "cherry_grove",
-                            "mineshaft", "deep_dark"),
+                            "mineshaft", "deep_dark", "mushroom_fields"),
                     SHOVEL_PLACES.stream())
             .toList();
 
@@ -110,7 +110,7 @@ public final class SpeedRunesModule implements RuneModule {
         // Affinity: while the player stands in one Place. Pickaxe in cave and mining Places, axe in forest Places.
         for (String place : PLACES) {
             String id = "affinity_" + place;
-            speed.register(
+            speed.registerAffinity(
                     id,
                     (player, block) -> detector.isIn(player, place));
             register(
@@ -128,14 +128,20 @@ public final class SpeedRunesModule implements RuneModule {
         deepstride(ctx, runes, effects, speed);
     }
 
-    /** Every older Affinity also fits shovels; the Excavation Places fit shovels only. */
+    /**
+     * Every older Affinity also fits shovels and hoes (on a hoe: +1 drop chance); the Excavation Places fit
+     * shovels only. Mushroom Fields is a Farming Place: hoes only.
+     */
     private static Set<Fit> affinityFits(String place) {
         if (SHOVEL_PLACES.contains(place)) {
             return Set.of(Fit.SHOVEL);
         }
+        if (place.equals("mushroom_fields")) {
+            return Set.of(Fit.HOE);
+        }
         return FOREST_PLACES.contains(place)
-                ? Set.of(Fit.AXE, Fit.SHOVEL)
-                : Set.of(Fit.PICKAXE, Fit.SHOVEL);
+                ? Set.of(Fit.AXE, Fit.SHOVEL, Fit.HOE)
+                : Set.of(Fit.PICKAXE, Fit.SHOVEL, Fit.HOE);
     }
 
     /**
