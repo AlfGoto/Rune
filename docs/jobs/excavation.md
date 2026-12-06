@@ -134,6 +134,8 @@ Full XP and a Cache roll on every block. Sneaking digs one block (decision #310)
 
 **Panner's Shovel (built, config `traits.panners_shovel.nugget_chance_percent` = 3)**: Rare, diamond tier, Capacity 10. Trait "Gold Panning" / "Orpaillage": breaking natural gravel, sand or red sand has a 3% chance to drop a gold or iron nugget (50/50). The `nugget_chance` Effect stacks like any other (above 100% gives several). Placed and fluid-made blocks and creative breaks give nothing. Excavation 12. Recipe is an Upgrade (it keeps the Prospector's Shovel's Runes), grid `NNN` / `PDG` (3 Raw Nuggets, Prospector's Shovel, diamond, Gem Setting).
 
+**Sirocco Shovel (built, config `tools.momentum`, shared with the Redstone Pickaxe and Breeze Axe)**: Rare, diamond tier, Capacity 10 −2 (8). Haste rises +5% per block in a row (any block), up to +50% at 10 blocks; 2 s without a break resets it. Excavation 11. Recipe is an Upgrade (it keeps the Copper Shovel's Runes), grid `BBB` / `DSG` (3 breeze rods, diamond, Copper Shovel, Gem Setting).
+
 ### Shovel recipes
 Components are shared with every Job (see `mining.md`).
 
