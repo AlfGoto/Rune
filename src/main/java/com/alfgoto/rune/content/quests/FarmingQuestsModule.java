@@ -43,17 +43,24 @@ public final class FarmingQuestsModule implements RuneModule {
         QuestTypeRegistry types = ctx.get(QuestTypeRegistry.class);
         ItemRegistry items = ctx.get(ItemRegistry.class);
         PlaceDetector places = ctx.get(PlaceDetector.class);
-        types.register(new QuestType("farm_collect", CoreJobs.FARMING, 64, event -> isCollectCrop(event.block())));
+        types.register(new QuestType("farm_collect", CoreJobs.FARMING, 64, event -> isCollectCrop(event.block()))
+                .shownAs(Material.CARROT));
         types.register(new QuestType(
-                "farm_place", CoreJobs.FARMING, 40, event -> CoreQuestsModule.isInPlace(places, event, PLACE_ID)));
+                        "farm_place",
+                        CoreJobs.FARMING,
+                        40,
+                        event -> CoreQuestsModule.isInPlace(places, event, PLACE_ID))
+                .shownAs(Material.COCOA_BEANS));
         types.register(new QuestType("farm_variety", CoreJobs.FARMING, 5, event -> event.block() != null)
                 .distinctBy(FarmingQuestsModule::cropKey)
-                .cappedAt(MAX_VARIETY));
+                .cappedAt(MAX_VARIETY)
+                .shownAs(Material.WHEAT));
         types.register(new QuestType(
-                "farm_tool",
-                CoreJobs.FARMING,
-                100,
-                event -> CoreQuestsModule.isHeldItem(items, event.tool(), TOOL_ID)));
+                        "farm_tool",
+                        CoreJobs.FARMING,
+                        100,
+                        event -> CoreQuestsModule.isHeldItem(items, event.tool(), TOOL_ID))
+                .shownAsRuneItem(TOOL_ID));
     }
 
     static boolean isCollectCrop(Block block) {
