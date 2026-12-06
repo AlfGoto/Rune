@@ -50,7 +50,7 @@ public final class NuggetDropListener implements Listener {
         this.random = random;
     }
 
-    // MONITOR: Block Tracking clears its tags at MONITOR too; the module depends on it, so we read the tags first.
+    // MONITOR: Triggers fires RuneBlockBreakEvent before Block Tracking clears its tags, so the tags are still readable.
     @EventHandler(priority = EventPriority.MONITOR)
     public void onBreak(RuneBlockBreakEvent event) {
         Block block = event.block();
