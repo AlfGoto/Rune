@@ -42,7 +42,7 @@ public final class AreaHarvest {
     }
 
     /** The mature crops among the blocks, in the same order. */
-    public static List<Block> matureOnly(Collection<Block> blocks) {
+    private static List<Block> matureOnly(Collection<Block> blocks) {
         List<Block> mature = new ArrayList<>();
         for (Block block : blocks) {
             if (isMature(block)) {
