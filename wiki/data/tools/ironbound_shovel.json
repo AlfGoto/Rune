@@ -56,5 +56,10 @@
       "name": "Flint Spade"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "sappers_shovel",
+      "name": "Sapper's Shovel"
+    }
+  ]
 }
