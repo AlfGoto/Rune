@@ -1,0 +1,46 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 75,
+  "id": "gardeners_trousers",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Gardener's Trousers",
+  "protection": 2,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 5,
+        "id": "leather",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "wheat",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "LLL",
+      "L L",
+      "W W"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "leggings",
+  "toughness": 0,
+  "trait": {
+    "description": "Up to 8% faster movement at 10 charges",
+    "id": "bounty_leggings",
+    "name": "Bounty: moves faster"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 3,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}
