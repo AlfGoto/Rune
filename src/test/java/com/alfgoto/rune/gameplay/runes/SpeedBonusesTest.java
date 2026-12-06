@@ -99,6 +99,33 @@ class SpeedBonusesTest {
     }
 
     @Test
+    void affinityOnAHoeGivesDropChanceInItsPlaceAndNoSpeed() {
+        speed.registerAffinity("affinity_jungle", (p, b) -> b.getType() == Material.COCOA);
+        Effect<?> effect = Effect.builder("affinity_jungle", EffectTriggers.BLOCK_BREAK).does(context -> {});
+        Rune affinity = runes.register(new Rune(
+                new RuneItem("affinity_jungle", Rarity.UNCOMMON, Material.PAPER, "test_rune"),
+                effect.with(10, 10, 3),
+                Set.of(Fit.PICKAXE, Fit.HOE)));
+        ItemStack hoe = items.create(
+                items.register(RuneItem.tool("speed_hoe", Rarity.LEGENDARY, ToolKind.HOE, "test_rune", ToolSpec.DEFAULT)),
+                1);
+        loadout.install(hoe, affinity, 2); // 20%
+        ItemStack pick = pick();
+        loadout.install(pick, affinity, 2);
+        var world = server.addSimpleWorld("w6");
+        var in = world.getBlockAt(0, 64, 0);
+        in.setType(Material.COCOA);
+        var out = world.getBlockAt(1, 64, 0);
+        out.setType(Material.STONE);
+
+        assertEquals(20, speed.hoeDropPercent(hoe, player, in));
+        assertEquals(0, speed.hoeDropPercent(hoe, player, out));
+        assertEquals(0, speed.percent(hoe, player, in)); // no speed on a hoe
+        assertEquals(0, speed.hoeDropPercent(pick, player, in)); // no drops on a pickaxe
+        assertEquals(20, speed.percent(pick, player, in)); // speed on a pickaxe
+    }
+
+    @Test
     void listenerPutsTheBonusOnTheBlockBreakSpeedAndReplacesItEachBlock() {
         speed.register("haste", (p, b) -> true);
         speed.register("specialist_iron", (p, b) -> b.getType() == Material.IRON_ORE);
