@@ -66,6 +66,24 @@ class FusedRelicsTest {
     }
 
     @Test
+    void riftHasTheSphereTheSpeedAndTheTunnel() {
+        assertEquals(Rarity.LEGENDARY, items.get("rift").rarity());
+        assertEquals(2, total("rift", SphereDigListener.EFFECT_ID));
+        assertEquals(1, total("rift", SandwormListener.RIFT_ID));
+        assertEquals(0, total("rift", SandwormListener.EFFECT_ID));
+        assertTrue(total("rift", com.alfgoto.rune.gameplay.runes.HeldTraits.NO_WATER_PENALTY) > 0);
+    }
+
+    @Test
+    void riftIsCraftedFromSandwormAndTidecarverAtLevel25() {
+        CraftingRecipe rift = book.find("rift").orElseThrow();
+        assertEquals(25, rift.level());
+        assertEquals(7, rift.ingredients().size());
+        assertTrue(String.join("", rift.shape()).contains("S"));
+        assertTrue(String.join("", rift.shape()).contains("T"));
+    }
+
+    @Test
     void theRecipesConsumeTheirRelicsAndNeedLevel25() {
         CraftingRecipe worldfeller = book.find("worldfeller").orElseThrow();
         CraftingRecipe grovewarden = book.find("grovewarden").orElseThrow();

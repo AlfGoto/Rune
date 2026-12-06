@@ -41,6 +41,8 @@ final class SandwormListener implements Listener {
 
     /** The Trait flag: on/off. */
     static final String EFFECT_ID = "sandworm";
+    /** The Rift Trait flag (Fused Relic): the same tunnel, 5x5 and longer. */
+    static final String RIFT_ID = "rift";
 
     private final ItemRegistry items;
     private final ToolLoadout loadout;
@@ -48,6 +50,8 @@ final class SandwormListener implements Listener {
     private final Predicate<ItemStack> isBroken;
     private final int length;
     private final long cooldownMillis;
+    private final int riftLength;
+    private final long riftCooldownMillis;
     private final Map<UUID, Long> readyAt = new HashMap<>();
     /** Players whose tunnel is being dug right now: their drops are pulled to the inventory. */
     private final Set<UUID> digging = new HashSet<>();
@@ -58,20 +62,29 @@ final class SandwormListener implements Listener {
             MultiBreak multiBreak,
             Predicate<ItemStack> isBroken,
             int length,
-            double cooldownSeconds) {
+            double cooldownSeconds,
+            int riftLength,
+            double riftCooldownSeconds) {
         this.items = items;
         this.loadout = loadout;
         this.multiBreak = multiBreak;
         this.isBroken = isBroken;
         this.length = length;
         this.cooldownMillis = Math.round(cooldownSeconds * 1000);
+        this.riftLength = riftLength;
+        this.riftCooldownMillis = Math.round(riftCooldownSeconds * 1000);
+    }
+
+    /** Whether the tool is a Rift: its tunnel is 5x5 and longer. */
+    private boolean isRift(Player player, ItemStack tool) {
+        return Stacking.total(RIFT_ID, loadout.sources(tool, player)) > 0;
     }
 
     /** Whether the tool has the tunnel: a right-click on a block must not path it, even on cooldown. */
     boolean hasTunnel(Player player, ItemStack tool) {
         return items.of(tool).isPresent()
                 && !isBroken.test(tool)
-                && Stacking.total(EFFECT_ID, loadout.sources(tool, player)) > 0;
+                && (Stacking.total(EFFECT_ID, loadout.sources(tool, player)) > 0 || isRift(player, tool));
     }
 
     @EventHandler
@@ -99,11 +112,12 @@ final class SandwormListener implements Listener {
                     .color(NamedTextColor.RED)));
             return;
         }
-        List<Block> tunnel = tunnel(player, length);
+        boolean rift = isRift(player, tool);
+        List<Block> tunnel = tunnel(player, rift ? riftLength : length, rift ? 2 : 1);
         if (tunnel.isEmpty()) {
             return; // nothing to dig: no cooldown
         }
-        readyAt.put(player.getUniqueId(), now + cooldownMillis);
+        readyAt.put(player.getUniqueId(), now + (rift ? riftCooldownMillis : cooldownMillis));
         digging.add(player.getUniqueId());
         try {
             multiBreak.breakAll(player, tunnel, held -> items.of(held).isPresent() && !isBroken.test(held));
@@ -126,6 +140,11 @@ final class SandwormListener implements Listener {
      * front of them; an up tunnel starts above the head, a down tunnel under the feet.
      */
     static List<Block> tunnel(Player player, int length) {
+        return tunnel(player, length, 1);
+    }
+
+    /** Like {@link #tunnel(Player, int)} with a square that reaches {@code radius} blocks from the center. */
+    static List<Block> tunnel(Player player, int length, int radius) {
         BlockFace face = lookFace(player.getEyeLocation().getDirection());
         Block feet = player.getLocation().getBlock();
         Block start = face.getModY() == 0 ? feet.getRelative(BlockFace.UP) : feet;
@@ -138,7 +157,7 @@ final class SandwormListener implements Listener {
             if (isShovelBlock(center)) {
                 blocks.add(center);
             }
-            blocks.addAll(TunnelScan.square(center, face, SandwormListener::isShovelBlock));
+            blocks.addAll(TunnelScan.square(center, face, radius, SandwormListener::isShovelBlock));
         }
         return blocks;
     }

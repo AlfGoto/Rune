@@ -607,6 +607,11 @@ traits:
   sandworm:
     length: 16
     cooldown_seconds: 20
+  # Rift (Excavation Fused Relic): right-click digs a 5x5 tunnel of length blocks, cooldown in seconds. The sphere
+  # is traits.tidecarver.radius.
+  rift:
+    length: 24
+    cooldown_seconds: 20
   # Evoker's Hatchet: line length (blocks), cap on the blocks of each tree the line fells, cooldown (seconds)
   evokers_hatchet:
     range: 12
