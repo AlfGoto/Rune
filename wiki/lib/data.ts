@@ -73,7 +73,7 @@ export type RuneVariant = {
   name: string;
   fits: string[];
   subject: string;
-  subjectType: "ore" | "wood" | "place" | "biome";
+  subjectType: "ore" | "wood" | "block" | "place" | "biome";
 };
 
 export type Rune = {
