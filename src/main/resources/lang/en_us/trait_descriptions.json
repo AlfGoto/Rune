@@ -39,6 +39,7 @@
   "rune.trait.fulgurite_shovel.desc": "{affinity}% faster there, {thunder}% in storms, lightning-proof",
   "rune.trait.flint_spade.desc": "{fortune}% extra drop chance, {slower}% slower",
   "rune.trait.ironbound_shovel.desc": "{durability} durability",
+  "rune.trait.beach_shovel.desc": "{affinity}% faster there, full speed in water",
   "rune.trait.sappers_shovel.desc": "{sturdy}% less durability use, {slower}% slower digging",
   "rune.trait.stone_spade.desc": "Digs {faster}% faster, {durability} durability",
   "rune.trait.flint_hoe.desc": "{fortune}% extra drop chance, {slower}% slower",

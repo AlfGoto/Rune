@@ -158,6 +158,8 @@
   "rune.trait.fulgurite_shovel": "Affinity: Desert + Badlands · lightning immunity · faster in thunderstorms",
   "rune.item.ironbound_shovel": "Ironbound Shovel",
   "rune.trait.ironbound_shovel": "Plain · very durable",
+  "rune.item.beach_shovel": "Beach Shovel",
+  "rune.trait.beach_shovel": "Affinity: Beach · Dolphin's Grace in water",
   "rune.item.sappers_shovel": "Sapper's Shovel",
   "rune.trait.sappers_shovel": "Nearly unbreakable · digs slowly",
   "rune.trait.flint_spade": "Chance of +1 drop · digs slower",

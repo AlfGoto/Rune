@@ -158,6 +158,8 @@
   "rune.trait.fulgurite_shovel": "Affinité : Désert + Badlands · insensible à la foudre · plus rapide pendant les orages",
   "rune.item.ironbound_shovel": "Pelle cerclée de fer",
   "rune.trait.ironbound_shovel": "Simple · très durable",
+  "rune.item.beach_shovel": "Pelle des plages",
+  "rune.trait.beach_shovel": "Affinité : Plage · Grâce du dauphin dans l'eau",
   "rune.item.sappers_shovel": "Pelle de sapeur",
   "rune.trait.sappers_shovel": "Presque incassable · creuse lentement",
   "rune.trait.flint_spade": "Chance de +1 butin · creuse plus lentement",

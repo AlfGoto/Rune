@@ -47,7 +47,7 @@ _Avoid_: Foraging, Lumberjack
 
 **Account Level** — Level derived from Account XP. Sets Rune Capacity up to a cap.
 
-**Vanilla XP** — Minecraft's own green experience bar. Not used for Job progression. Spent on repairing Rune gear and some Evolutions. Vanilla enchanting does not exist in Rune.
+**Vanilla XP** — Minecraft's own green experience bar. Not used for Job progression. Spent on repairing Rune gear (a small fixed cost per Repair Kit at the anvil; the Mending Rune also turns picked-up XP into durability) and some Evolutions. Vanilla enchanting does not exist in Rune.
 
 ## Runes
 
@@ -142,7 +142,9 @@ _Avoid_: skill tree (Job Levels never give passive stats)
 
 **Blueprint** — An item that unlocks the recipe for a craftable Legendary Rune Tool or Rune Armor piece (not a Relic). Each Blueprint has its own source: a guaranteed Job Level milestone, structure chests, a vault, or a Quest reward. The player right-clicks it to use it: the recipe is unlocked for good and the Blueprint is consumed. Its id is its recipe's id. It looks like a parchment sheet with an ink drawing of the item it unlocks.
 
-**Broken** — State of a Rune Tool at 0 durability: unusable but keeps its Runes. Repaired at an anvil.
+**Broken** — State of a Rune Tool at 0 durability: unusable but keeps its Runes. Repaired at an anvil. Repair Runes (Mending, Renewal) never repair a Broken item.
+
+**Repair Kit** (FR: Kit de réparation) — The item that repairs Rune Tools and Rune Armor at the anvil, in place of the vanilla repair material: each Repair Kit restores a share of max durability, for a small fixed vanilla XP cost that never grows (no "Too Expensive!"). Crafted from materials of several Jobs (a diamond, an Amber, a golden carrot, pale oak logs) and found in Rune Caches. The vanilla repair material (planks, leather) only repairs Common Rune gear.
 
 **Locked Gear** — Any vanilla stone, iron, gold, diamond or netherite tool or weapon, and all vanilla armor (leather included). Can't be crafted or used. Vanilla wooden tools remain craftable and usable but have no Capacity.
 _Avoid_: Locked Tool (old name, too narrow now that armor is included)
