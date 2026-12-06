@@ -1,4 +1,15 @@
 {
+  "rune.item.specialist_dirt": "Spécialiste : Terre",
+  "rune.item.specialist_sand": "Spécialiste : Sable",
+  "rune.item.specialist_gravel": "Spécialiste : Gravier",
+  "rune.item.specialist_clay": "Spécialiste : Argile",
+  "rune.item.specialist_snow": "Spécialiste : Neige",
+  "rune.item.specialist_block.desc": "Mine {value} % plus vite : {target}",
+  "rune.target.block.dirt": "terre et herbe",
+  "rune.target.block.sand": "sable",
+  "rune.target.block.gravel": "gravier",
+  "rune.target.block.clay": "argile",
+  "rune.target.block.snow": "neige",
   "rune.item.tunnel": "Galerie",
   "rune.item.tunnel.desc": "Creuse une galerie de {width}×{height}"
 }

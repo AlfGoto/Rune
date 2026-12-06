@@ -136,6 +136,8 @@ Full XP and a Cache roll on every block. Sneaking digs one block (decision #310)
 
 **Beach Shovel (built)**: Uncommon, iron tier, Capacity 6. Excavation 6. Affinity: Beach (same value as an Affinity Rune at Rank 1, `runes.speed.affinity.per-rank`) and Dolphin's Grace in water (the `water_stride` Trait: water does not slow swimming; same Trait as the Mangrove Axe). Both work while the shovel is in the main hand. Grid (Claude's layout): `SNS` / `SES` / `EH ` (S = sand, N = nautilus shell, E = Seashell, H = Reinforced Handle).
 
+**Fulgurite Shovel (built, `FulguriteShovelModule`, config `traits.fulgurite_shovel.thunder_percent` = 30)**: Rare, diamond tier, Capacity 10, Excavation 13. Trait: the Affinity: Desert effect (Desert + Badlands Place, Rank 1 value), **lightning immunity** (no lightning damage and no fire while it is in the main hand and not Broken) and **+30% digging speed while the world has a thunderstorm**. Recipe grid `FFF` / `RDR` / ` G ` (3 Fulgurites, 2 lightning rods, 1 diamond, Gem Setting).
+
 **Sapper's Shovel (built, config `traits.sappers_shovel`)**: Epic, diamond tier, Capacity 14 +3 (17). Trait: Sturdy 95% (`sturdy_percent`, nearly unbreakable) and 20% slower (`slower_percent`), same numbers as the Heartwood Axe. Excavation 18. Recipe is an Upgrade (it keeps the Ironbound Shovel's Runes), grid `DPD` / `TSP` (2 diamond blocks, 2 Abyssal Plates, totem of undying, Ironbound Shovel).
 
 **Sirocco Shovel (built, config `tools.momentum`, shared with the Redstone Pickaxe and Breeze Axe)**: Rare, diamond tier, Capacity 10 −2 (8). Haste rises +5% per block in a row (any block), up to +50% at 10 blocks; 2 s without a break resets it. Excavation 11. Recipe is an Upgrade (it keeps the Copper Shovel's Runes), grid `BBB` / `DSG` (3 breeze rods, diamond, Copper Shovel, Gem Setting).
@@ -176,6 +178,8 @@ Generic Runes already fit shovels: Haste, Sturdy, Fortune, Magnet, Smelt, Cache 
 | Dig Dash / Bond fouisseur *(Active)* | Rare | 3 | Dash to the nearest visible shovel block, range 8/12/16, cooldown 20 s | shovel |
 | Tunnel / Galerie | Epic | 3 | Digs 1×2, 2×2, 3×3 | shovel |
 | Great Dig / Grand creusement *(Active)* | Legendary | 3 | Digs a sphere of radius 2 / 3 / 4, cooldown 90 → 30 s | shovel |
+
+**Specialist: <block> (built, `ExcavationRunesModule`)**: 5 Runes (dirt, sand, gravel, clay, snow), same numbers as Specialist: <ore> (`runes.speed.specialist`). Dirt covers dirt, grass block, coarse dirt, podzol, rooted dirt and mycelium; sand covers sand and red sand; snow covers snow layers and snow blocks.
 
 Affinity (decided, #332): every Affinity Rune fits shovels too. New Places: **Beach** (beach, snowy beach), **Desert** (desert + the badlands biomes), **Frozen Peaks**, **Soul Sand Valley**. Their Affinity fits shovels only.
 

@@ -99,6 +99,7 @@ class RuneConfigTest {
                   mastery:
                     pickaxe-actions: 100
                     axe-actions: 200
+                    hoe-actions: 400
                     max-bonus: 0.5
                   copper:
                     blocks-per-stage: 150
@@ -166,6 +167,7 @@ class RuneConfigTest {
         assertEquals(List.of(0.0, 0.0, 1.0, 2.0, 4.0), c.armor().toughnessByRarity());
         assertEquals(100, c.tools().pickaxeMasteryActions());
         assertEquals(200, c.tools().axeMasteryActions());
+        assertEquals(400, c.tools().hoeMasteryActions());
         assertEquals(0.5, c.tools().masteryMaxBonus());
         assertEquals(new TraitConfig(150, 24, 40, 8, 1.5, -3), c.traits());
         assertEquals(List.of(1.0, 2.0, 3.5), c.tools().speedByTier());
@@ -284,6 +286,7 @@ class RuneConfigTest {
                   mastery:
                     pickaxe-actions: 500
                     axe-actions: 1000
+                    hoe-actions: 2000
                     max-bonus: 0.75
                   copper:
                     blocks-per-stage: 300
@@ -349,7 +352,7 @@ class RuneConfigTest {
     @Test
     void missingValuesLogAndFallBack() throws Exception {
         RuneConfig c = load("");
-        assertEquals(69, errors.size()); // includes the missing armor.rhythm section
+        assertEquals(70, errors.size()); // includes the missing armor.rhythm section
         assertEquals(RhythmConfig.defaults(), c.rhythm());
         assertTrue(errors.stream().anyMatch(e -> e.contains("vanilla-overrides.book-cache-rarity")));
         assertEquals(TraitConfig.defaults(), c.traits());
@@ -464,6 +467,7 @@ class RuneConfigTest {
                   mastery:
                     pickaxe-actions: 500
                     axe-actions: 1000
+                    hoe-actions: 2000
                     max-bonus: 0.75
                   copper:
                     blocks-per-stage: 300

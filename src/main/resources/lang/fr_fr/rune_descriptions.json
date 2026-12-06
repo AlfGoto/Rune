@@ -17,7 +17,7 @@
   "rune.item.leaf_fall.desc": "Casser une bûche fait tomber les feuilles dans {value} blocs",
   "rune.item.orchard.desc": "{value} % de pommes et pousses en plus des feuilles",
   "rune.item.canopy_stride.desc": "Te déplace {value} % plus vite sur les feuilles et les bûches",
-  "rune.item.replant.desc": "Plante une pousse là où un arbre abattu se dressait",
+  "rune.item.replant.desc": "Replante les arbres abattus et les cultures (1 graine)",
   "rune.item.tree_dash.desc": "Bondis vers la bûche visée, {value} blocs. Recharge {cooldown} s",
   "rune.item.treefeller.desc": "Abat un arbre, jusqu'à {value} blocs",
   "rune.item.boomerang.desc": "Lance la hache à {value} blocs : casse une bûche",

@@ -152,6 +152,8 @@
   "rune.item.stone_spade": "Stone Spade",
   "rune.item.prospectors_shovel": "Prospector's Shovel",
   "rune.trait.prospectors_shovel": "Finds more Finds",
+  "rune.item.fulgurite_shovel": "Fulgurite Shovel",
+  "rune.trait.fulgurite_shovel": "Affinity: Desert + Badlands · lightning immunity · faster in thunderstorms",
   "rune.item.ironbound_shovel": "Ironbound Shovel",
   "rune.trait.ironbound_shovel": "Plain · very durable",
   "rune.item.beach_shovel": "Beach Shovel",

@@ -132,7 +132,11 @@ public final class GearExporter implements WikiExporter {
                 return json;
             }
             json.addProperty("enabled", true);
-            json.addProperty("counts", stats.kind() == ToolKind.PICKAXE ? "ores mined" : "logs cut");
+            json.addProperty("counts", switch (stats.kind()) {
+                case PICKAXE -> "ores mined";
+                case HOE -> "crops harvested";
+                default -> "logs cut";
+            });
             json.addProperty("actionsPerCapacity", per);
             json.addProperty("maxBonus", mastery.maxBonus(stats.capacity()));
             return json;
