@@ -36,7 +36,6 @@
   "rune.trait.prospectors_shovel.desc": "+{chance}% Find chance",
   "rune.trait.flint_spade.desc": "{fortune}% extra drop chance, {slower}% slower",
   "rune.trait.ironbound_shovel.desc": "{durability} durability",
-  "rune.trait.amber_shovel.desc": "{affinity}% faster there, immune to poison",
   "rune.trait.stone_spade.desc": "Digs {faster}% faster, {durability} durability",
   "rune.trait.flint_hoe.desc": "{fortune}% extra drop chance, {slower}% slower",
   "rune.trait.stone_hoe.desc": "{faster}% faster on hoe blocks and crops, {durability} dur.",
