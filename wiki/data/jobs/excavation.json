@@ -660,6 +660,11 @@
       "level": 10,
       "unlocks": [
         {
+          "id": "amber_shovel",
+          "kind": "recipe",
+          "name": "Amber Shovel"
+        },
+        {
           "id": "uncommon",
           "kind": "milestone_cache",
           "name": "Uncommon"
