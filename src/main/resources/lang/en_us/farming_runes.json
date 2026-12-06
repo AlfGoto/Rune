@@ -1,3 +1,5 @@
 {
-  "rune.item.bloom": "Rune of Bloom"
+  "rune.item.bloom": "Rune of Bloom",
+  "rune.item.sweep": "Sweep",
+  "rune.item.sweep.desc": "Also harvests the mature crops around: {size}×{size}"
 }

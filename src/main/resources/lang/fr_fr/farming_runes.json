@@ -1,3 +1,5 @@
 {
-  "rune.item.bloom": "Rune de Floraison"
+  "rune.item.bloom": "Rune de Floraison",
+  "rune.item.sweep": "Fauchage",
+  "rune.item.sweep.desc": "Récolte aussi les cultures mûres autour : {size}×{size}"
 }
