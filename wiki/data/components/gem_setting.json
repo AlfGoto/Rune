@@ -110,6 +110,10 @@
       "name": "Mangrove Axe"
     },
     {
+      "id": "nether_hoe",
+      "name": "Nether Hoe"
+    },
+    {
       "id": "ocean_hoe",
       "name": "Ocean Hoe"
     },

@@ -728,6 +728,16 @@
       ]
     },
     {
+      "level": 14,
+      "unlocks": [
+        {
+          "id": "nether_hoe",
+          "kind": "recipe",
+          "name": "Nether Hoe"
+        }
+      ]
+    },
+    {
       "level": 15,
       "unlocks": [
         {
