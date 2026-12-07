@@ -69,8 +69,9 @@ public final class DowserShovelListener {
 
     void tick() {
         for (Player player : plugin.getServer().getOnlinePlayers()) {
-            // A dig in creative drops no Find (FindDropListener), so nothing may glow.
-            if (player.getGameMode() == GameMode.CREATIVE) {
+            // A dig in creative drops no Find (FindDropListener) and spectators cannot dig: nothing may glow.
+            GameMode mode = player.getGameMode();
+            if (mode == GameMode.CREATIVE || mode == GameMode.SPECTATOR) {
                 continue;
             }
             ItemStack tool = player.getInventory().getItemInMainHand();
