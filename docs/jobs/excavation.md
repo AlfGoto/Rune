@@ -142,6 +142,8 @@ Full XP and a Cache roll on every block. Sneaking digs one block (decision #310)
 
 **Fulgurite Shovel (built, `FulguriteShovelModule`, config `traits.fulgurite_shovel.thunder_percent` = 30)**: Rare, diamond tier, Capacity 10, Excavation 13. Trait: the Affinity: Desert effect (Desert + Badlands Place, Rank 1 value), **lightning immunity** (no lightning damage and no fire while it is in the main hand and not Broken) and **+30% digging speed while the world has a thunderstorm**. Recipe grid `FFF` / `RDR` / ` G ` (3 Fulgurites, 2 lightning rods, 1 diamond, Gem Setting).
 
+**Soul Shovel (built, `SoulShovelModule`, `SoulStrideTask`)**: Epic, diamond tier, Capacity 14. Trait: Affinity Soul Sand Valley (Rank 1 value, `runes.speed.affinity.per-rank`) and **never slowed on soul sand and soul soil** (`soul_stride` binding: while it is in the main hand and not Broken, standing on soul sand or soul soil sets movement efficiency to 1, checked every 2 ticks). Excavation 18. Grid `SSS` / `PUP` / `DUD` (3 Crystallized Souls, 2 Abyssal Plates, 2 soul sand, 2 diamond blocks; the recipe says 4 soul sand but 11 items do not fit 9 cells, same trim as the Rift).
+
 **Sapper's Shovel (built, config `traits.sappers_shovel`)**: Epic, diamond tier, Capacity 14 +3 (17). Trait: Sturdy 95% (`sturdy_percent`, nearly unbreakable) and 20% slower (`slower_percent`), same numbers as the Heartwood Axe. Excavation 18. Recipe is an Upgrade (it keeps the Ironbound Shovel's Runes), grid `DPD` / `TSP` (2 diamond blocks, 2 Abyssal Plates, totem of undying, Ironbound Shovel).
 
 **Sirocco Shovel (built, config `tools.momentum`, shared with the Redstone Pickaxe and Breeze Axe)**: Rare, diamond tier, Capacity 10 −2 (8). Haste rises +5% per block in a row (any block), up to +50% at 10 blocks; 2 s without a break resets it. Excavation 11. Recipe is an Upgrade (it keeps the Copper Shovel's Runes), grid `BBB` / `DSG` (3 breeze rods, diamond, Copper Shovel, Gem Setting).
@@ -163,7 +165,7 @@ Components are shared with every Job (see `mining.md`).
 | Panner's | Prospector's + 3 Raw Nuggets + 1 diamond + Gem Setting |
 | Sirocco | Copper + 3 breeze rods + 1 diamond + Gem Setting |
 | Sapper's | Ironbound + 2 Abyssal Plates + 2 diamond blocks + 1 totem of undying |
-| Soul | 3 Crystallized Souls + 4 soul sand + 2 Abyssal Plates + 2 diamond blocks |
+| Soul | 3 Crystallized Souls + 4 soul sand + 2 Abyssal Plates + 2 diamond blocks (built with 2 soul sand: 4 do not fit a 3×3 grid) |
 | Excavator | Sirocco + 2 Abyssal Plates + 1 sticky piston + 2 diamond blocks |
 | Dowser's | Panner's + 3 Fossils + Echo Lens + 2 diamond blocks |
 | Gaia's | Beach + Amber + Fulgurite + Frost + Soul + Legendary Core + 2 beacons + 1 emerald block |

@@ -37,6 +37,7 @@
   "rune.trait.prospectors_shovel.desc": "+{chance} % de chance de Trouvaille",
   "rune.trait.panners_shovel.desc": "Gravier et sable donnent une pépite ({chance} %)",
   "rune.trait.fulgurite_shovel.desc": "{affinity} % plus vite là-bas, {thunder} % en orage, anti-foudre",
+  "rune.trait.soul_shovel.desc": "{affinity} % plus vite là-bas, jamais ralenti par le sable des âmes",
   "rune.trait.flint_spade.desc": "{fortune} % de butin en plus, {slower} % plus lent",
   "rune.trait.ironbound_shovel.desc": "{durability} de durabilité",
   "rune.trait.beach_shovel.desc": "{affinity} % plus vite là-bas, pleine vitesse dans l'eau",

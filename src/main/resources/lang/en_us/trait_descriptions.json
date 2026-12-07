@@ -37,6 +37,7 @@
   "rune.trait.prospectors_shovel.desc": "+{chance}% Find chance",
   "rune.trait.panners_shovel.desc": "Gravel and sand drop a nugget {chance}% of the time",
   "rune.trait.fulgurite_shovel.desc": "{affinity}% faster there, {thunder}% in storms, lightning-proof",
+  "rune.trait.soul_shovel.desc": "{affinity}% faster there, never slowed by soul sand",
   "rune.trait.flint_spade.desc": "{fortune}% extra drop chance, {slower}% slower",
   "rune.trait.ironbound_shovel.desc": "{durability} durability",
   "rune.trait.beach_shovel.desc": "{affinity}% faster there, full speed in water",
