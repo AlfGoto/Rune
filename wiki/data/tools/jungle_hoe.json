@@ -49,7 +49,7 @@
   "speed": 8,
   "toolType": "hoe",
   "trait": {
-    "description": "10% faster there, 50% extra cocoa/bamboo",
+    "description": "10% extra crop, 50% extra cocoa/bamboo",
     "id": "jungle_hoe",
     "name": "Affinity: Jungle · extra cocoa and bamboo"
   },
