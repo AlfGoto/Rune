@@ -20,7 +20,7 @@ class CacheDropsTest {
     }
 
     @Test
-    void wheatHarvestDropsACacheOneTimeInTwoThousand() {
+    void wheatChanceIsOneIn2000() {
         assertEquals(1.0 / 2000, drops.chance(1), 1e-12); // Farming: wheat = 1 XP
         assertEquals(1.0 / 4000, drops.chance(0.5), 1e-12); // beetroot, cocoa, berries
     }
