@@ -1,0 +1,64 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "mushroom_hoe",
+  "job": "farming",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 2000,
+    "counts": "crops harvested",
+    "enabled": true,
+    "maxBonus": 10
+  },
+  "name": "Mushroom Hoe",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 3,
+        "id": "red_mushroom_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "PDP",
+      "DH "
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "hoe",
+  "trait": {
+    "description": "10% faster there, Night Vision underground",
+    "id": "mushroom_hoe",
+    "name": "Affinity: Mushroom Fields · Night Vision underground"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}

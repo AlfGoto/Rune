@@ -693,6 +693,16 @@
       ]
     },
     {
+      "level": 18,
+      "unlocks": [
+        {
+          "id": "mushroom_hoe",
+          "kind": "recipe",
+          "name": "Mushroom Hoe"
+        }
+      ]
+    },
+    {
       "level": 20,
       "unlocks": [
         {
