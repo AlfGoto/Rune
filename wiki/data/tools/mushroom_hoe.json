@@ -50,7 +50,7 @@
   "speed": 12,
   "toolType": "hoe",
   "trait": {
-    "description": "10% faster there, Night Vision underground",
+    "description": "10% +1 drop chance, Night Vision underground",
     "id": "mushroom_hoe",
     "name": "Affinity: Mushroom Fields · Night Vision underground"
   },

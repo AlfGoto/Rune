@@ -160,6 +160,7 @@ Components are shared with every Job (see `mining.md`). **No custom Find items: 
 ### Mushroom Hoe details (decided in #390)
 - "Underground" = no sky light at the player's block (no other Trait defines it).
 - Night Vision is renewed every 10 ticks while the hoe is in the main hand and unbroken, and removed on the surface. A longer Night Vision (potion, beacon) is never replaced.
+- The Nether and the End have no sky light, so the hoe gives Night Vision there too (kept on purpose).
 - Recipe grid: `MMM / PDP / DH ` (M red mushroom block, P Abyssal Plate, D diamond block, H Reinforced Handle).
 
 ## Farming Runes
