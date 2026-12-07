@@ -21,6 +21,7 @@ import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerEffects;
+import com.alfgoto.rune.gameplay.playerrunes.PlayerRunesModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.text.Rarity;
@@ -45,6 +46,7 @@ public final class DowsersShovelModule implements RuneModule {
                 ItemsModule.class,
                 CraftingModule.class,
                 RunesModule.class,
+                PlayerRunesModule.class,
                 BlockTrackingModule.class,
                 CoreItemsModule.class,
                 CoreJobsModule.class,
@@ -61,8 +63,7 @@ public final class DowsersShovelModule implements RuneModule {
         items.register(RuneItem.tool(
                 "dowsers_shovel", Rarity.EPIC, ToolKind.SHOVEL, "dowsers_shovel",
                 ToolSpec.DEFAULT.withTrait("dowsers_shovel", 0, TraitBinding.always(DowserShovelListener.ID, radius))
-                        .described("radius", radius)
-                        .described("interval", interval)));
+                        .described("radius", radius)));
 
         ctx.get(RecipeBook.class).register(new CraftingRecipe("dowsers_shovel",
                 ctx.get(JobRegistry.class).registry().get("excavation"), 22, "dowsers_shovel", 1,

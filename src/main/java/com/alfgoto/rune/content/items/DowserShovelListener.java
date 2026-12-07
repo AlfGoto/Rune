@@ -12,6 +12,7 @@ import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
+import org.bukkit.GameMode;
 import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
@@ -68,6 +69,10 @@ public final class DowserShovelListener {
 
     void tick() {
         for (Player player : plugin.getServer().getOnlinePlayers()) {
+            // A dig in creative drops no Find (FindDropListener), so nothing may glow.
+            if (player.getGameMode() == GameMode.CREATIVE) {
+                continue;
+            }
             ItemStack tool = player.getInventory().getItemInMainHand();
             if (tool == null || items.of(tool).isEmpty() || isBroken.test(tool)) {
                 continue;

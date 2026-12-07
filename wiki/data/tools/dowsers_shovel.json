@@ -48,7 +48,7 @@
   "speed": 12,
   "toolType": "shovel",
   "trait": {
-    "description": "Blocks within 8 that drop a Find glow",
+    "description": "Blocks within 8 blocks that drop a Find glow",
     "id": "dowsers_shovel",
     "name": "Dowsing"
   },
