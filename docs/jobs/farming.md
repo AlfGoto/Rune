@@ -157,6 +157,12 @@ Components are shared with every Job (see `mining.md`). **No custom Find items: 
 | Horn of Plenty (Blueprint) | Cornucopia Hoe + Legendary Core + 2 beacons + 2 netherite blocks + 1 enchanted golden apple |
 | Eden (Fused) | Harvest Moon + Verdant Heart + 2 Legendary Cores + 4 netherite blocks + 2 beacons + 1 heavy core + 1 enchanted golden apple |
 
+### Mushroom Hoe details (decided in #390)
+- "Underground" = no sky light at the player's block (no other Trait defines it).
+- Night Vision is renewed every 10 ticks while the hoe is in the main hand and unbroken, and removed on the surface. A longer Night Vision (potion, beacon) is never replaced.
+- The Nether and the End have no sky light, so the hoe gives Night Vision there too (kept on purpose).
+- Recipe grid: `MMM / PDP / DH ` (M red mushroom block, P Abyssal Plate, D diamond block, H Reinforced Handle).
+
 ## Farming Runes
 Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fortune, Magnet, Smelt, Cache Hunter. Silk Touch does not fit hoes (nothing to change on crops). Fortune and Smelt only work on a mature crop (the `placed` check is replaced by the growth rule above). A bone-meal crop (tag `grown-bonemeal`) gets neither, like its ×0.25 XP. Haste speeds up the hoe blocks and slow crops (see Scope). The Gourd Cleaver takes the axe Fits.
 
