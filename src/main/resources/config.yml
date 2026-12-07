@@ -364,6 +364,8 @@ structure-loot:
   - {table: "minecraft:chests/abandoned_camp_secret_chest", item: creaking_axe, chance: 0.002, job: woodcutting, min-level: 25, structure: abandoned_camp_pale_garden}
   - {table: "minecraft:chests/abandoned_camp_secret_chest", blueprint: crown_of_the_grove, chance: 0.01, job: woodcutting, min-level: 20}
   - {table: "minecraft:chests/abandoned_camp_common_chest", item: creaking_axe, chance: 0.0005, job: woodcutting, min-level: 25, structure: abandoned_camp_pale_garden}
+  # Verdant Heart (Farming Relic): jungle temple chests (docs/jobs/farming.md)
+  - {table: "minecraft:chests/jungle_temple", item: verdant_heart, chance: 0.02, job: farming, min-level: 25}
   # Test entries: no vanilla chest uses this key, so only /rune debug loot-chest rune:test_chest gives them.
   - {table: "rune:test_chest", item: test_item, chance: 1.0, job: mining, min-level: 25}
   - {table: "rune:test_chest", blueprint: test_blueprint, chance: 1.0, job: mining, min-level: 25}
@@ -719,6 +721,14 @@ traits:
     radius: 16
     interval-seconds: 10
     seconds: 8
+  # Verdant Heart (Farming Relic): while held, every interval_seconds all crops within radius grow one stage
+  # (x0.25 XP). height = blocks up and down, max_blocks = crops per pulse, max_height = tallest cane/cactus stack.
+  verdant_heart:
+    radius: 5
+    interval_seconds: 10
+    height: 2
+    max_blocks: 400
+    max_height: 3
   # Worldheart (Fused Relic): ping-radius = sonar radius in blocks around every ore the player mines,
   # seconds = how long that outline stays, pull-radius = range of the right-click that pulls outlined ores,
   # cooldown-seconds = time between two pulls (no cooldown when no outlined ore is in range)
