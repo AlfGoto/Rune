@@ -6,8 +6,6 @@ import java.util.function.Predicate;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
-import org.bukkit.block.data.Ageable;
-import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.Levelled;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -45,7 +43,7 @@ public final class FrostWalkerListener implements Listener {
         return (int) Math.floor(loadout.total(tool, FROST_WALKER));
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void onMove(PlayerMoveEvent event) {
         Location to = event.getTo();
         if (to == null || event.getFrom().getBlock().equals(to.getBlock())) {
@@ -77,10 +75,7 @@ public final class FrostWalkerListener implements Listener {
                 || !block.getRelative(0, 1, 0).getType().isAir()) {
             return;
         }
-        BlockData ice = Material.FROSTED_ICE.createBlockData();
-        if (ice instanceof Ageable age) {
-            age.setAge(0);
-        }
-        block.setBlockData(ice, false);
+        // Frosted ice starts at age 0 by default, so it melts on its own.
+        block.setType(Material.FROSTED_ICE, false);
     }
 }
