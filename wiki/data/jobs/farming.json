@@ -656,6 +656,11 @@
       "level": 10,
       "unlocks": [
         {
+          "id": "jungle_hoe",
+          "kind": "recipe",
+          "name": "Jungle Hoe"
+        },
+        {
           "id": "uncommon",
           "kind": "milestone_cache",
           "name": "Uncommon"

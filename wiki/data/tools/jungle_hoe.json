@@ -1,0 +1,63 @@
+{
+  "capacity": 10,
+  "category": "standard",
+  "durability": 1561,
+  "harvestTier": "diamond",
+  "id": "jungle_hoe",
+  "job": "farming",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 2000,
+    "counts": "crops harvested",
+    "enabled": true,
+    "maxBonus": 7
+  },
+  "name": "Jungle Hoe",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gem_setting",
+        "name": "Gem Setting",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "bamboo_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "diamond",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "jungle_log",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "BBB",
+      "LGL",
+      " D "
+    ]
+  },
+  "runeSlots": 3,
+  "speed": 8,
+  "toolType": "hoe",
+  "trait": {
+    "description": "10% faster there, 50% extra cocoa/bamboo",
+    "id": "jungle_hoe",
+    "name": "Affinity: Jungle · extra cocoa and bamboo"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 10,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}
