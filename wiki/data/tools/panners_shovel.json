@@ -62,5 +62,10 @@
       "name": "Prospector's Shovel"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "dowsers_shovel",
+      "name": "Dowser's Shovel"
+    }
+  ]
 }

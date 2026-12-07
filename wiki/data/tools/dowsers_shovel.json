@@ -1,0 +1,67 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "dowsers_shovel",
+  "job": "excavation",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Dowser's Shovel",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "echo_lens",
+        "name": "Echo Lens",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "fossil",
+        "name": "Fossil",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "panners_shovel",
+        "name": "Panner's Shovel",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "FFF",
+      "PLD",
+      " D "
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "shovel",
+  "trait": {
+    "description": "Blocks within 8 that drop a Find glow",
+    "id": "dowsers_shovel",
+    "name": "Dowsing"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 22,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "panners_shovel",
+      "name": "Panner's Shovel"
+    }
+  ],
+  "upgradesInto": []
+}

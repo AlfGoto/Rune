@@ -767,6 +767,16 @@
       ]
     },
     {
+      "level": 22,
+      "unlocks": [
+        {
+          "id": "dowsers_shovel",
+          "kind": "recipe",
+          "name": "Dowser's Shovel"
+        }
+      ]
+    },
+    {
       "level": 25,
       "unlocks": [
         {
