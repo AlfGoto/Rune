@@ -1,5 +1,5 @@
 {
   "rune.item.desert_hoe": "Desert Hoe",
   "rune.trait.desert_hoe": "Affinity: Desert + Badlands · cacti do not hurt",
-  "rune.trait.desert_hoe.desc": "{affinity}% faster there, cacti do not hurt"
+  "rune.trait.desert_hoe.desc": "{affinity}% +1 drop there, cacti do not hurt"
 }
