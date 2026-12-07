@@ -10,6 +10,8 @@
   "rune.target.block.gravel": "gravier",
   "rune.target.block.clay": "argile",
   "rune.target.block.snow": "neige",
+  "rune.item.prospector": "Prospecteur",
+  "rune.item.prospector.desc": "+{value} % de chance de Trouvaille",
   "rune.item.tunnel": "Galerie",
   "rune.item.tunnel.desc": "Creuse une galerie de {width}×{height}"
 }
