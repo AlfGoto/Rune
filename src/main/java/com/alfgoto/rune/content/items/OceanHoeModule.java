@@ -26,7 +26,7 @@ import org.bukkit.Material;
 /**
  * The Ocean Hoe (docs/jobs/farming.md): Rare, diamond tier, Capacity 10. Trait: Affinity Ocean (on a hoe, +1 drop
  * chance in the Ocean Place) and no underwater mining penalty while held. Recipe (Farming 12): 3 dried kelp blocks
- * + 2 sea pickles + 1 diamond + Gem Setting (the grid is proposed).
+ * + 2 sea pickles + 1 diamond + Gem Setting (the grid is a small decision by Claude).
  */
 @AutoService(RuneModule.class)
 public final class OceanHoeModule implements RuneModule {
