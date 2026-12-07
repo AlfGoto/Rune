@@ -60,6 +60,7 @@ public final class FrostWalkerListener implements Listener {
         Block center = to.getBlock().getRelative(0, -1, 0);
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
+                // "+ 1" rounds the shape (21 tiles at radius 2, instead of a diamond-like 13).
                 if (dx * dx + dz * dz > radius * radius + 1) {
                     continue;
                 }
