@@ -780,6 +780,9 @@ traits:
   # Fulgurite Shovel: thunder_percent = % faster digging during a thunderstorm (Affinity uses the Affinity Rune value)
   fulgurite_shovel:
     thunder_percent: 30
+  # Frost Shovel: radius = blocks of water frozen around the player's feet (Affinity uses the Affinity Rune value)
+  frost_shovel:
+    radius: 2
   # Ironbound Shovel: durability = max durability (iron tier default is 250)
   ironbound_shovel:
     durability: 500
@@ -804,6 +807,9 @@ traits:
   # Cornucopia Hoe: extra_percent = % more drops from a grown pumpkin or melon (50 = a pumpkin has a 50% chance of a second one)
   cornucopia_hoe:
     extra_percent: 50
+  # Jungle Hoe: extra_percent = % chance of an extra cocoa bean or bamboo (above 100 gives several)
+  jungle_hoe:
+    extra_percent: 50
   # Woodsman's Axe: durability = max durability (iron tier default is 250)
   woodsmans_axe:
     durability: 500
@@ -817,6 +823,9 @@ traits:
     night_vision_seconds: 13
     daylight_slower_percent: 20
     capacity-modifier: 2
+  # Mushroom Hoe: night_vision_seconds = length of the night vision underground (renewed every 10 ticks while held)
+  mushroom_hoe:
+    night_vision_seconds: 13
   # Chorus Axe: Slow Falling in the End while held (renewed every 10 ticks, so 3 s never runs out)
   chorus_axe:
     slow_falling_seconds: 3

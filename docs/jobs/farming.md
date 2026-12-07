@@ -65,7 +65,11 @@ Cornucopia Hoe (config `traits.cornucopia_hoe.extra_percent` = 50): Rare, diamon
 
 Copper Hoe (Farming 4, Upgrade of the Stone Hoe, Runes carry over): Uncommon, stone tier, Capacity 6, `CopperOxidation` like the Copper Pickaxe (300 crops per stage, config `tools.copper`, haste 0 / +10 / +20 / +30%, wax with a honeycomb). Only a Harvest counts (a crop at full growth; bone-meal ×0.25). Recipe (Claude's grid, same shape as the other Copper tools): `CCC` / `HS ` (C = copper ingot, H = Reinforced Handle, S = Stone Hoe).
 
+Jungle Hoe (config `traits.jungle_hoe.extra_percent` = 50): Rare, diamond tier, Capacity 10, Farming 10. Affinity: Jungle (same value as an Affinity Rune at Rank 1; on a hoe it is a chance of +1 crop, not speed) and a 50% chance of one extra cocoa bean or bamboo per harvest (`extra_jungle_crops` Effect, stacks; above 100% gives several). Only a fully grown cocoa pod counts, and a bamboo block the player placed gives nothing extra. Recipe (Claude's grid, same shape as the Amber Shovel): `BBB` / `LGL` / ` D ` (B = bamboo block, L = jungle log, G = Gem Setting, D = diamond).
+
 Reaper's Hoe (Farming 11, Upgrade of the Copper Hoe, Runes carry over): Rare, diamond tier, Capacity 10 −2. Momentum with the shared numbers (`tools.momentum`: up to +50% haste over 10 in a row, resets after 2 s). Only crops and hoe blocks count (not stone). A hoe block = any block in vanilla's hoe tag (`ToolKind.HOE.mineable()`). A break that does not count neither adds to Momentum nor resets it (same as the Breeze Axe with non-log blocks). A crop counts even when unripe: Momentum is speed, not XP. Recipe (Claude's grid, same shape as the Breeze Axe): `BBB` / `DHG` (B = breeze rod, D = diamond, H = Copper Hoe, G = Gem Setting).
+
+Desert Hoe (built, `DesertHoeModule`; listener in `gameplay.farming`): Rare, diamond tier, Capacity 10, Farming 13. Trait: the Affinity: Desert effect (Desert + Badlands Place, Rank 1 value, `runes.speed.affinity.per-rank`; on a hoe it gives a **+1 drop chance**, not speed) and **cacti do not hurt**: while it is in the main hand and not Broken, cactus contact damage is cancelled (`cactus_immunity` binding). Recipe grid (Claude's, tunable): `CCC` / `SGS` / ` D ` (C = cactus, S = sandstone, G = Gem Setting, D = diamond).
 
 ## Mastery (decided 2026-12-06, issue #380)
 +1 Capacity every **2,000 crops harvested** with the hoe (those that gave full XP; bone-meal ones count ×0.25), up to +75% of base Capacity. Config `tools.mastery.hoe-actions` (2000). The Gourd Cleaver counts every 500 pumpkins and melons: its own ticket adds its own count (the step is per tool kind in `ToolMastery.actionsPerCapacity`). Code: `ToolMastery.counts` (a hoe counts crops, `FarmingCrops`) and `BlockXpRules.cropMultiplier` (same crop rule as Job XP and the Copper Hoe). Berry right-click Harvests do not count yet (they are not block breaks).
@@ -157,6 +161,12 @@ Components are shared with every Job (see `mining.md`). **No custom Find items: 
 | Demeter's Hoe | Jungle + Desert + Nether + Ocean + Mushroom Hoes + Legendary Core + 2 beacons (8 cells: no emerald block, so it fits the grid) |
 | Horn of Plenty (Blueprint) | Cornucopia Hoe + Legendary Core + 2 beacons + 2 netherite blocks + 1 enchanted golden apple |
 | Eden (Fused) | Harvest Moon + Verdant Heart + 2 Legendary Cores + 4 netherite blocks + 2 beacons + 1 heavy core + 1 enchanted golden apple |
+
+### Mushroom Hoe details (decided in #390)
+- "Underground" = no sky light at the player's block (no other Trait defines it).
+- Night Vision is renewed every 10 ticks while the hoe is in the main hand and unbroken, and removed on the surface. A longer Night Vision (potion, beacon) is never replaced.
+- The Nether and the End have no sky light, so the hoe gives Night Vision there too (kept on purpose).
+- Recipe grid: `MMM / PDP / DH ` (M red mushroom block, P Abyssal Plate, D diamond block, H Reinforced Handle).
 
 ## Farming Runes
 Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fortune, Magnet, Smelt, Cache Hunter. Silk Touch does not fit hoes (nothing to change on crops). Fortune and Smelt only work on a mature crop (the `placed` check is replaced by the growth rule above). A bone-meal crop (tag `grown-bonemeal`) gets neither, like its ×0.25 XP. Haste speeds up the hoe blocks and slow crops (see Scope). The Gourd Cleaver takes the axe Fits.

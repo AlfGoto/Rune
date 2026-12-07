@@ -737,6 +737,16 @@
       ]
     },
     {
+      "level": 14,
+      "unlocks": [
+        {
+          "id": "frost_shovel",
+          "kind": "recipe",
+          "name": "Frost Shovel"
+        }
+      ]
+    },
+    {
       "level": 15,
       "unlocks": [
         {
