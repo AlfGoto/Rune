@@ -5,7 +5,9 @@
     "shovel"
   ],
   "id": "specialist",
-  "jobs": [],
+  "jobs": [
+    "excavation"
+  ],
   "kind": "passive",
   "maxRank": 3,
   "name": "Specialist",
@@ -28,6 +30,7 @@
   ],
   "rarity": "common",
   "sources": {
+    "cacheJob": "excavation",
     "cacheRarity": "common"
   },
   "variants": [
