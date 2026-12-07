@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.content.jobs.CoreJobs;
 import com.alfgoto.rune.foundations.config.SpeedRuneConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
@@ -15,7 +16,6 @@ import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.SpeedBonuses;
 import com.alfgoto.rune.gameplay.runes.SpeedModule;
-import com.alfgoto.rune.content.jobs.CoreJobs;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.LinkedHashMap;

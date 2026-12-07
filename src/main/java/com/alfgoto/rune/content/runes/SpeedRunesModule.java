@@ -1,7 +1,7 @@
 package com.alfgoto.rune.content.runes;
 
-import com.alfgoto.rune.foundations.config.SpeedRuneConfig;
 import com.alfgoto.rune.content.jobs.CoreJobs;
+import com.alfgoto.rune.foundations.config.SpeedRuneConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
@@ -10,6 +10,7 @@ import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.items.RuneItem;
+import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.places.PlaceDetector;
 import com.alfgoto.rune.gameplay.places.PlacesModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
@@ -90,6 +91,7 @@ public final class SpeedRunesModule implements RuneModule {
                 config.hasteMaxRank(),
                 Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL, Fit.HOE),
                 null,
+                null,
                 null);
 
         // Specialist: on one ore. Pickaxe only.
@@ -105,7 +107,8 @@ public final class SpeedRunesModule implements RuneModule {
                     config.specialistMaxRank(),
                     Set.of(Fit.PICKAXE),
                     "specialist_ore",
-                    "rune.target.ore." + ore.getKey());
+                    "rune.target.ore." + ore.getKey(),
+                    null);
         }
 
         // Affinity: while the player stands in one Place. Pickaxe in cave and mining Places, axe in forest Places.
@@ -123,7 +126,8 @@ public final class SpeedRunesModule implements RuneModule {
                     config.affinityMaxRank(),
                     affinityFits(place),
                     "affinity",
-                    "rune.place." + place);
+                    "rune.place." + place,
+                    SHOVEL_PLACES.contains(place) ? CoreJobs.EXCAVATION : null);
         }
 
         deepstride(ctx, runes, effects, speed);
@@ -181,7 +185,8 @@ public final class SpeedRunesModule implements RuneModule {
             int maxRank,
             Set<Fit> fits,
             @Nullable String templateId,
-            @Nullable String targetKey) {
+            @Nullable String targetKey,
+            @Nullable Job job) {
         // The speed is applied by SpeedListener, so the Effect itself does nothing.
         Effect<RuneBlockBreakEvent> effect =
                 effects.register(Effect.builder(id, EffectTriggers.BLOCK_BREAK).does(context -> {}));
@@ -191,7 +196,7 @@ public final class SpeedRunesModule implements RuneModule {
                 new RuneItem(id, rarity, Material.PAPER, id),
                 effect.with(perRank, perRank, maxRank),
                 fits,
-                fits.equals(Set.of(Fit.SHOVEL)) ? CoreJobs.EXCAVATION : null);
+                job);
         if (templateId != null && targetKey != null) {
             // Variants share one description template; {target} is the ore or the Place.
             rune.withDescriptionTemplate(templateId, targetKey);
