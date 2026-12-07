@@ -777,6 +777,9 @@ traits:
   # Fulgurite Shovel: thunder_percent = % faster digging during a thunderstorm (Affinity uses the Affinity Rune value)
   fulgurite_shovel:
     thunder_percent: 30
+  # Frost Shovel: radius = blocks of water frozen around the player's feet (Affinity uses the Affinity Rune value)
+  frost_shovel:
+    radius: 2
   # Ironbound Shovel: durability = max durability (iron tier default is 250)
   ironbound_shovel:
     durability: 500
