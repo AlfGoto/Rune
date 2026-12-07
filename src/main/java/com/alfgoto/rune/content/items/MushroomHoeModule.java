@@ -61,8 +61,11 @@ public final class MushroomHoeModule implements RuneModule {
                         'D', Ingredient.vanilla(Material.DIAMOND_BLOCK),
                         'H', Ingredient.rune("reinforced_handle"))));
 
+        int nightVisionTicks =
+                (int) Math.round(ctx.config().traitNumber("mushroom_hoe", "night_vision_seconds", 13) * 20);
         UndergroundNightVisionListener listener = new UndergroundNightVisionListener(
-                ctx.plugin(), items, ctx.get(ToolLoadout.class), ctx.get(BrokenToolListener.class)::isBroken);
+                ctx.plugin(), items, ctx.get(ToolLoadout.class), ctx.get(BrokenToolListener.class)::isBroken,
+                nightVisionTicks);
         ctx.listen(listener);
         listener.start();
     }

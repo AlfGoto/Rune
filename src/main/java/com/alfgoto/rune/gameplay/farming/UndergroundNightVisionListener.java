@@ -26,21 +26,21 @@ public final class UndergroundNightVisionListener implements Listener {
     /** The effect id of the Trait binding. The binding value is 1 (on). */
     public static final String TRAIT = "underground_night_vision";
 
-    /** Long enough to survive the 10 tick renewal, and above the 10 s mark where Night Vision blinks. */
-    private static final int TICKS = 260;
-
     private final Plugin plugin;
     private final ItemRegistry items;
     private final ToolLoadout loadout;
     private final Predicate<ItemStack> isBroken;
+    /** Length of each Night Vision (config). Must be above the 10 tick renewal and the 10 s blink mark. */
+    private final int ticks;
     private final Set<UUID> withNightVision = new HashSet<>();
 
     public UndergroundNightVisionListener(
-            Plugin plugin, ItemRegistry items, ToolLoadout loadout, Predicate<ItemStack> isBroken) {
+            Plugin plugin, ItemRegistry items, ToolLoadout loadout, Predicate<ItemStack> isBroken, int ticks) {
         this.plugin = plugin;
         this.items = items;
         this.loadout = loadout;
         this.isBroken = isBroken;
+        this.ticks = ticks;
     }
 
     /** Starts the repeating check (every 10 ticks). */
@@ -72,12 +72,12 @@ public final class UndergroundNightVisionListener implements Listener {
         UUID id = player.getUniqueId();
         PotionEffect current = player.getPotionEffect(PotionEffectType.NIGHT_VISION);
         if (on) {
-            // Never replace a longer Night Vision (potion, beacon).
-            if (current == null || current.getDuration() <= TICKS) {
-                player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, TICKS, 0, true, false, true));
+            // Never replace a longer Night Vision (potion).
+            if (current == null || current.getDuration() <= ticks) {
+                player.addPotionEffect(new PotionEffect(PotionEffectType.NIGHT_VISION, ticks, 0, true, false, true));
                 withNightVision.add(id);
             }
-        } else if (withNightVision.remove(id) && current != null && current.getDuration() <= TICKS) {
+        } else if (withNightVision.remove(id) && current != null && current.getDuration() <= ticks) {
             player.removePotionEffect(PotionEffectType.NIGHT_VISION);
         }
     }
