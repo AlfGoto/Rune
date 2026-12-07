@@ -1,0 +1,5 @@
+{
+  "rune.item.jungle_hoe": "Jungle Hoe",
+  "rune.trait.jungle_hoe": "Affinity: Jungle · extra cocoa and bamboo",
+  "rune.trait.jungle_hoe.desc": "{affinity}% extra crop, {extra}% extra cocoa/bamboo"
+}
