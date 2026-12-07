@@ -23,11 +23,8 @@ import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.FluidCollisionMode;
@@ -44,7 +41,7 @@ import org.bukkit.util.RayTraceResult;
  * Great Dig / Grand creusement (docs/jobs/excavation.md), an Active Rune, Legendary, shovel only. The value is the
  * radius in blocks (config {@code runes.great_dig}). The click digs a sphere of shovel blocks around the block the
  * player looks at, through {@link MultiBreak}: full Job XP, Mastery and a Cache roll for every block, tool wear
- * (stopping when the shovel is Broken), and Finds at the area multiplier (x0.25). Not looking at a shovel block in
+ * (stopping when the shovel is Broken), and Finds at the area multiplier (x0.25). Not looking at a block in
  * reach: nothing happens and no cooldown.
  */
 @AutoService(RuneModule.class)
@@ -88,12 +85,12 @@ public final class GreatDigModule implements RuneModule {
         return blocks;
     }
 
-    /** The shovel block the player looks at within {@code reach} blocks, or null. */
+    /** The solid block the player looks at within {@code reach} blocks (fluids are skipped), or null. */
     private static Block lookedAt(Player player, double reach) {
         Location eye = player.getEyeLocation();
         RayTraceResult hit =
                 player.getWorld().rayTraceBlocks(eye, eye.getDirection(), reach, FluidCollisionMode.NEVER, true);
-        if (hit == null || hit.getHitBlock() == null || !isDiggable(hit.getHitBlock())) {
+        if (hit == null || hit.getHitBlock() == null || hit.getHitBlock().getType().isAir()) {
             return null;
         }
         return hit.getHitBlock();
@@ -130,28 +127,23 @@ public final class GreatDigModule implements RuneModule {
         ItemRegistry items = ctx.get(ItemRegistry.class);
         MultiBreak multiBreak = new MultiBreak(ctx.get(Triggers.class));
         var isBroken = ctx.get(BrokenToolListener.class);
-        // `when` finds the target (same click), `does` digs the sphere.
-        Map<UUID, Block> found = new HashMap<>();
+        // `when` checks there is a target; `does` looks again (same click, same eye) and digs the sphere.
         Effect<RuneClickEvent> effect = ctx.get(EffectRegistry.class)
                 .register(Effect.builder(ID, EffectTriggers.CLICK)
                         .when(context -> {
-                            UUID player = context.player().getUniqueId();
-                            Block target = lookedAt(context.player(), reach.getAsDouble());
-                            if (target == null) {
-                                found.remove(player);
-                                context.player()
-                                        .sendActionBar(Component.translatable(
-                                                        "rune.feedback.great_dig_none",
-                                                        "Look at a block to dig within %s blocks",
-                                                        Component.text((int) reach.getAsDouble()))
-                                                .color(NamedTextColor.RED));
-                                return false;
+                            if (lookedAt(context.player(), reach.getAsDouble()) != null) {
+                                return true;
                             }
-                            found.put(player, target);
-                            return true;
+                            context.player()
+                                    .sendActionBar(Component.translatable(
+                                                    "rune.feedback.great_dig_none",
+                                                    "Look at a block to dig within %s blocks",
+                                                    Component.text((int) reach.getAsDouble()))
+                                            .color(NamedTextColor.RED));
+                            return false;
                         })
                         .does(context -> {
-                            Block target = found.remove(context.player().getUniqueId());
+                            Block target = lookedAt(context.player(), reach.getAsDouble());
                             if (target != null) {
                                 announce(target);
                                 multiBreak.breakAll(
