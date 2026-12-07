@@ -10,6 +10,8 @@ import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.jobs.JobProgress;
+import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.structureloot.StructureLoot;
 import com.alfgoto.rune.text.Rarity;
@@ -111,5 +113,20 @@ class VerdantHeartTest {
         StructureLoot loot = plugin.context().get(StructureLoot.class);
         assertTrue(loot.tables().contains("minecraft:chests/jungle_temple"));
         assertTrue(loot.roll(player.getUniqueId(), "minecraft:chests/jungle_temple", new Random(1)).isEmpty());
+        JobRegistry jobs = plugin.context().get(JobRegistry.class);
+        plugin.context()
+                .get(JobProgress.class)
+                .setJobLevel(player.getUniqueId(), jobs.registry().find("farming").orElseThrow(), 25);
+        // Rigged dice that always roll 0.0: a Farming 25 player gets the Heart.
+        Random alwaysLow = new Random() {
+            @Override
+            public double nextDouble() {
+                return 0.0;
+            }
+        };
+        assertEquals(
+                1,
+                loot.roll(player.getUniqueId(), "minecraft:chests/jungle_temple", alwaysLow)
+                        .size());
     }
 }
