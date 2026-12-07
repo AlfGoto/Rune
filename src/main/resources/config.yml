@@ -672,6 +672,9 @@ traits:
   # Crimson Axe: Fire Resistance for some seconds after each Crimson or Warped stem broken
   stem_fire_resistance:
     seconds: 8
+  # Nether Hoe: length in ticks of the short Fire Resistance, renewed every 10 ticks while held in the Nether
+  nether_fire_resistance:
+    ticks: 30
   # Acacia Axe: % mining speed in open sunlight; the same % slower at night and in rain
   sun_rain_speed:
     percent: 20

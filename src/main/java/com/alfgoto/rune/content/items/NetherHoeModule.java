@@ -76,8 +76,8 @@ public final class NetherHoeModule implements RuneModule {
                         'D', Ingredient.vanilla(Material.DIAMOND))));
 
         NetherFireResistanceListener fire = new NetherFireResistanceListener(
-                ctx.plugin(), items, ctx.get(ToolLoadout.class), ctx.get(BrokenToolListener.class)::isBroken);
-        ctx.listen(fire);
+                ctx.plugin(), items, ctx.get(ToolLoadout.class), ctx.get(BrokenToolListener.class)::isBroken,
+                (int) ctx.config().traitNumber(NetherFireResistanceListener.NETHER_FIRE_RESISTANCE, "ticks", 30));
         fire.start();
     }
 }
