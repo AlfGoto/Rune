@@ -656,6 +656,11 @@
       "level": 10,
       "unlocks": [
         {
+          "id": "jungle_hoe",
+          "kind": "recipe",
+          "name": "Jungle Hoe"
+        },
+        {
           "id": "uncommon",
           "kind": "milestone_cache",
           "name": "Uncommon"
@@ -688,12 +693,32 @@
       ]
     },
     {
+      "level": 13,
+      "unlocks": [
+        {
+          "id": "desert_hoe",
+          "kind": "recipe",
+          "name": "Desert Hoe"
+        }
+      ]
+    },
+    {
       "level": 15,
       "unlocks": [
         {
           "id": "rare",
           "kind": "milestone_cache",
           "name": "Rare"
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "unlocks": [
+        {
+          "id": "mushroom_hoe",
+          "kind": "recipe",
+          "name": "Mushroom Hoe"
         }
       ]
     },

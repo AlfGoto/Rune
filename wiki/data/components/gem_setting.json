@@ -54,6 +54,10 @@
       "name": "Crimson Axe"
     },
     {
+      "id": "desert_hoe",
+      "name": "Desert Hoe"
+    },
+    {
       "id": "drillers_boots",
       "name": "Driller's Boots"
     },
@@ -78,6 +82,10 @@
       "name": "Fiery Pickaxe"
     },
     {
+      "id": "frost_shovel",
+      "name": "Frost Shovel"
+    },
+    {
       "id": "fulgurite_shovel",
       "name": "Fulgurite Shovel"
     },
@@ -92,6 +100,10 @@
     {
       "id": "jungle_axe",
       "name": "Jungle Axe"
+    },
+    {
+      "id": "jungle_hoe",
+      "name": "Jungle Hoe"
     },
     {
       "id": "mangrove_axe",
