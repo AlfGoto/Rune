@@ -930,6 +930,17 @@ armor:
     move-speed: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}         # leggings: movement speed
     jump: {common: 10, uncommon: 15, rare: 20, epic: 25, legendary: 35}              # boots: jump strength
     fall-reduction: {common: 20, uncommon: 35, rare: 50, epic: 65, legendary: 80}    # boots: fall damage taken
+  # Farming armor ("Bounty", docs/jobs/farming.md): one charge per distinct crop type harvested. A type's
+  # charge lasts reset-seconds after its last Harvest (harvesting it again restarts its timer), up to max-charges.
+  # A Trait goes from 0% (no charge) to its value below (in percent) at max-charges.
+  bounty:
+    max-charges: 10
+    reset-seconds: 90
+    extra-drop: {common: 10, uncommon: 15, rare: 20, epic: 25, legendary: 30}        # helmet: chance of one extra drop on a crop
+    damage-reduction: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}   # chestplate: damage taken
+    move-speed: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}         # leggings: movement speed
+    jump: {common: 10, uncommon: 15, rare: 20, epic: 25, legendary: 35}              # boots: jump strength
+    fall-reduction: {common: 20, uncommon: 35, rare: 50, epic: 65, legendary: 80}    # boots: fall damage taken
 finds:
   # Finds (docs/jobs/excavation.md): rare items that drop when a player digs a natural block.
   # Blocks broken by a multi-block effect (not the one the player broke) roll at this multiplier.

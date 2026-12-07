@@ -1,0 +1,16 @@
+{
+  "rune.item.gardeners_cap": "Gardener's Cap",
+  "rune.item.gardeners_vest": "Gardener's Vest",
+  "rune.item.gardeners_trousers": "Gardener's Trousers",
+  "rune.item.gardeners_boots": "Gardener's Boots",
+  "rune.trait.bounty_helmet": "Bounty: crops drop extra",
+  "rune.trait.bounty_chestplate": "Bounty: takes less damage",
+  "rune.trait.bounty_leggings": "Bounty: moves faster",
+  "rune.trait.bounty_boots": "Bounty: jumps higher · less fall damage",
+  "rune.trait.bounty_helmet.desc": "Up to {max}% extra crop drop chance at {charges} charges",
+  "rune.trait.bounty_chestplate.desc": "Up to {max}% less damage taken at {charges} charges",
+  "rune.trait.bounty_leggings.desc": "Up to {max}% faster movement at {charges} charges",
+  "rune.trait.bounty_boots.desc": "Up to {max}% higher jump, {fall}% less fall damage",
+  "rune.feedback.bounty": "Bounty: %s/%s",
+  "rune.feedback.bounty_lost": "Bounty lost"
+}

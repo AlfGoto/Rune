@@ -69,6 +69,8 @@ Jungle Hoe (config `traits.jungle_hoe.extra_percent` = 50): Rare, diamond tier, 
 
 Reaper's Hoe (Farming 11, Upgrade of the Copper Hoe, Runes carry over): Rare, diamond tier, Capacity 10 −2. Momentum with the shared numbers (`tools.momentum`: up to +50% haste over 10 in a row, resets after 2 s). Only crops and hoe blocks count (not stone). A hoe block = any block in vanilla's hoe tag (`ToolKind.HOE.mineable()`). A break that does not count neither adds to Momentum nor resets it (same as the Breeze Axe with non-log blocks). A crop counts even when unripe: Momentum is speed, not XP. Recipe (Claude's grid, same shape as the Breeze Axe): `BBB` / `DHG` (B = breeze rod, D = diamond, H = Copper Hoe, G = Gem Setting).
 
+Ocean Hoe (built, `OceanHoeModule`): Rare, diamond tier, Capacity 10, Farming 12. Trait: Affinity Ocean (same value as an Affinity Rune at Rank 1, `runes.speed.affinity.per-rank`; on a hoe it is +1 drop chance in the Ocean Place, like every Affinity) and no underwater mining penalty (`no_water_penalty`) while held. The effect `trait_affinity_ocean` is now registered as an Affinity (shared with the Prismarine Pickaxe, whose speed does not change). Recipe (Claude's grid): `KKK` / `PGP` / ` D ` (K = dried kelp block, P = sea pickle, G = Gem Setting, D = diamond).
+
 Desert Hoe (built, `DesertHoeModule`; listener in `gameplay.farming`): Rare, diamond tier, Capacity 10, Farming 13. Trait: the Affinity: Desert effect (Desert + Badlands Place, Rank 1 value, `runes.speed.affinity.per-rank`; on a hoe it gives a **+1 drop chance**, not speed) and **cacti do not hurt**: while it is in the main hand and not Broken, cactus contact damage is cancelled (`cactus_immunity` binding). Recipe grid (Claude's, tunable): `CCC` / `SGS` / ` D ` (C = cactus, S = sandstone, G = Gem Setting, D = diamond).
 
 ## Mastery (decided 2026-12-06, issue #380)
@@ -186,6 +188,13 @@ Sweep and Harvest Wave combo with Replant. Harvest Wave is stronger than Sweep a
 
 ## Farming armor ("Bounty")
 **Bounty** (FR: **Abondance**, English name is a working name): the player gets **one charge per distinct crop type harvested in the last 90 s** (max 10). A crop type's charge lasts 90 s after you last harvested that type; harvesting the same type again only refreshes its timer. A Sweep or Harvest Wave that takes wheat and carrots gives two charges. Each piece's Trait scales from 0% (no charge) to 100% (10 charges), a Trait binding with the `bounty` Scale. Charges show in the action bar for a player who wears Bounty armor. Protection follows vanilla by Rarity, overridable. Capacity fixed (no Mastery). Per-slot Traits (proposed by Claude): helmet = extra-drop chance (instead of speed, which means nothing on instant crops), chestplate = damage reduction, leggings = move speed, boots = jump height + less fall damage.
+
+**Built so far (#404): the Bounty mechanic and the four Common pieces.**
+- Code: `gameplay.farming.Bounty` (one timestamp per crop type, in memory), `BountyListener` (a charge per Farming `JobActionEvent` on a block, so only natural Harvests count; area harvests give one per type), `BountyScale` (`bounty` Scale), `BountyArmorListener` (effects), `BountyChangeEvent`. Items in `content.items.FarmingArmorModule`, recipes in `content.crafting.FarmingArmorCraftingModule`, action bar in `visuals.feedback.BountyFeedback` (shown only while wearing Bounty gear).
+- Config `armor.bounty`: `max-charges` 10, `reset-seconds` 90, and per Trait the value at full charges by Rarity (`extra-drop`, `damage-reduction`, `move-speed`, `jump`, `fall-reduction`). Higher Rarities are filled in config for later tickets.
+- Extra drop (helmet): on a mature age crop or a stem-grown pumpkin or melon, the chance rolls once and adds one to the first drop stack. Bone-meal crops give no extra drop.
+- Only crops and berry plants count as a crop type: spread mushrooms and sea pickles give XP but no charge.
+- Common recipes (small decision): leather + wheat. Cap 4 leather + 1 wheat, Vest 6 + 2, Trousers 5 + 2, Boots 4 + 2.
 
 Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
 

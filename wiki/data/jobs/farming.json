@@ -628,6 +628,31 @@
       ]
     },
     {
+      "level": 3,
+      "unlocks": [
+        {
+          "id": "gardeners_cap",
+          "kind": "recipe",
+          "name": "Gardener's Cap"
+        },
+        {
+          "id": "gardeners_vest",
+          "kind": "recipe",
+          "name": "Gardener's Vest"
+        },
+        {
+          "id": "gardeners_trousers",
+          "kind": "recipe",
+          "name": "Gardener's Trousers"
+        },
+        {
+          "id": "gardeners_boots",
+          "kind": "recipe",
+          "name": "Gardener's Boots"
+        }
+      ]
+    },
+    {
       "level": 4,
       "unlocks": [
         {
@@ -684,6 +709,11 @@
           "id": "cornucopia_hoe",
           "kind": "recipe",
           "name": "Cornucopia Hoe"
+        },
+        {
+          "id": "ocean_hoe",
+          "kind": "recipe",
+          "name": "Ocean Hoe"
         }
       ]
     },

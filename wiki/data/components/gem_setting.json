@@ -114,6 +114,10 @@
       "name": "Nether Hoe"
     },
     {
+      "id": "ocean_hoe",
+      "name": "Ocean Hoe"
+    },
+    {
       "id": "pale_oak_axe",
       "name": "Pale Oak Axe"
     },
