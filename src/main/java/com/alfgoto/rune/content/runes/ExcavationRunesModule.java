@@ -15,6 +15,7 @@ import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.SpeedBonuses;
 import com.alfgoto.rune.gameplay.runes.SpeedModule;
+import com.alfgoto.rune.content.jobs.CoreJobs;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.LinkedHashMap;
@@ -57,7 +58,8 @@ public final class ExcavationRunesModule implements RuneModule {
                                     config.specialistPerRank(),
                                     config.specialistPerRank(),
                                     config.specialistMaxRank()),
-                            Set.of(Fit.SHOVEL))
+                            Set.of(Fit.SHOVEL),
+                            CoreJobs.EXCAVATION)
                     .withDescriptionTemplate("specialist_block", "rune.target.block." + block.getKey()));
         }
     }

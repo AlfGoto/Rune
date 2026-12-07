@@ -1,6 +1,7 @@
 package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.foundations.config.SpeedRuneConfig;
+import com.alfgoto.rune.content.jobs.CoreJobs;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
@@ -185,8 +186,12 @@ public final class SpeedRunesModule implements RuneModule {
         Effect<RuneBlockBreakEvent> effect =
                 effects.register(Effect.builder(id, EffectTriggers.BLOCK_BREAK).does(context -> {}));
         // Model: assets/rune/items/<id>.json, layered with the Rank (docs/art-direction.md, "Runes").
+        // Shovel-only Runes are the Excavation ones: Excavation Caches lean towards them (docs/rewards.md).
         Rune rune = new Rune(
-                new RuneItem(id, rarity, Material.PAPER, id), effect.with(perRank, perRank, maxRank), fits);
+                new RuneItem(id, rarity, Material.PAPER, id),
+                effect.with(perRank, perRank, maxRank),
+                fits,
+                fits.equals(Set.of(Fit.SHOVEL)) ? CoreJobs.EXCAVATION : null);
         if (templateId != null && targetKey != null) {
             // Variants share one description template; {target} is the ore or the Place.
             rune.withDescriptionTemplate(templateId, targetKey);
