@@ -45,7 +45,7 @@ import org.bukkit.inventory.ItemStack;
 public final class FarmingRunesModule implements RuneModule {
 
     /** The crops of Specialist: &lt;crop&gt; (id, matching blocks). */
-    static final Map<String, Set<Material>> CROPS = crops();
+    private static final Map<String, Set<Material>> CROPS = crops();
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
@@ -84,6 +84,7 @@ public final class FarmingRunesModule implements RuneModule {
         ctx.listen(new BerryListener(
                 bonuses,
                 ctx.get(BlockTracker.class),
+                // Only checks "< 1"; bone meal is checked by tag.
                 new BlockXpRules(1),
                 () -> ThreadLocalRandom.current().nextDouble()));
     }
