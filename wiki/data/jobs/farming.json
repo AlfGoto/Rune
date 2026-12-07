@@ -679,6 +679,11 @@
           "id": "cornucopia_hoe",
           "kind": "recipe",
           "name": "Cornucopia Hoe"
+        },
+        {
+          "id": "ocean_hoe",
+          "kind": "recipe",
+          "name": "Ocean Hoe"
         }
       ]
     },
