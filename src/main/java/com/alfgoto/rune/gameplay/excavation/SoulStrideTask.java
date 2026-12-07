@@ -58,7 +58,7 @@ public final class SoulStrideTask implements Runnable {
     }
 
     private static boolean onSoul(Player player) {
-        Material below = player.getLocation().clone().subtract(0, 0.5, 0).getBlock().getType();
+        Material below = player.getLocation().subtract(0, 0.5, 0).getBlock().getType();
         return below == Material.SOUL_SAND || below == Material.SOUL_SOIL;
     }
 
