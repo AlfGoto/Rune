@@ -214,6 +214,8 @@ Golden carrot crops (ADR 0006) are vanilla carrot blocks, so they count for "Har
 Later: Challenge Quests. Legendary-tier Farming Quests can, ultra-rarely, reward the Relics and the Meadow Stride Blueprint.
 
 ## Places added
+**Nether Hoe (built, `NetherHoeModule`; listener in `gameplay.farming`)**: Rare, diamond tier, Capacity 10. Trait: Affinity Nether (hoe rules: +1 drop chance in the Nether Place, same value as an Affinity Rune at Rank 1, `runes.speed.affinity.per-rank`) and Fire Resistance while it is in the main hand, not Broken, and the player is in the Nether dimension (`nether_fire_resistance` binding; a 1.5 s effect renewed every 10 ticks, removed at the next check when the item changes or the player leaves). A Fire Resistance from a potion is never replaced or removed. Farming 14. Grid (Claude's layout): `WWW` / `BGB` / ` D ` (W = nether wart block, B = blaze rod, G = Gem Setting, D = diamond).
+
 Mushroom Fields (`mushroom_fields`) for the Mushroom Hoe's Affinity: **built** (#385), with Affinity: Mushroom Fields (hoe only). Built too: Affinity on a hoe is `SpeedBonuses.registerAffinity` + `HoeAffinityListener` (on a hoe: no speed, +1 drop chance per Rank in the Place, mature crops only, none for bone-meal or young crops). Jungle, Desert + Badlands, Nether and Ocean already exist or come with their Jobs.
 
 ## Textures needed (art direction: `../art-direction.md`)
