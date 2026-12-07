@@ -551,6 +551,15 @@ runes:
     base: 12
     per-rank: 4
     max-rank: 3
+  # Great Dig (Active, shovel): sphere radius in blocks (2 / 3 / 4), cooldown in seconds (90 / 60 / 30). reach: how far
+  # (blocks) the click looks for the block to dig. No shovel block in sight: no cooldown.
+  great_dig:
+    base: 2
+    per-rank: 1
+    max-rank: 3
+    cooldown: 90
+    cooldown-per-rank: -30
+    reach: 6
   # Great Fell (Active): radius in blocks (6 / 9 / 12), cooldown in seconds (60 / 40 / 20). tree-cap: most blocks
   # per tree (logs and canopy); max-blocks: most blocks one use breaks, so a huge forest cannot freeze the server.
   great_fell:

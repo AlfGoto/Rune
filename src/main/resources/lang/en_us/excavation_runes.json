@@ -10,6 +10,8 @@
   "rune.target.block.gravel": "gravel",
   "rune.target.block.clay": "clay",
   "rune.target.block.snow": "snow",
+  "rune.item.great_dig": "Great Dig",
+  "rune.item.great_dig.desc": "Digs a sphere of radius {value}. Cooldown {cooldown} s",
   "rune.item.tunnel": "Tunnel",
   "rune.item.tunnel.desc": "Digs a {width}×{height} tunnel"
 }
