@@ -5,6 +5,9 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.blueprints.BlueprintReward;
 import com.alfgoto.rune.gameplay.blueprints.Blueprints;
 import com.alfgoto.rune.gameplay.blueprints.BlueprintsModule;
+import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.items.ItemReward;
+import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.jobs.AccountXpReward;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
@@ -35,7 +38,8 @@ public final class CoreLootModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RewardsModule.class, RunesModule.class, JobsModule.class, QuestsModule.class, BlueprintsModule.class);
+        return Set.of(RewardsModule.class, RunesModule.class, JobsModule.class, QuestsModule.class, BlueprintsModule.class,
+                ItemsModule.class);
     }
 
     @Override
@@ -51,6 +55,8 @@ public final class CoreLootModule implements RuneModule {
                 .add(new JobXpReward(ctx.get(JobRegistry.class), progress, 100), 150, Rarity.COMMON)
                 .add(new AccountXpReward(progress, 100), 100, Rarity.COMMON)
                 .add(new RerollTokenReward(ctx.get(QuestBook.class).rerollTokens(), 1), 60, Rarity.UNCOMMON)
+                // Repair Kit x1 (docs/rewards.md): not available until the item is registered.
+                .add(new ItemReward(ctx.get(ItemRegistry.class), "repair_kit", 1, 1), 80, Rarity.UNCOMMON)
                 // Treetop Stride Blueprint (docs/jobs/woodcutting.md): a Woodcutting Quest reward only (never a
                 // Cache). Legendary entry with a low weight: about 3% per Legendary Quest, 1% per Epic.
                 .add(new JobOnly("woodcutting", new BlueprintReward(ctx.get(Blueprints.class), "treetop_stride")),
