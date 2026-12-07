@@ -683,6 +683,16 @@
       ]
     },
     {
+      "level": 13,
+      "unlocks": [
+        {
+          "id": "desert_hoe",
+          "kind": "recipe",
+          "name": "Desert Hoe"
+        }
+      ]
+    },
+    {
       "level": 15,
       "unlocks": [
         {
