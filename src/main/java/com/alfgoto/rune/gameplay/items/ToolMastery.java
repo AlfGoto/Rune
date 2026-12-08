@@ -17,7 +17,7 @@ import org.bukkit.plugin.Plugin;
  * Mastery (docs/jobs/mining.md, woodcutting.md): a Rune Tool gains +1 Capacity every N valuable Job
  * Actions, up to a share of its base Capacity. The count is kept on the stack in its PDC under
  * {@code rune:mastery}, so it travels with the tool. Pickaxes count ores, axes count logs, hoes
- * count crops; other tools have no Mastery.
+ * count crops, shovels count natural blocks dug; other tools have no Mastery.
  */
 public final class ToolMastery {
 
@@ -68,7 +68,7 @@ public final class ToolMastery {
             case PICKAXE -> config.pickaxeMasteryActions();
             case AXE -> config.axeMasteryActions();
             case HOE -> config.hoeMasteryActions();
-            case SHOVEL -> 0;
+            case SHOVEL -> config.shovelMasteryActions();
         };
     }
 
@@ -78,7 +78,10 @@ public final class ToolMastery {
             case PICKAXE -> isOre(block);
             case AXE -> isLog(block);
             case HOE -> FarmingCrops.isCrop(block);
-            case SHOVEL -> false;
+            // Suspicious sand and gravel give 0 XP when broken (docs/jobs/excavation.md), so 0 Mastery too.
+            case SHOVEL -> Tag.MINEABLE_SHOVEL.isTagged(block)
+                    && block != Material.SUSPICIOUS_SAND
+                    && block != Material.SUSPICIOUS_GRAVEL;
         };
     }
 
