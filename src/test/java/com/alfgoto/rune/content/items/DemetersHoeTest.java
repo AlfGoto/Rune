@@ -13,6 +13,7 @@ import com.alfgoto.rune.gameplay.farming.NetherFireResistanceListener;
 import com.alfgoto.rune.gameplay.farming.UndergroundNightVisionListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.HeldTraits;
+import com.alfgoto.rune.gameplay.runes.SpeedBonuses;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.text.Rarity;
 import org.bukkit.inventory.ItemStack;
@@ -28,6 +29,7 @@ class DemetersHoeTest {
     private ItemRegistry items;
     private RecipeBook book;
     private ToolLoadout loadout;
+    private SpeedBonuses speed;
 
     @BeforeEach
     void setUp() {
@@ -37,6 +39,7 @@ class DemetersHoeTest {
         items = plugin.context().get(ItemRegistry.class);
         book = plugin.context().get(RecipeBook.class);
         loadout = plugin.context().get(ToolLoadout.class);
+        speed = plugin.context().get(SpeedBonuses.class);
     }
 
     @AfterEach
@@ -64,5 +67,14 @@ class DemetersHoeTest {
         assertEquals(1, Stacking.total(NetherFireResistanceListener.NETHER_FIRE_RESISTANCE, sources));
         assertEquals(1, Stacking.total(HeldTraits.NO_WATER_PENALTY, sources));
         assertEquals(1, Stacking.total(UndergroundNightVisionListener.TRAIT, sources));
+    }
+
+    @Test
+    void affinityGivesDropChanceEverywhereNotSpeed() {
+        ItemStack hoe = items.create(items.get("demeters_hoe"), 1);
+        var player = server.addPlayer();
+        var block = player.getWorld().getBlockAt(0, 64, 0);
+        assertEquals(25, speed.hoeDropPercent(hoe, player, block));
+        assertEquals(0, speed.percent(hoe, player, block));
     }
 }
