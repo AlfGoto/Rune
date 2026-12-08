@@ -579,6 +579,16 @@ runes:
     speed-per-block: 0.3
     max-speed: 3.0
     lift: 0.5
+  # Dig Dash (Active, shovel): range in blocks (8 / 12 / 16), cooldown in seconds. It dashes to the shovel block the
+  # player looks at (like Ore Dash: one ray trace, no scan). No shovel block in sight: no cooldown.
+  dig_dash:
+    base: 8
+    per-rank: 4
+    max-rank: 3
+    cooldown: 20
+    speed-per-block: 0.3
+    max-speed: 3.0
+    lift: 0.5
   # Bloom (Active, hoe): radius in blocks (3 / 5 / 7). The click grows every crop in the disc by one stage (cane and
   # cactus gain one block, up to 3 tall). height: blocks searched up and down; max-blocks: most crops one use grows.
   # Cooldown in seconds: 60 / 45 / 30. Nothing to grow: no cooldown. Grown crops are tagged like bone meal.

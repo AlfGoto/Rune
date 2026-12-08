@@ -185,9 +185,11 @@ Generic Runes already fit shovels: Haste, Sturdy, Fortune, Magnet, Smelt, Cache 
 | Specialist: <block> / Spécialiste : <bloc> | Common | 3 | +20% speed on one block (dirt, sand, gravel, clay, snow…) | shovel |
 | Affinity: <place> | Uncommon | 3 | +10% speed in one place (Beach, Desert, Jungle, Frozen Peaks…) | pickaxe, axe, shovel |
 | Prospector / Prospecteur | Uncommon | 3 | +15% Find chance | shovel |
-| Dig Dash / Bond fouisseur *(Active)* | Rare | 3 | Dash to the nearest visible shovel block, range 8/12/16, cooldown 20 s | shovel |
+| Dig Dash / Bond fouisseur *(Active)* | Rare | 3 | Dash to the shovel block you look at, range 8/12/16, cooldown 20 s | shovel |
 | Tunnel / Galerie | Epic | 3 | Digs 1×2, 2×2, 3×3 | shovel |
 | Great Dig / Grand creusement *(Active)* | Legendary | 3 | Digs a sphere of radius 2 / 3 / 4, cooldown 90 → 30 s | shovel |
+
+**Dig Dash (built, `DigDashModule`, `runes.dig_dash`)**: Rare, Max Rank 3, shovel, Job Excavation. Like Ore Dash: one ray trace, so it dashes to the shovel block the player looks at (not the nearest visible one), range 8 / 12 / 16, cooldown 20 s at every Rank. Not looking at a shovel block in range: a message and no cooldown. Sneaking does nothing (the shared Active Rune right-click rule).
 
 **Prospector (built, `ProspectorRuneModule`, `runes.prospector`)**: Uncommon, Max Rank 3, shovel. +15 / 30 / 45% Find chance, added to the Prospector's Shovel Trait (50 + 45 = ×1.95 at Rank 3).
 
