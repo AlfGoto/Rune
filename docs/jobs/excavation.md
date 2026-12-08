@@ -56,7 +56,7 @@ Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in
 ## Rune Caches from digging
 Same rule as every gathering Job: drop chance per block = `XP × 0.05%` (dirt ≈ 1/6,700, clay 0.15%, brushed suspicious block 1.25%). Contents: 60% Excavation Runes, 40% general passive Runes.
 
-**Built:** the drop is the shared `CacheDropListener` (Excavation Job Actions, including blocks broken by effects). The 60% comes from `rewards.job-bias`: a Rune with Job Excavation is an Excavation Rune. Today these are Specialist (dirt, sand, gravel, clay, snow), the shovel Affinities (Beach, Desert, Frozen Peaks, Soul Sand Valley) and Tunnel. Prospector, Dig Dash and Great Dig join the pool when they are built: give them `CoreJobs.EXCAVATION` as Job. Test Runes never drop.
+**Built:** the drop is the shared `CacheDropListener` (Excavation Job Actions, including blocks broken by effects). The 60% comes from `rewards.job-bias`: a Rune with Job Excavation is an Excavation Rune. Today these are Specialist (dirt, sand, gravel, clay, snow), the shovel Affinities (Beach, Desert, Frozen Peaks, Soul Sand Valley) Tunnel and Great Dig. Prospector and Dig Dash join the pool when they are built: give them `CoreJobs.EXCAVATION` as Job. Test Runes never drop.
 
 ## Shovel base stats
 Default by Harvest Tier, overridable per shovel. Damage follows vanilla shovels. Relics may exceed these.
@@ -189,7 +189,7 @@ Generic Runes already fit shovels: Haste, Sturdy, Fortune, Magnet, Smelt, Cache 
 | Prospector / Prospecteur | Uncommon | 3 | +15% Find chance | shovel |
 | Dig Dash / Bond fouisseur *(Active)* | Rare | 3 | Dash to the shovel block you look at, range 8/12/16, cooldown 20 s | shovel |
 | Tunnel / Galerie | Epic | 3 | Digs 1×2, 2×2, 3×3 | shovel |
-| Great Dig / Grand creusement *(Active)* | Legendary | 3 | Digs a sphere of radius 2 / 3 / 4, cooldown 90 → 30 s | shovel |
+| Great Dig / Grand creusement *(Active)* | Legendary | 3 | Digs a sphere of radius 2 / 3 / 4, cooldown 45 → 15 s | shovel |
 
 **Dig Dash (built, `DigDashModule`, `runes.dig_dash`)**: Rare, Max Rank 3, shovel, Job Excavation. Like Ore Dash: one ray trace, so it dashes to the shovel block the player looks at (not the nearest visible one), range 8 / 12 / 16, cooldown 20 s at every Rank. Not looking at a shovel block in range: a message and no cooldown. Sneaking does nothing (the shared Active Rune right-click rule).
 
@@ -200,6 +200,8 @@ Generic Runes already fit shovels: Haste, Sturdy, Fortune, Magnet, Smelt, Cache 
 Affinity (decided, #332): every Affinity Rune fits shovels too. New Places: **Beach** (beach, snowy beach), **Desert** (desert + the badlands biomes), **Frozen Peaks**, **Soul Sand Valley**. Their Affinity fits shovels only.
 
 **Tunnel (built, `TunnelListener`, `runes.tunnel`)**: the dug block plus its neighbours in the plane of the dug face, seen by the player facing the wall. Rank 1 (1×2): the block above. Rank 2 (2×2): above, right, and above-right. Rank 3 (3×3): the 8 blocks around. Digging a floor or ceiling uses the player's facing as "up". Only `mineable/shovel` blocks (never bedrock); sneaking digs one block; only the player's own tool break starts it. Blocks go through `MultiBreak` (full XP, Mastery, tool wear, Finds at ×0.25). The shapes (right/above, not centered for Rank 1-2) are decided here and can be tuned.
+
+**Great Dig (built, `GreatDigModule`, `runes.great_dig`)**: right-click digs a sphere (every block with x²+y²+z² ≤ r²) of radius 2 / 3 / 4 around the block the player looks at (any solid block, reach 6, config). Cooldown 90 / 60 / 30 s. Only `mineable/shovel` blocks (never bedrock). No block in reach: an action bar message and no cooldown. A target with no shovel blocks around it still starts the cooldown (kept on purpose). Blocks go through `MultiBreak` (full XP, Mastery, tool wear, Cache roll, Finds at ×0.25), nearest first. Sneaking = plain tool (no skill). Reach and the sphere test are decided here and can be tuned.
 
 Tunnel and Great Dig follow "sneaking mines one block" and the ×0.25 Find roll for area blocks.
 
