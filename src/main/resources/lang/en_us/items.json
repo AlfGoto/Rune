@@ -210,5 +210,7 @@
   "rune.item.worldfeller": "Worldfeller",
   "rune.trait.worldfeller": "Right-click: a wave of fangs fells every tree in a cone · drops go straight to the inventory",
   "rune.item.grovewarden": "Grovewarden",
-  "rune.trait.grovewarden": "Regeneration II and Resistance I in forests · hostile mobs you look at freeze · Felled Trees regrow"
+  "rune.trait.grovewarden": "Regeneration II and Resistance I in forests · hostile mobs you look at freeze · Felled Trees regrow",
+  "rune.item.excavator": "Excavator",
+  "rune.trait.excavator": "Digs 3×3 · slower, uses more durability · sneak to dig one block"
 }

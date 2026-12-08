@@ -193,6 +193,8 @@ Generic Runes already fit shovels: Haste, Sturdy, Fortune, Magnet, Smelt, Cache 
 
 Affinity (decided, #332): every Affinity Rune fits shovels too. New Places: **Beach** (beach, snowy beach), **Desert** (desert + the badlands biomes), **Frozen Peaks**, **Soul Sand Valley**. Their Affinity fits shovels only.
 
+**Excavator built** (`ExcavatorModule`, config `traits.excavator`): Epic diamond-tier shovel, Capacity 14 −3 = 11. It has a built-in Tunnel at Rank 3, so the 3×3 square, "sneaking digs one block" and the ×0.25 Find roll on extra blocks all come from `TunnelListener`. 20% slower (`slower_percent`); every block of the 3×3 wears the tool (the extra durability use). Recipe (Excavation 20, an Upgrade, Runes carry over): grid `DPD` / `SKP` (D diamond block, P Abyssal Plate, S sticky piston, K Sirocco Shovel). Test: `/rune give excavator`.
+
 **Tunnel (built, `TunnelListener`, `runes.tunnel`)**: the dug block plus its neighbours in the plane of the dug face, seen by the player facing the wall. Rank 1 (1×2): the block above. Rank 2 (2×2): above, right, and above-right. Rank 3 (3×3): the 8 blocks around. Digging a floor or ceiling uses the player's facing as "up". Only `mineable/shovel` blocks (never bedrock); sneaking digs one block; only the player's own tool break starts it. Blocks go through `MultiBreak` (full XP, Mastery, tool wear, Finds at ×0.25). The shapes (right/above, not centered for Rank 1-2) are decided here and can be tuned.
 
 Tunnel and Great Dig follow "sneaking mines one block" and the ×0.25 Find roll for area blocks.
