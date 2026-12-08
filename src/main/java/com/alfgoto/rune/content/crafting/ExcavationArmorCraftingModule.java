@@ -83,7 +83,9 @@ public final class ExcavationArmorCraftingModule implements RuneModule {
         Ingredient netherite = Ingredient.vanilla(Material.NETHERITE_BLOCK);
         Blueprints blueprints = ctx.get(Blueprints.class);
         legendary(book, blueprints, excavation, "crown_of_the_deep_earth", "telluric_helm", "fossil", core, netherite);
-        legendary(book, blueprints, excavation, "heart_of_the_earth", "telluric_cuirass", "crystallized_soul", core, netherite);
+        legendary(
+                book, blueprints, excavation, "heart_of_the_earth", "telluric_cuirass", "crystallized_soul", core,
+                netherite);
         legendary(book, blueprints, excavation, "dune_stride", "telluric_leggings", "fulgurite", core, netherite);
         legendary(book, blueprints, excavation, "sand_step", "telluric_boots", "seashell", core, netherite);
     }
