@@ -51,7 +51,15 @@
   "unlock": {
     "blueprint": "dune_stride",
     "milestones": [],
-    "sources": [],
+    "sources": [
+      {
+        "chancePercent": 2,
+        "job": "excavation",
+        "minJobLevel": 25,
+        "table": "rune:quests/excavation",
+        "via": "quest"
+      }
+    ],
     "type": "blueprint"
   },
   "upgradesFrom": [
