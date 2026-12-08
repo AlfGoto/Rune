@@ -62,6 +62,7 @@ Number of rolls per open: config `rewards.rolls-by-rarity` = **1 / 1 / 2 / 2 / 3
 | Job XP 100 | 150 | Common |
 | Account XP 100 | 100 | Common |
 | Reroll Token ×1 | 60 | Uncommon |
+| Repair Kit ×1 | 80 | Uncommon |
 
 - Base weights and amounts live in Java (content). Only the 3 tuning numbers go in `config.yml`.
 - Rare ingredients come later, with the tickets that define them. Test Runes (`test_rune`, `test_active_rune`, any id starting with `test_`) never come from loot (`Rune#isTest()`), so until a real Rune exists a Rune entry gives nothing. Test Runes stay available through `/rune debug install` and `/rune give`.

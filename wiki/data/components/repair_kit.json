@@ -1,0 +1,43 @@
+{
+  "id": "repair_kit",
+  "job": "mining",
+  "name": "Repair Kit",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 2,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "amber",
+        "name": "Amber",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "diamond",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "golden_carrot",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "pale_oak_log",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      " A ",
+      "LDL",
+      " G "
+    ]
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 1,
+    "type": "job_level"
+  },
+  "usedBy": []
+}

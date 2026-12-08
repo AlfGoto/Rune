@@ -72,6 +72,11 @@
       "kind": "reroll_token"
     },
     {
+      "baseWeight": 80,
+      "entryRarity": "uncommon",
+      "kind": "ItemReward"
+    },
+    {
       "baseWeight": 0.4,
       "entryRarity": "legendary",
       "kind": "JobOnly"
@@ -96,27 +101,27 @@
       "name": "Common",
       "odds": [
         {
-          "chancePercent": 56.9801,
+          "chancePercent": 54.4959,
           "entry": 0,
           "weight": 1000
         },
         {
-          "chancePercent": 22.792,
+          "chancePercent": 21.7984,
           "entry": 1,
           "weight": 400
         },
         {
-          "chancePercent": 8.547,
+          "chancePercent": 8.1744,
           "entry": 2,
           "weight": 150
         },
         {
-          "chancePercent": 2.2792,
+          "chancePercent": 2.1798,
           "entry": 3,
           "weight": 40
         },
         {
-          "chancePercent": 0.2849,
+          "chancePercent": 0.2725,
           "entry": 4,
           "weight": 5
         },
@@ -126,18 +131,23 @@
           "weight": 0
         },
         {
-          "chancePercent": 5.698,
+          "chancePercent": 5.4496,
           "entry": 6,
           "weight": 100
         },
         {
-          "chancePercent": 3.4188,
+          "chancePercent": 3.2698,
           "entry": 7,
           "weight": 60
         },
         {
-          "chancePercent": 0,
+          "chancePercent": 4.3597,
           "entry": 8,
+          "weight": 80
+        },
+        {
+          "chancePercent": 0,
+          "entry": 9,
           "weight": 0
         }
       ],
@@ -149,27 +159,27 @@
       "name": "Uncommon",
       "odds": [
         {
-          "chancePercent": 43.7099,
+          "chancePercent": 41.5315,
           "entry": 0,
           "weight": 1000
         },
         {
-          "chancePercent": 26.2259,
+          "chancePercent": 24.9189,
           "entry": 1,
           "weight": 600
         },
         {
-          "chancePercent": 14.7521,
+          "chancePercent": 14.0169,
           "entry": 2,
           "weight": 337.5
         },
         {
-          "chancePercent": 5.9008,
+          "chancePercent": 5.6067,
           "entry": 3,
           "weight": 135
         },
         {
-          "chancePercent": 1.1064,
+          "chancePercent": 1.0513,
           "entry": 4,
           "weight": 25.3125
         },
@@ -179,18 +189,23 @@
           "weight": 0
         },
         {
-          "chancePercent": 4.371,
+          "chancePercent": 4.1531,
           "entry": 6,
           "weight": 100
         },
         {
-          "chancePercent": 3.9339,
+          "chancePercent": 3.7378,
           "entry": 7,
           "weight": 90
         },
         {
-          "chancePercent": 0,
+          "chancePercent": 4.9838,
           "entry": 8,
+          "weight": 120
+        },
+        {
+          "chancePercent": 0,
+          "entry": 9,
           "weight": 0
         }
       ],
@@ -202,27 +217,27 @@
       "name": "Rare",
       "odds": [
         {
-          "chancePercent": 33.1126,
+          "chancePercent": 31.4465,
           "entry": 0,
           "weight": 1000
         },
         {
-          "chancePercent": 26.4901,
+          "chancePercent": 25.1572,
           "entry": 1,
           "weight": 800
         },
         {
-          "chancePercent": 19.8675,
+          "chancePercent": 18.8679,
           "entry": 2,
           "weight": 600
         },
         {
-          "chancePercent": 10.596,
+          "chancePercent": 10.0629,
           "entry": 3,
           "weight": 320
         },
         {
-          "chancePercent": 2.649,
+          "chancePercent": 2.5157,
           "entry": 4,
           "weight": 80
         },
@@ -232,18 +247,23 @@
           "weight": 0
         },
         {
-          "chancePercent": 3.3113,
+          "chancePercent": 3.1447,
           "entry": 6,
           "weight": 100
         },
         {
-          "chancePercent": 3.9735,
+          "chancePercent": 3.7736,
           "entry": 7,
           "weight": 120
         },
         {
-          "chancePercent": 0,
+          "chancePercent": 5.0314,
           "entry": 8,
+          "weight": 160
+        },
+        {
+          "chancePercent": 0,
+          "entry": 9,
           "weight": 0
         }
       ],
@@ -255,27 +275,27 @@
       "name": "Epic",
       "odds": [
         {
-          "chancePercent": 18.8147,
+          "chancePercent": 18.0018,
           "entry": 0,
           "weight": 1000
         },
         {
-          "chancePercent": 22.5776,
+          "chancePercent": 21.6022,
           "entry": 1,
           "weight": 1200
         },
         {
-          "chancePercent": 25.3998,
+          "chancePercent": 24.3024,
           "entry": 2,
           "weight": 1350
         },
         {
-          "chancePercent": 20.3198,
+          "chancePercent": 19.4419,
           "entry": 3,
           "weight": 1080
         },
         {
-          "chancePercent": 7.6199,
+          "chancePercent": 7.2907,
           "entry": 4,
           "weight": 405
         },
@@ -285,18 +305,23 @@
           "weight": 0
         },
         {
-          "chancePercent": 1.8815,
+          "chancePercent": 1.8002,
           "entry": 6,
           "weight": 100
         },
         {
-          "chancePercent": 3.3866,
+          "chancePercent": 3.2403,
           "entry": 7,
           "weight": 180
         },
         {
-          "chancePercent": 0,
+          "chancePercent": 4.3204,
           "entry": 8,
+          "weight": 240
+        },
+        {
+          "chancePercent": 0,
+          "entry": 9,
           "weight": 0
         }
       ],
@@ -308,27 +333,27 @@
       "name": "Legendary",
       "odds": [
         {
-          "chancePercent": 10.8932,
+          "chancePercent": 10.5263,
           "entry": 0,
           "weight": 1000
         },
         {
-          "chancePercent": 17.4292,
+          "chancePercent": 16.8421,
           "entry": 1,
           "weight": 1600
         },
         {
-          "chancePercent": 26.1438,
+          "chancePercent": 25.2632,
           "entry": 2,
           "weight": 2400
         },
         {
-          "chancePercent": 27.8867,
+          "chancePercent": 26.9474,
           "entry": 3,
           "weight": 2560
         },
         {
-          "chancePercent": 13.9434,
+          "chancePercent": 13.4737,
           "entry": 4,
           "weight": 1280
         },
@@ -338,18 +363,23 @@
           "weight": 0
         },
         {
-          "chancePercent": 1.0893,
+          "chancePercent": 1.0526,
           "entry": 6,
           "weight": 100
         },
         {
-          "chancePercent": 2.6144,
+          "chancePercent": 2.5263,
           "entry": 7,
           "weight": 240
         },
         {
-          "chancePercent": 0,
+          "chancePercent": 3.3684,
           "entry": 8,
+          "weight": 320
+        },
+        {
+          "chancePercent": 0,
+          "entry": 9,
           "weight": 0
         }
       ],
