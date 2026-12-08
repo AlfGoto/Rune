@@ -1,10 +1,14 @@
 package com.alfgoto.rune.content.crafting;
 
+import com.alfgoto.rune.content.blueprints.CoreBlueprintsModule;
 import com.alfgoto.rune.content.items.CoreItemsModule;
 import com.alfgoto.rune.content.items.FarmingArmorModule;
 import com.alfgoto.rune.content.jobs.CoreJobsModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.gameplay.blueprints.Blueprint;
+import com.alfgoto.rune.gameplay.blueprints.Blueprints;
+import com.alfgoto.rune.gameplay.blueprints.BlueprintsModule;
 import com.alfgoto.rune.gameplay.crafting.CraftingModule;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.Ingredient;
@@ -18,15 +22,21 @@ import java.util.Set;
 import org.bukkit.Material;
 
 /**
- * Recipes of the Common Farming armor (Farming 3). The grid layouts and the extra ingredient are not in docs;
- * they are small decisions (leather plus wheat).
+ * Recipes of the Farming armor (Bounty). Common pieces (Farming 3): the grid layouts and the extra ingredient are
+ * not in docs; they are small decisions (leather plus wheat).
  */
 @AutoService(RuneModule.class)
 public final class FarmingArmorCraftingModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(CraftingModule.class, CoreItemsModule.class, FarmingArmorModule.class, CoreJobsModule.class);
+        return Set.of(
+                CraftingModule.class,
+                CoreItemsModule.class,
+                FarmingArmorModule.class,
+                CoreJobsModule.class,
+                BlueprintsModule.class,
+                CoreBlueprintsModule.class);
     }
 
     @Override
@@ -63,6 +73,29 @@ public final class FarmingArmorCraftingModule implements RuneModule {
         epic(book, farming, "verdant_cuirass", "agronomists_cuirass", plate, block);
         epic(book, farming, "verdant_leggings", "agronomists_leggings", plate, block);
         epic(book, farming, "verdant_boots", "agronomists_boots", plate, block);
+
+        // Legendary (Blueprint required): the Epic piece + a Legendary Core + 2 netherite blocks. No crop item. The
+        // grid is a small decision. The Blueprint id is the recipe id.
+        Ingredient core = Ingredient.rune("legendary_core");
+        Ingredient netherite = Ingredient.vanilla(Material.NETHERITE_BLOCK);
+        Blueprints blueprints = ctx.get(Blueprints.class);
+        legendary(book, blueprints, farming, "crown_of_plenty", "verdant_helm", core, netherite);
+        legendary(book, blueprints, farming, "mantle_of_the_harvest", "verdant_cuirass", core, netherite);
+        legendary(book, blueprints, farming, "meadow_stride", "verdant_leggings", core, netherite);
+        legendary(book, blueprints, farming, "furrow_step", "verdant_boots", core, netherite);
+    }
+
+    private static void legendary(
+            RecipeBook book,
+            Blueprints blueprints,
+            Job job,
+            String id,
+            String previous,
+            Ingredient core,
+            Ingredient netherite) {
+        book.register(CraftingRecipe.blueprint(id, job, id, 1, List.of("NPN", "C  "), Map.of(
+                'N', netherite, 'P', Ingredient.rune(previous), 'C', core)));
+        blueprints.register(new Blueprint(id));
     }
 
     private static void epic(

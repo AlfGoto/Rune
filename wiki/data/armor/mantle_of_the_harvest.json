@@ -1,0 +1,63 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 592,
+  "id": "mantle_of_the_harvest",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Mantle of the Harvest",
+  "protection": 8,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "verdant_cuirass",
+        "name": "Verdant Cuirass",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NPN",
+      "C  "
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "chestplate",
+  "toughness": 3,
+  "trait": {
+    "description": "Up to 25% less damage taken at 10 charges",
+    "id": "bounty_chestplate",
+    "name": "Bounty: takes less damage"
+  },
+  "unlock": {
+    "blueprint": "mantle_of_the_harvest",
+    "milestones": [
+      {
+        "job": "farming",
+        "level": 30
+      }
+    ],
+    "sources": [],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "verdant_cuirass",
+      "name": "Verdant Cuirass"
+    }
+  ],
+  "upgradesInto": []
+}

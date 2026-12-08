@@ -53,5 +53,10 @@
       "name": "Agronomist's Hood"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "crown_of_plenty",
+      "name": "Crown of Plenty"
+    }
+  ]
 }
