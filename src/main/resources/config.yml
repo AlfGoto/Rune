@@ -670,6 +670,12 @@ runes:
       per-rank: 10
       max-rank: 3
 traits:
+  # Scythe (Epic hoe, harvests 3x3 through the Sweep effect): slower_percent = % slower, extra_durability_percent =
+  # % more durability use (a negative Sturdy), capacity_penalty = Capacity lost.
+  scythe:
+    slower_percent: 20
+    extra_durability_percent: 50
+    capacity_penalty: 3
   # Excavator (Epic shovel, digs 3x3 through the Tunnel effect): slower_percent = % slower digging,
   # capacity_penalty = Capacity lost. Every block of the 3x3 wears the tool (the extra durability use).
   excavator:
