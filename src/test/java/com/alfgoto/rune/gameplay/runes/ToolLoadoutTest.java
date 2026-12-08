@@ -60,6 +60,20 @@ class ToolLoadoutTest {
     }
 
     @Test
+    void loadoutCapacityIncludesMastery() {
+        ToolConfig config = ToolConfig.defaults();
+        com.alfgoto.rune.gameplay.items.ToolMastery mastery =
+                new com.alfgoto.rune.gameplay.items.ToolMastery(plugin, items, config);
+        ToolLoadout withMastery = new ToolLoadout(plugin, items, runes, mastery);
+        ItemStack pick = tool("mastery_pick", Rarity.COMMON, ToolKind.PICKAXE);
+        int base = loadout.capacity(pick);
+        assertEquals(base, withMastery.capacity(pick));
+        mastery.add(pick, config.pickaxeMasteryActions());
+        assertEquals(base + 1, withMastery.capacity(pick));
+        assertEquals(base, loadout.capacity(pick)); // no Mastery given: base only
+    }
+
+    @Test
     void installsAndUninstallsAndKeepsRunesOnTheTool() {
         Rune speed = rune("speed", "speed", Rarity.COMMON, null, Fit.PICKAXE);
         ItemStack pick = tool("rare_pick", Rarity.RARE, ToolKind.PICKAXE); // 3 slots, Capacity 10

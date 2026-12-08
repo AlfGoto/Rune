@@ -127,6 +127,8 @@ class MasteryTest {
     void shovelCountsNaturalShovelBlocksOnly() {
         assertTrue(ToolMastery.counts(ToolKind.SHOVEL, Material.DIRT));
         assertTrue(ToolMastery.counts(ToolKind.SHOVEL, Material.SAND));
+        assertFalse(ToolMastery.counts(ToolKind.SHOVEL, Material.SUSPICIOUS_SAND));
+        assertFalse(ToolMastery.counts(ToolKind.SHOVEL, Material.SUSPICIOUS_GRAVEL));
         assertFalse(ToolMastery.counts(ToolKind.SHOVEL, Material.STONE));
         assertFalse(ToolMastery.counts(ToolKind.SHOVEL, Material.OAK_LOG));
         assertEquals(5000, mastery.actionsPerCapacity(ToolKind.SHOVEL));

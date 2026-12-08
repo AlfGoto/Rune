@@ -44,7 +44,10 @@ public final class ToolMastery {
             case PICKAXE -> isOre(block);
             case AXE -> isLog(block);
             case HOE -> FarmingCrops.isCrop(block);
-            case SHOVEL -> Tag.MINEABLE_SHOVEL.isTagged(block);
+            // Suspicious sand and gravel give 0 XP when broken (docs/jobs/excavation.md), so 0 Mastery too.
+            case SHOVEL -> Tag.MINEABLE_SHOVEL.isTagged(block)
+                    && block != Material.SUSPICIOUS_SAND
+                    && block != Material.SUSPICIOUS_GRAVEL;
         };
     }
 
