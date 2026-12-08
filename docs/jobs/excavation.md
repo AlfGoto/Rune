@@ -181,7 +181,7 @@ Components are shared with every Job (see `mining.md`).
 | Dowser's | Panner's + 3 Fossils + Echo Lens + 2 diamond blocks |
 | Gaia's | Beach + Amber + Fulgurite + Frost + Soul + Legendary Core + 2 beacons + 1 emerald block |
 | Telluric (Blueprint) | Sapper's + Legendary Core + 2 beacons + 2 netherite blocks + 1 heart of the sea |
-| Eldorado (Blueprint) | Dowser's + Legendary Core + 2 beacons + 2 netherite blocks + 4 Raw Nuggets |
+| Eldorado (Blueprint) | Dowser's + Legendary Core + 2 beacons + 2 netherite blocks + 3 Raw Nuggets |
 | Rift (Fused) | Sandworm + Tidecarver + 2 Legendary Cores + 2 netherite blocks + 1 beacon + 1 heavy core + 1 enchanted golden apple (a 3×3 grid has 9 cells) |
 
 ## Excavation Runes
