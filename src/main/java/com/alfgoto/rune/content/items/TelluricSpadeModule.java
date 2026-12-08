@@ -13,7 +13,6 @@ import com.alfgoto.rune.gameplay.crafting.Ingredient;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.excavation.SkyRepair;
 import com.alfgoto.rune.gameplay.finds.FindChance;
-import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.items.RuneItem;
@@ -22,7 +21,6 @@ import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.List;
@@ -80,10 +78,5 @@ public final class TelluricSpadeModule implements RuneModule {
                         'S', Ingredient.rune("sappers_shovel"),
                         'H', Ingredient.vanilla(Material.HEART_OF_THE_SEA))));
         ctx.get(Blueprints.class).register(new Blueprint(ID));
-
-        SkyRepair skyRepair = new SkyRepair(ctx.plugin(), items, ctx.get(ToolLoadout.class),
-                ctx.get(BrokenToolListener.class)::isBroken);
-        ctx.plugin().getServer().getScheduler()
-                .runTaskTimer(ctx.plugin(), skyRepair, SkyRepair.PERIOD_TICKS, SkyRepair.PERIOD_TICKS);
     }
 }
