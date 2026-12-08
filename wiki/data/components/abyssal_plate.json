@@ -75,12 +75,36 @@
       "name": "Heartwood Leggings"
     },
     {
+      "id": "mushroom_hoe",
+      "name": "Mushroom Hoe"
+    },
+    {
       "id": "obsidian_pickaxe",
       "name": "Obsidian Pickaxe"
     },
     {
       "id": "sappers_shovel",
       "name": "Sapper's Shovel"
+    },
+    {
+      "id": "soul_shovel",
+      "name": "Soul Shovel"
+    },
+    {
+      "id": "telluric_boots",
+      "name": "Telluric Boots"
+    },
+    {
+      "id": "telluric_cuirass",
+      "name": "Telluric Cuirass"
+    },
+    {
+      "id": "telluric_helm",
+      "name": "Telluric Helm"
+    },
+    {
+      "id": "telluric_leggings",
+      "name": "Telluric Leggings"
     },
     {
       "id": "tempest_axe",

@@ -66,6 +66,10 @@
       "name": "Farmer's Hoe"
     },
     {
+      "id": "gourd_cleaver",
+      "name": "Gourd Cleaver"
+    },
+    {
       "id": "ironbound_pickaxe",
       "name": "Ironbound Pickaxe"
     },
@@ -80,6 +84,10 @@
     {
       "id": "magnetite_pickaxe",
       "name": "Magnetite Pickaxe"
+    },
+    {
+      "id": "mushroom_hoe",
+      "name": "Mushroom Hoe"
     },
     {
       "id": "orchard_axe",

@@ -1,0 +1,68 @@
+{
+  "capacity": 10,
+  "category": "standard",
+  "durability": 1561,
+  "harvestTier": "diamond",
+  "id": "nether_hoe",
+  "job": "farming",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 2000,
+    "counts": "crops harvested",
+    "enabled": true,
+    "maxBonus": 7
+  },
+  "name": "Nether Hoe",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gem_setting",
+        "name": "Gem Setting",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "blaze_rod",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "diamond",
+        "type": "vanilla"
+      },
+      {
+        "count": 3,
+        "id": "nether_wart_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "WWW",
+      "BGB",
+      " D "
+    ]
+  },
+  "runeSlots": 3,
+  "speed": 8,
+  "toolType": "hoe",
+  "trait": {
+    "description": "+10% drops there, fire-proof in the Nether",
+    "id": "nether_hoe",
+    "name": "Affinity: Nether · Fire Resistance in the Nether"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 14,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "demeters_hoe",
+      "name": "Demeter's Hoe"
+    }
+  ]
+}

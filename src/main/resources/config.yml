@@ -6,6 +6,9 @@ jobs:
     exponent: 1.3
   # Job XP multiplier for blocks grown with bone meal (player or dispenser)
   bonemeal-multiplier: 0.25
+  # Excavation XP for brushing a natural suspicious sand / gravel block until it reveals its loot
+  # (docs/jobs/excavation.md). Breaking it with a shovel gives 0; a placed one gives 0. 0 turns it off.
+  brush-xp: 25
   # Job XP per block broken (block name -> XP), from docs/jobs/mining.md and woodcutting.md.
   # The block decides the Job (in code). A block not listed gives no XP.
   block-xp:
@@ -243,6 +246,8 @@ jobs:
     COARSE_DIRT: 0.1
     ROOTED_DIRT: 0.1
     GRASS_BLOCK: 0.3
+    # Snow layer from snowfall. Snow golem trails are tagged placed (0 XP).
+    SNOW: 0.02
     SAND: 0.2
     RED_SAND: 0.2
     GRAVEL: 0.2
@@ -326,9 +331,13 @@ blueprints:
     mining:
       22: briseroc
       30: heart_of_the_mountain
+    excavation:
+      22: telluric_spade
     woodcutting:
       22: elder_axe
       30: elders_bark
+    farming:
+      22: horn_of_plenty
 structure-loot:
   # Relics and Blueprints added to structure chests (docs/design-decisions.md, Relics). One entry per item:
   #   table: loot table key of the chest; item: Rune item id (a Relic) or blueprint: Blueprint id (not both)
@@ -364,6 +373,8 @@ structure-loot:
   - {table: "minecraft:chests/abandoned_camp_secret_chest", item: creaking_axe, chance: 0.002, job: woodcutting, min-level: 25, structure: abandoned_camp_pale_garden}
   - {table: "minecraft:chests/abandoned_camp_secret_chest", blueprint: crown_of_the_grove, chance: 0.01, job: woodcutting, min-level: 20}
   - {table: "minecraft:chests/abandoned_camp_common_chest", item: creaking_axe, chance: 0.0005, job: woodcutting, min-level: 25, structure: abandoned_camp_pale_garden}
+  # Verdant Heart (Farming Relic): jungle temple chests (docs/jobs/farming.md)
+  - {table: "minecraft:chests/jungle_temple", item: verdant_heart, chance: 0.02, job: farming, min-level: 25}
   # Test entries: no vanilla chest uses this key, so only /rune debug loot-chest rune:test_chest gives them.
   - {table: "rune:test_chest", item: test_item, chance: 1.0, job: mining, min-level: 25}
   - {table: "rune:test_chest", blueprint: test_blueprint, chance: 1.0, job: mining, min-level: 25}
@@ -551,6 +562,21 @@ runes:
     base: 12
     per-rank: 4
     max-rank: 3
+  # Great Dig (Active, shovel): sphere radius in blocks (2 / 3 / 4), cooldown in seconds (45 / 30 / 15). reach: how far
+  # (blocks) the click looks for the block to dig. No shovel block in sight: no cooldown.
+  great_dig:
+    base: 2
+    per-rank: 1
+    max-rank: 3
+    cooldown: 45
+    cooldown-per-rank: -15
+    reach: 6
+  # Prospector (shovel): % added to every Find chance per Rank (15 / 30 / 45). Stacks with the Prospector's Shovel
+  # Trait (traits.prospectors_shovel.find_chance_percent) by adding up.
+  prospector:
+    base: 15
+    per-rank: 15
+    max-rank: 3
   # Great Fell (Active): radius in blocks (6 / 9 / 12), cooldown in seconds (60 / 40 / 20). tree-cap: most blocks
   # per tree (logs and canopy); max-blocks: most blocks one use breaks, so a huge forest cannot freeze the server.
   great_fell:
@@ -571,6 +597,16 @@ runes:
     speed-per-block: 0.3
     max-speed: 3.0
     lift: 0.5
+  # Dig Dash (Active, shovel): range in blocks (8 / 12 / 16), cooldown in seconds. It dashes to the shovel block the
+  # player looks at (like Ore Dash: one ray trace, no scan). No shovel block in sight: no cooldown.
+  dig_dash:
+    base: 8
+    per-rank: 4
+    max-rank: 3
+    cooldown: 20
+    speed-per-block: 0.3
+    max-speed: 3.0
+    lift: 0.5
   # Bloom (Active, hoe): radius in blocks (3 / 5 / 7). The click grows every crop in the disc by one stage (cane and
   # cactus gain one block, up to 3 tall). height: blocks searched up and down; max-blocks: most crops one use grows.
   # Cooldown in seconds: 60 / 45 / 30. Nothing to grow: no cooldown. Grown crops are tagged like bone meal.
@@ -583,6 +619,10 @@ runes:
     height: 2
     max-blocks: 400
     max-height: 3
+  # Specialist: <crop> (hoe, docs/jobs/farming.md): % chance of +1 drop per Rank on one crop. One Rune per crop.
+  specialist_crop:
+    per-rank: 10
+    max-rank: 3
   # Blast Mine (Active): the click opens a window of armed-seconds. Every pickaxe block mined in the window also
   # breaks a 3x3 square around it. Cooldown in seconds (from the click): 30 / 20 / 10.
   blast_mine:
@@ -672,6 +712,9 @@ traits:
   # Crimson Axe: Fire Resistance for some seconds after each Crimson or Warped stem broken
   stem_fire_resistance:
     seconds: 8
+  # Nether Hoe: length in ticks of the short Fire Resistance, renewed every 10 ticks while held in the Nether
+  nether_fire_resistance:
+    ticks: 30
   # Acacia Axe: % mining speed in open sunlight; the same % slower at night and in rain
   sun_rain_speed:
     percent: 20
@@ -719,6 +762,14 @@ traits:
     radius: 16
     interval-seconds: 10
     seconds: 8
+  # Verdant Heart (Farming Relic): while held, every interval_seconds all crops within radius grow one stage
+  # (x0.25 XP). height = blocks up and down, max_blocks = crops per pulse, max_height = tallest cane/cactus stack.
+  verdant_heart:
+    radius: 5
+    interval_seconds: 10
+    height: 2
+    max_blocks: 400
+    max_height: 3
   # Worldheart (Fused Relic): ping-radius = sonar radius in blocks around every ore the player mines,
   # seconds = how long that outline stays, pull-radius = range of the right-click that pulls outlined ores,
   # cooldown-seconds = time between two pulls (no cooldown when no outlined ore is in range)
@@ -782,6 +833,13 @@ traits:
   # Fulgurite Shovel: thunder_percent = % faster digging during a thunderstorm (Affinity uses the Affinity Rune value)
   fulgurite_shovel:
     thunder_percent: 30
+  # Frost Shovel: radius = blocks of water frozen around the player's feet (Affinity uses the Affinity Rune value)
+  frost_shovel:
+    radius: 2
+  # Gaia's Shovel (always on, no Place check): affinity = % digging speed. It also keeps the extras of its 5 shovels
+  # (fulgurite_shovel.thunder_percent, frost_shovel.radius, Dolphin's Grace, poison and lightning immunity, soul stride).
+  gaia_shovel:
+    affinity: 25
   # Ironbound Shovel: durability = max durability (iron tier default is 250)
   ironbound_shovel:
     durability: 500
@@ -791,6 +849,13 @@ traits:
     sturdy_percent: 95
     slower_percent: 20
     capacity_bonus: 3
+  # Telluric Spade (Legendary): triple_find_percent = % chance a Find drops as a stack of 3, speed = % faster digging
+  # (always on), repair_per_second = durability points repaired each second under open sky in daylight.
+  # It also keeps sappers_shovel.sturdy_percent (above), without its slowness.
+  telluric_spade:
+    triple_find_percent: 40
+    speed: 20
+    repair_per_second: 2
   # Flint Hoe: fortune = % chance of +1 drop, slower_percent = % slower mining
   flint_hoe:
     fortune: 15
@@ -806,6 +871,20 @@ traits:
   # Cornucopia Hoe: extra_percent = % more drops from a grown pumpkin or melon (50 = a pumpkin has a 50% chance of a second one)
   cornucopia_hoe:
     extra_percent: 50
+  # Horn of Plenty: sturdy_percent = % less durability use (no slowness), double_percent = % chance a Harvest drops
+  # twice (above 100 gives several), speed = % faster on hoe blocks and slow crops (always on).
+  # It also keeps cornucopia_hoe.extra_percent.
+  horn_of_plenty:
+    sturdy_percent: 95
+    double_percent: 20
+    speed: 20
+  # Jungle Hoe: extra_percent = % chance of an extra cocoa bean or bamboo (above 100 gives several)
+  jungle_hoe:
+    extra_percent: 50
+  # Demeter's Hoe: affinity = % chance of +1 drop everywhere (always on). It also keeps the extras of its 5 hoes
+  # (jungle_hoe.extra_percent, nether_fire_resistance.ticks, mushroom_hoe.night_vision_seconds).
+  demeters_hoe:
+    affinity: 25
   # Woodsman's Axe: durability = max durability (iron tier default is 250)
   woodsmans_axe:
     durability: 500
@@ -819,6 +898,14 @@ traits:
     night_vision_seconds: 13
     daylight_slower_percent: 20
     capacity-modifier: 2
+  # Mushroom Hoe: night_vision_seconds = length of the night vision underground (renewed every 10 ticks while held)
+  mushroom_hoe:
+    night_vision_seconds: 13
+  # Gourd Cleaver: max_blocks = pumpkins and melons one swing breaks (the first included);
+  # mastery_actions = gourds broken for +1 Capacity
+  gourd_cleaver:
+    max_blocks: 16
+    mastery_actions: 500
   # Chorus Axe: Slow Falling in the End while held (renewed every 10 ticks, so 3 s never runs out)
   chorus_axe:
     slow_falling_seconds: 3
@@ -845,11 +932,12 @@ tools:
   # Capacity by Rarity, lowest first
   capacity-by-rarity: [3, 6, 10, 14, 18]
   mastery:
-    # Valuable Job Actions for +1 Capacity: pickaxe = ores mined, axe = logs cut, hoe = crops harvested
-    # (bone-meal-grown ones count x jobs.bonemeal-multiplier). The shovel has no Mastery yet.
+    # Valuable Job Actions for +1 Capacity: pickaxe = ores mined, axe = logs cut, hoe = crops harvested,
+    # shovel = natural blocks dug (bone-meal-grown ones count x jobs.bonemeal-multiplier).
     pickaxe-actions: 500
     axe-actions: 1000
     hoe-actions: 2000
+    shovel-actions: 5000
     # Mastery stops at this share of the tool's base Capacity (0.75 = +75%, rounded down)
     max-bonus: 0.75
   # Biome pickaxe Traits (docs/jobs/mining.md). Starting values, tuned after playtests.
@@ -919,6 +1007,17 @@ armor:
     max-charges: 10
     reset-seconds: 60
     dig-speed: {common: 15, uncommon: 25, rare: 35, epic: 50, legendary: 70}         # helmet: shovel block breaking speed
+    damage-reduction: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}   # chestplate: damage taken
+    move-speed: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}         # leggings: movement speed
+    jump: {common: 10, uncommon: 15, rare: 20, epic: 25, legendary: 35}              # boots: jump strength
+    fall-reduction: {common: 20, uncommon: 35, rare: 50, epic: 65, legendary: 80}    # boots: fall damage taken
+  # Farming armor ("Bounty", docs/jobs/farming.md): one charge per distinct crop type harvested. A type's
+  # charge lasts reset-seconds after its last Harvest (harvesting it again restarts its timer), up to max-charges.
+  # A Trait goes from 0% (no charge) to its value below (in percent) at max-charges.
+  bounty:
+    max-charges: 10
+    reset-seconds: 90
+    extra-drop: {common: 10, uncommon: 15, rare: 20, epic: 25, legendary: 30}        # helmet: chance of one extra drop on a crop
     damage-reduction: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}   # chestplate: damage taken
     move-speed: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}         # leggings: movement speed
     jump: {common: 10, uncommon: 15, rare: 20, epic: 25, legendary: 35}              # boots: jump strength

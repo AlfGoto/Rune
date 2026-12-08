@@ -1,0 +1,5 @@
+{
+  "rune.item.nether_hoe": "Nether Hoe",
+  "rune.trait.nether_hoe": "Affinity: Nether · Fire Resistance in the Nether",
+  "rune.trait.nether_hoe.desc": "+{affinity}% drops there, fire-proof in the Nether"
+}

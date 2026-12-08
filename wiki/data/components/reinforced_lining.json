@@ -46,6 +46,22 @@
       "name": "Caver's Leggings"
     },
     {
+      "id": "delvers_boots",
+      "name": "Delver's Boots"
+    },
+    {
+      "id": "delvers_hood",
+      "name": "Delver's Hood"
+    },
+    {
+      "id": "delvers_jerkin",
+      "name": "Delver's Jerkin"
+    },
+    {
+      "id": "delvers_leggings",
+      "name": "Delver's Leggings"
+    },
+    {
       "id": "fellers_boots",
       "name": "Feller's Boots"
     },
@@ -60,6 +76,22 @@
     {
       "id": "fellers_leggings",
       "name": "Feller's Leggings"
+    },
+    {
+      "id": "orchardists_boots",
+      "name": "Orchardist's Boots"
+    },
+    {
+      "id": "orchardists_hat",
+      "name": "Orchardist's Hat"
+    },
+    {
+      "id": "orchardists_jerkin",
+      "name": "Orchardist's Jerkin"
+    },
+    {
+      "id": "orchardists_leggings",
+      "name": "Orchardist's Leggings"
     },
     {
       "id": "reinforced_chestplate",

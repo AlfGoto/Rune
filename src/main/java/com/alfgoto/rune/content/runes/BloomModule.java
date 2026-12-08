@@ -134,7 +134,7 @@ public final class BloomModule implements RuneModule {
     }
 
     /** The crops around {@code centre} that can grow now: a disc of {@code radius}, {@code height} blocks up and down. */
-    static List<Block> scan(
+    public static List<Block> scan(
             Block centre, int radius, int height, int maxBlocks, int maxStack, CustomBlocks custom) {
         List<Block> crops = new ArrayList<>();
         for (int dx = -radius; dx <= radius; dx++) {
@@ -197,7 +197,7 @@ public final class BloomModule implements RuneModule {
     }
 
     /** One stage for an age crop, one block for cane and cactus. The result is tagged like bone meal. */
-    static void grow(BlockTracker tracker, Block block) {
+    public static void grow(BlockTracker tracker, Block block) {
         Material type = block.getType();
         if (type == Material.SUGAR_CANE || type == Material.CACTUS) {
             Block above = block.getRelative(BlockFace.UP);

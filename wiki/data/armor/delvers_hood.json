@@ -1,0 +1,62 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 165,
+  "id": "delvers_hood",
+  "job": "excavation",
+  "kind": "armor",
+  "name": "Delver's Hood",
+  "protection": 2,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "ancient_bone",
+        "name": "Ancient Bone",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "diggers_cap",
+        "name": "Digger's Cap",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_lining",
+        "name": "Reinforced Lining",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "CFR"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "helmet",
+  "toughness": 0,
+  "trait": {
+    "description": "Up to 25% faster digging at 10 charges",
+    "id": "trove_helmet",
+    "name": "Trove: digs faster"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 7,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "diggers_cap",
+      "name": "Digger's Cap"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "geologists_helm",
+      "name": "Geologist's Helm"
+    }
+  ]
+}

@@ -53,7 +53,11 @@ public final class HoeAffinityListener implements Listener {
         placedBreak = null;
         bonemealBreak = null;
         var type = event.getBlockState().getType();
-        if (!FarmingCrops.isCrop(type) || bonemeal || event.getItems().isEmpty()) {
+        // A berry bush broken by hand gives no Job XP (only the right-click Harvest does), so no extra drop either.
+        if (!FarmingCrops.isCrop(type)
+                || FarmingCrops.BERRY_PLANTS.contains(type)
+                || bonemeal
+                || event.getItems().isEmpty()) {
             return;
         }
         if (FarmingCrops.AGE_CROPS.contains(type)) {

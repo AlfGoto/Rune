@@ -10,6 +10,13 @@
   "rune.target.block.gravel": "gravier",
   "rune.target.block.clay": "argile",
   "rune.target.block.snow": "neige",
+  "rune.item.great_dig": "Grand creusement",
+  "rune.item.great_dig.desc": "Creuse une sphère de rayon {value}. Recharge {cooldown} s",
+  "rune.item.prospector": "Prospecteur",
+  "rune.item.prospector.desc": "+{value} % de chance de Trouvaille",
   "rune.item.tunnel": "Galerie",
-  "rune.item.tunnel.desc": "Creuse une galerie de {width}×{height}"
+  "rune.item.tunnel.desc": "Creuse une galerie de {width}×{height}",
+  "rune.item.dig_dash": "Bond fouisseur",
+  "rune.item.dig_dash.desc": "Bondis vers le bloc visé, {value} blocs. Recharge {cooldown} s",
+  "rune.feedback.dig_dash_none": "Regardez un bloc à creuser à moins de %s blocs"
 }

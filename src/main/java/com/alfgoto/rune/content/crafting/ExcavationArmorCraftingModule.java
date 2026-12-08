@@ -45,10 +45,44 @@ public final class ExcavationArmorCraftingModule implements RuneModule {
                 'L', leather, 'S', Ingredient.vanilla(Material.STRING)));
         recipe(book, excavation, "diggers_boots", List.of("L L", "L L", "F F"), Map.of(
                 'L', leather, 'F', Ingredient.vanilla(Material.FLINT)));
+
+        // Uncommon (Excavation 7): the Common piece + a Reinforced Lining + one Find. Each is an Upgrade.
+        Ingredient lining = Ingredient.rune("reinforced_lining");
+        upgrade(book, excavation, 7, "delvers_hood", "diggers_cap", "ancient_bone", lining);
+        upgrade(book, excavation, 7, "delvers_jerkin", "diggers_vest", "truffle", lining);
+        upgrade(book, excavation, 7, "delvers_leggings", "diggers_trousers", "raw_nugget", lining);
+        upgrade(book, excavation, 7, "delvers_boots", "diggers_boots", "seashell", lining);
+
+        // Rare (Excavation 12): the Uncommon piece + a Gem Setting + one Find. Each is an Upgrade.
+        Ingredient setting = Ingredient.rune("gem_setting");
+        upgrade(book, excavation, 12, "geologists_helm", "delvers_hood", "amber", setting);
+        upgrade(book, excavation, 12, "geologists_cuirass", "delvers_jerkin", "fulgurite", setting);
+        upgrade(book, excavation, 12, "geologists_leggings", "delvers_leggings", "frost_crystal", setting);
+        upgrade(book, excavation, 12, "geologists_boots", "delvers_boots", "fossil", setting);
+
+        // Epic (Excavation 18): the Rare piece + an Abyssal Plate + 2 diamond blocks. No Find. Each is an Upgrade.
+        Ingredient plate = Ingredient.rune("abyssal_plate");
+        Ingredient block = Ingredient.vanilla(Material.DIAMOND_BLOCK);
+        epic(book, excavation, "telluric_helm", "geologists_helm", plate, block);
+        epic(book, excavation, "telluric_cuirass", "geologists_cuirass", plate, block);
+        epic(book, excavation, "telluric_leggings", "geologists_leggings", plate, block);
+        epic(book, excavation, "telluric_boots", "geologists_boots", plate, block);
+    }
+
+    private static void epic(
+            RecipeBook book, Job job, String id, String previous, Ingredient plate, Ingredient block) {
+        book.register(new CraftingRecipe(id, job, 18, id, 1, List.of("XCX", "P  "), Map.of(
+                'X', block, 'C', Ingredient.rune(previous), 'P', plate)));
     }
 
     private static void recipe(
             RecipeBook book, Job job, String id, List<String> shape, Map<Character, Ingredient> ing) {
         book.register(new CraftingRecipe(id, job, 3, id, 1, shape, ing));
+    }
+
+    private static void upgrade(
+            RecipeBook book, Job job, int level, String id, String previous, String find, Ingredient extra) {
+        book.register(new CraftingRecipe(id, job, level, id, 1, List.of("CFR"), Map.of(
+                'C', Ingredient.rune(previous), 'F', Ingredient.rune(find), 'R', extra)));
     }
 }

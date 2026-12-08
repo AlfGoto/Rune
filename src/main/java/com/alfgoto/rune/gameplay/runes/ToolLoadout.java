@@ -5,8 +5,10 @@ import com.alfgoto.rune.gameplay.items.ArmorKind;
 import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.ArmorStats;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.items.MasteryStatus;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
+import com.alfgoto.rune.gameplay.items.ToolMastery;
 import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
 import java.util.ArrayList;
@@ -30,7 +32,8 @@ import org.jspecify.annotations.Nullable;
  * uninstalling a Rune moves the next ones up. Installing and uninstalling are free and possible anytime.
  *
  * <p>Capacity is the base Capacity ({@link ToolStats#capacity()} or {@link ArmorStats#capacity()}).
- * It already includes the Trait's Capacity modifier. Mastery (Rune Tools only) is not counted here yet.
+ * It already includes the Trait's Capacity modifier. A Rune Tool adds its Mastery Capacity
+ * ({@link ToolMastery}) when the Loadout is built with one.
  *
  * <p>Rune Armor takes only the Runes whose Fits name its piece ({@link Fit#HELMET}…). A Player Rune
  * ({@link Fit#PLAYER}) never goes in armor.
@@ -60,8 +63,14 @@ public final class ToolLoadout {
     private final ItemRegistry items;
     private final RuneRegistry runes;
     private final NamespacedKey loadoutKey;
+    private final @Nullable ToolMastery mastery;
 
     public ToolLoadout(Plugin plugin, ItemRegistry items, RuneRegistry runes) {
+        this(plugin, items, runes, null);
+    }
+
+    public ToolLoadout(Plugin plugin, ItemRegistry items, RuneRegistry runes, @Nullable ToolMastery mastery) {
+        this.mastery = mastery;
         this.items = items;
         this.runes = runes;
         this.loadoutKey = new NamespacedKey(plugin, "loadout");
@@ -105,7 +114,10 @@ public final class ToolLoadout {
         if (tool.isPresent()) {
             ToolStats s = tool.get();
             Fit fit = fitOf(s.kind());
-            return Optional.of(new Limits(s.slots(), s.capacity(), rune -> rune.fits().contains(fit)));
+            int capacity = mastery == null
+                    ? s.capacity()
+                    : mastery.status(stack).map(MasteryStatus::capacity).orElse(s.capacity());
+            return Optional.of(new Limits(s.slots(), capacity, rune -> rune.fits().contains(fit)));
         }
         return armorStats(stack).map(s -> {
             Fit fit = fitOf(s.kind());
