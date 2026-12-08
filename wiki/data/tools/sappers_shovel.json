@@ -61,10 +61,5 @@
       "name": "Ironbound Shovel"
     }
   ],
-  "upgradesInto": [
-    {
-      "id": "telluric_spade",
-      "name": "Telluric Spade"
-    }
-  ]
+  "upgradesInto": []
 }

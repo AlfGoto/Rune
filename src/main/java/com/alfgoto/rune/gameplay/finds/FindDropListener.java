@@ -39,7 +39,6 @@ public final class FindDropListener implements Listener {
     private final BlockTracker tracker;
     private final FindChance findChance;
     private final DoubleSupplier areaMultiplier;
-    private final DoubleSupplier random;
 
     public FindDropListener(
             FindRegistry finds,
@@ -47,17 +46,6 @@ public final class FindDropListener implements Listener {
             BlockTracker tracker,
             FindChance findChance,
             DoubleSupplier areaMultiplier) {
-        this(finds, items, tracker, findChance, areaMultiplier, Math::random);
-    }
-
-    public FindDropListener(
-            FindRegistry finds,
-            ItemRegistry items,
-            BlockTracker tracker,
-            FindChance findChance,
-            DoubleSupplier areaMultiplier,
-            DoubleSupplier random) {
-        this.random = random;
         this.finds = finds;
         this.items = items;
         this.tracker = tracker;
@@ -89,7 +77,7 @@ public final class FindDropListener implements Listener {
             double chance = FindRoll.chance(def.chance(), multiplier, area);
             if (FindRoll.drops(block.getWorld().getUID(), block.getX(), block.getY(), block.getZ(), def.id(), chance)) {
                 // Telluric Spade: a chance that the Find drops as a stack of 3
-                drop(block, def, Stacking.rolls(triple, random) > 0 ? 3 : 1);
+                drop(block, def, Stacking.rolls(triple, Math::random) > 0 ? 3 : 1);
             }
         }
     }
