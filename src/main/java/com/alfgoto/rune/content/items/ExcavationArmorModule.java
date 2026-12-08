@@ -22,7 +22,7 @@ import java.util.Set;
 /**
  * The Common Excavation armor with the Trove Trait (docs/jobs/excavation.md). Each piece's Trait values come
  * from {@code armor.trove} in config.yml and follow the {@code trove} Scale. Capacity is the Rarity's, with no
- * Trait modifier. Epic and up come in later tickets.
+ * Trait modifier. Legendary comes in later tickets.
  */
 @AutoService(RuneModule.class)
 public final class ExcavationArmorModule implements RuneModule {
@@ -50,6 +50,10 @@ public final class ExcavationArmorModule implements RuneModule {
         piece(items, config, trove, "geologists_cuirass", Rarity.RARE, ArmorKind.CHESTPLATE);
         piece(items, config, trove, "geologists_leggings", Rarity.RARE, ArmorKind.LEGGINGS);
         piece(items, config, trove, "geologists_boots", Rarity.RARE, ArmorKind.BOOTS);
+        piece(items, config, trove, "telluric_helm", Rarity.EPIC, ArmorKind.HELMET);
+        piece(items, config, trove, "telluric_cuirass", Rarity.EPIC, ArmorKind.CHESTPLATE);
+        piece(items, config, trove, "telluric_leggings", Rarity.EPIC, ArmorKind.LEGGINGS);
+        piece(items, config, trove, "telluric_boots", Rarity.EPIC, ArmorKind.BOOTS);
     }
 
     private static void piece(
