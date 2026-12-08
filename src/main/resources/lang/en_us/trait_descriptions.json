@@ -47,6 +47,7 @@
   "rune.trait.stone_hatchet.desc": "Chops {faster}% faster, {durability} durability",
   "rune.trait.farmers_hoe.desc": "{durability} durability",
   "rune.trait.cornucopia_hoe.desc": "{extra}% more from grown pumpkins and melons",
+  "rune.trait.horn_of_plenty.desc": "{sturdy}% less wear, {double}% double harvest, {speed}% faster",
   "rune.trait.woodsmans_axe.desc": "{durability} durability",
   "rune.trait.copper_pickaxe.desc": "Up to {speed}% faster as it oxidizes",
   "rune.trait.copper_axe.desc": "Up to {speed}% faster as it oxidizes",
