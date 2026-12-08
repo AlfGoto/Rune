@@ -682,6 +682,31 @@
       ]
     },
     {
+      "level": 7,
+      "unlocks": [
+        {
+          "id": "delvers_hood",
+          "kind": "recipe",
+          "name": "Delver's Hood"
+        },
+        {
+          "id": "delvers_jerkin",
+          "kind": "recipe",
+          "name": "Delver's Jerkin"
+        },
+        {
+          "id": "delvers_leggings",
+          "kind": "recipe",
+          "name": "Delver's Leggings"
+        },
+        {
+          "id": "delvers_boots",
+          "kind": "recipe",
+          "name": "Delver's Boots"
+        }
+      ]
+    },
+    {
       "level": 8,
       "unlocks": [
         {
@@ -733,6 +758,16 @@
           "id": "fulgurite_shovel",
           "kind": "recipe",
           "name": "Fulgurite Shovel"
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "unlocks": [
+        {
+          "id": "frost_shovel",
+          "kind": "recipe",
+          "name": "Frost Shovel"
         }
       ]
     },

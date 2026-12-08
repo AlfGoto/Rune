@@ -1,0 +1,50 @@
+package com.alfgoto.rune.content.crafting;
+
+import com.alfgoto.rune.content.items.CoreItemsModule;
+import com.alfgoto.rune.content.items.FarmingArmorModule;
+import com.alfgoto.rune.content.jobs.CoreJobsModule;
+import com.alfgoto.rune.foundations.module.RuneContext;
+import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.gameplay.crafting.CraftingModule;
+import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
+import com.alfgoto.rune.gameplay.crafting.Ingredient;
+import com.alfgoto.rune.gameplay.crafting.RecipeBook;
+import com.alfgoto.rune.gameplay.jobs.Job;
+import com.alfgoto.rune.gameplay.jobs.JobRegistry;
+import com.google.auto.service.AutoService;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import org.bukkit.Material;
+
+/**
+ * Recipes of the Common Farming armor (Farming 3). The grid layouts and the extra ingredient are not in docs;
+ * they are small decisions (leather plus wheat).
+ */
+@AutoService(RuneModule.class)
+public final class FarmingArmorCraftingModule implements RuneModule {
+
+    @Override
+    public Set<Class<? extends RuneModule>> dependsOn() {
+        return Set.of(CraftingModule.class, CoreItemsModule.class, FarmingArmorModule.class, CoreJobsModule.class);
+    }
+
+    @Override
+    public void enable(RuneContext ctx) {
+        RecipeBook book = ctx.get(RecipeBook.class);
+        Job farming = ctx.get(JobRegistry.class).registry().get("farming");
+        Map<Character, Ingredient> ing =
+                Map.of('L', Ingredient.vanilla(Material.LEATHER), 'W', Ingredient.vanilla(Material.WHEAT));
+
+        // Common: 4 leather + 1 wheat / 6 leather + 2 wheat / 5 leather + 2 wheat / 4 leather + 2 wheat.
+        recipe(book, farming, "gardeners_cap", List.of("LWL", "L L"), ing);
+        recipe(book, farming, "gardeners_vest", List.of("L L", "WLW", "LLL"), ing);
+        recipe(book, farming, "gardeners_trousers", List.of("LLL", "L L", "W W"), ing);
+        recipe(book, farming, "gardeners_boots", List.of("L L", "L L", "W W"), ing);
+    }
+
+    private static void recipe(
+            RecipeBook book, Job job, String id, List<String> shape, Map<Character, Ingredient> ing) {
+        book.register(new CraftingRecipe(id, job, 3, id, 1, shape, ing));
+    }
+}

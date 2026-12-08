@@ -12,6 +12,8 @@
   "rune.target.block.snow": "snow",
   "rune.item.great_dig": "Great Dig",
   "rune.item.great_dig.desc": "Digs a sphere of radius {value}. Cooldown {cooldown} s",
+  "rune.item.prospector": "Prospector",
+  "rune.item.prospector.desc": "+{value}% Find chance",
   "rune.item.tunnel": "Tunnel",
   "rune.item.tunnel.desc": "Digs a {width}×{height} tunnel"
 }

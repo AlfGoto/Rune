@@ -3,7 +3,9 @@
     "shovel"
   ],
   "id": "tunnel",
-  "jobs": [],
+  "jobs": [
+    "excavation"
+  ],
   "kind": "passive",
   "maxRank": 3,
   "name": "Tunnel",
@@ -29,6 +31,7 @@
   ],
   "rarity": "epic",
   "sources": {
+    "cacheJob": "excavation",
     "cacheRarity": "epic"
   }
 }

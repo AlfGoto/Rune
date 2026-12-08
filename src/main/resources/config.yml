@@ -560,6 +560,12 @@ runes:
     cooldown: 90
     cooldown-per-rank: -30
     reach: 6
+  # Prospector (shovel): % added to every Find chance per Rank (15 / 30 / 45). Stacks with the Prospector's Shovel
+  # Trait (traits.prospectors_shovel.find_chance_percent) by adding up.
+  prospector:
+    base: 15
+    per-rank: 15
+    max-rank: 3
   # Great Fell (Active): radius in blocks (6 / 9 / 12), cooldown in seconds (60 / 40 / 20). tree-cap: most blocks
   # per tree (logs and canopy); max-blocks: most blocks one use breaks, so a huge forest cannot freeze the server.
   great_fell:
@@ -681,6 +687,9 @@ traits:
   # Crimson Axe: Fire Resistance for some seconds after each Crimson or Warped stem broken
   stem_fire_resistance:
     seconds: 8
+  # Nether Hoe: length in ticks of the short Fire Resistance, renewed every 10 ticks while held in the Nether
+  nether_fire_resistance:
+    ticks: 30
   # Acacia Axe: % mining speed in open sunlight; the same % slower at night and in rain
   sun_rain_speed:
     percent: 20
@@ -786,6 +795,9 @@ traits:
   # Fulgurite Shovel: thunder_percent = % faster digging during a thunderstorm (Affinity uses the Affinity Rune value)
   fulgurite_shovel:
     thunder_percent: 30
+  # Frost Shovel: radius = blocks of water frozen around the player's feet (Affinity uses the Affinity Rune value)
+  frost_shovel:
+    radius: 2
   # Ironbound Shovel: durability = max durability (iron tier default is 250)
   ironbound_shovel:
     durability: 500
@@ -810,6 +822,9 @@ traits:
   # Cornucopia Hoe: extra_percent = % more drops from a grown pumpkin or melon (50 = a pumpkin has a 50% chance of a second one)
   cornucopia_hoe:
     extra_percent: 50
+  # Jungle Hoe: extra_percent = % chance of an extra cocoa bean or bamboo (above 100 gives several)
+  jungle_hoe:
+    extra_percent: 50
   # Woodsman's Axe: durability = max durability (iron tier default is 250)
   woodsmans_axe:
     durability: 500
@@ -823,6 +838,9 @@ traits:
     night_vision_seconds: 13
     daylight_slower_percent: 20
     capacity-modifier: 2
+  # Mushroom Hoe: night_vision_seconds = length of the night vision underground (renewed every 10 ticks while held)
+  mushroom_hoe:
+    night_vision_seconds: 13
   # Chorus Axe: Slow Falling in the End while held (renewed every 10 ticks, so 3 s never runs out)
   chorus_axe:
     slow_falling_seconds: 3
@@ -923,6 +941,17 @@ armor:
     max-charges: 10
     reset-seconds: 60
     dig-speed: {common: 15, uncommon: 25, rare: 35, epic: 50, legendary: 70}         # helmet: shovel block breaking speed
+    damage-reduction: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}   # chestplate: damage taken
+    move-speed: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}         # leggings: movement speed
+    jump: {common: 10, uncommon: 15, rare: 20, epic: 25, legendary: 35}              # boots: jump strength
+    fall-reduction: {common: 20, uncommon: 35, rare: 50, epic: 65, legendary: 80}    # boots: fall damage taken
+  # Farming armor ("Bounty", docs/jobs/farming.md): one charge per distinct crop type harvested. A type's
+  # charge lasts reset-seconds after its last Harvest (harvesting it again restarts its timer), up to max-charges.
+  # A Trait goes from 0% (no charge) to its value below (in percent) at max-charges.
+  bounty:
+    max-charges: 10
+    reset-seconds: 90
+    extra-drop: {common: 10, uncommon: 15, rare: 20, epic: 25, legendary: 30}        # helmet: chance of one extra drop on a crop
     damage-reduction: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}   # chestplate: damage taken
     move-speed: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}         # leggings: movement speed
     jump: {common: 10, uncommon: 15, rare: 20, epic: 25, legendary: 35}              # boots: jump strength

@@ -65,7 +65,13 @@ Cornucopia Hoe (config `traits.cornucopia_hoe.extra_percent` = 50): Rare, diamon
 
 Copper Hoe (Farming 4, Upgrade of the Stone Hoe, Runes carry over): Uncommon, stone tier, Capacity 6, `CopperOxidation` like the Copper Pickaxe (300 crops per stage, config `tools.copper`, haste 0 / +10 / +20 / +30%, wax with a honeycomb). Only a Harvest counts (a crop at full growth; bone-meal ×0.25). Recipe (Claude's grid, same shape as the other Copper tools): `CCC` / `HS ` (C = copper ingot, H = Reinforced Handle, S = Stone Hoe).
 
+Jungle Hoe (config `traits.jungle_hoe.extra_percent` = 50): Rare, diamond tier, Capacity 10, Farming 10. Affinity: Jungle (same value as an Affinity Rune at Rank 1; on a hoe it is a chance of +1 crop, not speed) and a 50% chance of one extra cocoa bean or bamboo per harvest (`extra_jungle_crops` Effect, stacks; above 100% gives several). Only a fully grown cocoa pod counts, and a bamboo block the player placed gives nothing extra. Recipe (Claude's grid, same shape as the Amber Shovel): `BBB` / `LGL` / ` D ` (B = bamboo block, L = jungle log, G = Gem Setting, D = diamond).
+
 Reaper's Hoe (Farming 11, Upgrade of the Copper Hoe, Runes carry over): Rare, diamond tier, Capacity 10 −2. Momentum with the shared numbers (`tools.momentum`: up to +50% haste over 10 in a row, resets after 2 s). Only crops and hoe blocks count (not stone). A hoe block = any block in vanilla's hoe tag (`ToolKind.HOE.mineable()`). A break that does not count neither adds to Momentum nor resets it (same as the Breeze Axe with non-log blocks). A crop counts even when unripe: Momentum is speed, not XP. Recipe (Claude's grid, same shape as the Breeze Axe): `BBB` / `DHG` (B = breeze rod, D = diamond, H = Copper Hoe, G = Gem Setting).
+
+Ocean Hoe (built, `OceanHoeModule`): Rare, diamond tier, Capacity 10, Farming 12. Trait: Affinity Ocean (same value as an Affinity Rune at Rank 1, `runes.speed.affinity.per-rank`; on a hoe it is +1 drop chance in the Ocean Place, like every Affinity) and no underwater mining penalty (`no_water_penalty`) while held. The effect `trait_affinity_ocean` is now registered as an Affinity (shared with the Prismarine Pickaxe, whose speed does not change). Recipe (Claude's grid): `KKK` / `PGP` / ` D ` (K = dried kelp block, P = sea pickle, G = Gem Setting, D = diamond).
+
+Desert Hoe (built, `DesertHoeModule`; listener in `gameplay.farming`): Rare, diamond tier, Capacity 10, Farming 13. Trait: the Affinity: Desert effect (Desert + Badlands Place, Rank 1 value, `runes.speed.affinity.per-rank`; on a hoe it gives a **+1 drop chance**, not speed) and **cacti do not hurt**: while it is in the main hand and not Broken, cactus contact damage is cancelled (`cactus_immunity` binding). Recipe grid (Claude's, tunable): `CCC` / `SGS` / ` D ` (C = cactus, S = sandstone, G = Gem Setting, D = diamond).
 
 ## Mastery (decided 2026-12-06, issue #380)
 +1 Capacity every **2,000 crops harvested** with the hoe (those that gave full XP; bone-meal ones count ×0.25), up to +75% of base Capacity. Config `tools.mastery.hoe-actions` (2000). The Gourd Cleaver counts every 500 pumpkins and melons: its own ticket adds its own count (the step is per tool kind in `ToolMastery.actionsPerCapacity`). Code: `ToolMastery.counts` (a hoe counts crops, `FarmingCrops`) and `BlockXpRules.cropMultiplier` (same crop rule as Job XP and the Copper Hoe). Berry right-click Harvests do not count yet (they are not block breaks).
@@ -105,6 +111,7 @@ Like every craftable Legendary, Horn of Plenty and Demeter's Hoe keep the bonuse
 
 - Horn of Plenty Blueprint: guaranteed at Farming Level 22 (mirrors Briseroc and Elder Axe).
 - Affinity Traits on hoes use the Affinity effect for a hoe (see Runes below).
+- Nether Hoe (built, `NetherHoeModule`; listener in `gameplay.farming`): Affinity Nether (hoe rules: +1 drop chance in the Nether Place, same value as an Affinity Rune at Rank 1, `runes.speed.affinity.per-rank`) and Fire Resistance while it is in the main hand, not Broken, and the player is in the Nether dimension (`nether_fire_resistance` binding). The effect is short (`traits.nether_fire_resistance.ticks`, 30), renewed every 10 ticks, and removed at the next check when the item changes or the player leaves. Ours = amplifier 0 and a duration of at most that; a Fire Resistance from a potion is never replaced or removed. Known limit: a potion with 30 ticks (1.5 s) or less left counts as ours, so it can be replaced and then removed on an item switch. Farming 14. Grid (Claude's layout): `WWW` / `BGB` / ` D ` (W = nether wart block, B = blaze rod, G = Gem Setting, D = diamond).
 
 ### Gourd Cleaver (decided by Alfred, 2026-11-29; details proposed by Claude)
 A Rare **axe** of the Farming Job: a Veinminer for pumpkins and melons only.
@@ -157,6 +164,12 @@ Components are shared with every Job (see `mining.md`). **No custom Find items: 
 | Horn of Plenty (Blueprint) | Cornucopia Hoe + Legendary Core + 2 beacons + 2 netherite blocks + 1 enchanted golden apple |
 | Eden (Fused) | Harvest Moon + Verdant Heart + 2 Legendary Cores + 4 netherite blocks + 2 beacons + 1 heavy core + 1 enchanted golden apple |
 
+### Mushroom Hoe details (decided in #390)
+- "Underground" = no sky light at the player's block (no other Trait defines it).
+- Night Vision is renewed every 10 ticks while the hoe is in the main hand and unbroken, and removed on the surface. A longer Night Vision (potion, beacon) is never replaced.
+- The Nether and the End have no sky light, so the hoe gives Night Vision there too (kept on purpose).
+- Recipe grid: `MMM / PDP / DH ` (M red mushroom block, P Abyssal Plate, D diamond block, H Reinforced Handle).
+
 ## Farming Runes
 Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fortune, Magnet, Smelt, Cache Hunter. Silk Touch does not fit hoes (nothing to change on crops). Fortune and Smelt only work on a mature crop (the `placed` check is replaced by the growth rule above). A bone-meal crop (tag `grown-bonemeal`) gets neither, like its ×0.25 XP. Haste speeds up the hoe blocks and slow crops (see Scope). The Gourd Cleaver takes the axe Fits.
 
@@ -175,6 +188,13 @@ Sweep and Harvest Wave combo with Replant. Harvest Wave is stronger than Sweep a
 
 ## Farming armor ("Bounty")
 **Bounty** (FR: **Abondance**, English name is a working name): the player gets **one charge per distinct crop type harvested in the last 90 s** (max 10). A crop type's charge lasts 90 s after you last harvested that type; harvesting the same type again only refreshes its timer. A Sweep or Harvest Wave that takes wheat and carrots gives two charges. Each piece's Trait scales from 0% (no charge) to 100% (10 charges), a Trait binding with the `bounty` Scale. Charges show in the action bar for a player who wears Bounty armor. Protection follows vanilla by Rarity, overridable. Capacity fixed (no Mastery). Per-slot Traits (proposed by Claude): helmet = extra-drop chance (instead of speed, which means nothing on instant crops), chestplate = damage reduction, leggings = move speed, boots = jump height + less fall damage.
+
+**Built so far (#404): the Bounty mechanic and the four Common pieces.**
+- Code: `gameplay.farming.Bounty` (one timestamp per crop type, in memory), `BountyListener` (a charge per Farming `JobActionEvent` on a block, so only natural Harvests count; area harvests give one per type), `BountyScale` (`bounty` Scale), `BountyArmorListener` (effects), `BountyChangeEvent`. Items in `content.items.FarmingArmorModule`, recipes in `content.crafting.FarmingArmorCraftingModule`, action bar in `visuals.feedback.BountyFeedback` (shown only while wearing Bounty gear).
+- Config `armor.bounty`: `max-charges` 10, `reset-seconds` 90, and per Trait the value at full charges by Rarity (`extra-drop`, `damage-reduction`, `move-speed`, `jump`, `fall-reduction`). Higher Rarities are filled in config for later tickets.
+- Extra drop (helmet): on a mature age crop or a stem-grown pumpkin or melon, the chance rolls once and adds one to the first drop stack. Bone-meal crops give no extra drop.
+- Only crops and berry plants count as a crop type: spread mushrooms and sea pickles give XP but no charge.
+- Common recipes (small decision): leather + wheat. Cap 4 leather + 1 wheat, Vest 6 + 2, Trousers 5 + 2, Boots 4 + 2.
 
 Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
 

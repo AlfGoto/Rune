@@ -46,13 +46,15 @@ Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in
 - Config: `finds.area-multiplier` (0.25) and `finds.<id>.chance` (0 to 1), `blocks` (Material names), `biomes` (biome keys, empty = anywhere). Optional `thunderstorm: true` = drops only while the world has a thunderstorm. Optional `min-y` / `max-y` (block Y, both included) limit a Find by height. Built so far: Ancient Bone (`DIRT`, `GRAVEL`), Seashell (`SAND` in beach and ocean biomes), Raw Nugget (`GRAVEL` in `river`, `frozen_river`), Truffle (`PODZOL` in `taiga`, `snowy_taiga`, both old growth taigas, `dark_forest`), Amber (`DIRT`, `PODZOL` in the 3 jungle biomes), Frost Crystal (`SNOW_BLOCK`, `SNOW` in `frozen_peaks`), Fossil (`GRAVEL`, `CLAY`, `max-y: -1` = below Y 0), Fulgurite (`SAND`, `RED_SAND` in `desert`, `badlands`, `eroded_badlands`, `wooded_badlands`; thunderstorm only. Red sand counts as badlands) and Crystallized Soul (`SOUL_SAND`, `SOUL_SOIL`, any biome). The Rare ones are 1/3,000 (`0.000333`). The Uncommon ones (Raw Nugget, Truffle) are 1/800 (`0.00125`).
 - **Pre-decided roll**: `FindRoll` decides from a stable hash of (world, x, y, z, Find id). No random number. Same natural block, same answer, so the Dowser's Shovel can peek. Every roll goes through `FindRoll.drops`.
 - Chance used = base × `find_chance` multiplier × area multiplier. A block that drops at ×0.25 also drops at full chance.
-- `find_chance` Effect (`FindChance.ID`): a percent that stacks (Stacking) from the tool, the worn armor and the player. 50 = ×1.5. The Prospector's Shovel binds it (config `traits.prospectors_shovel.find_chance_percent` = 50). No Rune binds it yet.
+- `find_chance` Effect (`FindChance.ID`): a percent that stacks (Stacking) from the tool, the worn armor and the player. 50 = ×1.5. The Prospector's Shovel binds it (config `traits.prospectors_shovel.find_chance_percent` = 50). The Prospector Rune binds it too (+15% per Rank, config `runes.prospector`); both add up.
 - Creative breaks give no Find. Placed blocks and fluid-made blocks never roll. Blocks broken with `BreakCause.EFFECT` (through `MultiBreak`) use the area multiplier.
 - Drop: the item with a sound (orb pickup) and a particle (end rod).
 - Picking a Find up fires `FindPickupEvent` (player, Find id) for the Trove armor.
 
 ## Rune Caches from digging
 Same rule as every gathering Job: drop chance per block = `XP × 0.05%` (dirt ≈ 1/6,700, clay 0.15%, brushed suspicious block 1.25%). Contents: 60% Excavation Runes, 40% general passive Runes.
+
+**Built:** the drop is the shared `CacheDropListener` (Excavation Job Actions, including blocks broken by effects). The 60% comes from `rewards.job-bias`: a Rune with Job Excavation is an Excavation Rune. Today these are Specialist (dirt, sand, gravel, clay, snow), the shovel Affinities (Beach, Desert, Frozen Peaks, Soul Sand Valley) and Tunnel. Prospector, Dig Dash and Great Dig join the pool when they are built: give them `CoreJobs.EXCAVATION` as Job. Test Runes never drop.
 
 ## Shovel base stats
 Default by Harvest Tier, overridable per shovel. Damage follows vanilla shovels. Relics may exceed these.
@@ -136,6 +138,8 @@ Full XP and a Cache roll on every block. Sneaking digs one block (decision #310)
 
 **Amber Shovel (built, `AmberShovelModule`; poison listener in `gameplay.excavation`)**: Rare, diamond tier, Capacity 10. Trait: Affinity Jungle (same value as an Affinity Rune at Rank 1, `runes.speed.affinity.per-rank` in `config.yml`) and poison immunity (`poison_immunity` binding): while it is in the main hand and not Broken, Poison cannot be applied and Poison already on the player is removed (checked every 10 ticks). Excavation 10. Grid `AAA` / `LGL` / ` D ` (3 Ambers, 2 jungle logs, Gem Setting, diamond).
 
+**Frost Shovel (built, `FrostShovelModule`; walker in `gameplay.excavation.FrostWalkerListener`)**: Rare, diamond tier, Capacity 10. Trait: Affinity Frozen Peaks (same value as an Affinity Rune at Rank 1, `runes.speed.affinity.per-rank`) and Frost Walker: while it is in the main hand and not Broken, still water under your feet (radius `traits.frost_shovel.radius` = 2) turns into frosted ice, which melts by itself. Sneaking and flying do not freeze. Excavation 14. Grid `FFF` / `PGP` / ` D ` (3 Frost Crystals, 2 packed ice, Gem Setting, diamond).
+
 **Panner's Shovel (built, config `traits.panners_shovel.nugget_chance_percent` = 3)**: Rare, diamond tier, Capacity 10. Trait "Gold Panning" / "Orpaillage": breaking natural gravel, sand or red sand has a 3% chance to drop a gold or iron nugget (50/50). The `nugget_chance` Effect stacks like any other (above 100% gives several). Placed and fluid-made blocks and creative breaks give nothing. Area breaks (Effect breaks like the Excavator) roll at `finds.area-multiplier` (×0.25), like Finds. Excavation 12. Recipe is an Upgrade (it keeps the Prospector's Shovel's Runes), grid `NNN` / `PDG` (3 Raw Nuggets, Prospector's Shovel, diamond, Gem Setting).
 
 **Beach Shovel (built)**: Uncommon, iron tier, Capacity 6. Excavation 6. Affinity: Beach (same value as an Affinity Rune at Rank 1, `runes.speed.affinity.per-rank`) and Dolphin's Grace in water (the `water_stride` Trait: water does not slow swimming; same Trait as the Mangrove Axe). Both work while the shovel is in the main hand. Grid (Claude's layout): `SNS` / `SES` / `EH ` (S = sand, N = nautilus shell, E = Seashell, H = Reinforced Handle).
@@ -183,6 +187,8 @@ Generic Runes already fit shovels: Haste, Sturdy, Fortune, Magnet, Smelt, Cache 
 | Tunnel / Galerie | Epic | 3 | Digs 1×2, 2×2, 3×3 | shovel |
 | Great Dig / Grand creusement *(Active)* | Legendary | 3 | Digs a sphere of radius 2 / 3 / 4, cooldown 90 → 30 s | shovel |
 
+**Prospector (built, `ProspectorRuneModule`, `runes.prospector`)**: Uncommon, Max Rank 3, shovel. +15 / 30 / 45% Find chance, added to the Prospector's Shovel Trait (50 + 45 = ×1.95 at Rank 3).
+
 **Specialist: <block> (built, `ExcavationRunesModule`)**: 5 Runes (dirt, sand, gravel, clay, snow), same numbers as Specialist: <ore> (`runes.speed.specialist`). Dirt covers dirt, grass block, coarse dirt, podzol, rooted dirt and mycelium; sand covers sand and red sand; snow covers snow layers and snow blocks.
 
 Affinity (decided, #332): every Affinity Rune fits shovels too. New Places: **Beach** (beach, snowy beach), **Desert** (desert + the badlands biomes), **Frozen Peaks**, **Soul Sand Valley**. Their Affinity fits shovels only.
@@ -202,6 +208,7 @@ Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
 - Code: `gameplay.finds.Trove` (charges, 60 s reset, in memory), `TroveListener` (one charge per `FindPickupEvent`), `TroveScale` (`trove` Scale), `TroveArmorListener` (effects), `TroveChangeEvent`. Items in `content.items.ExcavationArmorModule`, recipes in `content.crafting.ExcavationArmorCraftingModule`, action bar in `visuals.feedback.TroveFeedback` (shown only while wearing Trove gear).
 - Config `armor.trove`: `max-charges` 10, `reset-seconds` 60, and per Trait the value at full charges by Rarity (`dig-speed`, `damage-reduction`, `move-speed`, `jump`, `fall-reduction`). Common starting values: 15% digging speed (shovel blocks), 8% less damage, 8% move speed, 10% jump, 20% less fall damage. Higher Rarities are filled in config for later tickets.
 - Common recipes (Excavation 3, no Find, small decision): Cap `LFL`/`L L` (4 leather + 1 flint); Vest `L L`/`CLC`/`LLL` (6 leather + 2 clay balls); Trousers `LLL`/`L L`/`S S` (5 leather + 2 string); Boots `L L`/`L L`/`F F` (4 leather + 2 flint).
+- **Uncommon (#360):** Delver's Hood, Jerkin, Leggings, Boots, unlocked at Excavation 7. Each is an Upgrade, one row `CFR` (small decision): the Common piece + a Find + a Reinforced Lining. Finds: Ancient Bone (Hood), Truffle (Jerkin), Raw Nugget (Leggings), Seashell (Boots). Trait numbers: `armor.trove` Uncommon column.
 - Armor protection and Capacity follow `armor.*` by Rarity (leather for Common).
 
 | Slot | Trait | Common | Uncommon | Rare | Epic | Legendary |

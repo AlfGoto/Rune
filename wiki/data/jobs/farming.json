@@ -628,6 +628,31 @@
       ]
     },
     {
+      "level": 3,
+      "unlocks": [
+        {
+          "id": "gardeners_cap",
+          "kind": "recipe",
+          "name": "Gardener's Cap"
+        },
+        {
+          "id": "gardeners_vest",
+          "kind": "recipe",
+          "name": "Gardener's Vest"
+        },
+        {
+          "id": "gardeners_trousers",
+          "kind": "recipe",
+          "name": "Gardener's Trousers"
+        },
+        {
+          "id": "gardeners_boots",
+          "kind": "recipe",
+          "name": "Gardener's Boots"
+        }
+      ]
+    },
+    {
       "level": 4,
       "unlocks": [
         {
@@ -656,6 +681,11 @@
       "level": 10,
       "unlocks": [
         {
+          "id": "jungle_hoe",
+          "kind": "recipe",
+          "name": "Jungle Hoe"
+        },
+        {
           "id": "uncommon",
           "kind": "milestone_cache",
           "name": "Uncommon"
@@ -679,6 +709,31 @@
           "id": "cornucopia_hoe",
           "kind": "recipe",
           "name": "Cornucopia Hoe"
+        },
+        {
+          "id": "ocean_hoe",
+          "kind": "recipe",
+          "name": "Ocean Hoe"
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "unlocks": [
+        {
+          "id": "desert_hoe",
+          "kind": "recipe",
+          "name": "Desert Hoe"
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "unlocks": [
+        {
+          "id": "nether_hoe",
+          "kind": "recipe",
+          "name": "Nether Hoe"
         }
       ]
     },
@@ -689,6 +744,16 @@
           "id": "rare",
           "kind": "milestone_cache",
           "name": "Rare"
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "unlocks": [
+        {
+          "id": "mushroom_hoe",
+          "kind": "recipe",
+          "name": "Mushroom Hoe"
         }
       ]
     },

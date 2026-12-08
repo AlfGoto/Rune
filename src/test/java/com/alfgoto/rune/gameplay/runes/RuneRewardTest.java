@@ -78,6 +78,26 @@ class RuneRewardTest {
     }
 
     @Test
+    void farmingCachePicksFarmingRunes60PercentAndGeneralRunes40Percent() {
+        Job farming = Job.builder("farming").build();
+        add("farm_rune", Rarity.RARE, farming);
+        add("general", Rarity.RARE, null);
+        add("mining_rune", Rarity.RARE, MINING);
+        RuneReward reward = new RuneReward(runes, config, Rarity.RARE);
+        Random random = new Random(11);
+        int farm = 0;
+        int n = 2000;
+        for (int i = 0; i < n; i++) {
+            String picked = rolled(reward, new RollContext(id, Rarity.COMMON, "farming"), random);
+            assertTrue(picked.equals("farm_rune") || picked.equals("general"), picked); // never another Job's Rune
+            if (picked.equals("farm_rune")) {
+                farm++;
+            }
+        }
+        assertEquals(0.6, farm / (double) n, 0.05);
+    }
+
+    @Test
     void dropGivesTheRuneAtRankOne() {
         add("general", Rarity.RARE, null);
         PlayerMock player = server.addPlayer();

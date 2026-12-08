@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.content.jobs.CoreJobs;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
@@ -46,7 +47,8 @@ public final class TunnelModule implements RuneModule {
                 .register(new Rune(
                                 new RuneItem(TunnelListener.EFFECT_ID, Rarity.EPIC, Material.PAPER, "tunnel"),
                                 effect.with(RankValues.of(1, 1, max)),
-                                Set.of(Fit.SHOVEL))
+                                Set.of(Fit.SHOVEL),
+                                CoreJobs.EXCAVATION)
                         .withDescriptionValue("width", TunnelShape::width)
                         .withDescriptionValue("height", TunnelShape::height));
         ctx.listen(new TunnelListener(

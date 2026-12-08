@@ -1,0 +1,46 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 80,
+  "id": "gardeners_vest",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Gardener's Vest",
+  "protection": 3,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 6,
+        "id": "leather",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "wheat",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "L L",
+      "WLW",
+      "LLL"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "chestplate",
+  "toughness": 0,
+  "trait": {
+    "description": "Up to 8% less damage taken at 10 charges",
+    "id": "bounty_chestplate",
+    "name": "Bounty: takes less damage"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 3,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}

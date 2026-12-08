@@ -12,6 +12,8 @@
   "rune.target.block.snow": "neige",
   "rune.item.great_dig": "Grand creusement",
   "rune.item.great_dig.desc": "Creuse une sphère de rayon {value}. Recharge {cooldown} s",
+  "rune.item.prospector": "Prospecteur",
+  "rune.item.prospector.desc": "+{value} % de chance de Trouvaille",
   "rune.item.tunnel": "Galerie",
   "rune.item.tunnel.desc": "Creuse une galerie de {width}×{height}"
 }
