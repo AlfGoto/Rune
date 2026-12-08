@@ -204,6 +204,7 @@ Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
 - Code: `gameplay.finds.Trove` (charges, 60 s reset, in memory), `TroveListener` (one charge per `FindPickupEvent`), `TroveScale` (`trove` Scale), `TroveArmorListener` (effects), `TroveChangeEvent`. Items in `content.items.ExcavationArmorModule`, recipes in `content.crafting.ExcavationArmorCraftingModule`, action bar in `visuals.feedback.TroveFeedback` (shown only while wearing Trove gear).
 - Config `armor.trove`: `max-charges` 10, `reset-seconds` 60, and per Trait the value at full charges by Rarity (`dig-speed`, `damage-reduction`, `move-speed`, `jump`, `fall-reduction`). Common starting values: 15% digging speed (shovel blocks), 8% less damage, 8% move speed, 10% jump, 20% less fall damage. Higher Rarities are filled in config for later tickets.
 - Common recipes (Excavation 3, no Find, small decision): Cap `LFL`/`L L` (4 leather + 1 flint); Vest `L L`/`CLC`/`LLL` (6 leather + 2 clay balls); Trousers `LLL`/`L L`/`S S` (5 leather + 2 string); Boots `L L`/`L L`/`F F` (4 leather + 2 flint).
+- **Uncommon (#360):** Delver's Hood, Jerkin, Leggings, Boots, unlocked at Excavation 7. Each is an Upgrade, one row `CFR` (small decision): the Common piece + a Find + a Reinforced Lining. Finds: Ancient Bone (Hood), Truffle (Jerkin), Raw Nugget (Leggings), Seashell (Boots). Trait numbers: `armor.trove` Uncommon column.
 - Armor protection and Capacity follow `armor.*` by Rarity (leather for Common).
 
 | Slot | Trait | Common | Uncommon | Rare | Epic | Legendary |

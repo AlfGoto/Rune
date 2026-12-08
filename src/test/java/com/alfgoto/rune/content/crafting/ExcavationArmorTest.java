@@ -69,6 +69,25 @@ class ExcavationArmorTest {
     }
 
     @Test
+    void fourUncommonPiecesUpgradeTheCommonPiecesAtExcavation7() {
+        List<String> uncommon = List.of("delvers_hood", "delvers_jerkin", "delvers_leggings", "delvers_boots");
+        List<String> finds = List.of("ancient_bone", "truffle", "raw_nugget", "seashell");
+        for (int i = 0; i < 4; i++) {
+            String id = uncommon.get(i);
+            assertEquals(Rarity.UNCOMMON, items.get(id).rarity());
+            assertEquals("rune:excavation_uncommon", items.get(id).armorSpec().orElseThrow().equipment());
+            var recipe = book.find(id).orElseThrow();
+            assertEquals(7, recipe.level());
+            assertEquals("excavation", recipe.job().id());
+            assertNotNull(server.getRecipe(book.key(id)), id + " server recipe");
+            var ids = recipe.ingredients().values().stream().map(ing -> ing.itemId()).toList();
+            assertTrue(ids.contains(COMMON.get(i)), id + " consumes the Common piece");
+            assertTrue(ids.contains(finds.get(i)), id + " needs its Find");
+            assertTrue(ids.contains("reinforced_lining"), id + " needs a Reinforced Lining");
+        }
+    }
+
+    @Test
     void chargesGoUpPerFindCapAtTenAndResetAfterSixtySeconds() {
         AtomicLong now = new AtomicLong(1_000);
         Trove v = new Trove(10, 60_000, now::get);
