@@ -1,0 +1,41 @@
+{
+  "fits": [
+    "pickaxe",
+    "axe",
+    "shovel",
+    "hoe",
+    "helmet",
+    "chestplate",
+    "leggings",
+    "boots"
+  ],
+  "id": "mending",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Mending",
+  "ranks": [
+    {
+      "capacityCost": 3,
+      "description": "Picked-up XP repairs this item: 2 durability per XP",
+      "rank": 1,
+      "value": 2
+    },
+    {
+      "capacityCost": 4,
+      "description": "Picked-up XP repairs this item: 3 durability per XP",
+      "rank": 2,
+      "value": 3
+    },
+    {
+      "capacityCost": 5,
+      "description": "Picked-up XP repairs this item: 4 durability per XP",
+      "rank": 3,
+      "value": 4
+    }
+  ],
+  "rarity": "rare",
+  "sources": {
+    "cacheRarity": "rare"
+  }
+}
