@@ -788,6 +788,11 @@
           "id": "sappers_shovel",
           "kind": "recipe",
           "name": "Sapper's Shovel"
+        },
+        {
+          "id": "soul_shovel",
+          "kind": "recipe",
+          "name": "Soul Shovel"
         }
       ]
     },
