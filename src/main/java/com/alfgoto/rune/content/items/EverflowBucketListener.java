@@ -3,6 +3,7 @@ package com.alfgoto.rune.content.items;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Bukkit;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -17,12 +18,16 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockDispenseEvent;
+import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.player.PlayerBucketEmptyEvent;
 import org.bukkit.event.player.PlayerBucketEntityEvent;
 import org.bukkit.event.player.PlayerBucketFillEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.RayTraceResult;
+
+import java.util.function.Predicate;
 
 /**
  * The Everflow Bucket click. Vanilla would empty the bucket, so every vanilla bucket event on it is cancelled and the
@@ -52,10 +57,16 @@ public final class EverflowBucketListener implements Listener {
         if (!isEverflow(event.getItem())) {
             return;
         }
+        Block clicked = event.getClickedBlock();
+        // Another plugin (claims, regions) already refused the block click. Air clicks always read as cancelled in
+        // Bukkit, so the flag is only trusted when a block was clicked.
+        boolean refused = clicked != null && event.useInteractedBlock() == Event.Result.DENY;
         // Always deny the item use: vanilla must never empty the bucket.
         event.setUseItemInHand(Event.Result.DENY);
+        if (refused) {
+            return;
+        }
         Player player = event.getPlayer();
-        Block clicked = event.getClickedBlock();
         // A door, a chest...: vanilla opens it and the bucket does nothing (Shift places water anyway).
         if (clicked != null && clicked.getType().isInteractable() && !isCauldron(clicked) && !player.isSneaking()) {
             return;
@@ -76,10 +87,20 @@ public final class EverflowBucketListener implements Listener {
             clicked = hit.getHitBlock();
             face = hit.getHitBlockFace();
         }
-        if (place(clicked, face)) {
+        ItemStack held = event.getItem();
+        EquipmentSlot hand = event.getHand() == null ? EquipmentSlot.HAND : event.getHand();
+        Block against = clicked;
+        if (place(clicked, face, target -> canBuild(target, against, held, player, hand))) {
             player.swingHand(event.getHand());
             player.getWorld().playSound(clicked.getLocation().add(0.5, 0.5, 0.5), Sound.ITEM_BUCKET_EMPTY, 1f, 1f);
         }
+    }
+
+    /** Asks other plugins whether the player may build here. Water set by hand fires no place event on its own. */
+    private static boolean canBuild(Block target, Block against, ItemStack held, Player player, EquipmentSlot hand) {
+        BlockPlaceEvent place = new BlockPlaceEvent(target, target.getState(), against, held, player, true, hand);
+        Bukkit.getPluginManager().callEvent(place);
+        return !place.isCancelled() && place.canBuild();
     }
 
     private static boolean isCauldron(Block block) {
@@ -90,8 +111,11 @@ public final class EverflowBucketListener implements Listener {
     }
 
     /** Fills a cauldron, waterlogs a block, or places a source on the clicked face. True when something changed. */
-    private static boolean place(Block clicked, BlockFace face) {
+    private static boolean place(Block clicked, BlockFace face, Predicate<Block> allowed) {
         if (clicked.getType() == Material.CAULDRON) {
+            if (!allowed.test(clicked)) {
+                return false;
+            }
             clicked.setType(Material.WATER_CAULDRON);
             Levelled data = (Levelled) clicked.getBlockData();
             data.setLevel(data.getMaximumLevel());
@@ -100,7 +124,7 @@ public final class EverflowBucketListener implements Listener {
         }
         if (clicked.getType() == Material.WATER_CAULDRON) {
             Levelled data = (Levelled) clicked.getBlockData();
-            if (data.getLevel() >= data.getMaximumLevel()) {
+            if (data.getLevel() >= data.getMaximumLevel() || !allowed.test(clicked)) {
                 return false;
             }
             data.setLevel(data.getMaximumLevel());
@@ -111,6 +135,9 @@ public final class EverflowBucketListener implements Listener {
             return false; // lava and powder snow cauldrons stay as they are
         }
         if (clicked.getBlockData() instanceof Waterlogged wet && !wet.isWaterlogged()) {
+            if (!allowed.test(clicked)) {
+                return false;
+            }
             wet.setWaterlogged(true);
             clicked.setBlockData(wet);
             return true;
@@ -120,6 +147,9 @@ public final class EverflowBucketListener implements Listener {
             return false;
         }
         if (!target.isEmpty() && !target.isReplaceable() && !target.isLiquid()) {
+            return false;
+        }
+        if (!allowed.test(target)) {
             return false;
         }
         target.setType(Material.WATER);
