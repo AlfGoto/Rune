@@ -6,6 +6,9 @@ jobs:
     exponent: 1.3
   # Job XP multiplier for blocks grown with bone meal (player or dispenser)
   bonemeal-multiplier: 0.25
+  # Excavation XP for brushing a natural suspicious sand / gravel block until it reveals its loot
+  # (docs/jobs/excavation.md). Breaking it with a shovel gives 0; a placed one gives 0. 0 turns it off.
+  brush-xp: 25
   # Job XP per block broken (block name -> XP), from docs/jobs/mining.md and woodcutting.md.
   # The block decides the Job (in code). A block not listed gives no XP.
   block-xp:

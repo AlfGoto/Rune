@@ -20,8 +20,10 @@ Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in
 | Soul sand, soul soil, muddy mangrove roots | 0.2 |
 | Podzol, mycelium | 0.4 |
 | Clay | 3 |
-| Suspicious sand / gravel, brushed | 25 (not built yet: own ticket) |
+| Suspicious sand / gravel, brushed | 25 (built: config `jobs.brush-xp`) |
 | Suspicious sand / gravel, broken with a shovel | 0 |
+
+**Brush XP (built, `BrushXpListener`)**: Paper has no brush-complete event. A right-click with a brush on a suspicious block is remembered (200 ticks). A check every 4 ticks pays `jobs.brush-xp` (25) once, when that block has turned into sand or gravel (what the game does when brushing ends). A block with any Block Tracking tag (placed, fluid-made) pays 0. A block set by `/setblock` or a structure has no tag, so it counts as natural: to test the placed case, place the suspicious block by hand. No Cache roll or Quest count comes from brushing yet.
 
 ## Finds (FR: Trouvailles)
 - A Find is a rare custom item that can drop when the player digs a natural Excavation block. Each Find comes from certain blocks or places.
