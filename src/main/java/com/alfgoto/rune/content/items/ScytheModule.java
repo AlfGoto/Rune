@@ -26,7 +26,7 @@ import org.bukkit.Material;
 
 /**
  * The Scythe / Faux (docs/jobs/farming.md): Epic hoe, diamond tier, Capacity 14 −3. It has a built-in Sweep at
- * Rank 3: the 3×3 harvest, the sneak-for-one-block rule and the mature-only rule all come from the Sweep effect
+ * Rank 2: the 3×3 harvest, the sneak-for-one-block rule and the mature-only rule all come from the Sweep effect
  * ({@code SweepListener}, through the shared {@code AreaHarvest}). It is slower and uses more durability (a negative
  * Sturdy). Numbers: config {@code traits.scythe}. Farming 20, an Upgrade of the Reaper's Hoe (its Runes carry over).
  */
