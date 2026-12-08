@@ -131,6 +131,7 @@ A Rare **axe** of the Farming Job: a Veinminer for pumpkins and melons only.
 - Refused: picking up a fish or axolotl into it, and dispensers (they would empty it).
 - Code idea: base material is a water bucket; the empty event is cancelled and the water is placed by hand, so the item never turns into an empty bucket.
 - Indestructible like every Rune item.
+- **Built (issue #400)**: `EverflowBucketModule` + `EverflowBucketListener`. A right-click on a block places a source on the clicked face (waterlogs a waterloggable block, fills a cauldron to full); a right-click in the air places it where you look (reach 5, an interaction distance, not a balancing number, so it stays in code). Before any water is set, a `BlockPlaceEvent` is fired so claim and region plugins can refuse it; if another plugin already refused the block click, nothing happens. Sneaking is needed to place water on a chest, door or other block that opens. "No Nether" is `World.isUltraWarm()`, so it also covers a custom dimension where water boils. Every vanilla bucket event on it is cancelled (empty, fill, fish/axolotl pickup, dispenser). Lava and powder snow cauldrons are left alone. No config number.
 
 ### Relics
 Only for players at Farming Level 25+. Each also drops, ultra-rarely, from Legendary-tier Farming Quests. Full XP and a Cache roll on every harvested block; sneaking harvests one block.

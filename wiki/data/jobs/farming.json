@@ -811,6 +811,11 @@
       "level": 20,
       "unlocks": [
         {
+          "id": "everflow_bucket",
+          "kind": "recipe",
+          "name": "Everflow Bucket"
+        },
+        {
           "id": "rare",
           "kind": "milestone_cache",
           "name": "Rare"
