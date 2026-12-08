@@ -65,12 +65,20 @@
       "name": "Elder's Bark"
     },
     {
+      "id": "gaia_shovel",
+      "name": "Gaia's Shovel"
+    },
+    {
       "id": "grovewarden",
       "name": "Grovewarden"
     },
     {
       "id": "heart_of_the_mountain",
       "name": "Heart of the Mountain"
+    },
+    {
+      "id": "horn_of_plenty",
+      "name": "Horn of Plenty"
     },
     {
       "id": "rift",

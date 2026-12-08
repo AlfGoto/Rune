@@ -41,5 +41,10 @@
     "type": "job_level"
   },
   "upgradesFrom": [],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "delvers_hood",
+      "name": "Delver's Hood"
+    }
+  ]
 }

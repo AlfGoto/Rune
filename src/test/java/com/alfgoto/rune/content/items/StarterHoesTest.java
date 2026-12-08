@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.drops.BountifulGourdsListener;
+import com.alfgoto.rune.gameplay.drops.DoubleHarvestListener;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ToolKind;
@@ -154,6 +155,18 @@ class StarterHoesTest {
         grid[4] = hoe("flint_hoe");
         grid[5] = new ItemStack(Material.HAY_BLOCK);
         assertEquals("farmers_hoe", book.match(grid).orElseThrow().id());
+    }
+
+    @Test
+    void hornOfPlentyIsALegendaryHoeWithTheCornucopiaExtras() {
+        assertEquals(Rarity.LEGENDARY, items.get("horn_of_plenty").rarity());
+        assertEquals(18, loadout.capacity(hoe("horn_of_plenty")));
+        assertEquals(ToolKind.HOE, items.toolStats(items.get("horn_of_plenty")).orElseThrow().kind());
+        assertEquals("farming", book.find("horn_of_plenty").orElseThrow().job().id());
+        assertEquals(50, Stacking.total(BountifulGourdsListener.ID, loadout.sources(hoe("horn_of_plenty"))));
+        assertEquals(20, Stacking.total(DoubleHarvestListener.ID, loadout.sources(hoe("horn_of_plenty"))));
+        assertEquals(95, Stacking.total("sturdy", loadout.sources(hoe("horn_of_plenty"))));
+        assertEquals(20, Stacking.total("haste", loadout.sources(hoe("horn_of_plenty"))));
     }
 
     @Test

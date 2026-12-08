@@ -34,6 +34,22 @@
       "name": "Acacia Axe"
     },
     {
+      "id": "agronomists_boots",
+      "name": "Agronomist's Boots"
+    },
+    {
+      "id": "agronomists_cuirass",
+      "name": "Agronomist's Cuirass"
+    },
+    {
+      "id": "agronomists_hood",
+      "name": "Agronomist's Hood"
+    },
+    {
+      "id": "agronomists_leggings",
+      "name": "Agronomist's Leggings"
+    },
+    {
       "id": "amber_shovel",
       "name": "Amber Shovel"
     },
@@ -52,6 +68,10 @@
     {
       "id": "crimson_axe",
       "name": "Crimson Axe"
+    },
+    {
+      "id": "desert_hoe",
+      "name": "Desert Hoe"
     },
     {
       "id": "drillers_boots",
@@ -78,12 +98,32 @@
       "name": "Fiery Pickaxe"
     },
     {
+      "id": "frost_shovel",
+      "name": "Frost Shovel"
+    },
+    {
       "id": "fulgurite_shovel",
       "name": "Fulgurite Shovel"
     },
     {
       "id": "geode_pickaxe",
       "name": "Geode Pickaxe"
+    },
+    {
+      "id": "geologists_boots",
+      "name": "Geologist's Boots"
+    },
+    {
+      "id": "geologists_cuirass",
+      "name": "Geologist's Cuirass"
+    },
+    {
+      "id": "geologists_helm",
+      "name": "Geologist's Helm"
+    },
+    {
+      "id": "geologists_leggings",
+      "name": "Geologist's Leggings"
     },
     {
       "id": "golden_bough",
@@ -94,8 +134,20 @@
       "name": "Jungle Axe"
     },
     {
+      "id": "jungle_hoe",
+      "name": "Jungle Hoe"
+    },
+    {
       "id": "mangrove_axe",
       "name": "Mangrove Axe"
+    },
+    {
+      "id": "nether_hoe",
+      "name": "Nether Hoe"
+    },
+    {
+      "id": "ocean_hoe",
+      "name": "Ocean Hoe"
     },
     {
       "id": "pale_oak_axe",

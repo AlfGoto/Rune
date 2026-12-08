@@ -2,10 +2,13 @@
   "fits": [
     "pickaxe",
     "axe",
-    "shovel"
+    "shovel",
+    "hoe"
   ],
   "id": "specialist",
-  "jobs": [],
+  "jobs": [
+    "excavation"
+  ],
   "kind": "passive",
   "maxRank": 3,
   "name": "Specialist",
@@ -28,6 +31,7 @@
   ],
   "rarity": "common",
   "sources": {
+    "cacheJob": "excavation",
     "cacheRarity": "common"
   },
   "variants": [
@@ -75,6 +79,114 @@
       "name": "Specialist: Snow",
       "subject": "snow",
       "subjectType": "block"
+    },
+    {
+      "fits": [
+        "hoe"
+      ],
+      "id": "specialist_wheat",
+      "name": "Specialist: Wheat",
+      "subject": "wheat",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "hoe"
+      ],
+      "id": "specialist_carrot",
+      "name": "Specialist: Carrot",
+      "subject": "carrot",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "hoe"
+      ],
+      "id": "specialist_potato",
+      "name": "Specialist: Potato",
+      "subject": "potato",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "hoe"
+      ],
+      "id": "specialist_beetroot",
+      "name": "Specialist: Beetroot",
+      "subject": "beetroot",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "hoe"
+      ],
+      "id": "specialist_pumpkin",
+      "name": "Specialist: Pumpkin",
+      "subject": "pumpkin",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "hoe"
+      ],
+      "id": "specialist_melon",
+      "name": "Specialist: Melon",
+      "subject": "melon",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "hoe"
+      ],
+      "id": "specialist_nether_wart",
+      "name": "Specialist: Nether Wart",
+      "subject": "nether_wart",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "hoe"
+      ],
+      "id": "specialist_sugar_cane",
+      "name": "Specialist: Sugar Cane",
+      "subject": "sugar_cane",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "hoe"
+      ],
+      "id": "specialist_cactus",
+      "name": "Specialist: Cactus",
+      "subject": "cactus",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "hoe"
+      ],
+      "id": "specialist_bamboo",
+      "name": "Specialist: Bamboo",
+      "subject": "bamboo",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "hoe"
+      ],
+      "id": "specialist_cocoa",
+      "name": "Specialist: Cocoa",
+      "subject": "cocoa",
+      "subjectType": "ore"
+    },
+    {
+      "fits": [
+        "hoe"
+      ],
+      "id": "specialist_berries",
+      "name": "Specialist: Berries",
+      "subject": "berries",
+      "subjectType": "ore"
     },
     {
       "fits": [

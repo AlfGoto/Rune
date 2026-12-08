@@ -628,6 +628,31 @@
       ]
     },
     {
+      "level": 3,
+      "unlocks": [
+        {
+          "id": "gardeners_cap",
+          "kind": "recipe",
+          "name": "Gardener's Cap"
+        },
+        {
+          "id": "gardeners_vest",
+          "kind": "recipe",
+          "name": "Gardener's Vest"
+        },
+        {
+          "id": "gardeners_trousers",
+          "kind": "recipe",
+          "name": "Gardener's Trousers"
+        },
+        {
+          "id": "gardeners_boots",
+          "kind": "recipe",
+          "name": "Gardener's Boots"
+        }
+      ]
+    },
+    {
       "level": 4,
       "unlocks": [
         {
@@ -653,8 +678,38 @@
       ]
     },
     {
+      "level": 7,
+      "unlocks": [
+        {
+          "id": "orchardists_hat",
+          "kind": "recipe",
+          "name": "Orchardist's Hat"
+        },
+        {
+          "id": "orchardists_jerkin",
+          "kind": "recipe",
+          "name": "Orchardist's Jerkin"
+        },
+        {
+          "id": "orchardists_leggings",
+          "kind": "recipe",
+          "name": "Orchardist's Leggings"
+        },
+        {
+          "id": "orchardists_boots",
+          "kind": "recipe",
+          "name": "Orchardist's Boots"
+        }
+      ]
+    },
+    {
       "level": 10,
       "unlocks": [
+        {
+          "id": "jungle_hoe",
+          "kind": "recipe",
+          "name": "Jungle Hoe"
+        },
         {
           "id": "uncommon",
           "kind": "milestone_cache",
@@ -679,6 +734,51 @@
           "id": "cornucopia_hoe",
           "kind": "recipe",
           "name": "Cornucopia Hoe"
+        },
+        {
+          "id": "agronomists_hood",
+          "kind": "recipe",
+          "name": "Agronomist's Hood"
+        },
+        {
+          "id": "agronomists_cuirass",
+          "kind": "recipe",
+          "name": "Agronomist's Cuirass"
+        },
+        {
+          "id": "agronomists_leggings",
+          "kind": "recipe",
+          "name": "Agronomist's Leggings"
+        },
+        {
+          "id": "agronomists_boots",
+          "kind": "recipe",
+          "name": "Agronomist's Boots"
+        },
+        {
+          "id": "ocean_hoe",
+          "kind": "recipe",
+          "name": "Ocean Hoe"
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "unlocks": [
+        {
+          "id": "desert_hoe",
+          "kind": "recipe",
+          "name": "Desert Hoe"
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "unlocks": [
+        {
+          "id": "nether_hoe",
+          "kind": "recipe",
+          "name": "Nether Hoe"
         }
       ]
     },
@@ -693,12 +793,32 @@
       ]
     },
     {
+      "level": 18,
+      "unlocks": [
+        {
+          "id": "mushroom_hoe",
+          "kind": "recipe",
+          "name": "Mushroom Hoe"
+        }
+      ]
+    },
+    {
       "level": 20,
       "unlocks": [
         {
           "id": "rare",
           "kind": "milestone_cache",
           "name": "Rare"
+        }
+      ]
+    },
+    {
+      "level": 22,
+      "unlocks": [
+        {
+          "id": "horn_of_plenty",
+          "kind": "blueprint",
+          "name": "Horn of Plenty"
         }
       ]
     },

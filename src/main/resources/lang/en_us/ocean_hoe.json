@@ -1,0 +1,5 @@
+{
+  "rune.item.ocean_hoe": "Ocean Hoe",
+  "rune.trait.ocean_hoe": "Affinity: Ocean · no underwater mining penalty",
+  "rune.trait.ocean_hoe.desc": "+{affinity}% drop chance in the ocean, no water penalty"
+}

@@ -10,6 +10,11 @@
   "rune.target.block.gravel": "gravel",
   "rune.target.block.clay": "clay",
   "rune.target.block.snow": "snow",
+  "rune.item.prospector": "Prospector",
+  "rune.item.prospector.desc": "+{value}% Find chance",
   "rune.item.tunnel": "Tunnel",
-  "rune.item.tunnel.desc": "Digs a {width}×{height} tunnel"
+  "rune.item.tunnel.desc": "Digs a {width}×{height} tunnel",
+  "rune.item.dig_dash": "Dig Dash",
+  "rune.item.dig_dash.desc": "Dash to the block you look at, {value} blocks. Cooldown {cooldown} s",
+  "rune.feedback.dig_dash_none": "Look at a block to dig within %s blocks"
 }
