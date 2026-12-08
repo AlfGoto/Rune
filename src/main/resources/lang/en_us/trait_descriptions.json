@@ -36,6 +36,7 @@
   "rune.trait.flint_hatchet.desc": "{fortune}% extra log chance, {slower}% slower",
   "rune.trait.prospectors_shovel.desc": "+{chance}% Find chance",
   "rune.trait.panners_shovel.desc": "Gravel and sand drop a nugget {chance}% of the time",
+  "rune.trait.dowsers_shovel.desc": "Blocks within {radius} blocks that drop a Find glow",
   "rune.trait.fulgurite_shovel.desc": "{affinity}% faster there, {thunder}% in storms, lightning-proof",
   "rune.trait.soul_shovel.desc": "{affinity}% faster there, never slowed by soul sand",
   "rune.trait.gaia_shovel.desc": "{affinity}% faster everywhere, keeps its 5 shovels' extras",

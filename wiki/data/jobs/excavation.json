@@ -853,6 +853,21 @@
       ]
     },
     {
+      "level": 22,
+      "unlocks": [
+        {
+          "id": "dowsers_shovel",
+          "kind": "recipe",
+          "name": "Dowser's Shovel"
+        },
+        {
+          "id": "telluric_spade",
+          "kind": "blueprint",
+          "name": "Telluric Spade"
+        }
+      ]
+    },
+    {
       "level": 25,
       "unlocks": [
         {

@@ -333,11 +333,10 @@ blueprints:
       30: heart_of_the_mountain
     excavation:
       22: telluric_spade
+      30: heart_of_the_earth
     woodcutting:
       22: elder_axe
       30: elders_bark
-    excavation:
-      30: heart_of_the_earth
     farming:
       22: horn_of_plenty
 structure-loot:
@@ -831,6 +830,11 @@ traits:
   # Panner's Shovel: nugget_chance_percent = % chance that digging gravel or sand drops a gold or iron nugget
   panners_shovel:
     nugget_chance_percent: 3
+  # Dowser's Shovel: radius = blocks around you, interval_seconds = time between scans, glow_seconds = how long a glow stays
+  dowsers_shovel:
+    radius: 8
+    interval_seconds: 10
+    glow_seconds: 10
   # Fulgurite Shovel: thunder_percent = % faster digging during a thunderstorm (Affinity uses the Affinity Rune value)
   fulgurite_shovel:
     thunder_percent: 30
