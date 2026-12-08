@@ -18,7 +18,7 @@
     {
       "capacityCost": 9,
       "cooldownSeconds": 18.75,
-      "description": "Harvests mature crops within 7 blocks. Cooldown 18.75 s",
+      "description": "Harvests mature crops within 7 blocks. Cooldown 18.8 s",
       "rank": 2,
       "value": 7
     },
