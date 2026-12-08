@@ -326,6 +326,8 @@ blueprints:
     mining:
       22: briseroc
       30: heart_of_the_mountain
+    excavation:
+      22: telluric_spade
     woodcutting:
       22: elder_axe
       30: elders_bark
@@ -798,6 +800,13 @@ traits:
     sturdy_percent: 95
     slower_percent: 20
     capacity_bonus: 3
+  # Telluric Spade (Legendary): triple_find_percent = % chance a Find drops as a stack of 3, speed = % faster digging
+  # (always on), repair_per_second = durability points repaired each second under open sky in daylight.
+  # It also keeps sappers_shovel.sturdy_percent (above), without its slowness.
+  telluric_spade:
+    triple_find_percent: 40
+    speed: 20
+    repair_per_second: 2
   # Flint Hoe: fortune = % chance of +1 drop, slower_percent = % slower mining
   flint_hoe:
     fortune: 15

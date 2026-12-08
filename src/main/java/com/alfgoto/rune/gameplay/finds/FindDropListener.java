@@ -4,6 +4,7 @@ import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
+import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import java.util.List;
 import java.util.Objects;
@@ -38,6 +39,7 @@ public final class FindDropListener implements Listener {
     private final BlockTracker tracker;
     private final FindChance findChance;
     private final DoubleSupplier areaMultiplier;
+    private final DoubleSupplier random;
 
     public FindDropListener(
             FindRegistry finds,
@@ -45,6 +47,17 @@ public final class FindDropListener implements Listener {
             BlockTracker tracker,
             FindChance findChance,
             DoubleSupplier areaMultiplier) {
+        this(finds, items, tracker, findChance, areaMultiplier, Math::random);
+    }
+
+    public FindDropListener(
+            FindRegistry finds,
+            ItemRegistry items,
+            BlockTracker tracker,
+            FindChance findChance,
+            DoubleSupplier areaMultiplier,
+            DoubleSupplier random) {
+        this.random = random;
         this.finds = finds;
         this.items = items;
         this.tracker = tracker;
@@ -67,20 +80,22 @@ public final class FindDropListener implements Listener {
         }
         double area = event.cause() == BreakCause.EFFECT ? areaMultiplier.getAsDouble() : 1;
         double multiplier = findChance.multiplier(event.player(), event.item());
-        boolean thundering = block.getWorld().isThundering();
+        double triple = findChance.tripleChance(event.player(), event.item());
+        boolean thundering =block.getWorld().isThundering();
         for (FindDef def : candidates) {
             if (def.thunderstorm() && !thundering) {
                 continue; // e.g. Fulgurite: only in a thunderstorm
             }
             double chance = FindRoll.chance(def.chance(), multiplier, area);
             if (FindRoll.drops(block.getWorld().getUID(), block.getX(), block.getY(), block.getZ(), def.id(), chance)) {
-                drop(block, def);
+                // Telluric Spade: a chance that the Find drops as a stack of 3
+                drop(block, def, Stacking.rolls(triple, random) > 0 ? 3 : 1);
             }
         }
     }
 
-    private void drop(Block block, FindDef def) {
-        ItemStack stack = items.create(items.get(def.id()), 1);
+    private void drop(Block block, FindDef def, int amount) {
+        ItemStack stack = items.create(items.get(def.id()), amount);
         Location at = block.getLocation().add(0.5, 0.5, 0.5);
         block.getWorld().dropItemNaturally(at, stack, dropped ->
                 dropped.getPersistentDataContainer().set(NATURAL, PersistentDataType.BYTE, (byte) 1));

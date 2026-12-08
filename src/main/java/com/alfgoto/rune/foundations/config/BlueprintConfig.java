@@ -27,6 +27,7 @@ public record BlueprintConfig(List<Milestone> milestones) {
         return new BlueprintConfig(List.of(
                 new Milestone("mining", 22, "briseroc"),
                 new Milestone("woodcutting", 22, "elder_axe"),
+                new Milestone("excavation", 22, "telluric_spade"),
                 new Milestone("mining", 30, "heart_of_the_mountain"),
                 new Milestone("woodcutting", 30, "elders_bark")));
     }

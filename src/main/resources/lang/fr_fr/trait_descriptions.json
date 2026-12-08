@@ -41,6 +41,7 @@
   "rune.trait.ironbound_shovel.desc": "{durability} de durabilité",
   "rune.trait.beach_shovel.desc": "{affinity} % plus vite là-bas, pleine vitesse dans l'eau",
   "rune.trait.sappers_shovel.desc": "{sturdy} % d'usure en moins, creuse {slower} % plus lentement",
+  "rune.trait.telluric_spade.desc": "Usure -{sturdy} %, {triple} % de Trouvailles x3, {speed} % plus vite",
   "rune.trait.stone_spade.desc": "Creuse {faster} % plus vite, {durability} de durabilité",
   "rune.trait.flint_hoe.desc": "{fortune} % de butin en plus, {slower} % plus lent",
   "rune.trait.stone_hoe.desc": "{faster} % plus vite sur blocs de houe et cultures, {durability} dur.",

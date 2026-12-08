@@ -18,8 +18,18 @@ public final class FindChance {
     /** Effect id. */
     public static final String ID = "find_chance";
 
+    /** Effect id: chance in percent that a Find drops tripled (Telluric Spade). It stacks. */
+    public static final String TRIPLE_ID = "triple_finds";
+
     private final ToolLoadout tools;
     private final PlayerEffects player;
+
+    /** The chance in percent that a Find dug by {@code digger} with {@code tool} is tripled. Never below 0. */
+    public double tripleChance(Player digger, ItemStack tool) {
+        List<Stacking.Source> sources = new ArrayList<>(tools.sources(tool, digger));
+        sources.addAll(player.sources(digger));
+        return Math.max(0, Stacking.total(TRIPLE_ID, sources));
+    }
 
     public FindChance(ToolLoadout tools, PlayerEffects player) {
         this.tools = tools;
