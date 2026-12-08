@@ -459,6 +459,9 @@ runes:
   # Tunnel (Excavation): Rank 1 digs 1x2, Rank 2 2x2, Rank 3 3x3 (the shapes are fixed in code; max 3).
   tunnel:
     max-rank: 3
+  # Sweep (Farming): Rank 1 harvests a 2x2, Rank 2 3x3, Rank 3 4x4, Rank 4 5x5 (the shapes are fixed in code; max 4).
+  sweep:
+    max-rank: 4
   # Woodcutting Runes (docs/jobs/woodcutting.md). Starting values, tuned after playtests.
   # Leaf Fall: radius in blocks (2 / 4 / 6)
   leaf_fall:

@@ -1,0 +1,40 @@
+{
+  "fits": [
+    "hoe"
+  ],
+  "id": "sweep",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 4,
+  "name": "Sweep",
+  "ranks": [
+    {
+      "capacityCost": 5,
+      "description": "Also harvests the mature crops around: 2×2",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 6,
+      "description": "Also harvests the mature crops around: 3×3",
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 7,
+      "description": "Also harvests the mature crops around: 4×4",
+      "rank": 3,
+      "value": 3
+    },
+    {
+      "capacityCost": 8,
+      "description": "Also harvests the mature crops around: 5×5",
+      "rank": 4,
+      "value": 4
+    }
+  ],
+  "rarity": "epic",
+  "sources": {
+    "cacheRarity": "epic"
+  }
+}

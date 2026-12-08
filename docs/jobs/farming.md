@@ -192,6 +192,13 @@ Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fo
 | Bloom / Floraison *(Active)* | Epic | 3 | Every crop within radius 3 / 5 / 7 grows +1 stage (×0.25 XP); cooldown 60 / 45 / 30 s (config `runes.bloom`; a click with nothing to grow costs no cooldown). Also grows cane, cactus and nether wart, one block at a time | hoe |
 | Harvest Wave / Vague de moisson *(Active)* | Legendary | 3 | Harvests every mature crop in radius 5 / 7 / 9; cooldown 50 s → 25 s | hoe |
 
+**Sweep built** (issue #392; `content.runes.SweepModule` / `SweepListener`, config `runes.sweep.max-rank` = 4) **and the shared area helper `gameplay.farming.AreaHarvest`**, which Scythe, Harvest Wave, Harvest Moon and Eden must call:
+- A **mature** crop is an age crop at its last stage (wheat, carrots, potatoes, beetroots, nether wart, cocoa). Berry bushes are never broken by an area effect (they are right-click Harvests). Young crops are skipped, so they are never touched. Stack plants and fruits are not swept yet (decided small, can grow later).
+- The blocks go through `MultiBreak`: full XP, Cache roll, Mastery count, tool wear. Replant needs no extra code: every break fires the normal break event, so a hoe with **Replant** replants each swept crop (one seed each from the inventory).
+- Sneaking does nothing (`MultiBreak.isSingleBlock`). Only the player's own break of a **mature** crop starts a sweep: breaking a young crop starts none, and an effect break never starts another.
+- Shape, same height as the broken crop: Rank 1 to 4 = 2×2, 3×3, 4×4, 5×5. Odd sizes are centred on the broken block. Even sizes are anchored on it and go **forward** (the way the player faces) `size − 1` blocks, and sideways from `size/2 − 1` blocks left to `size/2` blocks right (2×2: forward and to the right; 4×4: 1 left, 2 right). Tunable.
+- Capacity Cost: Sweep Rank 4 = 8, so it needs a hoe with Capacity 8 or more.
+
 Sweep and Harvest Wave combo with Replant. Harvest Wave is stronger than Sweep and reloads faster than Bloom.
 
 ## Farming armor ("Bounty")
