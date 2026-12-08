@@ -841,6 +841,11 @@
           "name": "Everflow Bucket"
         },
         {
+          "id": "scythe",
+          "kind": "recipe",
+          "name": "Scythe"
+        },
+        {
           "id": "rare",
           "kind": "milestone_cache",
           "name": "Rare"
