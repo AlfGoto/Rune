@@ -1,0 +1,34 @@
+{
+  "fits": [
+    "shovel"
+  ],
+  "id": "prospector",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Prospector",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "description": "+15% Find chance",
+      "rank": 1,
+      "value": 15
+    },
+    {
+      "capacityCost": 3,
+      "description": "+30% Find chance",
+      "rank": 2,
+      "value": 30
+    },
+    {
+      "capacityCost": 4,
+      "description": "+45% Find chance",
+      "rank": 3,
+      "value": 45
+    }
+  ],
+  "rarity": "uncommon",
+  "sources": {
+    "cacheRarity": "uncommon"
+  }
+}

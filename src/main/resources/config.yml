@@ -551,6 +551,12 @@ runes:
     base: 12
     per-rank: 4
     max-rank: 3
+  # Prospector (shovel): % added to every Find chance per Rank (15 / 30 / 45). Stacks with the Prospector's Shovel
+  # Trait (traits.prospectors_shovel.find_chance_percent) by adding up.
+  prospector:
+    base: 15
+    per-rank: 15
+    max-rank: 3
   # Great Fell (Active): radius in blocks (6 / 9 / 12), cooldown in seconds (60 / 40 / 20). tree-cap: most blocks
   # per tree (logs and canopy); max-blocks: most blocks one use breaks, so a huge forest cannot freeze the server.
   great_fell:
