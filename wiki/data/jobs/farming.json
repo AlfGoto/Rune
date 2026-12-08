@@ -841,6 +841,11 @@
           "name": "Everflow Bucket"
         },
         {
+          "id": "scythe",
+          "kind": "recipe",
+          "name": "Scythe"
+        },
+        {
           "id": "rare",
           "kind": "milestone_cache",
           "name": "Rare"
@@ -870,6 +875,11 @@
     {
       "level": 30,
       "unlocks": [
+        {
+          "id": "mantle_of_the_harvest",
+          "kind": "blueprint",
+          "name": "Mantle of the Harvest"
+        },
         {
           "id": "epic",
           "kind": "milestone_cache",

@@ -1,0 +1,171 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 407,
+  "id": "crown_of_plenty",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Crown of Plenty",
+  "protection": 3,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "verdant_helm",
+        "name": "Verdant Helm",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NPN",
+      "C  "
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "helmet",
+  "toughness": 3,
+  "trait": {
+    "description": "Up to 30% extra crop drop chance at 10 charges",
+    "id": "bounty_helmet",
+    "name": "Bounty: crops drop extra"
+  },
+  "unlock": {
+    "blueprint": "crown_of_plenty",
+    "milestones": [],
+    "sources": [
+      {
+        "chancePercent": 2,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_armorer",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_butcher",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_cartographer",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_desert_house",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_fisher",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_fletcher",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_mason",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_plains_house",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_savanna_house",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_shepherd",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_snowy_house",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_taiga_house",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_tannery",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_temple",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_toolsmith",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_weaponsmith",
+        "via": "chest"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "verdant_helm",
+      "name": "Verdant Helm"
+    }
+  ],
+  "upgradesInto": []
+}

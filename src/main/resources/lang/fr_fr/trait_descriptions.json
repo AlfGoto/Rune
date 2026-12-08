@@ -91,5 +91,6 @@
   "rune.trait.worldfeller.desc": "Vague de crocs de {range} blocs, recharge {cooldown} s",
   "rune.trait.grovewarden.desc": "Régénération {regeneration}, Résistance {resistance}, fige les monstres",
   "rune.trait.worldheart.desc": "Grand tunnel, sonar à chaque minerai, clic : attire-les",
-  "rune.trait.excavator.desc": "Creuse un carré 3×3, {slower} % plus lent"
+  "rune.trait.excavator.desc": "Creuse un carré 3×3, {slower} % plus lent",
+  "rune.trait.scythe.desc": "Récolte en 3×3, {slower} % plus lente, {extra} % d'usure"
 }

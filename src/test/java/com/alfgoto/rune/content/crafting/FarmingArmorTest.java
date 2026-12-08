@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
+import com.alfgoto.rune.gameplay.blueprints.Blueprints;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.farming.Bounty;
 import com.alfgoto.rune.gameplay.farming.BountyRules;
@@ -33,6 +34,7 @@ class FarmingArmorTest {
     private RecipeBook book;
     private ToolLoadout loadout;
     private Bounty bounty;
+    private Blueprints blueprints;
 
     @BeforeEach
     void setUp() {
@@ -42,6 +44,7 @@ class FarmingArmorTest {
         book = plugin.context().get(RecipeBook.class);
         loadout = plugin.context().get(ToolLoadout.class);
         bounty = plugin.context().get(Bounty.class);
+        blueprints = plugin.context().get(Blueprints.class);
         server.getScheduler().performOneTick(); // Rune recipes reach the server one tick later
     }
 
@@ -99,6 +102,24 @@ class FarmingArmorTest {
             var ids = recipe.ingredients().values().stream().map(ing -> ing.itemId()).toList();
             assertTrue(ids.contains(rare.get(i)), id + " consumes the Rare piece");
             assertTrue(ids.contains("abyssal_plate"), id + " needs an Abyssal Plate");
+        }
+    }
+
+    @Test
+    void fourLegendaryPiecesNeedABlueprintAndUpgradeFromTheEpicPieces() {
+        List<String> epic = List.of("verdant_helm", "verdant_cuirass", "verdant_leggings", "verdant_boots");
+        List<String> legendary = List.of("crown_of_plenty", "mantle_of_the_harvest", "meadow_stride", "furrow_step");
+        for (int i = 0; i < 4; i++) {
+            String id = legendary.get(i);
+            assertEquals(Rarity.LEGENDARY, items.get(id).rarity());
+            assertEquals("rune:farming_legendary", items.get(id).armorSpec().orElseThrow().equipment());
+            var recipe = book.find(id).orElseThrow();
+            assertTrue(recipe.blueprint(), id + " is a Blueprint recipe");
+            assertEquals("farming", recipe.job().id());
+            var ids = recipe.ingredients().values().stream().map(ing -> ing.itemId()).toList();
+            assertTrue(ids.contains(epic.get(i)), id + " consumes the Epic piece");
+            assertTrue(ids.contains("legendary_core"), id + " needs a Legendary Core");
+            assertTrue(blueprints.find(id).isPresent(), id + " Blueprint");
         }
     }
 

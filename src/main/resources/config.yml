@@ -339,6 +339,7 @@ blueprints:
       30: elders_bark
     farming:
       22: horn_of_plenty
+      30: mantle_of_the_harvest
 structure-loot:
   # Relics and Blueprints added to structure chests (docs/design-decisions.md, Relics). One entry per item:
   #   table: loot table key of the chest; item: Rune item id (a Relic) or blueprint: Blueprint id (not both)
@@ -361,12 +362,32 @@ structure-loot:
   - {table: "minecraft:chests/underwater_ruin_small", item: tidecarver, chance: 0.01, job: excavation, min-level: 25}
   - {table: "minecraft:chests/underwater_ruin_big", item: tidecarver, chance: 0.02, job: excavation, min-level: 25}
   - {table: "rune:quests/excavation", item: tidecarver, chance: 0.02, job: excavation, min-level: 25}
-  # Legendary Trove armor Blueprints. Dune Stride has no chest: it is a rare Excavation Quest reward.
+  # Legendary Trove armor Blueprints. Dune Stride has no chest: it is a rare reward of Legendary-tier Excavation Quests.
+  - {table: "rune:quests/excavation", blueprint: dune_stride, chance: 0.02, job: excavation, min-level: 25}
   - {table: "minecraft:chests/desert_pyramid", blueprint: crown_of_the_deep_earth, chance: 0.03, job: excavation, min-level: 20}
   - {table: "minecraft:chests/underwater_ruin_small", blueprint: sand_step, chance: 0.02, job: excavation, min-level: 20}
   - {table: "minecraft:chests/underwater_ruin_big", blueprint: sand_step, chance: 0.04, job: excavation, min-level: 20}
   # Eldorado Shovel Blueprint (Excavation Legendary): desert pyramid chests.
   - {table: "minecraft:chests/desert_pyramid", blueprint: eldorado_shovel, chance: 0.03, job: excavation, min-level: 20}
+  # Legendary Bounty armor Blueprints. Meadow Stride has no chest: it is a rare Farming Quest reward.
+  # Crown of Plenty: every village chest (16 tables, 2% each). Furrow Step: pillager outpost chests (5%).
+  - {table: "minecraft:chests/village/village_plains_house", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_taiga_house", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_savanna_house", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_snowy_house", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_desert_house", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_weaponsmith", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_toolsmith", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_cartographer", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_mason", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_shepherd", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_butcher", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_fletcher", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_fisher", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_tannery", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_temple", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_armorer", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
+  - {table: "minecraft:chests/pillager_outpost", blueprint: furrow_step, chance: 0.05, job: farming, min-level: 20}
   # Excavation Relics: desert pyramid chests, and Legendary Excavation Quests (docs/jobs/excavation.md)
   - {table: "minecraft:chests/desert_pyramid", item: sandworm, chance: 0.02, job: excavation, min-level: 25}
   - {table: "rune:quests/excavation", item: sandworm, chance: 0.01, job: excavation, min-level: 25}
@@ -433,6 +454,18 @@ runes:
     base: 8
     per-rank: 8
     max-rank: 5
+  # Mending: durability repaired per vanilla XP point picked up, on the tool in hand and worn armor (never a
+  # Broken item).
+  mending:
+    base: 2
+    per-rank: 1
+    max-rank: 3
+  # Renewal: durability repaired every `seconds` seconds, on the tool in hand and worn armor (never a Broken item).
+  renewal:
+    base: 1
+    per-rank: 1
+    max-rank: 5
+    seconds: 10
   # Deepstride: no Max Rank. The value is the depth line (Y): Rank 1 = below Y 0, each Rank moves it up by
   # per-rank. speed = % mining speed below the line.
   deepstride:
@@ -660,6 +693,12 @@ runes:
       per-rank: 10
       max-rank: 3
 traits:
+  # Scythe (Epic hoe, harvests 3x3 through the Sweep effect): slower_percent = % slower, extra_durability_percent =
+  # % more durability use (a negative Sturdy), capacity_penalty = Capacity lost.
+  scythe:
+    slower_percent: 20
+    extra_durability_percent: 50
+    capacity_penalty: 3
   # Excavator (Epic shovel, digs 3x3 through the Tunnel effect): slower_percent = % slower digging,
   # capacity_penalty = Capacity lost. Every block of the 3x3 wears the tool (the extra durability use).
   excavator:

@@ -53,5 +53,10 @@
       "name": "Agronomist's Boots"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "furrow_step",
+      "name": "Furrow Step"
+    }
+  ]
 }

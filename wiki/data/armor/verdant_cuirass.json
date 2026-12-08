@@ -53,5 +53,10 @@
       "name": "Agronomist's Cuirass"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "mantle_of_the_harvest",
+      "name": "Mantle of the Harvest"
+    }
+  ]
 }

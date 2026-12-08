@@ -91,5 +91,6 @@
   "rune.trait.worldfeller.desc": "Fang wave of {range} blocks, {cooldown} s cooldown",
   "rune.trait.grovewarden.desc": "Forest Regen {regeneration}, Resistance {resistance}, freezes mobs",
   "rune.trait.worldheart.desc": "Wide tunnel, sonar on every ore, click pulls ores",
-  "rune.trait.excavator.desc": "Digs a 3×3 square, {slower}% slower"
+  "rune.trait.excavator.desc": "Digs a 3×3 square, {slower}% slower",
+  "rune.trait.scythe.desc": "Harvests 3×3, {slower}% slower, {extra}% more wear"
 }

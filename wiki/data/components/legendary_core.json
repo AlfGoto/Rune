@@ -49,6 +49,10 @@
       "name": "Briseroc"
     },
     {
+      "id": "crown_of_plenty",
+      "name": "Crown of Plenty"
+    },
+    {
       "id": "crown_of_the_deep_earth",
       "name": "Crown of the Deep Earth"
     },
@@ -81,6 +85,10 @@
       "name": "Eldorado Shovel"
     },
     {
+      "id": "furrow_step",
+      "name": "Furrow Step"
+    },
+    {
       "id": "gaia_shovel",
       "name": "Gaia's Shovel"
     },
@@ -99,6 +107,14 @@
     {
       "id": "horn_of_plenty",
       "name": "Horn of Plenty"
+    },
+    {
+      "id": "mantle_of_the_harvest",
+      "name": "Mantle of the Harvest"
+    },
+    {
+      "id": "meadow_stride",
+      "name": "Meadow Stride"
     },
     {
       "id": "rift",

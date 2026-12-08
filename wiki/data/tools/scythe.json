@@ -1,0 +1,68 @@
+{
+  "capacity": 11,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "scythe",
+  "job": "farming",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 2000,
+    "counts": "crops harvested",
+    "enabled": true,
+    "maxBonus": 8
+  },
+  "name": "Scythe",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reapers_hoe",
+        "name": "Reaper's Hoe",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "grindstone",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "DPD",
+      "GHP"
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "hoe",
+  "trait": {
+    "description": "Harvests 3×3, 20% slower, 50% more wear",
+    "id": "scythe",
+    "name": "Harvests 3×3 · slower, uses more durability · sneak to harvest one block"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 20,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "reapers_hoe",
+      "name": "Reaper's Hoe"
+    }
+  ],
+  "upgradesInto": []
+}

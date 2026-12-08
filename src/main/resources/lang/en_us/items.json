@@ -226,5 +226,7 @@
   "rune.item.grovewarden": "Grovewarden",
   "rune.trait.grovewarden": "Regeneration II and Resistance I in forests · hostile mobs you look at freeze · Felled Trees regrow",
   "rune.item.excavator": "Excavator",
-  "rune.trait.excavator": "Digs 3×3 · slower, uses more durability · sneak to dig one block"
+  "rune.trait.excavator": "Digs 3×3 · slower, uses more durability · sneak to dig one block",
+  "rune.item.scythe": "Scythe",
+  "rune.trait.scythe": "Harvests 3×3 · slower, uses more durability · sneak to harvest one block"
 }

@@ -199,6 +199,8 @@ Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fo
 - Shape, same height as the broken crop: Rank 1 to 4 = 2×2, 3×3, 4×4, 5×5. Odd sizes are centred on the broken block. Even sizes are anchored on it and go **forward** (the way the player faces) `size − 1` blocks, and sideways from `size/2 − 1` blocks left to `size/2` blocks right (2×2: forward and to the right; 4×4: 1 left, 2 right). Tunable.
 - Capacity Cost: Sweep Rank 4 = 8, so it needs a hoe with Capacity 8 or more.
 
+**Scythe built** (`ScytheModule`, config `traits.scythe`): Epic diamond-tier hoe, Capacity 14 −3 = 11. It has a built-in Sweep at Rank 2 (3×3), so the mature-only rule, "sneaking harvests one block" and the shared `AreaHarvest` all come from `SweepListener`. 20% slower (`slower_percent`) and 50% more durability use (`extra_durability_percent`, a negative Sturdy). Recipe (Farming 20, an Upgrade of the Reaper's Hoe, Runes carry over): grid `DPD` / `GHP` (D diamond block, P Abyssal Plate, G grindstone, H Reaper's Hoe). Test: `/rune give scythe`.
+
 Sweep and Harvest Wave combo with Replant. Harvest Wave is stronger than Sweep and reloads faster than Bloom.
 
 ## Farming armor ("Bounty")
@@ -213,6 +215,7 @@ Sweep and Harvest Wave combo with Replant. Harvest Wave is stronger than Sweep a
 - **Uncommon (#405):** Orchardist's Hat, Jerkin, Leggings, Boots, unlocked at Farming 7. Each is an Upgrade, one row `CRB` (small decision): the Common piece + a Reinforced Lining + a block: hay bale (Hat), melon block (Jerkin), pumpkin (Leggings), dried kelp block (Boots). Trait numbers: `armor.bounty` Uncommon column.
 - **Rare (#406):** Agronomist's Hood, Cuirass, Leggings, Boots, unlocked at Farming 12. Each is an Upgrade, one row `CRB` (small decision): the Uncommon piece + a Gem Setting + a golden food: golden carrot (Hood), glistering melon slice (Cuirass), golden apple (Leggings), honey bottle (Boots). Trait numbers: `armor.bounty` Rare column (20% / 16% / +16% / +20% jump, 50% fall).
 - **Epic (#407):** Verdant Helm, Cuirass, Leggings, Boots, unlocked at Farming 18. Each is an Upgrade, grid `XCX` / `P  ` (small decision): the Rare piece (C) + an Abyssal Plate (P) + 2 diamond blocks (X). No crop item. Trait numbers: `armor.bounty` Epic column (25% / 20% / +20% / +25% jump, 65% fall).
+- **Legendary (#408):** Crown of Plenty, Mantle of the Harvest, Meadow Stride, Furrow Step (ids `crown_of_plenty`, `mantle_of_the_harvest`, `meadow_stride`, `furrow_step`; same ids as their Blueprints and recipes). Each is a Blueprint recipe, grid `NPN` / `C  ` (small decision): the Epic piece (P) + a Legendary Core (C) + 2 netherite blocks (N). No crop item. Trait numbers: `armor.bounty` Legendary column (30% / 25% / +25% / +35% jump, 80% fall). Sources: Crown = village chests (all 16 village chest tables: houses, workshops, temple…; 2% each, Farming 20+, config `structure-loot`), Furrow Step = pillager outpost chests (5%, Farming 20+), Mantle = guaranteed at Farming 30 (config `blueprints.milestones`, also given on join to players already past 30), Meadow Stride = **no source yet**: it comes with the Quest rewards ticket (`/rune give blueprint meadow_stride` until then).
 
 Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
 

@@ -235,14 +235,14 @@ Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
 
 Armor recipes: each piece above Common consumes the previous one (Upgrade). Uncommon adds a Reinforced Lining, Rare a Gem Setting, Epic an Abyssal Plate + 2 diamond blocks, Legendary a Legendary Core + 2 netherite blocks, plus one Find per piece. Finds per piece: Uncommon = Ancient Bone (helmet), Truffle (chestplate), Raw Nugget (leggings), Seashell (boots); Rare = Amber (helmet), Fulgurite (chestplate), Frost Crystal (leggings), Fossil (boots). Epic uses no Find. Legendary uses one Find per piece (decided by Alfred in #363): Fossil (helmet), Crystallized Soul (chestplate), Fulgurite (leggings), Seashell (boots; Find choice is a small decision).
 
-**Legendary (#363):** Crown of the Deep Earth, Heart of the Earth, Dune Stride, Sand Step (ids `crown_of_the_deep_earth`, `heart_of_the_earth`, `dune_stride`, `sand_step`; same ids as their Blueprints and recipes). Each is a Blueprint recipe, grid `NPN` / `CF ` (small decision): the Epic piece (P) + a Legendary Core (C) + 2 netherite blocks (N) + its Find (F). Trait numbers: `armor.trove` Legendary column (70% / 25% / 25% / 35% and 80%). Sources: Crown = desert pyramid chests (3%, Excavation 20+), Sand Step = ocean ruin chests (small 2%, big 4%, Excavation 20+), Heart = guaranteed Excavation 30 (config `blueprints.milestones`, also given on join to players already past 30), Dune Stride = **no source yet**: it comes with the Quest rewards ticket (`/rune give blueprint dune_stride` until then).
+**Legendary (#363):** Crown of the Deep Earth, Heart of the Earth, Dune Stride, Sand Step (ids `crown_of_the_deep_earth`, `heart_of_the_earth`, `dune_stride`, `sand_step`; same ids as their Blueprints and recipes). Each is a Blueprint recipe, grid `NPN` / `CF ` (small decision): the Epic piece (P) + a Legendary Core (C) + 2 netherite blocks (N) + its Find (F). Trait numbers: `armor.trove` Legendary column (70% / 25% / 25% / 35% and 80%). Sources: Crown = desert pyramid chests (3%, Excavation 20+), Sand Step = ocean ruin chests (small 2%, big 4%, Excavation 20+), Heart = guaranteed Excavation 30 (config `blueprints.milestones`, also given on join to players already past 30), Dune Stride = Legendary-tier Excavation Quests (2%, config `structure-loot`, table `rune:quests/excavation`, Excavation 25+; #365).
 
 ### Legendary armor Blueprints
 | Piece | Blueprint source |
 |---|---|
 | Crown of the Deep Earth | Desert pyramid chests (Excavation 20+) |
 | Heart of the Earth | Guaranteed at Excavation Level 30 |
-| Dune Stride | Rare Excavation Quest reward (high Quest Tier) |
+| Dune Stride | Legendary-tier Excavation Quest reward, 2% (Excavation 25+) |
 | Sand Step | Ocean ruin chests |
 
 ## Excavation Quests
