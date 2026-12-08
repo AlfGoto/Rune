@@ -2,7 +2,10 @@ package com.alfgoto.rune.gameplay.items;
 
 import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.foundations.config.ToolConfig;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Optional;
+import java.util.function.Predicate;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Tag;
@@ -14,18 +17,49 @@ import org.bukkit.plugin.Plugin;
  * Mastery (docs/jobs/mining.md, woodcutting.md): a Rune Tool gains +1 Capacity every N valuable Job
  * Actions, up to a share of its base Capacity. The count is kept on the stack in its PDC under
  * {@code rune:mastery}, so it travels with the tool. Pickaxes count ores, axes count logs, hoes
- * count crops; other tools have no Mastery.
+ * count crops, shovels count natural blocks dug; other tools have no Mastery.
  */
 public final class ToolMastery {
 
     private final ItemRegistry items;
     private final ToolConfig config;
     private final NamespacedKey key;
+    /** Tools with their own Mastery rule (they count other blocks than their kind), by item id. */
+    private final Map<String, Own> own = new HashMap<>();
+
+    /** A tool's own Mastery: the blocks it counts and the actions for +1 Capacity. */
+    private record Own(int actionsPerCapacity, Predicate<Material> counts) {}
 
     public ToolMastery(Plugin plugin, ItemRegistry items, ToolConfig config) {
         this.items = items;
         this.config = config;
         this.key = new NamespacedKey(plugin, "mastery");
+    }
+
+    /**
+     * Gives the tool {@code itemId} its own Mastery: it counts the blocks {@code counts} accepts, weighted like a crop
+     * Harvest, every {@code actionsPerCapacity} of them, instead of its kind's rule (the Gourd Cleaver is an axe that
+     * counts pumpkins and melons).
+     */
+    public void registerOwn(String itemId, int actionsPerCapacity, Predicate<Material> counts) {
+        own.put(itemId, new Own(actionsPerCapacity, counts));
+    }
+
+    /** Whether {@code item} has its own Mastery rule (see {@link #registerOwn}). */
+    public boolean hasOwn(RuneItem item) {
+        return own.containsKey(item.id());
+    }
+
+    /** Whether breaking {@code block} is a valuable Job Action for {@code item}: its own rule first. */
+    public boolean counts(RuneItem item, ToolKind kind, Material block) {
+        Own rule = own.get(item.id());
+        return rule != null ? rule.counts().test(block) : counts(kind, block);
+    }
+
+    /** Actions needed for +1 Capacity on {@code item}: its own rule first, else its kind's. */
+    public int actionsPerCapacity(RuneItem item, ToolKind kind) {
+        Own rule = own.get(item.id());
+        return rule != null ? rule.actionsPerCapacity() : actionsPerCapacity(kind);
     }
 
     /** Actions needed for +1 Capacity on this kind of tool, or 0 when the kind has no Mastery. */
@@ -34,7 +68,7 @@ public final class ToolMastery {
             case PICKAXE -> config.pickaxeMasteryActions();
             case AXE -> config.axeMasteryActions();
             case HOE -> config.hoeMasteryActions();
-            case SHOVEL -> 0;
+            case SHOVEL -> config.shovelMasteryActions();
         };
     }
 
@@ -44,7 +78,10 @@ public final class ToolMastery {
             case PICKAXE -> isOre(block);
             case AXE -> isLog(block);
             case HOE -> FarmingCrops.isCrop(block);
-            case SHOVEL -> false;
+            // Suspicious sand and gravel give 0 XP when broken (docs/jobs/excavation.md), so 0 Mastery too.
+            case SHOVEL -> Tag.MINEABLE_SHOVEL.isTagged(block)
+                    && block != Material.SUSPICIOUS_SAND
+                    && block != Material.SUSPICIOUS_GRAVEL;
         };
     }
 
@@ -88,7 +125,7 @@ public final class ToolMastery {
             return Optional.empty();
         }
         return items.toolStats(item.get()).flatMap(stats -> {
-            int per = actionsPerCapacity(stats.kind());
+            int per = actionsPerCapacity(item.get(), stats.kind());
             if (per <= 0) {
                 return Optional.empty();
             }

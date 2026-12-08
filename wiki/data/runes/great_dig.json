@@ -1,0 +1,40 @@
+{
+  "fits": [
+    "shovel"
+  ],
+  "id": "great_dig",
+  "jobs": [
+    "excavation"
+  ],
+  "kind": "active",
+  "maxRank": 3,
+  "name": "Great Dig",
+  "ranks": [
+    {
+      "capacityCost": 8,
+      "cooldownSeconds": 45,
+      "description": "Digs a sphere of radius 2. Cooldown 45 s",
+      "rank": 1,
+      "value": 2
+    },
+    {
+      "capacityCost": 9,
+      "cooldownSeconds": 30,
+      "description": "Digs a sphere of radius 3. Cooldown 30 s",
+      "rank": 2,
+      "value": 3
+    },
+    {
+      "capacityCost": 10,
+      "cooldownSeconds": 15,
+      "description": "Digs a sphere of radius 4. Cooldown 15 s",
+      "rank": 3,
+      "value": 4
+    }
+  ],
+  "rarity": "legendary",
+  "sources": {
+    "cacheJob": "excavation",
+    "cacheRarity": "legendary"
+  }
+}

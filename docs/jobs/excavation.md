@@ -13,15 +13,17 @@ Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in
 ## Job XP per block
 | Block | XP |
 |---|---|
-| Snow layer (fallen) | 0.02 (not built yet: needs snow golem trails tagged first) |
+| Snow layer (fallen) | 0.02 (snow golem trails are tagged placed: 0) |
 | Dirt, coarse dirt, rooted dirt | 0.1 |
 | Grass block | 0.3 |
 | Sand, red sand, gravel, mud, snow block | 0.2 |
 | Soul sand, soul soil, muddy mangrove roots | 0.2 |
 | Podzol, mycelium | 0.4 |
 | Clay | 3 |
-| Suspicious sand / gravel, brushed | 25 (not built yet: own ticket) |
+| Suspicious sand / gravel, brushed | 25 (built: config `jobs.brush-xp`) |
 | Suspicious sand / gravel, broken with a shovel | 0 |
+
+**Brush XP (built, `BrushXpListener`)**: Paper has no brush-complete event. A right-click with a brush on a suspicious block is remembered (200 ticks). A check every 4 ticks pays `jobs.brush-xp` (25) once, when that block has turned into sand or gravel (what the game does when brushing ends). A block with any Block Tracking tag (placed, fluid-made) pays 0. A block set by `/setblock` or a structure has no tag, so it counts as natural: to test the placed case, place the suspicious block by hand. After the XP, it fires `JobActionEvent` like a block break: the Cache roll (`XP × 0.05%`, 1.25%) and Excavation Quests both count a brushed natural block.
 
 ## Finds (FR: Trouvailles)
 - A Find is a rare custom item that can drop when the player digs a natural Excavation block. Each Find comes from certain blocks or places.
@@ -54,7 +56,7 @@ Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in
 ## Rune Caches from digging
 Same rule as every gathering Job: drop chance per block = `XP × 0.05%` (dirt ≈ 1/6,700, clay 0.15%, brushed suspicious block 1.25%). Contents: 60% Excavation Runes, 40% general passive Runes.
 
-**Built:** the drop is the shared `CacheDropListener` (Excavation Job Actions, including blocks broken by effects). The 60% comes from `rewards.job-bias`: a Rune with Job Excavation is an Excavation Rune. Today these are Specialist (dirt, sand, gravel, clay, snow), the shovel Affinities (Beach, Desert, Frozen Peaks, Soul Sand Valley) and Tunnel. Prospector, Dig Dash and Great Dig join the pool when they are built: give them `CoreJobs.EXCAVATION` as Job. Test Runes never drop.
+**Built:** the drop is the shared `CacheDropListener` (Excavation Job Actions, including blocks broken by effects). The 60% comes from `rewards.job-bias`: a Rune with Job Excavation is an Excavation Rune. Today these are Specialist (dirt, sand, gravel, clay, snow), the shovel Affinities (Beach, Desert, Frozen Peaks, Soul Sand Valley) Tunnel and Great Dig. Prospector and Dig Dash join the pool when they are built: give them `CoreJobs.EXCAVATION` as Job. Test Runes never drop.
 
 ## Shovel base stats
 Default by Harvest Tier, overridable per shovel. Damage follows vanilla shovels. Relics may exceed these.
@@ -107,7 +109,7 @@ Like every craftable Legendary, the line's Legendary keeps the bonuses of the Tr
 | 22 | Dowser's Shovel / Pelle du sourcier | Epic | diamond | 14 | Every 10 s, nearby blocks (8 blocks) that **will** drop a Find glow (Block Reveal); a block's Find roll is decided in advance so it can be shown |
 | 22 (Blueprint) | Telluric Spade / Pelle tellurique | Legendary | diamond | 18 | Keeps Sturdy 95% (no slowness); 40% chance to triple a Find; +20% digging speed, always on; self-repairs under open sky in daylight |
 
-| — | Gaia's Shovel / Pelle de Gaïa | Legendary | diamond | 18 | Affinity +25% everywhere + every extra of its 5 shovels, always on (mirrors Worldpick and Yggdrasil) |
+| 18 | Gaia's Shovel / Pelle de Gaïa | Legendary | diamond | 18 | Affinity +25% everywhere (`traits.gaia_shovel.affinity`) + every extra of its 5 shovels, always on: Dolphin's Grace, poison immunity, lightning immunity, +30% in thunderstorms, Frost Walker, never slowed on soul sand (mirrors Worldpick and Yggdrasil). Level 18 = its last ingredient, the Soul Shovel. Grid `BAF / ELE / SMC` (B Beach, A Amber, F Fulgurite, C Frost, S Soul, L Legendary Core, E beacon, M emerald block). All 5 shovels are consumed. |
 | Blueprint | Eldorado Shovel / Pelle de l'Eldorado | Legendary | diamond | 18 | Keeps the Dowser's glow, stronger (radius 12, every 5 s); gravel and sand drop gold or iron nuggets; +100% Find chance |
 
 - Eldorado recipe: Dowser's Shovel + Legendary Core + 2 beacons + 2 netherite blocks + Finds (set with the recipes). Blueprint in desert pyramid chests (Excavation 20+).
@@ -150,6 +152,8 @@ Full XP and a Cache roll on every block. Sneaking digs one block (decision #310)
 
 **Sapper's Shovel (built, config `traits.sappers_shovel`)**: Epic, diamond tier, Capacity 14 +3 (17). Trait: Sturdy 95% (`sturdy_percent`, nearly unbreakable) and 20% slower (`slower_percent`), same numbers as the Heartwood Axe. Excavation 18. Recipe is an Upgrade (it keeps the Ironbound Shovel's Runes), grid `DPD` / `TSP` (2 diamond blocks, 2 Abyssal Plates, totem of undying, Ironbound Shovel).
 
+**Telluric Spade (built, `TelluricSpadeModule`, `SkyRepair`, `FindDropListener`; config `traits.telluric_spade`)**: Legendary, diamond tier, Capacity 18. Trait: the Sapper's Sturdy 95% (no slowness), `triple_find_percent` 40 (a Find drops as a stack of 3; one roll per Find, one Trove charge), `speed` 20 (+20% digging, always on), `repair_per_second` 2 (once a second while held, unbroken, in daylight of a day-cycle world, no thunderstorm, nothing above the head; leaves count as cover). Blueprint given at Excavation Level 22 (`blueprints.milestones.excavation`). Recipe (Upgrade, keeps the Sapper's Shovel's Runes), grid `NBN` / `CSB` / ` H ` (2 netherite blocks, 2 beacons, Legendary Core, Sapper's Shovel, heart of the sea). Test: `/rune give blueprint telluric_spade`.
+
 **Sirocco Shovel (built, config `tools.momentum`, shared with the Redstone Pickaxe and Breeze Axe)**: Rare, diamond tier, Capacity 10 −2 (8). Haste rises +5% per block in a row (any block), up to +50% at 10 blocks; 2 s without a break resets it. Excavation 11. Recipe is an Upgrade (it keeps the Copper Shovel's Runes), grid `BBB` / `DSG` (3 breeze rods, diamond, Copper Shovel, Gem Setting).
 
 ### Shovel recipes
@@ -185,9 +189,11 @@ Generic Runes already fit shovels: Haste, Sturdy, Fortune, Magnet, Smelt, Cache 
 | Specialist: <block> / Spécialiste : <bloc> | Common | 3 | +20% speed on one block (dirt, sand, gravel, clay, snow…) | shovel |
 | Affinity: <place> | Uncommon | 3 | +10% speed in one place (Beach, Desert, Jungle, Frozen Peaks…) | pickaxe, axe, shovel |
 | Prospector / Prospecteur | Uncommon | 3 | +15% Find chance | shovel |
-| Dig Dash / Bond fouisseur *(Active)* | Rare | 3 | Dash to the nearest visible shovel block, range 8/12/16, cooldown 20 s | shovel |
+| Dig Dash / Bond fouisseur *(Active)* | Rare | 3 | Dash to the shovel block you look at, range 8/12/16, cooldown 20 s | shovel |
 | Tunnel / Galerie | Epic | 3 | Digs 1×2, 2×2, 3×3 | shovel |
-| Great Dig / Grand creusement *(Active)* | Legendary | 3 | Digs a sphere of radius 2 / 3 / 4, cooldown 90 → 30 s | shovel |
+| Great Dig / Grand creusement *(Active)* | Legendary | 3 | Digs a sphere of radius 2 / 3 / 4, cooldown 45 → 15 s | shovel |
+
+**Dig Dash (built, `DigDashModule`, `runes.dig_dash`)**: Rare, Max Rank 3, shovel, Job Excavation. Like Ore Dash: one ray trace, so it dashes to the shovel block the player looks at (not the nearest visible one), range 8 / 12 / 16, cooldown 20 s at every Rank. Not looking at a shovel block in range: a message and no cooldown. Sneaking does nothing (the shared Active Rune right-click rule).
 
 **Prospector (built, `ProspectorRuneModule`, `runes.prospector`)**: Uncommon, Max Rank 3, shovel. +15 / 30 / 45% Find chance, added to the Prospector's Shovel Trait (50 + 45 = ×1.95 at Rank 3).
 
@@ -196,6 +202,8 @@ Generic Runes already fit shovels: Haste, Sturdy, Fortune, Magnet, Smelt, Cache 
 Affinity (decided, #332): every Affinity Rune fits shovels too. New Places: **Beach** (beach, snowy beach), **Desert** (desert + the badlands biomes), **Frozen Peaks**, **Soul Sand Valley**. Their Affinity fits shovels only.
 
 **Tunnel (built, `TunnelListener`, `runes.tunnel`)**: the dug block plus its neighbours in the plane of the dug face, seen by the player facing the wall. Rank 1 (1×2): the block above. Rank 2 (2×2): above, right, and above-right. Rank 3 (3×3): the 8 blocks around. Digging a floor or ceiling uses the player's facing as "up". Only `mineable/shovel` blocks (never bedrock); sneaking digs one block; only the player's own tool break starts it. Blocks go through `MultiBreak` (full XP, Mastery, tool wear, Finds at ×0.25). The shapes (right/above, not centered for Rank 1-2) are decided here and can be tuned.
+
+**Great Dig (built, `GreatDigModule`, `runes.great_dig`)**: right-click digs a sphere (every block with x²+y²+z² ≤ r²) of radius 2 / 3 / 4 around the block the player looks at (any solid block, reach 6, config). Cooldown 90 / 60 / 30 s. Only `mineable/shovel` blocks (never bedrock). No block in reach: an action bar message and no cooldown. A target with no shovel blocks around it still starts the cooldown (kept on purpose). Blocks go through `MultiBreak` (full XP, Mastery, tool wear, Cache roll, Finds at ×0.25), nearest first. Sneaking = plain tool (no skill). Reach and the sphere test are decided here and can be tuned.
 
 Tunnel and Great Dig follow "sneaking mines one block" and the ×0.25 Find roll for area blocks.
 

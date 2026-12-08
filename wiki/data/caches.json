@@ -5,7 +5,7 @@
     "perJob": {
       "excavation": {
         "maxChancePercent": 0.15,
-        "minChancePercent": 0.005
+        "minChancePercent": 0.001
       },
       "farming": {
         "maxChancePercent": 0.075,

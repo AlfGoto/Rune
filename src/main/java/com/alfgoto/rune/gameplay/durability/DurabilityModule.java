@@ -2,6 +2,8 @@ package com.alfgoto.rune.gameplay.durability;
 
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.gameplay.excavation.SkyRepair;
+import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
@@ -30,5 +32,11 @@ public final class DurabilityModule implements RuneModule {
                 new DarknessRepair(ctx.plugin(), ctx.get(ItemRegistry.class), ctx.get(ToolLoadout.class)),
                 DarknessRepair.PERIOD_TICKS,
                 DarknessRepair.PERIOD_TICKS);
+        ctx.plugin().getServer().getScheduler().runTaskTimer(
+                ctx.plugin(),
+                new SkyRepair(ctx.plugin(), ctx.get(ItemRegistry.class), ctx.get(ToolLoadout.class),
+                        ctx.get(BrokenToolListener.class)::isBroken),
+                SkyRepair.PERIOD_TICKS,
+                SkyRepair.PERIOD_TICKS);
     }
 }

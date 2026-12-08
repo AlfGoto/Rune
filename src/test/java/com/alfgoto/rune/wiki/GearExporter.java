@@ -119,24 +119,26 @@ public final class GearExporter implements WikiExporter {
             json.addProperty("durability", stats.durability());
             json.addProperty("capacity", stats.capacity());
             json.addProperty("runeSlots", stats.slots());
-            json.add("mastery", mastery(stats));
+            json.add("mastery", mastery(item, stats));
             trait(json, spec.traitId().orElse(null), spec.traitValues());
             return json;
         }
 
-        private JsonObject mastery(ToolStats stats) {
-            int per = mastery.actionsPerCapacity(stats.kind());
+        private JsonObject mastery(RuneItem item, ToolStats stats) {
+            int per = mastery.actionsPerCapacity(item, stats.kind());
             JsonObject json = new JsonObject();
             if (per <= 0) {
                 json.addProperty("enabled", false);
                 return json;
             }
             json.addProperty("enabled", true);
-            json.addProperty("counts", switch (stats.kind()) {
+            String counts = switch (stats.kind()) {
                 case PICKAXE -> "ores mined";
                 case HOE -> "crops harvested";
+                case SHOVEL -> "natural blocks dug";
                 default -> "logs cut";
-            });
+            };
+            json.addProperty("counts", mastery.hasOwn(item) ? "pumpkins and melons" : counts);
             json.addProperty("actionsPerCapacity", per);
             json.addProperty("maxBonus", mastery.maxBonus(stats.capacity()));
             return json;

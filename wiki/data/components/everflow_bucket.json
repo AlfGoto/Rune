@@ -1,0 +1,32 @@
+{
+  "id": "everflow_bucket",
+  "job": "farming",
+  "name": "Everflow Bucket",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 8,
+        "id": "blue_ice",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "water_bucket",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "BBB",
+      "BWB",
+      "BBB"
+    ]
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 20,
+    "type": "job_level"
+  },
+  "usedBy": []
+}

@@ -786,6 +786,11 @@
       "level": 15,
       "unlocks": [
         {
+          "id": "gourd_cleaver",
+          "kind": "recipe",
+          "name": "Gourd Cleaver"
+        },
+        {
           "id": "rare",
           "kind": "milestone_cache",
           "name": "Rare"
@@ -799,12 +804,22 @@
           "id": "mushroom_hoe",
           "kind": "recipe",
           "name": "Mushroom Hoe"
+        },
+        {
+          "id": "demeters_hoe",
+          "kind": "recipe",
+          "name": "Demeter's Hoe"
         }
       ]
     },
     {
       "level": 20,
       "unlocks": [
+        {
+          "id": "everflow_bucket",
+          "kind": "recipe",
+          "name": "Everflow Bucket"
+        },
         {
           "id": "rare",
           "kind": "milestone_cache",

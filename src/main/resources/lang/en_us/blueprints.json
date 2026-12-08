@@ -19,6 +19,7 @@
   "rune.blueprint.heart_of_the_earth": "Heart of the Earth",
   "rune.blueprint.dune_stride": "Dune Stride",
   "rune.blueprint.sand_step": "Sand Step",
+  "rune.blueprint.telluric_spade": "Telluric Spade",
   "rune.blueprint.learned": "Recipe unlocked: %s.",
   "rune.blueprint.already_known": "You already know the recipe: %s.",
   "rune.blueprint.milestone": "Level %s reached: Blueprint earned: %s.",

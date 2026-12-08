@@ -61,6 +61,10 @@
       "name": "Crown of the Grove"
     },
     {
+      "id": "demeters_hoe",
+      "name": "Demeter's Hoe"
+    },
+    {
       "id": "dune_stride",
       "name": "Dune Stride"
     },
@@ -71,6 +75,10 @@
     {
       "id": "elders_bark",
       "name": "Elder's Bark"
+    },
+    {
+      "id": "gaia_shovel",
+      "name": "Gaia's Shovel"
     },
     {
       "id": "grovewarden",
@@ -107,6 +115,10 @@
     {
       "id": "step_of_the_chasm",
       "name": "Step of the Chasm"
+    },
+    {
+      "id": "telluric_spade",
+      "name": "Telluric Spade"
     },
     {
       "id": "treetop_stride",

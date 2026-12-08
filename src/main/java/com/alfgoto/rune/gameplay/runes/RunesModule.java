@@ -36,7 +36,11 @@ public final class RunesModule implements RuneModule {
         ctx.listen(ctx.provide(
                 IndestructibleItems.class, new IndestructibleItems(ctx.get(ItemRegistry.class), registry)));
         ToolLoadout loadout =
-                ctx.provide(ToolLoadout.class, new ToolLoadout(ctx.plugin(), ctx.get(ItemRegistry.class), registry));
+                ctx.provide(ToolLoadout.class, new ToolLoadout(
+                        ctx.plugin(),
+                        ctx.get(ItemRegistry.class),
+                        registry,
+                        ctx.get(com.alfgoto.rune.gameplay.items.ToolMastery.class)));
         ActiveRunes activeRunes = ctx.provide(
                 ActiveRunes.class, new ActiveRunes(loadout, ctx.get(BrokenToolListener.class)::isBroken));
         ctx.listen(activeRunes);

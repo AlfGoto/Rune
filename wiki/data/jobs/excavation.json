@@ -13,6 +13,7 @@
     "red_sand": 0.2,
     "rooted_dirt": 0.1,
     "sand": 0.2,
+    "snow": 0.02,
     "snow_block": 0.2,
     "soul_sand": 0.2,
     "soul_soil": 0.2
@@ -833,6 +834,11 @@
           "id": "soul_shovel",
           "kind": "recipe",
           "name": "Soul Shovel"
+        },
+        {
+          "id": "gaia_shovel",
+          "kind": "recipe",
+          "name": "Gaia's Shovel"
         }
       ]
     },
@@ -843,6 +849,16 @@
           "id": "rare",
           "kind": "milestone_cache",
           "name": "Rare"
+        }
+      ]
+    },
+    {
+      "level": 22,
+      "unlocks": [
+        {
+          "id": "telluric_spade",
+          "kind": "blueprint",
+          "name": "Telluric Spade"
         }
       ]
     },

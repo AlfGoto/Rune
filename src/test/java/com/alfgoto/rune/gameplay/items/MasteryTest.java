@@ -120,7 +120,29 @@ class MasteryTest {
         assertTrue(ToolMastery.counts(ToolKind.AXE, Material.CHORUS_PLANT));
         assertFalse(ToolMastery.counts(ToolKind.AXE, Material.OAK_LEAVES));
         assertFalse(ToolMastery.counts(ToolKind.AXE, Material.DIAMOND_ORE));
-        assertFalse(ToolMastery.counts(ToolKind.SHOVEL, Material.DIRT));
+        assertFalse(ToolMastery.counts(ToolKind.PICKAXE, Material.DIRT));
+    }
+
+    @Test
+    void shovelCountsNaturalShovelBlocksOnly() {
+        assertTrue(ToolMastery.counts(ToolKind.SHOVEL, Material.DIRT));
+        assertTrue(ToolMastery.counts(ToolKind.SHOVEL, Material.SAND));
+        assertFalse(ToolMastery.counts(ToolKind.SHOVEL, Material.SUSPICIOUS_SAND));
+        assertFalse(ToolMastery.counts(ToolKind.SHOVEL, Material.SUSPICIOUS_GRAVEL));
+        assertFalse(ToolMastery.counts(ToolKind.SHOVEL, Material.STONE));
+        assertFalse(ToolMastery.counts(ToolKind.SHOVEL, Material.OAK_LOG));
+        assertEquals(5000, mastery.actionsPerCapacity(ToolKind.SHOVEL));
+    }
+
+    @Test
+    void shovelMasteryRisesPerNaturalBlockAndSkipsPlacedOnes() {
+        ItemStack shovel = registry.create(registry.get("m_shovel"), 1);
+        breakWith(shovel, Material.DIRT, BlockTag.PLACED);
+        assertEquals(0, mastery.progress(held()));
+        breakWith(shovel, Material.DIRT);
+        assertEquals(1, mastery.progress(held()));
+        breakWith(held(), Material.STONE);
+        assertEquals(1, mastery.progress(held()));
     }
 
     @Test
@@ -144,8 +166,10 @@ class MasteryTest {
     }
 
     @Test
-    void shovelsAndPlainItemsHaveNoMastery() {
-        assertTrue(mastery.status(registry.create(registry.get("m_shovel"), 1)).isEmpty());
+    void shovelsHaveMasteryButPlainItemsDoNot() {
+        MasteryStatus shovel = mastery.status(registry.create(registry.get("m_shovel"), 1)).orElseThrow();
+        assertEquals(5000, shovel.perCapacity());
+        assertEquals(7, shovel.maxBonus());
         assertTrue(mastery.status(registry.create(registry.get("m_plain"), 1)).isEmpty());
         assertTrue(mastery.status(new ItemStack(Material.DIAMOND_PICKAXE)).isEmpty());
     }

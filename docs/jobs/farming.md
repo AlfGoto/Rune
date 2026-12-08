@@ -13,7 +13,7 @@ Terms are defined in `../../CONTEXT.md`. Every number lives in config and will b
   - Crops that generated with the world (villages…) count.
 - **Cascade breaks count.** Breaking a plant block makes the blocks above it fall (cane, cactus, bamboo, kelp): each of them gives its own full XP, Cache roll and Mastery count, like a multi-block effect. Blocks broken by something other than the player (pistons, water, TNT, villagers) give 0. Effect breaks (Tunneler, Veinminer…) never start a cascade.
 - **Bone meal and instant growth: ×0.25 XP and ×0.25 Mastery** (the shared rule). That covers Bloom and Verdant Heart too: a crop pushed by them is tagged like a bone-meal crop.
-- **Sneaking harvests one block** (decision #310): every area effect below does nothing while sneaking.
+- **Sneaking harvests one block** (decision #310): every area effect below does nothing while sneaking, except the Verdant Heart (a passive aura: passive effects are unchanged).
 - Tilling farmland, planting and wax/hoe actions give no XP.
 - **Cooking is not part of Farming** (decided 2026-11-29). It has no Job for now.
 - **Wild plants count only when they become harvestable** (berries, nether wart, mushrooms, kelp, sea pickles, torchflower, pitcher plant). Flowers, grass and ferns give 0. Regular vines stay with Woodcutting; cave vines are berries (Farming).
@@ -119,7 +119,8 @@ A Rare **axe** of the Farming Job: a Veinminer for pumpkins and melons only.
 - Built on the axe kind (axe Runes fit it; it mines pumpkins and melons at axe speed). It is a Farming tool, so its Mastery counts pumpkins and melons, not logs: +1 Capacity every 500.
 - **Gourd Vein** (built-in Trait, no Rank): breaking a **grown** pumpkin or melon also breaks every grown pumpkin and melon connected to it (sides, edges and corners), up to **16 blocks** (config; confirmed by Alfred). Placed fruits are skipped (no XP, so no farming by placing). A stem is never broken.
 - Every block gives full XP, a Cache roll and a Mastery count. Bone-meal-grown ones are ×0.25. **Sneaking breaks one block** (`MultiBreak.isSingleBlock`, decision #310).
-- Recipe at Farming 15: 2 pumpkins + 2 melon blocks + 1 diamond + Gem Setting + Reinforced Handle (a standalone piece, no Upgrade).
+- Recipe at Farming 15: 2 pumpkins + 2 melon blocks + 1 diamond + Gem Setting + Reinforced Handle (a standalone piece, no Upgrade). Built (`GourdCleaverModule`, `GourdVeinListener`). Grid (Claude's layout): `PMP` / `DM ` / ` GH` (P pumpkin, M melon block, D diamond, G Gem Setting, H Reinforced Handle).
+- Config `traits.gourd_cleaver.max_blocks` (16) and `traits.gourd_cleaver.mastery_actions` (500). Its Mastery rule is its own (`ToolMastery.registerOwn`): it counts grown pumpkins and melons with the crop rule, never logs.
 - It also cuts logs like any axe; those give Woodcutting XP as usual.
 
 ### Everflow Bucket (decided by Alfred, 2026-11-29; details proposed by Claude)
@@ -130,6 +131,7 @@ A Rare **axe** of the Farming Job: a Veinminer for pumpkins and melons only.
 - Refused: picking up a fish or axolotl into it, and dispensers (they would empty it).
 - Code idea: base material is a water bucket; the empty event is cancelled and the water is placed by hand, so the item never turns into an empty bucket.
 - Indestructible like every Rune item.
+- **Built (issue #400)**: `EverflowBucketModule` + `EverflowBucketListener`. A right-click on a block places a source on the clicked face (waterlogs a waterloggable block, fills a cauldron to full); a right-click in the air places it where you look (reach 5, an interaction distance, not a balancing number, so it stays in code). Before any water is set, a `BlockPlaceEvent` is fired so claim and region plugins can refuse it; if another plugin already refused the block click, nothing happens. Sneaking is needed to place water on a chest, door or other block that opens. "No Nether" is `World.isUltraWarm()`, so it also covers a custom dimension where water boils. Every vanilla bucket event on it is cancelled (empty, fill, fish/axolotl pickup, dispenser). Lava and powder snow cauldrons are left alone. No config number.
 
 ### Relics
 Only for players at Farming Level 25+. Each also drops, ultra-rarely, from Legendary-tier Farming Quests. Full XP and a Cache roll on every harvested block; sneaking harvests one block.
@@ -137,7 +139,7 @@ Only for players at Farming Level 25+. Each also drops, ultra-rarely, from Legen
 | Relic (EN / FR) | Trait | Source |
 |---|---|---|
 | Harvest Moon / Lune des moissons | Right-click: harvests every mature crop in radius 12 and replants it, drops go to the inventory; cooldown 30 s | Village chests (any village) |
-| Verdant Heart / Cœur verdoyant | While held, every 10 s all crops within radius 5 grow +1 stage (×0.25 XP); no cooldown | Jungle temple chests |
+| Verdant Heart / Cœur verdoyant | While held, every 10 s all crops within radius 5 grow +1 stage (×0.25 XP); no cooldown | Jungle temple chests: 2% per chest, Farming 25+ (`structure-loot` in `config.yml`) |
 
 ### Fused Relic
 | Fused Relic (EN / FR) | Made from | Trait |
@@ -164,6 +166,11 @@ Components are shared with every Job (see `mining.md`). **No custom Find items: 
 | Demeter's Hoe | Jungle + Desert + Nether + Ocean + Mushroom Hoes + Legendary Core + 2 beacons (8 cells: no emerald block, so it fits the grid) |
 | Horn of Plenty (Blueprint) | Cornucopia Hoe + Legendary Core + 2 beacons + 2 netherite blocks + 1 enchanted golden apple |
 | Eden (Fused) | Harvest Moon + Verdant Heart + 2 Legendary Cores + 4 netherite blocks + 2 beacons + 1 heavy core + 1 enchanted golden apple |
+
+### Demeter's Hoe details (built, issue #399)
+- `DemetersHoeModule`. Farming Level 18 (the level of its last ingredient, the Mushroom Hoe). Grid (Claude's layout): `JDN` / `BLB` / `OM ` (J Jungle, D Desert, N Nether, O Ocean, M Mushroom Hoe, L Legendary Core, B beacon). All 5 hoes are consumed.
+- Always on, anywhere: Affinity everywhere (`traits.demeters_hoe.affinity`, 25), the Jungle Hoe's extra cocoa/bamboo, no cactus damage, Fire Resistance in the Nether, no underwater penalty, Night Vision underground. No drawbacks (the biome hoes have none).
+- The 5 hoes' listeners read the Trait bindings, so Demeter's Hoe only declares the same bindings; their config values (`jungle_hoe.extra_percent`, etc.) apply to it too.
 
 ### Mushroom Hoe details (decided in #390)
 - "Underground" = no sky light at the player's block (no other Trait defines it).
@@ -301,3 +308,8 @@ A slow Custom crop that rewards big fields: Bloom-style speed effects make small
 
 ## Still to do
 - Check the estimated XP values in game when the config table is built.
+
+## Specialist: <crop> (built, issue #394)
+- 12 Runes: `specialist_<crop>` for wheat, carrot, potato, beetroot, pumpkin, melon, nether_wart, sugar_cane, cactus, bamboo, cocoa, berries (sweet berry bush + glow berries). Common, Max Rank 3, Fit `HOE`, +10% chance of +1 drop per Rank (config `runes.specialist_crop`, `per-rank` 10, `max-rank` 3).
+- Built on the Affinity hoe drop (`SpeedBonuses.registerAffinity`): same roll, same Stacking (above 100%, each full 100 is a guaranteed extra), and no speed on a hoe. Only a Harvest that gave full XP: young crop and bone-meal crop give nothing.
+- Berries are a right-click Harvest, so `FarmingRunesModule.BerryListener` rolls them on `PlayerHarvestBlockEvent`. Breaking a berry bush by hand gives 0 XP, so `HoeAffinityListener` no longer gives it an extra drop either (Claude's call, small).
