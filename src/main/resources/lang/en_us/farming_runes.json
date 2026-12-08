@@ -1,5 +1,6 @@
 {
   "rune.item.bloom": "Rune of Bloom",
+  "rune.item.harvest_wave": "Harvest Wave",
   "rune.item.sweep": "Sweep",
   "rune.item.sweep.desc": "Also harvests the mature crops around: {size}×{size}",
   "rune.item.specialist_wheat": "Specialist: Wheat",

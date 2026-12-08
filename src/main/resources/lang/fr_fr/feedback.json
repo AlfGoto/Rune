@@ -12,5 +12,6 @@
   "rune.feedback.ore_dash_none": "Regardez un minerai à moins de %s blocs",
   "rune.feedback.great_dig_none": "Regardez un bloc à creuser à moins de %s blocs",
   "rune.feedback.great_fell_none": "Aucun arbre à moins de %s blocs",
+  "rune.feedback.harvest_wave_none": "Aucune culture mûre à moins de %s blocs",
   "rune.feedback.bloom_none": "Aucune culture à faire pousser à moins de %s blocs"
 }

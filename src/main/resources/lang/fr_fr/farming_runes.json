@@ -1,5 +1,6 @@
 {
   "rune.item.bloom": "Rune de Floraison",
+  "rune.item.harvest_wave": "Vague de moisson",
   "rune.item.sweep": "Fauchage",
   "rune.item.sweep.desc": "Récolte aussi les cultures mûres autour : {size}×{size}",
   "rune.item.specialist_wheat": "Spécialiste : Blé",

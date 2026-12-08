@@ -199,6 +199,8 @@ Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fo
 - Shape, same height as the broken crop: Rank 1 to 4 = 2×2, 3×3, 4×4, 5×5. Odd sizes are centred on the broken block. Even sizes are anchored on it and go **forward** (the way the player faces) `size − 1` blocks, and sideways from `size/2 − 1` blocks left to `size/2` blocks right (2×2: forward and to the right; 4×4: 1 left, 2 right). Tunable.
 - Capacity Cost: Sweep Rank 4 = 8, so it needs a hoe with Capacity 8 or more.
 
+**Harvest Wave built** (issue #396; `content.runes.HarvestWaveModule`, config `runes.harvest_wave`): radius 5 / 7 / 9 (a disc, 2 blocks up and down, at most 1000 crops per use), cooldown 50 / 37.5 / 25 s. Goes through `AreaHarvest` (mature only, full XP, Replant combo). A click with no mature crop in range shows a message and costs no cooldown.
+
 Sweep and Harvest Wave combo with Replant. Harvest Wave is stronger than Sweep and reloads faster than Bloom.
 
 ## Farming armor ("Bounty")
