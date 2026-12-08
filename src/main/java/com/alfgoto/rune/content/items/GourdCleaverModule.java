@@ -67,7 +67,7 @@ public final class GourdCleaverModule implements RuneModule {
 
         ctx.get(RecipeBook.class).register(new CraftingRecipe(ID,
                 ctx.get(JobRegistry.class).registry().get("farming"), 15, ID, 1,
-                List.of("PMP", "MDM", " GH"), Map.of(
+                List.of("PMP", "DM ", " GH"), Map.of(
                         'P', Ingredient.vanilla(Material.PUMPKIN),
                         'M', Ingredient.vanilla(Material.MELON),
                         'D', Ingredient.vanilla(Material.DIAMOND),

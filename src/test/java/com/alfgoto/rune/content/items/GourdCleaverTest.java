@@ -9,6 +9,7 @@ import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolMastery;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.text.Rarity;
@@ -62,9 +63,9 @@ class GourdCleaverTest {
     @Test
     void masteryCountsGourdsEvery500NotLogs() {
         var cleaver = items.get("gourd_cleaver");
-        assertTrue(mastery.counts(cleaver, com.alfgoto.rune.gameplay.items.ToolKind.AXE, Material.PUMPKIN));
-        assertTrue(mastery.counts(cleaver, com.alfgoto.rune.gameplay.items.ToolKind.AXE, Material.MELON));
-        assertFalse(mastery.counts(cleaver, com.alfgoto.rune.gameplay.items.ToolKind.AXE, Material.OAK_LOG));
+        assertTrue(mastery.counts(cleaver, ToolKind.AXE, Material.PUMPKIN));
+        assertTrue(mastery.counts(cleaver, ToolKind.AXE, Material.MELON));
+        assertFalse(mastery.counts(cleaver, ToolKind.AXE, Material.OAK_LOG));
         ItemStack stack = items.create(cleaver, 1);
         assertEquals(500, mastery.status(stack).orElseThrow().perCapacity());
     }
