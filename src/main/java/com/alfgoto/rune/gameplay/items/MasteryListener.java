@@ -37,13 +37,15 @@ public final class MasteryListener implements Listener {
         if (stats.isEmpty()) {
             return;
         }
+        RuneItem item = items.of(tool).orElseThrow();
         ToolKind kind = stats.get().kind();
         Material type = event.block().getType();
-        if (!ToolMastery.counts(kind, type)) {
+        if (!mastery.counts(item, kind, type)) {
             return;
         }
-        // A hoe counts Harvests only: a crop at full growth (the Job XP crop rule), bone-meal ones weigh less.
-        double weight = kind == ToolKind.HOE
+        // A hoe (or a tool with its own rule, the Gourd Cleaver) counts Harvests only: a crop at full growth (the Job
+        // XP crop rule), bone-meal ones weigh less.
+        double weight = kind == ToolKind.HOE || mastery.hasOwn(item)
                 ? rules.cropMultiplier(event.block(), tracker)
                 : rules.multiplier(type, tracker.tags(event.block()));
         if (weight > 0) {

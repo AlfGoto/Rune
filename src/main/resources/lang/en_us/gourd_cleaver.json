@@ -1,0 +1,5 @@
+{
+  "rune.item.gourd_cleaver": "Gourd Cleaver",
+  "rune.trait.gourd_cleaver": "Gourd Vein: breaks every connected grown pumpkin and melon",
+  "rune.trait.gourd_cleaver.desc": "Breaks up to {blocks} connected gourds"
+}

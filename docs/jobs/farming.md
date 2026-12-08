@@ -118,7 +118,8 @@ A Rare **axe** of the Farming Job: a Veinminer for pumpkins and melons only.
 - Built on the axe kind (axe Runes fit it; it mines pumpkins and melons at axe speed). It is a Farming tool, so its Mastery counts pumpkins and melons, not logs: +1 Capacity every 500.
 - **Gourd Vein** (built-in Trait, no Rank): breaking a **grown** pumpkin or melon also breaks every grown pumpkin and melon connected to it (sides, edges and corners), up to **16 blocks** (config; confirmed by Alfred). Placed fruits are skipped (no XP, so no farming by placing). A stem is never broken.
 - Every block gives full XP, a Cache roll and a Mastery count. Bone-meal-grown ones are ×0.25. **Sneaking breaks one block** (`MultiBreak.isSingleBlock`, decision #310).
-- Recipe at Farming 15: 2 pumpkins + 2 melon blocks + 1 diamond + Gem Setting + Reinforced Handle (a standalone piece, no Upgrade).
+- Recipe at Farming 15: 2 pumpkins + 2 melon blocks + 1 diamond + Gem Setting + Reinforced Handle (a standalone piece, no Upgrade). Built (`GourdCleaverModule`, `GourdVeinListener`). Grid (Claude's layout): `PMP` / `MDM` / ` GH` (P pumpkin, M melon block, D diamond, G Gem Setting, H Reinforced Handle).
+- Config `traits.gourd_cleaver.max_blocks` (16) and `traits.gourd_cleaver.mastery_actions` (500). Its Mastery rule is its own (`ToolMastery.registerOwn`): it counts grown pumpkins and melons with the crop rule, never logs.
 - It also cuts logs like any axe; those give Woodcutting XP as usual.
 
 ### Everflow Bucket (decided by Alfred, 2026-11-29; details proposed by Claude)

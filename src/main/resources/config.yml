@@ -832,6 +832,11 @@ traits:
   # Mushroom Hoe: night_vision_seconds = length of the night vision underground (renewed every 10 ticks while held)
   mushroom_hoe:
     night_vision_seconds: 13
+  # Gourd Cleaver: max_blocks = pumpkins and melons one swing breaks (the first included);
+  # mastery_actions = gourds broken for +1 Capacity
+  gourd_cleaver:
+    max_blocks: 16
+    mastery_actions: 500
   # Chorus Axe: Slow Falling in the End while held (renewed every 10 ticks, so 3 s never runs out)
   chorus_axe:
     slow_falling_seconds: 3

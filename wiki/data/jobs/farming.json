@@ -766,6 +766,11 @@
       "level": 15,
       "unlocks": [
         {
+          "id": "gourd_cleaver",
+          "kind": "recipe",
+          "name": "Gourd Cleaver"
+        },
+        {
           "id": "rare",
           "kind": "milestone_cache",
           "name": "Rare"

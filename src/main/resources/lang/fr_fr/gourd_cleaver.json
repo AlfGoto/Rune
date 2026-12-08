@@ -1,0 +1,5 @@
+{
+  "rune.item.gourd_cleaver": "Fendoir à courges",
+  "rune.trait.gourd_cleaver": "Veine de courges : casse toutes les citrouilles et pastèques mûres connectées",
+  "rune.trait.gourd_cleaver.desc": "Casse jusqu'à {blocks} courges connectées"
+}
