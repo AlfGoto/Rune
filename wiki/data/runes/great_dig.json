@@ -12,22 +12,22 @@
   "ranks": [
     {
       "capacityCost": 8,
-      "cooldownSeconds": 90,
-      "description": "Digs a sphere of radius 2. Cooldown 90 s",
+      "cooldownSeconds": 45,
+      "description": "Digs a sphere of radius 2. Cooldown 45 s",
       "rank": 1,
       "value": 2
     },
     {
       "capacityCost": 9,
-      "cooldownSeconds": 60,
-      "description": "Digs a sphere of radius 3. Cooldown 60 s",
+      "cooldownSeconds": 30,
+      "description": "Digs a sphere of radius 3. Cooldown 30 s",
       "rank": 2,
       "value": 3
     },
     {
       "capacityCost": 10,
-      "cooldownSeconds": 30,
-      "description": "Digs a sphere of radius 4. Cooldown 30 s",
+      "cooldownSeconds": 15,
+      "description": "Digs a sphere of radius 4. Cooldown 15 s",
       "rank": 3,
       "value": 4
     }

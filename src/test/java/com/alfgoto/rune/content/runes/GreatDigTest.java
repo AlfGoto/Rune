@@ -49,9 +49,9 @@ class GreatDigTest {
         assertEquals(2, rune.effect().valueAt(1));
         assertEquals(3, rune.effect().valueAt(2));
         assertEquals(4, rune.effect().valueAt(3));
-        assertEquals(90, rune.cooldownSeconds(1));
-        assertEquals(60, rune.cooldownSeconds(2));
-        assertEquals(30, rune.cooldownSeconds(3));
+        assertEquals(45, rune.cooldownSeconds(1));
+        assertEquals(30, rune.cooldownSeconds(2));
+        assertEquals(15, rune.cooldownSeconds(3));
     }
 
     @Test
