@@ -210,6 +210,7 @@ Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
 - Common recipes (Excavation 3, no Find, small decision): Cap `LFL`/`L L` (4 leather + 1 flint); Vest `L L`/`CLC`/`LLL` (6 leather + 2 clay balls); Trousers `LLL`/`L L`/`S S` (5 leather + 2 string); Boots `L L`/`L L`/`F F` (4 leather + 2 flint).
 - **Uncommon (#360):** Delver's Hood, Jerkin, Leggings, Boots, unlocked at Excavation 7. Each is an Upgrade, one row `CFR` (small decision): the Common piece + a Find + a Reinforced Lining. Finds: Ancient Bone (Hood), Truffle (Jerkin), Raw Nugget (Leggings), Seashell (Boots). Trait numbers: `armor.trove` Uncommon column.
 - **Rare (#361):** Geologist's Helm, Cuirass, Leggings, Boots, unlocked at Excavation 12. Each is an Upgrade, one row `CFG` (small decision): the Uncommon piece + a Find + a Gem Setting. Finds: Amber (Helm), Fulgurite (Cuirass), Frost Crystal (Leggings), Fossil (Boots). Trait numbers: `armor.trove` Rare column.
+- **Epic (#362):** Telluric Helm, Cuirass, Leggings, Boots, unlocked at Excavation 18. Each is an Upgrade, grid `XCX` / `P  ` (small decision): the Rare piece (C) + an Abyssal Plate (P) + 2 diamond blocks (X). No Find. Trait numbers: `armor.trove` Epic column.
 - Armor protection and Capacity follow `armor.*` by Rarity (leather for Common).
 
 | Slot | Trait | Common | Uncommon | Rare | Epic | Legendary |

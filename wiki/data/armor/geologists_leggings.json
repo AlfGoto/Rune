@@ -53,5 +53,10 @@
       "name": "Delver's Leggings"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "telluric_leggings",
+      "name": "Telluric Leggings"
+    }
+  ]
 }

@@ -59,6 +59,20 @@ public final class ExcavationArmorCraftingModule implements RuneModule {
         upgrade(book, excavation, 12, "geologists_cuirass", "delvers_jerkin", "fulgurite", setting);
         upgrade(book, excavation, 12, "geologists_leggings", "delvers_leggings", "frost_crystal", setting);
         upgrade(book, excavation, 12, "geologists_boots", "delvers_boots", "fossil", setting);
+
+        // Epic (Excavation 18): the Rare piece + an Abyssal Plate + 2 diamond blocks. No Find. Each is an Upgrade.
+        Ingredient plate = Ingredient.rune("abyssal_plate");
+        Ingredient block = Ingredient.vanilla(Material.DIAMOND_BLOCK);
+        epic(book, excavation, "telluric_helm", "geologists_helm", plate, block);
+        epic(book, excavation, "telluric_cuirass", "geologists_cuirass", plate, block);
+        epic(book, excavation, "telluric_leggings", "geologists_leggings", plate, block);
+        epic(book, excavation, "telluric_boots", "geologists_boots", plate, block);
+    }
+
+    private static void epic(
+            RecipeBook book, Job job, String id, String previous, Ingredient plate, Ingredient block) {
+        book.register(new CraftingRecipe(id, job, 18, id, 1, List.of("XCX", "P  "), Map.of(
+                'X', block, 'C', Ingredient.rune(previous), 'P', plate)));
     }
 
     private static void recipe(

@@ -810,6 +810,26 @@
           "name": "Sapper's Shovel"
         },
         {
+          "id": "telluric_helm",
+          "kind": "recipe",
+          "name": "Telluric Helm"
+        },
+        {
+          "id": "telluric_cuirass",
+          "kind": "recipe",
+          "name": "Telluric Cuirass"
+        },
+        {
+          "id": "telluric_leggings",
+          "kind": "recipe",
+          "name": "Telluric Leggings"
+        },
+        {
+          "id": "telluric_boots",
+          "kind": "recipe",
+          "name": "Telluric Boots"
+        },
+        {
           "id": "soul_shovel",
           "kind": "recipe",
           "name": "Soul Shovel"
