@@ -87,6 +87,26 @@
       "name": "Sapper's Shovel"
     },
     {
+      "id": "soul_shovel",
+      "name": "Soul Shovel"
+    },
+    {
+      "id": "telluric_boots",
+      "name": "Telluric Boots"
+    },
+    {
+      "id": "telluric_cuirass",
+      "name": "Telluric Cuirass"
+    },
+    {
+      "id": "telluric_helm",
+      "name": "Telluric Helm"
+    },
+    {
+      "id": "telluric_leggings",
+      "name": "Telluric Leggings"
+    },
+    {
       "id": "tempest_axe",
       "name": "Tempest Axe"
     },

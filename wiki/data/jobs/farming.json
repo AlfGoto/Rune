@@ -678,6 +678,31 @@
       ]
     },
     {
+      "level": 7,
+      "unlocks": [
+        {
+          "id": "orchardists_hat",
+          "kind": "recipe",
+          "name": "Orchardist's Hat"
+        },
+        {
+          "id": "orchardists_jerkin",
+          "kind": "recipe",
+          "name": "Orchardist's Jerkin"
+        },
+        {
+          "id": "orchardists_leggings",
+          "kind": "recipe",
+          "name": "Orchardist's Leggings"
+        },
+        {
+          "id": "orchardists_boots",
+          "kind": "recipe",
+          "name": "Orchardist's Boots"
+        }
+      ]
+    },
+    {
       "level": 10,
       "unlocks": [
         {
@@ -709,6 +734,26 @@
           "id": "cornucopia_hoe",
           "kind": "recipe",
           "name": "Cornucopia Hoe"
+        },
+        {
+          "id": "agronomists_hood",
+          "kind": "recipe",
+          "name": "Agronomist's Hood"
+        },
+        {
+          "id": "agronomists_cuirass",
+          "kind": "recipe",
+          "name": "Agronomist's Cuirass"
+        },
+        {
+          "id": "agronomists_leggings",
+          "kind": "recipe",
+          "name": "Agronomist's Leggings"
+        },
+        {
+          "id": "agronomists_boots",
+          "kind": "recipe",
+          "name": "Agronomist's Boots"
         },
         {
           "id": "ocean_hoe",
@@ -764,6 +809,16 @@
           "id": "rare",
           "kind": "milestone_cache",
           "name": "Rare"
+        }
+      ]
+    },
+    {
+      "level": 22,
+      "unlocks": [
+        {
+          "id": "horn_of_plenty",
+          "kind": "blueprint",
+          "name": "Horn of Plenty"
         }
       ]
     },

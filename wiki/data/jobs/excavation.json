@@ -745,6 +745,26 @@
       "level": 12,
       "unlocks": [
         {
+          "id": "geologists_helm",
+          "kind": "recipe",
+          "name": "Geologist's Helm"
+        },
+        {
+          "id": "geologists_cuirass",
+          "kind": "recipe",
+          "name": "Geologist's Cuirass"
+        },
+        {
+          "id": "geologists_leggings",
+          "kind": "recipe",
+          "name": "Geologist's Leggings"
+        },
+        {
+          "id": "geologists_boots",
+          "kind": "recipe",
+          "name": "Geologist's Boots"
+        },
+        {
           "id": "panners_shovel",
           "kind": "recipe",
           "name": "Panner's Shovel"
@@ -788,6 +808,31 @@
           "id": "sappers_shovel",
           "kind": "recipe",
           "name": "Sapper's Shovel"
+        },
+        {
+          "id": "telluric_helm",
+          "kind": "recipe",
+          "name": "Telluric Helm"
+        },
+        {
+          "id": "telluric_cuirass",
+          "kind": "recipe",
+          "name": "Telluric Cuirass"
+        },
+        {
+          "id": "telluric_leggings",
+          "kind": "recipe",
+          "name": "Telluric Leggings"
+        },
+        {
+          "id": "telluric_boots",
+          "kind": "recipe",
+          "name": "Telluric Boots"
+        },
+        {
+          "id": "soul_shovel",
+          "kind": "recipe",
+          "name": "Soul Shovel"
         }
       ]
     },

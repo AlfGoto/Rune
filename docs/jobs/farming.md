@@ -110,6 +110,7 @@ Like every craftable Legendary, Horn of Plenty and Demeter's Hoe keep the bonuse
 | — | Demeter's Hoe / Houe de Déméter | Legendary | diamond | 18 | Affinity +25% everywhere + every extra of its 5 hoes, always on |
 
 - Horn of Plenty Blueprint: guaranteed at Farming Level 22 (mirrors Briseroc and Elder Axe).
+- Horn of Plenty (built; config `traits.horn_of_plenty`: `sturdy_percent` 95, `double_percent` 20, `speed` 20): keeps Cornucopia's `bountiful_gourds` (same `extra_percent`). `double_harvest` (stacks, above 100 gives several) doubles every drop of a Harvest: a crop at its last stage, or a grown fruit or stack plant the player did not place. Grid (Claude's, tunable): `NBN` / `LHB` / `G  ` (N = netherite block, B = beacon, L = Legendary Core, H = Cornucopia Hoe, G = enchanted golden apple).
 - Affinity Traits on hoes use the Affinity effect for a hoe (see Runes below).
 - Nether Hoe (built, `NetherHoeModule`; listener in `gameplay.farming`): Affinity Nether (hoe rules: +1 drop chance in the Nether Place, same value as an Affinity Rune at Rank 1, `runes.speed.affinity.per-rank`) and Fire Resistance while it is in the main hand, not Broken, and the player is in the Nether dimension (`nether_fire_resistance` binding). The effect is short (`traits.nether_fire_resistance.ticks`, 30), renewed every 10 ticks, and removed at the next check when the item changes or the player leaves. Ours = amplifier 0 and a duration of at most that; a Fire Resistance from a potion is never replaced or removed. Known limit: a potion with 30 ticks (1.5 s) or less left counts as ours, so it can be replaced and then removed on an item switch. Farming 14. Grid (Claude's layout): `WWW` / `BGB` / ` D ` (W = nether wart block, B = blaze rod, G = Gem Setting, D = diamond).
 
@@ -195,6 +196,8 @@ Sweep and Harvest Wave combo with Replant. Harvest Wave is stronger than Sweep a
 - Extra drop (helmet): on a mature age crop or a stem-grown pumpkin or melon, the chance rolls once and adds one to the first drop stack. Bone-meal crops give no extra drop.
 - Only crops and berry plants count as a crop type: spread mushrooms and sea pickles give XP but no charge.
 - Common recipes (small decision): leather + wheat. Cap 4 leather + 1 wheat, Vest 6 + 2, Trousers 5 + 2, Boots 4 + 2.
+- **Uncommon (#405):** Orchardist's Hat, Jerkin, Leggings, Boots, unlocked at Farming 7. Each is an Upgrade, one row `CRB` (small decision): the Common piece + a Reinforced Lining + a block: hay bale (Hat), melon block (Jerkin), pumpkin (Leggings), dried kelp block (Boots). Trait numbers: `armor.bounty` Uncommon column.
+- **Rare (#406):** Agronomist's Hood, Cuirass, Leggings, Boots, unlocked at Farming 12. Each is an Upgrade, one row `CRB` (small decision): the Uncommon piece + a Gem Setting + a golden food: golden carrot (Hood), glistering melon slice (Cuirass), golden apple (Leggings), honey bottle (Boots). Trait numbers: `armor.bounty` Rare column (20% / 16% / +16% / +20% jump, 50% fall).
 
 Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
 

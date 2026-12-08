@@ -1,0 +1,61 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 165,
+  "id": "orchardists_hat",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Orchardist's Hat",
+  "protection": 2,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gardeners_cap",
+        "name": "Gardener's Cap",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_lining",
+        "name": "Reinforced Lining",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "hay_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "CRB"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "helmet",
+  "toughness": 0,
+  "trait": {
+    "description": "Up to 15% extra crop drop chance at 10 charges",
+    "id": "bounty_helmet",
+    "name": "Bounty: crops drop extra"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 7,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "gardeners_cap",
+      "name": "Gardener's Cap"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "agronomists_hood",
+      "name": "Agronomist's Hood"
+    }
+  ]
+}

@@ -41,6 +41,26 @@ public final class FarmingArmorCraftingModule implements RuneModule {
         recipe(book, farming, "gardeners_vest", List.of("L L", "WLW", "LLL"), ing);
         recipe(book, farming, "gardeners_trousers", List.of("LLL", "L L", "W W"), ing);
         recipe(book, farming, "gardeners_boots", List.of("L L", "L L", "W W"), ing);
+
+        // Uncommon (Farming 7): the Common piece + a Reinforced Lining + one block. Each is an Upgrade.
+        Ingredient lining = Ingredient.rune("reinforced_lining");
+        upgrade(book, farming, 7, "orchardists_hat", "gardeners_cap", Material.HAY_BLOCK, lining);
+        upgrade(book, farming, 7, "orchardists_jerkin", "gardeners_vest", Material.MELON, lining);
+        upgrade(book, farming, 7, "orchardists_leggings", "gardeners_trousers", Material.PUMPKIN, lining);
+        upgrade(book, farming, 7, "orchardists_boots", "gardeners_boots", Material.DRIED_KELP_BLOCK, lining);
+
+        // Rare (Farming 12): the Uncommon piece + a Gem Setting + one golden food. Each is an Upgrade.
+        Ingredient setting = Ingredient.rune("gem_setting");
+        upgrade(book, farming, 12, "agronomists_hood", "orchardists_hat", Material.GOLDEN_CARROT, setting);
+        upgrade(book, farming, 12, "agronomists_cuirass", "orchardists_jerkin", Material.GLISTERING_MELON_SLICE, setting);
+        upgrade(book, farming, 12, "agronomists_leggings", "orchardists_leggings", Material.GOLDEN_APPLE, setting);
+        upgrade(book, farming, 12, "agronomists_boots", "orchardists_boots", Material.HONEY_BOTTLE, setting);
+    }
+
+    private static void upgrade(
+            RecipeBook book, Job job, int level, String id, String previous, Material food, Ingredient extra) {
+        book.register(new CraftingRecipe(id, job, level, id, 1, List.of("CRB"), Map.of(
+                'C', Ingredient.rune(previous), 'R', extra, 'B', Ingredient.vanilla(food))));
     }
 
     private static void recipe(

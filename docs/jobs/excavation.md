@@ -146,6 +146,8 @@ Full XP and a Cache roll on every block. Sneaking digs one block (decision #310)
 
 **Fulgurite Shovel (built, `FulguriteShovelModule`, config `traits.fulgurite_shovel.thunder_percent` = 30)**: Rare, diamond tier, Capacity 10, Excavation 13. Trait: the Affinity: Desert effect (Desert + Badlands Place, Rank 1 value), **lightning immunity** (no lightning damage and no fire while it is in the main hand and not Broken) and **+30% digging speed while the world has a thunderstorm**. Recipe grid `FFF` / `RDR` / ` G ` (3 Fulgurites, 2 lightning rods, 1 diamond, Gem Setting).
 
+**Soul Shovel (built, `SoulShovelModule`, `SoulStrideTask`)**: Epic, diamond tier, Capacity 14. Trait: Affinity Soul Sand Valley (Rank 1 value, `runes.speed.affinity.per-rank`) and **never slowed on soul sand and soul soil** (`soul_stride` binding: while it is in the main hand and not Broken, standing on soul sand or soul soil sets movement efficiency to 1, checked every 2 ticks). Excavation 18. Grid `SSS` / `PUP` / `DUD` (3 Crystallized Souls, 2 Abyssal Plates, 2 soul sand, 2 diamond blocks; the recipe says 4 soul sand but 11 items do not fit 9 cells, same trim as the Rift).
+
 **Sapper's Shovel (built, config `traits.sappers_shovel`)**: Epic, diamond tier, Capacity 14 +3 (17). Trait: Sturdy 95% (`sturdy_percent`, nearly unbreakable) and 20% slower (`slower_percent`), same numbers as the Heartwood Axe. Excavation 18. Recipe is an Upgrade (it keeps the Ironbound Shovel's Runes), grid `DPD` / `TSP` (2 diamond blocks, 2 Abyssal Plates, totem of undying, Ironbound Shovel).
 
 **Telluric Spade (built, `TelluricSpadeModule`, `SkyRepair`, `FindDropListener`; config `traits.telluric_spade`)**: Legendary, diamond tier, Capacity 18. Trait: the Sapper's Sturdy 95% (no slowness), `triple_find_percent` 40 (a Find drops as a stack of 3; one roll per Find, one Trove charge), `speed` 20 (+20% digging, always on), `repair_per_second` 2 (once a second while held, unbroken, in daylight of a day-cycle world, no thunderstorm, nothing above the head; leaves count as cover). Blueprint given at Excavation Level 22 (`blueprints.milestones.excavation`). Recipe (Upgrade, keeps the Sapper's Shovel's Runes), grid `NBN` / `CSB` / ` H ` (2 netherite blocks, 2 beacons, Legendary Core, Sapper's Shovel, heart of the sea). Test: `/rune give blueprint telluric_spade`.
@@ -169,7 +171,7 @@ Components are shared with every Job (see `mining.md`).
 | Panner's | Prospector's + 3 Raw Nuggets + 1 diamond + Gem Setting |
 | Sirocco | Copper + 3 breeze rods + 1 diamond + Gem Setting |
 | Sapper's | Ironbound + 2 Abyssal Plates + 2 diamond blocks + 1 totem of undying |
-| Soul | 3 Crystallized Souls + 4 soul sand + 2 Abyssal Plates + 2 diamond blocks |
+| Soul | 3 Crystallized Souls + 4 soul sand + 2 Abyssal Plates + 2 diamond blocks (built with 2 soul sand: 4 do not fit a 3×3 grid) |
 | Excavator | Sirocco + 2 Abyssal Plates + 1 sticky piston + 2 diamond blocks |
 | Dowser's | Panner's + 3 Fossils + Echo Lens + 2 diamond blocks |
 | Gaia's | Beach + Amber + Fulgurite + Frost + Soul + Legendary Core + 2 beacons + 1 emerald block |
@@ -209,6 +211,8 @@ Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
 - Config `armor.trove`: `max-charges` 10, `reset-seconds` 60, and per Trait the value at full charges by Rarity (`dig-speed`, `damage-reduction`, `move-speed`, `jump`, `fall-reduction`). Common starting values: 15% digging speed (shovel blocks), 8% less damage, 8% move speed, 10% jump, 20% less fall damage. Higher Rarities are filled in config for later tickets.
 - Common recipes (Excavation 3, no Find, small decision): Cap `LFL`/`L L` (4 leather + 1 flint); Vest `L L`/`CLC`/`LLL` (6 leather + 2 clay balls); Trousers `LLL`/`L L`/`S S` (5 leather + 2 string); Boots `L L`/`L L`/`F F` (4 leather + 2 flint).
 - **Uncommon (#360):** Delver's Hood, Jerkin, Leggings, Boots, unlocked at Excavation 7. Each is an Upgrade, one row `CFR` (small decision): the Common piece + a Find + a Reinforced Lining. Finds: Ancient Bone (Hood), Truffle (Jerkin), Raw Nugget (Leggings), Seashell (Boots). Trait numbers: `armor.trove` Uncommon column.
+- **Rare (#361):** Geologist's Helm, Cuirass, Leggings, Boots, unlocked at Excavation 12. Each is an Upgrade, one row `CFG` (small decision): the Uncommon piece + a Find + a Gem Setting. Finds: Amber (Helm), Fulgurite (Cuirass), Frost Crystal (Leggings), Fossil (Boots). Trait numbers: `armor.trove` Rare column.
+- **Epic (#362):** Telluric Helm, Cuirass, Leggings, Boots, unlocked at Excavation 18. Each is an Upgrade, grid `XCX` / `P  ` (small decision): the Rare piece (C) + an Abyssal Plate (P) + 2 diamond blocks (X). No Find. Trait numbers: `armor.trove` Epic column.
 - Armor protection and Capacity follow `armor.*` by Rarity (leather for Common).
 
 | Slot | Trait | Common | Uncommon | Rare | Epic | Legendary |

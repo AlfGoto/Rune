@@ -34,6 +34,22 @@
       "name": "Acacia Axe"
     },
     {
+      "id": "agronomists_boots",
+      "name": "Agronomist's Boots"
+    },
+    {
+      "id": "agronomists_cuirass",
+      "name": "Agronomist's Cuirass"
+    },
+    {
+      "id": "agronomists_hood",
+      "name": "Agronomist's Hood"
+    },
+    {
+      "id": "agronomists_leggings",
+      "name": "Agronomist's Leggings"
+    },
+    {
       "id": "amber_shovel",
       "name": "Amber Shovel"
     },
@@ -92,6 +108,22 @@
     {
       "id": "geode_pickaxe",
       "name": "Geode Pickaxe"
+    },
+    {
+      "id": "geologists_boots",
+      "name": "Geologist's Boots"
+    },
+    {
+      "id": "geologists_cuirass",
+      "name": "Geologist's Cuirass"
+    },
+    {
+      "id": "geologists_helm",
+      "name": "Geologist's Helm"
+    },
+    {
+      "id": "geologists_leggings",
+      "name": "Geologist's Leggings"
     },
     {
       "id": "golden_bough",

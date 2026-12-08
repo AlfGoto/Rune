@@ -68,6 +68,23 @@ public final class CoreBlueprintsModule implements RuneModule {
                                 'A', Ingredient.rune("heartwood_axe"))));
         ctx.get(Blueprints.class).register(new Blueprint("elder_axe"));
 
+        // Horn of Plenty: Cornucopia Hoe + Legendary Core + 2 beacons + 2 netherite blocks + enchanted golden apple.
+        // Its Blueprint is given at Farming Level 22 (config blueprints.milestones).
+        ctx.get(RecipeBook.class)
+                .register(CraftingRecipe.blueprint(
+                        "horn_of_plenty",
+                        ctx.get(JobRegistry.class).registry().get("farming"),
+                        "horn_of_plenty",
+                        1,
+                        List.of("NBN", "LHB", "G  "),
+                        Map.of(
+                                'N', Ingredient.vanilla(Material.NETHERITE_BLOCK),
+                                'B', Ingredient.vanilla(Material.BEACON),
+                                'G', Ingredient.vanilla(Material.ENCHANTED_GOLDEN_APPLE),
+                                'L', Ingredient.rune("legendary_core"),
+                                'H', Ingredient.rune("cornucopia_hoe"))));
+        ctx.get(Blueprints.class).register(new Blueprint("horn_of_plenty"));
+
         // Given at Mining 22 (config blueprints.milestones).
         ctx.get(Blueprints.class).register(new Blueprint("briseroc"));
         miningArmor(
