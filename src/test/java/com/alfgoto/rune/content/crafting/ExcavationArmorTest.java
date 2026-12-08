@@ -215,4 +215,14 @@ class ExcavationArmorTest {
         assertEquals(15, loadout.wornTotal(player, TroveRules.DIG_SPEED), 1e-9, "full charges");
         assertEquals(0, loadout.wornTotal(player, TroveRules.DAMAGE_REDUCTION), 1e-9, "no chestplate");
     }
+
+    @Test
+    void duneStrideBlueprintIsALegendaryExcavationQuestReward() {
+        var defaults = com.alfgoto.rune.foundations.config.StructureLootConfig.defaults();
+        assertTrue(defaults.entries().stream().anyMatch(e -> e.blueprint()
+                && e.id().equals("dune_stride")
+                && e.table().equals("rune:quests/excavation")
+                && e.job().equals("excavation")
+                && e.minLevel() == 25));
+    }
 }
