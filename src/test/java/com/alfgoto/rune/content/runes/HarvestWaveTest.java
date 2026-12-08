@@ -9,6 +9,7 @@ import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.text.Rarity;
 import java.util.List;
+import java.util.Set;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
@@ -51,7 +52,7 @@ class HarvestWaveTest {
     void isALegendaryHoeRuneWithRadiusAndCooldownPerRank() {
         var rune = plugin.context().get(RuneRegistry.class).get("harvest_wave");
         assertEquals(Rarity.LEGENDARY, rune.rarity());
-        assertEquals(java.util.Set.of(Fit.HOE), rune.fits());
+        assertEquals(Set.of(Fit.HOE), rune.fits());
         assertEquals(3, rune.maxRank().getAsInt());
         assertEquals(5, rune.effect().valueAt(1));
         assertEquals(7, rune.effect().valueAt(2));
