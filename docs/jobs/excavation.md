@@ -112,7 +112,8 @@ Like every craftable Legendary, the line's Legendary keeps the bonuses of the Tr
 | 18 | Gaia's Shovel / Pelle de Gaïa | Legendary | diamond | 18 | Affinity +25% everywhere (`traits.gaia_shovel.affinity`) + every extra of its 5 shovels, always on: Dolphin's Grace, poison immunity, lightning immunity, +30% in thunderstorms, Frost Walker, never slowed on soul sand (mirrors Worldpick and Yggdrasil). Level 18 = its last ingredient, the Soul Shovel. Grid `BAF / ELE / SMC` (B Beach, A Amber, F Fulgurite, C Frost, S Soul, L Legendary Core, E beacon, M emerald block). All 5 shovels are consumed. |
 | Blueprint | Eldorado Shovel / Pelle de l'Eldorado | Legendary | diamond | 18 | Keeps the Dowser's glow, stronger (radius 12, every 5 s); gravel and sand drop gold or iron nuggets; +100% Find chance |
 
-- Eldorado recipe: Dowser's Shovel + Legendary Core + 2 beacons + 2 netherite blocks + Finds (set with the recipes). Blueprint in desert pyramid chests (Excavation 20+).
+- Eldorado recipe: Dowser's Shovel + Legendary Core + 2 beacons + 2 netherite blocks + 3 Raw Nuggets (4 do not fit a 3×3 grid; same trim as the Soul Shovel). Grid `NBN` / `CDB` / `RRR`. Blueprint in desert pyramid chests (3% per chest, Excavation 20+, `structure-loot`).
+- **Eldorado built** (`EldoradoShovelModule`, config `traits.eldorado_shovel`: `radius` 12, `interval_seconds` 5, `find_chance_percent` 100): the Dowser's glow with its own radius and scan interval (the `dowsing_interval` binding; a tool without it uses `traits.dowsers_shovel.interval_seconds`), `find_chance` +100%, and the Panner's nuggets (`traits.panners_shovel.nugget_chance_percent`). Test: `/rune give blueprint eldorado_shovel`.
 - Telluric Spade Blueprint: guaranteed at Excavation Level 22 (mirrors Briseroc and Elder Axe).
 
 ### Relics
@@ -180,7 +181,7 @@ Components are shared with every Job (see `mining.md`).
 | Dowser's | Panner's + 3 Fossils + Echo Lens + 2 diamond blocks |
 | Gaia's | Beach + Amber + Fulgurite + Frost + Soul + Legendary Core + 2 beacons + 1 emerald block |
 | Telluric (Blueprint) | Sapper's + Legendary Core + 2 beacons + 2 netherite blocks + 1 heart of the sea |
-| Eldorado (Blueprint) | Dowser's + Legendary Core + 2 beacons + 2 netherite blocks + 4 Raw Nuggets |
+| Eldorado (Blueprint) | Dowser's + Legendary Core + 2 beacons + 2 netherite blocks + 3 Raw Nuggets |
 | Rift (Fused) | Sandworm + Tidecarver + 2 Legendary Cores + 2 netherite blocks + 1 beacon + 1 heavy core + 1 enchanted golden apple (a 3×3 grid has 9 cells) |
 
 ## Excavation Runes

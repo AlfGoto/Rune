@@ -30,6 +30,9 @@ public final class DowserShovelListener {
     /** The effect id of the Trait binding. Its value is the radius in blocks. */
     public static final String ID = "dowsing";
 
+    /** The effect id of the scan interval in seconds. A tool without it scans every {@code intervalSeconds}. */
+    public static final String INTERVAL_ID = "dowsing_interval";
+
     private final Plugin plugin;
     private final ItemRegistry items;
     private final ToolLoadout loadout;
@@ -39,6 +42,7 @@ public final class DowserShovelListener {
     private final Predicate<ItemStack> isBroken;
     private final int intervalSeconds;
     private final int glowSeconds;
+    private long seconds;
 
     public DowserShovelListener(
             Plugin plugin,
@@ -63,8 +67,10 @@ public final class DowserShovelListener {
 
     /** Starts the repeating scan. */
     public void start() {
-        long period = intervalSeconds * 20L;
-        plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 1L, period);
+        plugin.getServer().getScheduler().runTaskTimer(plugin, () -> {
+            tick();
+            seconds++;
+        }, 1L, 20L);
     }
 
     void tick() {
@@ -80,6 +86,10 @@ public final class DowserShovelListener {
             }
             int radius = (int) Math.floor(loadout.total(tool, ID));
             if (radius <= 0) {
+                continue;
+            }
+            int interval = (int) Math.floor(loadout.total(tool, INTERVAL_ID));
+            if (seconds % (interval > 0 ? interval : intervalSeconds) != 0) {
                 continue;
             }
             List<Block> shown = scan(player, tool, radius);

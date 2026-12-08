@@ -1,0 +1,84 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "eldorado_shovel",
+  "job": "excavation",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 5000,
+    "counts": "natural blocks dug",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Eldorado Shovel",
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "dowsers_shovel",
+        "name": "Dowser's Shovel",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "raw_nugget",
+        "name": "Raw Nugget",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NBN",
+      "CDB",
+      "RRR"
+    ]
+  },
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "shovel",
+  "trait": {
+    "description": "Blocks that drop a Find glow (12), +100% Finds",
+    "id": "eldorado_shovel",
+    "name": "Stronger Dowsing · nuggets from gravel and sand · more Finds"
+  },
+  "unlock": {
+    "blueprint": "eldorado_shovel",
+    "milestones": [],
+    "sources": [
+      {
+        "chancePercent": 3,
+        "job": "excavation",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/desert_pyramid",
+        "via": "chest"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "dowsers_shovel",
+      "name": "Dowser's Shovel"
+    }
+  ],
+  "upgradesInto": []
+}

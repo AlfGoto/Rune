@@ -66,5 +66,10 @@
       "name": "Panner's Shovel"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "eldorado_shovel",
+      "name": "Eldorado Shovel"
+    }
+  ]
 }
