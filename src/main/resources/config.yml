@@ -367,7 +367,7 @@ structure-loot:
   - {table: "minecraft:chests/underwater_ruin_small", blueprint: sand_step, chance: 0.02, job: excavation, min-level: 20}
   - {table: "minecraft:chests/underwater_ruin_big", blueprint: sand_step, chance: 0.04, job: excavation, min-level: 20}
   # Legendary Bounty armor Blueprints. Meadow Stride has no chest: it is a rare Farming Quest reward.
-  # Crown of Plenty: every village house chest (2% each). Furrow Step: pillager outpost chests (5%).
+  # Crown of Plenty: every village chest (16 tables, 2% each). Furrow Step: pillager outpost chests (5%).
   - {table: "minecraft:chests/village/village_plains_house", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
   - {table: "minecraft:chests/village/village_taiga_house", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
   - {table: "minecraft:chests/village/village_savanna_house", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
