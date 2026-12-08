@@ -52,5 +52,10 @@
       "name": "Orchardist's Leggings"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "verdant_leggings",
+      "name": "Verdant Leggings"
+    }
+  ]
 }

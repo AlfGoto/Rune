@@ -52,5 +52,10 @@
       "name": "Orchardist's Hat"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "verdant_helm",
+      "name": "Verdant Helm"
+    }
+  ]
 }

@@ -113,6 +113,22 @@
     {
       "id": "verdant_axe",
       "name": "Verdant Axe"
+    },
+    {
+      "id": "verdant_boots",
+      "name": "Verdant Boots"
+    },
+    {
+      "id": "verdant_cuirass",
+      "name": "Verdant Cuirass"
+    },
+    {
+      "id": "verdant_helm",
+      "name": "Verdant Helm"
+    },
+    {
+      "id": "verdant_leggings",
+      "name": "Verdant Leggings"
     }
   ]
 }

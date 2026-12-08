@@ -52,5 +52,10 @@
       "name": "Orchardist's Jerkin"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "verdant_cuirass",
+      "name": "Verdant Cuirass"
+    }
+  ]
 }

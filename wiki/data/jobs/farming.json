@@ -796,6 +796,26 @@
       "level": 18,
       "unlocks": [
         {
+          "id": "verdant_helm",
+          "kind": "recipe",
+          "name": "Verdant Helm"
+        },
+        {
+          "id": "verdant_cuirass",
+          "kind": "recipe",
+          "name": "Verdant Cuirass"
+        },
+        {
+          "id": "verdant_leggings",
+          "kind": "recipe",
+          "name": "Verdant Leggings"
+        },
+        {
+          "id": "verdant_boots",
+          "kind": "recipe",
+          "name": "Verdant Boots"
+        },
+        {
           "id": "mushroom_hoe",
           "kind": "recipe",
           "name": "Mushroom Hoe"

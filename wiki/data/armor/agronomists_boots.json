@@ -52,5 +52,10 @@
       "name": "Orchardist's Boots"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "verdant_boots",
+      "name": "Verdant Boots"
+    }
+  ]
 }
