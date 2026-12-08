@@ -1,0 +1,37 @@
+{
+  "fits": [
+    "hoe"
+  ],
+  "id": "harvest_wave",
+  "jobs": [],
+  "kind": "active",
+  "maxRank": 3,
+  "name": "Harvest Wave",
+  "ranks": [
+    {
+      "capacityCost": 8,
+      "cooldownSeconds": 25,
+      "description": "Harvests mature crops within 5 blocks. Cooldown 25 s",
+      "rank": 1,
+      "value": 5
+    },
+    {
+      "capacityCost": 9,
+      "cooldownSeconds": 18.75,
+      "description": "Harvests mature crops within 7 blocks. Cooldown 18.75 s",
+      "rank": 2,
+      "value": 7
+    },
+    {
+      "capacityCost": 10,
+      "cooldownSeconds": 12.5,
+      "description": "Harvests mature crops within 9 blocks. Cooldown 12.5 s",
+      "rank": 3,
+      "value": 9
+    }
+  ],
+  "rarity": "legendary",
+  "sources": {
+    "cacheRarity": "legendary"
+  }
+}

@@ -660,6 +660,17 @@ runes:
     height: 2
     max-blocks: 400
     max-height: 3
+  # Harvest Wave (Active, hoe): radius in blocks (5 / 7 / 9). The click harvests every mature crop in the disc
+  # (same area rules as Sweep). height: blocks searched up and down; max-blocks: most crops one use harvests.
+  # Cooldown in seconds: 25 / 18.75 / 12.5. Nothing to harvest: no cooldown.
+  harvest_wave:
+    base: 5
+    per-rank: 2
+    max-rank: 3
+    cooldown: 25
+    cooldown-per-rank: -6.25
+    height: 2
+    max-blocks: 1000
   # Specialist: <crop> (hoe, docs/jobs/farming.md): % chance of +1 drop per Rank on one crop. One Rune per crop.
   specialist_crop:
     per-rank: 10
