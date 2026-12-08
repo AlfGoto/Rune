@@ -56,7 +56,7 @@
   "speed": 12,
   "toolType": "shovel",
   "trait": {
-    "description": "Finds glow 12 blocks away, +100% Finds",
+    "description": "Find blocks within 12 blocks glow, +100% Finds",
     "id": "eldorado_shovel",
     "name": "Stronger Dowsing · nuggets from gravel and sand · more Finds"
   },
