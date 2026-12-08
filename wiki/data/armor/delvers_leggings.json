@@ -53,5 +53,10 @@
       "name": "Digger's Trousers"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "geologists_leggings",
+      "name": "Geologist's Leggings"
+    }
+  ]
 }

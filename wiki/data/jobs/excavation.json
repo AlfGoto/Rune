@@ -745,6 +745,26 @@
       "level": 12,
       "unlocks": [
         {
+          "id": "geologists_helm",
+          "kind": "recipe",
+          "name": "Geologist's Helm"
+        },
+        {
+          "id": "geologists_cuirass",
+          "kind": "recipe",
+          "name": "Geologist's Cuirass"
+        },
+        {
+          "id": "geologists_leggings",
+          "kind": "recipe",
+          "name": "Geologist's Leggings"
+        },
+        {
+          "id": "geologists_boots",
+          "kind": "recipe",
+          "name": "Geologist's Boots"
+        },
+        {
           "id": "panners_shovel",
           "kind": "recipe",
           "name": "Panner's Shovel"

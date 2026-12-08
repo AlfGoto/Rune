@@ -53,5 +53,10 @@
       "name": "Digger's Cap"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "geologists_helm",
+      "name": "Geologist's Helm"
+    }
+  ]
 }
