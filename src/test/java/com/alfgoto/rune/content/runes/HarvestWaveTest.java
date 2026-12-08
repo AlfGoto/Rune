@@ -57,8 +57,8 @@ class HarvestWaveTest {
         assertEquals(5, rune.effect().valueAt(1));
         assertEquals(7, rune.effect().valueAt(2));
         assertEquals(9, rune.effect().valueAt(3));
-        assertEquals(50, rune.cooldownSeconds(1));
-        assertEquals(25, rune.cooldownSeconds(3));
+        assertEquals(25, rune.cooldownSeconds(1));
+        assertEquals(12.5, rune.cooldownSeconds(3));
     }
 
     @Test
