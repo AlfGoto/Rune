@@ -53,5 +53,10 @@
       "name": "Geologist's Leggings"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "dune_stride",
+      "name": "Dune Stride"
+    }
+  ]
 }
