@@ -1,0 +1,69 @@
+{
+  "capacity": 10,
+  "category": "standard",
+  "durability": 1561,
+  "harvestTier": "diamond",
+  "id": "gourd_cleaver",
+  "job": "farming",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 500,
+    "counts": "pumpkins and melons",
+    "enabled": true,
+    "maxBonus": 7
+  },
+  "name": "Gourd Cleaver",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gem_setting",
+        "name": "Gem Setting",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "diamond",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "melon",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "pumpkin",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "PMP",
+      "DM ",
+      " GH"
+    ]
+  },
+  "runeSlots": 3,
+  "speed": 8,
+  "toolType": "axe",
+  "trait": {
+    "description": "Breaks up to 16 connected gourds",
+    "id": "gourd_cleaver",
+    "name": "Gourd Vein: breaks every connected grown pumpkin and melon"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 15,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}
