@@ -736,6 +736,26 @@
           "name": "Cornucopia Hoe"
         },
         {
+          "id": "agronomists_hood",
+          "kind": "recipe",
+          "name": "Agronomist's Hood"
+        },
+        {
+          "id": "agronomists_cuirass",
+          "kind": "recipe",
+          "name": "Agronomist's Cuirass"
+        },
+        {
+          "id": "agronomists_leggings",
+          "kind": "recipe",
+          "name": "Agronomist's Leggings"
+        },
+        {
+          "id": "agronomists_boots",
+          "kind": "recipe",
+          "name": "Agronomist's Boots"
+        },
+        {
           "id": "ocean_hoe",
           "kind": "recipe",
           "name": "Ocean Hoe"

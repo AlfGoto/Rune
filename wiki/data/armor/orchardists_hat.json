@@ -52,5 +52,10 @@
       "name": "Gardener's Cap"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "agronomists_hood",
+      "name": "Agronomist's Hood"
+    }
+  ]
 }
