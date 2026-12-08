@@ -7,7 +7,10 @@
   "job": "excavation",
   "kind": "tool",
   "mastery": {
-    "enabled": false
+    "actionsPerCapacity": 5000,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 4
   },
   "name": "Beach Shovel",
   "rarity": "uncommon",
