@@ -84,6 +84,25 @@ class FarmingArmorTest {
     }
 
     @Test
+    void fourEpicPiecesUpgradeTheRarePiecesAtFarming18() {
+        List<String> rare =
+                List.of("agronomists_hood", "agronomists_cuirass", "agronomists_leggings", "agronomists_boots");
+        List<String> epic = List.of("verdant_helm", "verdant_cuirass", "verdant_leggings", "verdant_boots");
+        for (int i = 0; i < 4; i++) {
+            String id = epic.get(i);
+            assertEquals(Rarity.EPIC, items.get(id).rarity());
+            assertEquals("rune:farming_epic", items.get(id).armorSpec().orElseThrow().equipment());
+            var recipe = book.find(id).orElseThrow();
+            assertEquals(18, recipe.level());
+            assertEquals("farming", recipe.job().id());
+            assertNotNull(server.getRecipe(book.key(id)), id + " server recipe");
+            var ids = recipe.ingredients().values().stream().map(ing -> ing.itemId()).toList();
+            assertTrue(ids.contains(rare.get(i)), id + " consumes the Rare piece");
+            assertTrue(ids.contains("abyssal_plate"), id + " needs an Abyssal Plate");
+        }
+    }
+
+    @Test
     void fourRarePiecesUpgradeTheUncommonPiecesAtFarming12() {
         List<String> uncommon =
                 List.of("orchardists_hat", "orchardists_jerkin", "orchardists_leggings", "orchardists_boots");

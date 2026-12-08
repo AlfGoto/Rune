@@ -55,6 +55,20 @@ public final class FarmingArmorCraftingModule implements RuneModule {
         upgrade(book, farming, 12, "agronomists_cuirass", "orchardists_jerkin", Material.GLISTERING_MELON_SLICE, setting);
         upgrade(book, farming, 12, "agronomists_leggings", "orchardists_leggings", Material.GOLDEN_APPLE, setting);
         upgrade(book, farming, 12, "agronomists_boots", "orchardists_boots", Material.HONEY_BOTTLE, setting);
+
+        // Epic (Farming 18): the Rare piece + an Abyssal Plate + 2 diamond blocks. No crop item. Each is an Upgrade.
+        Ingredient plate = Ingredient.rune("abyssal_plate");
+        Ingredient block = Ingredient.vanilla(Material.DIAMOND_BLOCK);
+        epic(book, farming, "verdant_helm", "agronomists_hood", plate, block);
+        epic(book, farming, "verdant_cuirass", "agronomists_cuirass", plate, block);
+        epic(book, farming, "verdant_leggings", "agronomists_leggings", plate, block);
+        epic(book, farming, "verdant_boots", "agronomists_boots", plate, block);
+    }
+
+    private static void epic(
+            RecipeBook book, Job job, String id, String previous, Ingredient plate, Ingredient block) {
+        book.register(new CraftingRecipe(id, job, 18, id, 1, List.of("XCX", "P  "), Map.of(
+                'X', block, 'C', Ingredient.rune(previous), 'P', plate)));
     }
 
     private static void upgrade(
