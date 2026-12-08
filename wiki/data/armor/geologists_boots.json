@@ -53,5 +53,10 @@
       "name": "Delver's Boots"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "telluric_boots",
+      "name": "Telluric Boots"
+    }
+  ]
 }

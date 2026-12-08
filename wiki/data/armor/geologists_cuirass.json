@@ -53,5 +53,10 @@
       "name": "Delver's Jerkin"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "telluric_cuirass",
+      "name": "Telluric Cuirass"
+    }
+  ]
 }
