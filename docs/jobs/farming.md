@@ -301,3 +301,8 @@ A slow Custom crop that rewards big fields: Bloom-style speed effects make small
 
 ## Still to do
 - Check the estimated XP values in game when the config table is built.
+
+## Specialist: <crop> (built, issue #394)
+- 12 Runes: `specialist_<crop>` for wheat, carrot, potato, beetroot, pumpkin, melon, nether_wart, sugar_cane, cactus, bamboo, cocoa, berries (sweet berry bush + glow berries). Common, Max Rank 3, Fit `HOE`, +10% chance of +1 drop per Rank (config `runes.specialist_crop`, `per-rank` 10, `max-rank` 3).
+- Built on the Affinity hoe drop (`SpeedBonuses.registerAffinity`): same roll, same Stacking (above 100%, each full 100 is a guaranteed extra), and no speed on a hoe. Only a Harvest that gave full XP: young crop and bone-meal crop give nothing.
+- Berries are a right-click Harvest, so `FarmingRunesModule.BerryListener` rolls them on `PlayerHarvestBlockEvent`. Breaking a berry bush by hand gives 0 XP, so `HoeAffinityListener` no longer gives it an extra drop either (Claude's call, small).
