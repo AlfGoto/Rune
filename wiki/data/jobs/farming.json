@@ -768,6 +768,16 @@
       ]
     },
     {
+      "level": 22,
+      "unlocks": [
+        {
+          "id": "horn_of_plenty",
+          "kind": "blueprint",
+          "name": "Horn of Plenty"
+        }
+      ]
+    },
+    {
       "level": 25,
       "unlocks": [
         {

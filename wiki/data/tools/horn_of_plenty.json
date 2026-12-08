@@ -1,0 +1,80 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "horn_of_plenty",
+  "job": "farming",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 2000,
+    "counts": "crops harvested",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Horn of Plenty",
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "cornucopia_hoe",
+        "name": "Cornucopia Hoe",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "enchanted_golden_apple",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NBN",
+      "LHB",
+      "G  "
+    ]
+  },
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "hoe",
+  "trait": {
+    "description": "95% less wear, 20% double harvest, 20% faster",
+    "id": "horn_of_plenty",
+    "name": "Nearly unbreakable · extra gourds · chance to double a harvest · mines faster"
+  },
+  "unlock": {
+    "blueprint": "horn_of_plenty",
+    "milestones": [
+      {
+        "job": "farming",
+        "level": 22
+      }
+    ],
+    "sources": [],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "cornucopia_hoe",
+      "name": "Cornucopia Hoe"
+    }
+  ],
+  "upgradesInto": []
+}
