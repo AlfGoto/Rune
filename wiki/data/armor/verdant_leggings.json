@@ -53,5 +53,10 @@
       "name": "Agronomist's Leggings"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "meadow_stride",
+      "name": "Meadow Stride"
+    }
+  ]
 }
