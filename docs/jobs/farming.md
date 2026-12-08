@@ -196,6 +196,7 @@ Sweep and Harvest Wave combo with Replant. Harvest Wave is stronger than Sweep a
 - Only crops and berry plants count as a crop type: spread mushrooms and sea pickles give XP but no charge.
 - Common recipes (small decision): leather + wheat. Cap 4 leather + 1 wheat, Vest 6 + 2, Trousers 5 + 2, Boots 4 + 2.
 - **Uncommon (#405):** Orchardist's Hat, Jerkin, Leggings, Boots, unlocked at Farming 7. Each is an Upgrade, one row `CRB` (small decision): the Common piece + a Reinforced Lining + a block: hay bale (Hat), melon block (Jerkin), pumpkin (Leggings), dried kelp block (Boots). Trait numbers: `armor.bounty` Uncommon column.
+- **Rare (#406):** Agronomist's Hood, Cuirass, Leggings, Boots, unlocked at Farming 12. Each is an Upgrade, one row `CRB` (small decision): the Uncommon piece + a Gem Setting + a golden food: golden carrot (Hood), glistering melon slice (Cuirass), golden apple (Leggings), honey bottle (Boots). Trait numbers: `armor.bounty` Rare column (20% / 16% / +16% / +20% jump, 50% fall).
 
 Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
 

@@ -84,6 +84,26 @@ class FarmingArmorTest {
     }
 
     @Test
+    void fourRarePiecesUpgradeTheUncommonPiecesAtFarming12() {
+        List<String> uncommon =
+                List.of("orchardists_hat", "orchardists_jerkin", "orchardists_leggings", "orchardists_boots");
+        List<String> rare =
+                List.of("agronomists_hood", "agronomists_cuirass", "agronomists_leggings", "agronomists_boots");
+        for (int i = 0; i < 4; i++) {
+            String id = rare.get(i);
+            assertEquals(Rarity.RARE, items.get(id).rarity());
+            assertEquals("rune:farming_rare", items.get(id).armorSpec().orElseThrow().equipment());
+            var recipe = book.find(id).orElseThrow();
+            assertEquals(12, recipe.level());
+            assertEquals("farming", recipe.job().id());
+            assertNotNull(server.getRecipe(book.key(id)), id + " server recipe");
+            var ids = recipe.ingredients().values().stream().map(ing -> ing.itemId()).toList();
+            assertTrue(ids.contains(uncommon.get(i)), id + " consumes the Uncommon piece");
+            assertTrue(ids.contains("gem_setting"), id + " needs a Gem Setting");
+        }
+    }
+
+    @Test
     void oneChargePerCropTypeTheSameTypeOnlyRefreshesItsTimer() {
         AtomicLong now = new AtomicLong(1_000);
         Bounty b = new Bounty(10, 90_000, now::get);
