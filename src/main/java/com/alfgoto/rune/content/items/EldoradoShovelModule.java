@@ -67,7 +67,6 @@ public final class EldoradoShovelModule implements RuneModule {
                                 TraitBinding.always(FindChance.ID, find),
                                 TraitBinding.always(NuggetDropListener.ID, nugget))
                         .described("radius", radius)
-                        .described("interval", interval)
                         .described("find", find)));
 
         ctx.get(RecipeBook.class).register(CraftingRecipe.blueprint(ID,
