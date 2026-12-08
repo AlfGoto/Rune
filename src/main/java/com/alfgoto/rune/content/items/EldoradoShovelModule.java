@@ -32,7 +32,8 @@ import org.bukkit.Material;
  * tier, Capacity 18. It keeps the Dowser's glow, stronger ({@code traits.eldorado_shovel.radius} and
  * {@code interval_seconds}), the Panner's nuggets and adds {@code find_chance_percent} Find chance. Needs a
  * Blueprint (desert pyramid chests, Excavation 20+, config {@code structure-loot}). Recipe: Dowser's Shovel +
- * Legendary Core + 2 beacons + 2 netherite blocks + 3 Raw Nuggets (the 4th does not fit a 3x3 grid, same trim as the Soul Shovel).
+ * Legendary Core + 2 beacons + 2 netherite blocks + 3 Raw Nuggets (the 4th does not fit a 3x3 grid, same trim as
+ * the Soul Shovel).
  */
 @AutoService(RuneModule.class)
 public final class EldoradoShovelModule implements RuneModule {
