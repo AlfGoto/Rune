@@ -62,7 +62,8 @@ public final class DowsersShovelModule implements RuneModule {
         ItemRegistry items = ctx.get(ItemRegistry.class);
         items.register(RuneItem.tool(
                 "dowsers_shovel", Rarity.EPIC, ToolKind.SHOVEL, "dowsers_shovel",
-                ToolSpec.DEFAULT.withTrait("dowsers_shovel", 0, TraitBinding.always(DowserShovelListener.ID, radius))
+                ToolSpec.DEFAULT.withTrait("dowsers_shovel", 0, TraitBinding.always(DowserShovelListener.ID, radius),
+                        TraitBinding.always(DowserShovelListener.INTERVAL_ID, interval))
                         .described("radius", radius)));
 
         ctx.get(RecipeBook.class).register(new CraftingRecipe("dowsers_shovel",

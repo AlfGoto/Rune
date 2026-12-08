@@ -365,6 +365,8 @@ structure-loot:
   - {table: "minecraft:chests/desert_pyramid", blueprint: crown_of_the_deep_earth, chance: 0.03, job: excavation, min-level: 20}
   - {table: "minecraft:chests/underwater_ruin_small", blueprint: sand_step, chance: 0.02, job: excavation, min-level: 20}
   - {table: "minecraft:chests/underwater_ruin_big", blueprint: sand_step, chance: 0.04, job: excavation, min-level: 20}
+  # Eldorado Shovel Blueprint (Excavation Legendary): desert pyramid chests.
+  - {table: "minecraft:chests/desert_pyramid", blueprint: eldorado_shovel, chance: 0.03, job: excavation, min-level: 20}
   # Excavation Relics: desert pyramid chests, and Legendary Excavation Quests (docs/jobs/excavation.md)
   - {table: "minecraft:chests/desert_pyramid", item: sandworm, chance: 0.02, job: excavation, min-level: 25}
   - {table: "rune:quests/excavation", item: sandworm, chance: 0.01, job: excavation, min-level: 25}
@@ -869,6 +871,12 @@ traits:
     triple_find_percent: 40
     speed: 20
     repair_per_second: 2
+  # Eldorado Shovel (Legendary): radius and interval_seconds = its stronger Dowsing glow (the Dowser's numbers are
+  # above), find_chance_percent = % more Find chance. It also keeps panners_shovel.nugget_chance_percent.
+  eldorado_shovel:
+    radius: 12
+    interval_seconds: 5
+    find_chance_percent: 100
   # Flint Hoe: fortune = % chance of +1 drop, slower_percent = % slower mining
   flint_hoe:
     fortune: 15
