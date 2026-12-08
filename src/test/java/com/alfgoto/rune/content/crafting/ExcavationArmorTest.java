@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
+import com.alfgoto.rune.gameplay.blueprints.Blueprints;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.finds.Trove;
 import com.alfgoto.rune.gameplay.finds.TroveRules;
@@ -35,6 +36,7 @@ class ExcavationArmorTest {
     private RecipeBook book;
     private ToolLoadout loadout;
     private Trove trove;
+    private Blueprints blueprints;
 
     @BeforeEach
     void setUp() {
@@ -44,6 +46,7 @@ class ExcavationArmorTest {
         book = plugin.context().get(RecipeBook.class);
         loadout = plugin.context().get(ToolLoadout.class);
         trove = plugin.context().get(Trove.class);
+        blueprints = plugin.context().get(Blueprints.class);
         server.getScheduler().performOneTick(); // Rune recipes reach the server one tick later
     }
 
@@ -123,6 +126,26 @@ class ExcavationArmorTest {
             assertTrue(ids.contains(rare.get(i)), id + " consumes the Rare piece");
             assertTrue(ids.contains("abyssal_plate"), id + " needs an Abyssal Plate");
             assertEquals(3, ids.size(), id + " has no Find");
+        }
+    }
+
+    @Test
+    void fourLegendaryPiecesNeedABlueprintAndUpgradeFromTheEpicPieces() {
+        List<String> legendary = List.of("crown_of_the_deep_earth", "heart_of_the_earth", "dune_stride", "sand_step");
+        List<String> epic = List.of("telluric_helm", "telluric_cuirass", "telluric_leggings", "telluric_boots");
+        List<String> finds = List.of("fossil", "crystallized_soul", "fulgurite", "seashell");
+        for (int i = 0; i < 4; i++) {
+            String id = legendary.get(i);
+            assertEquals(Rarity.LEGENDARY, items.get(id).rarity());
+            assertEquals("rune:excavation_legendary", items.get(id).armorSpec().orElseThrow().equipment());
+            var recipe = book.find(id).orElseThrow();
+            assertTrue(recipe.blueprint(), id + " is a Blueprint recipe");
+            assertEquals("excavation", recipe.job().id());
+            var ids = recipe.ingredients().values().stream().map(ing -> ing.itemId()).toList();
+            assertTrue(ids.contains(epic.get(i)), id + " consumes the Epic piece");
+            assertTrue(ids.contains(finds.get(i)), id + " needs its Find");
+            assertTrue(ids.contains("legendary_core"), id + " needs a Legendary Core");
+            assertTrue(blueprints.find(id).isPresent(), id + " Blueprint");
         }
     }
 
