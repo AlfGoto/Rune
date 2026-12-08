@@ -14,6 +14,7 @@ import org.bukkit.block.data.type.Piston;
 import org.bukkit.event.block.BlockFormEvent;
 import org.bukkit.event.block.BlockPistonExtendEvent;
 import org.bukkit.event.block.BlockPistonRetractEvent;
+import org.bukkit.event.block.BlockSpreadEvent;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -294,6 +295,15 @@ class BlockTrackingTest {
         Block block = world.getBlockAt(6, 64, 5);
         block.setType(Material.SNOW);
         listener.onForm(new BlockFormEvent(block, block.getState()));
+        assertTrue(tracker.tags(block).isEmpty());
+    }
+
+    @Test
+    void spreadGrassIsNotTagged() {
+        Block block = world.getBlockAt(7, 64, 5);
+        block.setType(Material.GRASS_BLOCK);
+        Block source = world.getBlockAt(8, 64, 5);
+        listener.onSpread(new BlockSpreadEvent(block, source, block.getState()));
         assertTrue(tracker.tags(block).isEmpty());
     }
 

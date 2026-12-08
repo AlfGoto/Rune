@@ -246,6 +246,8 @@ jobs:
     COARSE_DIRT: 0.1
     ROOTED_DIRT: 0.1
     GRASS_BLOCK: 0.3
+    # Snow layer from snowfall. Snow golem trails are tagged placed (0 XP).
+    SNOW: 0.02
     SAND: 0.2
     RED_SAND: 0.2
     GRAVEL: 0.2
