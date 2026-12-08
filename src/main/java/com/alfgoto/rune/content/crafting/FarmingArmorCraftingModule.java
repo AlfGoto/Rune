@@ -41,6 +41,19 @@ public final class FarmingArmorCraftingModule implements RuneModule {
         recipe(book, farming, "gardeners_vest", List.of("L L", "WLW", "LLL"), ing);
         recipe(book, farming, "gardeners_trousers", List.of("LLL", "L L", "W W"), ing);
         recipe(book, farming, "gardeners_boots", List.of("L L", "L L", "W W"), ing);
+
+        // Uncommon (Farming 7): the Common piece + a Reinforced Lining + one block. Each is an Upgrade.
+        Ingredient lining = Ingredient.rune("reinforced_lining");
+        upgrade(book, farming, "orchardists_hat", "gardeners_cap", Material.HAY_BLOCK, lining);
+        upgrade(book, farming, "orchardists_jerkin", "gardeners_vest", Material.MELON, lining);
+        upgrade(book, farming, "orchardists_leggings", "gardeners_trousers", Material.PUMPKIN, lining);
+        upgrade(book, farming, "orchardists_boots", "gardeners_boots", Material.DRIED_KELP_BLOCK, lining);
+    }
+
+    private static void upgrade(
+            RecipeBook book, Job job, String id, String common, Material block, Ingredient lining) {
+        book.register(new CraftingRecipe(id, job, 7, id, 1, List.of("CRB"), Map.of(
+                'C', Ingredient.rune(common), 'R', lining, 'B', Ingredient.vanilla(block))));
     }
 
     private static void recipe(

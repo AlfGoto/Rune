@@ -1,0 +1,56 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 195,
+  "id": "orchardists_boots",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Orchardist's Boots",
+  "protection": 1,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gardeners_boots",
+        "name": "Gardener's Boots",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_lining",
+        "name": "Reinforced Lining",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "dried_kelp_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "CRB"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "boots",
+  "toughness": 0,
+  "trait": {
+    "description": "Up to 15% higher jump, 35% less fall damage",
+    "id": "bounty_boots",
+    "name": "Bounty: jumps higher · less fall damage"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 7,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "gardeners_boots",
+      "name": "Gardener's Boots"
+    }
+  ],
+  "upgradesInto": []
+}

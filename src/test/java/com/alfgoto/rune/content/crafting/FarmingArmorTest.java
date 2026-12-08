@@ -2,6 +2,7 @@ package com.alfgoto.rune.content.crafting;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
@@ -61,6 +62,24 @@ class FarmingArmorTest {
             assertEquals(3, recipe.level());
             assertEquals("farming", recipe.job().id());
             assertNotNull(server.getRecipe(book.key(id)), id + " server recipe");
+        }
+    }
+
+    @Test
+    void fourUncommonPiecesUpgradeTheCommonPiecesAtFarming7() {
+        List<String> uncommon =
+                List.of("orchardists_hat", "orchardists_jerkin", "orchardists_leggings", "orchardists_boots");
+        for (int i = 0; i < 4; i++) {
+            String id = uncommon.get(i);
+            assertEquals(Rarity.UNCOMMON, items.get(id).rarity());
+            assertEquals("rune:farming_uncommon", items.get(id).armorSpec().orElseThrow().equipment());
+            var recipe = book.find(id).orElseThrow();
+            assertEquals(7, recipe.level());
+            assertEquals("farming", recipe.job().id());
+            assertNotNull(server.getRecipe(book.key(id)), id + " server recipe");
+            var ids = recipe.ingredients().values().stream().map(ing -> ing.itemId()).toList();
+            assertTrue(ids.contains(COMMON.get(i)), id + " consumes the Common piece");
+            assertTrue(ids.contains("reinforced_lining"), id + " needs a Reinforced Lining");
         }
     }
 

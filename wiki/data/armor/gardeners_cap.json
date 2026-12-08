@@ -41,5 +41,10 @@
     "type": "job_level"
   },
   "upgradesFrom": [],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "orchardists_hat",
+      "name": "Orchardist's Hat"
+    }
+  ]
 }
