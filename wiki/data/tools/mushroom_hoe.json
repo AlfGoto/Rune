@@ -60,5 +60,10 @@
     "type": "job_level"
   },
   "upgradesFrom": [],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "demeters_hoe",
+      "name": "Demeter's Hoe"
+    }
+  ]
 }

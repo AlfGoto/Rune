@@ -167,6 +167,11 @@ Components are shared with every Job (see `mining.md`). **No custom Find items: 
 | Horn of Plenty (Blueprint) | Cornucopia Hoe + Legendary Core + 2 beacons + 2 netherite blocks + 1 enchanted golden apple |
 | Eden (Fused) | Harvest Moon + Verdant Heart + 2 Legendary Cores + 4 netherite blocks + 2 beacons + 1 heavy core + 1 enchanted golden apple |
 
+### Demeter's Hoe details (built, issue #399)
+- `DemetersHoeModule`. Farming Level 18 (the level of its last ingredient, the Mushroom Hoe). Grid (Claude's layout): `JDN` / `BLB` / `OM ` (J Jungle, D Desert, N Nether, O Ocean, M Mushroom Hoe, L Legendary Core, B beacon). All 5 hoes are consumed.
+- Always on, anywhere: Affinity everywhere (`traits.demeters_hoe.affinity`, 25), the Jungle Hoe's extra cocoa/bamboo, no cactus damage, Fire Resistance in the Nether, no underwater penalty, Night Vision underground. No drawbacks (the biome hoes have none).
+- The 5 hoes' listeners read the Trait bindings, so Demeter's Hoe only declares the same bindings; their config values (`jungle_hoe.extra_percent`, etc.) apply to it too.
+
 ### Mushroom Hoe details (decided in #390)
 - "Underground" = no sky light at the player's block (no other Trait defines it).
 - Night Vision is renewed every 10 ticks while the hoe is in the main hand and unbroken, and removed on the surface. A longer Night Vision (potion, beacon) is never replaced.
