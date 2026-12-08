@@ -13,21 +13,21 @@
     {
       "capacityCost": 3,
       "cooldownSeconds": 20,
-      "description": "Dash to the block you look at, 8blocks. Cooldown 20 s",
+      "description": "Dash to the block you look at, 8 blocks. Cooldown 20 s",
       "rank": 1,
       "value": 8
     },
     {
       "capacityCost": 4,
       "cooldownSeconds": 20,
-      "description": "Dash to the block you look at, 12blocks. Cooldown 20 s",
+      "description": "Dash to the block you look at, 12 blocks. Cooldown 20 s",
       "rank": 2,
       "value": 12
     },
     {
       "capacityCost": 5,
       "cooldownSeconds": 20,
-      "description": "Dash to the block you look at, 16blocks. Cooldown 20 s",
+      "description": "Dash to the block you look at, 16 blocks. Cooldown 20 s",
       "rank": 3,
       "value": 16
     }
