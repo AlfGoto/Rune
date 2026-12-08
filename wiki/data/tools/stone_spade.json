@@ -8,7 +8,7 @@
   "kind": "tool",
   "mastery": {
     "actionsPerCapacity": 5000,
-    "counts": "logs cut",
+    "counts": "natural blocks dug",
     "enabled": true,
     "maxBonus": 1
   },

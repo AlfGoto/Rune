@@ -135,6 +135,7 @@ public final class GearExporter implements WikiExporter {
             json.addProperty("counts", switch (stats.kind()) {
                 case PICKAXE -> "ores mined";
                 case HOE -> "crops harvested";
+                case SHOVEL -> "natural blocks dug";
                 default -> "logs cut";
             });
             json.addProperty("actionsPerCapacity", per);

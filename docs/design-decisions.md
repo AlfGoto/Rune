@@ -84,7 +84,7 @@ Working log of settled decisions. Terms are defined in `CONTEXT.md`.
 - Capacity Cost = Rarity base (Common 1, Uncommon 2, Rare 3, Epic 5, Legendary 8) + 1 per Rank above 1.
 - Rune Tool / Rune Armor base Capacity by Rarity: Common 3, Uncommon 6, Rare 10, Epic 14, Legendary 18. Slots: Common 1 … Legendary 5.
 - Traits can add or remove Capacity (bonus / drawback).
-- Mastery: a Rune Tool gains +1 Capacity every N valuable Job Actions, up to +75% of base Capacity. Pickaxe: 500 ores. Axe: 1,000 logs. Hoe: 2,000 crops; Gourd Cleaver: 500 pumpkins and melons (2026-11-29). Shovel: 5,000 natural blocks dug (#339, `tools.mastery.shovel-actions`: every block of the vanilla shovel tag, placed 0, bone-meal ×0.25, area blocks count). Other tools set when their Job is designed. Rune Armor has fixed Capacity.
+- Mastery: a Rune Tool gains +1 Capacity every N valuable Job Actions, up to +75% of base Capacity. Pickaxe: 500 ores. Axe: 1,000 logs. Hoe: 2,000 crops; Gourd Cleaver: 500 pumpkins and melons (2026-11-29). Shovel: 5,000 natural blocks dug (#339, `tools.mastery.shovel-actions`: every block of the vanilla shovel tag, placed 0, bone-meal ×0.25, suspicious sand and gravel 0 like their XP, area blocks count). Other tools set when their Job is designed. Rune Armor has fixed Capacity.
 - Account Level curve: XP to next level = `200 × L^1.3` (rewards playing several Jobs; config: `account.level-curve.base` / `.exponent`). Account XP = Job XP × the Job's Account Rate. The Account Rate lives in the Job definition (Java).
 - Player Capacity = 5 + 1 per Account Level, capped at 40 (Account Level 35, ~120 h at 2,500 Account XP/h). Config: `capacity.player.base` / `.per-account-level` / `.max`.
 
