@@ -298,6 +298,15 @@ class BlockTrackingTest {
     }
 
     @Test
+    void spreadGrassIsNotTagged() {
+        Block block = world.getBlockAt(7, 64, 5);
+        block.setType(Material.GRASS_BLOCK);
+        Block source = world.getBlockAt(8, 64, 5);
+        listener.onSpread(new org.bukkit.event.block.BlockSpreadEvent(block, source, block.getState()));
+        assertTrue(tracker.tags(block).isEmpty());
+    }
+
+    @Test
     void pistonPushingARowKeepsEveryTag() {
         Block piston = piston(Material.PISTON, BlockFace.EAST);
         Block first = world.getBlockAt(1, 64, 0);
