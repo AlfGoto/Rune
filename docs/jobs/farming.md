@@ -13,7 +13,7 @@ Terms are defined in `../../CONTEXT.md`. Every number lives in config and will b
   - Crops that generated with the world (villages…) count.
 - **Cascade breaks count.** Breaking a plant block makes the blocks above it fall (cane, cactus, bamboo, kelp): each of them gives its own full XP, Cache roll and Mastery count, like a multi-block effect. Blocks broken by something other than the player (pistons, water, TNT, villagers) give 0. Effect breaks (Tunneler, Veinminer…) never start a cascade.
 - **Bone meal and instant growth: ×0.25 XP and ×0.25 Mastery** (the shared rule). That covers Bloom and Verdant Heart too: a crop pushed by them is tagged like a bone-meal crop.
-- **Sneaking harvests one block** (decision #310): every area effect below does nothing while sneaking.
+- **Sneaking harvests one block** (decision #310): every area effect below does nothing while sneaking, except the Verdant Heart (a passive aura: passive effects are unchanged).
 - Tilling farmland, planting and wax/hoe actions give no XP.
 - **Cooking is not part of Farming** (decided 2026-11-29). It has no Job for now.
 - **Wild plants count only when they become harvestable** (berries, nether wart, mushrooms, kelp, sea pickles, torchflower, pitcher plant). Flowers, grass and ferns give 0. Regular vines stay with Woodcutting; cave vines are berries (Farming).
@@ -137,7 +137,7 @@ Only for players at Farming Level 25+. Each also drops, ultra-rarely, from Legen
 | Relic (EN / FR) | Trait | Source |
 |---|---|---|
 | Harvest Moon / Lune des moissons | Right-click: harvests every mature crop in radius 12 and replants it, drops go to the inventory; cooldown 30 s | Village chests (any village) |
-| Verdant Heart / Cœur verdoyant | While held, every 10 s all crops within radius 5 grow +1 stage (×0.25 XP); no cooldown | Jungle temple chests |
+| Verdant Heart / Cœur verdoyant | While held, every 10 s all crops within radius 5 grow +1 stage (×0.25 XP); no cooldown | Jungle temple chests: 2% per chest, Farming 25+ (`structure-loot` in `config.yml`) |
 
 ### Fused Relic
 | Fused Relic (EN / FR) | Made from | Trait |

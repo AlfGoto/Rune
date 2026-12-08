@@ -16,6 +16,7 @@ final class RelicLooks {
             RelicParticle.rare(Particle.SCULK_CHARGE, 3, 0.15).withData(0f);
 
     static final RelicParticle[] WARDEN_PICKAXE = {RelicParticle.of(Particle.SCULK_SOUL, 3), SCULK_POP};
+    static final RelicParticle[] VERDANT_HEART = {RelicParticle.of(Particle.HAPPY_VILLAGER, 2)};
     static final RelicParticle[] STARBREAKER = {RelicParticle.of(Particle.END_ROD, 3)};
     static final RelicParticle[] WORLDHEART = {
         RelicParticle.of(Particle.SCULK_SOUL, 3), RelicParticle.of(Particle.END_ROD, 3)

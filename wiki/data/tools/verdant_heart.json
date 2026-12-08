@@ -1,0 +1,39 @@
+{
+  "capacity": 18,
+  "category": "relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "verdant_heart",
+  "job": "farming",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 2000,
+    "counts": "crops harvested",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Verdant Heart",
+  "rarity": "legendary",
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "hoe",
+  "trait": {
+    "description": "Crops within 5 blocks grow a stage every 10 s",
+    "id": "verdant_heart",
+    "name": "While held, crops around you grow by themselves (reduced XP)"
+  },
+  "unlock": {
+    "sources": [
+      {
+        "chancePercent": 2,
+        "job": "farming",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/jungle_temple",
+        "via": "chest"
+      }
+    ],
+    "type": "found"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}
