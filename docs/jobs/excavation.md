@@ -209,6 +209,7 @@ Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
 - Config `armor.trove`: `max-charges` 10, `reset-seconds` 60, and per Trait the value at full charges by Rarity (`dig-speed`, `damage-reduction`, `move-speed`, `jump`, `fall-reduction`). Common starting values: 15% digging speed (shovel blocks), 8% less damage, 8% move speed, 10% jump, 20% less fall damage. Higher Rarities are filled in config for later tickets.
 - Common recipes (Excavation 3, no Find, small decision): Cap `LFL`/`L L` (4 leather + 1 flint); Vest `L L`/`CLC`/`LLL` (6 leather + 2 clay balls); Trousers `LLL`/`L L`/`S S` (5 leather + 2 string); Boots `L L`/`L L`/`F F` (4 leather + 2 flint).
 - **Uncommon (#360):** Delver's Hood, Jerkin, Leggings, Boots, unlocked at Excavation 7. Each is an Upgrade, one row `CFR` (small decision): the Common piece + a Find + a Reinforced Lining. Finds: Ancient Bone (Hood), Truffle (Jerkin), Raw Nugget (Leggings), Seashell (Boots). Trait numbers: `armor.trove` Uncommon column.
+- **Rare (#361):** Geologist's Helm, Cuirass, Leggings, Boots, unlocked at Excavation 12. Each is an Upgrade, one row `CFG` (small decision): the Uncommon piece + a Find + a Gem Setting. Finds: Amber (Helm), Fulgurite (Cuirass), Frost Crystal (Leggings), Fossil (Boots). Trait numbers: `armor.trove` Rare column.
 - Armor protection and Capacity follow `armor.*` by Rarity (leather for Common).
 
 | Slot | Trait | Common | Uncommon | Rare | Epic | Legendary |

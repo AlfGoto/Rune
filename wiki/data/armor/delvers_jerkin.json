@@ -53,5 +53,10 @@
       "name": "Digger's Vest"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "geologists_cuirass",
+      "name": "Geologist's Cuirass"
+    }
+  ]
 }

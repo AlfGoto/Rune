@@ -48,10 +48,17 @@ public final class ExcavationArmorCraftingModule implements RuneModule {
 
         // Uncommon (Excavation 7): the Common piece + a Reinforced Lining + one Find. Each is an Upgrade.
         Ingredient lining = Ingredient.rune("reinforced_lining");
-        upgrade(book, excavation, "delvers_hood", "diggers_cap", "ancient_bone", lining);
-        upgrade(book, excavation, "delvers_jerkin", "diggers_vest", "truffle", lining);
-        upgrade(book, excavation, "delvers_leggings", "diggers_trousers", "raw_nugget", lining);
-        upgrade(book, excavation, "delvers_boots", "diggers_boots", "seashell", lining);
+        upgrade(book, excavation, 7, "delvers_hood", "diggers_cap", "ancient_bone", lining);
+        upgrade(book, excavation, 7, "delvers_jerkin", "diggers_vest", "truffle", lining);
+        upgrade(book, excavation, 7, "delvers_leggings", "diggers_trousers", "raw_nugget", lining);
+        upgrade(book, excavation, 7, "delvers_boots", "diggers_boots", "seashell", lining);
+
+        // Rare (Excavation 12): the Uncommon piece + a Gem Setting + one Find. Each is an Upgrade.
+        Ingredient setting = Ingredient.rune("gem_setting");
+        upgrade(book, excavation, 12, "geologists_helm", "delvers_hood", "amber", setting);
+        upgrade(book, excavation, 12, "geologists_cuirass", "delvers_jerkin", "fulgurite", setting);
+        upgrade(book, excavation, 12, "geologists_leggings", "delvers_leggings", "frost_crystal", setting);
+        upgrade(book, excavation, 12, "geologists_boots", "delvers_boots", "fossil", setting);
     }
 
     private static void recipe(
@@ -60,8 +67,8 @@ public final class ExcavationArmorCraftingModule implements RuneModule {
     }
 
     private static void upgrade(
-            RecipeBook book, Job job, String id, String common, String find, Ingredient lining) {
-        book.register(new CraftingRecipe(id, job, 7, id, 1, List.of("CFR"), Map.of(
-                'C', Ingredient.rune(common), 'F', Ingredient.rune(find), 'R', lining)));
+            RecipeBook book, Job job, int level, String id, String previous, String find, Ingredient extra) {
+        book.register(new CraftingRecipe(id, job, level, id, 1, List.of("CFR"), Map.of(
+                'C', Ingredient.rune(previous), 'F', Ingredient.rune(find), 'R', extra)));
     }
 }
