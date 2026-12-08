@@ -122,8 +122,7 @@ public final class ToolMastery {
             return Optional.empty();
         }
         return items.toolStats(item.get()).flatMap(stats -> {
-            Own rule = own.get(item.get().id());
-            int per = rule != null ? rule.actionsPerCapacity() : actionsPerCapacity(stats.kind());
+            int per = actionsPerCapacity(item.get(), stats.kind());
             if (per <= 0) {
                 return Optional.empty();
             }
