@@ -20,6 +20,7 @@ public record ToolConfig(
         int pickaxeMasteryActions,
         int axeMasteryActions,
         int hoeMasteryActions,
+        int shovelMasteryActions,
         double masteryMaxBonus,
         double traitAffinity,
         int traitGlowLight,
@@ -40,6 +41,7 @@ public record ToolConfig(
     public static final String PICKAXE_MASTERY_ACTIONS = "tools.mastery.pickaxe-actions";
     public static final String AXE_MASTERY_ACTIONS = "tools.mastery.axe-actions";
     public static final String HOE_MASTERY_ACTIONS = "tools.mastery.hoe-actions";
+    public static final String SHOVEL_MASTERY_ACTIONS = "tools.mastery.shovel-actions";
     public static final String MASTERY_MAX_BONUS = "tools.mastery.max-bonus";
     public static final String SHOVEL_DAMAGE_BY_TIER = "tools.shovel-damage-by-tier";
     public static final String EPIC_SHOVEL_DAMAGE = "tools.epic-shovel-damage";
@@ -77,6 +79,7 @@ public record ToolConfig(
                 500,
                 1000,
                 2000,
+                5000,
                 0.75,
                 10,
                 12,
@@ -109,6 +112,7 @@ public record ToolConfig(
                 (int) readNumber(section, logger, PICKAXE_MASTERY_ACTIONS, d.pickaxeMasteryActions),
                 (int) readNumber(section, logger, AXE_MASTERY_ACTIONS, d.axeMasteryActions),
                 (int) readNumber(section, logger, HOE_MASTERY_ACTIONS, d.hoeMasteryActions),
+                (int) readNumber(section, logger, SHOVEL_MASTERY_ACTIONS, d.shovelMasteryActions),
                 Math.min(1.0, readNumber(section, logger, MASTERY_MAX_BONUS, d.masteryMaxBonus)),
                 readNumber(section, logger, TRAIT_AFFINITY, d.traitAffinity),
                 (int) light,
