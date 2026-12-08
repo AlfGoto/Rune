@@ -199,6 +199,8 @@ Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fo
 - Shape, same height as the broken crop: Rank 1 to 4 = 2×2, 3×3, 4×4, 5×5. Odd sizes are centred on the broken block. Even sizes are anchored on it and go **forward** (the way the player faces) `size − 1` blocks, and sideways from `size/2 − 1` blocks left to `size/2` blocks right (2×2: forward and to the right; 4×4: 1 left, 2 right). Tunable.
 - Capacity Cost: Sweep Rank 4 = 8, so it needs a hoe with Capacity 8 or more.
 
+**Scythe built** (`ScytheModule`, config `traits.scythe`): Epic diamond-tier hoe, Capacity 14 −3 = 11. It has a built-in Sweep at Rank 2 (3×3), so the mature-only rule, "sneaking harvests one block" and the shared `AreaHarvest` all come from `SweepListener`. 20% slower (`slower_percent`) and 50% more durability use (`extra_durability_percent`, a negative Sturdy). Recipe (Farming 20, an Upgrade of the Reaper's Hoe, Runes carry over): grid `DPD` / `GHP` (D diamond block, P Abyssal Plate, G grindstone, H Reaper's Hoe). Test: `/rune give scythe`.
+
 Sweep and Harvest Wave combo with Replant. Harvest Wave is stronger than Sweep and reloads faster than Bloom.
 
 ## Farming armor ("Bounty")
