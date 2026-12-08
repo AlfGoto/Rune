@@ -61,12 +61,7 @@
   },
   "unlock": {
     "blueprint": "telluric_spade",
-    "milestones": [
-      {
-        "job": "excavation",
-        "level": 22
-      }
-    ],
+    "milestones": [],
     "sources": [],
     "type": "blueprint"
   },
