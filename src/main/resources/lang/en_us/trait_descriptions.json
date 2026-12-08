@@ -44,7 +44,7 @@
   "rune.trait.ironbound_shovel.desc": "{durability} durability",
   "rune.trait.beach_shovel.desc": "{affinity}% faster there, full speed in water",
   "rune.trait.sappers_shovel.desc": "{sturdy}% less durability use, {slower}% slower digging",
-  "rune.trait.eldorado_shovel.desc": "Finds glow {radius} blocks away, +{find}% Finds",
+  "rune.trait.eldorado_shovel.desc": "Find blocks within {radius} blocks glow, +{find}% Finds",
   "rune.trait.telluric_spade.desc": "{sturdy}% less wear, {triple}% Finds x3, {speed}% faster",
   "rune.trait.stone_spade.desc": "Digs {faster}% faster, {durability} durability",
   "rune.trait.flint_hoe.desc": "{fortune}% extra drop chance, {slower}% slower",
