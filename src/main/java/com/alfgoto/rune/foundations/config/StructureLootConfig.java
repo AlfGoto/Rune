@@ -54,6 +54,7 @@ public record StructureLootConfig(List<Entry> entries) {
                 new Entry("rune:quests/excavation", false, "tidecarver", 0.02, "excavation", 25),
                 new Entry("minecraft:chests/desert_pyramid", false, "sandworm", 0.02, "excavation", 25),
                 new Entry("rune:quests/excavation", false, "sandworm", 0.01, "excavation", 25),
+                new Entry("rune:quests/excavation", true, "dune_stride", 0.02, "excavation", 25),
                 new Entry("minecraft:chests/woodland_mansion", false, "timberfall", 0.01, "woodcutting", 25),
                 new Entry("minecraft:chests/woodland_mansion", false, "evokers_hatchet", 0.01, "woodcutting", 25),
                 new Entry("minecraft:chests/woodland_mansion", true, "stags_hooves", 0.03, "woodcutting", 20),
