@@ -1,21 +1,26 @@
 package com.alfgoto.rune.gameplay.excavation;
 
+import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.gameplay.jobs.Job;
+import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 
 /**
@@ -32,7 +37,7 @@ public final class BrushXpListener implements Listener {
 
     private static final long CHECK_TICKS = 4;
 
-    private record Pending(UUID player, Block block, Material before, long startedAt) {}
+    private record Pending(UUID player, Block block, Material before, long startedAt, ItemStack brush) {}
 
     private final Plugin plugin;
     private final BlockTracker tracker;
@@ -40,7 +45,6 @@ public final class BrushXpListener implements Listener {
     private final Job job;
     private final double xp;
     private final Map<Block, Pending> pending = new HashMap<>();
-    private long now;
 
     public BrushXpListener(Plugin plugin, BlockTracker tracker, JobProgress progress, Job job, double xp) {
         this.plugin = plugin;
@@ -65,7 +69,7 @@ public final class BrushXpListener implements Listener {
     }
 
     /** True when the block was revealed (not broken) and nothing marks it as player- or fluid-made. */
-    static boolean pays(Material before, Material after, Set<?> tags) {
+    static boolean pays(Material before, Material after, Set<BlockTag> tags) {
         return isSuspicious(before) && after == revealed(before) && tags.isEmpty();
     }
 
@@ -79,14 +83,19 @@ public final class BrushXpListener implements Listener {
             return;
         }
         EquipmentSlot hand = event.getHand();
-        if (hand == null || event.getPlayer().getInventory().getItem(hand).getType() != Material.BRUSH) {
+        if (hand == null) {
             return;
         }
-        pending.put(block, new Pending(event.getPlayer().getUniqueId(), block, block.getType(), now));
+        ItemStack brush = event.getPlayer().getInventory().getItem(hand);
+        if (brush.getType() != Material.BRUSH) {
+            return;
+        }
+        long now = plugin.getServer().getCurrentTick();
+        pending.put(block, new Pending(event.getPlayer().getUniqueId(), block, block.getType(), now, brush.clone()));
     }
 
     void check() {
-        now += CHECK_TICKS;
+        long now = plugin.getServer().getCurrentTick();
         Iterator<Pending> it = pending.values().iterator();
         while (it.hasNext()) {
             Pending entry = it.next();
@@ -97,6 +106,12 @@ public final class BrushXpListener implements Listener {
             it.remove();
             if (pays(entry.before(), type, tracker.tags(entry.block()))) {
                 progress.addJobXp(entry.player(), job, xp);
+                // Same event as a block break: the Cache roll and Excavation Quests hear it.
+                Player player = Bukkit.getPlayer(entry.player());
+                if (player != null) {
+                    Bukkit.getPluginManager()
+                            .callEvent(new JobActionEvent(player, job, xp, entry.block(), entry.brush()));
+                }
             }
         }
     }
