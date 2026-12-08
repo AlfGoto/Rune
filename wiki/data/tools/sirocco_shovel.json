@@ -61,5 +61,10 @@
       "name": "Copper Shovel"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "excavator",
+      "name": "Excavator"
+    }
+  ]
 }
