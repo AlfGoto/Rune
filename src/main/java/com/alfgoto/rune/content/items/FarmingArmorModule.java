@@ -22,7 +22,7 @@ import java.util.Set;
 /**
  * The Common Farming armor with the Bounty Trait (docs/jobs/farming.md). Each piece's Trait values come from
  * {@code armor.bounty} in config.yml and follow the {@code bounty} Scale. Capacity is the Rarity's, with no Trait
- * modifier. Rare and up come in later tickets.
+ * modifier. Epic and up come in later tickets.
  */
 @AutoService(RuneModule.class)
 public final class FarmingArmorModule implements RuneModule {
@@ -46,6 +46,10 @@ public final class FarmingArmorModule implements RuneModule {
         piece(items, config, bounty, "orchardists_jerkin", Rarity.UNCOMMON, ArmorKind.CHESTPLATE);
         piece(items, config, bounty, "orchardists_leggings", Rarity.UNCOMMON, ArmorKind.LEGGINGS);
         piece(items, config, bounty, "orchardists_boots", Rarity.UNCOMMON, ArmorKind.BOOTS);
+        piece(items, config, bounty, "agronomists_hood", Rarity.RARE, ArmorKind.HELMET);
+        piece(items, config, bounty, "agronomists_cuirass", Rarity.RARE, ArmorKind.CHESTPLATE);
+        piece(items, config, bounty, "agronomists_leggings", Rarity.RARE, ArmorKind.LEGGINGS);
+        piece(items, config, bounty, "agronomists_boots", Rarity.RARE, ArmorKind.BOOTS);
     }
 
     private static void piece(

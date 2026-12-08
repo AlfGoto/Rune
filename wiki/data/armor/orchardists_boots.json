@@ -52,5 +52,10 @@
       "name": "Gardener's Boots"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "agronomists_boots",
+      "name": "Agronomist's Boots"
+    }
+  ]
 }

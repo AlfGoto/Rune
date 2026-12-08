@@ -52,5 +52,10 @@
       "name": "Gardener's Trousers"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "agronomists_leggings",
+      "name": "Agronomist's Leggings"
+    }
+  ]
 }

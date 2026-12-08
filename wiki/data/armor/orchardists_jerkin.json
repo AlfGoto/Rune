@@ -52,5 +52,10 @@
       "name": "Gardener's Vest"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "agronomists_cuirass",
+      "name": "Agronomist's Cuirass"
+    }
+  ]
 }
