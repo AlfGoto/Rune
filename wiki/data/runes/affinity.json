@@ -6,7 +6,9 @@
     "hoe"
   ],
   "id": "affinity",
-  "jobs": [],
+  "jobs": [
+    "excavation"
+  ],
   "kind": "passive",
   "maxRank": 3,
   "name": "Affinity",

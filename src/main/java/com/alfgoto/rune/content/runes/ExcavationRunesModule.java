@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.content.jobs.CoreJobs;
 import com.alfgoto.rune.foundations.config.SpeedRuneConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
@@ -57,7 +58,8 @@ public final class ExcavationRunesModule implements RuneModule {
                                     config.specialistPerRank(),
                                     config.specialistPerRank(),
                                     config.specialistMaxRank()),
-                            Set.of(Fit.SHOVEL))
+                            Set.of(Fit.SHOVEL),
+                            CoreJobs.EXCAVATION)
                     .withDescriptionTemplate("specialist_block", "rune.target.block." + block.getKey()));
         }
     }
