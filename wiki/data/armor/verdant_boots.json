@@ -1,0 +1,57 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 429,
+  "id": "verdant_boots",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Verdant Boots",
+  "protection": 3,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "agronomists_boots",
+        "name": "Agronomist's Boots",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "XCX",
+      "P  "
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "boots",
+  "toughness": 2,
+  "trait": {
+    "description": "Up to 25% higher jump, 65% less fall damage",
+    "id": "bounty_boots",
+    "name": "Bounty: jumps higher · less fall damage"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "agronomists_boots",
+      "name": "Agronomist's Boots"
+    }
+  ],
+  "upgradesInto": []
+}

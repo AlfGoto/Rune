@@ -1,0 +1,57 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 495,
+  "id": "verdant_leggings",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Verdant Leggings",
+  "protection": 6,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "agronomists_leggings",
+        "name": "Agronomist's Leggings",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "XCX",
+      "P  "
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "leggings",
+  "toughness": 2,
+  "trait": {
+    "description": "Up to 20% faster movement at 10 charges",
+    "id": "bounty_leggings",
+    "name": "Bounty: moves faster"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "agronomists_leggings",
+      "name": "Agronomist's Leggings"
+    }
+  ],
+  "upgradesInto": []
+}

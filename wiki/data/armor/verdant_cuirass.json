@@ -1,0 +1,57 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 528,
+  "id": "verdant_cuirass",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Verdant Cuirass",
+  "protection": 8,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "agronomists_cuirass",
+        "name": "Agronomist's Cuirass",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "XCX",
+      "P  "
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "chestplate",
+  "toughness": 2,
+  "trait": {
+    "description": "Up to 20% less damage taken at 10 charges",
+    "id": "bounty_chestplate",
+    "name": "Bounty: takes less damage"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "agronomists_cuirass",
+      "name": "Agronomist's Cuirass"
+    }
+  ],
+  "upgradesInto": []
+}
