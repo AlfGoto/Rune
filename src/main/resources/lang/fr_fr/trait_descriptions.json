@@ -61,6 +61,7 @@
   "rune.trait.redstone_pickaxe.desc": "Jusqu'à {speed} % plus vite sur {blocks} blocs d'affilée",
   "rune.trait.breeze_axe.desc": "Jusqu'à {speed} % plus vite sur {blocks} bûches d'affilée",
   "rune.trait.reapers_hoe.desc": "Jusqu'à {speed} % plus vite sur {blocks} cultures/blocs de houe",
+  "rune.trait.harvest_moon.desc": "Récolte à {radius} blocs, recharge {cooldown} s",
   "rune.trait.verdant_heart.desc": "Cultures à {radius} blocs : +1 stade toutes les {seconds} s",
   "rune.trait.sirocco_shovel.desc": "Jusqu'à {speed} % plus vite sur {blocks} blocs d'affilée",
   "rune.trait.tempest_axe.desc": "Abat jusqu'à {blocks} blocs, {extra} % d'usure en plus",

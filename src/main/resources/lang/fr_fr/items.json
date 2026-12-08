@@ -196,6 +196,8 @@
   "rune.item.redstone_pickaxe": "Pioche en redstone",
   "rune.item.breeze_axe": "Hache des vents",
   "rune.item.reapers_hoe": "Houe du moissonneur",
+  "rune.item.harvest_moon": "Lune des moissons",
+  "rune.trait.harvest_moon": "Clic droit : récolte et replante toutes les cultures mûres autour de vous, les butins vont dans votre inventaire",
   "rune.item.verdant_heart": "Cœur verdoyant",
   "rune.trait.verdant_heart": "Tenu en main, les cultures autour de vous poussent seules (XP réduite)",
   "rune.item.sirocco_shovel": "Pelle du sirocco",
