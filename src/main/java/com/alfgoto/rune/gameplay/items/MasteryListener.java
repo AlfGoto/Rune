@@ -33,11 +33,15 @@ public final class MasteryListener implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onBlockBreak(RuneBlockBreakEvent event) {
         ItemStack tool = event.item();
-        Optional<ToolStats> stats = items.of(tool).flatMap(items::toolStats);
+        Optional<RuneItem> found = items.of(tool);
+        if (found.isEmpty()) {
+            return;
+        }
+        RuneItem item = found.get();
+        Optional<ToolStats> stats = items.toolStats(item);
         if (stats.isEmpty()) {
             return;
         }
-        RuneItem item = items.of(tool).orElseThrow();
         ToolKind kind = stats.get().kind();
         Material type = event.block().getType();
         if (!mastery.counts(item, kind, type)) {

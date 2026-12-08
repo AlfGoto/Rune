@@ -56,6 +56,12 @@ public final class ToolMastery {
         return rule != null ? rule.counts().test(block) : counts(kind, block);
     }
 
+    /** Actions needed for +1 Capacity on {@code item}: its own rule first, else its kind's. */
+    public int actionsPerCapacity(RuneItem item, ToolKind kind) {
+        Own rule = own.get(item.id());
+        return rule != null ? rule.actionsPerCapacity() : actionsPerCapacity(kind);
+    }
+
     /** Actions needed for +1 Capacity on this kind of tool, or 0 when the kind has no Mastery. */
     public int actionsPerCapacity(ToolKind kind) {
         return switch (kind) {
