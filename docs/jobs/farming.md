@@ -201,6 +201,8 @@ Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fo
 
 **Harvest Wave built** (issue #396; `content.runes.HarvestWaveModule`, config `runes.harvest_wave`): radius 5 / 7 / 9 (a disc, 2 blocks up and down, at most 1000 crops per use), cooldown 50 / 37.5 / 25 s. Goes through `AreaHarvest` (mature only, full XP, Replant combo). A click with no mature crop in range shows a message and costs no cooldown.
 
+**Scythe built** (`ScytheModule`, config `traits.scythe`): Epic diamond-tier hoe, Capacity 14 −3 = 11. It has a built-in Sweep at Rank 2 (3×3), so the mature-only rule, "sneaking harvests one block" and the shared `AreaHarvest` all come from `SweepListener`. 20% slower (`slower_percent`) and 50% more durability use (`extra_durability_percent`, a negative Sturdy). Recipe (Farming 20, an Upgrade of the Reaper's Hoe, Runes carry over): grid `DPD` / `GHP` (D diamond block, P Abyssal Plate, G grindstone, H Reaper's Hoe). Test: `/rune give scythe`.
+
 Sweep and Harvest Wave combo with Replant. Harvest Wave is stronger than Sweep and reloads faster than Bloom.
 
 ## Farming armor ("Bounty")

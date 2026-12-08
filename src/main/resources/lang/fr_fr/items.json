@@ -224,5 +224,7 @@
   "rune.item.grovewarden": "Gardien du Bosquet",
   "rune.trait.grovewarden": "Régénération II et Résistance I en forêt · les monstres que vous regardez se figent · les arbres abattus repoussent",
   "rune.item.excavator": "Excavatrice",
-  "rune.trait.excavator": "Creuse en 3×3 · plus lente, s'use plus vite · accroupi : un seul bloc"
+  "rune.trait.excavator": "Creuse en 3×3 · plus lente, s'use plus vite · accroupi : un seul bloc",
+  "rune.item.scythe": "Faux",
+  "rune.trait.scythe": "Récolte en 3×3 · plus lente, s'use plus vite · accroupi : un seul bloc"
 }

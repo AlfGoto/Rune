@@ -1,0 +1,53 @@
+{
+  "fits": [
+    "pickaxe",
+    "axe",
+    "shovel",
+    "hoe",
+    "helmet",
+    "chestplate",
+    "leggings",
+    "boots"
+  ],
+  "id": "renewal",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 5,
+  "name": "Renewal",
+  "ranks": [
+    {
+      "capacityCost": 5,
+      "description": "Repairs 1 durability every 10 s",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 6,
+      "description": "Repairs 2 durability every 10 s",
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 7,
+      "description": "Repairs 3 durability every 10 s",
+      "rank": 3,
+      "value": 3
+    },
+    {
+      "capacityCost": 8,
+      "description": "Repairs 4 durability every 10 s",
+      "rank": 4,
+      "value": 4
+    },
+    {
+      "capacityCost": 9,
+      "description": "Repairs 5 durability every 10 s",
+      "rank": 5,
+      "value": 5
+    }
+  ],
+  "rarity": "epic",
+  "sources": {
+    "cacheRarity": "epic"
+  }
+}

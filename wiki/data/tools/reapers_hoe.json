@@ -64,5 +64,10 @@
       "name": "Copper Hoe"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "scythe",
+      "name": "Scythe"
+    }
+  ]
 }
