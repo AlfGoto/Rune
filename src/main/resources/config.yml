@@ -658,6 +658,11 @@ runes:
       per-rank: 10
       max-rank: 3
 traits:
+  # Excavator (Epic shovel, digs 3x3 through the Tunnel effect): slower_percent = % slower digging,
+  # capacity_penalty = Capacity lost. Every block of the 3x3 wears the tool (the extra durability use).
+  excavator:
+    slower_percent: 20
+    capacity_penalty: 3
   # Tempest Axe: built-in Treefeller block cap, % more durability use (a negative Sturdy), Capacity lost
   tempest_axe:
     blocks: 16

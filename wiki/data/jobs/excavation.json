@@ -846,6 +846,11 @@
       "level": 20,
       "unlocks": [
         {
+          "id": "excavator",
+          "kind": "recipe",
+          "name": "Excavator"
+        },
+        {
           "id": "rare",
           "kind": "milestone_cache",
           "name": "Rare"

@@ -1,0 +1,65 @@
+{
+  "capacity": 11,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "excavator",
+  "job": "excavation",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Excavator",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "sirocco_shovel",
+        "name": "Sirocco Shovel",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "sticky_piston",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "DPD",
+      "SKP"
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "shovel",
+  "trait": {
+    "description": "Digs a 3×3 square, 20% slower",
+    "id": "excavator",
+    "name": "Digs 3×3 · slower, uses more durability · sneak to dig one block"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 20,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "sirocco_shovel",
+      "name": "Sirocco Shovel"
+    }
+  ],
+  "upgradesInto": []
+}
