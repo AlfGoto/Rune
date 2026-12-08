@@ -1,0 +1,56 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 240,
+  "id": "orchardists_jerkin",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Orchardist's Jerkin",
+  "protection": 5,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gardeners_vest",
+        "name": "Gardener's Vest",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_lining",
+        "name": "Reinforced Lining",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "melon",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "CRB"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "chestplate",
+  "toughness": 0,
+  "trait": {
+    "description": "Up to 12% less damage taken at 10 charges",
+    "id": "bounty_chestplate",
+    "name": "Bounty: takes less damage"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 7,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "gardeners_vest",
+      "name": "Gardener's Vest"
+    }
+  ],
+  "upgradesInto": []
+}

@@ -42,5 +42,10 @@
     "type": "job_level"
   },
   "upgradesFrom": [],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "orchardists_leggings",
+      "name": "Orchardist's Leggings"
+    }
+  ]
 }

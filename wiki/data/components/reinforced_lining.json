@@ -78,6 +78,22 @@
       "name": "Feller's Leggings"
     },
     {
+      "id": "orchardists_boots",
+      "name": "Orchardist's Boots"
+    },
+    {
+      "id": "orchardists_hat",
+      "name": "Orchardist's Hat"
+    },
+    {
+      "id": "orchardists_jerkin",
+      "name": "Orchardist's Jerkin"
+    },
+    {
+      "id": "orchardists_leggings",
+      "name": "Orchardist's Leggings"
+    },
+    {
       "id": "reinforced_chestplate",
       "name": "Reinforced Chestplate"
     }

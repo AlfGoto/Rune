@@ -1,0 +1,56 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 225,
+  "id": "orchardists_leggings",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Orchardist's Leggings",
+  "protection": 4,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gardeners_trousers",
+        "name": "Gardener's Trousers",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_lining",
+        "name": "Reinforced Lining",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "pumpkin",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "CRB"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "leggings",
+  "toughness": 0,
+  "trait": {
+    "description": "Up to 12% faster movement at 10 charges",
+    "id": "bounty_leggings",
+    "name": "Bounty: moves faster"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 7,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "gardeners_trousers",
+      "name": "Gardener's Trousers"
+    }
+  ],
+  "upgradesInto": []
+}

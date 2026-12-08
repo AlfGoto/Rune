@@ -678,6 +678,31 @@
       ]
     },
     {
+      "level": 7,
+      "unlocks": [
+        {
+          "id": "orchardists_hat",
+          "kind": "recipe",
+          "name": "Orchardist's Hat"
+        },
+        {
+          "id": "orchardists_jerkin",
+          "kind": "recipe",
+          "name": "Orchardist's Jerkin"
+        },
+        {
+          "id": "orchardists_leggings",
+          "kind": "recipe",
+          "name": "Orchardist's Leggings"
+        },
+        {
+          "id": "orchardists_boots",
+          "kind": "recipe",
+          "name": "Orchardist's Boots"
+        }
+      ]
+    },
+    {
       "level": 10,
       "unlocks": [
         {
