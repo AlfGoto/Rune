@@ -152,6 +152,8 @@ Full XP and a Cache roll on every block. Sneaking digs one block (decision #310)
 
 **Sapper's Shovel (built, config `traits.sappers_shovel`)**: Epic, diamond tier, Capacity 14 +3 (17). Trait: Sturdy 95% (`sturdy_percent`, nearly unbreakable) and 20% slower (`slower_percent`), same numbers as the Heartwood Axe. Excavation 18. Recipe is an Upgrade (it keeps the Ironbound Shovel's Runes), grid `DPD` / `TSP` (2 diamond blocks, 2 Abyssal Plates, totem of undying, Ironbound Shovel).
 
+**Telluric Spade (built, `TelluricSpadeModule`, `SkyRepair`, `FindDropListener`; config `traits.telluric_spade`)**: Legendary, diamond tier, Capacity 18. Trait: the Sapper's Sturdy 95% (no slowness), `triple_find_percent` 40 (a Find drops as a stack of 3; one roll per Find, one Trove charge), `speed` 20 (+20% digging, always on), `repair_per_second` 2 (once a second while held, unbroken, in daylight of a day-cycle world, no thunderstorm, nothing above the head; leaves count as cover). Blueprint given at Excavation Level 22 (`blueprints.milestones.excavation`). Recipe (Upgrade, keeps the Sapper's Shovel's Runes), grid `NBN` / `CSB` / ` H ` (2 netherite blocks, 2 beacons, Legendary Core, Sapper's Shovel, heart of the sea). Test: `/rune give blueprint telluric_spade`.
+
 **Sirocco Shovel (built, config `tools.momentum`, shared with the Redstone Pickaxe and Breeze Axe)**: Rare, diamond tier, Capacity 10 −2 (8). Haste rises +5% per block in a row (any block), up to +50% at 10 blocks; 2 s without a break resets it. Excavation 11. Recipe is an Upgrade (it keeps the Copper Shovel's Runes), grid `BBB` / `DSG` (3 breeze rods, diamond, Copper Shovel, Gem Setting).
 
 ### Shovel recipes

@@ -1,0 +1,77 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "telluric_spade",
+  "job": "excavation",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Telluric Spade",
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "sappers_shovel",
+        "name": "Sapper's Shovel",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "heart_of_the_sea",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NBN",
+      "CSB",
+      " H "
+    ]
+  },
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "shovel",
+  "trait": {
+    "description": "95% less wear, 40% Finds x3, 20% faster",
+    "id": "telluric_spade",
+    "name": "Nearly unbreakable · chance to triple Finds · digs faster · self-repairs under open sky in daylight"
+  },
+  "unlock": {
+    "blueprint": "telluric_spade",
+    "milestones": [
+      {
+        "job": "excavation",
+        "level": 22
+      }
+    ],
+    "sources": [],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "sappers_shovel",
+      "name": "Sapper's Shovel"
+    }
+  ],
+  "upgradesInto": []
+}
