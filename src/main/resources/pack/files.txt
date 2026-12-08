@@ -499,6 +499,16 @@ assets/rune/models/item/rune/recharge_3.json
 assets/rune/models/item/rune/recharge_4.json
 assets/rune/models/item/rune/recharge_5.json
 assets/rune/items/recharge.json
+assets/rune/models/item/rune/mending_1.json
+assets/rune/models/item/rune/mending_2.json
+assets/rune/models/item/rune/mending_3.json
+assets/rune/items/mending.json
+assets/rune/models/item/rune/renewal_1.json
+assets/rune/models/item/rune/renewal_2.json
+assets/rune/models/item/rune/renewal_3.json
+assets/rune/models/item/rune/renewal_4.json
+assets/rune/models/item/rune/renewal_5.json
+assets/rune/items/renewal.json
 assets/rune/models/item/rune/sturdy_1.json
 assets/rune/models/item/rune/sturdy_2.json
 assets/rune/models/item/rune/sturdy_3.json
