@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.items;
 
+import com.alfgoto.rune.content.crafting.CoreCraftingModule;
 import com.alfgoto.rune.content.jobs.CoreJobsModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
@@ -39,7 +40,7 @@ public final class ExcavatorModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, TraitsModule.class, CraftingModule.class, CoreItemsModule.class,
+        return Set.of(ItemsModule.class, TraitsModule.class, CraftingModule.class, CoreCraftingModule.class,
                 SpeedToolsModule.class, CoreJobsModule.class);
     }
 
