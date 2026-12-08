@@ -13,7 +13,7 @@ Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in
 ## Job XP per block
 | Block | XP |
 |---|---|
-| Snow layer (fallen) | 0.02 (not built yet: needs snow golem trails tagged first) |
+| Snow layer (fallen) | 0.02 (snow golem trails are tagged placed: 0) |
 | Dirt, coarse dirt, rooted dirt | 0.1 |
 | Grass block | 0.3 |
 | Sand, red sand, gravel, mud, snow block | 0.2 |

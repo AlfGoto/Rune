@@ -206,6 +206,7 @@ class CoreBlockActionsTest {
             table.put(m, 0.1);
         }
         table.put(Material.GRASS_BLOCK, 0.3);
+        table.put(Material.SNOW, 0.02);
         for (Material m : List.of(
                 Material.SAND, Material.RED_SAND, Material.GRAVEL, Material.MUD, Material.SNOW_BLOCK,
                 Material.SOUL_SAND, Material.SOUL_SOIL, Material.MUDDY_MANGROVE_ROOTS)) {
