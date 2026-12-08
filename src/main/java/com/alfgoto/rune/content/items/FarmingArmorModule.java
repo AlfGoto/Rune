@@ -20,9 +20,9 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * The Common Farming armor with the Bounty Trait (docs/jobs/farming.md). Each piece's Trait values come from
+ * The Farming armor with the Bounty Trait (docs/jobs/farming.md). Each piece's Trait values come from
  * {@code armor.bounty} in config.yml and follow the {@code bounty} Scale. Capacity is the Rarity's, with no Trait
- * modifier. Legendary comes in later tickets.
+ * modifier.
  */
 @AutoService(RuneModule.class)
 public final class FarmingArmorModule implements RuneModule {
@@ -54,6 +54,10 @@ public final class FarmingArmorModule implements RuneModule {
         piece(items, config, bounty, "verdant_cuirass", Rarity.EPIC, ArmorKind.CHESTPLATE);
         piece(items, config, bounty, "verdant_leggings", Rarity.EPIC, ArmorKind.LEGGINGS);
         piece(items, config, bounty, "verdant_boots", Rarity.EPIC, ArmorKind.BOOTS);
+        piece(items, config, bounty, "crown_of_plenty", Rarity.LEGENDARY, ArmorKind.HELMET);
+        piece(items, config, bounty, "mantle_of_the_harvest", Rarity.LEGENDARY, ArmorKind.CHESTPLATE);
+        piece(items, config, bounty, "meadow_stride", Rarity.LEGENDARY, ArmorKind.LEGGINGS);
+        piece(items, config, bounty, "furrow_step", Rarity.LEGENDARY, ArmorKind.BOOTS);
     }
 
     private static void piece(
