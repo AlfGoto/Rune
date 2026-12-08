@@ -3,7 +3,9 @@
     "shovel"
   ],
   "id": "great_dig",
-  "jobs": [],
+  "jobs": [
+    "excavation"
+  ],
   "kind": "active",
   "maxRank": 3,
   "name": "Great Dig",
@@ -32,6 +34,7 @@
   ],
   "rarity": "legendary",
   "sources": {
+    "cacheJob": "excavation",
     "cacheRarity": "legendary"
   }
 }

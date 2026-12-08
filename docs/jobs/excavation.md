@@ -54,7 +54,7 @@ Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in
 ## Rune Caches from digging
 Same rule as every gathering Job: drop chance per block = `XP × 0.05%` (dirt ≈ 1/6,700, clay 0.15%, brushed suspicious block 1.25%). Contents: 60% Excavation Runes, 40% general passive Runes.
 
-**Built:** the drop is the shared `CacheDropListener` (Excavation Job Actions, including blocks broken by effects). The 60% comes from `rewards.job-bias`: a Rune with Job Excavation is an Excavation Rune. Today these are Specialist (dirt, sand, gravel, clay, snow), the shovel Affinities (Beach, Desert, Frozen Peaks, Soul Sand Valley) and Tunnel. Prospector, Dig Dash and Great Dig join the pool when they are built: give them `CoreJobs.EXCAVATION` as Job. Test Runes never drop.
+**Built:** the drop is the shared `CacheDropListener` (Excavation Job Actions, including blocks broken by effects). The 60% comes from `rewards.job-bias`: a Rune with Job Excavation is an Excavation Rune. Today these are Specialist (dirt, sand, gravel, clay, snow), the shovel Affinities (Beach, Desert, Frozen Peaks, Soul Sand Valley) Tunnel and Great Dig. Prospector and Dig Dash join the pool when they are built: give them `CoreJobs.EXCAVATION` as Job. Test Runes never drop.
 
 ## Shovel base stats
 Default by Harvest Tier, overridable per shovel. Damage follows vanilla shovels. Relics may exceed these.

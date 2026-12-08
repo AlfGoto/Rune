@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.content.jobs.CoreJobs;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
@@ -161,7 +162,7 @@ public final class GreatDigModule implements RuneModule {
                                 perRank.getAsDouble(),
                                 (int) Math.max(1, maxRank.getAsDouble())),
                         Set.of(Fit.SHOVEL),
-                        null,
+                        CoreJobs.EXCAVATION,
                         RankValues.of(cooldown.getAsDouble(), cooldownPerRank.getAsDouble())));
     }
 }
