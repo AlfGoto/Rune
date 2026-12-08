@@ -57,5 +57,10 @@
     "type": "job_level"
   },
   "upgradesFrom": [],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "gaia_shovel",
+      "name": "Gaia's Shovel"
+    }
+  ]
 }
