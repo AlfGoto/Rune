@@ -10,6 +10,7 @@ import com.alfgoto.rune.gameplay.detection.OrePull;
 import com.alfgoto.rune.gameplay.detection.SonarPing;
 import com.alfgoto.rune.gameplay.drops.BonusGemsListener;
 import com.alfgoto.rune.gameplay.drops.BountifulGourdsListener;
+import com.alfgoto.rune.gameplay.drops.DoubleHarvestListener;
 import com.alfgoto.rune.gameplay.drops.MagnetListener;
 import com.alfgoto.rune.gameplay.drops.TripleLogsListener;
 import com.alfgoto.rune.gameplay.drops.TripleOresListener;
@@ -556,6 +557,21 @@ public final class CoreItemsModule implements RuneModule {
                 ToolSpec.DEFAULT.withTrait("cornucopia_hoe", 0,
                         TraitBinding.always(BountifulGourdsListener.ID, gourds))
                         .described("extra", gourds)));
+        // Horn of Plenty (Blueprint, Farming 22): Legendary, diamond tier, Capacity 18. Keeps the Cornucopia extras,
+        // adds Sturdy (no slowness), a chance to double a harvest and speed on hoe blocks and slow crops.
+        double hornSturdy = config.traitNumber("horn_of_plenty", "sturdy_percent", 95);
+        double hornDouble = config.traitNumber("horn_of_plenty", "double_percent", 20);
+        double hornSpeed = config.traitNumber("horn_of_plenty", "speed", 20);
+        items.register(RuneItem.tool("horn_of_plenty", Rarity.LEGENDARY, ToolKind.HOE, "horn_of_plenty",
+                ToolSpec.DEFAULT.withTrait("horn_of_plenty", 0,
+                        TraitBinding.always("sturdy", hornSturdy),
+                        TraitBinding.always(BountifulGourdsListener.ID, gourds),
+                        TraitBinding.always(DoubleHarvestListener.ID, hornDouble),
+                        TraitBinding.always("haste", hornSpeed))
+                        .described("sturdy", hornSturdy)
+                        .described("extra", gourds)
+                        .described("double", hornDouble)
+                        .described("speed", hornSpeed)));
     }
 
     /**

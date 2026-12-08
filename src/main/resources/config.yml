@@ -331,6 +331,8 @@ blueprints:
       30: elders_bark
     excavation:
       30: heart_of_the_earth
+    farming:
+      22: horn_of_plenty
 structure-loot:
   # Relics and Blueprints added to structure chests (docs/design-decisions.md, Relics). One entry per item:
   #   table: loot table key of the chest; item: Rune item id (a Relic) or blueprint: Blueprint id (not both)
@@ -819,6 +821,13 @@ traits:
   # Cornucopia Hoe: extra_percent = % more drops from a grown pumpkin or melon (50 = a pumpkin has a 50% chance of a second one)
   cornucopia_hoe:
     extra_percent: 50
+  # Horn of Plenty: sturdy_percent = % less durability use (no slowness), double_percent = % chance a Harvest drops
+  # twice (above 100 gives several), speed = % faster on hoe blocks and slow crops (always on).
+  # It also keeps cornucopia_hoe.extra_percent.
+  horn_of_plenty:
+    sturdy_percent: 95
+    double_percent: 20
+    speed: 20
   # Jungle Hoe: extra_percent = % chance of an extra cocoa bean or bamboo (above 100 gives several)
   jungle_hoe:
     extra_percent: 50

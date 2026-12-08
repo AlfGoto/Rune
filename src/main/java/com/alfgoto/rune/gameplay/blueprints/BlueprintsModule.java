@@ -27,7 +27,7 @@ public final class BlueprintsModule implements RuneModule {
 
     /**
      * Milestone Blueprints also given on join to players already past the level (docs/design-decisions.md). Only
-     * Blueprints that were not live before: Briseroc, Elder Axe and Heart of the Mountain are never backfilled.
+     * Blueprints that were not live before: Briseroc, Elder Axe, Horn of Plenty and Heart of the Mountain are never backfilled.
      */
     static final Set<String> BACKFILL_IDS = Set.of("elders_bark", "heart_of_the_earth");
 
