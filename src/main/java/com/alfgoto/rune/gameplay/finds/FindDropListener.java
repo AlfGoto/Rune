@@ -81,7 +81,7 @@ public final class FindDropListener implements Listener {
         double area = event.cause() == BreakCause.EFFECT ? areaMultiplier.getAsDouble() : 1;
         double multiplier = findChance.multiplier(event.player(), event.item());
         double triple = findChance.tripleChance(event.player(), event.item());
-        boolean thundering =block.getWorld().isThundering();
+        boolean thundering = block.getWorld().isThundering();
         for (FindDef def : candidates) {
             if (def.thunderstorm() && !thundering) {
                 continue; // e.g. Fulgurite: only in a thunderstorm
