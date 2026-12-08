@@ -813,6 +813,11 @@
           "id": "soul_shovel",
           "kind": "recipe",
           "name": "Soul Shovel"
+        },
+        {
+          "id": "gaia_shovel",
+          "kind": "recipe",
+          "name": "Gaia's Shovel"
         }
       ]
     },
