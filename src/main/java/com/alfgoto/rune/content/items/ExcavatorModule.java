@@ -54,7 +54,7 @@ public final class ExcavatorModule implements RuneModule {
                         TraitBinding.always("haste", -slower))
                         .described("slower", slower)));
 
-        // Sirocco Shovel + 2 Abyssal Plates + 1 sticky piston + 2 diamond blocks. Layout proposed.
+        // Excavation 20. Layout in docs/jobs/excavation.md.
         ctx.get(RecipeBook.class).register(new CraftingRecipe("excavator",
                 ctx.get(JobRegistry.class).registry().get("excavation"), 20, "excavator", 1,
                 List.of("DPD", "SKP"), Map.of(
