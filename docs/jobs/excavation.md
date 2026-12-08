@@ -107,7 +107,7 @@ Like every craftable Legendary, the line's Legendary keeps the bonuses of the Tr
 | 22 | Dowser's Shovel / Pelle du sourcier | Epic | diamond | 14 | Every 10 s, nearby blocks (8 blocks) that **will** drop a Find glow (Block Reveal); a block's Find roll is decided in advance so it can be shown |
 | 22 (Blueprint) | Telluric Spade / Pelle tellurique | Legendary | diamond | 18 | Keeps Sturdy 95% (no slowness); 40% chance to triple a Find; +20% digging speed, always on; self-repairs under open sky in daylight |
 
-| — | Gaia's Shovel / Pelle de Gaïa | Legendary | diamond | 18 | Affinity +25% everywhere + every extra of its 5 shovels, always on (mirrors Worldpick and Yggdrasil) |
+| 18 | Gaia's Shovel / Pelle de Gaïa | Legendary | diamond | 18 | Affinity +25% everywhere (`traits.gaia_shovel.affinity`) + every extra of its 5 shovels, always on: Dolphin's Grace, poison immunity, lightning immunity, +30% in thunderstorms, Frost Walker, never slowed on soul sand (mirrors Worldpick and Yggdrasil). Level 18 = its last ingredient, the Soul Shovel. Grid `BAF / ELE / SMC` (B Beach, A Amber, F Fulgurite, C Frost, S Soul, L Legendary Core, E beacon, M emerald block). All 5 shovels are consumed. |
 | Blueprint | Eldorado Shovel / Pelle de l'Eldorado | Legendary | diamond | 18 | Keeps the Dowser's glow, stronger (radius 12, every 5 s); gravel and sand drop gold or iron nuggets; +100% Find chance |
 
 - Eldorado recipe: Dowser's Shovel + Legendary Core + 2 beacons + 2 netherite blocks + Finds (set with the recipes). Blueprint in desert pyramid chests (Excavation 20+).

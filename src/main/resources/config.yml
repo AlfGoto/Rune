@@ -789,6 +789,10 @@ traits:
   # Frost Shovel: radius = blocks of water frozen around the player's feet (Affinity uses the Affinity Rune value)
   frost_shovel:
     radius: 2
+  # Gaia's Shovel (always on, no Place check): affinity = % digging speed. It also keeps the extras of its 5 shovels
+  # (fulgurite_shovel.thunder_percent, frost_shovel.radius, Dolphin's Grace, poison and lightning immunity, soul stride).
+  gaia_shovel:
+    affinity: 25
   # Ironbound Shovel: durability = max durability (iron tier default is 250)
   ironbound_shovel:
     durability: 500
