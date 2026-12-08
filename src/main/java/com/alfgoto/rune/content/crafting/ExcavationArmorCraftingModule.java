@@ -1,10 +1,14 @@
 package com.alfgoto.rune.content.crafting;
 
+import com.alfgoto.rune.content.blueprints.CoreBlueprintsModule;
 import com.alfgoto.rune.content.items.CoreItemsModule;
 import com.alfgoto.rune.content.items.ExcavationArmorModule;
 import com.alfgoto.rune.content.jobs.CoreJobsModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.gameplay.blueprints.Blueprint;
+import com.alfgoto.rune.gameplay.blueprints.Blueprints;
+import com.alfgoto.rune.gameplay.blueprints.BlueprintsModule;
 import com.alfgoto.rune.gameplay.crafting.CraftingModule;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.Ingredient;
@@ -18,7 +22,7 @@ import java.util.Set;
 import org.bukkit.Material;
 
 /**
- * Recipes of the Common Excavation armor (Excavation 3). Common pieces need no Find. The grid layouts and the
+ * Recipes of the Excavation armor (Trove). Common pieces (Excavation 3) need no Find. The grid layouts and the
  * extra ingredients are not in docs; they are small decisions (leather plus flint, clay, string).
  */
 @AutoService(RuneModule.class)
@@ -27,7 +31,12 @@ public final class ExcavationArmorCraftingModule implements RuneModule {
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(
-                CraftingModule.class, CoreItemsModule.class, ExcavationArmorModule.class, CoreJobsModule.class);
+                CraftingModule.class,
+                CoreItemsModule.class,
+                ExcavationArmorModule.class,
+                CoreJobsModule.class,
+                BlueprintsModule.class,
+                CoreBlueprintsModule.class);
     }
 
     @Override
@@ -67,6 +76,32 @@ public final class ExcavationArmorCraftingModule implements RuneModule {
         epic(book, excavation, "telluric_cuirass", "geologists_cuirass", plate, block);
         epic(book, excavation, "telluric_leggings", "geologists_leggings", plate, block);
         epic(book, excavation, "telluric_boots", "geologists_boots", plate, block);
+
+        // Legendary (Blueprint required): the Epic piece + Legendary Core + 2 netherite blocks + one Find. The grid and
+        // the Finds are small decisions. The Blueprint id is the recipe id.
+        Ingredient core = Ingredient.rune("legendary_core");
+        Ingredient netherite = Ingredient.vanilla(Material.NETHERITE_BLOCK);
+        Blueprints blueprints = ctx.get(Blueprints.class);
+        legendary(book, blueprints, excavation, "crown_of_the_deep_earth", "telluric_helm", "fossil", core, netherite);
+        legendary(
+                book, blueprints, excavation, "heart_of_the_earth", "telluric_cuirass", "crystallized_soul", core,
+                netherite);
+        legendary(book, blueprints, excavation, "dune_stride", "telluric_leggings", "fulgurite", core, netherite);
+        legendary(book, blueprints, excavation, "sand_step", "telluric_boots", "seashell", core, netherite);
+    }
+
+    private static void legendary(
+            RecipeBook book,
+            Blueprints blueprints,
+            Job job,
+            String id,
+            String previous,
+            String find,
+            Ingredient core,
+            Ingredient netherite) {
+        book.register(CraftingRecipe.blueprint(id, job, id, 1, List.of("NPN", "CF "), Map.of(
+                'N', netherite, 'P', Ingredient.rune(previous), 'C', core, 'F', Ingredient.rune(find))));
+        blueprints.register(new Blueprint(id));
     }
 
     private static void epic(

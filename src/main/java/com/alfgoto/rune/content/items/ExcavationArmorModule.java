@@ -20,9 +20,9 @@ import java.util.Locale;
 import java.util.Set;
 
 /**
- * The Common Excavation armor with the Trove Trait (docs/jobs/excavation.md). Each piece's Trait values come
+ * The Excavation armor with the Trove Trait (docs/jobs/excavation.md). Each piece's Trait values come
  * from {@code armor.trove} in config.yml and follow the {@code trove} Scale. Capacity is the Rarity's, with no
- * Trait modifier. Legendary comes in later tickets.
+ * Trait modifier.
  */
 @AutoService(RuneModule.class)
 public final class ExcavationArmorModule implements RuneModule {
@@ -54,6 +54,10 @@ public final class ExcavationArmorModule implements RuneModule {
         piece(items, config, trove, "telluric_cuirass", Rarity.EPIC, ArmorKind.CHESTPLATE);
         piece(items, config, trove, "telluric_leggings", Rarity.EPIC, ArmorKind.LEGGINGS);
         piece(items, config, trove, "telluric_boots", Rarity.EPIC, ArmorKind.BOOTS);
+        piece(items, config, trove, "crown_of_the_deep_earth", Rarity.LEGENDARY, ArmorKind.HELMET);
+        piece(items, config, trove, "heart_of_the_earth", Rarity.LEGENDARY, ArmorKind.CHESTPLATE);
+        piece(items, config, trove, "dune_stride", Rarity.LEGENDARY, ArmorKind.LEGGINGS);
+        piece(items, config, trove, "sand_step", Rarity.LEGENDARY, ArmorKind.BOOTS);
     }
 
     private static void piece(

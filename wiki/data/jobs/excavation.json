@@ -886,6 +886,11 @@
       "level": 30,
       "unlocks": [
         {
+          "id": "heart_of_the_earth",
+          "kind": "blueprint",
+          "name": "Heart of the Earth"
+        },
+        {
           "id": "epic",
           "kind": "milestone_cache",
           "name": "Epic"

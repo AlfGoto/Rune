@@ -53,5 +53,10 @@
       "name": "Geologist's Helm"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "crown_of_the_deep_earth",
+      "name": "Crown of the Deep Earth"
+    }
+  ]
 }

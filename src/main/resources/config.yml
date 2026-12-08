@@ -333,6 +333,7 @@ blueprints:
       30: heart_of_the_mountain
     excavation:
       22: telluric_spade
+      30: heart_of_the_earth
     woodcutting:
       22: elder_axe
       30: elders_bark
@@ -360,6 +361,10 @@ structure-loot:
   - {table: "minecraft:chests/underwater_ruin_small", item: tidecarver, chance: 0.01, job: excavation, min-level: 25}
   - {table: "minecraft:chests/underwater_ruin_big", item: tidecarver, chance: 0.02, job: excavation, min-level: 25}
   - {table: "rune:quests/excavation", item: tidecarver, chance: 0.02, job: excavation, min-level: 25}
+  # Legendary Trove armor Blueprints. Dune Stride has no chest: it is a rare Excavation Quest reward.
+  - {table: "minecraft:chests/desert_pyramid", blueprint: crown_of_the_deep_earth, chance: 0.03, job: excavation, min-level: 20}
+  - {table: "minecraft:chests/underwater_ruin_small", blueprint: sand_step, chance: 0.02, job: excavation, min-level: 20}
+  - {table: "minecraft:chests/underwater_ruin_big", blueprint: sand_step, chance: 0.04, job: excavation, min-level: 20}
   # Excavation Relics: desert pyramid chests, and Legendary Excavation Quests (docs/jobs/excavation.md)
   - {table: "minecraft:chests/desert_pyramid", item: sandworm, chance: 0.02, job: excavation, min-level: 25}
   - {table: "rune:quests/excavation", item: sandworm, chance: 0.01, job: excavation, min-level: 25}

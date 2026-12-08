@@ -53,5 +53,10 @@
       "name": "Geologist's Boots"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "sand_step",
+      "name": "Sand Step"
+    }
+  ]
 }

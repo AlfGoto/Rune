@@ -53,5 +53,10 @@
       "name": "Geologist's Cuirass"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "heart_of_the_earth",
+      "name": "Heart of the Earth"
+    }
+  ]
 }

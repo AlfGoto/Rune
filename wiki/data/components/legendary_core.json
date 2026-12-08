@@ -49,6 +49,10 @@
       "name": "Briseroc"
     },
     {
+      "id": "crown_of_the_deep_earth",
+      "name": "Crown of the Deep Earth"
+    },
+    {
       "id": "crown_of_the_depths",
       "name": "Crown of the Depths"
     },
@@ -59,6 +63,10 @@
     {
       "id": "demeters_hoe",
       "name": "Demeter's Hoe"
+    },
+    {
+      "id": "dune_stride",
+      "name": "Dune Stride"
     },
     {
       "id": "elder_axe",
@@ -77,6 +85,10 @@
       "name": "Grovewarden"
     },
     {
+      "id": "heart_of_the_earth",
+      "name": "Heart of the Earth"
+    },
+    {
       "id": "heart_of_the_mountain",
       "name": "Heart of the Mountain"
     },
@@ -91,6 +103,10 @@
     {
       "id": "roots_of_the_world",
       "name": "Roots of the World"
+    },
+    {
+      "id": "sand_step",
+      "name": "Sand Step"
     },
     {
       "id": "stags_hooves",
