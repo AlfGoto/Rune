@@ -54,7 +54,6 @@ public final class EdenModule implements RuneModule {
         double cooldown = config.traitNumber(ID, "cooldown_seconds", 15);
         double aura = config.traitNumber(ID, "aura_radius", 8);
         double magnet = config.traitNumber("harvest_moon", "magnet_radius", 4);
-        int interval = (int) Math.max(1, config.traitNumber("verdant_heart", "interval_seconds", 10));
         ItemRegistry items = ctx.get(ItemRegistry.class);
         items.register(RuneItem.tool(ID, Rarity.LEGENDARY, ToolKind.HOE, ID,
                 ToolSpec.DEFAULT.withTrait(ID, 0,
@@ -66,7 +65,6 @@ public final class EdenModule implements RuneModule {
                         .described("radius", radius)
                         .described("cooldown", cooldown)
                         .described("aura", aura)
-                        .described("seconds", interval)
                         .withParticles(RelicLooks.EDEN)));
 
         ctx.get(RecipeBook.class).register(new CraftingRecipe(ID,

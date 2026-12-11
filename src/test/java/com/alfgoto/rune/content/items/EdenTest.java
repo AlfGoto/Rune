@@ -1,6 +1,7 @@
 package com.alfgoto.rune.content.items;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import com.alfgoto.rune.RunePlugin;
@@ -43,14 +44,14 @@ class EdenTest {
         assertEquals(Rarity.LEGENDARY, items.get("eden").rarity());
         var recipe = book.find("eden").orElseThrow();
         assertEquals("farming", recipe.job().id());
-        assertEquals(false, recipe.blueprint());
+        assertFalse(recipe.blueprint());
         assertEquals("harvest_moon", recipe.ingredients().get('M').itemId());
         assertEquals("verdant_heart", recipe.ingredients().get('V').itemId());
         assertNotNull(server.getRecipe(book.key("eden")));
     }
 
     @Test
-    void bothEffectsAtTheBiggerRadius() {
+    void fullTraitValues() {
         ItemStack eden = items.create(items.get("eden"), 1);
         var sources = loadout.sources(eden);
         assertEquals(16, Stacking.total(HarvestMoonModule.EFFECT_ID, sources));

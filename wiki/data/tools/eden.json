@@ -61,7 +61,7 @@
   "speed": 12,
   "toolType": "hoe",
   "trait": {
-    "description": "Harvests 16 blocks, 15 s; grows crops 8 blocks",
+    "description": "Harvests crops within 16 blocks (15 s), grows 8",
     "id": "eden",
     "name": "Right-click: harvests and replants every mature crop around you, drops go to your inventory · while held, crops around you grow by themselves (reduced XP)"
   },
