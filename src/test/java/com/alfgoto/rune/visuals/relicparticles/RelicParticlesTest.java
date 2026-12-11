@@ -24,6 +24,7 @@ class RelicParticlesTest {
     static final List<String> RELICS = List.of(
             "warden_pickaxe",
             "starbreaker",
+            "harvest_moon",
             "worldheart",
             "sandworm",
             "timberfall",

@@ -141,6 +141,8 @@ Only for players at Farming Level 25+. Each also drops, ultra-rarely, from Legen
 | Harvest Moon / Lune des moissons | Right-click: harvests every mature crop in radius 12 and replants it, drops go to the inventory; cooldown 30 s | Village chests (any village) |
 | Verdant Heart / Cœur verdoyant | While held, every 10 s all crops within radius 5 grow +1 stage (×0.25 XP); no cooldown | Jungle temple chests: 2% per chest, Farming 25+ (`structure-loot` in `config.yml`) |
 
+**Harvest Moon built (issue #401)**: `content.items.HarvestMoonModule` + `HarvestMoonListener`, config `traits.harvest_moon` (radius 12, cooldown 30 s, height 3 up/down, max 1500 blocks, magnet radius 4). Trait bindings: `harvest_moon` (value = radius), `harvest_moon_cooldown` (value = seconds; Eden reuses both), built-in `replant` (one seed each from the inventory) and `magnet`. It uses the Harvest Wave scan and `AreaHarvest`. A click with nothing to harvest costs no cooldown; sneaking = plain hoe. Village chests: all 16 village tables, **1% each** (Claude's call, tunable), Farming 25+, `structure-loot` in `config.yml`. No Quest source yet.
+
 ### Fused Relic
 | Fused Relic (EN / FR) | Made from | Trait |
 |---|---|---|

@@ -196,6 +196,8 @@
   "rune.item.redstone_pickaxe": "Redstone Pickaxe",
   "rune.item.breeze_axe": "Breeze Axe",
   "rune.item.reapers_hoe": "Reaper's Hoe",
+  "rune.item.harvest_moon": "Harvest Moon",
+  "rune.trait.harvest_moon": "Right-click: harvests and replants every mature crop around you, drops go to your inventory",
   "rune.item.verdant_heart": "Verdant Heart",
   "rune.trait.verdant_heart": "While held, crops around you grow by themselves (reduced XP)",
   "rune.item.sirocco_shovel": "Sirocco Shovel",

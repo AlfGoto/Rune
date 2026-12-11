@@ -403,6 +403,23 @@ structure-loot:
   - {table: "minecraft:chests/abandoned_camp_common_chest", item: creaking_axe, chance: 0.0005, job: woodcutting, min-level: 25, structure: abandoned_camp_pale_garden}
   # Verdant Heart (Farming Relic): jungle temple chests (docs/jobs/farming.md)
   - {table: "minecraft:chests/jungle_temple", item: verdant_heart, chance: 0.02, job: farming, min-level: 25}
+  # Harvest Moon (Farming Relic): every village chest (16 tables, 1% each)
+  - {table: "minecraft:chests/village/village_plains_house", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_taiga_house", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_savanna_house", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_snowy_house", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_desert_house", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_weaponsmith", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_toolsmith", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_cartographer", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_mason", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_shepherd", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_butcher", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_fletcher", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_fisher", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_tannery", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_temple", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_armorer", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
   # Test entries: no vanilla chest uses this key, so only /rune debug loot-chest rune:test_chest gives them.
   - {table: "rune:test_chest", item: test_item, chance: 1.0, job: mining, min-level: 25}
   - {table: "rune:test_chest", blueprint: test_blueprint, chance: 1.0, job: mining, min-level: 25}
@@ -835,6 +852,14 @@ traits:
     height: 2
     max_blocks: 400
     max_height: 3
+  # Harvest Moon (Farming Relic): right-click harvests every mature crop within radius blocks (height = blocks up
+  # and down, max_blocks = cap per use) and replants it; magnet_radius pulls the drops to the inventory
+  harvest_moon:
+    radius: 12
+    cooldown_seconds: 30
+    height: 3
+    max_blocks: 1500
+    magnet_radius: 4
   # Worldheart (Fused Relic): ping-radius = sonar radius in blocks around every ore the player mines,
   # seconds = how long that outline stays, pull-radius = range of the right-click that pulls outlined ores,
   # cooldown-seconds = time between two pulls (no cooldown when no outlined ore is in range)

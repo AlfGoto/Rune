@@ -1,0 +1,144 @@
+{
+  "capacity": 18,
+  "category": "relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "harvest_moon",
+  "job": "farming",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 2000,
+    "counts": "crops harvested",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Harvest Moon",
+  "rarity": "legendary",
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "hoe",
+  "trait": {
+    "description": "Harvests crops within 12 blocks, 30 s cooldown",
+    "id": "harvest_moon",
+    "name": "Right-click: harvests and replants every mature crop around you, drops go to your inventory"
+  },
+  "unlock": {
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/village/village_armorer",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/village/village_butcher",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/village/village_cartographer",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/village/village_desert_house",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/village/village_fisher",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/village/village_fletcher",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/village/village_mason",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/village/village_plains_house",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/village/village_savanna_house",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/village/village_shepherd",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/village/village_snowy_house",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/village/village_taiga_house",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/village/village_tannery",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/village/village_temple",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/village/village_toolsmith",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/village/village_weaponsmith",
+        "via": "chest"
+      }
+    ],
+    "type": "found"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}
