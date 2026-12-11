@@ -63,6 +63,7 @@
   "rune.trait.reapers_hoe.desc": "Jusqu'à {speed} % plus vite sur {blocks} cultures/blocs de houe",
   "rune.trait.harvest_moon.desc": "Récolte à {radius} blocs, recharge {cooldown} s",
   "rune.trait.verdant_heart.desc": "Cultures à {radius} blocs : +1 stade toutes les {seconds} s",
+  "rune.trait.eden.desc": "Récolte à {radius} blocs, {cooldown} s ; fait pousser à {aura} blocs",
   "rune.trait.sirocco_shovel.desc": "Jusqu'à {speed} % plus vite sur {blocks} blocs d'affilée",
   "rune.trait.tempest_axe.desc": "Abat jusqu'à {blocks} blocs, {extra} % d'usure en plus",
   "rune.trait.heartwood_axe.desc": "{sturdy} % d'usure en moins, coupe {slower} % plus lente",

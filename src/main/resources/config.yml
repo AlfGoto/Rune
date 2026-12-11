@@ -860,6 +860,13 @@ traits:
     height: 3
     max_blocks: 1500
     magnet_radius: 4
+  # Eden (Fused Relic): the Harvest Moon click at radius / cooldown_seconds, plus the Verdant Heart aura at
+  # aura_radius (the aura keeps verdant_heart.interval_seconds). height, max_blocks and magnet_radius come from
+  # harvest_moon
+  eden:
+    radius: 16
+    cooldown_seconds: 15
+    aura_radius: 8
   # Worldheart (Fused Relic): ping-radius = sonar radius in blocks around every ore the player mines,
   # seconds = how long that outline stays, pull-radius = range of the right-click that pulls outlined ores,
   # cooldown-seconds = time between two pulls (no cooldown when no outlined ore is in range)

@@ -148,6 +148,8 @@ Only for players at Farming Level 25+. Each also drops, ultra-rarely, from Legen
 |---|---|---|
 | Eden / Éden | Harvest Moon + Verdant Heart + extreme materials (no Blueprint) | Harvest Moon with radius 16 and cooldown 15 s + Verdant Heart's aura at radius 8 |
 
+**Eden built (issue #403)**: `content.items.EdenModule`, config `traits.eden` (radius 16, cooldown 15 s, aura radius 8). No code of its own: it declares the Harvest Moon bindings (`harvest_moon`, `harvest_moon_cooldown`, `replant`, `magnet`) and the Verdant Heart `verdant_aura` binding, and both Relics' listeners read them (height, max blocks and aura interval come from `traits.harvest_moon` / `traits.verdant_heart`). Recipe at Farming 25 (the Relic level), grid `NMN` / `CHC` / `BVB` (M Harvest Moon, V Verdant Heart, C Legendary Core, N netherite block, B beacon, H heavy core). Both Relics are consumed (Upgrade). The 3×3 grid has 9 cells, so **2 of the 4 netherite blocks and the enchanted golden apple are left out** (same trim as the Worldheart; Claude's call, tunable).
+
 ### Hoe recipes
 Components are shared with every Job (see `mining.md`). **No custom Find items: recipes use crops in compact form** (hay bales, melon blocks, pumpkins, dried kelp blocks, nether wart blocks), plus rare vanilla items. A crafting grid holds one item per cell, so "bulk" crops means these compact blocks (proposed by Claude, accepted 2026-11-29).
 
