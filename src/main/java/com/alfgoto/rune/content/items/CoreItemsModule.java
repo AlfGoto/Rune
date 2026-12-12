@@ -1,6 +1,5 @@
 package com.alfgoto.rune.content.items;
 
-import com.alfgoto.rune.foundations.config.ArmorConfig;
 import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.foundations.config.ToolConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
@@ -36,7 +35,7 @@ import java.util.Map;
 import java.util.Set;
 import org.bukkit.Material;
 
-/** Registers the core items into the ItemRegistry: test items (with the test axe), the Components and the first Mining armor. */
+/** Registers the core items into the ItemRegistry: test items (with the test axe), and the Components. */
 @AutoService(RuneModule.class)
 public final class CoreItemsModule implements RuneModule {
 
@@ -67,7 +66,6 @@ public final class CoreItemsModule implements RuneModule {
                         .described("slower", 20)));
         // Common helmet: leather protection, 1 slot, Capacity 3. Test item: keeps the test model.
         items.register(RuneItem.armor("test_helmet", Rarity.COMMON, "test_rune", ArmorSpec.of(ArmorKind.HELMET)));
-        miningArmor(items, ctx.config().armor());
         // The Rune Codex (soulbound, opens the menus). Model: assets/rune/items/rune_codex.json.
         items.register(new RuneItem(Codex.ID, Rarity.COMMON, Material.BOOK, Codex.ID));
         startPickaxes(items, ctx.config());
@@ -472,52 +470,6 @@ public final class CoreItemsModule implements RuneModule {
             spec = spec.described(value.getKey(), value.getValue());
         }
         items.register(RuneItem.tool(id, rarity, ToolKind.AXE, id, spec));
-    }
-
-    /**
-     * The Common and Uncommon Mining armor (docs/jobs/mining.md). Stats follow the Rarity. The Trait ids name
-     * the effect each slot gets, scaled by depth; the effects are not built yet. Each piece
-     * uses its own icon (textures v3).
-     */
-    private static void miningArmor(ItemRegistry registry, ArmorConfig armorConfig) {
-        MiningPieces items = new MiningPieces(registry, armorConfig);
-        armor(items, "miners_helmet", Rarity.COMMON, ArmorKind.HELMET, "mining_light_radius");
-        armor(items, "miners_vest", Rarity.COMMON, ArmorKind.CHESTPLATE, "mining_damage_reduction");
-        armor(items, "miners_trousers", Rarity.COMMON, ArmorKind.LEGGINGS, "mining_sneak_speed");
-        armor(items, "miners_boots", Rarity.COMMON, ArmorKind.BOOTS, "mining_fall_reduction");
-        armor(items, "cavers_helmet", Rarity.UNCOMMON, ArmorKind.HELMET, "mining_light_radius");
-        armor(items, "reinforced_chestplate", Rarity.UNCOMMON, ArmorKind.CHESTPLATE, "mining_damage_reduction");
-        armor(items, "cavers_leggings", Rarity.UNCOMMON, ArmorKind.LEGGINGS, "mining_sneak_speed");
-        armor(items, "cavers_boots", Rarity.UNCOMMON, ArmorKind.BOOTS, "mining_fall_reduction");
-        armor(items, "drillers_helm", Rarity.RARE, ArmorKind.HELMET, "mining_light_radius");
-        armor(items, "drillers_cuirass", Rarity.RARE, ArmorKind.CHESTPLATE, "mining_damage_reduction");
-        armor(items, "drillers_leggings", Rarity.RARE, ArmorKind.LEGGINGS, "mining_sneak_speed");
-        armor(items, "drillers_boots", Rarity.RARE, ArmorKind.BOOTS, "mining_fall_reduction");
-        armor(items, "abyssal_helm", Rarity.EPIC, ArmorKind.HELMET, "mining_light_radius");
-        armor(items, "abyssal_cuirass", Rarity.EPIC, ArmorKind.CHESTPLATE, "mining_damage_reduction");
-        armor(items, "abyssal_leggings", Rarity.EPIC, ArmorKind.LEGGINGS, "mining_sneak_speed");
-        armor(items, "abyssal_boots", Rarity.EPIC, ArmorKind.BOOTS, "mining_fall_reduction");
-        // Legendary: crafted with a Blueprint (CoreBlueprintsModule), no Job Level.
-        armor(items, "crown_of_the_depths", Rarity.LEGENDARY, ArmorKind.HELMET, "mining_light_radius");
-        armor(items, "heart_of_the_mountain", Rarity.LEGENDARY, ArmorKind.CHESTPLATE, "mining_damage_reduction");
-        armor(items, "roots_of_the_world", Rarity.LEGENDARY, ArmorKind.LEGGINGS, "mining_sneak_speed");
-        armor(items, "step_of_the_chasm", Rarity.LEGENDARY, ArmorKind.BOOTS, "mining_fall_reduction");
-    }
-
-    /** The registry and the depth line (config {@code armor.depth}) that the Mining armor Trait descriptions show. */
-    private record MiningPieces(ItemRegistry registry, ArmorConfig config) {}
-
-    private static void armor(MiningPieces items, String id, Rarity rarity, ArmorKind kind, String trait) {
-        // The worn layer is one per set: rune:<job>_<rarity>. All armor here is Mining.
-        String equipment = "rune:mining_" + rarity.name().toLowerCase(java.util.Locale.ROOT);
-        items.registry().register(RuneItem.armor(
-                id,
-                rarity,
-                id,
-                new ArmorSpec(kind, null, null, null, null, null, trait)
-                        .withEquipment(equipment)
-                        .described("top", items.config().depthTopY())
-                        .described("bottom", items.config().depthBottomY())));
     }
 
     private static void component(ItemRegistry items, String id, Rarity rarity) {

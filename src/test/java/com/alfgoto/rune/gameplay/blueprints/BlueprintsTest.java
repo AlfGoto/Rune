@@ -237,7 +237,6 @@ class BlueprintsTest {
         assertTrue(milestones.contains(new BlueprintConfig.Milestone("mining", 22, "briseroc")));
         assertTrue(milestones.contains(new BlueprintConfig.Milestone("woodcutting", 22, "elder_axe")));
         assertTrue(milestones.contains(new BlueprintConfig.Milestone("farming", 22, "horn_of_plenty")));
-        assertTrue(milestones.contains(new BlueprintConfig.Milestone("mining", 30, "heart_of_the_mountain")));
         assertTrue(milestones.contains(new BlueprintConfig.Milestone("woodcutting", 30, "elders_bark")));
     }
 

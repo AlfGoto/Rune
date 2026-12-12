@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "rune:item/blueprint/paper",
-    "layer1": "rune:item/blueprint/ink/step_of_the_chasm"
-  }
-}

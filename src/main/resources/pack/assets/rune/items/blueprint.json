@@ -19,24 +19,10 @@
         }
       },
       {
-        "when": "heart_of_the_mountain",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/heart_of_the_mountain"
-        }
-      },
-      {
         "when": "elders_bark",
         "model": {
           "type": "minecraft:model",
           "model": "rune:item/blueprint/elders_bark"
-        }
-      },
-      {
-        "when": "crown_of_the_depths",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/crown_of_the_depths"
         }
       },
       {
@@ -47,24 +33,10 @@
         }
       },
       {
-        "when": "roots_of_the_world",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/roots_of_the_world"
-        }
-      },
-      {
         "when": "treetop_stride",
         "model": {
           "type": "minecraft:model",
           "model": "rune:item/blueprint/treetop_stride"
-        }
-      },
-      {
-        "when": "step_of_the_chasm",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/step_of_the_chasm"
         }
       },
       {
