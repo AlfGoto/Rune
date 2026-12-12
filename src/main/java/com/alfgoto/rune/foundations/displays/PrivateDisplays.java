@@ -40,6 +40,9 @@ public final class PrivateDisplays {
     public interface Handle {
         /** Removes it now. Does nothing if already removed. */
         void remove();
+
+        /** True once removed, by the owner of the handle or by the service (quit, chunk unload, stop). */
+        boolean isRemoved();
     }
 
     /** A display shown to one player, and the way to remove it. */
@@ -47,6 +50,11 @@ public final class PrivateDisplays {
         @Override
         public void remove() {
             handle.remove();
+        }
+
+        @Override
+        public boolean isRemoved() {
+            return handle.isRemoved();
         }
     }
 
@@ -115,17 +123,20 @@ public final class PrivateDisplays {
 
     /** Removes everything that sits in an unloading chunk. */
     public void clearChunk(Chunk chunk) {
+        List<Item> inChunk = new ArrayList<>();
         for (Set<Item> owned : items.values()) {
-            for (Item item : new ArrayList<>(owned)) {
+            for (Item item : owned) {
                 Location l = item.where.get();
                 if (l.getWorld() != null
                         && l.getWorld().equals(chunk.getWorld())
                         && (l.getBlockX() >> 4) == chunk.getX()
                         && (l.getBlockZ() >> 4) == chunk.getZ()) {
-                    item.remove();
+                    inChunk.add(item);
                 }
             }
         }
+        // Removing edits the maps, so it happens after the loops.
+        inChunk.forEach(Item::remove);
     }
 
     /** Number of things a player currently sees from this service. */
@@ -158,6 +169,11 @@ public final class PrivateDisplays {
             this.where = where;
             this.cleanup = cleanup;
             this.ownerSet = ownerSet;
+        }
+
+        @Override
+        public boolean isRemoved() {
+            return removed;
         }
 
         @Override

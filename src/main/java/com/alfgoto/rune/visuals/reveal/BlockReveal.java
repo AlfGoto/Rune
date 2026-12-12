@@ -67,6 +67,12 @@ public final class BlockReveal {
         for (Block block : blocks) {
             BlockKey key = BlockKey.of(block);
             Entry existing = shown.get(key);
+            if (existing != null && existing.display.isRemoved()) {
+                // Removed by the service (chunk unload): respawn it.
+                release(existing.reveal, key);
+                shown.remove(key);
+                existing = null;
+            }
             if (existing == null) {
                 shown.put(key, new Entry(spawn(player, block, color), reveal));
                 reveal.keys.add(key);
