@@ -1,11 +1,9 @@
 package com.alfgoto.rune.gameplay.runes;
 
-import org.bukkit.inventory.ItemStack;
-
 /**
  * Shortens the cooldown of a tool's active skills (the Recharge Rune and any Trait that gives
  * {@link #EFFECT_ID}). The stacked reduction is clamped to {@link #MAX_PERCENT}, so no source can bring a cooldown
- * to 0. It is applied when a cooldown starts, with the Loadout of that moment.
+ * to 0. It is applied by {@link CooldownService} when a cooldown starts.
  */
 public final class Cooldowns {
 
@@ -21,10 +19,5 @@ public final class Cooldowns {
     public static double reduce(double seconds, double percent) {
         double clamped = Math.max(0, Math.min(MAX_PERCENT, percent));
         return seconds * (1 - clamped / 100);
-    }
-
-    /** {@code seconds} shortened by the cooldown reduction installed on {@code tool}. */
-    public static double reduced(double seconds, ToolLoadout loadout, ItemStack tool) {
-        return reduce(seconds, loadout.total(tool, EFFECT_ID));
     }
 }

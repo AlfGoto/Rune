@@ -5,24 +5,20 @@ import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.drops.DropPipeline;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.TunnelScan;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 import java.util.function.Predicate;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
@@ -40,20 +36,23 @@ final class SandwormListener implements Listener {
     /** The Rift Trait flag (Fused Relic): the same tunnel, 5x5 and longer. */
     static final String RIFT_ID = "rift";
 
+    private static final String COOLDOWN_KEY = "trait:sandworm";
+
     private final ItemRegistry items;
     private final ToolLoadout loadout;
     private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
     private final int length;
-    private final long cooldownMillis;
+    private final double cooldownSeconds;
     private final int riftLength;
-    private final long riftCooldownMillis;
-    private final Map<UUID, Long> readyAt = new HashMap<>();
+    private final double riftCooldownSeconds;
+    private final CooldownService cooldowns;
     private final DropPipeline pipeline;
 
     SandwormListener(
             ItemRegistry items,
             ToolLoadout loadout,
+            CooldownService cooldowns,
             BlockBreaker multiBreak,
             DropPipeline pipeline,
             Predicate<ItemStack> isBroken,
@@ -67,9 +66,10 @@ final class SandwormListener implements Listener {
         this.pipeline = pipeline;
         this.isBroken = isBroken;
         this.length = length;
-        this.cooldownMillis = Math.round(cooldownSeconds * 1000);
+        this.cooldowns = cooldowns;
+        this.cooldownSeconds = cooldownSeconds;
         this.riftLength = riftLength;
-        this.riftCooldownMillis = Math.round(riftCooldownSeconds * 1000);
+        this.riftCooldownSeconds = riftCooldownSeconds;
     }
 
     /** Whether the tool is a Rift: its tunnel is 5x5 and longer. */
@@ -85,27 +85,13 @@ final class SandwormListener implements Listener {
     }
 
     @EventHandler
-    public void onQuit(PlayerQuitEvent event) {
-        readyAt.remove(event.getPlayer().getUniqueId());
-    }
-
-    @EventHandler
     public void onClick(RuneClickEvent event) {
         ItemStack tool = event.item();
         Player player = event.player();
         if (event.click() != ClickType.RIGHT || !hasTunnel(player, tool)) {
             return;
         }
-        long now = System.currentTimeMillis();
-        long ready = readyAt.getOrDefault(player.getUniqueId(), 0L);
-        if (ready > now) {
-            double secondsLeft = Math.ceil((ready - now) / 100.0) / 10.0;
-            items.of(tool).ifPresent(item -> player.sendActionBar(Component.translatable(
-                            "rune.feedback.active_cooldown",
-                            "%s is recharging: %ss",
-                            Component.translatable(item.translationKey(), item.fallbackName()),
-                            Component.text(String.valueOf(secondsLeft)))
-                    .color(NamedTextColor.RED)));
+        if (cooldowns.blocked(player, COOLDOWN_KEY, tool)) {
             return;
         }
         boolean rift = isRift(player, tool);
@@ -113,7 +99,8 @@ final class SandwormListener implements Listener {
         if (tunnel.isEmpty()) {
             return; // nothing to dig: no cooldown
         }
-        readyAt.put(player.getUniqueId(), now + (rift ? riftCooldownMillis : cooldownMillis));
+        // Recharge applies here too (it was missing: D5).
+        cooldowns.start(player, COOLDOWN_KEY, rift ? riftCooldownSeconds : cooldownSeconds);
         // The drops of the tunnel go to the inventory (Route stage of the DropPipeline).
         pipeline.withInventoryRoute(player, () ->
                 multiBreak.breakAll(player, tunnel, held -> items.of(held).isPresent() && !isBroken.test(held)));

@@ -2,6 +2,7 @@ package com.alfgoto.rune.visuals.feedback;
 
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobsModule;
 import com.alfgoto.rune.gameplay.quests.QuestsModule;
@@ -19,6 +20,7 @@ public final class FeedbackModule implements RuneModule {
     public void enable(RuneContext ctx) {
         ctx.get(JobProgress.class).addListener(new XpFeedback());
         ctx.get(ActiveRunes.class).addListener(new ActiveRuneFeedback());
+        ctx.listen(new CooldownFeedback(ctx.get(ItemRegistry.class)));
         ctx.listen(new QuestFeedback());
         ctx.listen(new EffectFeedback());
     }

@@ -7,20 +7,15 @@ import com.alfgoto.rune.foundations.triggers.ClickType;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.Cooldowns;
+import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.woodcutting.RelicTraits;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
 import java.util.function.Predicate;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Tag;
 import org.bukkit.World;
@@ -29,7 +24,6 @@ import org.bukkit.entity.EvokerFangs;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
@@ -46,6 +40,8 @@ final class FangWaveListener implements Listener {
     /** Logs are searched from this far below the player to {@code range} above. */
     private static final int BELOW = 2;
 
+    private static final String COOLDOWN_KEY = "trait:fang_wave";
+
     private final Plugin plugin;
     private final ItemRegistry items;
     private final ToolLoadout loadout;
@@ -58,12 +54,13 @@ final class FangWaveListener implements Listener {
     private final int treeCap;
     private final int maxBlocks;
     private final double cooldownSeconds;
-    private final Map<UUID, Long> readyAt = new HashMap<>();
+    private final CooldownService cooldowns;
 
     FangWaveListener(
             Plugin plugin,
             ItemRegistry items,
             ToolLoadout loadout,
+            CooldownService cooldowns,
             BlockTracker tracker,
             TreeScan scan,
             BlockBreaker multiBreak,
@@ -76,6 +73,7 @@ final class FangWaveListener implements Listener {
         this.plugin = plugin;
         this.items = items;
         this.loadout = loadout;
+        this.cooldowns = cooldowns;
         this.tracker = tracker;
         this.scan = scan;
         this.multiBreak = multiBreak;
@@ -88,11 +86,6 @@ final class FangWaveListener implements Listener {
     }
 
     @EventHandler
-    public void onQuit(PlayerQuitEvent event) {
-        readyAt.remove(event.getPlayer().getUniqueId());
-    }
-
-    @EventHandler
     public void onClick(RuneClickEvent event) {
         ItemStack tool = event.item();
         Player player = event.player();
@@ -102,20 +95,10 @@ final class FangWaveListener implements Listener {
         if (Stacking.total(RelicTraits.FANG_WAVE, loadout.sources(tool, player)) <= 0) {
             return;
         }
-        long now = System.currentTimeMillis();
-        long ready = readyAt.getOrDefault(player.getUniqueId(), 0L);
-        if (ready > now) {
-            double secondsLeft = Math.ceil((ready - now) / 100.0) / 10.0;
-            items.of(tool).ifPresent(item -> player.sendActionBar(Component.translatable(
-                            "rune.feedback.active_cooldown",
-                            "%s is recharging: %ss",
-                            Component.translatable(item.translationKey(), item.fallbackName()),
-                            Component.text(String.valueOf(secondsLeft)))
-                    .color(NamedTextColor.RED)));
+        if (cooldowns.blocked(player, COOLDOWN_KEY, tool)) {
             return;
         }
-        readyAt.put(
-                player.getUniqueId(), now + Math.round(Cooldowns.reduced(cooldownSeconds, loadout, tool) * 1000));
+        cooldowns.start(player, COOLDOWN_KEY, cooldownSeconds);
         Vector direction = player.getEyeLocation().getDirection().setY(0);
         if (direction.lengthSquared() < 1.0E-6) {
             direction = player.getLocation().getDirection().setY(0);

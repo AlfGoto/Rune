@@ -13,6 +13,7 @@ import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
+import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
@@ -60,6 +61,7 @@ public final class RelicsModule implements RuneModule {
                 ctx.plugin(),
                 items,
                 loadout,
+                ctx.get(CooldownService.class),
                 tracker,
                 scan,
                 multiBreak,
@@ -71,6 +73,7 @@ public final class RelicsModule implements RuneModule {
                 ctx.plugin(),
                 items,
                 loadout,
+                ctx.get(CooldownService.class),
                 tracker,
                 scan,
                 multiBreak,
