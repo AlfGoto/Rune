@@ -93,7 +93,7 @@ public final class BlockBreaker implements Listener {
 
     private int blocksPerTick = Integer.MAX_VALUE; // the real value is area.blocks-per-tick (config.yml)
 
-    private int left = Integer.MAX_VALUE;
+    private int budget = Integer.MAX_VALUE;
 
     private boolean draining;
 
@@ -125,12 +125,12 @@ public final class BlockBreaker implements Listener {
     /** Sets the server-wide budget (blocks broken per tick, at least 1). */
     public void setBlocksPerTick(int blocksPerTick) {
         this.blocksPerTick = Math.max(1, blocksPerTick);
-        this.left = Math.min(left, this.blocksPerTick);
+        this.budget = Math.min(budget,this.blocksPerTick);
     }
 
     /** Starts a new tick: refills the budget and breaks what was waiting. Call once per server tick. */
     public void tick() {
-        left = blocksPerTick;
+        budget = blocksPerTick;
         drain();
     }
 
@@ -190,7 +190,7 @@ public final class BlockBreaker implements Listener {
         }
         draining = true;
         try {
-            while (left > 0 && !queue.isEmpty()) {
+            while (budget > 0 && !queue.isEmpty()) {
                 BreakQueue entry = queue.poll();
                 if (step(entry)) {
                     queue.add(entry);
@@ -217,7 +217,7 @@ public final class BlockBreaker implements Listener {
             if (block.getType().isAir() || (options.harvestCheck() && !harvestable.test(block, tool))) {
                 continue;
             }
-            left--;
+            budget--;
             if (options.cause() == BreakCause.TOOL) {
                 breakOne(player, block, options.noDurability());
             } else {
