@@ -51,7 +51,7 @@ class IndestructibleItemsTest {
         RunePlugin plugin = MockBukkit.load(RunePlugin.class);
         ItemRegistry items = new ItemRegistry(plugin);
         RuneRegistry runes = new RuneRegistry(plugin, items, new CapacityCost(RuneConfig.defaults()));
-        Effect<?> effect = Effect.builder("test_effect", EffectTriggers.BLOCK_BREAK).does(context -> {});
+        Effect<?> effect = Effect.named("test_effect");
         Rune testRune = runes.register(new Rune(
                 new RuneItem("indestructible_rune", Rarity.COMMON, Material.PAPER, "test_rune"),
                 effect.with(5, 5),

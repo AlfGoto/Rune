@@ -47,7 +47,7 @@ class CooldownServiceTest {
         items = new ItemRegistry(plugin, ToolConfig.defaults());
         RuneRegistry runes = new RuneRegistry(plugin, items, new CapacityCost(RuneConfig.defaults()));
         loadout = new ToolLoadout(plugin, items, runes);
-        Effect<?> effect = Effect.builder(Cooldowns.EFFECT_ID, EffectTriggers.BLOCK_BREAK).does(context -> {});
+        Effect<?> effect = Effect.named(Cooldowns.EFFECT_ID);
         recharge = runes.register(new Rune(
                 new RuneItem("recharge", Rarity.COMMON, Material.PAPER, "test_rune"),
                 effect.with(8, 8, 5),

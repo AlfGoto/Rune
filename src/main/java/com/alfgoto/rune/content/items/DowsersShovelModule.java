@@ -2,7 +2,6 @@ package com.alfgoto.rune.content.items;
 
 import com.alfgoto.rune.content.finds.ExcavationFindsModule;
 import com.alfgoto.rune.content.jobs.CoreJobsModule;
-import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.blocktracking.BlockTrackingModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
@@ -10,8 +9,7 @@ import com.alfgoto.rune.gameplay.crafting.CraftingModule;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.Ingredient;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
-import com.alfgoto.rune.gameplay.finds.FindChance;
-import com.alfgoto.rune.gameplay.finds.FindRegistry;
+import com.alfgoto.rune.gameplay.finds.FindEngine;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
@@ -20,7 +18,6 @@ import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
-import com.alfgoto.rune.gameplay.playerrunes.PlayerEffects;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerRunesModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
@@ -79,9 +76,7 @@ public final class DowsersShovelModule implements RuneModule {
                 ctx.plugin(),
                 items,
                 loadout,
-                ctx.get(FindRegistry.class),
-                new FindChance(loadout, ctx.get(PlayerEffects.class)),
-                ctx.get(BlockTracker.class),
+                ctx.get(FindEngine.class),
                 ctx.get(BrokenToolListener.class)::isBroken,
                 interval,
                 glow).start();

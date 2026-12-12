@@ -34,7 +34,7 @@ class RunesTest {
     private PlayerMock player;
 
     private static EffectBinding<?> binding(Integer maxRank) {
-        Effect<?> effect = Effect.builder("test_effect", EffectTriggers.BLOCK_BREAK).does(context -> {});
+        Effect<?> effect = Effect.named("test_effect");
         return maxRank == null ? effect.with(5, 5) : effect.with(5, 5, maxRank);
     }
 

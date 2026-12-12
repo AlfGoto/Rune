@@ -52,7 +52,7 @@ class TraitTest {
     }
 
     private Rune rune(String id, double perRank, Fit... fits) {
-        Effect<?> effect = Effect.builder(id, EffectTriggers.BLOCK_BREAK).does(context -> {});
+        Effect<?> effect = Effect.named(id);
         return runes.register(new Rune(
                 new RuneItem(id, Rarity.COMMON, Material.PAPER, "test_rune"), effect.with(perRank, perRank, 5), Set.of(fits)));
     }

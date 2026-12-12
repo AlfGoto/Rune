@@ -243,7 +243,7 @@ Numbers are the line numbers of Alfred's list.
 - Area: 3×3 → 5×5 → 7×7 → 9×9. **Cooldown fixed and short (~3 s)**, it does not grow with Rank.
 - Follows "sneaking = plain tool" (no fire while sneaking).
 
-### D27. Light Step and Capacity Cost overrides (Q23, 2026-12-12)
+### D27. Light Step and Capacity Cost overrides (Q23, 2026-12-12) ***(built: mechanism only, Light Step not built)***
 - **Light Step** (FR: Pas léger): boots Armor Rune, **Epic**, Max Rank 1. Jumping or landing on farmland never tramples it.
 - **Capacity Cost override:** a Rune can set its own Capacity Cost instead of "Rarity base + 1 per Rank". Light Step costs **1**. Use it only for pure utility Runes that are not strong (Alfred: "just really useful for a farmer").
 
@@ -309,7 +309,7 @@ Numbers are the line numbers of Alfred's list.
 
 - ❌ **Treasure Nose** (more Find chance) is dropped: not fun, too passive.
 
-### D36. Where Allay Runes go (Q32, 2026-12-12)
+### D36. Where Allay Runes go (Q32, 2026-12-12) ***(built: `RuneLook` hook only)***
 - An Allay Rune fits **the player, an armor piece or a tool, depending on the Rune** (its Fits, like any Rune).
 - **There is one Allay per player.** It appears while at least one Allay Rune is active and leaves when none is: a Player Rune is always active, an Armor Rune while the piece is worn, a Tool Rune while the tool is in the main hand.
 - The Allay does the effects of **all** active Allay Runes at once (one Allay, not one per Rune).
@@ -368,7 +368,7 @@ Not adopted: a full-moon bonus to the Danger Level (proposed, not chosen).
 ### D44. Broken armor gives no effects (audit Q2, 2026-12-12)
 - A Broken Rune Armor piece gives **no Rune and no Trait effects** (and no protection), like a Broken tool. It keeps its Runes.
 
-### D45. Effects are named values (audit Q3, 2026-12-12)
+### D45. Effects are named values (audit Q3, 2026-12-12) ***(built)***
 - **Passive Runes and Traits are named values** (effect id + value per Rank) read by the system that needs them (drops, speed, protection…).
 - **Trigger / Condition stay only for Active Runes.** No more empty Effects registered as a name.
 - ADR 0002 is amended to say this (when the Rune builder, audit F11, is built).

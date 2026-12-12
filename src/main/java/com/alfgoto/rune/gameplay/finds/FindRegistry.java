@@ -21,11 +21,16 @@ public final class FindRegistry {
         return finds.containsKey(id);
     }
 
-    /** The Finds a block of this type in this biome can drop. */
+    /** The {@link FindSource#BLOCK} Finds a block of this type in this biome can drop. */
     public List<FindDef> candidates(Material block, String biome, int y) {
+        return candidates(FindSource.BLOCK, block, biome, y);
+    }
+
+    /** The Finds of this source that a block of this type in this biome can drop. */
+    public List<FindDef> candidates(FindSource source, Material block, String biome, int y) {
         List<FindDef> result = new ArrayList<>();
         for (FindDef def : finds.values()) {
-            if (def.accepts(block, biome, y)) {
+            if (def.source() == source && def.accepts(block, biome, y)) {
                 result.add(def);
             }
         }

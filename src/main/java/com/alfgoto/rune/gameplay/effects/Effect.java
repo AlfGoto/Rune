@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.effects;
 
 import com.alfgoto.rune.foundations.registry.Identified;
+import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -26,6 +27,17 @@ public final class Effect<E> implements Identified {
 
     public static <E> Builder<E> builder(String id, Trigger<E> trigger) {
         return new Builder<>(id, trigger);
+    }
+
+    /**
+     * A passive Effect: a named value with nothing to run (D45). The system that needs the value (drops, speed,
+     * protection...) reads it by this id. Passive Runes and Traits use this, never an empty action.
+     */
+    public static Effect<RuneBlockBreakEvent> named(String id) {
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("Effect id must not be blank");
+        }
+        return new Effect<>(id, EffectTriggers.BLOCK_BREAK, List.of(), EffectAction.nothing());
     }
 
     @Override

@@ -67,7 +67,7 @@ class LoadoutGuardTest {
     }
 
     private Rune passive() {
-        Effect<?> effect = Effect.builder("guarded", EffectTriggers.BLOCK_BREAK).does(context -> {});
+        Effect<?> effect = Effect.named("guarded");
         return runes.register(new Rune(
                 new RuneItem("guarded", Rarity.COMMON, Material.PAPER, "test_rune"),
                 effect.with(10, 10),

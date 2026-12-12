@@ -100,7 +100,8 @@ public final class Triggers implements Listener {
         this.mayMultiply = rule;
     }
 
-    private BlockOrigin snapshot(Block block) {
+    /** How a block came to be right now: its tags and the one drop-multiplier rule. */
+    public BlockOrigin snapshot(Block block) {
         BlockData data = block.getBlockData();
         // A two-block plant keeps its tags on the lower half.
         Block tagged = data instanceof Bisected bisected && bisected.getHalf() == Bisected.Half.TOP

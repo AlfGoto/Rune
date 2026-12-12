@@ -10,6 +10,7 @@ import com.alfgoto.rune.foundations.config.ToolConfig;
 import com.alfgoto.rune.foundations.triggers.ClickType;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.effects.Effect;
+import com.alfgoto.rune.gameplay.effects.EffectAction;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -56,7 +57,7 @@ class ActiveRunesTest {
     }
 
     private Rune passiveRune(String id) {
-        Effect<?> effect = Effect.builder(id, EffectTriggers.BLOCK_BREAK).does(context -> {});
+        Effect<?> effect = Effect.named(id);
         return runes.register(new Rune(
                 new RuneItem(id, Rarity.COMMON, Material.PAPER, "test_rune"), effect.with(1, 1), Set.of(Fit.PICKAXE)));
     }
@@ -216,7 +217,7 @@ class ActiveRunesTest {
 
     @Test
     void aRuneWithAClickEffectMustBeActive() {
-        Effect<?> clickEffect = Effect.builder("bad", EffectTriggers.CLICK).does(context -> {});
+        Effect<?> clickEffect = Effect.builder("bad", EffectTriggers.CLICK).does(EffectAction.nothing());
         RuneItem item = new RuneItem("bad", Rarity.COMMON, Material.PAPER, "test_rune");
         assertThrows(
                 IllegalArgumentException.class, () -> new Rune(item, clickEffect.with(1, 1), Set.of(Fit.PICKAXE)));

@@ -20,7 +20,7 @@ import org.bukkit.Material;
 
 /**
  * Prospector (docs/jobs/excavation.md): Uncommon, shovel. It binds the {@code find_chance} Effect
- * ({@link FindChance#ID}): +15% Find chance per Rank, stacked with the Prospector's Shovel Trait. FindRoll reads
+ * ({@link FindChance#ID}): +15% Find chance per Rank, stacked with the Prospector's Shovel Trait. the Find engine reads
  * the stacked percent, so the Effect itself does nothing. Numbers: config {@code runes.prospector}.
  */
 @AutoService(RuneModule.class)
@@ -45,7 +45,7 @@ public final class ProspectorRuneModule implements RuneModule {
         }
         // The id is the shared find_chance id: FindChance adds up every source with it (Stacking).
         Effect<RuneBlockBreakEvent> effect = ctx.get(EffectRegistry.class)
-                .register(Effect.builder(FindChance.ID, EffectTriggers.BLOCK_BREAK).does(context -> {}));
+                .register(Effect.named(FindChance.ID));
         // Model: assets/rune/items/prospector.json, layered with the Rank (docs/art-direction.md, "Runes").
         ctx.get(RuneRegistry.class)
                 .register(new Rune(
