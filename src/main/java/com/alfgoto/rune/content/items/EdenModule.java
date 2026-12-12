@@ -52,10 +52,10 @@ public final class EdenModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         var config = ctx.config();
-        double radius = config.traitNumber(ID, "radius", 16);
-        double cooldown = config.traitNumber(ID, "cooldown_seconds", 15);
-        double aura = config.traitNumber(ID, "aura_radius", 8);
-        double magnet = config.traitNumber("harvest_moon", "magnet_radius", 4);
+        double radius = config.traitNumber(ID, "radius");
+        double cooldown = config.traitNumber(ID, "cooldown_seconds");
+        double aura = config.traitNumber(ID, "aura_radius");
+        double magnet = config.traitNumber("harvest_moon", "magnet_radius");
         ItemRegistry items = ctx.get(ItemRegistry.class);
         items.register(RuneItem.tool(ID, Rarity.LEGENDARY, ToolKind.HOE, ID,
                 ToolSpec.DEFAULT.withTrait(ID, 0,

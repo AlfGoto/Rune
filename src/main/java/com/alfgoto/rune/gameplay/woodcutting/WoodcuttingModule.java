@@ -41,19 +41,19 @@ public final class WoodcuttingModule implements RuneModule {
         ctx.listen(new ReplantListener(ctx.plugin(), items, loadout));
         // Woodcutting Relic Traits that act on trees and mobs (traits.creaking_axe in config).
         ctx.listen(new RegrowListener(ctx.plugin(), items, loadout));
-        double gazeRadius = ctx.config().traitNumber(RelicTraits.FREEZE_GAZERS, "radius", 24);
-        double gazeDot = ctx.config().traitNumber(RelicTraits.FREEZE_GAZERS, "min_dot", 0.9);
+        double gazeRadius = ctx.config().traitNumber(RelicTraits.FREEZE_GAZERS, "radius");
+        double gazeDot = ctx.config().traitNumber(RelicTraits.FREEZE_GAZERS, "min_dot");
         GazeFreezeTask gaze = new GazeFreezeTask(ctx.plugin(), items, loadout, isBroken, gazeRadius, gazeDot);
         ctx.listen(gaze);
         gaze.start();
 
         HeldAxe heldAxe = new HeldAxe(items, loadout, isBroken);
-        int regenLevel = (int) ctx.config().traitNumber(RelicTraits.FOREST_GUARD, "regeneration_level", 2);
-        int resistLevel = (int) ctx.config().traitNumber(RelicTraits.FOREST_GUARD, "resistance_level", 1);
+        int regenLevel = (int) ctx.config().traitNumber(RelicTraits.FOREST_GUARD, "regeneration_level");
+        int resistLevel = (int) ctx.config().traitNumber(RelicTraits.FOREST_GUARD, "resistance_level");
         new ForestGuardListener(ctx.plugin(), heldAxe, ctx.get(PlaceDetector.class), regenLevel, resistLevel)
                 .start();
 
-        int repairReach = (int) ctx.config().traitNumber("elder_axe", "repair_reach", 8);
+        int repairReach = (int) ctx.config().traitNumber("elder_axe", "repair_reach");
         new LeafRepairListener(ctx.plugin(), heldAxe, repairReach).start();
     }
 }

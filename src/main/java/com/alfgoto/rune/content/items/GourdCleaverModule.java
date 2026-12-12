@@ -56,7 +56,7 @@ public final class GourdCleaverModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        double maxBlocks = ctx.config().traitNumber(ID, "max_blocks", 16);
+        double maxBlocks = ctx.config().traitNumber(ID, "max_blocks");
         ItemRegistry items = ctx.get(ItemRegistry.class);
         items.register(RuneItem.tool(ID, Rarity.RARE, ToolKind.AXE, ID,
                 ToolSpec.DEFAULT.withTrait(ID, 0, TraitBinding.always(GourdVeinListener.EFFECT_ID, maxBlocks))
@@ -64,7 +64,7 @@ public final class GourdCleaverModule implements RuneModule {
 
         ctx.get(ToolMastery.class).registerOwn(
                 ID,
-                (int) ctx.config().traitNumber(ID, "mastery_actions", 500),
+                (int) ctx.config().traitNumber(ID, "mastery_actions"),
                 FarmingCrops.STEM_FRUITS::contains);
 
         ctx.get(RecipeBook.class).register(new CraftingRecipe(ID,

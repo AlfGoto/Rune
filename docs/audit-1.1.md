@@ -169,7 +169,7 @@ Each finding: **what · where · why · proposal · effort · unblocks**.
 ### F19. `config.yml` is the last big shared file (ADR 0004)
 - **What:** 1,050 lines; every feature edits it. `CoreItemsModule` (478 lines, 31 tools) is the other hot file. 108 `traitNumber("…", "…", default)` calls repeat the default in code, so code and config can disagree.
 - **Why:** 1.1 runs many maps in parallel (armor, Allay, Danger, Runes, Polish).
-- **Proposal:** `src/main/resources/config/<module>.yml` merged into one `config.yml` at build (like lang files; duplicate key fails the build). Owners still see one file. Defaults come from the bundled file only; a missing key logs an error.
+- **Done (PR #591):** `src/main/resources/config/<module>.yml` merged into one `config.yml` at build (like lang files; duplicate key fails the build). Owners still see one file. Defaults come from the bundled file only; a missing key logs an error.
 - **Effort:** M. **Unblocks:** parallel work on every 1.1 map.
 
 ### Other findings (smaller)

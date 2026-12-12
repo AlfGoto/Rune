@@ -54,10 +54,10 @@ public final class TelluricSpadeModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        double unbreaking = ctx.config().traitNumber("sappers_shovel", "unbreaking_percent", 95);
-        double triple = ctx.config().traitNumber(ID, "triple_find_percent", 40);
-        double speed = ctx.config().traitNumber(ID, "speed", 20);
-        double repair = ctx.config().traitNumber(ID, "repair_per_second", 2);
+        double unbreaking = ctx.config().traitNumber("sappers_shovel", "unbreaking_percent");
+        double triple = ctx.config().traitNumber(ID, "triple_find_percent");
+        double speed = ctx.config().traitNumber(ID, "speed");
+        double repair = ctx.config().traitNumber(ID, "repair_per_second");
         ItemRegistry items = ctx.get(ItemRegistry.class);
         items.register(RuneItem.tool(ID, Rarity.LEGENDARY, ToolKind.SHOVEL, ID,
                 ToolSpec.DEFAULT.withTrait(ID, 0,

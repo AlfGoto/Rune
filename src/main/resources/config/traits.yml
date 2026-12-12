@@ -1,0 +1,229 @@
+traits:
+  # Scythe (Epic hoe, harvests 3x3 through the Sweep effect): slower_percent = % slower, extra_durability_percent =
+  # % more durability use (a negative Unbreaking), capacity_penalty = Capacity lost.
+  scythe:
+    slower_percent: 20
+    extra_durability_percent: 50
+    capacity_penalty: 3
+  # Excavator (Epic shovel, digs 3x3 through the Tunnel effect): slower_percent = % slower digging,
+  # capacity_penalty = Capacity lost. Every block of the 3x3 wears the tool (the extra durability use).
+  excavator:
+    slower_percent: 20
+    capacity_penalty: 3
+  # Tempest Axe: built-in Treefeller block cap, % more durability use (a negative Unbreaking), Capacity lost
+  tempest_axe:
+    blocks: 16
+    extra_durability_percent: 50
+    capacity_penalty: 3
+  # Woodcutting Relics (docs/jobs/woodcutting.md). Timberfall: safety cap on the blocks of one tree (no real cap),
+  # radius (blocks) in which the drops are pulled to the inventory.
+  timberfall:
+    max_blocks: 512
+    magnet_radius: 32
+  # Sandworm (Excavation Relic, docs/jobs/excavation.md): right-click digs a 3x3 tunnel of length blocks, cooldown
+  # in seconds. Drops go to the inventory. The extra blocks roll Finds at finds.area-multiplier.
+  sandworm:
+    length: 16
+    cooldown_seconds: 20
+  # Rift (Excavation Fused Relic): right-click digs a 5x5 tunnel of length blocks, cooldown in seconds. The sphere
+  # is traits.tidecarver.radius.
+  rift:
+    length: 24
+    cooldown_seconds: 20
+  # Evoker's Hatchet: line length (blocks), cap on the blocks of each tree the line fells, cooldown (seconds)
+  evokers_hatchet:
+    range: 12
+    tree_cap: 300
+    cooldown_seconds: 8
+  # Worldfeller (Fused Relic): range = cone length (blocks), half_angle_degrees = cone half width, tree_cap = cap
+  # on the blocks of each tree, max_blocks = cap on the blocks of one use, cooldown_seconds, magnet_radius = radius
+  # (blocks) in which the drops are pulled to the inventory
+  worldfeller:
+    range: 16
+    half_angle_degrees: 30
+    tree_cap: 300
+    max_blocks: 1500
+    cooldown_seconds: 12
+    magnet_radius: 32
+  # Grovewarden: effect levels while held in a forest Place (1 = I, 2 = II)
+  forest_guard:
+    regeneration_level: 2
+    resistance_level: 1
+  # Creaking Axe: radius (blocks) in which mobs can freeze; min_dot = how centred in the view (1 = dead centre)
+  freeze_gazers:
+    radius: 24
+    min_dot: 0.9
+  # Trait extras of the Woodcutting axes (docs/jobs/woodcutting.md). Starting values, tuned after playtests.
+  # Orchard Axe: % extra apple and sapling rolls on leaves (the Orchard Rune gives 10 per Rank)
+  orchard_axe:
+    orchard_percent: 1000
+  # Golden Bough: % chance of a golden apple (and, very rarely, an enchanted one) per oak leaf broken or made to fall
+  golden_bough:
+    golden_apple_percent: 5
+    enchanted_golden_apple_percent: 0.1
+  # Obsidian Pickaxe: unbreaking_percent = % of durability use spared (95 = nearly unbreakable), slower_percent = % slower mining
+  obsidian_pickaxe:
+    unbreaking_percent: 95
+    slower_percent: 20
+  # Heartwood Axe: unbreaking_percent = % of durability use spared (95 = nearly unbreakable), slower_percent = % slower
+  # mining, capacity_bonus = Capacity added
+  heartwood_axe:
+    unbreaking_percent: 95
+    slower_percent: 20
+    capacity_bonus: 3
+  # Elder Axe: triple_log_percent = % chance a log's drops are tripled, speed = % faster mining (always on),
+  # repair_per_second = durability repaired each second while held under leaves, repair_reach = blocks above the
+  # head searched for leaves. It also keeps heartwood_axe.unbreaking_percent, without its slowness.
+  elder_axe:
+    triple_log_percent: 40
+    speed: 20
+    repair_per_second: 2
+    repair_reach: 8
+  # Briseroc Pickaxe: triple-ores = % chance an ore's drops are tripled, speed = % faster mining (always on),
+  # repair_per_second = durability points repaired each second while held in total darkness (light level 0).
+  # It also keeps the Obsidian Pickaxe's unbreaking_percent (above), without its slowness.
+  briseroc:
+    triple-ores: 40
+    speed: 20
+    repair_per_second: 2
+  # Warden Pickaxe (Relic): the sonar pings by itself while the tool is in hand. radius = sonar radius in blocks
+  # (16 is the most), interval-seconds = time between pings, seconds = how long the outline stays
+  warden_pickaxe:
+    radius: 16
+    interval-seconds: 10
+    seconds: 8
+  # Verdant Heart (Farming Relic): while held, every interval_seconds all crops within radius grow one stage
+  # (x0.25 XP). height = blocks up and down, max_blocks = crops per pulse, max_height = tallest cane/cactus stack.
+  verdant_heart:
+    radius: 5
+    interval_seconds: 10
+    height: 2
+    max_blocks: 400
+    max_height: 3
+  # Harvest Moon (Farming Relic): right-click harvests every mature crop within radius blocks (height = blocks up
+  # and down, max_blocks = cap per use) and replants it; magnet_radius pulls the drops to the inventory
+  harvest_moon:
+    radius: 12
+    cooldown_seconds: 30
+    height: 3
+    max_blocks: 1500
+    magnet_radius: 4
+  # Eden (Fused Relic): the Harvest Moon click at radius / cooldown_seconds, plus the Verdant Heart aura at
+  # aura_radius (the aura keeps verdant_heart.interval_seconds). height, max_blocks and magnet_radius come from
+  # harvest_moon
+  eden:
+    radius: 16
+    cooldown_seconds: 15
+    aura_radius: 8
+  # Worldheart (Fused Relic): ping-radius = sonar radius in blocks around every ore the player mines,
+  # seconds = how long that outline stays, pull-radius = range of the right-click that pulls outlined ores,
+  # cooldown-seconds = time between two pulls (no cooldown when no outlined ore is in range)
+  worldheart:
+    ping-radius: 24
+    seconds: 8
+    pull-radius: 16
+    cooldown-seconds: 5
+    # most ores one pull breaks, nearest first (all in one tick, which can lag the server); the rest stay outlined
+    max-ores: 64
+  # Tidecarver (Relic shovel): radius = radius in blocks of the digging sphere
+  tidecarver:
+    radius: 2
+  # Tunneler Pickaxe (mines 3x3): slower_percent = % slower mining. Every block of the 3x3 wears the tool.
+  tunneler:
+    slower_percent: 20
+  # Flint Pickaxe: fortune = % chance of +1 drop, slower_percent = % slower mining
+  flint_pickaxe:
+    fortune: 15
+    slower_percent: 10
+  # Coal Pickaxe: faster_percent = % faster mining, durability = max durability (stone tier default is 131)
+  coal_pickaxe:
+    faster_percent: 15
+    durability: 100
+  # Ironbound Pickaxe: durability = max durability (iron tier default is 250)
+  ironbound_pickaxe:
+    durability: 500
+  # Magnetite Pickaxe: radius = Magnet radius in blocks (same as a Magnet Rune: 2 per Rank)
+  magnetite_pickaxe:
+    radius: 4
+  # Geode Pickaxe: bonus_gem_percent = % chance of +1 gem when a block drops a gem (above 100 gives several)
+  geode_pickaxe:
+    bonus_gem_percent: 15
+  # Flint Hatchet: fortune = % chance of +1 log, slower_percent = % slower mining
+  flint_hatchet:
+    fortune: 15
+    slower_percent: 10
+  # Stone Hatchet: faster_percent = % faster mining, durability = max durability (stone tier default is 131)
+  stone_hatchet:
+    faster_percent: 15
+    durability: 100
+  # Flint Spade: fortune = % chance of +1 drop, slower_percent = % slower digging
+  flint_spade:
+    fortune: 15
+    slower_percent: 10
+  # Stone Spade: faster_percent = % faster digging, durability = max durability (stone tier default is 131)
+  stone_spade:
+    faster_percent: 15
+    durability: 100
+  # Prospector's Shovel: find_chance_percent = % added to every Find chance (50 = x1.5)
+  prospectors_shovel:
+    find_chance_percent: 50
+  # Panner's Shovel: nugget_chance_percent = % chance that digging gravel or sand drops a gold or iron nugget
+  panners_shovel:
+    nugget_chance_percent: 3
+  # Dowser's Shovel: radius = blocks around you, interval_seconds = time between scans, glow_seconds = how long a glow stays
+  dowsers_shovel:
+    radius: 8
+    interval_seconds: 10
+    glow_seconds: 10
+  # Ironbound Shovel: durability = max durability (iron tier default is 250)
+  ironbound_shovel:
+    durability: 500
+  # Sapper's Shovel: unbreaking_percent = % of durability use spared (95 = nearly unbreakable), slower_percent = % slower
+  # digging, capacity_bonus = Capacity added
+  sappers_shovel:
+    unbreaking_percent: 95
+    slower_percent: 20
+    capacity_bonus: 3
+  # Telluric Spade (Legendary): triple_find_percent = % chance a Find drops as a stack of 3, speed = % faster digging
+  # (always on), repair_per_second = durability points repaired each second under open sky in daylight.
+  # It also keeps sappers_shovel.unbreaking_percent (above), without its slowness.
+  telluric_spade:
+    triple_find_percent: 40
+    speed: 20
+    repair_per_second: 2
+  # Eldorado Shovel (Legendary): radius and interval_seconds = its stronger Dowsing glow (the Dowser's numbers are
+  # above), find_chance_percent = % more Find chance. It also keeps panners_shovel.nugget_chance_percent.
+  eldorado_shovel:
+    radius: 12
+    interval_seconds: 5
+    find_chance_percent: 100
+  # Flint Hoe: fortune = % chance of +1 drop, slower_percent = % slower mining
+  flint_hoe:
+    fortune: 15
+    slower_percent: 10
+  # Stone Hoe: faster_percent = % faster mining, durability = max durability (stone tier default is 131)
+  stone_hoe:
+    faster_percent: 15
+    durability: 100
+  # Farmer's Hoe: capacity = Capacity bonus, durability = max durability (iron tier default is 250)
+  farmers_hoe:
+    capacity: 2
+    durability: 500
+  # Cornucopia Hoe: extra_percent = % more drops from a grown pumpkin or melon (50 = a pumpkin has a 50% chance of a second one)
+  cornucopia_hoe:
+    extra_percent: 50
+  # Horn of Plenty: unbreaking_percent = % less durability use (no slowness), double_percent = % chance a Harvest drops
+  # twice (above 100 gives several), speed = % faster on hoe blocks and slow crops (always on).
+  # It also keeps cornucopia_hoe.extra_percent.
+  horn_of_plenty:
+    unbreaking_percent: 95
+    double_percent: 20
+    speed: 20
+  # Woodsman's Axe: durability = max durability (iron tier default is 250)
+  woodsmans_axe:
+    durability: 500
+  # Gourd Cleaver: max_blocks = pumpkins and melons one swing breaks (the first included);
+  # mastery_actions = gourds broken for +1 Capacity
+  gourd_cleaver:
+    max_blocks: 16
+    mastery_actions: 500

@@ -33,52 +33,41 @@ public record ArmorConfig(
         toughnessByRarity = List.copyOf(toughnessByRarity);
     }
 
-    /** Vanilla values: leather, chainmail, iron, diamond, netherite (docs/design-decisions.md, Tools & armor). */
+    /** The bundled values. */
     public static ArmorConfig defaults() {
-        return new ArmorConfig(
-                Map.of(
-                        "helmet", List.of(1, 2, 2, 3, 3),
-                        "chestplate", List.of(3, 5, 6, 8, 8),
-                        "leggings", List.of(2, 4, 5, 6, 6),
-                        "boots", List.of(1, 1, 2, 3, 3)),
-                Map.of(
-                        "helmet", List.of(55, 165, 165, 363, 407),
-                        "chestplate", List.of(80, 240, 240, 528, 592),
-                        "leggings", List.of(75, 225, 225, 495, 555),
-                        "boots", List.of(65, 195, 195, 429, 481)),
-                List.of(0.0, 0.0, 0.0, 2.0, 3.0));
+        return RuneConfig.defaults().armor();
     }
 
-    /** Reads the {@code armor} section. Bad or missing values are logged and replaced by defaults. */
+    /** Reads the {@code armor} section. Bad or missing values are logged and replaced by the bundled values. */
     public static ArmorConfig load(ConfigurationSection section, Logger logger) {
-        ArmorConfig d = defaults();
         return new ArmorConfig(
-                readPieces(section, logger, DEFENSE, d.defenseByRarity),
-                readPieces(section, logger, DURABILITY, d.durabilityByRarity),
-                readList(section, logger, TOUGHNESS, d.toughnessByRarity));
+                readPieces(section, logger, DEFENSE),
+                readPieces(section, logger, DURABILITY),
+                readList(section, logger, TOUGHNESS));
     }
 
     private static Map<String, List<Integer>> readPieces(
-            ConfigurationSection s, Logger log, String path, Map<String, List<Integer>> fallback) {
+            ConfigurationSection s, Logger log, String path) {
         Map<String, List<Integer>> out = new LinkedHashMap<>();
         for (String piece : PIECES) {
             String key = path + "." + piece;
-            List<Double> values = readList(s, log, key, toDoubles(fallback.get(piece)));
+            List<Double> values = readList(s, log, key);
             out.put(piece, values.stream().map(v -> (int) Math.rint(v)).toList());
         }
         return out;
     }
 
     /** Zero is allowed (no toughness). */
-    private static List<Double> readList(ConfigurationSection s, Logger log, String path, List<Double> fallback) {
-        if (!s.contains(path)) {
-            log.severe("Config '" + path + "' is missing. Using default " + fallback + ".");
+    private static List<Double> readList(ConfigurationSection s, Logger log, String path) {
+        List<Double> fallback = BundledConfig.numbers(path);
+        if (!s.contains(path, true)) {
+            log.severe("Config '" + path + "' is missing. Using the bundled value " + fallback + ".");
             return fallback;
         }
         List<?> raw = s.getList(path);
         if (raw == null || raw.size() != RARITY_COUNT) {
             log.severe("Config '" + path + "' must be a list of " + RARITY_COUNT + " numbers, got '" + s.get(path)
-                    + "'. Using default " + fallback + ".");
+                    + "'. Using the bundled value " + fallback + ".");
             return fallback;
         }
         boolean whole = path.startsWith(DEFENSE) || path.startsWith(DURABILITY);
@@ -91,15 +80,11 @@ public record ArmorConfig(
                     || (path.startsWith(DURABILITY) && n.doubleValue() < 1)) {
                 log.severe("Config '" + path + "' must only hold " + (whole ? "whole " : "") + "numbers from "
                         + (path.startsWith(DURABILITY) ? "1" : "0") + " up" + ", got '" + item
-                        + "'. Using default " + fallback + ".");
+                        + "'. Using the bundled value " + fallback + ".");
                 return fallback;
             }
             out.add(n.doubleValue());
         }
         return out;
-    }
-
-    private static List<Double> toDoubles(List<Integer> values) {
-        return values.stream().map(Integer::doubleValue).toList();
     }
 }

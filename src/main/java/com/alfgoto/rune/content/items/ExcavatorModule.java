@@ -47,8 +47,8 @@ public final class ExcavatorModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         var config = ctx.config();
-        double slower = config.traitNumber("excavator", "slower_percent", 20);
-        int capacity = (int) -config.traitNumber("excavator", "capacity_penalty", 3);
+        double slower = config.traitNumber("excavator", "slower_percent");
+        int capacity = (int) -config.traitNumber("excavator", "capacity_penalty");
         ctx.get(ItemRegistry.class).register(RuneItem.tool("excavator", Rarity.EPIC, ToolKind.SHOVEL, "excavator",
                 ToolSpec.DEFAULT.withTrait("excavator", capacity,
                         TraitBinding.always(TUNNEL, FULL_RANK),

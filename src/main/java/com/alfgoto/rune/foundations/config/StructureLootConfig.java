@@ -41,53 +41,16 @@ public record StructureLootConfig(List<Entry> entries) {
         entries = List.copyOf(entries);
     }
 
+    /** The bundled values. */
     public static StructureLootConfig defaults() {
-        return new StructureLootConfig(List.of(
-                new Entry("minecraft:chests/ancient_city", false, "warden_pickaxe", 0.01, "mining", 25),
-                new Entry("minecraft:chests/trial_chambers/reward", false, "starbreaker", 0.005, "mining", 25),
-                new Entry("minecraft:chests/trial_chambers/reward_ominous", false, "starbreaker", 0.015, "mining", 25),
-                new Entry("rune:quests/mining", false, "warden_pickaxe", 0.02, "mining", 25),
-                new Entry("rune:quests/mining", false, "starbreaker", 0.02, "mining", 25),
-                new Entry("minecraft:chests/underwater_ruin_small", false, "tidecarver", 0.01, "excavation", 25),
-                new Entry("minecraft:chests/underwater_ruin_big", false, "tidecarver", 0.02, "excavation", 25),
-                new Entry("rune:quests/excavation", false, "tidecarver", 0.02, "excavation", 25),
-                new Entry("minecraft:chests/desert_pyramid", false, "sandworm", 0.02, "excavation", 25),
-                new Entry("rune:quests/excavation", false, "sandworm", 0.01, "excavation", 25),
-                new Entry("minecraft:chests/woodland_mansion", false, "timberfall", 0.01, "woodcutting", 25),
-                new Entry("minecraft:chests/woodland_mansion", false, "evokers_hatchet", 0.01, "woodcutting", 25),
-                new Entry("minecraft:chests/buried_treasure", false, "motherroot", 0.005, "woodcutting", 25),
-                new Entry("minecraft:chests/abandoned_camp_secret_chest", false, "timberfall", 0.002, "woodcutting", 25),
-                new Entry("minecraft:chests/abandoned_camp_secret_chest", false, "creaking_axe", 0.002, "woodcutting", 25,
-                        "abandoned_camp_pale_garden"),
-                new Entry("minecraft:chests/abandoned_camp_common_chest", false, "creaking_axe", 0.0005, "woodcutting", 25,
-                        "abandoned_camp_pale_garden"),
-                new Entry("rune:quests/farming", false, "harvest_moon", 0.01, "farming", 25),
-                new Entry("rune:quests/farming", false, "verdant_heart", 0.01, "farming", 25),
-                new Entry("minecraft:chests/jungle_temple", false, "verdant_heart", 0.02, "farming", 25),
-                new Entry("minecraft:chests/village/village_plains_house", false, "harvest_moon", 0.01, "farming", 25),
-                new Entry("minecraft:chests/village/village_taiga_house", false, "harvest_moon", 0.01, "farming", 25),
-                new Entry("minecraft:chests/village/village_savanna_house", false, "harvest_moon", 0.01, "farming", 25),
-                new Entry("minecraft:chests/village/village_snowy_house", false, "harvest_moon", 0.01, "farming", 25),
-                new Entry("minecraft:chests/village/village_desert_house", false, "harvest_moon", 0.01, "farming", 25),
-                new Entry("minecraft:chests/village/village_weaponsmith", false, "harvest_moon", 0.01, "farming", 25),
-                new Entry("minecraft:chests/village/village_toolsmith", false, "harvest_moon", 0.01, "farming", 25),
-                new Entry("minecraft:chests/village/village_cartographer", false, "harvest_moon", 0.01, "farming", 25),
-                new Entry("minecraft:chests/village/village_mason", false, "harvest_moon", 0.01, "farming", 25),
-                new Entry("minecraft:chests/village/village_shepherd", false, "harvest_moon", 0.01, "farming", 25),
-                new Entry("minecraft:chests/village/village_butcher", false, "harvest_moon", 0.01, "farming", 25),
-                new Entry("minecraft:chests/village/village_fletcher", false, "harvest_moon", 0.01, "farming", 25),
-                new Entry("minecraft:chests/village/village_fisher", false, "harvest_moon", 0.01, "farming", 25),
-                new Entry("minecraft:chests/village/village_tannery", false, "harvest_moon", 0.01, "farming", 25),
-                new Entry("minecraft:chests/village/village_temple", false, "harvest_moon", 0.01, "farming", 25),
-                new Entry("minecraft:chests/village/village_armorer", false, "harvest_moon", 0.01, "farming", 25),
-                new Entry("rune:test_chest", false, "test_item", 1.0, "mining", 25),
-                new Entry("rune:test_chest", true, "test_blueprint", 1.0, "mining", 25)));
+        return RuneConfig.defaults().structureLoot();
     }
 
-    /** Reads the {@code structure-loot} list. A missing list means the documented defaults. */
+    /** Reads the {@code structure-loot} list. A missing list logs an error and uses the bundled list. */
     public static StructureLootConfig load(ConfigurationSection section, Logger logger) {
-        if (!section.contains(PATH)) {
-            return defaults();
+        if (!section.contains(PATH, true)) {
+            logger.severe("Config '" + PATH + "' is missing. Using the bundled value.");
+            return section == BundledConfig.section() ? new StructureLootConfig(List.of()) : defaults();
         }
         List<Entry> out = new ArrayList<>();
         int index = 0;

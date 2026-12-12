@@ -1,0 +1,55 @@
+finds:
+  # Finds (docs/jobs/excavation.md): rare items that drop when a player digs a natural block.
+  # Blocks broken by a multi-block effect (not the one the player broke) roll at this multiplier.
+  area-multiplier: 0.25
+  # A block grown with bone meal (a crop, leaves) rolls at this multiplier (D13). Placed blocks never give a Find.
+  bonemeal-multiplier: 0.25
+  # Per-Job rules (D11): only Excavation Finds can give bonus Job XP, by Rarity (common to legendary).
+  # Off = a Find is only an item.
+  jobs:
+    excavation:
+      bonus-xp: false
+      xp-by-rarity: [10, 25, 60, 150, 400]
+  # Each Find can also set `source` (block, felled_tree, leaves, harvest; default block).
+  # chance = per natural block dug (0.005 = 1/200). blocks = Material names. biomes = biome keys, empty = anywhere.
+  # No Cache roll (bonus Job XP is the per-Job setting above). Traits and Runes can raise it with the find_chance effect (a percent).
+  ancient_bone:
+    chance: 0.005
+    blocks: [DIRT, GRAVEL]
+    biomes: []
+  seashell:
+    chance: 0.005
+    blocks: [SAND]
+    biomes: [beach, snowy_beach, ocean, deep_ocean, cold_ocean, deep_cold_ocean, lukewarm_ocean, deep_lukewarm_ocean, warm_ocean, frozen_ocean, deep_frozen_ocean]
+  raw_nugget:
+    chance: 0.00125
+    blocks: [GRAVEL]
+    biomes: [river, frozen_river]
+  truffle:
+    chance: 0.00125
+    blocks: [PODZOL]
+    biomes: [taiga, snowy_taiga, old_growth_pine_taiga, old_growth_spruce_taiga, dark_forest]
+  # Optional min-y / max-y (block Y, both included) limit a Find by height.
+  amber:
+    chance: 0.000333
+    blocks: [DIRT, PODZOL]
+    biomes: [jungle, sparse_jungle, bamboo_jungle]
+  frost_crystal:
+    chance: 0.000333
+    blocks: [SNOW_BLOCK, SNOW]
+    biomes: [frozen_peaks]
+  fossil:
+    chance: 0.000333
+    blocks: [GRAVEL, CLAY]
+    biomes: []
+    max-y: -1
+  fulgurite:
+    chance: 0.000333333
+    blocks: [SAND, RED_SAND]
+    biomes: [desert, badlands, eroded_badlands, wooded_badlands]
+    # Only drops while the world has a thunderstorm.
+    thunderstorm: true
+  crystallized_soul:
+    chance: 0.0001
+    blocks: [SOUL_SAND, SOUL_SOIL]
+    biomes: []

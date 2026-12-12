@@ -1,5 +1,6 @@
 .gradle/
 build/
+!tools/config-merge/**/build/
 run/
 .idea/
 *.iml

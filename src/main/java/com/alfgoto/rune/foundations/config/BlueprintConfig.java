@@ -23,19 +23,17 @@ public record BlueprintConfig(List<Milestone> milestones) {
         milestones = List.copyOf(milestones);
     }
 
+    /** The bundled values. */
     public static BlueprintConfig defaults() {
-        return new BlueprintConfig(List.of(
-                new Milestone("mining", 22, "briseroc"),
-                new Milestone("woodcutting", 22, "elder_axe"),
-                new Milestone("excavation", 22, "telluric_spade"),
-                new Milestone("farming", 22, "horn_of_plenty")));
+        return RuneConfig.defaults().blueprints();
     }
 
     /** Reads {@code blueprints.milestones}: Job id, then Job Level, then Blueprint id. */
     public static BlueprintConfig load(ConfigurationSection section, Logger logger) {
         ConfigurationSection jobs = section.getConfigurationSection(MILESTONES);
         if (jobs == null) {
-            return defaults(); // an older config.yml has no section: the documented milestones apply
+            logger.severe("Config '" + MILESTONES + "' is missing. Using the bundled value.");
+            return section == BundledConfig.section() ? new BlueprintConfig(List.of()) : defaults();
         }
         List<Milestone> out = new ArrayList<>();
         for (String job : jobs.getKeys(false)) {

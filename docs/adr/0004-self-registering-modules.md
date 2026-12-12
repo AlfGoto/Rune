@@ -46,11 +46,17 @@ public final class BlockTrackingModule implements RuneModule {
 - The resource pack build merges them into one file per language. A key defined in two files fails the build.
 - `lang/<language>/core.json` holds keys that belong to no module (rarity names, `/rune` usage).
 
-### 5. Docs
+### 5. Config: one fragment per module
+- Balancing numbers live in `src/main/resources/config/<module>.yml` (e.g. `config/runes.yml`, `config/jobs.yml`).
+- The `mergeConfig` Gradle task merges them into one `config.yml` (comments kept). Server owners still get one file.
+- Two fragments may share a section (both add keys under `runes:`). **A key defined twice, in one file or two, fails the build** (`tools/config-merge/.../ConfigMerge.java`, tested by `ConfigMergeTest`).
+- **Defaults come from the bundled `config.yml` only** (`BundledConfig`). Code never repeats a default value. A missing or bad key in the owner's file logs a clear error and uses the bundled value. `traitNumber(trait, key)` has no fallback argument.
+
+### 6. Docs
 - A new design decision goes in a new ADR, or in the doc of its topic (`docs/jobs/mining.md`…), rather than at the end of a shared section of `docs/design-decisions.md`.
 
 ## Consequences
 - Two features built in parallel only conflict if they really change the same thing.
 - A module can be tested alone: create a `RuneContext`, call `enable`.
 - Load order is explicit (`dependsOn()`), not the order of lines in `onEnable()`.
-- Still shared, and still able to conflict: `pack/files.txt` (one line per asset) and `config.yml`. Fix them the same way when they start to hurt.
+- Still shared, and still able to conflict: `pack/files.txt` (one line per asset). Fix it the same way when it starts to hurt.

@@ -55,10 +55,10 @@ public final class EldoradoShovelModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        int radius = (int) ctx.config().traitNumber(ID, "radius", 12);
-        int interval = (int) ctx.config().traitNumber(ID, "interval_seconds", 5);
-        double find = ctx.config().traitNumber(ID, "find_chance_percent", 100);
-        double nugget = ctx.config().traitNumber("panners_shovel", "nugget_chance_percent", 3);
+        int radius = (int) ctx.config().traitNumber(ID, "radius");
+        int interval = (int) ctx.config().traitNumber(ID, "interval_seconds");
+        double find = ctx.config().traitNumber(ID, "find_chance_percent");
+        double nugget = ctx.config().traitNumber("panners_shovel", "nugget_chance_percent");
         ItemRegistry items = ctx.get(ItemRegistry.class);
         items.register(RuneItem.tool(ID, Rarity.LEGENDARY, ToolKind.SHOVEL, ID,
                 ToolSpec.DEFAULT.withTrait(ID, 0,

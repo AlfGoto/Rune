@@ -1,0 +1,19 @@
+custom-blocks:
+  # Custom Blocks (docs/adr/0006-custom-blocks.md). A bad value is logged and the default is used.
+  golden_carrot:
+    # Farming Level needed to plant one (right-click farmland with a golden carrot)
+    farming-level: 20
+    # Grows this many times slower than a carrot. Bone meal does nothing on it.
+    growth-slowdown: 10
+    # Farming XP per ripe golden carrot harvested (carrots give 1)
+    xp: 10
+    # Golden carrots dropped by a ripe one (a young one gives its golden carrot back)
+    min-drops: 2
+    max-drops: 4
+  tungsten_ore:
+    # Like a vanilla hardness (deepslate ores 4.5, obsidian 50): mining time = hardness / pickaxe speed
+    hardness: 10
+    # Lowest pickaxe Harvest Tier that gets drops (stone, iron, diamond). Other tools: slow, no drops.
+    harvest-tier: iron
+    # Mining XP (ancient debris gives 60)
+    xp: 80

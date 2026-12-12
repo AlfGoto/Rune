@@ -48,7 +48,7 @@ public final class PannersShovelModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        double chance = ctx.config().traitNumber("panners_shovel", "nugget_chance_percent", 3);
+        double chance = ctx.config().traitNumber("panners_shovel", "nugget_chance_percent");
         ctx.get(ItemRegistry.class).register(RuneItem.tool(
                 "panners_shovel", Rarity.RARE, ToolKind.SHOVEL, "panners_shovel",
                 ToolSpec.DEFAULT.withTrait("panners_shovel", 0, TraitBinding.always(NuggetDropListener.ID, chance))

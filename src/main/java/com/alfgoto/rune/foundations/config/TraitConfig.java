@@ -5,7 +5,7 @@ import org.bukkit.configuration.ConfigurationSection;
 
 /**
  * Balancing numbers of the Copper and Momentum Traits, read from {@code tools.copper} and
- * {@code tools.momentum} in config.yml. A bad value logs a clear error and falls back to the default.
+ * {@code tools.momentum} in config.yml. A bad value logs a clear error and falls back to the bundled value.
  *
  * @param copperBlocksPerStage blocks broken for one oxidation stage (4 stages, so 3 steps)
  * @param copperSpeed efficiency in % at the last stage (the Trait value, scaled by stage / 3)
@@ -30,56 +30,58 @@ public record TraitConfig(
     public static final String MOMENTUM_RESET_SECONDS = "tools.momentum.reset-seconds";
     public static final String MOMENTUM_CAPACITY_MODIFIER = "tools.momentum.capacity-modifier";
 
-    /** Starting values decided by Alfred (2026-11-16, #72): 300 blocks, +30%; +50% at 10 blocks, 2 s. */
+    /** The bundled values. */
     public static TraitConfig defaults() {
-        return new TraitConfig(300, 30, 50, 10, 2, -2);
+        return RuneConfig.defaults().traits();
     }
 
     public static TraitConfig load(ConfigurationSection section, Logger logger) {
-        TraitConfig d = defaults();
         return new TraitConfig(
-                (int) whole(section, logger, COPPER_BLOCKS_PER_STAGE, d.copperBlocksPerStage),
-                number(section, logger, COPPER_SPEED, d.copperSpeed),
-                number(section, logger, MOMENTUM_SPEED, d.momentumSpeed),
-                (int) whole(section, logger, MOMENTUM_MAX_BLOCKS, d.momentumMaxBlocks),
-                number(section, logger, MOMENTUM_RESET_SECONDS, d.momentumResetSeconds),
-                capacity(section, logger, MOMENTUM_CAPACITY_MODIFIER, d.momentumCapacityModifier));
+                (int) whole(section, logger, COPPER_BLOCKS_PER_STAGE),
+                number(section, logger, COPPER_SPEED),
+                number(section, logger, MOMENTUM_SPEED),
+                (int) whole(section, logger, MOMENTUM_MAX_BLOCKS),
+                number(section, logger, MOMENTUM_RESET_SECONDS),
+                capacity(section, logger, MOMENTUM_CAPACITY_MODIFIER));
     }
 
-    private static int capacity(ConfigurationSection s, Logger log, String path, int fallback) {
-        if (!s.contains(path)) {
-            log.severe("Config '" + path + "' is missing. Using default " + fallback + ".");
+    private static int capacity(ConfigurationSection s, Logger log, String path) {
+        int fallback = (int) BundledConfig.number(path);
+        if (!s.contains(path, true)) {
+            log.severe("Config '" + path + "' is missing. Using the bundled value " + fallback + ".");
             return fallback;
         }
         Object raw = s.get(path);
         if (!(raw instanceof Number n) || n.doubleValue() != Math.rint(n.doubleValue())
                 || Math.abs(n.doubleValue()) > 1000) {
             log.severe("Config '" + path + "' must be a whole number from -1000 to 1000, got '" + raw
-                    + "'. Using default " + fallback + ".");
+                    + "'. Using the bundled value " + fallback + ".");
             return fallback;
         }
         return n.intValue();
     }
 
-    private static double number(ConfigurationSection s, Logger log, String path, double fallback) {
-        if (!s.contains(path)) {
-            log.severe("Config '" + path + "' is missing. Using default " + fallback + ".");
+    private static double number(ConfigurationSection s, Logger log, String path) {
+        double fallback = BundledConfig.number(path);
+        if (!s.contains(path, true)) {
+            log.severe("Config '" + path + "' is missing. Using the bundled value " + fallback + ".");
             return fallback;
         }
         Object raw = s.get(path);
         if (!(raw instanceof Number n) || !Double.isFinite(n.doubleValue()) || n.doubleValue() <= 0) {
-            log.severe("Config '" + path + "' must be a number greater than 0, got '" + raw + "'. Using default "
+            log.severe("Config '" + path + "' must be a number greater than 0, got '" + raw + "'. Using the bundled value "
                     + fallback + ".");
             return fallback;
         }
         return n.doubleValue();
     }
 
-    private static double whole(ConfigurationSection s, Logger log, String path, double fallback) {
-        double value = number(s, log, path, fallback);
+    private static double whole(ConfigurationSection s, Logger log, String path) {
+        double fallback = BundledConfig.number(path);
+        double value = number(s, log, path);
         if (value != Math.rint(value) || value > 1_000_000) {
             log.severe("Config '" + path + "' must be a whole number from 1 to 1000000, got '" + value
-                    + "'. Using default " + fallback + ".");
+                    + "'. Using the bundled value " + fallback + ".");
             return fallback;
         }
         return value;
