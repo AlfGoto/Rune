@@ -1,9 +1,11 @@
 package com.alfgoto.rune.content.finds;
 
+import com.alfgoto.rune.content.jobs.CoreJobs;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.finds.FindDef;
 import com.alfgoto.rune.gameplay.finds.FindRegistry;
+import com.alfgoto.rune.gameplay.finds.FindSource;
 import com.alfgoto.rune.gameplay.finds.FindsModule;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
@@ -73,6 +75,13 @@ public final class ExcavationFindsModule implements RuneModule {
         for (String biome : section.getStringList("biomes")) {
             biomes.add(biome.toLowerCase(Locale.ROOT));
         }
+        FindSource source = FindSource.BLOCK;
+        String sourceName = section.getString("source", "block").toUpperCase(Locale.ROOT);
+        try {
+            source = FindSource.valueOf(sourceName);
+        } catch (IllegalArgumentException e) {
+            ctx.logger().severe("Config 'finds." + id + ".source': unknown source '" + sourceName + "'.");
+        }
         boolean thunderstorm = section.getBoolean("thunderstorm", false);
         finds.register(new FindDef(
                 id,
@@ -81,6 +90,8 @@ public final class ExcavationFindsModule implements RuneModule {
                 biomes,
                 thunderstorm,
                 section.getInt("min-y", Integer.MIN_VALUE),
-                section.getInt("max-y", Integer.MAX_VALUE)));
+                section.getInt("max-y", Integer.MAX_VALUE),
+                source,
+                CoreJobs.EXCAVATION));
     }
 }

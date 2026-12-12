@@ -1,81 +1,77 @@
 package com.alfgoto.rune.gameplay.finds;
 
+import com.alfgoto.rune.foundations.triggers.BlockOrigin;
 import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
-import com.alfgoto.rune.gameplay.effects.Stacking;
-import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import java.util.List;
-import java.util.function.DoubleSupplier;
+import com.alfgoto.rune.foundations.triggers.TreeFelled;
+import java.util.function.Function;
 import org.bukkit.GameMode;
-import org.bukkit.Location;
-import org.bukkit.Particle;
-import org.bukkit.Sound;
+import org.bukkit.Material;
+import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.inventory.ItemStack;
+import org.bukkit.event.block.LeavesDecayEvent;
 
 /**
- * Drops a Find when the player digs a natural block (docs/jobs/excavation.md). A Find gives no Job XP and no Cache
- * roll: it is only an item. Blocks broken by a multi-block effect (not the one the player broke) roll at
- * {@code finds.area-multiplier}.
+ * Feeds the {@link FindEngine} from the four sources (docs/jobs/excavation.md, docs/rework-1.1.md D10 to D13): a
+ * player's block break (a {@link FindSource#BLOCK} Find, a {@link FindSource#HARVEST} Find for a crop, a
+ * {@link FindSource#LEAVES} Find for a leaf), a {@link TreeFelled} (once per tree) and a {@link LeavesDecayEvent}.
+ * A Find gives no Cache roll.
  *
  * <p>It reads {@link RuneBlockBreakEvent#origin()}: the tags are read once, before Block Tracking clears them.
  */
 public final class FindDropListener implements Listener {
 
-    private final FindRegistry finds;
-    private final ItemRegistry items;
-    private final FindChance findChance;
-    private final DoubleSupplier areaMultiplier;
+    private final FindEngine engine;
+    private final Function<Block, BlockOrigin> originOf;
 
-    public FindDropListener(
-            FindRegistry finds,
-            ItemRegistry items,
-            FindChance findChance,
-            DoubleSupplier areaMultiplier) {
-        this.finds = finds;
-        this.items = items;
-        this.findChance = findChance;
-        this.areaMultiplier = areaMultiplier;
+    /** @param originOf how a block came to be, for blocks nobody broke (decaying leaves) */
+    public FindDropListener(FindEngine engine, Function<Block, BlockOrigin> originOf) {
+        this.engine = engine;
+        this.originOf = originOf;
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onBreak(RuneBlockBreakEvent event) {
-        Block block = event.block();
         if (event.player().getGameMode() == GameMode.CREATIVE) {
             return; // creative breaks drop nothing
         }
-        if (!event.origin().mayMultiply()) {
-            return; // player-made blocks (and bone-meal or young crops) never give a Find
-        }
-        List<FindDef> candidates = finds.candidates(block.getType(), block.getBiome().getKey().getKey(), block.getY());
-        if (candidates.isEmpty()) {
-            return;
-        }
+        Block block = event.block();
+        Material type = block.getType();
         boolean areaBreak = event.cause() == BreakCause.EFFECT || event.cause() == BreakCause.ALLAY;
-        double area = areaBreak ?areaMultiplier.getAsDouble() : 1;
-        double multiplier = findChance.multiplier(event.player(), event.item());
-        double triple = findChance.tripleChance(event.player(), event.item());
-        boolean thundering = block.getWorld().isThundering();
-        for (FindDef def : candidates) {
-            if (def.thunderstorm() && !thundering) {
-                continue; // e.g. Fulgurite: only in a thunderstorm
-            }
-            double chance = FindRoll.chance(def.chance(), multiplier, area);
-            if (FindRoll.drops(block.getWorld().getUID(), block.getX(), block.getY(), block.getZ(), def.id(), chance)) {
-                // Telluric Spade: a chance that the Find drops as a stack of 3
-                drop(block, def, Stacking.rolls(triple, Math::random) > 0 ? 3 : 1);
-            }
+        for (FindSource source : new FindSource[] {FindSource.BLOCK, FindSource.HARVEST, FindSource.LEAVES}) {
+            engine.roll(source, block, type, event.origin(), event.player(), event.item(), areaBreak);
         }
     }
 
-    private void drop(Block block, FindDef def, int amount) {
-        ItemStack stack = items.create(items.get(def.id()), amount);
-        Location at = block.getLocation().add(0.5, 0.5, 0.5);
-        block.getWorld().dropItemNaturally(at, stack);
-        block.getWorld().playSound(at, Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 1.0f, 1.4f);
-        block.getWorld().spawnParticle(Particle.END_ROD, at, 12, 0.3, 0.3, 0.3, 0.02);
+    /** Once per Felled Tree: rolled at the tree's base, with the type of its logs. */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onTreeFelled(TreeFelled event) {
+        if (event.player().getGameMode() == GameMode.CREATIVE || event.bases().isEmpty()) {
+            return;
+        }
+        // TreeFelled only fires for a natural trunk: placed logs never count.
+        engine.roll(
+                FindSource.FELLED_TREE,
+                event.bases().getFirst(),
+                event.lastLog().getType(),
+                BlockOrigin.NATURAL,
+                event.player(),
+                event.item(),
+                false);
+    }
+
+    /**
+     * Leaves that decay can drop a Find too. It runs before Block Tracking forgets the leaf (it clears at MONITOR).
+     */
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onDecay(LeavesDecayEvent event) {
+        Block block = event.getBlock();
+        if (!Tag.LEAVES.isTagged(block.getType())) {
+            return;
+        }
+        engine.roll(FindSource.LEAVES, block, block.getType(), originOf.apply(block), null, null, false);
     }
 }

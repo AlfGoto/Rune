@@ -20,7 +20,7 @@ import org.bukkit.Material;
 
 /**
  * Prospector (docs/jobs/excavation.md): Uncommon, shovel. It binds the {@code find_chance} Effect
- * ({@link FindChance#ID}): +15% Find chance per Rank, stacked with the Prospector's Shovel Trait. FindRoll reads
+ * ({@link FindChance#ID}): +15% Find chance per Rank, stacked with the Prospector's Shovel Trait. the Find engine reads
  * the stacked percent, so the Effect itself does nothing. Numbers: config {@code runes.prospector}.
  */
 @AutoService(RuneModule.class)
