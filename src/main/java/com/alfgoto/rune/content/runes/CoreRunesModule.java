@@ -4,23 +4,18 @@ import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectAction;
-import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
-import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.runes.Cooldowns;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
-import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.Set;
-import org.bukkit.Material;
 
 /** Registers the core Runes into the RuneRegistry. For now only the test Rune. */
 @AutoService(RuneModule.class)
@@ -34,24 +29,22 @@ public final class CoreRunesModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         // The test Rune's effect does nothing: it only gives the Rune something to be built on.
-        Effect<RuneBlockBreakEvent> effect = ctx.get(EffectRegistry.class).register(Effect.named("test_rune"));
-        // Uses the test model of the resource pack (assets/rune/items/test_rune.json).
-        ctx.get(RuneRegistry.class)
-                .register(new Rune(
-                        new RuneItem("test_rune", Rarity.RARE, Material.PAPER, "test_rune"),
-                        effect.with(5, 5, 4),
-                        Set.of(Fit.PLAYER, Fit.PICKAXE)));
+        // Both test Runes use the test model of the resource pack (assets/rune/items/test_rune.json).
+        RuneSpec.configured(ctx, "test_rune")
+                .values(RankValues.of(5, 5, 4))
+                .rarity(Rarity.RARE)
+                .fits(Set.of(Fit.PLAYER, Fit.PICKAXE))
+                .register();
         // The test Active Rune does nothing but start its cooldown (10 s, 2 s less per Rank), so the Active
         // Slots and the action bar can be tested: /rune debug install test_active_rune, then right-click.
-        Effect<RuneClickEvent> active = ctx.get(EffectRegistry.class)
-                .register(Effect.builder("test_active_rune", EffectTriggers.CLICK).does(EffectAction.nothing()));
-        ctx.get(RuneRegistry.class)
-                .register(Rune.active(
-                        new RuneItem("test_active_rune", Rarity.RARE, Material.PAPER, "test_rune"),
-                        active.with(1, 1, 3),
-                        Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL),
-                        null,
-                        RankValues.of(10, -2, 3)));
+        RuneSpec.configured(ctx, "test_active_rune")
+                .model("test_rune")
+                .values(RankValues.of(1, 1, 3))
+                .cooldown(RankValues.of(10, -2, 3))
+                .rarity(Rarity.RARE)
+                .fits(Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL))
+                .active(() -> Effect.builder("test_active_rune", EffectTriggers.CLICK).does(EffectAction.nothing()))
+                .register();
 
         // Drop-changing Runes (docs/jobs/mining.md). Numbers come from config.yml ("runes"). Model: assets/rune/items/<id>.json
         // (docs/art-direction.md, "Runes").

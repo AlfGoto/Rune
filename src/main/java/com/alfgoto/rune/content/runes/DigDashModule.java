@@ -8,15 +8,12 @@ import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.area.Dash;
 import com.alfgoto.rune.gameplay.detection.VisibleShovelBlock;
 import com.alfgoto.rune.gameplay.effects.Effect;
-import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
-import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
-import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.runes.Fit;
+import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.Rune;
-import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
@@ -26,7 +23,6 @@ import java.util.Set;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 
@@ -47,29 +43,23 @@ public final class DigDashModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
+        RuneSpec.configured(ctx, ID)
+                .rarity(Rarity.RARE)
+                .fits(Set.of(Fit.SHOVEL))
+                .job(CoreJobs.EXCAVATION)
+                .require("speed-per-block", "max-speed", "lift")
+                .active(() -> effect(ctx))
+                .register();
+    }
+
+    private static Effect<RuneClickEvent> effect(RuneContext ctx) {
         var config = ctx.config();
-        var base = config.runeNumber(ID, "base");
-        var perRank = config.runeNumber(ID, "per-rank");
-        var maxRank = config.runeNumber(ID, "max-rank");
-        var cooldown = config.runeNumber(ID, "cooldown");
         var speedPerBlock = config.runeNumber(ID, "speed-per-block");
         var maxSpeed = config.runeNumber(ID, "max-speed");
         var lift = config.runeNumber(ID, "lift");
-        if (base.isEmpty()
-                || perRank.isEmpty()
-                || maxRank.isEmpty()
-                || cooldown.isEmpty()
-                || speedPerBlock.isEmpty()
-                || maxSpeed.isEmpty()
-                || lift.isEmpty()) {
-            ctx.logger().severe("Config 'runes.dig_dash' needs base, per-rank, max-rank, cooldown, speed-per-block,"
-                    + " max-speed and lift numbers. Rune 'dig_dash' is not registered.");
-            return;
-        }
         // `when` finds the block the player looks at, `does` (same click) uses it.
         Map<UUID, Block> found = new HashMap<>();
-        Effect<RuneClickEvent> effect = ctx.get(EffectRegistry.class)
-                .register(Effect.builder(ID, EffectTriggers.CLICK)
+        return Effect.builder(ID, EffectTriggers.CLICK)
                         .when(context -> {
                             Player player = context.player();
                             found.remove(player.getUniqueId());
@@ -95,16 +85,6 @@ public final class DigDashModule implements RuneModule {
                                         maxSpeed.getAsDouble(),
                                         lift.getAsDouble());
                             }
-                        }));
-        ctx.get(RuneRegistry.class)
-                .register(Rune.active(
-                        new RuneItem(ID, Rarity.RARE, Material.PAPER, ID),
-                        effect.with(
-                                base.getAsDouble(),
-                                perRank.getAsDouble(),
-                                (int) Math.max(1, maxRank.getAsDouble())),
-                        Set.of(Fit.SHOVEL),
-                        CoreJobs.EXCAVATION,
-                        RankValues.of(cooldown.getAsDouble(), 0)));
+                        });
     }
 }

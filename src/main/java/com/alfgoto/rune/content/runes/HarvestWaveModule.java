@@ -4,22 +4,18 @@ import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
-import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.effects.Effect;
-import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
-import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.farming.AreaHarvest;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
-import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.runes.Fit;
+import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.Rune;
-import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
@@ -30,7 +26,6 @@ import java.util.List;
 import java.util.Set;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 
@@ -52,32 +47,23 @@ public final class HarvestWaveModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        var config = ctx.config();
-        var base = config.runeNumber(ID, "base");
-        var perRank = config.runeNumber(ID, "per-rank");
-        var maxRank = config.runeNumber(ID, "max-rank");
-        var cooldown = config.runeNumber(ID, "cooldown");
-        var cooldownPerRank = config.runeNumber(ID, "cooldown-per-rank");
-        var height = config.runeNumber(ID, "height");
-        var maxBlocks = config.runeNumber(ID, "max-blocks");
-        if (base.isEmpty()
-                || perRank.isEmpty()
-                || maxRank.isEmpty()
-                || cooldown.isEmpty()
-                || cooldownPerRank.isEmpty()
-                || height.isEmpty()
-                || maxBlocks.isEmpty()) {
-            ctx.logger().severe("Config 'runes." + ID + "' needs base, per-rank, max-rank, cooldown,"
-                    + " cooldown-per-rank, height and max-blocks numbers. Rune '" + ID + "' is not registered.");
-            return;
-        }
+        RuneSpec.configured(ctx, ID)
+                .rarity(Rarity.LEGENDARY)
+                .fits(Set.of(Fit.HOE))
+                .require("height", "max-blocks", "cooldown-per-rank")
+                .active(() -> effect(ctx))
+                .register();
+    }
+
+    private static Effect<RuneClickEvent> effect(RuneContext ctx) {
+        var height = ctx.config().runeNumber(ID, "height");
+        var maxBlocks = ctx.config().runeNumber(ID, "max-blocks");
         ItemRegistry items = ctx.get(ItemRegistry.class);
         BrokenToolListener broken = ctx.get(BrokenToolListener.class);
         AreaHarvest area = new AreaHarvest(ctx.get(BlockBreaker.class));
         int scanHeight = (int) height.getAsDouble();
         int scanMax = (int) maxBlocks.getAsDouble();
-        Effect<RuneClickEvent> effect = ctx.get(EffectRegistry.class)
-                .register(Effect.builder(ID, EffectTriggers.CLICK)
+        return Effect.builder(ID, EffectTriggers.CLICK)
                         .when(context -> {
                             Player player = context.player();
                             int radius = (int) context.value();
@@ -100,15 +86,7 @@ public final class HarvestWaveModule implements RuneModule {
                                     scan(at.getBlock(), (int) context.value(), scanHeight, scanMax),
                                     tool -> items.of(tool).isPresent() && !broken.isBroken(tool));
                             EffectUsedEvent.fire(player, ID, at, List.of(), context.value());
-                        }));
-        int max = (int) Math.max(1, maxRank.getAsDouble());
-        ctx.get(RuneRegistry.class)
-                .register(Rune.active(
-                        new RuneItem(ID, Rarity.LEGENDARY, Material.PAPER, ID),
-                        effect.with(base.getAsDouble(), perRank.getAsDouble(), max),
-                        Set.of(Fit.HOE),
-                        null,
-                        RankValues.of(cooldown.getAsDouble(), cooldownPerRank.getAsDouble(), max)));
+                        });
     }
 
     /** The mature crops in a disc of {@code radius} around {@code centre}, {@code height} blocks up and down. */

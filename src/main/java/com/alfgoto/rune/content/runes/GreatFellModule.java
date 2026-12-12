@@ -5,21 +5,17 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.trees.TreeScan;
 import com.alfgoto.rune.foundations.trees.TreesModule;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
-import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.effects.Effect;
-import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
-import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
-import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.runes.Fit;
+import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.Rune;
-import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
@@ -32,7 +28,6 @@ import java.util.Set;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 
@@ -65,40 +60,31 @@ public final class GreatFellModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        var config = ctx.config();
-        var base = config.runeNumber(ID, "base");
-        var perRank = config.runeNumber(ID, "per-rank");
-        var maxRank = config.runeNumber(ID, "max-rank");
-        var cooldown = config.runeNumber(ID, "cooldown");
-        var cooldownPerRank = config.runeNumber(ID, "cooldown-per-rank");
-        var treeCap = config.runeNumber(ID, "tree-cap");
-        var maxBlocks = config.runeNumber(ID, "max-blocks");
-        if (base.isEmpty()
-                || perRank.isEmpty()
-                || maxRank.isEmpty()
-                || cooldown.isEmpty()
-                || cooldownPerRank.isEmpty()
-                || treeCap.isEmpty()
-                || maxBlocks.isEmpty()) {
-            ctx.logger().severe("Config 'runes." + ID + "' needs base, per-rank, max-rank, cooldown,"
-                    + " cooldown-per-rank, tree-cap and max-blocks numbers. Rune '" + ID + "' is not registered.");
-            return;
-        }
+        RuneSpec.configured(ctx, ID)
+                .rarity(Rarity.LEGENDARY)
+                .fits(Set.of(Fit.AXE))
+                .require("tree-cap", "max-blocks", "cooldown-per-rank")
+                .active(() -> effect(ctx))
+                .register();
+    }
+
+    private static Effect<RuneClickEvent> effect(RuneContext ctx) {
+        var treeCap = ctx.config().runeNumber(ID, "tree-cap").getAsDouble();
+        var maxBlocks = ctx.config().runeNumber(ID, "max-blocks").getAsDouble();
         ItemRegistry items = ctx.get(ItemRegistry.class);
         TreeScan scan = ctx.get(TreeScan.class);
         BlockBreaker multiBreak = ctx.get(BlockBreaker.class);
         var isBroken = ctx.get(BrokenToolListener.class);
         // `when` finds the trees (same click), `does` fells them.
         Map<UUID, List<Block>> found = new HashMap<>();
-        Effect<RuneClickEvent> effect = ctx.get(EffectRegistry.class)
-                .register(Effect.builder(ID, EffectTriggers.CLICK)
+        return Effect.builder(ID, EffectTriggers.CLICK)
                         .when(context -> {
                             UUID player = context.player().getUniqueId();
                             List<Block> blocks = scan.scanForest(
                                     context.player().getLocation().getBlock(),
                                     (int) context.value(),
-                                    (int) treeCap.getAsDouble(),
-                                    (int) maxBlocks.getAsDouble());
+                                    (int) treeCap,
+                                    (int) maxBlocks);
                             if (blocks.isEmpty()) {
                                 found.remove(player);
                                 context.player()
@@ -121,17 +107,6 @@ public final class GreatFellModule implements RuneModule {
                                         blocks,
                                         tool -> items.of(tool).isPresent() && !isBroken.isBroken(tool));
                             }
-                        }));
-        // Model: assets/rune/items/great_fell.json, layered with the Rank (docs/art-direction.md, "Runes").
-        ctx.get(RuneRegistry.class)
-                .register(Rune.active(
-                        new RuneItem(ID, Rarity.LEGENDARY, Material.PAPER, ID),
-                        effect.with(
-                                base.getAsDouble(),
-                                perRank.getAsDouble(),
-                                (int) Math.max(1, maxRank.getAsDouble())),
-                        Set.of(Fit.AXE),
-                        null,
-                        RankValues.of(cooldown.getAsDouble(), cooldownPerRank.getAsDouble())));
+                        });
     }
 }

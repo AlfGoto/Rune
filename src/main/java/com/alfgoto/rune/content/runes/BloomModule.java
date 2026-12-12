@@ -13,16 +13,13 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.effects.Effect;
-import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
-import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
-import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.runes.Fit;
+import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.Rune;
-import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
@@ -61,27 +58,18 @@ public final class BloomModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        var config = ctx.config();
-        var base = config.runeNumber(ID, "base");
-        var perRank = config.runeNumber(ID, "per-rank");
-        var maxRank = config.runeNumber(ID, "max-rank");
-        var cooldown = config.runeNumber(ID, "cooldown");
-        var cooldownPerRank = config.runeNumber(ID, "cooldown-per-rank");
-        var height = config.runeNumber(ID, "height");
-        var maxBlocks = config.runeNumber(ID, "max-blocks");
-        var maxHeight = config.runeNumber(ID, "max-height");
-        if (base.isEmpty()
-                || perRank.isEmpty()
-                || maxRank.isEmpty()
-                || cooldown.isEmpty()
-                || cooldownPerRank.isEmpty()
-                || height.isEmpty()
-                || maxBlocks.isEmpty()
-                || maxHeight.isEmpty()) {
-            ctx.logger().severe("Config 'runes." + ID + "' needs base, per-rank, max-rank, cooldown,"
-                    + " cooldown-per-rank, height, max-blocks and max-height numbers. Rune '" + ID + "' is not registered.");
-            return;
-        }
+        RuneSpec.configured(ctx, ID)
+                .rarity(Rarity.EPIC)
+                .fits(Set.of(Fit.HOE))
+                .require("height", "max-blocks", "max-height", "cooldown-per-rank")
+                .active(() -> effect(ctx))
+                .register();
+    }
+
+    private static Effect<RuneClickEvent> effect(RuneContext ctx) {
+        var height = ctx.config().runeNumber(ID, "height");
+        var maxBlocks = ctx.config().runeNumber(ID, "max-blocks");
+        var maxHeight = ctx.config().runeNumber(ID, "max-height");
         BlockTracker tracker = ctx.get(BlockTracker.class);
         CustomBlocks custom = ctx.get(CustomBlocks.class);
         // `when` checks there is something to grow, `does` scans again and grows it.
@@ -89,8 +77,7 @@ public final class BloomModule implements RuneModule {
         int scanHeight = (int) height.getAsDouble();
         int scanMax = (int) maxBlocks.getAsDouble();
         int stackMax = (int) maxHeight.getAsDouble();
-        Effect<RuneClickEvent> effect = ctx.get(EffectRegistry.class)
-                .register(Effect.builder(ID, EffectTriggers.CLICK)
+        return Effect.builder(ID, EffectTriggers.CLICK)
                         .when(context -> {
                             Player player = context.player();
                             List<Block> crops = scan(
@@ -122,15 +109,7 @@ public final class BloomModule implements RuneModule {
                                 grow(tracker, crop);
                             }
                             announce(player);
-                        }));
-        int max = (int) Math.max(1, maxRank.getAsDouble());
-        ctx.get(RuneRegistry.class)
-                .register(Rune.active(
-                        new RuneItem(ID, Rarity.EPIC, Material.PAPER, ID),
-                        effect.with(base.getAsDouble(), perRank.getAsDouble(), max),
-                        Set.of(Fit.HOE),
-                        null,
-                        RankValues.of(cooldown.getAsDouble(), cooldownPerRank.getAsDouble(), max)));
+                        });
     }
 
     /** The crops around {@code centre} that can grow now: a disc of {@code radius}, {@code height} blocks up and down. */
