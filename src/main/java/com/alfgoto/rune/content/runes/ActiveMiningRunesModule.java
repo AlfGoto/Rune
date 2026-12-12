@@ -22,7 +22,7 @@ import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.MultiBreak;
-import com.alfgoto.rune.gameplay.woodcutting.TreeDash;
+import com.alfgoto.rune.gameplay.area.Dash;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.HashMap;
@@ -112,7 +112,7 @@ public final class ActiveMiningRunesModule implements RuneModule {
                             Block ore = found.remove(context.player().getUniqueId());
                             if (ore != null) {
                                 // The push is the one of Tree Dash: it works on any block.
-                                TreeDash.dash(
+                                Dash.dash(
                                         context.player(),
                                         ore,
                                         speedPerBlock.getAsDouble(),

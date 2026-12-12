@@ -17,7 +17,7 @@ import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.woodcutting.TreeDash;
+import com.alfgoto.rune.gameplay.area.Dash;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.HashMap;
@@ -88,7 +88,7 @@ public final class DigDashModule implements RuneModule {
                         .does(context -> {
                             Block block = found.remove(context.player().getUniqueId());
                             if (block != null) {
-                                TreeDash.dash(
+                                Dash.dash(
                                         context.player(),
                                         block,
                                         speedPerBlock.getAsDouble(),

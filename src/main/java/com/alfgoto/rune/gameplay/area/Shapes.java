@@ -1,0 +1,148 @@
+package com.alfgoto.rune.gameplay.area;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import org.bukkit.block.Block;
+
+/**
+ * Area shapes as block offsets from a center, nearest first (ties: x, then y, then z). Every shape includes the
+ * center {@code (0,0,0)} except {@link #line} and {@link #cone}, which start one block away. Every shape takes a
+ * {@code cap}: the most offsets returned (the nearest ones). Use {@link #NO_CAP} for "no limit".
+ */
+public final class Shapes {
+
+    /** A cap that never cuts. */
+    public static final int NO_CAP = Integer.MAX_VALUE;
+
+    /** A block offset from the center of a shape. */
+    public record Offset(int x, int y, int z) {
+
+        public int distanceSquared() {
+            return x * x + y * y + z * z;
+        }
+
+        public Block of(Block center) {
+            return center.getRelative(x, y, z);
+        }
+    }
+
+    private static final Comparator<Offset> NEAREST_FIRST = Comparator.comparingInt(Offset::distanceSquared)
+            .thenComparingInt(Offset::x)
+            .thenComparingInt(Offset::y)
+            .thenComparingInt(Offset::z);
+
+    private Shapes() {}
+
+    /** A flat square, all at the center's height: {@code (2r+1)^2} blocks. */
+    public static List<Offset> square(int radius, int cap) {
+        List<Offset> out = new ArrayList<>();
+        for (int x = -radius; x <= radius; x++) {
+            for (int z = -radius; z <= radius; z++) {
+                out.add(new Offset(x, 0, z));
+            }
+        }
+        return finish(out, cap);
+    }
+
+    /** A flat disc, all at the center's height: the blocks with {@code x^2 + z^2 <= r^2}. */
+    public static List<Offset> disc(int radius, int cap) {
+        List<Offset> out = new ArrayList<>();
+        for (int x = -radius; x <= radius; x++) {
+            for (int z = -radius; z <= radius; z++) {
+                if (x * x + z * z <= radius * radius) {
+                    out.add(new Offset(x, 0, z));
+                }
+            }
+        }
+        return finish(out, cap);
+    }
+
+    /** A ball: the blocks with {@code x^2 + y^2 + z^2 <= r^2}. */
+    public static List<Offset> sphere(int radius, int cap) {
+        List<Offset> out = new ArrayList<>();
+        for (int x = -radius; x <= radius; x++) {
+            for (int y = -radius; y <= radius; y++) {
+                for (int z = -radius; z <= radius; z++) {
+                    if (x * x + y * y + z * z <= radius * radius) {
+                        out.add(new Offset(x, y, z));
+                    }
+                }
+            }
+        }
+        return finish(out, cap);
+    }
+
+    /** A cube: {@code (2r+1)^3} blocks. */
+    public static List<Offset> cube(int radius, int cap) {
+        List<Offset> out = new ArrayList<>();
+        for (int x = -radius; x <= radius; x++) {
+            for (int y = -radius; y <= radius; y++) {
+                for (int z = -radius; z <= radius; z++) {
+                    out.add(new Offset(x, y, z));
+                }
+            }
+        }
+        return finish(out, cap);
+    }
+
+    /**
+     * A straight line of {@code length} blocks along an axis, starting one block from the center. {@code dx},
+     * {@code dy}, {@code dz} is the direction: exactly one of them is -1 or 1, the others 0.
+     */
+    public static List<Offset> line(int dx, int dy, int dz, int length, int cap) {
+        requireAxis(dx, dy, dz);
+        List<Offset> out = new ArrayList<>();
+        for (int step = 1; step <= length; step++) {
+            out.add(new Offset(dx * step, dy * step, dz * step));
+        }
+        return finish(out, cap);
+    }
+
+    /**
+     * A cone along an axis ({@code dx}, {@code dy}, {@code dz} as for {@link #line}), starting one block from the
+     * center. At step {@code s} (1 to {@code length}) it holds the blocks within {@code floor(s * spread)} of the
+     * axis (square cross-section), so {@code spread} 0 is a line and 0.5 widens by one block every 2 steps.
+     */
+    public static List<Offset> cone(int dx, int dy, int dz, int length, double spread, int cap) {
+        requireAxis(dx, dy, dz);
+        List<Offset> out = new ArrayList<>();
+        for (int step = 1; step <= length; step++) {
+            int width = (int) Math.floor(step * spread);
+            for (int a = -width; a <= width; a++) {
+                for (int b = -width; b <= width; b++) {
+                    // a and b run on the two axes that are not the direction.
+                    if (dx != 0) {
+                        out.add(new Offset(dx * step, a, b));
+                    } else if (dy != 0) {
+                        out.add(new Offset(a, dy * step, b));
+                    } else {
+                        out.add(new Offset(a, b, dz * step));
+                    }
+                }
+            }
+        }
+        return finish(out, cap);
+    }
+
+    /** The blocks of {@code offsets} around {@code center}, in order. */
+    public static List<Block> blocks(Block center, List<Offset> offsets) {
+        List<Block> out = new ArrayList<>(offsets.size());
+        for (Offset offset : offsets) {
+            out.add(offset.of(center));
+        }
+        return out;
+    }
+
+    private static List<Offset> finish(List<Offset> offsets, int cap) {
+        List<Offset> sorted = new ArrayList<>(offsets);
+        sorted.sort(NEAREST_FIRST);
+        return sorted.subList(0, Math.max(0, Math.min(cap, sorted.size())));
+    }
+
+    private static void requireAxis(int dx, int dy, int dz) {
+        if (Math.abs(dx) + Math.abs(dy) + Math.abs(dz) != 1) {
+            throw new IllegalArgumentException("direction must be one axis: " + dx + "," + dy + "," + dz);
+        }
+    }
+}

@@ -1,4 +1,4 @@
-package com.alfgoto.rune.gameplay.woodcutting;
+package com.alfgoto.rune.gameplay.area;
 
 import java.util.Optional;
 import org.bukkit.FluidCollisionMode;
@@ -9,13 +9,13 @@ import org.bukkit.entity.Player;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
-/** Tree Dash: sends the player towards the log they are looking at. */
-public final class TreeDash {
+/** Dash: sends the player towards a block (Tree Dash looks at a log; Ore Dash and Dig Dash reuse the push). */
+public final class Dash {
 
     /** Effect id of Tree Dash: the range in blocks. */
     public static final String TREE_DASH = "tree_dash";
 
-    private TreeDash() {}
+    private Dash() {}
 
     /** What the player looks at: a log and its distance from the eyes. */
     public record Target(Block log, double distance) {}
