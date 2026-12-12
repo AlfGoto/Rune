@@ -110,7 +110,7 @@ _Avoid_: skill tree (Job Levels never give passive stats)
 
 **Stone family** — The blocks Ore Sense and Ore Bloom treat as stone: stone, deepslate, granite, diorite, andesite, tuff and netherrack.
 
-**Block Reveal** — A visual that outlines chosen blocks through walls for one player, for a set time. Only that player sees it, and it is removed when the time ends, when the block is broken (any player, any cause, batched in one task per tick), when the player leaves and when the plugin stops. One display per block per player: a second reveal only pushes back the end time. Used by Ore Sense, Bone, Warden Pickaxe and Worldheart. Test it with `/rune debug reveal <radius>` (outlines ores for 10 seconds).
+**Block Reveal** — A visual that outlines chosen blocks through walls for one player, for a set time. Only that player sees it, and it is removed when the time ends, when the block is broken (any player, any cause, batched in one task per tick), when the player leaves, when its chunk unloads and when the plugin stops. One display per block per player: a second reveal only pushes back the end time (a display lost to a chunk unload is respawned). Used by Ore Sense, Bone, Warden Pickaxe and Worldheart. Test it with `/rune debug reveal <radius>` (outlines ores for 10 seconds).
 
 ## World
 

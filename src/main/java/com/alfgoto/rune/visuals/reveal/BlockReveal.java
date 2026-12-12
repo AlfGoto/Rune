@@ -1,5 +1,6 @@
 package com.alfgoto.rune.visuals.reveal;
 
+import com.alfgoto.rune.foundations.displays.PrivateDisplays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -9,9 +10,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import org.bukkit.Color;
-import org.bukkit.Location;
 import org.bukkit.block.Block;
-import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
@@ -37,13 +36,15 @@ public final class BlockReveal {
     private static final float OFFSET = -(SCALE - 1f) / 2f;
 
     private final Plugin plugin;
+    private final PrivateDisplays displays;
     /** Per player: block position -> its display. */
     private final Map<UUID, Map<BlockKey, Entry>> active = new HashMap<>();
     /** Blocks broken this tick, cleaned up together by one task (Veinminer breaks many at once). */
     private final Set<BlockKey> pending = new HashSet<>();
 
-    public BlockReveal(Plugin plugin) {
+    public BlockReveal(Plugin plugin, PrivateDisplays displays) {
         this.plugin = plugin;
+        this.displays = displays;
     }
 
     /**
@@ -66,6 +67,12 @@ public final class BlockReveal {
         for (Block block : blocks) {
             BlockKey key = BlockKey.of(block);
             Entry existing = shown.get(key);
+            if (existing != null && existing.display.isRemoved()) {
+                // Removed by the service (chunk unload): respawn it.
+                release(existing.reveal, key);
+                shown.remove(key);
+                existing = null;
+            }
             if (existing == null) {
                 shown.put(key, new Entry(spawn(player, block, color), reveal));
                 reveal.keys.add(key);
@@ -172,12 +179,8 @@ public final class BlockReveal {
         shown.clear();
     }
 
-    private BlockDisplay spawn(Player player, Block block, Color color) {
-        Location location = block.getLocation();
-        return block.getWorld().spawn(location, BlockDisplay.class, display -> {
-            display.setVisibleByDefault(false);
-            display.setPersistent(false);
-            display.setBlock(block.getBlockData());
+    private PrivateDisplays.Handle spawn(Player player, Block block, Color color) {
+        return displays.showBlock(player, block.getLocation(), block.getBlockData(), display -> {
             // The display sits inside a solid block (light 0), so force full light or the ore looks black.
             display.setBrightness(new Display.Brightness(15, 15));
             display.setGlowing(true);
@@ -187,7 +190,6 @@ public final class BlockReveal {
                     new Quaternionf(),
                     new Vector3f(SCALE, SCALE, SCALE),
                     new Quaternionf()));
-            player.showEntity(plugin, display);
         });
     }
 
@@ -200,10 +202,10 @@ public final class BlockReveal {
 
     /** One display and the timer group it ends with. */
     private static final class Entry {
-        private final BlockDisplay display;
+        private final PrivateDisplays.Handle display;
         private Reveal reveal;
 
-        private Entry(BlockDisplay display, Reveal reveal) {
+        private Entry(PrivateDisplays.Handle display, Reveal reveal) {
             this.display = display;
             this.reveal = reveal;
         }
