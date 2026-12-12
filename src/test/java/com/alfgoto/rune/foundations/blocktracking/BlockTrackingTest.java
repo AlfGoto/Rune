@@ -77,7 +77,7 @@ class BlockTrackingTest {
     }
 
     @Test
-    void hasStaysFastWith50000TaggedBlocksInOneChunk() {
+    void hasStaysFastWith65536TaggedBlocksInOneChunk() {
         // The mock world is 128 high: 2 tags x 32,768 positions = 65,536 entries in one chunk.
         for (int y = world.getMinHeight(); y < world.getMaxHeight(); y++) {
             for (int x = 0; x < 16; x++) {
