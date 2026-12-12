@@ -1,12 +1,12 @@
 package com.alfgoto.rune.gameplay.playerrunes;
 
+import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.foundations.config.RuneConfig;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.UUID;
-import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.attribute.AttributeModifier;
@@ -29,6 +29,8 @@ public final class AegisRune implements Listener {
 
     /** HP of one heart. */
     private static final double HEART = 2;
+
+    private static final String LAYER = "aegis";
 
     /** The numbers of {@code runes.aegis} in config.yml. */
     public record Settings(double base, double perRank, double delayBase, double delayPerRank, double delayMin) {
@@ -71,7 +73,7 @@ public final class AegisRune implements Listener {
     private final Plugin plugin;
     private final PlayerEffects effects;
     private final Settings settings;
-    private final NamespacedKey key;
+    private final AttributeLayers layers;
     /** Ticks since the last refill (or since the Rune was installed), per player with the Rune. */
     private final Map<UUID, Integer> elapsed = new HashMap<>();
 
@@ -79,7 +81,7 @@ public final class AegisRune implements Listener {
         this.plugin = plugin;
         this.effects = effects;
         this.settings = settings;
-        this.key = new NamespacedKey(plugin, "aegis");
+        this.layers = new AttributeLayers(plugin);
     }
 
     /** Called every {@code ticks} ticks for every online player. */
@@ -92,21 +94,13 @@ public final class AegisRune implements Listener {
     /** Sets the modifier from the Rune the player has now, then moves the refill timer on by {@code ticks}. */
     public void tick(Player player, int ticks) {
         double max = Math.max(0, effects.total(player, PlayerRuneIds.AEGIS));
-        AttributeInstance attribute = player.getAttribute(Attribute.MAX_ABSORPTION);
         if (max <= 0) {
-            if (elapsed.remove(player.getUniqueId()) != null || (attribute != null && attribute.getModifier(key) != null)) {
-                remove(player, attribute);
+            if (elapsed.remove(player.getUniqueId()) != null || layers.has(player, Attribute.MAX_ABSORPTION, LAYER)) {
+                remove(player);
             }
             return;
         }
-        if (attribute != null) {
-            AttributeModifier current = attribute.getModifier(key);
-            if (current == null || current.getAmount() != max) {
-                attribute.removeModifier(key);
-                attribute.addTransientModifier(
-                        new AttributeModifier(key, max, AttributeModifier.Operation.ADD_NUMBER));
-            }
-        }
+        layers.set(player, Attribute.MAX_ABSORPTION, LAYER, max, AttributeModifier.Operation.ADD_NUMBER);
         long delayTicks = Math.max(1, Math.round(settings.delaySeconds(settings.rankOf(max)) * 20));
         long time = elapsed.merge(player.getUniqueId(), ticks, Integer::sum);
         while (time >= delayTicks) {
@@ -121,10 +115,9 @@ public final class AegisRune implements Listener {
     }
 
     /** Removes the modifier and the absorption above what is still allowed (other sources keep their own max). */
-    private void remove(Player player, AttributeInstance attribute) {
-        if (attribute != null) {
-            attribute.removeModifier(key);
-        }
+    private void remove(Player player) {
+        layers.clear(player, Attribute.MAX_ABSORPTION, LAYER);
+        AttributeInstance attribute = player.getAttribute(Attribute.MAX_ABSORPTION);
         double allowed = attribute == null ? 0 : Math.max(0, attribute.getValue());
         if (player.getAbsorptionAmount() > allowed) {
             player.setAbsorptionAmount(allowed);
@@ -135,9 +128,8 @@ public final class AegisRune implements Listener {
     public void clear() {
         for (Player player : plugin.getServer().getOnlinePlayers()) {
             elapsed.remove(player.getUniqueId());
-            AttributeInstance attribute = player.getAttribute(Attribute.MAX_ABSORPTION);
-            if (attribute != null && attribute.getModifier(key) != null) {
-                remove(player, attribute);
+            if (layers.has(player, Attribute.MAX_ABSORPTION, LAYER)) {
+                remove(player);
             }
         }
     }

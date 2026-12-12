@@ -1,13 +1,12 @@
 package com.alfgoto.rune.gameplay.customblocks;
 
+import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.foundations.customblocks.CustomBlock;
 import com.alfgoto.rune.foundations.customblocks.CustomBlocks;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import java.util.Optional;
-import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
-import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -34,34 +33,36 @@ final class CustomMiningListener implements Listener {
     /** The modifier can never stop mining completely. */
     private static final double MIN_FACTOR = 0.0001;
 
+    private static final String LAYER = "custom_block_speed";
+
     private final CustomBlocks blocks;
     private final CustomBlockRules rules;
     private final ItemRegistry items;
-    private final NamespacedKey key;
+    private final AttributeLayers layers;
 
     CustomMiningListener(Plugin plugin, CustomBlocks blocks, CustomBlockRules rules, ItemRegistry items) {
         this.blocks = blocks;
         this.rules = rules;
         this.items = items;
-        this.key = new NamespacedKey(plugin, "custom_block_speed");
+        this.layers = new AttributeLayers(plugin);
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onStartMining(BlockDamageEvent event) {
-        AttributeInstance speed = speed(event.getPlayer());
-        if (speed == null) {
-            return;
-        }
-        speed.removeModifier(key);
         Optional<SolidRules> solid = blocks.solid(event.getBlock().getBlockData())
                 .map(CustomBlock::id)
                 .flatMap(rules::solid);
         if (solid.isEmpty()) {
+            clear(event.getPlayer());
             return;
         }
         double factor = factor(solid.get(), ToolPower.of(event.getItemInHand(), items));
-        speed.addTransientModifier(
-                new AttributeModifier(key, factor - 1, AttributeModifier.Operation.MULTIPLY_SCALAR_1));
+        layers.set(
+                event.getPlayer(),
+                Attribute.BLOCK_BREAK_SPEED,
+                LAYER,
+                factor - 1,
+                AttributeModifier.Operation.MULTIPLY_SCALAR_1);
     }
 
     @EventHandler
@@ -75,14 +76,7 @@ final class CustomMiningListener implements Listener {
     }
 
     private void clear(Player player) {
-        AttributeInstance speed = speed(player);
-        if (speed != null) {
-            speed.removeModifier(key);
-        }
-    }
-
-    private static AttributeInstance speed(Player player) {
-        return player.getAttribute(Attribute.BLOCK_BREAK_SPEED);
+        layers.clear(player, Attribute.BLOCK_BREAK_SPEED, LAYER);
     }
 
     /**
