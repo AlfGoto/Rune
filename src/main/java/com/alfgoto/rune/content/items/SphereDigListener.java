@@ -1,8 +1,8 @@
 package com.alfgoto.rune.content.items;
 
+import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
-import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;

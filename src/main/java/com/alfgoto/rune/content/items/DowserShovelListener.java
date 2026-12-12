@@ -1,8 +1,8 @@
 package com.alfgoto.rune.content.items;
 
+import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
-import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.gameplay.detection.OreRevealEvent;
 import com.alfgoto.rune.gameplay.finds.FindChance;
 import com.alfgoto.rune.gameplay.finds.FindDef;
