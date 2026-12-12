@@ -95,7 +95,7 @@ Each finding: **what · where · why · proposal · effort · unblocks**.
 - **Tests:** same answers as today; a perf test with 50,000 entries.
 - **Effort:** M. **Unblocks:** lag for every 1.1 area feature (D26, D35, D37).
 
-### F5. Cooldowns are written 6 times
+### F5. Cooldowns are written 6 times (DONE: `CooldownService` exists; all 6 migrated; `startAfter` comes with Worm Form)
 - **What:** `ActiveRunes` + 5 click Traits each keep `Map<UUID, Long> readyAt` and send their own "is recharging" action bar.
 - **Where:** `FangLineListener`, `FangWaveListener`, `SandwormListener`, `HarvestMoonListener`, `OrePull`, `ActiveRunes`.
 - **Why:**

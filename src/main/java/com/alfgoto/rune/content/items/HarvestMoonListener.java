@@ -7,12 +7,9 @@ import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.farming.AreaHarvest;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.Cooldowns;
+import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 import java.util.function.Predicate;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -20,7 +17,6 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 
 /**
@@ -29,32 +25,31 @@ import org.bukkit.inventory.ItemStack;
  */
 final class HarvestMoonListener implements Listener {
 
+    private static final String COOLDOWN_KEY = "trait:harvest_moon";
+
     private final ItemRegistry items;
     private final ToolLoadout loadout;
     private final Predicate<ItemStack> isBroken;
     private final AreaHarvest area;
     private final int height;
     private final int maxBlocks;
-    private final Map<UUID, Long> readyAt = new HashMap<>();
+    private final CooldownService cooldowns;
 
     HarvestMoonListener(
             ItemRegistry items,
             ToolLoadout loadout,
+            CooldownService cooldowns,
             Predicate<ItemStack> isBroken,
             AreaHarvest area,
             int height,
             int maxBlocks) {
         this.items = items;
         this.loadout = loadout;
+        this.cooldowns = cooldowns;
         this.isBroken = isBroken;
         this.area = area;
         this.height = height;
         this.maxBlocks = maxBlocks;
-    }
-
-    @EventHandler
-    public void onQuit(PlayerQuitEvent event) {
-        readyAt.remove(event.getPlayer().getUniqueId());
     }
 
     @EventHandler
@@ -69,16 +64,7 @@ final class HarvestMoonListener implements Listener {
         if (radius < 1) {
             return;
         }
-        long now = System.currentTimeMillis();
-        long ready = readyAt.getOrDefault(player.getUniqueId(), 0L);
-        if (ready > now) {
-            double secondsLeft = Math.ceil((ready - now) / 100.0) / 10.0;
-            items.of(tool).ifPresent(item -> player.sendActionBar(Component.translatable(
-                            "rune.feedback.active_cooldown",
-                            "%s is recharging: %ss",
-                            Component.translatable(item.translationKey(), item.fallbackName()),
-                            Component.text(String.valueOf(secondsLeft)))
-                    .color(NamedTextColor.RED)));
+        if (cooldowns.blocked(player, COOLDOWN_KEY, tool)) {
             return;
         }
         var at = player.getLocation();
@@ -90,7 +76,7 @@ final class HarvestMoonListener implements Listener {
             return;
         }
         double cooldown = Stacking.total(HarvestMoonModule.COOLDOWN_ID, sources);
-        readyAt.put(player.getUniqueId(), now + Math.round(Cooldowns.reduced(cooldown, loadout, tool) * 1000));
+        cooldowns.start(player, COOLDOWN_KEY, cooldown);
         area.harvest(player, crops, held -> items.of(held).isPresent() && !isBroken.test(held));
         EffectUsedEvent.fire(player, HarvestMoonModule.EFFECT_ID, at, List.of(), radius);
     }

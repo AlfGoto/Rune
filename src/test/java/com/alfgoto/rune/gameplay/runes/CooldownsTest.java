@@ -60,16 +60,21 @@ class CooldownsTest {
         return items.create(items.register(RuneItem.tool(id, Rarity.EPIC, kind, "test_rune", ToolSpec.DEFAULT)), 1);
     }
 
+    /** {@code seconds} shortened by the reduction installed on {@code tool}. */
+    private double reduced(double seconds, ItemStack tool) {
+        return Cooldowns.reduce(seconds, loadout.total(tool, Cooldowns.EFFECT_ID));
+    }
+
     @Test
     void cooldownShrinksWithRanks() {
         ItemStack pick = tool("epic_pick", ToolKind.PICKAXE);
-        assertEquals(10, Cooldowns.reduced(10, loadout, pick), 1e-9);
+        assertEquals(10, reduced(10, pick), 1e-9);
         loadout.install(pick, recharge, 1);
-        assertEquals(9.2, Cooldowns.reduced(10, loadout, pick), 1e-9);
+        assertEquals(9.2, reduced(10, pick), 1e-9);
 
         ItemStack other = tool("epic_pick_2", ToolKind.PICKAXE);
         loadout.install(other, recharge, 5);
-        assertEquals(6, Cooldowns.reduced(10, loadout, other), 1e-9);
+        assertEquals(6, reduced(10, other), 1e-9);
     }
 
     @Test
@@ -85,12 +90,12 @@ class CooldownsTest {
         ItemStack pick = tool("epic_pick", ToolKind.PICKAXE);
         ItemStack axe = tool("epic_axe", ToolKind.AXE);
         loadout.install(pick, recharge, 5);
-        assertEquals(10, Cooldowns.reduced(10, loadout, axe), 1e-9);
+        assertEquals(10, reduced(10, axe), 1e-9);
     }
 
     @Test
     void aTraitCooldownReductionShortensTheClickTraitCooldown() {
-        // Fang Line, Fang Wave and Ore Pull all call Cooldowns.reduced with the tool's Loadout.
+        // Every click Trait starts its cooldown through CooldownService, which reads this reduction.
         ItemStack pick = items.create(
                 items.register(RuneItem.tool(
                         "trait_pick",
@@ -99,9 +104,9 @@ class CooldownsTest {
                         "test_rune",
                         ToolSpec.DEFAULT.withTrait("quick", 0, TraitBinding.always(Cooldowns.EFFECT_ID, 25)))),
                 1);
-        assertEquals(7.5, Cooldowns.reduced(10, loadout, pick), 1e-9);
+        assertEquals(7.5, reduced(10, pick), 1e-9);
         loadout.install(pick, recharge, 5); // 25 + 40 = 65, clamped to 60
-        assertEquals(4, Cooldowns.reduced(10, loadout, pick), 1e-9);
+        assertEquals(4, reduced(10, pick), 1e-9);
     }
 
     @Test
@@ -113,7 +118,12 @@ class CooldownsTest {
                 Set.of(Fit.PICKAXE),
                 null,
                 RankValues.of(10, 0)));
-        ActiveRunes runner = new ActiveRunes(loadout, stack -> false, () -> 1_000_000L);
+        Player player = server.addPlayer();
+        ItemStack pick = tool("epic_pick", ToolKind.PICKAXE);
+        ActiveRunes runner = new ActiveRunes(
+                loadout,
+                stack -> false,
+                new CooldownService(p -> loadout.total(pick, Cooldowns.EFFECT_ID), () -> 1_000_000L));
         runner.addListener(new ActiveRuneListener() {
             @Override
             public void onUsed(Player player, Rune rune, double seconds) {
@@ -123,8 +133,6 @@ class CooldownsTest {
             @Override
             public void onCooldown(Player player, Rune rune, double secondsLeft) {}
         });
-        Player player = server.addPlayer();
-        ItemStack pick = tool("epic_pick", ToolKind.PICKAXE);
         loadout.install(pick, active, 1);
         loadout.install(pick, recharge, 2);
 

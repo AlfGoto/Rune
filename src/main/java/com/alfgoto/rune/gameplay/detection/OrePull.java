@@ -5,14 +5,12 @@ import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.drops.MagnetListener;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.Cooldowns;
+import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
@@ -38,6 +36,8 @@ public final class OrePull implements Listener {
 
     public static final String EFFECT_ID = "ore_pull";
 
+    private static final String COOLDOWN_KEY = "trait:ore_pull";
+
     private final ItemRegistry items;
     private final ToolLoadout loadout;
     private final RevealedOres revealed;
@@ -45,13 +45,14 @@ public final class OrePull implements Listener {
     private final Predicate<ItemStack> isBroken;
     private final int maxOres;
     private final double cooldownSeconds;
-    private final Map<UUID, Long> readyAt = new HashMap<>();
+    private final CooldownService cooldowns;
     /** Players whose pull is running: their block drops go to the inventory. */
     private final Set<UUID> pulling = new HashSet<>();
 
     public OrePull(
             ItemRegistry items,
             ToolLoadout loadout,
+            CooldownService cooldowns,
             RevealedOres revealed,
             BlockBreaker multiBreak,
             Predicate<ItemStack> isBroken,
@@ -60,6 +61,7 @@ public final class OrePull implements Listener {
         this.maxOres = Math.max(1, maxOres);
         this.items = items;
         this.loadout = loadout;
+        this.cooldowns = cooldowns;
         this.revealed = revealed;
         this.multiBreak = multiBreak;
         this.isBroken = isBroken;
@@ -68,7 +70,6 @@ public final class OrePull implements Listener {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
-        readyAt.remove(event.getPlayer().getUniqueId());
         pulling.remove(event.getPlayer().getUniqueId());
     }
 
@@ -83,16 +84,7 @@ public final class OrePull implements Listener {
         if (radius <= 0) {
             return;
         }
-        long now = System.currentTimeMillis();
-        long ready = readyAt.getOrDefault(player.getUniqueId(), 0L);
-        if (ready > now) {
-            double secondsLeft = Math.ceil((ready - now) / 100.0) / 10.0;
-            items.of(tool).ifPresent(item -> player.sendActionBar(Component.translatable(
-                            "rune.feedback.active_cooldown",
-                            "%s is recharging: %ss",
-                            Component.translatable(item.translationKey(), item.fallbackName()),
-                            Component.text(String.valueOf(secondsLeft)))
-                    .color(NamedTextColor.RED)));
+        if (cooldowns.blocked(player, COOLDOWN_KEY, tool)) {
             return;
         }
         List<Block> ores = revealed.within(player, radius).stream()
@@ -104,8 +96,7 @@ public final class OrePull implements Listener {
                     .color(NamedTextColor.RED));
             return;
         }
-        readyAt.put(
-                player.getUniqueId(), now + Math.round(Cooldowns.reduced(cooldownSeconds, loadout, tool) * 1000));
+        cooldowns.start(player, COOLDOWN_KEY, cooldownSeconds);
         pulling.add(player.getUniqueId());
         try {
             multiBreak.breakAll(player, ores, held -> items.of(held).isPresent() && !isBroken.test(held));

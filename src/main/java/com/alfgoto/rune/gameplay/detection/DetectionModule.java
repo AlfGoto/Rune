@@ -8,6 +8,7 @@ import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
+import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
@@ -65,6 +66,7 @@ public final class DetectionModule implements RuneModule {
         ctx.listen(new OrePull(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),
+                ctx.get(CooldownService.class),
                 revealed,
                 ctx.get(BlockBreaker.class),
                 ctx.get(BrokenToolListener.class)::isBroken,

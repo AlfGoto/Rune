@@ -12,6 +12,7 @@ import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
+import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.HeldTraits;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
@@ -62,6 +63,7 @@ public final class SandwormModule implements RuneModule {
         SandwormListener sandworm = new SandwormListener(
                 items,
                 ctx.get(ToolLoadout.class),
+                ctx.get(CooldownService.class),
                 ctx.get(BlockBreaker.class),
                 ctx.get(BrokenToolListener.class)::isBroken,
                 length,

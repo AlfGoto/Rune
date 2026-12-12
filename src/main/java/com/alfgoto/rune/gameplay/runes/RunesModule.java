@@ -4,6 +4,7 @@ import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.foundations.triggers.TriggersModule;
+import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.GiveSubcommand;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -43,8 +44,17 @@ public final class RunesModule implements RuneModule {
                         registry,
                         ctx.get(com.alfgoto.rune.gameplay.items.ToolMastery.class),
                         guards));
+        // Recharge is still read from the held tool, through ActiveEffects (D5 moves it to the player: change here).
+        // The lookup is lazy on purpose: ActiveEffectsModule depends on RunesModule, so listing it in dependsOn()
+        // here would be a cycle. ctx.get(ActiveEffects.class) runs on each click, after both modules are enabled.
+        CooldownService cooldowns = ctx.provide(
+                CooldownService.class,
+                new CooldownService(player ->
+                        Stacking.total(Cooldowns.EFFECT_ID, ctx.get(ActiveEffects.class).tool(player))));
+        ctx.listen(cooldowns);
         ActiveRunes activeRunes = ctx.provide(
-                ActiveRunes.class, new ActiveRunes(loadout, ctx.get(BrokenToolListener.class)::isBroken));
+                ActiveRunes.class,
+                new ActiveRunes(loadout, ctx.get(BrokenToolListener.class)::isBroken, cooldowns));
         ctx.listen(activeRunes);
         // A right-click on a block with an Active Rune must not also strip a log.
         ctx.get(Triggers.class).addClickUse((player, tool) -> activeRunes.hasActiveRune(tool));
