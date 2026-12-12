@@ -53,8 +53,6 @@ public final class CoreCraftingModule implements RuneModule {
                         'B', Ingredient.vanilla(Material.COBBLESTONE),
                         'S', Ingredient.vanilla(Material.STICK))));
 
-        biomePickaxes(book, mining);
-
         // Obsidian (Mining 18) and Tunneler (Mining 20): Upgrades of Ironbound and Redstone. Layouts proposed.
         Ingredient diamondBlocks = Ingredient.vanilla(Material.DIAMOND_BLOCK);
         book.register(new CraftingRecipe("obsidian_pickaxe", mining, 18, "obsidian_pickaxe", 1,
@@ -82,17 +80,12 @@ public final class CoreCraftingModule implements RuneModule {
 
         lootPickaxes(book, mining);
 
-        // Bone (Mining 7) and Echo (Mining 15). Ingredients are the documented ones; the grid layouts are proposed.
+        // Bone (Mining 7). Ingredients are the documented ones; the grid layouts are proposed.
         book.register(new CraftingRecipe("bone_pickaxe", mining, 7, "bone_pickaxe", 1,
                 List.of("BBB", " K ", " H "), Map.of(
                         'B', Ingredient.vanilla(Material.BONE_BLOCK),
                         'K', Ingredient.vanilla(Material.SKELETON_SKULL),
                         'H', Ingredient.rune("reinforced_handle"))));
-        book.register(new CraftingRecipe("echo_pickaxe", mining, 15, "echo_pickaxe", 1,
-                List.of("DLD", " P "), Map.of(
-                        'D', Ingredient.vanilla(Material.DIAMOND),
-                        'L', Ingredient.rune("echo_lens"),
-                        'P', Ingredient.rune("bone_pickaxe"))));
 
         // The 7 Components (docs/jobs/mining.md). The ingredients are the documented ones;
         // the grid layout and the unlock level (COMPONENT_LEVEL) are not in docs yet.
@@ -337,23 +330,12 @@ public final class CoreCraftingModule implements RuneModule {
     }
 
     /**
-     * Worldpick (no level: it only needs its five biome pickaxes) and Briseroc (Mining 22 Blueprint, see
-     * {@code CoreBlueprintsModule}). Both consume their pickaxes (Upgrades, so Runes carry over). Grids are in
-     * docs/jobs/mining.md.
+     * Briseroc (Mining 22 Blueprint, see {@code CoreBlueprintsModule}). It consumes the Obsidian Pickaxe (an
+     * Upgrade, so Runes carry over). Grid in docs/jobs/mining.md.
      */
     private static void legendaryPickaxes(RecipeBook book, Job mining) {
         Ingredient beacon = Ingredient.vanilla(Material.BEACON);
         Ingredient core = Ingredient.rune("legendary_core");
-        book.register(new CraftingRecipe("worldpick", mining, 1, "worldpick", 1,
-                List.of("LPE", "BCB", "FXM"), Map.of(
-                        'L', Ingredient.rune("lichen_pickaxe"),
-                        'P', Ingredient.rune("prismarine_pickaxe"),
-                        'E', Ingredient.rune("emerald_pickaxe"),
-                        'F', Ingredient.rune("fiery_pickaxe"),
-                        'X', Ingredient.rune("echo_pickaxe"),
-                        'C', core,
-                        'B', beacon,
-                        'M', Ingredient.vanilla(Material.EMERALD_BLOCK))));
         book.register(CraftingRecipe.blueprint("briseroc", mining, "briseroc", 1,
                 List.of("NHN", "BCB", " O "), Map.of(
                         'N', Ingredient.vanilla(Material.NETHERITE_BLOCK),
@@ -377,41 +359,6 @@ public final class CoreCraftingModule implements RuneModule {
                         'N', Ingredient.vanilla(Material.NETHERITE_BLOCK),
                         'B', Ingredient.vanilla(Material.BEACON),
                         'H', Ingredient.vanilla(Material.HEAVY_CORE))));
-    }
-
-    /**
-     * Lichen (Mining 6), Fiery (10), Emerald (13) and Prismarine (14). The ingredients and levels are the
-     * documented ones; the grid layouts are in docs/jobs/mining.md.
-     */
-    private static void biomePickaxes(RecipeBook book, Job mining) {
-        Ingredient handle = Ingredient.rune("reinforced_handle");
-        Ingredient setting = Ingredient.rune("gem_setting");
-        Ingredient diamond = Ingredient.vanilla(Material.DIAMOND);
-
-        book.register(new CraftingRecipe("lichen_pickaxe", mining, 6, "lichen_pickaxe", 1,
-                List.of("MLM", "BHB"), Map.of(
-                        'M', Ingredient.vanilla(Material.MOSS_BLOCK),
-                        'L', Ingredient.vanilla(Material.GLOW_LICHEN),
-                        'B', Ingredient.vanilla(Material.GLOW_BERRIES),
-                        'H', handle)));
-        book.register(new CraftingRecipe("fiery_pickaxe", mining, 10, "fiery_pickaxe", 1,
-                List.of("MMM", "RDR", " G "), Map.of(
-                        'M', Ingredient.vanilla(Material.MAGMA_BLOCK),
-                        'R', Ingredient.vanilla(Material.BLAZE_ROD),
-                        'D', diamond,
-                        'G', setting)));
-        book.register(new CraftingRecipe("emerald_pickaxe", mining, 13, "emerald_pickaxe", 1,
-                List.of("EEE", "HDG"), Map.of(
-                        'E', Ingredient.vanilla(Material.EMERALD),
-                        'H', Ingredient.vanilla(Material.GOAT_HORN),
-                        'D', diamond,
-                        'G', setting)));
-        book.register(new CraftingRecipe("prismarine_pickaxe", mining, 14, "prismarine_pickaxe", 1,
-                List.of("PNP", "DGD"), Map.of(
-                        'P', Ingredient.vanilla(Material.PRISMARINE),
-                        'N', Ingredient.vanilla(Material.NAUTILUS_SHELL),
-                        'D', diamond,
-                        'G', setting)));
     }
 
     /**

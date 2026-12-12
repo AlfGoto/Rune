@@ -54,10 +54,5 @@
     "type": "job_level"
   },
   "upgradesFrom": [],
-  "upgradesInto": [
-    {
-      "id": "echo_pickaxe",
-      "name": "Echo Pickaxe"
-    }
-  ]
+  "upgradesInto": []
 }

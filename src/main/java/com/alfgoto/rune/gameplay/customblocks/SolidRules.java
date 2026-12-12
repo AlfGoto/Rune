@@ -10,7 +10,7 @@ import java.util.Objects;
  * @param hardness like a vanilla block's hardness (deepslate ores 4.5, obsidian 50); sets the mining time
  * @param tier the lowest pickaxe Harvest Tier that gets drops; any other tool is slow and drops nothing
  * @param itemId the Rune item it drops, which places it back (tagged {@code placed}, so no Job XP)
- * @param ore true when the ore sonars (Ore Sense, Echo, Warden Pickaxe, Worldheart) see it
+ * @param ore true when the ore sonars (Ore Sense, Warden Pickaxe, Worldheart) see it
  */
 public record SolidRules(String id, double hardness, HarvestTier tier, String itemId, boolean ore) {
 

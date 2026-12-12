@@ -78,14 +78,6 @@
       "name": "Driller's Leggings"
     },
     {
-      "id": "emerald_pickaxe",
-      "name": "Emerald Pickaxe"
-    },
-    {
-      "id": "fiery_pickaxe",
-      "name": "Fiery Pickaxe"
-    },
-    {
       "id": "frost_shovel",
       "name": "Frost Shovel"
     },
@@ -136,10 +128,6 @@
     {
       "id": "panners_shovel",
       "name": "Panner's Shovel"
-    },
-    {
-      "id": "prismarine_pickaxe",
-      "name": "Prismarine Pickaxe"
     },
     {
       "id": "reapers_hoe",

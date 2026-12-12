@@ -10,13 +10,16 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * The Warden Pickaxe Trait (docs/jobs/mining.md): the tool in hand pings a sonar by itself (like the Echo ping, no
+ * The Warden Pickaxe Trait (docs/jobs/mining.md): the tool in hand pings a sonar by itself (no
  * block to break) that outlines all ores within a radius. The effect value is the radius in blocks (16). It only
  * fires an {@link OreRevealEvent}: the Visuals family draws the outline, so nothing in the world changes.
  */
 public final class SonarPing {
 
     public static final String EFFECT_ID = "warden_sonar";
+
+    /** The biggest scan radius, in blocks. */
+    public static final int MAX_RADIUS = 16;
 
     private final ItemRegistry items;
     private final ToolLoadout loadout;
@@ -37,7 +40,7 @@ public final class SonarPing {
             return;
         }
         int radius = (int) Math.min(
-                DetectionSettings.MAX_RADIUS, Math.floor(Stacking.total(EFFECT_ID, loadout.sources(tool, player))));
+                MAX_RADIUS, Math.floor(Stacking.total(EFFECT_ID, loadout.sources(tool, player))));
         if (radius < 1) {
             return;
         }
