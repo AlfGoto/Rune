@@ -694,10 +694,6 @@ runes:
     cooldown-per-rank: -6.25
     height: 2
     max-blocks: 1000
-  # Specialist: <crop> (hoe, docs/jobs/farming.md): % chance of +1 drop per Rank on one crop. One Rune per crop.
-  specialist_crop:
-    per-rank: 10
-    max-rank: 3
   # Blast Mine (Active): the click opens a window of armed-seconds. Every pickaxe block mined in the window also
   # breaks a 3x3 square around it. Cooldown in seconds (from the click): 30 / 20 / 10.
   blast_mine:
@@ -716,10 +712,6 @@ runes:
     haste:
       per-rank: 8
       max-rank: 5
-    # One Rune per ore and one per wood type
-    specialist:
-      per-rank: 20
-      max-rank: 3
     # One Rune per Place
     affinity:
       per-rank: 10

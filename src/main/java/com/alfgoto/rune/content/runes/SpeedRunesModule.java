@@ -22,30 +22,17 @@ import com.alfgoto.rune.gameplay.runes.SpeedModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-import java.util.TreeMap;
 import com.alfgoto.rune.gameplay.effects.RankValues;
 import org.jspecify.annotations.Nullable;
 import org.bukkit.Material;
 
 /**
- * The mining speed Runes of docs/jobs/mining.md: Haste, Specialist: &lt;ore&gt; and Affinity: &lt;place&gt;.
+ * The mining speed Runes of docs/jobs/mining.md: Haste and Affinity: &lt;place&gt;.
  * Each variant is its own Rune with its own effect id, so they rank up separately and stack.
  */
 @AutoService(RuneModule.class)
 public final class SpeedRunesModule implements RuneModule {
-
-    /** Specialist ores (id, matching blocks). The 8 common overworld ores. */
-    static final Map<String, Set<Material>> ORES = new TreeMap<>(Map.of(
-            "coal", Set.of(Material.COAL_ORE, Material.DEEPSLATE_COAL_ORE),
-            "copper", Set.of(Material.COPPER_ORE, Material.DEEPSLATE_COPPER_ORE),
-            "iron", Set.of(Material.IRON_ORE, Material.DEEPSLATE_IRON_ORE),
-            "gold", Set.of(Material.GOLD_ORE, Material.DEEPSLATE_GOLD_ORE),
-            "redstone", Set.of(Material.REDSTONE_ORE, Material.DEEPSLATE_REDSTONE_ORE),
-            "lapis", Set.of(Material.LAPIS_ORE, Material.DEEPSLATE_LAPIS_ORE),
-            "diamond", Set.of(Material.DIAMOND_ORE, Material.DEEPSLATE_DIAMOND_ORE),
-            "emerald", Set.of(Material.EMERALD_ORE, Material.DEEPSLATE_EMERALD_ORE)));
 
     /** Affinity places: the Places that exist today (see CorePlaces). More come with their Places. */
     /** Excavation Places: their Affinity fits shovels only (docs/jobs/excavation.md). */
@@ -93,23 +80,6 @@ public final class SpeedRunesModule implements RuneModule {
                 null,
                 null,
                 null);
-
-        // Specialist: on one ore. Pickaxe only.
-        for (Map.Entry<String, Set<Material>> ore : ORES.entrySet()) {
-            String id = "specialist_" + ore.getKey();
-            speed.register(id, (player, block) -> ore.getValue().contains(block.getType()));
-            register(
-                    runes,
-                    effects,
-                    id,
-                    Rarity.COMMON,
-                    config.specialistPerRank(),
-                    config.specialistMaxRank(),
-                    Set.of(Fit.PICKAXE),
-                    "specialist_ore",
-                    "rune.target.ore." + ore.getKey(),
-                    null);
-        }
 
         // Affinity: while the player stands in one Place. Pickaxe in cave and mining Places, axe in forest Places.
         for (String place : PLACES) {

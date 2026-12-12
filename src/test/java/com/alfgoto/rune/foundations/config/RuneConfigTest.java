@@ -140,9 +140,6 @@ class RuneConfigTest {
                     haste:
                       per-rank: 9
                       max-rank: 4
-                    specialist:
-                      per-rank: 25
-                      max-rank: 2
                     affinity:
                       per-rank: 12.5
                       max-rank: 6
@@ -156,8 +153,6 @@ class RuneConfigTest {
                 """);
         assertEquals(9, c.speedRunes().hastePerRank());
         assertEquals(4, c.speedRunes().hasteMaxRank());
-        assertEquals(25, c.speedRunes().specialistPerRank());
-        assertEquals(2, c.speedRunes().specialistMaxRank());
         assertEquals(12.5, c.speedRunes().affinityPerRank());
         assertEquals(6, c.speedRunes().affinityMaxRank());
         assertEquals(12, c.tools().traitAffinity());
@@ -329,9 +324,6 @@ class RuneConfigTest {
                     haste:
                       per-rank: 8
                       max-rank: 5
-                    specialist:
-                      per-rank: 20
-                      max-rank: 3
                     affinity:
                       per-rank: 10
                       max-rank: 3
@@ -355,7 +347,7 @@ class RuneConfigTest {
     @Test
     void missingValuesLogAndFallBack() throws Exception {
         RuneConfig c = load("");
-        assertEquals(71, errors.size()); // includes the missing armor.rhythm section
+        assertEquals(69, errors.size()); // includes the missing armor.rhythm section
         assertEquals(RhythmConfig.defaults(), c.rhythm());
         assertTrue(errors.stream().anyMatch(e -> e.contains("vanilla-overrides.book-cache-rarity")));
         assertEquals(TraitConfig.defaults(), c.traits());
@@ -511,9 +503,6 @@ class RuneConfigTest {
                     haste:
                       per-rank: 8
                       max-rank: 5
-                    specialist:
-                      per-rank: 20
-                      max-rank: 3
                     affinity:
                       per-rank: 10
                       max-rank: 3

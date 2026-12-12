@@ -13,8 +13,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Mining speed Runes (Haste, Specialist, Affinity). Content registers, for each speed effect id, the rule
- * that says when it applies (always, on one ore, in one Place). The value per Rank is the effect's value,
+ * Mining speed Runes (Haste, Affinity). Content registers, for each speed effect id, the rule
+ * that says when it applies (always, in one Place). The value per Rank is the effect's value,
  * in percent. Every effect that applies adds up (Stacking).
  */
 public final class SpeedBonuses {
