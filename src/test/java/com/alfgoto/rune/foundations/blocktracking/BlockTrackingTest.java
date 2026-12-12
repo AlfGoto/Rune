@@ -58,8 +58,42 @@ class BlockTrackingTest {
     void tagsLiveInChunkPdcSoTheySurviveRestart() {
         Block block = world.getBlockAt(3, 64, 5);
         tracker.add(block, BlockTag.PLACED);
-        // A fresh tracker reads the same chunk data, like after a restart.
+        // The cache is written to the chunk data on save / stop; a fresh tracker then reads it, like after a restart.
+        ((PdcBlockTracker) tracker).flush();
         assertTrue(new PdcBlockTracker("rune").has(block, BlockTag.PLACED));
+    }
+
+    @Test
+    void tagsSurviveUnloadThenLoad() {
+        PdcBlockTracker pdc = (PdcBlockTracker) tracker;
+        Block block = world.getBlockAt(7, 70, 9);
+        tracker.add(block, BlockTag.PLACED);
+        tracker.add(block, BlockTag.FLUID);
+        tracker.remove(block, BlockTag.FLUID);
+        pdc.unload(block.getChunk());
+        assertTrue(tracker.has(block, BlockTag.PLACED));
+        assertFalse(tracker.has(block, BlockTag.FLUID));
+        assertTrue(new PdcBlockTracker("rune").has(block, BlockTag.PLACED));
+    }
+
+    @Test
+    void hasStaysFastWith65536TaggedBlocksInOneChunk() {
+        // The mock world is 128 high: 2 tags x 32,768 positions = 65,536 entries in one chunk.
+        for (int y = world.getMinHeight(); y < world.getMaxHeight(); y++) {
+            for (int x = 0; x < 16; x++) {
+                for (int z = 0; z < 16; z++) {
+                    tracker.add(world.getBlockAt(x, y, z), BlockTag.PLACED);
+                    tracker.add(world.getBlockAt(x, y, z), BlockTag.FLUID);
+                }
+            }
+        }
+        Block probe = world.getBlockAt(15, world.getMaxHeight() - 1, 15);
+        long start = System.nanoTime();
+        for (int i = 0; i < 100_000; i++) {
+            assertTrue(tracker.has(probe, BlockTag.PLACED));
+        }
+        long ms = (System.nanoTime() - start) / 1_000_000;
+        assertTrue(ms < 2_000, "100,000 has() calls took " + ms + " ms");
     }
 
     @Test
