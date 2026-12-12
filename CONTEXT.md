@@ -6,6 +6,8 @@ An RPG layer for Minecraft: players level Jobs by playing, and customise themsel
 
 **Starting work on an issue** — To have Claude start working on a GitHub issue, comment `@claude do this` on the issue. This triggers the Claude Code GitHub Action, which needs the `CLAUDE_CODE_OAUTH_TOKEN` repository secret to be set.
 
+**Test content** — A Rune, item, recipe or Blueprint whose id starts with `test_`. Only debug commands give it. Loot pools, the Cache reel and the recipe book skip it. One rule: `TestContent.isTest(id)`.
+
 ## Progression
 
 **Job** — A line of activity that earns Job XP from specific in-game actions. There are 13: Mining, Excavation, Woodcutting, Farming, Ranching, Fishing, Combat, Archery, Smithing, Alchemy, Adventuring, Agility, Runesmithing.

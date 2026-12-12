@@ -2,6 +2,7 @@ package com.alfgoto.rune.wiki;
 
 import com.alfgoto.rune.foundations.config.BlueprintConfig;
 import com.alfgoto.rune.foundations.config.StructureLootConfig;
+import com.alfgoto.rune.foundations.registry.TestContent;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.Ingredient;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
@@ -41,7 +42,6 @@ import java.util.regex.Pattern;
 @AutoService(WikiExporter.class)
 public final class GearExporter implements WikiExporter {
 
-    private static final String TEST_PREFIX = "test_";
     /** Legendary Quest rewards live in the structure-loot tables {@code rune:quests/<job>} (QuestTracker.relicTable). */
     private static final String QUEST_TABLE_PREFIX = "rune:quests/";
     private static final Pattern PLACEHOLDER = Pattern.compile("\\{([a-z][a-z0-9_]*)}");
@@ -58,7 +58,7 @@ public final class GearExporter implements WikiExporter {
         Model model = new Model(context, items, book);
 
         for (RuneItem item : items.all()) {
-            if (item.id().startsWith(TEST_PREFIX)) {
+            if (TestContent.isTest(item.id())) {
                 continue;
             }
             if (item.toolSpec().isPresent()) {

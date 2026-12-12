@@ -3,6 +3,7 @@ package com.alfgoto.rune.gameplay.runes;
 import com.alfgoto.rune.foundations.registry.Registry;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
@@ -44,6 +45,14 @@ public final class RuneRegistry {
     /** All Runes, in registration order. Read it when you use it, not at enable time. */
     public Collection<Rune> all() {
         return runes.all();
+    }
+
+    /**
+     * The Runes loot may give: not a test Rune. Every other Rune is in the Cache and Quest pools by Rarity, so it
+     * has a drop source. Used by {@link RuneReward}, the Cache reel and (later) Transmutation.
+     */
+    public List<Rune> obtainable() {
+        return all().stream().filter(rune -> !rune.isTest()).toList();
     }
 
     /** The Capacity Cost of {@code rune} at {@code rank}. */
