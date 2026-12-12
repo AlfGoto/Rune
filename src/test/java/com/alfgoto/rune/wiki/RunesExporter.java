@@ -7,19 +7,15 @@ import com.alfgoto.rune.visuals.lore.LoreLines;
 import com.google.auto.service.AutoService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import java.util.ArrayList;
 import java.util.EnumSet;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * {@code runes/<id>.json}: one file per Rune. The variants Affinity: &lt;place&gt;
- * and Sanctuary: &lt;biome&gt; are separate Runes in the registry; they are listed inside the file of their family
- * ({@code affinity.json}, {@code sanctuary.json}). Test Runes are not exported.
+ * {@code runes/<id>.json}: one file per Rune. Test Runes are not exported.
  */
 @AutoService(WikiExporter.class)
 public final class RunesExporter implements WikiExporter {
@@ -27,7 +23,6 @@ public final class RunesExporter implements WikiExporter {
     /** The Ranks exported for a Rune with no Max Rank. */
     static final int OPEN_RANKS = 10;
 
-    private static final Pattern VARIANT = Pattern.compile("(affinity|sanctuary)_(.+)");
     private static final Pattern PLACEHOLDER = Pattern.compile("\\{([a-z][a-z0-9_]*)}");
 
     @Override
@@ -38,31 +33,19 @@ public final class RunesExporter implements WikiExporter {
     @Override
     public void export(WikiContext context, WikiOutput out) {
         RuneRegistry registry = context.rune().get(RuneRegistry.class);
-        Map<String, List<Rune>> families = new LinkedHashMap<>();
         for (Rune rune : registry.all()) {
             if (rune.isTest()) {
                 continue;
             }
-            Matcher variant = VARIANT.matcher(rune.id());
-            String family = variant.matches() ? variant.group(1) : rune.id();
-            families.computeIfAbsent(family, k -> new ArrayList<>()).add(rune);
-        }
-        for (Map.Entry<String, List<Rune>> family : families.entrySet()) {
-            boolean variants = VARIANT.matcher(family.getValue().get(0).id()).matches();
-            out.put(
-                    "runes/" + family.getKey() + ".json",
-                    file(context, registry, family.getKey(), family.getValue(), variants));
+            out.put("runes/" + rune.id() + ".json", file(context, registry, rune));
         }
     }
 
-    private static JsonObject file(
-            WikiContext context, RuneRegistry registry, String id, List<Rune> runes, boolean variants) {
-        Rune first = runes.get(0);
+    private static JsonObject file(WikiContext context, RuneRegistry registry, Rune first) {
+        List<Rune> runes = List.of(first);
         JsonObject json = new JsonObject();
-        json.addProperty("id", id);
-        String name = context.text("rune.item." + first.id(), first.item().fallbackName());
-        int colon = name.indexOf(':');
-        json.addProperty("name", variants && colon > 0 ? name.substring(0, colon) : name);
+        json.addProperty("id", first.id());
+        json.addProperty("name", context.text("rune.item." + first.id(), first.item().fallbackName()));
 
         JsonArray jobs = new JsonArray();
         runes.stream().flatMap(r -> r.job().stream()).map(j -> j.id()).distinct().sorted().forEach(jobs::add);
@@ -82,33 +65,7 @@ public final class RunesExporter implements WikiExporter {
         first.job().ifPresent(job -> sources.addProperty("cacheJob", job.id()));
         json.add("sources", sources);
 
-        if (variants) {
-            JsonArray list = new JsonArray();
-            for (Rune rune : runes) {
-                JsonObject variant = new JsonObject();
-                variant.addProperty("id", rune.id());
-                variant.addProperty("name", context.text("rune.item." + rune.id(), rune.item().fallbackName()));
-                variant.addProperty("subject", rune.id().substring(rune.id().indexOf('_') + 1));
-                variant.addProperty("subjectType", subjectType(rune));
-                variant.add("fits", fits(rune.fits()));
-                list.add(variant);
-            }
-            json.add("variants", list);
-        }
         return json;
-    }
-
-    private static String subjectType(Rune rune) {
-        if (rune.id().startsWith("affinity_")) {
-            return "place";
-        }
-        if (rune.id().startsWith("sanctuary_")) {
-            return "biome";
-        }
-        if (rune.fits().contains(Fit.SHOVEL) && !rune.fits().contains(Fit.PICKAXE)) {
-            return "block";
-        }
-        return rune.fits().contains(Fit.AXE) ? "wood" : "ore";
     }
 
     private static JsonArray fits(Set<Fit> fits) {

@@ -88,7 +88,7 @@ Numbers are the line numbers of Alfred's list.
 - Nobody plays Rune on a real server yet. Removed items (Rune Tools, Runes) are simply deleted from the code.
 - **No conversion or migration code.** A removed item left in a test world just stays dead (or the world is reset).
 
-### D3. Places stay, biome Runes go (Q3, 2026-12-12)
+### D3. Places stay, biome Runes go (Q3, 2026-12-12) ***(built)***
 - **Deleted:** Affinity Runes (every variant, on every tool, hoe Affinity included) and Sanctuary Runes.
 - **Kept:** the Place system, **Place Quests**, `/rune where`, and **Finds that drop only in some biomes** (Seashell, Truffle, Amber, Frost Crystal, Fulgurite…).
 - So "remove everything biome-based" means: no gear and no Rune is ever stronger because of the biome you stand in. Biomes can still decide where things drop and what a Quest asks for.

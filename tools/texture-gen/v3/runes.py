@@ -2,7 +2,7 @@
 
   layer0  base/<rarity>.png        the rune stone, one per Rarity
   layer1  logo/<rune>.png          the engraved symbol, one per Rune (variants share it)
-  layer2  socket/<rune>_<v>.png    only for variant Runes (Affinity, Sanctuary, Resistance): the material in the socket
+  layer2  socket/<rune>_<v>.png    only for variant Runes (Resistance): the material in the socket
   layer3  rank/<n>[_max].png       Roman numeral Rank, I..XX; gold when the Rune is at its Max Rank
 
 A Rune at a Rank is just `item/generated` with those layers, so no per-Rank PNG is ever drawn.
@@ -146,8 +146,6 @@ RUNES = {
         '.HXXXXD.', 'HXXXXXXD', 'HXD..HXD', 'HXD..HXD', 'HXD..HXD', 'HXD..HXD', 'hxd..hxd', 'hxd..hxd']),
     'ore_sense': ('Ore Sense', 'uncommon', 3, 'soul', 'sculk', [
         '........', '..HXXX..', '.HX..XD.', 'HX.hx.XD', 'HX.xd.XD', '.XX..XD.', '..XXXD..', '........']),
-    'affinity': ('Affinity: <place>', 'uncommon', 3, 'amethyst', None, [
-        '..HXXD..', '.HXXXXD.', '.HSSSSD.', '.HSSSSD.', '.XSSSSD.', '..XSSD..', '...XD...', '...XD...']),
     'deepstride': ('Deepstride', 'uncommon', None, 'soul', None, [
         '...HX...', '...HX...', '...HX...', '...HX...', 'HXXHXXXD', '.HXXXXD.', '..HXXD..', '...XD...']),
     'smelt': ('Smelt', 'rare', 3, 'flame', None, [
@@ -168,7 +166,7 @@ RUNES = {
         'X..H..X.', '.H.HX.D.', '..HhxD..', 'HHhHHxDD', '..xxxD..', '.X.XD.D.', 'X..D..D.', '........']),
     'veinminer': ('Veinminer', 'legendary', 3, 'diamond', None, [
         'H.......', '.H...H..', '..X.H...', '...XX...', '...X.X..', '..X...XD', '.H....D.', 'H.....D.']),
-    # ---- Woodcutting (Affinity above is shared)
+    # ---- Woodcutting
     'leaf_fall': ('Leaf Fall', 'uncommon', 3, 'leaves_green', 'leaves_green', [
         '.....HX.', '...HXXXD', '..HXXXXD', '.HXXXDD.', '.XXXD...', '.XD.....', 'X..h.h..', '...h..h.']),
     'orchard': ('Orchard', 'uncommon', 3, 'apple', 'leaves_green', [
@@ -179,15 +177,13 @@ RUNES = {
         '.HX..HX.', 'HXXDHXXD', '.HXDXXD.', '...hx...', '...hx...', '..dhxd..', '.dddddd.', '........']),
     'tree_dash': ('Tree Dash', 'rare', 3, 'leaves_green', 'oak_log', [
         '....HXX.', '...HXXXD', '...HXXXD', 'H...XXD.', '.....hd.', 'HX...hd.', '.....hd.', '....dddd']),
-    'sanctuary': ('Sanctuary: <biome>', 'rare', 3, 'pink_petals', None, [
-        '.HX..HX.', 'HXXXHXXD', 'HXSSSSXD', 'HXSSSSXD', '.XSSSSD.', '..XSSD..', '...XD...', '........']),
     'treefeller': ('Treefeller', 'epic', 3, 'leaves_green', 'oak_log', [
         '....HXXD', '...HXXXD', '..HXXXXD', '..XXXXD.', '.hdDD...', '.hd.....', 'hd......', 'dd......']),
     'boomerang': ('Boomerang', 'epic', 3, 'oak', None, [
         'HXXD....', 'HXXXD...', '.HXXD...', '..HXXD..', '..HXXD..', '.HXXD...', 'HXXD....', 'HXD.....']),
     'great_fell': ('Great Fell', 'legendary', 3, 'leaves_green', 'oak_log', [
         '.HX..HX.', 'HXXDHXXD', '.hd..hd.', '..HXXD..', '.HXXXXD.', '...hd...', '...hd...', '........']),
-    # ---- Excavation (Affinity above is shared)
+    # ---- Excavation
     'prospector': ('Prospector', 'uncommon', 3, 'iron', 'diamond', [
         '.HXXXD..', 'HX..XD..', 'X.hxXD..', 'X.xdXD..', 'HX..XD..', '.HXXXDXD', '......XD', '.......D']),
     'dig_dash': ('Dig Dash', 'rare', 3, 'iron', 'sand', [
@@ -196,7 +192,7 @@ RUNES = {
         'HHHHHHHX', 'HXXXXXXD', 'HX....XD', 'HX.hx.XD', 'HX.xd.XD', 'HX....XD', 'XXXXXXXD', 'DDDDDDDD']),
     'great_dig': ('Great Dig', 'legendary', 3, 'dirt', 'sand', [
         '..HXXD..', '.HXXXXD.', 'HXXX..XD', 'HXX.hxXD', 'HX.hxxXD', 'HXXhxdXD', '.XXXXXD.', '..XXXD..']),
-    # ---- Farming (Affinity and Replant above are shared)
+    # ---- Farming (Replant above is shared)
     'sweep': ('Sweep', 'epic', 4, 'iron', 'wheat', [
         '.HXXXXD.', 'HX....XD', 'X......D', '........', '.h.h.h..', '.x.x.x..', '.x.x.x..', '.d.d.d..']),
     'bloom': ('Bloom', 'epic', 3, 'leaves_green', 'emerald', [
@@ -221,13 +217,13 @@ RUNES = {
         '.hx..XD.', '.xd..XD.', 'hxxd.XD.', 'hxxd.XD.', 'hxxdHXXD', '.xd.HXXD', '.xd..XD.', '........']),
 }
 
-MINING = ['haste', 'sturdy', 'fortune', 'magnet', 'ore_sense', 'affinity', 'deepstride', 'smelt',
+MINING = ['haste', 'sturdy', 'fortune', 'magnet', 'ore_sense', 'deepstride', 'smelt',
           'cache_hunter', 'ore_dash', 'blast_mine', 'ore_bloom', 'silk_touch', 'great_blast', 'veinminer']
 GENERAL = ['recharge']  # Tool Runes with no Job
-WOODCUTTING = ['affinity', 'leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
-               'sanctuary', 'treefeller', 'boomerang', 'great_fell']
-EXCAVATION = ['affinity', 'prospector', 'dig_dash', 'tunnel', 'great_dig']
-FARMING = ['affinity', 'replant', 'sweep', 'bloom', 'harvest_wave']
+WOODCUTTING = ['leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
+               'treefeller', 'boomerang', 'great_fell']
+EXCAVATION = ['prospector', 'dig_dash', 'tunnel', 'great_dig']
+FARMING = ['replant', 'sweep', 'bloom', 'harvest_wave']
 PLAYER = ['vitality', 'aegis', 'resistance', 'swiftness', 'double_jump', 'growth', 'shrink']
 
 
@@ -258,18 +254,7 @@ def socket_cells(rid):
 
 # -- layer 2: sockets (variants) ------------------------------------------------
 VARIANTS = {
-    'affinity': {
-        'lush_caves': 'moss', 'taiga': 'spruce', 'mineshaft': 'oak_log', 'deep_dark': 'sculk',
-        'dripstone': 'dripstone', 'mountains': 'snow', 'jungle': 'jungle', 'crimson_forest': 'crimson',
-        'birch_forest': 'birch', 'dappled_forest': 'poplar', 'warped_forest': 'warped',
-        'savanna': 'acacia', 'cherry_grove': 'cherry',
-        # Excavation biomes (soul_sand_valley: Soul Sand Valley)
-        'beach': 'sand', 'desert': 'red_sand', 'soul_sand_valley': 'soul_sand', 'frozen_peaks': 'packed_ice',
-        # Farming Place (the Mushroom Hoe was removed in 1.1, D1)
-        'mushroom_fields': 'mushroom_red'},
     'resistance': {'fire': 'flame', 'blast': 'redstone', 'projectile': 'flint', 'fall': 'breeze'},
-    'sanctuary': {'forest': 'leaves_green', 'cherry_grove': 'pink_petals', 'pale_garden': 'pale_moss',
-                  'taiga': 'spruce', 'lush_caves': 'moss'},
 }
 
 

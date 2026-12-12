@@ -6,7 +6,6 @@
   "rune.item.magnet.desc": "Pulls drops within {value} blocks into your inventory",
   "rune.item.cache_hunter.desc": "{value}% more Rune Cache chance",
   "rune.item.silk_touch.desc": "Blocks drop as they are. No Fortune, Smelt or Ore Bloom",
-  "rune.item.affinity.desc": "{target}: {value}% faster (hoe: {value}% +1 drop)",
   "rune.item.deepstride.desc": "Mines {speed}% faster below Y {value}",
   "rune.item.ore_sense.desc": "{value}% chance to outline ores within {radius} blocks for {seconds} s",
   "rune.item.ore_bloom.desc": "Mined ore: {value}% chance to turn a nearby stone into it",
@@ -23,6 +22,5 @@
   "rune.item.boomerang.desc": "Throws your axe {value} blocks to break a log, then it returns",
   "rune.item.harvest_wave.desc": "Harvests mature crops within {value} blocks. Cooldown {cooldown} s",
   "rune.item.bloom.desc": "Crops within {value} blocks grow +1 stage. Cooldown {cooldown} s",
-  "rune.item.great_fell.desc": "Fells every tree within {value} blocks. Cooldown {cooldown} s",
-  "rune.item.sanctuary.desc": "In {target}: Regeneration {regeneration}, Resistance {resistance}"
+  "rune.item.great_fell.desc": "Fells every tree within {value} blocks. Cooldown {cooldown} s"
 }

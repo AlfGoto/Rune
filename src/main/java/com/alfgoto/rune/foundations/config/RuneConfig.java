@@ -288,7 +288,7 @@ public final class RuneConfig {
         return traits;
     }
 
-    /** Mining speed Runes balancing: Haste and Affinity. */
+    /** Mining speed Runes balancing: Haste. */
     public SpeedRuneConfig speedRunes() {
         return speedRunes;
     }

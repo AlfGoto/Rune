@@ -152,7 +152,6 @@ Generic Mining Runes already fit axes: Haste, Sturdy, Fortune (+1 log / leaf dro
 
 | Rune (EN / FR) | Rarity | Max Rank | Per Rank | Fits |
 |---|---|---|---|---|
-| Affinity: <place> | Uncommon | 3 | +10% speed in one place (Taiga, Jungle, Dappled Forest, Crimson Forest, Woodland Mansion…). The forest Places (Taiga, Birch Forest, Dappled Forest, Jungle, Crimson Forest, Warped Forest, Savanna, Cherry Grove, Swamp, Pale Garden, End) are axe only | pickaxe, axe (forest Places: axe only) |
 | Leaf Fall / Défoliation | Uncommon | 3 | Breaking a log makes leaves fall in radius 2 / 4 / 6 (0 XP) | axe |
 | Orchard / Verger | Uncommon | 3 | +10% apples and saplings from leaves | axe |
 | Canopy Stride / Canopée | Uncommon | none | Faster on leaves and logs, +10% per Rank | axe |
@@ -161,7 +160,6 @@ Generic Mining Runes already fit axes: Haste, Sturdy, Fortune (+1 log / leaf dro
 | Treefeller / Abattage | Epic | 3 | Fells a tree: 16 / 32 / 64 blocks | axe |
 | Boomerang / Boomerang *(Active)* | Epic | 3 | Throws the axe up to 12/16/20 blocks; it breaks the first natural log hit (a log placed by a player stops the axe, nothing breaks; Treefeller included) and comes back; **no cooldown**: thrown again once the axe is back | axe |
 | Great Fell / Grand Abattage *(Active)* | Legendary | 3 | Fells every tree within radius 6 / 9 / 12; cooldown 60 → 20 s | axe |
-| Sanctuary: <biome> / Sanctuaire : <biome> | Rare | 3 | In that biome: Regeneration I → + Resistance I → Regeneration II | player, armor |
 
 **Treefeller rules** (also used by Tempest Axe, Great Fell, Boomerang; Felled Tree uses only the log scan, in every direction, see above): follows natural logs of **the same wood type** as the broken block, connected, **at or above** the broken block only, plus the canopy blocks touching them (leaves, wart blocks, shroomlight). Everything counts towards the block cap, so packed forests (Nether, jungle, dark oak) are never cut whole.
 

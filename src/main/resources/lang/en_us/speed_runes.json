@@ -1,23 +1,4 @@
 {
   "rune.item.haste": "Haste",
-  "rune.item.haste.desc": "Mines {value}% faster",
-  "rune.item.affinity_lush_caves": "Affinity: Lush Caves",
-  "rune.item.affinity_taiga": "Affinity: Taiga",
-  "rune.item.affinity_birch_forest": "Affinity: Birch Forest",
-  "rune.item.affinity_dappled_forest": "Affinity: Dappled Forest",
-  "rune.item.affinity_jungle": "Affinity: Jungle",
-  "rune.item.affinity_swamp": "Affinity: Swamp",
-  "rune.item.affinity_pale_garden": "Affinity: Pale Garden",
-  "rune.item.affinity_end": "Affinity: End",
-  "rune.item.affinity_crimson_forest": "Affinity: Crimson Forest",
-  "rune.item.affinity_warped_forest": "Affinity: Warped Forest",
-  "rune.item.affinity_savanna": "Affinity: Savanna",
-  "rune.item.affinity_cherry_grove": "Affinity: Cherry Grove",
-  "rune.item.affinity_mineshaft": "Affinity: Mineshaft",
-  "rune.item.affinity_deep_dark": "Affinity: Deep Dark",
-  "rune.item.affinity_beach": "Affinity: Beach",
-  "rune.item.affinity_desert": "Affinity: Desert",
-  "rune.item.affinity_frozen_peaks": "Affinity: Frozen Peaks",
-  "rune.item.affinity_soul_sand_valley": "Affinity: Soul Sand Valley",
-  "rune.item.affinity_mushroom_fields": "Affinity: Mushroom Fields"
+  "rune.item.haste.desc": "Mines {value}% faster"
 }

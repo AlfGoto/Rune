@@ -27,7 +27,7 @@ Copy everything below the line into the agent (or into an issue with "@claude do
 - **25 Rune tool files** (hoes, Gourd Cleaver, Relics, Eden) in `tools.py`, as listed in `farming.md`. The Copper Hoe has 4 oxidation stages + 4 waxed copies.
 - **`everflow_bucket.png`** (generated item).
 - **20 armor icons + 10 worn layers** in `armor.py` (`rune:farming_<rarity>`, humanoid + leggings), wired through the `equippable` asset.
-- **Rune logos and sockets** in `runes.py`: Sweep, Bloom, Harvest Wave; Affinity socket for Mushroom Fields. Max Ranks: Sweep IV, Bloom III, Harvest Wave III.
+- **Rune logos and sockets** in `runes.py`: Sweep, Bloom, Harvest Wave. Max Ranks: Sweep IV, Bloom III, Harvest Wave III.
 - **Job icon** (8×8 mini iron hoe): `JOB_SHAPES` in `icons.py` and `Glyphs.JOBS`.
 - **Menu icons**: `menu_locked_farming`, Unlock Tree Farming line icon.
 - **Blueprint inks**: add `horn_of_plenty`, `crown_of_plenty`, `mantle_of_the_harvest`, `meadow_stride`, `furrow_step` to `BLUEPRINTS` in `blueprints.py`, then `export_all.py blueprints`.

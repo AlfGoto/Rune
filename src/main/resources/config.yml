@@ -551,16 +551,6 @@ runes:
     max-rank: 1
     upward: 0.5
     horizontal-boost: 0.15
-  # Sanctuary: <biome> (docs/jobs/woodcutting.md). Value = Rank (base 1, +1 per Rank). Total value 1 gives
-  # Regeneration I, resistance-from adds Resistance I, regeneration-2-from makes it Regeneration II.
-  # effect-seconds: how long each refresh lasts (the effect ends this long after leaving the biome).
-  sanctuary:
-    base: 1
-    per-rank: 1
-    max-rank: 3
-    resistance-from: 2
-    regeneration-2-from: 3
-    effect-seconds: 3
   # Replant: on/off (Max Rank 1). Axe: plants a sapling where a Felled Tree stood. Hoe: replants a harvested crop, using one seed from the inventory.
   replant:
     base: 1
@@ -670,10 +660,6 @@ runes:
     haste:
       per-rank: 8
       max-rank: 5
-    # One Rune per Place
-    affinity:
-      per-rank: 10
-      max-rank: 3
 traits:
   # Scythe (Epic hoe, harvests 3x3 through the Sweep effect): slower_percent = % slower, extra_durability_percent =
   # % more durability use (a negative Sturdy), capacity_penalty = Capacity lost.

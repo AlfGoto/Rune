@@ -124,9 +124,6 @@ class RuneConfigTest {
                     haste:
                       per-rank: 9
                       max-rank: 4
-                    affinity:
-                      per-rank: 12.5
-                      max-rank: 6
                 caches:
                   drop-percent-per-xp: 0.05
                   drop-rarity: common
@@ -137,8 +134,6 @@ class RuneConfigTest {
                 """);
         assertEquals(9, c.speedRunes().hastePerRank());
         assertEquals(4, c.speedRunes().hasteMaxRank());
-        assertEquals(12.5, c.speedRunes().affinityPerRank());
-        assertEquals(6, c.speedRunes().affinityMaxRank());
         assertEquals(List.of(1, 1, 1, 1, 9), c.armor().defenseByRarity().get("helmet"));
         assertEquals(List.of(0.0, 0.0, 1.0, 2.0, 4.0), c.armor().toughnessByRarity());
         assertEquals(100, c.tools().pickaxeMasteryActions());
@@ -288,9 +283,6 @@ class RuneConfigTest {
                     haste:
                       per-rank: 8
                       max-rank: 5
-                    affinity:
-                      per-rank: 10
-                      max-rank: 3
                 caches:
                   drop-percent-per-xp: 0.05
                   drop-rarity: common
@@ -311,7 +303,7 @@ class RuneConfigTest {
     @Test
     void missingValuesLogAndFallBack() throws Exception {
         RuneConfig c = load("");
-        assertEquals(62, errors.size());
+        assertEquals(60, errors.size());
         assertTrue(errors.stream().anyMatch(e -> e.contains("vanilla-overrides.book-cache-rarity")));
         assertEquals(TraitConfig.defaults(), c.traits());
         assertEquals(5, c.playerCapacityBase());
@@ -450,9 +442,6 @@ class RuneConfigTest {
                     haste:
                       per-rank: 8
                       max-rank: 5
-                    affinity:
-                      per-rank: 10
-                      max-rank: 3
                 caches:
                   drop-percent-per-xp: 0.05
                   drop-rarity: common
