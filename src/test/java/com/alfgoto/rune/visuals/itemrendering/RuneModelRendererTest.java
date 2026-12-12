@@ -38,8 +38,8 @@ class RuneModelRendererTest {
         registry.register(new RuneItem("rune_cache_rare", Rarity.RARE, Material.PAPER, "rune_cache_rare"));
         runes = new RuneRegistry(plugin, registry, new CapacityCost(RuneConfig.defaults()));
         runes.register(new Rune(
-                new RuneItem("haste", Rarity.COMMON, Material.PAPER, "haste"),
-                Effect.builder("haste", EffectTriggers.BLOCK_BREAK).does(context -> {}).with(8, 8, 5),
+                new RuneItem("efficiency", Rarity.COMMON, Material.PAPER, "efficiency"),
+                Effect.builder("efficiency", EffectTriggers.BLOCK_BREAK).does(context -> {}).with(8, 8, 5),
                 Set.of(Fit.PICKAXE)));
         registry.addRedrawer(new RuneModelRenderer(runes));
     }
@@ -51,13 +51,13 @@ class RuneModelRendererTest {
 
     @Test
     void runeUsesItsOwnModel() {
-        ItemStack stack = runes.create(runes.get("haste"), 1);
-        assertEquals(new NamespacedKey("rune", "haste"), stack.getItemMeta().getItemModel());
+        ItemStack stack = runes.create(runes.get("efficiency"), 1);
+        assertEquals(new NamespacedKey("rune", "efficiency"), stack.getItemMeta().getItemModel());
     }
 
     @Test
     void rankGoesIntoCustomModelData() {
-        ItemStack stack = runes.create(runes.get("haste"), 3);
+        ItemStack stack = runes.create(runes.get("efficiency"), 3);
         assertEquals(List.of(3f), stack.getData(DataComponentTypes.CUSTOM_MODEL_DATA).floats());
     }
 

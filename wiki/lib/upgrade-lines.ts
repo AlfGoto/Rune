@@ -12,12 +12,12 @@ export type UpgradeLine = {
  * fusion line). The lines themselves are built from the exported recipes (`upgradesFrom`).
  */
 const LINE_LABELS: [string, string][] = [
-  ["flint_pickaxe", "Sturdy"],
+  ["flint_pickaxe", "Unbreaking"],
   ["coal_pickaxe", "Speed"],
   ["bone_pickaxe", "Detection"],
   ["magnetite_pickaxe", "Loot"],
   ["worldheart", "Relics"],
-  ["flint_hatchet", "Sturdy"],
+  ["flint_hatchet", "Unbreaking"],
   ["stone_hatchet", "Speed"],
   ["orchard_axe", "Harvest"],
   ["worldfeller", "Relics"],

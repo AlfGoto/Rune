@@ -12,7 +12,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Mining speed Runes (Haste, Deepstride). Content registers, for each speed effect id, the rule
+ * Mining speed Runes (Efficiency, Deepstride). Content registers, for each speed effect id, the rule
  * that says when it applies (always, below a depth). The value per Rank is the effect's value,
  * in percent. Every effect that applies adds up (Stacking).
  */

@@ -68,8 +68,8 @@ class StarterPickaxesTest {
         var flint = loadout.sources(items.create(items.get("flint_pickaxe"), 1));
         var coal = loadout.sources(items.create(items.get("coal_pickaxe"), 1));
         assertEquals(15, com.alfgoto.rune.gameplay.effects.Stacking.total("fortune", flint));
-        assertEquals(-10, com.alfgoto.rune.gameplay.effects.Stacking.total("haste", flint));
-        assertEquals(15, com.alfgoto.rune.gameplay.effects.Stacking.total("haste", coal));
+        assertEquals(-10, com.alfgoto.rune.gameplay.effects.Stacking.total("efficiency", flint));
+        assertEquals(15, com.alfgoto.rune.gameplay.effects.Stacking.total("efficiency", coal));
     }
 
     @Test

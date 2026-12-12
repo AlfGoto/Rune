@@ -73,8 +73,8 @@ class LegendaryPickaxesTest {
         assertEquals(Rarity.LEGENDARY, items.get("briseroc").rarity());
         var briseroc = loadout.sources(items.create(items.get("briseroc"), 1));
         assertEquals(40, Stacking.total("triple_ores", briseroc));
-        assertEquals(20, Stacking.total("haste", briseroc));
-        assertEquals(95, Stacking.total("sturdy", briseroc));
+        assertEquals(20, Stacking.total("efficiency", briseroc));
+        assertEquals(95, Stacking.total("unbreaking", briseroc));
         assertEquals(2, Stacking.total("darkness_repair", briseroc));
         RecipeBook book = plugin.context().get(RecipeBook.class);
         assertTrue(book.find("briseroc").orElseThrow().blueprint());

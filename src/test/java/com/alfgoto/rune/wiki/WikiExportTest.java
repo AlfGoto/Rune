@@ -120,17 +120,17 @@ class WikiExportTest {
 
     @Test
     void runeDescriptionFollowsTheConfig() throws IOException {
-        JsonObject haste = json(WikiExport.render(WikiExport.defaultConfig()), "runes/haste.json");
+        JsonObject efficiency = json(WikiExport.render(WikiExport.defaultConfig()), "runes/efficiency.json");
         assertEquals(
                 "Mines 24% faster",
-                haste.getAsJsonArray("ranks").get(2).getAsJsonObject().get("description").getAsString());
+                efficiency.getAsJsonArray("ranks").get(2).getAsJsonObject().get("description").getAsString());
 
         YamlConfiguration config = WikiExport.defaultConfig();
-        config.set("runes.speed.haste.per-rank", 10);
-        haste = json(WikiExport.render(config), "runes/haste.json");
+        config.set("runes.speed.efficiency.per-rank", 10);
+        efficiency = json(WikiExport.render(config), "runes/efficiency.json");
         assertEquals(
                 "Mines 30% faster",
-                haste.getAsJsonArray("ranks").get(2).getAsJsonObject().get("description").getAsString());
+                efficiency.getAsJsonArray("ranks").get(2).getAsJsonObject().get("description").getAsString());
     }
 
     @Test

@@ -65,28 +65,28 @@ class SpeedBonusesTest {
 
     @Test
     void noRuneMeansNoBonus() {
-        speed.register("haste", (p, b) -> true);
+        speed.register("efficiency", (p, b) -> true);
         var block = server.addSimpleWorld("w").getBlockAt(0, 64, 0);
         assertEquals(0, speed.percent(pick(), player, block));
     }
 
     @Test
-    void hasteStacksWithRanksAndAcrossRunes() {
-        speed.register("haste", (p, b) -> true);
-        Rune haste = rune("haste", 8);
+    void efficiencyStacksWithRanksAndAcrossRunes() {
+        speed.register("efficiency", (p, b) -> true);
+        Rune efficiency = rune("efficiency", 8);
         ItemStack pick = pick();
-        loadout.install(pick, haste, 1); // +8
-        loadout.install(pick, haste, 3); // +24
+        loadout.install(pick, efficiency, 1); // +8
+        loadout.install(pick, efficiency, 3); // +24
         var block = server.addSimpleWorld("w2").getBlockAt(0, 64, 0);
         assertEquals(32, speed.percent(pick, player, block));
     }
 
     @Test
     void aVariantOnlyAppliesWhereItsRuleSays() {
-        speed.register("haste", (p, b) -> true);
+        speed.register("efficiency", (p, b) -> true);
         speed.register("iron_only", (p, b) -> b.getType() == Material.IRON_ORE);
         ItemStack pick = pick();
-        loadout.install(pick, rune("haste", 8), 1);
+        loadout.install(pick, rune("efficiency", 8), 1);
         loadout.install(pick, rune("iron_only", 20), 2); // +40
         var world = server.addSimpleWorld("w3");
         var iron = world.getBlockAt(0, 64, 0);
@@ -94,16 +94,16 @@ class SpeedBonusesTest {
         var stone = world.getBlockAt(1, 64, 0);
         stone.setType(Material.STONE);
 
-        assertEquals(48, speed.percent(pick, player, iron)); // Haste + iron_only
-        assertEquals(8, speed.percent(pick, player, stone)); // Haste only
+        assertEquals(48, speed.percent(pick, player, iron)); // Efficiency + iron_only
+        assertEquals(8, speed.percent(pick, player, stone)); // Efficiency only
     }
 
     @Test
     void listenerPutsTheBonusOnTheBlockBreakSpeedAndReplacesItEachBlock() {
-        speed.register("haste", (p, b) -> true);
+        speed.register("efficiency", (p, b) -> true);
         speed.register("iron_only", (p, b) -> b.getType() == Material.IRON_ORE);
         ItemStack pick = pick();
-        loadout.install(pick, rune("haste", 8), 2); // +16
+        loadout.install(pick, rune("efficiency", 8), 2); // +16
         loadout.install(pick, rune("iron_only", 20), 1); // +20
         var world = server.addSimpleWorld("w5");
         var iron = world.getBlockAt(0, 64, 0);
@@ -125,8 +125,8 @@ class SpeedBonusesTest {
 
     @Test
     void anUnknownEffectIdIsIgnoredAndADuplicateIsRefused() {
-        speed.register("haste", (p, b) -> true);
-        assertThrows(IllegalArgumentException.class, () -> speed.register("haste", (p, b) -> true));
+        speed.register("efficiency", (p, b) -> true);
+        assertThrows(IllegalArgumentException.class, () -> speed.register("efficiency", (p, b) -> true));
         ItemStack pick = pick();
         loadout.install(pick, rune("other", 10), 1); // never registered as a speed effect
         var block = server.addSimpleWorld("w4").getBlockAt(0, 64, 0);

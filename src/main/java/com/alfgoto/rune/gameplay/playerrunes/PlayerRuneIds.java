@@ -9,10 +9,10 @@ public final class PlayerRuneIds {
     public static final String GROWTH = "growth";
     public static final String SHRINK = "shrink";
     public static final String DOUBLE_JUMP = "double_jump";
-    public static final String RESISTANCE_FIRE = "resistance_fire";
-    public static final String RESISTANCE_BLAST = "resistance_blast";
-    public static final String RESISTANCE_PROJECTILE = "resistance_projectile";
-    public static final String RESISTANCE_FALL = "resistance_fall";
+    public static final String FIRE_PROTECTION = "fire_protection";
+    public static final String BLAST_PROTECTION = "blast_protection";
+    public static final String PROJECTILE_PROTECTION = "projectile_protection";
+    public static final String FEATHER_FALLING = "feather_falling";
 
     private PlayerRuneIds() {}
 }

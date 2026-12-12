@@ -61,9 +61,9 @@ public final class CoreRunesModule implements RuneModule {
         configuredRune(ctx, "smelt", Rarity.RARE, diggersAndHoes);
         configuredRune(ctx, "silk_touch", Rarity.EPIC, diggers);
 
-        // Tool Runes (docs/jobs/mining.md): Sturdy is done by gameplay.durability, Magnet by gameplay.drops and
+        // Tool Runes (docs/jobs/mining.md): Unbreaking is done by gameplay.durability, Magnet by gameplay.drops and
         // Cache Hunter by gameplay.caches. Each only names its value here.
-        configuredRune(ctx, "sturdy", Rarity.COMMON, diggersAndHoes);
+        configuredRune(ctx, "unbreaking", Rarity.COMMON, diggersAndHoes);
         configuredRune(ctx, "magnet", Rarity.UNCOMMON, diggersAndHoes);
         configuredRune(ctx, "cache_hunter", Rarity.RARE, diggersAndHoes);
 

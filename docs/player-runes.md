@@ -6,7 +6,7 @@ General Player Runes (ten Runes in this table; Aegis also has its own section be
 |---|---|---|---|---|
 | `vitality` | Extra max health (`Attribute.MAX_HEALTH` modifier, own key) | Rare | +2 HP (1 heart) / +2 HP | 5 |
 | `aegis` | Absorption hearts that refill (`Attribute.MAX_ABSORPTION` modifier, own key) | Rare | +2 HP (1 heart) / +2 HP, one heart every 10 s / -1 s (min 4 s) | 7 |
-| `resistance_fire`, `resistance_blast`, `resistance_projectile`, `resistance_fall` | Less damage of that type | Uncommon | 8% / +8% | 5 (40%) |
+| `fire_protection`, `blast_protection`, `projectile_protection`, `feather_falling` | Less damage of that type | Uncommon | 8% / +8% | 5 (40%) |
 | `swiftness` | Faster movement (`Attribute.MOVEMENT_SPEED`, `MULTIPLY_SCALAR_1`, own key) | Uncommon | 5% / +5% | 5 (25%) |
 | `double_jump` | One extra jump in the air | Epic | 1 jump | 1 |
 | `growth` | Bigger player (`Attribute.SCALE`, see "Growth and Shrink") | Common | +10% / +10% | 150 (x16) |
@@ -14,11 +14,11 @@ General Player Runes (ten Runes in this table; Aegis also has its own section be
 
 They have no Job, so Rune Caches can give them with the other general passive Runes. They use their own Rune id as model (textures: `tools/texture-gen/v3/runes.py`). Names and descriptions: `lang/<language>/player_runes.json`.
 
-## Resistances
+## Protections (Fire, Blast, Projectile Protection, Feather Falling)
 
 - One Rune per damage type, one effect id each.
 - Causes (`EntityDamageEvent.DamageCause`): fire = FIRE, FIRE_TICK, LAVA, HOT_FLOOR; blast = BLOCK_EXPLOSION, ENTITY_EXPLOSION; projectile = PROJECTILE; fall = FALL.
-- The damage is multiplied by `1 - reduction`. The stacked reduction of a type is **clamped to 80% in code** (`Resistances.MAX_PERCENT`), so no future source can give immunity.
+- The damage is multiplied by `1 - reduction`. The stacked reduction of a type is **clamped to 80% in code** (`Protections.MAX_PERCENT`), so no future source can give immunity.
 - Not in this version: Poison/Wither, Freeze, Drowning, Magic.
 
 ## Vitality and Swiftness

@@ -53,7 +53,7 @@ for mat, pre in COPPER:
     AXES.insert(4, (f'waxed_{pre}copper_axe', f'Waxed {pre.replace("_", " ").title()}Copper Axe', 'uncommon', mat, {'wax': True}))
 
 # Shovels: same declarative style, on the vanilla iron_shovel template (kit.py). Upgrade lines (docs/jobs/excavation.md):
-#   Sturdy flint_spade > ironbound_shovel > sappers_shovel > telluric_spade     Speed stone_spade > copper_shovel > sirocco_shovel > excavator
+#   Unbreaking flint_spade > ironbound_shovel > sappers_shovel > telluric_spade     Speed stone_spade > copper_shovel > sirocco_shovel > excavator
 #   Prospecting prospectors_shovel > panners_shovel > dowsers_shovel > eldorado_shovel
 SHOVELS = [
     ('flint_spade', 'Flint Spade', 'common', 'flint', {'knot': 'string'}),

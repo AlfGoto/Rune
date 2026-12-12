@@ -1,4 +1,4 @@
 {
-  "rune.item.haste": "Haste",
-  "rune.item.haste.desc": "Mines {value}% faster"
+  "rune.item.efficiency": "Efficiency",
+  "rune.item.efficiency.desc": "Mines {value}% faster"
 }

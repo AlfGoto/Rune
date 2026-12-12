@@ -47,7 +47,7 @@ _Avoid_: Foraging, Lumberjack
 
 ## Runes
 
-**Rune** — A physical item that grants an effect when installed. A Rune that copies a vanilla enchantment has exactly the vanilla name (Efficiency, Unbreaking, Feather Falling…). Has a Rarity, a Rank, a Capacity Cost, and a list of compatible places (player, tool types, armor pieces). In code, each compatible place is a `Fit`. Runes that share an effect but differ in a parameter (e.g. Resistance: Fire vs Resistance: Blast) are different Runes.
+**Rune** — A physical item that grants an effect when installed. A Rune that copies a vanilla enchantment has exactly the vanilla name (Efficiency, Unbreaking, Feather Falling…). Has a Rarity, a Rank, a Capacity Cost, and a list of compatible places (player, tool types, armor pieces). In code, each compatible place is a `Fit`. Runes that share an effect but differ in a parameter (e.g. Fire Protection vs Blast Protection) are different Runes.
 _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, Haste, Resistance: Fall)
 
 **Effect** — "When a Trigger fires, if its Conditions pass, do an action." Registered by id. It holds no numbers: a Rune or a Trait binds it to a base value and a growth per Rank. Runes and Traits are both built on Effects.
@@ -90,7 +90,7 @@ _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, H
 
 **Loadout** — The set of Runes currently installed on a player, a tool or an armor piece. Holds at most one copy of each Rune (see One copy per Loadout). Can be changed freely at any time. Players have 8 Player Rune slots. A Rune Tool's or Rune Armor piece's Loadout opens by right-clicking that item in the inventory.
 
-**One copy per Loadout** — A Loadout never holds the same Rune twice, whatever the Ranks. To get more of an effect, the player ranks the Rune up. Variants are different Runes, so they can sit together (Resistance: Fire and Resistance: Blast). The same Rune can still be in several Loadouts (the player and an armor piece) when its Fits allow it; those copies stack. A Loadout saved with a duplicate before this rule keeps it: only new installs are checked.
+**One copy per Loadout** — A Loadout never holds the same Rune twice, whatever the Ranks. To get more of an effect, the player ranks the Rune up. Variants are different Runes, so they can sit together (Fire Protection and Blast Protection). The same Rune can still be in several Loadouts (the player and an armor piece) when its Fits allow it; those copies stack. A Loadout saved with a duplicate before this rule keeps it: only new installs are checked.
 
 **Rune Cache** — A sealed item containing a random reward (usually Runes). Dropped by Job Actions, found in loot, fishing and villager trades where vanilla had enchanted books, and given by Quests; the player opens it whenever they choose. Every Cache rolls the same loot table; the Cache's Rarity only shifts the odds and the quantity of what it gives (a Legendary Cache may give several Epic Runes instead of a Legendary one). A Cache dropped by a Job leans towards that Job's Runes.
 

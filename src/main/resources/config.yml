@@ -412,8 +412,8 @@ runes:
     base: 1
     per-rank: 0
     max-rank: 1
-  # Sturdy: % less durability use (each point of damage is spared with this chance, capped at 100).
-  sturdy:
+  # Unbreaking: % less durability use (each point of damage is spared with this chance, capped at 100).
+  unbreaking:
     base: 25
     per-rank: 25
     max-rank: 4
@@ -511,20 +511,20 @@ runes:
     delay-base: 10
     delay-per-rank: -1
     delay-min: 4
-  # Resistances: % less damage of one type. The total of a type is capped at 80% in code.
-  resistance_fire:
+  # Protections (Fire, Blast, Projectile Protection, Feather Falling): % less damage of one type. The total of a type is capped at 80% in code.
+  fire_protection:
     base: 8
     per-rank: 8
     max-rank: 5
-  resistance_blast:
+  blast_protection:
     base: 8
     per-rank: 8
     max-rank: 5
-  resistance_projectile:
+  projectile_protection:
     base: 8
     per-rank: 8
     max-rank: 5
-  resistance_fall:
+  feather_falling:
     base: 8
     per-rank: 8
     max-rank: 5
@@ -657,12 +657,12 @@ runes:
     armed-seconds: 3
   speed:
     # Mining speed Runes (docs/jobs/mining.md): % speed per Rank and Max Rank
-    haste:
+    efficiency:
       per-rank: 8
       max-rank: 5
 traits:
   # Scythe (Epic hoe, harvests 3x3 through the Sweep effect): slower_percent = % slower, extra_durability_percent =
-  # % more durability use (a negative Sturdy), capacity_penalty = Capacity lost.
+  # % more durability use (a negative Unbreaking), capacity_penalty = Capacity lost.
   scythe:
     slower_percent: 20
     extra_durability_percent: 50
@@ -672,7 +672,7 @@ traits:
   excavator:
     slower_percent: 20
     capacity_penalty: 3
-  # Tempest Axe: built-in Treefeller block cap, % more durability use (a negative Sturdy), Capacity lost
+  # Tempest Axe: built-in Treefeller block cap, % more durability use (a negative Unbreaking), Capacity lost
   tempest_axe:
     blocks: 16
     extra_durability_percent: 50
@@ -723,19 +723,19 @@ traits:
   golden_bough:
     golden_apple_percent: 5
     enchanted_golden_apple_percent: 0.1
-  # Obsidian Pickaxe: sturdy_percent = % of durability use spared (95 = nearly unbreakable), slower_percent = % slower mining
+  # Obsidian Pickaxe: unbreaking_percent = % of durability use spared (95 = nearly unbreakable), slower_percent = % slower mining
   obsidian_pickaxe:
-    sturdy_percent: 95
+    unbreaking_percent: 95
     slower_percent: 20
-  # Heartwood Axe: sturdy_percent = % of durability use spared (95 = nearly unbreakable), slower_percent = % slower
+  # Heartwood Axe: unbreaking_percent = % of durability use spared (95 = nearly unbreakable), slower_percent = % slower
   # mining, capacity_bonus = Capacity added
   heartwood_axe:
-    sturdy_percent: 95
+    unbreaking_percent: 95
     slower_percent: 20
     capacity_bonus: 3
   # Elder Axe: triple_log_percent = % chance a log's drops are tripled, speed = % faster mining (always on),
   # repair_per_second = durability repaired each second while held under leaves, repair_reach = blocks above the
-  # head searched for leaves. It also keeps heartwood_axe.sturdy_percent, without its slowness.
+  # head searched for leaves. It also keeps heartwood_axe.unbreaking_percent, without its slowness.
   elder_axe:
     triple_log_percent: 40
     speed: 20
@@ -743,7 +743,7 @@ traits:
     repair_reach: 8
   # Briseroc Pickaxe: triple-ores = % chance an ore's drops are tripled, speed = % faster mining (always on),
   # repair_per_second = durability points repaired each second while held in total darkness (light level 0).
-  # It also keeps the Obsidian Pickaxe's sturdy_percent (above), without its slowness.
+  # It also keeps the Obsidian Pickaxe's unbreaking_percent (above), without its slowness.
   briseroc:
     triple-ores: 40
     speed: 20
@@ -840,15 +840,15 @@ traits:
   # Ironbound Shovel: durability = max durability (iron tier default is 250)
   ironbound_shovel:
     durability: 500
-  # Sapper's Shovel: sturdy_percent = % of durability use spared (95 = nearly unbreakable), slower_percent = % slower
+  # Sapper's Shovel: unbreaking_percent = % of durability use spared (95 = nearly unbreakable), slower_percent = % slower
   # digging, capacity_bonus = Capacity added
   sappers_shovel:
-    sturdy_percent: 95
+    unbreaking_percent: 95
     slower_percent: 20
     capacity_bonus: 3
   # Telluric Spade (Legendary): triple_find_percent = % chance a Find drops as a stack of 3, speed = % faster digging
   # (always on), repair_per_second = durability points repaired each second under open sky in daylight.
-  # It also keeps sappers_shovel.sturdy_percent (above), without its slowness.
+  # It also keeps sappers_shovel.unbreaking_percent (above), without its slowness.
   telluric_spade:
     triple_find_percent: 40
     speed: 20
@@ -874,11 +874,11 @@ traits:
   # Cornucopia Hoe: extra_percent = % more drops from a grown pumpkin or melon (50 = a pumpkin has a 50% chance of a second one)
   cornucopia_hoe:
     extra_percent: 50
-  # Horn of Plenty: sturdy_percent = % less durability use (no slowness), double_percent = % chance a Harvest drops
+  # Horn of Plenty: unbreaking_percent = % less durability use (no slowness), double_percent = % chance a Harvest drops
   # twice (above 100 gives several), speed = % faster on hoe blocks and slow crops (always on).
   # It also keeps cornucopia_hoe.extra_percent.
   horn_of_plenty:
-    sturdy_percent: 95
+    unbreaking_percent: 95
     double_percent: 20
     speed: 20
   # Woodsman's Axe: durability = max durability (iron tier default is 250)
@@ -925,11 +925,11 @@ tools:
   copper:
     # Blocks broken for one stage
     blocks-per-stage: 300
-    # Haste in % at the last stage: 0, +10, +20, +30% across the stages
+    # Efficiency in % at the last stage: 0, +10, +20, +30% across the stages
     speed: 30
   # Redstone Pickaxe, Breeze Axe, Reaper's Hoe and Sirocco Shovel: faster per block in a row (a log for the axe, a crop or hoe block for the hoe)
   momentum:
-    # Haste in % at full Momentum (+5% per block with 10 blocks)
+    # Efficiency in % at full Momentum (+5% per block with 10 blocks)
     speed: 50
     # Blocks in a row at full Momentum
     max-blocks: 10

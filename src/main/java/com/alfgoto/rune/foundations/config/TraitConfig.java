@@ -8,8 +8,8 @@ import org.bukkit.configuration.ConfigurationSection;
  * {@code tools.momentum} in config.yml. A bad value logs a clear error and falls back to the default.
  *
  * @param copperBlocksPerStage blocks broken for one oxidation stage (4 stages, so 3 steps)
- * @param copperSpeed haste in % at the last stage (the Trait value, scaled by stage / 3)
- * @param momentumSpeed haste in % at full Momentum (the Trait value, scaled by blocks in a row / max)
+ * @param copperSpeed efficiency in % at the last stage (the Trait value, scaled by stage / 3)
+ * @param momentumSpeed efficiency in % at full Momentum (the Trait value, scaled by blocks in a row / max)
  * @param momentumMaxBlocks blocks in a row at full Momentum
  * @param momentumResetSeconds seconds between two breaks that reset Momentum
  * @param momentumCapacityModifier Capacity added to the Redstone Pickaxe, Breeze Axe and Sirocco Shovel

@@ -79,7 +79,7 @@ Players start with the vanilla wooden shovel (no Capacity). First Rune shovels u
 
 ### Upgrade lines
 ```
-STURDY       Flint Spade (C) ─► Ironbound (U) ─► Sapper's (E) ─► Telluric Spade (L, Blueprint)
+UNBREAKING       Flint Spade (C) ─► Ironbound (U) ─► Sapper's (E) ─► Telluric Spade (L, Blueprint)
 SPEED        Stone Spade (C) ─► Copper (U) ─► Sirocco (R) ─► Excavator (E, digs 3×3)
 PROSPECTING  Prospector's (U) ─► Panner's (R) ─► Dowser's (E) ─► Eldorado (L, Blueprint)   (Finds)
 RELICS       Sandworm, Tidecarver
@@ -102,7 +102,7 @@ Like every craftable Legendary, the line's Legendary keeps the bonuses of the Tr
 | 12 | Panner's Shovel / Pelle d'orpailleur | Rare | diamond | 10 | Gravel and sand have a chance to drop gold or iron nuggets (blocks broken by an effect like the Excavator roll at `finds.area-multiplier`, ×0.25) |
 | 18 | Sapper's Shovel / Pelle de sapeur | Epic | diamond | 14 +3 | Nearly unbreakable · slow |
 | 22 | Dowser's Shovel / Pelle du sourcier | Epic | diamond | 14 | Every 10 s, nearby blocks (8 blocks) that **will** drop a Find glow (Block Reveal); a block's Find roll is decided in advance so it can be shown |
-| 22 (Blueprint) | Telluric Spade / Pelle tellurique | Legendary | diamond | 18 | Keeps Sturdy 95% (no slowness); 40% chance to triple a Find; +20% digging speed, always on; self-repairs under open sky in daylight |
+| 22 (Blueprint) | Telluric Spade / Pelle tellurique | Legendary | diamond | 18 | Keeps Unbreaking 95% (no slowness); 40% chance to triple a Find; +20% digging speed, always on; self-repairs under open sky in daylight |
 | Blueprint | Eldorado Shovel / Pelle de l'Eldorado | Legendary | diamond | 18 | Keeps the Dowser's glow, stronger (radius 12, every 5 s); gravel and sand drop gold or iron nuggets; +100% Find chance |
 
 - Eldorado recipe: Dowser's Shovel + Legendary Core + 2 beacons + 2 netherite blocks + 3 Raw Nuggets (4 do not fit a 3×3 grid; same trim as the Rift). Grid `NBN` / `CDB` / `RRR`. Blueprint in desert pyramid chests (3% per chest, Excavation 20+, `structure-loot`).
@@ -136,11 +136,11 @@ Full XP and a Cache roll on every block. Sneaking digs one block (decision #310)
 
 **Dowser's Shovel (built, `DowsersShovelModule`, config `traits.dowsers_shovel`: `radius` 8, `interval_seconds` 10, `glow_seconds` 10)**: Epic, diamond tier, Capacity 14. Trait "Dowsing" / "Sourcellerie": every 10 s, natural blocks within 8 blocks (a sphere around the player) that **will** drop a Find glow, through Block Reveal (`OreRevealEvent`; the outline goes away when the block is mined, no duplicates). It peeks at `FindRoll` with the chance a normal dig uses (base × `find_chance` × 1, thunderstorm rule included), so exactly the glowing blocks drop a Find. Placed and fluid-made blocks never glow. Works while the shovel is in the main hand and not Broken. Excavation 22. Recipe is an Upgrade (it keeps the Panner's Shovel's Runes), grid `FFF` / `PLD` / ` D ` (3 Fossils, Panner's Shovel, Echo Lens, 2 diamond blocks; the grid is proposed).
 
-**Sapper's Shovel (built, config `traits.sappers_shovel`)**: Epic, diamond tier, Capacity 14 +3 (17). Trait: Sturdy 95% (`sturdy_percent`, nearly unbreakable) and 20% slower (`slower_percent`), same numbers as the Heartwood Axe. Excavation 18. Recipe is an Upgrade (it keeps the Ironbound Shovel's Runes), grid `DPD` / `TSP` (2 diamond blocks, 2 Abyssal Plates, totem of undying, Ironbound Shovel).
+**Sapper's Shovel (built, config `traits.sappers_shovel`)**: Epic, diamond tier, Capacity 14 +3 (17). Trait: Unbreaking 95% (`unbreaking_percent`, nearly unbreakable) and 20% slower (`slower_percent`), same numbers as the Heartwood Axe. Excavation 18. Recipe is an Upgrade (it keeps the Ironbound Shovel's Runes), grid `DPD` / `TSP` (2 diamond blocks, 2 Abyssal Plates, totem of undying, Ironbound Shovel).
 
-**Telluric Spade (built, `TelluricSpadeModule`, `SkyRepair`, `FindDropListener`; config `traits.telluric_spade`)**: Legendary, diamond tier, Capacity 18. Trait: the Sapper's Sturdy 95% (no slowness), `triple_find_percent` 40 (a Find drops as a stack of 3; one roll per Find), `speed` 20 (+20% digging, always on), `repair_per_second` 2 (once a second while held, unbroken, in daylight of a day-cycle world, no thunderstorm, nothing above the head; leaves count as cover). Blueprint given at Excavation Level 22 (`blueprints.milestones.excavation`). Recipe (Upgrade, keeps the Sapper's Shovel's Runes), grid `NBN` / `CSB` / ` H ` (2 netherite blocks, 2 beacons, Legendary Core, Sapper's Shovel, heart of the sea). Test: `/rune give blueprint telluric_spade`.
+**Telluric Spade (built, `TelluricSpadeModule`, `SkyRepair`, `FindDropListener`; config `traits.telluric_spade`)**: Legendary, diamond tier, Capacity 18. Trait: the Sapper's Unbreaking 95% (no slowness), `triple_find_percent` 40 (a Find drops as a stack of 3; one roll per Find), `speed` 20 (+20% digging, always on), `repair_per_second` 2 (once a second while held, unbroken, in daylight of a day-cycle world, no thunderstorm, nothing above the head; leaves count as cover). Blueprint given at Excavation Level 22 (`blueprints.milestones.excavation`). Recipe (Upgrade, keeps the Sapper's Shovel's Runes), grid `NBN` / `CSB` / ` H ` (2 netherite blocks, 2 beacons, Legendary Core, Sapper's Shovel, heart of the sea). Test: `/rune give blueprint telluric_spade`.
 
-**Sirocco Shovel (built, config `tools.momentum`, shared with the Redstone Pickaxe and Breeze Axe)**: Rare, diamond tier, Capacity 10 −2 (8). Haste rises +5% per block in a row (any block), up to +50% at 10 blocks; 2 s without a break resets it. Excavation 11. Recipe is an Upgrade (it keeps the Copper Shovel's Runes), grid `BBB` / `DSG` (3 breeze rods, diamond, Copper Shovel, Gem Setting).
+**Sirocco Shovel (built, config `tools.momentum`, shared with the Redstone Pickaxe and Breeze Axe)**: Rare, diamond tier, Capacity 10 −2 (8). Efficiency rises +5% per block in a row (any block), up to +50% at 10 blocks; 2 s without a break resets it. Excavation 11. Recipe is an Upgrade (it keeps the Copper Shovel's Runes), grid `BBB` / `DSG` (3 breeze rods, diamond, Copper Shovel, Gem Setting).
 
 ### Shovel recipes
 Components are shared with every Job (see `mining.md`).
@@ -162,7 +162,7 @@ Components are shared with every Job (see `mining.md`).
 | Rift (Fused) | Sandworm + Tidecarver + 2 Legendary Cores + 2 netherite blocks + 1 beacon + 1 heavy core + 1 enchanted golden apple (a 3×3 grid has 9 cells) |
 
 ## Excavation Runes
-Generic Runes already fit shovels: Haste, Sturdy, Fortune, Magnet, Smelt, Cache Hunter, Silk Touch. No archaeology Rune (it is only a bonus).
+Generic Runes already fit shovels: Efficiency, Unbreaking, Fortune, Magnet, Smelt, Cache Hunter, Silk Touch. No archaeology Rune (it is only a bonus).
 
 | Rune (EN / FR) | Rarity | Max Rank | Per Rank | Fits |
 |---|---|---|---|---|

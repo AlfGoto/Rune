@@ -34,7 +34,7 @@ class DropRulesTest {
     @Test
     void noRuneChangesNothing() {
         assertEquals(Mode.UNCHANGED, DropRules.mode(List.of()));
-        assertEquals(Mode.UNCHANGED, DropRules.mode(List.of(source("haste", 8, 8, 1))));
+        assertEquals(Mode.UNCHANGED, DropRules.mode(List.of(source("efficiency", 8, 8, 1))));
     }
 
     @Test

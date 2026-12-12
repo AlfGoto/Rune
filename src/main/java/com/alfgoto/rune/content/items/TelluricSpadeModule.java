@@ -29,8 +29,8 @@ import java.util.Set;
 import org.bukkit.Material;
 
 /**
- * The Telluric Spade (docs/jobs/excavation.md): the Legendary of the Sturdy shovel line (mirrors Briseroc and the
- * Elder Axe). Legendary, diamond tier, Capacity 18. It keeps the Sapper's Sturdy without its slowness, has a chance to
+ * The Telluric Spade (docs/jobs/excavation.md): the Legendary of the Unbreaking shovel line (mirrors Briseroc and the
+ * Elder Axe). Legendary, diamond tier, Capacity 18. It keeps the Sapper's Unbreaking without its slowness, has a chance to
  * triple a Find, digs faster (always on) and repairs itself under open sky in daylight. Numbers: config
  * {@code traits.telluric_spade}. Needs a Blueprint, given at Excavation Level 22 (config {@code blueprints.milestones}).
  * Recipe: Sapper's Shovel + Legendary Core + 2 beacons + 2 netherite blocks + 1 heart of the sea (the grid is proposed).
@@ -54,18 +54,18 @@ public final class TelluricSpadeModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        double sturdy = ctx.config().traitNumber("sappers_shovel", "sturdy_percent", 95);
+        double unbreaking = ctx.config().traitNumber("sappers_shovel", "unbreaking_percent", 95);
         double triple = ctx.config().traitNumber(ID, "triple_find_percent", 40);
         double speed = ctx.config().traitNumber(ID, "speed", 20);
         double repair = ctx.config().traitNumber(ID, "repair_per_second", 2);
         ItemRegistry items = ctx.get(ItemRegistry.class);
         items.register(RuneItem.tool(ID, Rarity.LEGENDARY, ToolKind.SHOVEL, ID,
                 ToolSpec.DEFAULT.withTrait(ID, 0,
-                                TraitBinding.always("sturdy", sturdy),
+                                TraitBinding.always("unbreaking", unbreaking),
                                 TraitBinding.always(FindChance.TRIPLE_ID, triple),
-                                TraitBinding.always("haste", speed),
+                                TraitBinding.always("efficiency", speed),
                                 TraitBinding.always(SkyRepair.ID, repair))
-                        .described("sturdy", sturdy)
+                        .described("unbreaking", unbreaking)
                         .described("triple", triple)
                         .described("speed", speed)));
 

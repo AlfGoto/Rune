@@ -77,8 +77,8 @@ class StarterHoesTest {
         assertEquals(3, loadout.capacity(hoe("flint_hoe")));
         assertEquals(2, loadout.capacity(hoe("stone_hoe")));
         assertEquals(15, Stacking.total("fortune", loadout.sources(hoe("flint_hoe"))));
-        assertEquals(-10, Stacking.total("haste", loadout.sources(hoe("flint_hoe"))));
-        assertEquals(15, Stacking.total("haste", loadout.sources(hoe("stone_hoe"))));
+        assertEquals(-10, Stacking.total("efficiency", loadout.sources(hoe("flint_hoe"))));
+        assertEquals(15, Stacking.total("efficiency", loadout.sources(hoe("stone_hoe"))));
     }
 
     @Test
@@ -109,7 +109,7 @@ class StarterHoesTest {
     @Test
     void genericRunesFitHoesButSilkTouchDoesNot() {
         RuneRegistry runes = plugin.context().get(RuneRegistry.class);
-        for (String id : new String[] {"haste", "sturdy", "fortune", "magnet", "smelt", "cache_hunter"}) {
+        for (String id : new String[] {"efficiency", "unbreaking", "fortune", "magnet", "smelt", "cache_hunter"}) {
             assertTrue(runes.get(id).fits().contains(Fit.HOE), id);
         }
         assertFalse(runes.get("silk_touch").fits().contains(Fit.HOE));
@@ -165,8 +165,8 @@ class StarterHoesTest {
         assertEquals("farming", book.find("horn_of_plenty").orElseThrow().job().id());
         assertEquals(50, Stacking.total(BountifulGourdsListener.ID, loadout.sources(hoe("horn_of_plenty"))));
         assertEquals(20, Stacking.total(DoubleHarvestListener.ID, loadout.sources(hoe("horn_of_plenty"))));
-        assertEquals(95, Stacking.total("sturdy", loadout.sources(hoe("horn_of_plenty"))));
-        assertEquals(20, Stacking.total("haste", loadout.sources(hoe("horn_of_plenty"))));
+        assertEquals(95, Stacking.total("unbreaking", loadout.sources(hoe("horn_of_plenty"))));
+        assertEquals(20, Stacking.total("efficiency", loadout.sources(hoe("horn_of_plenty"))));
     }
 
     @Test
