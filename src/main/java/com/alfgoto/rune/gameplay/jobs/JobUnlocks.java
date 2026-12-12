@@ -1,4 +1,4 @@
-package com.alfgoto.rune.visuals.unlocktree;
+package com.alfgoto.rune.gameplay.jobs;
 
 import com.alfgoto.rune.foundations.config.BlueprintConfig;
 import com.alfgoto.rune.gameplay.blueprints.Blueprint;
@@ -6,7 +6,6 @@ import com.alfgoto.rune.gameplay.blueprints.Blueprints;
 import com.alfgoto.rune.gameplay.caches.Caches;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.items.RuneItem;
-import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.text.Rarity;
 import com.alfgoto.rune.text.Text;
 import java.util.ArrayList;
@@ -22,13 +21,28 @@ import net.kyori.adventure.text.Component;
 /**
  * Builds the nodes of one Job's line from its unlock data: recipes (by Job Level), Blueprint milestones
  * (config) and Milestone Caches. Plain data in, plain data out: no server needed.
+ *
+ * <p>The Codex Job page and the wiki show every node. The Unlock Tree shows {@link #forTree}.
  */
-public final class UnlockNodes {
+public final class JobUnlocks {
 
     /** A recipe at level 1 is known from the start (Starter Recipe, Components): it is not an unlock. */
-    static final int FIRST_UNLOCK_LEVEL = 2;
+    public static final int FIRST_UNLOCK_LEVEL = 2;
 
-    private UnlockNodes() {}
+    private JobUnlocks() {}
+
+    /**
+     * The nodes the Unlock Tree shows: a level with a recipe, a Blueprint or a non-Common Cache. A level that
+     * only has a Common Cache is hidden (D40 puts a Cache at every level).
+     */
+    public static List<UnlockNode> forTree(List<UnlockNode> nodes) {
+        return nodes.stream().filter(JobUnlocks::showsInTree).toList();
+    }
+
+    private static boolean showsInTree(UnlockNode node) {
+        return node.unlocks().stream()
+                .anyMatch(u -> u.kind() != Unlock.Kind.CACHE || u.icon().rarity() != Rarity.COMMON);
+    }
 
     /**
      * The nodes of {@code job}, lowest level first. A level that unlocks nothing gets no node.

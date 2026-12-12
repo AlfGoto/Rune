@@ -10,11 +10,11 @@ import com.alfgoto.rune.gameplay.jobs.BlockAction;
 import com.alfgoto.rune.gameplay.jobs.BlockActions;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
+import com.alfgoto.rune.gameplay.jobs.JobUnlocks;
 import com.alfgoto.rune.gameplay.jobs.LevelCurve;
 import com.alfgoto.rune.gameplay.jobs.PlannedJobs;
-import com.alfgoto.rune.visuals.unlocktree.Unlock;
-import com.alfgoto.rune.visuals.unlocktree.UnlockNode;
-import com.alfgoto.rune.visuals.unlocktree.UnlockNodes;
+import com.alfgoto.rune.gameplay.jobs.Unlock;
+import com.alfgoto.rune.gameplay.jobs.UnlockNode;
 import com.google.auto.service.AutoService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -117,7 +117,7 @@ public final class JobsExporter implements WikiExporter {
         RuneContext rune = context.rune();
         CacheDrops caches = new CacheDrops(rune.config().caches());
         Blueprints blueprints = rune.get(Blueprints.class);
-        List<UnlockNode> nodes = UnlockNodes.build(
+        List<UnlockNode> nodes = JobUnlocks.build(
                 job,
                 rune.get(RecipeBook.class).all(),
                 rune.config().blueprints().milestones(),

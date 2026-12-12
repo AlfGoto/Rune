@@ -2,6 +2,8 @@ package com.alfgoto.rune.visuals.unlocktree;
 
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.jobs.Job;
+import com.alfgoto.rune.gameplay.jobs.Unlock;
+import com.alfgoto.rune.gameplay.jobs.UnlockNode;
 import com.alfgoto.rune.text.Text;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;

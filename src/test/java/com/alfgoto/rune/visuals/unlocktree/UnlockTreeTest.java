@@ -8,6 +8,8 @@ import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.Ingredient;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.jobs.Job;
+import com.alfgoto.rune.gameplay.jobs.Unlock;
+import com.alfgoto.rune.gameplay.jobs.UnlockNode;
 import com.alfgoto.rune.text.Rarity;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -128,5 +130,19 @@ class UnlockTreeTest {
     void aSyncThatChangesNothingReportsZero() {
         tree.sync(player);
         assertEquals(0, tree.sync(player));
+    }
+
+    @Test
+    void nodeJsonHasTheFrameTheParentAndNoChatAnnouncement() {
+        RuneItem cache = new RuneItem("rune_cache_uncommon", Rarity.UNCOMMON, Material.PAPER, "rune_cache_uncommon");
+        UnlockNode node = new UnlockNode(mining, 10, List.of(new Unlock(
+                Unlock.Kind.CACHE, net.kyori.adventure.text.Component.text("Cache"), cache)));
+        String json = TreeJson.node(node, TreeJson.jobPath(mining));
+        assertTrue(json.contains("\"frame\":\"goal\""));
+        assertTrue(json.contains("\"parent\":\"rune:unlock/mining\""));
+        assertTrue(json.contains("\"announce_to_chat\":false"));
+        assertTrue(json.contains("\"show_toast\":true"));
+        assertTrue(json.contains("rune.unlock_tree.node"));
+        assertTrue(json.contains("minecraft:impossible"));
     }
 }
