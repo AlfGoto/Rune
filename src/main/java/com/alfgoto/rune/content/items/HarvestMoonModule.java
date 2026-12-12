@@ -15,6 +15,7 @@ import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
+import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.MultiBreak;
@@ -67,6 +68,7 @@ public final class HarvestMoonModule implements RuneModule {
                 && !broken.isBroken(tool)
                 && Stacking.total(EFFECT_ID, loadout.sources(tool, player)) > 0);
         AreaHarvest area = new AreaHarvest(new MultiBreak(ctx.get(Triggers.class)));
-        ctx.listen(new HarvestMoonListener(items, loadout, broken::isBroken, area, height, maxBlocks));
+        ctx.listen(new HarvestMoonListener(
+                items, loadout, ctx.get(CooldownService.class), broken::isBroken, area, height, maxBlocks));
     }
 }

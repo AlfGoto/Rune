@@ -78,7 +78,7 @@ class ActiveRunesTest {
         items = new ItemRegistry(plugin, ToolConfig.defaults());
         runes = new RuneRegistry(plugin, items, new CapacityCost(RuneConfig.defaults()));
         loadout = new ToolLoadout(plugin, items, runes);
-        active = new ActiveRunes(loadout, stack -> broken, now::get);
+        active = new ActiveRunes(loadout, stack -> broken, new CooldownService(player -> 0, now::get));
         active.addListener(new ActiveRuneListener() {
             @Override
             public void onUsed(Player player, Rune rune, double seconds) {

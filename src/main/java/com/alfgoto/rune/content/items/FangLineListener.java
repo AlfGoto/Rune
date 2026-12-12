@@ -7,21 +7,16 @@ import com.alfgoto.rune.foundations.triggers.ClickType;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.Cooldowns;
+import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.MultiBreak;
 import com.alfgoto.rune.gameplay.woodcutting.RelicTraits;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
 import java.util.function.Predicate;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Tag;
 import org.bukkit.World;
@@ -31,7 +26,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
@@ -47,6 +41,8 @@ final class FangLineListener implements Listener {
     /** The line is walked in steps of one block; trees within this many blocks of the line are felled. */
     private static final int SIDE = 1;
 
+    private static final String COOLDOWN_KEY = "trait:fang_line";
+
     private final Plugin plugin;
     private final ItemRegistry items;
     private final ToolLoadout loadout;
@@ -57,12 +53,13 @@ final class FangLineListener implements Listener {
     private final int range;
     private final int treeCap;
     private final double cooldownSeconds;
-    private final Map<UUID, Long> readyAt = new HashMap<>();
+    private final CooldownService cooldowns;
 
     FangLineListener(
             Plugin plugin,
             ItemRegistry items,
             ToolLoadout loadout,
+            CooldownService cooldowns,
             BlockTracker tracker,
             TreeScan scan,
             MultiBreak multiBreak,
@@ -73,6 +70,7 @@ final class FangLineListener implements Listener {
         this.plugin = plugin;
         this.items = items;
         this.loadout = loadout;
+        this.cooldowns = cooldowns;
         this.tracker = tracker;
         this.scan = scan;
         this.multiBreak = multiBreak;
@@ -80,11 +78,6 @@ final class FangLineListener implements Listener {
         this.range = range;
         this.treeCap = treeCap;
         this.cooldownSeconds = cooldownSeconds;
-    }
-
-    @EventHandler
-    public void onQuit(PlayerQuitEvent event) {
-        readyAt.remove(event.getPlayer().getUniqueId());
     }
 
     /** The fangs hurt mobs only: a player's fangs never damage another player. Natural evoker fangs are untouched. */
@@ -107,20 +100,10 @@ final class FangLineListener implements Listener {
         if (Stacking.total(RelicTraits.FANG_LINE, loadout.sources(tool, player)) <= 0) {
             return;
         }
-        long now = System.currentTimeMillis();
-        long ready = readyAt.getOrDefault(player.getUniqueId(), 0L);
-        if (ready > now) {
-            double secondsLeft = Math.ceil((ready - now) / 100.0) / 10.0;
-            items.of(tool).ifPresent(item -> player.sendActionBar(Component.translatable(
-                            "rune.feedback.active_cooldown",
-                            "%s is recharging: %ss",
-                            Component.translatable(item.translationKey(), item.fallbackName()),
-                            Component.text(String.valueOf(secondsLeft)))
-                    .color(NamedTextColor.RED)));
+        if (cooldowns.blocked(player, COOLDOWN_KEY, tool)) {
             return;
         }
-        readyAt.put(
-                player.getUniqueId(), now + Math.round(Cooldowns.reduced(cooldownSeconds, loadout, tool) * 1000));
+        cooldowns.start(player, COOLDOWN_KEY, cooldownSeconds);
         Vector direction = player.getEyeLocation().getDirection().setY(0);
         if (direction.lengthSquared() < 1.0E-6) {
             direction = player.getLocation().getDirection().setY(0);

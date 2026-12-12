@@ -3,17 +3,13 @@ package com.alfgoto.rune.gameplay.runes;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.effects.EffectBinding;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout.Installed;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
-import java.util.function.LongSupplier;
 import java.util.function.Predicate;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 
 /**
@@ -22,28 +18,22 @@ import org.bukkit.inventory.ItemStack;
  * the others still fire. Right-clicks on interactable blocks or with a usable off-hand item never reach here (see
  * {@code Triggers}).
  *
- * <p>The cooldown is per player and per Rune, so moving the Rune to another tool does not skip it. It is kept
- * in memory: it resets when the server restarts or the player leaves. It starts only when the Effect ran (all
+ * <p>The cooldown is per player and per Rune, so moving the Rune to another tool does not skip it. It lives in
+ * the {@link CooldownService}. It starts only when the Effect ran (all
  * its Conditions passed).
  */
 public final class ActiveRunes implements Listener {
 
     private final ToolLoadout loadout;
     private final Predicate<ItemStack> broken;
-    private final LongSupplier millis;
-    private final Map<UUID, Map<String, Long>> readyAt = new HashMap<>();
+    private final CooldownService cooldowns;
     private final List<ActiveRuneListener> listeners = new CopyOnWriteArrayList<>();
 
     /** {@code broken} tells whether a tool is Broken: a Broken tool never triggers its Active Runes. */
-    public ActiveRunes(ToolLoadout loadout, Predicate<ItemStack> broken) {
-        this(loadout, broken, System::currentTimeMillis);
-    }
-
-    /** {@code millis} is the clock, so tests can move time. */
-    ActiveRunes(ToolLoadout loadout, Predicate<ItemStack> broken, LongSupplier millis) {
+    public ActiveRunes(ToolLoadout loadout, Predicate<ItemStack> broken, CooldownService cooldowns) {
         this.loadout = loadout;
         this.broken = broken;
-        this.millis = millis;
+        this.cooldowns = cooldowns;
     }
 
     public void addListener(ActiveRuneListener listener) {
@@ -52,17 +42,7 @@ public final class ActiveRunes implements Listener {
 
     /** Seconds left before {@code rune} can be used again by {@code player}, or 0 when it is ready. */
     public double secondsLeft(UUID player, Rune rune) {
-        Map<String, Long> cooldowns = readyAt.get(player);
-        Long ready = cooldowns == null ? null : cooldowns.get(rune.id());
-        if (ready == null) {
-            return 0;
-        }
-        long left = ready - millis.getAsLong();
-        if (left <= 0) {
-            cooldowns.remove(rune.id());
-            return 0;
-        }
-        return left / 1000.0;
+        return cooldowns.remaining(player, rune.id());
     }
 
     /** The Active Runes installed on {@code tool}, in slot order. Every one fires on a right-click, in any slot. */
@@ -99,16 +79,7 @@ public final class ActiveRunes implements Listener {
         if (!binding.run(event, rank)) {
             return;
         }
-        double seconds = Cooldowns.reduced(rune.cooldownSeconds(rank), loadout, event.item());
-        if (seconds > 0) {
-            readyAt.computeIfAbsent(event.player().getUniqueId(), id -> new HashMap<>())
-                    .put(rune.id(), millis.getAsLong() + Math.round(seconds * 1000));
-        }
+        double seconds = cooldowns.start(event.player(), rune.id(), rune.cooldownSeconds(rank));
         listeners.forEach(l -> l.onUsed(event.player(), rune, seconds));
-    }
-
-    @EventHandler
-    public void onQuit(PlayerQuitEvent event) {
-        readyAt.remove(event.getPlayer().getUniqueId());
     }
 }
