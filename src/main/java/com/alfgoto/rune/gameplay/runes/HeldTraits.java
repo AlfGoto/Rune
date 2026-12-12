@@ -16,7 +16,7 @@ import org.bukkit.plugin.Plugin;
  *   <li>{@value #WATER_STRIDE}: water does not slow swimming (water movement efficiency pushed to 1).</li>
  * </ul>
  */
-public final class HeldTraits implements Runnable {
+public final class HeldTraits {
 
     public static final String NO_WATER_PENALTY = "no_water_penalty";
     public static final String WATER_STRIDE = "water_stride";
@@ -37,11 +37,9 @@ public final class HeldTraits implements Runnable {
         this.layers = new AttributeLayers(plugin);
     }
 
-    @Override
-    public void run() {
-        for (Player player : plugin.getServer().getOnlinePlayers()) {
-            penalties(player, effects.tool(player));
-        }
+    /** Sets the held-tool effects of {@code player} (called by the Heartbeat). */
+    public void tick(Player player) {
+        penalties(player, effects.tool(player));
     }
 
     /** Removes everything this class put on players and in their view (on shutdown). */

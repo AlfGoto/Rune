@@ -21,7 +21,7 @@ import org.bukkit.plugin.Plugin;
  * at once and removing the Rune removes the modifier.
  * Lowering max health clamps the current health.
  */
-public final class AttributeRunes implements Runnable, Listener {
+public final class AttributeRunes implements Listener {
 
     private static final String VITALITY = "vitality";
     private static final String SWIFTNESS = "swiftness";
@@ -40,13 +40,6 @@ public final class AttributeRunes implements Runnable, Listener {
         this.plugin = plugin;
         this.effects = effects;
         this.layers = new AttributeLayers(plugin);
-    }
-
-    @Override
-    public void run() {
-        for (Player player : plugin.getServer().getOnlinePlayers()) {
-            apply(player);
-        }
     }
 
     /** Sets the modifiers of {@code player} from the Runes they have now. */
