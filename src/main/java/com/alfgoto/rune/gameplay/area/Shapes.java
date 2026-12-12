@@ -125,15 +125,6 @@ public final class Shapes {
         return finish(out, cap);
     }
 
-    /** The blocks of {@code offsets} around {@code center}, in order. */
-    public static List<Block> blocks(Block center, List<Offset> offsets) {
-        List<Block> out = new ArrayList<>(offsets.size());
-        for (Offset offset : offsets) {
-            out.add(offset.of(center));
-        }
-        return out;
-    }
-
     private static List<Offset> finish(List<Offset> offsets, int cap) {
         List<Offset> sorted = new ArrayList<>(offsets);
         sorted.sort(NEAREST_FIRST);

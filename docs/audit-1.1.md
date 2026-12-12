@@ -134,9 +134,9 @@ Each finding: **what · where · why · proposal · effort · unblocks**.
 - **Proposal:** `AttributeLayers` helper: one transient modifier per (effect id, attribute), add / update / clear, tested composition rules (SCALE layers multiply).
 - **Effort:** S. **Unblocks:** D18, D24.
 
-### F12. 12 hand-written area scans
+### F12. 12 hand-written area scans (DONE: `Shapes` and `Dash` exist; `BlastArea` migrated)
 - **What:** nested `for x/y/z` loops for squares, discs, spheres, cubes.
-- **Where:** `BloomModule`, `HarvestWaveModule`, `GreatDigModule`, `SphereDigListener`, `DowserShovelListener`, `FangLineListener`, `FangWaveListener`, `BlastArea`, `OreScan`, `VeinScan`, `LeafRules`, `TunnelScan`. `TreeDash.dash` (used by Ore, Dig and Tree Dash) sits in `gameplay.woodcutting`.
+- **Where:** `BloomModule`, `HarvestWaveModule`, `GreatDigModule`, `SphereDigListener`, `DowserShovelListener`, `FangLineListener`, `FangWaveListener`, `BlastArea` (done), `OreScan`, `VeinScan`, `LeafRules`, `TunnelScan`. `TreeDash.dash` (used by Ore, Dig and Tree Dash) moved from `gameplay.woodcutting` to `gameplay.area.Dash` (done). The other callers migrate one by one.
 - **Why:** Plow is a same-height square (D26). Allay actions scan around a point (D35). Each copy is a chance to scan too much.
 - **Proposal:** `gameplay.area.Shapes` (square, disc, sphere, cube, line, cone) with caps and tests. Move `TreeDash` to `gameplay.area.Dash`.
 - **Effort:** S. **Unblocks:** D26, D35.
