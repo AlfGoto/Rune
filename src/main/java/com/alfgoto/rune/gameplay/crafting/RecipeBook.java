@@ -337,7 +337,10 @@ public final class RecipeBook {
         return progress.jobLevel(player, recipe.job()) >= recipe.level();
     }
 
-    /** Makes the player's recipe book match their Job Levels: unlocked recipes shown, others removed. Test recipes are never shown. */
+    /**
+     * Makes the player's recipe book match their Job Levels: unlocked recipes shown, others removed.
+     * Test recipes are never shown.
+     */
     public void sync(Player player) {
         for (CraftingRecipe recipe : recipes.all()) {
             NamespacedKey key = key(recipe.id());
