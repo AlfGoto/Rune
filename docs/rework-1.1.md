@@ -1,6 +1,6 @@
 # Rune 1.1 rework
 
-**Status: being designed (grilling with Alfred, started 2026-12-12). Nothing here is built yet.**
+**Status: design done (grilling with Alfred, 2026-12-12, D1–D42). Nothing here is built yet. Next: map "1.1 – Removals".**
 
 1.0 = every issue of the maps Step 1, Step 2, Wiki, Excavation and Farming (all closed 2026-12-12).
 1.1 = a big rework based on Alfred's playtest notes.
@@ -24,10 +24,10 @@ Numbers are the line numbers of Alfred's list.
 - ✅ **21. Remove Specialist Runes.** No interesting gameplay. → D4
 
 ### B. How we work
-- ⏳ **13. Remove → audit → frameworks/services → AI docs → context update** (see Order of work).
-- ⏳ **33. Design ticket before implementation** for anything with visuals.
-- ⏳ **18. More visible effects** for Runes (area Actives especially). Using Runes must look cool.
-- ⏳ **35. Cross-Job mechanics** when we design new Jobs (e.g. the Allay can also fish).
+- ✅ **13. Remove → audit → frameworks/services → AI docs → context update** (see Order of work). → D42
+- ✅ **33. Design ticket before implementation** for anything with visuals.
+- ✅ **18. More visible effects** for Runes (area Actives especially). Using Runes must look cool.
+- ✅ **35. Cross-Job mechanics** when we design new Jobs (e.g. the Allay can also fish).
 
 ### C. Armor
 - ✅ **2. Armor by rarity lines** (→ D6, D7, D8), not by Job: several armor lines, each Common → Uncommon → Rare → …, each line with its own effects getting stronger with rarity. Recipes use materials of the 4 current Jobs, never all 4 at once. OK if it gets broken at the end.
@@ -54,21 +54,21 @@ Numbers are the line numbers of Alfred's list.
 - ✅ **11. Very hostile nights** (→ D30–D33): mobs get much, much stronger at night.
 
 ### G. Platform
-- ⏳ **19. Support as many Minecraft versions as possible** (with Paper?), or else an alert when a new version comes out.
+- ✅ **19. Support as many Minecraft versions as possible** (with Paper?), or else an alert when a new version comes out. → D38
 
 ### H. Fixes and polish
-- ⏳ **20. Multiplying effects (Fortune, Cornucopia Hoe) never on player-placed blocks.** (Fortune and Smelt already skip `placed`; Cornucopia to check.)
-- ⏳ **22. Missing textures**: Repair Kit, Mending Rune, Renewal Rune.
-- ⏳ **23. Codex Job tab**: click a Job in the Codex → a page with its unlocks (the advancement Unlock Tree is not enough). Crafting recipe on hover, only if easy.
-- ⏳ **24. Wiki**: 404 on the pickaxe and armor tabs of Jobs; make unlocks clickable (link to the tool page).
-- ⏳ **25. Test items still show in the recipe book.**
-- ⏳ **26. Every Quest gives a Cache; Job advancements (Milestone Caches) more often.**
-- ⏳ **27. How does Quest refresh work?** (question, answer below)
-- ⏳ **28. Wiki icons**: favicon = Codex, item pages use the item as icon.
-- ⏳ **29. Broken shows on the first line** of the tooltip.
-- ⏳ **30. Fallen sand gives no XP** (bug?).
-- ⏳ **32. A "?" button in the Codex** that opens the wiki.
-- ⏳ **34. Shorter hover texts**: no "Right-click", no repetition; remove Rune slots and Capacity from tool/armor tooltips (visible in the loadout menu).
+- ✅ **20. Multiplying effects (Fortune, Cornucopia Hoe) never on player-placed blocks.** → D39
+- ✅ **22. Missing textures**: Repair Kit, Mending Rune, Renewal Rune.
+- ✅ **23. Codex Job tab**: click a Job in the Codex → a page with its unlocks (the advancement Unlock Tree is not enough). Crafting recipe on hover, only if easy.
+- ✅ **24. Wiki**: 404 on the pickaxe and armor tabs of Jobs; make unlocks clickable (link to the tool page).
+- ✅ **25. Test items still show in the recipe book.**
+- ✅ **26. Every Quest gives a Cache; Job advancements (Milestone Caches) more often.**
+- ✅ **27. How does Quest refresh work?** (question, answer below)
+- ✅ **28. Wiki icons**: favicon = Codex, item pages use the item as icon.
+- ✅ **29. Broken shows on the first line** of the tooltip.
+- ✅ **30. Fallen sand gives no XP** (bug?).
+- ✅ **32. A "?" button in the Codex** that opens the wiki.
+- ✅ **34. Shorter hover texts**: no "Right-click", no repetition; remove Rune slots and Capacity from tool/armor tooltips (visible in the loadout menu).
 
 ## Facts found (for the discussion)
 
@@ -314,3 +314,44 @@ Numbers are the line numbers of Alfred's list.
 - Fits of the first batch = small decision. Suggestion: Pickaxe Bird → pickaxe, Leaf Clearer and Forester → axe, Digger → shovel, Harvester and Gardener → hoe, Collector and Guardian → player or armor.
 - Allay Runes have their own Rune look (different from other Runes) so they are easy to spot.
 - From Alfred's list: the Allay stays within 10 blocks (except during an action, D35), follows the player across dimensions, and can never be duplicated, captured or killed for loot.
+
+### D37. The Allay's work counts as the player's (Q33, 2026-12-12)
+- A block the Allay breaks (Pickaxe Bird, Digger, Harvester…) counts **as the player's**: full Job XP, Cache roll, Mastery for the tool the Rune sits on, and that tool's Fortune / Smelt. Finds roll at **×0.25** (like area effects). **No durability** cost.
+- Only natural blocks: placed blocks give 0, as everywhere. Gardener growth counts as bone meal (×0.25).
+
+### D38. Many client versions through ViaVersion (Q34, 2026-12-12)
+- The server stays on the latest Minecraft version (ADR 0001 unchanged). **Players on other game versions join through ViaVersion + ViaBackwards** (free plugins the server owner installs).
+- To do: README section "use ViaVersion + ViaBackwards"; CI check that Rune starts with them installed; check what the resource pack shows on older clients (the audit decides how far to go).
+- The new-version alert already exists: **Renovate opens a PR when Paper releases a new Minecraft version** (`gradle.properties`, `renovate.json`).
+- Rune does not run on older **server** versions (not chosen: it would slow every feature).
+
+### D39. Multiplying effects never on placed blocks (item 20, 2026-12-12)
+- Rule (already in the docs): every effect that multiplies drops (Fortune, Smelt, Cornucopia's extra gourds, Triple Ores, bonus gems, future ones) does nothing on a block tagged `placed`.
+- Fact: the code already checks it for Fortune, Smelt and Cornucopia (`BountifulGourdsListener`). If Alfred saw it happen, it is a bug to reproduce (which block, which tool): diagnose with the 5-causes method. The audit should make this one shared check so no new effect can forget it.
+
+### D40. More Caches (Q35, 2026-12-12)
+- **A completed Quest gives a real Rune Cache item**, Rarity = Quest Tier (opened with the Cache reel). It **replaces** the direct loot roll. Job XP and Account XP rewards stay.
+- **A Milestone Cache at every Job Level:** Common on normal levels; the current table on every 5th level (Uncommon at 10, Rare at 15–20, Epic, Legendary every 25…).
+
+### D41. Polish items decided as Alfred wrote them (2026-12-12)
+- **27, 30:** answered (facts above). Fallen sand giving 0 XP is the #324 rule, not a bug.
+- **29:** a Broken item shows **Broken on the first line** of its tooltip.
+- **34:** shorter tooltips: no "Right-click to use", no repetition, concise texts; **remove Rune slots and Capacity from Rune Tool and Rune Armor tooltips** (they show in the loadout menu). Keep every text within its width.
+- **25:** test items and test recipes never show in the recipe book.
+- **22:** textures for the **Repair Kit**, **Mending** and **Renewal** Runes, made with Claude Design (the usual flow), with the other 1.1 textures.
+- **23:** clicking a Job in the Codex opens a **Job page** listing what each Job Level unlocks (recipes, Blueprints, Caches). The crafting recipe on hover only if easy. Needs a **design ticket** first (Drawn menu). The advancement Unlock Tree stays.
+- **24:** wiki: fix the 404 on the pickaxe and armor tabs of Job pages; the items in a Job's unlocks link to their page.
+- **28:** wiki icons: the default favicon is the Rune Codex; an item page uses that item as its icon.
+- **32:** a **"?" button on the Codex main page**: clicking it sends the player a clickable link to the wiki (rune-minecraft.com). An inventory cannot open a URL itself.
+- **18:** rule: **using a Rune must look cool.** Every Active Rune and every area effect has visible feedback (particles, sound, animation). The audit lists the Runes that lack it.
+- **33:** rule: anything with visuals (menus, textures, effects that need art) gets a **design ticket before its implementation ticket**.
+- **35:** rule for future Job design: look for **cross-Job mechanics** (e.g. the Allay can fish with the Fishing Job; Multishot × Boomerang).
+- 🔜 **14:** sword Runes come with the sword Job.
+
+### D42. Delivery plan (Q36, 2026-12-12)
+1. **Map "1.1 – Removals"** (wayfinder, small tickets): delete biome gear (D1), Affinity and Sanctuary (D3), Specialist (D4), the 4 Job armor sets and their mechanics (D6); renames to vanilla names (D17). Nothing new is built.
+2. **Audit** (after the removals are merged): read the whole code, write `docs/audit-1.1.md`: duplicates, missing shared services, and what 1.1 features need (Allay service, Danger Level, Find engine for every Job, one shared "placed" check for drop multipliers, effect visuals helper, per-piece Zap timing…), ranked by value.
+3. **AI docs:** reorganize `docs/` into short per-topic docs (`design-decisions.md` mixes decisions and build notes), update `CLAUDE.md` and `CONTEXT.md` so they show 1.1, not the past.
+4. **Map "1.1 – Foundations"** (refactors from the audit), then **one map per feature group**: Armor Lines + rare materials, Allay, Danger Level, new Runes, Polish. Design tickets before implementation tickets.
+
+Not adopted: a full-moon bonus to the Danger Level (proposed, not chosen).
