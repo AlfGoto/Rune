@@ -7,7 +7,7 @@ import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.List;
 import java.util.UUID;
@@ -34,7 +34,7 @@ public final class OrePull implements Listener {
     private static final String COOLDOWN_KEY = "trait:ore_pull";
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
     private final RevealedOres revealed;
     private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
@@ -45,7 +45,7 @@ public final class OrePull implements Listener {
 
     public OrePull(
             ItemRegistry items,
-            ToolLoadout loadout,
+            ActiveEffects active,
             CooldownService cooldowns,
             RevealedOres revealed,
             BlockBreaker multiBreak,
@@ -55,7 +55,7 @@ public final class OrePull implements Listener {
             int maxOres) {
         this.maxOres = Math.max(1, maxOres);
         this.items = items;
-        this.loadout = loadout;
+        this.active = active;
         this.cooldowns = cooldowns;
         this.revealed = revealed;
         this.multiBreak = multiBreak;
@@ -71,7 +71,7 @@ public final class OrePull implements Listener {
         if (event.click() != ClickType.RIGHT || items.of(tool).isEmpty() || isBroken.test(tool)) {
             return;
         }
-        double radius = Stacking.total(EFFECT_ID, loadout.sources(tool, player));
+        double radius = Stacking.total(EFFECT_ID, active.tool(player));
         if (radius <= 0) {
             return;
         }

@@ -2,6 +2,7 @@ package com.alfgoto.rune.gameplay.durability;
 
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import java.util.List;
 import org.bukkit.entity.Player;
@@ -31,11 +32,13 @@ public final class RepairRunes implements Listener, Runnable {
 
     private final Plugin plugin;
     private final ToolLoadout loadout;
+    private final ActiveEffects active;
     private final BrokenToolListener broken;
 
-    public RepairRunes(Plugin plugin, ToolLoadout loadout, BrokenToolListener broken) {
+    public RepairRunes(Plugin plugin, ToolLoadout loadout, ActiveEffects active, BrokenToolListener broken) {
         this.plugin = plugin;
         this.loadout = loadout;
+        this.active = active;
         this.broken = broken;
     }
 
@@ -51,7 +54,7 @@ public final class RepairRunes implements Listener, Runnable {
     public void renew(Player player) {
         for (EquipmentSlot slot : SLOTS) {
             ItemStack stack = player.getInventory().getItem(slot);
-            int points = value(RENEWAL, stack, player);
+            int points = value(RENEWAL, slot, stack, player);
             if (points > 0 && repairable(stack)) {
                 player.getInventory().setItem(slot, repaired(stack, points));
             }
@@ -68,7 +71,7 @@ public final class RepairRunes implements Listener, Runnable {
                 break;
             }
             ItemStack stack = player.getInventory().getItem(slot);
-            int perXp = value(MENDING, stack, player);
+            int perXp = value(MENDING, slot, stack, player);
             if (perXp <= 0 || !repairable(stack)) {
                 continue;
             }
@@ -80,12 +83,15 @@ public final class RepairRunes implements Listener, Runnable {
         event.setAmount(xp);
     }
 
-    /** The stacked value of {@code effectId} on {@code stack} (0 if it is not Rune gear). */
-    private int value(String effectId, ItemStack stack, Player player) {
+    /** The stacked value of {@code effectId} on the item in {@code slot} (0 if it is not Rune gear). */
+    private int value(String effectId, EquipmentSlot slot, ItemStack stack, Player player) {
         if (stack == null || !loadout.isGear(stack)) {
             return 0;
         }
-        return (int) Stacking.total(effectId, loadout.sources(stack, player));
+        if (slot == EquipmentSlot.HAND) {
+            return (int) Stacking.total(effectId, active.tool(player));
+        }
+        return active.perPiece(player, effectId).get(slot).intValue();
     }
 
     /** Whether a repair Rune may fix this item: Rune gear, damaged and not Broken. */

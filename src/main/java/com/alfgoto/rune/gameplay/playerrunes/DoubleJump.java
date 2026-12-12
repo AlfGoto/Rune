@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.playerrunes;
 
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -29,7 +30,7 @@ public final class DoubleJump implements Listener {
     private static final int LAND_DELAY_TICKS = 6;
 
     private final Plugin plugin;
-    private final PlayerEffects effects;
+    private final ActiveEffects effects;
     private final double upward;
     private final double horizontalBoost;
     private final Map<UUID, State> states = new HashMap<>();
@@ -44,7 +45,7 @@ public final class DoubleJump implements Listener {
      * @param upward the vertical speed of a jump (a normal jump is about 0.42)
      * @param horizontalBoost a share of the current horizontal speed added on a jump (0.15 = 15% more)
      */
-    public DoubleJump(Plugin plugin, PlayerEffects effects, double upward, double horizontalBoost) {
+    public DoubleJump(Plugin plugin, ActiveEffects effects, double upward, double horizontalBoost) {
         this.plugin = plugin;
         this.effects = effects;
         this.upward = upward;

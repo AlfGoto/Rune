@@ -2,8 +2,7 @@ package com.alfgoto.rune.gameplay.woodcutting;
 
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import java.util.function.Predicate;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
@@ -11,21 +10,19 @@ import org.bukkit.inventory.ItemStack;
 final class HeldAxe {
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
-    private final Predicate<ItemStack> isBroken;
+    private final ActiveEffects active;
 
-    HeldAxe(ItemRegistry items, ToolLoadout loadout, Predicate<ItemStack> isBroken) {
+    HeldAxe(ItemRegistry items, ActiveEffects active) {
         this.items = items;
-        this.loadout = loadout;
-        this.isBroken = isBroken;
+        this.active = active;
     }
 
     /** The total of {@code effectId} on the main hand tool, or 0 when it is not a working Rune Tool. */
     double value(Player player, String effectId) {
         ItemStack tool = player.getInventory().getItemInMainHand();
-        if (tool.getType().isAir() || items.of(tool).isEmpty() || isBroken.test(tool)) {
+        if (tool.getType().isAir() || items.of(tool).isEmpty()) {
             return 0;
         }
-        return Stacking.total(effectId, loadout.sources(tool, player));
+        return Stacking.total(effectId, active.tool(player));
     }
 }

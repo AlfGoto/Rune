@@ -3,7 +3,7 @@ package com.alfgoto.rune.gameplay.drops;
 import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.function.DoubleSupplier;
 import org.bukkit.Material;
 import org.bukkit.block.data.Ageable;
@@ -23,12 +23,12 @@ public final class DoubleHarvestListener implements DropPipeline.Step {
     public static final String ID = "double_harvest";
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
     private final DoubleSupplier random;
 
-    public DoubleHarvestListener(ItemRegistry items, ToolLoadout loadout, DoubleSupplier random) {
+    public DoubleHarvestListener(ItemRegistry items, ActiveEffects active, DoubleSupplier random) {
         this.items = items;
-        this.loadout = loadout;
+        this.active = active;
         this.random = random;
     }
 
@@ -40,7 +40,7 @@ public final class DoubleHarvestListener implements DropPipeline.Step {
         if (items.of(tool).isEmpty() || !isHarvest(event, multiply)) {
             return;
         }
-        int extra = Stacking.rolls(Stacking.total(ID, loadout.sources(tool, event.getPlayer())), random);
+        int extra = Stacking.rolls(Stacking.total(ID, active.tool(event.getPlayer())), random);
         if (extra <= 0) {
             return;
         }

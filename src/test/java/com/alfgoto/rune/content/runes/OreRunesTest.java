@@ -98,16 +98,16 @@ class OreRunesTest {
     void deepstrideGivesSpeedOnlyBelowItsLine() {
         SpeedBonuses speed = plugin.context().get(SpeedBonuses.class);
         Block block = world.getBlockAt(0, 10, 0);
-        ItemStack rank1 = pick("deepstride", 1);
+        player.getInventory().setItemInMainHand(pick("deepstride", 1));
         player.teleport(new Location(world, 0, -5, 0));
-        assertEquals(20, speed.percent(rank1, player, block));
+        assertEquals(20, speed.percent(player, block));
         player.teleport(new Location(world, 0, 5, 0));
-        assertEquals(0, speed.percent(rank1, player, block)); // above Y 0
+        assertEquals(0, speed.percent(player, block)); // above Y 0
 
-        ItemStack rank2 = pick("deepstride", 2); // line moved up to Y 16
-        assertEquals(20, speed.percent(rank2, player, block));
+        player.getInventory().setItemInMainHand(pick("deepstride", 2)); // line moved up to Y 16
+        assertEquals(20, speed.percent(player, block));
         player.teleport(new Location(world, 0, 20, 0));
-        assertEquals(0, speed.percent(rank2, player, block));
+        assertEquals(0, speed.percent(player, block));
     }
 
     @Test

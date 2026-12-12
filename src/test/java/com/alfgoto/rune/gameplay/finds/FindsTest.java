@@ -18,7 +18,7 @@ import java.util.List;
 import org.bukkit.block.data.Ageable;
 import org.bukkit.event.block.LeavesDecayEvent;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.playerrunes.PlayerEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import java.util.Set;
 import java.util.UUID;
@@ -169,8 +169,7 @@ class FindsTest {
     // --- the listener, with a Find that always drops ---
 
     private FindDropListener listener(FindRegistry registry, FindSettings settings) {
-        FindChance chance = new FindChance(
-                plugin.context().get(ToolLoadout.class), plugin.context().get(PlayerEffects.class));
+        FindChance chance = new FindChance(plugin.context().get(ActiveEffects.class));
         FindEngine engine = new FindEngine(
                 registry,
                 items,

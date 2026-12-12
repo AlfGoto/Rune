@@ -4,7 +4,7 @@ import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.woodcutting.LeafRules.Offset;
 import java.util.List;
 import java.util.function.DoubleSupplier;
@@ -32,14 +32,14 @@ import org.bukkit.inventory.ItemStack;
 final class LeafListener implements Listener {
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
     private final DoubleSupplier random;
     private final BlockTracker tracker;
     private Block placedLog;
 
-    LeafListener(ItemRegistry items, ToolLoadout loadout, BlockTracker tracker, DoubleSupplier random) {
+    LeafListener(ItemRegistry items, ActiveEffects active, BlockTracker tracker, DoubleSupplier random) {
         this.items = items;
-        this.loadout = loadout;
+        this.active = active;
         this.tracker = tracker;
         this.random = random;
     }
@@ -51,7 +51,7 @@ final class LeafListener implements Listener {
         if (items.of(tool).isEmpty()) {
             return;
         }
-        List<Stacking.Source> sources = loadout.sources(tool);
+        List<Stacking.Source> sources = active.tool(player);
         Block block = event.getBlock();
         if (Tag.LEAVES.isTagged(block.getType())) {
             // Leaves a player placed give no bonus, same as for Leaf Fall.

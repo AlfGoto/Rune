@@ -2,6 +2,7 @@ package com.alfgoto.rune.gameplay.playerrunes;
 
 import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.foundations.config.RuneConfig;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -71,13 +72,13 @@ public final class AegisRune implements Listener {
     }
 
     private final Plugin plugin;
-    private final PlayerEffects effects;
+    private final ActiveEffects effects;
     private final Settings settings;
     private final AttributeLayers layers;
     /** Ticks since the last refill (or since the Rune was installed), per player with the Rune. */
     private final Map<UUID, Integer> elapsed = new HashMap<>();
 
-    public AegisRune(Plugin plugin, PlayerEffects effects, Settings settings) {
+    public AegisRune(Plugin plugin, ActiveEffects effects, Settings settings) {
         this.plugin = plugin;
         this.effects = effects;
         this.settings = settings;

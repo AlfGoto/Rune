@@ -2,8 +2,8 @@ package com.alfgoto.rune.gameplay.drops;
 
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import java.util.function.DoubleSupplier;
 import org.bukkit.entity.Item;
 import org.bukkit.event.block.BlockDropItemEvent;
@@ -20,12 +20,12 @@ public final class TripleOresListener implements DropPipeline.Step {
     public static final String ID = "triple_ores";
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
     private final DoubleSupplier random;
 
-    public TripleOresListener(ItemRegistry items, ToolLoadout loadout, DoubleSupplier random) {
+    public TripleOresListener(ItemRegistry items, ActiveEffects active, DoubleSupplier random) {
         this.items = items;
-        this.loadout = loadout;
+        this.active = active;
         this.random = random;
     }
 
@@ -37,7 +37,7 @@ public final class TripleOresListener implements DropPipeline.Step {
         if (!multiply || !StoneFamily.isOre(event.getBlockState().getType()) || items.of(tool).isEmpty()) {
             return;
         }
-        double chance = Stacking.total(ID, loadout.sources(tool, event.getPlayer()));
+        double chance = Stacking.total(ID, active.tool(event.getPlayer()));
         if (chance <= 0 || Stacking.rolls(chance, random) == 0) {
             return;
         }

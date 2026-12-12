@@ -32,7 +32,7 @@ final class SpeedListener implements Listener {
     @EventHandler
     public void onStartMining(BlockDamageEvent event) {
         Player player = event.getPlayer();
-        double percent = bonuses.percent(event.getItemInHand(), player, event.getBlock());
+        double percent = bonuses.percent(player, event.getBlock());
         // A Trait drawback can slow mining down, but never to a full stop.
         double factor = percent == 0 ? 0 : Math.max(percent / 100, MIN_FACTOR);
         layers.set(player, Attribute.BLOCK_BREAK_SPEED, LAYER, factor, AttributeModifier.Operation.MULTIPLY_SCALAR_1);

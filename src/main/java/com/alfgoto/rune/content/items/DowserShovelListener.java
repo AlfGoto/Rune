@@ -94,7 +94,7 @@ public final class DowserShovelListener {
     List<Block> scan(Player player, ItemStack tool, int radius) {
         World world = player.getWorld();
         Block center = player.getLocation().getBlock();
-        double multiplier = finds.findChance().multiplier(player, tool);
+        double multiplier = finds.findChance().multiplier(player);
         List<Block> result = new ArrayList<>();
         for (Shapes.Offset offset : Shapes.sphere(radius, Shapes.NO_CAP)) {
             if (!world.isChunkLoaded((center.getX() + offset.x()) >> 4, (center.getZ() + offset.z()) >> 4)) {

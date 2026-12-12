@@ -46,6 +46,7 @@ class RepairRunesTest {
         repair = new RepairRunes(
                 plugin,
                 loadout,
+                plugin.context().get(com.alfgoto.rune.gameplay.runes.ActiveEffects.class),
                 plugin.context().get(com.alfgoto.rune.gameplay.items.BrokenToolListener.class));
     }
 

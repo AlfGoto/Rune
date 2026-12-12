@@ -15,7 +15,7 @@ import com.alfgoto.rune.gameplay.jobs.LevelCurve;
 import com.alfgoto.rune.gameplay.playerrunes.AegisRune;
 import com.alfgoto.rune.gameplay.playerrunes.AttributeRunes;
 import com.alfgoto.rune.gameplay.playerrunes.DoubleJump;
-import com.alfgoto.rune.gameplay.playerrunes.PlayerEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerRuneIds;
 import com.alfgoto.rune.gameplay.playerrunes.Protections;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
@@ -50,7 +50,7 @@ class PlayerRunesTest {
     private RuneRegistry runes;
     private PlayerLoadout playerLoadout;
     private ToolLoadout toolLoadout;
-    private PlayerEffects effects;
+    private ActiveEffects effects;
     private AttributeRunes attributes;
     private int pieces;
 
@@ -64,7 +64,7 @@ class PlayerRunesTest {
         runes = plugin.context().get(RuneRegistry.class);
         playerLoadout = plugin.context().get(PlayerLoadout.class);
         toolLoadout = plugin.context().get(ToolLoadout.class);
-        effects = plugin.context().get(PlayerEffects.class);
+        effects = plugin.context().get(ActiveEffects.class);
         attributes = new AttributeRunes(plugin, plugin.context().get(ActiveEffects.class));
         // A high Account Level so Capacity does not get in the way.
         plugin.context()

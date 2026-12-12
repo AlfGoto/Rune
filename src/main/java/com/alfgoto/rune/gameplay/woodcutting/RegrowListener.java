@@ -3,7 +3,7 @@ package com.alfgoto.rune.gameplay.woodcutting;
 import com.alfgoto.rune.foundations.triggers.TreeFelled;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -29,18 +29,18 @@ final class RegrowListener implements Listener {
 
     private final Plugin plugin;
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
 
-    RegrowListener(Plugin plugin, ItemRegistry items, ToolLoadout loadout) {
+    RegrowListener(Plugin plugin, ItemRegistry items, ActiveEffects active) {
         this.plugin = plugin;
         this.items = items;
-        this.loadout = loadout;
+        this.active = active;
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onTreeFelled(TreeFelled event) {
         ItemStack tool = event.item();
-        if (items.of(tool).isEmpty() || Stacking.total(RelicTraits.REGROW, loadout.sources(tool)) < 1) {
+        if (items.of(tool).isEmpty() || Stacking.total(RelicTraits.REGROW, active.tool(event.player())) < 1) {
             return;
         }
         List<Block> bases = event.bases();

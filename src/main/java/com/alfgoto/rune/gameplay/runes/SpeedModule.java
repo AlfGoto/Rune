@@ -11,12 +11,12 @@ public final class SpeedModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class);
+        return Set.of(RunesModule.class, ActiveEffectsModule.class);
     }
 
     @Override
     public void enable(RuneContext ctx) {
-        SpeedBonuses bonuses = ctx.provide(SpeedBonuses.class, new SpeedBonuses(ctx.get(ToolLoadout.class)));
+        SpeedBonuses bonuses = ctx.provide(SpeedBonuses.class, new SpeedBonuses(ctx.get(ActiveEffects.class)));
         ctx.listen(new SpeedListener(ctx.plugin(), bonuses));
     }
 }

@@ -18,7 +18,7 @@ import org.bukkit.inventory.ItemStack;
  */
 public final class SpeedBonuses {
 
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
     private final Map<String, BiPredicate<Player, Block>> rules = new LinkedHashMap<>();
     private final Map<String, ValueRule> valueRules = new LinkedHashMap<>();
 
@@ -31,8 +31,8 @@ public final class SpeedBonuses {
         double percent(Player player, Block block, double value);
     }
 
-    public SpeedBonuses(ToolLoadout loadout) {
-        this.loadout = loadout;
+    public SpeedBonuses(ActiveEffects active) {
+        this.active = active;
     }
 
     /** Declares {@code effectId} as a speed effect that applies when {@code applies} is true. */
@@ -52,9 +52,9 @@ public final class SpeedBonuses {
         }
     }
 
-    /** The total speed bonus in percent (0 = none) of the Runes installed on {@code tool}, for this block. */
-    public double percent(ItemStack tool, Player player, Block block) {
-        List<Stacking.Source> sources = loadout.sources(tool, player);
+    /** The total speed bonus in percent (0 = none) of the Runes on the tool in the player's hand, for this block. */
+    public double percent(Player player, Block block) {
+        List<Stacking.Source> sources = active.tool(player);
         Set<String> ids = new LinkedHashSet<>();
         for (Stacking.Source source : sources) {
             ids.add(source.effectId());

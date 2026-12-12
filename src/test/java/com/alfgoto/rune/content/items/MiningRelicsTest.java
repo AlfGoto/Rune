@@ -13,6 +13,7 @@ import com.alfgoto.rune.gameplay.detection.OreRevealEvent;
 import com.alfgoto.rune.gameplay.detection.SonarPing;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.structureloot.StructureLoot;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
@@ -130,7 +131,7 @@ class MiningRelicsTest {
     }
 
     private SonarPing sonar() {
-        return new SonarPing(items, loadout, stack -> false, 8);
+        return new SonarPing(items, plugin.context().get(ActiveEffects.class), stack -> false, 8);
     }
 
     @Test

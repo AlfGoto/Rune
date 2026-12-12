@@ -11,8 +11,9 @@ import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.google.auto.service.AutoService;
@@ -30,7 +31,7 @@ public final class DetectionModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class, TriggersModule.class, BlockBreakerModule.class, DropsModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, ActiveEffectsModule.class, TriggersModule.class, BlockBreakerModule.class, DropsModule.class);
     }
 
     @Override
@@ -38,7 +39,7 @@ public final class DetectionModule implements RuneModule {
         // Warden Pickaxe sonar: numbers in config traits.warden_pickaxe (radius is the Trait value, seconds here).
         SonarPing sonar = new SonarPing(
                 ctx.get(ItemRegistry.class),
-                ctx.get(ToolLoadout.class),
+                ctx.get(ActiveEffects.class),
                 ctx.get(BrokenToolListener.class)::isBroken,
                 (int) ctx.config().traitNumber("warden_pickaxe", "seconds"));
         int sonarTicks = (int) Math.max(1, ctx.config().traitNumber("warden_pickaxe", "interval-seconds")) * 20;
@@ -55,19 +56,19 @@ public final class DetectionModule implements RuneModule {
         ctx.listen(revealed);
         ctx.listen(new OrePing(
                 ctx.get(ItemRegistry.class),
-                ctx.get(ToolLoadout.class),
+                ctx.get(ActiveEffects.class),
                 (int) ctx.config().traitNumber("worldheart", "seconds"),
                 (int) ctx.config().traitNumber("worldheart", "max-ores")));
         BrokenToolListener brokenTools = ctx.get(BrokenToolListener.class);
         ItemRegistry itemRegistry = ctx.get(ItemRegistry.class);
-        ToolLoadout toolLoadout = ctx.get(ToolLoadout.class);
+        ActiveEffects active = ctx.get(ActiveEffects.class);
         // The pull click is on cooldown or not, a right-click on a block must not strip a log with this tool.
         ctx.get(Triggers.class).addClickUse((player, tool) -> itemRegistry.of(tool).isPresent()
                 && !brokenTools.isBroken(tool)
-                && Stacking.total(OrePull.EFFECT_ID, toolLoadout.sources(tool, player)) > 0);
+                && Stacking.total(OrePull.EFFECT_ID, active.tool(player)) > 0);
         ctx.listen(new OrePull(
                 ctx.get(ItemRegistry.class),
-                ctx.get(ToolLoadout.class),
+                active,
                 ctx.get(CooldownService.class),
                 revealed,
                 ctx.get(BlockBreaker.class),

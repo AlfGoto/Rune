@@ -11,6 +11,7 @@ import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.text.Rarity;
@@ -55,6 +56,7 @@ abstract class DropTestBase {
     ItemRegistry items;
     RuneRegistry runes;
     ToolLoadout loadout;
+    ActiveEffects active;
     BlockTracker tracker;
     Triggers triggers;
     private int tools;
@@ -68,6 +70,7 @@ abstract class DropTestBase {
         items = plugin.context().get(ItemRegistry.class);
         runes = plugin.context().get(RuneRegistry.class);
         loadout = plugin.context().get(ToolLoadout.class);
+        active = plugin.context().get(ActiveEffects.class);
         tracker = plugin.context().get(BlockTracker.class);
         triggers = plugin.context().get(Triggers.class);
         player.teleport(world.getSpawnLocation()); // area breaks refuse blocks of another world
