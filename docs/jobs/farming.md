@@ -189,7 +189,6 @@ Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fo
 
 | Rune (EN / FR) | Rarity | Max Rank | Per Rank | Fits |
 |---|---|---|---|---|
-| Specialist: <crop> / Spécialiste : <culture> | Common | 3 | +10% chance of +1 drop on one crop *(speed means nothing on instant-break crops)* | hoe |
 | Affinity: <place> | Uncommon | 3 | +10% chance of +1 drop in one place, on a hoe | pickaxe, axe, shovel, hoe |
 | Replant / Replantation | Rare | 1 | Harvesting a mature crop replants it, using one seed from your inventory (none, no replant). The existing Rune gets the Fit `HOE` (it already replants trees for axes) | axe, hoe |
 | Sweep / Fauchage | Epic | 4 | Also harvests mature crops around: 2×2, 3×3, 4×4, 5×5 (a 2×2 or 4×4 is anchored on the broken block and extends toward the direction you face) | hoe |
@@ -298,7 +297,7 @@ Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json` and
 
 ### Runes (new layers, `tools/texture-gen/v3/runes.py`)
 - Logos (8×8 symbol): **Sweep** (a curved blade with a wide arc), **Bloom** (a sprout in a glowing ring), **Harvest Wave** (a wheat ear with wave lines). Replant already has its sapling logo.
-- Sockets (`VARIANTS`) for Specialist: wheat, carrot, potato, beetroot, pumpkin, melon, nether wart, sugar cane, cactus, bamboo, cocoa, berries; and for Affinity: Mushroom Fields (the other Places have theirs or reuse an existing socket until the generator runs).
+- Socket (`VARIANTS`) for Affinity: Mushroom Fields (the other Places have theirs or reuse an existing socket until the generator runs).
 - Rank numerals: nothing new. Max Ranks to bake in `RUNES`: Sweep IV, Bloom III, Harvest Wave III.
 
 ### Menus and icons
@@ -309,7 +308,7 @@ Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json` and
 - Bounty: text only on the action bar, no texture.
 
 ## Decided for Alfred (2026-11-29, Claude's calls, tunable)
-- **Speed**: kept on hoes (they mine hoe blocks and slow crops). Specialist and Affinity stay extra-drop chance, since speed means nothing on instant-break crops.
+- **Speed**: kept on hoes (they mine hoe blocks and slow crops). Affinity stays extra-drop chance, since speed means nothing on instant-break crops.
 - **Replant**: the existing Rune gets the `HOE` Fit (no separate Rune). Built: a mature wheat, carrot, potato, beetroot, nether wart or cocoa broken with a Replant hoe is set back at age 0 one tick later, only where it can stand. It uses one seed from the player's inventory (wheat seeds, carrot, potato, beetroot seeds, nether wart, cocoa beans); with none, nothing is replanted (Alfred's call, 2026-12-06). Creative pays nothing. Cane, cactus, bamboo, kelp and stems keep their base, so nothing to replant.
 - **Mastery** 2,000 crops per +1 Capacity (500 gourds on the Cleaver), the compact-crop recipes and Demeter's Hoe at 8 cells are accepted.
 - **Mushroom Hoe** recipe is a standalone piece.
@@ -328,7 +327,7 @@ A slow Custom crop that rewards big fields: Bloom-style speed effects make small
 ## Still to do
 - Check the estimated XP values in game when the config table is built.
 
-## Specialist: <crop> (built, issue #394)
-- 12 Runes: `specialist_<crop>` for wheat, carrot, potato, beetroot, pumpkin, melon, nether_wart, sugar_cane, cactus, bamboo, cocoa, berries (sweet berry bush + glow berries). Common, Max Rank 3, Fit `HOE`, +10% chance of +1 drop per Rank (config `runes.specialist_crop`, `per-rank` 10, `max-rank` 3).
-- Built on the Affinity hoe drop (`SpeedBonuses.registerAffinity`): same roll, same Stacking (above 100%, each full 100 is a guaranteed extra), and no speed on a hoe. Only a Harvest that gave full XP: young crop and bone-meal crop give nothing.
+## Specialist: <crop>
+- **Removed in 1.1 (D4).** The 12 crop Runes, their config (`runes.specialist_crop`) and textures are gone.
+- The Affinity hoe drop (`SpeedBonuses.registerAffinity`): same roll, same Stacking (above 100%, each full 100 is a guaranteed extra), and no speed on a hoe. Only a Harvest that gave full XP: young crop and bone-meal crop give nothing.
 - Berries are a right-click Harvest, so `FarmingRunesModule.BerryListener` rolls them on `PlayerHarvestBlockEvent`. Breaking a berry bush by hand gives 0 XP, so `HoeAffinityListener` no longer gives it an extra drop either (Claude's call, small).

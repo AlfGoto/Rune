@@ -2,7 +2,7 @@
 
   layer0  base/<rarity>.png        the rune stone, one per Rarity
   layer1  logo/<rune>.png          the engraved symbol, one per Rune (variants share it)
-  layer2  socket/<rune>_<v>.png    only for variant Runes (Specialist, Affinity, Sanctuary, Resistance): the material in the socket
+  layer2  socket/<rune>_<v>.png    only for variant Runes (Affinity, Sanctuary, Resistance): the material in the socket
   layer3  rank/<n>[_max].png       Roman numeral Rank, I..XX; gold when the Rune is at its Max Rank
 
 A Rune at a Rank is just `item/generated` with those layers, so no per-Rank PNG is ever drawn.
@@ -140,8 +140,6 @@ RUNES = {
         '.....HX.', '....HX..', '...HX...', '..HXXXX.', '....XD..', '...XD...', '..XD....', '.XD.....']),
     'sturdy': ('Sturdy', 'common', 4, 'iron', None, [
         'HHHHHHXD', 'HXXXXXXD', 'HXXHHXXD', 'HXXHHXXD', '.HXXXXD.', '.HXXXXD.', '..HXXD..', '...XD...']),
-    'specialist': ('Specialist: <ore / wood>', 'common', 3, 'star', None, [
-        '..HHXX..', '.H....D.', 'H..SS..D', 'H.SSSS.D', 'X.SSSS.D', 'X..SS..D', '.X....D.', '..XDDD..']),
     'fortune': ('Fortune', 'uncommon', 3, 'emerald', None, [
         '.HX..HX.', 'HXXX.XXD', 'HXXXXXXD', '..XXXX..', '..XXXX..', 'HXXXXXXD', 'HXXD.XXD', '.XD..XD.']),
     'magnet': ('Magnet', 'uncommon', 3, 'redstone', 'iron', [
@@ -170,7 +168,7 @@ RUNES = {
         'X..H..X.', '.H.HX.D.', '..HhxD..', 'HHhHHxDD', '..xxxD..', '.X.XD.D.', 'X..D..D.', '........']),
     'veinminer': ('Veinminer', 'legendary', 3, 'diamond', None, [
         'H.......', '.H...H..', '..X.H...', '...XX...', '...X.X..', '..X...XD', '.H....D.', 'H.....D.']),
-    # ---- Woodcutting (Specialist and Affinity above are shared)
+    # ---- Woodcutting (Affinity above is shared)
     'leaf_fall': ('Leaf Fall', 'uncommon', 3, 'leaves_green', 'leaves_green', [
         '.....HX.', '...HXXXD', '..HXXXXD', '.HXXXDD.', '.XXXD...', '.XD.....', 'X..h.h..', '...h..h.']),
     'orchard': ('Orchard', 'uncommon', 3, 'apple', 'leaves_green', [
@@ -189,7 +187,7 @@ RUNES = {
         'HXXD....', 'HXXXD...', '.HXXD...', '..HXXD..', '..HXXD..', '.HXXD...', 'HXXD....', 'HXD.....']),
     'great_fell': ('Great Fell', 'legendary', 3, 'leaves_green', 'oak_log', [
         '.HX..HX.', 'HXXDHXXD', '.hd..hd.', '..HXXD..', '.HXXXXD.', '...hd...', '...hd...', '........']),
-    # ---- Excavation (Specialist and Affinity above are shared)
+    # ---- Excavation (Affinity above is shared)
     'prospector': ('Prospector', 'uncommon', 3, 'iron', 'diamond', [
         '.HXXXD..', 'HX..XD..', 'X.hxXD..', 'X.xdXD..', 'HX..XD..', '.HXXXDXD', '......XD', '.......D']),
     'dig_dash': ('Dig Dash', 'rare', 3, 'iron', 'sand', [
@@ -198,7 +196,7 @@ RUNES = {
         'HHHHHHHX', 'HXXXXXXD', 'HX....XD', 'HX.hx.XD', 'HX.xd.XD', 'HX....XD', 'XXXXXXXD', 'DDDDDDDD']),
     'great_dig': ('Great Dig', 'legendary', 3, 'dirt', 'sand', [
         '..HXXD..', '.HXXXXD.', 'HXXX..XD', 'HXX.hxXD', 'HX.hxxXD', 'HXXhxdXD', '.XXXXXD.', '..XXXD..']),
-    # ---- Farming (Specialist, Affinity and Replant above are shared)
+    # ---- Farming (Affinity and Replant above are shared)
     'sweep': ('Sweep', 'epic', 4, 'iron', 'wheat', [
         '.HXXXXD.', 'HX....XD', 'X......D', '........', '.h.h.h..', '.x.x.x..', '.x.x.x..', '.d.d.d..']),
     'bloom': ('Bloom', 'epic', 3, 'leaves_green', 'emerald', [
@@ -223,13 +221,13 @@ RUNES = {
         '.hx..XD.', '.xd..XD.', 'hxxd.XD.', 'hxxd.XD.', 'hxxdHXXD', '.xd.HXXD', '.xd..XD.', '........']),
 }
 
-MINING = ['haste', 'sturdy', 'specialist', 'fortune', 'magnet', 'ore_sense', 'affinity', 'deepstride', 'smelt',
+MINING = ['haste', 'sturdy', 'fortune', 'magnet', 'ore_sense', 'affinity', 'deepstride', 'smelt',
           'cache_hunter', 'ore_dash', 'blast_mine', 'ore_bloom', 'silk_touch', 'great_blast', 'veinminer']
 GENERAL = ['recharge']  # Tool Runes with no Job
-WOODCUTTING = ['specialist', 'affinity', 'leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
+WOODCUTTING = ['affinity', 'leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
                'sanctuary', 'treefeller', 'boomerang', 'great_fell']
-EXCAVATION = ['specialist', 'affinity', 'prospector', 'dig_dash', 'tunnel', 'great_dig']
-FARMING = ['specialist', 'affinity', 'replant', 'sweep', 'bloom', 'harvest_wave']
+EXCAVATION = ['affinity', 'prospector', 'dig_dash', 'tunnel', 'great_dig']
+FARMING = ['affinity', 'replant', 'sweep', 'bloom', 'harvest_wave']
 PLAYER = ['vitality', 'aegis', 'resistance', 'swiftness', 'double_jump', 'growth', 'shrink']
 
 
@@ -260,20 +258,6 @@ def socket_cells(rid):
 
 # -- layer 2: sockets (variants) ------------------------------------------------
 VARIANTS = {
-    'specialist': {
-        # Mining (ores)
-        'coal': 'coal', 'copper': 'copper', 'iron': 'raw_iron', 'gold': 'gold', 'redstone': 'redstone',
-        'lapis': 'lapis', 'diamond': 'diamond', 'emerald': 'emerald',
-        # Woodcutting (woods)
-        'oak': 'oak', 'spruce': 'spruce', 'birch': 'birch', 'jungle': 'jungle', 'acacia': 'acacia',
-        'dark_oak': 'dark_oak', 'mangrove': 'mangrove', 'cherry': 'cherry', 'pale_oak': 'pale_oak',
-        'poplar': 'poplar', 'crimson': 'crimson', 'warped': 'warped',
-        # Excavation (soils)
-        'dirt': 'dirt', 'sand': 'sand', 'gravel': 'gravel', 'clay': 'clay', 'snow': 'snowball',
-        # Farming (crops)
-        'wheat': 'wheat', 'carrot': 'carrot', 'potato': 'potato', 'beetroot': 'beetroot', 'pumpkin': 'pumpkin',
-        'melon': 'melon', 'nether_wart': 'nether_wart', 'sugar_cane': 'cane', 'cactus': 'cactus',
-        'bamboo': 'bamboo_stalk', 'cocoa': 'cocoa', 'berries': 'berry'},
     'affinity': {
         'lush_caves': 'moss', 'taiga': 'spruce', 'mineshaft': 'oak_log', 'deep_dark': 'sculk',
         'dripstone': 'dripstone', 'mountains': 'snow', 'jungle': 'jungle', 'crimson_forest': 'crimson',

@@ -17,9 +17,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * {@code runes/<id>.json}: one file per Rune. The variants Specialist: &lt;ore or wood&gt;, Affinity: &lt;place&gt;
+ * {@code runes/<id>.json}: one file per Rune. The variants Affinity: &lt;place&gt;
  * and Sanctuary: &lt;biome&gt; are separate Runes in the registry; they are listed inside the file of their family
- * ({@code specialist.json}, {@code affinity.json}, {@code sanctuary.json}). Test Runes are not exported.
+ * ({@code affinity.json}, {@code sanctuary.json}). Test Runes are not exported.
  */
 @AutoService(WikiExporter.class)
 public final class RunesExporter implements WikiExporter {
@@ -27,7 +27,7 @@ public final class RunesExporter implements WikiExporter {
     /** The Ranks exported for a Rune with no Max Rank. */
     static final int OPEN_RANKS = 10;
 
-    private static final Pattern VARIANT = Pattern.compile("(specialist|affinity|sanctuary)_(.+)");
+    private static final Pattern VARIANT = Pattern.compile("(affinity|sanctuary)_(.+)");
     private static final Pattern PLACEHOLDER = Pattern.compile("\\{([a-z][a-z0-9_]*)}");
 
     @Override
