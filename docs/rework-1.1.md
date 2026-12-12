@@ -20,8 +20,8 @@ Status: ⏳ to discuss · ✅ decided · ❌ dropped · 🔜 later (not in 1.1).
 Numbers are the line numbers of Alfred's list.
 
 ### A. Removals
-- ⏳ **1. Remove everything biome-based.** "Nobody will play these mechanics." (gear: decided, see Decisions D1; rest still open)
-- ⏳ **21. Remove Specialist Runes.** No interesting gameplay.
+- ✅ **1. Remove everything biome-based.** "Nobody will play these mechanics." → decided: D1, D3
+- ✅ **21. Remove Specialist Runes.** No interesting gameplay. → D4
 
 ### B. How we work
 - ⏳ **13. Remove → audit → frameworks/services → AI docs → context update** (see Order of work).
@@ -86,3 +86,12 @@ Numbers are the line numbers of Alfred's list.
 ### D2. No migration for removed items (Q2, 2026-12-12)
 - Nobody plays Rune on a real server yet. Removed items (Rune Tools, Runes) are simply deleted from the code.
 - **No conversion or migration code.** A removed item left in a test world just stays dead (or the world is reset).
+
+### D3. Places stay, biome Runes go (Q3, 2026-12-12)
+- **Deleted:** Affinity Runes (every variant, on every tool, hoe Affinity included) and Sanctuary Runes.
+- **Kept:** the Place system, **Place Quests**, `/rune where`, and **Finds that drop only in some biomes** (Seashell, Truffle, Amber, Frost Crystal, Fulgurite…).
+- So "remove everything biome-based" means: no gear and no Rune is ever stronger because of the biome you stand in. Biomes can still decide where things drop and what a Quest asks for.
+
+### D4. Specialist Runes are deleted (item 21, 2026-12-12)
+- Every Specialist variant goes: `<ore>`, `<wood>`, `<crop>`. They add no interesting gameplay.
+- Haste stays as the general speed Rune.
