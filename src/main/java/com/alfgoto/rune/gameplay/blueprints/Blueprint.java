@@ -23,7 +23,7 @@ public record Blueprint(String id) implements Identified {
         return "rune.blueprint." + id;
     }
 
-    /** English fallback from the id: {@code heart_of_the_mountain} becomes {@code Heart Of The Mountain}. */
+    /** English fallback from the id: {@code elder_axe} becomes {@code Elder Axe}. */
     public String fallbackName() {
         StringBuilder name = new StringBuilder();
         for (String word : id.split("_")) {
