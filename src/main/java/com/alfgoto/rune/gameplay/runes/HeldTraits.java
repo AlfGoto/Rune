@@ -3,11 +3,9 @@ package com.alfgoto.rune.gameplay.runes;
 import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import java.util.List;
-import java.util.function.Predicate;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 
 /**
@@ -26,28 +24,23 @@ public final class HeldTraits implements Runnable {
     /** Vanilla underwater mining speed attribute is 0.2; +0.8 brings it back to 1. */
     private static final double WATER_PENALTY_FIX = 0.8;
 
-    private final ToolLoadout loadout;
-    private final Predicate<ItemStack> isBroken;
+    private final ActiveEffects effects;
     private static final String WATER_LAYER = "held_no_water_penalty";
     private static final String STRIDE_LAYER = "held_water_stride";
 
     private final Plugin plugin;
     private final AttributeLayers layers;
 
-    public HeldTraits(Plugin plugin, ToolLoadout loadout, Predicate<ItemStack> isBroken) {
+    public HeldTraits(Plugin plugin, ActiveEffects effects) {
         this.plugin = plugin;
-        this.loadout = loadout;
-        this.isBroken = isBroken;
+        this.effects = effects;
         this.layers = new AttributeLayers(plugin);
     }
 
     @Override
     public void run() {
         for (Player player : plugin.getServer().getOnlinePlayers()) {
-            ItemStack hand = player.getInventory().getItemInMainHand();
-            List<Stacking.Source> sources =
-                    hand.getType().isAir() || isBroken.test(hand) ? List.of() : loadout.sources(hand, player);
-            penalties(player, sources);
+            penalties(player, effects.tool(player));
         }
     }
 

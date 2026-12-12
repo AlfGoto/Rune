@@ -1,0 +1,220 @@
+package com.alfgoto.rune.gameplay.runes;
+
+import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.items.TraitBinding;
+import com.destroystokyo.paper.event.player.PlayerArmorChangeEvent;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Predicate;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerItemHeldEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.Plugin;
+
+/**
+ * What is active on a player: the Runes on the player, in each armor slot and in the main hand.
+ *
+ * <p>The Runes and Trait bindings of an item are read once and kept until the item changes (its Loadout, its
+ * durability, the slot). So an event does not clone the item meta again. A Trait's Scale (Momentum, copper stage)
+ * is still read live, because it changes with no change of the item.
+ *
+ * <p>A <b>Broken</b> piece (D44) gives no Rune and no Trait source. Fires {@link ActiveEffectsChangedEvent}
+ * when the Runes or Traits of a player changed. Rebuilt on join, held slot, armor change and
+ * {@link LoadoutChangeEvent}; every read also checks the slots, so a durability change is seen too.
+ */
+public final class ActiveEffects implements Listener {
+
+    /** The armor slots, in the order of {@link #perPiece}. */
+    public static final List<EquipmentSlot> ARMOR_SLOTS =
+            List.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET);
+
+    private static final List<EquipmentSlot> SLOTS = List.of(
+            EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET, EquipmentSlot.HAND);
+
+    /** What one item gives, without its Scales: the part that is cached. */
+    private record Piece(List<Stacking.Source> runes, List<TraitBinding> bindings) {
+        static final Piece EMPTY = new Piece(List.of(), List.of());
+    }
+
+    /** A cached item: a copy of the stack it was read from (null when empty), and what it gives. */
+    private record Cached(ItemStack key, Piece piece) {}
+
+    private static final class Snapshot {
+        List<Stacking.Source> playerSources = List.of();
+        final Map<EquipmentSlot, Cached> slots = new EnumMap<>(EquipmentSlot.class);
+    }
+
+    private final Plugin plugin;
+    private final PlayerLoadout playerLoadout;
+    private final ToolLoadout toolLoadout;
+    private final Predicate<ItemStack> isBroken;
+    private final Map<UUID, Snapshot> snapshots = new ConcurrentHashMap<>();
+
+    public ActiveEffects(
+            Plugin plugin, PlayerLoadout playerLoadout, ToolLoadout toolLoadout, Predicate<ItemStack> isBroken) {
+        this.plugin = plugin;
+        this.playerLoadout = playerLoadout;
+        this.toolLoadout = toolLoadout;
+        this.isBroken = isBroken;
+    }
+
+    /** Every source on the player and in the armor they wear (not the held tool). */
+    public List<Stacking.Source> sources(Player player) {
+        Snapshot snapshot = snapshot(player);
+        List<Stacking.Source> sources = new ArrayList<>(snapshot.playerSources);
+        for (EquipmentSlot slot : ARMOR_SLOTS) {
+            sources.addAll(sourcesOf(player, snapshot, slot));
+        }
+        return sources;
+    }
+
+    /** The stacked value of {@code effectId} on the player and their armor (not the held tool). */
+    public double total(Player player, String effectId) {
+        return Stacking.total(effectId, sources(player));
+    }
+
+    /** The stacked value of {@code effectId} in each armor slot (0 for an empty or Broken slot). */
+    public Map<EquipmentSlot, Double> perPiece(Player player, String effectId) {
+        Snapshot snapshot = snapshot(player);
+        Map<EquipmentSlot, Double> values = new EnumMap<>(EquipmentSlot.class);
+        for (EquipmentSlot slot : ARMOR_SLOTS) {
+            values.put(slot, Stacking.total(effectId, sourcesOf(player, snapshot, slot)));
+        }
+        return values;
+    }
+
+    /** The sources of the tool in the main hand (empty for air or a Broken tool). */
+    public List<Stacking.Source> tool(Player player) {
+        return sourcesOf(player, snapshot(player), EquipmentSlot.HAND);
+    }
+
+    private List<Stacking.Source> sourcesOf(Player player, Snapshot snapshot, EquipmentSlot slot) {
+        Cached cached = snapshot.slots.get(slot);
+        if (cached == null || cached.piece() == Piece.EMPTY) {
+            return List.of();
+        }
+        ItemStack live = player.getInventory().getItem(slot);
+        // Trait bindings first, then the installed Runes (same order as ToolLoadout.sources).
+        List<Stacking.Source> sources = new ArrayList<>();
+        for (TraitBinding binding : cached.piece().bindings()) {
+            sources.add(binding.source(player, live));
+        }
+        sources.addAll(cached.piece().runes());
+        return sources;
+    }
+
+    // --- cache ---
+
+    /** The snapshot of {@code player}, with every slot that no longer matches read again. */
+    private Snapshot snapshot(Player player) {
+        Snapshot snapshot = snapshots.get(player.getUniqueId());
+        if (snapshot == null) {
+            snapshot = new Snapshot();
+            snapshot.playerSources = playerLoadout.sources(player.getUniqueId());
+            snapshots.put(player.getUniqueId(), snapshot);
+            refreshSlots(player, snapshot);
+            fireChanged(player);
+            return snapshot;
+        }
+        if (refreshSlots(player, snapshot)) {
+            fireChanged(player);
+        }
+        return snapshot;
+    }
+
+    /** Reads again every slot that changed. Returns whether what the player has changed. */
+    private boolean refreshSlots(Player player, Snapshot snapshot) {
+        boolean changed = false;
+        for (EquipmentSlot slot : SLOTS) {
+            ItemStack stack = player.getInventory().getItem(slot);
+            Cached old = snapshot.slots.get(slot);
+            if (old != null && sameItem(old.key(), stack)) {
+                continue;
+            }
+            Piece piece = read(stack);
+            boolean empty = stack == null || stack.getType().isAir();
+            snapshot.slots.put(slot, new Cached(empty ? null : stack.clone(), piece));
+            changed |= old == null ? piece != Piece.EMPTY : !old.piece().equals(piece);
+        }
+        return changed;
+    }
+
+    private static boolean sameItem(ItemStack key, ItemStack stack) {
+        boolean stackEmpty = stack == null || stack.getType().isAir();
+        if (key == null || stackEmpty) {
+            return key == null && stackEmpty;
+        }
+        return key.isSimilar(stack);
+    }
+
+    private Piece read(ItemStack stack) {
+        if (stack == null || stack.getType().isAir() || isBroken.test(stack)) {
+            return Piece.EMPTY;
+        }
+        return new Piece(toolLoadout.installedSources(stack), toolLoadout.traitBindings(stack));
+    }
+
+    private void fireChanged(Player player) {
+        plugin.getServer().getPluginManager().callEvent(new ActiveEffectsChangedEvent(player));
+    }
+
+    /** Reads the player Runes and every slot again; fires the event when something changed. */
+    public void refresh(Player player) {
+        Snapshot snapshot = snapshots.get(player.getUniqueId());
+        if (snapshot == null) {
+            snapshot(player);
+            return;
+        }
+        List<Stacking.Source> playerSources = playerLoadout.sources(player.getUniqueId());
+        boolean changed = !playerSources.equals(snapshot.playerSources);
+        snapshot.playerSources = playerSources;
+        changed |= refreshSlots(player, snapshot);
+        if (changed) {
+            fireChanged(player);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onJoin(PlayerJoinEvent event) {
+        snapshots.remove(event.getPlayer().getUniqueId());
+        snapshot(event.getPlayer());
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        snapshots.remove(event.getPlayer().getUniqueId());
+    }
+
+    @EventHandler
+    public void onHeld(PlayerItemHeldEvent event) {
+        // The event comes before the switch: read the slot on the next tick.
+        Player player = event.getPlayer();
+        plugin.getServer().getScheduler().runTask(plugin, () -> {
+            if (player.isOnline()) {
+                refresh(player);
+            }
+        });
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onArmorChange(PlayerArmorChangeEvent event) {
+        refresh(event.getPlayer());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onLoadoutChange(LoadoutChangeEvent event) {
+        for (Player player : plugin.getServer().getOnlinePlayers()) {
+            refresh(player);
+        }
+    }
+}

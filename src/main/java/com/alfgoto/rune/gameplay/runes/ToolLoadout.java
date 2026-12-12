@@ -275,7 +275,7 @@ public final class ToolLoadout {
     }
 
     /** The Trait bindings of {@code tool} (a Rune Tool or Rune Armor), empty for anything else. */
-    private List<TraitBinding> traitBindings(ItemStack tool) {
+    public List<TraitBinding> traitBindings(ItemStack tool) {
         Optional<RuneItem> item = items.of(tool);
         if (item.isEmpty()) {
             return List.of();
@@ -284,6 +284,15 @@ public final class ToolLoadout {
             return item.get().toolSpec().get().traitBindings();
         }
         return item.get().armorSpec().map(ArmorSpec::traitBindings).orElse(List.of());
+    }
+
+    /** The sources of the Runes installed in {@code tool} (no Trait bindings). */
+    public List<Stacking.Source> installedSources(ItemStack tool) {
+        List<Stacking.Source> sources = new ArrayList<>();
+        for (Installed installed : installed(tool)) {
+            sources.add(new Stacking.Source(installed.rune().effect(), installed.rank()));
+        }
+        return sources;
     }
 
     /**

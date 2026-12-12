@@ -18,6 +18,7 @@ import com.alfgoto.rune.gameplay.playerrunes.DoubleJump;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerEffects;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerRuneIds;
 import com.alfgoto.rune.gameplay.playerrunes.Protections;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.PlayerLoadout;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
@@ -64,7 +65,7 @@ class PlayerRunesTest {
         playerLoadout = plugin.context().get(PlayerLoadout.class);
         toolLoadout = plugin.context().get(ToolLoadout.class);
         effects = plugin.context().get(PlayerEffects.class);
-        attributes = new AttributeRunes(plugin, effects);
+        attributes = new AttributeRunes(plugin, plugin.context().get(ActiveEffects.class));
         // A high Account Level so Capacity does not get in the way.
         plugin.context()
                 .get(PlayerStorage.class)

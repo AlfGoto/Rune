@@ -2,6 +2,7 @@ package com.alfgoto.rune.gameplay.playerrunes;
 
 import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.List;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
@@ -27,7 +28,7 @@ public final class AttributeRunes implements Runnable, Listener {
     private static final String SCALE = "scale";
 
     private final Plugin plugin;
-    private final PlayerEffects effects;
+    private final ActiveEffects effects;
     private final AttributeLayers layers;
 
     /** Lowest (-90%) and highest (+1500%, scale 16, the vanilla max of {@code Attribute.SCALE}) scale modifier. */
@@ -35,7 +36,7 @@ public final class AttributeRunes implements Runnable, Listener {
 
     static final double MAX_SCALE_MODIFIER = 15;
 
-    public AttributeRunes(Plugin plugin, PlayerEffects effects) {
+    public AttributeRunes(Plugin plugin, ActiveEffects effects) {
         this.plugin = plugin;
         this.effects = effects;
         this.layers = new AttributeLayers(plugin);

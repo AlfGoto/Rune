@@ -2,7 +2,6 @@ package com.alfgoto.rune.gameplay.runes;
 
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
-import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 
@@ -17,13 +16,12 @@ public final class HeldTraitsModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class);
+        return Set.of(RunesModule.class, ActiveEffectsModule.class);
     }
 
     @Override
     public void enable(RuneContext ctx) {
-        held = ctx.provide(HeldTraits.class, new HeldTraits(ctx.plugin(), ctx.get(ToolLoadout.class),
-                ctx.get(BrokenToolListener.class)::isBroken));
+        held = ctx.provide(HeldTraits.class, new HeldTraits(ctx.plugin(), ctx.get(ActiveEffects.class)));
         ctx.plugin().getServer().getScheduler().runTaskTimer(ctx.plugin(), held, PERIOD_TICKS, PERIOD_TICKS);
     }
 
