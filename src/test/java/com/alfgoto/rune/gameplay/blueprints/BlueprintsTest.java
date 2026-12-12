@@ -198,7 +198,7 @@ class BlueprintsTest {
                 new BlueprintConfig(List.of(new BlueprintConfig.Milestone("mining", 22, "bp_recipe"))),
                 progress,
                 jobs,
-                Set.of("elders_bark"));
+                Set.of("elder_axe"));
         progress.setJobLevel(player.getUniqueId(), mining, 30);
         milestones.onJoin(new PlayerJoinEvent(player, net.kyori.adventure.text.Component.empty()));
         assertTrue(player.getInventory().isEmpty());
@@ -222,12 +222,12 @@ class BlueprintsTest {
         YamlConfiguration yaml = new YamlConfiguration();
         yaml.set("blueprints.milestones.mining.22", "briseroc");
         yaml.set("blueprints.milestones.mining.zero", "bad");
-        yaml.set("blueprints.milestones.woodcutting.30", "elders_bark");
+        yaml.set("blueprints.milestones.woodcutting.30", "elder_axe");
         BlueprintConfig config = BlueprintConfig.load(yaml, Logger.getAnonymousLogger());
         assertEquals(
                 List.of(
                         new BlueprintConfig.Milestone("mining", 22, "briseroc"),
-                        new BlueprintConfig.Milestone("woodcutting", 30, "elders_bark")),
+                        new BlueprintConfig.Milestone("woodcutting", 30, "elder_axe")),
                 config.milestones());
     }
 
@@ -237,7 +237,6 @@ class BlueprintsTest {
         assertTrue(milestones.contains(new BlueprintConfig.Milestone("mining", 22, "briseroc")));
         assertTrue(milestones.contains(new BlueprintConfig.Milestone("woodcutting", 22, "elder_axe")));
         assertTrue(milestones.contains(new BlueprintConfig.Milestone("farming", 22, "horn_of_plenty")));
-        assertTrue(milestones.contains(new BlueprintConfig.Milestone("woodcutting", 30, "elders_bark")));
     }
 
     private static final class MemoryStorage implements PlayerStorage {

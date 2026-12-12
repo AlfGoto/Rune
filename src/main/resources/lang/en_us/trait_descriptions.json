@@ -1,8 +1,4 @@
 {
-  "rune.trait.rhythm_helmet.desc": "Up to {max}% faster chopping at {charges} charges",
-  "rune.trait.rhythm_chestplate.desc": "Up to {max}% less damage taken at {charges} charges",
-  "rune.trait.rhythm_leggings.desc": "Up to {max}% faster movement at {charges} charges",
-  "rune.trait.rhythm_boots.desc": "Up to {max}% higher jump, {fall}% less fall damage",
   "rune.trait.test_trait.desc": "{smelt}% smelt chance, {slower}% slower mining",
   "rune.trait.flint_pickaxe.desc": "{fortune}% extra drop chance, {slower}% slower",
   "rune.trait.coal_pickaxe.desc": "Mines {faster}% faster, {durability} durability",

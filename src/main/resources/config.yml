@@ -335,7 +335,6 @@ blueprints:
       30: heart_of_the_earth
     woodcutting:
       22: elder_axe
-      30: elders_bark
     farming:
       22: horn_of_plenty
       30: mantle_of_the_harvest
@@ -393,13 +392,11 @@ structure-loot:
   - {table: "rune:quests/excavation", item: sandworm, chance: 0.01, job: excavation, min-level: 25}
   - {table: "minecraft:chests/woodland_mansion", item: timberfall, chance: 0.01, job: woodcutting, min-level: 25}
   - {table: "minecraft:chests/woodland_mansion", item: evokers_hatchet, chance: 0.01, job: woodcutting, min-level: 25}
-  - {table: "minecraft:chests/woodland_mansion", blueprint: stags_hooves, chance: 0.03, job: woodcutting, min-level: 20}
   - {table: "minecraft:chests/buried_treasure", item: motherroot, chance: 0.005, job: woodcutting, min-level: 25}
   # Abandoned Camps are common, so the odds are tiny. The secret chest is the hidden chest. All 18 camp variants
   # share the 3 camp tables, so structure: abandoned_camp_pale_garden keeps the Creaking Axe to the Pale Garden camp.
   - {table: "minecraft:chests/abandoned_camp_secret_chest", item: timberfall, chance: 0.002, job: woodcutting, min-level: 25}
   - {table: "minecraft:chests/abandoned_camp_secret_chest", item: creaking_axe, chance: 0.002, job: woodcutting, min-level: 25, structure: abandoned_camp_pale_garden}
-  - {table: "minecraft:chests/abandoned_camp_secret_chest", blueprint: crown_of_the_grove, chance: 0.01, job: woodcutting, min-level: 20}
   - {table: "minecraft:chests/abandoned_camp_common_chest", item: creaking_axe, chance: 0.0005, job: woodcutting, min-level: 25, structure: abandoned_camp_pale_garden}
   # Verdant Heart (Farming Relic): jungle temple chests (docs/jobs/farming.md)
   - {table: "minecraft:chests/jungle_temple", item: verdant_heart, chance: 0.02, job: farming, min-level: 25}
@@ -999,19 +996,8 @@ armor:
     boots: [65, 195, 195, 429, 481]
   # Armor toughness of each piece
   toughness-by-rarity: [0, 0, 0, 2, 3]
-  # Woodcutting armor ("Rhythm", docs/jobs/woodcutting.md): each Felled Tree adds one charge, up to
-  # max-charges. Every charge is lost after reset-seconds without a Felled Tree. A Trait goes from 0% (no
-  # charge) to its value below (in percent) at max-charges. Values by Rarity; Legendary pieces are crafted with Blueprints.
-  rhythm:
-    max-charges: 10
-    reset-seconds: 30
-    chop-speed: {common: 15, uncommon: 25, rare: 35, epic: 50, legendary: 70}        # helmet: log breaking speed
-    damage-reduction: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}   # chestplate: damage taken
-    move-speed: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}         # leggings: movement speed
-    jump: {common: 10, uncommon: 15, rare: 20, epic: 25, legendary: 35}              # boots: jump strength
-    fall-reduction: {common: 20, uncommon: 35, rare: 50, epic: 65, legendary: 80}    # boots: fall damage taken
   # Excavation armor ("Trove", docs/jobs/excavation.md): each Find picked up adds one charge, up to
-  # max-charges. Every charge is lost after reset-seconds without a Find. Same rules as rhythm above.
+  # max-charges. Every charge is lost after reset-seconds without a Find. A Trait goes from 0% (no charge) to its value below (in percent) at max-charges.
   trove:
     max-charges: 10
     reset-seconds: 60

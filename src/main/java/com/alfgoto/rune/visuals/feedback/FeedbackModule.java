@@ -20,7 +20,6 @@ public final class FeedbackModule implements RuneModule {
         ctx.get(JobProgress.class).addListener(new XpFeedback());
         ctx.get(ActiveRunes.class).addListener(new ActiveRuneFeedback());
         ctx.listen(new QuestFeedback());
-        ctx.listen(new RhythmFeedback());
     }
 
     @Override

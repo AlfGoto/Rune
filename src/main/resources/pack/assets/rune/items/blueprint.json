@@ -19,34 +19,6 @@
         }
       },
       {
-        "when": "elders_bark",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/elders_bark"
-        }
-      },
-      {
-        "when": "stags_hooves",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/stags_hooves"
-        }
-      },
-      {
-        "when": "treetop_stride",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/treetop_stride"
-        }
-      },
-      {
-        "when": "crown_of_the_grove",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/crown_of_the_grove"
-        }
-      },
-      {
         "when": "telluric_spade",
         "model": {
           "type": "minecraft:model",

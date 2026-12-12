@@ -22,10 +22,6 @@ PACK_TEXTURES = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '.
 BLUEPRINTS = [
     'briseroc',  # Briseroc (Mining 22 milestone)
     'elder_axe',  # Elder Axe (Woodcutting 22 milestone)
-    'elders_bark',  # Elder's Bark (Woodcutting 30 milestone)
-    'stags_hooves',  # Stag's Hooves (Woodland Mansion chests)
-    'treetop_stride',  # Treetop Stride (Woodcutting Quest reward)
-    'crown_of_the_grove',  # Crown of the Grove (Abandoned Camp hidden chest)
     'telluric_spade',  # Telluric Spade (Excavation Legendary Shovel)
     'eldorado_shovel',  # Eldorado Shovel (Excavation Legendary Shovel)
     'crown_of_the_deep_earth',  # Crown of the Deep Earth (desert pyramid)

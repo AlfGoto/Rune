@@ -117,14 +117,6 @@ class RuneConfigTest {
                     leggings: [75, 225, 225, 495, 555]
                     boots: [65, 195, 195, 429, 481]
                   toughness-by-rarity: [0, 0, 1, 2, 4]
-                  rhythm:
-                    max-charges: 10
-                    reset-seconds: 30
-                    chop-speed: {common: 15, uncommon: 25, rare: 35, epic: 50, legendary: 70}
-                    damage-reduction: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}
-                    move-speed: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}
-                    jump: {common: 10, uncommon: 15, rare: 20, epic: 25, legendary: 35}
-                    fall-reduction: {common: 20, uncommon: 35, rare: 50, epic: 65, legendary: 80}
                 vanilla-overrides:
                   book-cache-rarity: uncommon
                 runes:
@@ -289,14 +281,6 @@ class RuneConfigTest {
                     leggings: [75, 225, 225, 495, 555]
                     boots: [65, 195, 195, 429, 481]
                   toughness-by-rarity: [0, 0, 0, 2, 3]
-                  rhythm:
-                    max-charges: 10
-                    reset-seconds: 30
-                    chop-speed: {common: 15, uncommon: 25, rare: 35, epic: 50, legendary: 70}
-                    damage-reduction: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}
-                    move-speed: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}
-                    jump: {common: 10, uncommon: 15, rare: 20, epic: 25, legendary: 35}
-                    fall-reduction: {common: 20, uncommon: 35, rare: 50, epic: 65, legendary: 80}
                 vanilla-overrides:
                   book-cache-rarity: uncommon
                 runes:
@@ -327,8 +311,7 @@ class RuneConfigTest {
     @Test
     void missingValuesLogAndFallBack() throws Exception {
         RuneConfig c = load("");
-        assertEquals(63, errors.size()); // includes the missing armor.rhythm section
-        assertEquals(RhythmConfig.defaults(), c.rhythm());
+        assertEquals(62, errors.size());
         assertTrue(errors.stream().anyMatch(e -> e.contains("vanilla-overrides.book-cache-rarity")));
         assertEquals(TraitConfig.defaults(), c.traits());
         assertEquals(5, c.playerCapacityBase());
@@ -460,14 +443,6 @@ class RuneConfigTest {
                     leggings: [75, 225, 225, 495, 555]
                     boots: [65, 195, 195, 429, 481]
                   toughness-by-rarity: [0, 0, 0, 2, 3]
-                  rhythm:
-                    max-charges: 10
-                    reset-seconds: 30
-                    chop-speed: {common: 15, uncommon: 25, rare: 35, epic: 50, legendary: 70}
-                    damage-reduction: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}
-                    move-speed: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}
-                    jump: {common: 10, uncommon: 15, rare: 20, epic: 25, legendary: 35}
-                    fall-reduction: {common: 20, uncommon: 35, rare: 50, epic: 65, legendary: 80}
                 vanilla-overrides:
                   book-cache-rarity: uncommon
                 runes:
