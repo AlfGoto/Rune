@@ -79,6 +79,7 @@ Numbers are the line numbers of Alfred's list.
 ## Decisions
 
 ### D1. Biome gear is deleted (Q1, 2026-12-12)
+- ***(built for the biome hoes and shovels, with Demeter's Hoe and Gaia's Shovel, #535)***
 - **Every biome Rune Tool is deleted**, not reworked: the biome pickaxes (Lichen, Fiery, Emerald, Prismarine, Echo), the biome axes (Birch, Spruce, Poplar, Jungle, Crimson, Warped, Acacia, Cherry, Mangrove, Pale Oak, Chorus), the biome hoes and shovels, and their combined Legendaries **Worldpick** and **Yggdrasil**.
 - Why: "those tools were really underwhelming."
 - New tools (and maybe new Legendaries) will be designed later, after the audit. Not now.

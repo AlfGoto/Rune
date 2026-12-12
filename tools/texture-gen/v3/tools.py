@@ -72,46 +72,34 @@ for mat, pre in COPPER:
 
 # Shovels: same declarative style, on the vanilla iron_shovel template (kit.py). Upgrade lines (docs/jobs/excavation.md):
 #   Sturdy flint_spade > ironbound_shovel > sappers_shovel > telluric_spade     Speed stone_spade > copper_shovel > sirocco_shovel > excavator
-#   Prospecting prospectors_shovel > panners_shovel > dowsers_shovel > eldorado_shovel     Lands beach + amber + fulgurite + frost + soul > gaia_shovel
+#   Prospecting prospectors_shovel > panners_shovel > dowsers_shovel > eldorado_shovel
 SHOVELS = [
     ('flint_spade', 'Flint Spade', 'common', 'flint', {'knot': 'string'}),
     ('stone_spade', 'Stone Spade', 'common', 'cobble', {'knot': 'string'}),
     ('ironbound_shovel', 'Ironbound Shovel', 'uncommon', 'iron', {}),
     ('prospectors_shovel', "Prospector's Shovel", 'uncommon', 'iron', {'post': 'bone'}),
-    ('beach_shovel', 'Beach Shovel', 'uncommon', 'sand', {'post': 'beach'}),
     ('panners_shovel', "Panner's Shovel", 'rare', 'iron', {'handle': 'bone_item', 'gem': 'raw_gold', 'post': 'sieve'}),
     ('sirocco_shovel', 'Sirocco Shovel', 'rare', 'sand', {'handle': 'breeze', 'gem': 'breeze', 'post': 'sirocco'}),
-    ('amber_shovel', 'Amber Shovel', 'rare', 'amber', {'handle': 'jungle_log', 'gem': 'amber', 'edge': 'raw_gold'}),
-    ('fulgurite_shovel', 'Fulgurite Shovel', 'rare', 'sand', {'gem': 'star', 'post': 'fulgurite'}),
-    ('frost_shovel', 'Frost Shovel', 'rare', 'packed_ice', {'edge': 'blue_ice', 'gem': 'blue_ice'}),
     ('sappers_shovel', "Sapper's Shovel", 'epic', 'obsidian', {'band': 'crying', 'gem': 'crying'}),
     ('excavator', 'Excavator', 'epic', 'iron', {'gem': 'breeze', 'post': 'excavator'}),
     ('dowsers_shovel', "Dowser's Shovel", 'epic', 'amethyst', {'band': 'sculk', 'gem': 'echo', 'post': 'dowser'}),
-    ('soul_shovel', 'Soul Shovel', 'epic', 'soul_sand', {'band': 'soul', 'gem': 'soul', 'post': 'soul'}),
     ('telluric_spade', 'Telluric Spade', 'legendary', 'netherite', {'band': 'crying', 'gem': 'dirt', 'pommel_gem': 'raw_gold'}),
     ('eldorado_shovel', 'Eldorado Shovel', 'legendary', 'gold', {'handle': 'gold', 'band': 'raw_gold', 'gem': 'raw_gold', 'pommel_gem': 'echo', 'post': 'eldorado'}),
-    ('gaia_shovel', "Gaia's Shovel", 'legendary', 'iron', {'band': 'soul', 'gem': 'emerald', 'pommel_gem': 'soul', 'post': 'gaia'}),
     ('sandworm', 'Sandworm', 'relic', 'sand', {'post': 'sandworm'}),
     ('tidecarver', 'Tidecarver', 'relic', 'prismarine', {'gem': 'heart', 'post': 'tidecarver'}),
     ('rift', 'Rift', 'relic', 'deepslate', {'gem': 'magma', 'post': 'rift'}),
 ]
 # Hoes (Farming, docs/jobs/farming.md): vanilla iron_hoe template. Upgrade lines:
 #   SPEED stone_hoe > copper_hoe > reapers_hoe > scythe     YIELD flint_hoe > farmers_hoe > cornucopia_hoe > horn_of_plenty
-#   LANDS jungle + desert + nether + ocean + mushroom > demeters_hoe     RELICS harvest_moon, verdant_heart > eden
+#   RELICS harvest_moon, verdant_heart > eden
 HOES = [
     ('flint_hoe', 'Flint Hoe', 'common', 'flint', {'knot': 'string'}),
     ('stone_hoe', 'Stone Hoe', 'common', 'cobble', {'knot': 'string'}),
     ('farmers_hoe', "Farmer's Hoe", 'uncommon', 'iron', {'post': 'wheat_ear'}),
-    ('jungle_hoe', 'Jungle Hoe', 'rare', 'leaves_green', {'handle': 'bamboo_stalk', 'gem': 'cocoa', 'post': 'cocoa'}),
     ('reapers_hoe', "Reaper's Hoe", 'rare', 'iron', {'handle': 'breeze', 'gem': 'amber', 'post': 'sickle'}),
     ('cornucopia_hoe', 'Cornucopia Hoe', 'rare', 'iron', {'gem': 'emerald', 'post': 'gourds'}),
-    ('ocean_hoe', 'Ocean Hoe', 'rare', 'prismarine', {'handle': 'kelp', 'gem': 'sea_lantern'}),
-    ('desert_hoe', 'Desert Hoe', 'rare', 'sand', {'handle': 'cactus', 'gem': 'amber', 'post': 'spines'}),
-    ('nether_hoe', 'Nether Hoe', 'rare', 'nether_wart', {'handle': 'crimson', 'gem': 'magma'}),
-    ('mushroom_hoe', 'Mushroom Hoe', 'epic', 'mushroom_red', {'band': 'mushroom_brown', 'gem': 'glow', 'post': 'spots'}),
     ('scythe', 'Scythe', 'epic', 'iron', {'band': 'netherite', 'gem': 'amber', 'post': 'scythe'}),
     ('horn_of_plenty', 'Horn of Plenty', 'legendary', 'gold', {'gem': 'emerald', 'pommel_gem': 'apple', 'post': 'horn'}),
-    ('demeters_hoe', "Demeter's Hoe", 'legendary', 'gold', {'band': 'wheat', 'gem': 'mushroom_red', 'pommel_gem': 'emerald', 'post': 'demeter'}),
     ('harvest_moon', 'Harvest Moon', 'relic', 'moon', {'post': 'moon'}),
     ('verdant_heart', 'Verdant Heart', 'relic', 'leaves_green', {'post': 'verdant'}),
     ('eden', 'Eden', 'relic', 'moon', {'post': 'eden'}),
@@ -242,10 +230,6 @@ def post_shovel(p: Pix, name, head):
         recolor_cells(p, cells_grip('shovel'), 'bone_item', flat=True)
         recolor_cells(p, cells_pommel('shovel'), 'bone_item', flat=True)
         p.set(12, 4, R('bone_item')[2]); p.set(11, 5, R('bone_item')[1])
-    elif name == 'beach':  # sand blade, prismarine rim, shell gem on the knot
-        pr, sh = R('prismarine'), R('shell')
-        p.set(9, 7, sh[3]); p.set(8, 7, sh[1])
-        p.put([(13, 4), (13, 5), (12, 6)], pr[1]); p.set(11, 7, pr[0]); p.set(13, 3, pr[2])
     elif name == 'sieve':  # Panner's: holes in the blade (sieve) and gold flecks
         holes = darken(R('iron')[0], 0.55)
         p.put([(11, 4), (13, 4), (12, 5), (10, 5), (11, 6)], holes)
@@ -253,16 +237,9 @@ def post_shovel(p: Pix, name, head):
     elif name == 'sirocco':  # breeze streaks across the sand blade
         b = R('breeze')
         p.put([(13, 4), (12, 4), (11, 4)], b[3]); p.put([(12, 5), (11, 5)], b[2]); p.set(10, 5, b[1]); p.set(13, 3, b[2])
-    elif name == 'fulgurite':  # fork-lightning crack through the glassy blade
-        f = R('star')
-        p.put([(13, 3), (12, 4), (12, 5), (11, 6)], f[3]); p.put([(13, 5), (13, 4)], f[2]); p.set(10, 5, f[1])
     elif name == 'dowser':  # echo glow on the tip
         e = R('echo')
         p.put([(13, 3), (14, 4)], e[3]); p.put([(12, 3), (13, 4)], e[2]); p.set(14, 3, e[3])
-    elif name == 'soul':  # two soul-flame pixels on the blade and a small blue flame above it
-        s = R('soul')
-        p.put([(12, 4), (11, 5)], s[2]); p.set(12, 5, s[3])
-        p.set(13, 1, s[2]); p.set(13, 0, s[3]); p.set(12, 2, s[1])
     elif name == 'eldorado':  # gold nuggets studding the blade
         n = R('raw_gold')
         p.put([(12, 4), (11, 6), (13, 5), (10, 4)], n[3]); p.put([(11, 3), (12, 6), (9, 5)], n[2])
@@ -280,16 +257,6 @@ def post_shovel(p: Pix, name, head):
         p.set(12, 3, rs[3]); p.put([(11, 3), (13, 3), (12, 2), (12, 4)], rs[1])
         p.put([(10, 6), (11, 6), (12, 6), (13, 6), (14, 6), (15, 6), (15, 5), (15, 4)], rs[2])
         auto_outline(p, body, darken(i_[0], 0.45))
-    elif name == 'gaia':  # four regions, one per piece it is built from, emerald finial
-        cells = SHOVEL_INSIDE + [(14, 3), (14, 4), (14, 5), (13, 6), (12, 7), (11, 8)]
-        retint(p, [c for c in cells if c[0] <= 11 and c[1] <= 4], 'sand')
-        retint(p, [c for c in cells if c[0] >= 12 and c[1] <= 4], 'amber')
-        retint(p, [c for c in cells if c[0] >= 12 and c[1] >= 5], 'packed_ice')
-        retint(p, [c for c in cells if c[0] <= 11 and c[1] >= 5], 'soul_sand')
-        s = R('soul')
-        p.put([(10, 5), (11, 6)], s[2]); p.set(11, 7, s[3])
-        e = R('emerald')
-        p.set(12, 1, e[1]); p.set(13, 1, e[2]); p.set(13, 0, e[3]); p.set(14, 1, e[1])
     elif name == 'sandworm':  # a fat segmented worm along the handle, ringed with dark grooves, open tunnel mouth at the tip
         s = R('sand'); k = hx('0e0b06')
         p.clear(BLADE_REGION)
@@ -392,17 +359,11 @@ def post_hoe(p: Pix, name, head):
     if name == 'wheat_ear':  # Farmer's: a wheat ear tied under the collar with string
         w = R('wheat')
         p.set(13, 6, R('string')[1]); p.put([(14, 7), (13, 8)], w[3]); p.put([(13, 7), (14, 8)], w[2]); p.set(13, 9, w[1])
-    elif name == 'cocoa':  # a cocoa pod hanging from the collar
-        c = R('cocoa'); p.set(13, 6, R('leaves_green')[1]); p.put([(13, 7), (14, 7)], c[3]); p.put([(13, 8), (14, 8)], c[2])
-    elif name == 'spines':  # cactus spines on the sand blade
-        p.put([(8, 1), (10, 2)], R('cactus')[3]); p.set(7, 3, R('cactus')[1])
     elif name == 'gourds':  # a small pumpkin and a melon slice hang from the knot
         pu, me, fl = R('pumpkin'), R('melon'), R('melon_flesh')
         p.set(13, 6, R('leaves_green')[1])
         p.put([(13, 7)], pu[3]); p.put([(14, 7), (13, 8)], pu[2]); p.set(14, 8, pu[1])
         p.put([(12, 9)], fl[3]); p.set(13, 9, fl[2]); p.put([(12, 10), (13, 10)], me[2]); p.set(11, 9, fl[1])
-    elif name == 'spots':  # white mushroom spots on the red cap
-        sp = hx('f0e8e0'); p.put([(7, 1), (9, 2), (10, 4)], sp)
     elif name == 'sickle':  # Reaper's: a longer blade whose tip hooks down, still a hoe
         long_blade(p, 'iron', ['.XXXXXX.', 'HHHHHHHX', 'XD......', 'D.......'], 3, 1)
     elif name == 'scythe':  # the biggest hoe blade: long, deep, netherite back, tip hooking down
@@ -418,9 +379,6 @@ def post_hoe(p: Pix, name, head):
                  (1, 3): R('melon_flesh')[2], (0, 1): R('leaves_green')[2], (1, 4): R('carrot')[3], (0, 4): R('wheat')[2]}
         for q, c in spray.items():
             p.set(*q, c)
-    elif name == 'demeter':  # five gem inlays, one per Lands hoe it is built from
-        for q, m in [((7, 1), 'leaves_green'), ((9, 1), 'amber'), ((10, 3), 'sea_lantern'), ((11, 5), 'nether_wart')]:
-            p.set(*q, R(m)[3])
     elif name in ('moon', 'eden'):  # a pale-gold hoe whose blade curves like a crescent; Eden adds leaves and the heart
         long_blade(p, 'moon', ['..HHX...', '.HHXXXXX', 'HXXDDDDX', 'XD......', 'D.......'], 3, 0)
         recolor_cells(p, hand, 'oak_log')

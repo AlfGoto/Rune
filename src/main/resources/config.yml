@@ -798,9 +798,6 @@ traits:
   # Crimson Axe: Fire Resistance for some seconds after each Crimson or Warped stem broken
   stem_fire_resistance:
     seconds: 8
-  # Nether Hoe: length in ticks of the short Fire Resistance, renewed every 10 ticks while held in the Nether
-  nether_fire_resistance:
-    ticks: 30
   # Acacia Axe: % mining speed in open sunlight; the same % slower at night and in rain
   sun_rain_speed:
     percent: 20
@@ -931,16 +928,6 @@ traits:
     radius: 8
     interval_seconds: 10
     glow_seconds: 10
-  # Fulgurite Shovel: thunder_percent = % faster digging during a thunderstorm (Affinity uses the Affinity Rune value)
-  fulgurite_shovel:
-    thunder_percent: 30
-  # Frost Shovel: radius = blocks of water frozen around the player's feet (Affinity uses the Affinity Rune value)
-  frost_shovel:
-    radius: 2
-  # Gaia's Shovel (always on, no Place check): affinity = % digging speed. It also keeps the extras of its 5 shovels
-  # (fulgurite_shovel.thunder_percent, frost_shovel.radius, Dolphin's Grace, poison and lightning immunity, soul stride).
-  gaia_shovel:
-    affinity: 25
   # Ironbound Shovel: durability = max durability (iron tier default is 250)
   ironbound_shovel:
     durability: 500
@@ -985,13 +972,6 @@ traits:
     sturdy_percent: 95
     double_percent: 20
     speed: 20
-  # Jungle Hoe: extra_percent = % chance of an extra cocoa bean or bamboo (above 100 gives several)
-  jungle_hoe:
-    extra_percent: 50
-  # Demeter's Hoe: affinity = % chance of +1 drop everywhere (always on). It also keeps the extras of its 5 hoes
-  # (jungle_hoe.extra_percent, nether_fire_resistance.ticks, mushroom_hoe.night_vision_seconds).
-  demeters_hoe:
-    affinity: 25
   # Woodsman's Axe: durability = max durability (iron tier default is 250)
   woodsmans_axe:
     durability: 500
@@ -1005,9 +985,6 @@ traits:
     night_vision_seconds: 13
     daylight_slower_percent: 20
     capacity-modifier: 2
-  # Mushroom Hoe: night_vision_seconds = length of the night vision underground (renewed every 10 ticks while held)
-  mushroom_hoe:
-    night_vision_seconds: 13
   # Gourd Cleaver: max_blocks = pumpkins and melons one swing breaks (the first included);
   # mastery_actions = gourds broken for +1 Capacity
   gourd_cleaver:
