@@ -194,7 +194,7 @@ Golden carrot crops (ADR 0006) are vanilla carrot blocks, so they count for "Har
 
 Later: Challenge Quests.
 
-**Quest rewards built (#410):** a Legendary-tier Farming Quest rolls `rune:quests/farming` in `structure-loot` (Farming 25+, Claude's call, tunable): Harvest Moon 1%, Verdant Heart 1%, Meadow Stride Blueprint 2%. Same rules as the other Jobs.
+**Quest rewards built (#410):** a Legendary-tier Farming Quest rolls `rune:quests/farming` in `structure-loot` (Farming 25+, Claude's call, tunable): Harvest Moon 1%, Verdant Heart 1%. Same rules as the other Jobs.
 
 ## Places added
 Mushroom Fields (`mushroom_fields`): **built** (#385); its Affinity Rune and the Mushroom Hoe were removed in 1.1 (D1, D3), the Place stays. Jungle, Desert + Badlands, Nether and Ocean already exist or come with their Jobs.

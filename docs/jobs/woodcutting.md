@@ -183,6 +183,6 @@ Quest Types at launch:
 | Tool | "Fell 20 trees with an Orchard Axe" |
 | Reforestation | "Grow 25 trees from saplings" (only successful growths count; bone meal counts ×1, see `design-decisions.md`) |
 
-Quest Tier (Common → Legendary) multiplies the objective (×1 / ×1.5 / ×2 / ×3 / ×5) and improves the rewards; see `design-decisions.md`. Legendary-tier Woodcutting Quests can, ultra-rarely, reward axe Relics; high Tiers can reward the Treetop Stride Blueprint.
+Quest Tier (Common → Legendary) multiplies the objective (×1 / ×1.5 / ×2 / ×3 / ×5) and improves the rewards; see `design-decisions.md`. Legendary-tier Woodcutting Quests can, ultra-rarely, reward axe Relics.
 
 Later: Challenge ("fell a giant dark oak in under 10 s").
