@@ -9,6 +9,7 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.function.Supplier;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
@@ -73,7 +74,8 @@ public final class RelicParticles implements Runnable {
     /** Spawns the particle around the held item: in front of the player, at hand height. */
     private static void spawn(Player player, RelicParticle particle) {
         Location at = player.getEyeLocation().add(player.getLocation().getDirection().multiply(0.6)).add(0, -0.5, 0);
-        player.getWorld()
-                .spawnParticle(particle.particle(), at, particle.count(), SPREAD, SPREAD, SPREAD, 0, particle.data());
+        // A Material stands for the block data of that block (falling dust); built here, not at class load
+        Object data = particle.data() instanceof Material block ? block.createBlockData() : particle.data();
+        player.getWorld().spawnParticle(particle.particle(), at, particle.count(), SPREAD, SPREAD, SPREAD, 0, data);
     }
 }
