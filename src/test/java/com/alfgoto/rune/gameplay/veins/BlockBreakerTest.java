@@ -173,6 +173,10 @@ class BlockBreakerTest {
         assertEquals(1500, new java.util.HashSet<>(broken).size());
     }
 
+    private long brokenInRow(int z) {
+        return broken.stream().filter(b -> b.getZ() == z).count();
+    }
+
     @Test
     void twoPlayersShareTheBudget() {
         PlayerMock other = server.addPlayer();
@@ -181,10 +185,12 @@ class BlockBreakerTest {
         breaker.setBlocksPerTick(100);
         breaker.breakAll(player, row(0, 300), BlockBreaker.Options.EFFECT);
         breaker.breakAll(other, row(2, 300), BlockBreaker.Options.EFFECT);
-        // The two jobs take turns: this tick's budget is spent between them.
+        // The first player spent this tick's budget before the second break existed.
         assertEquals(100, broken.size());
         breaker.tick();
-        assertEquals(200, broken.size());
+        // The next tick's budget is shared: 50 blocks each.
+        assertEquals(150, brokenInRow(0));
+        assertEquals(50, brokenInRow(2));
         while (breaker.pending() > 0) {
             breaker.tick();
         }

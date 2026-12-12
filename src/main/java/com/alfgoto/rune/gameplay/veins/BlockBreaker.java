@@ -31,8 +31,8 @@ import org.bukkit.inventory.ItemStack;
  * harvest is skipped.
  *
  * <p>Per-tick budget (D43): all breaks of the whole server share {@code area.blocks-per-tick} blocks per tick. The
- * rest waits in a queue and {@link #tick()} (called once per tick) runs it. Jobs take turns block by block, so two
- * players share the budget. Every block is still broken once, as the player, with all its events.
+ * rest waits in a queue and {@link #tick()} (called once per tick) runs it. Each player's break takes turns block by
+ * block, so two players share the budget. Every block is still broken once, as the player, with all its events.
  */
 public final class BlockBreaker implements Listener {
 
@@ -66,14 +66,14 @@ public final class BlockBreaker implements Listener {
 
     private final Set<UUID> noDurability = new HashSet<>();
 
-    /** One batch of blocks waiting to be broken. */
-    private record Job(Player player, Iterator<Block> blocks, Options options, Predicate<ItemStack> usable) {}
+    /** One player's break waiting for its turns. */
+    private record BreakQueue(Player player, Iterator<Block> blocks, Options options, Predicate<ItemStack> usable) {}
 
-    private final ArrayDeque<Job> queue = new ArrayDeque<>();
+    private final ArrayDeque<BreakQueue> queue = new ArrayDeque<>();
 
-    private int blocksPerTick = 256;
+    private int blocksPerTick = Integer.MAX_VALUE; // the real value is area.blocks-per-tick (config.yml)
 
-    private int left = 256;
+    private int left = Integer.MAX_VALUE;
 
     private boolean draining;
 
@@ -117,13 +117,13 @@ public final class BlockBreaker implements Listener {
     /** Blocks still waiting for a later tick (all players). */
     public int pending() {
         int total = 0;
-        for (Job job : queue) {
+        for (BreakQueue job : queue) {
             total += remaining(job);
         }
         return total;
     }
 
-    private static int remaining(Job job) {
+    private static int remaining(BreakQueue job) {
         return job.blocks() instanceof CountingIterator counting ? counting.remaining() : 0;
     }
 
@@ -163,7 +163,7 @@ public final class BlockBreaker implements Listener {
     }
 
     private void breakAll(Player player, List<Block> blocks, Options options, Predicate<ItemStack> usable) {
-        queue.add(new Job(player, new CountingIterator(blocks), options, usable));
+        queue.add(new BreakQueue(player, new CountingIterator(blocks), options, usable));
         drain();
     }
 
@@ -191,7 +191,7 @@ public final class BlockBreaker implements Listener {
         }
     }
 
-    /** Spends the budget left this tick, one block per job in turn. */
+    /** Spends the budget left this tick, one block per queue in turn. */
     private void drain() {
         if (draining) {
             return; // a break event started another batch: it waits its turn in the queue
@@ -199,7 +199,7 @@ public final class BlockBreaker implements Listener {
         draining = true;
         try {
             while (left > 0 && !queue.isEmpty()) {
-                Job job = queue.poll();
+                BreakQueue job = queue.poll();
                 if (step(job)) {
                     queue.add(job);
                 }
@@ -209,8 +209,8 @@ public final class BlockBreaker implements Listener {
         }
     }
 
-    /** Breaks the next block of the job (skipped blocks cost nothing). True when the job has more to do. */
-    private boolean step(Job job) {
+    /** Breaks the next block of the queue (skipped blocks cost nothing). True when the queue has more to do. */
+    private boolean step(BreakQueue job) {
         Player player = job.player();
         Options options = job.options();
         while (job.blocks().hasNext()) {
@@ -219,7 +219,7 @@ public final class BlockBreaker implements Listener {
             if (!player.isOnline() || !job.usable().test(tool)) {
                 return false; // the tool broke or was swapped, or the player left: the rest stops
             }
-            if (block.getType().isAir() || options.harvestCheck() && !harvestable.test(block, tool)) {
+            if (block.getType().isAir() || (options.harvestCheck() && !harvestable.test(block, tool))) {
                 continue;
             }
             left--;

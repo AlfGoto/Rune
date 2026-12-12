@@ -23,7 +23,7 @@ public final class BlockBreakerModule implements RuneModule {
     public void enable(RuneContext ctx) {
         BlockBreaker breaker = new BlockBreaker(
                 ctx.get(Triggers.class), ctx.get(ItemRegistry.class), ctx.get(BrokenToolListener.class)::isBroken);
-        breaker.setBlocksPerTick(ctx.plugin().getConfig().getInt("area.blocks-per-tick", 256));
+        breaker.setBlocksPerTick(ctx.plugin().getConfig().getInt("area.blocks-per-tick"));
         ctx.listen(ctx.provide(BlockBreaker.class, breaker));
         // The per-tick budget (D43): the rest of a big break runs here on the next ticks.
         ctx.plugin().getServer().getScheduler().runTaskTimer(ctx.plugin(), breaker::tick, 1L, 1L);
