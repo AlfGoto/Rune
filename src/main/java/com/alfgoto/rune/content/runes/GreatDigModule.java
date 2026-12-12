@@ -9,6 +9,7 @@ import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
@@ -31,8 +32,6 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.Particle;
-import org.bukkit.Sound;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
@@ -97,13 +96,8 @@ public final class GreatDigModule implements RuneModule {
         return hit.getHitBlock();
     }
 
-    private static void announce(Block center) {
-        Location at = center.getLocation().add(0.5, 0.5, 0.5);
-        var world = center.getWorld();
-        world.playSound(at, Sound.BLOCK_GRAVEL_BREAK, 2f, 0.6f);
-        world.playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 0.6f, 1.4f);
-        world.spawnParticle(Particle.BLOCK, at, 60, 1, 1, 1, 0, center.getBlockData());
-        world.spawnParticle(Particle.CLOUD, at, 20, 1, 1, 1, 0.05);
+    static void announce(Player player, Block center, int radius) {
+        EffectUsedEvent.fire(player, ID, center.getLocation().add(0.5, 0.5, 0.5), List.of(center), radius);
     }
 
     @Override
@@ -146,7 +140,7 @@ public final class GreatDigModule implements RuneModule {
                         .does(context -> {
                             Block target = lookedAt(context.player(), reach.getAsDouble());
                             if (target != null) {
-                                announce(target);
+                                announce(context.player(), target, (int) context.value());
                                 multiBreak.breakAll(
                                         context.player(),
                                         sphere(target, (int) context.value()),

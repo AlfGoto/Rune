@@ -54,6 +54,8 @@ _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, H
 
 **Effect** — "When a Trigger fires, if its Conditions pass, do an action." Registered by id. It holds no numbers: a Rune or a Trait binds it to a base value and a growth per Rank. Runes and Traits are both built on Effects.
 
+**Effect preset** — The look and sound of one Effect, played by Visuals when `EffectUsedEvent` fires. One preset per effect id, one burst per use (never one particle per block). Code: `visuals.feedback.EffectPresets`.
+
 **Trigger** — The game event an Effect listens to (block break, click…). It also tells which player the event is about.
 
 **Condition** — A check an Effect makes after its Trigger fires. All Conditions must pass, or the action does not run. A Condition can read the event, the player, the Rank and the value.

@@ -8,6 +8,7 @@ import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.farming.AreaHarvest;
@@ -28,8 +29,6 @@ import java.util.Set;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
-import org.bukkit.Particle;
-import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 
@@ -98,9 +97,7 @@ public final class HarvestWaveModule implements RuneModule {
                                     player,
                                     scan(at.getBlock(), (int) context.value(), scanHeight, scanMax),
                                     tool -> items.of(tool).isPresent() && !broken.isBroken(tool));
-                            player.getWorld().playSound(at, Sound.ITEM_CROP_PLANT, 1f, 0.8f);
-                            player.getWorld()
-                                    .spawnParticle(Particle.SWEEP_ATTACK, at.clone().add(0, 0.5, 0), 12, 3, 0.2, 3, 0);
+                            EffectUsedEvent.fire(player, ID, at, List.of(), context.value());
                         }));
         int max = (int) Math.max(1, maxRank.getAsDouble());
         ctx.get(RuneRegistry.class)
