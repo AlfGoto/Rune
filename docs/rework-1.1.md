@@ -1,6 +1,6 @@
 # Rune 1.1 rework
 
-**Status: design done (grilling with Alfred, 2026-12-12, D1–D42). D4 (Specialist Runes removal) is built. Next: the other "1.1 – Removals".**
+**Status: design done (grilling with Alfred, 2026-12-12, D1–D42; D43–D47 from the audit, `docs/audit-1.1.md`). D4 (Specialist Runes removal) is built. Next: the other "1.1 – Removals".**
 
 1.0 = every issue of the maps Step 1, Step 2, Wiki, Excavation and Farming (all closed 2026-12-12).
 1.1 = a big rework based on Alfred's playtest notes.
@@ -357,3 +357,25 @@ Numbers are the line numbers of Alfred's list.
 4. **Map "1.1 – Foundations"** (refactors from the audit), then **one map per feature group**: Armor Lines + rare materials, Allay, Danger Level, new Runes, Polish. Design tickets before implementation tickets.
 
 Not adopted: a full-moon bonus to the Danger Level (proposed, not chosen).
+
+### D43. Big area effects are spread over ticks (audit Q1, 2026-12-12)
+- A multi-block break or scan has a **per-tick block budget for the whole server** (start ~256 blocks per tick, config). The rest runs on the next ticks.
+- Every block still counts once: XP, Cache roll, Mastery, drops.
+- Why: one tick is 50 ms. 1,500 blocks in one tick (Worldfeller, Harvest Moon, Eden) freezes the server for every player.
+
+### D44. Broken armor gives no effects (audit Q2, 2026-12-12)
+- A Broken Rune Armor piece gives **no Rune and no Trait effects** (and no protection), like a Broken tool. It keeps its Runes.
+
+### D45. Effects are named values (audit Q3, 2026-12-12)
+- **Passive Runes and Traits are named values** (effect id + value per Rank) read by the system that needs them (drops, speed, protection…).
+- **Trigger / Condition stay only for Active Runes.** No more empty Effects registered as a name.
+- ADR 0002 is amended to say this (when the Rune builder, audit F11, is built).
+
+### D46. Hidden vanilla enchantments where no attribute exists (audit Q4, 2026-12-12)
+- Armor enchantment Runes use **attributes** when one exists (Respiration, Aqua Affinity, Depth Strider, Swift Sneak, Soul Speed, Feather Falling).
+- **Thorns and Frost Walker** use a **hidden real vanilla enchantment**: level = Rank, set and removed only by Rune code, never shown in the tooltip. Vanilla enchanting stays disabled for players.
+
+### D47. Oldest client: 1.21.4 (audit Q5, 2026-12-12)
+- Players can join from **1.21.4 up** through ViaVersion + ViaBackwards (items use the 1.21.4+ model format). Said in the README.
+- **No legacy resource pack.**
+
