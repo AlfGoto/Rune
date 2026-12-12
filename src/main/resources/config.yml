@@ -332,7 +332,6 @@ blueprints:
       22: briseroc
     excavation:
       22: telluric_spade
-      30: heart_of_the_earth
     woodcutting:
       22: elder_axe
     farming:
@@ -357,11 +356,6 @@ structure-loot:
   - {table: "minecraft:chests/underwater_ruin_small", item: tidecarver, chance: 0.01, job: excavation, min-level: 25}
   - {table: "minecraft:chests/underwater_ruin_big", item: tidecarver, chance: 0.02, job: excavation, min-level: 25}
   - {table: "rune:quests/excavation", item: tidecarver, chance: 0.02, job: excavation, min-level: 25}
-  # Legendary Trove armor Blueprints. Dune Stride has no chest: it is a rare reward of Legendary-tier Excavation Quests.
-  - {table: "rune:quests/excavation", blueprint: dune_stride, chance: 0.02, job: excavation, min-level: 25}
-  - {table: "minecraft:chests/desert_pyramid", blueprint: crown_of_the_deep_earth, chance: 0.03, job: excavation, min-level: 20}
-  - {table: "minecraft:chests/underwater_ruin_small", blueprint: sand_step, chance: 0.02, job: excavation, min-level: 20}
-  - {table: "minecraft:chests/underwater_ruin_big", blueprint: sand_step, chance: 0.04, job: excavation, min-level: 20}
   # Eldorado Shovel Blueprint (Excavation Legendary): desert pyramid chests.
   - {table: "minecraft:chests/desert_pyramid", blueprint: eldorado_shovel, chance: 0.03, job: excavation, min-level: 20}
   # Legendary Bounty armor Blueprints. Meadow Stride has no chest: it is a rare Farming Quest reward.
@@ -996,16 +990,6 @@ armor:
     boots: [65, 195, 195, 429, 481]
   # Armor toughness of each piece
   toughness-by-rarity: [0, 0, 0, 2, 3]
-  # Excavation armor ("Trove", docs/jobs/excavation.md): each Find picked up adds one charge, up to
-  # max-charges. Every charge is lost after reset-seconds without a Find. A Trait goes from 0% (no charge) to its value below (in percent) at max-charges.
-  trove:
-    max-charges: 10
-    reset-seconds: 60
-    dig-speed: {common: 15, uncommon: 25, rare: 35, epic: 50, legendary: 70}         # helmet: shovel block breaking speed
-    damage-reduction: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}   # chestplate: damage taken
-    move-speed: {common: 8, uncommon: 12, rare: 16, epic: 20, legendary: 25}         # leggings: movement speed
-    jump: {common: 10, uncommon: 15, rare: 20, epic: 25, legendary: 35}              # boots: jump strength
-    fall-reduction: {common: 20, uncommon: 35, rare: 50, epic: 65, legendary: 80}    # boots: fall damage taken
   # Farming armor ("Bounty", docs/jobs/farming.md): one charge per distinct crop type harvested. A type's
   # charge lasts reset-seconds after its last Harvest (harvesting it again restarts its timer), up to max-charges.
   # A Trait goes from 0% (no charge) to its value below (in percent) at max-charges.

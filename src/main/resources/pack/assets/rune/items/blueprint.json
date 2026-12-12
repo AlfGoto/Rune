@@ -33,34 +33,6 @@
         }
       },
       {
-        "when": "crown_of_the_deep_earth",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/crown_of_the_deep_earth"
-        }
-      },
-      {
-        "when": "heart_of_the_earth",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/heart_of_the_earth"
-        }
-      },
-      {
-        "when": "dune_stride",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/dune_stride"
-        }
-      },
-      {
-        "when": "sand_step",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/sand_step"
-        }
-      },
-      {
         "when": "horn_of_plenty",
         "model": {
           "type": "minecraft:model",

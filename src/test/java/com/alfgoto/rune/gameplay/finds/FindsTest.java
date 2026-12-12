@@ -238,19 +238,4 @@ class FindsTest {
         dig(listener(1), dirt(1), BreakCause.EFFECT);
         assertEquals(1, droppedBones());
     }
-
-    @Test
-    void pickingAFindUpFiresTheRuneEvent() {
-        var fired = new java.util.ArrayList<String>();
-        server.getPluginManager().registerEvents(new org.bukkit.event.Listener() {
-            @org.bukkit.event.EventHandler
-            public void on(FindPickupEvent event) {
-                fired.add(event.findId());
-            }
-        }, plugin);
-        ItemStack bone = items.create(items.get("ancient_bone"), 1);
-        Item entity = world.dropItem(new org.bukkit.Location(world, 0, 20, 0), bone);
-        server.getPluginManager().callEvent(new org.bukkit.event.entity.EntityPickupItemEvent(player, entity, 0));
-        assertEquals(java.util.List.of("ancient_bone"), fired);
-    }
 }
