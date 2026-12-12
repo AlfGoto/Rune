@@ -1,0 +1,81 @@
+# Rune 1.1 rework
+
+**Status: being designed (grilling with Alfred, started 2026-12-12). Nothing here is built yet.**
+
+1.0 = every issue of the maps Step 1, Step 2, Wiki, Excavation and Farming (all closed 2026-12-12).
+1.1 = a big rework based on Alfred's playtest notes.
+
+**Rule for agents:** when this file and an older doc disagree, **this file wins**. Once a decision here is built, the older doc is updated and the line here is marked _(built)_.
+
+## Order of work (Alfred, item 13)
+
+1. **Remove** what Alfred does not want (biome mechanics, Specialist Runes…).
+2. **Do not build anything new yet.** Audit the code: duplicates, missing frameworks/services, anything to improve, including the services the new ideas below will need.
+3. **Better docs for AI agents**, and every context file updated so it shows 1.1, not the past.
+4. Then the new features. Features that need visuals get a **design ticket before the implementation ticket** (item 33).
+
+## Items
+
+Status: ⏳ to discuss · ✅ decided · ❌ dropped · 🔜 later (not in 1.1).
+Numbers are the line numbers of Alfred's list.
+
+### A. Removals
+- ⏳ **1. Remove everything biome-based.** "Nobody will play these mechanics."
+- ⏳ **21. Remove Specialist Runes.** No interesting gameplay.
+
+### B. How we work
+- ⏳ **13. Remove → audit → frameworks/services → AI docs → context update** (see Order of work).
+- ⏳ **33. Design ticket before implementation** for anything with visuals.
+- ⏳ **18. More visible effects** for Runes (area Actives especially). Using Runes must look cool.
+- ⏳ **35. Cross-Job mechanics** when we design new Jobs (e.g. the Allay can also fish).
+
+### C. Armor
+- ⏳ **2. Armor by rarity lines**, not by Job: several armor lines, each Common → Uncommon → Rare → …, each line with its own effects getting stronger with rarity. Recipes use materials of the 4 current Jobs, never all 4 at once. OK if it gets broken at the end.
+- ⏳ **16. Enchantment Runes for armor** (Protection, Feather Falling…), rarer for stronger ones.
+- ⏳ **17. Zap Armor Rune**: a zap at a nearby enemy (5 blocks) every second, Rank = damage. Fits every piece; 4 pieces = 4 zaps spread over the second, each with its own Rank. Particle animation.
+
+### D. New Runes and Rune ideas
+- ⏳ **3. Till Rune**: tills a big area at once; Rank raises area and cooldown?
+- ⏳ **5. Earthworm Rune** (shovel, Epic, Active, 4 Ranks): player becomes 1 block tall, double speed (Player speed Runes apply), auto-step like horses. Duration 5 / 10 / 15 s, Rank 4 = toggle. 30 s cooldown after the effect ends. Maybe invisible player + brown blocks to look like a worm. A Relic with the max effect built in?
+- ⏳ **6. No-trample Rune**: Epic, 1 Capacity Cost, jumping on farmland never breaks crops.
+- ⏳ **8. Boomerang on pickaxe and shovel too**, with Ranks for range (5 / 6 / 8 / 10, then +2 per Rank, no Max Rank). Never mines a block the tool could not harvest. Later: combo with Multishot (Archery).
+- ⏳ **9. One Replant Rune** for trees and crops, taking saplings and seeds from the inventory (always the right ones).
+- ⏳ **10. Ender chest size Player Rune**; shrinking drops the items of the lost slots. Maybe hard.
+- ⏳ **12. Health bar Rune**: see mob/player health above their head.
+- ⏳ **15. Rune versions of every vanilla enchantment** (what is missing?).
+- ⏳ **31. Allay Runes**: one Allay follows the player and takes the effects of all its Runes (damage around it, mines ores…). Player Runes and Tool Runes (bow: shoots where you shoot; sword: carries your sword). Max 10 blocks away, follows across dimensions, can never be duplicated. Own Rune look. Each Job can unlock Allay Runes.
+- 🔜 **14. Sword Runes** (with the sword Job): a sword planted on the ground that hits an area; damage, attack speed, crit Runes.
+
+### E. Rune system changes
+- ⏳ **4. Recharge becomes a Player Rune** and reduces the cooldown of every Active Rune (all tools).
+- ⏳ **7. Rune transmutation block**: put in 3 different Runes of the same Rarity → get 1 random Rune of that Rarity.
+
+### F. World
+- ⏳ **11. Very hostile nights**: mobs get much, much stronger at night.
+
+### G. Platform
+- ⏳ **19. Support as many Minecraft versions as possible** (with Paper?), or else an alert when a new version comes out.
+
+### H. Fixes and polish
+- ⏳ **20. Multiplying effects (Fortune, Cornucopia Hoe) never on player-placed blocks.** (Fortune and Smelt already skip `placed`; Cornucopia to check.)
+- ⏳ **22. Missing textures**: Repair Kit, Mending Rune, Renewal Rune.
+- ⏳ **23. Codex Job tab**: click a Job in the Codex → a page with its unlocks (the advancement Unlock Tree is not enough). Crafting recipe on hover, only if easy.
+- ⏳ **24. Wiki**: 404 on the pickaxe and armor tabs of Jobs; make unlocks clickable (link to the tool page).
+- ⏳ **25. Test items still show in the recipe book.**
+- ⏳ **26. Every Quest gives a Cache; Job advancements (Milestone Caches) more often.**
+- ⏳ **27. How does Quest refresh work?** (question, answer below)
+- ⏳ **28. Wiki icons**: favicon = Codex, item pages use the item as icon.
+- ⏳ **29. Broken shows on the first line** of the tooltip.
+- ⏳ **30. Fallen sand gives no XP** (bug?).
+- ⏳ **32. A "?" button in the Codex** that opens the wiki.
+- ⏳ **34. Shorter hover texts**: no "Right-click", no repetition; remove Rune slots and Capacity from tool/armor tooltips (visible in the loadout menu).
+
+## Facts found (for the discussion)
+
+- **27, Quest refresh (today):** Quests never reset on a timer. A player always has 3. Finishing one draws a new one at once. A **Reroll Token** replaces one Quest: 1 earned per world day, max 3 held.
+- **30, fallen sand (today):** decided in #324: a sand or gravel block that lands is tagged `placed`, so it gives 0 XP. Natural gravel that collapses gives 0 too. So it is the rule, not a bug.
+- **1, what is biome-based today:** Places (`gameplay.places`, `content.places`, `/rune where`); Affinity Runes; Sanctuary Runes; Affinity Traits on biome pickaxes (Lichen, Fiery, Emerald, Prismarine, Echo → Worldpick), biome axes (Birch, Spruce, Poplar, Jungle, Crimson, Warped, Acacia, Cherry, Mangrove, Pale Oak, Chorus → Yggdrasil), biome shovels and hoes (Desert, Nether, Ocean hoes; Gaia, Fulgurite shovels…); hoe Affinity (+1 drop chance); Place Quests (Mining, Excavation, Farming); Finds that drop only in some biomes (Seashell on beaches, Truffle in podzol…).
+
+## Decisions
+
+_(filled in as the grilling goes)_

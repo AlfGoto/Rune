@@ -6,6 +6,7 @@ Alfred (the owner) has ADHD: **answer first, then details. Simple English, short
 ## What to read (do not read everything)
 
 Always read, in this order:
+0. `docs/rework-1.1.md` (**the 1.1 rework in progress: when it disagrees with an older doc, it wins**).
 1. `CONTEXT.md` (glossary). Use its terms, never its _Avoid_ words.
 2. `docs/adr/` (short, 6 files). Dependency rule in ADR 0003: **Content → Gameplay → Foundations, nothing depends on Visuals.**
 
