@@ -34,10 +34,10 @@ import org.bukkit.Material;
 @AutoService(RuneModule.class)
 public final class SpeedRunesModule implements RuneModule {
 
-    /** Affinity places: the Places that exist today (see CorePlaces). More come with their Places. */
     /** Excavation Places: their Affinity fits shovels only (docs/jobs/excavation.md). */
     static final List<String> SHOVEL_PLACES = List.of("beach", "desert", "frozen_peaks", "soul_sand_valley");
 
+    /** Affinity places: the Places that exist today (see CorePlaces). More come with their Places. */
     static final List<String> PLACES = java.util.stream.Stream.concat(
                     java.util.stream.Stream.of(
                             "lush_caves", "taiga", "birch_forest", "dappled_forest", "jungle", "swamp",

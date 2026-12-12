@@ -1,6 +1,6 @@
 # Rune 1.1 rework
 
-**Status: design done (grilling with Alfred, 2026-12-12, D1–D42). Nothing here is built yet. Next: map "1.1 – Removals".**
+**Status: design done (grilling with Alfred, 2026-12-12, D1–D42). D4 (Specialist Runes removal) is built. Next: the other "1.1 – Removals".**
 
 1.0 = every issue of the maps Step 1, Step 2, Wiki, Excavation and Farming (all closed 2026-12-12).
 1.1 = a big rework based on Alfred's playtest notes.
