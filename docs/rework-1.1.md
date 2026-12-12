@@ -360,7 +360,8 @@ Numbers are the line numbers of Alfred's list.
 
 Not adopted: a full-moon bonus to the Danger Level (proposed, not chosen).
 
-### D43. Big area effects are spread over ticks (audit Q1, 2026-12-12)
+### D43. Big area effects are spread over ticks (audit Q1, 2026-12-12) ***(breaks built; scans later)***
+- Built: `BlockBreaker` queue, config `area.blocks-per-tick` (256). Jobs take turns block by block. `OreScan` / `SonarPing` scans are not spread yet.
 - A multi-block break or scan has a **per-tick block budget for the whole server** (start ~256 blocks per tick, config). The rest runs on the next ticks.
 - Every block still counts once: XP, Cache roll, Mastery, drops.
 - Why: one tick is 50 ms. 1,500 blocks in one tick (Worldfeller, Harvest Moon, Eden) freezes the server for every player.

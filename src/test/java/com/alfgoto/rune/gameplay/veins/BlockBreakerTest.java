@@ -68,7 +68,7 @@ class BlockBreakerTest {
                     block.setType(Material.AIR);
                     return true;
                 },
-                stack -> true,
+                stack -> stack.getType() != Material.STICK,
                 (block, tool) -> block.getType() != Material.OBSIDIAN);
         server.getPluginManager().registerEvents(breaker, plugin);
     }
@@ -142,5 +142,63 @@ class BlockBreakerTest {
         assertFalse(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.ALLAY, tool)));
         player.setSneaking(true);
         assertFalse(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.TOOL, tool)));
+    }
+
+    private List<Block> row(int z, int count) {
+        List<Block> blocks = new ArrayList<>();
+        for (int i = 0; i < count; i++) {
+            Block block = world.getBlockAt(i, 20, z);
+            block.setType(Material.STONE);
+            blocks.add(block);
+        }
+        return blocks;
+    }
+
+    @Test
+    void aBigBreakIsSpreadOverTicksAndEveryBlockIsBrokenOnce() {
+        player.getInventory().setItemInMainHand(new ItemStack(Material.IRON_PICKAXE));
+        breaker.setBlocksPerTick(256);
+        List<Block> blocks = row(0, 1500);
+        breaker.breakAll(player, blocks, BlockBreaker.Options.EFFECT);
+        assertEquals(256, broken.size());
+        assertEquals(1244, breaker.pending());
+        int ticks = 1;
+        while (breaker.pending() > 0) {
+            breaker.tick();
+            ticks++;
+            assertTrue(broken.size() <= 256 * ticks);
+        }
+        assertEquals(6, ticks);
+        assertEquals(1500, broken.size());
+        assertEquals(1500, new java.util.HashSet<>(broken).size());
+    }
+
+    @Test
+    void twoPlayersShareTheBudget() {
+        PlayerMock other = server.addPlayer();
+        player.getInventory().setItemInMainHand(new ItemStack(Material.IRON_PICKAXE));
+        other.getInventory().setItemInMainHand(new ItemStack(Material.IRON_PICKAXE));
+        breaker.setBlocksPerTick(100);
+        breaker.breakAll(player, row(0, 300), BlockBreaker.Options.EFFECT);
+        breaker.breakAll(other, row(2, 300), BlockBreaker.Options.EFFECT);
+        // The two jobs take turns: this tick's budget is spent between them.
+        assertEquals(100, broken.size());
+        breaker.tick();
+        assertEquals(200, broken.size());
+        while (breaker.pending() > 0) {
+            breaker.tick();
+        }
+        assertEquals(600, broken.size());
+    }
+
+    @Test
+    void theRestStopsWhenTheToolIsSwapped() {
+        player.getInventory().setItemInMainHand(new ItemStack(Material.IRON_PICKAXE));
+        breaker.setBlocksPerTick(10);
+        breaker.breakAll(player, row(0, 50), BlockBreaker.Options.EFFECT);
+        player.getInventory().setItemInMainHand(new ItemStack(Material.STICK));
+        breaker.tick();
+        breaker.tick();
+        assertEquals(10, broken.size());
     }
 }

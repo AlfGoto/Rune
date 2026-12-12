@@ -4,7 +4,9 @@ import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import java.util.ArrayDeque;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -27,6 +29,10 @@ import org.bukkit.inventory.ItemStack;
  * <p>The {@link Options} say how: the {@link BreakCause} the breaks are tagged with ({@code EFFECT} by default, so a
  * multi-block effect never starts another), whether the tool loses durability, and whether a block the tool cannot
  * harvest is skipped.
+ *
+ * <p>Per-tick budget (D43): all breaks of the whole server share {@code area.blocks-per-tick} blocks per tick. The
+ * rest waits in a queue and {@link #tick()} (called once per tick) runs it. Jobs take turns block by block, so two
+ * players share the budget. Every block is still broken once, as the player, with all its events.
  */
 public final class BlockBreaker implements Listener {
 
@@ -60,6 +66,17 @@ public final class BlockBreaker implements Listener {
 
     private final Set<UUID> noDurability = new HashSet<>();
 
+    /** One batch of blocks waiting to be broken. */
+    private record Job(Player player, Iterator<Block> blocks, Options options, Predicate<ItemStack> usable) {}
+
+    private final ArrayDeque<Job> queue = new ArrayDeque<>();
+
+    private int blocksPerTick = 256;
+
+    private int left = 256;
+
+    private boolean draining;
+
     /** The production service: breaks with {@link Player#breakBlock}, tools are checked with the Item Registry. */
     public BlockBreaker(Triggers triggers, ItemRegistry items, Predicate<ItemStack> isBroken) {
         this(
@@ -83,6 +100,31 @@ public final class BlockBreaker implements Listener {
         this.breaker = breaker;
         this.usableTool = usableTool;
         this.harvestable = harvestable;
+    }
+
+    /** Sets the server-wide budget (blocks broken per tick, at least 1). */
+    public void setBlocksPerTick(int blocksPerTick) {
+        this.blocksPerTick = Math.max(1, blocksPerTick);
+        this.left = Math.min(left, this.blocksPerTick);
+    }
+
+    /** Starts a new tick: refills the budget and breaks what was waiting. Call once per server tick. */
+    public void tick() {
+        left = blocksPerTick;
+        drain();
+    }
+
+    /** Blocks still waiting for a later tick (all players). */
+    public int pending() {
+        int total = 0;
+        for (Job job : queue) {
+            total += remaining(job);
+        }
+        return total;
+    }
+
+    private static int remaining(Job job) {
+        return job.blocks() instanceof CountingIterator counting ? counting.remaining() : 0;
     }
 
     /**
@@ -121,26 +163,74 @@ public final class BlockBreaker implements Listener {
     }
 
     private void breakAll(Player player, List<Block> blocks, Options options, Predicate<ItemStack> usable) {
-        Runnable action = () -> {
-            for (Block block : blocks) {
-                ItemStack tool = player.getInventory().getItemInMainHand();
-                if (!usable.test(tool)) {
-                    return;
-                }
-                if (block.getType().isAir()) {
-                    continue;
-                }
-                if (options.harvestCheck() && !harvestable.test(block, tool)) {
-                    continue;
-                }
-                breakOne(player, block, options.noDurability());
-            }
-        };
-        if (options.cause() == BreakCause.TOOL) {
-            action.run();
-        } else {
-            triggers.as(options.cause(), action);
+        queue.add(new Job(player, new CountingIterator(blocks), options, usable));
+        drain();
+    }
+
+    /** A list iterator that knows how many blocks are left. */
+    private static final class CountingIterator implements Iterator<Block> {
+        private final List<Block> blocks;
+        private int next;
+
+        CountingIterator(List<Block> blocks) {
+            this.blocks = List.copyOf(blocks);
         }
+
+        int remaining() {
+            return blocks.size() - next;
+        }
+
+        @Override
+        public boolean hasNext() {
+            return next < blocks.size();
+        }
+
+        @Override
+        public Block next() {
+            return blocks.get(next++);
+        }
+    }
+
+    /** Spends the budget left this tick, one block per job in turn. */
+    private void drain() {
+        if (draining) {
+            return; // a break event started another batch: it waits its turn in the queue
+        }
+        draining = true;
+        try {
+            while (left > 0 && !queue.isEmpty()) {
+                Job job = queue.poll();
+                if (step(job)) {
+                    queue.add(job);
+                }
+            }
+        } finally {
+            draining = false;
+        }
+    }
+
+    /** Breaks the next block of the job (skipped blocks cost nothing). True when the job has more to do. */
+    private boolean step(Job job) {
+        Player player = job.player();
+        Options options = job.options();
+        while (job.blocks().hasNext()) {
+            Block block = job.blocks().next();
+            ItemStack tool = player.getInventory().getItemInMainHand();
+            if (!player.isOnline() || !job.usable().test(tool)) {
+                return false; // the tool broke or was swapped, or the player left: the rest stops
+            }
+            if (block.getType().isAir() || options.harvestCheck() && !harvestable.test(block, tool)) {
+                continue;
+            }
+            left--;
+            if (options.cause() == BreakCause.TOOL) {
+                breakOne(player, block, options.noDurability());
+            } else {
+                triggers.as(options.cause(), () -> breakOne(player, block, options.noDurability()));
+            }
+            return job.blocks().hasNext();
+        }
+        return false;
     }
 
     private void breakOne(Player player, Block block, boolean free) {

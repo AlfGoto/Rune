@@ -259,6 +259,10 @@ jobs:
     PODZOL: 0.4
     MYCELIUM: 0.4
     CLAY: 3
+area:
+  # Blocks all area effects (Great Fell, Harvest Moon, Veinminer...) may break per server tick, shared by every player.
+  # The rest runs on the next ticks, every block still counts once. Lower = smoother server, slower big effects.
+  blocks-per-tick: 256
 account:
   level-curve:
     # XP to next Account Level = base * level ^ exponent
