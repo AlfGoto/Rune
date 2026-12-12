@@ -16,7 +16,7 @@ import org.bukkit.inventory.ItemStack;
  * The one place cooldowns live: per player and per key (a Rune id, or {@code trait:<id>} for a Trait). Kept in
  * memory: it resets when the server restarts or the player leaves.
  *
- * <p>{@link #start} and {@link #startAfter} apply the cooldown reduction (Recharge). Where it is read from is one
+ * <p>{@link #start} applies the cooldown reduction (Recharge). Where it is read from is one
  * function given at construction (today the held tool, read through {@code ActiveEffects}; D5 moves it to the
  * player). The "is recharging" message is not built here: {@link #blocked} fires a {@link CooldownBlockedEvent}
  * that Feedback shows.
@@ -40,17 +40,9 @@ public final class CooldownService implements Listener {
 
     /** Starts the cooldown of {@code key}, shortened by the player's reduction. Returns the seconds it lasts. */
     public double start(Player player, String key, double seconds) {
-        return startAfter(player, key, 0, seconds);
-    }
-
-    /**
-     * Starts the cooldown of {@code key} {@code afterSeconds} from now (an effect whose cooldown starts when it ends,
-     * D24). Only {@code seconds} is shortened, not the wait. Returns the seconds the cooldown lasts after that.
-     */
-    public double startAfter(Player player, String key, double afterSeconds, double seconds) {
         double reduced = Cooldowns.reduce(seconds, reductionPercent.applyAsDouble(player));
         if (reduced > 0) {
-            long ready = millis.getAsLong() + Math.round((Math.max(0, afterSeconds) + reduced) * 1000);
+            long ready = millis.getAsLong() + Math.round(reduced * 1000);
             cooldowns.computeIfAbsent(player.getUniqueId(), id -> new HashMap<>()).put(key, ready);
         }
         return reduced;

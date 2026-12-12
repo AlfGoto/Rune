@@ -83,13 +83,6 @@ class CooldownServiceTest {
     }
 
     @Test
-    void startAfterWaitsForTheEffectToEnd() {
-        loadout.install(held, recharge, 5); // 40 %: only the cooldown is shortened, not the effect
-        assertEquals(18, service.startAfter(player, "worm", 10, 30), 1e-9);
-        assertEquals(28, service.remaining(player.getUniqueId(), "worm"), 1e-9);
-    }
-
-    @Test
     void keysAndPlayersAreIndependent() {
         service.start(player, "a", 10);
         assertEquals(0, service.remaining(player.getUniqueId(), "b"), 1e-9);

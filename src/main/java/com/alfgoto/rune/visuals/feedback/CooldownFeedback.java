@@ -22,7 +22,7 @@ public final class CooldownFeedback implements Listener {
                         "rune.feedback.active_cooldown",
                         "%s is recharging: %ss",
                         Component.translatable(item.translationKey(), item.fallbackName()),
-                        Component.text(XpFeedback.format(Math.ceil(event.secondsLeft() * 10) / 10)))
+                        Component.text(XpFeedback.format(Math.ceil(event.secondsLeft() * 10 - 1e-9) / 10)))
                 .color(NamedTextColor.RED)));
     }
 }
