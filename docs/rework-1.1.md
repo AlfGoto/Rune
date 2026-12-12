@@ -47,7 +47,7 @@ Numbers are the line numbers of Alfred's list.
 - 🔜 **14. Sword Runes** (with the sword Job): a sword planted on the ground that hits an area; damage, attack speed, crit Runes.
 
 ### E. Rune system changes
-- ⏳ **4. Recharge becomes a Player Rune** and reduces the cooldown of every Active Rune (all tools).
+- ✅ **4. Recharge becomes a Player Rune** and reduces the cooldown of every Active Rune (all tools). → D5
 - ⏳ **7. Rune transmutation block**: put in 3 different Runes of the same Rarity → get 1 random Rune of that Rarity.
 
 ### F. World
@@ -95,3 +95,8 @@ Numbers are the line numbers of Alfred's list.
 ### D4. Specialist Runes are deleted (item 21, 2026-12-12)
 - Every Specialist variant goes: `<ore>`, `<wood>`, `<crop>`. They add no interesting gameplay.
 - Haste stays as the general speed Rune.
+
+### D5. Recharge is a Player Rune (Q4, 2026-12-12)
+- Recharge fits **`PLAYER` only**. It no longer fits any tool.
+- It cuts the cooldown of **every** Active Rune on every tool, and of every click Trait (Fang Line, Fang Wave, Ore Pull, later ones).
+- Numbers unchanged: −8% per Rank, Max Rank 5, total clamped to 60%. Still applied when a cooldown starts.
