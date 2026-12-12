@@ -1,8 +1,11 @@
 package com.alfgoto.rune.visuals.reveal;
 
+import com.alfgoto.rune.foundations.displays.PrivateDisplays;
+import com.alfgoto.rune.foundations.displays.PrivateDisplaysModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.google.auto.service.AutoService;
+import java.util.Set;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.block.BlockBreakEvent;
@@ -19,11 +22,16 @@ public final class BlockRevealModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        reveal = ctx.provide(BlockReveal.class, new BlockReveal(ctx.plugin()));
+        reveal = ctx.provide(BlockReveal.class, new BlockReveal(ctx.plugin(), ctx.get(PrivateDisplays.class)));
         ctx.listen(new QuitListener(reveal));
         ctx.listen(new BreakListener(reveal));
         ctx.listen(new OreRevealListener(reveal));
         ctx.debug(new RevealDebug(reveal));
+    }
+
+    @Override
+    public Set<Class<? extends RuneModule>> dependsOn() {
+        return Set.of(PrivateDisplaysModule.class);
     }
 
     @Override
