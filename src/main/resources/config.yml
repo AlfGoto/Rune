@@ -417,7 +417,7 @@ runes:
     base: 25
     per-rank: 25
     max-rank: 4
-  # Magnet: radius in blocks around the broken block. Drops there go straight into the inventory.
+  # Magnet: radius in blocks around the first broken block of an area use. Drops there go straight into the inventory.
   magnet:
     base: 2
     per-rank: 2

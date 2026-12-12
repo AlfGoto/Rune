@@ -16,10 +16,10 @@ class BonusGemsListenerTest extends DropTestBase {
 
     private BlockDropItemEvent mine(Block block, double chance, DoubleSupplier random, ItemStack... vanilla) {
         hold(ToolKind.PICKAXE, BonusGemsListener.ID, chance);
-        var listener = new BonusGemsListener(items, loadout, triggers, random);
+        var listener = new BonusGemsListener(items, loadout, random);
         triggers.onBlockBreak(breakEvent(block));
         BlockDropItemEvent event = drops(block, vanilla);
-        listener.onDrops(event);
+        listener.apply(DropContext.of(event, triggers));
         return event;
     }
 

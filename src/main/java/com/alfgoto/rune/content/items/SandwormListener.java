@@ -2,7 +2,7 @@ package com.alfgoto.rune.content.items;
 
 import com.alfgoto.rune.foundations.triggers.ClickType;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
-import com.alfgoto.rune.gameplay.drops.MagnetListener;
+import com.alfgoto.rune.gameplay.drops.DropPipeline;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
@@ -10,9 +10,7 @@ import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.TunnelScan;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
 import org.bukkit.Tag;
@@ -20,10 +18,7 @@ import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.block.BlockDropItemEvent;
-import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
@@ -52,14 +47,14 @@ final class SandwormListener implements Listener {
     private final int riftLength;
     private final double riftCooldownSeconds;
     private final CooldownService cooldowns;
-    /** Players whose tunnel is being dug right now: their drops are pulled to the inventory. */
-    private final Set<UUID> digging = new HashSet<>();
+    private final DropPipeline pipeline;
 
     SandwormListener(
             ItemRegistry items,
             ToolLoadout loadout,
             CooldownService cooldowns,
             BlockBreaker multiBreak,
+            DropPipeline pipeline,
             Predicate<ItemStack> isBroken,
             int length,
             double cooldownSeconds,
@@ -68,6 +63,7 @@ final class SandwormListener implements Listener {
         this.items = items;
         this.loadout = loadout;
         this.multiBreak = multiBreak;
+        this.pipeline = pipeline;
         this.isBroken = isBroken;
         this.length = length;
         this.cooldowns = cooldowns;
@@ -89,11 +85,6 @@ final class SandwormListener implements Listener {
     }
 
     @EventHandler
-    public void onQuit(PlayerQuitEvent event) {
-        digging.remove(event.getPlayer().getUniqueId());
-    }
-
-    @EventHandler
     public void onClick(RuneClickEvent event) {
         ItemStack tool = event.item();
         Player player = event.player();
@@ -110,20 +101,9 @@ final class SandwormListener implements Listener {
         }
         // Recharge applies here too (it was missing: D5).
         cooldowns.start(player, COOLDOWN_KEY, rift ? riftCooldownSeconds : cooldownSeconds);
-        digging.add(player.getUniqueId());
-        try {
-            multiBreak.breakAll(player, tunnel, held -> items.of(held).isPresent() && !isBroken.test(held));
-        } finally {
-            digging.remove(player.getUniqueId());
-        }
-    }
-
-    // After Fortune and Smelt (HIGH), so the changed drops are the ones pulled.
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onDrops(BlockDropItemEvent event) {
-        if (digging.contains(event.getPlayer().getUniqueId())) {
-            MagnetListener.pull(event.getPlayer().getInventory(), event.getItems().iterator(), true);
-        }
+        // The drops of the tunnel go to the inventory (Route stage of the DropPipeline).
+        pipeline.withInventoryRoute(player, () ->
+                multiBreak.breakAll(player, tunnel, held -> items.of(held).isPresent() && !isBroken.test(held)));
     }
 
     /**

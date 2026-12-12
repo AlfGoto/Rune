@@ -12,9 +12,9 @@ import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.Test;
 
 /**
- * The order of the drop effects with every listener the plugin registers (F3 will replace the event priorities
- * with fixed stages, and this test must stay green): Fortune and Smelt, then Triple, then the route. Chances are
- * multiples of 100, so nothing is random.
+ * The order of the drop effects with the real {@link DropPipeline}: the stages fix it (Replace, Multiply, Route),
+ * not event priorities. Fortune and Smelt, then Triple, then the route. Chances are multiples of 100, so nothing is
+ * random.
  */
 class DropOrderTest extends DropTestBase {
 
@@ -30,7 +30,7 @@ class DropOrderTest extends DropTestBase {
 
     /**
      * The Route stage with the Ender Trait: MockBukkit cannot look for items around a block, so the Magnet radius
-     * itself is not testable here (it shares the same listener and priority as the Ender pull).
+     * itself is not testable here (it is the same Route step as the Ender pull).
      */
     @Test
     void theRouteStepTakesTheDropsAfterFortuneSmeltAndTriple() {

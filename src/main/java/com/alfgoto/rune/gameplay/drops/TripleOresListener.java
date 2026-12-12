@@ -1,15 +1,11 @@
 package com.alfgoto.rune.gameplay.drops;
 
-import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import java.util.function.DoubleSupplier;
 import org.bukkit.entity.Item;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockDropItemEvent;
 import org.bukkit.inventory.ItemStack;
 
@@ -18,26 +14,25 @@ import org.bukkit.inventory.ItemStack;
  * The chance is a percent and stacks (Stacking). One roll per block; above 100% it always triples, never more.
  * Ores the player placed are left alone. Runs before Magnet, so the tripled drops are the ones pulled.
  */
-public final class TripleOresListener implements Listener {
+public final class TripleOresListener implements DropPipeline.Step {
 
     /** Effect id: chance in percent that an ore's drops are tripled. */
     public static final String ID = "triple_ores";
 
     private final ItemRegistry items;
     private final ToolLoadout loadout;
-    private final Triggers triggers;
     private final DoubleSupplier random;
 
-    public TripleOresListener(ItemRegistry items, ToolLoadout loadout, Triggers triggers, DoubleSupplier random) {
+    public TripleOresListener(ItemRegistry items, ToolLoadout loadout, DoubleSupplier random) {
         this.items = items;
         this.loadout = loadout;
-        this.triggers = triggers;
         this.random = random;
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onDrops(BlockDropItemEvent event) {
-        boolean multiply = triggers.originOf(event.getBlock()).mayMultiply();
+    @Override
+    public void apply(DropContext context) {
+        BlockDropItemEvent event = context.event();
+        boolean multiply = context.origin().mayMultiply();
         ItemStack tool = event.getPlayer().getInventory().getItemInMainHand();
         if (!multiply || !StoneFamily.isOre(event.getBlockState().getType()) || items.of(tool).isEmpty()) {
             return;
