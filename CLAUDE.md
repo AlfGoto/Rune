@@ -41,7 +41,7 @@ Build only what `docs/` decided or what Alfred asked for in the issue. Never add
 ## Code rules
 
 - **Reuse first:** a break loop, drop change, cooldown, timer, area scan, attribute change, per-player display, Find roll or new Rune always goes through the service in `docs/architecture.md`. If none fits, say what was missing in the PR. When you add a service, add its row there.
-- Balancing numbers go in `config.yml`. Player-facing text goes in language files (English + French), never hardcoded.
+- Balancing numbers go in `src/main/resources/config/<module>.yml` (merged into one `config.yml` at build). Player-facing text goes in language files (English + French), never hardcoded.
 - Adding a feature never edits a shared file (ADR 0004: self-registering modules).
 - Run `./gradlew test` before pushing. **Never wait for CI** (no `gh pr checks --watch`, no sleep loops: the runner is billed while it waits). Push once, at the end.
 
