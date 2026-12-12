@@ -62,6 +62,10 @@ _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, H
 
 **Condition** — A check an Effect makes after its Trigger fires. All Conditions must pass, or the action does not run. A Condition can read the event, the player, the Rank and the value.
 
+**Allay** — A companion that follows a player while at least one of their Allay Runes is active (installed on the player, on worn armor or on the held tool). One Allay per player; it does the effects of all their active Allay Runes, stays within 10 blocks except while doing an action, follows across dimensions, and can never be duplicated or killed for loot (1.1).
+
+**Allay Rune** — A Rune whose effect is done by the Allay (e.g. Collector, Pickaxe Bird). Fits the player, armor or a tool depending on the Rune. Must be strong and visible, never a small passive boost. Has its own Rune look.
+
 **Player Rune** — A Rune installed on the player. Always passive (e.g. Speed, Growth, Shrink). Kept on death. Every Player Rune is player-only: it fits `PLAYER` and never goes in armor (see `docs/player-runes.md`).
 
 **Armor Rune** — A Rune installed in a piece of Rune Armor. Always passive. Only Runes whose Fits name that armor piece can go here; Player Runes (`PLAYER`) never do. Travels with the armor.
@@ -111,6 +115,10 @@ _Avoid_: skill tree (Job Levels never give passive stats)
 **Stone family** — The blocks Ore Sense and Ore Bloom treat as stone: stone, deepslate, granite, diorite, andesite, tuff and netherrack.
 
 **Block Reveal** — A visual that outlines chosen blocks through walls for one player, for a set time. Only that player sees it, and it is removed when the time ends, when the block is broken (any player, any cause, batched in one task per tick), when the player leaves and when the plugin stops. One display per block per player: a second reveal only pushes back the end time. Used by Ore Sense, Bone, Echo, Warden Pickaxe and Worldheart. Test it with `/rune debug reveal <radius>` (outlines ores for 10 seconds).
+
+## World
+
+**Danger Level** (FR: Niveau de danger) — How dangerous a spot is: it grows with the distance from the world spawn (faster in the Nether; the End like the Overworld), plus a night bonus in the Overworld that does not apply underground. Mobs get stronger with it (speed capped at a baby zombie's) and new mob types (pillagers, vindicators, ravagers…) start spawning at set Danger Levels. Never based on the player's progress.
 
 ## Places
 

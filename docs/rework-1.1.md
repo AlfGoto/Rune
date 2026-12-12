@@ -43,7 +43,7 @@ Numbers are the line numbers of Alfred's list.
 - ✅ **10. Ender chest size Player Rune** (→ D28); shrinking drops the items of the lost slots. Maybe hard.
 - ✅ **12. Health bar Rune** (→ D29): see mob/player health above their head.
 - ✅ **15. Rune versions of every vanilla enchantment** (what is missing?). → D17, D18 (tools and armor covered; weapon enchantments come with their Jobs)
-- ⏳ **31. Allay Runes**: one Allay follows the player and takes the effects of all its Runes (damage around it, mines ores…). Player Runes and Tool Runes (bow: shoots where you shoot; sword: carries your sword). Max 10 blocks away, follows across dimensions, can never be duplicated. Own Rune look. Each Job can unlock Allay Runes.
+- ✅ **31. Allay Runes** (→ D34…): one Allay follows the player and takes the effects of all its Runes (damage around it, mines ores…). Player Runes and Tool Runes (bow: shoots where you shoot; sword: carries your sword). Max 10 blocks away, follows across dimensions, can never be duplicated. Own Rune look. Each Job can unlock Allay Runes.
 - 🔜 **14. Sword Runes** (with the sword Job): a sword planted on the ground that hits an area; damage, attack speed, crit Runes.
 
 ### E. Rune system changes
@@ -277,3 +277,40 @@ Numbers are the line numbers of Alfred's list.
 - 🔜 Special mob abilities: later (with Combat).
 - **Caves: no night bonus.** In the Overworld, a mob underground gets the distance boost only (not too strong in caves). "Underground" = small decision (e.g. no sky light where the mob spawns).
 - No more spawns overall (lag).
+
+### D33. Danger Level (Q29, 2026-12-12)
+- **Danger Level** = one number for a spot: distance from the world spawn, × the dimension's curve (Nether steeper, End = Overworld), + a night bonus in the Overworld (not underground). Every mob boost reads it.
+- **Mob stats** grow with it (D32 caps). **New mob types unlock by Danger Level**, one list per dimension: near spawn = vanilla only; farther = some pillagers; very far = vindicators, evokers, ravagers… The table (mob → minimum Danger Level, dimension) lives in config; values = small decision.
+- Admin/test command `/rune danger`: shows the Danger Level where you stand.
+
+### D34. The Allay is in 1.1 (Q30, 2026-12-12)
+- **Full Allay system + a first batch of Allay Runes for the 4 current Jobs** (and general ones) in 1.1.
+- Bow, sword and fishing Allay Runes come with those Jobs (cross-Job mechanics, item 35).
+- Alfred's idea, kept: an Allay Rune that **gives you every item dropped within X blocks of the Allay** ("a lot of potential").
+
+### D35. First Allay Runes and the "never underwhelming" rule (Q31, 2026-12-12)
+- **Rule (Alfred): Allay effects must never be underwhelming.** Players pay Capacity for them. Prefer strong, visible actions ("every 5 s it mines X exposed ores", Rank = X) over small passive boosts. **No mostly-passive Allay Runes.**
+- While doing an action, **the Allay may fly away from the player** (beyond its normal follow distance), then comes back.
+- First batch (names and numbers tunable, all following the rule above):
+
+| Rune | Job | What the Allay does |
+|---|---|---|
+| Collector | general | Gives you every drop within X blocks of the Allay |
+| Guardian | general | Zaps hostile mobs near it, several per volley at higher Ranks |
+| Prospector | Mining | Flies to nearby ores and outlines them through walls |
+| Pickaxe Bird | Mining | **Every 5 s, mines X exposed ores** (ores touching air) near you |
+| Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds (drops collected) |
+| Forester | Woodcutting | Replants saplings from your inventory where you felled trees |
+| Digger | Excavation | Every 5 s, digs X natural shovel blocks near where you dig |
+| Harvester | Farming | **Every 5 s, harvests X mature crops** near it (replants with your seeds) |
+| Gardener | Farming | Every few seconds, grows X nearby crops by one stage (bone meal rule: ×0.25 XP) |
+
+- ❌ **Treasure Nose** (more Find chance) is dropped: not fun, too passive.
+
+### D36. Where Allay Runes go (Q32, 2026-12-12)
+- An Allay Rune fits **the player, an armor piece or a tool, depending on the Rune** (its Fits, like any Rune).
+- **There is one Allay per player.** It appears while at least one Allay Rune is active and leaves when none is: a Player Rune is always active, an Armor Rune while the piece is worn, a Tool Rune while the tool is in the main hand.
+- The Allay does the effects of **all** active Allay Runes at once (one Allay, not one per Rune).
+- Fits of the first batch = small decision. Suggestion: Pickaxe Bird → pickaxe, Leaf Clearer and Forester → axe, Digger → shovel, Harvester and Gardener → hoe, Collector and Guardian → player or armor.
+- Allay Runes have their own Rune look (different from other Runes) so they are easy to spot.
+- From Alfred's list: the Allay stays within 10 blocks (except during an action, D35), follows the player across dimensions, and can never be duplicated, captured or killed for loot.
