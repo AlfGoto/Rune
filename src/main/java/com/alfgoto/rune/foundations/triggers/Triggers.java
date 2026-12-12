@@ -1,13 +1,20 @@
 package com.alfgoto.rune.foundations.triggers;
 
 import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Set;
+import java.util.function.Function;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
+import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import org.bukkit.Server;
+import org.bukkit.block.BlockFace;
+import org.bukkit.block.data.Bisected;
+import org.bukkit.block.data.BlockData;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -33,6 +40,16 @@ public final class Triggers implements Listener {
     private final List<Predicate<ItemStack>> offHandItems = new CopyOnWriteArrayList<>();
     private final List<BiPredicate<Player, ItemStack>> clickUses = new CopyOnWriteArrayList<>();
     private final Map<UUID, Integer> lastClick = new HashMap<>();
+    private static final int MAX_ORIGINS = 512;
+    /** The origin of recent breaks by block. Nested breaks (area effects) cannot overwrite the outer block. */
+    private final Map<Block, BlockOrigin> origins = new LinkedHashMap<>() {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<Block, BlockOrigin> eldest) {
+            return size() > MAX_ORIGINS;
+        }
+    };
+    private Function<Block, Set<BlockTag>> tagSource = block -> Set.of();
+    private BiPredicate<BlockData, Set<BlockTag>> mayMultiply = (data, tags) -> true;
 
     public Triggers(Server server) {
         this.server = server;
@@ -55,7 +72,37 @@ public final class Triggers implements Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBlockBreak(BlockBreakEvent event) {
         ItemStack item = event.getPlayer().getInventory().getItemInMainHand();
-        call(new RuneBlockBreakEvent(event.getPlayer(), event.getBlock(), causeOf(item), item));
+        BlockOrigin origin = snapshot(event.getBlock());
+        origins.put(event.getBlock(), origin);
+        call(new RuneBlockBreakEvent(event.getPlayer(), event.getBlock(), causeOf(item), item, origin));
+    }
+
+    /**
+     * The origin of the block a player just broke. Drop listeners read it in the drop event, which comes after the
+     * break event and after every nested break an area effect made. A block never snapshotted counts as natural.
+     */
+    public BlockOrigin originOf(Block block) {
+        return origins.getOrDefault(block, BlockOrigin.NATURAL);
+    }
+
+    /** Where the tags come from (Block Tracking sets it: Triggers is enabled before it). */
+    public void useTags(Function<Block, Set<BlockTag>> source) {
+        this.tagSource = source;
+    }
+
+    /** The one rule behind {@link BlockOrigin#mayMultiply()} (Jobs sets it: {@code BlockXpRules}). */
+    public void useMayMultiply(BiPredicate<BlockData, Set<BlockTag>> rule) {
+        this.mayMultiply = rule;
+    }
+
+    private BlockOrigin snapshot(Block block) {
+        BlockData data = block.getBlockData();
+        // A two-block plant keeps its tags on the lower half.
+        Block tagged = data instanceof Bisected bisected && bisected.getHalf() == Bisected.Half.TOP
+                ? block.getRelative(BlockFace.DOWN)
+                : block;
+        Set<BlockTag> tags = tagSource.apply(tagged);
+        return new BlockOrigin(tags, mayMultiply.test(data, tags));
     }
 
     /**

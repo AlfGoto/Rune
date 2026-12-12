@@ -16,8 +16,15 @@ public final class RuneBlockBreakEvent extends Event {
     private final Block block;
     private final BreakCause cause;
     private final ItemStack item;
+    private final BlockOrigin origin;
 
+    /** A break of a natural block. */
     public RuneBlockBreakEvent(Player player, Block block, BreakCause cause, ItemStack item) {
+        this(player, block, cause, item, BlockOrigin.NATURAL);
+    }
+
+    public RuneBlockBreakEvent(Player player, Block block, BreakCause cause, ItemStack item, BlockOrigin origin) {
+        this.origin = origin;
         this.player = player;
         this.block = block;
         this.cause = cause;
@@ -39,6 +46,11 @@ public final class RuneBlockBreakEvent extends Event {
     /** The item held in the main hand (air when empty). */
     public ItemStack item() {
         return item;
+    }
+
+    /** How the block came to be, read before Block Tracking cleared its tags. */
+    public BlockOrigin origin() {
+        return origin;
     }
 
     @Override

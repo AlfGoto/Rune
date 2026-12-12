@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
+import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
@@ -55,6 +56,7 @@ abstract class DropTestBase {
     RuneRegistry runes;
     ToolLoadout loadout;
     BlockTracker tracker;
+    Triggers triggers;
     private int tools;
 
     @BeforeEach
@@ -67,6 +69,7 @@ abstract class DropTestBase {
         runes = plugin.context().get(RuneRegistry.class);
         loadout = plugin.context().get(ToolLoadout.class);
         tracker = plugin.context().get(BlockTracker.class);
+        triggers = plugin.context().get(Triggers.class);
         player.teleport(world.getSpawnLocation()); // area breaks refuse blocks of another world
         // MockBukkit has no vanilla furnace recipes: the few Smelt needs.
         smeltRecipe("raw_iron", Material.RAW_IRON, Material.IRON_INGOT);

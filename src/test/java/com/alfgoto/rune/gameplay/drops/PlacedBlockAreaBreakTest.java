@@ -9,7 +9,6 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.event.block.BlockDropItemEvent;
 import org.bukkit.inventory.ItemStack;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 /** D39: an area effect (Tunneler, Sphere Dig, Blast, Tunnel) must not make a placed block count as natural. */
@@ -39,7 +38,6 @@ class PlacedBlockAreaBreakTest extends DropTestBase {
         assertEquals(List.of("STONE x2"), mineWithTunneler(world.getBlockAt(0, 10, 0), false));
     }
 
-    @Disabled("fixed by F2: nested breaks reset placedBreak, so the placed origin counts as natural")
     @Test
     void aPlacedStoneMinedWithAnAreaEffectGetsNoFortuneAndNoSmelt() {
         assertEquals(List.of("COBBLESTONE x1"), mineWithTunneler(world.getBlockAt(0, 10, 0), true));

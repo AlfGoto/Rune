@@ -1,11 +1,11 @@
 package com.alfgoto.rune.gameplay.drops;
 
-import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.blocktracking.BlockTrackingModule;
 import com.alfgoto.rune.foundations.customblocks.CustomBlocks;
 import com.alfgoto.rune.foundations.customblocks.CustomBlocksModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
@@ -32,32 +32,32 @@ public final class DropsModule implements RuneModule {
                 ctx.get(ToolLoadout.class),
                 new Smelting(),
                 () -> ThreadLocalRandom.current().nextDouble(),
-                ctx.get(BlockTracker.class),
+                ctx.get(Triggers.class),
                 block -> customBlocks.at(block).isPresent()));
         ctx.listen(new BonusGemsListener(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),
-                ctx.get(BlockTracker.class),
+                ctx.get(Triggers.class),
                 () -> ThreadLocalRandom.current().nextDouble()));
         ctx.listen(new TripleOresListener(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),
-                ctx.get(BlockTracker.class),
+                ctx.get(Triggers.class),
                 () -> ThreadLocalRandom.current().nextDouble()));
         ctx.listen(new TripleLogsListener(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),
-                ctx.get(BlockTracker.class),
+                ctx.get(Triggers.class),
                 () -> ThreadLocalRandom.current().nextDouble()));
         ctx.listen(new BountifulGourdsListener(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),
-                ctx.get(BlockTracker.class),
+                ctx.get(Triggers.class),
                 () -> ThreadLocalRandom.current().nextDouble()));
         ctx.listen(new DoubleHarvestListener(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),
-                ctx.get(BlockTracker.class),
+                ctx.get(Triggers.class),
                 () -> ThreadLocalRandom.current().nextDouble()));
         ctx.listen(new MagnetListener(ctx.get(ItemRegistry.class), ctx.get(ToolLoadout.class)));
     }
