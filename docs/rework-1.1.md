@@ -41,7 +41,7 @@ Numbers are the line numbers of Alfred's list.
 - ✅ **8. Boomerang on pickaxe and shovel too** (→ D20), with Ranks for range (5 / 6 / 8 / 10, then +2 per Rank, no Max Rank). Never mines a block the tool could not harvest. Later: combo with Multishot (Archery).
 - ✅ **9. One Replant Rune** (→ D21) for trees and crops, taking saplings and seeds from the inventory (always the right ones).
 - ✅ **10. Ender chest size Player Rune** (→ D28); shrinking drops the items of the lost slots. Maybe hard.
-- ⏳ **12. Health bar Rune**: see mob/player health above their head.
+- ✅ **12. Health bar Rune** (→ D29): see mob/player health above their head.
 - ✅ **15. Rune versions of every vanilla enchantment** (what is missing?). → D17, D18 (tools and armor covered; weapon enchantments come with their Jobs)
 - ⏳ **31. Allay Runes**: one Allay follows the player and takes the effects of all its Runes (damage around it, mines ores…). Player Runes and Tool Runes (bow: shoots where you shoot; sword: carries your sword). Max 10 blocks away, follows across dimensions, can never be duplicated. Own Rune look. Each Job can unlock Allay Runes.
 - 🔜 **14. Sword Runes** (with the sword Job): a sword planted on the ground that hits an area; damage, attack speed, crit Runes.
@@ -51,7 +51,7 @@ Numbers are the line numbers of Alfred's list.
 - ✅ **7. Rune transmutation block** (→ D22, D23): put in 3 different Runes of the same Rarity → get 1 random Rune of that Rarity.
 
 ### F. World
-- ⏳ **11. Very hostile nights**: mobs get much, much stronger at night.
+- ✅ **11. Very hostile nights** (→ D30–D33): mobs get much, much stronger at night.
 
 ### G. Platform
 - ⏳ **19. Support as many Minecraft versions as possible** (with Paper?), or else an alert when a new version comes out.
@@ -253,3 +253,27 @@ Numbers are the line numbers of Alfred's list.
 - Alfred wanted no Max Rank **if possible without a custom interface**. A plain chest view stops at 6 rows, so **Max Rank 3** (3 + 3 = 6 rows). More rows would need pages = a custom interface: not now.
 - **The Rune cannot be removed or lowered while the rows it would remove hold items**: the Rune menu refuses with a message ("Empty your ender chest's extra rows first"). Nothing is ever dropped or lost.
 - Name: small decision.
+
+### D29. Health bar Rune (Q25, 2026-12-12)
+- Player Rune, **Uncommon**. Shows a small health line (e.g. `❤ 14 / 20`) above **hostile mobs and players** only (no animals or villagers).
+- **Only the wearer sees it** (per-player display, not the vanilla scoreboard).
+- **Rank = range:** 8 / 16 / 24 / 32 blocks, Max Rank 4. Name: small decision.
+
+### D30. Mob strength scales with distance from spawn (Q26, 2026-12-12)
+- **Not** with the player's Account Level: "mobs that grow with you are not fun". Players must feel they get stronger.
+- Mobs get stronger **the farther they are from the world spawn**.
+- **The Nether scales faster** than the Overworld; **the End scales like the Overworld**.
+- Exact curve = small decision (config). What "stronger" means and when it applies: next questions.
+
+### D31. When the boost applies (Q27, 2026-12-12)
+- The distance boost is **always on, everywhere** (day and night, every dimension).
+- In the **Overworld, night adds an extra boost** on top of the distance boost.
+- Nether and End: distance boost only (no night there); the Nether's curve is steeper (D30).
+
+### D32. What gets stronger (Q28, 2026-12-12)
+- **Stats:** more health, more damage, faster. **Speed is capped**: never faster than a **baby zombie** (the fastest allowed), so it stays playable.
+- **More kinds of mobs** spawn in boosted areas: ravagers, illagers (pillagers, vindicators, evokers…) and other mobs that don't normally spawn there.
+- **No extra reward** (vanilla XP, Caches) for now: it comes with the sword / bow Jobs.
+- 🔜 Special mob abilities: later (with Combat).
+- **Caves: no night bonus.** In the Overworld, a mob underground gets the distance boost only (not too strong in caves). "Underground" = small decision (e.g. no sky light where the mob spawns).
+- No more spawns overall (lag).
