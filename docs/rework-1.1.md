@@ -35,12 +35,12 @@ Numbers are the line numbers of Alfred's list.
 - ✅ **17. Zap Armor Rune** (→ D19): a zap at a nearby enemy (5 blocks) every second, Rank = damage. Fits every piece; 4 pieces = 4 zaps spread over the second, each with its own Rank. Particle animation.
 
 ### D. New Runes and Rune ideas
-- ⏳ **3. Till Rune**: tills a big area at once; Rank raises area and cooldown?
-- ⏳ **5. Earthworm Rune** (shovel, Epic, Active, 4 Ranks): player becomes 1 block tall, double speed (Player speed Runes apply), auto-step like horses. Duration 5 / 10 / 15 s, Rank 4 = toggle. 30 s cooldown after the effect ends. Maybe invisible player + brown blocks to look like a worm. A Relic with the max effect built in?
-- ⏳ **6. No-trample Rune**: Epic, 1 Capacity Cost, jumping on farmland never breaks crops.
+- ✅ **3. Till Rune** (→ D26): tills a big area at once; Rank raises area and cooldown?
+- ✅ **5. Worm Form Rune** (→ D24, D25; was "Earthworm") (shovel, Epic, Active, 4 Ranks): player becomes 1 block tall, double speed (Player speed Runes apply), auto-step like horses. Duration 5 / 10 / 15 s, Rank 4 = toggle. 30 s cooldown after the effect ends. Maybe invisible player + brown blocks to look like a worm. A Relic with the max effect built in?
+- ✅ **6. No-trample Rune** (→ D27): Epic, 1 Capacity Cost, jumping on farmland never breaks crops.
 - ✅ **8. Boomerang on pickaxe and shovel too** (→ D20), with Ranks for range (5 / 6 / 8 / 10, then +2 per Rank, no Max Rank). Never mines a block the tool could not harvest. Later: combo with Multishot (Archery).
 - ✅ **9. One Replant Rune** (→ D21) for trees and crops, taking saplings and seeds from the inventory (always the right ones).
-- ⏳ **10. Ender chest size Player Rune**; shrinking drops the items of the lost slots. Maybe hard.
+- ✅ **10. Ender chest size Player Rune** (→ D28); shrinking drops the items of the lost slots. Maybe hard.
 - ⏳ **12. Health bar Rune**: see mob/player health above their head.
 - ✅ **15. Rune versions of every vanilla enchantment** (what is missing?). → D17, D18 (tools and armor covered; weapon enchantments come with their Jobs)
 - ⏳ **31. Allay Runes**: one Allay follows the player and takes the effects of all its Runes (damage around it, mines ores…). Player Runes and Tool Runes (bow: shoots where you shoot; sword: carries your sword). Max 10 blocks away, follows across dimensions, can never be duplicated. Own Rune look. Each Job can unlock Allay Runes.
@@ -231,3 +231,25 @@ Numbers are the line numbers of Alfred's list.
 - Shovel, **Epic**, Active, **Max Rank 4**: the player becomes **1 block tall**, moves **×2 faster** (multiplies with Player speed Runes such as Swiftness) and gets **auto-step** like a horse. Works anywhere.
 - Duration: Rank 1 = 5 s, 2 = 10 s, 3 = 15 s, **Rank 4 = infinite (toggle on/off)**. Cooldown **30 s, starting when the effect ends**.
 - **God Emperor of Sand** (FR: Dieu-Empereur des sables, a Dune reference): a **shovel Relic** with Worm Form at max (toggle) built in as its Trait. Other stats: small decisions.
+
+### D25. Worm Form: invisible travel mode (Q21, 2026-12-12)
+- While in Worm Form the player is **invisible**, with a **brown block trail and dirt particles** where they move (fake blocks sent to players, never placed in the world).
+- **No attacking and no mining** while in Worm Form: it is a travel and escape mode only.
+
+### D26. Plow Rune (Q22, 2026-12-12)
+- **Plow** (FR: Labour): hoe, **Uncommon**, Active, **Max Rank 4**. Right-click tills every dirt / grass block (what a hoe can till) in a square around the targeted block, **same height only**.
+- Area: 3×3 → 5×5 → 7×7 → 9×9. **Cooldown fixed and short (~3 s)**, it does not grow with Rank.
+- Follows "sneaking = plain tool" (no fire while sneaking).
+
+### D27. Light Step and Capacity Cost overrides (Q23, 2026-12-12)
+- **Light Step** (FR: Pas léger): boots Armor Rune, **Epic**, Max Rank 1. Jumping or landing on farmland never tramples it.
+- **Capacity Cost override:** a Rune can set its own Capacity Cost instead of "Rarity base + 1 per Rank". Light Step costs **1**. Use it only for pure utility Runes that are not strong (Alfred: "just really useful for a farmer").
+
+### Fact (2026-12-12): Rune Caches already drop in every gathering Job
+- Woodcutting, Excavation and Farming Job Actions already roll a Rune Cache, same rule as Mining: chance = **Job XP × 0.05%** (shared `CacheDropListener`, `caches` in config). Low-XP blocks are just rare: dirt ≈ 1/6,700, wheat 1/2,000, oak tree ≈ 1%, while a diamond ore is 1.5%. Drop rates are tuned with item 26.
+
+### D28. Ender chest Rune (Q24, 2026-12-12)
+- Player Rune, **Rare**, **+1 ender chest row per Rank**. Opening an ender chest shows a bigger plain chest view (no Drawn menu); the extra items are stored in the player's data.
+- Alfred wanted no Max Rank **if possible without a custom interface**. A plain chest view stops at 6 rows, so **Max Rank 3** (3 + 3 = 6 rows). More rows would need pages = a custom interface: not now.
+- **The Rune cannot be removed or lowered while the rows it would remove hold items**: the Rune menu refuses with a message ("Empty your ender chest's extra rows first"). Nothing is ever dropped or lost.
+- Name: small decision.

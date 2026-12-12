@@ -86,7 +86,7 @@ _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, H
 
 **Capacity** — Budget limiting which Runes can be installed together. Player Capacity comes from Account Level (capped). A Rune Tool's or Rune Armor's Capacity comes from its Rarity, can be raised or lowered by its Trait, and for Rune Tools grows with Mastery.
 
-**Capacity Cost** — What a Rune consumes from Capacity; depends on its Rarity and Rank.
+**Capacity Cost** — What a Rune consumes from Capacity; depends on its Rarity and Rank, unless the Rune sets its own (an override for pure utility Runes, e.g. Light Step costs 1).
 
 **Mastery** — Extra Capacity a Rune Tool earns through use: +1 each time it performs a set number of valuable Job Actions (e.g. ores mined for a pickaxe, logs for an axe, natural blocks dug for a shovel, crops harvested for a hoe), up to +75% of its base Capacity. Rune Armor has no Mastery.
 
