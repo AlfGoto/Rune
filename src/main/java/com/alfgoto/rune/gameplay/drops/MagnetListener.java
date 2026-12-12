@@ -19,7 +19,7 @@ import org.bukkit.inventory.ItemStack;
 
 /**
  * Magnet: the drops of a block broken with a Rune Tool go straight into the inventory, and so do the dropped items
- * lying within the Magnet radius of the block (Rune Caches and drops of a multi-block break). What does not fit
+ * lying within the Magnet radius of the first block of the area use (Rune Caches and drops of a multi-block break). What does not fit
  * stays on the ground. Items a player threw are left alone.
  */
 public final class MagnetListener implements DropPipeline.Step {
