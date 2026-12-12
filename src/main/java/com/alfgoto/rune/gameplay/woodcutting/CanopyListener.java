@@ -1,12 +1,11 @@
 package com.alfgoto.rune.gameplay.woodcutting;
 
+import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import org.bukkit.Location;
-import org.bukkit.NamespacedKey;
 import org.bukkit.Tag;
 import org.bukkit.attribute.Attribute;
-import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -29,16 +28,18 @@ import org.bukkit.plugin.Plugin;
  */
 final class CanopyListener implements Listener {
 
+    private static final String LAYER = "canopy_stride";
+
     private final Plugin plugin;
     private final ItemRegistry items;
     private final ToolLoadout loadout;
-    private final NamespacedKey key;
+    private final AttributeLayers layers;
 
     CanopyListener(Plugin plugin, ItemRegistry items, ToolLoadout loadout) {
         this.plugin = plugin;
         this.items = items;
         this.loadout = loadout;
-        this.key = new NamespacedKey(plugin, "canopy_stride");
+        this.layers = new AttributeLayers(plugin);
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -83,22 +84,14 @@ final class CanopyListener implements Listener {
     }
 
     private void refresh(Player player, ItemStack tool, Location at) {
-        AttributeInstance speed = player.getAttribute(Attribute.MOVEMENT_SPEED);
-        if (speed == null) {
-            return;
+        double percent = 0;
+        if (tool != null && items.of(tool).isPresent()) {
+            Block below = at.getBlock().getRelative(BlockFace.DOWN);
+            if (Tag.LEAVES.isTagged(below.getType()) || Tag.LOGS.isTagged(below.getType())) {
+                percent = Math.max(0, loadout.total(tool, LeafRules.CANOPY_STRIDE));
+            }
         }
-        speed.removeModifier(key);
-        if (tool == null || items.of(tool).isEmpty()) {
-            return;
-        }
-        Block below = at.getBlock().getRelative(BlockFace.DOWN);
-        if (!Tag.LEAVES.isTagged(below.getType()) && !Tag.LOGS.isTagged(below.getType())) {
-            return;
-        }
-        double percent = loadout.total(tool, LeafRules.CANOPY_STRIDE);
-        if (percent > 0) {
-            speed.addTransientModifier(
-                    new AttributeModifier(key, percent / 100, AttributeModifier.Operation.MULTIPLY_SCALAR_1));
-        }
+        layers.set(
+                player, Attribute.MOVEMENT_SPEED, LAYER, percent / 100, AttributeModifier.Operation.MULTIPLY_SCALAR_1);
     }
 }
