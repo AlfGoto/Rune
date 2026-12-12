@@ -5,6 +5,7 @@ import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.blocktracking.SaplingPlanters;
 import com.alfgoto.rune.foundations.triggers.TreeFelled;
+import com.alfgoto.rune.gameplay.area.Shapes;
 import com.alfgoto.rune.gameplay.quests.QuestAction;
 import com.alfgoto.rune.gameplay.quests.QuestActionEvent;
 import java.util.EnumSet;
@@ -96,14 +97,12 @@ final class TreeQuestListener implements Listener {
         if (!bigTree) {
             return null;
         }
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                Block near = sapling.getRelative(dx, 0, dz);
-                Optional<UUID> planter = planters.get(near);
-                if (planter.isPresent()) {
-                    planters.clear(near);
-                    return server.getPlayer(planter.get());
-                }
+        for (Shapes.Offset offset : Shapes.square(1, Shapes.NO_CAP)) {
+            Block near = offset.of(sapling);
+            Optional<UUID> planter = planters.get(near);
+            if (planter.isPresent()) {
+                planters.clear(near);
+                return server.getPlayer(planter.get());
             }
         }
         return null;

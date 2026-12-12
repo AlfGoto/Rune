@@ -5,6 +5,7 @@ import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.trees.TreeScan;
 import com.alfgoto.rune.foundations.triggers.ClickType;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
+import com.alfgoto.rune.gameplay.area.Shapes;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
@@ -137,34 +138,29 @@ final class FangWaveListener implements Listener {
         Set<Block> done = new HashSet<>();
         Set<Block> out = new LinkedHashSet<>();
         Block center = origin.getBlock();
-        search:
-        for (int dx = -range; dx <= range; dx++) {
-            for (int dz = -range; dz <= range; dz++) {
-                if (!RelicTraits.inCone(direction.getX(), direction.getZ(), dx, dz, range, halfAngle)) {
-                    continue;
-                }
-                for (int dy = -BELOW; dy <= range; dy++) {
-                    Block log = center.getRelative(dx, dy, dz);
-                    if (!Tag.LOGS.isTagged(log.getType())
-                            || tracker.has(log, BlockTag.PLACED)
-                            || !done.add(log)) {
-                        continue;
-                    }
-                    List<Block> logs = scan.scan(log, treeCap);
-                    done.addAll(logs);
-                    // A tree is felled whole or not at all: it is added only if all its blocks fit under the cap.
-                    Set<Block> tree = new LinkedHashSet<>();
-                    tree.add(log);
-                    tree.addAll(logs);
-                    tree.addAll(scan.scanTree(log, treeCap));
-                    Set<Block> extra = new LinkedHashSet<>(tree);
-                    extra.removeAll(out);
-                    if (out.size() + extra.size() > maxBlocks) {
-                        break search;
-                    }
-                    out.addAll(extra);
-                }
+        for (Shapes.Offset offset : Shapes.box(range, BELOW, range, range, Shapes.NO_CAP)) {
+            if (!RelicTraits.inCone(direction.getX(), direction.getZ(), offset.x(), offset.z(), range, halfAngle)) {
+                continue;
             }
+            Block log = offset.of(center);
+            if (!Tag.LOGS.isTagged(log.getType())
+                    || tracker.has(log, BlockTag.PLACED)
+                    || !done.add(log)) {
+                continue;
+            }
+            List<Block> logs = scan.scan(log, treeCap);
+            done.addAll(logs);
+            // A tree is felled whole or not at all: it is added only if all its blocks fit under the cap.
+            Set<Block> tree = new LinkedHashSet<>();
+            tree.add(log);
+            tree.addAll(logs);
+            tree.addAll(scan.scanTree(log, treeCap));
+            Set<Block> extra = new LinkedHashSet<>(tree);
+            extra.removeAll(out);
+            if (out.size() + extra.size() > maxBlocks) {
+                break;
+            }
+            out.addAll(extra);
         }
         return List.copyOf(out);
     }

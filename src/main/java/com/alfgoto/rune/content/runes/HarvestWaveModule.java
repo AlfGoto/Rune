@@ -5,6 +5,7 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.foundations.triggers.TriggersModule;
+import com.alfgoto.rune.gameplay.area.Shapes;
 import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
@@ -113,19 +114,12 @@ public final class HarvestWaveModule implements RuneModule {
     /** The mature crops in a disc of {@code radius} around {@code centre}, {@code height} blocks up and down. */
     public static List<Block> scan(Block centre, int radius, int height, int maxBlocks) {
         List<Block> crops = new ArrayList<>();
-        for (int dx = -radius; dx <= radius; dx++) {
-            for (int dz = -radius; dz <= radius; dz++) {
-                if (dx * dx + dz * dz > radius * radius) {
-                    continue;
-                }
-                for (int dy = -height; dy <= height; dy++) {
-                    Block block = centre.getRelative(dx, dy, dz);
-                    if (AreaHarvest.isMature(block)) {
-                        crops.add(block);
-                        if (crops.size() >= maxBlocks) {
-                            return crops;
-                        }
-                    }
+        for (Shapes.Offset offset : Shapes.cylinder(radius, height, Shapes.NO_CAP)) {
+            Block block = offset.of(centre);
+            if (AreaHarvest.isMature(block)) {
+                crops.add(block);
+                if (crops.size() >= maxBlocks) {
+                    return crops;
                 }
             }
         }

@@ -2,6 +2,7 @@ package com.alfgoto.rune.content.items;
 
 import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
+import com.alfgoto.rune.gameplay.area.Shapes;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
@@ -59,18 +60,13 @@ final class SphereDigListener implements Listener {
     /** The blocks within {@code radius} of {@code origin} that {@code accept} says yes to. Not the origin. */
     static List<Block> sphere(Block origin, int radius, Predicate<Block> accept) {
         List<Block> found = new ArrayList<>();
-        int limit = radius * radius;
-        for (int x = -radius; x <= radius; x++) {
-            for (int y = -radius; y <= radius; y++) {
-                for (int z = -radius; z <= radius; z++) {
-                    if ((x == 0 && y == 0 && z == 0) || x * x + y * y + z * z > limit) {
-                        continue;
-                    }
-                    Block block = origin.getRelative(x, y, z);
-                    if (accept.test(block)) {
-                        found.add(block);
-                    }
-                }
+        for (Shapes.Offset offset : Shapes.sphere(radius, Shapes.NO_CAP)) {
+            if (offset.distanceSquared() == 0) {
+                continue;
+            }
+            Block block = offset.of(origin);
+            if (accept.test(block)) {
+                found.add(block);
             }
         }
         return found;

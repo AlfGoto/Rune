@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.woodcutting;
 
+import com.alfgoto.rune.gameplay.area.Shapes;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,13 +32,11 @@ public final class LeafRules {
         List<Offset> list = new ArrayList<>();
         int max = (int) Math.floor(radius);
         double squared = radius * radius;
-        for (int x = -max; x <= max; x++) {
-            for (int y = -max; y <= max; y++) {
-                for (int z = -max; z <= max; z++) {
-                    if ((x != 0 || y != 0 || z != 0) && x * x + y * y + z * z <= squared) {
-                        list.add(new Offset(x, y, z));
-                    }
-                }
+        // A cube, then the exact distance test: the radius may have a fraction a whole-number sphere would cut.
+        for (Shapes.Offset o : Shapes.cube(max, Shapes.NO_CAP)) {
+            int distance = o.distanceSquared();
+            if (distance != 0 && distance <= squared) {
+                list.add(new Offset(o.x(), o.y(), o.z()));
             }
         }
         return list;

@@ -29,6 +29,26 @@ class ShapesTest {
     }
 
     @Test
+    void boxIsSizedBySidesAndHeights() {
+        List<Offset> box = Shapes.box(1, 1, 3, 2, Shapes.NO_CAP);
+        assertEquals(3 * 5 * 5, box.size());
+        assertTrue(box.contains(new Offset(1, -1, 2)));
+        assertTrue(box.contains(new Offset(-1, 3, -2)));
+        assertFalse(box.contains(new Offset(0, -2, 0)));
+        assertFalse(box.contains(new Offset(0, 4, 0)));
+    }
+
+    @Test
+    void cylinderIsADiscStackedUpAndDown() {
+        List<Offset> cylinder = Shapes.cylinder(2, 1, Shapes.NO_CAP);
+        assertEquals(13 * 3, cylinder.size());
+        assertTrue(cylinder.contains(new Offset(2, 1, 0)));
+        assertFalse(cylinder.contains(new Offset(2, 0, 2)));
+        assertFalse(cylinder.contains(new Offset(0, 2, 0)));
+        assertEquals(new Offset(0, 0, 0), cylinder.get(0));
+    }
+
+    @Test
     void sphereIsRound() {
         List<Offset> sphere = Shapes.sphere(2, Shapes.NO_CAP);
         assertEquals(33, sphere.size());

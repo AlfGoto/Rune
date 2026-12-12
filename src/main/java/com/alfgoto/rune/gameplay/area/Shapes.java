@@ -58,6 +58,34 @@ public final class Shapes {
         return finish(out, cap);
     }
 
+    /** A box: {@code below}/{@code above} blocks under/over the center, {@code radiusX}/{@code radiusZ} to each side. */
+    public static List<Offset> box(int radiusX, int below, int above, int radiusZ, int cap) {
+        List<Offset> out = new ArrayList<>();
+        for (int x = -radiusX; x <= radiusX; x++) {
+            for (int z = -radiusZ; z <= radiusZ; z++) {
+                for (int y = -below; y <= above; y++) {
+                    out.add(new Offset(x, y, z));
+                }
+            }
+        }
+        return finish(out, cap);
+    }
+
+    /** A vertical cylinder: the {@link #disc} of {@code radius}, {@code height} blocks up and down. */
+    public static List<Offset> cylinder(int radius, int height, int cap) {
+        List<Offset> out = new ArrayList<>();
+        for (int x = -radius; x <= radius; x++) {
+            for (int z = -radius; z <= radius; z++) {
+                if (x * x + z * z <= radius * radius) {
+                    for (int y = -height; y <= height; y++) {
+                        out.add(new Offset(x, y, z));
+                    }
+                }
+            }
+        }
+        return finish(out, cap);
+    }
+
     /** A ball: the blocks with {@code x^2 + y^2 + z^2 <= r^2}. */
     public static List<Offset> sphere(int radius, int cap) {
         List<Offset> out = new ArrayList<>();

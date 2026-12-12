@@ -6,6 +6,7 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.foundations.triggers.TriggersModule;
+import com.alfgoto.rune.gameplay.area.Shapes;
 import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
@@ -25,7 +26,6 @@ import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import net.kyori.adventure.text.Component;
@@ -63,26 +63,12 @@ public final class GreatDigModule implements RuneModule {
     /** The shovel blocks within {@code radius} of {@code center} (the centre included), nearest first. */
     static List<Block> sphere(Block center, int radius) {
         List<Block> blocks = new ArrayList<>();
-        int limit = radius * radius;
-        for (int x = -radius; x <= radius; x++) {
-            for (int y = -radius; y <= radius; y++) {
-                for (int z = -radius; z <= radius; z++) {
-                    if (x * x + y * y + z * z > limit) {
-                        continue;
-                    }
-                    Block block = center.getRelative(x, y, z);
-                    if (isDiggable(block)) {
-                        blocks.add(block);
-                    }
-                }
+        for (Shapes.Offset offset : Shapes.sphere(radius, Shapes.NO_CAP)) {
+            Block block = offset.of(center);
+            if (isDiggable(block)) {
+                blocks.add(block);
             }
         }
-        blocks.sort(Comparator.comparingInt((Block b) -> {
-            int dx = b.getX() - center.getX();
-            int dy = b.getY() - center.getY();
-            int dz = b.getZ() - center.getZ();
-            return dx * dx + dy * dy + dz * dz;
-        }));
         return blocks;
     }
 
