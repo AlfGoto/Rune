@@ -265,7 +265,7 @@ VARIANTS = {
         'savanna': 'acacia', 'cherry_grove': 'cherry',
         # Excavation biomes (soul_sand_valley: Soul Sand Valley)
         'beach': 'sand', 'desert': 'red_sand', 'soul_sand_valley': 'soul_sand', 'frozen_peaks': 'packed_ice',
-        # Farming Place (Mushroom Hoe)
+        # Farming Place (the Mushroom Hoe was removed in 1.1, D1)
         'mushroom_fields': 'mushroom_red'},
     'resistance': {'fire': 'flame', 'blast': 'redstone', 'projectile': 'flint', 'fall': 'breeze'},
     'sanctuary': {'forest': 'leaves_green', 'cherry_grove': 'pink_petals', 'pale_garden': 'pale_moss',

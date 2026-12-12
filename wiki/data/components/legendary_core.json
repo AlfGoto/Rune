@@ -65,10 +65,6 @@
       "name": "Crown of the Grove"
     },
     {
-      "id": "demeters_hoe",
-      "name": "Demeter's Hoe"
-    },
-    {
       "id": "dune_stride",
       "name": "Dune Stride"
     },
@@ -91,10 +87,6 @@
     {
       "id": "furrow_step",
       "name": "Furrow Step"
-    },
-    {
-      "id": "gaia_shovel",
-      "name": "Gaia's Shovel"
     },
     {
       "id": "grovewarden",

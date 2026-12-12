@@ -65,13 +65,7 @@ Cornucopia Hoe (config `traits.cornucopia_hoe.extra_percent` = 50): Rare, diamon
 
 Copper Hoe (Farming 4, Upgrade of the Stone Hoe, Runes carry over): Uncommon, stone tier, Capacity 6, `CopperOxidation` like the Copper Pickaxe (300 crops per stage, config `tools.copper`, haste 0 / +10 / +20 / +30%, wax with a honeycomb). Only a Harvest counts (a crop at full growth; bone-meal ×0.25). Recipe (Claude's grid, same shape as the other Copper tools): `CCC` / `HS ` (C = copper ingot, H = Reinforced Handle, S = Stone Hoe).
 
-Jungle Hoe (config `traits.jungle_hoe.extra_percent` = 50): Rare, diamond tier, Capacity 10, Farming 10. Affinity: Jungle (same value as an Affinity Rune at Rank 1; on a hoe it is a chance of +1 crop, not speed) and a 50% chance of one extra cocoa bean or bamboo per harvest (`extra_jungle_crops` Effect, stacks; above 100% gives several). Only a fully grown cocoa pod counts, and a bamboo block the player placed gives nothing extra. Recipe (Claude's grid, same shape as the Amber Shovel): `BBB` / `LGL` / ` D ` (B = bamboo block, L = jungle log, G = Gem Setting, D = diamond).
-
 Reaper's Hoe (Farming 11, Upgrade of the Copper Hoe, Runes carry over): Rare, diamond tier, Capacity 10 −2. Momentum with the shared numbers (`tools.momentum`: up to +50% haste over 10 in a row, resets after 2 s). Only crops and hoe blocks count (not stone). A hoe block = any block in vanilla's hoe tag (`ToolKind.HOE.mineable()`). A break that does not count neither adds to Momentum nor resets it (same as the Breeze Axe with non-log blocks). A crop counts even when unripe: Momentum is speed, not XP. Recipe (Claude's grid, same shape as the Breeze Axe): `BBB` / `DHG` (B = breeze rod, D = diamond, H = Copper Hoe, G = Gem Setting).
-
-Ocean Hoe (built, `OceanHoeModule`): Rare, diamond tier, Capacity 10, Farming 12. Trait: Affinity Ocean (same value as an Affinity Rune at Rank 1, `runes.speed.affinity.per-rank`; on a hoe it is +1 drop chance in the Ocean Place, like every Affinity) and no underwater mining penalty (`no_water_penalty`) while held. The effect `trait_affinity_ocean` is now registered as an Affinity. Recipe (Claude's grid): `KKK` / `PGP` / ` D ` (K = dried kelp block, P = sea pickle, G = Gem Setting, D = diamond).
-
-Desert Hoe (built, `DesertHoeModule`; listener in `gameplay.farming`): Rare, diamond tier, Capacity 10, Farming 13. Trait: the Affinity: Desert effect (Desert + Badlands Place, Rank 1 value, `runes.speed.affinity.per-rank`; on a hoe it gives a **+1 drop chance**, not speed) and **cacti do not hurt**: while it is in the main hand and not Broken, cactus contact damage is cancelled (`cactus_immunity` binding). Recipe grid (Claude's, tunable): `CCC` / `SGS` / ` D ` (C = cactus, S = sandstone, G = Gem Setting, D = diamond).
 
 ## Mastery (decided 2026-12-06, issue #380)
 +1 Capacity every **2,000 crops harvested** with the hoe (those that gave full XP; bone-meal ones count ×0.25), up to +75% of base Capacity. Config `tools.mastery.hoe-actions` (2000). The Gourd Cleaver counts every 500 pumpkins and melons: its own ticket adds its own count (the step is per tool kind in `ToolMastery.actionsPerCapacity`). Code: `ToolMastery.counts` (a hoe counts crops, `FarmingCrops`) and `BlockXpRules.cropMultiplier` (same crop rule as Job XP and the Copper Hoe). Berry right-click Harvests do not count yet (they are not block breaks).
@@ -83,12 +77,13 @@ Players start with the vanilla wooden hoe (no Capacity). First Rune hoes unlock 
 ```
 SPEED   Stone Hoe (C) ─► Copper Hoe (U) ─► Reaper's Hoe (R) ─► Scythe (E, Sweep 3×3 built in)
 YIELD   Flint Hoe (C) ─► Farmer's Hoe (U) ─► Cornucopia Hoe (R) ─► Horn of Plenty (L, Blueprint)
-LANDS   Jungle (R) + Desert (R) + Nether (R) + Ocean (R) + Mushroom (E) ─► Demeter's Hoe (L)
 RELICS  Harvest Moon, Verdant Heart
 FUSED   Harvest Moon + Verdant Heart ─► Eden
 OTHER   Gourd Cleaver (R, axe), Everflow Bucket (E, not a tool)
 ```
-Like every craftable Legendary, Horn of Plenty and Demeter's Hoe keep the bonuses of the Traits they consume, without their drawbacks.
+Like every craftable Legendary, Horn of Plenty keeps the bonuses of the Traits it consumes, without their drawbacks.
+
+**Removed in 1.1 (D1):** the biome hoes (Jungle, Desert, Nether, Ocean, Mushroom), Demeter's Hoe and the LANDS line. The Places stay.
 
 ### List (names, levels, Traits proposed by Claude, tunable)
 | Lvl | Hoe (EN / FR) | Rarity | Tier | Capacity | Trait |
@@ -97,22 +92,15 @@ Like every craftable Legendary, Horn of Plenty and Demeter's Hoe keep the bonuse
 | 2 | Stone Hoe / Houe en pierre | Common | stone | 3 −1 | Faster on hoe blocks and slow crops · less durable |
 | 4 | Copper Hoe / Houe en cuivre | Uncommon | stone | 6 | Oxidation by crops harvested (300 per stage): faster at each stage on hoe blocks and slow crops; wax to lock it |
 | 5 | Farmer's Hoe / Houe du fermier | Uncommon | iron | 6 +2 | Plain, very durable |
-| 10 | Jungle Hoe / Houe de la jungle | Rare | diamond | 10 | Affinity: Jungle; +50% chance of an extra cocoa or bamboo |
 | 11 | Reaper's Hoe / Houe du moissonneur | Rare | diamond | 10 −2 | Momentum: faster per crop or hoe block in a row, resets after 2 s |
 | 12 | Cornucopia Hoe / Houe d'abondance | Rare | diamond | 10 | Pumpkins and melons drop extra |
-| 12 | Ocean Hoe / Houe de l'océan | Rare | diamond | 10 | Affinity: Ocean; no underwater mining penalty |
-| 13 | Desert Hoe / Houe du désert | Rare | diamond | 10 | Affinity: Desert + Badlands; cacti no longer hurt |
-| 14 | Nether Hoe / Houe du Nether | Rare | diamond | 10 | Affinity: Nether; Fire Resistance while held in the Nether |
 | 15 | Gourd Cleaver / Fendoir à courges *(an axe, see below)* | Rare | diamond | 10 | Gourd Vein: breaking a grown pumpkin or melon breaks the connected ones too |
-| 18 | Mushroom Hoe / Houe des champignons | Epic | diamond | 14 | Affinity: Mushroom Fields; Night Vision underground |
 | 20 | Scythe / Faux | Epic | diamond | 14 −3 | Built-in Sweep 3×3 · slower, more durability use; sneaking harvests one block |
 | 22 (Blueprint) | Horn of Plenty / Corne d'abondance | Legendary | diamond | 18 | Keeps Cornucopia's extra drops + Sturdy 95% (no slowness); 20% chance to double a harvest; +20% speed on hoe blocks and slow crops |
-| — | Demeter's Hoe / Houe de Déméter | Legendary | diamond | 18 | Affinity +25% everywhere + every extra of its 5 hoes, always on |
 
 - Horn of Plenty Blueprint: guaranteed at Farming Level 22 (mirrors Briseroc and Elder Axe).
 - Horn of Plenty (built; config `traits.horn_of_plenty`: `sturdy_percent` 95, `double_percent` 20, `speed` 20): keeps Cornucopia's `bountiful_gourds` (same `extra_percent`). `double_harvest` (stacks, above 100 gives several) doubles every drop of a Harvest: a crop at its last stage, or a grown fruit or stack plant the player did not place. Grid (Claude's, tunable): `NBN` / `LHB` / `G  ` (N = netherite block, B = beacon, L = Legendary Core, H = Cornucopia Hoe, G = enchanted golden apple).
 - Affinity Traits on hoes use the Affinity effect for a hoe (see Runes below).
-- Nether Hoe (built, `NetherHoeModule`; listener in `gameplay.farming`): Affinity Nether (hoe rules: +1 drop chance in the Nether Place, same value as an Affinity Rune at Rank 1, `runes.speed.affinity.per-rank`) and Fire Resistance while it is in the main hand, not Broken, and the player is in the Nether dimension (`nether_fire_resistance` binding). The effect is short (`traits.nether_fire_resistance.ticks`, 30), renewed every 10 ticks, and removed at the next check when the item changes or the player leaves. Ours = amplifier 0 and a duration of at most that; a Fire Resistance from a potion is never replaced or removed. Known limit: a potion with 30 ticks (1.5 s) or less left counts as ours, so it can be replaced and then removed on an item switch. Farming 14. Grid (Claude's layout): `WWW` / `BGB` / ` D ` (W = nether wart block, B = blaze rod, G = Gem Setting, D = diamond).
 
 ### Gourd Cleaver (decided by Alfred, 2026-11-29; details proposed by Claude)
 A Rare **axe** of the Farming Job: a Veinminer for pumpkins and melons only.
@@ -159,28 +147,11 @@ Components are shared with every Job (see `mining.md`). **No custom Find items: 
 | Stone Hoe | 2 cobblestone + 1 flint + 2 sticks |
 | Copper Hoe | Stone Hoe + 3 copper ingots + Reinforced Handle |
 | Farmer's Hoe | Flint Hoe + 3 iron ingots + 1 hay bale + Reinforced Handle |
-| Jungle Hoe | 3 bamboo blocks + 2 jungle logs + 1 diamond + Gem Setting |
 | Reaper's Hoe | Copper Hoe + 3 breeze rods + 1 diamond + Gem Setting |
 | Cornucopia Hoe | Farmer's Hoe + 2 melon blocks + 2 pumpkins + 1 diamond + Gem Setting |
-| Ocean Hoe | 3 dried kelp blocks + 2 sea pickles + 1 diamond + Gem Setting |
-| Desert Hoe | 3 cacti + 2 sandstone + 1 diamond + Gem Setting |
-| Nether Hoe | 3 nether wart blocks + 2 blaze rods + 1 diamond + Gem Setting |
-| Mushroom Hoe | 3 red mushroom blocks + 2 Abyssal Plates + 2 diamond blocks + Reinforced Handle (a standalone piece, no Upgrade) |
 | Scythe | Reaper's Hoe + 2 Abyssal Plates + 2 diamond blocks + 1 grindstone |
-| Demeter's Hoe | Jungle + Desert + Nether + Ocean + Mushroom Hoes + Legendary Core + 2 beacons (8 cells: no emerald block, so it fits the grid) |
 | Horn of Plenty (Blueprint) | Cornucopia Hoe + Legendary Core + 2 beacons + 2 netherite blocks + 1 enchanted golden apple |
 | Eden (Fused) | 3×3 grid `NMN` / `CHC` / `BVB`: N = netherite block, M = Harvest Moon, C = Legendary Core, H = heavy core, B = beacon, V = Verdant Heart (trimmed from 12 ingredients to fit 9 cells, decided) |
-
-### Demeter's Hoe details (built, issue #399)
-- `DemetersHoeModule`. Farming Level 18 (the level of its last ingredient, the Mushroom Hoe). Grid (Claude's layout): `JDN` / `BLB` / `OM ` (J Jungle, D Desert, N Nether, O Ocean, M Mushroom Hoe, L Legendary Core, B beacon). All 5 hoes are consumed.
-- Always on, anywhere: Affinity everywhere (`traits.demeters_hoe.affinity`, 25), the Jungle Hoe's extra cocoa/bamboo, no cactus damage, Fire Resistance in the Nether, no underwater penalty, Night Vision underground. No drawbacks (the biome hoes have none).
-- The 5 hoes' listeners read the Trait bindings, so Demeter's Hoe only declares the same bindings; their config values (`jungle_hoe.extra_percent`, etc.) apply to it too.
-
-### Mushroom Hoe details (decided in #390)
-- "Underground" = no sky light at the player's block (no other Trait defines it).
-- Night Vision is renewed every 10 ticks while the hoe is in the main hand and unbroken, and removed on the surface. A longer Night Vision (potion, beacon) is never replaced.
-- The Nether and the End have no sky light, so the hoe gives Night Vision there too (kept on purpose).
-- Recipe grid: `MMM / PDP / DH ` (M red mushroom block, P Abyssal Plate, D diamond block, H Reinforced Handle).
 
 ## Farming Runes
 Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fortune, Magnet, Smelt, Cache Hunter. Silk Touch does not fit hoes (nothing to change on crops). Fortune and Smelt only work on a mature crop (the `placed` check is replaced by the growth rule above). A bone-meal crop (tag `grown-bonemeal`) gets neither, like its ×0.25 XP. Haste speeds up the hoe blocks and slow crops (see Scope). The Gourd Cleaver takes the axe Fits.
@@ -262,7 +233,7 @@ Later: Challenge Quests.
 **Quest rewards built (#410):** a Legendary-tier Farming Quest rolls `rune:quests/farming` in `structure-loot` (Farming 25+, Claude's call, tunable): Harvest Moon 1%, Verdant Heart 1%, Meadow Stride Blueprint 2%. Same rules as the other Jobs.
 
 ## Places added
-Mushroom Fields (`mushroom_fields`) for the Mushroom Hoe's Affinity: **built** (#385), with Affinity: Mushroom Fields (hoe only). Built too: Affinity on a hoe is `SpeedBonuses.registerAffinity` + `HoeAffinityListener` (on a hoe: no speed, +1 drop chance per Rank in the Place, mature crops only, none for bone-meal or young crops). Jungle, Desert + Badlands, Nether and Ocean already exist or come with their Jobs.
+Mushroom Fields (`mushroom_fields`): **built** (#385), with Affinity: Mushroom Fields (hoe only; its Mushroom Hoe was removed in 1.1, D1). Built too: Affinity on a hoe is `SpeedBonuses.registerAffinity` + `HoeAffinityListener` (on a hoe: no speed, +1 drop chance per Rank in the Place, mature crops only, none for bone-meal or young crops). Jungle, Desert + Badlands, Nether and Ocean already exist or come with their Jobs.
 
 ## Textures needed (art direction: `../art-direction.md`)
 Textures are never drawn by hand: each item below is a line in `tools/texture-gen/v3/` plus a re-export. The agent prompt is `../prompts/farming-textures.md`. Strict 16×16, vanilla 26.x hoe template (T-shaped head on the 45° diagonal handle), 1 px dark outline, 3–4 shade ramps, fanciness ladder by Rarity. New palettes to add to `palettes.py`: hay/wheat gold, carrot orange, potato tan, beetroot red, pumpkin orange, melon green + red, berry red, glow-berry yellow, cocoa brown, cane green, cactus green, bamboo green, kelp dark green, nether wart red, mushroom red/brown.
@@ -275,12 +246,9 @@ Textures are never drawn by hand: each item below is a line in `tools/texture-ge
 | `farmers_hoe.png` | Uncommon: iron blade, leather grip, a wheat ear tied to the knot |
 | `reapers_hoe.png` | Rare: long curved sickle-like blade, gold Gem Setting knot with an amber gem |
 | `cornucopia_hoe.png` | Rare: blade with a small pumpkin and melon slice hanging from the knot |
-| `jungle_hoe.png`, `ocean_hoe.png`, `desert_hoe.png`, `nether_hoe.png` | Rare: each has the head tinted with its place palette (jungle leaf green, ocean kelp / prismarine, desert sand + cactus, nether crimson / wart) and a gold Gem Setting |
 | `gourd_cleaver.png` | Rare, axe template: broad cleaver blade, half pumpkin orange and half melon green with a seed notch, gold Gem Setting |
-| `mushroom_hoe.png` | Epic: red cap-and-spots head, dark handle + pommel |
 | `scythe.png` | Epic: long single-bit scythe blade, wide head, dark handle |
 | `horn_of_plenty.png` | Legendary: a golden horn-shaped head overflowing with a crop spray, gold finial, gem pommel |
-| `demeters_hoe.png` | Legendary: five small gem inlays (one per biome hoe) around a golden head, gold filigree |
 | `harvest_moon.png` | Relic: crescent-moon blade, pale gold with a wheat-sheaf pommel |
 | `verdant_heart.png` | Relic: a vine-wrapped green heart pommel with a sprouting head |
 | `eden.png` | Fused Relic: harvest-moon crescent and verdant heart merged, glowing leaf tips |
@@ -304,14 +272,13 @@ Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json` and
 - Job icon: an 8×8 mini iron hoe for the Farming Job (`JOB_SHAPES` in `icons.py`, `Glyphs.JOBS`), used by the XP action bar and the level-up subtitle.
 - Jobs menu: `menu_locked_farming` (grey locked card icon) until the Job is playable.
 - Unlock Tree: the Farming line icon (the Reaper's Hoe model).
-- Blueprint inks: add `horn_of_plenty`, `crown_of_plenty`, `mantle_of_the_harvest`, `meadow_stride`, `furrow_step` to `BLUEPRINTS` in `blueprints.py` (no new art: they are drawn from the item textures above). Demeter's Hoe, the Gourd Cleaver and the Everflow Bucket have no Blueprint.
+- Blueprint inks: add `horn_of_plenty`, `crown_of_plenty`, `mantle_of_the_harvest`, `meadow_stride`, `furrow_step` to `BLUEPRINTS` in `blueprints.py` (no new art: they are drawn from the item textures above). The Gourd Cleaver and the Everflow Bucket have no Blueprint.
 - Bounty: text only on the action bar, no texture.
 
 ## Decided for Alfred (2026-11-29, Claude's calls, tunable)
 - **Speed**: kept on hoes (they mine hoe blocks and slow crops). Affinity stays extra-drop chance, since speed means nothing on instant-break crops.
 - **Replant**: the existing Rune gets the `HOE` Fit (no separate Rune). Built: a mature wheat, carrot, potato, beetroot, nether wart or cocoa broken with a Replant hoe is set back at age 0 one tick later, only where it can stand. It uses one seed from the player's inventory (wheat seeds, carrot, potato, beetroot seeds, nether wart, cocoa beans); with none, nothing is replanted (Alfred's call, 2026-12-06). Creative pays nothing. Cane, cactus, bamboo, kelp and stems keep their base, so nothing to replant.
-- **Mastery** 2,000 crops per +1 Capacity (500 gourds on the Cleaver), the compact-crop recipes and Demeter's Hoe at 8 cells are accepted.
-- **Mushroom Hoe** recipe is a standalone piece.
+- **Mastery** 2,000 crops per +1 Capacity (500 gourds on the Cleaver), and the compact-crop recipes are accepted.
 - **XP values** follow the growth-time table above; berries give one Harvest per regrow.
 - **Bloom limits** (2026-12-06): scan height ±2 blocks (`runes.bloom.height`), cap of 400 crops per click (`runes.bloom.max-blocks`), sugar cane and cactus grow up to 3 tall (`runes.bloom.max-height`). The golden carrot is skipped (it cannot be boosted).
 

@@ -706,11 +706,6 @@
       "level": 10,
       "unlocks": [
         {
-          "id": "jungle_hoe",
-          "kind": "recipe",
-          "name": "Jungle Hoe"
-        },
-        {
           "id": "uncommon",
           "kind": "milestone_cache",
           "name": "Uncommon"
@@ -754,31 +749,6 @@
           "id": "agronomists_boots",
           "kind": "recipe",
           "name": "Agronomist's Boots"
-        },
-        {
-          "id": "ocean_hoe",
-          "kind": "recipe",
-          "name": "Ocean Hoe"
-        }
-      ]
-    },
-    {
-      "level": 13,
-      "unlocks": [
-        {
-          "id": "desert_hoe",
-          "kind": "recipe",
-          "name": "Desert Hoe"
-        }
-      ]
-    },
-    {
-      "level": 14,
-      "unlocks": [
-        {
-          "id": "nether_hoe",
-          "kind": "recipe",
-          "name": "Nether Hoe"
         }
       ]
     },
@@ -819,16 +789,6 @@
           "id": "verdant_boots",
           "kind": "recipe",
           "name": "Verdant Boots"
-        },
-        {
-          "id": "mushroom_hoe",
-          "kind": "recipe",
-          "name": "Mushroom Hoe"
-        },
-        {
-          "id": "demeters_hoe",
-          "kind": "recipe",
-          "name": "Demeter's Hoe"
         }
       ]
     },

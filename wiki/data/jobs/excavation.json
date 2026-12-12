@@ -673,16 +673,6 @@
       ]
     },
     {
-      "level": 6,
-      "unlocks": [
-        {
-          "id": "beach_shovel",
-          "kind": "recipe",
-          "name": "Beach Shovel"
-        }
-      ]
-    },
-    {
       "level": 7,
       "unlocks": [
         {
@@ -720,11 +710,6 @@
     {
       "level": 10,
       "unlocks": [
-        {
-          "id": "amber_shovel",
-          "kind": "recipe",
-          "name": "Amber Shovel"
-        },
         {
           "id": "uncommon",
           "kind": "milestone_cache",
@@ -773,26 +758,6 @@
       ]
     },
     {
-      "level": 13,
-      "unlocks": [
-        {
-          "id": "fulgurite_shovel",
-          "kind": "recipe",
-          "name": "Fulgurite Shovel"
-        }
-      ]
-    },
-    {
-      "level": 14,
-      "unlocks": [
-        {
-          "id": "frost_shovel",
-          "kind": "recipe",
-          "name": "Frost Shovel"
-        }
-      ]
-    },
-    {
       "level": 15,
       "unlocks": [
         {
@@ -829,16 +794,6 @@
           "id": "telluric_boots",
           "kind": "recipe",
           "name": "Telluric Boots"
-        },
-        {
-          "id": "soul_shovel",
-          "kind": "recipe",
-          "name": "Soul Shovel"
-        },
-        {
-          "id": "gaia_shovel",
-          "kind": "recipe",
-          "name": "Gaia's Shovel"
         }
       ]
     },

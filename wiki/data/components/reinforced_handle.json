@@ -34,10 +34,6 @@
   },
   "usedBy": [
     {
-      "id": "beach_shovel",
-      "name": "Beach Shovel"
-    },
-    {
       "id": "bone_pickaxe",
       "name": "Bone Pickaxe"
     },
@@ -76,10 +72,6 @@
     {
       "id": "magnetite_pickaxe",
       "name": "Magnetite Pickaxe"
-    },
-    {
-      "id": "mushroom_hoe",
-      "name": "Mushroom Hoe"
     },
     {
       "id": "orchard_axe",

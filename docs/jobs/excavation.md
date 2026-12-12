@@ -83,11 +83,12 @@ Players start with the vanilla wooden shovel (no Capacity). First Rune shovels u
 STURDY       Flint Spade (C) ─► Ironbound (U) ─► Sapper's (E) ─► Telluric Spade (L, Blueprint)
 SPEED        Stone Spade (C) ─► Copper (U) ─► Sirocco (R) ─► Excavator (E, digs 3×3)
 PROSPECTING  Prospector's (U) ─► Panner's (R) ─► Dowser's (E) ─► Eldorado (L, Blueprint)   (Finds)
-LANDS        Beach (U) + Amber (R) + Fulgurite (R) + Frost (R) + Soul (E) ─► Gaia's Shovel (L)
 RELICS       Sandworm, Tidecarver
 FUSED        Sandworm + Tidecarver ─► Rift
 ```
 Like every craftable Legendary, the line's Legendary keeps the bonuses of the Traits it consumes, without their drawbacks.
+
+**Removed in 1.1 (D1):** the biome shovels (Beach, Amber, Fulgurite, Frost, Soul), Gaia's Shovel and the LANDS line. The Finds (Amber, Fulgurite, Frost Crystal, Crystallized Soul, Seashell…) and the Places stay.
 
 ### List (in progress)
 | Lvl | Shovel (EN / FR) | Rarity | Tier | Capacity | Trait |
@@ -96,23 +97,16 @@ Like every craftable Legendary, the line's Legendary keeps the bonuses of the Tr
 | 5 | Ironbound Shovel / Pelle cerclée de fer | Uncommon | iron | 6 +2 | Plain, very durable |
 | 2 | Stone Spade / Bêche de pierre | Common | stone | 3 −1 | Faster · less durable |
 | 4 | Copper Shovel / Pelle de cuivre | Uncommon | stone | 6 | Oxidation: faster at each stage; wax to lock it |
-| 10 | Amber Shovel / Pelle d'ambre | Rare | diamond | 10 | Affinity: Jungle; poison immunity |
 | 11 | Sirocco Shovel / Pelle du sirocco | Rare | diamond | 10 −2 | Momentum: faster per block in a row, resets after 2 s |
 | 20 | Excavator / Excavatrice | Epic | diamond | 14 −3 | Digs 3×3 · slower, more durability use; sneaking digs one block |
-| 6 | Beach Shovel / Pelle des plages | Uncommon | iron | 6 | Affinity: Beach; Dolphin's Grace in water |
 | 8 | Prospector's Shovel / Pelle de prospecteur | Uncommon | iron | 6 | +50% Find chance (Trait name: "Finds more Finds" / "Trouve plus de Trouvailles") |
 | 12 | Panner's Shovel / Pelle d'orpailleur | Rare | diamond | 10 | Gravel and sand have a chance to drop gold or iron nuggets (blocks broken by an effect like the Excavator roll at `finds.area-multiplier`, ×0.25) |
-| 13 | Fulgurite Shovel / Pelle de fulgurite | Rare | diamond | 10 | Affinity: Desert + Badlands; lightning immunity, faster during thunderstorms |
-| 14 | Frost Shovel / Pelle de givre | Rare | diamond | 10 | Affinity: Frozen Peaks; water freezes under your feet (Frost Walker) |
-| 18 | Soul Shovel / Pelle des âmes | Epic | diamond | 14 | Affinity: Soul Sand Valley; fast and never slowed on soul sand and soul soil |
 | 18 | Sapper's Shovel / Pelle de sapeur | Epic | diamond | 14 +3 | Nearly unbreakable · slow |
 | 22 | Dowser's Shovel / Pelle du sourcier | Epic | diamond | 14 | Every 10 s, nearby blocks (8 blocks) that **will** drop a Find glow (Block Reveal); a block's Find roll is decided in advance so it can be shown |
 | 22 (Blueprint) | Telluric Spade / Pelle tellurique | Legendary | diamond | 18 | Keeps Sturdy 95% (no slowness); 40% chance to triple a Find; +20% digging speed, always on; self-repairs under open sky in daylight |
-
-| 18 | Gaia's Shovel / Pelle de Gaïa | Legendary | diamond | 18 | Affinity +25% everywhere (`traits.gaia_shovel.affinity`) + every extra of its 5 shovels, always on: Dolphin's Grace, poison immunity, lightning immunity, +30% in thunderstorms, Frost Walker, never slowed on soul sand. Level 18 = its last ingredient, the Soul Shovel. Grid `BAF / ELE / SMC` (B Beach, A Amber, F Fulgurite, C Frost, S Soul, L Legendary Core, E beacon, M emerald block). All 5 shovels are consumed. |
 | Blueprint | Eldorado Shovel / Pelle de l'Eldorado | Legendary | diamond | 18 | Keeps the Dowser's glow, stronger (radius 12, every 5 s); gravel and sand drop gold or iron nuggets; +100% Find chance |
 
-- Eldorado recipe: Dowser's Shovel + Legendary Core + 2 beacons + 2 netherite blocks + 3 Raw Nuggets (4 do not fit a 3×3 grid; same trim as the Soul Shovel). Grid `NBN` / `CDB` / `RRR`. Blueprint in desert pyramid chests (3% per chest, Excavation 20+, `structure-loot`).
+- Eldorado recipe: Dowser's Shovel + Legendary Core + 2 beacons + 2 netherite blocks + 3 Raw Nuggets (4 do not fit a 3×3 grid; same trim as the Rift). Grid `NBN` / `CDB` / `RRR`. Blueprint in desert pyramid chests (3% per chest, Excavation 20+, `structure-loot`).
 - **Eldorado built** (`EldoradoShovelModule`, config `traits.eldorado_shovel`: `radius` 12, `interval_seconds` 5, `find_chance_percent` 100): the Dowser's glow with its own radius and scan interval (the `dowsing_interval` binding; a tool without it uses `traits.dowsers_shovel.interval_seconds`), `find_chance` +100%, and the Panner's nuggets (`traits.panners_shovel.nugget_chance_percent`). Test: `/rune give blueprint eldorado_shovel`.
 - Telluric Spade Blueprint: guaranteed at Excavation Level 22 (mirrors Briseroc and Elder Axe).
 
@@ -139,19 +133,9 @@ Full XP and a Cache roll on every block. Sneaking digs one block (decision #310)
 
 **Ironbound Shovel (built, config `traits.ironbound_shovel.durability` = 500)**: Uncommon, iron tier, Capacity 6 +2 (8), plain Trait, 500 durability (iron default 250). Excavation 5. Recipe is an Upgrade (it keeps the Flint Spade's Runes), grid `III` / `HS ` (3 iron ingots, Reinforced Handle, Flint Spade).
 
-**Amber Shovel (built, `AmberShovelModule`; poison listener in `gameplay.excavation`)**: Rare, diamond tier, Capacity 10. Trait: Affinity Jungle (same value as an Affinity Rune at Rank 1, `runes.speed.affinity.per-rank` in `config.yml`) and poison immunity (`poison_immunity` binding): while it is in the main hand and not Broken, Poison cannot be applied and Poison already on the player is removed (checked every 10 ticks). Excavation 10. Grid `AAA` / `LGL` / ` D ` (3 Ambers, 2 jungle logs, Gem Setting, diamond).
-
-**Frost Shovel (built, `FrostShovelModule`; walker in `gameplay.excavation.FrostWalkerListener`)**: Rare, diamond tier, Capacity 10. Trait: Affinity Frozen Peaks (same value as an Affinity Rune at Rank 1, `runes.speed.affinity.per-rank`) and Frost Walker: while it is in the main hand and not Broken, still water under your feet (radius `traits.frost_shovel.radius` = 2) turns into frosted ice, which melts by itself. Sneaking and flying do not freeze. Excavation 14. Grid `FFF` / `PGP` / ` D ` (3 Frost Crystals, 2 packed ice, Gem Setting, diamond).
-
 **Panner's Shovel (built, config `traits.panners_shovel.nugget_chance_percent` = 3)**: Rare, diamond tier, Capacity 10. Trait "Gold Panning" / "Orpaillage": breaking natural gravel, sand or red sand has a 3% chance to drop a gold or iron nugget (50/50). The `nugget_chance` Effect stacks like any other (above 100% gives several). Placed and fluid-made blocks and creative breaks give nothing. Area breaks (Effect breaks like the Excavator) roll at `finds.area-multiplier` (×0.25), like Finds. Excavation 12. Recipe is an Upgrade (it keeps the Prospector's Shovel's Runes), grid `NNN` / `PDG` (3 Raw Nuggets, Prospector's Shovel, diamond, Gem Setting).
 
 **Dowser's Shovel (built, `DowsersShovelModule`, config `traits.dowsers_shovel`: `radius` 8, `interval_seconds` 10, `glow_seconds` 10)**: Epic, diamond tier, Capacity 14. Trait "Dowsing" / "Sourcellerie": every 10 s, natural blocks within 8 blocks (a sphere around the player) that **will** drop a Find glow, through Block Reveal (`OreRevealEvent`; the outline goes away when the block is mined, no duplicates). It peeks at `FindRoll` with the chance a normal dig uses (base × `find_chance` × 1, thunderstorm rule included), so exactly the glowing blocks drop a Find. Placed and fluid-made blocks never glow. Works while the shovel is in the main hand and not Broken. Excavation 22. Recipe is an Upgrade (it keeps the Panner's Shovel's Runes), grid `FFF` / `PLD` / ` D ` (3 Fossils, Panner's Shovel, Echo Lens, 2 diamond blocks; the grid is proposed).
-
-**Beach Shovel (built)**: Uncommon, iron tier, Capacity 6. Excavation 6. Affinity: Beach (same value as an Affinity Rune at Rank 1, `runes.speed.affinity.per-rank`) and Dolphin's Grace in water (the `water_stride` Trait: water does not slow swimming; same Trait as the Mangrove Axe). Both work while the shovel is in the main hand. Grid (Claude's layout): `SNS` / `SES` / `EH ` (S = sand, N = nautilus shell, E = Seashell, H = Reinforced Handle).
-
-**Fulgurite Shovel (built, `FulguriteShovelModule`, config `traits.fulgurite_shovel.thunder_percent` = 30)**: Rare, diamond tier, Capacity 10, Excavation 13. Trait: the Affinity: Desert effect (Desert + Badlands Place, Rank 1 value), **lightning immunity** (no lightning damage and no fire while it is in the main hand and not Broken) and **+30% digging speed while the world has a thunderstorm**. Recipe grid `FFF` / `RDR` / ` G ` (3 Fulgurites, 2 lightning rods, 1 diamond, Gem Setting).
-
-**Soul Shovel (built, `SoulShovelModule`, `SoulStrideTask`)**: Epic, diamond tier, Capacity 14. Trait: Affinity Soul Sand Valley (Rank 1 value, `runes.speed.affinity.per-rank`) and **never slowed on soul sand and soul soil** (`soul_stride` binding: while it is in the main hand and not Broken, standing on soul sand or soul soil sets movement efficiency to 1, checked every 2 ticks). Excavation 18. Grid `SSS` / `PUP` / `DUD` (3 Crystallized Souls, 2 Abyssal Plates, 2 soul sand, 2 diamond blocks; the recipe says 4 soul sand but 11 items do not fit 9 cells, same trim as the Rift).
 
 **Sapper's Shovel (built, config `traits.sappers_shovel`)**: Epic, diamond tier, Capacity 14 +3 (17). Trait: Sturdy 95% (`sturdy_percent`, nearly unbreakable) and 20% slower (`slower_percent`), same numbers as the Heartwood Axe. Excavation 18. Recipe is an Upgrade (it keeps the Ironbound Shovel's Runes), grid `DPD` / `TSP` (2 diamond blocks, 2 Abyssal Plates, totem of undying, Ironbound Shovel).
 
@@ -168,18 +152,12 @@ Components are shared with every Job (see `mining.md`).
 | Stone Spade | 1 cobblestone + 1 flint + 1 stick |
 | Copper | Stone Spade + 3 copper ingots + Reinforced Handle |
 | Ironbound | Flint Spade + 3 iron ingots + Reinforced Handle |
-| Beach | 4 sand + 2 Seashells + 1 nautilus shell + Reinforced Handle |
 | Prospector's | 3 Ancient Bones + 2 gravel + 1 iron ingot + Reinforced Handle (Excavation 8; grid: bones on top, gravel-iron-gravel, handle at the bottom) |
-| Amber | 3 Ambers + 2 jungle logs + 1 diamond + Gem Setting |
-| Fulgurite | 3 Fulgurites + 2 lightning rods + 1 diamond + Gem Setting |
-| Frost | 3 Frost Crystals + 2 packed ice + 1 diamond + Gem Setting |
 | Panner's | Prospector's + 3 Raw Nuggets + 1 diamond + Gem Setting |
 | Sirocco | Copper + 3 breeze rods + 1 diamond + Gem Setting |
 | Sapper's | Ironbound + 2 Abyssal Plates + 2 diamond blocks + 1 totem of undying |
-| Soul | 3 Crystallized Souls + 4 soul sand + 2 Abyssal Plates + 2 diamond blocks (built with 2 soul sand: 4 do not fit a 3×3 grid) |
 | Excavator | Sirocco + 2 Abyssal Plates + 1 sticky piston + 2 diamond blocks |
 | Dowser's | Panner's + 3 Fossils + Echo Lens + 2 diamond blocks |
-| Gaia's | Beach + Amber + Fulgurite + Frost + Soul + Legendary Core + 2 beacons + 1 emerald block |
 | Telluric (Blueprint) | Sapper's + Legendary Core + 2 beacons + 2 netherite blocks + 1 heart of the sea |
 | Eldorado (Blueprint) | Dowser's + Legendary Core + 2 beacons + 2 netherite blocks + 3 Raw Nuggets |
 | Rift (Fused) | Sandworm + Tidecarver + 2 Legendary Cores + 2 netherite blocks + 1 beacon + 1 heavy core + 1 enchanted golden apple (a 3×3 grid has 9 cells) |

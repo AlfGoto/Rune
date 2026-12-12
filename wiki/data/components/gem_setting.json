@@ -46,20 +46,12 @@
       "name": "Agronomist's Leggings"
     },
     {
-      "id": "amber_shovel",
-      "name": "Amber Shovel"
-    },
-    {
       "id": "breeze_axe",
       "name": "Breeze Axe"
     },
     {
       "id": "cornucopia_hoe",
       "name": "Cornucopia Hoe"
-    },
-    {
-      "id": "desert_hoe",
-      "name": "Desert Hoe"
     },
     {
       "id": "drillers_boots",
@@ -76,14 +68,6 @@
     {
       "id": "drillers_leggings",
       "name": "Driller's Leggings"
-    },
-    {
-      "id": "frost_shovel",
-      "name": "Frost Shovel"
-    },
-    {
-      "id": "fulgurite_shovel",
-      "name": "Fulgurite Shovel"
     },
     {
       "id": "geode_pickaxe",
@@ -112,18 +96,6 @@
     {
       "id": "gourd_cleaver",
       "name": "Gourd Cleaver"
-    },
-    {
-      "id": "jungle_hoe",
-      "name": "Jungle Hoe"
-    },
-    {
-      "id": "nether_hoe",
-      "name": "Nether Hoe"
-    },
-    {
-      "id": "ocean_hoe",
-      "name": "Ocean Hoe"
     },
     {
       "id": "panners_shovel",
