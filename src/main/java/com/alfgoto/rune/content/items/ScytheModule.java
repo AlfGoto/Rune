@@ -47,9 +47,9 @@ public final class ScytheModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         var config = ctx.config();
-        double slower = config.traitNumber("scythe", "slower_percent", 20);
-        double extraUse = config.traitNumber("scythe", "extra_durability_percent", 50);
-        int capacity = (int) -config.traitNumber("scythe", "capacity_penalty", 3);
+        double slower = config.traitNumber("scythe", "slower_percent");
+        double extraUse = config.traitNumber("scythe", "extra_durability_percent");
+        int capacity = (int) -config.traitNumber("scythe", "capacity_penalty");
         ctx.get(ItemRegistry.class).register(RuneItem.tool("scythe", Rarity.EPIC, ToolKind.HOE, "scythe",
                 ToolSpec.DEFAULT.withTrait("scythe", capacity,
                         TraitBinding.always(SWEEP, FULL_RANK),

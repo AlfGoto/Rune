@@ -39,7 +39,33 @@ java {
     toolchain.languageVersion = JavaLanguageVersion.of(25)
 }
 
+// config.yml is built from src/main/resources/config/<module>.yml (ADR 0004). The merge tool is also
+// compiled with the tests, so a test can check that a duplicate key fails.
+sourceSets.test { java.srcDir("tools/config-merge") }
+
+val configFragments = layout.projectDirectory.dir("src/main/resources/config")
+val mergedConfigDir = layout.buildDirectory.dir("generated/config")
+val configLauncher = javaToolchains.launcherFor(java.toolchain)
+
 tasks {
+    register<Exec>("mergeConfig") {
+        group = "build"
+        description = "Merges src/main/resources/config/*.yml into config.yml. A key defined twice fails the build."
+        val tool = layout.projectDirectory.file("tools/config-merge/com/alfgoto/rune/build/ConfigMerge.java")
+        val outFile = mergedConfigDir.map { it.file("config.yml") }
+        inputs.dir(configFragments)
+        inputs.file(tool)
+        outputs.file(outFile)
+        doFirst {
+            executable = configLauncher.get().executablePath.asFile.absolutePath
+            args(tool.asFile.absolutePath, outFile.get().asFile.absolutePath, configFragments.asFile.absolutePath)
+        }
+    }
+    processResources {
+        dependsOn("mergeConfig")
+        from(mergedConfigDir)
+        exclude("config/**")
+    }
     test {
         useJUnitPlatform {
             // Tests that enable every module (like the wiki export) leave MockBukkit state behind that breaks

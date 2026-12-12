@@ -1,0 +1,69 @@
+blueprints:
+  # Blueprint given on Job Level up: Job id, then Job Level, then Blueprint id (= the id of the recipe it unlocks).
+  # A Blueprint that is not registered yet is skipped. Using the Blueprint unlocks the recipe for good.
+  milestones:
+    mining:
+      22: briseroc
+    excavation:
+      22: telluric_spade
+    woodcutting:
+      22: elder_axe
+    farming:
+      22: horn_of_plenty
+structure-loot:
+  # Relics and Blueprints added to structure chests (docs/design-decisions.md, Relics). One entry per item:
+  #   table: loot table key of the chest; item: Rune item id (a Relic) or blueprint: Blueprint id (not both)
+  #   chance: chance per generated chest, 0 to 1 (0.01 = 1%); job + min-level: the Job Level the player needs
+  #   structure (optional): the structure key the chest must be inside (e.g. abandoned_camp_pale_garden)
+  # Only players who meet the gate get the item. An item that is not registered yet, or a Blueprint the player
+  # already used, is skipped. Test: /rune debug loot-chest <loot table>
+  - {table: "minecraft:chests/ancient_city", item: warden_pickaxe, chance: 0.01, job: mining, min-level: 25}
+  # Trial Vault: the key is the vault's own loot table (normal and ominous vault), given when the vault opens.
+  - {table: "minecraft:chests/trial_chambers/reward", item: starbreaker, chance: 0.005, job: mining, min-level: 25}
+  - {table: "minecraft:chests/trial_chambers/reward_ominous", item: starbreaker, chance: 0.015, job: mining, min-level: 25}
+  # Legendary Quests: the key is rune:quests/<job id>, rolled once when a Legendary-tier Quest of that Job ends.
+  # Pickaxe Relics only come from Mining Quests.
+  - {table: "rune:quests/mining", item: warden_pickaxe, chance: 0.02, job: mining, min-level: 25}
+  - {table: "rune:quests/mining", item: starbreaker, chance: 0.02, job: mining, min-level: 25}
+  # Tidecarver (Excavation Relic): ocean ruin chests, and Legendary Excavation Quests.
+  - {table: "minecraft:chests/underwater_ruin_small", item: tidecarver, chance: 0.01, job: excavation, min-level: 25}
+  - {table: "minecraft:chests/underwater_ruin_big", item: tidecarver, chance: 0.02, job: excavation, min-level: 25}
+  - {table: "rune:quests/excavation", item: tidecarver, chance: 0.02, job: excavation, min-level: 25}
+  # Eldorado Shovel Blueprint (Excavation Legendary): desert pyramid chests.
+  - {table: "minecraft:chests/desert_pyramid", blueprint: eldorado_shovel, chance: 0.03, job: excavation, min-level: 20}
+  # Legendary Farming Quests (rune:quests/farming): Harvest Moon and Verdant Heart (ultra-rare).
+  - {table: "rune:quests/farming", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "rune:quests/farming", item: verdant_heart, chance: 0.01, job: farming, min-level: 25}
+  # Excavation Relics: desert pyramid chests, and Legendary Excavation Quests (docs/jobs/excavation.md)
+  - {table: "minecraft:chests/desert_pyramid", item: sandworm, chance: 0.02, job: excavation, min-level: 25}
+  - {table: "rune:quests/excavation", item: sandworm, chance: 0.01, job: excavation, min-level: 25}
+  - {table: "minecraft:chests/woodland_mansion", item: timberfall, chance: 0.01, job: woodcutting, min-level: 25}
+  - {table: "minecraft:chests/woodland_mansion", item: evokers_hatchet, chance: 0.01, job: woodcutting, min-level: 25}
+  - {table: "minecraft:chests/buried_treasure", item: motherroot, chance: 0.005, job: woodcutting, min-level: 25}
+  # Abandoned Camps are common, so the odds are tiny. The secret chest is the hidden chest. All 18 camp variants
+  # share the 3 camp tables, so structure: abandoned_camp_pale_garden keeps the Creaking Axe to the Pale Garden camp.
+  - {table: "minecraft:chests/abandoned_camp_secret_chest", item: timberfall, chance: 0.002, job: woodcutting, min-level: 25}
+  - {table: "minecraft:chests/abandoned_camp_secret_chest", item: creaking_axe, chance: 0.002, job: woodcutting, min-level: 25, structure: abandoned_camp_pale_garden}
+  - {table: "minecraft:chests/abandoned_camp_common_chest", item: creaking_axe, chance: 0.0005, job: woodcutting, min-level: 25, structure: abandoned_camp_pale_garden}
+  # Verdant Heart (Farming Relic): jungle temple chests (docs/jobs/farming.md)
+  - {table: "minecraft:chests/jungle_temple", item: verdant_heart, chance: 0.02, job: farming, min-level: 25}
+  # Harvest Moon (Farming Relic): every village chest (16 tables, 1% each)
+  - {table: "minecraft:chests/village/village_plains_house", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_taiga_house", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_savanna_house", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_snowy_house", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_desert_house", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_weaponsmith", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_toolsmith", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_cartographer", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_mason", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_shepherd", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_butcher", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_fletcher", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_fisher", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_tannery", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_temple", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "minecraft:chests/village/village_armorer", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  # Test entries: no vanilla chest uses this key, so only /rune debug loot-chest rune:test_chest gives them.
+  - {table: "rune:test_chest", item: test_item, chance: 1.0, job: mining, min-level: 25}
+  - {table: "rune:test_chest", blueprint: test_blueprint, chance: 1.0, job: mining, min-level: 25}

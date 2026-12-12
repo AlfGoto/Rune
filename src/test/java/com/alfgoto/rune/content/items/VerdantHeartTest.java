@@ -63,13 +63,13 @@ class VerdantHeartTest {
                 plugin.context().get(BrokenToolListener.class),
                 plugin.context().get(BlockTracker.class),
                 plugin.context().get(CustomBlocks.class),
-                (int) config("height", 2),
-                (int) config("max_blocks", 400),
-                (int) config("max_height", 3));
+                (int) config("height"),
+                (int) config("max_blocks"),
+                (int) config("max_height"));
     }
 
-    private double config(String key, double fallback) {
-        return plugin.context().config().traitNumber("verdant_heart", key, fallback);
+    private double config(String key) {
+        return plugin.context().config().traitNumber("verdant_heart", key);
     }
 
     private Block wheat(int x, int z) {

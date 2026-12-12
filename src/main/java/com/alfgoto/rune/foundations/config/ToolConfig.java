@@ -59,58 +59,41 @@ public record ToolConfig(
         hoeAttackSpeedByTier = List.copyOf(hoeAttackSpeedByTier);
     }
 
-    /** Vanilla values (docs/design-decisions.md, Gear): stone/iron/diamond, gold speed, netherite durability. */
+    /** The bundled values. */
     public static ToolConfig defaults() {
-        return new ToolConfig(
-                List.of(4.0, 6.0, 8.0),
-                12.0,
-                List.of(131, 250, 1561),
-                2031,
-                List.of(1, 2, 3, 4, 5),
-                List.of(3, 6, 10, 14, 18),
-                500,
-                1000,
-                2000,
-                5000,
-                0.75,
-                List.of(3.5, 4.5, 5.5),
-                6.5,
-                1.0,
-                1.0,
-                List.of(2.0, 3.0, 4.0));
+        return RuneConfig.defaults().tools();
     }
 
-    /** Reads the {@code tools} section. Bad or missing values are logged and replaced by defaults. */
+    /** Reads the {@code tools} section. Bad or missing values are logged and replaced by the bundled values. */
     public static ToolConfig load(ConfigurationSection section, Logger logger) {
-        ToolConfig d = defaults();
         return new ToolConfig(
-                readNumbers(section, logger, SPEED_BY_TIER, TIER_COUNT, d.speedByTier, false),
-                readNumber(section, logger, EPIC_SPEED, d.epicSpeed),
-                toInts(readNumbers(section, logger, DURABILITY_BY_TIER, TIER_COUNT, toDoubles(d.durabilityByTier), true)),
-                (int) readNumber(section, logger, EPIC_DURABILITY, d.epicDurability),
-                toInts(readNumbers(section, logger, SLOTS_BY_RARITY, RARITY_COUNT, toDoubles(d.slotsByRarity), true)),
-                toInts(readNumbers(
-                        section, logger, CAPACITY_BY_RARITY, RARITY_COUNT, toDoubles(d.capacityByRarity), true)),
-                (int) readNumber(section, logger, PICKAXE_MASTERY_ACTIONS, d.pickaxeMasteryActions),
-                (int) readNumber(section, logger, AXE_MASTERY_ACTIONS, d.axeMasteryActions),
-                (int) readNumber(section, logger, HOE_MASTERY_ACTIONS, d.hoeMasteryActions),
-                (int) readNumber(section, logger, SHOVEL_MASTERY_ACTIONS, d.shovelMasteryActions),
-                Math.min(1.0, readNumber(section, logger, MASTERY_MAX_BONUS, d.masteryMaxBonus)),
-                readNumbers(section, logger, SHOVEL_DAMAGE_BY_TIER, TIER_COUNT, d.shovelDamageByTier, false),
-                readNumber(section, logger, EPIC_SHOVEL_DAMAGE, d.epicShovelDamage),
-                readNumber(section, logger, SHOVEL_ATTACK_SPEED, d.shovelAttackSpeed),
-                readNumber(section, logger, HOE_DAMAGE, d.hoeDamage),
-                readNumbers(section, logger, HOE_ATTACK_SPEED_BY_TIER, TIER_COUNT, d.hoeAttackSpeedByTier, false));
+                readNumbers(section, logger, SPEED_BY_TIER, TIER_COUNT, false),
+                readNumber(section, logger, EPIC_SPEED),
+                toInts(readNumbers(section, logger, DURABILITY_BY_TIER, TIER_COUNT, true)),
+                (int) readNumber(section, logger, EPIC_DURABILITY),
+                toInts(readNumbers(section, logger, SLOTS_BY_RARITY, RARITY_COUNT, true)),
+                toInts(readNumbers(section, logger, CAPACITY_BY_RARITY, RARITY_COUNT, true)),
+                (int) readNumber(section, logger, PICKAXE_MASTERY_ACTIONS),
+                (int) readNumber(section, logger, AXE_MASTERY_ACTIONS),
+                (int) readNumber(section, logger, HOE_MASTERY_ACTIONS),
+                (int) readNumber(section, logger, SHOVEL_MASTERY_ACTIONS),
+                Math.min(1.0, readNumber(section, logger, MASTERY_MAX_BONUS)),
+                readNumbers(section, logger, SHOVEL_DAMAGE_BY_TIER, TIER_COUNT, false),
+                readNumber(section, logger, EPIC_SHOVEL_DAMAGE),
+                readNumber(section, logger, SHOVEL_ATTACK_SPEED),
+                readNumber(section, logger, HOE_DAMAGE),
+                readNumbers(section, logger, HOE_ATTACK_SPEED_BY_TIER, TIER_COUNT, false));
     }
 
-    private static double readNumber(ConfigurationSection s, Logger log, String path, double fallback) {
-        if (!s.contains(path)) {
-            log.severe("Config '" + path + "' is missing. Using default " + fallback + ".");
+    private static double readNumber(ConfigurationSection s, Logger log, String path) {
+        double fallback = BundledConfig.number(path);
+        if (!s.contains(path, true)) {
+            log.severe("Config '" + path + "' is missing. Using the bundled value " + fallback + ".");
             return fallback;
         }
         Object raw = s.get(path);
         if (!(raw instanceof Number n) || !Double.isFinite(n.doubleValue()) || n.doubleValue() <= 0) {
-            log.severe("Config '" + path + "' must be a number greater than 0, got '" + raw + "'. Using default "
+            log.severe("Config '" + path + "' must be a number greater than 0, got '" + raw + "'. Using the bundled value "
                     + fallback + ".");
             return fallback;
         }
@@ -119,15 +102,16 @@ public record ToolConfig(
 
     /** {@code whole}: the numbers must be whole (durability, slots, Capacity). Speeds may have decimals. */
     private static List<Double> readNumbers(
-            ConfigurationSection s, Logger log, String path, int size, List<Double> fallback, boolean whole) {
-        if (!s.contains(path)) {
-            log.severe("Config '" + path + "' is missing. Using default " + fallback + ".");
+            ConfigurationSection s, Logger log, String path, int size, boolean whole) {
+        List<Double> fallback = BundledConfig.numbers(path);
+        if (!s.contains(path, true)) {
+            log.severe("Config '" + path + "' is missing. Using the bundled value " + fallback + ".");
             return fallback;
         }
         List<?> raw = s.getList(path);
         if (raw == null || raw.size() != size) {
             log.severe("Config '" + path + "' must be a list of " + size + " numbers, got '" + s.get(path)
-                    + "'. Using default " + fallback + ".");
+                    + "'. Using the bundled value " + fallback + ".");
             return fallback;
         }
         List<Double> out = new ArrayList<>();
@@ -137,7 +121,7 @@ public record ToolConfig(
                     || n.doubleValue() <= 0
                     || (whole && n.doubleValue() != Math.rint(n.doubleValue()))) {
                 log.severe("Config '" + path + "' must only hold " + (whole ? "whole " : "")
-                        + "numbers greater than 0, got '" + item + "'. Using default " + fallback + ".");
+                        + "numbers greater than 0, got '" + item + "'. Using the bundled value " + fallback + ".");
                 return fallback;
             }
             out.add(n.doubleValue());

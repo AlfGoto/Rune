@@ -131,6 +131,12 @@ class RuneConfigTest {
                     5: common
                   epic-every: 5
                   legendary-every: 25
+                blueprints:
+                  milestones:
+                    mining:
+                      22: briseroc
+                structure-loot:
+                  - {table: "minecraft:chests/ancient_city", item: warden_pickaxe, chance: 0.01, job: mining, min-level: 25}
                 """);
         assertEquals(9, c.speedRunes().efficiencyPerRank());
         assertEquals(4, c.speedRunes().efficiencyMaxRank());
@@ -290,6 +296,12 @@ class RuneConfigTest {
                     5: common
                   epic-every: 5
                   legendary-every: 25
+                blueprints:
+                  milestones:
+                    mining:
+                      22: briseroc
+                structure-loot:
+                  - {table: "minecraft:chests/ancient_city", item: warden_pickaxe, chance: 0.01, job: mining, min-level: 25}
                 """);
         assertEquals(50, c.levelCurveBase());
         assertEquals(1.3, c.levelCurveExponent());
@@ -303,7 +315,7 @@ class RuneConfigTest {
     @Test
     void missingValuesLogAndFallBack() throws Exception {
         RuneConfig c = load("");
-        assertEquals(60, errors.size());
+        assertEquals(62, errors.size()); // 60 values + blueprints + structure-loot
         assertTrue(errors.stream().anyMatch(e -> e.contains("vanilla-overrides.book-cache-rarity")));
         assertEquals(TraitConfig.defaults(), c.traits());
         assertEquals(5, c.playerCapacityBase());
@@ -449,6 +461,12 @@ class RuneConfigTest {
                     5: common
                   epic-every: 5
                   legendary-every: 25
+                blueprints:
+                  milestones:
+                    mining:
+                      22: briseroc
+                structure-loot:
+                  - {table: "minecraft:chests/ancient_city", item: warden_pickaxe, chance: 0.01, job: mining, min-level: 25}
                 """);
         assertEquals(1, errors.size());
         assertEquals(RuneConfig.defaults().questTierMultipliers(), c.questTierMultipliers());

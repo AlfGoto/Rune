@@ -1,0 +1,3 @@
+unlock-tree:
+  # Milestone Caches never end, so the Unlock Tree (advancement screen, L key) shows them up to this Job Level.
+  max-level: 50

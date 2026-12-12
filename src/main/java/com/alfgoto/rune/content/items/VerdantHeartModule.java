@@ -49,11 +49,11 @@ public final class VerdantHeartModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         var config = ctx.config();
-        double radius = config.traitNumber("verdant_heart", "radius", 5);
-        int interval = (int) Math.max(1, config.traitNumber("verdant_heart", "interval_seconds", 10));
-        int height = (int) config.traitNumber("verdant_heart", "height", 2);
-        int maxBlocks = (int) config.traitNumber("verdant_heart", "max_blocks", 400);
-        int maxStack = (int) config.traitNumber("verdant_heart", "max_height", 3);
+        double radius = config.traitNumber("verdant_heart", "radius");
+        int interval = (int) Math.max(1, config.traitNumber("verdant_heart", "interval_seconds"));
+        int height = (int) config.traitNumber("verdant_heart", "height");
+        int maxBlocks = (int) config.traitNumber("verdant_heart", "max_blocks");
+        int maxStack = (int) config.traitNumber("verdant_heart", "max_height");
         ItemRegistry items = ctx.get(ItemRegistry.class);
         items.register(RuneItem.tool("verdant_heart", Rarity.LEGENDARY, ToolKind.HOE, "verdant_heart",
                 ToolSpec.DEFAULT.withTrait("verdant_heart", 0, TraitBinding.always(EFFECT_ID, radius))

@@ -1,0 +1,66 @@
+tools:
+  # Mining speed by Harvest Tier: stone, iron, diamond (vanilla values)
+  speed-by-tier: [4, 6, 8]
+  # Epic and Legendary tools use gold speed whatever their tier
+  epic-speed: 12
+  # Durability by Harvest Tier: stone, iron, diamond (vanilla values)
+  durability-by-tier: [131, 250, 1561]
+  # Epic and Legendary tools use netherite durability whatever their tier
+  epic-durability: 2031
+  # Shovel attack damage by Harvest Tier: stone, iron, diamond (docs/jobs/excavation.md); Epic and Legendary shovels
+  # use epic-shovel-damage. Attack speed is the same for every shovel.
+  shovel-damage-by-tier: [3.5, 4.5, 5.5]
+  epic-shovel-damage: 6.5
+  shovel-attack-speed: 1.0
+  # Hoe attack damage (every hoe) and attack speed by Harvest Tier: stone, iron, diamond (vanilla hoes,
+  # docs/jobs/farming.md); Epic and Legendary hoes use the diamond attack speed.
+  hoe-damage: 1.0
+  hoe-attack-speed-by-tier: [2.0, 3.0, 4.0]
+  # Rune slots by Rarity, lowest first
+  slots-by-rarity: [1, 2, 3, 4, 5]
+  # Capacity by Rarity, lowest first
+  capacity-by-rarity: [3, 6, 10, 14, 18]
+  mastery:
+    # Valuable Job Actions for +1 Capacity: pickaxe = ores mined, axe = logs cut, hoe = crops harvested,
+    # shovel = natural blocks dug (bone-meal-grown ones count x jobs.bonemeal-multiplier).
+    pickaxe-actions: 500
+    axe-actions: 1000
+    hoe-actions: 2000
+    shovel-actions: 5000
+    # Mastery stops at this share of the tool's base Capacity (0.75 = +75%, rounded down)
+    max-bonus: 0.75
+  # Copper Pickaxe and Copper Axe (docs/jobs/mining.md): the tool oxidizes as blocks are broken.
+  # 4 stages (Copper, Exposed, Weathered, Oxidized). Starting values, tuned after playtests.
+  copper:
+    # Blocks broken for one stage
+    blocks-per-stage: 300
+    # Efficiency in % at the last stage: 0, +10, +20, +30% across the stages
+    speed: 30
+  # Redstone Pickaxe, Breeze Axe, Reaper's Hoe and Sirocco Shovel: faster per block in a row (a log for the axe, a crop or hoe block for the hoe)
+  momentum:
+    # Efficiency in % at full Momentum (+5% per block with 10 blocks)
+    speed: 50
+    # Blocks in a row at full Momentum
+    max-blocks: 10
+    # Seconds between two breaks before Momentum resets
+    reset-seconds: 2
+    # Capacity added to the Redstone Pickaxe, Breeze Axe, Reaper's Hoe and Sirocco Shovel (negative: a drawback)
+    capacity-modifier: -2
+armor:
+  # Rune Armor follows vanilla by Rarity: Common = leather, Uncommon = chainmail, Rare = iron,
+  # Epic = diamond, Legendary = netherite. Each list is lowest Rarity first.
+  # Slots and Capacity are the ones of tools.slots-by-rarity and tools.capacity-by-rarity.
+  # Protection (armor points) by piece
+  defense:
+    helmet: [1, 2, 2, 3, 3]
+    chestplate: [3, 5, 6, 8, 8]
+    leggings: [2, 4, 5, 6, 6]
+    boots: [1, 1, 2, 3, 3]
+  # Durability by piece
+  durability:
+    helmet: [55, 165, 165, 363, 407]
+    chestplate: [80, 240, 240, 528, 592]
+    leggings: [75, 225, 225, 495, 555]
+    boots: [65, 195, 195, 429, 481]
+  # Armor toughness of each piece
+  toughness-by-rarity: [0, 0, 0, 2, 3]

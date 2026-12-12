@@ -1,0 +1,263 @@
+runes:
+  # Value of a Rune = base + per-rank * (Rank - 1), from docs/jobs/mining.md. Chances are in percent
+  # (100 = guaranteed). Silk Touch is on/off. max-rank is the highest Rank when ranking up.
+  fortune:
+    base: 15
+    per-rank: 15
+    max-rank: 3
+  smelt:
+    base: 25
+    per-rank: 25
+    max-rank: 3
+  silk_touch:
+    base: 1
+    per-rank: 0
+    max-rank: 1
+  # Unbreaking: % less durability use (each point of damage is spared with this chance, capped at 100).
+  unbreaking:
+    base: 25
+    per-rank: 25
+    max-rank: 4
+  # Magnet: radius in blocks around the first broken block of an area use. Drops there go straight into the inventory.
+  magnet:
+    base: 2
+    per-rank: 2
+    max-rank: 3
+  # Cache Hunter: % more Rune Cache chance (relative: 15 turns a 2% chance into 2.3%).
+  cache_hunter:
+    base: 15
+    per-rank: 15
+    max-rank: 3
+  # Recharge: % shorter cooldown for the active skills of its tool (Active Runes and click Traits). The total
+  # from all sources is capped at 60% in code (Cooldowns.MAX_PERCENT).
+  recharge:
+    base: 8
+    per-rank: 8
+    max-rank: 5
+  # Mending: durability repaired per vanilla XP point picked up, on the tool in hand and worn armor (never a
+  # Broken item).
+  mending:
+    base: 2
+    per-rank: 1
+    max-rank: 3
+  # Renewal: durability repaired every `seconds` seconds, on the tool in hand and worn armor (never a Broken item).
+  renewal:
+    base: 1
+    per-rank: 1
+    max-rank: 5
+    seconds: 10
+  # Deepstride: no Max Rank. The value is the depth line (Y): Rank 1 = below Y 0, each Rank moves it up by
+  # per-rank. speed = % mining speed below the line.
+  deepstride:
+    base: 0
+    per-rank: 16
+    speed: 20
+  # Ore Sense: chance (%) that breaking a stone-family block outlines ores in a cube of radius blocks each way (so 8 = 17x17x17) for seconds.
+  ore_sense:
+    base: 5
+    per-rank: 5
+    max-rank: 3
+    radius: 8
+    seconds: 5
+  # Ore Bloom: chance (%) that mining an ore turns a neighbouring stone-family block into that ore.
+  ore_bloom:
+    base: 8
+    per-rank: 8
+    max-rank: 5
+  # Veinminer: the most blocks one mining breaks (the first included). Rank 1 = base, then times ratio each
+  # Rank: 8 / 16 / 32.
+  veinminer:
+    base: 8
+    ratio: 2
+    max-rank: 3
+  # Treefeller: the most blocks one felling breaks (the first included, logs and canopy together). Rank 1 = base,
+  # then times ratio each Rank: 16 / 32 / 64.
+  treefeller:
+    base: 16
+    ratio: 2
+    max-rank: 3
+  # Tunnel (Excavation): Rank 1 digs 1x2, Rank 2 2x2, Rank 3 3x3 (the shapes are fixed in code; max 3).
+  tunnel:
+    max-rank: 3
+  # Sweep (Farming): Rank 1 harvests a 2x2, Rank 2 3x3, Rank 3 4x4, Rank 4 5x5 (the shapes are fixed in code; max 4).
+  sweep:
+    max-rank: 4
+  # Woodcutting Runes (docs/jobs/woodcutting.md). Starting values, tuned after playtests.
+  # Leaf Fall: radius in blocks (2 / 4 / 6)
+  leaf_fall:
+    base: 2
+    per-rank: 2
+    max-rank: 3
+  # Orchard: % extra apple and sapling rolls from leaves
+  orchard:
+    base: 10
+    per-rank: 10
+    max-rank: 3
+  # Canopy Stride: % move speed on leaves and logs. No Max Rank.
+  canopy_stride:
+    base: 10
+    per-rank: 10
+  # General Player Runes (docs/player-runes.md). Value = base + per-rank x (Rank - 1).
+  # Vitality: extra max health in HP (2 HP = 1 heart).
+  vitality:
+    base: 2
+    per-rank: 2
+    max-rank: 5
+  # Aegis: max absorption in HP (2 HP = 1 heart), base + per-rank x (Rank - 1). Every delay seconds it adds
+  # 1 heart up to the max: delay = delay-base + delay-per-rank x (Rank - 1), never below delay-min (seconds).
+  aegis:
+    base: 2
+    per-rank: 2
+    max-rank: 7
+    delay-base: 10
+    delay-per-rank: -1
+    delay-min: 4
+  # Protections (Fire, Blast, Projectile Protection, Feather Falling): % less damage of one type. The total of a type is capped at 80% in code.
+  fire_protection:
+    base: 8
+    per-rank: 8
+    max-rank: 5
+  blast_protection:
+    base: 8
+    per-rank: 8
+    max-rank: 5
+  projectile_protection:
+    base: 8
+    per-rank: 8
+    max-rank: 5
+  feather_falling:
+    base: 8
+    per-rank: 8
+    max-rank: 5
+  # Swiftness: % faster movement.
+  swiftness:
+    base: 5
+    per-rank: 5
+    max-rank: 5
+  # Growth / Shrink: % bigger / smaller player (Attribute.SCALE). Shrink is stored as a positive number (-10% at Rank 1).
+  # Total = Growth - Shrink, clamped in code to -90% .. +1500% (scale 0.1 .. 16). Growth max-rank 150 reaches x16.
+  growth:
+    base: 10
+    per-rank: 10
+    max-rank: 150
+  shrink:
+    base: 10
+    per-rank: 10
+    max-rank: 9
+  # Double Jump: value = jumps in the air. upward = vertical speed of a jump (a normal jump is 0.42);
+  # horizontal-boost = share of the current horizontal speed added on a jump (0.15 = 15% more).
+  double_jump:
+    base: 1
+    per-rank: 0
+    max-rank: 1
+    upward: 0.5
+    horizontal-boost: 0.15
+  # Replant: on/off (Max Rank 1). Axe: plants a sapling where a Felled Tree stood. Hoe: replants a harvested crop, using one seed from the inventory.
+  replant:
+    base: 1
+    per-rank: 0
+    max-rank: 1
+  # Tree Dash (Active): range in blocks (8 / 12 / 16), cooldown in seconds. The dash pushes the player
+  # speed-per-block per block of distance, up to max-speed.
+  tree_dash:
+    base: 8
+    per-rank: 4
+    max-rank: 3
+    cooldown: 10
+    speed-per-block: 0.2
+    max-speed: 2.5
+    # Minimum upward push: lifts the player off the ground so ground friction does not stop the dash short.
+    lift: 0.4
+    # How far (blocks) the click looks for a log, to tell "out of range" from "not looking at a log".
+    look-reach: 64
+  # Boomerang (Active): range in blocks (12 / 16 / 20). No cooldown: it is thrown again once the axe is back.
+  boomerang:
+    base: 12
+    per-rank: 4
+    max-rank: 3
+  # Great Dig (Active, shovel): sphere radius in blocks (2 / 3 / 4), cooldown in seconds (45 / 30 / 15). reach: how far
+  # (blocks) the click looks for the block to dig. No shovel block in sight: no cooldown.
+  great_dig:
+    base: 2
+    per-rank: 1
+    max-rank: 3
+    cooldown: 45
+    cooldown-per-rank: -15
+    reach: 6
+  # Prospector (shovel): % added to every Find chance per Rank (15 / 30 / 45). Stacks with the Prospector's Shovel
+  # Trait (traits.prospectors_shovel.find_chance_percent) by adding up.
+  prospector:
+    base: 15
+    per-rank: 15
+    max-rank: 3
+  # Great Fell (Active): radius in blocks (6 / 9 / 12), cooldown in seconds (60 / 40 / 20). tree-cap: most blocks
+  # per tree (logs and canopy); max-blocks: most blocks one use breaks, so a huge forest cannot freeze the server.
+  great_fell:
+    base: 6
+    per-rank: 3
+    max-rank: 3
+    cooldown: 60
+    cooldown-per-rank: -20
+    tree-cap: 200
+    max-blocks: 600
+  # Ore Dash (Active): range in blocks (8 / 12 / 16), cooldown in seconds. It dashes to the ore the player looks at
+  # (like Tree Dash: one ray trace, no scan), with a stronger push than Tree Dash. No ore in sight: no cooldown.
+  ore_dash:
+    base: 8
+    per-rank: 4
+    max-rank: 3
+    cooldown: 10
+    speed-per-block: 0.3
+    max-speed: 3.0
+    lift: 0.5
+  # Dig Dash (Active, shovel): range in blocks (8 / 12 / 16), cooldown in seconds. It dashes to the shovel block the
+  # player looks at (like Ore Dash: one ray trace, no scan). No shovel block in sight: no cooldown.
+  dig_dash:
+    base: 8
+    per-rank: 4
+    max-rank: 3
+    cooldown: 20
+    speed-per-block: 0.3
+    max-speed: 3.0
+    lift: 0.5
+  # Bloom (Active, hoe): radius in blocks (3 / 5 / 7). The click grows every crop in the disc by one stage (cane and
+  # cactus gain one block, up to 3 tall). height: blocks searched up and down; max-blocks: most crops one use grows.
+  # Cooldown in seconds: 60 / 45 / 30. Nothing to grow: no cooldown. Grown crops are tagged like bone meal.
+  bloom:
+    base: 3
+    per-rank: 2
+    max-rank: 3
+    cooldown: 60
+    cooldown-per-rank: -15
+    height: 2
+    max-blocks: 400
+    max-height: 3
+  # Harvest Wave (Active, hoe): radius in blocks (5 / 7 / 9). The click harvests every mature crop in the disc
+  # (same area rules as Sweep). height: blocks searched up and down; max-blocks: most crops one use harvests.
+  # Cooldown in seconds: 25 / 18.75 / 12.5. Nothing to harvest: no cooldown.
+  harvest_wave:
+    base: 5
+    per-rank: 2
+    max-rank: 3
+    cooldown: 25
+    cooldown-per-rank: -6.25
+    height: 2
+    max-blocks: 1000
+  # Blast Mine (Active): the click opens a window of armed-seconds. Every pickaxe block mined in the window also
+  # breaks a 3x3 square around it. Cooldown in seconds (from the click): 30 / 20 / 10.
+  blast_mine:
+    max-rank: 3
+    cooldown: 30
+    cooldown-per-rank: -10
+    armed-seconds: 3
+  # Great Blast (Active): same window, a 3x3x3 cube. Cooldown 60 / 40 / 20.
+  great_blast:
+    max-rank: 3
+    cooldown: 60
+    cooldown-per-rank: -20
+    armed-seconds: 3
+  speed:
+    # Mining speed Runes (docs/jobs/mining.md): % speed per Rank and Max Rank
+    efficiency:
+      per-rank: 8
+      max-rank: 5

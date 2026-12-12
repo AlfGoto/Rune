@@ -41,11 +41,11 @@ public final class SandwormModule implements RuneModule {
     public void enable(RuneContext ctx) {
         RuneConfig config = ctx.config();
         ItemRegistry items = ctx.get(ItemRegistry.class);
-        int length = (int) config.traitNumber("sandworm", "length", 16);
-        double cooldown = config.traitNumber("sandworm", "cooldown_seconds", 20);
-        int riftLength = (int) config.traitNumber("rift", "length", 24);
-        double riftCooldown = config.traitNumber("rift", "cooldown_seconds", 20);
-        double radius = config.traitNumber("tidecarver", "radius", 2);
+        int length = (int) config.traitNumber("sandworm", "length");
+        double cooldown = config.traitNumber("sandworm", "cooldown_seconds");
+        int riftLength = (int) config.traitNumber("rift", "length");
+        double riftCooldown = config.traitNumber("rift", "cooldown_seconds");
+        double radius = config.traitNumber("tidecarver", "radius");
         items.register(RuneItem.tool("sandworm", Rarity.LEGENDARY, ToolKind.SHOVEL, "sandworm",
                 ToolSpec.DEFAULT.withTrait("sandworm", 0,
                         TraitBinding.always(SandwormListener.EFFECT_ID, 1) /* on/off flag */)

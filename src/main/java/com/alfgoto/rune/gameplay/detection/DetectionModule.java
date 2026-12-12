@@ -40,8 +40,8 @@ public final class DetectionModule implements RuneModule {
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),
                 ctx.get(BrokenToolListener.class)::isBroken,
-                (int) ctx.config().traitNumber("warden_pickaxe", "seconds", 8));
-        int sonarTicks = (int) Math.max(1, ctx.config().traitNumber("warden_pickaxe", "interval-seconds", 10)) * 20;
+                (int) ctx.config().traitNumber("warden_pickaxe", "seconds"));
+        int sonarTicks = (int) Math.max(1, ctx.config().traitNumber("warden_pickaxe", "interval-seconds")) * 20;
         sonarTask = ctx.plugin()
                 .getServer()
                 .getScheduler()
@@ -56,8 +56,8 @@ public final class DetectionModule implements RuneModule {
         ctx.listen(new OrePing(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),
-                (int) ctx.config().traitNumber("worldheart", "seconds", 8),
-                (int) ctx.config().traitNumber("worldheart", "max-ores", 64)));
+                (int) ctx.config().traitNumber("worldheart", "seconds"),
+                (int) ctx.config().traitNumber("worldheart", "max-ores")));
         BrokenToolListener brokenTools = ctx.get(BrokenToolListener.class);
         ItemRegistry itemRegistry = ctx.get(ItemRegistry.class);
         ToolLoadout toolLoadout = ctx.get(ToolLoadout.class);
@@ -73,8 +73,8 @@ public final class DetectionModule implements RuneModule {
                 ctx.get(BlockBreaker.class),
                 ctx.get(DropPipeline.class),
                 ctx.get(BrokenToolListener.class)::isBroken,
-                ctx.config().traitNumber("worldheart", "cooldown-seconds", 5),
-                (int) ctx.config().traitNumber("worldheart", "max-ores", 64)));
+                ctx.config().traitNumber("worldheart", "cooldown-seconds"),
+                (int) ctx.config().traitNumber("worldheart", "max-ores")));
     }
 
     @Override

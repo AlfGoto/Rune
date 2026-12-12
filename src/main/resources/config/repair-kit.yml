@@ -1,0 +1,5 @@
+repair-kit:
+  # Share of max durability one Repair Kit restores at the anvil (0.25 = 25%)
+  restore-fraction: 0.25
+  # Vanilla XP levels one Repair Kit costs. No prior-work penalty: the cost never grows.
+  levels-per-kit: 1

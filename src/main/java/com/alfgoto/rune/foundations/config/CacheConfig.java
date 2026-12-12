@@ -37,46 +37,55 @@ public record CacheConfig(
         milestones = Map.copyOf(milestones);
     }
 
+    /** The bundled values. */
     public static CacheConfig defaults() {
-        return new CacheConfig(
-                0.05,
-                Map.of(5, "common", 10, "uncommon", 15, "rare", 20, "rare", 25, "epic", 30, "epic"),
-                5,
-                25,
-                "common");
+        return RuneConfig.defaults().caches();
     }
 
-    /** Reads the {@code caches} section. Bad or missing values are logged and replaced by defaults. */
+    /** Reads the {@code caches} section. Bad or missing values are logged and replaced by the bundled values. */
     public static CacheConfig load(ConfigurationSection section, Logger logger) {
-        CacheConfig d = defaults();
         return new CacheConfig(
-                number(section, logger, DROP_PERCENT_PER_XP, d.dropPercentPerXp, false),
-                readMilestones(section, logger, d.milestones),
-                (int) number(section, logger, EPIC_EVERY, d.epicEvery, true),
-                (int) number(section, logger, LEGENDARY_EVERY, d.legendaryEvery, true),
-                readRarity(section, logger, d.dropRarity));
+                number(section, logger, DROP_PERCENT_PER_XP, false),
+                readMilestones(section, logger),
+                (int) number(section, logger, EPIC_EVERY, true),
+                (int) number(section, logger, LEGENDARY_EVERY, true),
+                readRarity(section, logger));
     }
 
-    private static String readRarity(ConfigurationSection s, Logger log, String fallback) {
+    private static String readRarity(ConfigurationSection s, Logger log) {
+        String fallback = BundledConfig.string(DROP_RARITY);
         if (!s.contains(DROP_RARITY)) {
-            log.severe("Config '" + DROP_RARITY + "' is missing. Using default " + fallback + ".");
+            log.severe("Config '" + DROP_RARITY + "' is missing. Using the bundled value " + fallback + ".");
             return fallback;
         }
         Object raw = s.get(DROP_RARITY);
         String rarity = raw == null ? "" : raw.toString().toLowerCase(Locale.ROOT);
         if (!RARITIES.contains(rarity)) {
             log.severe("Config '" + DROP_RARITY + "' must be a Rarity (" + String.join(", ", RARITIES) + "), got '"
-                    + raw + "'. Using default " + fallback + ".");
+                    + raw + "'. Using the bundled value " + fallback + ".");
             return fallback;
         }
         return rarity;
     }
 
+    private static Map<Integer, String> bundledMilestones() {
+        ConfigurationSection table = BundledConfig.section().getConfigurationSection(MILESTONES);
+        if (table == null) {
+            throw new IllegalStateException("Bundled config.yml has no '" + MILESTONES + "'");
+        }
+        Map<Integer, String> out = new LinkedHashMap<>();
+        for (String key : table.getKeys(false)) {
+            out.put(Integer.parseInt(key), table.getString(key));
+        }
+        return out;
+    }
+
     private static Map<Integer, String> readMilestones(
-            ConfigurationSection s, Logger log, Map<Integer, String> fallback) {
+            ConfigurationSection s, Logger log) {
+        Map<Integer, String> fallback = bundledMilestones();
         ConfigurationSection table = s.getConfigurationSection(MILESTONES);
         if (table == null) {
-            log.severe("Config '" + MILESTONES + "' is missing. Using default " + fallback + ".");
+            log.severe("Config '" + MILESTONES + "' is missing. Using the bundled value " + fallback + ".");
             return fallback;
         }
         Map<Integer, String> out = new LinkedHashMap<>();
@@ -99,9 +108,10 @@ public record CacheConfig(
         return out;
     }
 
-    private static double number(ConfigurationSection s, Logger log, String path, double fallback, boolean whole) {
-        if (!s.contains(path)) {
-            log.severe("Config '" + path + "' is missing. Using default " + fallback + ".");
+    private static double number(ConfigurationSection s, Logger log, String path, boolean whole) {
+        double fallback = BundledConfig.number(path);
+        if (!s.contains(path, true)) {
+            log.severe("Config '" + path + "' is missing. Using the bundled value " + fallback + ".");
             return fallback;
         }
         Object raw = s.get(path);
@@ -111,7 +121,7 @@ public record CacheConfig(
                 || (whole && (n.doubleValue() != Math.rint(n.doubleValue()) || n.doubleValue() > 1_000_000))) {
             log.severe("Config '" + path + "' must be a "
                     + (whole ? "whole number from 1 to 1000000" : "number greater than 0") + ", got '" + raw
-                    + "'. Using default " + fallback + ".");
+                    + "'. Using the bundled value " + fallback + ".");
             return fallback;
         }
         return n.doubleValue();

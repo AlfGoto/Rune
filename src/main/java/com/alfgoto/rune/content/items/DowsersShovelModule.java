@@ -53,9 +53,9 @@ public final class DowsersShovelModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        int radius = (int) ctx.config().traitNumber("dowsers_shovel", "radius", 8);
-        int interval = (int) ctx.config().traitNumber("dowsers_shovel", "interval_seconds", 10);
-        int glow = (int) ctx.config().traitNumber("dowsers_shovel", "glow_seconds", 10);
+        int radius = (int) ctx.config().traitNumber("dowsers_shovel", "radius");
+        int interval = (int) ctx.config().traitNumber("dowsers_shovel", "interval_seconds");
+        int glow = (int) ctx.config().traitNumber("dowsers_shovel", "glow_seconds");
         ItemRegistry items = ctx.get(ItemRegistry.class);
         items.register(RuneItem.tool(
                 "dowsers_shovel", Rarity.EPIC, ToolKind.SHOVEL, "dowsers_shovel",

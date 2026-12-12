@@ -12,7 +12,7 @@ import org.bukkit.configuration.ConfigurationSection;
 
 /**
  * Balancing numbers read from config.yml.
- * A bad value logs a clear error and falls back to the default.
+ * A bad or missing value logs a clear error and falls back to the bundled value ({@link BundledConfig}).
  */
 public final class RuneConfig {
 
@@ -39,29 +39,10 @@ public final class RuneConfig {
     public static final String REWARDS_JOB_BIAS = "rewards.job-bias";
     public static final String BOOK_CACHE_RARITY = "vanilla-overrides.book-cache-rarity";
 
-    static final double DEFAULT_LEVEL_CURVE_BASE = 50;
-    static final double DEFAULT_LEVEL_CURVE_EXPONENT = 1.3;
-    static final double DEFAULT_ACCOUNT_CURVE_BASE = 200;
-    static final double DEFAULT_ACCOUNT_CURVE_EXPONENT = 1.3;
-    static final double DEFAULT_BONEMEAL_XP_MULTIPLIER = 0.25;
-    static final List<Double> DEFAULT_QUEST_TIER_MULTIPLIERS = List.of(1.0, 1.5, 2.0, 3.0, 5.0);
-    static final List<Double> DEFAULT_QUEST_TIER_MIN_LEVELS = List.of(1.0, 1.0, 1.0, 15.0, 25.0);
-    static final List<Double> DEFAULT_QUEST_TIER_WEIGHT_BASE = List.of(100.0, 60.0, 30.0, 10.0, 5.0);
-    static final List<Double> DEFAULT_QUEST_TIER_WEIGHT_PER_LEVEL = List.of(-1.2, 0.0, 0.6, 0.5, 0.2);
-    static final int DEFAULT_QUEST_MAX_REROLL_TOKENS = 3;
-    static final List<Double> DEFAULT_QUEST_REWARD_JOB_XP = List.of(50.0, 75.0, 100.0, 150.0, 250.0);
-    static final List<Double> DEFAULT_QUEST_REWARD_ACCOUNT_XP = List.of(25.0, 40.0, 50.0, 75.0, 125.0);
-    static final List<Double> DEFAULT_RUNE_COST_BASE = List.of(1.0, 2.0, 3.0, 5.0, 8.0);
-    static final double DEFAULT_RUNE_COST_PER_RANK = 1;
-    static final int DEFAULT_PLAYER_CAPACITY_BASE = 5;
-    static final int DEFAULT_PLAYER_CAPACITY_PER_LEVEL = 1;
-    static final int DEFAULT_PLAYER_CAPACITY_MAX = 40;
-    static final List<Double> DEFAULT_REWARDS_RARITY_BOOST = List.of(1.0, 1.5, 2.0, 3.0, 4.0);
-    static final List<Double> DEFAULT_REWARDS_ROLLS_BY_RARITY = List.of(1.0, 1.0, 2.0, 2.0, 3.0);
-    static final double DEFAULT_REWARDS_JOB_BIAS = 0.6;
-    static final Rarity DEFAULT_BOOK_CACHE_RARITY = Rarity.UNCOMMON;
     /** One multiplier per Rarity. */
     static final int QUEST_TIER_COUNT = 5;
+
+    private static RuneConfig bundledDefaults;
 
     private final double levelCurveBase;
     private final double levelCurveExponent;
@@ -87,13 +68,14 @@ public final class RuneConfig {
     private final ToolConfig tools;
     private final ArmorConfig armor;
     private final SpeedRuneConfig speedRunes;
-    private CacheConfig caches = CacheConfig.defaults();
-    private BlueprintConfig blueprints = BlueprintConfig.defaults();
-    private StructureLootConfig structureLoot = StructureLootConfig.defaults();
+    private CacheConfig caches;
+    private BlueprintConfig blueprints;
+    private StructureLootConfig structureLoot;
     private ConfigurationSection runes; // the 'runes' section, null when there is none
     private ConfigurationSection traitSection; // the 'traits' section, null when there is none
-    private Rarity bookCacheRarity = DEFAULT_BOOK_CACHE_RARITY;
-    private TraitConfig traits = TraitConfig.defaults();
+    private Rarity bookCacheRarity;
+    private TraitConfig traits;
+    private Logger logger = Logger.getLogger("Rune");
 
     private RuneConfig(
             double base,
@@ -148,72 +130,51 @@ public final class RuneConfig {
         this.questTierMultipliers = List.copyOf(tiers);
     }
 
-    /** All defaults, no file needed. */
-    public static RuneConfig defaults() {
-        return new RuneConfig(
-                DEFAULT_LEVEL_CURVE_BASE,
-                DEFAULT_LEVEL_CURVE_EXPONENT,
-                DEFAULT_ACCOUNT_CURVE_BASE,
-                DEFAULT_ACCOUNT_CURVE_EXPONENT,
-                DEFAULT_BONEMEAL_XP_MULTIPLIER,
-                Map.of(),
-                DEFAULT_QUEST_TIER_MULTIPLIERS,
-                DEFAULT_QUEST_TIER_MIN_LEVELS,
-                DEFAULT_QUEST_TIER_WEIGHT_BASE,
-                DEFAULT_QUEST_TIER_WEIGHT_PER_LEVEL,
-                DEFAULT_QUEST_MAX_REROLL_TOKENS,
-                DEFAULT_QUEST_REWARD_JOB_XP,
-                DEFAULT_QUEST_REWARD_ACCOUNT_XP,
-                DEFAULT_RUNE_COST_BASE,
-                DEFAULT_RUNE_COST_PER_RANK,
-                DEFAULT_PLAYER_CAPACITY_BASE,
-                DEFAULT_PLAYER_CAPACITY_PER_LEVEL,
-                DEFAULT_PLAYER_CAPACITY_MAX,
-                DEFAULT_REWARDS_RARITY_BOOST,
-                DEFAULT_REWARDS_ROLLS_BY_RARITY,
-                DEFAULT_REWARDS_JOB_BIAS,
-                ToolConfig.defaults(),
-                ArmorConfig.defaults(),
-                SpeedRuneConfig.defaults());
+    /** The bundled config.yml, read once. The only place a default value lives. */
+    public static synchronized RuneConfig defaults() {
+        if (bundledDefaults == null) {
+            bundledDefaults = load(BundledConfig.section(), BundledConfig.STRICT);
+        }
+        return bundledDefaults;
     }
 
-    /** Reads the config. Bad or missing values are logged as errors and replaced by defaults. */
+    /** Reads the config. A bad or missing value is logged as an error and the bundled value is used. */
     public static RuneConfig load(ConfigurationSection section, Logger logger) {
-        double base = readPositive(section, logger, LEVEL_CURVE_BASE, DEFAULT_LEVEL_CURVE_BASE);
-        double exponent = readPositive(section, logger, LEVEL_CURVE_EXPONENT, DEFAULT_LEVEL_CURVE_EXPONENT);
-        double accountBase = readPositive(section, logger, ACCOUNT_CURVE_BASE, DEFAULT_ACCOUNT_CURVE_BASE);
+        double base = readPositive(section, logger, LEVEL_CURVE_BASE);
+        double exponent = readPositive(section, logger, LEVEL_CURVE_EXPONENT);
+        double accountBase = readPositive(section, logger, ACCOUNT_CURVE_BASE);
         double accountExponent =
-                readPositive(section, logger, ACCOUNT_CURVE_EXPONENT, DEFAULT_ACCOUNT_CURVE_EXPONENT);
-        double bonemeal = readPositive(section, logger, BONEMEAL_XP_MULTIPLIER, DEFAULT_BONEMEAL_XP_MULTIPLIER);
+                readPositive(section, logger, ACCOUNT_CURVE_EXPONENT);
+        double bonemeal = readPositive(section, logger, BONEMEAL_XP_MULTIPLIER);
         Map<Material, Double> blockXp = readBlockXp(section, logger);
-        List<Double> tiers = readList(section, logger, QUEST_TIER_MULTIPLIERS, DEFAULT_QUEST_TIER_MULTIPLIERS, true);
+        List<Double> tiers = readList(section, logger, QUEST_TIER_MULTIPLIERS, true);
         List<Double> minLevels =
-                readList(section, logger, QUEST_TIER_MIN_LEVELS, DEFAULT_QUEST_TIER_MIN_LEVELS, true);
+                readList(section, logger, QUEST_TIER_MIN_LEVELS, true);
         List<Double> weightBase =
-                readList(section, logger, QUEST_TIER_WEIGHT_BASE, DEFAULT_QUEST_TIER_WEIGHT_BASE, false);
+                readList(section, logger, QUEST_TIER_WEIGHT_BASE, false);
         List<Double> weightPerLevel = readList(
-                section, logger, QUEST_TIER_WEIGHT_PER_LEVEL, DEFAULT_QUEST_TIER_WEIGHT_PER_LEVEL, false);
+                section, logger, QUEST_TIER_WEIGHT_PER_LEVEL, false);
         int maxTokens = (int) Math.min(
                 1_000_000,
-                readPositive(section, logger, QUEST_MAX_REROLL_TOKENS, DEFAULT_QUEST_MAX_REROLL_TOKENS));
-        List<Double> rewardJobXp = readList(section, logger, QUEST_REWARD_JOB_XP, DEFAULT_QUEST_REWARD_JOB_XP, true);
+                readPositive(section, logger, QUEST_MAX_REROLL_TOKENS));
+        List<Double> rewardJobXp = readList(section, logger, QUEST_REWARD_JOB_XP, true);
         List<Double> rewardAccountXp =
-                readList(section, logger, QUEST_REWARD_ACCOUNT_XP, DEFAULT_QUEST_REWARD_ACCOUNT_XP, true);
-        List<Double> costBase = readList(section, logger, RUNE_COST_BASE, DEFAULT_RUNE_COST_BASE, true);
-        double costPerRank = readPositive(section, logger, RUNE_COST_PER_RANK, DEFAULT_RUNE_COST_PER_RANK);
-        int capacityBase = readCount(section, logger, PLAYER_CAPACITY_BASE, DEFAULT_PLAYER_CAPACITY_BASE);
+                readList(section, logger, QUEST_REWARD_ACCOUNT_XP, true);
+        List<Double> costBase = readList(section, logger, RUNE_COST_BASE, true);
+        double costPerRank = readPositive(section, logger, RUNE_COST_PER_RANK);
+        int capacityBase = readCount(section, logger, PLAYER_CAPACITY_BASE);
         int capacityPerLevel =
-                readCount(section, logger, PLAYER_CAPACITY_PER_LEVEL, DEFAULT_PLAYER_CAPACITY_PER_LEVEL);
-        int capacityMax = readCount(section, logger, PLAYER_CAPACITY_MAX, DEFAULT_PLAYER_CAPACITY_MAX);
+                readCount(section, logger, PLAYER_CAPACITY_PER_LEVEL);
+        int capacityMax = readCount(section, logger, PLAYER_CAPACITY_MAX);
         List<Double> rarityBoost =
-                readList(section, logger, REWARDS_RARITY_BOOST, DEFAULT_REWARDS_RARITY_BOOST, true);
+                readList(section, logger, REWARDS_RARITY_BOOST, true);
         List<Double> rollsByRarity =
-                readList(section, logger, REWARDS_ROLLS_BY_RARITY, DEFAULT_REWARDS_ROLLS_BY_RARITY, true);
-        double jobBias = readPositive(section, logger, REWARDS_JOB_BIAS, DEFAULT_REWARDS_JOB_BIAS);
+                readList(section, logger, REWARDS_ROLLS_BY_RARITY, true);
+        double jobBias = readPositive(section, logger, REWARDS_JOB_BIAS);
         if (jobBias > 1) {
             logger.severe("Config '" + REWARDS_JOB_BIAS + "' must be a chance from 0 to 1, got " + jobBias
-                    + ". Using default " + DEFAULT_REWARDS_JOB_BIAS + ".");
-            jobBias = DEFAULT_REWARDS_JOB_BIAS;
+                    + ". Using the bundled value " + BundledConfig.number(REWARDS_JOB_BIAS) + ".");
+            jobBias = BundledConfig.number(REWARDS_JOB_BIAS);
         }
         RuneConfig loaded = new RuneConfig(
                 base,
@@ -240,22 +201,24 @@ public final class RuneConfig {
                 ToolConfig.load(section, logger),
                 ArmorConfig.load(section, logger),
                 SpeedRuneConfig.load(section, logger));
+        loaded.logger = logger;
         loaded.runes = section.getConfigurationSection("runes");
         loaded.traitSection = section.getConfigurationSection("traits");
         loaded.caches = CacheConfig.load(section, logger);
         loaded.blueprints = BlueprintConfig.load(section, logger);
         loaded.structureLoot = StructureLootConfig.load(section, logger);
         loaded.traits = TraitConfig.load(section, logger);
-        String bookRarity = section.getString(BOOK_CACHE_RARITY);
+        loaded.bookCacheRarity = Rarity.fromId(BundledConfig.string(BOOK_CACHE_RARITY));
+        String bookRarity = section.getString(BOOK_CACHE_RARITY, null);
         if (bookRarity == null) {
-            logger.severe("Config '" + BOOK_CACHE_RARITY + "' is missing. Using default "
-                    + DEFAULT_BOOK_CACHE_RARITY.id() + ".");
+            logger.severe("Config '" + BOOK_CACHE_RARITY + "' is missing. Using the bundled value "
+                    + loaded.bookCacheRarity.id() + ".");
         } else {
             Rarity parsed = Rarity.fromId(bookRarity);
             if (parsed == null) {
                 logger.severe("Config '" + BOOK_CACHE_RARITY + "' must be a Rarity (common, uncommon, rare, epic,"
-                        + " legendary), got '" + bookRarity + "'. Using default "
-                        + DEFAULT_BOOK_CACHE_RARITY.id() + ".");
+                        + " legendary), got '" + bookRarity + "'. Using the bundled value "
+                        + loaded.bookCacheRarity.id() + ".");
             } else {
                 loaded.bookCacheRarity = parsed;
             }
@@ -307,18 +270,25 @@ public final class RuneConfig {
     }
 
     /**
-     * A number of a Trait from {@code traits.<traitId>.<key>} (e.g. {@code traits.climb_speed.percent}), or
-     * {@code fallback} when the value is missing or not a positive finite number (an error is not logged here:
-     * the defaults match config.yml).
+     * A number of a Trait from {@code traits.<traitId>.<key>} (e.g. {@code traits.climb_speed.percent}). A missing
+     * or bad value (not a positive finite number) logs an error and uses the bundled value. A key the bundled
+     * file does not have is a bug: it logs an error and gives 0.
      */
-    public double traitNumber(String traitId, String key, double fallback) {
-        if (traitSection == null
-                || !(traitSection.get(traitId + "." + key) instanceof Number n)
-                || !Double.isFinite(n.doubleValue())
-                || n.doubleValue() <= 0) {
-            return fallback;
+    public double traitNumber(String traitId, String key) {
+        String path = traitId + "." + key;
+        Object raw = traitSection == null ? null : traitSection.get(path);
+        if (raw instanceof Number n && Double.isFinite(n.doubleValue()) && n.doubleValue() > 0) {
+            return n.doubleValue();
         }
-        return n.doubleValue();
+        Object bundled = BundledConfig.section().get("traits." + path);
+        if (!(bundled instanceof Number b)) {
+            logger.severe("Config 'traits." + path + "' is missing from the bundled config.yml. Using 0.");
+            return 0;
+        }
+        logger.severe("Config 'traits." + path + "' "
+                + (raw == null ? "is missing" : "must be a number greater than 0, got '" + raw + "'")
+                + ". Using the bundled value " + b + ".");
+        return b.doubleValue();
     }
 
     /** Rune Tool balancing: speed, durability, slots and Capacity. */
@@ -462,9 +432,10 @@ public final class RuneConfig {
     }
 
     /** A whole number from 0 to 1,000,000. */
-    private static int readCount(ConfigurationSection s, Logger log, String path, int fallback) {
-        if (!s.contains(path)) {
-            log.severe("Config '" + path + "' is missing. Using default " + fallback + ".");
+    private static int readCount(ConfigurationSection s, Logger log, String path) {
+        int fallback = (int) BundledConfig.number(path);
+        if (!s.contains(path, true)) {
+            log.severe("Config '" + path + "' is missing. Using the bundled value " + fallback + ".");
             return fallback;
         }
         Object raw = s.get(path);
@@ -473,25 +444,26 @@ public final class RuneConfig {
                 || n.doubleValue() < 0
                 || n.doubleValue() > 1_000_000) {
             log.severe("Config '" + path + "' must be a whole number from 0 to 1000000, got '" + raw
-                    + "'. Using default " + fallback + ".");
+                    + "'. Using the bundled value " + fallback + ".");
             return fallback;
         }
         return n.intValue();
     }
 
-    private static double readPositive(ConfigurationSection s, Logger log, String path, double fallback) {
-        if (!s.contains(path)) {
-            log.severe("Config '" + path + "' is missing. Using default " + fallback + ".");
+    private static double readPositive(ConfigurationSection s, Logger log, String path) {
+        double fallback = BundledConfig.number(path);
+        if (!s.contains(path, true)) {
+            log.severe("Config '" + path + "' is missing. Using the bundled value " + fallback + ".");
             return fallback;
         }
         Object raw = s.get(path);
         if (!(raw instanceof Number n)) {
-            log.severe("Config '" + path + "' must be a number, got '" + raw + "'. Using default " + fallback + ".");
+            log.severe("Config '" + path + "' must be a number, got '" + raw + "'. Using the bundled value " + fallback + ".");
             return fallback;
         }
         double value = n.doubleValue();
         if (!Double.isFinite(value) || value <= 0) {
-            log.severe("Config '" + path + "' must be greater than 0, got " + value + ". Using default "
+            log.severe("Config '" + path + "' must be greater than 0, got " + value + ". Using the bundled value "
                     + fallback + ".");
             return fallback;
         }
@@ -499,15 +471,16 @@ public final class RuneConfig {
     }
 
     private static List<Double> readList(
-            ConfigurationSection s, Logger log, String path, List<Double> fallback, boolean positive) {
-        if (!s.contains(path)) {
-            log.severe("Config '" + path + "' is missing. Using default " + fallback + ".");
+            ConfigurationSection s, Logger log, String path, boolean positive) {
+        List<Double> fallback = BundledConfig.numbers(path);
+        if (!s.contains(path, true)) {
+            log.severe("Config '" + path + "' is missing. Using the bundled value " + fallback + ".");
             return fallback;
         }
         List<?> raw = s.getList(path);
         if (raw == null || raw.size() != QUEST_TIER_COUNT) {
             log.severe("Config '" + path + "' must be a list of " + QUEST_TIER_COUNT + " numbers, got '"
-                    + s.get(path) + "'. Using default " + fallback + ".");
+                    + s.get(path) + "'. Using the bundled value " + fallback + ".");
             return fallback;
         }
         List<Double> out = new ArrayList<>();
@@ -517,7 +490,7 @@ public final class RuneConfig {
                     || (positive && n.doubleValue() <= 0)) {
                 log.severe("Config '" + path + "' must only hold "
                         + (positive ? "numbers greater than 0" : "finite numbers") + ", got '" + item
-                        + "'. Using default " + fallback + ".");
+                        + "'. Using the bundled value " + fallback + ".");
                 return fallback;
             }
             out.add(n.doubleValue());

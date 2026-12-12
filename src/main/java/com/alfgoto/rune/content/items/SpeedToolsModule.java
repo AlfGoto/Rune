@@ -102,9 +102,9 @@ public final class SpeedToolsModule implements RuneModule {
         // Epic, diamond tier, Capacity 14 -3 (docs/jobs/woodcutting.md): a built-in Treefeller and more durability
         // use (a negative Unbreaking). Numbers: config traits.tempest_axe.
         var cfg = ctx.config();
-        double blocks = cfg.traitNumber("tempest_axe", "blocks", 16);
-        double extraUse = cfg.traitNumber("tempest_axe", "extra_durability_percent", 50);
-        int tempestCapacity = (int) -cfg.traitNumber("tempest_axe", "capacity_penalty", 3);
+        double blocks = cfg.traitNumber("tempest_axe", "blocks");
+        double extraUse = cfg.traitNumber("tempest_axe", "extra_durability_percent");
+        int tempestCapacity = (int) -cfg.traitNumber("tempest_axe", "capacity_penalty");
         items.register(RuneItem.tool("tempest_axe", Rarity.EPIC, ToolKind.AXE, "tempest_axe",
                 ToolSpec.DEFAULT.withTrait("tempest_axe", tempestCapacity,
                         TraitBinding.always("treefeller", blocks),

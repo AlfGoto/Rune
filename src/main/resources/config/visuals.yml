@@ -1,0 +1,18 @@
+visuals:
+  relic-particles:
+    # A few vanilla particles around a Relic held in the main hand, seen by nearby players.
+    # false = no Relic particles at all (applies after /reload or a restart).
+    enabled: true
+    # Ticks between two pulses of particles (20 ticks = 1 second)
+    interval-ticks: 10
+  crop-sparkles:
+    # Gold sparkles on Custom crops (golden carrots) near each player, so they stand out from vanilla crops.
+    enabled: true
+    # Ticks between two pulses (20 ticks = 1 second)
+    interval-ticks: 20
+    # Chunks around the player that are checked
+    chunk-radius: 2
+    # Chance that one crop sparkles in a pulse, and the most sparkles one player sees per pulse
+    chance: 0.1
+    max-per-player: 12
+

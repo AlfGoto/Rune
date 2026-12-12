@@ -44,7 +44,7 @@ public final class ProspectorShovelModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        double chance = ctx.config().traitNumber("prospectors_shovel", "find_chance_percent", 50);
+        double chance = ctx.config().traitNumber("prospectors_shovel", "find_chance_percent");
         ctx.get(ItemRegistry.class).register(RuneItem.tool(
                 "prospectors_shovel", Rarity.UNCOMMON, ToolKind.SHOVEL, "prospectors_shovel",
                 ToolSpec.DEFAULT.withTrait("prospectors_shovel", 0, TraitBinding.always(FindChance.ID, chance))

@@ -47,11 +47,11 @@ public final class HarvestMoonModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         var config = ctx.config();
-        double radius = config.traitNumber("harvest_moon", "radius", 12);
-        double cooldown = config.traitNumber("harvest_moon", "cooldown_seconds", 30);
-        double magnet = config.traitNumber("harvest_moon", "magnet_radius", 4);
-        int height = (int) config.traitNumber("harvest_moon", "height", 3);
-        int maxBlocks = (int) config.traitNumber("harvest_moon", "max_blocks", 1500);
+        double radius = config.traitNumber("harvest_moon", "radius");
+        double cooldown = config.traitNumber("harvest_moon", "cooldown_seconds");
+        double magnet = config.traitNumber("harvest_moon", "magnet_radius");
+        int height = (int) config.traitNumber("harvest_moon", "height");
+        int maxBlocks = (int) config.traitNumber("harvest_moon", "max_blocks");
         ItemRegistry items = ctx.get(ItemRegistry.class);
         items.register(RuneItem.tool("harvest_moon", Rarity.LEGENDARY, ToolKind.HOE, "harvest_moon",
                 ToolSpec.DEFAULT.withTrait("harvest_moon", 0,
