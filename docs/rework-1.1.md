@@ -106,3 +106,10 @@ Numbers are the line numbers of Alfred's list.
 - Why: "cool ideas but underwhelming."
 - 🔜 Parked idea: a charge mechanic could come back later as a Rune. Not in 1.1 unless decided.
 - New armor = the rarity lines of item 2 (designed below).
+
+### D7. Shape of an armor line (Q6, 2026-12-12)
+- **Armor line** = a named theme with a **full 4-piece set (helmet, chestplate, leggings, boots) at every Rarity**, Common → Legendary: 20 pieces per line.
+- Each Rarity piece is an **Upgrade** of the same piece one Rarity below (Runes carry over, as for every Upgrade).
+- Each piece has its own Trait; the line's effects get stronger with Rarity. OK if it gets broken at Legendary.
+- **No set bonus** (not chosen).
+- Recipes use materials of the 4 current Jobs, **never all 4 in one line**.
