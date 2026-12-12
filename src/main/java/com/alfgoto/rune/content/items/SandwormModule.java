@@ -5,6 +5,8 @@ import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.foundations.triggers.TriggersModule;
+import com.alfgoto.rune.gameplay.drops.DropPipeline;
+import com.alfgoto.rune.gameplay.drops.DropsModule;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
@@ -30,7 +32,7 @@ public final class SandwormModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class, TriggersModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, TriggersModule.class, DropsModule.class);
     }
 
     @Override
@@ -62,6 +64,7 @@ public final class SandwormModule implements RuneModule {
                 items,
                 ctx.get(ToolLoadout.class),
                 new MultiBreak(ctx.get(Triggers.class)),
+                ctx.get(DropPipeline.class),
                 ctx.get(BrokenToolListener.class)::isBroken,
                 length,
                 cooldown,

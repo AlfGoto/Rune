@@ -1,6 +1,5 @@
 package com.alfgoto.rune.gameplay.drops;
 
-import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.gameplay.drops.DropRules.Mode;
 import com.alfgoto.rune.gameplay.drops.DropRules.Stack;
 import com.alfgoto.rune.gameplay.effects.Stacking;
@@ -25,23 +24,17 @@ import org.bukkit.inventory.ItemStack;
  * Applies Fortune, Smelt and Silk Touch to the drops of a block a player breaks with a Rune Tool. The rules are in
  * {@link DropRules}; the Runes installed on the tool are read with {@link ToolLoadout#sources}.
  */
-public final class DropEffectsListener implements Listener {
+public final class DropEffectsListener implements Listener, DropPipeline.Step {
 
     private final ItemRegistry items;
     private final ToolLoadout loadout;
     private final Smelting smelting;
     private final DoubleSupplier random;
-    private final Triggers triggers;
     /** True for a Custom Block (ADR 0006): it makes its own drops, so Silk Touch leaves it alone. */
     private final Predicate<Block> customBlock;
 
-    public DropEffectsListener(
-            ItemRegistry items,
-            ToolLoadout loadout,
-            Smelting smelting,
-            DoubleSupplier random,
-            Triggers triggers) {
-        this(items, loadout, smelting, random, triggers, block -> false);
+    public DropEffectsListener(ItemRegistry items, ToolLoadout loadout, Smelting smelting, DoubleSupplier random) {
+        this(items, loadout, smelting, random, block -> false);
     }
 
     public DropEffectsListener(
@@ -49,25 +42,25 @@ public final class DropEffectsListener implements Listener {
             ToolLoadout loadout,
             Smelting smelting,
             DoubleSupplier random,
-            Triggers triggers,
             Predicate<Block> customBlock) {
         this.items = items;
         this.loadout = loadout;
         this.smelting = smelting;
         this.random = random;
-        this.triggers = triggers;
         this.customBlock = customBlock;
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
-    public void onDrops(BlockDropItemEvent event) {
-        ItemStack tool = event.getPlayer().getInventory().getItemInMainHand();
+    /** The Replace step of the {@link DropPipeline}: Fortune and Smelt. */
+    @Override
+    public void apply(DropContext context) {
+        BlockDropItemEvent event = context.event();
+        ItemStack tool = context.tool();
         if (items.of(tool).isEmpty()) {
             return;
         }
         // One rule for every multiplier (BlockOrigin): a placed block, a fluid-made one, a bone-meal crop or a young
         // crop gets no Fortune and no Smelt. Silk Touch is handled in onBreak.
-        if (!triggers.originOf(event.getBlock()).mayMultiply()) {
+        if (!context.origin().mayMultiply()) {
             return;
         }
         List<Stacking.Source> sources = loadout.sources(tool, event.getPlayer());

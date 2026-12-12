@@ -11,7 +11,9 @@ import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.google.auto.service.AutoService;
+import com.alfgoto.rune.gameplay.drops.DropPipeline.Stage;
 import java.util.Set;
+import java.util.function.DoubleSupplier;
 import java.util.concurrent.ThreadLocalRandom;
 
 /** Drop-changing Runes (Fortune, Smelt, Silk Touch): changes the drops of blocks broken with a Rune Tool. */
@@ -27,38 +29,27 @@ public final class DropsModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         CustomBlocks customBlocks = ctx.get(CustomBlocks.class);
-        ctx.listen(new DropEffectsListener(
-                ctx.get(ItemRegistry.class),
-                ctx.get(ToolLoadout.class),
-                new Smelting(),
-                () -> ThreadLocalRandom.current().nextDouble(),
-                ctx.get(Triggers.class),
-                block -> customBlocks.at(block).isPresent()));
-        ctx.listen(new BonusGemsListener(
-                ctx.get(ItemRegistry.class),
-                ctx.get(ToolLoadout.class),
-                ctx.get(Triggers.class),
-                () -> ThreadLocalRandom.current().nextDouble()));
-        ctx.listen(new TripleOresListener(
-                ctx.get(ItemRegistry.class),
-                ctx.get(ToolLoadout.class),
-                ctx.get(Triggers.class),
-                () -> ThreadLocalRandom.current().nextDouble()));
-        ctx.listen(new TripleLogsListener(
-                ctx.get(ItemRegistry.class),
-                ctx.get(ToolLoadout.class),
-                ctx.get(Triggers.class),
-                () -> ThreadLocalRandom.current().nextDouble()));
-        ctx.listen(new BountifulGourdsListener(
-                ctx.get(ItemRegistry.class),
-                ctx.get(ToolLoadout.class),
-                ctx.get(Triggers.class),
-                () -> ThreadLocalRandom.current().nextDouble()));
-        ctx.listen(new DoubleHarvestListener(
-                ctx.get(ItemRegistry.class),
-                ctx.get(ToolLoadout.class),
-                ctx.get(Triggers.class),
-                () -> ThreadLocalRandom.current().nextDouble()));
-        ctx.listen(new MagnetListener(ctx.get(ItemRegistry.class), ctx.get(ToolLoadout.class)));
+        ItemRegistry items = ctx.get(ItemRegistry.class);
+        ToolLoadout loadout = ctx.get(ToolLoadout.class);
+        DoubleSupplier random = () -> ThreadLocalRandom.current().nextDouble();
+        // The one listener of the drop effects: other modules add steps to the stages (Replace, Multiply, Route).
+        DropPipeline pipeline = ctx.provide(DropPipeline.class, new DropPipeline(ctx.get(Triggers.class)));
+        ctx.listen(pipeline);
+        // Replace: Fortune and Smelt (Silk Touch is a BlockBreakEvent listener, not a drop step).
+        DropEffectsListener effects = new DropEffectsListener(
+                items, loadout, new Smelting(), random, block -> customBlocks.at(block).isPresent());
+        ctx.listen(effects);
+        pipeline.register(Stage.REPLACE, effects);
+        // Multiply
+        pipeline.register(Stage.MULTIPLY, new BonusGemsListener(items, loadout, random));
+        pipeline.register(Stage.MULTIPLY, new TripleOresListener(items, loadout, random));
+        pipeline.register(Stage.MULTIPLY, new TripleLogsListener(items, loadout, random));
+        pipeline.register(Stage.MULTIPLY, new BountifulGourdsListener(items, loadout, random));
+        pipeline.register(Stage.MULTIPLY, new DoubleHarvestListener(items, loadout, random));
+        // Route: Ender and Magnet. Ore Pull and Sandworm use pipeline.withInventoryRoute.
+        pipeline.register(
+                Stage.ROUTE,
+                new MagnetListener(items, loadout, task -> ctx.plugin().getServer().getScheduler()
+                        .runTask(ctx.plugin(), task)));
     }
 }

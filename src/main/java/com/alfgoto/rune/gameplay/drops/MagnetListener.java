@@ -4,13 +4,15 @@ import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.function.Consumer;
+import org.bukkit.Location;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockDropItemEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
@@ -20,7 +22,7 @@ import org.bukkit.inventory.ItemStack;
  * lying within the Magnet radius of the block (Rune Caches and drops of a multi-block break). What does not fit
  * stays on the ground. Items a player threw are left alone.
  */
-public final class MagnetListener implements Listener {
+public final class MagnetListener implements DropPipeline.Step {
 
     /** Effect id of Magnet: the pull radius, in blocks. */
     public static final String ID = "magnet";
@@ -30,17 +32,27 @@ public final class MagnetListener implements Listener {
 
     private final ItemRegistry items;
     private final ToolLoadout loadout;
+    /** Runs a task at the end of the current tick (an area break is finished by then). */
+    private final Consumer<Runnable> later;
+    /** Players whose sweep of the nearby items is already waiting: one sweep per area use, not one per block. */
+    private final Set<UUID> sweeping = new HashSet<>();
 
-    public MagnetListener(ItemRegistry items, ToolLoadout loadout) {
+    public MagnetListener(ItemRegistry items, ToolLoadout loadout, Consumer<Runnable> later) {
         this.items = items;
         this.loadout = loadout;
+        this.later = later;
     }
 
-    // After Fortune and Smelt (HIGH), so the changed drops are the ones pulled.
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onDrops(BlockDropItemEvent event) {
-        Player player = event.getPlayer();
-        ItemStack tool = player.getInventory().getItemInMainHand();
+    /**
+     * The Route step of the {@link DropPipeline}: after Fortune, Smelt and the multipliers, so the changed drops are
+     * the ones pulled. The drops of the block go to the inventory at once. The items lying around are swept once per
+     * area use: the first block asks for the sweep, the blocks after it in the same tick share it.
+     */
+    @Override
+    public void apply(DropContext context) {
+        BlockDropItemEvent event = context.event();
+        Player player = context.player();
+        ItemStack tool = context.tool();
         if (items.of(tool).isEmpty()) {
             return;
         }
@@ -53,9 +65,21 @@ public final class MagnetListener implements Listener {
             return;
         }
         pull(player.getInventory(), event.getItems().iterator(), true);
-        Collection<Item> nearby = event.getBlock()
-                .getWorld()
-                .getNearbyEntities(event.getBlock().getLocation().add(0.5, 0.5, 0.5), radius, radius, radius)
+        UUID id = player.getUniqueId();
+        if (sweeping.add(id)) {
+            Location center = event.getBlock().getLocation().add(0.5, 0.5, 0.5);
+            later.accept(() -> {
+                sweeping.remove(id);
+                if (player.isOnline()) {
+                    sweep(player, center, radius);
+                }
+            });
+        }
+    }
+
+    private static void sweep(Player player, Location center, double radius) {
+        Collection<Item> nearby = center.getWorld()
+                .getNearbyEntities(center, radius, radius, radius)
                 .stream()
                 .filter(Item.class::isInstance)
                 .map(Item.class::cast)

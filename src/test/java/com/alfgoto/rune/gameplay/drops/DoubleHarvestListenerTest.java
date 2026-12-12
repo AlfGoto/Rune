@@ -16,10 +16,10 @@ class DoubleHarvestListenerTest extends DropTestBase {
 
     private BlockDropItemEvent harvest(Block block, double chance, DoubleSupplier random, ItemStack vanilla) {
         hold(ToolKind.HOE, DoubleHarvestListener.ID, chance);
-        var listener = new DoubleHarvestListener(items, loadout, triggers, random);
+        var listener = new DoubleHarvestListener(items, loadout, random);
         triggers.onBlockBreak(breakEvent(block));
         BlockDropItemEvent event = drops(block, vanilla);
-        listener.onDrops(event);
+        listener.apply(DropContext.of(event, triggers));
         return event;
     }
 

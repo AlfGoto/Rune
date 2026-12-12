@@ -1,6 +1,5 @@
 package com.alfgoto.rune.gameplay.drops;
 
-import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -9,9 +8,6 @@ import java.util.function.DoubleSupplier;
 import org.bukkit.Material;
 import org.bukkit.block.data.Ageable;
 import org.bukkit.entity.Item;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
-import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockDropItemEvent;
 import org.bukkit.inventory.ItemStack;
 
@@ -21,26 +17,25 @@ import org.bukkit.inventory.ItemStack;
  * growth stage, or a grown fruit or stack plant the player did not place.
  * A crop grown with bone meal is left alone, like Fortune (one rule: {@code BlockOrigin.mayMultiply}).
  */
-public final class DoubleHarvestListener implements Listener {
+public final class DoubleHarvestListener implements DropPipeline.Step {
 
     /** Effect id: percent chance to double a harvest. */
     public static final String ID = "double_harvest";
 
     private final ItemRegistry items;
     private final ToolLoadout loadout;
-    private final Triggers triggers;
     private final DoubleSupplier random;
 
-    public DoubleHarvestListener(ItemRegistry items, ToolLoadout loadout, Triggers triggers, DoubleSupplier random) {
+    public DoubleHarvestListener(ItemRegistry items, ToolLoadout loadout, DoubleSupplier random) {
         this.items = items;
         this.loadout = loadout;
-        this.triggers = triggers;
         this.random = random;
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
-    public void onDrops(BlockDropItemEvent event) {
-        boolean multiply = triggers.originOf(event.getBlock()).mayMultiply();
+    @Override
+    public void apply(DropContext context) {
+        BlockDropItemEvent event = context.event();
+        boolean multiply = context.origin().mayMultiply();
         ItemStack tool = event.getPlayer().getInventory().getItemInMainHand();
         if (items.of(tool).isEmpty() || !isHarvest(event, multiply)) {
             return;
