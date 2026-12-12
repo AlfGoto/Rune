@@ -3,8 +3,9 @@ package com.alfgoto.rune.content.items;
 import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.gameplay.detection.OreRevealEvent;
 import com.alfgoto.rune.gameplay.finds.FindEngine;
+import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
@@ -31,7 +32,7 @@ public final class DowserShovelListener {
 
     private final Plugin plugin;
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
     private final FindEngine finds;
     private final Predicate<ItemStack> isBroken;
     private final int intervalSeconds;
@@ -41,14 +42,14 @@ public final class DowserShovelListener {
     public DowserShovelListener(
             Plugin plugin,
             ItemRegistry items,
-            ToolLoadout loadout,
+            ActiveEffects active,
             FindEngine finds,
             Predicate<ItemStack> isBroken,
             int intervalSeconds,
             int glowSeconds) {
         this.plugin = plugin;
         this.items = items;
-        this.loadout = loadout;
+        this.active = active;
         this.finds = finds;
         this.isBroken = isBroken;
         this.intervalSeconds = Math.max(1, intervalSeconds);
@@ -74,11 +75,12 @@ public final class DowserShovelListener {
             if (tool == null || items.of(tool).isEmpty() || isBroken.test(tool)) {
                 continue;
             }
-            int radius = (int) Math.floor(loadout.total(tool, ID));
+            List<Stacking.Source> sources = active.tool(player);
+            int radius = (int) Math.floor(Stacking.total(ID, sources));
             if (radius <= 0) {
                 continue;
             }
-            int interval = (int) Math.floor(loadout.total(tool, INTERVAL_ID));
+            int interval = (int) Math.floor(Stacking.total(INTERVAL_ID, sources));
             if (seconds % (interval > 0 ? interval : intervalSeconds) != 0) {
                 continue;
             }
