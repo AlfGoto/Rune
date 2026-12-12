@@ -16,7 +16,7 @@ import org.bukkit.plugin.Plugin;
 
 /**
  * Dowser's Shovel (docs/jobs/excavation.md): every {@code interval} seconds, natural blocks within the radius that
- * <b>will</b> drop a Find glow (Block Reveal, through {@link OreRevealEvent}). It peeks at the stable stable Find roll
+ * <b>will</b> drop a Find glow (Block Reveal, through {@link OreRevealEvent}). It peeks at the stable Find roll
  * with the same chance the dig uses (no Area multiplier: the player breaks the block), so exactly the glowing blocks
  * drop a Find. Block Reveal removes the glow when the block is mined and never doubles it.
  */
@@ -94,7 +94,7 @@ public final class DowserShovelListener {
         World world = player.getWorld();
         Block center = player.getLocation().getBlock();
         double multiplier = finds.findChance().multiplier(player, tool);
-                double limit = (double) radius * radius;
+        double limit = (double) radius * radius;
         List<Block> result = new ArrayList<>();
         for (int x = -radius; x <= radius; x++) {
             for (int z = -radius; z <= radius; z++) {

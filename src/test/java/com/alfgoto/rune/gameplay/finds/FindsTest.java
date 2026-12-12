@@ -293,6 +293,13 @@ class FindsTest {
     }
 
     @Test
+    void aYoungBoneMealCropGivesNoHarvestFind() {
+        BlockOrigin boneMeal = new BlockOrigin(Set.of(BlockTag.GROWN_BONEMEAL), false);
+        breakBlock(sourceListener(FindSource.HARVEST, Material.WHEAT, 1), crop(0, 3), boneMeal);
+        assertEquals(0, droppedBones());
+    }
+
+    @Test
     void aBoneMealCropRollsAtAQuarter() {
         BlockOrigin boneMeal = new BlockOrigin(Set.of(BlockTag.GROWN_BONEMEAL), false);
         FindDropListener half = sourceListener(FindSource.HARVEST, Material.WHEAT, 0.5);

@@ -108,13 +108,19 @@ public final class FindEngine {
      * multiplier and no Area rule (the Dowser's Shovel peeks: the roll is stable).
      */
     public boolean peek(Block block, double multiplier) {
-        if (block.getType().isAir()
-                || tracker.has(block, BlockTag.PLACED)
-                || tracker.has(block, BlockTag.FLUID)) {
+        if (block.getType().isAir()) {
+            return false;
+        }
+        List<FindDef> candidates =
+                finds.candidates(block.getType(), block.getBiome().getKey().getKey(), block.getY());
+        if (candidates.isEmpty()) {
+            return false; // most blocks: no Block Tracking lookup
+        }
+        if (tracker.has(block, BlockTag.PLACED) || tracker.has(block, BlockTag.FLUID)) {
             return false;
         }
         boolean thundering = block.getWorld().isThundering();
-        for (FindDef def : finds.candidates(block.getType(), block.getBiome().getKey().getKey(), block.getY())) {
+        for (FindDef def : candidates) {
             if (def.thunderstorm() && !thundering) {
                 continue;
             }
