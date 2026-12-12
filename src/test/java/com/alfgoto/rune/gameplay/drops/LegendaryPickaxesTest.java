@@ -13,7 +13,6 @@ import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
-import com.alfgoto.rune.gameplay.runes.SpeedBonuses;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.text.Rarity;
 import java.util.ArrayList;
@@ -32,7 +31,7 @@ import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
 
-/** Worldpick and Briseroc. */
+/** Briseroc. */
 class LegendaryPickaxesTest {
 
     private ServerMock server;
@@ -71,27 +70,15 @@ class LegendaryPickaxesTest {
 
     @Test
     void rarityTraitsAndRecipes() {
-        assertEquals(Rarity.LEGENDARY, items.get("worldpick").rarity());
         assertEquals(Rarity.LEGENDARY, items.get("briseroc").rarity());
-        var worldpick = loadout.sources(items.create(items.get("worldpick"), 1));
         var briseroc = loadout.sources(items.create(items.get("briseroc"), 1));
-        assertEquals(25, Stacking.total("trait_affinity_everywhere", worldpick));
         assertEquals(40, Stacking.total("triple_ores", briseroc));
         assertEquals(20, Stacking.total("haste", briseroc));
         assertEquals(95, Stacking.total("sturdy", briseroc));
         assertEquals(2, Stacking.total("darkness_repair", briseroc));
         RecipeBook book = plugin.context().get(RecipeBook.class);
-        assertTrue(book.find("worldpick").isPresent());
         assertTrue(book.find("briseroc").orElseThrow().blueprint());
         assertTrue(plugin.context().get(Blueprints.class).find("briseroc").isPresent());
-    }
-
-    @Test
-    void worldpickGivesAffinityInEveryPlace() {
-        ItemStack worldpick = items.create(items.get("worldpick"), 1);
-        player.getInventory().setItemInMainHand(worldpick);
-        Block block = world.getBlockAt(0, 10, 0);
-        assertEquals(25, plugin.context().get(SpeedBonuses.class).percent(worldpick, player, block));
     }
 
     @Test

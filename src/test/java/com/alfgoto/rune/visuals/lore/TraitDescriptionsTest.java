@@ -78,35 +78,35 @@ class TraitDescriptionsTest {
 
     @Test
     void theDescriptionIsRightUnderTheTraitLineWithTheConfigNumbers() {
-        List<Component> lore = items.create(items.get("fiery_pickaxe"), 1).getItemMeta().lore();
-        int trait = indexOf(lore, "rune.item.lore.trait.fiery_pickaxe.0");
-        TranslatableComponent desc = (TranslatableComponent) lore.get(trait + traitLineCount("fiery_pickaxe"));
-        assertEquals("rune.trait.fiery_pickaxe.desc.0", desc.key());
+        List<Component> lore = items.create(items.get("bone_pickaxe"), 1).getItemMeta().lore();
+        int trait = indexOf(lore, "rune.item.lore.trait.bone_pickaxe.0");
+        TranslatableComponent desc = (TranslatableComponent) lore.get(trait + traitLineCount("bone_pickaxe"));
+        assertEquals("rune.trait.bone_pickaxe.desc.0", desc.key());
         assertEquals(NamedTextColor.GRAY, desc.color());
-        // {affinity} then {smelt}: tools.traits.affinity (10) and tools.traits.fiery-smelt (25)
+        // {chance} then {radius}: runes.ore_sense.base (5) and runes.ore_sense.radius (8)
         assertEquals(
-                Component.text("10").color(NamedTextColor.WHITE),
+                Component.text("5").color(NamedTextColor.WHITE),
                 desc.arguments().get(0).asComponent());
         assertEquals(
-                Component.text("25").color(NamedTextColor.WHITE),
+                Component.text("8").color(NamedTextColor.WHITE),
                 desc.arguments().get(1).asComponent());
     }
 
     @Test
     void theDescriptionFollowsTheValuesOfTheItem() {
-        // A tool built from other numbers (as if tools.traits.fiery-smelt were 40): the line follows them.
+        // A tool built from other numbers (as if runes.ore_sense.radius were 40): the line follows them.
         items.register(RuneItem.tool(
-                "other_fiery",
-                Rarity.RARE,
+                "other_bone",
+                Rarity.UNCOMMON,
                 ToolKind.PICKAXE,
-                "fiery_pickaxe",
+                "bone_pickaxe",
                 ToolSpec.DEFAULT
-                        .withTrait("fiery_pickaxe", 0)
-                        .described("affinity", 10)
-                        .described("smelt", 40)));
-        List<Component> lore = items.create(items.get("other_fiery"), 1).getItemMeta().lore();
-        int trait = indexOf(lore, "rune.item.lore.trait.fiery_pickaxe.0");
-        TranslatableComponent desc = (TranslatableComponent) lore.get(trait + traitLineCount("fiery_pickaxe"));
+                        .withTrait("bone_pickaxe", 0)
+                        .described("chance", 5)
+                        .described("radius", 40)));
+        List<Component> lore = items.create(items.get("other_bone"), 1).getItemMeta().lore();
+        int trait = indexOf(lore, "rune.item.lore.trait.bone_pickaxe.0");
+        TranslatableComponent desc = (TranslatableComponent) lore.get(trait + traitLineCount("bone_pickaxe"));
         assertEquals(
                 Component.text("40").color(NamedTextColor.WHITE),
                 desc.arguments().get(1).asComponent());
@@ -123,8 +123,8 @@ class TraitDescriptionsTest {
     void everyLanguageHasTheSameNumberOfLinesForADescription() {
         for (String language : LangFiles.LANGUAGES) {
             assertEquals(
-                    LoreLines.find("rune.trait.fiery_pickaxe.desc").orElseThrow().count(),
-                    LoreLines.find("rune.trait.fiery_pickaxe.desc").orElseThrow().parts().get(language).size());
+                    LoreLines.find("rune.trait.bone_pickaxe.desc").orElseThrow().count(),
+                    LoreLines.find("rune.trait.bone_pickaxe.desc").orElseThrow().parts().get(language).size());
         }
     }
 

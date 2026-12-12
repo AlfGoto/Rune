@@ -23,14 +23,6 @@ export default function CapacityPage() {
   const ranks = [1, 2, 3, 4, 5];
   const cost = (base: number, rank: number) => base + cap.runeCostPerRank * (rank - 1);
 
-  // Stacking example: the Smelt Rune at its top Rank plus the smelt chance of the Worldpick Trait.
-  const smelt = getRune("smelt");
-  const smeltTop = smelt?.ranks[smelt.ranks.length - 1];
-  const worldpick = getGear().find((g) => g.id === "worldpick");
-  const traitChance = Number(worldpick?.trait.description.match(/(\d+)% smelt chance/)?.[1]);
-  const total = (smeltTop?.value ?? 0) + traitChance;
-  const example = smelt && smeltTop?.value != null && worldpick && traitChance > 0 && total > 100;
-
   return (
     <>
       <h1 className="text-4xl font-semibold tracking-tight">Capacity &amp; Ranks</h1>
@@ -139,17 +131,6 @@ export default function CapacityPage() {
           values add up. A chance can go above 100%: every full 100% is a guaranteed trigger, and the rest is the chance
           of one more.
         </p>
-        {example && (
-          <p className="mt-3 max-w-2xl text-sm">
-            <span className="font-medium">Example:</span> {smelt.name} at Rank {smelt.ranks.length} gives {smeltTop.value}%
-            to smelt. A{" "}
-            <Link href="/gear/worldpick" className="text-link hover:underline">
-              {worldpick.name}
-            </Link>{" "}
-            adds {traitChance}% from its Trait. That is {total}%: the pickaxe always smelts once, and has a {total - 100}%
-            chance to smelt the result again.
-          </p>
-        )}
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           Silk Touch is the exception. It is on or off, and it turns off the Runes that change drops (Fortune, Smelt,
           Ore Bloom) on its tool.

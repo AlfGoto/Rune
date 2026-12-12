@@ -170,7 +170,7 @@ All axe-shaped, so they never clash with pickaxe recipes.
 | Chorus | 4 chorus flowers + 2 shulker shells + Abyssal Plate + 2 diamond blocks |
 | Tempest | Breeze Axe + 2 Abyssal Plates + 4 breeze rods + 2 diamond blocks (3×3 grid: 8 rods did not fit) |
 | Verdant | Golden Bough + 2 Abyssal Plates + 1 enchanted golden apple + 2 diamond blocks |
-| Yggdrasil | Spruce + Jungle + Cherry + Crimson + Chorus Axes + Legendary Core + 2 beacons. Mirrors the Worldpick: Affinity +25% everywhere (always on, no Place check) and every extra of the 5 axes, always on |
+| Yggdrasil | Spruce + Jungle + Cherry + Crimson + Chorus Axes + Legendary Core + 2 beacons. Affinity +25% everywhere (always on, no Place check) and every extra of the 5 axes, always on |
 | Elder Axe | Heartwood Axe + Legendary Core + 2 beacons + 2 netherite blocks + 1 creaking heart (Blueprint required). Mirrors the Briseroc: Heartwood Sturdy 95% without its slowness, 40% chance to triple a log's drops, +20% mining speed, self-repair under leaves |
 
 ## Woodcutting Runes

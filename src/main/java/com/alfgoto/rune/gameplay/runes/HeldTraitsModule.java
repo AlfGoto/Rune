@@ -6,7 +6,7 @@ import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 
-/** Held-tool effects (glow, move speed, mining penalties): the {@link HeldTraits} service and its timer. */
+/** Held-tool effects (mining penalties, water stride): the {@link HeldTraits} service and its timer. */
 @AutoService(RuneModule.class)
 public final class HeldTraitsModule implements RuneModule {
 
@@ -24,7 +24,6 @@ public final class HeldTraitsModule implements RuneModule {
     public void enable(RuneContext ctx) {
         held = ctx.provide(HeldTraits.class, new HeldTraits(ctx.plugin(), ctx.get(ToolLoadout.class),
                 ctx.get(BrokenToolListener.class)::isBroken));
-        ctx.listen(held);
         ctx.plugin().getServer().getScheduler().runTaskTimer(ctx.plugin(), held, PERIOD_TICKS, PERIOD_TICKS);
     }
 

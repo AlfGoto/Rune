@@ -12,19 +12,13 @@ PICKAXES = [
     ('flint_pickaxe', 'Flint Pickaxe', 'common', 'flint', {'knot': 'string'}),
     ('coal_pickaxe', 'Coal Pickaxe', 'common', 'coal', {'knot': 'cobble'}),
     ('ironbound_pickaxe', 'Ironbound Pickaxe', 'uncommon', 'iron', {}),
-    ('lichen_pickaxe', 'Lichen Pickaxe', 'uncommon', 'moss', {'post': 'lichen'}),
     ('bone_pickaxe', 'Bone Pickaxe', 'uncommon', 'bone', {}),
     ('magnetite_pickaxe', 'Magnetite Pickaxe', 'uncommon', 'raw_iron', {'post': 'magnet'}),
-    ('fiery_pickaxe', 'Fiery Pickaxe', 'rare', 'magma', {'handle': 'blaze', 'gem': 'flame'}),
     ('redstone_pickaxe', 'Redstone Pickaxe', 'rare', 'redstone', {'gem': 'redstone'}),
     ('geode_pickaxe', 'Geode Pickaxe', 'rare', 'amethyst', {'gem': 'amethyst'}),
-    ('emerald_pickaxe', 'Emerald Pickaxe', 'rare', 'emerald', {'gem': 'emerald'}),
-    ('prismarine_pickaxe', 'Prismarine Pickaxe', 'rare', 'prismarine', {'gem': 'sea_lantern'}),
-    ('echo_pickaxe', 'Echo Pickaxe', 'rare', 'sculk', {'gem': 'soul', 'handle': 'deepslate', 'post': 'echo'}),
     ('obsidian_pickaxe', 'Obsidian Pickaxe', 'epic', 'obsidian', {'band': 'crying', 'gem': 'crying'}),
     ('tunneler', 'Tunneler', 'epic', 'redstone', {'band': 'iron', 'gem': 'redstone'}),
     ('ender_pickaxe', 'Ender Pickaxe', 'epic', 'purpur', {'band': 'ender', 'gem': 'ender'}),
-    ('worldpick', 'Worldpick', 'legendary', 'emerald', {'band': 'prismarine', 'gem': 'magma', 'pommel_gem': 'sculk', 'post': 'worldpick'}),
     ('briseroc', 'Briseroc', 'legendary', 'obsidian', {'band': 'netherite', 'gem': 'crying', 'pommel_gem': 'sea_lantern'}),
     ('warden_pickaxe', 'Warden Pickaxe', 'relic', 'sculk', {'post': 'warden'}),
     ('starbreaker', 'Starbreaker', 'relic', 'star', {'post': 'star'}),
@@ -128,14 +122,8 @@ for mat, pre in COPPER:
 # --- post effects (small themed pixels) -------------------------------------
 def post(p: Pix, kind, name, head):
     g = R('gold'); s = R('soul'); c = R('sculk')
-    if name == 'lichen':
-        l = R('lichen'); p.set(8, 3, l[3]); p.set(12, 8, l[2]); p.set(6, 3, l[2])
-    elif name == 'magnet':
+    if name == 'magnet':
         p.set(5, 3, R('redstone')[2]); p.set(13, 11, R('iron')[3])
-    elif name == 'echo':
-        p.set(8, 3, s[3]); p.set(12, 8, s[2])
-    elif name == 'worldpick':
-        p.set(9, 3, R('magma')[2]); p.set(13, 9, R('sculk')[2])
     elif name == 'warden':
         # sculk head, soul-fire glow, two antennae rising from the head
         p.set(8, 3, s[3]); p.set(12, 8, s[2]); p.set(13, 9, s[1])

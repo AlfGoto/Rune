@@ -432,14 +432,6 @@ vanilla-overrides:
   # (common, uncommon, rare, epic, legendary)
   book-cache-rarity: uncommon
 runes:
-  # Echo Pickaxe: pings by itself while held in the main hand. Ores in a cube of radius blocks are outlined for
-  # seconds. The Bone Pickaxe uses runes.ore_sense below (its base is the Bone's chance).
-  echo_ping:
-    interval-seconds: 10
-    radius: 12
-    seconds: 5
-    # Capacity added to the Echo Pickaxe's base Capacity of 10 (10 + 2 = 12)
-    capacity-modifier: 2
   # Value of a Rune = base + per-rank * (Rank - 1), from docs/jobs/mining.md. Chances are in percent
   # (100 = guaranteed). Silk Touch is on/off. max-rank is the highest Rank when ranking up.
   fortune:
@@ -829,12 +821,6 @@ traits:
     speed: 20
     repair_per_second: 2
     repair_reach: 8
-  # Worldpick (all always on, no Place check): affinity = % mining speed, smelt = % Smelt chance,
-  # move-speed = % walking speed. Glow uses tools.traits.glow-light.
-  worldpick:
-    affinity: 25
-    smelt: 50
-    move-speed: 10
   # Briseroc Pickaxe: triple-ores = % chance an ore's drops are tripled, speed = % faster mining (always on),
   # repair_per_second = durability points repaired each second while held in total darkness (light level 0).
   # It also keeps the Obsidian Pickaxe's sturdy_percent (above), without its slowness.
@@ -1047,16 +1033,6 @@ tools:
     shovel-actions: 5000
     # Mastery stops at this share of the tool's base Capacity (0.75 = +75%, rounded down)
     max-bonus: 0.75
-  # Biome pickaxe Traits (docs/jobs/mining.md). Starting values, tuned after playtests.
-  traits:
-    # % mining speed of an Affinity Trait in its Place (same as an Affinity Rune at Rank 1)
-    affinity: 10
-    # Lichen glow: light level (1 to 15) at the player's head, main hand only
-    glow-light: 12
-    # Fiery: Smelt chance in %
-    fiery-smelt: 25
-    # Emerald: % move speed in Mountains while held
-    mountain-move-speed: 10
   # Copper Pickaxe and Copper Axe (docs/jobs/mining.md): the tool oxidizes as blocks are broken.
   # 4 stages (Copper, Exposed, Weathered, Oxidized). Starting values, tuned after playtests.
   copper:

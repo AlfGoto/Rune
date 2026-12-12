@@ -12,9 +12,8 @@ PICK_GROUPS = [
     ('Sturdy', 'Flint → Ironbound → Obsidian → Briseroc', ['flint_pickaxe', 'ironbound_pickaxe', 'obsidian_pickaxe', 'briseroc']),
     ('Speed', 'Coal → Copper → Redstone → Tunneler', ['coal_pickaxe', 'copper_pickaxe', 'redstone_pickaxe', 'tunneler']),
     ('Copper oxidation', '4 stages, waxed copies carry a honeycomb gloss', ['copper_pickaxe', 'waxed_copper_pickaxe', 'exposed_copper_pickaxe', 'waxed_exposed_copper_pickaxe', 'weathered_copper_pickaxe', 'waxed_weathered_copper_pickaxe', 'oxidized_copper_pickaxe', 'waxed_oxidized_copper_pickaxe']),
-    ('Detection', 'Bone → Echo', ['bone_pickaxe', 'echo_pickaxe']),
+    ('Detection', 'Bone', ['bone_pickaxe']),
     ('Loot', 'Magnetite → Geode → Ender', ['magnetite_pickaxe', 'geode_pickaxe', 'ender_pickaxe']),
-    ('Biomes', 'Lichen + Prismarine + Emerald + Fiery + Echo → Worldpick', ['lichen_pickaxe', 'prismarine_pickaxe', 'emerald_pickaxe', 'fiery_pickaxe', 'echo_pickaxe', 'worldpick']),
     ('Relics', 'Warden Pickaxe + Starbreaker → Worldheart', ['warden_pickaxe', 'starbreaker', 'worldheart']),
 ]
 AXE_GROUPS = [

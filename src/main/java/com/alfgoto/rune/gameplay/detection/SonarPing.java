@@ -18,6 +18,9 @@ public final class SonarPing {
 
     public static final String EFFECT_ID = "warden_sonar";
 
+    /** The biggest scan radius, in blocks. */
+    public static final int MAX_RADIUS = 16;
+
     private final ItemRegistry items;
     private final ToolLoadout loadout;
     private final Predicate<ItemStack> isBroken;
@@ -37,7 +40,7 @@ public final class SonarPing {
             return;
         }
         int radius = (int) Math.min(
-                DetectionSettings.MAX_RADIUS, Math.floor(Stacking.total(EFFECT_ID, loadout.sources(tool, player))));
+                MAX_RADIUS, Math.floor(Stacking.total(EFFECT_ID, loadout.sources(tool, player))));
         if (radius < 1) {
             return;
         }

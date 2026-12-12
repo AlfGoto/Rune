@@ -22,10 +22,6 @@ public record ToolConfig(
         int hoeMasteryActions,
         int shovelMasteryActions,
         double masteryMaxBonus,
-        double traitAffinity,
-        int traitGlowLight,
-        double traitFierySmelt,
-        double traitMountainMoveSpeed,
         List<Double> shovelDamageByTier,
         double epicShovelDamage,
         double shovelAttackSpeed,
@@ -48,10 +44,6 @@ public record ToolConfig(
     public static final String SHOVEL_ATTACK_SPEED = "tools.shovel-attack-speed";
     public static final String HOE_DAMAGE = "tools.hoe-damage";
     public static final String HOE_ATTACK_SPEED_BY_TIER = "tools.hoe-attack-speed-by-tier";
-    public static final String TRAIT_AFFINITY = "tools.traits.affinity";
-    public static final String TRAIT_GLOW_LIGHT = "tools.traits.glow-light";
-    public static final String TRAIT_FIERY_SMELT = "tools.traits.fiery-smelt";
-    public static final String TRAIT_MOUNTAIN_MOVE_SPEED = "tools.traits.mountain-move-speed";
 
     /** One value per Harvest Tier: stone, iron, diamond. */
     static final int TIER_COUNT = 3;
@@ -81,10 +73,6 @@ public record ToolConfig(
                 2000,
                 5000,
                 0.75,
-                10,
-                12,
-                25,
-                10,
                 List.of(3.5, 4.5, 5.5),
                 6.5,
                 1.0,
@@ -95,12 +83,6 @@ public record ToolConfig(
     /** Reads the {@code tools} section. Bad or missing values are logged and replaced by defaults. */
     public static ToolConfig load(ConfigurationSection section, Logger logger) {
         ToolConfig d = defaults();
-        double light = readNumber(section, logger, TRAIT_GLOW_LIGHT, d.traitGlowLight);
-        if (light != Math.rint(light) || light < 1 || light > 15) {
-            logger.severe("Config '" + TRAIT_GLOW_LIGHT + "' must be a whole number from 1 to 15, got '" + light
-                    + "'. Using default " + d.traitGlowLight + ".");
-            light = d.traitGlowLight;
-        }
         return new ToolConfig(
                 readNumbers(section, logger, SPEED_BY_TIER, TIER_COUNT, d.speedByTier, false),
                 readNumber(section, logger, EPIC_SPEED, d.epicSpeed),
@@ -114,10 +96,6 @@ public record ToolConfig(
                 (int) readNumber(section, logger, HOE_MASTERY_ACTIONS, d.hoeMasteryActions),
                 (int) readNumber(section, logger, SHOVEL_MASTERY_ACTIONS, d.shovelMasteryActions),
                 Math.min(1.0, readNumber(section, logger, MASTERY_MAX_BONUS, d.masteryMaxBonus)),
-                readNumber(section, logger, TRAIT_AFFINITY, d.traitAffinity),
-                (int) light,
-                readNumber(section, logger, TRAIT_FIERY_SMELT, d.traitFierySmelt),
-                readNumber(section, logger, TRAIT_MOUNTAIN_MOVE_SPEED, d.traitMountainMoveSpeed),
                 readNumbers(section, logger, SHOVEL_DAMAGE_BY_TIER, TIER_COUNT, d.shovelDamageByTier, false),
                 readNumber(section, logger, EPIC_SHOVEL_DAMAGE, d.epicShovelDamage),
                 readNumber(section, logger, SHOVEL_ATTACK_SPEED, d.shovelAttackSpeed),

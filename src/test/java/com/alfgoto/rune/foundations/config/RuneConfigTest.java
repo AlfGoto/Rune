@@ -87,11 +87,6 @@ class RuneConfigTest {
                   shovel-attack-speed: 1.0
                   hoe-damage: 1.0
                   hoe-attack-speed-by-tier: [2.0, 3.0, 4.0]
-                  traits:
-                    affinity: 12
-                    glow-light: 9
-                    fiery-smelt: 30
-                    mountain-move-speed: 15
                   durability-by-tier: [10, 20, 30]
                   epic-durability: 40
                   slots-by-rarity: [2, 3, 4, 5, 6]
@@ -160,10 +155,6 @@ class RuneConfigTest {
         assertEquals(2, c.speedRunes().specialistMaxRank());
         assertEquals(12.5, c.speedRunes().affinityPerRank());
         assertEquals(6, c.speedRunes().affinityMaxRank());
-        assertEquals(12, c.tools().traitAffinity());
-        assertEquals(9, c.tools().traitGlowLight());
-        assertEquals(30, c.tools().traitFierySmelt());
-        assertEquals(15, c.tools().traitMountainMoveSpeed());
         assertEquals(List.of(1, 1, 1, 1, 9), c.armor().defenseByRarity().get("helmet"));
         assertEquals(List.of(0.0, 0.0, 1.0, 2.0, 4.0), c.armor().toughnessByRarity());
         assertEquals(100, c.tools().pickaxeMasteryActions());
@@ -276,11 +267,6 @@ class RuneConfigTest {
                   shovel-attack-speed: 1.0
                   hoe-damage: 1.0
                   hoe-attack-speed-by-tier: [2.0, 3.0, 4.0]
-                  traits:
-                    affinity: 10
-                    glow-light: 12
-                    fiery-smelt: 25
-                    mountain-move-speed: 10
                   durability-by-tier: [131, 250, 1561]
                   epic-durability: 2031
                   slots-by-rarity: [1, 2, 3, 4, 5]
@@ -355,7 +341,7 @@ class RuneConfigTest {
     @Test
     void missingValuesLogAndFallBack() throws Exception {
         RuneConfig c = load("");
-        assertEquals(71, errors.size()); // includes the missing armor.rhythm section
+        assertEquals(67, errors.size()); // includes the missing armor.rhythm section
         assertEquals(RhythmConfig.defaults(), c.rhythm());
         assertTrue(errors.stream().anyMatch(e -> e.contains("vanilla-overrides.book-cache-rarity")));
         assertEquals(TraitConfig.defaults(), c.traits());
@@ -458,11 +444,6 @@ class RuneConfigTest {
                   shovel-attack-speed: 1.0
                   hoe-damage: 1.0
                   hoe-attack-speed-by-tier: [2.0, 3.0, 4.0]
-                  traits:
-                    affinity: 10
-                    glow-light: 12
-                    fiery-smelt: 25
-                    mountain-move-speed: 10
                   durability-by-tier: [131, 250, 1561]
                   epic-durability: 2031
                   slots-by-rarity: [1, 2, 3, 4, 5]
