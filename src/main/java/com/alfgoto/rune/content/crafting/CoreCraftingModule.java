@@ -215,36 +215,9 @@ public final class CoreCraftingModule implements RuneModule {
                         'S', Ingredient.rune("ironbound_shovel"))));
     }
 
-    /**
-     * The Birch (Woodcutting 6), Spruce (6), Poplar (7) and Jungle (10) axes. The ingredients are the documented
-     * ones; the grid layouts are proposed (not in docs).
-     */
+    /** The Woodcutting axes that have a recipe: the harvest line, then Heartwood and the Fused Relics. */
     private static void woodcuttingAxes(RuneContext ctx, RecipeBook book, Job woodcutting) {
-        Ingredient handle = Ingredient.rune("reinforced_handle");
-        book.register(new CraftingRecipe("birch_axe", woodcutting, 6, "birch_axe", 1,
-                List.of("LLF", "LH ", " L "), Map.of(
-                        'L', Ingredient.vanilla(Material.BIRCH_LOG),
-                        'F', Ingredient.vanilla(Material.FEATHER),
-                        'H', handle)));
-        book.register(new CraftingRecipe("spruce_axe", woodcutting, 6, "spruce_axe", 1,
-                List.of("LLB", "LH ", " L "), Map.of(
-                        'L', Ingredient.vanilla(Material.SPRUCE_LOG),
-                        'B', Ingredient.vanilla(Material.POWDER_SNOW_BUCKET),
-                        'H', handle)));
-        book.register(new CraftingRecipe("poplar_axe", woodcutting, 7, "poplar_axe", 1,
-                List.of("LRO", "LHY", "LL "), Map.of(
-                        'L', Ingredient.vanilla(Material.POPLAR_LOG),
-                        'R', Ingredient.vanilla(Material.RED_POPLAR_LEAVES),
-                        'O', Ingredient.vanilla(Material.ORANGE_POPLAR_LEAVES),
-                        'Y', Ingredient.vanilla(Material.YELLOW_POPLAR_LEAVES),
-                        'H', handle)));
-        book.register(new CraftingRecipe("jungle_axe", woodcutting, 10, "jungle_axe", 1,
-                List.of("LLC", "LGD", "LC "), Map.of(
-                        'L', Ingredient.vanilla(Material.JUNGLE_LOG),
-                        'C', Ingredient.vanilla(Material.COCOA_BEANS),
-                        'D', Ingredient.vanilla(Material.DIAMOND),
-                        'G', Ingredient.rune("gem_setting"))));
-        essenceAxes(book, woodcutting);
+        heartwoodAndFused(book, woodcutting);
         harvestAxes(book, woodcutting);
     }
 
@@ -274,56 +247,8 @@ public final class CoreCraftingModule implements RuneModule {
                         'B', Ingredient.rune("golden_bough"))));
     }
 
-    /**
-     * The Essence axes: Crimson (Woodcutting 10), Warped (10), Acacia (13), Cherry (13), Mangrove (14), Pale
-     * Oak (15) and Chorus (18). The ingredients are the documented ones, except the Cherry Axe: 3 pink petals
-     * instead of 4, so it fits the 3x3 grid. The grid layouts are decided (docs/design-decisions.md).
-     */
-    private static void essenceAxes(RecipeBook book, Job woodcutting) {
-        Ingredient gem = Ingredient.rune("gem_setting");
-        Ingredient diamond = Ingredient.vanilla(Material.DIAMOND);
-        book.register(new CraftingRecipe("mangrove_axe", woodcutting, 14, "mangrove_axe", 1,
-                List.of("LLP", "LGD", "LP "), Map.of(
-                        'L', Ingredient.vanilla(Material.MANGROVE_LOG),
-                        'P', Ingredient.vanilla(Material.MANGROVE_PROPAGULE),
-                        'D', diamond,
-                        'G', gem)));
-        book.register(new CraftingRecipe("pale_oak_axe", woodcutting, 15, "pale_oak_axe", 1,
-                List.of("LLH", "LGD", "L  "), Map.of(
-                        'L', Ingredient.vanilla(Material.PALE_OAK_LOG),
-                        'H', Ingredient.vanilla(Material.CREAKING_HEART),
-                        'D', diamond,
-                        'G', gem)));
-        book.register(new CraftingRecipe("chorus_axe", woodcutting, 18, "chorus_axe", 1,
-                List.of("FSF", "DPD", "FSF"), Map.of(
-                        'F', Ingredient.vanilla(Material.CHORUS_FLOWER),
-                        'S', Ingredient.vanilla(Material.SHULKER_SHELL),
-                        'D', Ingredient.vanilla(Material.DIAMOND_BLOCK),
-                        'P', Ingredient.rune("abyssal_plate"))));
-        book.register(new CraftingRecipe("crimson_axe", woodcutting, 10, "crimson_axe", 1,
-                List.of("LLS", "LGD", "LS "), Map.of(
-                        'L', Ingredient.vanilla(Material.CRIMSON_STEM),
-                        'S', Ingredient.vanilla(Material.SHROOMLIGHT),
-                        'D', Ingredient.vanilla(Material.DIAMOND),
-                        'G', gem)));
-        book.register(new CraftingRecipe("warped_axe", woodcutting, 10, "warped_axe", 1,
-                List.of("LLE", "LGD", "LE "), Map.of(
-                        'L', Ingredient.vanilla(Material.WARPED_STEM),
-                        'E', Ingredient.vanilla(Material.ENDER_PEARL),
-                        'D', Ingredient.vanilla(Material.DIAMOND),
-                        'G', gem)));
-        book.register(new CraftingRecipe("acacia_axe", woodcutting, 13, "acacia_axe", 1,
-                List.of("LLS", "LGD", "L  "), Map.of(
-                        'L', Ingredient.vanilla(Material.ACACIA_LOG),
-                        'S', Ingredient.vanilla(Material.SUNFLOWER),
-                        'D', Ingredient.vanilla(Material.DIAMOND),
-                        'G', gem)));
-        book.register(new CraftingRecipe("cherry_axe", woodcutting, 13, "cherry_axe", 1,
-                List.of("LLP", "LGD", "LPP"), Map.of(
-                        'L', Ingredient.vanilla(Material.CHERRY_LOG),
-                        'P', Ingredient.vanilla(Material.PINK_PETALS),
-                        'D', Ingredient.vanilla(Material.DIAMOND),
-                        'G', gem)));
+    /** Heartwood (Woodcutting 18) and the Fused Relics. */
+    private static void heartwoodAndFused(RecipeBook book, Job woodcutting) {
         // Heartwood (Woodcutting 18): Woodsman's Axe + 2 Abyssal Plates + 2 diamond blocks + totem of undying.
         // An Upgrade: the Runes of the Woodsman's Axe carry over.
         book.register(new CraftingRecipe("heartwood_axe", woodcutting, 18, "heartwood_axe", 1,
@@ -332,18 +257,6 @@ public final class CoreCraftingModule implements RuneModule {
                         'P', Ingredient.rune("abyssal_plate"),
                         'T', Ingredient.vanilla(Material.TOTEM_OF_UNDYING),
                         'A', Ingredient.rune("woodsmans_axe"))));
-        // Yggdrasil (Woodcutting 18, the level of its last ingredient, the Chorus Axe): the 5 essence axes + Legendary
-        // Core + 2 beacons. The 12 saplings of the docs do not fit the 3x3 grid (8 cells are already used), so they
-        // are left out (decided, docs/design-decisions.md). Every axe is consumed (an Upgrade line).
-        book.register(new CraftingRecipe("yggdrasil", woodcutting, 18, "yggdrasil", 1,
-                List.of("SJC", "BLB", "RH "), Map.of(
-                        'S', Ingredient.rune("spruce_axe"),
-                        'J', Ingredient.rune("jungle_axe"),
-                        'C', Ingredient.rune("cherry_axe"),
-                        'R', Ingredient.rune("crimson_axe"),
-                        'H', Ingredient.rune("chorus_axe"),
-                        'L', Ingredient.rune("legendary_core"),
-                        'B', Ingredient.vanilla(Material.BEACON))));
         fusedRelics(book, woodcutting);
     }
 

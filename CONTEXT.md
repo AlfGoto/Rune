@@ -122,7 +122,7 @@ _Avoid_: skill tree (Job Levels never give passive stats)
 
 ## Places
 
-**Place** — A biome or a structure a player can stand in (Lush Caves, Taiga, Mineshaft…). A Place matches one or more Minecraft biome or structure keys. Place Quests and some Finds are built on Places. No gear or Rune is ever stronger because of the Place (1.1: Affinity and Sanctuary Runes removed). Structure Places count only inside the structure's pieces, not its whole bounding box. `/rune where` lists the Places the player is in.
+**Place** — A biome or a structure a player can stand in (Lush Caves, Taiga, Mineshaft…). A Place matches one or more Minecraft biome or structure keys. Place Quests and some Finds are built on Places. No gear or Rune is ever stronger because of the Place (1.1: Affinity and Sanctuary Runes removed), except the Grovewarden's forest bonus, which stays (D3). Structure Places count only inside the structure's pieces, not its whole bounding box. `/rune where` lists the Places the player is in.
 
 ## Gear
 
@@ -143,7 +143,7 @@ _Avoid_: Job armor, armor set (for a line)
 
 **Harvest Tier** — Which blocks a Rune Tool can harvest (vanilla's stone / iron / diamond tiers). Defaults from the tool's Rarity (Common = stone-tier, Uncommon = iron-tier, Rare and above = diamond-tier); a tool can be one tier above or below its default as a bonus or drawback.
 
-**Upgrade** — Crafting a new, better-named Rune Tool or Rune Armor piece whose recipe consumes one or more existing pieces (e.g. Miner's Helmet → Caver's Helmet; every biome pickaxe → one Worldpick). The result keeps the installed Runes that fit its slots and Capacity; the rest go to the player's inventory, or drop on the ground if it is full. The result usually looks like a more advanced version of its ingredients. Pieces can also stand alone, outside any Upgrade line. Combining every biome piece (Worldpick, Yggdrasil) gives a craftable Legendary, not a Relic. A craftable Legendary or a Fused Relic keeps the bonuses of the Traits of the pieces it consumes, without their drawbacks, so it is never weaker than its ingredients (e.g. Briseroc keeps Obsidian's durability, not its slowness).
+**Upgrade** — Crafting a new, better-named Rune Tool or Rune Armor piece whose recipe consumes one or more existing pieces (e.g. Miner's Helmet → Caver's Helmet; every biome pickaxe → one Worldpick). The result keeps the installed Runes that fit its slots and Capacity; the rest go to the player's inventory, or drop on the ground if it is full. The result usually looks like a more advanced version of its ingredients. Pieces can also stand alone, outside any Upgrade line. Combining every biome piece (Worldpick) gives a craftable Legendary, not a Relic. A craftable Legendary or a Fused Relic keeps the bonuses of the Traits of the pieces it consumes, without their drawbacks, so it is never weaker than its ingredients (e.g. Briseroc keeps Obsidian's durability, not its slowness).
 
 **Evolve** — What a few special Rune Tools or Rune Armor pieces can do: move up to the next Rarity while keeping their identity (same name, same item). Each such piece has its own **Evolution** condition (materials, a usage milestone, or both). Unlike Upgrade, no new item is crafted.
 

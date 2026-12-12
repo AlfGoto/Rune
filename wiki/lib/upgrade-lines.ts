@@ -21,7 +21,6 @@ const LINE_LABELS: [string, string][] = [
   ["flint_hatchet", "Sturdy"],
   ["stone_hatchet", "Speed"],
   ["orchard_axe", "Harvest"],
-  ["yggdrasil", "Essences"],
   ["worldfeller", "Relics"],
   ["grovewarden", "Relics"],
 ];

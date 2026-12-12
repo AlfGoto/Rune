@@ -113,9 +113,8 @@ class TraitDescriptionsTest {
     }
 
     @Test
-    void obsidianShowsItsDrawbackAndBirchItsFelledTreeBoost() {
+    void obsidianShowsItsDrawback() {
         assertTrue(text("obsidian_pickaxe", "en_us").contains("slower"));
-        assertTrue(text("birch_axe", "en_us").contains("Speed I"));
         assertTrue(text("obsidian_pickaxe", "fr_fr").contains("lent"));
     }
 
