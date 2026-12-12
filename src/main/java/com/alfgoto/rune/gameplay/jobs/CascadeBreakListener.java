@@ -36,6 +36,7 @@ public final class CascadeBreakListener implements Listener {
     public void onBlockBreak(RuneBlockBreakEvent event) {
         Block broken = event.block();
         if (event.cause() == BreakCause.EFFECT
+                || event.cause() == BreakCause.ALLAY
                 || BlockBreaker.isSingleBlock(event.player())
                 || !FarmingCrops.STACK_PLANTS.contains(broken.getType())) {
             return;
