@@ -1,12 +1,7 @@
 package com.alfgoto.rune.content.items;
 
-import com.alfgoto.rune.foundations.blocktracking.BlockTag;
-import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.gameplay.detection.OreRevealEvent;
-import com.alfgoto.rune.gameplay.finds.FindChance;
-import com.alfgoto.rune.gameplay.finds.FindDef;
-import com.alfgoto.rune.gameplay.finds.FindRegistry;
-import com.alfgoto.rune.gameplay.finds.FindRoll;
+import com.alfgoto.rune.gameplay.finds.FindEngine;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import java.util.ArrayList;
@@ -21,7 +16,7 @@ import org.bukkit.plugin.Plugin;
 
 /**
  * Dowser's Shovel (docs/jobs/excavation.md): every {@code interval} seconds, natural blocks within the radius that
- * <b>will</b> drop a Find glow (Block Reveal, through {@link OreRevealEvent}). It peeks at the stable {@link FindRoll}
+ * <b>will</b> drop a Find glow (Block Reveal, through {@link OreRevealEvent}). It peeks at the stable stable Find roll
  * with the same chance the dig uses (no Area multiplier: the player breaks the block), so exactly the glowing blocks
  * drop a Find. Block Reveal removes the glow when the block is mined and never doubles it.
  */
@@ -36,9 +31,7 @@ public final class DowserShovelListener {
     private final Plugin plugin;
     private final ItemRegistry items;
     private final ToolLoadout loadout;
-    private final FindRegistry finds;
-    private final FindChance findChance;
-    private final BlockTracker tracker;
+    private final FindEngine finds;
     private final Predicate<ItemStack> isBroken;
     private final int intervalSeconds;
     private final int glowSeconds;
@@ -48,9 +41,7 @@ public final class DowserShovelListener {
             Plugin plugin,
             ItemRegistry items,
             ToolLoadout loadout,
-            FindRegistry finds,
-            FindChance findChance,
-            BlockTracker tracker,
+            FindEngine finds,
             Predicate<ItemStack> isBroken,
             int intervalSeconds,
             int glowSeconds) {
@@ -58,8 +49,6 @@ public final class DowserShovelListener {
         this.items = items;
         this.loadout = loadout;
         this.finds = finds;
-        this.findChance = findChance;
-        this.tracker = tracker;
         this.isBroken = isBroken;
         this.intervalSeconds = Math.max(1, intervalSeconds);
         this.glowSeconds = Math.max(1, glowSeconds);
@@ -104,9 +93,8 @@ public final class DowserShovelListener {
     List<Block> scan(Player player, ItemStack tool, int radius) {
         World world = player.getWorld();
         Block center = player.getLocation().getBlock();
-        double multiplier = findChance.multiplier(player, tool);
-        boolean thundering = world.isThundering();
-        double limit = (double) radius * radius;
+        double multiplier = finds.findChance().multiplier(player, tool);
+                double limit = (double) radius * radius;
         List<Block> result = new ArrayList<>();
         for (int x = -radius; x <= radius; x++) {
             for (int z = -radius; z <= radius; z++) {
@@ -118,32 +106,12 @@ public final class DowserShovelListener {
                         continue;
                     }
                     Block block = center.getRelative(x, y, z);
-                    if (dropsFind(block, multiplier, thundering)) {
+                    if (finds.peek(block, multiplier)) {
                         result.add(block);
                     }
                 }
             }
         }
         return result;
-    }
-
-    private boolean dropsFind(Block block, double multiplier, boolean thundering) {
-        if (block.getType().isAir()) {
-            return false;
-        }
-        List<FindDef> candidates = finds.candidates(block.getType(), block.getBiome().getKey().getKey(), block.getY());
-        if (candidates.isEmpty() || tracker.has(block, BlockTag.PLACED) || tracker.has(block, BlockTag.FLUID)) {
-            return false;
-        }
-        for (FindDef def : candidates) {
-            if (def.thunderstorm() && !thundering) {
-                continue;
-            }
-            double chance = FindRoll.chance(def.chance(), multiplier, 1);
-            if (FindRoll.drops(block.getWorld().getUID(), block.getX(), block.getY(), block.getZ(), def.id(), chance)) {
-                return true;
-            }
-        }
-        return false;
     }
 }

@@ -9,7 +9,14 @@ import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.BlockOrigin;
+import com.alfgoto.rune.content.jobs.CoreJobs;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
+import com.alfgoto.rune.foundations.triggers.TreeFelled;
+import com.alfgoto.rune.foundations.triggers.Triggers;
+import com.alfgoto.rune.gameplay.jobs.JobProgress;
+import java.util.List;
+import org.bukkit.block.data.Ageable;
+import org.bukkit.event.block.LeavesDecayEvent;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerEffects;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
@@ -161,12 +168,24 @@ class FindsTest {
 
     // --- the listener, with a Find that always drops ---
 
+    private FindDropListener listener(FindRegistry registry, FindSettings settings) {
+        FindChance chance = new FindChance(
+                plugin.context().get(ToolLoadout.class), plugin.context().get(PlayerEffects.class));
+        FindEngine engine = new FindEngine(
+                registry,
+                items,
+                chance,
+                tracker,
+                plugin.context().get(JobProgress.class),
+                settings,
+                server.getPluginManager());
+        return new FindDropListener(engine, plugin.context().get(Triggers.class)::snapshot);
+    }
+
     private FindDropListener listener(double areaMultiplier) {
         FindRegistry registry = new FindRegistry();
         registry.register(new FindDef("ancient_bone", 1, Set.of(Material.DIRT), Set.of()));
-        FindChance chance = new FindChance(
-                plugin.context().get(ToolLoadout.class), plugin.context().get(PlayerEffects.class));
-        return new FindDropListener(registry, items, chance, () -> areaMultiplier);
+        return listener(registry, FindSettings.of(areaMultiplier));
     }
 
     private long droppedBones() {
@@ -195,9 +214,7 @@ class FindsTest {
     void theSameBlockGivesTheSameAnswerTwice() {
         FindRegistry registry = new FindRegistry();
         registry.register(new FindDef("ancient_bone", 0.5, Set.of(Material.DIRT), Set.of()));
-        FindChance chance = new FindChance(
-                plugin.context().get(ToolLoadout.class), plugin.context().get(PlayerEffects.class));
-        FindDropListener half = new FindDropListener(registry, items, chance, () -> 0.25);
+        FindDropListener half = listener(registry, FindSettings.of(0.25));
         for (int x = 0; x < 40; x++) {
             Block block = dirt(x);
             long before = droppedBones();
@@ -213,9 +230,7 @@ class FindsTest {
     void aThunderstormFindDropsOnlyInAThunderstorm() {
         FindRegistry registry = new FindRegistry();
         registry.register(new FindDef("ancient_bone", 1, Set.of(Material.DIRT), Set.of(), true, Integer.MIN_VALUE, Integer.MAX_VALUE));
-        FindChance chance = new FindChance(
-                plugin.context().get(ToolLoadout.class), plugin.context().get(PlayerEffects.class));
-        FindDropListener storm = new FindDropListener(registry, items, chance, () -> 0.25);
+        FindDropListener storm = listener(registry, FindSettings.of(0.25));
         world.setThundering(false);
         dig(storm, dirt(0), BreakCause.TOOL);
         assertEquals(0, droppedBones());
@@ -239,5 +254,114 @@ class FindsTest {
         assertEquals(0, droppedBones());
         dig(listener(1), dirt(1), BreakCause.EFFECT);
         assertEquals(1, droppedBones());
+    }
+
+    // --- the sources (D10 to D13) ---
+
+    private FindDropListener sourceListener(FindSource source, Material block, double chance) {
+        FindRegistry registry = new FindRegistry();
+        registry.register(new FindDef(
+                "ancient_bone", chance, Set.of(block), Set.of(), false, Integer.MIN_VALUE, Integer.MAX_VALUE, source, null));
+        return listener(registry, FindSettings.of(0.25));
+    }
+
+    private Block crop(int x, int age) {
+        Block block = world.getBlockAt(x, 10, 0);
+        block.setType(Material.WHEAT);
+        Ageable data = (Ageable) block.getBlockData();
+        data.setAge(age);
+        block.setBlockData(data);
+        return block;
+    }
+
+    private void breakBlock(FindDropListener listener, Block block, BlockOrigin origin) {
+        listener.onBreak(
+                new RuneBlockBreakEvent(player, block, BreakCause.TOOL, new ItemStack(Material.AIR), origin));
+    }
+
+    @Test
+    void aNaturalMatureCropCanRollAHarvestFind() {
+        breakBlock(sourceListener(FindSource.HARVEST, Material.WHEAT, 1), crop(0, 7), BlockOrigin.NATURAL);
+        assertEquals(1, droppedBones());
+    }
+
+    @Test
+    void aYoungCropGivesNoHarvestFind() {
+        BlockOrigin young = new BlockOrigin(Set.of(), false);
+        breakBlock(sourceListener(FindSource.HARVEST, Material.WHEAT, 1), crop(0, 3), young);
+        assertEquals(0, droppedBones());
+    }
+
+    @Test
+    void aBoneMealCropRollsAtAQuarter() {
+        BlockOrigin boneMeal = new BlockOrigin(Set.of(BlockTag.GROWN_BONEMEAL), false);
+        FindDropListener half = sourceListener(FindSource.HARVEST, Material.WHEAT, 0.5);
+        long natural = 0;
+        long boosted = 0;
+        for (int x = 0; x < 2000; x++) {
+            long before = droppedBones();
+            breakBlock(half, crop(x, 7), BlockOrigin.NATURAL);
+            natural += droppedBones() - before;
+            before = droppedBones();
+            breakBlock(half, crop(x, 7), boneMeal);
+            boosted += droppedBones() - before;
+        }
+        assertTrue(natural > 800 && natural < 1200, "natural " + natural);
+        // the same positions: a bone-meal drop is always a natural drop that also won the x0.25 chance
+        assertTrue(boosted < natural * 0.4 && boosted > natural * 0.1, "bone meal " + boosted + " natural " + natural);
+    }
+
+    @Test
+    void aFelledTreeRollsOncePerTree() {
+        FindDropListener listener = sourceListener(FindSource.FELLED_TREE, Material.OAK_LOG, 1);
+        Block base = world.getBlockAt(0, 10, 0);
+        base.setType(Material.OAK_LOG);
+        // breaking the log is not a Felled Tree: only the event rolls
+        breakBlock(listener, base, BlockOrigin.NATURAL);
+        assertEquals(0, droppedBones());
+        listener.onTreeFelled(new TreeFelled(player, base, new ItemStack(Material.AIR), List.of(base)));
+        assertEquals(1, droppedBones());
+    }
+
+    @Test
+    void aLeavesFindCanDropOnDecay() {
+        FindDropListener listener = sourceListener(FindSource.LEAVES, Material.OAK_LEAVES, 1);
+        Block leaves = world.getBlockAt(0, 10, 0);
+        leaves.setType(Material.OAK_LEAVES);
+        listener.onDecay(new LeavesDecayEvent(leaves));
+        assertEquals(1, droppedBones());
+    }
+
+    @Test
+    void aLeavesFindCanDropWhenAPlayerBreaksTheLeaf() {
+        FindDropListener listener = sourceListener(FindSource.LEAVES, Material.OAK_LEAVES, 1);
+        Block leaves = world.getBlockAt(0, 10, 0);
+        leaves.setType(Material.OAK_LEAVES);
+        breakBlock(listener, leaves, BlockOrigin.NATURAL);
+        assertEquals(1, droppedBones());
+    }
+
+    @Test
+    void aPlacedLeafGivesNoFindOnDecay() {
+        FindDropListener listener = sourceListener(FindSource.LEAVES, Material.OAK_LEAVES, 1);
+        Block leaves = world.getBlockAt(0, 10, 0);
+        leaves.setType(Material.OAK_LEAVES);
+        tracker.add(leaves, BlockTag.PLACED);
+        listener.onDecay(new LeavesDecayEvent(leaves));
+        assertEquals(0, droppedBones());
+    }
+
+    @Test
+    void bonusXpIsPerJobAndOffByDefault() {
+        FindRegistry registry = new FindRegistry();
+        registry.register(new FindDef(
+                "ancient_bone", 1, Set.of(Material.DIRT), Set.of(), false, Integer.MIN_VALUE, Integer.MAX_VALUE,
+                FindSource.BLOCK, CoreJobs.EXCAVATION));
+        var progress = plugin.context().get(JobProgress.class);
+        double before = progress.jobXp(player.getUniqueId(), CoreJobs.EXCAVATION);
+        dig(listener(registry, FindSettings.of(0.25)), dirt(0), BreakCause.TOOL);
+        assertEquals(before, progress.jobXp(player.getUniqueId(), CoreJobs.EXCAVATION));
+        dig(listener(registry, FindSettings.withBonusXp(0.25, "excavation", 10)), dirt(1), BreakCause.TOOL);
+        assertEquals(before + 10, progress.jobXp(player.getUniqueId(), CoreJobs.EXCAVATION));
     }
 }

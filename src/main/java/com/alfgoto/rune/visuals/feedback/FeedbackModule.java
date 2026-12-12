@@ -23,6 +23,7 @@ public final class FeedbackModule implements RuneModule {
         ctx.listen(new CooldownFeedback(ctx.get(ItemRegistry.class)));
         ctx.listen(new QuestFeedback());
         ctx.listen(new EffectFeedback());
+        ctx.listen(new FindFeedback());
     }
 
     @Override
