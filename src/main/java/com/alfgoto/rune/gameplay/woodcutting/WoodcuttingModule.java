@@ -10,6 +10,8 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.places.PlaceDetector;
 import com.alfgoto.rune.gameplay.places.PlacesModule;
+import com.alfgoto.rune.gameplay.runes.Heartbeat;
+import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.google.auto.service.AutoService;
@@ -28,12 +30,14 @@ public final class WoodcuttingModule implements RuneModule {
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(
-                ItemsModule.class, RunesModule.class, EffectsModule.class, TreesModule.class, PlacesModule.class);
+                ItemsModule.class, RunesModule.class, EffectsModule.class, TreesModule.class, PlacesModule.class,
+                HeartbeatModule.class);
     }
 
     @Override
     public void enable(RuneContext ctx) {
         ItemRegistry items = ctx.get(ItemRegistry.class);
+        Heartbeat heartbeat = ctx.get(Heartbeat.class);
         ToolLoadout loadout = ctx.get(ToolLoadout.class);
         ctx.listen(new LeafListener(items, loadout, ctx.get(BlockTracker.class), () -> ThreadLocalRandom.current().nextDouble()));
         ctx.listen(new CanopyListener(ctx.plugin(), items, loadout));
@@ -45,15 +49,15 @@ public final class WoodcuttingModule implements RuneModule {
         double gazeDot = ctx.config().traitNumber(RelicTraits.FREEZE_GAZERS, "min_dot");
         GazeFreezeTask gaze = new GazeFreezeTask(ctx.plugin(), items, loadout, isBroken, gazeRadius, gazeDot);
         ctx.listen(gaze);
-        gaze.start();
+        gaze.start(heartbeat);
 
         HeldAxe heldAxe = new HeldAxe(items, loadout, isBroken);
         int regenLevel = (int) ctx.config().traitNumber(RelicTraits.FOREST_GUARD, "regeneration_level");
         int resistLevel = (int) ctx.config().traitNumber(RelicTraits.FOREST_GUARD, "resistance_level");
-        new ForestGuardListener(ctx.plugin(), heldAxe, ctx.get(PlaceDetector.class), regenLevel, resistLevel)
-                .start();
+        new ForestGuardListener(heldAxe, ctx.get(PlaceDetector.class), regenLevel, resistLevel)
+                .start(heartbeat);
 
         int repairReach = (int) ctx.config().traitNumber("elder_axe", "repair_reach");
-        new LeafRepairListener(ctx.plugin(), heldAxe, repairReach).start();
+        new LeafRepairListener(heldAxe, repairReach).start(heartbeat);
     }
 }

@@ -11,14 +11,13 @@ import org.bukkit.event.player.PlayerExpChangeEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
-import org.bukkit.plugin.Plugin;
 
 /**
  * The repair Runes. Mending turns picked-up vanilla XP into durability (the value is durability per XP point).
  * Renewal repairs durability over time (the value is durability per interval). Both work on the Rune Tool in the
  * main hand and on the Rune Armor the player wears, and never repair a Broken item (that still needs the anvil).
  */
-public final class RepairRunes implements Listener, Runnable {
+public final class RepairRunes implements Listener {
 
     /** Effect id of Mending: durability per XP point. */
     public static final String MENDING = "mending";
@@ -29,22 +28,12 @@ public final class RepairRunes implements Listener, Runnable {
     private static final List<EquipmentSlot> SLOTS = List.of(
             EquipmentSlot.HAND, EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET);
 
-    private final Plugin plugin;
     private final ToolLoadout loadout;
     private final BrokenToolListener broken;
 
-    public RepairRunes(Plugin plugin, ToolLoadout loadout, BrokenToolListener broken) {
-        this.plugin = plugin;
+    public RepairRunes(ToolLoadout loadout, BrokenToolListener broken) {
         this.loadout = loadout;
         this.broken = broken;
-    }
-
-    /** Renewal: called once per interval. */
-    @Override
-    public void run() {
-        for (Player player : plugin.getServer().getOnlinePlayers()) {
-            renew(player);
-        }
     }
 
     /** One Renewal step for one player. */

@@ -1,9 +1,9 @@
 package com.alfgoto.rune.gameplay.woodcutting;
 
 import com.alfgoto.rune.gameplay.places.PlaceDetector;
+import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import java.util.Set;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.Plugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
@@ -22,7 +22,6 @@ final class ForestGuardListener {
     /** Effect length in ticks; a bit more than the 10 tick check so it never runs out. */
     private static final int TICKS = 60;
 
-    private final Plugin plugin;
     private final HeldAxe held;
     private final PlaceDetector places;
     private final int regenerationAmplifier;
@@ -30,25 +29,22 @@ final class ForestGuardListener {
 
     /** The levels are the config levels (1 = I, 2 = II). */
     ForestGuardListener(
-            Plugin plugin, HeldAxe held, PlaceDetector places, int regenerationLevel, int resistanceLevel) {
+            HeldAxe held, PlaceDetector places, int regenerationLevel, int resistanceLevel) {
         this.regenerationAmplifier = Math.max(0, regenerationLevel - 1);
         this.resistanceAmplifier = Math.max(0, resistanceLevel - 1);
-        this.plugin = plugin;
         this.held = held;
         this.places = places;
     }
 
-    /** Starts the repeating check (every 10 ticks). */
-    void start() {
-        plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 10L, 10L);
+    /** Subscribes the check (every 10 ticks). */
+    void start(Heartbeat heartbeat) {
+        heartbeat.every(10, (player, effects) -> tick(player));
     }
 
-    private void tick() {
-        for (Player player : plugin.getServer().getOnlinePlayers()) {
-            if (held.value(player, RelicTraits.FOREST_GUARD) > 0 && inForest(player)) {
-                give(player, PotionEffectType.REGENERATION, regenerationAmplifier);
-                give(player, PotionEffectType.RESISTANCE, resistanceAmplifier);
-            }
+    private void tick(Player player) {
+        if (held.value(player, RelicTraits.FOREST_GUARD) > 0 && inForest(player)) {
+            give(player, PotionEffectType.REGENERATION, regenerationAmplifier);
+            give(player, PotionEffectType.RESISTANCE, resistanceAmplifier);
         }
     }
 

@@ -1,8 +1,11 @@
 package com.alfgoto.rune.gameplay.woodcutting;
 
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
@@ -13,6 +16,7 @@ import org.bukkit.entity.Monster;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.server.PluginDisableEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
@@ -31,7 +35,7 @@ final class GazeFreezeTask implements Listener {
     private final Predicate<ItemStack> isBroken;
     private final double radius;
     private final double minDot;
-    private final Set<UUID> frozen = new HashSet<>();
+    private final Map<UUID, Set<UUID>> gazedBy = new HashMap<>();
 
     /**
      * @param radius how far (in blocks) a mob can be and still freeze
@@ -52,25 +56,29 @@ final class GazeFreezeTask implements Listener {
         this.minDot = minDot;
     }
 
-    void start() {
-        plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 5L, 5L);
+    void start(Heartbeat heartbeat) {
+        heartbeat.every(5, (player, effects) -> beat(player));
     }
 
     @EventHandler
     public void onDisable(PluginDisableEvent event) {
         if (event.getPlugin() == plugin) {
-            for (UUID id : new HashSet<>(frozen)) {
+            for (UUID id : frozen()) {
                 release(id);
             }
+            gazedBy.clear();
         }
     }
 
-    private void tick() {
+    /** A player who leaves no longer looks at anything: no Heartbeat beat will reach them again. */
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        update(event.getPlayer().getUniqueId(), Set.of());
+    }
+
+    private void beat(Player player) {
         Set<UUID> now = new HashSet<>();
-        for (Player player : plugin.getServer().getOnlinePlayers()) {
-            if (!freezes(player)) {
-                continue;
-            }
+        if (freezes(player)) {
             Location eyes = player.getEyeLocation();
             Vector look = eyes.getDirection();
             double[] lookArray = {look.getX(), look.getY(), look.getZ()};
@@ -82,17 +90,36 @@ final class GazeFreezeTask implements Listener {
                 if (RelicTraits.looksAt(lookArray, new double[] {to.getX(), to.getY(), to.getZ()}, minDot)
                         && player.hasLineOfSight(mob)) {
                     now.add(mob.getUniqueId());
-                    if (frozen.add(mob.getUniqueId())) {
-                        mob.setAware(false);
-                    }
                 }
             }
         }
-        for (UUID id : new HashSet<>(frozen)) {
-            if (!now.contains(id)) {
-                release(id);
+        update(player.getUniqueId(), now);
+    }
+
+    /** Stores what one player gazes at; a mob nobody else gazes at any more moves again. */
+    private void update(UUID viewer, Set<UUID> now) {
+        Set<UUID> before = now.isEmpty() ? gazedBy.remove(viewer) : gazedBy.put(viewer, now);
+        for (UUID id : now) {
+            if (before == null || !before.contains(id)) {
+                if (plugin.getServer().getEntity(id) instanceof Mob mob) {
+                    mob.setAware(false);
+                }
             }
         }
+        if (before != null) {
+            Set<UUID> still = frozen();
+            for (UUID id : before) {
+                if (!still.contains(id)) {
+                    release(id);
+                }
+            }
+        }
+    }
+
+    private Set<UUID> frozen() {
+        Set<UUID> all = new HashSet<>();
+        gazedBy.values().forEach(all::addAll);
+        return all;
     }
 
     private boolean freezes(Player player) {
@@ -103,7 +130,6 @@ final class GazeFreezeTask implements Listener {
     }
 
     private void release(UUID id) {
-        frozen.remove(id);
         if (plugin.getServer().getEntity(id) instanceof Mob mob) {
             mob.setAware(true);
         }

@@ -19,6 +19,8 @@ import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerRunesModule;
+import com.alfgoto.rune.gameplay.runes.Heartbeat;
+import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.text.Rarity;
@@ -48,7 +50,8 @@ public final class DowsersShovelModule implements RuneModule {
                 CoreItemsModule.class,
                 CoreJobsModule.class,
                 ExcavationFindsModule.class,
-                PannersShovelModule.class);
+                PannersShovelModule.class,
+                HeartbeatModule.class);
     }
 
     @Override
@@ -79,6 +82,6 @@ public final class DowsersShovelModule implements RuneModule {
                 ctx.get(FindEngine.class),
                 ctx.get(BrokenToolListener.class)::isBroken,
                 interval,
-                glow).start();
+                glow).start(ctx.get(Heartbeat.class));
     }
 }
