@@ -52,24 +52,13 @@ class DetectionPickaxesTest {
         assertEquals(Rarity.UNCOMMON, items.get("bone_pickaxe").rarity());
         assertEquals(5, Stacking.total("ore_sense", loadout.sources(bone)));
         assertEquals(6, loadout.capacity(bone));
-        assertEquals(0, Stacking.total("echo_ping", loadout.sources(bone)));
     }
 
     @Test
-    void echoPingsAndHasDeepDarkAffinityAndPlusTwoCapacity() {
-        ItemStack echo = tool("echo_pickaxe");
-        assertEquals(Rarity.RARE, items.get("echo_pickaxe").rarity());
-        assertTrue(Stacking.total("echo_ping", loadout.sources(echo)) > 0);
-        assertEquals(10, Stacking.total("affinity_deep_dark", loadout.sources(echo)));
-        assertEquals(12, loadout.capacity(echo));
-    }
-
-    @Test
-    void recipesNeedMining7And15() {
+    void recipeNeedsMining7() {
         RecipeBook book = plugin.context().get(RecipeBook.class);
         assertEquals(7, book.find("bone_pickaxe").orElseThrow().level());
-        assertEquals(15, book.find("echo_pickaxe").orElseThrow().level());
-        assertNotNull(server.getRecipe(book.key("echo_pickaxe")));
+        assertNotNull(server.getRecipe(book.key("bone_pickaxe")));
     }
 
     @Test

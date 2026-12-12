@@ -771,16 +771,6 @@
       ]
     },
     {
-      "level": 6,
-      "unlocks": [
-        {
-          "id": "lichen_pickaxe",
-          "kind": "recipe",
-          "name": "Lichen Pickaxe"
-        }
-      ]
-    },
-    {
       "level": 7,
       "unlocks": [
         {
@@ -823,11 +813,6 @@
     {
       "level": 10,
       "unlocks": [
-        {
-          "id": "fiery_pickaxe",
-          "kind": "recipe",
-          "name": "Fiery Pickaxe"
-        },
         {
           "id": "uncommon",
           "kind": "milestone_cache",
@@ -876,33 +861,8 @@
       ]
     },
     {
-      "level": 13,
-      "unlocks": [
-        {
-          "id": "emerald_pickaxe",
-          "kind": "recipe",
-          "name": "Emerald Pickaxe"
-        }
-      ]
-    },
-    {
-      "level": 14,
-      "unlocks": [
-        {
-          "id": "prismarine_pickaxe",
-          "kind": "recipe",
-          "name": "Prismarine Pickaxe"
-        }
-      ]
-    },
-    {
       "level": 15,
       "unlocks": [
-        {
-          "id": "echo_pickaxe",
-          "kind": "recipe",
-          "name": "Echo Pickaxe"
-        },
         {
           "id": "rare",
           "kind": "milestone_cache",

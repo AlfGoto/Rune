@@ -15,7 +15,7 @@ import org.bukkit.plugin.Plugin;
 
 /**
  * Vitality (extra max health), Swiftness (faster movement), Growth and Shrink (player size): attribute
- * modifiers with their own keys, so they do not fight the held-tool move speed of {@code HeldTraits}.
+ * modifiers with their own keys, so they never fight the attributes of {@code HeldTraits}.
  * They are set again a few times a second, on join and on respawn, so a changed Loadout or armor shows
  * at once and removing the Rune removes the modifier.
  * Lowering max health clamps the current health.

@@ -114,7 +114,7 @@ _Avoid_: skill tree (Job Levels never give passive stats)
 
 **Stone family** — The blocks Ore Sense and Ore Bloom treat as stone: stone, deepslate, granite, diorite, andesite, tuff and netherrack.
 
-**Block Reveal** — A visual that outlines chosen blocks through walls for one player, for a set time. Only that player sees it, and it is removed when the time ends, when the block is broken (any player, any cause, batched in one task per tick), when the player leaves and when the plugin stops. One display per block per player: a second reveal only pushes back the end time. Used by Ore Sense, Bone, Echo, Warden Pickaxe and Worldheart. Test it with `/rune debug reveal <radius>` (outlines ores for 10 seconds).
+**Block Reveal** — A visual that outlines chosen blocks through walls for one player, for a set time. Only that player sees it, and it is removed when the time ends, when the block is broken (any player, any cause, batched in one task per tick), when the player leaves and when the plugin stops. One display per block per player: a second reveal only pushes back the end time. Used by Ore Sense, Bone, Warden Pickaxe and Worldheart. Test it with `/rune debug reveal <radius>` (outlines ores for 10 seconds).
 
 ## World
 
@@ -126,14 +126,14 @@ _Avoid_: skill tree (Job Levels never give passive stats)
 
 ## Gear
 
-**Rune Tool** — A named tool or weapon obtained through Jobs (e.g. Lichen Pickaxe). Has a fixed Rarity, a Trait, a Harvest Tier, Rune slots and Capacity that grow with Rarity.
+**Rune Tool** — A named tool or weapon obtained through Jobs (e.g. Briseroc). Has a fixed Rarity, a Trait, a Harvest Tier, Rune slots and Capacity that grow with Rarity.
 
 **Rune Armor** — A named armor piece, the armor counterpart of a Rune Tool: fixed Rarity, Trait, Rune slots (for Armor Runes), Capacity. From 1.1, every piece belongs to an Armor Line.
 
 **Armor Line** — A themed armor family with a full 4-piece set at every Rarity, Common → Legendary; each piece Upgrades from the same piece one Rarity below. Its effects grow with Rarity. Lines are not tied to a Job: their recipes mix materials of several Jobs (never all four). 1.1 lines: Bulwark (tank), Gale (movement), Storm (damage), Verdant (survival). No set bonus.
 _Avoid_: Job armor, armor set (for a line)
 
-**Trait** — A Rune Tool's or Rune Armor's built-in effect, independent of installed Runes (e.g. Fiery Pickaxe has a chance to smelt). A Trait can share its effect with Runes; they stack (see Stacking). A Trait can be a bonus, a drawback, or both (e.g. faster but less durable), including more or less Capacity. A Trait is a list of **Trait bindings**: an effect id, a value (can be negative) and a **Scale**.
+**Trait** — A Rune Tool's or Rune Armor's built-in effect, independent of installed Runes (e.g. Ironbound Pickaxe has more Capacity). A Trait can share its effect with Runes; they stack (see Stacking). A Trait can be a bonus, a drawback, or both (e.g. faster but less durable), including more or less Capacity. A Trait is a list of **Trait bindings**: an effect id, a value (can be negative) and a **Scale**.
 
 **Scale** — A number from 0 to 1 for a player and an item (e.g. `always` = 1). A Trait binding's final value = value × Scale. Registered by id, like Effects.
 
@@ -143,7 +143,7 @@ _Avoid_: Job armor, armor set (for a line)
 
 **Harvest Tier** — Which blocks a Rune Tool can harvest (vanilla's stone / iron / diamond tiers). Defaults from the tool's Rarity (Common = stone-tier, Uncommon = iron-tier, Rare and above = diamond-tier); a tool can be one tier above or below its default as a bonus or drawback.
 
-**Upgrade** — Crafting a new, better-named Rune Tool or Rune Armor piece whose recipe consumes one or more existing pieces (e.g. Miner's Helmet → Caver's Helmet; every biome pickaxe → one Worldpick). The result keeps the installed Runes that fit its slots and Capacity; the rest go to the player's inventory, or drop on the ground if it is full. The result usually looks like a more advanced version of its ingredients. Pieces can also stand alone, outside any Upgrade line. Combining every biome piece (Worldpick) gives a craftable Legendary, not a Relic. A craftable Legendary or a Fused Relic keeps the bonuses of the Traits of the pieces it consumes, without their drawbacks, so it is never weaker than its ingredients (e.g. Briseroc keeps Obsidian's durability, not its slowness).
+**Upgrade** — Crafting a new, better-named Rune Tool or Rune Armor piece whose recipe consumes one or more existing pieces (e.g. Miner's Helmet → Caver's Helmet; Obsidian Pickaxe → Briseroc). The result keeps the installed Runes that fit its slots and Capacity; the rest go to the player's inventory, or drop on the ground if it is full. The result usually looks like a more advanced version of its ingredients. Pieces can also stand alone, outside any Upgrade line. A craftable Legendary or a Fused Relic keeps the bonuses of the Traits of the pieces it consumes, without their drawbacks, so it is never weaker than its ingredients (e.g. Briseroc keeps Obsidian's durability, not its slowness).
 
 **Evolve** — What a few special Rune Tools or Rune Armor pieces can do: move up to the next Rarity while keeping their identity (same name, same item). Each such piece has its own **Evolution** condition (materials, a usage milestone, or both). Unlike Upgrade, no new item is crafted.
 

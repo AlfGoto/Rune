@@ -25,7 +25,7 @@ import org.joml.Vector3f;
  *
  * <p>Each block gets a glowing block display that only that player can see. The displays are not
  * saved with the world and are removed when the time is up, when the block is broken, when the
- * player leaves, and when the plugin is disabled. Ore Sense, Bone, Echo, Warden Pickaxe and
+ * player leaves, and when the plugin is disabled. Ore Sense, Bone, Warden Pickaxe and
  * Worldheart use this.
  *
  * <p>A player has at most one display per block. Displays are indexed by block position, so
