@@ -169,7 +169,7 @@ Components are shared with every Job (see `mining.md`). **No custom Find items: 
 | Scythe | Reaper's Hoe + 2 Abyssal Plates + 2 diamond blocks + 1 grindstone |
 | Demeter's Hoe | Jungle + Desert + Nether + Ocean + Mushroom Hoes + Legendary Core + 2 beacons (8 cells: no emerald block, so it fits the grid) |
 | Horn of Plenty (Blueprint) | Cornucopia Hoe + Legendary Core + 2 beacons + 2 netherite blocks + 1 enchanted golden apple |
-| Eden (Fused) | Harvest Moon + Verdant Heart + 2 Legendary Cores + 4 netherite blocks + 2 beacons + 1 heavy core + 1 enchanted golden apple |
+| Eden (Fused) | 3×3 grid `NMN` / `CHC` / `BVB`: N = netherite block, M = Harvest Moon, C = Legendary Core, H = heavy core, B = beacon, V = Verdant Heart (trimmed from 12 ingredients to fit 9 cells, decided) |
 
 ### Demeter's Hoe details (built, issue #399)
 - `DemetersHoeModule`. Farming Level 18 (the level of its last ingredient, the Mushroom Hoe). Grid (Claude's layout): `JDN` / `BLB` / `OM ` (J Jungle, D Desert, N Nether, O Ocean, M Mushroom Hoe, L Legendary Core, B beacon). All 5 hoes are consumed.
