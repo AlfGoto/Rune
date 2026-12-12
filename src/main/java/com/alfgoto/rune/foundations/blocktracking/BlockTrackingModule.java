@@ -11,13 +11,25 @@ import java.util.Set;
 @AutoService(RuneModule.class)
 public final class BlockTrackingModule implements RuneModule {
 
+    private PdcBlockTracker pdcTracker;
+
     @Override
     public void enable(RuneContext ctx) {
-        BlockTracker tracker = ctx.provide(BlockTracker.class, new PdcBlockTracker(Text.NAMESPACE));
+        pdcTracker = new PdcBlockTracker(Text.NAMESPACE);
+        BlockTracker tracker = ctx.provide(BlockTracker.class, pdcTracker);
+        ctx.listen(new BlockCacheListener(pdcTracker));
         ctx.listen(new BlockTrackingListener(tracker));
         SaplingPlanters planters = ctx.provide(SaplingPlanters.class, new SaplingPlanters(Text.NAMESPACE));
         ctx.listen(new SaplingPlanterListener(planters));
         ctx.debug(new BlocksDebug(tracker));
+    }
+
+    /** Plugin stop: write every changed chunk back to the chunk data. */
+    @Override
+    public void disable() {
+        if (pdcTracker != null) {
+            pdcTracker.flush();
+        }
     }
 
     /**
