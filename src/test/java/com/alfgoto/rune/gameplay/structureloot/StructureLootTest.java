@@ -194,4 +194,17 @@ class StructureLootTest {
         assertEquals(
                 StructureLootConfig.defaults(), StructureLootConfig.load(yaml, Logger.getAnonymousLogger()));
     }
+
+    @Test
+    void shippedConfigHasTheFarmingQuestRewards() throws Exception {
+        YamlConfiguration yaml = new YamlConfiguration();
+        try (var reader = new java.io.InputStreamReader(
+                getClass().getResourceAsStream("/config.yml"), java.nio.charset.StandardCharsets.UTF_8)) {
+            yaml.load(reader);
+        }
+        var entries = StructureLootConfig.load(yaml, Logger.getAnonymousLogger()).entries();
+        assertTrue(entries.contains(new Entry("rune:quests/farming", false, "harvest_moon", 0.01, "farming", 25)));
+        assertTrue(entries.contains(new Entry("rune:quests/farming", false, "verdant_heart", 0.01, "farming", 25)));
+        assertTrue(entries.contains(new Entry("rune:quests/farming", true, "meadow_stride", 0.02, "farming", 25)));
+    }
 }
