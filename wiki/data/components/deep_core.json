@@ -35,14 +35,6 @@
   },
   "usedBy": [
     {
-      "id": "abyssal_cuirass",
-      "name": "Abyssal Cuirass"
-    },
-    {
-      "id": "abyssal_leggings",
-      "name": "Abyssal Leggings"
-    },
-    {
       "id": "tunneler",
       "name": "Tunneler"
     }

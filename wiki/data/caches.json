@@ -75,11 +75,6 @@
       "baseWeight": 80,
       "entryRarity": "uncommon",
       "kind": "ItemReward"
-    },
-    {
-      "baseWeight": 0.4,
-      "entryRarity": "legendary",
-      "kind": "JobOnly"
     }
   ],
   "milestoneRule": {
@@ -144,11 +139,6 @@
           "chancePercent": 4.3597,
           "entry": 8,
           "weight": 80
-        },
-        {
-          "chancePercent": 0,
-          "entry": 9,
-          "weight": 0
         }
       ],
       "rolls": 1
@@ -202,11 +192,6 @@
           "chancePercent": 4.9838,
           "entry": 8,
           "weight": 120
-        },
-        {
-          "chancePercent": 0,
-          "entry": 9,
-          "weight": 0
         }
       ],
       "rolls": 1
@@ -260,11 +245,6 @@
           "chancePercent": 5.0314,
           "entry": 8,
           "weight": 160
-        },
-        {
-          "chancePercent": 0,
-          "entry": 9,
-          "weight": 0
         }
       ],
       "rolls": 2
@@ -318,11 +298,6 @@
           "chancePercent": 4.3204,
           "entry": 8,
           "weight": 240
-        },
-        {
-          "chancePercent": 0,
-          "entry": 9,
-          "weight": 0
         }
       ],
       "rolls": 2
@@ -376,11 +351,6 @@
           "chancePercent": 3.3684,
           "entry": 8,
           "weight": 320
-        },
-        {
-          "chancePercent": 0,
-          "entry": 9,
-          "weight": 0
         }
       ],
       "rolls": 3

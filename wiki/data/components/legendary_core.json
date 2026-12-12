@@ -49,26 +49,6 @@
       "name": "Briseroc"
     },
     {
-      "id": "crown_of_plenty",
-      "name": "Crown of Plenty"
-    },
-    {
-      "id": "crown_of_the_deep_earth",
-      "name": "Crown of the Deep Earth"
-    },
-    {
-      "id": "crown_of_the_depths",
-      "name": "Crown of the Depths"
-    },
-    {
-      "id": "crown_of_the_grove",
-      "name": "Crown of the Grove"
-    },
-    {
-      "id": "dune_stride",
-      "name": "Dune Stride"
-    },
-    {
       "id": "eden",
       "name": "Eden"
     },
@@ -77,68 +57,24 @@
       "name": "Elder Axe"
     },
     {
-      "id": "elders_bark",
-      "name": "Elder's Bark"
-    },
-    {
       "id": "eldorado_shovel",
       "name": "Eldorado Shovel"
-    },
-    {
-      "id": "furrow_step",
-      "name": "Furrow Step"
     },
     {
       "id": "grovewarden",
       "name": "Grovewarden"
     },
     {
-      "id": "heart_of_the_earth",
-      "name": "Heart of the Earth"
-    },
-    {
-      "id": "heart_of_the_mountain",
-      "name": "Heart of the Mountain"
-    },
-    {
       "id": "horn_of_plenty",
       "name": "Horn of Plenty"
-    },
-    {
-      "id": "mantle_of_the_harvest",
-      "name": "Mantle of the Harvest"
-    },
-    {
-      "id": "meadow_stride",
-      "name": "Meadow Stride"
     },
     {
       "id": "rift",
       "name": "Rift"
     },
     {
-      "id": "roots_of_the_world",
-      "name": "Roots of the World"
-    },
-    {
-      "id": "sand_step",
-      "name": "Sand Step"
-    },
-    {
-      "id": "stags_hooves",
-      "name": "Stag's Hooves"
-    },
-    {
-      "id": "step_of_the_chasm",
-      "name": "Step of the Chasm"
-    },
-    {
       "id": "telluric_spade",
       "name": "Telluric Spade"
-    },
-    {
-      "id": "treetop_stride",
-      "name": "Treetop Stride"
     },
     {
       "id": "worldfeller",
