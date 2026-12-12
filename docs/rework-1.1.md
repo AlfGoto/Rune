@@ -96,7 +96,7 @@ Numbers are the line numbers of Alfred's list.
 
 ### D4. Specialist Runes are deleted (item 21, 2026-12-12) ***(built)***
 - Every Specialist variant goes: `<ore>`, `<wood>`, `<crop>`. They add no interesting gameplay.
-- Haste stays as the general speed Rune.
+- Haste stays (now Efficiency, D17) as the general speed Rune.
 
 ### D5. Recharge is a Player Rune (Q4, 2026-12-12)
 - Recharge fits **`PLAYER` only**. It no longer fits any tool.
