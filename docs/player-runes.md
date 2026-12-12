@@ -16,7 +16,7 @@ They have no Job, so Rune Caches can give them with the other general passive Ru
 
 ## Resistances
 
-- One Rune per damage type (like Sanctuary / Affinity), one effect id each.
+- One Rune per damage type, one effect id each.
 - Causes (`EntityDamageEvent.DamageCause`): fire = FIRE, FIRE_TICK, LAVA, HOT_FLOOR; blast = BLOCK_EXPLOSION, ENTITY_EXPLOSION; projectile = PROJECTILE; fall = FALL.
 - The damage is multiplied by `1 - reduction`. The stacked reduction of a type is **clamped to 80% in code** (`Resistances.MAX_PERCENT`), so no future source can give immunity.
 - Not in this version: Poison/Wither, Freeze, Drowning, Magic.

@@ -6,7 +6,6 @@
   "rune.item.magnet.desc": "Attire les objets à {value} blocs dans ton inventaire",
   "rune.item.cache_hunter.desc": "{value} % de chances en plus de trouver une Cache de Runes",
   "rune.item.silk_touch.desc": "Blocs intacts. Désactive Fortune, Fusion, Éclosion",
-  "rune.item.affinity.desc": "{target} : {value} % vite (houe : {value} % drop)",
   "rune.item.deepstride.desc": "Mine {speed} % plus vite sous Y {value}",
   "rune.item.ore_sense.desc": "{value} % de chances de voir les minerais à {radius} blocs, {seconds} s",
   "rune.item.ore_bloom.desc": "Miner un minerai : {value} % de chances d'en créer un voisin",
@@ -23,6 +22,5 @@
   "rune.item.boomerang.desc": "Lance la hache à {value} blocs : casse une bûche",
   "rune.item.harvest_wave.desc": "Récolte les cultures mûres à {value} blocs. Recharge {cooldown} s",
   "rune.item.bloom.desc": "Cultures à {value} blocs : +1 stade. Recharge {cooldown} s",
-  "rune.item.great_fell.desc": "Abat tous les arbres dans {value} blocs. Recharge {cooldown} s",
-  "rune.item.sanctuary.desc": "{target} : Régén. {regeneration}, Résist. {resistance}"
+  "rune.item.great_fell.desc": "Abat tous les arbres dans {value} blocs. Recharge {cooldown} s"
 }

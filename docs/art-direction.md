@@ -72,17 +72,17 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 |---|---|---|---|
 | 0 stone | `item/rune/base/<rarity>.png` | Rarity | Common stone · Uncommon stone + copper corners · Rare deepslate + gold corners + diamond setting · Epic obsidian + crying obsidian rim + netherite corners · Legendary netherite + gold frame and finial, **animated sparkles** (12 frames × 2 ticks, `.mcmeta`) |
 | 1 logo | `item/rune/logo/<rune>.png` | Rune | 8×8 symbol in the centre (x4–11, y3–10) + 1px engraving shadow below-right |
-| 2 socket | `item/rune/socket/<rune>_<variant>.png` | variant | only Affinity, Sanctuary, Resistance: the logo has an empty socket, this layer paints the material in |
+| 2 socket | `item/rune/socket/<rune>_<variant>.png` | variant | only Resistance: the logo has an empty socket, this layer paints the material in |
 | last numeral | `item/rune/rank/<n>[_max].png` | Rank | Roman numeral on the bottom strip, white with a dark edge; gold (`_max`) when Rank = Max Rank |
 
 **How a Rune gets its look**
 - **Stone = the Rune's Rarity**, never anything else. Same material ladder as the tools and armor.
 - **Logo = what the Rune does**, one symbol per effect, readable at 16 px. Colour = the material of the thing it acts on (Haste yellow, Fortune emerald, Smelt flame, Veinminer diamond, wood Runes leaf green + log brown). Two colours max (primary + secondary ramp from `palettes.py`).
-- **Variants share the logo.** `Affinity: <place>`, `Sanctuary: <biome>` differ only by the socket colour = that ore / wood / place's vanilla palette. A new variant is one line in `VARIANTS`.
+- **Variants share the logo.** `Resistance: <damage type>` differs only by the socket colour. A new variant is one line in `VARIANTS`.
 - **Rank = numeral.** 3-pixel font (I, V, X). I → XX fit (XVIII is the widest); higher Ranks show XX. Max Rank I Runes (Silk Touch, Replant) show no numeral. Runes with no Max Rank (Deepstride, Canopy Stride) go I → XX, never gold.
 - The logo area and the numeral strip stay clean on every stone: decoration (corners, frame, sparkles) stays on the rim or outside the stone.
 
-**In the pack**: item definition `rune:<rune id>` (`haste`, `affinity_lush_caves`…) is a `range_dispatch` on `custom_model_data` `floats[0]` = the Rank; it picks model `rune:item/rune/<id>_<rank>`. Missing value = Rank I. The Max Rank (gold numeral) is baked from `RUNES` in `runes.py` (= the Job docs): if a Max Rank changes in config, change it there and re-export. The plugin sets the item model to the Rune id, and `visuals.itemrendering.RuneModelRenderer` writes the Rank into `custom_model_data` on every redraw (creation and Rank-up).
+**In the pack**: item definition `rune:<rune id>` (`haste`, `resistance_fire`…) is a `range_dispatch` on `custom_model_data` `floats[0]` = the Rank; it picks model `rune:item/rune/<id>_<rank>`. Missing value = Rank I. The Max Rank (gold numeral) is baked from `RUNES` in `runes.py` (= the Job docs): if a Max Rank changes in config, change it there and re-export. The plugin sets the item model to the Rune id, and `visuals.itemrendering.RuneModelRenderer` writes the Rank into `custom_model_data` on every redraw (creation and Rank-up).
 
 | Rune | Rarity | Max Rank | Logo |
 |---|---|---|---|
@@ -91,7 +91,6 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 | Fortune | Uncommon | III | emerald four-leaf clover |
 | Magnet | Uncommon | III | red horseshoe magnet, iron tips |
 | Ore Sense | Uncommon | III | cyan eye |
-| Affinity: <place> | Uncommon | III | map pin with a socket |
 | Deepstride | Uncommon | — | cyan arrow pointing down |
 | Leaf Fall | Uncommon | III | falling leaf |
 | Orchard | Uncommon | III | apple |
@@ -101,7 +100,6 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 | Ore Dash | Rare | III | breeze arrow with speed lines |
 | Replant | Rare | I | sapling |
 | Tree Dash | Rare | III | tree with speed lines |
-| Sanctuary: <biome> | Rare | III | pink heart with a socket |
 | Blast Mine | Epic | III | red burst |
 | Ore Bloom | Epic | V | pink flower on a stem |
 | Silk Touch | Epic | I | spool of purple thread |
@@ -121,7 +119,7 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 | Bloom | Epic | III | a plant with bright green bone-meal particles |
 | Harvest Wave | Legendary | III | wheat ear inside a blue ring, with a radius line to the ring |
 
-- Farming sockets (2026-11-29): Affinity gets Mushroom Fields (red mushroom). The Specialist crop sockets were removed in 1.1 (D4).
+- Farming sockets: the Affinity and Specialist crop sockets were removed in 1.1 (D3, D4).
 
 ## Rune Cache and Rune Codex (2026-11-22)
 - **Rune Cache** `rune_cache_<rarity>`: a sealed coffer (`caches.py`). Body wood + metal bands + a seal in the **Rarity's name colour** (white, green, aqua, magenta, gold): Common oak + cobblestone · Uncommon spruce + copper · Rare dark oak + gold · Epic obsidian + crying obsidian · Legendary netherite + gold, same animated sparkles as the Legendary stone.
@@ -153,7 +151,7 @@ All textures of the Excavation Job, same rules as Mining and Woodcutting. Genera
 - **Shovels**: `minecraft:item/handheld`, built on the vanilla iron shovel (blade top right, 45° handle). Rune shovels + the Copper shovel in its 4 oxidation stages (`copper`, `exposed`, `weathered`, `oxidized`) and 4 waxed copies.
 - **Finds**: 9 items, `minecraft:item/generated`, one 16×16 PNG each (amber, ancient bone, crystallized soul, fossil, frost crystal, fulgurite, raw nugget, seashell, truffle). Palettes sampled from vanilla textures (`resin_clump`, `bone`, `soul_sand`, `nautilus_shell`...).
 - **Trove armor**: 5 sets (`rune:excavation_<rarity>`), 4 icons + 1 worn layer pair each. Names: Digger's (Common), Delver's (Uncommon), Geologist's (Rare), Telluric (Epic); Legendary pieces Crown of the Deep Earth, Heart of the Earth, Dune Stride, Sand Step. Materials (base · trim · accent): Common leather · none · sand; Uncommon dirt · iron · sand; Rare red sand · iron · raw gold; Epic deepslate · amber · raw gold; Legendary sand · gold · amber. Slot marks: helmet = dust-brow band, chestplate = strata stripe, leggings = knee pads, boots = toe caps.
-- **Runes**: 4 logos (`dig_dash`, `great_dig`, `prospector`, `tunnel`). Affinity sockets: Beach, Desert, Soul Sand Valley and **Frozen Peaks** (`affinity_frozen_peaks`, packed ice: the Frozen Peaks Place, not the existing `mountains` socket). The Specialist sockets were removed in 1.1 (D4).
+- **Runes**: 4 logos (`dig_dash`, `great_dig`, `prospector`, `tunnel`). The Affinity and Specialist sockets were removed in 1.1 (D3, D4).
 - **Blueprints**: 6, generated by `blueprints.py` from the item textures (Telluric Spade, Crown of the Deep Earth, Heart of the Earth, Dune Stride, Sand Step, Eldorado Shovel).
 - **Job icons**: `` Excavation = iron shovel (blade upper right), `` Agility = iron boot with a feather (8×8, same ramp as the pickaxe and axe). Agility also has a locked menu icon (`menu_locked_agility`).
 

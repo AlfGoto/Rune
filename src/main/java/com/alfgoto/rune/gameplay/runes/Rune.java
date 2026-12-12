@@ -132,7 +132,7 @@ public final class Rune implements Identified {
 
     /**
      * Makes this Rune a variant: its description is the shared template {@code rune.item.<templateId>.desc}
-     * (e.g. {@code affinity}), and the placeholder {@code target} is the text of the lang key
+     * shared by several Runes, and the placeholder {@code target} is the text of the lang key
      * {@code targetLangKey} (a Place). Call it before the Rune is registered.
      */
     public Rune withDescriptionTemplate(String templateId, String targetLangKey) {

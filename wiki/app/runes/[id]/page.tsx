@@ -124,8 +124,7 @@ export default async function RunePage({ params }: Props) {
         {cacheRarity ? (
           <>
             Open <span className="capitalize">{cacheRarity}</span> Rune Caches
-            {rune.jobs.length ? ` of ${rune.jobs.map((j) => jobOf(j)?.name ?? label(j)).join(" or ")}` : ""}
-            {rune.id === "affinity" ? ", or find it in chest loot" : ""}.{" "}
+            {rune.jobs.length ? ` of ${rune.jobs.map((j) => jobOf(j)?.name ?? label(j)).join(" or ")}` : ""}.{" "}
           </>
         ) : null}
         Combine 3 of the same Rank at a smithing table to make the next Rank. See{" "}

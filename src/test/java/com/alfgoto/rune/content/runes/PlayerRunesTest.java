@@ -161,17 +161,6 @@ class PlayerRunesTest {
         }
     }
 
-    @Test
-    void aSanctuaryRuneIsRefusedInArmorToo() {
-        Rune sanctuary = runes.all().stream()
-                .filter(r -> r.id().startsWith("sanctuary_"))
-                .findFirst()
-                .orElseThrow();
-        for (ArmorKind kind : ArmorKind.values()) {
-            assertEquals(Result.DOES_NOT_FIT, toolLoadout.install(armor(kind), sanctuary, 1));
-        }
-    }
-
     // --- registration ---
 
     @Test

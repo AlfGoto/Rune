@@ -18,8 +18,6 @@ This is research, not a decision. Nothing here is built. The "Proposal" parts ne
 |---|---|---|
 | Mining Quest "mine 50 blocks in a Mineshaft" (Place type) | `docs/jobs/mining.md` | Structures |
 | Woodcutting Quest "cut 40 logs in a Dark Forest" (Place type) | `docs/jobs/woodcutting.md` | Biomes |
-| Affinity: <place> Runes (biome and Structure variants) | both Jobs | Biomes, Structures |
-| Sanctuary: <biome> Runes | `woodcutting.md` | Biomes |
 | Relics and Blueprints from chests (Ancient City, Trial Chambers, Woodland Mansion, Abandoned Camp) | both Jobs | Loot chests |
 
 ## Biomes
@@ -32,10 +30,9 @@ This is research, not a decision. Nothing here is built. The "Proposal" parts ne
 **Verified in Paper source**
 - `getBiome` is `getNoiseBiome(x >> 2, y >> 2, z >> 2)`: a lookup in already-loaded data. No block reads.
 
-**Cost:** negligible. Fine to call on every block break, or once per second for Sanctuary.
+**Cost:** negligible. Fine to call on every block break.
 
 **Use**
-- Affinity and Sanctuary: use `getBiome` (noise biome). Edge accuracy of 4 blocks is fine for a +10% speed.
 - Use `getComputedBiome` only if a border must match F3 exactly.
 - Compare by biome **key**, not by Java constant, so the config can list biomes as strings (`minecraft:dark_forest`). Biome is a registry type now. The exact key accessor was **not verified**: check `Registry.BIOME.getKey(biome)` when coding.
 
@@ -65,7 +62,7 @@ This is research, not a decision. Nothing here is built. The "Proposal" parts ne
 | Trial Chambers | `Structure.TRIAL_CHAMBERS` |
 | Abandoned Camp | **18 biome variants**, `Structure.ABANDONED_CAMP_FOREST`, `_PALE_GARDEN`, `_DAPPLED_FOREST`, `_SWAMP`… (full list in the Structure javadoc) |
 
-- **Rune design note:** an "Affinity: Mineshaft" or "Affinity: Abandoned Camp" Rune must match a **set** of constants, not one.
+- **Rune design note:** a Place for a Structure (Mineshaft, Abandoned Camp) must match a **set** of constants, not one.
 - `Structure#getKey()` is deprecated for removal. Use `Registry.STRUCTURE.getKey(structure)` (or `RegistryKey.STRUCTURE`). Not tested.
 
 ### Whole box or only the pieces?
@@ -79,7 +76,7 @@ This is research, not a decision. Nothing here is built. The "Proposal" parts ne
 
 - `hasStructureAt`: one piece lookup. Cheap.
 - To save more: cache per player, keyed by chunk (or by 16×16×16 section). Structures never change after generation, so the cache is never stale. Only re-check when the player breaks a block in another chunk.
-- Only check when something needs it: an active "Place" Quest of that Structure, or an installed Affinity Rune for a Structure. Most breaks need no check.
+- Only check when something needs it: an active "Place" Quest of that Structure. Most breaks need no check.
 - **Not measured.** No benchmark was run. If it matters later, add a micro-benchmark in the test suite.
 
 ## Loot chests: which Structure owns them?
@@ -133,5 +130,5 @@ This is research, not a decision. Nothing here is built. The "Proposal" parts ne
 ## Questions for Alfred
 
 1. Does "in a Mineshaft" mean **inside a piece** (`hasStructureAt`) or **inside the whole bounding box**? Proposal: piece.
-2. Should an Abandoned Camp Quest or Affinity match **any** of the 18 variants? Proposal: yes, with one config group.
+2. Should an Abandoned Camp Quest match **any** of the 18 variants? Proposal: yes, with one config group.
 3. OK to key Relic sources on loot table keys in config (`rune.relics.<id>.loot-tables`)? This adds config keys, so it needs your OK before it is built.

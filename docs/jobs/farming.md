@@ -100,7 +100,6 @@ Like every craftable Legendary, Horn of Plenty keeps the bonuses of the Traits i
 
 - Horn of Plenty Blueprint: guaranteed at Farming Level 22 (mirrors Briseroc and Elder Axe).
 - Horn of Plenty (built; config `traits.horn_of_plenty`: `sturdy_percent` 95, `double_percent` 20, `speed` 20): keeps Cornucopia's `bountiful_gourds` (same `extra_percent`). `double_harvest` (stacks, above 100 gives several) doubles every drop of a Harvest: a crop at its last stage, or a grown fruit or stack plant the player did not place. Grid (Claude's, tunable): `NBN` / `LHB` / `G  ` (N = netherite block, B = beacon, L = Legendary Core, H = Cornucopia Hoe, G = enchanted golden apple).
-- Affinity Traits on hoes use the Affinity effect for a hoe (see Runes below).
 
 ### Gourd Cleaver (decided by Alfred, 2026-11-29; details proposed by Claude)
 A Rare **axe** of the Farming Job: a Veinminer for pumpkins and melons only.
@@ -160,7 +159,6 @@ Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fo
 
 | Rune (EN / FR) | Rarity | Max Rank | Per Rank | Fits |
 |---|---|---|---|---|
-| Affinity: <place> | Uncommon | 3 | +10% chance of +1 drop in one place, on a hoe | pickaxe, axe, shovel, hoe |
 | Replant / Replantation | Rare | 1 | Harvesting a mature crop replants it, using one seed from your inventory (none, no replant). The existing Rune gets the Fit `HOE` (it already replants trees for axes) | axe, hoe |
 | Sweep / Fauchage | Epic | 4 | Also harvests mature crops around: 2×2, 3×3, 4×4, 5×5 (a 2×2 or 4×4 is anchored on the broken block and extends toward the direction you face) | hoe |
 | Bloom / Floraison *(Active)* | Epic | 3 | Every crop within radius 3 / 5 / 7 grows +1 stage (×0.25 XP); cooldown 60 / 45 / 30 s (config `runes.bloom`; a click with nothing to grow costs no cooldown). Also grows cane, cactus and nether wart, one block at a time | hoe |
@@ -233,7 +231,7 @@ Later: Challenge Quests.
 **Quest rewards built (#410):** a Legendary-tier Farming Quest rolls `rune:quests/farming` in `structure-loot` (Farming 25+, Claude's call, tunable): Harvest Moon 1%, Verdant Heart 1%, Meadow Stride Blueprint 2%. Same rules as the other Jobs.
 
 ## Places added
-Mushroom Fields (`mushroom_fields`): **built** (#385), with Affinity: Mushroom Fields (hoe only; its Mushroom Hoe was removed in 1.1, D1). Built too: Affinity on a hoe is `SpeedBonuses.registerAffinity` + `HoeAffinityListener` (on a hoe: no speed, +1 drop chance per Rank in the Place, mature crops only, none for bone-meal or young crops). Jungle, Desert + Badlands, Nether and Ocean already exist or come with their Jobs.
+Mushroom Fields (`mushroom_fields`): **built** (#385); its Affinity Rune and the Mushroom Hoe were removed in 1.1 (D1, D3), the Place stays. Jungle, Desert + Badlands, Nether and Ocean already exist or come with their Jobs.
 
 ## Textures needed (art direction: `../art-direction.md`)
 Textures are never drawn by hand: each item below is a line in `tools/texture-gen/v3/` plus a re-export. The agent prompt is `../prompts/farming-textures.md`. Strict 16×16, vanilla 26.x hoe template (T-shaped head on the 45° diagonal handle), 1 px dark outline, 3–4 shade ramps, fanciness ladder by Rarity. New palettes to add to `palettes.py`: hay/wheat gold, carrot orange, potato tan, beetroot red, pumpkin orange, melon green + red, berry red, glow-berry yellow, cocoa brown, cane green, cactus green, bamboo green, kelp dark green, nether wart red, mushroom red/brown.
@@ -265,7 +263,6 @@ Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json` and
 
 ### Runes (new layers, `tools/texture-gen/v3/runes.py`)
 - Logos (8×8 symbol): **Sweep** (a curved blade with a wide arc), **Bloom** (a sprout in a glowing ring), **Harvest Wave** (a wheat ear with wave lines). Replant already has its sapling logo.
-- Socket (`VARIANTS`) for Affinity: Mushroom Fields (the other Places have theirs or reuse an existing socket until the generator runs).
 - Rank numerals: nothing new. Max Ranks to bake in `RUNES`: Sweep IV, Bloom III, Harvest Wave III.
 
 ### Menus and icons
@@ -276,7 +273,7 @@ Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json` and
 - Bounty: text only on the action bar, no texture.
 
 ## Decided for Alfred (2026-11-29, Claude's calls, tunable)
-- **Speed**: kept on hoes (they mine hoe blocks and slow crops). Affinity stays extra-drop chance, since speed means nothing on instant-break crops.
+- **Speed**: kept on hoes (they mine hoe blocks and slow crops).
 - **Replant**: the existing Rune gets the `HOE` Fit (no separate Rune). Built: a mature wheat, carrot, potato, beetroot, nether wart or cocoa broken with a Replant hoe is set back at age 0 one tick later, only where it can stand. It uses one seed from the player's inventory (wheat seeds, carrot, potato, beetroot seeds, nether wart, cocoa beans); with none, nothing is replanted (Alfred's call, 2026-12-06). Creative pays nothing. Cane, cactus, bamboo, kelp and stems keep their base, so nothing to replant.
 - **Mastery** 2,000 crops per +1 Capacity (500 gourds on the Cleaver), and the compact-crop recipes are accepted.
 - **XP values** follow the growth-time table above; berries give one Harvest per regrow.
@@ -296,5 +293,4 @@ A slow Custom crop that rewards big fields: Bloom-style speed effects make small
 
 ## Specialist: <crop>
 - **Removed in 1.1 (D4).** The 12 crop Runes, their config (`runes.specialist_crop`) and textures are gone.
-- The Affinity hoe drop (`SpeedBonuses.registerAffinity`): same roll, same Stacking (above 100%, each full 100 is a guaranteed extra), and no speed on a hoe. Only a Harvest that gave full XP: young crop and bone-meal crop give nothing.
-- Berries are a right-click Harvest, so `FarmingRunesModule.BerryListener` rolls them on `PlayerHarvestBlockEvent`. Breaking a berry bush by hand gives 0 XP, so `HoeAffinityListener` no longer gives it an extra drop either (Claude's call, small).
+- The hoe Affinity drop (`HoeAffinityListener`) and the berry drop (`FarmingRunesModule`) were removed in 1.1 (D3).

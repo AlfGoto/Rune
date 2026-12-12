@@ -1,23 +1,4 @@
 {
   "rune.item.haste": "Hâte",
-  "rune.item.haste.desc": "Mine {value} % plus vite",
-  "rune.item.affinity_lush_caves": "Affinité : Grottes luxuriantes",
-  "rune.item.affinity_taiga": "Affinité : Taïga",
-  "rune.item.affinity_birch_forest": "Affinité : Forêt de bouleaux",
-  "rune.item.affinity_dappled_forest": "Affinité : Forêt mouchetée",
-  "rune.item.affinity_jungle": "Affinité : Jungle",
-  "rune.item.affinity_swamp": "Affinité : Marais",
-  "rune.item.affinity_pale_garden": "Affinité : Jardin pâle",
-  "rune.item.affinity_end": "Affinité : L'End",
-  "rune.item.affinity_crimson_forest": "Affinité : Forêt écarlate",
-  "rune.item.affinity_warped_forest": "Affinité : Forêt biscornue",
-  "rune.item.affinity_savanna": "Affinité : Savane",
-  "rune.item.affinity_cherry_grove": "Affinité : Cerisaie",
-  "rune.item.affinity_mineshaft": "Affinité : Mine abandonnée",
-  "rune.item.affinity_deep_dark": "Affinité : Abysses",
-  "rune.item.affinity_beach": "Affinité : Plage",
-  "rune.item.affinity_desert": "Affinité : Désert",
-  "rune.item.affinity_frozen_peaks": "Affinité : Pics gelés",
-  "rune.item.affinity_soul_sand_valley": "Affinité : Vallée des âmes",
-  "rune.item.affinity_mushroom_fields": "Affinité : Champignonnières"
+  "rune.item.haste.desc": "Mine {value} % plus vite"
 }
