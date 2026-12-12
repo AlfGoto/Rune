@@ -112,7 +112,7 @@ Each finding: **what · where · why · proposal · effort · unblocks**.
 - **Effort:** S–M. **Unblocks:** D19, D29, D35, D36.
 - **Small decisions (built):**
   - Dowser: the shared `seconds` counter is `server tick / 20`.
-  - Brush XP: checked per player (only that player's pending blocks). A quitting player is checked once, then forgotten.
+  - Brush XP: checked per player (only that player's pending blocks). A quitting player is checked once, then forgotten. A brush that finishes as the player quits still counts for Cache and Quests (the player is still online, so `JobActionEvent` fires). Before, only Job XP was paid.
   - Gaze Freeze: freezes are tracked per player. A mob moves again when nobody looks at it. A quitting player releases theirs.
 
 ### F10. Per-player displays live in Visuals, but 1.1 gameplay needs them
