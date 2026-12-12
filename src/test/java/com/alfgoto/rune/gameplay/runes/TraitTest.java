@@ -82,11 +82,11 @@ class TraitTest {
 
     @Test
     void negativeValueLowersTheTotal() {
-        Rune haste = rune("haste", 8, Fit.PICKAXE);
-        ItemStack pick = pick("slow_pick", ToolSpec.DEFAULT.withTrait("slow", 0, TraitBinding.always("haste", -20)));
-        assertEquals(-20, loadout.total(pick, "haste"));
-        loadout.install(pick, haste, 1); // +8
-        assertEquals(-12, loadout.total(pick, "haste"));
+        Rune efficiency = rune("efficiency", 8, Fit.PICKAXE);
+        ItemStack pick = pick("slow_pick", ToolSpec.DEFAULT.withTrait("slow", 0, TraitBinding.always("efficiency", -20)));
+        assertEquals(-20, loadout.total(pick, "efficiency"));
+        loadout.install(pick, efficiency, 1); // +8
+        assertEquals(-12, loadout.total(pick, "efficiency"));
     }
 
     @Test
@@ -102,8 +102,8 @@ class TraitTest {
                 return 0.5;
             }
         };
-        ItemStack pick = pick("half_pick", ToolSpec.DEFAULT.withTrait("half", 0, new TraitBinding("haste", 40, half)));
-        assertEquals(20, loadout.total(pick, "haste"));
+        ItemStack pick = pick("half_pick", ToolSpec.DEFAULT.withTrait("half", 0, new TraitBinding("efficiency", 40, half)));
+        assertEquals(20, loadout.total(pick, "efficiency"));
     }
 
     @Test
@@ -133,21 +133,21 @@ class TraitTest {
                 "trait_helmet",
                 Rarity.COMMON,
                 "test_rune",
-                ArmorSpec.of(ArmorKind.HELMET).withTrait("keen", 1, TraitBinding.always("haste", 10))));
+                ArmorSpec.of(ArmorKind.HELMET).withTrait("keen", 1, TraitBinding.always("efficiency", 10))));
         items.register(RuneItem.armor(
                 "trait_boots",
                 Rarity.COMMON,
                 "test_rune",
-                ArmorSpec.of(ArmorKind.BOOTS).withTrait("heavy", 0, TraitBinding.always("haste", -4))));
+                ArmorSpec.of(ArmorKind.BOOTS).withTrait("heavy", 0, TraitBinding.always("efficiency", -4))));
         ItemStack helmet = items.create(items.get("trait_helmet"), 1);
         ItemStack boots = items.create(items.get("trait_boots"), 1);
         assertEquals(4, loadout.capacity(helmet)); // Common 3 + 1
 
         PlayerMock player = server.addPlayer();
-        assertEquals(0, loadout.wornTotal(player, "haste"));
+        assertEquals(0, loadout.wornTotal(player, "efficiency"));
         player.getInventory().setHelmet(helmet);
         player.getInventory().setBoots(boots);
-        assertEquals(6, loadout.wornTotal(player, "haste"));
+        assertEquals(6, loadout.wornTotal(player, "efficiency"));
         assertEquals(List.of(10.0, -4.0), loadout.wornSources(player).stream().map(s -> s.value()).toList());
     }
 }

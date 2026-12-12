@@ -43,10 +43,10 @@ class LoreLinesTest {
         RunePlugin plugin = MockBukkit.load(RunePlugin.class);
         registry = new ItemRegistry(plugin);
         runes = new RuneRegistry(plugin, registry, new CapacityCost(RuneConfig.defaults()));
-        add("haste", Rarity.COMMON, 8, 8, 5);
+        add("efficiency", Rarity.COMMON, 8, 8, 5);
         add("fortune", Rarity.UNCOMMON, 15, 15, 3);
         add("smelt", Rarity.RARE, 25, 25, 3);
-        add("sturdy", Rarity.COMMON, 20, 20, 3);
+        add("unbreaking", Rarity.COMMON, 20, 20, 3);
         registry.addRedrawer(new ItemRenderer(runes, registry::toolStats));
     }
 
@@ -73,12 +73,12 @@ class LoreLinesTest {
     }
 
     @Test
-    void hasteDescriptionShowsTheValueOfItsRank() {
+    void efficiencyDescriptionShowsTheValueOfItsRank() {
         for (int rank : new int[] {1, 3}) {
-            List<Component> lore = lore("haste", rank);
+            List<Component> lore = lore("efficiency", rank);
             // Rarity, description line(s), empty line, Rank, Capacity Cost, Fits
             TranslatableComponent first = (TranslatableComponent) lore.get(1);
-            assertEquals("rune.item.haste.desc.0", first.key());
+            assertEquals("rune.item.efficiency.desc.0", first.key());
             assertEquals(NamedTextColor.GRAY, first.color());
             assertEquals(
                     Component.text(String.valueOf(8 * rank)).color(NamedTextColor.WHITE),
@@ -88,17 +88,17 @@ class LoreLinesTest {
 
     @Test
     void descriptionFollowsTheRuneValuesWhenTheConfigChanges() {
-        // A Rune built from other numbers (as if runes.speed.haste.per-rank were 5): the line follows them.
+        // A Rune built from other numbers (as if runes.speed.efficiency.per-rank were 5): the line follows them.
         RunePlugin plugin = (RunePlugin) MockBukkit.getMock().getPluginManager().getPlugin("Rune");
         ItemRegistry otherItems = new ItemRegistry(plugin);
         RuneRegistry other = new RuneRegistry(plugin, otherItems, new CapacityCost(RuneConfig.defaults()));
         other.register(new Rune(
-                new RuneItem("haste", Rarity.COMMON, Material.PAPER, "haste"),
-                Effect.builder("haste", EffectTriggers.BLOCK_BREAK).does(c -> {}).with(5, 5, 5),
+                new RuneItem("efficiency", Rarity.COMMON, Material.PAPER, "efficiency"),
+                Effect.builder("efficiency", EffectTriggers.BLOCK_BREAK).does(c -> {}).with(5, 5, 5),
                 Set.of(Fit.PICKAXE)));
         otherItems.addRedrawer(new ItemRenderer(other, otherItems::toolStats));
         TranslatableComponent first = (TranslatableComponent)
-                other.create(other.get("haste"), 3).getItemMeta().lore().get(1);
+                other.create(other.get("efficiency"), 3).getItemMeta().lore().get(1);
         assertEquals(Component.text("15").color(NamedTextColor.WHITE), first.arguments().get(0).asComponent());
     }
 
@@ -123,7 +123,7 @@ class LoreLinesTest {
 
     @Test
     void descriptionsHaveTheSameLineCountInEveryLanguageAndFitTheWidth() {
-        for (String key : List.of("rune.item.haste.desc", "rune.item.fortune.desc", "rune.item.smelt.desc")) {
+        for (String key : List.of("rune.item.efficiency.desc", "rune.item.fortune.desc", "rune.item.smelt.desc")) {
             LoreLines.Wrapped wrapped = LoreLines.find(key).orElseThrow();
             assertEquals(wrapped.parts().get("en_us").size(), wrapped.parts().get("fr_fr").size(), key);
             wrapped.parts().forEach((language, lines) -> {
@@ -186,18 +186,18 @@ class LoreLinesTest {
 
     @Test
     void unknownPlaceholderIsALoadError() {
-        Rune haste = runes.get("haste");
-        List<String> errors = LoreLines.missing("rune.item.haste.desc", List.of("value", "radius"), haste);
+        Rune efficiency = runes.get("efficiency");
+        List<String> errors = LoreLines.missing("rune.item.efficiency.desc", List.of("value", "radius"), efficiency);
         assertEquals(1, errors.size());
-        assertTrue(errors.get(0).contains("rune.item.haste.desc"));
+        assertTrue(errors.get(0).contains("rune.item.efficiency.desc"));
         assertTrue(errors.get(0).contains("{radius}"));
         assertTrue(LoreLines.validate(runes.all()).isEmpty(), "the real descriptions only use provided values");
     }
 
     @Test
     void aRuneCanDeclareExtraNamedValuesAndActiveRunesGetCooldown() {
-        Rune haste = runes.get("haste").withDescriptionValue("radius", RankValues.of(2, 1));
-        assertEquals(Map.of("value", 24.0, "radius", 4.0), haste.descriptionValues(3));
+        Rune efficiency = runes.get("efficiency").withDescriptionValue("radius", RankValues.of(2, 1));
+        assertEquals(Map.of("value", 24.0, "radius", 4.0), efficiency.descriptionValues(3));
     }
 
     @Test
@@ -217,7 +217,7 @@ class LoreLinesTest {
         LoreLines.addPackKeys("en_us", en);
         JsonObject fr = new JsonObject();
         LoreLines.addPackKeys("fr_fr", fr);
-        assertEquals("Mines %1$s%% faster", en.get("rune.item.haste.desc.0").getAsString().replace("  ", " "));
+        assertEquals("Mines %1$s%% faster", en.get("rune.item.efficiency.desc.0").getAsString().replace("  ", " "));
         assertEquals(en.keySet(), fr.keySet());
     }
 

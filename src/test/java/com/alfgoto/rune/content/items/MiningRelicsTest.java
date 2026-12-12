@@ -105,7 +105,7 @@ class MiningRelicsTest {
 
     @Test
     void starbreakerMinesFiveByFiveWithNoSpeedLoss() {
-        assertEquals(0, Stacking.total("haste", loadout.sources(tool("starbreaker"))));
+        assertEquals(0, Stacking.total("efficiency", loadout.sources(tool("starbreaker"))));
         mineStone("starbreaker", BreakCause.TOOL);
         assertEquals(24, broken.size());
         assertFalse(broken.contains(world.getBlockAt(0, 10, 0)));
@@ -180,7 +180,7 @@ class MiningRelicsTest {
         assertEquals(1, Stacking.total(TunnelerListener.WIDE_EFFECT_ID, sources));
         assertEquals(24, Stacking.total(com.alfgoto.rune.gameplay.detection.OrePing.EFFECT_ID, sources));
         assertEquals(16, Stacking.total(com.alfgoto.rune.gameplay.detection.OrePull.EFFECT_ID, sources));
-        assertEquals(0, Stacking.total("haste", sources));
+        assertEquals(0, Stacking.total("efficiency", sources));
         var recipe = plugin.context().get(RecipeBook.class).find("worldheart").orElseThrow();
         assertEquals("worldheart", recipe.result());
     }

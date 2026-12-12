@@ -47,7 +47,7 @@ class ExcavatorTest {
     void hasTheFullTunnelAndIsSlower() {
         var sources = loadout.sources(items.create(items.get("excavator"), 1));
         assertEquals(3, Stacking.total("tunnel", sources));
-        assertEquals(-20, Stacking.total("haste", sources));
+        assertEquals(-20, Stacking.total("efficiency", sources));
     }
 
     @Test

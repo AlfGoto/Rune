@@ -78,8 +78,8 @@ class StarterAxesTest {
     @Test
     void traitsGiveTheirEffects() {
         assertEquals(15, Stacking.total("fortune", loadout.sources(axe("flint_hatchet"))));
-        assertEquals(-10, Stacking.total("haste", loadout.sources(axe("flint_hatchet"))));
-        assertEquals(15, Stacking.total("haste", loadout.sources(axe("stone_hatchet"))));
+        assertEquals(-10, Stacking.total("efficiency", loadout.sources(axe("flint_hatchet"))));
+        assertEquals(15, Stacking.total("efficiency", loadout.sources(axe("stone_hatchet"))));
     }
 
     private Map<Material, Long> counts(String id) {

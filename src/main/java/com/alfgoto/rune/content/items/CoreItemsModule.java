@@ -54,14 +54,14 @@ public final class CoreItemsModule implements RuneModule {
         items.register(RuneItem.tool("test_pickaxe", Rarity.COMMON, ToolKind.PICKAXE, "flint_pickaxe", ToolSpec.DEFAULT));
         // Common axe, same as the test pickaxe. Shows the Flint Hatchet texture.
         items.register(RuneItem.tool("test_axe", Rarity.COMMON, ToolKind.AXE, "flint_hatchet", ToolSpec.DEFAULT));
-        // Test content for Traits (#178): smelt 100 + haste -20 (slower), Capacity -1.
+        // Test content for Traits (#178): smelt 100 + efficiency -20 (slower), Capacity -1.
         items.register(RuneItem.tool(
                 "test_trait_pickaxe",
                 Rarity.COMMON,
                 ToolKind.PICKAXE,
                 "flint_pickaxe",
                 ToolSpec.DEFAULT.withTrait(
-                        "test_trait", -1, TraitBinding.always("smelt", 100), TraitBinding.always("haste", -20))
+                        "test_trait", -1, TraitBinding.always("smelt", 100), TraitBinding.always("efficiency", -20))
                         .described("smelt", 100)
                         .described("slower", 20)));
         // Common helmet: leather protection, 1 slot, Capacity 3. Test item: keeps the test model.
@@ -98,43 +98,43 @@ public final class CoreItemsModule implements RuneModule {
 
     /**
      * The Obsidian and Tunneler Pickaxes (docs/jobs/mining.md): Epic, diamond tier. Obsidian is nearly unbreakable
-     * (a big Sturdy value) and slow, Capacity +3. Tunneler mines 3x3 (done by {@link TunnelerListener}), is slower
+     * (a big Unbreaking value) and slow, Capacity +3. Tunneler mines 3x3 (done by {@link TunnelerListener}), is slower
      * and wears faster (every block of the 3x3 costs durability), Capacity -3. Numbers: config
      * {@code traits.obsidian_pickaxe} and {@code traits.tunneler}.
      */
     private static void epicPickaxes(ItemRegistry items, RuneConfig config) {
-        double sturdy = config.traitNumber("obsidian_pickaxe", "sturdy_percent", 95);
+        double unbreaking = config.traitNumber("obsidian_pickaxe", "unbreaking_percent", 95);
         double obsidianSlower = config.traitNumber("obsidian_pickaxe", "slower_percent", 20);
         items.register(RuneItem.tool("obsidian_pickaxe", Rarity.EPIC, ToolKind.PICKAXE, "obsidian_pickaxe",
                 ToolSpec.DEFAULT.withTrait("obsidian_pickaxe", 3,
-                        TraitBinding.always("sturdy", sturdy), TraitBinding.always("haste", -obsidianSlower))
-                        .described("sturdy", sturdy)
+                        TraitBinding.always("unbreaking", unbreaking), TraitBinding.always("efficiency", -obsidianSlower))
+                        .described("unbreaking", unbreaking)
                         .described("slower", obsidianSlower)));
         double tunnelerSlower = config.traitNumber("tunneler", "slower_percent", 20);
         items.register(RuneItem.tool("tunneler", Rarity.EPIC, ToolKind.PICKAXE, "tunneler",
                 ToolSpec.DEFAULT.withTrait("tunneler", -3,
                         TraitBinding.always(TunnelerListener.EFFECT_ID, 1) /* on/off flag */,
-                        TraitBinding.always("haste", -tunnelerSlower))
+                        TraitBinding.always("efficiency", -tunnelerSlower))
                         .described("slower", tunnelerSlower)));
     }
 
     /**
-     * Briseroc (docs/jobs/mining.md): Legendary, diamond tier, Capacity 18. It keeps the Obsidian Sturdy (not
+     * Briseroc (docs/jobs/mining.md): Legendary, diamond tier, Capacity 18. It keeps the Obsidian Unbreaking (not
      * its slowness), has a chance to triple ores, mines faster and repairs itself in total darkness. Numbers: config
      * {@code traits.briseroc}.
      */
     private static void legendaryPickaxes(ItemRegistry items, RuneConfig config) {
         double tripled = config.traitNumber("briseroc", "triple-ores", 40);
         double speed = config.traitNumber("briseroc", "speed", 20);
-        double sturdy = config.traitNumber("obsidian_pickaxe", "sturdy_percent", 95);
+        double unbreaking = config.traitNumber("obsidian_pickaxe", "unbreaking_percent", 95);
         double repair = config.traitNumber("briseroc", "repair_per_second", 2);
         items.register(RuneItem.tool("briseroc", Rarity.LEGENDARY, ToolKind.PICKAXE, "briseroc",
                 ToolSpec.DEFAULT.withTrait("briseroc", 0,
-                        TraitBinding.always("sturdy", sturdy),
+                        TraitBinding.always("unbreaking", unbreaking),
                         TraitBinding.always(TripleOresListener.ID, tripled),
-                        TraitBinding.always("haste", speed),
+                        TraitBinding.always("efficiency", speed),
                         TraitBinding.always(DarknessRepair.ID, repair))
-                        .described("sturdy", sturdy)
+                        .described("unbreaking", unbreaking)
                         .described("triple", tripled)
                         .described("speed", speed)));
     }
@@ -169,34 +169,34 @@ public final class CoreItemsModule implements RuneModule {
     /** The Woodcutting axes with a recipe (docs/jobs/woodcutting.md). Tier and Capacity follow the Rarity. */
     private static void woodcuttingAxes(ItemRegistry items, RuneConfig config) {
         harvestAxes(items, config);
-        sturdyLine(items, config);
+        unbreakingLine(items, config);
     }
 
     /**
      * Heartwood and Elder Axe (docs/jobs/woodcutting.md). Heartwood: Epic, diamond tier, Capacity 14 +3,
-     * nearly unbreakable (a big Sturdy) and slow. Elder Axe (mirrors Briseroc): Legendary, Capacity 18, the Heartwood
-     * Sturdy without its slowness, triple logs, faster, self-repair under leaves (see LeafRepairListener). Numbers:
+     * nearly unbreakable (a big Unbreaking) and slow. Elder Axe (mirrors Briseroc): Legendary, Capacity 18, the Heartwood
+     * Unbreaking without its slowness, triple logs, faster, self-repair under leaves (see LeafRepairListener). Numbers:
      * config {@code traits.heartwood_axe}, {@code traits.elder_axe}.
      */
-    private static void sturdyLine(ItemRegistry items, RuneConfig config) {
-        double sturdy = config.traitNumber("heartwood_axe", "sturdy_percent", 95);
+    private static void unbreakingLine(ItemRegistry items, RuneConfig config) {
+        double unbreaking = config.traitNumber("heartwood_axe", "unbreaking_percent", 95);
         double slower = config.traitNumber("heartwood_axe", "slower_percent", 20);
         int heartwoodCapacity = (int) config.traitNumber("heartwood_axe", "capacity_bonus", 3);
         items.register(RuneItem.tool("heartwood_axe", Rarity.EPIC, ToolKind.AXE, "heartwood_axe",
                 ToolSpec.DEFAULT.withTrait("heartwood_axe", heartwoodCapacity,
-                        TraitBinding.always("sturdy", sturdy), TraitBinding.always("haste", -slower))
-                        .described("sturdy", sturdy)
+                        TraitBinding.always("unbreaking", unbreaking), TraitBinding.always("efficiency", -slower))
+                        .described("unbreaking", unbreaking)
                         .described("slower", slower)));
 
-        // Elder Axe mirrors Briseroc: the Heartwood Sturdy (not its slowness), triple logs, faster, self-repair.
+        // Elder Axe mirrors Briseroc: the Heartwood Unbreaking (not its slowness), triple logs, faster, self-repair.
         axe(items, "elder_axe", Rarity.LEGENDARY,
                 Map.of(
-                        "sturdy", sturdy,
+                        "unbreaking", unbreaking,
                         "triple", config.traitNumber("elder_axe", "triple_log_percent", 40),
                         "speed", config.traitNumber("elder_axe", "speed", 20)),
-                TraitBinding.always("sturdy", sturdy),
+                TraitBinding.always("unbreaking", unbreaking),
                 TraitBinding.always(TripleLogsListener.ID, config.traitNumber("elder_axe", "triple_log_percent", 40)),
-                TraitBinding.always("haste", config.traitNumber("elder_axe", "speed", 20)),
+                TraitBinding.always("efficiency", config.traitNumber("elder_axe", "speed", 20)),
                 TraitBinding.always(AxeTraits.LEAF_SELF_REPAIR,
                         config.traitNumber("elder_axe", "repair_per_second", 2)));
     }
@@ -277,14 +277,14 @@ public final class CoreItemsModule implements RuneModule {
         double slower = config.traitNumber("flint_pickaxe", "slower_percent", 10);
         items.register(RuneItem.tool("flint_pickaxe", Rarity.COMMON, ToolKind.PICKAXE, "flint_pickaxe",
                 ToolSpec.DEFAULT.withTrait("flint_pickaxe", 0,
-                        TraitBinding.always("fortune", fortune), TraitBinding.always("haste", -slower))
+                        TraitBinding.always("fortune", fortune), TraitBinding.always("efficiency", -slower))
                         .described("fortune", fortune)
                         .described("slower", slower)));
         // Coal: Common, stone tier, Capacity 3 -1. Mines faster, lower durability.
         double faster = config.traitNumber("coal_pickaxe", "faster_percent", 15);
         int coalDurability = (int) config.traitNumber("coal_pickaxe", "durability", 100);
         items.register(RuneItem.tool("coal_pickaxe", Rarity.COMMON, ToolKind.PICKAXE, "coal_pickaxe",
-                withDurability(ToolSpec.DEFAULT.withTrait("coal_pickaxe", -1, TraitBinding.always("haste", faster))
+                withDurability(ToolSpec.DEFAULT.withTrait("coal_pickaxe", -1, TraitBinding.always("efficiency", faster))
                                 .described("faster", faster)
                                 .described("durability", coalDurability),
                         coalDurability)));
@@ -325,14 +325,14 @@ public final class CoreItemsModule implements RuneModule {
         double slower = config.traitNumber("flint_hatchet", "slower_percent", 10);
         items.register(RuneItem.tool("flint_hatchet", Rarity.COMMON, ToolKind.AXE, "flint_hatchet",
                 ToolSpec.DEFAULT.withTrait("flint_hatchet", 0,
-                        TraitBinding.always("fortune", fortune), TraitBinding.always("haste", -slower))
+                        TraitBinding.always("fortune", fortune), TraitBinding.always("efficiency", -slower))
                         .described("fortune", fortune)
                         .described("slower", slower)));
         // Stone Hatchet: Common, stone tier, Capacity 3 -1. Faster, less durable.
         double faster = config.traitNumber("stone_hatchet", "faster_percent", 15);
         int stoneDurability = (int) config.traitNumber("stone_hatchet", "durability", 100);
         items.register(RuneItem.tool("stone_hatchet", Rarity.COMMON, ToolKind.AXE, "stone_hatchet",
-                withDurability(ToolSpec.DEFAULT.withTrait("stone_hatchet", -1, TraitBinding.always("haste", faster))
+                withDurability(ToolSpec.DEFAULT.withTrait("stone_hatchet", -1, TraitBinding.always("efficiency", faster))
                                 .described("faster", faster)
                                 .described("durability", stoneDurability),
                         stoneDurability)));
@@ -353,13 +353,13 @@ public final class CoreItemsModule implements RuneModule {
         double slower = config.traitNumber("flint_spade", "slower_percent", 10);
         items.register(RuneItem.tool("flint_spade", Rarity.COMMON, ToolKind.SHOVEL, "flint_spade",
                 ToolSpec.DEFAULT.withTrait("flint_spade", 0,
-                        TraitBinding.always("fortune", fortune), TraitBinding.always("haste", -slower))
+                        TraitBinding.always("fortune", fortune), TraitBinding.always("efficiency", -slower))
                         .described("fortune", fortune)
                         .described("slower", slower)));
         double faster = config.traitNumber("stone_spade", "faster_percent", 15);
         int durability = (int) config.traitNumber("stone_spade", "durability", 100);
         items.register(RuneItem.tool("stone_spade", Rarity.COMMON, ToolKind.SHOVEL, "stone_spade",
-                withDurability(ToolSpec.DEFAULT.withTrait("stone_spade", -1, TraitBinding.always("haste", faster))
+                withDurability(ToolSpec.DEFAULT.withTrait("stone_spade", -1, TraitBinding.always("efficiency", faster))
                                 .described("faster", faster)
                                 .described("durability", durability),
                         durability)));
@@ -368,14 +368,14 @@ public final class CoreItemsModule implements RuneModule {
         items.register(RuneItem.tool("ironbound_shovel", Rarity.UNCOMMON, ToolKind.SHOVEL, "ironbound_shovel",
                 withDurability(ToolSpec.DEFAULT.withTrait("ironbound_shovel", 2)
                         .described("durability", ironboundDurability), ironboundDurability)));
-        // Sapper's Shovel: Epic, diamond tier, Capacity 14 +3. Nearly unbreakable (Sturdy) and slow (negative haste).
-        double sapperSturdy = config.traitNumber("sappers_shovel", "sturdy_percent", 95);
+        // Sapper's Shovel: Epic, diamond tier, Capacity 14 +3. Nearly unbreakable (Unbreaking) and slow (negative efficiency).
+        double sapperUnbreaking = config.traitNumber("sappers_shovel", "unbreaking_percent", 95);
         double sapperSlower = config.traitNumber("sappers_shovel", "slower_percent", 20);
         int sapperCapacity = (int) config.traitNumber("sappers_shovel", "capacity_bonus", 3);
         items.register(RuneItem.tool("sappers_shovel", Rarity.EPIC, ToolKind.SHOVEL, "sappers_shovel",
                 ToolSpec.DEFAULT.withTrait("sappers_shovel", sapperCapacity,
-                        TraitBinding.always("sturdy", sapperSturdy), TraitBinding.always("haste", -sapperSlower))
-                        .described("sturdy", sapperSturdy)
+                        TraitBinding.always("unbreaking", sapperUnbreaking), TraitBinding.always("efficiency", -sapperSlower))
+                        .described("unbreaking", sapperUnbreaking)
                         .described("slower", sapperSlower)));
     }
 
@@ -389,13 +389,13 @@ public final class CoreItemsModule implements RuneModule {
         double slower = config.traitNumber("flint_hoe", "slower_percent", 10);
         items.register(RuneItem.tool("flint_hoe", Rarity.COMMON, ToolKind.HOE, "flint_hoe",
                 ToolSpec.DEFAULT.withTrait("flint_hoe", 0,
-                        TraitBinding.always("fortune", fortune), TraitBinding.always("haste", -slower))
+                        TraitBinding.always("fortune", fortune), TraitBinding.always("efficiency", -slower))
                         .described("fortune", fortune)
                         .described("slower", slower)));
         double faster = config.traitNumber("stone_hoe", "faster_percent", 15);
         int durability = (int) config.traitNumber("stone_hoe", "durability", 100);
         items.register(RuneItem.tool("stone_hoe", Rarity.COMMON, ToolKind.HOE, "stone_hoe",
-                withDurability(ToolSpec.DEFAULT.withTrait("stone_hoe", -1, TraitBinding.always("haste", faster))
+                withDurability(ToolSpec.DEFAULT.withTrait("stone_hoe", -1, TraitBinding.always("efficiency", faster))
                                 .described("faster", faster)
                                 .described("durability", durability),
                         durability)));
@@ -412,17 +412,17 @@ public final class CoreItemsModule implements RuneModule {
                         TraitBinding.always(BountifulGourdsListener.ID, gourds))
                         .described("extra", gourds)));
         // Horn of Plenty (Blueprint, Farming 22): Legendary, diamond tier, Capacity 18. Keeps the Cornucopia extras,
-        // adds Sturdy (no slowness), a chance to double a harvest and speed on hoe blocks and slow crops.
-        double hornSturdy = config.traitNumber("horn_of_plenty", "sturdy_percent", 95);
+        // adds Unbreaking (no slowness), a chance to double a harvest and speed on hoe blocks and slow crops.
+        double hornUnbreaking = config.traitNumber("horn_of_plenty", "unbreaking_percent", 95);
         double hornDouble = config.traitNumber("horn_of_plenty", "double_percent", 20);
         double hornSpeed = config.traitNumber("horn_of_plenty", "speed", 20);
         items.register(RuneItem.tool("horn_of_plenty", Rarity.LEGENDARY, ToolKind.HOE, "horn_of_plenty",
                 ToolSpec.DEFAULT.withTrait("horn_of_plenty", 0,
-                        TraitBinding.always("sturdy", hornSturdy),
+                        TraitBinding.always("unbreaking", hornUnbreaking),
                         TraitBinding.always(BountifulGourdsListener.ID, gourds),
                         TraitBinding.always(DoubleHarvestListener.ID, hornDouble),
-                        TraitBinding.always("haste", hornSpeed))
-                        .described("sturdy", hornSturdy)
+                        TraitBinding.always("efficiency", hornSpeed))
+                        .described("unbreaking", hornUnbreaking)
                         .described("extra", gourds)
                         .described("double", hornDouble)
                         .described("speed", hornSpeed)));

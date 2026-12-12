@@ -2,7 +2,7 @@
 
   layer0  base/<rarity>.png        the rune stone, one per Rarity
   layer1  logo/<rune>.png          the engraved symbol, one per Rune (variants share it)
-  layer2  socket/<rune>_<v>.png    only for variant Runes (Resistance): the material in the socket
+  layer2  socket/<variant>.png     only for variant Runes (the Protections): the material in the socket
   layer3  rank/<n>[_max].png       Roman numeral Rank, I..XX; gold when the Rune is at its Max Rank
 
 A Rune at a Rank is just `item/generated` with those layers, so no per-Rank PNG is ever drawn.
@@ -136,9 +136,9 @@ LX, LY = 4, 3
 RUNES = {
     # id: (name, rarity, max rank or None for no cap, primary, secondary, grid)
     # ---- Mining
-    'haste': ('Haste', 'common', 5, 'candle', None, [
+    'efficiency': ('Efficiency', 'common', 5, 'candle', None, [
         '.....HX.', '....HX..', '...HX...', '..HXXXX.', '....XD..', '...XD...', '..XD....', '.XD.....']),
-    'sturdy': ('Sturdy', 'common', 4, 'iron', None, [
+    'unbreaking': ('Unbreaking', 'common', 4, 'iron', None, [
         'HHHHHHXD', 'HXXXXXXD', 'HXXHHXXD', 'HXXHHXXD', '.HXXXXD.', '.HXXXXD.', '..HXXD..', '...XD...']),
     'fortune': ('Fortune', 'uncommon', 3, 'emerald', None, [
         '.HX..HX.', 'HXXX.XXD', 'HXXXXXXD', '..XXXX..', '..XXXX..', 'HXXXXXXD', 'HXXD.XXD', '.XD..XD.']),
@@ -204,7 +204,7 @@ RUNES = {
         '.HX..HX.', 'HHXXHXXD', 'HXXXXXXD', 'HXXXXXXD', '.XXXXXD.', '..XXXD..', '...XD...', '........']),
     'aegis': ('Aegis', 'rare', 7, 'absorb', None, [  # yellow absorption heart (Vitality's heart, in gold)
         '.HX..HX.', 'HHXXHXXD', 'HXXXXXXD', 'HXXXXXXD', '.XXXXXD.', '..XXXD..', '...XD...', '........']),
-    'resistance': ('Resistance: <damage type>', 'uncommon', 5, 'iron', None, [
+    'protection': ('<type> Protection', 'uncommon', 5, 'iron', None, [
         'HHHXXXXD', 'HSSSSSSD', 'HSSSSSSD', 'HSSSSSSD', '.HSSSSD.', '.HXSSXD.', '..HXXD..', '...XD...']),
     'swiftness': ('Swiftness', 'uncommon', 5, 'diamond', None, [
         '........', 'HX..HX..', '.HX..HX.', '..XD..XD', '..XD..XD', '.XD..XD.', 'XD..XD..', '........']),
@@ -217,14 +217,14 @@ RUNES = {
         '.hx..XD.', '.xd..XD.', 'hxxd.XD.', 'hxxd.XD.', 'hxxdHXXD', '.xd.HXXD', '.xd..XD.', '........']),
 }
 
-MINING = ['haste', 'sturdy', 'fortune', 'magnet', 'ore_sense', 'deepstride', 'smelt',
+MINING = ['efficiency', 'unbreaking', 'fortune', 'magnet', 'ore_sense', 'deepstride', 'smelt',
           'cache_hunter', 'ore_dash', 'blast_mine', 'ore_bloom', 'silk_touch', 'great_blast', 'veinminer']
 GENERAL = ['recharge']  # Tool Runes with no Job
 WOODCUTTING = ['leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
                'treefeller', 'boomerang', 'great_fell']
 EXCAVATION = ['prospector', 'dig_dash', 'tunnel', 'great_dig']
 FARMING = ['replant', 'sweep', 'bloom', 'harvest_wave']
-PLAYER = ['vitality', 'aegis', 'resistance', 'swiftness', 'double_jump', 'growth', 'shrink']
+PLAYER = ['vitality', 'aegis', 'protection', 'swiftness', 'double_jump', 'growth', 'shrink']
 
 
 def _ramp_key(prim, sec):
@@ -254,7 +254,9 @@ def socket_cells(rid):
 
 # -- layer 2: sockets (variants) ------------------------------------------------
 VARIANTS = {
-    'resistance': {'fire': 'flame', 'blast': 'redstone', 'projectile': 'flint', 'fall': 'breeze'},
+    # variant key = the Rune id (vanilla names, rework D17)
+    'protection': {'fire_protection': 'flame', 'blast_protection': 'redstone', 'projectile_protection': 'flint',
+                   'feather_falling': 'breeze'},
 }
 
 
@@ -336,7 +338,7 @@ def export(out=None):
         logo(rid).save(f'{out}/logo/{rid}.png')
     for rid, vs in VARIANTS.items():
         for v, mat in vs.items():
-            socket(rid, mat).save(f'{out}/socket/{rid}_{v}.png')
+            socket(rid, mat).save(f'{out}/socket/{v}.png')
     for n in range(1, MAX_NUMERAL + 1):
         numeral(n).save(f'{out}/rank/{n}.png')
         numeral(n, True).save(f'{out}/rank/{n}_max.png')

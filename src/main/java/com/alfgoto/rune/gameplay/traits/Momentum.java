@@ -18,7 +18,7 @@ import org.jspecify.annotations.Nullable;
  * (it resets on restart or when the player leaves).
  *
  * <p>The Scale {@code momentum} is blocks in a row / max blocks. The speed itself is a Trait binding on the
- * {@code haste} effect, so it stacks with Haste Runes.
+ * {@code efficiency} effect, so it stacks with Efficiency Runes.
  */
 public final class Momentum {
 

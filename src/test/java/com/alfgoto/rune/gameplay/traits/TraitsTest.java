@@ -61,8 +61,8 @@ class TraitsTest {
         return items.create(items.get(id), 1);
     }
 
-    private double haste(ItemStack tool) {
-        return Stacking.total("haste", loadout.sources(tool, player));
+    private double efficiency(ItemStack tool) {
+        return Stacking.total("efficiency", loadout.sources(tool, player));
     }
 
     private void breakWith(ItemStack tool, Material type) {
@@ -104,7 +104,7 @@ class TraitsTest {
         breakWith(tool("reapers_hoe"), Material.STONE);
         breakWith(tool("reapers_hoe"), Material.HAY_BLOCK);
         assertEquals(2, momentum.blocks(player.getUniqueId()));
-        assertEquals(10, haste(tool("reapers_hoe")), 1e-9, "2 blocks = +10%");
+        assertEquals(10, efficiency(tool("reapers_hoe")), 1e-9, "2 blocks = +10%");
     }
 
     @Test
@@ -125,12 +125,12 @@ class TraitsTest {
     }
 
     @Test
-    void copperHasteIsZeroTenTwentyThirtyPercent() {
+    void copperEfficiencyIsZeroTenTwentyThirtyPercent() {
         ItemStack pickaxe = tool("copper_pickaxe");
         double[] expected = {0, 10, 20, 30};
         for (int stage = 0; stage < expected.length; stage++) {
             assertTrue(copper.setStage(pickaxe, stage));
-            assertEquals(expected[stage], haste(pickaxe), 1e-9, "stage " + stage);
+            assertEquals(expected[stage], efficiency(pickaxe), 1e-9, "stage " + stage);
         }
     }
 
@@ -269,18 +269,18 @@ class TraitsTest {
     }
 
     @Test
-    void redstoneAndBreezeHasteFollowMomentum() {
+    void redstoneAndBreezeEfficiencyFollowMomentum() {
         Momentum momentum = plugin.context().get(Momentum.class);
         ItemStack pickaxe = tool("redstone_pickaxe");
-        assertEquals(0, haste(pickaxe), 1e-9);
+        assertEquals(0, efficiency(pickaxe), 1e-9);
         for (int i = 0; i < 4; i++) {
             momentum.hit(player.getUniqueId());
         }
-        assertEquals(20, haste(pickaxe), 1e-9, "4 blocks = +20%");
+        assertEquals(20, efficiency(pickaxe), 1e-9, "4 blocks = +20%");
         for (int i = 0; i < 20; i++) {
             momentum.hit(player.getUniqueId());
         }
-        assertEquals(50, haste(tool("breeze_axe")), 1e-9, "capped at +50%");
+        assertEquals(50, efficiency(tool("breeze_axe")), 1e-9, "capped at +50%");
     }
 
     @Test
@@ -303,7 +303,7 @@ class TraitsTest {
         breakWith(tool("sirocco_shovel"), Material.DIRT);
         breakWith(tool("sirocco_shovel"), Material.SAND);
         assertEquals(2, momentum.blocks(player.getUniqueId()));
-        assertEquals(10, haste(tool("sirocco_shovel")), 1e-9, "2 blocks = +10%");
+        assertEquals(10, efficiency(tool("sirocco_shovel")), 1e-9, "2 blocks = +10%");
     }
 
     @Test

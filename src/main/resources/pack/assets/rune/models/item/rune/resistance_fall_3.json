@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "rune:item/rune/base/uncommon",
-    "layer1": "rune:item/rune/logo/resistance",
-    "layer2": "rune:item/rune/socket/resistance_fall",
-    "layer3": "rune:item/rune/rank/3"
-  }
-}

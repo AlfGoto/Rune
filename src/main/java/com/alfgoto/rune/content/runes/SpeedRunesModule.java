@@ -22,7 +22,7 @@ import com.alfgoto.rune.gameplay.effects.RankValues;
 import org.bukkit.Material;
 
 /**
- * The mining speed Runes of docs/jobs/mining.md: Haste and Deepstride.
+ * The mining speed Runes of docs/jobs/mining.md: Efficiency and Deepstride.
  */
 @AutoService(RuneModule.class)
 public final class SpeedRunesModule implements RuneModule {
@@ -39,15 +39,15 @@ public final class SpeedRunesModule implements RuneModule {
         SpeedBonuses speed = ctx.get(SpeedBonuses.class);
         SpeedRuneConfig config = ctx.config().speedRunes();
 
-        // Haste: on any block.
-        speed.register("haste", (player, block) -> true);
+        // Efficiency: on any block.
+        speed.register("efficiency", (player, block) -> true);
         register(
                 runes,
                 effects,
-                "haste",
+                "efficiency",
                 Rarity.COMMON,
-                config.hastePerRank(),
-                config.hasteMaxRank(),
+                config.efficiencyPerRank(),
+                config.efficiencyMaxRank(),
                 Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL, Fit.HOE));
 
         deepstride(ctx, runes, effects, speed);

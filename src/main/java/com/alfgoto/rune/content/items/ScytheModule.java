@@ -8,7 +8,7 @@ import com.alfgoto.rune.gameplay.crafting.CraftingModule;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.Ingredient;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
-import com.alfgoto.rune.gameplay.durability.Sturdy;
+import com.alfgoto.rune.gameplay.durability.Unbreaking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.items.RuneItem;
@@ -28,7 +28,7 @@ import org.bukkit.Material;
  * The Scythe / Faux (docs/jobs/farming.md): Epic hoe, diamond tier, Capacity 14 −3. It has a built-in Sweep at
  * Rank 2: the 3×3 harvest, the sneak-for-one-block rule and the mature-only rule all come from the Sweep effect
  * ({@code SweepListener}, through the shared {@code AreaHarvest}). It is slower and uses more durability (a negative
- * Sturdy). Numbers: config {@code traits.scythe}. Farming 20, an Upgrade of the Reaper's Hoe (its Runes carry over).
+ * Unbreaking). Numbers: config {@code traits.scythe}. Farming 20, an Upgrade of the Reaper's Hoe (its Runes carry over).
  */
 @AutoService(RuneModule.class)
 public final class ScytheModule implements RuneModule {
@@ -53,8 +53,8 @@ public final class ScytheModule implements RuneModule {
         ctx.get(ItemRegistry.class).register(RuneItem.tool("scythe", Rarity.EPIC, ToolKind.HOE, "scythe",
                 ToolSpec.DEFAULT.withTrait("scythe", capacity,
                         TraitBinding.always(SWEEP, FULL_RANK),
-                        TraitBinding.always("haste", -slower),
-                        TraitBinding.always(Sturdy.ID, -extraUse))
+                        TraitBinding.always("efficiency", -slower),
+                        TraitBinding.always(Unbreaking.ID, -extraUse))
                         .described("slower", slower)
                         .described("extra", extraUse)));
 

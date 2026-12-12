@@ -1,5 +1,5 @@
 {
-  "rune.item.sturdy.desc": "Use {value} % de durabilité en moins",
+  "rune.item.unbreaking.desc": "Use {value} % de durabilité en moins",
   "rune.item.mending.desc": "L'XP ramassée répare cet objet : {value} durabilité par XP",
   "rune.item.renewal.desc": "Répare {value} durabilité toutes les {seconds} s",
   "rune.item.recharge.desc": "Compétences actives rechargées {value}% plus vite",

@@ -30,7 +30,7 @@ class StackingTest {
     void otherEffectsAreNotCounted() {
         List<Source> sources = List.of(source("speed", 10, 0, 1), source("smelt", 5, 0, 1));
         assertEquals(5, Stacking.total("smelt", sources));
-        assertEquals(0, Stacking.total("haste", sources));
+        assertEquals(0, Stacking.total("efficiency", sources));
     }
 
     @Test

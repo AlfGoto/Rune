@@ -123,7 +123,7 @@ def stack_row(rid, rank, variant, label):
     layer = 2
     if variant:
         parts.append(op('+'))
-        parts.append(tile(f'sock_{rid}_{variant}', f'socket/{rid}_{variant}', sub=f'layer{layer}'))
+        parts.append(tile(f'sock_{rid}_{variant}', f'socket/{variant}', sub=f'layer{layer}'))
         layer += 1
     maxed = rank == mr
     parts.append(op('+'))
@@ -136,7 +136,7 @@ def stack_row(rid, rank, variant, label):
 def build(outdir, url=None):
     build_tiles()
     # composites for the layer examples with a variant
-    add('res_resistance_fire_3', R.compose('resistance', 3, 'fire'))
+    add('res_protection_fire_protection_3', R.compose('protection', 3, 'fire_protection'))
     names = list(TILES)
     im, pos = sheet([TILES[n] for n in names], cols=16)
     os.makedirs(os.path.join(outdir, 'sheets'), exist_ok=True)
@@ -149,15 +149,15 @@ def build(outdir, url=None):
     # -- Main: how it stacks
     intro = ('A Rune texture is never drawn whole. It is 3 or 4 layers of one <code>minecraft:item/generated</code> model: '
              'the <b>stone</b> (one per Rarity), the <b>logo</b> (one per Rune), the <b>socket</b> material (only for '
-             'Resistance variants) and the <b>Rank</b> numeral (I → XX, gold at Max Rank). '
+             'Protection variants) and the <b>Rank</b> numeral (I → XX, gold at Max Rank). '
              'So ~25 logos + 5 stones + 40 numerals cover every Rune at every Rank. Shown ×8 on a vanilla slot.')
-    rows = [stack_row('haste', 3, None, 'Haste III'),
-            stack_row('haste', 5, None, 'Haste V (max)'),
-            stack_row('resistance', 3, 'fire', 'Resistance: Fire III'),
+    rows = [stack_row('efficiency', 3, None, 'Efficiency III'),
+            stack_row('efficiency', 5, None, 'Efficiency V (max)'),
+            stack_row('protection', 3, 'fire_protection', 'Fire Protection III'),
             stack_row('veinminer', 3, None, 'Veinminer III (max)')]
     model = html.escape(json.dumps({"parent": "minecraft:item/generated", "textures": {
-        "layer0": "rune:item/rune/base/uncommon", "layer1": "rune:item/rune/logo/resistance",
-        "layer2": "rune:item/rune/socket/resistance_fire", "layer3": "rune:item/rune/rank/3"}}, indent=2))
+        "layer0": "rune:item/rune/base/uncommon", "layer1": "rune:item/rune/logo/protection",
+        "layer2": "rune:item/rune/socket/fire_protection", "layer3": "rune:item/rune/rank/3"}}, indent=2))
     code = (f'<pre style="margin: 0; padding: 24px; background: #111113; border: 1px solid #3a3a3d; border-radius: 6px; '
             f'font-family: \'JetBrains Mono\', monospace; font-size: 15px; line-height: 1.5; color: #d8d8d8; width: 720px; box-sizing: border-box; white-space: pre-wrap">{model}</pre>')
     boards['Main'] = board('Rune · Runes, built from layers', intro,
@@ -196,16 +196,16 @@ def build(outdir, url=None):
         return section(title, f'{len(ids)} logos', ''.join(t))
     boards['Logos'] = board('Rune · Logos (layer1)', 'One engraved symbol per Rune, drawn on an 8×8 grid in the stone\'s centre with a 1px shadow. '
                             'Each logo has its own colour so Runes read at a glance; the stone still tells the Rarity. '
-                            'Resistance has an empty socket that the variant layer fills. Shown without a Rank.',
+                            'The Protections have an empty socket that the variant layer fills. Shown without a Rank.',
                             [logo_sec('Mining', R.MINING), logo_sec('General', R.GENERAL), logo_sec('Woodcutting', R.WOODCUTTING)],
                             css, url, 1840, 1500)
 
     # -- Variants
     vs = []
-    titles = {'resistance': 'Resistance: <damage type>'}
+    titles = {'protection': '<type> Protection'}
     for rid, vmap in R.VARIANTS.items():
         rarity = R.RUNES[rid][1]
-        t = ''.join(tile(f'var_{rid}_{v}', v.replace('_', ' ').title(), RCOL[rarity], f'socket: {m}', f'socket/{rid}_{v}.png')
+        t = ''.join(tile(f'var_{rid}_{v}', v.replace('_', ' ').title(), RCOL[rarity], f'socket: {m}', f'socket/{v}.png')
                     for v, m in vmap.items())
         vs.append(section(titles[rid], f'{len(vmap)} variants · one logo, the socket colour changes', t))
     boards['Variants'] = board('Rune · Variants (layer2)', 'Variant Runes share one logo; a tiny socket layer paints the material in. '

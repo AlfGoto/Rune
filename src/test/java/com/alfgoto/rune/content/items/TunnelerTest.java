@@ -90,15 +90,15 @@ class TunnelerTest {
     @Test
     void obsidianIsNearlyUnbreakableAndSlow() {
         var sources = loadout.sources(items.create(items.get("obsidian_pickaxe"), 1));
-        assertEquals(95, Stacking.total("sturdy", sources));
-        assertEquals(-20, Stacking.total("haste", sources));
+        assertEquals(95, Stacking.total("unbreaking", sources));
+        assertEquals(-20, Stacking.total("efficiency", sources));
     }
 
     @Test
     void tunnelerIsSlowerAndHasTheFlag() {
         var sources = loadout.sources(items.create(items.get("tunneler"), 1));
         assertEquals(1, Stacking.total("tunneler", sources));
-        assertEquals(-20, Stacking.total("haste", sources));
+        assertEquals(-20, Stacking.total("efficiency", sources));
     }
 
     @Test

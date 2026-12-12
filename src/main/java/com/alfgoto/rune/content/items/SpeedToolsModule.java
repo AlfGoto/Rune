@@ -7,7 +7,7 @@ import com.alfgoto.rune.gameplay.crafting.CraftingModule;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.Ingredient;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
-import com.alfgoto.rune.gameplay.durability.Sturdy;
+import com.alfgoto.rune.gameplay.durability.Unbreaking;
 import com.alfgoto.rune.gameplay.effects.Scale;
 import com.alfgoto.rune.gameplay.effects.ScaleRegistry;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -32,7 +32,7 @@ import org.bukkit.Material;
 /**
  * The tools of the Copper and Momentum Traits (docs/jobs/mining.md, woodcutting.md): Copper Pickaxe, Copper Axe,
  * Redstone Pickaxe, Breeze Axe and Sirocco Shovel. Copper is faster as it oxidizes (0, +10, +20, +30%); Momentum
- * is faster per block in a row (+5% per block, up to +50%). Both are a {@code haste} Trait binding on a Scale.
+ * is faster per block in a row (+5% per block, up to +50%). Both are a {@code efficiency} Trait binding on a Scale.
  * Numbers: config {@code tools.copper} and {@code tools.momentum}.
  *
  * <p>Recipes are the documented ones. The Copper Axe upgrades the Stone Hatchet (Woodcutting 4).
@@ -62,45 +62,45 @@ public final class SpeedToolsModule implements RuneModule {
         // The model is the first stage; the stage and the wax change it (CopperOxidation).
         ToolSpec copper = ToolSpec.DEFAULT.withTierOffset(-1);
         items.register(RuneItem.tool("copper_pickaxe", Rarity.UNCOMMON, ToolKind.PICKAXE, "copper_pickaxe",
-                copper.withTrait("copper_pickaxe", 0, new TraitBinding("haste", config.copperSpeed(), copperStage))
+                copper.withTrait("copper_pickaxe", 0, new TraitBinding("efficiency", config.copperSpeed(), copperStage))
                         .described("speed", config.copperSpeed())));
         items.register(RuneItem.tool("copper_axe", Rarity.UNCOMMON, ToolKind.AXE, "copper_axe",
-                copper.withTrait("copper_axe", 0, new TraitBinding("haste", config.copperSpeed(), copperStage))
+                copper.withTrait("copper_axe", 0, new TraitBinding("efficiency", config.copperSpeed(), copperStage))
                         .described("speed", config.copperSpeed())));
         items.register(RuneItem.tool("copper_shovel", Rarity.UNCOMMON, ToolKind.SHOVEL, "copper_shovel",
-                copper.withTrait("copper_shovel", 0, new TraitBinding("haste", config.copperSpeed(), copperStage))
+                copper.withTrait("copper_shovel", 0, new TraitBinding("efficiency", config.copperSpeed(), copperStage))
                         .described("speed", config.copperSpeed())));
         items.register(RuneItem.tool("copper_hoe", Rarity.UNCOMMON, ToolKind.HOE, "copper_hoe",
-                copper.withTrait("copper_hoe", 0, new TraitBinding("haste", config.copperSpeed(), copperStage))
+                copper.withTrait("copper_hoe", 0, new TraitBinding("efficiency", config.copperSpeed(), copperStage))
                         .described("speed", config.copperSpeed())));
 
         // Rare, diamond tier, Capacity 10 plus the modifier (tools.momentum.capacity-modifier, -2 by default).
         int capacityModifier = config.momentumCapacityModifier();
         items.register(RuneItem.tool("redstone_pickaxe", Rarity.RARE, ToolKind.PICKAXE, "redstone_pickaxe",
                 ToolSpec.DEFAULT.withTrait("redstone_pickaxe", capacityModifier,
-                        new TraitBinding("haste", config.momentumSpeed(), momentum))
+                        new TraitBinding("efficiency", config.momentumSpeed(), momentum))
                         .described("speed", config.momentumSpeed())
                         .described("blocks", config.momentumMaxBlocks())));
         items.register(RuneItem.tool("breeze_axe", Rarity.RARE, ToolKind.AXE, "breeze_axe",
                 ToolSpec.DEFAULT.withTrait("breeze_axe", capacityModifier,
-                        new TraitBinding("haste", config.momentumSpeed(), momentum))
+                        new TraitBinding("efficiency", config.momentumSpeed(), momentum))
                         .described("speed", config.momentumSpeed())
                         .described("blocks", config.momentumMaxBlocks())));
         items.register(RuneItem.tool("sirocco_shovel", Rarity.RARE, ToolKind.SHOVEL, "sirocco_shovel",
                 ToolSpec.DEFAULT.withTrait("sirocco_shovel", capacityModifier,
-                        new TraitBinding("haste", config.momentumSpeed(), momentum))
+                        new TraitBinding("efficiency", config.momentumSpeed(), momentum))
                         .described("speed", config.momentumSpeed())
                         .described("blocks", config.momentumMaxBlocks())));
 
         // Reaper's Hoe: same Momentum numbers; every crop or hoe block it breaks counts.
         items.register(RuneItem.tool("reapers_hoe", Rarity.RARE, ToolKind.HOE, "reapers_hoe",
                 ToolSpec.DEFAULT.withTrait("reapers_hoe", capacityModifier,
-                        new TraitBinding("haste", config.momentumSpeed(), momentum))
+                        new TraitBinding("efficiency", config.momentumSpeed(), momentum))
                         .described("speed", config.momentumSpeed())
                         .described("blocks", config.momentumMaxBlocks())));
 
         // Epic, diamond tier, Capacity 14 -3 (docs/jobs/woodcutting.md): a built-in Treefeller and more durability
-        // use (a negative Sturdy). Numbers: config traits.tempest_axe.
+        // use (a negative Unbreaking). Numbers: config traits.tempest_axe.
         var cfg = ctx.config();
         double blocks = cfg.traitNumber("tempest_axe", "blocks", 16);
         double extraUse = cfg.traitNumber("tempest_axe", "extra_durability_percent", 50);
@@ -108,7 +108,7 @@ public final class SpeedToolsModule implements RuneModule {
         items.register(RuneItem.tool("tempest_axe", Rarity.EPIC, ToolKind.AXE, "tempest_axe",
                 ToolSpec.DEFAULT.withTrait("tempest_axe", tempestCapacity,
                         TraitBinding.always("treefeller", blocks),
-                        TraitBinding.always(Sturdy.ID, -extraUse))
+                        TraitBinding.always(Unbreaking.ID, -extraUse))
                         .described("blocks", blocks)
                         .described("extra", extraUse)));
 

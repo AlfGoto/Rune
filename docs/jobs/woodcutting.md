@@ -70,7 +70,7 @@ Players start with the vanilla wooden axe (no Capacity). First Rune axes unlock 
 
 ### Upgrade lines
 ```
-STURDY     Flint Hatchet (C) ─► Woodsman's (U) ─► Heartwood (E) ─► Elder Axe (L)
+UNBREAKING     Flint Hatchet (C) ─► Woodsman's (U) ─► Heartwood (E) ─► Elder Axe (L)
 SPEED      Stone Hatchet (C) ─► Copper (U) ─► Breeze (R) ─► Tempest (E)
 HARVEST    Orchard (U) ─► Golden Bough (R) ─► Verdant (E)
 RELICS     Timberfall, Evoker's Hatchet, Creaking Axe, Motherroot
@@ -91,7 +91,7 @@ FUSED      Timberfall + Evoker's Hatchet ─► Worldfeller
 | 18 | Heartwood Axe / Hache de cœur-de-bois | Epic | diamond | 14 +3 | Nearly unbreakable · slow |
 | 20 | Tempest Axe / Hache-tempête | Epic | diamond | 14 −3 | Built-in Treefeller (16 blocks) · more durability use |
 | 22 | Verdant Axe / Hache verdoyante | Epic | diamond | 14 | Replants a sapling where a Felled Tree stood |
-| 22 (Blueprint) | Elder Axe / Hache de l'Ancien | Legendary | diamond | 18 | Sturdy 95% (no slowness); 40% chance to triple logs; +20% mining speed; self-repairs under leaves |
+| 22 (Blueprint) | Elder Axe / Hache de l'Ancien | Legendary | diamond | 18 | Unbreaking 95% (no slowness); 40% chance to triple logs; +20% mining speed; self-repairs under leaves |
 
 - Elder Axe Blueprint: guaranteed at Woodcutting Level 22.
 - **Removed in 1.1 (D1, `docs/rework-1.1.md`):** the biome axes (Birch, Spruce, Poplar, Jungle, Crimson, Warped, Acacia, Cherry, Mangrove, Pale Oak, Chorus) and Yggdrasil, with their Traits. No migration (D2). The Place Quest "fell trees with a tool" now names the Orchard Axe.
@@ -145,10 +145,10 @@ All axe-shaped, so they never clash with pickaxe recipes.
 | Heartwood | Woodsman's Axe + 2 Abyssal Plates + 2 diamond blocks + 1 totem of undying |
 | Tempest | Breeze Axe + 2 Abyssal Plates + 4 breeze rods + 2 diamond blocks (3×3 grid: 8 rods did not fit) |
 | Verdant | Golden Bough + 2 Abyssal Plates + 1 enchanted golden apple + 2 diamond blocks |
-| Elder Axe | Heartwood Axe + Legendary Core + 2 beacons + 2 netherite blocks + 1 creaking heart (Blueprint required). Mirrors the Briseroc: Heartwood Sturdy 95% without its slowness, 40% chance to triple a log's drops, +20% mining speed, self-repair under leaves |
+| Elder Axe | Heartwood Axe + Legendary Core + 2 beacons + 2 netherite blocks + 1 creaking heart (Blueprint required). Mirrors the Briseroc: Heartwood Unbreaking 95% without its slowness, 40% chance to triple a log's drops, +20% mining speed, self-repair under leaves |
 
 ## Woodcutting Runes
-Generic Mining Runes already fit axes: Haste, Sturdy, Fortune (+1 log / leaf drop), Magnet, Smelt (log → charcoal), Cache Hunter, Silk Touch. Veinminer is pickaxe-only (ores); the axe equivalent is Treefeller.
+Generic Mining Runes already fit axes: Efficiency, Unbreaking, Fortune (+1 log / leaf drop), Magnet, Smelt (log → charcoal), Cache Hunter, Silk Touch. Veinminer is pickaxe-only (ores); the axe equivalent is Treefeller.
 
 | Rune (EN / FR) | Rarity | Max Rank | Per Rank | Fits |
 |---|---|---|---|---|

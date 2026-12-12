@@ -1,5 +1,5 @@
 {
-  "rune.item.sturdy.desc": "Uses {value}% less durability",
+  "rune.item.unbreaking.desc": "Uses {value}% less durability",
   "rune.item.recharge.desc": "Active skills of this tool recharge {value}% faster",
   "rune.item.mending.desc": "Picked-up XP repairs this item: {value} durability per XP",
   "rune.item.renewal.desc": "Repairs {value} durability every {seconds} s",

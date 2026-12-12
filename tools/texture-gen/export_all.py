@@ -72,7 +72,7 @@ def rune_files():
         lines += save_frames([runes.logo(rid)], 'item/rune/logo/' + rid)
     for rid, vs in runes.VARIANTS.items():
         for v, mat in vs.items():
-            lines += save_frames([runes.socket(rid, mat)], 'item/rune/socket/%s_%s' % (rid, v))
+            lines += save_frames([runes.socket(rid, mat)], 'item/rune/socket/' + v)
     for n in range(1, runes.MAX_NUMERAL + 1):
         lines += save_frames([runes.numeral(n)], 'item/rune/rank/%d' % n)
         lines += save_frames([runes.numeral(n, True)], 'item/rune/rank/%d_max' % n)
@@ -81,7 +81,7 @@ def rune_files():
         rarity, max_rank = runes.RUNES[rid][1], runes.RUNES[rid][2]
         layers = ['rune:item/rune/base/' + rarity, 'rune:item/rune/logo/' + rid]
         if variant:
-            layers.append('rune:item/rune/socket/%s_%s' % (rid, variant))
+            layers.append('rune:item/rune/socket/' + variant)
         out = []
 
         def model(name, extra):
@@ -110,7 +110,7 @@ def rune_files():
     for rid in runes.RUNES:
         if rid in runes.VARIANTS:
             for v in runes.VARIANTS[rid]:
-                lines += one('%s_%s' % (rid, v), rid, v)
+                lines += one(v, rid, v)  # a variant key is its Rune id (e.g. fire_protection)
         else:
             lines += one(rid, rid, None)
     # Rune Caches (legendary animated) and the Rune Codex

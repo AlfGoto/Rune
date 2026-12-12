@@ -9,7 +9,7 @@ RCOL = {'common': '#FFFFFF', 'uncommon': '#55FF55', 'rare': '#55FFFF', 'epic': '
 
 PICK_GROUPS = [
     ('Vanilla reference', '26.1 item art', [('vanilla_iron_pickaxe', 'Iron Pickaxe', 'vanilla'), ('vanilla_iron_axe', 'Iron Axe', 'vanilla')]),
-    ('Sturdy', 'Flint → Ironbound → Obsidian → Briseroc', ['flint_pickaxe', 'ironbound_pickaxe', 'obsidian_pickaxe', 'briseroc']),
+    ('Unbreaking', 'Flint → Ironbound → Obsidian → Briseroc', ['flint_pickaxe', 'ironbound_pickaxe', 'obsidian_pickaxe', 'briseroc']),
     ('Speed', 'Coal → Copper → Redstone → Tunneler', ['coal_pickaxe', 'copper_pickaxe', 'redstone_pickaxe', 'tunneler']),
     ('Copper oxidation', '4 stages, waxed copies carry a honeycomb gloss', ['copper_pickaxe', 'waxed_copper_pickaxe', 'exposed_copper_pickaxe', 'waxed_exposed_copper_pickaxe', 'weathered_copper_pickaxe', 'waxed_weathered_copper_pickaxe', 'oxidized_copper_pickaxe', 'waxed_oxidized_copper_pickaxe']),
     ('Detection', 'Bone', ['bone_pickaxe']),
@@ -17,7 +17,7 @@ PICK_GROUPS = [
     ('Relics', 'Warden Pickaxe + Starbreaker → Worldheart', ['warden_pickaxe', 'starbreaker', 'worldheart']),
 ]
 AXE_GROUPS = [
-    ('Sturdy', "Flint Hatchet → Woodsman's → Heartwood → Elder Axe", ['flint_hatchet', 'woodsmans_axe', 'heartwood_axe', 'elder_axe']),
+    ('Unbreaking', "Flint Hatchet → Woodsman's → Heartwood → Elder Axe", ['flint_hatchet', 'woodsmans_axe', 'heartwood_axe', 'elder_axe']),
     ('Speed', 'Stone Hatchet → Copper → Breeze → Tempest', ['stone_hatchet', 'copper_axe', 'breeze_axe', 'tempest_axe']),
     ('Copper oxidation', '4 stages, then waxed', ['copper_axe', 'waxed_copper_axe', 'exposed_copper_axe', 'waxed_exposed_copper_axe', 'weathered_copper_axe', 'waxed_weathered_copper_axe', 'oxidized_copper_axe', 'waxed_oxidized_copper_axe']),
     ('Harvest', 'Orchard → Golden Bough → Verdant', ['orchard_axe', 'golden_bough', 'verdant_axe']),

@@ -121,7 +121,7 @@ class RuneConfigTest {
                   book-cache-rarity: uncommon
                 runes:
                   speed:
-                    haste:
+                    efficiency:
                       per-rank: 9
                       max-rank: 4
                 caches:
@@ -132,8 +132,8 @@ class RuneConfigTest {
                   epic-every: 5
                   legendary-every: 25
                 """);
-        assertEquals(9, c.speedRunes().hastePerRank());
-        assertEquals(4, c.speedRunes().hasteMaxRank());
+        assertEquals(9, c.speedRunes().efficiencyPerRank());
+        assertEquals(4, c.speedRunes().efficiencyMaxRank());
         assertEquals(List.of(1, 1, 1, 1, 9), c.armor().defenseByRarity().get("helmet"));
         assertEquals(List.of(0.0, 0.0, 1.0, 2.0, 4.0), c.armor().toughnessByRarity());
         assertEquals(100, c.tools().pickaxeMasteryActions());
@@ -280,7 +280,7 @@ class RuneConfigTest {
                   book-cache-rarity: uncommon
                 runes:
                   speed:
-                    haste:
+                    efficiency:
                       per-rank: 8
                       max-rank: 5
                 caches:
@@ -439,7 +439,7 @@ class RuneConfigTest {
                   book-cache-rarity: uncommon
                 runes:
                   speed:
-                    haste:
+                    efficiency:
                       per-rank: 8
                       max-rank: 5
                 caches:

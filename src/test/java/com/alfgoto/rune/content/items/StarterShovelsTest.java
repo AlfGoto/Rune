@@ -73,8 +73,8 @@ class StarterShovelsTest {
         assertEquals(3, loadout.capacity(shovel("flint_spade")));
         assertEquals(2, loadout.capacity(shovel("stone_spade")));
         assertEquals(15, Stacking.total("fortune", loadout.sources(shovel("flint_spade"))));
-        assertEquals(-10, Stacking.total("haste", loadout.sources(shovel("flint_spade"))));
-        assertEquals(15, Stacking.total("haste", loadout.sources(shovel("stone_spade"))));
+        assertEquals(-10, Stacking.total("efficiency", loadout.sources(shovel("flint_spade"))));
+        assertEquals(15, Stacking.total("efficiency", loadout.sources(shovel("stone_spade"))));
     }
 
     @Test
@@ -90,7 +90,7 @@ class StarterShovelsTest {
     @Test
     void genericRunesFitShovels() {
         RuneRegistry runes = plugin.context().get(RuneRegistry.class);
-        for (String id : new String[] {"haste", "sturdy", "fortune", "magnet", "smelt", "cache_hunter", "silk_touch"}) {
+        for (String id : new String[] {"efficiency", "unbreaking", "fortune", "magnet", "smelt", "cache_hunter", "silk_touch"}) {
             assertTrue(runes.get(id).fits().contains(Fit.SHOVEL), id);
         }
     }
@@ -129,8 +129,8 @@ class StarterShovelsTest {
         assertEquals(18, book.find("sappers_shovel").orElseThrow().level());
         assertEquals("excavation", book.find("sappers_shovel").orElseThrow().job().id());
         assertEquals(17, loadout.capacity(shovel("sappers_shovel")));
-        assertEquals(95, Stacking.total("sturdy", loadout.sources(shovel("sappers_shovel"))));
-        assertEquals(-20, Stacking.total("haste", loadout.sources(shovel("sappers_shovel"))));
+        assertEquals(95, Stacking.total("unbreaking", loadout.sources(shovel("sappers_shovel"))));
+        assertEquals(-20, Stacking.total("efficiency", loadout.sources(shovel("sappers_shovel"))));
         assertEquals(2L, counts("sappers_shovel").get(Material.DIAMOND_BLOCK));
         assertEquals(1L, counts("sappers_shovel").get(Material.TOTEM_OF_UNDYING));
     }

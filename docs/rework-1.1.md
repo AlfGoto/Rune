@@ -177,7 +177,7 @@ Numbers are the line numbers of Alfred's list.
 - Stacking across pieces, still clamped to 80% per damage type.
 - Player Runes keep the body effects (Vitality, Aegis, Swiftness, Double Jump, Growth, Shrink, Recharge).
 
-### D17. Vanilla names for vanilla effects (Q15, 2026-12-12)
+### D17. Vanilla names for vanilla effects (Q15, 2026-12-12) ***(built)***
 - **A Rune that copies a vanilla enchantment has exactly the vanilla name** (EN and the vanilla FR name). No "Rune of …", no invented synonym. Ids follow (no players yet, D2).
 - Renames: Sturdy → **Unbreaking**; Haste → **Efficiency**; Resistance: Fire / Blast / Projectile → **Fire / Blast / Projectile Protection**; Resistance: Fall → **Feather Falling**; "Rune of Fortune" → **Fortune**; "Rune of Silk Touch" → **Silk Touch**. Mending is already right.
 - Runes with no vanilla equivalent keep their own names (Smelt, Magnet, Veinminer…).

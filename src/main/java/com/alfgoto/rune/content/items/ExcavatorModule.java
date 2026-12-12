@@ -52,7 +52,7 @@ public final class ExcavatorModule implements RuneModule {
         ctx.get(ItemRegistry.class).register(RuneItem.tool("excavator", Rarity.EPIC, ToolKind.SHOVEL, "excavator",
                 ToolSpec.DEFAULT.withTrait("excavator", capacity,
                         TraitBinding.always(TUNNEL, FULL_RANK),
-                        TraitBinding.always("haste", -slower))
+                        TraitBinding.always("efficiency", -slower))
                         .described("slower", slower)));
 
         // Excavation 20. Layout in docs/jobs/excavation.md.

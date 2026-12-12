@@ -47,8 +47,8 @@ class ScytheTest {
     void hasSweepThreeByThreeAndIsSlower() {
         var sources = loadout.sources(items.create(items.get("scythe"), 1));
         assertEquals(2, Stacking.total("sweep", sources));
-        assertEquals(-20, Stacking.total("haste", sources));
-        assertEquals(-50, Stacking.total("sturdy", sources));
+        assertEquals(-20, Stacking.total("efficiency", sources));
+        assertEquals(-50, Stacking.total("unbreaking", sources));
     }
 
     @Test

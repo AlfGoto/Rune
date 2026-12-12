@@ -17,7 +17,7 @@ import com.alfgoto.rune.gameplay.playerrunes.AttributeRunes;
 import com.alfgoto.rune.gameplay.playerrunes.DoubleJump;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerEffects;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerRuneIds;
-import com.alfgoto.rune.gameplay.playerrunes.Resistances;
+import com.alfgoto.rune.gameplay.playerrunes.Protections;
 import com.alfgoto.rune.gameplay.runes.PlayerLoadout;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
@@ -103,8 +103,8 @@ class PlayerRunesTest {
         assertEquals(Result.ALREADY_INSTALLED, playerLoadout.install(player.getUniqueId(), rune("swiftness"), 3));
         assertEquals(1, playerLoadout.installed(player.getUniqueId()).size());
         // Another Rune (a variant has its own id) is fine.
-        installOk("resistance_fire", 1);
-        installOk("resistance_blast", 1);
+        installOk("fire_protection", 1);
+        installOk("blast_protection", 1);
     }
 
     @Test
@@ -112,9 +112,9 @@ class PlayerRunesTest {
         ItemStack pick = items.create(
                 items.register(RuneItem.tool("pr_pick", Rarity.LEGENDARY, ToolKind.PICKAXE, "test_rune", ToolSpec.DEFAULT)),
                 1);
-        assertEquals(Result.INSTALLED, toolLoadout.install(pick, rune("resistance_fire"), 1));
-        assertEquals(Result.ALREADY_INSTALLED, toolLoadout.install(pick, rune("resistance_fire"), 2));
-        assertEquals(Result.INSTALLED, toolLoadout.install(pick, rune("resistance_blast"), 1));
+        assertEquals(Result.INSTALLED, toolLoadout.install(pick, rune("fire_protection"), 1));
+        assertEquals(Result.ALREADY_INSTALLED, toolLoadout.install(pick, rune("fire_protection"), 2));
+        assertEquals(Result.INSTALLED, toolLoadout.install(pick, rune("blast_protection"), 1));
         assertEquals(2, toolLoadout.installed(pick).size());
     }
 
@@ -129,8 +129,8 @@ class PlayerRunesTest {
         ItemStack result = items.create(
                 items.register(RuneItem.tool("pr_c", Rarity.LEGENDARY, ToolKind.PICKAXE, "test_rune", ToolSpec.DEFAULT)),
                 1);
-        toolLoadout.install(a, rune("haste"), 1);
-        toolLoadout.install(b, rune("haste"), 2);
+        toolLoadout.install(a, rune("efficiency"), 1);
+        toolLoadout.install(b, rune("efficiency"), 2);
         var overflow = toolLoadout.inherit(result, List.of(a, b));
         assertEquals(1, toolLoadout.installed(result).size());
         assertEquals(1, overflow.size());
@@ -142,10 +142,10 @@ class PlayerRunesTest {
         for (String id : List.of(
                 "vitality",
                 "aegis",
-                "resistance_fire",
-                "resistance_blast",
-                "resistance_projectile",
-                "resistance_fall",
+                "fire_protection",
+                "blast_protection",
+                "projectile_protection",
+                "feather_falling",
                 "swiftness",
                 "growth",
                 "shrink",
@@ -168,7 +168,7 @@ class PlayerRunesTest {
         assertEquals(Rarity.RARE, rune("vitality").rarity());
         assertEquals(10, rune("vitality").effect().valueAt(5));
         assertEquals(5, rune("vitality").maxRank().getAsInt());
-        for (String id : new String[] {"resistance_fire", "resistance_blast", "resistance_projectile", "resistance_fall"}) {
+        for (String id : new String[] {"fire_protection", "blast_protection", "projectile_protection", "feather_falling"}) {
             assertEquals(Rarity.UNCOMMON, rune(id).rarity());
             assertEquals(40, rune(id).effect().valueAt(5));
         }
@@ -356,7 +356,7 @@ class PlayerRunesTest {
         assertEquals(0, player.getAbsorptionAmount());
     }
 
-    // --- Resistances ---
+    // --- Protections ---
 
     private double damageAfter(DamageCause cause) {
         EntityDamageEvent event = new EntityDamageEvent(player, cause, 10.0);
@@ -365,8 +365,8 @@ class PlayerRunesTest {
     }
 
     @Test
-    void eachResistanceReducesOnlyItsCauses() {
-        installOk("resistance_fire", 5); // 40%
+    void eachProtectionReducesOnlyItsCauses() {
+        installOk("fire_protection", 5); // 40%
         assertEquals(6.0, damageAfter(DamageCause.FIRE), 1e-9);
         assertEquals(6.0, damageAfter(DamageCause.FIRE_TICK), 1e-9);
         assertEquals(6.0, damageAfter(DamageCause.LAVA), 1e-9);
@@ -375,9 +375,9 @@ class PlayerRunesTest {
         assertEquals(10.0, damageAfter(DamageCause.PROJECTILE), 1e-9);
         assertEquals(10.0, damageAfter(DamageCause.ENTITY_EXPLOSION), 1e-9);
 
-        installOk("resistance_blast", 1); // 8%
-        installOk("resistance_projectile", 2); // 16%
-        installOk("resistance_fall", 3); // 24%
+        installOk("blast_protection", 1); // 8%
+        installOk("projectile_protection", 2); // 16%
+        installOk("feather_falling", 3); // 24%
         assertEquals(9.2, damageAfter(DamageCause.BLOCK_EXPLOSION), 1e-9);
         assertEquals(9.2, damageAfter(DamageCause.ENTITY_EXPLOSION), 1e-9);
         assertEquals(8.4, damageAfter(DamageCause.PROJECTILE), 1e-9);
@@ -387,13 +387,13 @@ class PlayerRunesTest {
 
     @Test
     void theTotalReductionOfATypeIsClampedTo80Percent() {
-        assertEquals(80, Resistances.MAX_PERCENT);
-        assertEquals(80, Resistances.clamp(120));
-        assertEquals(0, Resistances.clamp(-5));
+        assertEquals(80, Protections.MAX_PERCENT);
+        assertEquals(80, Protections.clamp(120));
+        assertEquals(0, Protections.clamp(-5));
 
         // The Runes are player-only, so one copy gives 40% at most today; the clamp guards future sources.
-        installOk("resistance_fall", 5); // 40%
-        assertEquals(40, effects.total(player, PlayerRuneIds.RESISTANCE_FALL));
+        installOk("feather_falling", 5); // 40%
+        assertEquals(40, effects.total(player, PlayerRuneIds.FEATHER_FALLING));
         assertEquals(6.0, damageAfter(DamageCause.FALL), 1e-9);
     }
 

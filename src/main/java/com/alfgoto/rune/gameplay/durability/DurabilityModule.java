@@ -12,7 +12,7 @@ import com.google.auto.service.AutoService;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 
-/** Durability Runes (Sturdy): less durability use on Rune Tools. */
+/** Durability Runes (Unbreaking): less durability use on Rune Tools. */
 @AutoService(RuneModule.class)
 public final class DurabilityModule implements RuneModule {
 
@@ -23,7 +23,7 @@ public final class DurabilityModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        ctx.listen(new SturdyListener(
+        ctx.listen(new UnbreakingListener(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),
                 () -> ThreadLocalRandom.current().nextDouble()));

@@ -9,7 +9,7 @@ import com.google.auto.service.AutoService;
 import java.util.Set;
 
 /**
- * The effects of the general Player Runes (docs/player-runes.md): Vitality, Aegis, Swiftness, the four Resistances
+ * The effects of the general Player Runes (docs/player-runes.md): Vitality, Aegis, Swiftness, the four Protections
  * and Double Jump. The Runes themselves are registered by {@code content.runes.CorePlayerRunesModule}. Double Jump
  * numbers come from {@code runes.double_jump} in config.yml.
  */
@@ -44,7 +44,7 @@ public final class PlayerRunesModule implements RuneModule {
             server.getScheduler().runTaskTimer(ctx.plugin(), () -> aegis.run((int) PERIOD_TICKS), PERIOD_TICKS, PERIOD_TICKS);
         }, () -> ctx.logger().severe("Config 'runes.aegis' needs base, per-rank, delay-base, delay-per-rank and delay-min numbers. Aegis does nothing."));
 
-        ctx.listen(new ResistanceListener(effects));
+        ctx.listen(new ProtectionListener(effects));
 
         double upward = ctx.config().runeNumber("double_jump", "upward").orElseThrow();
         double boost = ctx.config().runeNumber("double_jump", "horizontal-boost").orElseThrow();
