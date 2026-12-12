@@ -1,6 +1,7 @@
 package com.alfgoto.rune.visuals.unlocktree;
 
 import com.alfgoto.rune.gameplay.jobs.Job;
+import com.alfgoto.rune.gameplay.jobs.UnlockNode;
 import com.alfgoto.rune.text.Text;
 import java.util.LinkedHashMap;
 import java.util.List;

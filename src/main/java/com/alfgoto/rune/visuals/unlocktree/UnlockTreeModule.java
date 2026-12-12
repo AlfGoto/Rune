@@ -13,7 +13,9 @@ import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
+import com.alfgoto.rune.gameplay.jobs.JobUnlocks;
 import com.alfgoto.rune.gameplay.jobs.JobsModule;
+import com.alfgoto.rune.gameplay.jobs.UnlockNode;
 import com.google.auto.service.AutoService;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -61,7 +63,7 @@ public final class UnlockTreeModule implements RuneModule {
                     for (Job job : jobs.registry().all()) {
                         lines.put(
                                 job,
-                                UnlockNodes.build(
+                                JobUnlocks.build(
                                         job,
                                         recipes.all(),
                                         ctx.config().blueprints().milestones(),

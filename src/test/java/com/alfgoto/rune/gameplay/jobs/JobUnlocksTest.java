@@ -1,4 +1,4 @@
-package com.alfgoto.rune.visuals.unlocktree;
+package com.alfgoto.rune.gameplay.jobs;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -9,16 +9,16 @@ import com.alfgoto.rune.gameplay.blueprints.Blueprint;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.Ingredient;
 import com.alfgoto.rune.gameplay.items.RuneItem;
-import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.text.Rarity;
 import java.util.List;
+import net.kyori.adventure.text.Component;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import org.bukkit.Material;
 import org.junit.jupiter.api.Test;
 
-class UnlockNodesTest {
+class JobUnlocksTest {
 
     private final Job mining = Job.builder("mining").build();
     private final Job woodcutting = Job.builder("woodcutting").build();
@@ -33,7 +33,7 @@ class UnlockNodesTest {
     }
 
     private List<UnlockNode> build(Job job, List<CraftingRecipe> recipes, int maxLevel) {
-        return UnlockNodes.build(
+        return JobUnlocks.build(
                 job,
                 recipes,
                 List.of(
@@ -47,7 +47,7 @@ class UnlockNodesTest {
                     case 25 -> Optional.of(Rarity.EPIC);
                     default -> Optional.empty();
                 },
-                UnlockNodesTest::item,
+                JobUnlocksTest::item,
                 maxLevel);
     }
 
@@ -103,15 +103,27 @@ class UnlockNodesTest {
         assertEquals(List.of(5, 22), nodes.stream().map(UnlockNode::level).toList());
     }
 
+    private UnlockNode node(int level, Unlock.Kind kind, Rarity rarity) {
+        RuneItem icon = new RuneItem("icon", rarity, Material.PAPER, "icon");
+        return new UnlockNode(mining, level, List.of(new Unlock(kind, Component.text("x"), icon)));
+    }
+
     @Test
-    void nodeJsonHasTheFrameTheParentAndNoChatAnnouncement() {
-        UnlockNode node = build(mining, List.of(), 50).get(0);
-        String json = TreeJson.node(node, TreeJson.jobPath(mining));
-        assertTrue(json.contains("\"frame\":\"goal\""));
-        assertTrue(json.contains("\"parent\":\"rune:unlock/mining\""));
-        assertTrue(json.contains("\"announce_to_chat\":false"));
-        assertTrue(json.contains("\"show_toast\":true"));
-        assertTrue(json.contains("rune.unlock_tree.node"));
-        assertTrue(json.contains("minecraft:impossible"));
+    void theTreeFilterHidesALevelThatOnlyHasACommonCache() {
+        List<UnlockNode> nodes = List.of(
+                node(3, Unlock.Kind.CACHE, Rarity.COMMON),
+                node(4, Unlock.Kind.CACHE, Rarity.UNCOMMON),
+                node(5, Unlock.Kind.RECIPE, Rarity.COMMON),
+                node(6, Unlock.Kind.BLUEPRINT, Rarity.COMMON));
+        assertEquals(List.of(4, 5, 6), JobUnlocks.forTree(nodes).stream().map(UnlockNode::level).toList());
+    }
+
+    @Test
+    void theTreeFilterKeepsALevelWithACommonCacheAndARecipe() {
+        RuneItem icon = new RuneItem("icon", Rarity.COMMON, Material.PAPER, "icon");
+        UnlockNode both = new UnlockNode(mining, 3, List.of(
+                new Unlock(Unlock.Kind.CACHE, Component.text("c"), icon),
+                new Unlock(Unlock.Kind.RECIPE, Component.text("r"), icon)));
+        assertEquals(List.of(both), JobUnlocks.forTree(List.of(both)));
     }
 }

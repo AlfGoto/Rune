@@ -1,6 +1,5 @@
-package com.alfgoto.rune.visuals.unlocktree;
+package com.alfgoto.rune.gameplay.jobs;
 
-import com.alfgoto.rune.gameplay.jobs.Job;
 import java.util.Comparator;
 import java.util.List;
 
