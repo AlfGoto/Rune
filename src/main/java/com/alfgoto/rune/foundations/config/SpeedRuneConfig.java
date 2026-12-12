@@ -5,20 +5,17 @@ import org.bukkit.configuration.ConfigurationSection;
 
 /**
  * Balancing numbers of the mining speed Runes, read from the {@code runes.speed} section of config.yml:
- * the speed per Rank (in %) and the Max Rank of Haste and Affinity (docs/jobs/mining.md).
+ * the speed per Rank (in %) and the Max Rank of Haste (docs/jobs/mining.md).
  * A bad value logs a clear error and falls back to the default.
  */
 public record SpeedRuneConfig(
         double hastePerRank,
-        int hasteMaxRank,
-        double affinityPerRank,
-        int affinityMaxRank) {
+        int hasteMaxRank) {
 
     public static final String HASTE = "runes.speed.haste";
-    public static final String AFFINITY = "runes.speed.affinity";
 
     public static SpeedRuneConfig defaults() {
-        return new SpeedRuneConfig(8, 5, 10, 3);
+        return new SpeedRuneConfig(8, 5);
     }
 
     /** Reads the {@code runes.speed} section. Bad or missing values are logged and replaced by defaults. */
@@ -26,9 +23,7 @@ public record SpeedRuneConfig(
         SpeedRuneConfig d = defaults();
         return new SpeedRuneConfig(
                 number(section, logger, HASTE + ".per-rank", d.hastePerRank),
-                (int) whole(section, logger, HASTE + ".max-rank", d.hasteMaxRank),
-                number(section, logger, AFFINITY + ".per-rank", d.affinityPerRank),
-                (int) whole(section, logger, AFFINITY + ".max-rank", d.affinityMaxRank));
+                (int) whole(section, logger, HASTE + ".max-rank", d.hasteMaxRank));
     }
 
     private static double number(ConfigurationSection s, Logger log, String path, double fallback) {

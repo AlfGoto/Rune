@@ -167,7 +167,6 @@ Generic Runes already fit shovels: Haste, Sturdy, Fortune, Magnet, Smelt, Cache 
 
 | Rune (EN / FR) | Rarity | Max Rank | Per Rank | Fits |
 |---|---|---|---|---|
-| Affinity: <place> | Uncommon | 3 | +10% speed in one place (Beach, Desert, Jungle, Frozen Peaks…) | pickaxe, axe, shovel |
 | Prospector / Prospecteur | Uncommon | 3 | +15% Find chance | shovel |
 | Dig Dash / Bond fouisseur *(Active)* | Rare | 3 | Dash to the shovel block you look at, range 8/12/16, cooldown 20 s | shovel |
 | Tunnel / Galerie | Epic | 3 | Digs 1×2, 2×2, 3×3 | shovel |
@@ -179,7 +178,7 @@ Generic Runes already fit shovels: Haste, Sturdy, Fortune, Magnet, Smelt, Cache 
 
 **Specialist: <block>**: Removed in 1.1 (D4).
 
-Affinity (decided, #332): every Affinity Rune fits shovels too. New Places: **Beach** (beach, snowy beach), **Desert** (desert + the badlands biomes), **Frozen Peaks**, **Soul Sand Valley**. Their Affinity fits shovels only.
+The Affinity Runes were removed in 1.1 (D3). The Places stay: **Beach** (beach, snowy beach), **Desert** (desert + the badlands biomes), **Frozen Peaks**, **Soul Sand Valley**.
 
 **Excavator built** (`ExcavatorModule`, config `traits.excavator`): Epic diamond-tier shovel, Capacity 14 −3 = 11. It has a built-in Tunnel at Rank 3, so the 3×3 square, "sneaking digs one block" and the ×0.25 Find roll on extra blocks all come from `TunnelListener`. 20% slower (`slower_percent`); every block of the 3×3 wears the tool (the extra durability use). Recipe (Excavation 20, an Upgrade, Runes carry over): grid `DPD` / `SKP` (D diamond block, P Abyssal Plate, S sticky piston, K Sirocco Shovel). Test: `/rune give excavator`.
 

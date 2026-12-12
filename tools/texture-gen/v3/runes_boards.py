@@ -136,7 +136,7 @@ def stack_row(rid, rank, variant, label):
 def build(outdir, url=None):
     build_tiles()
     # composites for the layer examples with a variant
-    add('res_affinity_lush_caves_3', R.compose('affinity', 3, 'lush_caves'))
+    add('res_resistance_fire_3', R.compose('resistance', 3, 'fire'))
     names = list(TILES)
     im, pos = sheet([TILES[n] for n in names], cols=16)
     os.makedirs(os.path.join(outdir, 'sheets'), exist_ok=True)
@@ -149,15 +149,15 @@ def build(outdir, url=None):
     # -- Main: how it stacks
     intro = ('A Rune texture is never drawn whole. It is 3 or 4 layers of one <code>minecraft:item/generated</code> model: '
              'the <b>stone</b> (one per Rarity), the <b>logo</b> (one per Rune), the <b>socket</b> material (only for '
-             'Affinity / Sanctuary variants) and the <b>Rank</b> numeral (I → XX, gold at Max Rank). '
+             'Resistance variants) and the <b>Rank</b> numeral (I → XX, gold at Max Rank). '
              'So ~25 logos + 5 stones + 40 numerals cover every Rune at every Rank. Shown ×8 on a vanilla slot.')
     rows = [stack_row('haste', 3, None, 'Haste III'),
             stack_row('haste', 5, None, 'Haste V (max)'),
-            stack_row('affinity', 3, 'lush_caves', 'Affinity: Lush Caves III (max)'),
+            stack_row('resistance', 3, 'fire', 'Resistance: Fire III'),
             stack_row('veinminer', 3, None, 'Veinminer III (max)')]
     model = html.escape(json.dumps({"parent": "minecraft:item/generated", "textures": {
-        "layer0": "rune:item/rune/base/uncommon", "layer1": "rune:item/rune/logo/affinity",
-        "layer2": "rune:item/rune/socket/affinity_lush_caves", "layer3": "rune:item/rune/rank/3_max"}}, indent=2))
+        "layer0": "rune:item/rune/base/uncommon", "layer1": "rune:item/rune/logo/resistance",
+        "layer2": "rune:item/rune/socket/resistance_fire", "layer3": "rune:item/rune/rank/3"}}, indent=2))
     code = (f'<pre style="margin: 0; padding: 24px; background: #111113; border: 1px solid #3a3a3d; border-radius: 6px; '
             f'font-family: \'JetBrains Mono\', monospace; font-size: 15px; line-height: 1.5; color: #d8d8d8; width: 720px; box-sizing: border-box; white-space: pre-wrap">{model}</pre>')
     boards['Main'] = board('Rune · Runes, built from layers', intro,
@@ -196,13 +196,13 @@ def build(outdir, url=None):
         return section(title, f'{len(ids)} logos', ''.join(t))
     boards['Logos'] = board('Rune · Logos (layer1)', 'One engraved symbol per Rune, drawn on an 8×8 grid in the stone\'s centre with a 1px shadow. '
                             'Each logo has its own colour so Runes read at a glance; the stone still tells the Rarity. '
-                            'Affinity and Sanctuary have an empty socket that the variant layer fills. Shown without a Rank.',
-                            [logo_sec('Mining', R.MINING), logo_sec('General', R.GENERAL), logo_sec('Woodcutting', [r for r in R.WOODCUTTING if r not in ('affinity',)])],
+                            'Resistance has an empty socket that the variant layer fills. Shown without a Rank.',
+                            [logo_sec('Mining', R.MINING), logo_sec('General', R.GENERAL), logo_sec('Woodcutting', R.WOODCUTTING)],
                             css, url, 1840, 1500)
 
     # -- Variants
     vs = []
-    titles = {'affinity': 'Affinity: <place>', 'sanctuary': 'Sanctuary: <biome>'}
+    titles = {'resistance': 'Resistance: <damage type>'}
     for rid, vmap in R.VARIANTS.items():
         rarity = R.RUNES[rid][1]
         t = ''.join(tile(f'var_{rid}_{v}', v.replace('_', ' ').title(), RCOL[rarity], f'socket: {m}', f'socket/{rid}_{v}.png')
@@ -223,7 +223,7 @@ def build(outdir, url=None):
 
     # -- Every rank
     rows = []
-    for rid in R.MINING + R.GENERAL + [r for r in R.WOODCUTTING if r not in ('affinity',)]:
+    for rid in R.MINING + R.GENERAL + R.WOODCUTTING:
         name, rarity, mr = R.RUNES[rid][:3]
         cells = ''.join(f'<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">{slot(f"rank_{rid}_{n}", 80, "j", f"{name} {R.roman(n)}")}'
                         f'<span style="font-size: 12px; color: #b4b4b4; font-family: \'JetBrains Mono\', monospace">{R.roman(n)}</span></div>'
