@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.crafting;
 
 import com.alfgoto.rune.foundations.registry.Registry;
+import com.alfgoto.rune.foundations.registry.TestContent;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import java.util.ArrayList;
@@ -336,11 +337,13 @@ public final class RecipeBook {
         return progress.jobLevel(player, recipe.job()) >= recipe.level();
     }
 
-    /** Makes the player's recipe book match their Job Levels: unlocked recipes shown, others removed. */
+    /** Makes the player's recipe book match their Job Levels: unlocked recipes shown, others removed. Test recipes are never shown. */
     public void sync(Player player) {
         for (CraftingRecipe recipe : recipes.all()) {
             NamespacedKey key = key(recipe.id());
-            if (isUnlocked(player.getUniqueId(), recipe)) {
+            if (TestContent.isTest(recipe.id())) {
+                player.undiscoverRecipe(key); // test recipes never show in the recipe book
+            } else if (isUnlocked(player.getUniqueId(), recipe)) {
                 player.discoverRecipe(key);
             } else {
                 player.undiscoverRecipe(key);

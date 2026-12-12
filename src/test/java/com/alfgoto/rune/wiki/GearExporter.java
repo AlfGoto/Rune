@@ -41,7 +41,6 @@ import java.util.regex.Pattern;
 @AutoService(WikiExporter.class)
 public final class GearExporter implements WikiExporter {
 
-    private static final String TEST_PREFIX = "test_";
     /** Legendary Quest rewards live in the structure-loot tables {@code rune:quests/<job>} (QuestTracker.relicTable). */
     private static final String QUEST_TABLE_PREFIX = "rune:quests/";
     private static final Pattern PLACEHOLDER = Pattern.compile("\\{([a-z][a-z0-9_]*)}");
@@ -58,7 +57,7 @@ public final class GearExporter implements WikiExporter {
         Model model = new Model(context, items, book);
 
         for (RuneItem item : items.all()) {
-            if (item.id().startsWith(TEST_PREFIX)) {
+            if (com.alfgoto.rune.foundations.registry.TestContent.isTest(item.id())) {
                 continue;
             }
             if (item.toolSpec().isPresent()) {
