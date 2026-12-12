@@ -5,7 +5,7 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.foundations.triggers.TriggersModule;
-import com.alfgoto.rune.gameplay.area.Shapes;
+import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;

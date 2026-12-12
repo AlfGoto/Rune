@@ -1,4 +1,4 @@
-package com.alfgoto.rune.gameplay.area;
+package com.alfgoto.rune.foundations.area;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -6,9 +6,11 @@ import java.util.List;
 import org.bukkit.block.Block;
 
 /**
- * Area shapes as block offsets from a center, nearest first (ties: x, then y, then z). Every shape includes the
+ * Area shapes as block offsets from a center. Pure geometry (Foundations, no game rule). Every shape includes the
  * center {@code (0,0,0)} except {@link #line} and {@link #cone}, which start one block away. Every shape takes a
- * {@code cap}: the most offsets returned (the nearest ones). Use {@link #NO_CAP} for "no limit".
+ * {@code cap}: the most offsets returned. When the cap cuts the list, the nearest offsets are kept, nearest first
+ * (ties: x, then y, then z). When it does not cut (for example {@link #NO_CAP}), the list is not sorted: it is in
+ * x, then y/z loop order, so sort it yourself if you need nearest first.
  */
 public final class Shapes {
 
@@ -154,9 +156,13 @@ public final class Shapes {
     }
 
     private static List<Offset> finish(List<Offset> offsets, int cap) {
+        if (cap >= offsets.size()) {
+            // Nothing is cut: skip the sort (a big scan like Ore Sense runs on the main thread).
+            return offsets;
+        }
         List<Offset> sorted = new ArrayList<>(offsets);
         sorted.sort(NEAREST_FIRST);
-        return sorted.subList(0, Math.max(0, Math.min(cap, sorted.size())));
+        return sorted.subList(0, Math.max(0, cap));
     }
 
     private static void requireAxis(int dx, int dy, int dz) {

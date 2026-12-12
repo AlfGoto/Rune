@@ -1,7 +1,7 @@
 package com.alfgoto.rune.visuals.reveal;
 
 import com.alfgoto.rune.command.Subcommand;
-import com.alfgoto.rune.gameplay.area.Shapes;
+import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.gameplay.detection.OreRevealEvent;
 import java.util.ArrayList;
 import java.util.List;

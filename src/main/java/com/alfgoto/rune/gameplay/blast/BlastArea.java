@@ -1,6 +1,6 @@
 package com.alfgoto.rune.gameplay.blast;
 
-import com.alfgoto.rune.gameplay.area.Shapes;
+import com.alfgoto.rune.foundations.area.Shapes;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;

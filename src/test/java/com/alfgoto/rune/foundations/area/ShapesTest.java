@@ -1,11 +1,11 @@
-package com.alfgoto.rune.gameplay.area;
+package com.alfgoto.rune.foundations.area;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.alfgoto.rune.gameplay.area.Shapes.Offset;
+import com.alfgoto.rune.foundations.area.Shapes.Offset;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -45,7 +45,6 @@ class ShapesTest {
         assertTrue(cylinder.contains(new Offset(2, 1, 0)));
         assertFalse(cylinder.contains(new Offset(2, 0, 2)));
         assertFalse(cylinder.contains(new Offset(0, 2, 0)));
-        assertEquals(new Offset(0, 0, 0), cylinder.get(0));
     }
 
     @Test
@@ -82,7 +81,9 @@ class ShapesTest {
 
     @Test
     void shapesAreNearestFirst() {
-        List<Offset> cube = Shapes.cube(2, Shapes.NO_CAP);
+        // A cap that cuts sorts the list, nearest first.
+        List<Offset> cube = Shapes.cube(2, 100);
+        assertEquals(100, cube.size());
         assertEquals(new Offset(0, 0, 0), cube.get(0));
         for (int i = 1; i < cube.size(); i++) {
             assertTrue(cube.get(i - 1).distanceSquared() <= cube.get(i).distanceSquared());

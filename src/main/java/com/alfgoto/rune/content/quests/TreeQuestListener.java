@@ -5,7 +5,7 @@ import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.blocktracking.SaplingPlanters;
 import com.alfgoto.rune.foundations.triggers.TreeFelled;
-import com.alfgoto.rune.gameplay.area.Shapes;
+import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.gameplay.quests.QuestAction;
 import com.alfgoto.rune.gameplay.quests.QuestActionEvent;
 import java.util.EnumSet;

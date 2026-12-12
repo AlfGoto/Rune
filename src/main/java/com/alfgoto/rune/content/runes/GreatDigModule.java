@@ -6,7 +6,7 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.foundations.triggers.TriggersModule;
-import com.alfgoto.rune.gameplay.area.Shapes;
+import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
@@ -26,6 +26,7 @@ import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import net.kyori.adventure.text.Component;
@@ -63,7 +64,9 @@ public final class GreatDigModule implements RuneModule {
     /** The shovel blocks within {@code radius} of {@code center} (the centre included), nearest first. */
     static List<Block> sphere(Block center, int radius) {
         List<Block> blocks = new ArrayList<>();
-        for (Shapes.Offset offset : Shapes.sphere(radius, Shapes.NO_CAP)) {
+        List<Shapes.Offset> offsets = new ArrayList<>(Shapes.sphere(radius, Shapes.NO_CAP));
+        offsets.sort(Comparator.comparingInt(Shapes.Offset::distanceSquared));
+        for (Shapes.Offset offset : offsets) {
             Block block = offset.of(center);
             if (isDiggable(block)) {
                 blocks.add(block);

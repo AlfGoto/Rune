@@ -1,6 +1,6 @@
 package com.alfgoto.rune.gameplay.detection;
 
-import com.alfgoto.rune.gameplay.area.Shapes;
+import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
 import java.util.ArrayList;
 import java.util.List;

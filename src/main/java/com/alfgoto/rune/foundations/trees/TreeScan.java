@@ -1,5 +1,6 @@
 package com.alfgoto.rune.foundations.trees;
 
+import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import java.util.ArrayDeque;
@@ -147,14 +148,10 @@ public final class TreeScan {
      */
     public List<Block> scanForest(Block center, int radius, int treeCap, int maxBlocks) {
         List<Block> logs = new ArrayList<>();
-        for (int dx = -radius; dx <= radius; dx++) {
-            for (int dy = -radius; dy <= radius; dy++) {
-                for (int dz = -radius; dz <= radius; dz++) {
-                    if (dx * dx + dy * dy + dz * dz <= radius * radius
-                            && isNaturalLog(center.getRelative(dx, dy, dz))) {
-                        logs.add(center.getRelative(dx, dy, dz));
-                    }
-                }
+        for (Shapes.Offset offset : Shapes.sphere(radius, Shapes.NO_CAP)) {
+            Block block = offset.of(center);
+            if (isNaturalLog(block)) {
+                logs.add(block);
             }
         }
         logs.sort(java.util.Comparator.comparingDouble(
