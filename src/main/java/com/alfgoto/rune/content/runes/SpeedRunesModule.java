@@ -48,6 +48,14 @@ public final class SpeedRunesModule implements RuneModule {
      * Each installed Deepstride adds {@code runes.deepstride.speed} percent while the player is below its line.
      */
     private static void deepstride(RuneContext ctx, SpeedBonuses speed) {
+        // Config sanity check: a zero or negative speed would slow miners, so the Rune is not registered.
+        var percent = ctx.config().runeNumber("deepstride", "speed");
+        if (percent.isEmpty() || percent.getAsDouble() <= 0) {
+            ctx.logger()
+                    .severe("Config 'runes.deepstride.speed' must be a number above 0. "
+                            + "Rune 'deepstride' is not registered.");
+            return;
+        }
         var rune = RuneSpec.configured(ctx, "deepstride")
                 .rarity(Rarity.UNCOMMON)
                 .fits(Set.of(Fit.PICKAXE))
