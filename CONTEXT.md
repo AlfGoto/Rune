@@ -26,16 +26,10 @@ _Avoid_: Gardening
 
 **Cascade** — When a player breaks a sugar cane, cactus, bamboo or kelp block, the blocks above it are broken as the player, top down. Each gives full XP, a Cache roll and a Mastery count. Sneaking stops it. Piston, water, TNT and villager breaks are not player breaks and give nothing.
 
-**Bounty** (FR: Abondance) — _Removed in 1.1 (rework D6)._ The Farming armor mechanic. The player has one charge for each distinct crop type harvested in the last 90 s, up to 10; a crop type's charge lasts 90 s after it was last harvested. A Bounty Trait goes from 0% (no charge) to its full value (10 charges): it is a Trait binding with the `bounty` Scale. Charges show in the action bar for a player who wears Bounty armor. The English name is a working name.
-
 **Woodcutting** — The Job for natural axe blocks (logs, wood, Nether stems, giant mushroom blocks, mangrove roots, structure planks…) plus leaves, whatever tool breaks them. Axe blocks that are crops (pumpkins, melons, cocoa, bamboo) belong to Farming; bee nests and beehives belong to Ranching.
 _Avoid_: Foraging, Lumberjack
 
 **Felled Tree** — A tree counts as felled when the player breaks the last natural log of its trunk: the logs of the same wood type connected to the one they broke. Cutting only the top of a tree does not fell it. Effects that say "per tree" (replanting, tree Quests) count Felled Trees (except Reforestation: it counts trees grown from saplings).
-
-**Rhythm** (FR: Cadence) — _Removed in 1.1 (rework D6)._ The Woodcutting armor mechanic. Each Felled Tree gives the player one charge, up to 10; every charge is lost after 30 s without a Felled Tree. A Rhythm Trait goes from 0% (no charge) to its full value (10 charges): it is a Trait binding with the `rhythm` Scale. Charges show in the action bar for a player who wears Rhythm armor.
-
-**Trove** (FR: Trésor) — _Removed in 1.1 (rework D6)._ The Excavation armor mechanic. Each Find picked up gives the player one charge, up to 10; every charge is lost after 60 s without a Find. Only a Find from a dig gives a charge: a Find the player dropped, a thrown Find, a death drop or a dispenser drop gives none. A Trove Trait goes from 0% (no charge) to its full value (10 charges): it is a Trait binding with the `trove` Scale. Charges show in the action bar for a player who wears Trove armor. (Not "Vein": that word means Mining ore veins, as in Veinminer.)
 
 **Custom Block** (FR: Bloc custom) — A block that is not in vanilla, shown as a vanilla block in disguise (ADR 0006). A solid one (tungsten ore, a test ore) is a note block on a reserved note (20–24) with its own texture; a Custom crop (golden carrot) is a vanilla crop with a tag, seen by its sparkles. It has its own Job XP, drops and mining time, and solids can generate in new chunks. Limits: a solid sounds like a note block (wood), and only 5 solids fit (notes 20–24).
 
