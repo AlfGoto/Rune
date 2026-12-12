@@ -45,6 +45,8 @@ public final class RunesModule implements RuneModule {
                         ctx.get(com.alfgoto.rune.gameplay.items.ToolMastery.class),
                         guards));
         // Recharge is still read from the held tool, through ActiveEffects (D5 moves it to the player: change here).
+        // The lookup is lazy on purpose: ActiveEffectsModule depends on RunesModule, so listing it in dependsOn()
+        // here would be a cycle. ctx.get(ActiveEffects.class) runs on each click, after both modules are enabled.
         CooldownService cooldowns = ctx.provide(
                 CooldownService.class,
                 new CooldownService(player ->
