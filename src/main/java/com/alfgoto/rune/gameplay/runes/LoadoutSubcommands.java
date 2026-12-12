@@ -264,7 +264,12 @@ final class LoadoutSubcommands {
                     player.sendMessage(error("rune.command.uninstall.usage", "Usage: /rune debug uninstall <slot>"));
                     return;
                 }
-                ToolLoadout.Installed removed = loadout.uninstall(tool, slot).orElse(null);
+                LoadoutRemoval result = loadout.tryUninstall(tool, slot);
+                if (result.refusal().isPresent()) {
+                    player.sendMessage(result.refusal().get());
+                    return;
+                }
+                ToolLoadout.Installed removed = result.removed().orElse(null);
                 if (removed == null) {
                     player.sendMessage(
                             error("rune.command.uninstall.empty", "Slot %s has no Rune.", Component.text(slot)));

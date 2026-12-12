@@ -16,6 +16,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Predicate;
+import net.kyori.adventure.text.Component;
+import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -64,12 +66,23 @@ public final class ToolLoadout {
     private final RuneRegistry runes;
     private final NamespacedKey loadoutKey;
     private final @Nullable ToolMastery mastery;
+    private final LoadoutGuards guards;
 
     public ToolLoadout(Plugin plugin, ItemRegistry items, RuneRegistry runes) {
         this(plugin, items, runes, null);
     }
 
     public ToolLoadout(Plugin plugin, ItemRegistry items, RuneRegistry runes, @Nullable ToolMastery mastery) {
+        this(plugin, items, runes, mastery, new LoadoutGuards());
+    }
+
+    public ToolLoadout(
+            Plugin plugin,
+            ItemRegistry items,
+            RuneRegistry runes,
+            @Nullable ToolMastery mastery,
+            LoadoutGuards guards) {
+        this.guards = guards;
         this.mastery = mastery;
         this.items = items;
         this.runes = runes;
@@ -214,21 +227,34 @@ public final class ToolLoadout {
         }
         list.add(new Installed(rune, rank));
         write(tool, list);
+        Bukkit.getPluginManager().callEvent(new LoadoutChangeEvent(new LoadoutChange(null, tool, rune, 0, rank)));
         return Result.INSTALLED;
     }
 
     /**
-     * Removes the Rune in {@code slot} (from 1) and returns it, or empty if the slot is empty or the stack is
-     * not a Rune Tool.
+     * Removes the Rune in {@code slot} (from 1) and returns it, or empty if the slot is empty, the stack is
+     * not a Rune Tool, or a {@link LoadoutGuard} refuses.
      */
     public Optional<Installed> uninstall(ItemStack tool, int slot) {
+        return tryUninstall(tool, slot).removed();
+    }
+
+    /** Like {@link #uninstall}, and says why when a {@link LoadoutGuard} refuses. */
+    public LoadoutRemoval tryUninstall(ItemStack tool, int slot) {
         List<Installed> list = installed(tool);
         if (slot < 1 || slot > list.size()) {
-            return Optional.empty();
+            return LoadoutRemoval.empty();
         }
-        Installed removed = list.remove(slot - 1);
+        Installed target = list.get(slot - 1);
+        LoadoutChange change = new LoadoutChange(null, tool, target.rune(), target.rank(), 0);
+        Optional<Component> refusal = guards.refusal(change);
+        if (refusal.isPresent()) {
+            return LoadoutRemoval.refused(refusal.get());
+        }
+        list.remove(slot - 1);
         write(tool, list);
-        return Optional.of(removed);
+        Bukkit.getPluginManager().callEvent(new LoadoutChangeEvent(change));
+        return LoadoutRemoval.of(target);
     }
 
     /**

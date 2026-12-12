@@ -2,6 +2,7 @@ package com.alfgoto.rune.visuals.codex;
 
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
+import com.alfgoto.rune.gameplay.runes.LoadoutRemoval;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.text.Rarity;
 import com.alfgoto.rune.text.Text;
@@ -79,7 +80,7 @@ abstract class LoadoutMenu extends Menu {
     protected abstract ToolLoadout.Result installRune(Rune rune, int rank);
 
     /** Removes the Rune in {@code slot} (from 1). */
-    protected abstract Optional<ToolLoadout.Installed> uninstallRune(int slot);
+    protected abstract LoadoutRemoval uninstallRune(int slot);
 
     /** Whether {@code rune} can go in this Loadout (only those are listed in the satchel). */
     protected abstract boolean fits(Rune rune);
@@ -269,7 +270,9 @@ abstract class LoadoutMenu extends Menu {
 
     private void remove(int slot) {
         if (stillValid()) {
-            uninstallRune(slot).ifPresent(removed -> {
+            LoadoutRemoval result = uninstallRune(slot);
+            result.refusal().ifPresent(player::sendMessage);
+            result.removed().ifPresent(removed -> {
                 ItemStack stack = runes.create(removed.rune(), shownRank(removed.rune(), removed.rank()));
                 player.getInventory()
                         .addItem(stack)

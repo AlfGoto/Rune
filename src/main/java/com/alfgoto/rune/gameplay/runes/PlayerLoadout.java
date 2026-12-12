@@ -7,6 +7,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import net.kyori.adventure.text.Component;
+import org.bukkit.Bukkit;
 
 /**
  * The Loadout of a player: the Runes installed on them. There are {@link #SLOTS} Player Rune slots, open
@@ -34,8 +36,19 @@ public final class PlayerLoadout {
     private final RuneRegistry runes;
     private final PlayerCapacity capacity;
     private final JobProgress progress;
+    private final LoadoutGuards guards;
 
     public PlayerLoadout(PlayerStorage storage, RuneRegistry runes, PlayerCapacity capacity, JobProgress progress) {
+        this(storage, runes, capacity, progress, new LoadoutGuards());
+    }
+
+    public PlayerLoadout(
+            PlayerStorage storage,
+            RuneRegistry runes,
+            PlayerCapacity capacity,
+            JobProgress progress,
+            LoadoutGuards guards) {
+        this.guards = guards;
         this.storage = storage;
         this.runes = runes;
         this.capacity = capacity;
@@ -102,18 +115,31 @@ public final class PlayerLoadout {
         }
         list.add(new ToolLoadout.Installed(rune, rank));
         write(player, list);
+        Bukkit.getPluginManager().callEvent(new LoadoutChangeEvent(new LoadoutChange(player, null, rune, 0, rank)));
         return ToolLoadout.Result.INSTALLED;
     }
 
-    /** Removes the Rune in {@code slot} (from 1) and returns it, or empty if the slot is empty. */
+    /** Removes the Rune in {@code slot} (from 1) and returns it, or empty if the slot is empty or a guard refuses. */
     public Optional<ToolLoadout.Installed> uninstall(UUID player, int slot) {
+        return tryUninstall(player, slot).removed();
+    }
+
+    /** Like {@link #uninstall}, and says why when a {@link LoadoutGuard} refuses. */
+    public LoadoutRemoval tryUninstall(UUID player, int slot) {
         List<ToolLoadout.Installed> list = installed(player);
         if (slot < 1 || slot > list.size()) {
-            return Optional.empty();
+            return LoadoutRemoval.empty();
         }
-        ToolLoadout.Installed removed = list.remove(slot - 1);
+        ToolLoadout.Installed target = list.get(slot - 1);
+        LoadoutChange change = new LoadoutChange(player, null, target.rune(), target.rank(), 0);
+        Optional<Component> refusal = guards.refusal(change);
+        if (refusal.isPresent()) {
+            return LoadoutRemoval.refused(refusal.get());
+        }
+        list.remove(slot - 1);
         write(player, list);
-        return Optional.of(removed);
+        Bukkit.getPluginManager().callEvent(new LoadoutChangeEvent(change));
+        return LoadoutRemoval.of(target);
     }
 
     /** Every installed Rune as an effect source, ready for {@link Stacking}. */
