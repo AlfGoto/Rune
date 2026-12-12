@@ -30,6 +30,13 @@
         "minJobLevel": 25,
         "table": "minecraft:chests/jungle_temple",
         "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 25,
+        "table": "rune:quests/farming",
+        "via": "quest"
       }
     ],
     "type": "found"
