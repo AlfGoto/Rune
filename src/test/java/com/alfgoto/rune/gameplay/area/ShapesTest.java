@@ -45,7 +45,9 @@ class ShapesTest {
     @Test
     void lineStartsOneBlockAwayAlongTheAxis() {
         List<Offset> line = Shapes.line(0, 0, -1, 4, Shapes.NO_CAP);
-        assertEquals(List.of(new Offset(0, 0, -1), new Offset(0, 0, -2), new Offset(0, 0, -3), new Offset(0, 0, -4)), line);
+        assertEquals(
+                List.of(new Offset(0, 0, -1), new Offset(0, 0, -2), new Offset(0, 0, -3), new Offset(0, 0, -4)),
+                line);
     }
 
     @Test
