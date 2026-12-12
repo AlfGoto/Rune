@@ -37,6 +37,7 @@ class CascadeBreakTest {
         ServerMock server = MockBukkit.mock();
         player = server.addPlayer();
         world = server.addSimpleWorld("cascade");
+        player.teleport(world.getSpawnLocation()); // a break stops when the player is in another world
         BlockBreaker multi = new BlockBreaker(new Triggers(server), (p, block) -> {
             broken.add(block);
             block.setType(Material.AIR);
