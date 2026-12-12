@@ -1543,3 +1543,9 @@ assets/rune/models/item/rune/shrink_7.json
 assets/rune/models/item/rune/shrink_8.json
 assets/rune/models/item/rune/shrink_9.json
 assets/rune/items/shrink.json
+assets/rune/textures/item/sandworm.png.mcmeta
+assets/rune/textures/item/tidecarver.png.mcmeta
+assets/rune/textures/item/rift.png.mcmeta
+assets/rune/textures/item/harvest_moon.png.mcmeta
+assets/rune/textures/item/verdant_heart.png.mcmeta
+assets/rune/textures/item/eden.png.mcmeta

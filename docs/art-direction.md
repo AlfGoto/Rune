@@ -159,7 +159,7 @@ All textures of the Excavation Job, same rules as Mining and Woodcutting. Genera
 - **Job icons**: `` Excavation = iron shovel (blade upper right), `` Agility = iron boot with a feather (8×8, same ramp as the pickaxe and axe). Agility also has a locked menu icon (`menu_locked_agility`).
 
 ## Relic animations (2026-11-30)
-Every Relic and Fused Relic (9) has an **animated texture** and **particles while held**.
+Every Relic and Fused Relic (15) has an **animated texture** and **particles while held**.
 
 **Texture.** Vanilla animation: a vertical strip of 16×16 frames + a `.mcmeta` next to the PNG.
 - Frame 0 = the still texture. 6 frames, `frametime: 5` (30-tick loop), `interpolate: false`.
@@ -177,6 +177,12 @@ Every Relic and Fused Relic (9) has an **animated texture** and **particles whil
 | Motherroot | Roots creep: green light runs along them |
 | Worldfeller | Fangs snap + a leaf drifts down |
 | Grovewarden | Eyes blink + roots pulse |
+| Sandworm | A sand grain trickles off the blade, the worm segments ripple |
+| Tidecarver | A wave crest (light pixel) rolls down the blade |
+| Rift | The crack opens and closes, purple light inside |
+| Harvest Moon | A glint runs along the crescent, the wheat sheaf sways |
+| Verdant Heart | The heart beats twice, the sprout sways |
+| Eden | The heart beats + the leaf tips pulse |
 
 **Particles.** While a Relic is in the **main hand** (not the off hand, not the inventory), a few vanilla particles spawn in front of the player, seen by nearby players.
 - One repeating task for the server (`visuals/relicparticles`), every `visuals.relic-particles.interval-ticks` (default 10). `visuals.relic-particles.enabled: false` starts no task (after `/reload` or restart).
@@ -195,6 +201,12 @@ Every Relic and Fused Relic (9) has an **animated texture** and **particles whil
 | Motherroot | spore blossom air + rare happy villager |
 | Worldfeller | witch + green tinted leaves |
 | Grovewarden | pale oak leaves + spore blossom air |
+| Sandworm | falling dust (sand) |
+| Tidecarver | dripping water + rare bubble pop |
+| Rift | reverse portal + falling dust (sand) |
+| Harvest Moon | wax on (gold sparks) |
+| Verdant Heart | happy villager |
+| Eden | happy villager + spore blossom air |
 
 ## Tooling
 - **Pin the npm `minecraft-assets` version** (palettes are sampled from it): another version re-colours ~56 existing PNGs on export. Open: the version giving 0 drift on `main` is not pinned yet (no `package.json` in `tools/texture-gen`).

@@ -11,7 +11,7 @@ import org.jspecify.annotations.Nullable;
  * @param particle the vanilla particle
  * @param count particles per pulse
  * @param chance chance in (0, 1] that this particle shows at a given pulse (1 = every pulse, less = a rare pop)
- * @param data extra data some particles need (e.g. a {@code Float} roll for {@code SCULK_CHARGE}), or {@code null}
+ * @param data extra data some particles need (e.g. a {@code Float} roll for {@code SCULK_CHARGE}, or a {@code Material} for {@code FALLING_DUST}), or {@code null}
  */
 public record RelicParticle(Particle particle, int count, double chance, @Nullable Object data) {
 
