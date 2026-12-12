@@ -5,7 +5,7 @@ import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -27,7 +27,7 @@ import org.bukkit.inventory.ItemStack;
 /**
  * The Tunnel Rune (docs/jobs/excavation.md): digging a block with a shovel that has it also digs the blocks around,
  * in the plane of the dug face: 1×2, 2×2 or 3×3 per Rank (see {@link TunnelShape}). Only shovel blocks are taken
- * (never bedrock). Sneaking digs one block. The extra blocks go through {@link MultiBreak}: full Job XP, Mastery,
+ * (never bedrock). Sneaking digs one block. The extra blocks go through {@link BlockBreaker}: full Job XP, Mastery,
  * tool wear, and Finds at the area multiplier (×0.25).
  */
 final class TunnelListener implements Listener {
@@ -36,12 +36,12 @@ final class TunnelListener implements Listener {
 
     private final ItemRegistry items;
     private final ToolLoadout loadout;
-    private final MultiBreak multiBreak;
+    private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
     /** The face each player last started to dig: the break event does not tell it. */
     private final Map<UUID, BlockFace> faces = new HashMap<>();
 
-    TunnelListener(ItemRegistry items, ToolLoadout loadout, MultiBreak multiBreak, Predicate<ItemStack> isBroken) {
+    TunnelListener(ItemRegistry items, ToolLoadout loadout, BlockBreaker multiBreak, Predicate<ItemStack> isBroken) {
         this.items = items;
         this.loadout = loadout;
         this.multiBreak = multiBreak;
@@ -66,7 +66,7 @@ final class TunnelListener implements Listener {
         BlockFace face = faces.remove(event.player().getUniqueId());
         // Only the player's own break of a shovel block starts a tunnel: blocks broken by an effect never start another.
         if (event.cause() != BreakCause.TOOL
-                || MultiBreak.isSingleBlock(event.player())
+                || BlockBreaker.isSingleBlock(event.player())
                 || items.of(event.item()).isEmpty()
                 || !isDiggable(event.block())) {
             return;

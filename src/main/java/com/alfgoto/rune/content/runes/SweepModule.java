@@ -20,7 +20,8 @@ import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
+import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.Set;
@@ -32,7 +33,7 @@ public final class SweepModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class, ItemsModule.class, EffectsModule.class, TriggersModule.class);
+        return Set.of(RunesModule.class, ItemsModule.class, EffectsModule.class, TriggersModule.class, BlockBreakerModule.class);
     }
 
     /** The Effect value is the Rank itself (1 to 4); the square side is Rank + 1. */
@@ -52,7 +53,7 @@ public final class SweepModule implements RuneModule {
         ctx.listen(new SweepListener(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),
-                new AreaHarvest(new MultiBreak(ctx.get(Triggers.class))),
+                new AreaHarvest(ctx.get(BlockBreaker.class)),
                 ctx.get(BrokenToolListener.class)::isBroken));
     }
 }

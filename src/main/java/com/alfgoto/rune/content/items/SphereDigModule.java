@@ -9,7 +9,8 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
+import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 
@@ -19,7 +20,7 @@ public final class SphereDigModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class, TriggersModule.class, CoreItemsModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, TriggersModule.class, CoreItemsModule.class, BlockBreakerModule.class);
     }
 
     @Override
@@ -27,7 +28,7 @@ public final class SphereDigModule implements RuneModule {
         ctx.listen(new SphereDigListener(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),
-                new MultiBreak(ctx.get(Triggers.class)),
+                ctx.get(BlockBreaker.class),
                 ctx.get(BrokenToolListener.class)::isBroken));
     }
 }

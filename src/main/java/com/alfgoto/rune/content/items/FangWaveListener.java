@@ -9,7 +9,7 @@ import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.woodcutting.RelicTraits;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -31,7 +31,7 @@ import org.bukkit.util.Vector;
 /**
  * Worldfeller (docs/jobs/woodcutting.md): a right-click (in air or on a block) sends a wave of evoker fangs in a cone in front of
  * the player and fells every whole tree that has a log in the cone (its connected logs of the same wood type, then
- * its canopy). Blocks go through {@link MultiBreak} (full Job XP, Cache roll, tool wear); the drops go to the
+ * its canopy). Blocks go through {@link BlockBreaker} (full Job XP, Cache roll, tool wear); the drops go to the
  * inventory through the Trait's Magnet binding. The fangs hurt mobs only (see {@link FangLineListener}).
  * Cooldown per player, in memory.
  */
@@ -47,7 +47,7 @@ final class FangWaveListener implements Listener {
     private final ToolLoadout loadout;
     private final BlockTracker tracker;
     private final TreeScan scan;
-    private final MultiBreak multiBreak;
+    private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
     private final int range;
     private final double halfAngle;
@@ -63,7 +63,7 @@ final class FangWaveListener implements Listener {
             CooldownService cooldowns,
             BlockTracker tracker,
             TreeScan scan,
-            MultiBreak multiBreak,
+            BlockBreaker multiBreak,
             Predicate<ItemStack> isBroken,
             int range,
             double halfAngleDegrees,

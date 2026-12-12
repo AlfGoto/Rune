@@ -23,7 +23,7 @@ import org.bukkit.util.Vector;
  * jumps back. Only Survival and Adventure players are touched, and only when this class turned flight on: a
  * player who can fly for another reason (Creative, another plugin) is left as they are.
  */
-public final class DoubleJump implements Runnable, Listener {
+public final class DoubleJump implements Listener {
 
     /** Ticks after a jump during which landing does not give the jumps back (the client still says "on ground"). */
     private static final int LAND_DELAY_TICKS = 6;
@@ -49,13 +49,6 @@ public final class DoubleJump implements Runnable, Listener {
         this.effects = effects;
         this.upward = upward;
         this.horizontalBoost = horizontalBoost;
-    }
-
-    @Override
-    public void run() {
-        for (Player player : plugin.getServer().getOnlinePlayers()) {
-            tick(player, player.isOnGround());
-        }
     }
 
     /** Updates flight and the jumps left of {@code player}, who is (or is not) standing on the ground. */

@@ -20,7 +20,8 @@ import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
+import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.ArrayList;
@@ -45,7 +46,7 @@ public final class HarvestWaveModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class, ItemsModule.class, EffectsModule.class, TriggersModule.class);
+        return Set.of(RunesModule.class, ItemsModule.class, EffectsModule.class, TriggersModule.class, BlockBreakerModule.class);
     }
 
     @Override
@@ -71,7 +72,7 @@ public final class HarvestWaveModule implements RuneModule {
         }
         ItemRegistry items = ctx.get(ItemRegistry.class);
         BrokenToolListener broken = ctx.get(BrokenToolListener.class);
-        AreaHarvest area = new AreaHarvest(new MultiBreak(ctx.get(Triggers.class)));
+        AreaHarvest area = new AreaHarvest(ctx.get(BlockBreaker.class));
         int scanHeight = (int) height.getAsDouble();
         int scanMax = (int) maxBlocks.getAsDouble();
         Effect<RuneClickEvent> effect = ctx.get(EffectRegistry.class)

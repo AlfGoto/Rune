@@ -13,7 +13,7 @@ import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.TunnelScan;
 import com.alfgoto.rune.text.Rarity;
 import java.util.ArrayList;
@@ -58,7 +58,7 @@ class TunnelerTest {
     }
 
     private TunnelerListener listener() {
-        MultiBreak multi = new MultiBreak(plugin.context().get(Triggers.class), (p, block) -> {
+        BlockBreaker multi = new BlockBreaker(plugin.context().get(Triggers.class), (p, block) -> {
             broken.add(block);
             block.setType(Material.AIR);
             return true;

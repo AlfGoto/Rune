@@ -84,13 +84,6 @@ public final class AegisRune implements Listener {
         this.layers = new AttributeLayers(plugin);
     }
 
-    /** Called every {@code ticks} ticks for every online player. */
-    public void run(int ticks) {
-        for (Player player : plugin.getServer().getOnlinePlayers()) {
-            tick(player, ticks);
-        }
-    }
-
     /** Sets the modifier from the Rune the player has now, then moves the refill timer on by {@code ticks}. */
     public void tick(Player player, int ticks) {
         double max = Math.max(0, effects.total(player, PlayerRuneIds.AEGIS));

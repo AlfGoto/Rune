@@ -23,7 +23,8 @@ import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
+import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.Set;
@@ -41,6 +42,7 @@ public final class TreefellerModule implements RuneModule {
                 BlockTrackingModule.class,
                 EffectsModule.class,
                 TriggersModule.class,
+                BlockBreakerModule.class,
                 TreesModule.class);
     }
 
@@ -73,7 +75,7 @@ public final class TreefellerModule implements RuneModule {
                 ctx.get(ToolLoadout.class),
                 ctx.get(BlockTracker.class),
                 ctx.get(TreeScan.class),
-                new MultiBreak(ctx.get(Triggers.class)),
+                ctx.get(BlockBreaker.class),
                 ctx.get(BrokenToolListener.class)::isBroken));
     }
 }

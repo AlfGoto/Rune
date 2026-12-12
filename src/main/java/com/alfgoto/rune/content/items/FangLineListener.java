@@ -9,7 +9,7 @@ import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.woodcutting.RelicTraits;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -34,7 +34,7 @@ import org.bukkit.util.Vector;
  * Evoker's Hatchet (docs/jobs/woodcutting.md): a right-click (in air or on a block) sends a line of evoker fangs in front of the
  * player, over a set range. The fangs hurt mobs (vanilla fangs, the player is their owner) and every tree
  * touching the line is felled: its connected logs of the same wood type, then its canopy. Blocks go through
- * {@link MultiBreak} (full Job XP, Cache roll, tool wear). Cooldown per player, in memory.
+ * {@link BlockBreaker} (full Job XP, Cache roll, tool wear). Cooldown per player, in memory.
  */
 final class FangLineListener implements Listener {
 
@@ -48,7 +48,7 @@ final class FangLineListener implements Listener {
     private final ToolLoadout loadout;
     private final BlockTracker tracker;
     private final TreeScan scan;
-    private final MultiBreak multiBreak;
+    private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
     private final int range;
     private final int treeCap;
@@ -62,7 +62,7 @@ final class FangLineListener implements Listener {
             CooldownService cooldowns,
             BlockTracker tracker,
             TreeScan scan,
-            MultiBreak multiBreak,
+            BlockBreaker multiBreak,
             Predicate<ItemStack> isBroken,
             int range,
             int treeCap,

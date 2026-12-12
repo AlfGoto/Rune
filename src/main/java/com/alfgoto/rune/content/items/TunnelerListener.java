@@ -5,7 +5,7 @@ import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.TunnelScan;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -31,7 +31,7 @@ import org.bukkit.util.Vector;
  * effect also mines the 3x3 square around it, facing the side the player mined. With the Starbreaker's
  * {@code starbreaker} effect the square is 5x5, and when the player mines forward (a side face, not up or down)
  * it is centered on the block above the mined one, so a 5x5 tunnel needs no aiming at the upper row.
- * Only blocks a pickaxe mines are taken (never bedrock). The extra blocks go through {@link MultiBreak}, so
+ * Only blocks a pickaxe mines are taken (never bedrock). The extra blocks go through {@link BlockBreaker}, so
  * each gives full Job XP, a Cache roll and wears the tool.
  */
 final class TunnelerListener implements Listener {
@@ -42,12 +42,12 @@ final class TunnelerListener implements Listener {
 
     private final ItemRegistry items;
     private final ToolLoadout loadout;
-    private final MultiBreak multiBreak;
+    private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
     /** The face each player last started to mine: the break event does not tell it. */
     private final Map<UUID, BlockFace> faces = new HashMap<>();
 
-    TunnelerListener(ItemRegistry items, ToolLoadout loadout, MultiBreak multiBreak, Predicate<ItemStack> isBroken) {
+    TunnelerListener(ItemRegistry items, ToolLoadout loadout, BlockBreaker multiBreak, Predicate<ItemStack> isBroken) {
         this.items = items;
         this.loadout = loadout;
         this.multiBreak = multiBreak;
@@ -70,7 +70,7 @@ final class TunnelerListener implements Listener {
     public void onBlockBreak(RuneBlockBreakEvent event) {
         // Only the player's own break starts a tunnel: blocks broken by an effect never start another one.
         if (event.cause() != BreakCause.TOOL
-                || MultiBreak.isSingleBlock(event.player())
+                || BlockBreaker.isSingleBlock(event.player())
                 || items.of(event.item()).isEmpty()) {
             return;
         }

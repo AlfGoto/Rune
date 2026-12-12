@@ -105,7 +105,7 @@ Like every craftable Legendary, Horn of Plenty keeps the bonuses of the Traits i
 A Rare **axe** of the Farming Job: a Veinminer for pumpkins and melons only.
 - Built on the axe kind (axe Runes fit it; it mines pumpkins and melons at axe speed). It is a Farming tool, so its Mastery counts pumpkins and melons, not logs: +1 Capacity every 500.
 - **Gourd Vein** (built-in Trait, no Rank): breaking a **grown** pumpkin or melon also breaks every grown pumpkin and melon connected to it (sides, edges and corners), up to **16 blocks** (config; confirmed by Alfred). Placed fruits are skipped (no XP, so no farming by placing). A stem is never broken.
-- Every block gives full XP, a Cache roll and a Mastery count. Bone-meal-grown ones are ×0.25. **Sneaking breaks one block** (`MultiBreak.isSingleBlock`, decision #310).
+- Every block gives full XP, a Cache roll and a Mastery count. Bone-meal-grown ones are ×0.25. **Sneaking breaks one block** (`BlockBreaker.isSingleBlock`, decision #310).
 - Recipe at Farming 15: 2 pumpkins + 2 melon blocks + 1 diamond + Gem Setting + Reinforced Handle (a standalone piece, no Upgrade). Built (`GourdCleaverModule`, `GourdVeinListener`). Grid (Claude's layout): `PMP` / `DM ` / ` GH` (P pumpkin, M melon block, D diamond, G Gem Setting, H Reinforced Handle).
 - Config `traits.gourd_cleaver.max_blocks` (16) and `traits.gourd_cleaver.mastery_actions` (500). Its Mastery rule is its own (`ToolMastery.registerOwn`): it counts grown pumpkins and melons with the crop rule, never logs.
 - It also cuts logs like any axe; those give Woodcutting XP as usual.
@@ -166,8 +166,8 @@ Generic Runes that already fit tools get the hoe as a new Fit: Efficiency, Unbre
 
 **Sweep built** (issue #392; `content.runes.SweepModule` / `SweepListener`, config `runes.sweep.max-rank` = 4) **and the shared area helper `gameplay.farming.AreaHarvest`**, which Scythe, Harvest Wave, Harvest Moon and Eden must call:
 - A **mature** crop is an age crop at its last stage (wheat, carrots, potatoes, beetroots, nether wart, cocoa). Berry bushes are never broken by an area effect (they are right-click Harvests). Young crops are skipped, so they are never touched. Stack plants and fruits are not swept yet (decided small, can grow later).
-- The blocks go through `MultiBreak`: full XP, Cache roll, Mastery count, tool wear. Replant needs no extra code: every break fires the normal break event, so a hoe with **Replant** replants each swept crop (one seed each from the inventory).
-- Sneaking does nothing (`MultiBreak.isSingleBlock`). Only the player's own break of a **mature** crop starts a sweep: breaking a young crop starts none, and an effect break never starts another.
+- The blocks go through `BlockBreaker`: full XP, Cache roll, Mastery count, tool wear. Replant needs no extra code: every break fires the normal break event, so a hoe with **Replant** replants each swept crop (one seed each from the inventory).
+- Sneaking does nothing (`BlockBreaker.isSingleBlock`). Only the player's own break of a **mature** crop starts a sweep: breaking a young crop starts none, and an effect break never starts another.
 - Shape, same height as the broken crop: Rank 1 to 4 = 2×2, 3×3, 4×4, 5×5. Odd sizes are centred on the broken block. Even sizes are anchored on it and go **forward** (the way the player faces) `size − 1` blocks, and sideways from `size/2 − 1` blocks left to `size/2` blocks right (2×2: forward and to the right; 4×4: 1 left, 2 right). Tunable.
 - Capacity Cost: Sweep Rank 4 = 8, so it needs a hoe with Capacity 8 or more.
 

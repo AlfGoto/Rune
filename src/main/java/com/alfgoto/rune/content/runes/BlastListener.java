@@ -7,7 +7,7 @@ import com.alfgoto.rune.gameplay.blast.BlastCharges;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.List;
 import java.util.function.Predicate;
 import org.bukkit.Tag;
@@ -21,7 +21,7 @@ import org.bukkit.inventory.ItemStack;
  * Blast Mine and Great Blast (docs/jobs/mining.md): after the click opened the Rune's window, every pickaxe block the
  * player mines with that tool during the window also breaks the blocks around it: a 3x3 square flat to the mined face (Blast Mine) or
  * a 3x3x3 cube (Great Blast). Only pickaxe blocks that can be broken are taken. The extra blocks go through
- * {@link MultiBreak}, so each gives full Job XP and a Cache roll. Great Blast wins when both are armed.
+ * {@link BlockBreaker}, so each gives full Job XP and a Cache roll. Great Blast wins when both are armed.
  */
 final class BlastListener implements Listener {
 
@@ -31,14 +31,14 @@ final class BlastListener implements Listener {
     private final ItemRegistry items;
     private final ToolLoadout loadout;
     private final BlastCharges charges;
-    private final MultiBreak multiBreak;
+    private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
 
     BlastListener(
             ItemRegistry items,
             ToolLoadout loadout,
             BlastCharges charges,
-            MultiBreak multiBreak,
+            BlockBreaker multiBreak,
             Predicate<ItemStack> isBroken) {
         this.items = items;
         this.loadout = loadout;
@@ -51,7 +51,7 @@ final class BlastListener implements Listener {
     public void onBlockBreak(RuneBlockBreakEvent event) {
         // Only the player's own break sets a blast off: blocks broken by an effect never start another one.
         if (event.cause() != BreakCause.TOOL
-                || MultiBreak.isSingleBlock(event.player())
+                || BlockBreaker.isSingleBlock(event.player())
                 || items.of(event.item()).isEmpty()
                 || !Tag.MINEABLE_PICKAXE.isTagged(event.block().getType())) {
             return;
