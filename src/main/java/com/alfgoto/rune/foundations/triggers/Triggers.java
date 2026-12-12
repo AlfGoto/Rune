@@ -36,7 +36,7 @@ import org.bukkit.inventory.ItemStack;
 public final class Triggers implements Listener {
 
     private final Server server;
-    private boolean effectBreak;
+    private BreakCause forcedCause;
     private final List<Predicate<ItemStack>> offHandItems = new CopyOnWriteArrayList<>();
     private final List<BiPredicate<Player, ItemStack>> clickUses = new CopyOnWriteArrayList<>();
     private final Map<UUID, Integer> lastClick = new HashMap<>();
@@ -60,12 +60,17 @@ public final class Triggers implements Listener {
      * tagged {@link BreakCause#EFFECT}.
      */
     public void asEffect(Runnable action) {
-        boolean previous = effectBreak;
-        effectBreak = true;
+        as(BreakCause.EFFECT, action);
+    }
+
+    /** Like {@link #asEffect(Runnable)}, with the cause the breaks made inside are tagged with. */
+    public void as(BreakCause cause, Runnable action) {
+        BreakCause previous = forcedCause;
+        forcedCause = cause;
         try {
             action.run();
         } finally {
-            effectBreak = previous;
+            forcedCause = previous;
         }
     }
 
@@ -171,8 +176,8 @@ public final class Triggers implements Listener {
     }
 
     private BreakCause causeOf(ItemStack item) {
-        if (effectBreak) {
-            return BreakCause.EFFECT;
+        if (forcedCause != null) {
+            return forcedCause;
         }
         return item.getType().isAir() ? BreakCause.HAND : BreakCause.TOOL;
     }

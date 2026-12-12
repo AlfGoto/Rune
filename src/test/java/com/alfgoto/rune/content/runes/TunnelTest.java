@@ -15,7 +15,7 @@ import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.text.Rarity;
 import java.util.ArrayList;
 import java.util.List;
@@ -71,7 +71,7 @@ class TunnelTest {
     }
 
     private void dig(Block block, ItemStack tool, BreakCause cause) {
-        MultiBreak multi = new MultiBreak(plugin.context().get(Triggers.class), (p, b) -> {
+        BlockBreaker multi = new BlockBreaker(plugin.context().get(Triggers.class), (p, b) -> {
             broken.add(b);
             b.setType(Material.AIR);
             return true;

@@ -6,7 +6,7 @@ import com.alfgoto.rune.gameplay.drops.DropPipeline;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.TunnelScan;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -29,7 +29,7 @@ import org.bukkit.util.Vector;
 /**
  * The Sandworm Trait (docs/jobs/excavation.md): a right-click (in air or on a block) digs a 3x3 tunnel, a set
  * number of blocks long, in the direction the player looks (the strongest axis). Only blocks a shovel mines are
- * taken. Blocks go through {@link MultiBreak} (full Job XP, Cache roll, tool wear, Finds at the area multiplier)
+ * taken. Blocks go through {@link BlockBreaker} (full Job XP, Cache roll, tool wear, Finds at the area multiplier)
  * and their drops go straight to the inventory. Cooldown per player, in memory. Sneaking = plain tool (the click
  * never reaches this listener).
  */
@@ -42,7 +42,7 @@ final class SandwormListener implements Listener {
 
     private final ItemRegistry items;
     private final ToolLoadout loadout;
-    private final MultiBreak multiBreak;
+    private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
     private final int length;
     private final long cooldownMillis;
@@ -54,7 +54,7 @@ final class SandwormListener implements Listener {
     SandwormListener(
             ItemRegistry items,
             ToolLoadout loadout,
-            MultiBreak multiBreak,
+            BlockBreaker multiBreak,
             DropPipeline pipeline,
             Predicate<ItemStack> isBroken,
             int length,

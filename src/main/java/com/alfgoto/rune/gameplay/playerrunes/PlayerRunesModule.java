@@ -4,6 +4,8 @@ import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
+import com.alfgoto.rune.gameplay.runes.Heartbeat;
+import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.google.auto.service.AutoService;
 import java.util.Set;
@@ -17,7 +19,7 @@ import java.util.Set;
 public final class PlayerRunesModule implements RuneModule {
 
     /** Checks twice a tick-pair (10 times a second). */
-    private static final long PERIOD_TICKS = 2;
+    private static final int PERIOD_TICKS = 2;
 
     private AttributeRunes attributes;
     private DoubleJump doubleJump;
@@ -25,23 +27,23 @@ public final class PlayerRunesModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class, ActiveEffectsModule.class);
+        return Set.of(RunesModule.class, ActiveEffectsModule.class, HeartbeatModule.class);
     }
 
     @Override
     public void enable(RuneContext ctx) {
         ActiveEffects active = ctx.get(ActiveEffects.class);
         PlayerEffects effects = ctx.provide(PlayerEffects.class, new PlayerEffects(active));
-        var server = ctx.plugin().getServer();
+        Heartbeat heartbeat = ctx.get(Heartbeat.class);
 
         attributes = new AttributeRunes(ctx.plugin(), active);
         ctx.listen(attributes);
-        server.getScheduler().runTaskTimer(ctx.plugin(), attributes, PERIOD_TICKS, PERIOD_TICKS);
+        heartbeat.every(PERIOD_TICKS, (player, e) -> attributes.apply(player));
 
         AegisRune.Settings.from(ctx.config()).ifPresentOrElse(settings -> {
             aegis = new AegisRune(ctx.plugin(), effects, settings);
             ctx.listen(aegis);
-            server.getScheduler().runTaskTimer(ctx.plugin(), () -> aegis.run((int) PERIOD_TICKS), PERIOD_TICKS, PERIOD_TICKS);
+            heartbeat.every(PERIOD_TICKS, (player, e) -> aegis.tick(player, PERIOD_TICKS));
         }, () -> ctx.logger().severe("Config 'runes.aegis' needs base, per-rank, delay-base, delay-per-rank and delay-min numbers. Aegis does nothing."));
 
         ctx.listen(new ProtectionListener(active));
@@ -50,7 +52,7 @@ public final class PlayerRunesModule implements RuneModule {
         double boost = ctx.config().runeNumber("double_jump", "horizontal-boost").orElseThrow();
         doubleJump = new DoubleJump(ctx.plugin(), effects, upward, boost);
         ctx.listen(doubleJump);
-        server.getScheduler().runTaskTimer(ctx.plugin(), doubleJump, PERIOD_TICKS, PERIOD_TICKS);
+        heartbeat.every(PERIOD_TICKS, (player, e) -> doubleJump.tick(player, player.isOnGround()));
     }
 
     @Override

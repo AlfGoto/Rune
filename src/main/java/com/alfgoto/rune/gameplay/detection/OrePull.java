@@ -8,7 +8,7 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.Cooldowns;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -26,7 +26,7 @@ import org.bukkit.inventory.ItemStack;
 /**
  * The Worldheart click (docs/jobs/mining.md): a right-click (in air or on a block) with a tool that has the {@code ore_pull} effect
  * pulls every outlined ore within the effect's value in blocks (16) straight into the inventory. Each ore is broken
- * as the player through {@link MultiBreak}: full Job XP, a Cache roll, Fortune/Smelt and tool wear. The drops go
+ * as the player through {@link BlockBreaker}: full Job XP, a Cache roll, Fortune/Smelt and tool wear. The drops go
  * into the inventory (what does not fit stays on the ground). Cooldown per player, in memory; with no outlined ore
  * in range nothing happens and there is no cooldown.
  */
@@ -37,7 +37,7 @@ public final class OrePull implements Listener {
     private final ItemRegistry items;
     private final ToolLoadout loadout;
     private final RevealedOres revealed;
-    private final MultiBreak multiBreak;
+    private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
     private final int maxOres;
     private final double cooldownSeconds;
@@ -48,7 +48,7 @@ public final class OrePull implements Listener {
             ItemRegistry items,
             ToolLoadout loadout,
             RevealedOres revealed,
-            MultiBreak multiBreak,
+            BlockBreaker multiBreak,
             DropPipeline pipeline,
             Predicate<ItemStack> isBroken,
             double cooldownSeconds,

@@ -3,7 +3,7 @@ package com.alfgoto.rune.gameplay.jobs;
 import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -15,7 +15,7 @@ import org.bukkit.event.Listener;
 
 /**
  * Cascade breaks (docs/jobs/farming.md): breaking a sugar cane, cactus, bamboo or kelp block makes the blocks above
- * it fall. The player breaks each of them through {@link MultiBreak}, so every one gives full XP, a Cache roll and
+ * it fall. The player breaks each of them through {@link BlockBreaker}, so every one gives full XP, a Cache roll and
  * a Mastery count. Blocks that fall by a piston, water, TNT or a villager are not player breaks and give nothing.
  *
  * <p>The blocks are broken from the top down, so none of them has a block left above it: a cascade never starts
@@ -26,9 +26,9 @@ public final class CascadeBreakListener implements Listener {
 
     private static final int MAX_HEIGHT = 384;
 
-    private final MultiBreak multiBreak;
+    private final BlockBreaker multiBreak;
 
-    public CascadeBreakListener(MultiBreak multiBreak) {
+    public CascadeBreakListener(BlockBreaker multiBreak) {
         this.multiBreak = multiBreak;
     }
 
@@ -36,7 +36,8 @@ public final class CascadeBreakListener implements Listener {
     public void onBlockBreak(RuneBlockBreakEvent event) {
         Block broken = event.block();
         if (event.cause() == BreakCause.EFFECT
-                || MultiBreak.isSingleBlock(event.player())
+                || event.cause() == BreakCause.ALLAY
+                || BlockBreaker.isSingleBlock(event.player())
                 || !FarmingCrops.STACK_PLANTS.contains(broken.getType())) {
             return;
         }

@@ -8,7 +8,7 @@ import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.woodcutting.RelicTraits;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -23,7 +23,7 @@ import org.bukkit.inventory.ItemStack;
 /**
  * Timberfall (docs/jobs/woodcutting.md): cutting a natural log with the Relic fells the whole tree: every
  * connected log of the same wood type, in every direction (not only above the cut), then the canopy touching
- * them. The Trait value is only a safety cap. Blocks go through {@link MultiBreak}, so each gives full Job XP,
+ * them. The Trait value is only a safety cap. Blocks go through {@link BlockBreaker}, so each gives full Job XP,
  * a Cache roll and wears the tool; the drops go to the inventory through the Trait's Magnet binding.
  */
 final class TimberfallListener implements Listener {
@@ -32,7 +32,7 @@ final class TimberfallListener implements Listener {
     private final ToolLoadout loadout;
     private final BlockTracker tracker;
     private final TreeScan scan;
-    private final MultiBreak multiBreak;
+    private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
 
     TimberfallListener(
@@ -40,7 +40,7 @@ final class TimberfallListener implements Listener {
             ToolLoadout loadout,
             BlockTracker tracker,
             TreeScan scan,
-            MultiBreak multiBreak,
+            BlockBreaker multiBreak,
             Predicate<ItemStack> isBroken) {
         this.items = items;
         this.loadout = loadout;
@@ -54,7 +54,7 @@ final class TimberfallListener implements Listener {
     public void onBlockBreak(RuneBlockBreakEvent event) {
         // Only the player's own break starts a felling: blocks broken by an effect never start another one.
         if (event.cause() != BreakCause.TOOL
-                || MultiBreak.isSingleBlock(event.player())
+                || BlockBreaker.isSingleBlock(event.player())
                 || items.of(event.item()).isEmpty()) {
             return;
         }

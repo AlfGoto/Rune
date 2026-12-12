@@ -1,0 +1,146 @@
+package com.alfgoto.rune.gameplay.veins;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.alfgoto.rune.RunePlugin;
+import com.alfgoto.rune.foundations.triggers.BreakCause;
+import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
+import com.alfgoto.rune.foundations.triggers.Triggers;
+import java.util.ArrayList;
+import java.util.List;
+import org.bukkit.Material;
+import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.player.PlayerItemDamageEvent;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.Damageable;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockbukkit.mockbukkit.MockBukkit;
+import org.mockbukkit.mockbukkit.ServerMock;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
+
+/** The BlockBreaker service: harvest check, causes, no durability. */
+class BlockBreakerTest {
+
+    private ServerMock server;
+    private RunePlugin plugin;
+    private PlayerMock player;
+    private World world;
+    private BlockBreaker breaker;
+    private final List<Block> broken = new ArrayList<>();
+    private final List<BreakCause> causes = new ArrayList<>();
+
+    /** Reads the cause of every Rune break event. */
+    public final class CauseSpy implements Listener {
+        @EventHandler
+        public void onBreak(RuneBlockBreakEvent event) {
+            causes.add(event.cause());
+        }
+    }
+
+    @BeforeEach
+    void setUp() {
+        server = MockBukkit.mock();
+        player = server.addPlayer();
+        plugin = MockBukkit.load(RunePlugin.class);
+        world = server.addSimpleWorld("breaker");
+        server.getPluginManager().registerEvents(new CauseSpy(), plugin);
+        // A break fires the normal events like Player#breakBlock does: break event, then tool wear.
+        breaker = new BlockBreaker(
+                plugin.context().get(Triggers.class),
+                (p, block) -> {
+                    server.getPluginManager().callEvent(new BlockBreakEvent(block, p));
+                    ItemStack tool = p.getInventory().getItemInMainHand();
+                    var wear = new PlayerItemDamageEvent(p, tool, 1);
+                    server.getPluginManager().callEvent(wear);
+                    if (!wear.isCancelled() && tool.getItemMeta() instanceof Damageable meta) {
+                        meta.setDamage(meta.getDamage() + wear.getDamage());
+                        tool.setItemMeta(meta);
+                    }
+                    broken.add(block);
+                    block.setType(Material.AIR);
+                    return true;
+                },
+                stack -> true,
+                (block, tool) -> block.getType() != Material.OBSIDIAN);
+        server.getPluginManager().registerEvents(breaker, plugin);
+    }
+
+    @AfterEach
+    void tearDown() {
+        MockBukkit.unmock();
+    }
+
+    private Block block(int x, Material type) {
+        Block block = world.getBlockAt(x, 10, 0);
+        block.setType(type);
+        return block;
+    }
+
+    private int damageOf(ItemStack tool) {
+        return ((Damageable) tool.getItemMeta()).getDamage();
+    }
+
+    @Test
+    void aBlockTheToolCannotHarvestIsNotBroken() {
+        player.getInventory().setItemInMainHand(new ItemStack(Material.IRON_PICKAXE));
+        Block stone = block(0, Material.STONE);
+        Block obsidian = block(1, Material.OBSIDIAN);
+        breaker.breakAll(player, List.of(stone, obsidian), BlockBreaker.Options.TOOL);
+        assertEquals(List.of(stone), broken);
+        assertEquals(Material.OBSIDIAN, obsidian.getType());
+    }
+
+    @Test
+    void anEffectBreakWithoutTheHarvestCheckBreaksEverything() {
+        player.getInventory().setItemInMainHand(new ItemStack(Material.IRON_PICKAXE));
+        Block obsidian = block(1, Material.OBSIDIAN);
+        breaker.breakAll(player, List.of(obsidian), BlockBreaker.Options.EFFECT);
+        assertEquals(List.of(obsidian), broken);
+        assertEquals(List.of(BreakCause.EFFECT), causes);
+    }
+
+    @Test
+    void anAllayBreakCostsNoDurabilityAndIsTaggedAllay() {
+        ItemStack pickaxe = new ItemStack(Material.IRON_PICKAXE);
+        player.getInventory().setItemInMainHand(pickaxe);
+        Block stone = block(0, Material.STONE);
+        breaker.breakAll(player, List.of(stone), BlockBreaker.Options.ALLAY);
+        assertEquals(List.of(stone), broken);
+        assertEquals(List.of(BreakCause.ALLAY), causes);
+        assertEquals(0, damageOf(player.getInventory().getItemInMainHand()));
+    }
+
+    @Test
+    void aNormalEffectBreakStillWearsTheTool() {
+        player.getInventory().setItemInMainHand(new ItemStack(Material.IRON_PICKAXE));
+        breaker.breakAll(player, List.of(block(0, Material.STONE)), BlockBreaker.Options.EFFECT);
+        assertEquals(1, damageOf(player.getInventory().getItemInMainHand()));
+    }
+
+    @Test
+    void noDurabilityEndsWithTheBreak() {
+        player.getInventory().setItemInMainHand(new ItemStack(Material.IRON_PICKAXE));
+        breaker.breakAll(player, List.of(block(0, Material.STONE)), BlockBreaker.Options.ALLAY);
+        breaker.breakAll(player, List.of(block(1, Material.STONE)), BlockBreaker.Options.EFFECT);
+        assertEquals(1, damageOf(player.getInventory().getItemInMainHand()));
+    }
+
+    @Test
+    void anAreaStartsOnlyFromAToolBreakWithoutSneaking() {
+        Block stone = block(0, Material.STONE);
+        ItemStack tool = new ItemStack(Material.IRON_PICKAXE);
+        assertTrue(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.TOOL, tool)));
+        assertFalse(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.EFFECT, tool)));
+        assertFalse(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.ALLAY, tool)));
+        player.setSneaking(true);
+        assertFalse(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.TOOL, tool)));
+    }
+}

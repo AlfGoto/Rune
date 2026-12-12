@@ -15,7 +15,8 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
+import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 import java.util.function.Predicate;
@@ -34,6 +35,7 @@ public final class RelicsModule implements RuneModule {
                 ItemsModule.class,
                 RunesModule.class,
                 TriggersModule.class,
+                BlockBreakerModule.class,
                 TreesModule.class,
                 BlockTrackingModule.class,
                 CoreItemsModule.class);
@@ -45,7 +47,7 @@ public final class RelicsModule implements RuneModule {
         ToolLoadout loadout = ctx.get(ToolLoadout.class);
         BlockTracker tracker = ctx.get(BlockTracker.class);
         TreeScan scan = ctx.get(TreeScan.class);
-        MultiBreak multiBreak = new MultiBreak(ctx.get(Triggers.class));
+        BlockBreaker multiBreak = ctx.get(BlockBreaker.class);
         Predicate<ItemStack> isBroken = ctx.get(BrokenToolListener.class)::isBroken;
         ctx.listen(new TimberfallListener(items, loadout, tracker, scan, multiBreak, isBroken));
         var config = ctx.config();

@@ -54,7 +54,8 @@ public final class FindDropListener implements Listener {
         if (candidates.isEmpty()) {
             return;
         }
-        double area = event.cause() == BreakCause.EFFECT ? areaMultiplier.getAsDouble() : 1;
+        boolean areaBreak = event.cause() == BreakCause.EFFECT || event.cause() == BreakCause.ALLAY;
+        double area = areaBreak ?areaMultiplier.getAsDouble() : 1;
         double multiplier = findChance.multiplier(event.player(), event.item());
         double triple = findChance.tripleChance(event.player(), event.item());
         boolean thundering = block.getWorld().isThundering();

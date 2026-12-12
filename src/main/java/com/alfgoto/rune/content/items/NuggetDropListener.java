@@ -58,7 +58,8 @@ public final class NuggetDropListener implements Listener {
         if (!event.origin().mayMultiply()) {
             return;
         }
-        double area = event.cause() == BreakCause.EFFECT ? areaMultiplier.getAsDouble() : 1;
+        boolean areaBreak = event.cause() == BreakCause.EFFECT || event.cause() == BreakCause.ALLAY;
+        double area = areaBreak ?areaMultiplier.getAsDouble() : 1;
         double chance = Stacking.total(ID, loadout.sources(tool, event.player())) * area;
         int count = Stacking.rolls(chance, random);
         Location at = block.getLocation().add(0.5, 0.5, 0.5);
