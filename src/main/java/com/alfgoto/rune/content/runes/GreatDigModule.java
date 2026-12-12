@@ -20,7 +20,8 @@ import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
+import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.ArrayList;
@@ -40,7 +41,7 @@ import org.bukkit.util.RayTraceResult;
 /**
  * Great Dig / Grand creusement (docs/jobs/excavation.md), an Active Rune, Legendary, shovel only. The value is the
  * radius in blocks (config {@code runes.great_dig}). The click digs a sphere of shovel blocks around the block the
- * player looks at, through {@link MultiBreak}: full Job XP, Mastery and a Cache roll for every block, tool wear
+ * player looks at, through {@link BlockBreaker}: full Job XP, Mastery and a Cache roll for every block, tool wear
  * (stopping when the shovel is Broken), and Finds at the area multiplier (x0.25). Not looking at a block in
  * reach: nothing happens and no cooldown.
  */
@@ -51,7 +52,7 @@ public final class GreatDigModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class, ItemsModule.class, EffectsModule.class, TriggersModule.class);
+        return Set.of(RunesModule.class, ItemsModule.class, EffectsModule.class, TriggersModule.class, BlockBreakerModule.class);
     }
 
     /** A block a shovel digs: not air, a fluid or unbreakable (bedrock...). */
@@ -120,7 +121,7 @@ public final class GreatDigModule implements RuneModule {
             return;
         }
         ItemRegistry items = ctx.get(ItemRegistry.class);
-        MultiBreak multiBreak = new MultiBreak(ctx.get(Triggers.class));
+        BlockBreaker multiBreak = ctx.get(BlockBreaker.class);
         var isBroken = ctx.get(BrokenToolListener.class);
         // `when` checks there is a target; `does` looks again (same click, same eye) and digs the sphere.
         Effect<RuneClickEvent> effect = ctx.get(EffectRegistry.class)

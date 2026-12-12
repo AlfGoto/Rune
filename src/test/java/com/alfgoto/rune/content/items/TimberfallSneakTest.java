@@ -10,7 +10,7 @@ import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.ArrayList;
 import java.util.List;
 import org.bukkit.Material;
@@ -48,7 +48,7 @@ class TimberfallSneakTest {
 
     private void chop() {
         var items = plugin.context().get(ItemRegistry.class);
-        MultiBreak multi = new MultiBreak(plugin.context().get(Triggers.class), (p, block) -> {
+        BlockBreaker multi = new BlockBreaker(plugin.context().get(Triggers.class), (p, block) -> {
             broken.add(block);
             block.setType(Material.AIR);
             return true;

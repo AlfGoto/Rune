@@ -8,7 +8,7 @@ import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.VeinScan;
 import java.util.List;
 import java.util.function.Predicate;
@@ -21,7 +21,7 @@ import org.bukkit.inventory.ItemStack;
  * Gourd Vein (Gourd Cleaver Trait, docs/jobs/farming.md): breaking a grown pumpkin or melon also breaks the grown
  * pumpkins and melons connected to it (sides, edges, corners), up to the Trait's value in blocks, the first included.
  * Placed fruits are skipped and stems are never touched (only fruit blocks are scanned). The extra blocks go
- * through {@link MultiBreak}, so each gives full Job XP, a Cache roll and a Mastery count.
+ * through {@link BlockBreaker}, so each gives full Job XP, a Cache roll and a Mastery count.
  */
 final class GourdVeinListener implements Listener {
 
@@ -30,14 +30,14 @@ final class GourdVeinListener implements Listener {
     private final ItemRegistry items;
     private final ToolLoadout loadout;
     private final BlockTracker tracker;
-    private final MultiBreak multiBreak;
+    private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
 
     GourdVeinListener(
             ItemRegistry items,
             ToolLoadout loadout,
             BlockTracker tracker,
-            MultiBreak multiBreak,
+            BlockBreaker multiBreak,
             Predicate<ItemStack> isBroken) {
         this.items = items;
         this.loadout = loadout;
@@ -50,7 +50,7 @@ final class GourdVeinListener implements Listener {
     public void onBlockBreak(RuneBlockBreakEvent event) {
         // Only the player's own break starts a vein: blocks broken by an effect never start another one.
         if (event.cause() != BreakCause.TOOL
-                || MultiBreak.isSingleBlock(event.player())
+                || BlockBreaker.isSingleBlock(event.player())
                 || items.of(event.item()).isEmpty()) {
             return;
         }

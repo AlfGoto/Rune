@@ -7,7 +7,7 @@ import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.VeinScan;
 import java.util.List;
 import java.util.function.Predicate;
@@ -20,7 +20,7 @@ import org.bukkit.inventory.ItemStack;
 /**
  * Veinminer (docs/jobs/mining.md): mining an ore with a pickaxe that has the Rune also breaks the ores of the same
  * kind that touch it, up to the Rune's value in blocks (8 / 16 / 32 per Rank), the first block included. Ores that
- * Block Tracking remembers (placed, grown) are left alone. The extra blocks go through {@link MultiBreak}, so each
+ * Block Tracking remembers (placed, grown) are left alone. The extra blocks go through {@link BlockBreaker}, so each
  * gives full Job XP and a Cache roll.
  */
 final class VeinminerListener implements Listener {
@@ -30,14 +30,14 @@ final class VeinminerListener implements Listener {
     private final ItemRegistry items;
     private final ToolLoadout loadout;
     private final BlockTracker tracker;
-    private final MultiBreak multiBreak;
+    private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
 
     VeinminerListener(
             ItemRegistry items,
             ToolLoadout loadout,
             BlockTracker tracker,
-            MultiBreak multiBreak,
+            BlockBreaker multiBreak,
             Predicate<ItemStack> isBroken) {
         this.items = items;
         this.loadout = loadout;
@@ -50,7 +50,7 @@ final class VeinminerListener implements Listener {
     public void onBlockBreak(RuneBlockBreakEvent event) {
         // Only the player's own break starts a vein: blocks broken by an effect never start another one.
         if (event.cause() != BreakCause.TOOL
-                || MultiBreak.isSingleBlock(event.player())
+                || BlockBreaker.isSingleBlock(event.player())
                 || items.of(event.item()).isEmpty()) {
             return;
         }

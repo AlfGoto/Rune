@@ -16,11 +16,14 @@ import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
+import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.alfgoto.rune.gameplay.woodcutting.Boomerang;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -38,7 +41,7 @@ public final class BoomerangModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class, EffectsModule.class, TriggersModule.class, BlockTrackingModule.class);
+        return Set.of(RunesModule.class, EffectsModule.class, TriggersModule.class, BlockTrackingModule.class, BlockBreakerModule.class);
     }
 
     @Override
@@ -55,6 +58,7 @@ public final class BoomerangModule implements RuneModule {
         }
         // `when` finds the log (same click), `does` breaks it.
         BlockTracker tracker = ctx.get(BlockTracker.class);
+        BlockBreaker breaker = ctx.get(BlockBreaker.class);
         Map<UUID, Block> found = new HashMap<>();
         // No cooldown: the axe is thrown again once it is back in the hand, so one flight per player at a time.
         Set<UUID> flying = new HashSet<>();
@@ -81,7 +85,8 @@ public final class BoomerangModule implements RuneModule {
                                         log,
                                         () -> flying.remove(player));
                                 // A normal tool break: Treefeller on this axe fells the tree.
-                                context.player().breakBlock(log);
+                                // (harvest check: a log the axe cannot harvest is never broken)
+                                breaker.breakAll(context.player(), List.of(log), BlockBreaker.Options.TOOL);
                             }
                         }));
         // Model: assets/rune/items/boomerang.json, layered with the Rank (docs/art-direction.md, "Runes").

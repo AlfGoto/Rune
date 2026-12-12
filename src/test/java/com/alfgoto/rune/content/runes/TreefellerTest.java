@@ -18,7 +18,7 @@ import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.text.Rarity;
 import java.util.ArrayList;
 import java.util.List;
@@ -75,7 +75,7 @@ class TreefellerTest {
     }
 
     private TreefellerListener listener() {
-        MultiBreak multi = new MultiBreak(plugin.context().get(Triggers.class), (p, block) -> {
+        BlockBreaker multi = new BlockBreaker(plugin.context().get(Triggers.class), (p, block) -> {
             broken.add(block);
             block.setType(Material.AIR);
             return true;
