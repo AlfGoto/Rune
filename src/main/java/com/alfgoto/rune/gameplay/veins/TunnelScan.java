@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.veins;
 
+import com.alfgoto.rune.foundations.area.Shapes;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
@@ -29,19 +30,19 @@ public final class TunnelScan {
         if (!face.isCartesian() || radius < 1) {
             return found;
         }
-        for (int a = -radius; a <= radius; a++) {
-            for (int b = -radius; b <= radius; b++) {
-                if (a == 0 && b == 0) {
-                    continue;
-                }
-                // The plane is the two axes that are not the face's axis.
-                int dx = face.getModX() != 0 ? 0 : a;
-                int dy = face.getModY() != 0 ? 0 : (face.getModX() != 0 ? a : b);
-                int dz = face.getModZ() != 0 ? 0 : b;
-                Block block = origin.getRelative(dx, dy, dz);
-                if (accept.test(block)) {
-                    found.add(block);
-                }
+        // Shapes.square is flat in x/z (a = x, b = z). Turn it into the plane of the face.
+        for (Shapes.Offset flat : Shapes.square(radius, Shapes.NO_CAP)) {
+            int a = flat.x();
+            int b = flat.z();
+            if (a == 0 && b == 0) {
+                continue;
+            }
+            int dx = face.getModX() != 0 ? 0 : a;
+            int dy = face.getModY() != 0 ? 0 : (face.getModX() != 0 ? a : b);
+            int dz = face.getModZ() != 0 ? 0 : b;
+            Block block = origin.getRelative(dx, dy, dz);
+            if (accept.test(block)) {
+                found.add(block);
             }
         }
         return found;

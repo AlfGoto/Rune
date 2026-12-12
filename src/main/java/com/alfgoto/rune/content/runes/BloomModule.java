@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.blocktracking.BlockTrackingModule;
 import com.alfgoto.rune.foundations.blocktracking.CropGrowth;
@@ -136,19 +137,12 @@ public final class BloomModule implements RuneModule {
     public static List<Block> scan(
             Block centre, int radius, int height, int maxBlocks, int maxStack, CustomBlocks custom) {
         List<Block> crops = new ArrayList<>();
-        for (int dx = -radius; dx <= radius; dx++) {
-            for (int dz = -radius; dz <= radius; dz++) {
-                if (dx * dx + dz * dz > radius * radius) {
-                    continue;
-                }
-                for (int dy = -height; dy <= height; dy++) {
-                    Block block = centre.getRelative(dx, dy, dz);
-                    if (canGrow(block, maxStack, custom)) {
-                        crops.add(block);
-                        if (crops.size() >= maxBlocks) {
-                            return crops;
-                        }
-                    }
+        for (Shapes.Offset offset : Shapes.cylinder(radius, height, Shapes.NO_CAP)) {
+            Block block = offset.of(centre);
+            if (canGrow(block, maxStack, custom)) {
+                crops.add(block);
+                if (crops.size() >= maxBlocks) {
+                    return crops;
                 }
             }
         }

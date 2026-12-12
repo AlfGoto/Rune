@@ -1,6 +1,7 @@
 package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.content.jobs.CoreJobs;
+import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
@@ -63,26 +64,14 @@ public final class GreatDigModule implements RuneModule {
     /** The shovel blocks within {@code radius} of {@code center} (the centre included), nearest first. */
     static List<Block> sphere(Block center, int radius) {
         List<Block> blocks = new ArrayList<>();
-        int limit = radius * radius;
-        for (int x = -radius; x <= radius; x++) {
-            for (int y = -radius; y <= radius; y++) {
-                for (int z = -radius; z <= radius; z++) {
-                    if (x * x + y * y + z * z > limit) {
-                        continue;
-                    }
-                    Block block = center.getRelative(x, y, z);
-                    if (isDiggable(block)) {
-                        blocks.add(block);
-                    }
-                }
+        List<Shapes.Offset> offsets = new ArrayList<>(Shapes.sphere(radius, Shapes.NO_CAP));
+        offsets.sort(Comparator.comparingInt(Shapes.Offset::distanceSquared));
+        for (Shapes.Offset offset : offsets) {
+            Block block = offset.of(center);
+            if (isDiggable(block)) {
+                blocks.add(block);
             }
         }
-        blocks.sort(Comparator.comparingInt((Block b) -> {
-            int dx = b.getX() - center.getX();
-            int dy = b.getY() - center.getY();
-            int dz = b.getZ() - center.getZ();
-            return dx * dx + dy * dy + dz * dz;
-        }));
         return blocks;
     }
 

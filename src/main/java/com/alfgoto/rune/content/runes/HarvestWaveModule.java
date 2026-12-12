@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
@@ -113,19 +114,12 @@ public final class HarvestWaveModule implements RuneModule {
     /** The mature crops in a disc of {@code radius} around {@code centre}, {@code height} blocks up and down. */
     public static List<Block> scan(Block centre, int radius, int height, int maxBlocks) {
         List<Block> crops = new ArrayList<>();
-        for (int dx = -radius; dx <= radius; dx++) {
-            for (int dz = -radius; dz <= radius; dz++) {
-                if (dx * dx + dz * dz > radius * radius) {
-                    continue;
-                }
-                for (int dy = -height; dy <= height; dy++) {
-                    Block block = centre.getRelative(dx, dy, dz);
-                    if (AreaHarvest.isMature(block)) {
-                        crops.add(block);
-                        if (crops.size() >= maxBlocks) {
-                            return crops;
-                        }
-                    }
+        for (Shapes.Offset offset : Shapes.cylinder(radius, height, Shapes.NO_CAP)) {
+            Block block = offset.of(centre);
+            if (AreaHarvest.isMature(block)) {
+                crops.add(block);
+                if (crops.size() >= maxBlocks) {
+                    return crops;
                 }
             }
         }

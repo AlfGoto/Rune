@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.items;
 
+import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.trees.TreeScan;
@@ -151,22 +152,18 @@ final class FangLineListener implements Listener {
         Set<Block> out = new LinkedHashSet<>();
         for (Location point : line) {
             Block center = point.getBlock();
-            for (int dx = -SIDE; dx <= SIDE; dx++) {
-                for (int dz = -SIDE; dz <= SIDE; dz++) {
-                    for (int dy = -1; dy <= 3; dy++) {
-                        Block log = center.getRelative(dx, dy, dz);
-                        if (!Tag.LOGS.isTagged(log.getType())
-                                || tracker.has(log, BlockTag.PLACED)
-                                || !done.add(log)) {
-                            continue;
-                        }
-                        List<Block> logs = scan.scan(log, treeCap);
-                        done.addAll(logs);
-                        out.add(log);
-                        out.addAll(logs);
-                        out.addAll(scan.scanTree(log, treeCap));
-                    }
+            for (Shapes.Offset offset : Shapes.box(SIDE, 1, 3, SIDE, Shapes.NO_CAP)) {
+                Block log = offset.of(center);
+                if (!Tag.LOGS.isTagged(log.getType())
+                        || tracker.has(log, BlockTag.PLACED)
+                        || !done.add(log)) {
+                    continue;
                 }
+                List<Block> logs = scan.scan(log, treeCap);
+                done.addAll(logs);
+                out.add(log);
+                out.addAll(logs);
+                out.addAll(scan.scanTree(log, treeCap));
             }
         }
         return List.copyOf(out);

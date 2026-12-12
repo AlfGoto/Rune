@@ -1,6 +1,7 @@
 package com.alfgoto.rune.visuals.reveal;
 
 import com.alfgoto.rune.command.Subcommand;
+import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.gameplay.detection.OreRevealEvent;
 import java.util.ArrayList;
 import java.util.List;
@@ -71,14 +72,10 @@ public final class RevealDebug implements Subcommand {
     private static List<Block> findOres(Player player, int radius) {
         Block center = player.getLocation().getBlock();
         List<Block> ores = new ArrayList<>();
-        for (int x = -radius; x <= radius; x++) {
-            for (int y = -radius; y <= radius; y++) {
-                for (int z = -radius; z <= radius; z++) {
-                    Block block = center.getRelative(x, y, z);
-                    if (isOre(block.getType())) {
-                        ores.add(block);
-                    }
-                }
+        for (Shapes.Offset offset : Shapes.cube(radius, Shapes.NO_CAP)) {
+            Block block = offset.of(center);
+            if (isOre(block.getType())) {
+                ores.add(block);
             }
         }
         return ores;

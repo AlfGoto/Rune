@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.items;
 
+import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.gameplay.detection.OreRevealEvent;
 import com.alfgoto.rune.gameplay.finds.FindEngine;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -94,22 +95,14 @@ public final class DowserShovelListener {
         World world = player.getWorld();
         Block center = player.getLocation().getBlock();
         double multiplier = finds.findChance().multiplier(player, tool);
-        double limit = (double) radius * radius;
         List<Block> result = new ArrayList<>();
-        for (int x = -radius; x <= radius; x++) {
-            for (int z = -radius; z <= radius; z++) {
-                if (!world.isChunkLoaded((center.getX() + x) >> 4, (center.getZ() + z) >> 4)) {
-                    continue;
-                }
-                for (int y = -radius; y <= radius; y++) {
-                    if (x * x + y * y + z * z > limit) {
-                        continue;
-                    }
-                    Block block = center.getRelative(x, y, z);
-                    if (finds.peek(block, multiplier)) {
-                        result.add(block);
-                    }
-                }
+        for (Shapes.Offset offset : Shapes.sphere(radius, Shapes.NO_CAP)) {
+            if (!world.isChunkLoaded((center.getX() + offset.x()) >> 4, (center.getZ() + offset.z()) >> 4)) {
+                continue;
+            }
+            Block block = offset.of(center);
+            if (finds.peek(block, multiplier)) {
+                result.add(block);
             }
         }
         return result;

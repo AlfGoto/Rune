@@ -151,6 +151,25 @@ class ActiveMiningRunesTest {
     }
 
     @Test
+    void blastAreaListsTheNearestBlocksFirst() {
+        fillStone();
+        var origin = world.getBlockAt(0, 10, 0);
+        var cube = BlastArea.cube(origin, b -> true);
+        assertEquals(26, cube.size());
+        var first = cube.get(0);
+        assertEquals(
+                1,
+                Math.abs(first.getX()) + Math.abs(first.getY() - 10) + Math.abs(first.getZ()),
+                "the first block is a face neighbour");
+        int previous = 0;
+        for (var b : cube) {
+            int d = b.getX() * b.getX() + (b.getY() - 10) * (b.getY() - 10) + b.getZ() * b.getZ();
+            assertTrue(d >= previous);
+            previous = d;
+        }
+    }
+
+    @Test
     void greatBlastBreaksTheTwentySixBlocksAroundAndWorksAgainInTheWindow() {
         fillStone();
         charges.arm(player.getUniqueId(), "great_blast", 20);

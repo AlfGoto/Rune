@@ -1,11 +1,11 @@
-package com.alfgoto.rune.gameplay.area;
+package com.alfgoto.rune.foundations.area;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.alfgoto.rune.gameplay.area.Shapes.Offset;
+import com.alfgoto.rune.foundations.area.Shapes.Offset;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -26,6 +26,25 @@ class ShapesTest {
         assertTrue(disc.stream().allMatch(o -> o.y() == 0));
         assertFalse(disc.contains(new Offset(2, 0, 2)));
         assertTrue(disc.contains(new Offset(2, 0, 0)));
+    }
+
+    @Test
+    void boxIsSizedBySidesAndHeights() {
+        List<Offset> box = Shapes.box(1, 1, 3, 2, Shapes.NO_CAP);
+        assertEquals(3 * 5 * 5, box.size());
+        assertTrue(box.contains(new Offset(1, -1, 2)));
+        assertTrue(box.contains(new Offset(-1, 3, -2)));
+        assertFalse(box.contains(new Offset(0, -2, 0)));
+        assertFalse(box.contains(new Offset(0, 4, 0)));
+    }
+
+    @Test
+    void cylinderIsADiscStackedUpAndDown() {
+        List<Offset> cylinder = Shapes.cylinder(2, 1, Shapes.NO_CAP);
+        assertEquals(13 * 3, cylinder.size());
+        assertTrue(cylinder.contains(new Offset(2, 1, 0)));
+        assertFalse(cylinder.contains(new Offset(2, 0, 2)));
+        assertFalse(cylinder.contains(new Offset(0, 2, 0)));
     }
 
     @Test
@@ -62,7 +81,9 @@ class ShapesTest {
 
     @Test
     void shapesAreNearestFirst() {
-        List<Offset> cube = Shapes.cube(2, Shapes.NO_CAP);
+        // A cap that cuts sorts the list, nearest first.
+        List<Offset> cube = Shapes.cube(2, 100);
+        assertEquals(100, cube.size());
         assertEquals(new Offset(0, 0, 0), cube.get(0));
         for (int i = 1; i < cube.size(); i++) {
             assertTrue(cube.get(i - 1).distanceSquared() <= cube.get(i).distanceSquared());
