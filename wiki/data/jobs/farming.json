@@ -866,6 +866,11 @@
       "level": 25,
       "unlocks": [
         {
+          "id": "eden",
+          "kind": "recipe",
+          "name": "Eden"
+        },
+        {
           "id": "epic",
           "kind": "milestone_cache",
           "name": "Epic"

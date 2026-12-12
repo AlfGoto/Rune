@@ -42,5 +42,10 @@
     "type": "found"
   },
   "upgradesFrom": [],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "eden",
+      "name": "Eden"
+    }
+  ]
 }

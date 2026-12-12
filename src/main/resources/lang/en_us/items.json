@@ -200,6 +200,8 @@
   "rune.trait.harvest_moon": "Right-click: harvests and replants every mature crop around you, drops go to your inventory",
   "rune.item.verdant_heart": "Verdant Heart",
   "rune.trait.verdant_heart": "While held, crops around you grow by themselves (reduced XP)",
+  "rune.item.eden": "Eden",
+  "rune.trait.eden": "Right-click: harvests and replants every mature crop around you, drops go to your inventory · while held, crops around you grow by themselves (reduced XP)",
   "rune.item.sirocco_shovel": "Sirocco Shovel",
   "rune.trait.copper_pickaxe": "Faster as it oxidizes · wax locks the stage",
   "rune.trait.copper_axe": "Faster as it oxidizes · wax locks the stage",

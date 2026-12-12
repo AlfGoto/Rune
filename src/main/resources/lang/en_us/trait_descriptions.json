@@ -63,6 +63,7 @@
   "rune.trait.reapers_hoe.desc": "Up to {speed}% faster over {blocks} crops/hoe blocks",
   "rune.trait.harvest_moon.desc": "Harvests crops within {radius} blocks, {cooldown} s cooldown",
   "rune.trait.verdant_heart.desc": "Crops within {radius} blocks grow a stage every {seconds} s",
+  "rune.trait.eden.desc": "Harvests crops in {radius} blocks ({cooldown} s), grows in {aura} blocks",
   "rune.trait.sirocco_shovel.desc": "Up to {speed}% faster over {blocks} blocks in a row",
   "rune.trait.tempest_axe.desc": "Fells up to {blocks} blocks, {extra}% more durability use",
   "rune.trait.heartwood_axe.desc": "{sturdy}% less durability use, {slower}% slower chopping",

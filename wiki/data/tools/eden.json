@@ -1,0 +1,84 @@
+{
+  "capacity": 18,
+  "category": "fused_relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "eden",
+  "job": "farming",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 2000,
+    "counts": "crops harvested",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Eden",
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "harvest_moon",
+        "name": "Harvest Moon",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "verdant_heart",
+        "name": "Verdant Heart",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "heavy_core",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NMN",
+      "CHC",
+      "BVB"
+    ]
+  },
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "hoe",
+  "trait": {
+    "description": "Harvests crops in 16 blocks (15 s), grows in 8 blocks",
+    "id": "eden",
+    "name": "Right-click: harvests and replants every mature crop around you, drops go to your inventory · while held, crops around you grow by themselves (reduced XP)"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 25,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "harvest_moon",
+      "name": "Harvest Moon"
+    },
+    {
+      "id": "verdant_heart",
+      "name": "Verdant Heart"
+    }
+  ],
+  "upgradesInto": []
+}
