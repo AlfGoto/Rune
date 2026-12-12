@@ -45,7 +45,7 @@ public final class ProspectorRuneModule implements RuneModule {
         }
         // The id is the shared find_chance id: FindChance adds up every source with it (Stacking).
         Effect<RuneBlockBreakEvent> effect = ctx.get(EffectRegistry.class)
-                .register(Effect.builder(FindChance.ID, EffectTriggers.BLOCK_BREAK).does(context -> {}));
+                .register(Effect.named(FindChance.ID));
         // Model: assets/rune/items/prospector.json, layered with the Rank (docs/art-direction.md, "Runes").
         ctx.get(RuneRegistry.class)
                 .register(new Rune(

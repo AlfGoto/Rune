@@ -54,7 +54,7 @@ class RuneArmorTest {
     }
 
     private Rune rune(String id, Rarity rarity, Fit... fits) {
-        Effect<?> effect = Effect.builder(id, EffectTriggers.BLOCK_BREAK).does(context -> {});
+        Effect<?> effect = Effect.named(id);
         return runes.register(new Rune(
                 new RuneItem(id, rarity, Material.PAPER, "test_rune"), effect.with(10, 10), Set.of(fits)));
     }

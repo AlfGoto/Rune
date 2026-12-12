@@ -42,8 +42,7 @@ public final class TunnelModule implements RuneModule {
         var maxRank = ctx.config().runeNumber("tunnel", "max-rank");
         int max = maxRank.isPresent() ? (int) Math.max(1, Math.min(3, maxRank.getAsDouble())) : 3;
         Effect<RuneBlockBreakEvent> effect = ctx.get(EffectRegistry.class)
-                .register(Effect.builder(TunnelListener.EFFECT_ID, EffectTriggers.BLOCK_BREAK)
-                        .does(context -> {}));
+                .register(Effect.named(TunnelListener.EFFECT_ID));
         ctx.get(RuneRegistry.class)
                 .register(new Rune(
                                 new RuneItem(TunnelListener.EFFECT_ID, Rarity.EPIC, Material.PAPER, "tunnel"),

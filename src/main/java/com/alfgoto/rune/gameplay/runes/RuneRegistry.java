@@ -55,8 +55,14 @@ public final class RuneRegistry {
         return all().stream().filter(rune -> !rune.isTest()).toList();
     }
 
-    /** The Capacity Cost of {@code rune} at {@code rank}. */
+    /** The Capacity Cost of {@code rune} at {@code rank}: its override (D27) if it has one, else the Rarity rule. */
     public long capacityCost(Rune rune, int rank) {
+        if (rank < 1) {
+            throw new IllegalArgumentException("Rank starts at 1, got " + rank);
+        }
+        if (rune.capacityCostOverride().isPresent()) {
+            return rune.capacityCostOverride().getAsLong();
+        }
         return capacityCost.of(rune.rarity(), rank);
     }
 

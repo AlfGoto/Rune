@@ -39,7 +39,7 @@ class RuneModelRendererTest {
         runes = new RuneRegistry(plugin, registry, new CapacityCost(RuneConfig.defaults()));
         runes.register(new Rune(
                 new RuneItem("efficiency", Rarity.COMMON, Material.PAPER, "efficiency"),
-                Effect.builder("efficiency", EffectTriggers.BLOCK_BREAK).does(context -> {}).with(8, 8, 5),
+                Effect.named("efficiency").with(8, 8, 5),
                 Set.of(Fit.PICKAXE)));
         registry.addRedrawer(new RuneModelRenderer(runes));
     }

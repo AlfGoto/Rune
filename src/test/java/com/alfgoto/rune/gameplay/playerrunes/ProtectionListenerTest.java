@@ -71,7 +71,7 @@ class ProtectionListenerTest {
 
     /** A helmet carrying a test Rune with the Fire Protection effect (10% per Rank). */
     private ItemStack fireHelmet(int rank) {
-        Effect<?> effect = Effect.builder("fire_protection", EffectTriggers.BLOCK_BREAK).does(context -> {});
+        Effect<?> effect = Effect.named("fire_protection");
         Rune rune = runes.register(new Rune(
                 new RuneItem("test_fire_helm_" + rank, Rarity.COMMON, Material.PAPER, "test_rune"),
                 effect.with(10, 10),

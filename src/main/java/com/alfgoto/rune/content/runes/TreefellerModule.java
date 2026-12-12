@@ -62,8 +62,7 @@ public final class TreefellerModule implements RuneModule {
             return;
         }
         Effect<RuneBlockBreakEvent> effect = ctx.get(EffectRegistry.class)
-                .register(Effect.builder(TreefellerListener.EFFECT_ID, EffectTriggers.BLOCK_BREAK)
-                        .does(context -> {}));
+                .register(Effect.named(TreefellerListener.EFFECT_ID));
         ctx.get(RuneRegistry.class)
                 .register(new Rune(
                         new RuneItem(TreefellerListener.EFFECT_ID, Rarity.EPIC, Material.PAPER, "treefeller"),

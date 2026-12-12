@@ -34,7 +34,7 @@ class ToolLoadoutTest {
     private ToolLoadout loadout;
 
     private Rune rune(String id, String effectId, Rarity rarity, Integer maxRank, Fit... fits) {
-        Effect<?> effect = Effect.builder(effectId, EffectTriggers.BLOCK_BREAK).does(context -> {});
+        Effect<?> effect = Effect.named(effectId);
         return runes.register(new Rune(
                 new RuneItem(id, rarity, Material.PAPER, "test_rune"),
                 maxRank == null ? effect.with(10, 10) : effect.with(10, 10, maxRank),

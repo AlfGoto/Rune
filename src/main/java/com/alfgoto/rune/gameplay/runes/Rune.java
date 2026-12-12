@@ -33,6 +33,8 @@ public final class Rune implements Identified {
     private final Map<String, java.util.function.IntToDoubleFunction> namedValues = new TreeMap<>();
     private String descriptionId;
     private @Nullable String targetKey;
+    private @Nullable Long capacityCostOverride;
+    private RuneLook look = RuneLook.STANDARD;
 
     /** A general Rune (no Job). */
     public Rune(RuneItem item, EffectBinding<?> effect, Set<Fit> fits) {
@@ -112,7 +114,7 @@ public final class Rune implements Identified {
     /**
      * Declares an extra named value for the description of this Rune (a radius, a duration...), per Rank. The
      * description template reads it as {@code {name}}. {@code value} and {@code cooldown} are always provided
-     * and cannot be used as names. Call it before the Rune is registered.
+     * and cannot be used as names. Call it before the Rune is used (menus, lore).
      */
     public Rune withDescriptionValue(String name, RankValues values) {
         Objects.requireNonNull(values, "values");
@@ -131,7 +133,7 @@ public final class Rune implements Identified {
     /**
      * Makes this Rune a variant: its description is the shared template {@code rune.item.<templateId>.desc}
      * shared by several Runes, and the placeholder {@code target} is the text of the lang key
-     * {@code targetLangKey} (a Place). Call it before the Rune is registered.
+     * {@code targetLangKey} (a Place). Call it before the Rune is used (menus, lore).
      */
     public Rune withDescriptionTemplate(String templateId, String targetLangKey) {
         if (!templateId.matches("[a-z][a-z0-9_]*")) {
@@ -173,6 +175,35 @@ public final class Rune implements Identified {
         }
         namedValues.forEach((name, values) -> out.put(name, values.applyAsDouble(rank)));
         return out;
+    }
+
+    /**
+     * Sets a fixed Capacity Cost for every Rank instead of the Rarity rule (D27). Only for pure utility Runes that
+     * are not strong. Call it before the Rune is used (menus, lore).
+     */
+    public Rune withCapacityCost(long cost) {
+        if (cost < 1) {
+            throw new IllegalArgumentException("Capacity Cost override must be at least 1: " + id());
+        }
+        this.capacityCostOverride = cost;
+        return this;
+    }
+
+    /** The Capacity Cost override, or empty if this Rune uses the Rarity rule. Read the cost with {@link RuneRegistry#capacityCost}. */
+    public java.util.OptionalLong capacityCostOverride() {
+        return capacityCostOverride == null
+                ? java.util.OptionalLong.empty()
+                : java.util.OptionalLong.of(capacityCostOverride);
+    }
+
+    /** Sets how this Rune looks (D36 hook). Call it before the Rune is used (menus, lore). */
+    public Rune withLook(RuneLook look) {
+        this.look = Objects.requireNonNull(look, "look");
+        return this;
+    }
+
+    public RuneLook look() {
+        return look;
     }
 
     /** The Job this Rune belongs to, or empty for a general Rune. */

@@ -69,7 +69,7 @@ class ActiveEffectsTest {
     }
 
     private Rune rune(String id, Fit fit) {
-        Effect<?> effect = Effect.builder(EFFECT, EffectTriggers.BLOCK_BREAK).does(context -> {});
+        Effect<?> effect = Effect.named(EFFECT);
         return runes.register(
                 new Rune(new RuneItem(id, Rarity.COMMON, Material.PAPER, "test_rune"), effect.with(10, 10), Set.of(fit)));
     }

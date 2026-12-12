@@ -8,6 +8,7 @@ import com.alfgoto.rune.foundations.config.ToolConfig;
 import com.alfgoto.rune.foundations.triggers.ClickType;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.effects.Effect;
+import com.alfgoto.rune.gameplay.effects.EffectAction;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -44,7 +45,7 @@ class CooldownsTest {
         items = new ItemRegistry(plugin, ToolConfig.defaults());
         runes = new RuneRegistry(plugin, items, new CapacityCost(RuneConfig.defaults()));
         loadout = new ToolLoadout(plugin, items, runes);
-        Effect<?> effect = Effect.builder(Cooldowns.EFFECT_ID, EffectTriggers.BLOCK_BREAK).does(context -> {});
+        Effect<?> effect = Effect.named(Cooldowns.EFFECT_ID);
         recharge = runes.register(new Rune(
                 new RuneItem("recharge", Rarity.COMMON, Material.PAPER, "test_rune"),
                 effect.with(8, 8, 5),
@@ -111,7 +112,7 @@ class CooldownsTest {
 
     @Test
     void activeRuneCooldownIsShortenedWhenItStarts() {
-        Effect<RuneClickEvent> click = Effect.builder("test_click", EffectTriggers.CLICK).does(context -> {});
+        Effect<RuneClickEvent> click = Effect.builder("test_click", EffectTriggers.CLICK).does(EffectAction.nothing());
         Rune active = runes.register(Rune.active(
                 new RuneItem("test_click", Rarity.COMMON, Material.PAPER, "test_rune"),
                 click.with(1, 1),

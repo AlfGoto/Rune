@@ -41,7 +41,7 @@ class PlayerLoadoutTest {
     private PlayerMock player;
 
     private Rune rune(String id, Rarity rarity, Fit... fits) {
-        Effect<?> effect = Effect.builder(id, EffectTriggers.BLOCK_BREAK).does(context -> {});
+        Effect<?> effect = Effect.named(id);
         return runes.register(
                 new Rune(new RuneItem(id, rarity, Material.PAPER, "test_rune"), effect.with(10, 10), Set.of(fits)));
     }
@@ -107,6 +107,21 @@ class PlayerLoadoutTest {
         }
         assertEquals(PlayerLoadout.SLOTS, loadout.installed(player.getUniqueId()).size());
         assertEquals(Result.NO_FREE_SLOT, loadout.install(player.getUniqueId(), common, 1));
+    }
+
+    @Test
+    void aCapacityCostOverrideIsUsedByTheInstallChecks() {
+        // An Epic Rune costs 5 by Rarity; with the override (D27) it costs 1 at every Rank.
+        Rune cheap = rune("cheap_epic", Rarity.EPIC, Fit.PLAYER).withCapacityCost(1);
+        Rune normal = rune("normal_epic", Rarity.EPIC, Fit.PLAYER);
+        assertEquals(1, runes.capacityCost(cheap, 1));
+        assertEquals(1, runes.capacityCost(cheap, 3));
+        assertEquals(5, runes.capacityCost(normal, 1));
+
+        setAccountLevel(0); // Capacity 5
+        assertEquals(Result.INSTALLED, loadout.install(player.getUniqueId(), cheap, 1));
+        assertEquals(1, loadout.used(player.getUniqueId()));
+        assertEquals(Result.OVER_CAPACITY, loadout.install(player.getUniqueId(), normal, 1));
     }
 
     @Test
