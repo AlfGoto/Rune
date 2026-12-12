@@ -33,6 +33,11 @@ rune("veinminer")
 - The config file keeps only the numbers a server owner may want to tune: XP per action, level curves, Cache drop rates, Quest Tier multipliers.
 - Cost: adding a Rune means touching code.
 
+### Effects are named values (D45, amended 2026-12-12)
+- **Passive Runes and Traits are named values:** an effect id plus a value per Rank, read by the system that needs it (drops, speed, protection...). In code: `Effect.named(id)`. No empty action is registered any more.
+- **Trigger / Condition / action stay only for Active Runes** (right-click).
+- Runes are built with one builder, `RuneSpec.configured(ctx, id)` (`gameplay.runes`): it reads `runes.<id>` from config, registers the Effect and the Rune, and checks the config once. It also carries the Capacity Cost override (D27) and the look hook (D36).
+
 ## How we build it
 The systems are not designed in full up front. They are built alongside the first real content (Mining + Woodcutting, 3–4 Runes, 2 Rune Tools) and shaped by those real cases. Then they are kept stable as more content is added.
 

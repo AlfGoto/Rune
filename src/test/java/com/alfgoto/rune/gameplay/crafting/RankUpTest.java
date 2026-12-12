@@ -32,7 +32,7 @@ class RankUpTest {
     private Rune other;
 
     private static Rune rune(String id, Integer maxRank) {
-        Effect<?> effect = Effect.builder(id, EffectTriggers.BLOCK_BREAK).does(context -> {});
+        Effect<?> effect = Effect.named(id);
         return new Rune(
                 new RuneItem(id, Rarity.RARE, Material.PAPER, "test_rune"),
                 maxRank == null ? effect.with(5, 5) : effect.with(5, 5, maxRank),

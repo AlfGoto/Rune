@@ -71,7 +71,7 @@ class CachesTest {
     }
 
     private void rune(String id, Job job) {
-        Effect<?> effect = Effect.builder("fx_" + id, EffectTriggers.BLOCK_BREAK).does(context -> {});
+        Effect<?> effect = Effect.named("fx_" + id);
         runes.register(new Rune(
                 new RuneItem(id, Rarity.COMMON, Material.PAPER, "test_rune"), effect.with(5, 5), Set.of(Fit.PLAYER), job));
     }

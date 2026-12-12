@@ -72,7 +72,7 @@ public final class SpeedRunesModule implements RuneModule {
         double bonus = percent.getAsDouble();
         speed.registerByValue("deepstride", (player, block, line) -> player.getLocation().getY() < line ? bonus : 0);
         Effect<RuneBlockBreakEvent> effect =
-                effects.register(Effect.builder("deepstride", EffectTriggers.BLOCK_BREAK).does(context -> {}));
+                effects.register(Effect.named("deepstride"));
         runes.register(new Rune(
                         new RuneItem("deepstride", Rarity.UNCOMMON, Material.PAPER, "deepstride"),
                         effect.with(base.getAsDouble(), perRank.getAsDouble()),
@@ -90,7 +90,7 @@ public final class SpeedRunesModule implements RuneModule {
             Set<Fit> fits) {
         // The speed is applied by SpeedListener, so the Effect itself does nothing.
         Effect<RuneBlockBreakEvent> effect =
-                effects.register(Effect.builder(id, EffectTriggers.BLOCK_BREAK).does(context -> {}));
+                effects.register(Effect.named(id));
         // Model: assets/rune/items/<id>.json, layered with the Rank (docs/art-direction.md, "Runes").
         runes.register(new Rune(
                 new RuneItem(id, rarity, Material.PAPER, id),

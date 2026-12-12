@@ -42,8 +42,7 @@ public final class SweepModule implements RuneModule {
         var maxRank = ctx.config().runeNumber("sweep", "max-rank");
         int max = maxRank.isPresent() ? (int) Math.max(1, Math.min(4, maxRank.getAsDouble())) : 4;
         Effect<RuneBlockBreakEvent> effect = ctx.get(EffectRegistry.class)
-                .register(Effect.builder(SweepListener.EFFECT_ID, EffectTriggers.BLOCK_BREAK)
-                        .does(context -> {}));
+                .register(Effect.named(SweepListener.EFFECT_ID));
         ctx.get(RuneRegistry.class)
                 .register(new Rune(
                                 new RuneItem(SweepListener.EFFECT_ID, Rarity.EPIC, Material.PAPER, "sweep"),

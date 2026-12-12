@@ -2,11 +2,9 @@ package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
-import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.area.Dash;
 import com.alfgoto.rune.gameplay.effects.Effect;
-import com.alfgoto.rune.gameplay.effects.EffectBinding;
 import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
@@ -15,6 +13,7 @@ import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
+import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.SpeedModule;
 import com.alfgoto.rune.gameplay.woodcutting.LeafRules;
@@ -138,40 +137,14 @@ public final class WoodcuttingRunesModule implements RuneModule {
     }
 
     private static void configured(RuneContext ctx, String id, Rarity rarity, boolean hasMaxRank) {
-        var config = ctx.config();
-        var base = config.runeNumber(id, "base");
-        var perRank = config.runeNumber(id, "per-rank");
-        var maxRank = config.runeNumber(id, "max-rank");
-        if (base.isEmpty() || perRank.isEmpty() || (hasMaxRank && maxRank.isEmpty())) {
-            ctx.logger().severe("Config 'runes." + id + "' needs base and per-rank" + (hasMaxRank ? " and max-rank" : "")
-                    + " numbers. Rune '" + id + "' is not registered.");
-            return;
-        }
-        register(
-                ctx.get(RuneRegistry.class),
-                ctx.get(EffectRegistry.class),
-                id,
-                rarity,
-                effect -> hasMaxRank
-                        ? effect.with(
-                                base.getAsDouble(),
-                                perRank.getAsDouble(),
-                                (int) Math.max(1, maxRank.getAsDouble()))
-                        : effect.with(base.getAsDouble(), perRank.getAsDouble()));
-    }
-
-    private static void register(
-            RuneRegistry runes,
-            EffectRegistry effects,
-            String id,
-            Rarity rarity,
-            java.util.function.Function<Effect<RuneBlockBreakEvent>, EffectBinding<RuneBlockBreakEvent>> bind) {
-        // The effect is applied elsewhere (gameplay.woodcutting), so the Effect itself does nothing.
-        Effect<RuneBlockBreakEvent> effect =
-                effects.register(Effect.builder(id, EffectTriggers.BLOCK_BREAK).does(context -> {}));
+        // The effect is applied elsewhere (gameplay.woodcutting), so the Rune only names the value.
         // Model: assets/rune/items/<id>.json, layered with the Rank (docs/art-direction.md, "Runes").
-        Rune rune = new Rune(new RuneItem(id, rarity, Material.PAPER, id), bind.apply(effect),
-                id.equals(ReplantRules.REPLANT) ? REPLANT_FITS : AXE);
-        runes.register(rune);
+        RuneSpec spec = RuneSpec.configured(ctx, id)
+                .rarity(rarity)
+                .fits(id.equals(ReplantRules.REPLANT) ? REPLANT_FITS : AXE);
+        if (!hasMaxRank) {
+            spec.maxRankOptional();
+        }
+        spec.register();
     }
 }

@@ -70,7 +70,7 @@ class RecipeMatchTest {
         items = new ItemRegistry(plugin, ToolConfig.defaults());
         runes = new RuneRegistry(plugin, items, new CapacityCost(RuneConfig.defaults()));
         loadout = new ToolLoadout(plugin, items, runes);
-        Effect<?> effect = Effect.builder("speed", EffectTriggers.BLOCK_BREAK).does(context -> {});
+        Effect<?> effect = Effect.named("speed");
         speed = runes.register(new Rune(
                 new RuneItem("speed", Rarity.COMMON, Material.PAPER, "test_rune"), effect.with(10, 10), Set.of(Fit.PICKAXE)));
         items.register(new RuneItem("lens", Rarity.COMMON, Material.PAPER, "test_rune"));

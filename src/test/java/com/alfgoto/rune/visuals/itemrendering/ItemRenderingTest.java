@@ -43,8 +43,7 @@ class ItemRenderingTest {
         runes = new RuneRegistry(plugin, registry, new CapacityCost(RuneConfig.defaults()));
         runes.register(new Rune(
                 new RuneItem("test_rune", Rarity.RARE, Material.PAPER, "test_rune"),
-                Effect.builder("test_rune", EffectTriggers.BLOCK_BREAK)
-                        .does(context -> {})
+                Effect.named("test_rune")
                         .with(5, 5, 4),
                 Set.of(Fit.PLAYER, Fit.PICKAXE)));
         registry.addRedrawer(new ItemRenderer(runes, registry::toolStats));
