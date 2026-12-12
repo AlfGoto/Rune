@@ -56,7 +56,7 @@ Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in
 ## Rune Caches from digging
 Same rule as every gathering Job: drop chance per block = `XP × 0.05%` (dirt ≈ 1/6,700, clay 0.15%, brushed suspicious block 1.25%). Contents: 60% Excavation Runes, 40% general passive Runes.
 
-**Built:** the drop is the shared `CacheDropListener` (Excavation Job Actions, including blocks broken by effects). The 60% comes from `rewards.job-bias`: a Rune with Job Excavation is an Excavation Rune. Today these are Specialist (dirt, sand, gravel, clay, snow), the shovel Affinities (Beach, Desert, Frozen Peaks, Soul Sand Valley) Tunnel and Great Dig. Prospector and Dig Dash join the pool when they are built: give them `CoreJobs.EXCAVATION` as Job. Test Runes never drop.
+**Built:** the drop is the shared `CacheDropListener` (Excavation Job Actions, including blocks broken by effects). The 60% comes from `rewards.job-bias`: a Rune with Job Excavation is an Excavation Rune. Today these are the shovel Affinities (Beach, Desert, Frozen Peaks, Soul Sand Valley) Tunnel and Great Dig. Prospector and Dig Dash join the pool when they are built: give them `CoreJobs.EXCAVATION` as Job. Test Runes never drop.
 
 ## Shovel base stats
 Default by Harvest Tier, overridable per shovel. Damage follows vanilla shovels. Relics may exceed these.
@@ -167,7 +167,6 @@ Generic Runes already fit shovels: Haste, Sturdy, Fortune, Magnet, Smelt, Cache 
 
 | Rune (EN / FR) | Rarity | Max Rank | Per Rank | Fits |
 |---|---|---|---|---|
-| Specialist: <block> / Spécialiste : <bloc> | Common | 3 | +20% speed on one block (dirt, sand, gravel, clay, snow…) | shovel |
 | Affinity: <place> | Uncommon | 3 | +10% speed in one place (Beach, Desert, Jungle, Frozen Peaks…) | pickaxe, axe, shovel |
 | Prospector / Prospecteur | Uncommon | 3 | +15% Find chance | shovel |
 | Dig Dash / Bond fouisseur *(Active)* | Rare | 3 | Dash to the shovel block you look at, range 8/12/16, cooldown 20 s | shovel |
@@ -178,7 +177,7 @@ Generic Runes already fit shovels: Haste, Sturdy, Fortune, Magnet, Smelt, Cache 
 
 **Prospector (built, `ProspectorRuneModule`, `runes.prospector`)**: Uncommon, Max Rank 3, shovel. +15 / 30 / 45% Find chance, added to the Prospector's Shovel Trait (50 + 45 = ×1.95 at Rank 3).
 
-**Specialist: <block> (built, `ExcavationRunesModule`)**: 5 Runes (dirt, sand, gravel, clay, snow), same numbers as Specialist: <ore> (`runes.speed.specialist`). Dirt covers dirt, grass block, coarse dirt, podzol, rooted dirt and mycelium; sand covers sand and red sand; snow covers snow layers and snow blocks.
+**Specialist: <block>**: Removed in 1.1 (D4).
 
 Affinity (decided, #332): every Affinity Rune fits shovels too. New Places: **Beach** (beach, snowy beach), **Desert** (desert + the badlands biomes), **Frozen Peaks**, **Soul Sand Valley**. Their Affinity fits shovels only.
 

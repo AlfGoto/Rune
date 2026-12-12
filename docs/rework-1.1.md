@@ -1,6 +1,6 @@
 # Rune 1.1 rework
 
-**Status: design done (grilling with Alfred, 2026-12-12, D1–D42). Nothing here is built yet. Next: map "1.1 – Removals".**
+**Status: design done (grilling with Alfred, 2026-12-12, D1–D42). D4 (Specialist Runes removal) is built. Next: the other "1.1 – Removals".**
 
 1.0 = every issue of the maps Step 1, Step 2, Wiki, Excavation and Farming (all closed 2026-12-12).
 1.1 = a big rework based on Alfred's playtest notes.
@@ -21,7 +21,7 @@ Numbers are the line numbers of Alfred's list.
 
 ### A. Removals
 - ✅ **1. Remove everything biome-based.** "Nobody will play these mechanics." → decided: D1, D3
-- ✅ **21. Remove Specialist Runes.** No interesting gameplay. → D4
+- ✅ **21. Remove Specialist Runes.** No interesting gameplay. → D4 ***(built)***
 
 ### B. How we work
 - ✅ **13. Remove → audit → frameworks/services → AI docs → context update** (see Order of work). → D42
@@ -94,7 +94,7 @@ Numbers are the line numbers of Alfred's list.
 - So "remove everything biome-based" means: no gear and no Rune is ever stronger because of the biome you stand in. Biomes can still decide where things drop and what a Quest asks for.
 - **Exception: Grovewarden stays as it is** (Alfred, 2026-12-12: "I like this forest bonus"). The Fused Relic keeps its `forest_guard` Trait: Regeneration II + Resistance I while held in a forest Place. It is the only gear that may be stronger because of the biome.
 
-### D4. Specialist Runes are deleted (item 21, 2026-12-12)
+### D4. Specialist Runes are deleted (item 21, 2026-12-12) ***(built)***
 - Every Specialist variant goes: `<ore>`, `<wood>`, `<crop>`. They add no interesting gameplay.
 - Haste stays as the general speed Rune.
 

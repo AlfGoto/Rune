@@ -32,7 +32,7 @@ A wiki **generated from the plugin**. Nobody edits game data by hand. The look i
 - **Next.js with static export (`output: 'export'`) + Tailwind + shadcn/ui**, TypeScript. Effect UI was rejected: public preview, not on npm yet.
 - English only for now, **no URL prefix**. Other languages will get a `/<locale>/` prefix (e.g. `/fr/...`); English stays unprefixed.
 - Light and dark mode follow the browser's system setting.
-- Pages: Home, one page per Job, one page per Rune (variants such as `Specialist: <ore>` are listed on their Rune's page), one page per Rune Tool / Rune Armor piece / Component, guide pages (Rarities, Capacity & Ranks, Rune Caches), browse pages, ⌘K search (client-side).
+- Pages: Home, one page per Job, one page per Rune (variants such as `Affinity: <place>` are listed on their Rune's page), one page per Rune Tool / Rune Armor piece / Component, guide pages (Rarities, Capacity & Ranks, Rune Caches), browse pages, ⌘K search (client-side).
 - SEO: one static page per item, sitemap, meta and Open Graph per page.
 - No analytics for now.
 
