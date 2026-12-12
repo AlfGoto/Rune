@@ -21,7 +21,7 @@ Woodcutting Runes have descriptions too (EN + FR, one per Rune, checked by a tes
 - Account Rate: **0.8**.
 
 ### Felled Tree
-A tree is felled when the player breaks the last natural log of its trunk (the logs of the same wood type connected to the one they broke). The first break scans the whole connected trunk (not only at or above the broken log) and starts an in-memory felling session with those log positions. Each break removes its log; logs that are gone for another reason (fire, explosions, other players) are dropped too. The tree is felled, exactly once, when no log is left, in any break order. Sessions last 30 minutes and track up to 200 logs. Cutting only the top does not fell the tree. Everything that says "per tree" (Rhythm, Verdant axe, Replant, Motherroot, tree Quests) counts Felled Trees (except Reforestation: it counts trees grown from saplings).
+A tree is felled when the player breaks the last natural log of its trunk (the logs of the same wood type connected to the one they broke). The first break scans the whole connected trunk (not only at or above the broken log) and starts an in-memory felling session with those log positions. Each break removes its log; logs that are gone for another reason (fire, explosions, other players) are dropped too. The tree is felled, exactly once, when no log is left, in any break order. Sessions last 30 minutes and track up to 200 logs. Cutting only the top does not fell the tree. Everything that says "per tree" (Verdant axe, Replant, Motherroot, tree Quests) counts Felled Trees (except Reforestation: it counts trees grown from saplings).
 
 ## Job XP per block
 

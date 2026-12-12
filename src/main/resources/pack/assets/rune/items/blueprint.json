@@ -38,34 +38,6 @@
           "type": "minecraft:model",
           "model": "rune:item/blueprint/horn_of_plenty"
         }
-      },
-      {
-        "when": "crown_of_plenty",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/crown_of_plenty"
-        }
-      },
-      {
-        "when": "mantle_of_the_harvest",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/mantle_of_the_harvest"
-        }
-      },
-      {
-        "when": "meadow_stride",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/meadow_stride"
-        }
-      },
-      {
-        "when": "furrow_step",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/furrow_step"
-        }
       }
     ],
     "fallback": {

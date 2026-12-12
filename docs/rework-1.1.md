@@ -103,7 +103,7 @@ Numbers are the line numbers of Alfred's list.
 - It cuts the cooldown of **every** Active Rune on every tool, and of every click Trait (Fang Line, Fang Wave, Ore Pull, later ones).
 - Numbers unchanged: −8% per Rank, Max Rank 5, total clamped to 60%. Still applied when a cooldown starts.
 
-### D6. The 4 Job armor sets are deleted (Q5, 2026-12-12)
+### D6. The 4 Job armor sets are deleted (Q5, 2026-12-12) ***(built)***
 - **Deleted:** every current Rune Armor piece (Mining, Woodcutting, Excavation, Farming sets) and their charge mechanics: depth scaling, **Rhythm**, **Trove**, **Bounty** (and their action-bar charges and Scales).
 - Why: "cool ideas but underwhelming."
 - 🔜 Parked idea: a charge mechanic could come back later as a Rune. Not in 1.1 unless decided.

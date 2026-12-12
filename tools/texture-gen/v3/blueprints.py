@@ -25,10 +25,6 @@ BLUEPRINTS = [
     'telluric_spade',  # Telluric Spade (Excavation Legendary Shovel)
     'eldorado_shovel',  # Eldorado Shovel (Excavation Legendary Shovel)
     'horn_of_plenty',  # Horn of Plenty (Farming 22 milestone)
-    'crown_of_plenty',  # Crown of Plenty (village chests)
-    'mantle_of_the_harvest',  # Mantle of the Harvest (Farming 30 milestone)
-    'meadow_stride',  # Meadow Stride (Farming Quest reward)
-    'furrow_step',  # Furrow Step (pillager outpost chests)
 ]
 
 # -- Paper: P paper, L light (highlight), e edge, c curl (back of the paper), s shadow under the curl,

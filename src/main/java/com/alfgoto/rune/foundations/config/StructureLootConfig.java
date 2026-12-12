@@ -63,7 +63,6 @@ public record StructureLootConfig(List<Entry> entries) {
                         "abandoned_camp_pale_garden"),
                 new Entry("rune:quests/farming", false, "harvest_moon", 0.01, "farming", 25),
                 new Entry("rune:quests/farming", false, "verdant_heart", 0.01, "farming", 25),
-                new Entry("rune:quests/farming", true, "meadow_stride", 0.02, "farming", 25),
                 new Entry("minecraft:chests/jungle_temple", false, "verdant_heart", 0.02, "farming", 25),
                 new Entry("minecraft:chests/village/village_plains_house", false, "harvest_moon", 0.01, "farming", 25),
                 new Entry("minecraft:chests/village/village_taiga_house", false, "harvest_moon", 0.01, "farming", 25),
