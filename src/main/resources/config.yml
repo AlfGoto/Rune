@@ -388,6 +388,10 @@ structure-loot:
   - {table: "minecraft:chests/village/village_temple", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
   - {table: "minecraft:chests/village/village_armorer", blueprint: crown_of_plenty, chance: 0.02, job: farming, min-level: 20}
   - {table: "minecraft:chests/pillager_outpost", blueprint: furrow_step, chance: 0.05, job: farming, min-level: 20}
+  # Legendary Farming Quests (rune:quests/farming): Harvest Moon and Verdant Heart (ultra-rare), Meadow Stride (rare).
+  - {table: "rune:quests/farming", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  - {table: "rune:quests/farming", item: verdant_heart, chance: 0.01, job: farming, min-level: 25}
+  - {table: "rune:quests/farming", blueprint: meadow_stride, chance: 0.02, job: farming, min-level: 25}
   # Excavation Relics: desert pyramid chests, and Legendary Excavation Quests (docs/jobs/excavation.md)
   - {table: "minecraft:chests/desert_pyramid", item: sandworm, chance: 0.02, job: excavation, min-level: 25}
   - {table: "rune:quests/excavation", item: sandworm, chance: 0.01, job: excavation, min-level: 25}

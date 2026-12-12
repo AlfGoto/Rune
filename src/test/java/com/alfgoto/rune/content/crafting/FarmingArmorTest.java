@@ -203,4 +203,15 @@ class FarmingArmorTest {
         assertEquals(10, loadout.wornTotal(player, BountyRules.FALL_REDUCTION), 1e-9, "common 20% x 5/10");
         assertEquals(0, loadout.wornTotal(player, BountyRules.DAMAGE_REDUCTION), 1e-9, "no chestplate");
     }
+
+    @Test
+    void farmingQuestRewardsAreLegendaryQuestEntries() {
+        var entries = com.alfgoto.rune.foundations.config.StructureLootConfig.defaults().entries();
+        for (String id : List.of("harvest_moon", "verdant_heart", "meadow_stride")) {
+            assertTrue(entries.stream().anyMatch(e -> e.id().equals(id)
+                    && e.table().equals("rune:quests/farming")
+                    && e.job().equals("farming")
+                    && e.minLevel() == 25), id);
+        }
+    }
 }
