@@ -9,7 +9,6 @@ import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
-import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
@@ -83,35 +82,35 @@ public final class WoodcuttingRunesModule implements RuneModule {
         // `when` finds the log the player looks at, `does` (same click) uses it.
         Map<UUID, Block> found = new HashMap<>();
         return Effect.builder(id, EffectTriggers.CLICK)
-                        .when(context -> {
-                            Player player = context.player();
-                            found.remove(player.getUniqueId());
-                            var target = Dash.lookedAtLog(player, lookReach.getAsDouble());
-                            if (target.isEmpty()) {
-                                return false;
-                            }
-                            if (target.get().distance() > context.value()) {
-                                player.sendActionBar(Component.translatable(
-                                                "rune.feedback.tree_dash_out_of_range",
-                                                "That log is out of range (%s blocks)",
-                                                Component.text((int) context.value()))
-                                        .color(NamedTextColor.RED));
-                                return false;
-                            }
-                            found.put(player.getUniqueId(), target.get().log());
-                            return true;
-                        })
-                        .does(context -> {
-                            Block log = found.remove(context.player().getUniqueId());
-                            if (log != null) {
-                                Dash.dash(
-                                        context.player(),
-                                        log,
-                                        speedPerBlock.getAsDouble(),
-                                        maxSpeed.getAsDouble(),
-                                        lift.getAsDouble());
-                            }
-                        });
+                .when(context -> {
+                    Player player = context.player();
+                    found.remove(player.getUniqueId());
+                    var target = Dash.lookedAtLog(player, lookReach.getAsDouble());
+                    if (target.isEmpty()) {
+                        return false;
+                    }
+                    if (target.get().distance() > context.value()) {
+                        player.sendActionBar(Component.translatable(
+                                        "rune.feedback.tree_dash_out_of_range",
+                                        "That log is out of range (%s blocks)",
+                                        Component.text((int) context.value()))
+                                .color(NamedTextColor.RED));
+                        return false;
+                    }
+                    found.put(player.getUniqueId(), target.get().log());
+                    return true;
+                })
+                .does(context -> {
+                    Block log = found.remove(context.player().getUniqueId());
+                    if (log != null) {
+                        Dash.dash(
+                                context.player(),
+                                log,
+                                speedPerBlock.getAsDouble(),
+                                maxSpeed.getAsDouble(),
+                                lift.getAsDouble());
+                    }
+                });
     }
 
     private static void configured(RuneContext ctx, String id, Rarity rarity, boolean hasMaxRank) {

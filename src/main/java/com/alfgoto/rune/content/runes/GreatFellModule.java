@@ -15,7 +15,6 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
-import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
@@ -78,35 +77,35 @@ public final class GreatFellModule implements RuneModule {
         // `when` finds the trees (same click), `does` fells them.
         Map<UUID, List<Block>> found = new HashMap<>();
         return Effect.builder(ID, EffectTriggers.CLICK)
-                        .when(context -> {
-                            UUID player = context.player().getUniqueId();
-                            List<Block> blocks = scan.scanForest(
-                                    context.player().getLocation().getBlock(),
-                                    (int) context.value(),
-                                    (int) treeCap,
-                                    (int) maxBlocks);
-                            if (blocks.isEmpty()) {
-                                found.remove(player);
-                                context.player()
-                                        .sendActionBar(Component.translatable(
-                                                        "rune.feedback.great_fell_none",
-                                                        "No tree within %s blocks",
-                                                        Component.text((int) context.value()))
-                                                .color(NamedTextColor.RED));
-                                return false;
-                            }
-                            found.put(player, blocks);
-                            return true;
-                        })
-                        .does(context -> {
-                            List<Block> blocks = found.remove(context.player().getUniqueId());
-                            if (blocks != null) {
-                                announce(context.player(), (int) context.value());
-                                multiBreak.breakAll(
-                                        context.player(),
-                                        blocks,
-                                        tool -> items.of(tool).isPresent() && !isBroken.isBroken(tool));
-                            }
-                        });
+                .when(context -> {
+                    UUID player = context.player().getUniqueId();
+                    List<Block> blocks = scan.scanForest(
+                            context.player().getLocation().getBlock(),
+                            (int) context.value(),
+                            (int) treeCap,
+                            (int) maxBlocks);
+                    if (blocks.isEmpty()) {
+                        found.remove(player);
+                        context.player()
+                                .sendActionBar(Component.translatable(
+                                                "rune.feedback.great_fell_none",
+                                                "No tree within %s blocks",
+                                                Component.text((int) context.value()))
+                                        .color(NamedTextColor.RED));
+                        return false;
+                    }
+                    found.put(player, blocks);
+                    return true;
+                })
+                .does(context -> {
+                    List<Block> blocks = found.remove(context.player().getUniqueId());
+                    if (blocks != null) {
+                        announce(context.player(), (int) context.value());
+                        multiBreak.breakAll(
+                                context.player(),
+                                blocks,
+                                tool -> items.of(tool).isPresent() && !isBroken.isBroken(tool));
+                    }
+                });
     }
 }

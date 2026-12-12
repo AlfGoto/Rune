@@ -42,7 +42,7 @@ Leftovers found (all docs or test fixtures):
 
 Each finding: **what · where · why · proposal · effort · unblocks**.
 
-### F11. Rune registration is copied in 5+ places ***(done: `RuneSpec`; Active Rune modules not migrated yet)***
+### F11. Rune registration is copied in 5+ places ***(done: `RuneSpec`, every Rune incl. Active Runes)***
 - **What:** each content module has its own "read `runes.<id>` base / per-rank / max-rank, register an empty Effect, build a `Rune`" helper.
 - **Where:** `CoreRunesModule.configuredRune`, `WoodcuttingRunesModule.configured`, `RepairRunesModule.register`, `CorePlayerRunesModule.register`, `OreRunesModule.registerVeinminer`, plus each Active Rune module (`DigDashModule`, `GreatDigModule`, `BoomerangModule`…).
 - **Why:** 1.1 adds ~25 Runes (11 armor enchantments, Zap, Plow, Light Step, Worm Form, Ender chest, Health bar, 9 Allay Runes). Each copy drifts (some check `max-rank`, some don't).

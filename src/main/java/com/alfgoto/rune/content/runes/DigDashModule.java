@@ -13,7 +13,6 @@ import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
-import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
@@ -60,31 +59,31 @@ public final class DigDashModule implements RuneModule {
         // `when` finds the block the player looks at, `does` (same click) uses it.
         Map<UUID, Block> found = new HashMap<>();
         return Effect.builder(ID, EffectTriggers.CLICK)
-                        .when(context -> {
-                            Player player = context.player();
-                            found.remove(player.getUniqueId());
-                            var block = VisibleShovelBlock.lookedAt(player, context.value());
-                            if (block.isEmpty()) {
-                                player.sendActionBar(Component.translatable(
-                                                "rune.feedback.dig_dash_none",
-                                                "Look at a block to dig within %s blocks",
-                                                Component.text((int) context.value()))
-                                        .color(NamedTextColor.RED));
-                                return false;
-                            }
-                            found.put(player.getUniqueId(), block.get());
-                            return true;
-                        })
-                        .does(context -> {
-                            Block block = found.remove(context.player().getUniqueId());
-                            if (block != null) {
-                                Dash.dash(
-                                        context.player(),
-                                        block,
-                                        speedPerBlock.getAsDouble(),
-                                        maxSpeed.getAsDouble(),
-                                        lift.getAsDouble());
-                            }
-                        });
+                .when(context -> {
+                    Player player = context.player();
+                    found.remove(player.getUniqueId());
+                    var block = VisibleShovelBlock.lookedAt(player, context.value());
+                    if (block.isEmpty()) {
+                        player.sendActionBar(Component.translatable(
+                                        "rune.feedback.dig_dash_none",
+                                        "Look at a block to dig within %s blocks",
+                                        Component.text((int) context.value()))
+                                .color(NamedTextColor.RED));
+                        return false;
+                    }
+                    found.put(player.getUniqueId(), block.get());
+                    return true;
+                })
+                .does(context -> {
+                    Block block = found.remove(context.player().getUniqueId());
+                    if (block != null) {
+                        Dash.dash(
+                                context.player(),
+                                block,
+                                speedPerBlock.getAsDouble(),
+                                maxSpeed.getAsDouble(),
+                                lift.getAsDouble());
+                    }
+                });
     }
 }

@@ -19,7 +19,6 @@ import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
-import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
@@ -78,38 +77,38 @@ public final class BloomModule implements RuneModule {
         int scanMax = (int) maxBlocks.getAsDouble();
         int stackMax = (int) maxHeight.getAsDouble();
         return Effect.builder(ID, EffectTriggers.CLICK)
-                        .when(context -> {
-                            Player player = context.player();
-                            List<Block> crops = scan(
-                                    player.getLocation().getBlock(),
-                                    (int) context.value(),
-                                    scanHeight,
-                                    scanMax,
-                                    stackMax,
-                                    custom);
-                            if (crops.isEmpty()) {
-                                player.sendActionBar(Component.translatable(
-                                                "rune.feedback.bloom_none",
-                                                "No crop to grow within %s blocks",
-                                                Component.text((int) context.value()))
-                                        .color(NamedTextColor.RED));
-                                return false;
-                            }
-                            return true;
-                        })
-                        .does(context -> {
-                            Player player = context.player();
-                            for (Block crop : scan(
-                                    player.getLocation().getBlock(),
-                                    (int) context.value(),
-                                    scanHeight,
-                                    scanMax,
-                                    stackMax,
-                                    custom)) {
-                                grow(tracker, crop);
-                            }
-                            announce(player);
-                        });
+                .when(context -> {
+                    Player player = context.player();
+                    List<Block> crops = scan(
+                            player.getLocation().getBlock(),
+                            (int) context.value(),
+                            scanHeight,
+                            scanMax,
+                            stackMax,
+                            custom);
+                    if (crops.isEmpty()) {
+                        player.sendActionBar(Component.translatable(
+                                        "rune.feedback.bloom_none",
+                                        "No crop to grow within %s blocks",
+                                        Component.text((int) context.value()))
+                                .color(NamedTextColor.RED));
+                        return false;
+                    }
+                    return true;
+                })
+                .does(context -> {
+                    Player player = context.player();
+                    for (Block crop : scan(
+                            player.getLocation().getBlock(),
+                            (int) context.value(),
+                            scanHeight,
+                            scanMax,
+                            stackMax,
+                            custom)) {
+                        grow(tracker, crop);
+                    }
+                    announce(player);
+                });
     }
 
     /** The crops around {@code centre} that can grow now: a disc of {@code radius}, {@code height} blocks up and down. */

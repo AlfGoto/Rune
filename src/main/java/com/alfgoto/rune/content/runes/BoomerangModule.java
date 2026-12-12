@@ -12,7 +12,6 @@ import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
-import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
@@ -61,30 +60,30 @@ public final class BoomerangModule implements RuneModule {
         // One flight per player at a time.
         Set<UUID> flying = new HashSet<>();
         return Effect.builder(id, EffectTriggers.CLICK)
-                        .when(context -> {
-                            found.remove(context.player().getUniqueId());
-                            if (flying.contains(context.player().getUniqueId())) {
-                                return false;
-                            }
-                            var log = Boomerang.firstLog(context.player(), context.value(), tracker);
-                            log.ifPresent(block -> found.put(context.player().getUniqueId(), block));
-                            return log.isPresent();
-                        })
-                        .does(context -> {
-                            Block log = found.remove(context.player().getUniqueId());
-                            if (log != null) {
-                                UUID player = context.player().getUniqueId();
-                                flying.add(player);
-                                Boomerang.fly(
-                                        ctx.plugin(),
-                                        context.player(),
-                                        context.event().item(),
-                                        log,
-                                        () -> flying.remove(player));
-                                // A normal tool break: Treefeller on this axe fells the tree.
-                                // (harvest check: a log the axe cannot harvest is never broken)
-                                breaker.breakAll(context.player(), List.of(log), BlockBreaker.Options.TOOL);
-                            }
-                        });
+                .when(context -> {
+                    found.remove(context.player().getUniqueId());
+                    if (flying.contains(context.player().getUniqueId())) {
+                        return false;
+                    }
+                    var log = Boomerang.firstLog(context.player(), context.value(), tracker);
+                    log.ifPresent(block -> found.put(context.player().getUniqueId(), block));
+                    return log.isPresent();
+                })
+                .does(context -> {
+                    Block log = found.remove(context.player().getUniqueId());
+                    if (log != null) {
+                        UUID player = context.player().getUniqueId();
+                        flying.add(player);
+                        Boomerang.fly(
+                                ctx.plugin(),
+                                context.player(),
+                                context.event().item(),
+                                log,
+                                () -> flying.remove(player));
+                        // A normal tool break: Treefeller on this axe fells the tree.
+                        // (harvest check: a log the axe cannot harvest is never broken)
+                        breaker.breakAll(context.player(), List.of(log), BlockBreaker.Options.TOOL);
+                    }
+                });
     }
 }

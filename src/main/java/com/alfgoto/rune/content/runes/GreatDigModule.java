@@ -15,7 +15,6 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
-import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
@@ -103,27 +102,27 @@ public final class GreatDigModule implements RuneModule {
         var isBroken = ctx.get(BrokenToolListener.class);
         // `when` checks there is a target; `does` looks again (same click, same eye) and digs the sphere.
         return Effect.builder(ID, EffectTriggers.CLICK)
-                        .when(context -> {
-                            if (lookedAt(context.player(), reach.getAsDouble()) != null) {
-                                return true;
-                            }
-                            context.player()
-                                    .sendActionBar(Component.translatable(
-                                                    "rune.feedback.great_dig_none",
-                                                    "Look at a block to dig within %s blocks",
-                                                    Component.text((int) reach.getAsDouble()))
-                                            .color(NamedTextColor.RED));
-                            return false;
-                        })
-                        .does(context -> {
-                            Block target = lookedAt(context.player(), reach.getAsDouble());
-                            if (target != null) {
-                                announce(context.player(), target, (int) context.value());
-                                multiBreak.breakAll(
-                                        context.player(),
-                                        sphere(target, (int) context.value()),
-                                        tool -> items.of(tool).isPresent() && !isBroken.isBroken(tool));
-                            }
-                        });
+                .when(context -> {
+                    if (lookedAt(context.player(), reach.getAsDouble()) != null) {
+                        return true;
+                    }
+                    context.player()
+                            .sendActionBar(Component.translatable(
+                                            "rune.feedback.great_dig_none",
+                                            "Look at a block to dig within %s blocks",
+                                            Component.text((int) reach.getAsDouble()))
+                                    .color(NamedTextColor.RED));
+                    return false;
+                })
+                .does(context -> {
+                    Block target = lookedAt(context.player(), reach.getAsDouble());
+                    if (target != null) {
+                        announce(context.player(), target, (int) context.value());
+                        multiBreak.breakAll(
+                                context.player(),
+                                sphere(target, (int) context.value()),
+                                tool -> items.of(tool).isPresent() && !isBroken.isBroken(tool));
+                    }
+                });
     }
 }

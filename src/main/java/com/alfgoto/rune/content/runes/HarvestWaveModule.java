@@ -15,7 +15,6 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
-import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
@@ -64,29 +63,29 @@ public final class HarvestWaveModule implements RuneModule {
         int scanHeight = (int) height.getAsDouble();
         int scanMax = (int) maxBlocks.getAsDouble();
         return Effect.builder(ID, EffectTriggers.CLICK)
-                        .when(context -> {
-                            Player player = context.player();
-                            int radius = (int) context.value();
-                            if (scan(player.getLocation().getBlock(), radius, scanHeight, scanMax)
-                                    .isEmpty()) {
-                                player.sendActionBar(Component.translatable(
-                                                "rune.feedback.harvest_wave_none",
-                                                "No mature crop within %s blocks",
-                                                Component.text(radius))
-                                        .color(NamedTextColor.RED));
-                                return false;
-                            }
-                            return true;
-                        })
-                        .does(context -> {
-                            Player player = context.player();
-                            var at = player.getLocation();
-                            area.harvest(
-                                    player,
-                                    scan(at.getBlock(), (int) context.value(), scanHeight, scanMax),
-                                    tool -> items.of(tool).isPresent() && !broken.isBroken(tool));
-                            EffectUsedEvent.fire(player, ID, at, List.of(), context.value());
-                        });
+                .when(context -> {
+                    Player player = context.player();
+                    int radius = (int) context.value();
+                    if (scan(player.getLocation().getBlock(), radius, scanHeight, scanMax)
+                            .isEmpty()) {
+                        player.sendActionBar(Component.translatable(
+                                        "rune.feedback.harvest_wave_none",
+                                        "No mature crop within %s blocks",
+                                        Component.text(radius))
+                                .color(NamedTextColor.RED));
+                        return false;
+                    }
+                    return true;
+                })
+                .does(context -> {
+                    Player player = context.player();
+                    var at = player.getLocation();
+                    area.harvest(
+                            player,
+                            scan(at.getBlock(), (int) context.value(), scanHeight, scanMax),
+                            tool -> items.of(tool).isPresent() && !broken.isBroken(tool));
+                    EffectUsedEvent.fire(player, ID, at, List.of(), context.value());
+                });
     }
 
     /** The mature crops in a disc of {@code radius} around {@code centre}, {@code height} blocks up and down. */
