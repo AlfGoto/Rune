@@ -82,6 +82,8 @@ _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, H
 
 **Stacking** — When the same effect comes from several sources (a Trait and a Rune, different Runes sharing an effect such as variants, or the same Rune in several Loadouts), their values add up. Every effect has a value, so everything stacks. Chance effects can go above 100%: each full 100% is a guaranteed trigger and the rest is the chance of one more (e.g. Smelt at 150% always smelts once and has a 50% chance to smelt the result again: cobblestone → stone → smooth stone). Exceptions: Silk Touch is on/off and turns off drop-changing effects (Fortune, Smelt, Ore Bloom) on its tool; Zap does not add up: each armor piece fires its own zap with its own Rank.
 
+**Transmutation** (FR: Transmutation) — At an enchanting table: 3 different Runes of the same Rarity become 1 random other Rune of that Rarity, at the lowest Rank of the three (1.1).
+
 **Capacity** — Budget limiting which Runes can be installed together. Player Capacity comes from Account Level (capped). A Rune Tool's or Rune Armor's Capacity comes from its Rarity, can be raised or lowered by its Trait, and for Rune Tools grows with Mastery.
 
 **Capacity Cost** — What a Rune consumes from Capacity; depends on its Rarity and Rank.

@@ -38,8 +38,8 @@ Numbers are the line numbers of Alfred's list.
 - ⏳ **3. Till Rune**: tills a big area at once; Rank raises area and cooldown?
 - ⏳ **5. Earthworm Rune** (shovel, Epic, Active, 4 Ranks): player becomes 1 block tall, double speed (Player speed Runes apply), auto-step like horses. Duration 5 / 10 / 15 s, Rank 4 = toggle. 30 s cooldown after the effect ends. Maybe invisible player + brown blocks to look like a worm. A Relic with the max effect built in?
 - ⏳ **6. No-trample Rune**: Epic, 1 Capacity Cost, jumping on farmland never breaks crops.
-- ⏳ **8. Boomerang on pickaxe and shovel too**, with Ranks for range (5 / 6 / 8 / 10, then +2 per Rank, no Max Rank). Never mines a block the tool could not harvest. Later: combo with Multishot (Archery).
-- ⏳ **9. One Replant Rune** for trees and crops, taking saplings and seeds from the inventory (always the right ones).
+- ✅ **8. Boomerang on pickaxe and shovel too** (→ D20), with Ranks for range (5 / 6 / 8 / 10, then +2 per Rank, no Max Rank). Never mines a block the tool could not harvest. Later: combo with Multishot (Archery).
+- ✅ **9. One Replant Rune** (→ D21) for trees and crops, taking saplings and seeds from the inventory (always the right ones).
 - ⏳ **10. Ender chest size Player Rune**; shrinking drops the items of the lost slots. Maybe hard.
 - ⏳ **12. Health bar Rune**: see mob/player health above their head.
 - ✅ **15. Rune versions of every vanilla enchantment** (what is missing?). → D17, D18 (tools and armor covered; weapon enchantments come with their Jobs)
@@ -48,7 +48,7 @@ Numbers are the line numbers of Alfred's list.
 
 ### E. Rune system changes
 - ✅ **4. Recharge becomes a Player Rune** and reduces the cooldown of every Active Rune (all tools). → D5
-- ⏳ **7. Rune transmutation block**: put in 3 different Runes of the same Rarity → get 1 random Rune of that Rarity.
+- ✅ **7. Rune transmutation block** (→ D22, D23): put in 3 different Runes of the same Rarity → get 1 random Rune of that Rarity.
 
 ### F. World
 - ⏳ **11. Very hostile nights**: mobs get much, much stronger at night.
@@ -204,3 +204,30 @@ Numbers are the line numbers of Alfred's list.
 - Each second, a zap hits **one hostile mob** (or a mob attacking the player) within **5 blocks**. Never players, never passive animals.
 - **Exception to Stacking:** Zap on several pieces does **not** add up. **Each piece fires its own zap with its own Rank**, offset in time: 4 pieces = a zap every 0.25 s (e.g. three Rank 4 and one Rank 1 = three strong zaps, one weak).
 - Particle animation for the zap (an arc from the player to the target): small decision, but must look good (item 18).
+
+### D20. Boomerang on axe, pickaxe and shovel (Q17, 2026-12-12)
+- Boomerang fits **axe, pickaxe and shovel** (still Epic, Active, no cooldown).
+- It breaks the **first block it hits** if the tool can harvest it (Harvest Tier) and the block is natural. A placed block, or a block the tool cannot harvest, stops it: nothing breaks. The axe keeps flying through leaves.
+- **Range for all 3 tools:** Rank 1 = 5, 2 = 6, 3 = 8, 4 = 10, then **+2 per Rank, no Max Rank**.
+- 🔜 Later, with Archery: Multishot also throws extra tools at the blocks around the target. Rule for future Runes: look for combos like this.
+
+### D21. Replant takes saplings from the inventory (item 9, 2026-12-12)
+- Fact: Replant is already **one Rune** for axe and hoe, and crops already use one seed from the inventory (none = no replant).
+- Change: **trees too** now use one matching sapling (propagule, fungus) **from the inventory**; none in the inventory = no replant. Always the right one for the wood type.
+- Motherroot (`regrow`) is a Relic Trait, unchanged.
+
+### D22. Transmutation at the enchanting table (Q18, 2026-12-12)
+- **Transmutation**: 3 **different** Runes of the **same Rarity** → 1 random Rune of that Rarity.
+- Done at the vanilla **enchanting table** (disabled until now): right-click opens a Drawn menu with 3 inputs + 1 output. No Custom Block slot used.
+- Needs a **design ticket** (menu) before the implementation ticket.
+- Replaces "Transmuting postponed (future Rune Altar)" in `docs/design-decisions.md`.
+
+### D23. Transmutation and Ranks (Q19, 2026-12-12)
+- Inputs can be **any Rank**. The output gets the **lowest Rank of the 3 inputs** (capped at the result's Max Rank).
+- The result is **never one of the 3 input Runes**. Test Runes and Runes with no drop source are never a result.
+
+### D24. Worm Form and the God Emperor of Sand (Q20, 2026-12-12)
+- The worm Rune is named **Worm Form** (FR: Forme de ver). Not "Excavator" (an Epic shovel already has that name) nor "Sandworm" (taken).
+- Shovel, **Epic**, Active, **Max Rank 4**: the player becomes **1 block tall**, moves **×2 faster** (multiplies with Player speed Runes such as Swiftness) and gets **auto-step** like a horse. Works anywhere.
+- Duration: Rank 1 = 5 s, 2 = 10 s, 3 = 15 s, **Rank 4 = infinite (toggle on/off)**. Cooldown **30 s, starting when the effect ends**.
+- **God Emperor of Sand** (FR: Dieu-Empereur des sables, a Dune reference): a **shovel Relic** with Worm Form at max (toggle) built in as its Trait. Other stats: small decisions.
