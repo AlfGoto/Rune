@@ -1,6 +1,5 @@
 package com.alfgoto.rune.gameplay.finds;
 
-import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.blocktracking.BlockTrackingModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
@@ -37,6 +36,6 @@ public final class FindsModule implements RuneModule {
         ItemRegistry items = ctx.get(ItemRegistry.class);
         FindChance chance = new FindChance(ctx.get(ToolLoadout.class), ctx.get(PlayerEffects.class));
         double area = ctx.plugin().getConfig().getDouble("finds.area-multiplier", DEFAULT_AREA_MULTIPLIER);
-        ctx.listen(new FindDropListener(registry, items, ctx.get(BlockTracker.class), chance, () -> area));
+        ctx.listen(new FindDropListener(registry, items, chance, () -> area));
     }
 }

@@ -16,8 +16,8 @@ class TripleOresListenerTest extends DropTestBase {
 
     private BlockDropItemEvent mine(Block block, double chance, DoubleSupplier random) {
         hold(ToolKind.PICKAXE, TripleOresListener.ID, chance);
-        var listener = new TripleOresListener(items, loadout, tracker, random);
-        listener.onBreak(breakEvent(block));
+        var listener = new TripleOresListener(items, loadout, triggers, random);
+        triggers.onBlockBreak(breakEvent(block));
         BlockDropItemEvent event = drops(block, new ItemStack(Material.RAW_IRON, 2));
         listener.onDrops(event);
         return event;
@@ -54,9 +54,9 @@ class TripleOresListenerTest extends DropTestBase {
     @Test
     void noTraitNoChange() {
         hold(ToolKind.PICKAXE);
-        var listener = new TripleOresListener(items, loadout, tracker, LUCKY);
+        var listener = new TripleOresListener(items, loadout, triggers, LUCKY);
         Block ore = block(Material.IRON_ORE);
-        listener.onBreak(breakEvent(ore));
+        triggers.onBlockBreak(breakEvent(ore));
         BlockDropItemEvent event = drops(ore, new ItemStack(Material.RAW_IRON, 2));
         listener.onDrops(event);
         assertEquals(List.of("RAW_IRON x2"), result(event));

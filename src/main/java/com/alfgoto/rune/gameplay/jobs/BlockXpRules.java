@@ -27,6 +27,14 @@ public final class BlockXpRules {
     }
 
     /**
+     * The one rule for drop multipliers, Finds and Cache rolls ({@code BlockOrigin.mayMultiply}): the XP factor is
+     * exactly 1, so the block is natural, or a crop that grew naturally.
+     */
+    public boolean mayMultiply(BlockData data, Set<BlockTag> tags) {
+        return multiplier(data, tags) == 1;
+    }
+
+    /**
      * Same as {@link #multiplier(Material, Set)}, plus the crop rule (the exception to {@code placed}): an age
      * crop counts at its last stage only; a torchflower or pitcher plant counts when it grew.
      * {@code tags} are those of the block that holds them.

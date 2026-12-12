@@ -7,6 +7,7 @@ import com.alfgoto.rune.foundations.customblocks.CustomBlocks;
 import com.alfgoto.rune.foundations.customblocks.CustomBlocksModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.storage.PlayerStorage;
 import com.google.auto.service.AutoService;
 import java.util.Set;
@@ -28,6 +29,7 @@ public final class JobsModule implements RuneModule {
         // Block breaks → Job XP. Content fills the table; the listener reads it when a block breaks.
         BlockActions blockActions = ctx.provide(BlockActions.class, new BlockActions());
         BlockXpRules rules = ctx.provide(BlockXpRules.class, new BlockXpRules(config.bonemealXpMultiplier()));
+        ctx.get(Triggers.class).useMayMultiply(rules::mayMultiply);
         ctx.listen(new BlockActionListener(
                 blockActions,
                 rules,

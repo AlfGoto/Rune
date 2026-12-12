@@ -1,7 +1,5 @@
 package com.alfgoto.rune.gameplay.finds;
 
-import com.alfgoto.rune.foundations.blocktracking.BlockTag;
-import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
@@ -23,26 +21,22 @@ import org.bukkit.inventory.ItemStack;
  * roll: it is only an item. Blocks broken by a multi-block effect (not the one the player broke) roll at
  * {@code finds.area-multiplier}.
  *
- * <p>Block Tracking clears tags at MONITOR, so this runs on {@link RuneBlockBreakEvent} (fired from that same
- * event, while the tags are still there), like the Job XP listener.
+ * <p>It reads {@link RuneBlockBreakEvent#origin()}: the tags are read once, before Block Tracking clears them.
  */
 public final class FindDropListener implements Listener {
 
     private final FindRegistry finds;
     private final ItemRegistry items;
-    private final BlockTracker tracker;
     private final FindChance findChance;
     private final DoubleSupplier areaMultiplier;
 
     public FindDropListener(
             FindRegistry finds,
             ItemRegistry items,
-            BlockTracker tracker,
             FindChance findChance,
             DoubleSupplier areaMultiplier) {
         this.finds = finds;
         this.items = items;
-        this.tracker = tracker;
         this.findChance = findChance;
         this.areaMultiplier = areaMultiplier;
     }
@@ -53,8 +47,8 @@ public final class FindDropListener implements Listener {
         if (event.player().getGameMode() == GameMode.CREATIVE) {
             return; // creative breaks drop nothing
         }
-        if (tracker.has(block, BlockTag.PLACED) || tracker.has(block, BlockTag.FLUID)) {
-            return; // player-made blocks never give a Find
+        if (!event.origin().mayMultiply()) {
+            return; // player-made blocks (and bone-meal or young crops) never give a Find
         }
         List<FindDef> candidates = finds.candidates(block.getType(), block.getBiome().getKey().getKey(), block.getY());
         if (candidates.isEmpty()) {

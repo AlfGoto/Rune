@@ -1,7 +1,5 @@
 package com.alfgoto.rune.content.items;
 
-import com.alfgoto.rune.foundations.blocktracking.BlockTag;
-import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
@@ -33,24 +31,20 @@ public final class NuggetDropListener implements Listener {
 
     private final ItemRegistry items;
     private final ToolLoadout loadout;
-    private final BlockTracker tracker;
     private final DoubleSupplier areaMultiplier;
     private final DoubleSupplier random;
 
     public NuggetDropListener(
             ItemRegistry items,
             ToolLoadout loadout,
-            BlockTracker tracker,
             DoubleSupplier areaMultiplier,
             DoubleSupplier random) {
         this.items = items;
         this.loadout = loadout;
-        this.tracker = tracker;
         this.areaMultiplier = areaMultiplier;
         this.random = random;
     }
 
-    // MONITOR: Triggers fires RuneBlockBreakEvent before Block Tracking clears its tags, so the tags are still readable.
     @EventHandler(priority = EventPriority.MONITOR)
     public void onBreak(RuneBlockBreakEvent event) {
         Block block = event.block();
@@ -61,7 +55,7 @@ public final class NuggetDropListener implements Listener {
         if (items.of(tool).isEmpty()) {
             return;
         }
-        if (tracker.has(block, BlockTag.PLACED) || tracker.has(block, BlockTag.FLUID)) {
+        if (!event.origin().mayMultiply()) {
             return;
         }
         double area = event.cause() == BreakCause.EFFECT ? areaMultiplier.getAsDouble() : 1;

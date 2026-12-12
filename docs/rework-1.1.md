@@ -328,7 +328,7 @@ Numbers are the line numbers of Alfred's list.
 - Rune does not run on older **server** versions (not chosen: it would slow every feature).
 
 ### D39. Multiplying effects never on placed blocks (item 20, 2026-12-12)
-- Rule (already in the docs): every effect that multiplies drops (Fortune, Smelt, Cornucopia's extra gourds, Triple Ores, bonus gems, future ones) does nothing on a block tagged `placed`.
+- Rule (already in the docs): every effect that multiplies drops (Fortune, Smelt, Cornucopia's extra gourds, Triple Ores, bonus gems, future ones) does nothing on a block whose XP factor is not exactly 1 (placed, fluid-made, bone-meal, young crop). One rule: `BlockXpRules.mayMultiply`, read through `BlockOrigin` (F2 done).
 - Fact: the code already checks it for Fortune, Smelt and Cornucopia (`BountifulGourdsListener`). If Alfred saw it happen, it is a bug to reproduce (which block, which tool): diagnose with the 5-causes method. The audit should make this one shared check so no new effect can forget it.
 
 ### D40. More Caches (Q35, 2026-12-12)

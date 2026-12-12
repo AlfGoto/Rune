@@ -16,8 +16,8 @@ class BountifulGourdsDropsTest extends DropTestBase {
 
     private BlockDropItemEvent harvest(Block block, double percent, ItemStack vanilla) {
         hold(ToolKind.HOE, BountifulGourdsListener.ID, percent);
-        var listener = new BountifulGourdsListener(items, loadout, tracker, UNLUCKY);
-        listener.onBreak(breakEvent(block));
+        var listener = new BountifulGourdsListener(items, loadout, triggers, UNLUCKY);
+        triggers.onBlockBreak(breakEvent(block));
         BlockDropItemEvent event = drops(block, vanilla);
         listener.onDrops(event);
         return event;

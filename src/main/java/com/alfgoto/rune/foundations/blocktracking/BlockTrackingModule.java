@@ -2,6 +2,7 @@ package com.alfgoto.rune.foundations.blocktracking;
 
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.text.Text;
 import com.google.auto.service.AutoService;
@@ -17,6 +18,7 @@ public final class BlockTrackingModule implements RuneModule {
     public void enable(RuneContext ctx) {
         pdcTracker = new PdcBlockTracker(Text.NAMESPACE);
         BlockTracker tracker = ctx.provide(BlockTracker.class, pdcTracker);
+        ctx.get(Triggers.class).useTags(tracker::tags);
         ctx.listen(new BlockCacheListener(pdcTracker));
         ctx.listen(new BlockTrackingListener(tracker));
         SaplingPlanters planters = ctx.provide(SaplingPlanters.class, new SaplingPlanters(Text.NAMESPACE));

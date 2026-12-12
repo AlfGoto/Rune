@@ -16,8 +16,8 @@ class TripleLogsListenerTest extends DropTestBase {
 
     private BlockDropItemEvent chop(Block block, double chance, DoubleSupplier random) {
         hold(ToolKind.AXE, TripleLogsListener.ID, chance);
-        var listener = new TripleLogsListener(items, loadout, tracker, random);
-        listener.onBreak(breakEvent(block));
+        var listener = new TripleLogsListener(items, loadout, triggers, random);
+        triggers.onBlockBreak(breakEvent(block));
         BlockDropItemEvent event = drops(block, new ItemStack(Material.OAK_LOG, 1));
         listener.onDrops(event);
         return event;

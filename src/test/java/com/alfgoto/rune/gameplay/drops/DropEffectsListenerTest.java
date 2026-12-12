@@ -20,11 +20,12 @@ import org.junit.jupiter.api.Test;
 class DropEffectsListenerTest extends DropTestBase {
 
     private DropEffectsListener listener(DoubleSupplier random, Predicate<Block> custom) {
-        return new DropEffectsListener(items, loadout, new Smelting(), random, tracker, custom);
+        return new DropEffectsListener(items, loadout, new Smelting(), random, triggers, custom);
     }
 
     private List<String> mine(Block block, DoubleSupplier random, ItemStack... vanilla) {
         var listener = listener(random, b -> false);
+        triggers.onBlockBreak(breakEvent(block));
         listener.onBreak(breakEvent(block));
         BlockDropItemEvent event = drops(block, vanilla);
         listener.onDrops(event);

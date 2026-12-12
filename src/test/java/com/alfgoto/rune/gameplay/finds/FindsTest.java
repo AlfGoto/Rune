@@ -8,6 +8,7 @@ import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.triggers.BreakCause;
+import com.alfgoto.rune.foundations.triggers.BlockOrigin;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerEffects;
@@ -165,7 +166,7 @@ class FindsTest {
         registry.register(new FindDef("ancient_bone", 1, Set.of(Material.DIRT), Set.of()));
         FindChance chance = new FindChance(
                 plugin.context().get(ToolLoadout.class), plugin.context().get(PlayerEffects.class));
-        return new FindDropListener(registry, items, tracker, chance, () -> areaMultiplier);
+        return new FindDropListener(registry, items, chance, () -> areaMultiplier);
     }
 
     private long droppedBones() {
@@ -196,7 +197,7 @@ class FindsTest {
         registry.register(new FindDef("ancient_bone", 0.5, Set.of(Material.DIRT), Set.of()));
         FindChance chance = new FindChance(
                 plugin.context().get(ToolLoadout.class), plugin.context().get(PlayerEffects.class));
-        FindDropListener half = new FindDropListener(registry, items, tracker, chance, () -> 0.25);
+        FindDropListener half = new FindDropListener(registry, items, chance, () -> 0.25);
         for (int x = 0; x < 40; x++) {
             Block block = dirt(x);
             long before = droppedBones();
@@ -214,7 +215,7 @@ class FindsTest {
         registry.register(new FindDef("ancient_bone", 1, Set.of(Material.DIRT), Set.of(), true, Integer.MIN_VALUE, Integer.MAX_VALUE));
         FindChance chance = new FindChance(
                 plugin.context().get(ToolLoadout.class), plugin.context().get(PlayerEffects.class));
-        FindDropListener storm = new FindDropListener(registry, items, tracker, chance, () -> 0.25);
+        FindDropListener storm = new FindDropListener(registry, items, chance, () -> 0.25);
         world.setThundering(false);
         dig(storm, dirt(0), BreakCause.TOOL);
         assertEquals(0, droppedBones());
@@ -226,8 +227,9 @@ class FindsTest {
     @Test
     void aPlacedBlockGivesNoFind() {
         Block block = dirt(0);
-        tracker.add(block, BlockTag.PLACED);
-        dig(listener(0.25), block, BreakCause.TOOL);
+        BlockOrigin placed = new BlockOrigin(Set.of(BlockTag.PLACED), false);
+        listener(0.25).onBreak(
+                new RuneBlockBreakEvent(player, block, BreakCause.TOOL, new ItemStack(Material.AIR), placed));
         assertEquals(0, droppedBones());
     }
 

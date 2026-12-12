@@ -1,7 +1,6 @@
 package com.alfgoto.rune.content.items;
 
 import com.alfgoto.rune.content.jobs.CoreJobsModule;
-import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.blocktracking.BlockTrackingModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
@@ -67,7 +66,6 @@ public final class PannersShovelModule implements RuneModule {
         ctx.listen(new NuggetDropListener(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ToolLoadout.class),
-                ctx.get(BlockTracker.class),
                 () -> area,
                 () -> ThreadLocalRandom.current().nextDouble()));
     }
