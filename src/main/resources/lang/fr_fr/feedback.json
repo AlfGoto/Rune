@@ -5,8 +5,6 @@
   "rune.feedback.account_level_up": "Niveau de compte supérieur ! Vous êtes maintenant niveau de compte %s.",
   "rune.feedback.active_used": "%s utilisée. Recharge : %s s",
   "rune.feedback.no_revealed_ore": "Aucun minerai entouré à portée",
-  "rune.feedback.rhythm": "Cadence : %s/%s",
-  "rune.feedback.rhythm_lost": "Cadence perdue",
   "rune.feedback.active_cooldown": "%s se recharge : %s s",
   "rune.feedback.tree_dash_out_of_range": "Cette bûche est hors de portée (%s blocs)",
   "rune.feedback.ore_dash_none": "Regardez un minerai à moins de %s blocs",

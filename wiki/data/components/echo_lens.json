@@ -34,10 +34,6 @@
   },
   "usedBy": [
     {
-      "id": "abyssal_helm",
-      "name": "Abyssal Helm"
-    },
-    {
       "id": "dowsers_shovel",
       "name": "Dowser's Shovel"
     }

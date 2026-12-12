@@ -2,7 +2,7 @@
 import os, html, json
 from PIL import Image
 from pix import Pix, OUT, item, sheet
-import tools, components, armor
+import tools, components
 
 RCOL = {'common': '#FFFFFF', 'uncommon': '#55FF55', 'rare': '#55FFFF', 'epic': '#FF55FF', 'legendary': '#FFAA00',
         'relic': '#FFAA00', 'fused': '#FFAA00', 'vanilla': '#d0d0d0', 'component': '#d0d0d0'}
@@ -136,25 +136,6 @@ def build_all(outdir, urls=None):
     ts = [tile(n, components.COMPONENTS[n][0], 'component', n + '.png') for n in names]
     url = (urls or {}).get('Components', 'sheets/Components.png')
     boards['Components'] = board('Rune · Components', 'Shared crafting intermediates, <code>minecraft:item/generated</code>. Reinforced Handle (leather + iron cap), Reinforced Lining (leather, wool, rivets), Gem Setting (gold), Echo Lens (sculk glass, amethyst rim), Deep Core (deepslate + amethyst + diamond), Abyssal Plate (obsidian, crying obsidian, netherite rivets), Legendary Core (nether star + diamond).', [section('Components', '7 items', ts)], css, url, 1500, 700, legend=False)
-
-    # armor
-    for job, title in (('mining', 'Rune · Mining armor'), ('woodcutting', 'Rune · Woodcutting armor')):
-        names = ['vanilla_iron_chestplate'] + [armor.slug(n) for r in armor.RANKS for n in armor.NAMES[job][r]]
-        fname = 'Armor_' + job.title()
-        css = make_sheet(names, os.path.join(outdir, 'sheets', fname + '.png'))
-        secs = [section('Vanilla reference', '26.1 item art', [tile('vanilla_iron_chestplate', 'Iron Chestplate', 'vanilla', 'vanilla_iron_chestplate.png')])]
-        mats = armor.MINING if job == 'mining' else armor.WOODCUTTING
-        for r in armor.RANKS:
-            b, t, a = mats[r]
-            sub = f'base {b}' + (f', trim {t}' if t else '') + f', accent {a}'
-            secs.append(section(r.title(), sub, [tile(armor.slug(n), n, r, armor.slug(n) + '.png') for n in armor.NAMES[job][r]]))
-        url = (urls or {}).get(fname, f'sheets/{fname}.png')
-        intro = ('Icons on the vanilla 26.1 armor templates, recoloured per Rarity (Common leather · Uncommon chainmail · Rare iron + gold trim · '
-                 'Epic obsidian/dark oak + Abyssal accents · Legendary netherite/gold crown). ' +
-                 ('Mining motif: headlamp on the helmet (candle → lantern → gem → sea lantern → sculk), gem on the chest, knee studs.'
-                  if job == 'mining' else 'Woodcutting motif: leaf sprig on the helmet, bark line on the chest, Stag\'s Hooves with dark hoof toes.') +
-                 ' Worn layers (64×32) are in <code>equipment/humanoid[_leggings]/&lt;job&gt;_&lt;rarity&gt;.png</code>, one per set.')
-        boards[fname] = board(title, intro, secs, css, url, 1500, 2200)
 
     for k, v in boards.items():
         with open(os.path.join(outdir, 'project', k + '.dc.html'), 'w') as f:

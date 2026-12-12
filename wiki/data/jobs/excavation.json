@@ -623,31 +623,6 @@
       ]
     },
     {
-      "level": 3,
-      "unlocks": [
-        {
-          "id": "diggers_cap",
-          "kind": "recipe",
-          "name": "Digger's Cap"
-        },
-        {
-          "id": "diggers_vest",
-          "kind": "recipe",
-          "name": "Digger's Vest"
-        },
-        {
-          "id": "diggers_trousers",
-          "kind": "recipe",
-          "name": "Digger's Trousers"
-        },
-        {
-          "id": "diggers_boots",
-          "kind": "recipe",
-          "name": "Digger's Boots"
-        }
-      ]
-    },
-    {
       "level": 4,
       "unlocks": [
         {
@@ -669,31 +644,6 @@
           "id": "common",
           "kind": "milestone_cache",
           "name": "Common"
-        }
-      ]
-    },
-    {
-      "level": 7,
-      "unlocks": [
-        {
-          "id": "delvers_hood",
-          "kind": "recipe",
-          "name": "Delver's Hood"
-        },
-        {
-          "id": "delvers_jerkin",
-          "kind": "recipe",
-          "name": "Delver's Jerkin"
-        },
-        {
-          "id": "delvers_leggings",
-          "kind": "recipe",
-          "name": "Delver's Leggings"
-        },
-        {
-          "id": "delvers_boots",
-          "kind": "recipe",
-          "name": "Delver's Boots"
         }
       ]
     },
@@ -731,26 +681,6 @@
       "level": 12,
       "unlocks": [
         {
-          "id": "geologists_helm",
-          "kind": "recipe",
-          "name": "Geologist's Helm"
-        },
-        {
-          "id": "geologists_cuirass",
-          "kind": "recipe",
-          "name": "Geologist's Cuirass"
-        },
-        {
-          "id": "geologists_leggings",
-          "kind": "recipe",
-          "name": "Geologist's Leggings"
-        },
-        {
-          "id": "geologists_boots",
-          "kind": "recipe",
-          "name": "Geologist's Boots"
-        },
-        {
           "id": "panners_shovel",
           "kind": "recipe",
           "name": "Panner's Shovel"
@@ -774,26 +704,6 @@
           "id": "sappers_shovel",
           "kind": "recipe",
           "name": "Sapper's Shovel"
-        },
-        {
-          "id": "telluric_helm",
-          "kind": "recipe",
-          "name": "Telluric Helm"
-        },
-        {
-          "id": "telluric_cuirass",
-          "kind": "recipe",
-          "name": "Telluric Cuirass"
-        },
-        {
-          "id": "telluric_leggings",
-          "kind": "recipe",
-          "name": "Telluric Leggings"
-        },
-        {
-          "id": "telluric_boots",
-          "kind": "recipe",
-          "name": "Telluric Boots"
         }
       ]
     },
@@ -845,11 +755,6 @@
     {
       "level": 30,
       "unlocks": [
-        {
-          "id": "heart_of_the_earth",
-          "kind": "blueprint",
-          "name": "Heart of the Earth"
-        },
         {
           "id": "epic",
           "kind": "milestone_cache",

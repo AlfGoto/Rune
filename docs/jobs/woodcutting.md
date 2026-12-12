@@ -21,7 +21,7 @@ Woodcutting Runes have descriptions too (EN + FR, one per Rune, checked by a tes
 - Account Rate: **0.8**.
 
 ### Felled Tree
-A tree is felled when the player breaks the last natural log of its trunk (the logs of the same wood type connected to the one they broke). The first break scans the whole connected trunk (not only at or above the broken log) and starts an in-memory felling session with those log positions. Each break removes its log; logs that are gone for another reason (fire, explosions, other players) are dropped too. The tree is felled, exactly once, when no log is left, in any break order. Sessions last 30 minutes and track up to 200 logs. Cutting only the top does not fell the tree. Everything that says "per tree" (Rhythm, Verdant axe, Replant, Motherroot, tree Quests) counts Felled Trees (except Reforestation: it counts trees grown from saplings).
+A tree is felled when the player breaks the last natural log of its trunk (the logs of the same wood type connected to the one they broke). The first break scans the whole connected trunk (not only at or above the broken log) and starts an in-memory felling session with those log positions. Each break removes its log; logs that are gone for another reason (fire, explosions, other players) are dropped too. The tree is felled, exactly once, when no log is left, in any break order. Sessions last 30 minutes and track up to 200 logs. Cutting only the top does not fell the tree. Everything that says "per tree" (Verdant axe, Replant, Motherroot, tree Quests) counts Felled Trees (except Reforestation: it counts trees grown from saplings).
 
 ## Job XP per block
 
@@ -169,35 +169,8 @@ Generic Mining Runes already fit axes: Haste, Sturdy, Fortune (+1 log / leaf dro
 
 **Great Fell build notes** (#87; `content.runes.GreatFellModule` + `TreeScan.scanForest`, config `runes.great_fell`: base 6, per-rank 3, max-rank 3 → radius 6 / 9 / 12; cooldown 60, cooldown-per-rank −20 → 60 / 40 / 20 s, shortened after the first test; `tree-cap` 200 blocks per tree; `max-blocks` 600 per use): Legendary, Active, axe only. Every natural log within the radius (a sphere around the player) starts a tree. Each tree is felled whole, from its lowest connected log, canopy included (same canopy rules as Treefeller), even where it reaches past the radius. Trees closest to the player go first, until `max-blocks` is reached. The blocks go through `MultiBreak` (full XP, Cache roll, durability per block, stops when the axe is Broken). Felled Tree counts through the log scan. On use: a wood-break and a wither-break sound, sweep and leaf particles around the player, and a ring of cloud particles at the radius. No tree in range: the action bar says "No tree within N blocks" (`rune.feedback.great_fell_none`), no cooldown.
 
-## Woodcutting armor ("Rhythm")
-**Rhythm** (FR: Cadence): each Felled Tree adds one charge, max 10; all charges reset after 30 s without felling a tree. Each piece's Trait scales from 0% (no charge) to 100% (10 charges). Protection follows vanilla by Rarity, overridable. Capacity fixed (no Mastery).
-
-Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
-
-| Slot | Trait | Common | Uncommon | Rare | Epic | Legendary |
-|---|---|---|---|---|---|---|
-| Helmet | Chopping speed | Lumberjack's Cap / Bonnet de bûcheron | Feller's Hood / Capuche d'élagueur | Sylvan Helm / Heaume sylvestre | Heartwood Helm / Heaume de cœur-de-bois | Crown of the Grove / Couronne du Bosquet |
-| Chestplate | Damage reduction | Lumberjack's Vest / Veste de bûcheron | Feller's Jerkin / Gilet d'élagueur | Sylvan Cuirass / Cuirasse sylvestre | Heartwood Cuirass / Cuirasse de cœur-de-bois | Elder's Bark / Écorce de l'Ancien |
-| Leggings | Move speed | Lumberjack's Trousers / Pantalon de bûcheron | Feller's Leggings / Jambières d'élagueur | Sylvan Leggings / Jambières sylvestres | Heartwood Leggings / Jambières de cœur-de-bois | Treetop Stride / Foulée de la Canopée |
-| Boots | Jump strength + less fall damage | Lumberjack's Boots / Bottes de bûcheron | Feller's Boots / Bottes d'élagueur | Sylvan Boots / Bottes sylvestres | Heartwood Boots / Bottes de cœur-de-bois | Stag's Hooves / Sabots du Cerf |
-
-### Armor recipes
-Each piece above Common consumes the previous one (Upgrade). Uncommon adds a Reinforced Lining, Rare a Gem Setting, Legendary a Legendary Core + 2 netherite blocks.
-
-| Slot | Common | Uncommon | Rare | Epic | Legendary |
-|---|---|---|---|---|---|
-| Helmet | 4 leather + 1 oak leaves | + 2 iron ingots + 1 shears | + 2 diamonds + 1 spyglass | + Abyssal Plate + 2 diamond blocks + 1 creaking heart | + 1 beacon + 1 enchanted golden apple |
-| Chestplate | 6 leather + 2 stripped oak logs | + 4 iron ingots | + 3 diamonds + 2 resin blocks | + 2 Abyssal Plates + 2 diamond blocks + 1 totem of undying | + 2 beacons + 1 heart of the sea |
-| Leggings | 5 leather + 2 string | + 3 iron ingots + 1 rabbit's foot | + 2 diamonds + 2 breeze rods | + Abyssal Plate + 2 diamond blocks + 1 ominous trial key | + 1 beacon + 1 heavy core |
-| Boots | 4 leather + 2 feathers | + 2 iron ingots + 1 slime block | + 2 diamonds + 1 rabbit's foot | + Abyssal Plate + 2 diamond blocks + 2 phantom membranes | + 1 beacon + 1 sniffer egg |
-
-### Legendary armor Blueprints
-| Piece | Blueprint source |
-|---|---|
-| Crown of the Grove | Abandoned Camp hidden chest (Woodcutting 20+) |
-| Elder's Bark | Guaranteed at Woodcutting Level 30 |
-| Treetop Stride | Woodcutting Quest reward, odds by Quest Tier (high Tiers most), very rare, never from a Cache |
-| Stag's Hooves | Woodland Mansion chests |
+## Woodcutting armor: removed in 1.1 (D6)
+The 20 pieces (Lumberjack's, Feller's, Sylvan, Heartwood, and the 4 Legendary pieces with their Blueprints) and **Rhythm** (charges, Scale, action-bar feedback) are deleted. New armor comes as the rarity lines of D7 and D8 (`docs/rework-1.1.md`).
 
 ## Woodcutting Quests
 Quest Types at launch:
@@ -210,6 +183,6 @@ Quest Types at launch:
 | Tool | "Fell 20 trees with an Orchard Axe" |
 | Reforestation | "Grow 25 trees from saplings" (only successful growths count; bone meal counts ×1, see `design-decisions.md`) |
 
-Quest Tier (Common → Legendary) multiplies the objective (×1 / ×1.5 / ×2 / ×3 / ×5) and improves the rewards; see `design-decisions.md`. Legendary-tier Woodcutting Quests can, ultra-rarely, reward axe Relics; high Tiers can reward the Treetop Stride Blueprint.
+Quest Tier (Common → Legendary) multiplies the objective (×1 / ×1.5 / ×2 / ×3 / ×5) and improves the rewards; see `design-decisions.md`. Legendary-tier Woodcutting Quests can, ultra-rarely, reward axe Relics.
 
-Later: Challenge ("fell a giant dark oak in under 10 s"), Rhythm ("reach 10 Rhythm charges", high Tiers only).
+Later: Challenge ("fell a giant dark oak in under 10 s").

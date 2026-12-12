@@ -5,7 +5,7 @@
     MC_ASSETS=/path/to/extracted/26.x/assets/minecraft/textures python3 tools/texture-gen/export_all.py
 
 MC_ASSETS is only needed for the menu backgrounds (gui.py starts from vanilla gui/container/generic_54.png).
-Items, armor icons and worn armor layers come from v3/ (tools.py, components.py, armor.py).
+Items come from v3/ (tools.py, components.py, ...).
 Writes PNGs, item definitions, models and equipment definitions under src/main/resources/pack/assets/rune/
 and appends any missing line to src/main/resources/pack/files.txt.
 
@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(HERE, 'v3'))
 import blueprints  # noqa: E402  (v3, needs no vanilla assets)
 if sys.argv[1:] not in (['blueprints'], ['blocks']):
     import gui  # noqa: E402  (v2 kit/pix: menus)
-    import tools, components, finds, items, armor, runes, caches, icons, menus, relic_animations  # noqa: E402  (v3)
+    import tools, components, finds, items, runes, caches, icons, menus, relic_animations  # noqa: E402  (v3)
 
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', 'src', 'main', 'resources', 'pack'))
 PACK = os.path.join(ROOT, 'assets', 'rune')
@@ -255,22 +255,6 @@ def main():
     # plain Rune items (v3 items.py: Everflow Bucket)
     for key, draw in items.ITEMS.items():
         lines += item_files(key, draw().im, 'minecraft:item/generated')
-    # armor icons + one equipment asset per set
-    for job in armor.JOBS:
-        for rank in armor.RANKS:
-            for i, slot in enumerate(armor.SLOTS):
-                key = armor.slug(armor.NAMES[job][rank][i])
-                lines += item_files(key, armor.build_icon(job, rank, slot).im, 'minecraft:item/generated')
-            l1, l2 = armor.build_layers(job, rank)
-            set_key = '%s_%s' % (job, rank)
-            l1.save(os.path.join(PACK, 'textures', 'entity', 'equipment', 'humanoid', set_key + '.png'))
-            l2.save(os.path.join(PACK, 'textures', 'entity', 'equipment', 'humanoid_leggings', set_key + '.png'))
-            write_json(os.path.join(PACK, 'equipment', set_key + '.json'),
-                       {"layers": {"humanoid": [{"texture": "rune:" + set_key}],
-                                   "humanoid_leggings": [{"texture": "rune:" + set_key}]}})
-            lines += ['assets/rune/equipment/%s.json' % set_key,
-                      'assets/rune/textures/entity/equipment/humanoid/%s.png' % set_key,
-                      'assets/rune/textures/entity/equipment/humanoid_leggings/%s.png' % set_key]
     # Runes, Rune Caches, Rune Codex (v3 runes.py, caches.py)
     lines += rune_files()
     lines += icon_files()

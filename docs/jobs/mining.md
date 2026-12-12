@@ -220,51 +220,8 @@ Generic effects fit pickaxe, axe and shovel; cave/ore effects are pickaxe-only.
   - Common rules: the window ends after `armed-seconds` (3) or when the player leaves. A block that is not a pickaxe block (dirt, wood) or a tool without the Rune does not blast, and costs nothing. The blast takes only **breakable pickaxe blocks** (`Tag.MINEABLE_PICKAXE`, not air, not bedrock): stone, ores, but not dirt or logs. Each block goes through the shared multi-block break (`MultiBreak`): full XP, Cache roll, drops, Fortune/Smelt and durability per block. Blocks broken by a blast never start another blast or a Veinminer. Blocks that Block Tracking remembers are broken too (they give 0 XP anyway).
 - Silk-touched ore gives normal XP when first broken; once placed it gives 0.
 
-## Mining armor ("deeper = stronger")
-Each piece's Trait scales with depth; each piece has its own scale, default linear from Y 64 (0%) to Y −64 (100%). Protection follows vanilla by Rarity (Common ≈ leather, Uncommon ≈ chainmail, Rare ≈ iron, Epic ≈ diamond, Legendary ≈ netherite), overridable per piece. Capacity fixed (no Mastery).
-
-Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
-
-**Built so far (Common to Epic):** the 16 pieces (`miners_*`, `cavers_*` / `reinforced_chestplate`, `drillers_helm` / `drillers_cuirass` / `drillers_leggings` / `drillers_boots`, `abyssal_helm` / `abyssal_cuirass` / `abyssal_leggings` / `abyssal_boots`) with their recipes (Mining 3, 7, 12, 18). Each piece consumes the piece of the previous Rarity (an Upgrade). **Legendary pieces built (2026-11-28, #83):** Crown of the Depths, Heart of the Mountain, Roots of the World, Step of the Chasm (FR: Couronne des Profondeurs, Cœur de la Montagne, Racines du Monde, Pas du Gouffre). Each is a Blueprint recipe (`CoreBlueprintsModule`) that consumes the Epic piece. Grids are small calls by Claude, can be tuned later (N netherite block, C Legendary Core, B beacon): Crown `NWN / HCB` (W wither skeleton skull, H Abyssal Helm); Heart `NEN / BCB / _H_` (E emerald block, H Abyssal Cuirass); Roots `NRN / LCB / R__` (R mangrove roots, L Abyssal Leggings); Step `NYN / FCB` (Y honey block, F Abyssal Boots). Blueprint sources wired: **Crown** = Ancient City chests (config `structure-loot`, already there), **Heart** = Mining Level 30 (config `blueprints.milestones`, already there). **Roots** = Legendary-tier Mining Quest (config `structure-loot`, `rune:quests/mining`, 2%, Mining 25), **Step** = Trial Chambers Ominous Vault (config `structure-loot`, 1.5%, Mining 20); both wired in config (2026-11-29). Backfill of the Mining 30 milestone for players already past it is not built. Grid layouts (decided by Alfred, 2026-11-22, final for now, can be tuned later): the ones in `CoreCraftingModule`. The unlock levels (3, 7, 12, 18) are literals there; moving them to config is a separate change. The depth scale is `gameplay.items.DepthScale`, with `armor.depth.top-y` / `bottom-y` in config (64 / −64). **The Trait effects (light, damage reduction, sneak speed, fall damage) and their maximum values are not built:** the pieces only carry a Trait id (`mining_light_radius`, `mining_damage_reduction`, `mining_sneak_speed`, `mining_fall_reduction`). Each piece has its inventory icon (textures v3). The worn look (`equipment/mining_<rarity>.json`) exists in the pack but is not wired: pieces still show as leather when worn. Woodcutting armor icons exist but the pieces are not registered yet.
-
-| Slot | Trait | Common | Uncommon | Rare | Epic | Legendary |
-|---|---|---|---|---|---|---|
-| Helmet | Light radius | Miner's Helmet | Caver's Helmet | Driller's Helm | Abyssal Helm | Crown of the Depths |
-| Chestplate | Damage reduction | Miner's Vest | Reinforced Chestplate | Driller's Cuirass | Abyssal Cuirass | Heart of the Mountain |
-| Leggings | Mining speed while sneaking | Miner's Trousers | Caver's Leggings | Driller's Leggings | Abyssal Leggings | Roots of the World |
-| Boots | Fall damage reduction | Miner's Boots | Caver's Boots | Driller's Boots | Abyssal Boots | Step of the Chasm |
-
-### Armor recipes
-| Piece | Recipe |
-|---|---|
-| Miner's Helmet | 4 leather + 1 candle |
-| Caver's Helmet | Miner's Helmet + 3 copper ingots + 1 lantern + Reinforced Lining |
-| Driller's Helm | Caver's Helmet + 2 diamonds + 1 soul lantern + Gem Setting |
-| Abyssal Helm | Driller's Helm + Abyssal Plate + Echo Lens + 2 diamond blocks + 1 sea lantern |
-| Crown of the Depths | Abyssal Helm + Legendary Core + 1 beacon + 2 netherite blocks + 1 wither skeleton skull |
-| Miner's Vest | 6 leather + 2 copper ingots |
-| Reinforced Chestplate | Miner's Vest + 4 iron ingots + Reinforced Lining |
-| Driller's Cuirass | Reinforced Chestplate + 3 diamonds + 1 shield + Gem Setting |
-| Abyssal Cuirass | Driller's Cuirass + 2 Abyssal Plates + Deep Core + 2 diamond blocks |
-| Heart of the Mountain | Abyssal Cuirass + Legendary Core + 2 beacons + 2 netherite blocks + 1 emerald block |
-| Miner's Trousers | 5 leather + 2 string |
-| Caver's Leggings | Miner's Trousers + 3 iron ingots + 1 piston + Reinforced Lining |
-| Driller's Leggings | Caver's Leggings + 2 diamonds + 2 redstone blocks + Gem Setting |
-| Abyssal Leggings | Driller's Leggings + Abyssal Plate + Deep Core + 2 diamond blocks |
-| Roots of the World | Abyssal Leggings + Legendary Core + 1 beacon + 2 netherite blocks + 2 mangrove roots |
-| Miner's Boots | 4 leather + 1 wool |
-| Caver's Boots | Miner's Boots + 2 iron ingots + 1 slime block + Reinforced Lining |
-| Driller's Boots | Caver's Boots + 2 diamonds + 2 feathers + 1 phantom membrane + Gem Setting |
-| Abyssal Boots | Driller's Boots + Abyssal Plate + 2 phantom membranes + 2 diamond blocks |
-| Step of the Chasm | Abyssal Boots + Legendary Core + 1 beacon + 2 netherite blocks + 1 honey block |
-
-### Legendary armor Blueprints
-| Piece | Blueprint source |
-|---|---|
-| Crown of the Depths | Ancient City chests (Mining 20+) |
-| Heart of the Mountain | Guaranteed at Mining Level 30 |
-| Roots of the World | Legendary-tier Mining Quest reward |
-| Step of the Chasm | Trial Chambers Ominous Vault |
+## Mining armor: removed in 1.1 (D6)
+The 20 pieces (Miner's, Caver's, Driller's, Abyssal, and the 4 Legendary pieces with their Blueprints) and depth scaling are deleted. New armor comes as the rarity lines of D7 and D8 (`docs/rework-1.1.md`). The generic Rune Armor framework stays.
 
 ## Mining Quests
 Quest Types at launch: Collect ("mine 20 iron"), Place ("mine 50 blocks in a Mineshaft"), Depth ("mine 10 ores below Y −32"), Tool ("mine 100 blocks with a Coal Pickaxe"). Each is drawn at a Quest Tier (see `design-decisions.md`). Later: Challenge ("without placing torches", timed). Legendary-tier Mining Quests can, ultra-rarely, reward pickaxe Relics; Legendary-tier Quests can reward the Roots of the World Blueprint.

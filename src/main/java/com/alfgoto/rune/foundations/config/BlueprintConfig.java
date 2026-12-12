@@ -28,9 +28,7 @@ public record BlueprintConfig(List<Milestone> milestones) {
                 new Milestone("mining", 22, "briseroc"),
                 new Milestone("woodcutting", 22, "elder_axe"),
                 new Milestone("excavation", 22, "telluric_spade"),
-                new Milestone("farming", 22, "horn_of_plenty"),
-                new Milestone("mining", 30, "heart_of_the_mountain"),
-                new Milestone("woodcutting", 30, "elders_bark")));
+                new Milestone("farming", 22, "horn_of_plenty")));
     }
 
     /** Reads {@code blueprints.milestones}: Job id, then Job Level, then Blueprint id. */

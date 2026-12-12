@@ -207,6 +207,5 @@ class StructureLootTest {
         var entries = StructureLootConfig.load(yaml, Logger.getAnonymousLogger()).entries();
         assertTrue(entries.contains(new Entry("rune:quests/farming", false, "harvest_moon", 0.01, "farming", 25)));
         assertTrue(entries.contains(new Entry("rune:quests/farming", false, "verdant_heart", 0.01, "farming", 25)));
-        assertTrue(entries.contains(new Entry("rune:quests/farming", true, "meadow_stride", 0.02, "farming", 25)));
     }
 }

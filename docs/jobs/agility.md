@@ -21,7 +21,7 @@ _Avoid_: Parkour, Travel, Traversal
 - **Gear: no tool.** Agility has a Rune Armor set and **Rune Elytras** (named elytras with Rarity, Trait, Rune slots and Capacity, like other Rune gear). A Rune Elytra takes the chest slot, so it replaces the chestplate, as in vanilla.
 - **Vanilla elytras** stay usable with no Capacity and no Runes (like vanilla wooden tools). They are not Locked Gear.
 - **Getting Rune Elytras:** their recipes can unlock before the End (low Agility levels are fine), but every Rune Elytra is made from an elytra, so in practice the player needs the End first.
-- **Armor set mechanic: Momentum-like charge, "Élan"** (EN name to choose). Builds up while the player keeps moving without stopping; empties when they stop or take a hit. Each piece's Trait scales with it (like Rhythm for Woodcutting). Name must not clash with the existing Momentum Trait (axes/pickaxes).
+- **Armor set mechanic: Momentum-like charge, "Élan"** (EN name to choose). Builds up while the player keeps moving without stopping; empties when they stop or take a hit. Each piece's Trait scales with it (like the removed Rhythm armor, D6; 1.1 armor goes by rarity lines instead, D7). Name must not clash with the existing Momentum Trait (axes/pickaxes).
 - **Swiftness and Double Jump become Agility Runes** (they were general player Runes in `../player-runes.md`). They now come mostly from Agility Caches. Issue #296 must be adjusted.
 
 ## Open points

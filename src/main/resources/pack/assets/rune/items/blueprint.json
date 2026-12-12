@@ -19,62 +19,6 @@
         }
       },
       {
-        "when": "heart_of_the_mountain",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/heart_of_the_mountain"
-        }
-      },
-      {
-        "when": "elders_bark",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/elders_bark"
-        }
-      },
-      {
-        "when": "crown_of_the_depths",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/crown_of_the_depths"
-        }
-      },
-      {
-        "when": "stags_hooves",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/stags_hooves"
-        }
-      },
-      {
-        "when": "roots_of_the_world",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/roots_of_the_world"
-        }
-      },
-      {
-        "when": "treetop_stride",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/treetop_stride"
-        }
-      },
-      {
-        "when": "step_of_the_chasm",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/step_of_the_chasm"
-        }
-      },
-      {
-        "when": "crown_of_the_grove",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/crown_of_the_grove"
-        }
-      },
-      {
         "when": "telluric_spade",
         "model": {
           "type": "minecraft:model",
@@ -89,66 +33,10 @@
         }
       },
       {
-        "when": "crown_of_the_deep_earth",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/crown_of_the_deep_earth"
-        }
-      },
-      {
-        "when": "heart_of_the_earth",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/heart_of_the_earth"
-        }
-      },
-      {
-        "when": "dune_stride",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/dune_stride"
-        }
-      },
-      {
-        "when": "sand_step",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/sand_step"
-        }
-      },
-      {
         "when": "horn_of_plenty",
         "model": {
           "type": "minecraft:model",
           "model": "rune:item/blueprint/horn_of_plenty"
-        }
-      },
-      {
-        "when": "crown_of_plenty",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/crown_of_plenty"
-        }
-      },
-      {
-        "when": "mantle_of_the_harvest",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/mantle_of_the_harvest"
-        }
-      },
-      {
-        "when": "meadow_stride",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/meadow_stride"
-        }
-      },
-      {
-        "when": "furrow_step",
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/blueprint/furrow_step"
         }
       }
     ],

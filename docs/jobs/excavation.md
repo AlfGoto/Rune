@@ -51,7 +51,6 @@ Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in
 - `find_chance` Effect (`FindChance.ID`): a percent that stacks (Stacking) from the tool, the worn armor and the player. 50 = ×1.5. The Prospector's Shovel binds it (config `traits.prospectors_shovel.find_chance_percent` = 50). The Prospector Rune binds it too (+15% per Rank, config `runes.prospector`); both add up.
 - Creative breaks give no Find. Placed blocks and fluid-made blocks never roll. Blocks broken with `BreakCause.EFFECT` (through `MultiBreak`) use the area multiplier.
 - Drop: the item with a sound (orb pickup) and a particle (end rod).
-- Picking a Find up fires `FindPickupEvent` (player, Find id) for the Trove armor.
 
 ## Rune Caches from digging
 Same rule as every gathering Job: drop chance per block = `XP × 0.05%` (dirt ≈ 1/6,700, clay 0.15%, brushed suspicious block 1.25%). Contents: 60% Excavation Runes, 40% general passive Runes.
@@ -139,7 +138,7 @@ Full XP and a Cache roll on every block. Sneaking digs one block (decision #310)
 
 **Sapper's Shovel (built, config `traits.sappers_shovel`)**: Epic, diamond tier, Capacity 14 +3 (17). Trait: Sturdy 95% (`sturdy_percent`, nearly unbreakable) and 20% slower (`slower_percent`), same numbers as the Heartwood Axe. Excavation 18. Recipe is an Upgrade (it keeps the Ironbound Shovel's Runes), grid `DPD` / `TSP` (2 diamond blocks, 2 Abyssal Plates, totem of undying, Ironbound Shovel).
 
-**Telluric Spade (built, `TelluricSpadeModule`, `SkyRepair`, `FindDropListener`; config `traits.telluric_spade`)**: Legendary, diamond tier, Capacity 18. Trait: the Sapper's Sturdy 95% (no slowness), `triple_find_percent` 40 (a Find drops as a stack of 3; one roll per Find, one Trove charge), `speed` 20 (+20% digging, always on), `repair_per_second` 2 (once a second while held, unbroken, in daylight of a day-cycle world, no thunderstorm, nothing above the head; leaves count as cover). Blueprint given at Excavation Level 22 (`blueprints.milestones.excavation`). Recipe (Upgrade, keeps the Sapper's Shovel's Runes), grid `NBN` / `CSB` / ` H ` (2 netherite blocks, 2 beacons, Legendary Core, Sapper's Shovel, heart of the sea). Test: `/rune give blueprint telluric_spade`.
+**Telluric Spade (built, `TelluricSpadeModule`, `SkyRepair`, `FindDropListener`; config `traits.telluric_spade`)**: Legendary, diamond tier, Capacity 18. Trait: the Sapper's Sturdy 95% (no slowness), `triple_find_percent` 40 (a Find drops as a stack of 3; one roll per Find), `speed` 20 (+20% digging, always on), `repair_per_second` 2 (once a second while held, unbroken, in daylight of a day-cycle world, no thunderstorm, nothing above the head; leaves count as cover). Blueprint given at Excavation Level 22 (`blueprints.milestones.excavation`). Recipe (Upgrade, keeps the Sapper's Shovel's Runes), grid `NBN` / `CSB` / ` H ` (2 netherite blocks, 2 beacons, Legendary Core, Sapper's Shovel, heart of the sea). Test: `/rune give blueprint telluric_spade`.
 
 **Sirocco Shovel (built, config `tools.momentum`, shared with the Redstone Pickaxe and Breeze Axe)**: Rare, diamond tier, Capacity 10 −2 (8). Haste rises +5% per block in a row (any block), up to +50% at 10 blocks; 2 s without a break resets it. Excavation 11. Recipe is an Upgrade (it keeps the Copper Shovel's Runes), grid `BBB` / `DSG` (3 breeze rods, diamond, Copper Shovel, Gem Setting).
 
@@ -188,38 +187,8 @@ The Affinity Runes were removed in 1.1 (D3). The Places stay: **Beach** (beach, 
 
 Tunnel and Great Dig follow "sneaking mines one block" and the ×0.25 Find roll for area blocks.
 
-## Excavation armor ("Trove")
-**Trove** (FR: **Trésor**; renamed from "Vein" on Alfred's request: Vein sounds like Mining): each Find picked up adds one charge, max 10; all charges reset after 60 s without a Find (longer than Rhythm because Finds are rare). Each piece's Trait scales from 0% (no charge) to 100% (10 charges). Protection follows vanilla by Rarity, overridable. Capacity fixed (no Mastery). Only a Find that comes from a dig (the dropped item is tagged `rune:find_natural`) gives a charge. A Find thrown by any player (so two players cannot pass one back and forth), a Find the player dropped, got back from their own death drop, or got out of a dispenser or dropper gives none (no drop-and-pickup loop). The English name is a working name.
-
-Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
-
-**Built so far (#359): the Trove mechanic and the four Common pieces.**
-- Code: `gameplay.finds.Trove` (charges, 60 s reset, in memory), `TroveListener` (one charge per `FindPickupEvent`), `TroveScale` (`trove` Scale), `TroveArmorListener` (effects), `TroveChangeEvent`. Items in `content.items.ExcavationArmorModule`, recipes in `content.crafting.ExcavationArmorCraftingModule`, action bar in `visuals.feedback.TroveFeedback` (shown only while wearing Trove gear).
-- Config `armor.trove`: `max-charges` 10, `reset-seconds` 60, and per Trait the value at full charges by Rarity (`dig-speed`, `damage-reduction`, `move-speed`, `jump`, `fall-reduction`). Common starting values: 15% digging speed (shovel blocks), 8% less damage, 8% move speed, 10% jump, 20% less fall damage. Higher Rarities are filled in config for later tickets.
-- Common recipes (Excavation 3, no Find, small decision): Cap `LFL`/`L L` (4 leather + 1 flint); Vest `L L`/`CLC`/`LLL` (6 leather + 2 clay balls); Trousers `LLL`/`L L`/`S S` (5 leather + 2 string); Boots `L L`/`L L`/`F F` (4 leather + 2 flint).
-- **Uncommon (#360):** Delver's Hood, Jerkin, Leggings, Boots, unlocked at Excavation 7. Each is an Upgrade, one row `CFR` (small decision): the Common piece + a Find + a Reinforced Lining. Finds: Ancient Bone (Hood), Truffle (Jerkin), Raw Nugget (Leggings), Seashell (Boots). Trait numbers: `armor.trove` Uncommon column.
-- **Rare (#361):** Geologist's Helm, Cuirass, Leggings, Boots, unlocked at Excavation 12. Each is an Upgrade, one row `CFG` (small decision): the Uncommon piece + a Find + a Gem Setting. Finds: Amber (Helm), Fulgurite (Cuirass), Frost Crystal (Leggings), Fossil (Boots). Trait numbers: `armor.trove` Rare column.
-- **Epic (#362):** Telluric Helm, Cuirass, Leggings, Boots, unlocked at Excavation 18. Each is an Upgrade, grid `XCX` / `P  ` (small decision): the Rare piece (C) + an Abyssal Plate (P) + 2 diamond blocks (X). No Find. Trait numbers: `armor.trove` Epic column.
-- Armor protection and Capacity follow `armor.*` by Rarity (leather for Common).
-
-| Slot | Trait | Common | Uncommon | Rare | Epic | Legendary |
-|---|---|---|---|---|---|---|
-| Helmet | Digging speed | Digger's Cap / Casque de terrassier | Delver's Hood / Capuche de fouilleur | Geologist's Helm / Heaume de géologue | Telluric Helm / Heaume tellurique | Crown of the Deep Earth / Couronne des Profondeurs de la Terre |
-| Chestplate | Damage reduction | Digger's Vest / Veste de terrassier | Delver's Jerkin / Gilet de fouilleur | Geologist's Cuirass / Cuirasse de géologue | Telluric Cuirass / Cuirasse tellurique | Heart of the Earth / Cœur de la Terre |
-| Leggings | Move speed | Digger's Trousers / Pantalon de terrassier | Delver's Leggings / Jambières de fouilleur | Geologist's Leggings / Jambières de géologue | Telluric Leggings / Jambières telluriques | Dune Stride / Foulée des Dunes |
-| Boots | Jump height + less fall damage | Digger's Boots / Bottes de terrassier | Delver's Boots / Bottes de fouilleur | Geologist's Boots / Bottes de géologue | Telluric Boots / Bottes telluriques | Sand Step / Pas du Sable |
-
-Armor recipes: each piece above Common consumes the previous one (Upgrade). Uncommon adds a Reinforced Lining, Rare a Gem Setting, Epic an Abyssal Plate + 2 diamond blocks, Legendary a Legendary Core + 2 netherite blocks, plus one Find per piece. Finds per piece: Uncommon = Ancient Bone (helmet), Truffle (chestplate), Raw Nugget (leggings), Seashell (boots); Rare = Amber (helmet), Fulgurite (chestplate), Frost Crystal (leggings), Fossil (boots). Epic uses no Find. Legendary uses one Find per piece (decided by Alfred in #363): Fossil (helmet), Crystallized Soul (chestplate), Fulgurite (leggings), Seashell (boots; Find choice is a small decision).
-
-**Legendary (#363):** Crown of the Deep Earth, Heart of the Earth, Dune Stride, Sand Step (ids `crown_of_the_deep_earth`, `heart_of_the_earth`, `dune_stride`, `sand_step`; same ids as their Blueprints and recipes). Each is a Blueprint recipe, grid `NPN` / `CF ` (small decision): the Epic piece (P) + a Legendary Core (C) + 2 netherite blocks (N) + its Find (F). Trait numbers: `armor.trove` Legendary column (70% / 25% / 25% / 35% and 80%). Sources: Crown = desert pyramid chests (3%, Excavation 20+), Sand Step = ocean ruin chests (small 2%, big 4%, Excavation 20+), Heart = guaranteed Excavation 30 (config `blueprints.milestones`, also given on join to players already past 30), Dune Stride = Legendary-tier Excavation Quests (2%, config `structure-loot`, table `rune:quests/excavation`, Excavation 25+; #365).
-
-### Legendary armor Blueprints
-| Piece | Blueprint source |
-|---|---|
-| Crown of the Deep Earth | Desert pyramid chests (Excavation 20+) |
-| Heart of the Earth | Guaranteed at Excavation Level 30 |
-| Dune Stride | Legendary-tier Excavation Quest reward, 2% (Excavation 25+) |
-| Sand Step | Ocean ruin chests |
+## Excavation armor: removed in 1.1 (D6)
+The 20 pieces (Digger's, Delver's, Geologist's, Telluric, and the 4 Legendary pieces with their Blueprints) and **Trove** (charges, Scale, action-bar feedback, `FindPickupEvent`) are deleted. Finds and the Find engine stay. New armor comes as the rarity lines of D7 and D8 (`docs/rework-1.1.md`).
 
 ## Excavation Quests
 Quest Types at launch (the Tier multiplies the objective, see `design-decisions.md`):
@@ -233,7 +202,7 @@ Quest Types at launch (the Tier multiplies the objective, see `design-decisions.
 
 **Built (`ExcavationQuestsModule`, ids `dig_collect`, `dig_place`, `dig_variety`, `dig_tool`).** Base sizes 200 / 100 / 6 / 300. Collect counts sand and red sand. Place counts the Desert Place (desert + badlands biomes): the dug block OR the player must be inside it (same rule as Mining). Variety counts each block type once per Quest. Tool counts the Copper Shovel. Only natural blocks count (full Excavation XP), like every block Quest.
 
-No archaeology Quest (it is only a bonus) and no Find Quest. Later: Challenge ("without leaving the desert"). Legendary-tier Excavation Quests can, ultra-rarely, reward Relics and the Dune Stride Blueprint.
+No archaeology Quest (it is only a bonus) and no Find Quest. Later: Challenge ("without leaving the desert"). Legendary-tier Excavation Quests can, ultra-rarely, reward Relics.
 
 ## Open points
-- None left from the grilling session; numbers are starting values for playtests. English name of the armor charge (Trove) is a working name.
+- None left from the grilling session; numbers are starting values for playtests.

@@ -83,7 +83,7 @@ _lit('soul', '1f5c63', '3ea0a8', '7fdbe0', 'c8f6f8')
 _lit('candle', 'b08a2a', 'e6c04a', 'f7df85', 'ffe9a8')
 _lit('flame', 'c24a10', 'f08020', 'ffc040', 'fff0a0')
 
-# -- earth & Excavation (shovels, Finds, Trove armor) ---------------------------
+# -- earth & Excavation (shovels, Finds) ---------------------------
 _b('sand', 'sand', lo=0.0, hi=1.0, skip_dark=0.0)
 _b('red_sand', 'red_sand', lo=0.0, hi=1.0, skip_dark=0.0)
 _b('dirt', 'dirt', lo=0.0, hi=0.7, skip_dark=0.0)
@@ -102,7 +102,7 @@ _i('bone_item', 'bone', lo=0.0, hi=1.0, skip_dark=0.0)
 _i('heart', 'heart_of_the_sea', lo=0.0, hi=1.0, skip_dark=0.0)
 _i('quartz', 'quartz', lo=0.0, hi=1.0, skip_dark=0.0)
 
-# -- crops & Farming (hoes, Farming armor) ------------------
+# -- crops & Farming (hoes) ------------------
 # Hand-picked from the vanilla crop textures: their own pixels mix hues (a carrot has green leaves), so a
 # luminance sample would mix them too.
 _lit('wheat', '7a5e12', 'b08d1e', 'd6b43a', 'f0d870')  # hay bale / wheat ear gold

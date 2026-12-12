@@ -628,31 +628,6 @@
       ]
     },
     {
-      "level": 3,
-      "unlocks": [
-        {
-          "id": "gardeners_cap",
-          "kind": "recipe",
-          "name": "Gardener's Cap"
-        },
-        {
-          "id": "gardeners_vest",
-          "kind": "recipe",
-          "name": "Gardener's Vest"
-        },
-        {
-          "id": "gardeners_trousers",
-          "kind": "recipe",
-          "name": "Gardener's Trousers"
-        },
-        {
-          "id": "gardeners_boots",
-          "kind": "recipe",
-          "name": "Gardener's Boots"
-        }
-      ]
-    },
-    {
       "level": 4,
       "unlocks": [
         {
@@ -674,31 +649,6 @@
           "id": "common",
           "kind": "milestone_cache",
           "name": "Common"
-        }
-      ]
-    },
-    {
-      "level": 7,
-      "unlocks": [
-        {
-          "id": "orchardists_hat",
-          "kind": "recipe",
-          "name": "Orchardist's Hat"
-        },
-        {
-          "id": "orchardists_jerkin",
-          "kind": "recipe",
-          "name": "Orchardist's Jerkin"
-        },
-        {
-          "id": "orchardists_leggings",
-          "kind": "recipe",
-          "name": "Orchardist's Leggings"
-        },
-        {
-          "id": "orchardists_boots",
-          "kind": "recipe",
-          "name": "Orchardist's Boots"
         }
       ]
     },
@@ -729,26 +679,6 @@
           "id": "cornucopia_hoe",
           "kind": "recipe",
           "name": "Cornucopia Hoe"
-        },
-        {
-          "id": "agronomists_hood",
-          "kind": "recipe",
-          "name": "Agronomist's Hood"
-        },
-        {
-          "id": "agronomists_cuirass",
-          "kind": "recipe",
-          "name": "Agronomist's Cuirass"
-        },
-        {
-          "id": "agronomists_leggings",
-          "kind": "recipe",
-          "name": "Agronomist's Leggings"
-        },
-        {
-          "id": "agronomists_boots",
-          "kind": "recipe",
-          "name": "Agronomist's Boots"
         }
       ]
     },
@@ -764,31 +694,6 @@
           "id": "rare",
           "kind": "milestone_cache",
           "name": "Rare"
-        }
-      ]
-    },
-    {
-      "level": 18,
-      "unlocks": [
-        {
-          "id": "verdant_helm",
-          "kind": "recipe",
-          "name": "Verdant Helm"
-        },
-        {
-          "id": "verdant_cuirass",
-          "kind": "recipe",
-          "name": "Verdant Cuirass"
-        },
-        {
-          "id": "verdant_leggings",
-          "kind": "recipe",
-          "name": "Verdant Leggings"
-        },
-        {
-          "id": "verdant_boots",
-          "kind": "recipe",
-          "name": "Verdant Boots"
         }
       ]
     },
@@ -840,11 +745,6 @@
     {
       "level": 30,
       "unlocks": [
-        {
-          "id": "mantle_of_the_harvest",
-          "kind": "blueprint",
-          "name": "Mantle of the Harvest"
-        },
         {
           "id": "epic",
           "kind": "milestone_cache",

@@ -721,31 +721,6 @@
       ]
     },
     {
-      "level": 3,
-      "unlocks": [
-        {
-          "id": "miners_helmet",
-          "kind": "recipe",
-          "name": "Miner's Helmet"
-        },
-        {
-          "id": "miners_vest",
-          "kind": "recipe",
-          "name": "Miner's Vest"
-        },
-        {
-          "id": "miners_trousers",
-          "kind": "recipe",
-          "name": "Miner's Trousers"
-        },
-        {
-          "id": "miners_boots",
-          "kind": "recipe",
-          "name": "Miner's Boots"
-        }
-      ]
-    },
-    {
       "level": 4,
       "unlocks": [
         {
@@ -777,26 +752,6 @@
           "id": "bone_pickaxe",
           "kind": "recipe",
           "name": "Bone Pickaxe"
-        },
-        {
-          "id": "cavers_helmet",
-          "kind": "recipe",
-          "name": "Caver's Helmet"
-        },
-        {
-          "id": "reinforced_chestplate",
-          "kind": "recipe",
-          "name": "Reinforced Chestplate"
-        },
-        {
-          "id": "cavers_leggings",
-          "kind": "recipe",
-          "name": "Caver's Leggings"
-        },
-        {
-          "id": "cavers_boots",
-          "kind": "recipe",
-          "name": "Caver's Boots"
         }
       ]
     },
@@ -837,26 +792,6 @@
           "id": "geode_pickaxe",
           "kind": "recipe",
           "name": "Geode Pickaxe"
-        },
-        {
-          "id": "drillers_helm",
-          "kind": "recipe",
-          "name": "Driller's Helm"
-        },
-        {
-          "id": "drillers_cuirass",
-          "kind": "recipe",
-          "name": "Driller's Cuirass"
-        },
-        {
-          "id": "drillers_leggings",
-          "kind": "recipe",
-          "name": "Driller's Leggings"
-        },
-        {
-          "id": "drillers_boots",
-          "kind": "recipe",
-          "name": "Driller's Boots"
         }
       ]
     },
@@ -877,26 +812,6 @@
           "id": "obsidian_pickaxe",
           "kind": "recipe",
           "name": "Obsidian Pickaxe"
-        },
-        {
-          "id": "abyssal_helm",
-          "kind": "recipe",
-          "name": "Abyssal Helm"
-        },
-        {
-          "id": "abyssal_cuirass",
-          "kind": "recipe",
-          "name": "Abyssal Cuirass"
-        },
-        {
-          "id": "abyssal_leggings",
-          "kind": "recipe",
-          "name": "Abyssal Leggings"
-        },
-        {
-          "id": "abyssal_boots",
-          "kind": "recipe",
-          "name": "Abyssal Boots"
         }
       ]
     },
@@ -948,11 +863,6 @@
     {
       "level": 30,
       "unlocks": [
-        {
-          "id": "heart_of_the_mountain",
-          "kind": "blueprint",
-          "name": "Heart of the Mountain"
-        },
         {
           "id": "epic",
           "kind": "milestone_cache",

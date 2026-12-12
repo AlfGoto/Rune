@@ -119,7 +119,6 @@ public final class CoreCraftingModule implements RuneModule {
                 'D', Ingredient.vanilla(Material.DIAMOND_BLOCK),
                 'E', Ingredient.vanilla(Material.ECHO_SHARD)));
 
-        miningArmor(book, mining);
         woodcuttingAxes(ctx, book, ctx.get(JobRegistry.class).registry().get("woodcutting"));
         startAxes(book, ctx.get(JobRegistry.class).registry().get("woodcutting"));
         startShovels(book, ctx.get(JobRegistry.class).registry().get("excavation"));
@@ -359,76 +358,6 @@ public final class CoreCraftingModule implements RuneModule {
                         'N', Ingredient.vanilla(Material.NETHERITE_BLOCK),
                         'B', Ingredient.vanilla(Material.BEACON),
                         'H', Ingredient.vanilla(Material.HEAVY_CORE))));
-    }
-
-    /**
-     * Common (Mining 3) and Uncommon (Mining 7) Mining armor. The ingredients are the documented ones; the grid
-     * layouts are not in docs. Each Uncommon piece consumes its Common piece (an Upgrade).
-     */
-    private static void miningArmor(RecipeBook book, Job mining) {
-        Ingredient leather = Ingredient.vanilla(Material.LEATHER);
-        Ingredient copper = Ingredient.vanilla(Material.COPPER_INGOT);
-        Ingredient iron = Ingredient.vanilla(Material.IRON_INGOT);
-        Ingredient lining = Ingredient.rune("reinforced_lining");
-
-        armor(book, mining, 3, "miners_helmet", List.of(" C ", "LLL", "L  "), Map.of(
-                'L', leather, 'C', Ingredient.vanilla(Material.CANDLE)));
-        armor(book, mining, 3, "miners_vest", List.of("LCL", "L L", "LCL"), Map.of('L', leather, 'C', copper));
-        armor(book, mining, 3, "miners_trousers", List.of("LLL", "S S", "L L"), Map.of(
-                'L', leather, 'S', Ingredient.vanilla(Material.STRING)));
-        armor(book, mining, 3, "miners_boots", List.of("L L", "LWL"), Map.of(
-                'L', leather, 'W', Ingredient.vanilla(Material.WHITE_WOOL)));
-
-        armor(book, mining, 7, "cavers_helmet", List.of("CLC", "CHR"), Map.of(
-                'C', copper, 'L', Ingredient.vanilla(Material.LANTERN),
-                'H', Ingredient.rune("miners_helmet"), 'R', lining));
-        armor(book, mining, 7, "reinforced_chestplate", List.of("IVI", "IRI"), Map.of(
-                'I', iron, 'V', Ingredient.rune("miners_vest"), 'R', lining));
-        armor(book, mining, 7, "cavers_leggings", List.of("IPI", "TRI"), Map.of(
-                'I', iron, 'P', Ingredient.vanilla(Material.PISTON),
-                'T', Ingredient.rune("miners_trousers"), 'R', lining));
-        armor(book, mining, 7, "cavers_boots", List.of("IBI", "SR "), Map.of(
-                'I', iron, 'B', Ingredient.rune("miners_boots"),
-                'S', Ingredient.vanilla(Material.SLIME_BLOCK), 'R', lining));
-
-        // Rare (Mining 12) and Epic (Mining 18): each piece consumes the previous one (an Upgrade).
-        Ingredient diamond = Ingredient.vanilla(Material.DIAMOND);
-        Ingredient diamondBlock = Ingredient.vanilla(Material.DIAMOND_BLOCK);
-        Ingredient gem = Ingredient.rune("gem_setting");
-        Ingredient plate = Ingredient.rune("abyssal_plate");
-        Ingredient deepCore = Ingredient.rune("deep_core");
-        Ingredient membrane = Ingredient.vanilla(Material.PHANTOM_MEMBRANE);
-
-        armor(book, mining, 12, "drillers_helm", List.of("DSD", "HG "), Map.of(
-                'D', diamond, 'S', Ingredient.vanilla(Material.SOUL_LANTERN),
-                'H', Ingredient.rune("cavers_helmet"), 'G', gem));
-        armor(book, mining, 12, "drillers_cuirass", List.of("DDD", "CSG"), Map.of(
-                'D', diamond, 'C', Ingredient.rune("reinforced_chestplate"),
-                'S', Ingredient.vanilla(Material.SHIELD), 'G', gem));
-        armor(book, mining, 12, "drillers_leggings", List.of("DRD", "LRG"), Map.of(
-                'D', diamond, 'R', Ingredient.vanilla(Material.REDSTONE_BLOCK),
-                'L', Ingredient.rune("cavers_leggings"), 'G', gem));
-        armor(book, mining, 12, "drillers_boots", List.of("DFD", "BFP", "G  "), Map.of(
-                'D', diamond, 'F', Ingredient.vanilla(Material.FEATHER),
-                'B', Ingredient.rune("cavers_boots"), 'P', membrane, 'G', gem));
-
-        armor(book, mining, 18, "abyssal_helm", List.of("DSD", "HPE"), Map.of(
-                'D', diamondBlock, 'S', Ingredient.vanilla(Material.SEA_LANTERN),
-                'H', Ingredient.rune("drillers_helm"), 'P', plate, 'E', Ingredient.rune("echo_lens")));
-        armor(book, mining, 18, "abyssal_cuirass", List.of("DPD", "CPK"), Map.of(
-                'D', diamondBlock, 'P', plate,
-                'C', Ingredient.rune("drillers_cuirass"), 'K', deepCore));
-        armor(book, mining, 18, "abyssal_leggings", List.of("DPD", "LK "), Map.of(
-                'D', diamondBlock, 'P', plate,
-                'L', Ingredient.rune("drillers_leggings"), 'K', deepCore));
-        armor(book, mining, 18, "abyssal_boots", List.of("DPD", "BMM"), Map.of(
-                'D', diamondBlock, 'P', plate,
-                'B', Ingredient.rune("drillers_boots"), 'M', membrane));
-    }
-
-    private static void armor(
-            RecipeBook book, Job mining, int level, String id, List<String> shape, Map<Character, Ingredient> ing) {
-        book.register(new CraftingRecipe(id, mining, level, id, 1, shape, ing));
     }
 
     /** Components are shared by every Job; the recipe is attached to Mining, whose doc defines it. */

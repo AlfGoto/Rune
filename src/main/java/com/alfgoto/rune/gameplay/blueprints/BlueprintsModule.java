@@ -26,10 +26,11 @@ import java.util.Set;
 public final class BlueprintsModule implements RuneModule {
 
     /**
-     * Milestone Blueprints also given on join to players already past the level (docs/design-decisions.md). Only
-     * Blueprints that were not live before: Briseroc, Elder Axe, Horn of Plenty and Heart of the Mountain are never backfilled.
+     * Milestone Blueprints also given on join to players already past the level (docs/design-decisions.md). Empty
+     * since 1.1: the armor Blueprints that used it are removed (D6). Briseroc, Elder Axe and Horn of Plenty are never
+     * backfilled.
      */
-    static final Set<String> BACKFILL_IDS = Set.of("elders_bark", "heart_of_the_earth", "mantle_of_the_harvest");
+    static final Set<String> BACKFILL_IDS = Set.of();
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {

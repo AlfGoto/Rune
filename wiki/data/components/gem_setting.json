@@ -30,22 +30,6 @@
   },
   "usedBy": [
     {
-      "id": "agronomists_boots",
-      "name": "Agronomist's Boots"
-    },
-    {
-      "id": "agronomists_cuirass",
-      "name": "Agronomist's Cuirass"
-    },
-    {
-      "id": "agronomists_hood",
-      "name": "Agronomist's Hood"
-    },
-    {
-      "id": "agronomists_leggings",
-      "name": "Agronomist's Leggings"
-    },
-    {
       "id": "breeze_axe",
       "name": "Breeze Axe"
     },
@@ -54,40 +38,8 @@
       "name": "Cornucopia Hoe"
     },
     {
-      "id": "drillers_boots",
-      "name": "Driller's Boots"
-    },
-    {
-      "id": "drillers_cuirass",
-      "name": "Driller's Cuirass"
-    },
-    {
-      "id": "drillers_helm",
-      "name": "Driller's Helm"
-    },
-    {
-      "id": "drillers_leggings",
-      "name": "Driller's Leggings"
-    },
-    {
       "id": "geode_pickaxe",
       "name": "Geode Pickaxe"
-    },
-    {
-      "id": "geologists_boots",
-      "name": "Geologist's Boots"
-    },
-    {
-      "id": "geologists_cuirass",
-      "name": "Geologist's Cuirass"
-    },
-    {
-      "id": "geologists_helm",
-      "name": "Geologist's Helm"
-    },
-    {
-      "id": "geologists_leggings",
-      "name": "Geologist's Leggings"
     },
     {
       "id": "golden_bough",
@@ -112,22 +64,6 @@
     {
       "id": "sirocco_shovel",
       "name": "Sirocco Shovel"
-    },
-    {
-      "id": "sylvan_boots",
-      "name": "Sylvan Boots"
-    },
-    {
-      "id": "sylvan_cuirass",
-      "name": "Sylvan Cuirass"
-    },
-    {
-      "id": "sylvan_helm",
-      "name": "Sylvan Helm"
-    },
-    {
-      "id": "sylvan_leggings",
-      "name": "Sylvan Leggings"
     }
   ]
 }

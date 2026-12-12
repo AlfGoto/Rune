@@ -23,7 +23,7 @@ They have no Job, so Rune Caches can give them with the other general passive Ru
 
 ## Vitality and Swiftness
 
-- Transient attribute modifiers with their own keys (`rune:vitality`, `rune:swiftness`), so Swiftness does not fight the held-tool move speed (HeldTraits, Rhythm, Canopy Stride).
+- Transient attribute modifiers with their own keys (`rune:vitality`, `rune:swiftness`), so Swiftness does not fight the held-tool move speed (HeldTraits, Canopy Stride).
 - Set again 10 times a second, on join and on respawn. Removing the Rune (or the armor piece) removes the modifier. Lowering max health clamps current health. Raising it does not heal.
 
 ## Growth and Shrink (2026-12-05, Alfred, #457)

@@ -177,42 +177,8 @@ Generic Runes that already fit tools get the hoe as a new Fit: Haste, Sturdy, Fo
 
 Sweep and Harvest Wave combo with Replant. Harvest Wave is stronger than Sweep and reloads faster than Bloom.
 
-## Farming armor ("Bounty")
-**Bounty** (FR: **Abondance**, English name is a working name): the player gets **one charge per distinct crop type harvested in the last 90 s** (max 10). A crop type's charge lasts 90 s after you last harvested that type; harvesting the same type again only refreshes its timer. A Sweep or Harvest Wave that takes wheat and carrots gives two charges. Each piece's Trait scales from 0% (no charge) to 100% (10 charges), a Trait binding with the `bounty` Scale. Charges show in the action bar for a player who wears Bounty armor. Protection follows vanilla by Rarity, overridable. Capacity fixed (no Mastery). Per-slot Traits (proposed by Claude): helmet = extra-drop chance (instead of speed, which means nothing on instant crops), chestplate = damage reduction, leggings = move speed, boots = jump height + less fall damage.
-
-**Built so far (#404): the Bounty mechanic and the four Common pieces.**
-- Code: `gameplay.farming.Bounty` (one timestamp per crop type, in memory), `BountyListener` (a charge per Farming `JobActionEvent` on a block, so only natural Harvests count; area harvests give one per type), `BountyScale` (`bounty` Scale), `BountyArmorListener` (effects), `BountyChangeEvent`. Items in `content.items.FarmingArmorModule`, recipes in `content.crafting.FarmingArmorCraftingModule`, action bar in `visuals.feedback.BountyFeedback` (shown only while wearing Bounty gear).
-- Config `armor.bounty`: `max-charges` 10, `reset-seconds` 90, and per Trait the value at full charges by Rarity (`extra-drop`, `damage-reduction`, `move-speed`, `jump`, `fall-reduction`). Higher Rarities are filled in config for later tickets.
-- Extra drop (helmet): on a mature age crop or a stem-grown pumpkin or melon, the chance rolls once and adds one to the first drop stack. Bone-meal crops give no extra drop.
-- Only crops and berry plants count as a crop type: spread mushrooms and sea pickles give XP but no charge.
-- Common recipes (small decision): leather + wheat. Cap 4 leather + 1 wheat, Vest 6 + 2, Trousers 5 + 2, Boots 4 + 2.
-- **Uncommon (#405):** Orchardist's Hat, Jerkin, Leggings, Boots, unlocked at Farming 7. Each is an Upgrade, one row `CRB` (small decision): the Common piece + a Reinforced Lining + a block: hay bale (Hat), melon block (Jerkin), pumpkin (Leggings), dried kelp block (Boots). Trait numbers: `armor.bounty` Uncommon column.
-- **Rare (#406):** Agronomist's Hood, Cuirass, Leggings, Boots, unlocked at Farming 12. Each is an Upgrade, one row `CRB` (small decision): the Uncommon piece + a Gem Setting + a golden food: golden carrot (Hood), glistering melon slice (Cuirass), golden apple (Leggings), honey bottle (Boots). Trait numbers: `armor.bounty` Rare column (20% / 16% / +16% / +20% jump, 50% fall).
-- **Epic (#407):** Verdant Helm, Cuirass, Leggings, Boots, unlocked at Farming 18. Each is an Upgrade, grid `XCX` / `P  ` (small decision): the Rare piece (C) + an Abyssal Plate (P) + 2 diamond blocks (X). No crop item. Trait numbers: `armor.bounty` Epic column (25% / 20% / +20% / +25% jump, 65% fall).
-- **Legendary (#408):** Crown of Plenty, Mantle of the Harvest, Meadow Stride, Furrow Step (ids `crown_of_plenty`, `mantle_of_the_harvest`, `meadow_stride`, `furrow_step`; same ids as their Blueprints and recipes). Each is a Blueprint recipe, grid `NPN` / `C  ` (small decision): the Epic piece (P) + a Legendary Core (C) + 2 netherite blocks (N). No crop item. Trait numbers: `armor.bounty` Legendary column (30% / 25% / +25% / +35% jump, 80% fall). Sources: Crown = village chests (all 16 village chest tables: houses, workshops, temple…; 2% each, Farming 20+, config `structure-loot`), Furrow Step = pillager outpost chests (5%, Farming 20+), Mantle = guaranteed at Farming 30 (config `blueprints.milestones`, also given on join to players already past 30), Meadow Stride = Legendary-tier Farming Quest reward (2%, Farming 25+, #410).
-
-Unlock levels: Common 3, Uncommon 7, Rare 12, Epic 18, Legendary by Blueprint.
-
-| Slot | Trait | Common | Uncommon | Rare | Epic | Legendary |
-|---|---|---|---|---|---|---|
-| Helmet | Extra-drop chance | Gardener's Cap / Casquette de jardinier | Orchardist's Hat / Chapeau d'arboriculteur | Agronomist's Hood / Capuche d'agronome | Verdant Helm / Heaume verdoyant | Crown of Plenty / Couronne d'abondance |
-| Chestplate | Damage reduction | Gardener's Vest / Gilet de jardinier | Orchardist's Jerkin / Gilet d'arboriculteur | Agronomist's Cuirass / Cuirasse d'agronome | Verdant Cuirass / Cuirasse verdoyante | Mantle of the Harvest / Manteau des moissons |
-| Leggings | Move speed | Gardener's Trousers / Pantalon de jardinier | Orchardist's Leggings / Jambières d'arboriculteur | Agronomist's Leggings / Jambières d'agronome | Verdant Leggings / Jambières verdoyantes | Meadow Stride / Foulée des prés |
-| Boots | Jump height + less fall damage | Gardener's Boots / Bottes de jardinier | Orchardist's Boots / Bottes d'arboriculteur | Agronomist's Boots / Bottes d'agronome | Verdant Boots / Bottes verdoyantes | Furrow Step / Pas du sillon |
-
-Values at full charges (proposed, config `armor.bounty`): extra-drop chance 10 / 15 / 20 / 25 / 30%, damage reduction 8 / 12 / 16 / 20 / 25%, move speed +8 / +12 / +16 / +20 / +25%, jump +10 / +15 / +20 / +25 / +35% and fall damage reduction 20 / 35 / 50 / 65 / 80%.
-
-Armor recipes: each piece above Common consumes the previous one (Upgrade). Uncommon adds a Reinforced Lining, Rare a Gem Setting, Epic an Abyssal Plate + 2 diamond blocks, Legendary a Legendary Core + 2 netherite blocks, plus one compact crop or rare item per piece. Uncommon: hay bale (helmet), melon block (chestplate), pumpkin (leggings), dried kelp block (boots). Rare: golden carrot (helmet), glistering melon slice (chestplate), golden apple (leggings), honey bottle (boots). Epic and Legendary use none.
-
-### Legendary armor Blueprints
-| Piece | Blueprint source |
-|---|---|
-| Crown of Plenty | Village chests (Farming 20+) |
-| Mantle of the Harvest | Guaranteed at Farming Level 30 |
-| Meadow Stride | Rare Farming Quest reward (high Quest Tier) |
-| Furrow Step | Pillager outpost chests (Farming 20+) |
-
-Sources confirmed by Alfred (2026-11-29).
+## Farming armor: removed in 1.1 (D6)
+The 20 pieces (Gardener's, Orchardist's, Agronomist's, Verdant, and the 4 Legendary pieces with their Blueprints) and **Bounty** (charges, Scale, action-bar feedback) are deleted. New armor comes as the rarity lines of D7 and D8 (`docs/rework-1.1.md`).
 
 ## Farming Quests (decided in #409)
 Quest Types at launch (the Tier multiplies the objective); all count only harvests that gave full XP (bone-meal ones never count):
@@ -228,7 +194,7 @@ Golden carrot crops (ADR 0006) are vanilla carrot blocks, so they count for "Har
 
 Later: Challenge Quests.
 
-**Quest rewards built (#410):** a Legendary-tier Farming Quest rolls `rune:quests/farming` in `structure-loot` (Farming 25+, Claude's call, tunable): Harvest Moon 1%, Verdant Heart 1%, Meadow Stride Blueprint 2%. Same rules as the other Jobs.
+**Quest rewards built (#410):** a Legendary-tier Farming Quest rolls `rune:quests/farming` in `structure-loot` (Farming 25+, Claude's call, tunable): Harvest Moon 1%, Verdant Heart 1%. Same rules as the other Jobs.
 
 ## Places added
 Mushroom Fields (`mushroom_fields`): **built** (#385); its Affinity Rune and the Mushroom Hoe were removed in 1.1 (D1, D3), the Place stays. Jungle, Desert + Badlands, Nether and Ocean already exist or come with their Jobs.
@@ -256,10 +222,7 @@ Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json` and
 ### Everflow Bucket (1 file, `minecraft:item/generated`)
 - `everflow_bucket.png`: the vanilla water bucket shape with a pale blue-ice rim, a bright water surface and a small glint; Epic fanciness (extra highlight pixels, no gold).
 
-### Rune Armor (20 icons + 10 worn layers)
-- 20 icons: `gardeners_cap`, `gardeners_vest`, `gardeners_trousers`, `gardeners_boots`, then the same four for `orchardists_`, `agronomists_`, `verdant_`, and the Legendaries `crown_of_plenty`, `mantle_of_the_harvest`, `meadow_stride`, `furrow_step`.
-- Looks by Rarity: Common = leather + straw (straw cap, patched vest); Uncommon = chainmail + green cloth; Rare = iron and gold + golden carrot trim; Epic = diamond + vine; Legendary = netherite + gold with a wheat-sheaf crown, an overflowing mantle, clover on the leggings and a sprout on the boots.
-- 10 worn layers: `rune:farming_<rarity>` × (humanoid, humanoid_leggings), wired through the `equippable` asset like the other armor sets.
+### Rune Armor: removed in 1.1 (D6)
 
 ### Runes (new layers, `tools/texture-gen/v3/runes.py`)
 - Logos (8×8 symbol): **Sweep** (a curved blade with a wide arc), **Bloom** (a sprout in a glowing ring), **Harvest Wave** (a wheat ear with wave lines). Replant already has its sapling logo.
@@ -269,8 +232,7 @@ Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json` and
 - Job icon: an 8×8 mini iron hoe for the Farming Job (`JOB_SHAPES` in `icons.py`, `Glyphs.JOBS`), used by the XP action bar and the level-up subtitle.
 - Jobs menu: `menu_locked_farming` (grey locked card icon) until the Job is playable.
 - Unlock Tree: the Farming line icon (the Reaper's Hoe model).
-- Blueprint inks: add `horn_of_plenty`, `crown_of_plenty`, `mantle_of_the_harvest`, `meadow_stride`, `furrow_step` to `BLUEPRINTS` in `blueprints.py` (no new art: they are drawn from the item textures above). The Gourd Cleaver and the Everflow Bucket have no Blueprint.
-- Bounty: text only on the action bar, no texture.
+- Blueprint inks: add `horn_of_plenty` to `BLUEPRINTS` in `blueprints.py` (no new art: they are drawn from the item textures above). The Gourd Cleaver and the Everflow Bucket have no Blueprint.
 
 ## Decided for Alfred (2026-11-29, Claude's calls, tunable)
 - **Speed**: kept on hoes (they mine hoe blocks and slow crops).
