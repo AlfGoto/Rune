@@ -102,7 +102,7 @@ _i('bone_item', 'bone', lo=0.0, hi=1.0, skip_dark=0.0)
 _i('heart', 'heart_of_the_sea', lo=0.0, hi=1.0, skip_dark=0.0)
 _i('quartz', 'quartz', lo=0.0, hi=1.0, skip_dark=0.0)
 
-# -- crops & Farming (hoes, Farming armor) ------------------
+# -- crops & Farming (hoes) ------------------
 # Hand-picked from the vanilla crop textures: their own pixels mix hues (a carrot has green leaves), so a
 # luminance sample would mix them too.
 _lit('wheat', '7a5e12', 'b08d1e', 'd6b43a', 'f0d870')  # hay bale / wheat ear gold
