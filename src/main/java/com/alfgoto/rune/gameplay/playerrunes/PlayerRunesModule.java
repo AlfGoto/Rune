@@ -2,9 +2,9 @@ package com.alfgoto.rune.gameplay.playerrunes;
 
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
-import com.alfgoto.rune.gameplay.runes.PlayerLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 
@@ -25,16 +25,16 @@ public final class PlayerRunesModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class);
+        return Set.of(RunesModule.class, ActiveEffectsModule.class);
     }
 
     @Override
     public void enable(RuneContext ctx) {
-        PlayerEffects effects =
-                ctx.provide(PlayerEffects.class, new PlayerEffects(ctx.get(PlayerLoadout.class), ctx.get(ToolLoadout.class)));
+        ActiveEffects active = ctx.get(ActiveEffects.class);
+        PlayerEffects effects = ctx.provide(PlayerEffects.class, new PlayerEffects(active));
         var server = ctx.plugin().getServer();
 
-        attributes = new AttributeRunes(ctx.plugin(), effects);
+        attributes = new AttributeRunes(ctx.plugin(), active);
         ctx.listen(attributes);
         server.getScheduler().runTaskTimer(ctx.plugin(), attributes, PERIOD_TICKS, PERIOD_TICKS);
 
@@ -44,7 +44,7 @@ public final class PlayerRunesModule implements RuneModule {
             server.getScheduler().runTaskTimer(ctx.plugin(), () -> aegis.run((int) PERIOD_TICKS), PERIOD_TICKS, PERIOD_TICKS);
         }, () -> ctx.logger().severe("Config 'runes.aegis' needs base, per-rank, delay-base, delay-per-rank and delay-min numbers. Aegis does nothing."));
 
-        ctx.listen(new ProtectionListener(effects));
+        ctx.listen(new ProtectionListener(active));
 
         double upward = ctx.config().runeNumber("double_jump", "upward").orElseThrow();
         double boost = ctx.config().runeNumber("double_jump", "horizontal-boost").orElseThrow();

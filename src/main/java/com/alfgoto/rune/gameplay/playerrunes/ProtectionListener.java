@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.playerrunes;
 
 import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -14,9 +15,9 @@ import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 /** Reduces the damage a player takes from the causes of the Protection Runes they have. */
 final class ProtectionListener implements Listener {
 
-    private final PlayerEffects effects;
+    private final ActiveEffects effects;
 
-    ProtectionListener(PlayerEffects effects) {
+    ProtectionListener(ActiveEffects effects) {
         this.effects = effects;
     }
 
