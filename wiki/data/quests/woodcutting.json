@@ -88,7 +88,7 @@
     {
       "baseSize": 20,
       "id": "wood_tool",
-      "name": "Fell trees, Jungle Axe",
+      "name": "Fell trees, Orchard Axe",
       "objective": [
         {
           "target": 20,

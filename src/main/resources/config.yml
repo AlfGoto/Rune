@@ -432,14 +432,6 @@ vanilla-overrides:
   # (common, uncommon, rare, epic, legendary)
   book-cache-rarity: uncommon
 runes:
-  # Echo Pickaxe: pings by itself while held in the main hand. Ores in a cube of radius blocks are outlined for
-  # seconds. The Bone Pickaxe uses runes.ore_sense below (its base is the Bone's chance).
-  echo_ping:
-    interval-seconds: 10
-    radius: 12
-    seconds: 5
-    # Capacity added to the Echo Pickaxe's base Capacity of 10 (10 + 2 = 12)
-    capacity-modifier: 2
   # Value of a Rune = base + per-rank * (Rank - 1), from docs/jobs/mining.md. Chances are in percent
   # (100 = guaranteed). Silk Touch is on/off. max-rank is the highest Rank when ranking up.
   fortune:
@@ -772,14 +764,6 @@ traits:
     radius: 24
     min_dot: 0.9
   # Trait extras of the Woodcutting axes (docs/jobs/woodcutting.md). Starting values, tuned after playtests.
-  # The Affinity Trait of every axe uses the Rank 1 value of runes.speed.affinity (per-rank).
-  # Birch Axe: Speed I for some seconds after each Felled Tree
-  felled_tree_speed:
-    seconds: 5
-  # Poplar Axe: leaves that fall with a Felled Tree. reach = blocks from the last log, max_leaves = cap per tree
-  felled_tree_leaf_fall:
-    reach: 7
-    max_leaves: 600
   # Orchard Axe: % extra apple and sapling rolls on leaves (the Orchard Rune gives 10 per Rank)
   orchard_axe:
     orchard_percent: 1000
@@ -787,18 +771,9 @@ traits:
   golden_bough:
     golden_apple_percent: 5
     enchanted_golden_apple_percent: 0.1
-  # Crimson Axe: Fire Resistance for some seconds after each Crimson or Warped stem broken
-  stem_fire_resistance:
-    seconds: 8
   # Nether Hoe: length in ticks of the short Fire Resistance, renewed every 10 ticks while held in the Nether
   nether_fire_resistance:
     ticks: 30
-  # Acacia Axe: % mining speed in open sunlight; the same % slower at night and in rain
-  sun_rain_speed:
-    percent: 20
-  # Cherry Axe: Regeneration I for some seconds after each Felled Tree
-  felled_tree_regeneration:
-    seconds: 6
   # Obsidian Pickaxe: sturdy_percent = % of durability use spared (95 = nearly unbreakable), slower_percent = % slower mining
   obsidian_pickaxe:
     sturdy_percent: 95
@@ -809,10 +784,6 @@ traits:
     sturdy_percent: 95
     slower_percent: 20
     capacity_bonus: 3
-  # Yggdrasil (always on, no Place check): affinity = % mining speed. It also keeps the extras of its 5 axes
-  # (climb_speed, felled_tree_regeneration, stem_fire_resistance, powder snow, End slow falling, shulker immunity).
-  yggdrasil:
-    affinity: 25
   # Elder Axe: triple_log_percent = % chance a log's drops are tripled, speed = % faster mining (always on),
   # repair_per_second = durability repaired each second while held under leaves, repair_reach = blocks above the
   # head searched for leaves. It also keeps heartwood_axe.sturdy_percent, without its slowness.
@@ -821,12 +792,6 @@ traits:
     speed: 20
     repair_per_second: 2
     repair_reach: 8
-  # Worldpick (all always on, no Place check): affinity = % mining speed, smelt = % Smelt chance,
-  # move-speed = % walking speed. Glow uses tools.traits.glow-light.
-  worldpick:
-    affinity: 25
-    smelt: 50
-    move-speed: 10
   # Briseroc Pickaxe: triple-ores = % chance an ore's drops are tripled, speed = % faster mining (always on),
   # repair_per_second = durability points repaired each second while held in total darkness (light level 0).
   # It also keeps the Obsidian Pickaxe's sturdy_percent (above), without its slowness.
@@ -987,16 +952,6 @@ traits:
   # Woodsman's Axe: durability = max durability (iron tier default is 250)
   woodsmans_axe:
     durability: 500
-  # Jungle Axe: % climbing speed on vines, ladders and scaffolding
-  climb_speed:
-    percent: 50
-  # Pale Oak Axe: night_vision_seconds = length of the night vision in the Pale Garden (renewed while held),
-  # daylight_slower_percent = % slower mining in daylight (day time, open sky),
-  # capacity-modifier = added to its Capacity (iron tier, Capacity 10 +2)
-  pale_oak_axe:
-    night_vision_seconds: 13
-    daylight_slower_percent: 20
-    capacity-modifier: 2
   # Mushroom Hoe: night_vision_seconds = length of the night vision underground (renewed every 10 ticks while held)
   mushroom_hoe:
     night_vision_seconds: 13
@@ -1005,9 +960,6 @@ traits:
   gourd_cleaver:
     max_blocks: 16
     mastery_actions: 500
-  # Chorus Axe: Slow Falling in the End while held (renewed every 10 ticks, so 3 s never runs out)
-  chorus_axe:
-    slow_falling_seconds: 3
 tools:
   # Mining speed by Harvest Tier: stone, iron, diamond (vanilla values)
   speed-by-tier: [4, 6, 8]
@@ -1039,16 +991,6 @@ tools:
     shovel-actions: 5000
     # Mastery stops at this share of the tool's base Capacity (0.75 = +75%, rounded down)
     max-bonus: 0.75
-  # Biome pickaxe Traits (docs/jobs/mining.md). Starting values, tuned after playtests.
-  traits:
-    # % mining speed of an Affinity Trait in its Place (same as an Affinity Rune at Rank 1)
-    affinity: 10
-    # Lichen glow: light level (1 to 15) at the player's head, main hand only
-    glow-light: 12
-    # Fiery: Smelt chance in %
-    fiery-smelt: 25
-    # Emerald: % move speed in Mountains while held
-    mountain-move-speed: 10
   # Copper Pickaxe and Copper Axe (docs/jobs/mining.md): the tool oxidizes as blocks are broken.
   # 4 stages (Copper, Exposed, Weathered, Oxidized). Starting values, tuned after playtests.
   copper:

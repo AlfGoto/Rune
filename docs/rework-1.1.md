@@ -79,6 +79,7 @@ Numbers are the line numbers of Alfred's list.
 ## Decisions
 
 ### D1. Biome gear is deleted (Q1, 2026-12-12)
+- ***(built for the biome pickaxes + Worldpick: #533, and the biome axes + Yggdrasil. Shovels and hoes: other tickets.)***
 - **Every biome Rune Tool is deleted**, not reworked: the biome pickaxes (Lichen, Fiery, Emerald, Prismarine, Echo), the biome axes (Birch, Spruce, Poplar, Jungle, Crimson, Warped, Acacia, Cherry, Mangrove, Pale Oak, Chorus), the biome hoes and shovels, and their combined Legendaries **Worldpick** and **Yggdrasil**.
 - Why: "those tools were really underwhelming."
 - New tools (and maybe new Legendaries) will be designed later, after the audit. Not now.
@@ -91,6 +92,7 @@ Numbers are the line numbers of Alfred's list.
 - **Deleted:** Affinity Runes (every variant, on every tool, hoe Affinity included) and Sanctuary Runes.
 - **Kept:** the Place system, **Place Quests**, `/rune where`, and **Finds that drop only in some biomes** (Seashell, Truffle, Amber, Frost Crystal, Fulgurite…).
 - So "remove everything biome-based" means: no gear and no Rune is ever stronger because of the biome you stand in. Biomes can still decide where things drop and what a Quest asks for.
+- **Exception: Grovewarden stays as it is** (Alfred, 2026-12-12: "I like this forest bonus"). The Fused Relic keeps its `forest_guard` Trait: Regeneration II + Resistance I while held in a forest Place. It is the only gear that may be stronger because of the biome.
 
 ### D4. Specialist Runes are deleted (item 21, 2026-12-12) ***(built)***
 - Every Specialist variant goes: `<ore>`, `<wood>`, `<crop>`. They add no interesting gameplay.

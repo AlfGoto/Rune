@@ -202,7 +202,7 @@ class MiningRelicsTest {
     void wardenSonarNeedsTheRelicInHand() {
         player.teleport(new Location(world, 0.5, 60, 0.5));
         world.getBlockAt(3, 60, 0).setType(Material.IRON_ORE);
-        player.getInventory().setItemInMainHand(tool("echo_pickaxe"));
+        player.getInventory().setItemInMainHand(tool("bone_pickaxe"));
         sonar().ping(player);
         player.getInventory().setItemInMainHand(new ItemStack(Material.DIAMOND_PICKAXE));
         sonar().ping(player);

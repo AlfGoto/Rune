@@ -53,8 +53,8 @@ public final class CoreQuestsModule implements RuneModule {
     /** Woodcutting Place: "cut 40 logs in a Dark Forest". */
     static final String WOOD_PLACE_ID = "dark_forest";
 
-    /** Woodcutting Tool: "fell 20 trees with a Jungle Axe". */
-    static final String WOOD_TOOL_ID = "jungle_axe";
+    /** Woodcutting Tool: "fell 20 trees with an Orchard Axe". */
+    static final String WOOD_TOOL_ID = "orchard_axe";
 
     @Override
     public void enable(RuneContext ctx) {

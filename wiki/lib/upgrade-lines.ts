@@ -16,12 +16,10 @@ const LINE_LABELS: [string, string][] = [
   ["coal_pickaxe", "Speed"],
   ["bone_pickaxe", "Detection"],
   ["magnetite_pickaxe", "Loot"],
-  ["worldpick", "Biomes"],
   ["worldheart", "Relics"],
   ["flint_hatchet", "Sturdy"],
   ["stone_hatchet", "Speed"],
   ["orchard_axe", "Harvest"],
-  ["yggdrasil", "Essences"],
   ["worldfeller", "Relics"],
   ["grovewarden", "Relics"],
 ];

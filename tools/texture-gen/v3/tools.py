@@ -12,19 +12,13 @@ PICKAXES = [
     ('flint_pickaxe', 'Flint Pickaxe', 'common', 'flint', {'knot': 'string'}),
     ('coal_pickaxe', 'Coal Pickaxe', 'common', 'coal', {'knot': 'cobble'}),
     ('ironbound_pickaxe', 'Ironbound Pickaxe', 'uncommon', 'iron', {}),
-    ('lichen_pickaxe', 'Lichen Pickaxe', 'uncommon', 'moss', {'post': 'lichen'}),
     ('bone_pickaxe', 'Bone Pickaxe', 'uncommon', 'bone', {}),
     ('magnetite_pickaxe', 'Magnetite Pickaxe', 'uncommon', 'raw_iron', {'post': 'magnet'}),
-    ('fiery_pickaxe', 'Fiery Pickaxe', 'rare', 'magma', {'handle': 'blaze', 'gem': 'flame'}),
     ('redstone_pickaxe', 'Redstone Pickaxe', 'rare', 'redstone', {'gem': 'redstone'}),
     ('geode_pickaxe', 'Geode Pickaxe', 'rare', 'amethyst', {'gem': 'amethyst'}),
-    ('emerald_pickaxe', 'Emerald Pickaxe', 'rare', 'emerald', {'gem': 'emerald'}),
-    ('prismarine_pickaxe', 'Prismarine Pickaxe', 'rare', 'prismarine', {'gem': 'sea_lantern'}),
-    ('echo_pickaxe', 'Echo Pickaxe', 'rare', 'sculk', {'gem': 'soul', 'handle': 'deepslate', 'post': 'echo'}),
     ('obsidian_pickaxe', 'Obsidian Pickaxe', 'epic', 'obsidian', {'band': 'crying', 'gem': 'crying'}),
     ('tunneler', 'Tunneler', 'epic', 'redstone', {'band': 'iron', 'gem': 'redstone'}),
     ('ender_pickaxe', 'Ender Pickaxe', 'epic', 'purpur', {'band': 'ender', 'gem': 'ender'}),
-    ('worldpick', 'Worldpick', 'legendary', 'emerald', {'band': 'prismarine', 'gem': 'magma', 'pommel_gem': 'sculk', 'post': 'worldpick'}),
     ('briseroc', 'Briseroc', 'legendary', 'obsidian', {'band': 'netherite', 'gem': 'crying', 'pommel_gem': 'sea_lantern'}),
     ('warden_pickaxe', 'Warden Pickaxe', 'relic', 'sculk', {'post': 'warden'}),
     ('starbreaker', 'Starbreaker', 'relic', 'star', {'post': 'star'}),
@@ -38,24 +32,12 @@ AXES = [
     ('flint_hatchet', 'Flint Hatchet', 'common', 'flint', {'knot': 'string'}),
     ('stone_hatchet', 'Stone Hatchet', 'common', 'cobble', {'knot': 'string'}),
     ('woodsmans_axe', "Woodsman's Axe", 'uncommon', 'iron', {}),
-    ('birch_axe', 'Birch Axe', 'uncommon', 'birch', {'post': 'feather'}),
-    ('spruce_axe', 'Spruce Axe', 'uncommon', 'spruce', {'post': 'snow'}),
-    ('poplar_axe', 'Poplar Axe', 'uncommon', 'poplar', {'post': 'poplar'}),
     ('orchard_axe', 'Orchard Axe', 'uncommon', 'iron', {'post': 'apple'}),
-    ('jungle_axe', 'Jungle Axe', 'rare', 'jungle', {'edge': 'diamond', 'handle': 'jungle'}),
-    ('crimson_axe', 'Crimson Axe', 'rare', 'crimson', {'edge': 'diamond', 'handle': 'crimson', 'gem': 'glow'}),
-    ('warped_axe', 'Warped Axe', 'rare', 'warped', {'edge': 'diamond', 'handle': 'warped', 'gem': 'ender'}),
     ('breeze_axe', 'Breeze Axe', 'rare', 'breeze', {'handle': 'copper_exposed', 'gem': 'breeze'}),
     ('golden_bough', 'Golden Bough', 'rare', 'gold', {'handle': 'oak_log', 'gem': 'apple', 'post': 'leaf'}),
-    ('acacia_axe', 'Acacia Axe', 'rare', 'acacia', {'edge': 'diamond', 'handle': 'acacia', 'gem': 'candle'}),
-    ('cherry_axe', 'Cherry Axe', 'rare', 'cherry', {'edge': 'diamond', 'handle': 'cherry', 'gem': 'pink_petals'}),
-    ('mangrove_axe', 'Mangrove Axe', 'rare', 'mangrove', {'edge': 'diamond', 'handle': 'mangrove', 'gem': 'moss'}),
-    ('pale_oak_axe', 'Pale Oak Axe', 'rare', 'pale_oak', {'edge': 'diamond', 'handle': 'pale_oak', 'gem': 'resin'}),
     ('heartwood_axe', 'Heartwood Axe', 'epic', 'dark_oak', {'band': 'obsidian', 'gem': 'apple'}),
-    ('chorus_axe', 'Chorus Axe', 'epic', 'purpur', {'band': 'ender', 'gem': 'ender'}),
     ('tempest_axe', 'Tempest Axe', 'epic', 'breeze', {'band': 'copper_oxidized', 'gem': 'breeze', 'handle': 'copper_oxidized'}),
     ('verdant_axe', 'Verdant Axe', 'epic', 'emerald', {'band': 'gold', 'gem': 'apple', 'handle': 'oak_log', 'post': 'leaf'}),
-    ('yggdrasil', 'Yggdrasil', 'legendary', 'gold', {'band': 'leaves_green', 'gem': 'emerald', 'handle': 'dark_oak_log', 'pommel_gem': 'leaves_green', 'post': 'leaf'}),
     ('elder_axe', 'Elder Axe', 'legendary', 'dark_oak', {'band': 'netherite', 'gem': 'apple', 'pommel_gem': 'emerald'}),
     ('timberfall', 'Timberfall', 'relic', 'netherite', {'post': 'timberfall'}),
     ('evokers_hatchet', "Evoker's Hatchet", 'relic', 'fang', {'post': 'fang'}),
@@ -128,14 +110,8 @@ for mat, pre in COPPER:
 # --- post effects (small themed pixels) -------------------------------------
 def post(p: Pix, kind, name, head):
     g = R('gold'); s = R('soul'); c = R('sculk')
-    if name == 'lichen':
-        l = R('lichen'); p.set(8, 3, l[3]); p.set(12, 8, l[2]); p.set(6, 3, l[2])
-    elif name == 'magnet':
+    if name == 'magnet':
         p.set(5, 3, R('redstone')[2]); p.set(13, 11, R('iron')[3])
-    elif name == 'echo':
-        p.set(8, 3, s[3]); p.set(12, 8, s[2])
-    elif name == 'worldpick':
-        p.set(9, 3, R('magma')[2]); p.set(13, 9, R('sculk')[2])
     elif name == 'warden':
         # sculk head, soul-fire glow, two antennae rising from the head
         p.set(8, 3, s[3]); p.set(12, 8, s[2]); p.set(13, 9, s[1])

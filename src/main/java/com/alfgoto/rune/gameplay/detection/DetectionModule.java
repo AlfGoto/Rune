@@ -1,6 +1,5 @@
 package com.alfgoto.rune.gameplay.detection;
 
-import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.Triggers;
@@ -14,17 +13,15 @@ import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.MultiBreak;
 import com.google.auto.service.AutoService;
 import java.util.Set;
-import java.util.logging.Logger;
 import org.bukkit.scheduler.BukkitTask;
 
 /**
- * The Echo ping. Numbers come from config: runes.echo_ping (interval-seconds, radius, seconds). Bone and the
- * Ore Sense Rune use runes.ore_sense, read in visuals.reveal.
+ * Detection: the Warden Pickaxe sonar and the Worldheart ore ping and pull. Bone and the Ore Sense Rune use
+ * runes.ore_sense, read in visuals.reveal.
  */
 @AutoService(RuneModule.class)
 public final class DetectionModule implements RuneModule {
 
-    private BukkitTask task;
     private BukkitTask sonarTask;
 
     @Override
@@ -34,12 +31,6 @@ public final class DetectionModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        DetectionSettings settings = settings(ctx.config(), ctx.logger());
-        DetectionListener listener = new DetectionListener(
-                ctx.get(ItemRegistry.class),
-                ctx.get(ToolLoadout.class),
-                settings,
-                ctx.get(BrokenToolListener.class)::isBroken);
         // Warden Pickaxe sonar: numbers in config traits.warden_pickaxe (radius is the Trait value, seconds here).
         SonarPing sonar = new SonarPing(
                 ctx.get(ItemRegistry.class),
@@ -78,41 +69,12 @@ public final class DetectionModule implements RuneModule {
                 ctx.get(BrokenToolListener.class)::isBroken,
                 ctx.config().traitNumber("worldheart", "cooldown-seconds", 5),
                 (int) ctx.config().traitNumber("worldheart", "max-ores", 64)));
-        task = ctx.plugin()
-                .getServer()
-                .getScheduler()
-                .runTaskTimer(
-                        ctx.plugin(),
-                        () -> ctx.plugin().getServer().getOnlinePlayers().forEach(listener::ping),
-                        settings.echoIntervalTicks(),
-                        settings.echoIntervalTicks());
     }
 
     @Override
     public void disable() {
-        if (task != null) {
-            task.cancel();
-        }
         if (sonarTask != null) {
             sonarTask.cancel();
         }
-    }
-
-    static DetectionSettings settings(RuneConfig config, Logger logger) {
-        return new DetectionSettings(
-                whole(config, logger, "radius", 12, DetectionSettings.MAX_RADIUS),
-                whole(config, logger, "seconds", 5, 600) * 20,
-                whole(config, logger, "interval-seconds", 10, 3600) * 20);
-    }
-
-    private static int whole(RuneConfig config, Logger logger, String key, int fallback, int max) {
-        var value = config.runeNumber("echo_ping", key);
-        if (value.isEmpty() || value.getAsDouble() < 1 || value.getAsDouble() > max
-                || value.getAsDouble() != Math.rint(value.getAsDouble())) {
-            logger.severe("Config 'runes.echo_ping." + key + "' must be a whole number from 1 to " + max
-                    + ". Using default " + fallback + ".");
-            return fallback;
-        }
-        return (int) value.getAsDouble();
     }
 }

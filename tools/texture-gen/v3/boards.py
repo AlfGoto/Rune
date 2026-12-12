@@ -12,9 +12,8 @@ PICK_GROUPS = [
     ('Sturdy', 'Flint → Ironbound → Obsidian → Briseroc', ['flint_pickaxe', 'ironbound_pickaxe', 'obsidian_pickaxe', 'briseroc']),
     ('Speed', 'Coal → Copper → Redstone → Tunneler', ['coal_pickaxe', 'copper_pickaxe', 'redstone_pickaxe', 'tunneler']),
     ('Copper oxidation', '4 stages, waxed copies carry a honeycomb gloss', ['copper_pickaxe', 'waxed_copper_pickaxe', 'exposed_copper_pickaxe', 'waxed_exposed_copper_pickaxe', 'weathered_copper_pickaxe', 'waxed_weathered_copper_pickaxe', 'oxidized_copper_pickaxe', 'waxed_oxidized_copper_pickaxe']),
-    ('Detection', 'Bone → Echo', ['bone_pickaxe', 'echo_pickaxe']),
+    ('Detection', 'Bone', ['bone_pickaxe']),
     ('Loot', 'Magnetite → Geode → Ender', ['magnetite_pickaxe', 'geode_pickaxe', 'ender_pickaxe']),
-    ('Biomes', 'Lichen + Prismarine + Emerald + Fiery + Echo → Worldpick', ['lichen_pickaxe', 'prismarine_pickaxe', 'emerald_pickaxe', 'fiery_pickaxe', 'echo_pickaxe', 'worldpick']),
     ('Relics', 'Warden Pickaxe + Starbreaker → Worldheart', ['warden_pickaxe', 'starbreaker', 'worldheart']),
 ]
 AXE_GROUPS = [
@@ -22,8 +21,6 @@ AXE_GROUPS = [
     ('Speed', 'Stone Hatchet → Copper → Breeze → Tempest', ['stone_hatchet', 'copper_axe', 'breeze_axe', 'tempest_axe']),
     ('Copper oxidation', '4 stages, then waxed', ['copper_axe', 'waxed_copper_axe', 'exposed_copper_axe', 'waxed_exposed_copper_axe', 'weathered_copper_axe', 'waxed_weathered_copper_axe', 'oxidized_copper_axe', 'waxed_oxidized_copper_axe']),
     ('Harvest', 'Orchard → Golden Bough → Verdant', ['orchard_axe', 'golden_bough', 'verdant_axe']),
-    ('Essences', 'Spruce + Jungle + Cherry + Crimson + Chorus → Yggdrasil', ['spruce_axe', 'jungle_axe', 'cherry_axe', 'crimson_axe', 'chorus_axe', 'yggdrasil']),
-    ('Standalone', 'Birch, Poplar, Warped, Acacia, Mangrove, Pale Oak', ['birch_axe', 'poplar_axe', 'warped_axe', 'acacia_axe', 'mangrove_axe', 'pale_oak_axe']),
     ('Relics', "Timberfall + Evoker's Hatchet → Worldfeller · Creaking Axe + Motherroot → Grovewarden", ['timberfall', 'evokers_hatchet', 'worldfeller', 'creaking_axe', 'motherroot', 'grovewarden']),
 ]
 LADDER = ("Fanciness ladder: <b>Common</b> vanilla shape + material + string/stone knot · <b>Uncommon</b> + Reinforced Handle "

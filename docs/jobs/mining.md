@@ -95,13 +95,12 @@ Players start with nothing and craft the vanilla wooden pickaxe (no Capacity). F
 ```
 STURDY      Flint (C) ─► Ironbound (U) ─► Obsidian (E) ─► Briseroc (L)
 SPEED       Coal (C) ─► Copper (U) ─► Redstone (R) ─► Tunneler (E)
-DETECTION   Bone (U) ─► Echo (R)
+DETECTION   Bone (U)
 LOOT        Magnetite (U) ─► Geode (R) ─► Ender (E)
-BIOMES      Lichen (U) + Prismarine (R) + Emerald (R) + Fiery (R) + Echo (R) ─► Worldpick (L)
 RELICS      Warden Pickaxe (L), Starbreaker (L)
 FUSED       Warden Pickaxe + Starbreaker ─► Worldheart (L)
 ```
-Echo serves both Detection and Biomes; sacrificing it for the Worldpick means crafting another one.
+**Removed in 1.1 (D1):** the biome pickaxes (Lichen, Fiery, Emerald, Prismarine, Echo) and the Worldpick. Detection now ends at Bone.
 
 ### List
 | Lvl | Pickaxe | Rarity | Tier | Capacity | Trait |
@@ -110,19 +109,13 @@ Echo serves both Detection and Biomes; sacrificing it for the Worldpick means cr
 | 2 | Coal | Common | stone | 3 −1 | Mines faster · lower durability |
 | 4 | Copper | Uncommon | stone | 6 | Faster as it oxidizes; wax to lock the stage |
 | 5 | Ironbound | Uncommon | iron | 6 +2 | Plain, very durable |
-| 6 | Lichen | Uncommon | stone (−1) | 6 +1 | Affinity: Lush Caves; glows (light around you) |
 | 7 | Bone | Uncommon | iron | 6 | Chance that breaking stone reveals nearby ores |
 | 8 | Magnetite | Uncommon | iron | 6 | Magnet (drops pulled to inventory) |
-| 10 | Fiery | Rare | diamond | 10 | Affinity: Nether; Smelt chance |
 | 11 | Redstone | Rare | diamond | 10 −2 | Momentum: faster per block in a row, resets after 2 s |
 | 12 | Geode | Rare | diamond | 10 | Chance for bonus gems |
-| 13 | Emerald | Rare | diamond | 10 | Affinity: Mountains (mining + move speed) |
-| 14 | Prismarine | Rare | diamond | 10 | Affinity: Ocean; full speed underwater / floating |
-| 15 | Echo | Rare | iron (−1) | 10 +2 | Affinity: Deep Dark; sonar ping outlines ores through walls |
 | 18 | Obsidian | Epic | diamond | 14 +3 | Nearly unbreakable · slow |
 | 20 | Tunneler | Epic | diamond | 14 −3 | Mines 3×3 · slower, more durability use |
 | 22 | Ender | Epic | diamond | 14 | Drops go to Ender Chest |
-| — | Worldpick (FR: Pioche du Monde) | Legendary | diamond | 18 | Affinity everywhere, Smelt, Glow, Echo ping, no water/air penalty, move speed (all always on) |
 | 22 (Blueprint) | Briseroc | Legendary | diamond | 18 | Keeps Sturdy 95% (no slowness); 40% chance to triple ores; mines 20% faster; self-repairs in total darkness |
 | Relic | Warden Pickaxe | Legendary | diamond | 18 | Pings a sonar by itself (no block to break) revealing all ores within 16 blocks |
 | Relic | Starbreaker (FR: Fendeur d'étoiles) | Legendary | diamond | 18 | Mines 5×5 with no speed loss |
@@ -134,22 +127,21 @@ Echo serves both Detection and Biomes; sacrificing it for the Worldpick means cr
   - **Geode** (Mining 12, consumes the Magnetite Pickaxe) = Trait `bonus_gems`: 15% chance of +1 gem (`gameplay.drops.BonusGemsListener`). Gems = diamond, emerald, lapis lazuli, quartz, amethyst shard. One roll per block, on the first gem stack, above 100% gives several. No bonus on blocks a player placed, or on Silk Touch drops (they are not gems). Geode does not keep Magnet (the docs give it only the gems Trait). Names: Geode Pickaxe / Pioche de géode. Grid `AAA / DPG` (A amethyst block, D diamond, P Magnetite Pickaxe, G Gem Setting).
   - **Ender** (Mining 22, consumes the Geode Pickaxe) = Trait `ender_drops`: the block's drops go to the Ender Chest (`MagnetListener`), before Magnet. What does not fit stays on the ground (or is pulled to the inventory if a Magnet is installed). Only the block's own drops, not the items lying nearby. Names: Ender Pickaxe / Pioche de l'Ender. Grid `ESE / BPB / _C_` (E eye of ender, S shulker shell, B diamond block, P Geode Pickaxe, C Ender Chest).
 - Obsidian and Tunneler built (#77, 2026-11-28). Small decisions by Claude, starting values in config `traits.obsidian_pickaxe`, `traits.tunneler`: **Obsidian** = Sturdy 95% (`sturdy` Trait binding: 95% of durability use is spared; installed Sturdy Runes stack, Rank 1 already reaches 100%) + 20% slower, Capacity +3, Harvest Tier diamond (speed and durability come from Epic: `tools.epic-speed`, `tools.epic-durability`). **Tunneler** = `tunneler` Trait flag + 20% slower, Capacity -3. Tunneler breaks the 3×3 square around the block, facing the side the player mined (`gameplay.veins.TunnelScan`; the side comes from the click, or the look direction if unseen), only pickaxe-mineable blocks, never bedrock, through `MultiBreak`: every block gives full XP and a Cache roll and **wears the tool** (that is the "more durability use": up to 9 blocks per swing; Sturdy applies per block). Names: Obsidian Pickaxe / Pioche d'obsidienne, Tunneler / Tunnelier. Recipes: Obsidian (Mining 18) grid `DPD` / `GIP` (D diamond block, P Abyssal Plate, G ghast tear, I Ironbound Pickaxe); Tunneler (Mining 20) grid `DKD` / `SRK` (D diamond block, K Deep Core, S sticky piston, R Redstone Pickaxe). Both consume the previous pickaxe, so Runes carry over.
-- Worldpick and Briseroc built (#78, 2026-11-28). Small decisions by Claude, starting values, can be tuned later:
-  - **Worldpick** (FR: Pioche du Monde) keeps **every extra of the 5 pickaxes it consumes**, all always on (no Place check, main hand), Alfred's decision. Config `traits.worldpick`: `trait_affinity_everywhere` **+25% mining speed** (was +10%), `smelt` **50%** (Fiery has 25), `glow` (same light as Lichen, `tools.traits.glow-light`), `echo_ping` (as Echo), `no_water_penalty` + `no_air_penalty` (as Prismarine), `trait_everywhere_move_speed` **+10%** move speed (Emerald has it only in Mountains). Capacity 18. Recipe unlocked from the start (no level, no Blueprint): it only needs its five biome pickaxes, which are consumed so Runes carry over. Grid `LPE / BCB / FXM` (L Lichen, P Prismarine, E Emerald, F Fiery, X Echo, C Legendary Core, B beacon, M emerald block).
+- Briseroc built (#78, 2026-11-28). Small decisions by Claude, starting values, can be tuned later (the Worldpick of the same ticket was removed in 1.1, D1):
   - **Briseroc** (Alfred's decision, it must not be weaker than the Obsidian Pickaxe it consumes) = four Traits (config `traits.briseroc`): `sturdy` **95%** (same binding and value as Obsidian, `traits.obsidian_pickaxe.sturdy_percent`, but **not** its 20% slowness); `triple_ores` **40% chance that all drops of an ore are tripled** (`gameplay.drops.TripleOresListener`; one roll per block, ores a player placed are left alone, stacks with Fortune, runs before Magnet; above 100% always triples, never more than x3); `haste` **+20% mining speed**, always on (`traits.briseroc.speed`); and `darkness_repair` (`gameplay.durability.DarknessRepair`): **2 durability points per second** while held in the main hand in total darkness (light level 0 at the eyes, sky light included, so deep caves or sealed rooms, not the surface at night). A Broken Briseroc is repaired too. Capacity 18. Recipe is the Blueprint one (Obsidian Pickaxe consumed); grid `NHN / BCB / _O_` (N netherite block, H heart of the sea, B beacon, C Legendary Core, O Obsidian Pickaxe).
 - Briseroc Blueprint: guaranteed at Mining Level 22 (config `blueprints.milestones`; the Blueprint is registered in `CoreBlueprintsModule`).
 - Mining Relics built (#79, 2026-11-28). Small decisions by Claude, starting values in config `traits.warden_pickaxe` and `structure-loot`, can be tuned later. Both are Legendary, diamond tier, Capacity 18, no recipe. Names: Warden Pickaxe / Pioche du Gardien, Starbreaker / Fendeur d'étoiles.
   - The Warden Pickaxe Trait text says "16 blocks" in the lang files (hardcoded). If `traits.warden_pickaxe.radius` changes, change the text too.
-  - **Warden Pickaxe** = Trait `warden_sonar` (value = radius, 16, the most the sonar allows; `gameplay.detection.SonarPing`). Changed 2026-11-28 at Alfred's request: no block to break any more. Like the Echo ping it **pings by itself** every `interval-seconds` (10) while held in the main hand, and outlines every ore within the radius around the player (Block Reveal, aqua) for `seconds` (8). It stacks with Echo and Ore Sense (they only add outlines). Config: `traits.warden_pickaxe.radius`, `.interval-seconds`, `.seconds`. The "16 blocks" in the lang text is hardcoded: change it with the radius.
+  - **Warden Pickaxe** = Trait `warden_sonar` (value = radius, 16, the most the sonar allows; `gameplay.detection.SonarPing`). Changed 2026-11-28 at Alfred's request: no block to break any more. It **pings by itself** every `interval-seconds` (10) while held in the main hand, and outlines every ore within the radius around the player (Block Reveal, aqua) for `seconds` (8). It stacks with Ore Sense (they only add outlines). Config: `traits.warden_pickaxe.radius`, `.interval-seconds`, `.seconds`. The "16 blocks" in the lang text is hardcoded: change it with the radius.
   - **Starbreaker** = Trait `starbreaker` flag: the Tunneler's tunnel, 5×5 instead of 3×3 (`TunnelerListener`, `TunnelScan.square` with a radius): up to 24 extra blocks, facing the side mined. Mining forward (a side face), the 5×5 is centered on the **block above** the mined one, so the player does not have to aim at the upper row; mining up or down it stays centered (changed 2026-11-28 at Alfred's request; the Tunneler stays centered). Only pickaxe blocks, never bedrock, each through `MultiBreak` (full XP, Cache roll, durability per block). **No speed loss**: no `haste` malus, unlike the Tunneler.
   - **Where they are found** (all through `structure-loot`, with the Mining Level 25 gate): Warden Pickaxe in Ancient City chests (1%); Starbreaker in Trial Chambers vaults (0.5% normal vault, 1.5% ominous vault; `VaultLootListener`, on `BlockDispenseLootEvent`, key = the vault's loot table); both from **Legendary-tier Mining Quests** (2% each, table `rune:quests/mining`, rolled by `QuestTracker` when the Quest ends). Pickaxe Relics never come from other Jobs' Quests. Test: `/rune give warden_pickaxe`, `/rune give starbreaker`, `/rune debug loot-chest chests/ancient_city`.
 - Relics: Ancient City chests (Warden Pickaxe), Trial Vault chests (Starbreaker), and ultra-rare Legendary-tier Mining Quest rewards; only for players at Mining Level 25+.
 - Worldheart: no Blueprint; recipe = Warden Pickaxe + Starbreaker + 2 Legendary Cores + 4 netherite blocks + 2 beacons + 1 heavy core + 16 echo shards. Ores pulled by its click give full XP and a Cache roll each.
 - Worldheart built (#80, 2026-11-29). Small decisions by Claude, starting values in config `traits.worldheart`, can be tuned later:
-  - **Recipe that is built** (Mining 25, the Relic level; both Relics consumed so Runes carry over): grid `NWN / CHC / BSB` = W Warden Pickaxe, S Starbreaker, C Legendary Core (x2), N netherite block (x2), B beacon (x2), H heavy core. **The 3×3 grid has 9 cells**, so 2 of the 4 netherite blocks and the 16 echo shards are left out (the 2 Legendary Cores already hold 4 echo shards), like the Yggdrasil's saplings. The table above keeps the full wish list.
+  - **Recipe that is built** (Mining 25, the Relic level; both Relics consumed so Runes carry over): grid `NWN / CHC / BSB` = W Warden Pickaxe, S Starbreaker, C Legendary Core (x2), N netherite block (x2), B beacon (x2), H heavy core. **The 3×3 grid has 9 cells**, so 2 of the 4 netherite blocks and the 16 echo shards are left out (the 2 Legendary Cores already hold 4 echo shards). The table above keeps the full wish list.
   - **Trait**: three bindings. `starbreaker` (the 5×5 with no speed loss, `TunnelerListener`); `ore_ping` = 24: each ore the player mines **with their own break** (not the 5×5's or the pull's, so it never chains) outlines every ore within 24 blocks of it for 8 s (`gameplay.detection.OrePing`, fires `OreRevealEvent`, outline aqua); `ore_pull` = 16 (`gameplay.detection.OrePull`).
   - **Ping cap**: the ping outlines at most **64 ores** (nearest to the broken ore first, `max-ores`, same key as the pull): each outline is one entity spawned on the main thread. Ore Sense and `/rune debug reveal` fire `OreRevealEvent` too (drawn by `OreRevealListener`), so the pull sees their ores.
-  - **Pull**: right-click, in air or on a block. It takes every ore the player currently sees outlined (from any reveal source: Ore Sense, Echo, the Warden's sonar, Worldheart; `RevealedOres` remembers them until their outline ends) within 16 blocks, nearest first, **at most 64 per click** (`max-ores`: a click breaks them all in one tick, which can lag; the rest stay outlined). Each is broken as the player (`MultiBreak`): **full Job XP, a Cache roll, Fortune/Smelt/Triple Ores and tool wear per ore**. The drops go into the inventory (what does not fit stays on the ground). **Cooldown 5 s** (`cooldown-seconds`); with no outlined ore in range the action bar says so and there is no cooldown.
+  - **Pull**: right-click, in air or on a block. It takes every ore the player currently sees outlined (from any reveal source: Ore Sense, the Warden's sonar, Worldheart; `RevealedOres` remembers them until their outline ends) within 16 blocks, nearest first, **at most 64 per click** (`max-ores`: a click breaks them all in one tick, which can lag; the rest stay outlined). Each is broken as the player (`MultiBreak`): **full Job XP, a Cache roll, Fortune/Smelt/Triple Ores and tool wear per ore**. The drops go into the inventory (what does not fit stays on the ground). **Cooldown 5 s** (`cooldown-seconds`); with no outlined ore in range the action bar says so and there is no cooldown.
   - Names: Worldheart / Cœur du Monde. Test: `/rune give worldheart`.
 
 ## Components (shared with every Job)
@@ -158,7 +150,7 @@ Echo serves both Detection and Biomes; sacrificing it for the Worldpick means cr
 | Reinforced Handle | 2 sticks + 1 iron ingot + 1 leather | Every Uncommon+ tool and weapon |
 | Reinforced Lining | 2 leather + 1 wool + 1 iron ingot | Every Uncommon+ armor piece |
 | Gem Setting | 1 gold ingot + 4 gold nuggets | Rare tools and armor |
-| Echo Lens | 4 echo shards + 1 amethyst shard + 1 tinted glass | Detection effects (pickaxe, scoped bow…) |
+| Echo Lens | 4 echo shards + 1 amethyst shard + 1 tinted glass | Detection effects (scoped bow…) |
 | Deep Core | 4 deepslate + 4 amethyst shards + 1 diamond | Epic Mining gear and armor, Alchemy |
 | Abyssal Plate | 4 obsidian + 4 crying obsidian + 1 netherite scrap | Epic tools and armor of every Job |
 | Legendary Core | 1 nether star + 1 dragon head + 1 netherite ingot + 4 diamond blocks + 2 echo shards | Every craftable Legendary, every Job |
@@ -170,25 +162,19 @@ Echo serves both Detection and Biomes; sacrificing it for the Worldpick means cr
 | Coal | 2 coal + 1 cobblestone + 2 sticks |
 | Copper | Coal Pickaxe + 3 copper ingots + Reinforced Handle |
 | Ironbound | Flint Pickaxe + 3 iron ingots + Reinforced Handle |
-| Lichen | 2 moss blocks + 1 glow lichen + 2 glow berries + Reinforced Handle |
 | Bone | 3 bone blocks + 1 skeleton skull + Reinforced Handle |
 | Magnetite | 3 raw iron blocks + 1 compass + Reinforced Handle |
 | Redstone | Copper Pickaxe + 2 redstone blocks + 1 diamond + Gem Setting |
 | Geode | Magnetite Pickaxe + 3 amethyst blocks + 1 diamond + Gem Setting |
-| Echo | Bone Pickaxe + Echo Lens + 2 diamonds |
-| Fiery | 3 magma blocks + 2 blaze rods + 1 diamond + Gem Setting |
-| Prismarine | 2 prismarine + 1 nautilus shell + 2 diamonds + Gem Setting |
-| Emerald | 3 emeralds + 1 goat horn + 1 diamond + Gem Setting |
 | Obsidian | Ironbound Pickaxe + 2 Abyssal Plates + 2 diamond blocks + 1 ghast tear |
 | Tunneler | Redstone Pickaxe + 2 Deep Cores + 1 sticky piston + 2 diamond blocks |
 | Ender | Geode Pickaxe + 1 Ender Chest + 1 shulker shell + 2 eyes of ender + 2 diamond blocks |
-| Worldpick | Lichen + Prismarine + Emerald + Fiery + Echo Pickaxes + Legendary Core + 2 beacons + 1 emerald block |
 | Briseroc | Obsidian Pickaxe + Legendary Core + 2 beacons + 2 netherite blocks + 1 heart of the sea (Blueprint required) |
 | Worldheart | Warden Pickaxe + Starbreaker + 2 Legendary Cores + 4 netherite blocks + 2 beacons + 1 heavy core + 16 echo shards |
 
-## Biome pickaxes: built decisions
+## Biome pickaxes: removed in 1.1 (D1)
 
-Lichen, Fiery, Emerald, Prismarine (2026-11-21, #76, Alfred decided the values, `content.items.CoreItemsModule`, `BiomePickaxeRulesModule`, `gameplay.runes.HeldTraits`): built on Traits (#178). Each has an Affinity Trait (+`tools.traits.affinity` = 10% mining speed in its Place, same as an Affinity Rune at Rank 1) plus one extra. New Places: **Mountains** (meadow, grove, snowy_slopes, jagged_peaks, frozen_peaks, stony_peaks, windswept_hills, windswept_gravelly_hills), **Ocean** (every `*_ocean` biome, incl. deep, warm, lukewarm, cold, frozen) and **Nether** (the 5 Nether biomes). The new Places do not create Affinity Runes (not decided); the Trait speed effects are `trait_affinity_nether|mountains|ocean` (Lichen reuses `affinity_lush_caves`). Extras: **Lichen** = `glow` (light level `tools.traits.glow-light` = 12 at the player's head, main hand only; an invisible Light block sent to players within 64 blocks, never placed in the world, moves with the player, removed when the tool is put away) and Capacity +1, tier stone (-1); **Fiery** = `smelt` 25 (`tools.traits.fiery-smelt`, everywhere); **Emerald** = `trait_mountain_move_speed` +10% move speed in Mountains while held (`tools.traits.mountain-move-speed`); **Prismarine** = `no_water_penalty` and `no_air_penalty`: while held, the vanilla x5 slower mining underwater (submerged mining speed +0.8) and when not on the ground (block break speed x5) are cancelled. `HeldTraits` checks the main-hand tool every 2 ticks. Unlock levels and ingredients are in the Pickaxe recipes table above (Lichen 6, Fiery 10, Emerald 13, Prismarine 14; the Rare ones use a Gem Setting). Decided (Alfred delegated the biome lists, 2026-11-22, can be tuned later): the biome lists of Mountains, Ocean and Nether above. Grid layouts (small call, decided in review, can be tuned later; M = main ingredient, `_` = empty): **Lichen** `MLM` / `BHB` (M moss block, L glow lichen, B glow berries, H Reinforced Handle); **Fiery** `MMM` / `RDR` / `_G_` (M magma block, R blaze rod, D diamond, G Gem Setting); **Emerald** `EEE` / `HDG` (E emerald, H goat horn, D diamond, G Gem Setting); **Prismarine** `PNP` / `DGD` (P prismarine, N nautilus shell, D diamond, G Gem Setting). Also decided: "floating" = not on the ground (also true when swimming or jumping); the Light block is not placed when the head is inside a block or water.
+Lichen, Fiery, Emerald, Prismarine, Echo and the Worldpick are deleted, with their Traits (`glow`, `no_air_penalty`, `echo_ping`, move speed) and config. **Kept:** the Places Mountains, Ocean, Nether and Lush Caves (Place Quests use them), the Echo Lens Component, and `no_water_penalty` (used by kept items). The Ocean Place and the Affinity Trait ids `trait_affinity_ocean` and `trait_affinity_everywhere` stay only while kept items (Ocean Hoe, Yggdrasil, Demeter's Hoe, Gaia's Shovel) use them: their own removal tickets delete them. Gem Setting stays (Redstone and Geode use it). The kept Places: **Mountains** (meadow, grove, snowy_slopes, jagged_peaks, frozen_peaks, stony_peaks, windswept_hills, windswept_gravelly_hills), **Ocean** (every `*_ocean` biome) and **Nether** (the 5 Nether biomes).
 
 ## Mining Runes
 Generic effects fit pickaxe, axe and shovel; cave/ore effects are pickaxe-only.

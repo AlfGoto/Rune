@@ -30,10 +30,6 @@
   },
   "usedBy": [
     {
-      "id": "acacia_axe",
-      "name": "Acacia Axe"
-    },
-    {
       "id": "agronomists_boots",
       "name": "Agronomist's Boots"
     },
@@ -58,16 +54,8 @@
       "name": "Breeze Axe"
     },
     {
-      "id": "cherry_axe",
-      "name": "Cherry Axe"
-    },
-    {
       "id": "cornucopia_hoe",
       "name": "Cornucopia Hoe"
-    },
-    {
-      "id": "crimson_axe",
-      "name": "Crimson Axe"
     },
     {
       "id": "desert_hoe",
@@ -88,14 +76,6 @@
     {
       "id": "drillers_leggings",
       "name": "Driller's Leggings"
-    },
-    {
-      "id": "emerald_pickaxe",
-      "name": "Emerald Pickaxe"
-    },
-    {
-      "id": "fiery_pickaxe",
-      "name": "Fiery Pickaxe"
     },
     {
       "id": "frost_shovel",
@@ -134,16 +114,8 @@
       "name": "Gourd Cleaver"
     },
     {
-      "id": "jungle_axe",
-      "name": "Jungle Axe"
-    },
-    {
       "id": "jungle_hoe",
       "name": "Jungle Hoe"
-    },
-    {
-      "id": "mangrove_axe",
-      "name": "Mangrove Axe"
     },
     {
       "id": "nether_hoe",
@@ -154,16 +126,8 @@
       "name": "Ocean Hoe"
     },
     {
-      "id": "pale_oak_axe",
-      "name": "Pale Oak Axe"
-    },
-    {
       "id": "panners_shovel",
       "name": "Panner's Shovel"
-    },
-    {
-      "id": "prismarine_pickaxe",
-      "name": "Prismarine Pickaxe"
     },
     {
       "id": "reapers_hoe",
@@ -192,10 +156,6 @@
     {
       "id": "sylvan_leggings",
       "name": "Sylvan Leggings"
-    },
-    {
-      "id": "warped_axe",
-      "name": "Warped Axe"
     }
   ]
 }

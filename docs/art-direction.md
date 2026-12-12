@@ -13,7 +13,7 @@ Validated on texture batch v2: pickaxes, axes, components, menu icons, first two
 - Upgrade lines look related: each step is the previous tool, upgraded (bands, tips or cores carry over).
 - Copper has 4 oxidation stages; waxed copies add a small honeycomb gloss (vanilla waxed items look identical, so we add a tell).
 - Tools use `minecraft:item/handheld`; other items `minecraft:item/generated`.
-- File names: snake_case English; tools with their own name have no suffix (`tunneler.png`, `briseroc.png`, `worldpick.png`, `starbreaker.png`, `worldheart.png`, `yggdrasil.png`, `timberfall.png`…).
+- File names: snake_case English; tools with their own name have no suffix (`tunneler.png`, `briseroc.png`, `starbreaker.png`, `worldheart.png`, `timberfall.png`…).
 
 ## Hoes (Farming, 2026-11-29)
 - Template: vanilla 26.x `iron_hoe` (blade on top, collar where it wraps the stick, the stick tip above the collar, 45° handle). Its handle outline is `181818` (the pickaxe's is `281e0b`): the kit treats both as the darkest stick shade.
