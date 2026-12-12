@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.runes;
 
 import com.alfgoto.rune.foundations.registry.Identified;
+import com.alfgoto.rune.foundations.registry.TestContent;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.effects.EffectBinding;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
@@ -23,9 +24,6 @@ import org.jspecify.annotations.Nullable;
  * fits. Its Rarity is the one of the item. The Rank is not here: it lives on each item stack.
  */
 public final class Rune implements Identified {
-
-    /** Id prefix of the test Runes. See {@link #isTest()}. */
-    public static final String TEST_PREFIX = "test_";
 
     private final RuneItem item;
     private final EffectBinding<?> effect;
@@ -95,7 +93,7 @@ public final class Rune implements Identified {
      * (Rune Caches, Quest rewards) nor shown in the Cache opening.
      */
     public boolean isTest() {
-        return id().startsWith(TEST_PREFIX);
+        return TestContent.isTest(id());
     }
 
     /** True for an Active Rune: it runs on a right-click, from any slot, and has a cooldown. */

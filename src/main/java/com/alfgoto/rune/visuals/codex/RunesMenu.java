@@ -4,11 +4,11 @@ import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.PlayerLoadout;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
+import com.alfgoto.rune.gameplay.runes.LoadoutRemoval;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.visuals.menu.Menu;
 import com.alfgoto.rune.visuals.menu.MenuStrings;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
@@ -56,8 +56,8 @@ final class RunesMenu extends LoadoutMenu {
     }
 
     @Override
-    protected Optional<ToolLoadout.Installed> uninstallRune(int slot) {
-        return loadout.uninstall(id, slot);
+    protected LoadoutRemoval uninstallRune(int slot) {
+        return loadout.tryUninstall(id, slot);
     }
 
     @Override

@@ -4,6 +4,7 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
+import com.alfgoto.rune.gameplay.runes.LoadoutRemoval;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.text.Rarity;
 import com.alfgoto.rune.visuals.menu.Button;
@@ -86,8 +87,8 @@ final class GearMenu extends LoadoutMenu {
     }
 
     @Override
-    protected Optional<ToolLoadout.Installed> uninstallRune(int slot) {
-        return edit(stack -> loadout.uninstall(stack, slot));
+    protected LoadoutRemoval uninstallRune(int slot) {
+        return edit(stack -> loadout.tryUninstall(stack, slot));
     }
 
     @Override

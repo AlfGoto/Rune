@@ -66,8 +66,7 @@ public final class RuneReward implements Reward {
 
     /** Runes of this Rarity that belong to {@code jobId}, or the general Runes when it is null. */
     private List<Rune> pool(Rarity r, String jobId) {
-        return runes.all().stream()
-                .filter(rune -> !rune.isTest())
+        return runes.obtainable().stream()
                 .filter(rune -> rune.rarity() == r)
                 .filter(rune -> jobId == null
                         ? rune.job().isEmpty()

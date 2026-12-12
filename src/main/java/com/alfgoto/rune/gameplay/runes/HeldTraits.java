@@ -1,11 +1,10 @@
 package com.alfgoto.rune.gameplay.runes;
 
+import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import java.util.List;
 import java.util.function.Predicate;
-import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
-import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -29,16 +28,17 @@ public final class HeldTraits implements Runnable {
 
     private final ToolLoadout loadout;
     private final Predicate<ItemStack> isBroken;
+    private static final String WATER_LAYER = "held_no_water_penalty";
+    private static final String STRIDE_LAYER = "held_water_stride";
+
     private final Plugin plugin;
-    private final NamespacedKey waterKey;
-    private final NamespacedKey strideKey;
+    private final AttributeLayers layers;
 
     public HeldTraits(Plugin plugin, ToolLoadout loadout, Predicate<ItemStack> isBroken) {
         this.plugin = plugin;
         this.loadout = loadout;
         this.isBroken = isBroken;
-        this.waterKey = new NamespacedKey(plugin, "held_no_water_penalty");
-        this.strideKey = new NamespacedKey(plugin, "held_water_stride");
+        this.layers = new AttributeLayers(plugin);
     }
 
     @Override
@@ -54,36 +54,17 @@ public final class HeldTraits implements Runnable {
     /** Removes everything this class put on players and in their view (on shutdown). */
     public void clear() {
         for (Player player : plugin.getServer().getOnlinePlayers()) {
-            set(player.getAttribute(Attribute.SUBMERGED_MINING_SPEED), waterKey, 0, AttributeModifier.Operation.ADD_NUMBER);
-            set(player.getAttribute(Attribute.WATER_MOVEMENT_EFFICIENCY), strideKey, 0,
-                    AttributeModifier.Operation.ADD_NUMBER);
+            layers.clear(player, Attribute.SUBMERGED_MINING_SPEED, WATER_LAYER);
+            layers.clear(player, Attribute.WATER_MOVEMENT_EFFICIENCY, STRIDE_LAYER);
         }
     }
 
     private void penalties(Player player, List<Stacking.Source> sources) {
         boolean noWater = Stacking.total(NO_WATER_PENALTY, sources) > 0;
         boolean stride = Stacking.total(WATER_STRIDE, sources) > 0;
-        set(player.getAttribute(Attribute.WATER_MOVEMENT_EFFICIENCY), strideKey, stride ? 1 : 0,
+        layers.set(player, Attribute.WATER_MOVEMENT_EFFICIENCY, STRIDE_LAYER, stride ? 1 : 0,
                 AttributeModifier.Operation.ADD_NUMBER);
-        set(player.getAttribute(Attribute.SUBMERGED_MINING_SPEED), waterKey, noWater ? WATER_PENALTY_FIX : 0,
+        layers.set(player, Attribute.SUBMERGED_MINING_SPEED, WATER_LAYER, noWater ? WATER_PENALTY_FIX : 0,
                 AttributeModifier.Operation.ADD_NUMBER);
-    }
-
-    /** Sets (or, with 0, removes) a transient modifier. Does nothing when it already has this amount. */
-    private static void set(AttributeInstance attribute, NamespacedKey key, double amount,
-            AttributeModifier.Operation operation) {
-        if (attribute == null) {
-            return;
-        }
-        AttributeModifier current = attribute.getModifier(key);
-        if (current != null && current.getAmount() == amount) {
-            return;
-        }
-        if (current != null) {
-            attribute.removeModifier(key);
-        }
-        if (amount != 0) {
-            attribute.addTransientModifier(new AttributeModifier(key, amount, operation));
-        }
     }
 }

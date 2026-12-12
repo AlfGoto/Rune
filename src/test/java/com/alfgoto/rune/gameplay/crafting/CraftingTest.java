@@ -64,7 +64,7 @@ class CraftingTest {
         items.register(new RuneItem("gear", Rarity.UNCOMMON, Material.STICK, "test_rune"));
         book = new RecipeBook(plugin, items, progress);
         recipe = book.register(new CraftingRecipe(
-                "test_gear",
+                "iron_gear",
                 mining,
                 2,
                 "gear",
@@ -95,7 +95,7 @@ class CraftingTest {
 
     @Test
     void registeredRecipeMakesARuneItemAndUsesRuneIngredients() {
-        Recipe registered = server.getRecipe(book.key("test_gear"));
+        Recipe registered = server.getRecipe(book.key("iron_gear"));
         ShapedRecipe shaped = (ShapedRecipe) registered;
         assertEquals("gear", items.of(shaped.getResult()).orElseThrow().id());
         assertEquals(2, shaped.getIngredientMap().values().stream()
@@ -133,7 +133,7 @@ class CraftingTest {
                 new PrepareItemCraftEvent(inventory, view, false) {
                     @Override
                     public Recipe getRecipe() {
-                        return server.getRecipe(book.key("test_gear"));
+                        return server.getRecipe(book.key("iron_gear"));
                     }
                 });
         return inventory;
@@ -161,10 +161,28 @@ class CraftingTest {
     void syncChangesTheRecipeBookWithTheLevel() {
         progress.setJobLevel(player.getUniqueId(), mining, 2);
         book.sync(player);
-        assertTrue(player.hasDiscoveredRecipe(book.key("test_gear")));
+        assertTrue(player.hasDiscoveredRecipe(book.key("iron_gear")));
         progress.setJobLevel(player.getUniqueId(), mining, 1);
         book.sync(player);
-        assertFalse(player.hasDiscoveredRecipe(book.key("test_gear")));
+        assertFalse(player.hasDiscoveredRecipe(book.key("iron_gear")));
+    }
+
+    @Test
+    void testRecipeIsNeverDiscovered() {
+        book.register(new CraftingRecipe(
+                "test_gear",
+                mining,
+                2,
+                "gear",
+                1,
+                List.of("CC", "CI"),
+                Map.of('C', Ingredient.rune("component"), 'I', Ingredient.vanilla(Material.IRON_INGOT))));
+        for (int level = 1; level <= 50; level++) {
+            progress.setJobLevel(player.getUniqueId(), mining, level);
+            book.sync(player);
+            assertFalse(player.hasDiscoveredRecipe(book.key("test_gear")), "level " + level);
+        }
+        assertTrue(player.hasDiscoveredRecipe(book.key("iron_gear")));
     }
 
     @Test
