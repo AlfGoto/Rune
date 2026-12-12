@@ -139,7 +139,7 @@ Each finding: **what · where · why · proposal · effort · unblocks**.
 - **Where:** `BloomModule`, `HarvestWaveModule`, `GreatDigModule`, `SphereDigListener`, `DowserShovelListener`, `FangLineListener`, `FangWaveListener`, `BlastArea` (done), `OreScan`, `VeinScan`, `LeafRules`, `TunnelScan`, `TreeScan.scanForest` (all done except `VeinScan`). `TreeDash.dash` (used by Ore, Dig and Tree Dash) moved from `gameplay.woodcutting` to `gameplay.area.Dash` (done). The other callers migrate one by one.
 - **Why:** Plow is a same-height square (D26). Allay actions scan around a point (D35). Each copy is a chance to scan too much.
 - **Proposal:** `foundations.area.Shapes` (pure geometry, so Foundations: `TreeScan` needs it; square, disc, box, cylinder, sphere, cube, line, cone) with caps and tests. Move `TreeDash` to `gameplay.area.Dash`.
-- **Decided:** a cap that cuts the list keeps the nearest offsets, nearest first. A cap that does not cut skips the sort (Ore Sense scans 4,913 offsets on the main thread), so the order is loop order. `GreatDigModule` sorts itself. Callers that cap after filtering (Bloom, Harvest Wave, Fang Wave) keep their old behaviour.
+- **Decided:** a cap that cuts the list keeps the nearest offsets, nearest first. A cap that does not cut skips the sort (Ore Sense scans 4,913 offsets on the main thread), so the order is loop order. `GreatDigModule` and `BlastArea` sort themselves (Blast keeps nearest first: face, edge, corner). Callers that cap after filtering (Bloom, Harvest Wave, Fang Wave) keep their old behaviour.
 - **Effort:** S. **Unblocks:** D26, D35.
 
 ### F15. Effect visuals are inline and uneven

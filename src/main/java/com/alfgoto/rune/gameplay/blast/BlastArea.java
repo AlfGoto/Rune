@@ -2,6 +2,7 @@ package com.alfgoto.rune.gameplay.blast;
 
 import com.alfgoto.rune.foundations.area.Shapes;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.function.Predicate;
 import org.bukkit.FluidCollisionMode;
@@ -38,7 +39,10 @@ public final class BlastArea {
 
     private static List<Block> around(Block origin, Axis flatAxis, Predicate<Block> accept) {
         List<Block> blocks = new ArrayList<>();
-        for (Shapes.Offset offset : Shapes.cube(1, Shapes.NO_CAP)) {
+        List<Shapes.Offset> offsets = new ArrayList<>(Shapes.cube(1, Shapes.NO_CAP));
+        // Nearest first (face blocks, then edges, then corners): a break loop that stops early keeps the closest.
+        offsets.sort(Comparator.comparingInt(Shapes.Offset::distanceSquared));
+        for (Shapes.Offset offset : offsets) {
             boolean outOfPlane = (flatAxis == Axis.X && offset.x() != 0)
                     || (flatAxis == Axis.Y && offset.y() != 0)
                     || (flatAxis == Axis.Z && offset.z() != 0);
