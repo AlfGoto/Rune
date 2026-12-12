@@ -1,7 +1,7 @@
 package com.alfgoto.rune.gameplay.drops;
 
-import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
+import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;

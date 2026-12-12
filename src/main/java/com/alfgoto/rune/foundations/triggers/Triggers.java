@@ -1,16 +1,16 @@
 package com.alfgoto.rune.foundations.triggers;
 
+import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.Set;
-import java.util.function.Function;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.BiPredicate;
+import java.util.function.Function;
 import java.util.function.Predicate;
-import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import org.bukkit.Server;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.Bisected;
