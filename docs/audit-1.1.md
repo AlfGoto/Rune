@@ -173,7 +173,7 @@ Each finding: **what · where · why · proposal · effort · unblocks**.
 
 ### Other findings (smaller)
 - **`EvokerFangs` / `Boomerang` / Plow / Replant / Bloom change the world without firing events** (`setBlockData`, `breakNaturally`). Claim plugins can't block them. Route block changes through `BlockBreaker` / a small `BlockChanger` that fires place/break events. S.
-- **Broken armor still gives its Runes:** `ToolLoadout.sources` and `PlayerEffects` don't check Broken (only protection attributes are removed). See "Needs your answer". S.
+- **Broken armor still gives its Runes:** `ToolLoadout.sources` and `PlayerEffects` don't check Broken (only protection attributes are removed). Decided: D44 (no effects while Broken). S.
 - **Trait text in two lang keys:** `items.json` has long `rune.trait.<id>` lines ("Right-click: digs a 3×3 tunnel…") and `trait_descriptions.json` has `rune.trait.<id>.desc`. Clean up with D41-34. S.
 - **Codex "?" button (D41-32):** `CodexMenus` main page, a clickable chat link. S.
 - **Broken on the first tooltip line (D41-29):** no "Broken" line exists today (only vanilla durability). Add it in `ItemRenderer`; `ItemRedrawer` must redraw at 0 durability. S.
@@ -239,7 +239,7 @@ Also missing everywhere: a "ready again" cue when a cooldown ends.
 - `docs/jobs/mining.md` "Tungsten ore": "no world generation"; ADR 0006 table: "test ore". Update when D14 is built.
 - `docs/design-decisions.md` Jobs: "Milestone Cache every 5 levels" (D40 changes it when built).
 - ADR 0003 lists "cooldown display" under Feedback, but Trait listeners send it themselves (F5).
-- ADR 0002 says Effects are "triggers + conditions + actions". In the code only 2 Triggers exist (block break, click) and most Runes register an **empty** Effect (`does(context -> {})`) as a name; a listener reads the value. See "Needs your answer".
+- ADR 0002 says Effects are "triggers + conditions + actions". In the code only 2 Triggers exist (block break, click) and most Runes register an **empty** Effect (`does(context -> {})`) as a name; a listener reads the value. Decided: D45 (amend ADR 0002).
 - `CLAUDE.md` table: "Mining or Woodcutting content → `docs/jobs/<job>.md`" (Excavation, Farming, Agility exist too).
 - Dead code / keys / textures: **none found** beyond the test fixtures above. Config, lang and pack files all resolve.
 
