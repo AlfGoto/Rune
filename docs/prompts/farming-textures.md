@@ -26,11 +26,10 @@ Copy everything below the line into the agent (or into an issue with "@claude do
 - **New palettes** in `palettes.py`: hay/wheat gold, carrot orange, potato tan, beetroot red, pumpkin orange, melon green + red, berry red, glow-berry yellow, cocoa brown, cane green, cactus green, bamboo green, kelp dark green, nether wart red, mushroom red/brown.
 - **25 Rune tool files** (hoes, Gourd Cleaver, Relics, Eden) in `tools.py`, as listed in `farming.md`. The Copper Hoe has 4 oxidation stages + 4 waxed copies.
 - **`everflow_bucket.png`** (generated item).
-- **20 armor icons + 10 worn layers** in `armor.py` (`rune:farming_<rarity>`, humanoid + leggings), wired through the `equippable` asset.
 - **Rune logos and sockets** in `runes.py`: Sweep, Bloom, Harvest Wave. Max Ranks: Sweep IV, Bloom III, Harvest Wave III.
 - **Job icon** (8×8 mini iron hoe): `JOB_SHAPES` in `icons.py` and `Glyphs.JOBS`.
 - **Menu icons**: `menu_locked_farming`, Unlock Tree Farming line icon.
-- **Blueprint inks**: add `horn_of_plenty`, `crown_of_plenty`, `mantle_of_the_harvest`, `meadow_stride`, `furrow_step` to `BLUEPRINTS` in `blueprints.py`, then `export_all.py blueprints`.
+- **Blueprint inks**: add `horn_of_plenty` to `BLUEPRINTS` in `blueprints.py`, then `export_all.py blueprints`.
 - **Item definitions** in `src/main/resources/pack/assets/rune/items/<id>.json` and every new file listed in `files.txt`.
 
 Run it with `pip install pillow`, `npm install minecraft-assets` in `tools/texture-gen`, then `MC_ASSETS=... python3 tools/texture-gen/export_all.py`.
