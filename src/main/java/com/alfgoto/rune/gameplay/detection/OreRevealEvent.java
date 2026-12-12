@@ -8,7 +8,7 @@ import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
 
 /**
- * Detection found ores for a player (Ore Sense, Bone, Echo): they should be outlined for {@code ticks}.
+ * Detection found ores for a player (Ore Sense, Bone): they should be outlined for {@code ticks}.
  * Gameplay only fires it; the Visuals family shows the outline (nothing in Gameplay depends on Visuals).
  */
 public final class OreRevealEvent extends Event {

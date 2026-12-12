@@ -10,7 +10,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * The Warden Pickaxe Trait (docs/jobs/mining.md): the tool in hand pings a sonar by itself (like the Echo ping, no
+ * The Warden Pickaxe Trait (docs/jobs/mining.md): the tool in hand pings a sonar by itself (no
  * block to break) that outlines all ores within a radius. The effect value is the radius in blocks (16). It only
  * fires an {@link OreRevealEvent}: the Visuals family draws the outline, so nothing in the world changes.
  */

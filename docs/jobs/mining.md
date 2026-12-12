@@ -141,7 +141,7 @@ FUSED       Warden Pickaxe + Starbreaker ─► Worldheart (L)
   - **Recipe that is built** (Mining 25, the Relic level; both Relics consumed so Runes carry over): grid `NWN / CHC / BSB` = W Warden Pickaxe, S Starbreaker, C Legendary Core (x2), N netherite block (x2), B beacon (x2), H heavy core. **The 3×3 grid has 9 cells**, so 2 of the 4 netherite blocks and the 16 echo shards are left out (the 2 Legendary Cores already hold 4 echo shards). The table above keeps the full wish list.
   - **Trait**: three bindings. `starbreaker` (the 5×5 with no speed loss, `TunnelerListener`); `ore_ping` = 24: each ore the player mines **with their own break** (not the 5×5's or the pull's, so it never chains) outlines every ore within 24 blocks of it for 8 s (`gameplay.detection.OrePing`, fires `OreRevealEvent`, outline aqua); `ore_pull` = 16 (`gameplay.detection.OrePull`).
   - **Ping cap**: the ping outlines at most **64 ores** (nearest to the broken ore first, `max-ores`, same key as the pull): each outline is one entity spawned on the main thread. Ore Sense and `/rune debug reveal` fire `OreRevealEvent` too (drawn by `OreRevealListener`), so the pull sees their ores.
-  - **Pull**: right-click, in air or on a block. It takes every ore the player currently sees outlined (from any reveal source: Ore Sense, Echo, the Warden's sonar, Worldheart; `RevealedOres` remembers them until their outline ends) within 16 blocks, nearest first, **at most 64 per click** (`max-ores`: a click breaks them all in one tick, which can lag; the rest stay outlined). Each is broken as the player (`MultiBreak`): **full Job XP, a Cache roll, Fortune/Smelt/Triple Ores and tool wear per ore**. The drops go into the inventory (what does not fit stays on the ground). **Cooldown 5 s** (`cooldown-seconds`); with no outlined ore in range the action bar says so and there is no cooldown.
+  - **Pull**: right-click, in air or on a block. It takes every ore the player currently sees outlined (from any reveal source: Ore Sense, the Warden's sonar, Worldheart; `RevealedOres` remembers them until their outline ends) within 16 blocks, nearest first, **at most 64 per click** (`max-ores`: a click breaks them all in one tick, which can lag; the rest stay outlined). Each is broken as the player (`MultiBreak`): **full Job XP, a Cache roll, Fortune/Smelt/Triple Ores and tool wear per ore**. The drops go into the inventory (what does not fit stays on the ground). **Cooldown 5 s** (`cooldown-seconds`); with no outlined ore in range the action bar says so and there is no cooldown.
   - Names: Worldheart / Cœur du Monde. Test: `/rune give worldheart`.
 
 ## Components (shared with every Job)
@@ -150,7 +150,7 @@ FUSED       Warden Pickaxe + Starbreaker ─► Worldheart (L)
 | Reinforced Handle | 2 sticks + 1 iron ingot + 1 leather | Every Uncommon+ tool and weapon |
 | Reinforced Lining | 2 leather + 1 wool + 1 iron ingot | Every Uncommon+ armor piece |
 | Gem Setting | 1 gold ingot + 4 gold nuggets | Rare tools and armor |
-| Echo Lens | 4 echo shards + 1 amethyst shard + 1 tinted glass | Detection effects (pickaxe, scoped bow…) |
+| Echo Lens | 4 echo shards + 1 amethyst shard + 1 tinted glass | Detection effects (scoped bow…) |
 | Deep Core | 4 deepslate + 4 amethyst shards + 1 diamond | Epic Mining gear and armor, Alchemy |
 | Abyssal Plate | 4 obsidian + 4 crying obsidian + 1 netherite scrap | Epic tools and armor of every Job |
 | Legendary Core | 1 nether star + 1 dragon head + 1 netherite ingot + 4 diamond blocks + 2 echo shards | Every craftable Legendary, every Job |

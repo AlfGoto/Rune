@@ -53,7 +53,6 @@ public final class CoreCraftingModule implements RuneModule {
                         'B', Ingredient.vanilla(Material.COBBLESTONE),
                         'S', Ingredient.vanilla(Material.STICK))));
 
-
         // Obsidian (Mining 18) and Tunneler (Mining 20): Upgrades of Ironbound and Redstone. Layouts proposed.
         Ingredient diamondBlocks = Ingredient.vanilla(Material.DIAMOND_BLOCK);
         book.register(new CraftingRecipe("obsidian_pickaxe", mining, 18, "obsidian_pickaxe", 1,

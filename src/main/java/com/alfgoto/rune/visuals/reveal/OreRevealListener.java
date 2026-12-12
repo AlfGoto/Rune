@@ -5,7 +5,7 @@ import org.bukkit.Color;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
-/** Outlines the ores of an {@link OreRevealEvent} for the player (Ore Sense, Bone, Echo). */
+/** Outlines the ores of an {@link OreRevealEvent} for the player (Ore Sense, Bone). */
 final class OreRevealListener implements Listener {
 
     private final BlockReveal reveal;
