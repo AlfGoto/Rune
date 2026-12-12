@@ -10,7 +10,6 @@ import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.event.block.BlockDropItemEvent;
 import org.bukkit.inventory.ItemStack;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 class DoubleHarvestListenerTest extends DropTestBase {
@@ -73,7 +72,6 @@ class DoubleHarvestListenerTest extends DropTestBase {
                 List.of("DIRT x1"), result(harvest(block(Material.DIRT), 100, LUCKY, new ItemStack(Material.DIRT))));
     }
 
-    @Disabled("fixed by F2: Double Harvest multiplies a bone-meal crop today; the shared rule says no")
     @Test
     void aBoneMealCropIsNotDoubled() {
         Block crop = crop(Material.WHEAT, -1);
