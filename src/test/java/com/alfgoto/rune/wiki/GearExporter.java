@@ -2,6 +2,7 @@ package com.alfgoto.rune.wiki;
 
 import com.alfgoto.rune.foundations.config.BlueprintConfig;
 import com.alfgoto.rune.foundations.config.StructureLootConfig;
+import com.alfgoto.rune.foundations.registry.TestContent;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.Ingredient;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
@@ -57,7 +58,7 @@ public final class GearExporter implements WikiExporter {
         Model model = new Model(context, items, book);
 
         for (RuneItem item : items.all()) {
-            if (com.alfgoto.rune.foundations.registry.TestContent.isTest(item.id())) {
+            if (TestContent.isTest(item.id())) {
                 continue;
             }
             if (item.toolSpec().isPresent()) {

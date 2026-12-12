@@ -43,16 +43,16 @@ public final class RuneRegistry {
     }
 
     /** All Runes, in registration order. Read it when you use it, not at enable time. */
+    public Collection<Rune> all() {
+        return runes.all();
+    }
+
     /**
      * The Runes loot may give: not a test Rune. Every other Rune is in the Cache and Quest pools by Rarity, so it
      * has a drop source. Used by {@link RuneReward}, the Cache reel and (later) Transmutation.
      */
     public List<Rune> obtainable() {
         return all().stream().filter(rune -> !rune.isTest()).toList();
-    }
-
-    public Collection<Rune> all() {
-        return runes.all();
     }
 
     /** The Capacity Cost of {@code rune} at {@code rank}. */
