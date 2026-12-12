@@ -9,7 +9,7 @@ import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.foundations.triggers.Triggers;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -37,7 +37,7 @@ class CascadeBreakTest {
         ServerMock server = MockBukkit.mock();
         player = server.addPlayer();
         world = server.addSimpleWorld("cascade");
-        MultiBreak multi = new MultiBreak(new Triggers(server), (p, block) -> {
+        BlockBreaker multi = new BlockBreaker(new Triggers(server), (p, block) -> {
             broken.add(block);
             block.setType(Material.AIR);
             return true;

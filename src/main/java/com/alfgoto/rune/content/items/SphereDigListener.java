@@ -5,7 +5,7 @@ import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
@@ -18,7 +18,7 @@ import org.bukkit.inventory.ItemStack;
 /**
  * The Tidecarver Relic Trait (docs/jobs/excavation.md): digging a block with a tool that has the
  * {@code tidecarver} effect also digs every shovel block in the sphere around it. The radius is the Trait value.
- * Only blocks a shovel mines are taken (never bedrock). The extra blocks go through {@link MultiBreak}, so each
+ * Only blocks a shovel mines are taken (never bedrock). The extra blocks go through {@link BlockBreaker}, so each
  * gives full Job XP, a Cache roll and wears the tool. Sneaking digs one block. The "no speed loss underwater"
  * part is the {@code no_water_penalty} Trait binding, handled by {@code HeldTraits}.
  */
@@ -28,10 +28,10 @@ final class SphereDigListener implements Listener {
 
     private final ItemRegistry items;
     private final ToolLoadout loadout;
-    private final MultiBreak multiBreak;
+    private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
 
-    SphereDigListener(ItemRegistry items, ToolLoadout loadout, MultiBreak multiBreak, Predicate<ItemStack> isBroken) {
+    SphereDigListener(ItemRegistry items, ToolLoadout loadout, BlockBreaker multiBreak, Predicate<ItemStack> isBroken) {
         this.items = items;
         this.loadout = loadout;
         this.multiBreak = multiBreak;
@@ -42,7 +42,7 @@ final class SphereDigListener implements Listener {
     public void onBlockBreak(RuneBlockBreakEvent event) {
         // Only the player's own break starts a sphere: blocks broken by an effect never start another one.
         if (event.cause() != BreakCause.TOOL
-                || MultiBreak.isSingleBlock(event.player())
+                || BlockBreaker.isSingleBlock(event.player())
                 || items.of(event.item()).isEmpty()) {
             return;
         }

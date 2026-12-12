@@ -1,7 +1,7 @@
 package com.alfgoto.rune.gameplay.farming;
 
 import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -18,17 +18,17 @@ import org.bukkit.inventory.ItemStack;
  * Moon and Eden all harvest through this helper.
  * <ul>
  *   <li>Only <b>mature</b> crops are harvested. A young crop is never touched, so it is never trampled.</li>
- *   <li>Every block goes through {@link MultiBreak}: full Job XP, a Cache roll, a Mastery count and tool wear.</li>
+ *   <li>Every block goes through {@link BlockBreaker}: full Job XP, a Cache roll, a Mastery count and tool wear.</li>
  *   <li>Replant is not done here: each break fires the normal break event, so a hoe with Replant replants every
  *       crop it harvests (see {@code CropReplantListener}).</li>
- *   <li>Sneaking harvests one block ({@link MultiBreak#isSingleBlock}).</li>
+ *   <li>Sneaking harvests one block ({@link BlockBreaker#isSingleBlock}).</li>
  * </ul>
  */
 public final class AreaHarvest {
 
-    private final MultiBreak multiBreak;
+    private final BlockBreaker multiBreak;
 
-    public AreaHarvest(MultiBreak multiBreak) {
+    public AreaHarvest(BlockBreaker multiBreak) {
         this.multiBreak = multiBreak;
     }
 
@@ -57,7 +57,7 @@ public final class AreaHarvest {
      * the main-hand item is no longer usable.
      */
     public void harvest(Player player, Collection<Block> blocks, Predicate<ItemStack> usable) {
-        if (MultiBreak.isSingleBlock(player)) {
+        if (BlockBreaker.isSingleBlock(player)) {
             return;
         }
         List<Block> mature = matureOnly(blocks);

@@ -17,7 +17,8 @@ import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
+import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.alfgoto.rune.gameplay.woodcutting.ReplantRules;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
@@ -39,7 +40,7 @@ public final class HarvestMoonModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class, TriggersModule.class, BlockTrackingModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, TriggersModule.class, BlockTrackingModule.class, BlockBreakerModule.class);
     }
 
     @Override
@@ -66,7 +67,7 @@ public final class HarvestMoonModule implements RuneModule {
         ctx.get(Triggers.class).addClickUse((player, tool) -> items.of(tool).isPresent()
                 && !broken.isBroken(tool)
                 && Stacking.total(EFFECT_ID, loadout.sources(tool, player)) > 0);
-        AreaHarvest area = new AreaHarvest(new MultiBreak(ctx.get(Triggers.class)));
+        AreaHarvest area = new AreaHarvest(ctx.get(BlockBreaker.class));
         ctx.listen(new HarvestMoonListener(items, loadout, broken::isBroken, area, height, maxBlocks));
     }
 }

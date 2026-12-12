@@ -22,7 +22,8 @@ import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
-import com.alfgoto.rune.gameplay.veins.MultiBreak;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
+import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.List;
@@ -48,6 +49,7 @@ public final class GourdCleaverModule implements RuneModule {
                 RunesModule.class,
                 CraftingModule.class,
                 TriggersModule.class,
+                BlockBreakerModule.class,
                 CoreItemsModule.class,
                 CoreJobsModule.class);
     }
@@ -78,7 +80,7 @@ public final class GourdCleaverModule implements RuneModule {
                 items,
                 ctx.get(ToolLoadout.class),
                 ctx.get(BlockTracker.class),
-                new MultiBreak(ctx.get(Triggers.class)),
+                ctx.get(BlockBreaker.class),
                 ctx.get(BrokenToolListener.class)::isBroken));
     }
 }
