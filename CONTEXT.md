@@ -122,7 +122,7 @@ _Avoid_: skill tree (Job Levels never give passive stats)
 
 ## Places
 
-**Place** — A biome or a structure a player can stand in (Lush Caves, Taiga, Mineshaft…). A Place matches one or more Minecraft biome or structure keys. Place Quests and some Finds are built on Places. No gear or Rune is ever stronger because of the Place (1.1: Affinity and Sanctuary Runes removed). Structure Places count only inside the structure's pieces, not its whole bounding box. `/rune where` lists the Places the player is in.
+**Place** — A biome or a structure a player can stand in (Lush Caves, Taiga, Mineshaft…). A Place matches one or more Minecraft biome or structure keys. Place Quests and some Finds are built on Places. No gear or Rune is ever stronger because of the Place (1.1: Affinity and Sanctuary Runes removed), except the Grovewarden's forest bonus, which stays (D3). Structure Places count only inside the structure's pieces, not its whole bounding box. `/rune where` lists the Places the player is in.
 
 ## Gear
 

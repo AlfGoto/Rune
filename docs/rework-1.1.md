@@ -91,6 +91,7 @@ Numbers are the line numbers of Alfred's list.
 - **Deleted:** Affinity Runes (every variant, on every tool, hoe Affinity included) and Sanctuary Runes.
 - **Kept:** the Place system, **Place Quests**, `/rune where`, and **Finds that drop only in some biomes** (Seashell, Truffle, Amber, Frost Crystal, Fulgurite…).
 - So "remove everything biome-based" means: no gear and no Rune is ever stronger because of the biome you stand in. Biomes can still decide where things drop and what a Quest asks for.
+- **Exception: Grovewarden stays as it is** (Alfred, 2026-12-12: "I like this forest bonus"). The Fused Relic keeps its `forest_guard` Trait: Regeneration II + Resistance I while held in a forest Place. It is the only gear that may be stronger because of the biome.
 
 ### D4. Specialist Runes are deleted (item 21, 2026-12-12)
 - Every Specialist variant goes: `<ore>`, `<wood>`, `<crop>`. They add no interesting gameplay.
