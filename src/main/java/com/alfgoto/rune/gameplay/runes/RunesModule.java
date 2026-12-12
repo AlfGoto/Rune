@@ -28,10 +28,11 @@ public final class RunesModule implements RuneModule {
         RuneRegistry registry = ctx.provide(
                 RuneRegistry.class,
                 new RuneRegistry(ctx.plugin(), ctx.get(ItemRegistry.class), new CapacityCost(ctx.config())));
+        LoadoutGuards guards = ctx.provide(LoadoutGuards.class, new LoadoutGuards());
         PlayerCapacity playerCapacity = ctx.provide(PlayerCapacity.class, new PlayerCapacity(ctx.config()));
         PlayerLoadout playerLoadout = ctx.provide(
                 PlayerLoadout.class,
-                new PlayerLoadout(ctx.get(PlayerStorage.class), registry, playerCapacity, ctx.get(JobProgress.class)));
+                new PlayerLoadout(ctx.get(PlayerStorage.class), registry, playerCapacity, ctx.get(JobProgress.class), guards));
         ctx.get(GiveSubcommand.class).addVariant(new GiveRuneVariant(registry));
         ctx.listen(ctx.provide(
                 IndestructibleItems.class, new IndestructibleItems(ctx.get(ItemRegistry.class), registry)));
@@ -40,7 +41,8 @@ public final class RunesModule implements RuneModule {
                         ctx.plugin(),
                         ctx.get(ItemRegistry.class),
                         registry,
-                        ctx.get(com.alfgoto.rune.gameplay.items.ToolMastery.class)));
+                        ctx.get(com.alfgoto.rune.gameplay.items.ToolMastery.class),
+                        guards));
         ActiveRunes activeRunes = ctx.provide(
                 ActiveRunes.class, new ActiveRunes(loadout, ctx.get(BrokenToolListener.class)::isBroken));
         ctx.listen(activeRunes);
