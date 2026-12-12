@@ -225,7 +225,7 @@ Also missing everywhere: a "ready again" cue when a cooldown ends.
 ## Lag risks (big fields)
 
 1. **Block Tracking PDC scans** on every check (F8). Highest risk.
-2. **Big multi-breaks in one tick:** Worldfeller up to 1,500 blocks, Harvest Moon / Eden up to 1,500 crops (radius 16), Great Fell 600. Each block runs ~15 listeners. Proposal **F7**: a per-tick block budget (e.g. 256 blocks per tick for the server), the rest next ticks. Needs your answer (it changes the feel).
+2. **Big multi-breaks in one tick:** Worldfeller up to 1,500 blocks, Harvest Moon / Eden up to 1,500 crops (radius 16), Great Fell 600. Each block runs ~15 listeners. Proposal **F7**: a per-tick block budget (e.g. 256 blocks per tick for the server), the rest next ticks. Decided: D43.
 3. **Meta clones** in every listener (F4).
 4. **Magnet** does `getNearbyEntities` on every block break with a Magnet tool, including each block of an area break (radius up to 32 on Timberfall / Worldfeller). Pull once per area use, not per block (F3 route stage).
 5. **Big scans:** Ore Sense cube radius 8 (4,913 blocks) on a chance per stone break; Warden sonar radius 16 (35,937 blocks) every 10 s per holder. Scan with chunk snapshots or cap per tick (F12).
@@ -273,7 +273,7 @@ Small tickets, one PR each, each with tests. **Do not create yet.** Order = valu
 | 8 | **F5 `CooldownService`**; migrate 6 sites (fixes Sandworm) | 7 | S | Recharge on a click Trait |
 | 9 | **F11 `RuneSpec` builder** (+ Capacity override, look); migrate the 5 helpers | 8 | M | registry snapshot test: same Runes before / after |
 | 10 | **F6 `BlockBreaker`** (one service, harvest check, causes, no-durability) | 2 | M | wrong-tier block not broken; Allay break costs no durability |
-| 11 | **F7 Work budget** for big breaks | 10, your answer | M | 1,500 blocks spread over ticks, all counted once |
+| 11 | **F7 Work budget** for big breaks | 10 (D43) | M | 1,500 blocks spread over ticks, all counted once |
 | 12 | **F12 `Shapes`** + move `TreeDash` | — | S | shape tests |
 | 13 | **F13 `AttributeLayers`**; migrate 6 helpers | — | S | Shrink + Growth + a third layer compose |
 | 14 | **F9 `Heartbeat`**; migrate the 2-tick timers | 7 | S–M | phase test (4 subscribers, 5 ticks apart) |
@@ -324,10 +324,12 @@ docs/history/              rework-1.1.md once built, old build notes (agents nev
 
 ---
 
-## Needs your answer
+## Answers (Alfred, 2026-12-12)
 
-1. **Spread big area effects over several ticks?** (F7) Worldfeller / Harvest Moon would finish over ~0.5 s instead of at once. **Recommended: yes**, ~256 blocks per tick for the whole server. It is the only fix for "1,500 blocks in one tick".
-2. **Do Broken armor pieces keep their Rune effects?** Today: yes (only protection points are removed). Broken tools give nothing. **Recommended: no effects while Broken**, same as tools.
-3. **Effects model (ADR 0002 change).** In practice a Rune is "a named value + a system that reads it". Triggers / Conditions are barely used. **Recommended: amend ADR 0002**: passive Runes are named values read by systems; Trigger / Condition stay only for Active Runes. Then F11 does not build empty Effects.
-4. **Vanilla enchantment Runes on armor without an attribute** (Thorns, Frost Walker). **Recommended:** hidden real vanilla enchantments set only by Rune code (level = Rank, never shown, stripped on uninstall), since attributes cover the rest. It touches "vanilla enchanting does not exist in Rune", so it is your call.
-5. **How old can clients be (D38)?** Items use the 1.21.4+ model format. **Recommended:** support clients from 1.21.4 up through ViaBackwards and say so in the README. No second legacy pack.
+All 5 recommendations accepted. Written as D43–D47 in `docs/rework-1.1.md`.
+
+1. **Big area effects are spread over several ticks** (F7): yes. → D43
+2. **Broken armor gives no Rune or Trait effects**, same as Broken tools. → D44
+3. **ADR 0002 is amended**: passive Runes are named values read by systems; Trigger / Condition only for Active Runes. → D45
+4. **Thorns and Frost Walker use hidden vanilla enchantments** set only by Rune code. → D46
+5. **Clients from 1.21.4 up** through ViaBackwards, said in the README. No legacy pack. → D47
