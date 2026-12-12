@@ -14,7 +14,7 @@ An RPG layer for Minecraft: players level Jobs by playing, and customise themsel
 
 **Excavation** (FR: Excavation) — The Job for every natural block a shovel mines (dirt, sand, gravel, clay, snow, soul sand, mud…), plus archaeology (brushing) as a small bonus that nothing requires. Finds supply its crafting ingredients.
 
-**Find** (FR: Trouvaille) — A rare custom item that can drop when the player digs a natural Excavation block. Each Find comes from certain blocks or places (e.g. amber from jungle dirt), and Finds are the ingredients of Excavation gear recipes. A Find gives no extra Job XP and no Cache roll: the block gives its normal XP. It drops with a sound and a particle so the player notices it.
+**Find** (FR: Trouvaille) — A rare custom item that can drop from a Job Action, in any Job (1.1: was Excavation-only). Each Find comes from certain blocks or places (e.g. amber from jungle dirt, a Golden Sapling from leaves). Each Job sets how common its Finds are: Excavation Finds are frequent and are the ingredients of its gear; other Jobs' Finds are rare and gate the high tiers of armor and gear. A Find gives no extra Job XP and no Cache roll: the block gives its normal XP. It drops with a sound and a particle so the player notices it.
 
 **Agility** (FR: Parcours) — The Job for moving around the world: walking, sprinting, jumping, climbing, swimming, boats, elytra and mounts. XP comes from distance actually travelled, with diminishing returns inside a small area; minecarts and being carried or pushed give nothing. Its gear is a Rune Armor set and Rune Elytras, no tool. Adventuring keeps discovery and trading. Details in `docs/jobs/agility.md`.
 _Avoid_: Parkour, Travel, Traversal
@@ -26,16 +26,16 @@ _Avoid_: Gardening
 
 **Cascade** — When a player breaks a sugar cane, cactus, bamboo or kelp block, the blocks above it are broken as the player, top down. Each gives full XP, a Cache roll and a Mastery count. Sneaking stops it. Piston, water, TNT and villager breaks are not player breaks and give nothing.
 
-**Bounty** (FR: Abondance) — The Farming armor mechanic. The player has one charge for each distinct crop type harvested in the last 90 s, up to 10; a crop type's charge lasts 90 s after it was last harvested. A Bounty Trait goes from 0% (no charge) to its full value (10 charges): it is a Trait binding with the `bounty` Scale. Charges show in the action bar for a player who wears Bounty armor. The English name is a working name.
+**Bounty** (FR: Abondance) — _Removed in 1.1 (rework D6)._ The Farming armor mechanic. The player has one charge for each distinct crop type harvested in the last 90 s, up to 10; a crop type's charge lasts 90 s after it was last harvested. A Bounty Trait goes from 0% (no charge) to its full value (10 charges): it is a Trait binding with the `bounty` Scale. Charges show in the action bar for a player who wears Bounty armor. The English name is a working name.
 
 **Woodcutting** — The Job for natural axe blocks (logs, wood, Nether stems, giant mushroom blocks, mangrove roots, structure planks…) plus leaves, whatever tool breaks them. Axe blocks that are crops (pumpkins, melons, cocoa, bamboo) belong to Farming; bee nests and beehives belong to Ranching.
 _Avoid_: Foraging, Lumberjack
 
 **Felled Tree** — A tree counts as felled when the player breaks the last natural log of its trunk: the logs of the same wood type connected to the one they broke. Cutting only the top of a tree does not fell it. Effects that say "per tree" (Rhythm, replanting, tree Quests) count Felled Trees (except Reforestation: it counts trees grown from saplings).
 
-**Rhythm** (FR: Cadence) — The Woodcutting armor mechanic. Each Felled Tree gives the player one charge, up to 10; every charge is lost after 30 s without a Felled Tree. A Rhythm Trait goes from 0% (no charge) to its full value (10 charges): it is a Trait binding with the `rhythm` Scale. Charges show in the action bar for a player who wears Rhythm armor.
+**Rhythm** (FR: Cadence) — _Removed in 1.1 (rework D6)._ The Woodcutting armor mechanic. Each Felled Tree gives the player one charge, up to 10; every charge is lost after 30 s without a Felled Tree. A Rhythm Trait goes from 0% (no charge) to its full value (10 charges): it is a Trait binding with the `rhythm` Scale. Charges show in the action bar for a player who wears Rhythm armor.
 
-**Trove** (FR: Trésor) — The Excavation armor mechanic. Each Find picked up gives the player one charge, up to 10; every charge is lost after 60 s without a Find. Only a Find from a dig gives a charge: a Find the player dropped, a thrown Find, a death drop or a dispenser drop gives none. A Trove Trait goes from 0% (no charge) to its full value (10 charges): it is a Trait binding with the `trove` Scale. Charges show in the action bar for a player who wears Trove armor. (Not "Vein": that word means Mining ore veins, as in Veinminer.)
+**Trove** (FR: Trésor) — _Removed in 1.1 (rework D6)._ The Excavation armor mechanic. Each Find picked up gives the player one charge, up to 10; every charge is lost after 60 s without a Find. Only a Find from a dig gives a charge: a Find the player dropped, a thrown Find, a death drop or a dispenser drop gives none. A Trove Trait goes from 0% (no charge) to its full value (10 charges): it is a Trait binding with the `trove` Scale. Charges show in the action bar for a player who wears Trove armor. (Not "Vein": that word means Mining ore veins, as in Veinminer.)
 
 **Custom Block** (FR: Bloc custom) — A block that is not in vanilla, shown as a vanilla block in disguise (ADR 0006). A solid one (tungsten ore, a test ore) is a note block on a reserved note (20–24) with its own texture; a Custom crop (golden carrot) is a vanilla crop with a tag, seen by its sparkles. It has its own Job XP, drops and mining time, and solids can generate in new chunks. Limits: a solid sounds like a note block (wood), and only 5 solids fit (notes 20–24).
 
@@ -112,13 +112,16 @@ _Avoid_: skill tree (Job Levels never give passive stats)
 
 ## Places
 
-**Place** — A biome or a structure a player can stand in (Lush Caves, Taiga, Mineshaft…). A Place matches one or more Minecraft biome or structure keys. Affinity Runes and Place Quests are built on Places. Structure Places count only inside the structure's pieces, not its whole bounding box. `/rune where` lists the Places the player is in.
+**Place** — A biome or a structure a player can stand in (Lush Caves, Taiga, Mineshaft…). A Place matches one or more Minecraft biome or structure keys. Place Quests and some Finds are built on Places. No gear or Rune is ever stronger because of the Place (1.1: Affinity and Sanctuary Runes removed). Structure Places count only inside the structure's pieces, not its whole bounding box. `/rune where` lists the Places the player is in.
 
 ## Gear
 
 **Rune Tool** — A named tool or weapon obtained through Jobs (e.g. Lichen Pickaxe). Has a fixed Rarity, a Trait, a Harvest Tier, Rune slots and Capacity that grow with Rarity.
 
-**Rune Armor** — A named armor piece, the armor counterpart of a Rune Tool: fixed Rarity, Trait, Rune slots (for Armor Runes), Capacity.
+**Rune Armor** — A named armor piece, the armor counterpart of a Rune Tool: fixed Rarity, Trait, Rune slots (for Armor Runes), Capacity. From 1.1, every piece belongs to an Armor Line.
+
+**Armor Line** — A themed armor family with a full 4-piece set at every Rarity, Common → Legendary; each piece Upgrades from the same piece one Rarity below. Its effects grow with Rarity. Lines are not tied to a Job: their recipes mix materials of several Jobs (never all four). 1.1 lines: Bulwark (tank), Gale (movement), Storm (damage), Verdant (survival). No set bonus.
+_Avoid_: Job armor, armor set (for a line)
 
 **Trait** — A Rune Tool's or Rune Armor's built-in effect, independent of installed Runes (e.g. Fiery Pickaxe has a chance to smelt). A Trait can share its effect with Runes; they stack (see Stacking). A Trait can be a bonus, a drawback, or both (e.g. faster but less durable), including more or less Capacity. A Trait is a list of **Trait bindings**: an effect id, a value (can be negative) and a **Scale**.
 

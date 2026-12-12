@@ -30,7 +30,7 @@ Numbers are the line numbers of Alfred's list.
 - ⏳ **35. Cross-Job mechanics** when we design new Jobs (e.g. the Allay can also fish).
 
 ### C. Armor
-- ⏳ **2. Armor by rarity lines**, not by Job: several armor lines, each Common → Uncommon → Rare → …, each line with its own effects getting stronger with rarity. Recipes use materials of the 4 current Jobs, never all 4 at once. OK if it gets broken at the end.
+- ✅ **2. Armor by rarity lines** (→ D6, D7, D8), not by Job: several armor lines, each Common → Uncommon → Rare → …, each line with its own effects getting stronger with rarity. Recipes use materials of the 4 current Jobs, never all 4 at once. OK if it gets broken at the end.
 - ⏳ **16. Enchantment Runes for armor** (Protection, Feather Falling…), rarer for stronger ones.
 - ⏳ **17. Zap Armor Rune**: a zap at a nearby enemy (5 blocks) every second, Rank = damage. Fits every piece; 4 pieces = 4 zaps spread over the second, each with its own Rank. Particle animation.
 
@@ -113,3 +113,28 @@ Numbers are the line numbers of Alfred's list.
 - Each piece has its own Trait; the line's effects get stronger with Rarity. OK if it gets broken at Legendary.
 - **No set bonus** (not chosen).
 - Recipes use materials of the 4 current Jobs, **never all 4 in one line**.
+
+### D8. Four armor lines (Q7, 2026-12-12)
+| Line | Role | Effects (stronger with Rarity) | Materials |
+|---|---|---|---|
+| **Bulwark** | Tank | Protection, knockback resistance, thorns | Mining + Excavation |
+| **Gale** | Movement | Speed, jump, no fall damage | Woodcutting + Farming |
+| **Storm** | Damage | Harder hits, lightning on hit | Mining + Woodcutting |
+| **Verdant** | Survival | Regeneration, less hunger, healing from food | Farming + Excavation |
+- Names and exact effects can be tuned. Numbers per piece = small decisions.
+
+### D9. Rare Job materials gate the top armor tiers (Alfred's idea after Q7, being designed)
+- Idea: every Job has **rare materials** you only get by investing time in it; the high Rarities of the armor lines (and maybe some existing tools) need them.
+- Proposed by Alfred:
+  - **Tungsten** back in world generation, **really rare**: drops a raw chunk, smelts into an ingot, has a block form. For the high tiers of Bulwark (the tank line).
+  - **A rare drop for each crop** ("just seeds for now": to clarify).
+  - **Golden Sapling**: sometimes a dropped sapling is golden. It cannot be planted; it is a rare crafting component.
+  - Excavation already has this: **Finds**.
+
+### D10. Find = every Job's rare drop (Q8, 2026-12-12)
+- **Find** is no longer Excavation-only: every Job can have Finds, with **one shared engine** (chance per block, sound + particle, ×0.25 for blocks broken by an area effect).
+- Each Job sets its own chances and rules: Finds are **not** equally present in every Job.
+  - **Excavation:** Finds are frequent and central, because shovel blocks have no valuable vanilla drop, so Excavation gear needs custom ingredients.
+  - **Woodcutting:** may need the same (wood alone is cheap): to decide when its new gear is designed.
+  - **Other Jobs:** Finds are rare and mostly gate the high armor and gear tiers.
+- Raw tungsten counts as a Mining material (it comes from an ore, not a random roll).
