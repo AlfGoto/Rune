@@ -82,3 +82,7 @@ Numbers are the line numbers of Alfred's list.
 - **Every biome Rune Tool is deleted**, not reworked: the biome pickaxes (Lichen, Fiery, Emerald, Prismarine, Echo), the biome axes (Birch, Spruce, Poplar, Jungle, Crimson, Warped, Acacia, Cherry, Mangrove, Pale Oak, Chorus), the biome hoes and shovels, and their combined Legendaries **Worldpick** and **Yggdrasil**.
 - Why: "those tools were really underwhelming."
 - New tools (and maybe new Legendaries) will be designed later, after the audit. Not now.
+
+### D2. No migration for removed items (Q2, 2026-12-12)
+- Nobody plays Rune on a real server yet. Removed items (Rune Tools, Runes) are simply deleted from the code.
+- **No conversion or migration code.** A removed item left in a test world just stays dead (or the world is reset).
