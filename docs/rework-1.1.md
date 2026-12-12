@@ -349,7 +349,7 @@ Numbers are the line numbers of Alfred's list.
 - 🔜 **14:** sword Runes come with the sword Job.
 
 ### D42. Delivery plan (Q36, 2026-12-12)
-1. **Map "1.1 – Removals"** (wayfinder, small tickets): delete biome gear (D1), Affinity and Sanctuary (D3), Specialist (D4), the 4 Job armor sets and their mechanics (D6); renames to vanilla names (D17). Nothing new is built.
+1. **Map "1.1 – Removals"** (wayfinder, small tickets): delete biome gear (D1), Affinity and Sanctuary (D3), Specialist (D4), the 4 Job armor sets and their mechanics (D6); renames to vanilla names (D17). Nothing new is built. **Alfred does not test removals in game**: a removal PR is done when the build and every test pass and nothing still points at the removed thing. Go fast.
 2. **Audit** (after the removals are merged): read the whole code, write `docs/audit-1.1.md`: duplicates, missing shared services, and what 1.1 features need (Allay service, Danger Level, Find engine for every Job, one shared "placed" check for drop multipliers, effect visuals helper, per-piece Zap timing…), ranked by value.
 3. **AI docs:** reorganize `docs/` into short per-topic docs (`design-decisions.md` mixes decisions and build notes), update `CLAUDE.md` and `CONTEXT.md` so they show 1.1, not the past.
 4. **Map "1.1 – Foundations"** (refactors from the audit), then **one map per feature group**: Armor Lines + rare materials, Allay, Danger Level, new Runes, Polish. Design tickets before implementation tickets.
