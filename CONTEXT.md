@@ -47,7 +47,7 @@ _Avoid_: Foraging, Lumberjack
 
 ## Runes
 
-**Rune** — A physical item that grants an effect when installed. A Rune that copies a vanilla enchantment has exactly the vanilla name (Efficiency, Unbreaking, Feather Falling…). Has a Rarity, a Rank, a Capacity Cost, and a list of compatible places (player, tool types, armor pieces). In code, each compatible place is a `Fit`. Runes that share an effect but differ in a parameter (e.g. Resistance: Fire vs Resistance: Blast) are different Runes.
+**Rune** — A physical item that grants an effect when installed. A Rune that copies a vanilla enchantment has exactly the vanilla name (Efficiency, Unbreaking, Feather Falling…). Has a Rarity, a Rank, a Capacity Cost, and a list of compatible places (player, tool types, armor pieces). In code, each compatible place is a `Fit`. Runes that share an effect but differ in a parameter (e.g. Fire Protection vs Blast Protection) are different Runes.
 _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, Haste, Resistance: Fall)
 
 **Effect** — "When a Trigger fires, if its Conditions pass, do an action." Registered by id. It holds no numbers: a Rune or a Trait binds it to a base value and a growth per Rank. Runes and Traits are both built on Effects.
