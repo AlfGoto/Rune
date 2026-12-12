@@ -12,6 +12,7 @@ import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.text.Rarity;
 import org.bukkit.Material;
@@ -69,7 +70,7 @@ class OreSenseTest {
     }
 
     private OreSenseListener listener(double random) {
-        return new OreSenseListener(items, loadout, reveal, tracker, () -> random, 8, 5);
+        return new OreSenseListener(items, plugin.context().get(ActiveEffects.class), reveal, tracker, () -> random, 8, 5);
     }
 
     private void breakBlock(OreSenseListener listener, Block block, ItemStack tool) {

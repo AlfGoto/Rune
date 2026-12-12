@@ -5,7 +5,7 @@ import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.ArrayList;
 import java.util.List;
@@ -28,13 +28,13 @@ final class SphereDigListener implements Listener {
     static final String EFFECT_ID = "tidecarver";
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects effects;
     private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
 
-    SphereDigListener(ItemRegistry items, ToolLoadout loadout, BlockBreaker multiBreak, Predicate<ItemStack> isBroken) {
+    SphereDigListener(ItemRegistry items, ActiveEffects effects, BlockBreaker multiBreak, Predicate<ItemStack> isBroken) {
         this.items = items;
-        this.loadout = loadout;
+        this.effects = effects;
         this.multiBreak = multiBreak;
         this.isBroken = isBroken;
     }
@@ -47,7 +47,7 @@ final class SphereDigListener implements Listener {
                 || items.of(event.item()).isEmpty()) {
             return;
         }
-        double radius = Stacking.total(EFFECT_ID, loadout.sources(event.item(), event.player()));
+        double radius = Stacking.total(EFFECT_ID, effects.tool(event.player()));
         if (radius < 1) {
             return;
         }

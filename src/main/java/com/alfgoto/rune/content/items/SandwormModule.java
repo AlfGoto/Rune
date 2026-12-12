@@ -17,7 +17,8 @@ import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.HeldTraits;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.alfgoto.rune.text.Rarity;
@@ -34,7 +35,7 @@ public final class SandwormModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class, TriggersModule.class, BlockBreakerModule.class, DropsModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, ActiveEffectsModule.class, TriggersModule.class, BlockBreakerModule.class, DropsModule.class);
     }
 
     @Override
@@ -64,7 +65,7 @@ public final class SandwormModule implements RuneModule {
                         .withParticles(RelicLooks.RIFT)));
         SandwormListener sandworm = new SandwormListener(
                 items,
-                ctx.get(ToolLoadout.class),
+                ctx.get(ActiveEffects.class),
                 ctx.get(CooldownService.class),
                 ctx.get(BlockBreaker.class),
                 ctx.get(DropPipeline.class),

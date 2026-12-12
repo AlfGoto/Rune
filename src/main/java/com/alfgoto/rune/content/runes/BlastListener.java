@@ -6,7 +6,7 @@ import com.alfgoto.rune.gameplay.blast.BlastArea;
 import com.alfgoto.rune.gameplay.blast.BlastCharges;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.List;
 import java.util.function.Predicate;
@@ -29,19 +29,19 @@ final class BlastListener implements Listener {
     static final String GREAT_BLAST = "great_blast";
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects effects;
     private final BlastCharges charges;
     private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
 
     BlastListener(
             ItemRegistry items,
-            ToolLoadout loadout,
+            ActiveEffects effects,
             BlastCharges charges,
             BlockBreaker multiBreak,
             Predicate<ItemStack> isBroken) {
         this.items = items;
-        this.loadout = loadout;
+        this.effects = effects;
         this.charges = charges;
         this.multiBreak = multiBreak;
         this.isBroken = isBroken;
@@ -75,7 +75,7 @@ final class BlastListener implements Listener {
     }
 
     private boolean installed(RuneBlockBreakEvent event, String effectId) {
-        return Stacking.total(effectId, loadout.sources(event.item(), event.player())) > 0;
+        return Stacking.total(effectId, effects.tool(event.player())) > 0;
     }
 
     /** A pickaxe block that can be broken (not air, fluid-only or bedrock-like). */

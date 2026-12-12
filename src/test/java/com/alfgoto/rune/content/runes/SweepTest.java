@@ -15,6 +15,7 @@ import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.text.Rarity;
@@ -95,7 +96,8 @@ class SweepTest {
             b.setType(Material.AIR);
             return true;
         });
-        SweepListener listener = new SweepListener(items, loadout, new AreaHarvest(multi), stack -> false);
+        SweepListener listener = new SweepListener(
+                items, plugin.context().get(ActiveEffects.class), new AreaHarvest(multi), stack -> false);
         player.getInventory().setItemInMainHand(tool);
         listener.onBlockBreak(new RuneBlockBreakEvent(player, block, cause, tool));
     }

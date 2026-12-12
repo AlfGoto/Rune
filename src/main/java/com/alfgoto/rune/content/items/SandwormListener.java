@@ -5,8 +5,8 @@ import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.drops.DropPipeline;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.TunnelScan;
 import java.util.ArrayList;
@@ -39,7 +39,7 @@ final class SandwormListener implements Listener {
     private static final String COOLDOWN_KEY = "trait:sandworm";
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects effects;
     private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
     private final int length;
@@ -51,7 +51,7 @@ final class SandwormListener implements Listener {
 
     SandwormListener(
             ItemRegistry items,
-            ToolLoadout loadout,
+            ActiveEffects effects,
             CooldownService cooldowns,
             BlockBreaker multiBreak,
             DropPipeline pipeline,
@@ -61,7 +61,7 @@ final class SandwormListener implements Listener {
             int riftLength,
             double riftCooldownSeconds) {
         this.items = items;
-        this.loadout = loadout;
+        this.effects = effects;
         this.multiBreak = multiBreak;
         this.pipeline = pipeline;
         this.isBroken = isBroken;
@@ -74,14 +74,14 @@ final class SandwormListener implements Listener {
 
     /** Whether the tool is a Rift: its tunnel is 5x5 and longer. */
     private boolean isRift(Player player, ItemStack tool) {
-        return Stacking.total(RIFT_ID, loadout.sources(tool, player)) > 0;
+        return Stacking.total(RIFT_ID, effects.tool(player)) > 0;
     }
 
     /** Whether the tool has the tunnel: a right-click on a block must not path it, even on cooldown. */
     boolean hasTunnel(Player player, ItemStack tool) {
         return items.of(tool).isPresent()
                 && !isBroken.test(tool)
-                && (Stacking.total(EFFECT_ID, loadout.sources(tool, player)) > 0 || isRift(player, tool));
+                && (Stacking.total(EFFECT_ID, effects.tool(player)) > 0 || isRift(player, tool));
     }
 
     @EventHandler

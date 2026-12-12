@@ -4,7 +4,7 @@ import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.TunnelScan;
 import java.util.ArrayList;
@@ -41,15 +41,15 @@ final class TunnelerListener implements Listener {
     static final String WIDE_EFFECT_ID = "starbreaker";
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects effects;
     private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
     /** The face each player last started to mine: the break event does not tell it. */
     private final Map<UUID, BlockFace> faces = new HashMap<>();
 
-    TunnelerListener(ItemRegistry items, ToolLoadout loadout, BlockBreaker multiBreak, Predicate<ItemStack> isBroken) {
+    TunnelerListener(ItemRegistry items, ActiveEffects effects, BlockBreaker multiBreak, Predicate<ItemStack> isBroken) {
         this.items = items;
-        this.loadout = loadout;
+        this.effects = effects;
         this.multiBreak = multiBreak;
         this.isBroken = isBroken;
     }
@@ -75,7 +75,7 @@ final class TunnelerListener implements Listener {
             return;
         }
         BlockFace face = faces.remove(event.player().getUniqueId());
-        var sources = loadout.sources(event.item(), event.player());
+        var sources = effects.tool(event.player());
         int radius = Stacking.total(WIDE_EFFECT_ID, sources) > 0 ? 2 : 1;
         if (radius == 1 && Stacking.total(EFFECT_ID, sources) <= 0) {
             return;

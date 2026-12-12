@@ -4,8 +4,8 @@ import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.DoubleSupplier;
@@ -34,13 +34,13 @@ final class OreBloomListener implements Listener {
     };
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects effects;
     private final BlockTracker tracker;
     private final DoubleSupplier random;
 
-    OreBloomListener(ItemRegistry items, ToolLoadout loadout, BlockTracker tracker, DoubleSupplier random) {
+    OreBloomListener(ItemRegistry items, ActiveEffects effects, BlockTracker tracker, DoubleSupplier random) {
         this.items = items;
-        this.loadout = loadout;
+        this.effects = effects;
         this.tracker = tracker;
         this.random = random;
     }
@@ -57,7 +57,7 @@ final class OreBloomListener implements Listener {
         if (!tracker.tags(event.block()).isEmpty()) {
             return;
         }
-        int blooms = Stacking.rolls(Stacking.total(EFFECT_ID, loadout.sources(event.item())), random);
+        int blooms = Stacking.rolls(Stacking.total(EFFECT_ID, effects.tool(event.player())), random);
         for (int i = 0; i < blooms; i++) {
             if (!bloomOnce(event.block(), ore)) {
                 return; // no neighbour left

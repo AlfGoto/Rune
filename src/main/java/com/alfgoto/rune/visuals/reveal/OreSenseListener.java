@@ -8,7 +8,7 @@ import com.alfgoto.rune.gameplay.detection.OreScan;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.function.DoubleSupplier;
 import org.bukkit.Color;
 import org.bukkit.event.EventHandler;
@@ -25,7 +25,7 @@ final class OreSenseListener implements Listener {
     static final Color COLOR = Color.AQUA;
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects effects;
     private final BlockReveal reveal;
     private final BlockTracker tracker;
     private final DoubleSupplier random;
@@ -34,14 +34,14 @@ final class OreSenseListener implements Listener {
 
     OreSenseListener(
             ItemRegistry items,
-            ToolLoadout loadout,
+            ActiveEffects effects,
             BlockReveal reveal,
             BlockTracker tracker,
             DoubleSupplier random,
             int radius,
             int seconds) {
         this.items = items;
-        this.loadout = loadout;
+        this.effects = effects;
         this.reveal = reveal;
         this.tracker = tracker;
         this.random = random;
@@ -57,7 +57,7 @@ final class OreSenseListener implements Listener {
             return;
         }
         // One roll is enough: a second outline of the same ores would add nothing.
-        if (Stacking.rolls(Stacking.total(EFFECT_ID, loadout.sources(event.item())), random) < 1) {
+        if (Stacking.rolls(Stacking.total(EFFECT_ID, effects.tool(event.player())), random) < 1) {
             return;
         }
         // Through the event (drawn by OreRevealListener, same colour) so the Worldheart pull sees these ores too.

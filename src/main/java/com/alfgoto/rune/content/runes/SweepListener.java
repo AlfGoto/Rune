@@ -5,7 +5,7 @@ import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.farming.AreaHarvest;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.function.Predicate;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -20,13 +20,13 @@ final class SweepListener implements Listener {
     static final String EFFECT_ID = "sweep";
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects effects;
     private final AreaHarvest area;
     private final Predicate<ItemStack> isBroken;
 
-    SweepListener(ItemRegistry items, ToolLoadout loadout, AreaHarvest area, Predicate<ItemStack> isBroken) {
+    SweepListener(ItemRegistry items, ActiveEffects effects, AreaHarvest area, Predicate<ItemStack> isBroken) {
         this.items = items;
-        this.loadout = loadout;
+        this.effects = effects;
         this.area = area;
         this.isBroken = isBroken;
     }
@@ -44,7 +44,7 @@ final class SweepListener implements Listener {
                 || !AreaHarvest.isMature(event.block())) {
             return;
         }
-        int rank = (int) Math.round(Stacking.total(EFFECT_ID, loadout.sources(event.item(), event.player())));
+        int rank = (int) Math.round(Stacking.total(EFFECT_ID, effects.tool(event.player())));
         if (rank < 1) {
             return;
         }

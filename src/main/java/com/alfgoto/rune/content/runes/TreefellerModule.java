@@ -22,7 +22,8 @@ import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.alfgoto.rune.text.Rarity;
@@ -38,6 +39,7 @@ public final class TreefellerModule implements RuneModule {
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(
                 RunesModule.class,
+                ActiveEffectsModule.class,
                 ItemsModule.class,
                 BlockTrackingModule.class,
                 EffectsModule.class,
@@ -71,7 +73,7 @@ public final class TreefellerModule implements RuneModule {
                         Set.of(Fit.AXE)));
         ctx.listen(new TreefellerListener(
                 ctx.get(ItemRegistry.class),
-                ctx.get(ToolLoadout.class),
+                ctx.get(ActiveEffects.class),
                 ctx.get(BlockTracker.class),
                 ctx.get(TreeScan.class),
                 ctx.get(BlockBreaker.class),
