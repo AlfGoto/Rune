@@ -9,11 +9,13 @@ import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.text.Rarity;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.event.Listener;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -78,10 +80,10 @@ class GreatDigTest {
     @Test
     void greatDigFiresTheEffectUsedEventOnceWithItsCenterAndRadius() {
         var player = server.addPlayer();
-        var seen = new java.util.ArrayList<EffectUsedEvent>();
+        var seen = new ArrayList<EffectUsedEvent>();
         server.getPluginManager()
                 .registerEvents(
-                        new org.bukkit.event.Listener() {
+                        new Listener() {
                             @org.bukkit.event.EventHandler
                             public void on(EffectUsedEvent event) {
                                 seen.add(event);

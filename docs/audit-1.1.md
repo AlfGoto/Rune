@@ -144,7 +144,7 @@ Each finding: **what · where · why · proposal · effort · unblocks**.
 ### F15. Effect visuals are inline and uneven
 - **What:** particles and sounds are written inside each content listener, or missing (see "Visual feedback" below).
 - **Why:** D41 item 18: "using a Rune must look cool". Item 33: visuals get a design ticket first. Today changing a visual means editing gameplay code.
-- **Proposal:** gameplay fires `EffectUsedEvent(player, effectId, center, blocks)`. A Visuals module plays a preset per effect id (burst at center, ring, arc, trail). Rule: one burst per use, never one particle per block (client lag).
+- **Proposal:** gameplay fires `EffectUsedEvent(player, effectId, center, blocks, radius)`. `radius` is 0 when the effect has none (Great Fell's ring and Harvest Moon's spread need it). A Visuals module plays a preset per effect id (burst at center, ring, arc, trail). Rule: one burst per use, never one particle per block (client lag).
 - **Effort:** S (event + 3 presets). Each Rune's look = its own design ticket. **Unblocks:** D19 (zap arc), D25, D41-18.
 
 ### F16. "Test content" has no shared rule
