@@ -20,7 +20,7 @@ Status: ⏳ to discuss · ✅ decided · ❌ dropped · 🔜 later (not in 1.1).
 Numbers are the line numbers of Alfred's list.
 
 ### A. Removals
-- ⏳ **1. Remove everything biome-based.** "Nobody will play these mechanics."
+- ⏳ **1. Remove everything biome-based.** "Nobody will play these mechanics." (gear: decided, see Decisions D1; rest still open)
 - ⏳ **21. Remove Specialist Runes.** No interesting gameplay.
 
 ### B. How we work
@@ -78,4 +78,7 @@ Numbers are the line numbers of Alfred's list.
 
 ## Decisions
 
-_(filled in as the grilling goes)_
+### D1. Biome gear is deleted (Q1, 2026-12-12)
+- **Every biome Rune Tool is deleted**, not reworked: the biome pickaxes (Lichen, Fiery, Emerald, Prismarine, Echo), the biome axes (Birch, Spruce, Poplar, Jungle, Crimson, Warped, Acacia, Cherry, Mangrove, Pale Oak, Chorus), the biome hoes and shovels, and their combined Legendaries **Worldpick** and **Yggdrasil**.
+- Why: "those tools were really underwhelming."
+- New tools (and maybe new Legendaries) will be designed later, after the audit. Not now.
