@@ -105,6 +105,15 @@ jobs:
           java-version: 25
       - uses: gradle/actions/setup-gradle@v4
 
+      # Python + Pillow + Node, so Claude can run tools/texture-gen (textures are generated, never drawn by hand).
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
@@ -123,8 +132,9 @@ jobs:
           # Git: fetch + pull + merge (to update the branch from main) + add/commit (to finish a merge with conflicts) + read-only commands.
           # No rebase, no reset, no force push. The action pushes itself.
           # No gh pr merge: Alfred merges.
+          # Python + npm install: for tools/texture-gen (python3 export_all.py, npm install minecraft-assets).
           claude_args: |
             --model claude-sonnet-5-5
             --max-turns 60
-            --allowedTools "Bash(git fetch:*),Bash(git pull:*),Bash(git merge:*),Bash(git add:*),Bash(git commit:*),Bash(./gradlew:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr checks:*),Bash(gh pr comment:*),Bash(gh issue view:*),Bash(gh issue comment:*),Bash(cd:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(gradle:*),Bash(java:*),Bash(javap:*),Bash(jar:*),Bash(unzip:*),Bash(git checkout:*),Bash(git switch:*),Bash(git branch:*),Bash(git show:*),Bash(git rm:*),Bash(git mv:*),Bash(git restore:*),Bash(git rebase:*),Bash(ls:*),Bash(mkdir:*),Bash(chmod:*),Bash(mv:*),Bash(cp:*),Bash(rm:*),Bash(gh pr edit:*),Bash(gh pr ready:*),Bash(gh issue list:*),WebSearch,WebFetch"
+            --allowedTools "Bash(git fetch:*),Bash(git pull:*),Bash(git merge:*),Bash(git add:*),Bash(git commit:*),Bash(./gradlew:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr checks:*),Bash(gh pr comment:*),Bash(gh issue view:*),Bash(gh issue comment:*),Bash(cd:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(gradle:*),Bash(java:*),Bash(javap:*),Bash(jar:*),Bash(unzip:*),Bash(git checkout:*),Bash(git switch:*),Bash(git branch:*),Bash(git show:*),Bash(git rm:*),Bash(git mv:*),Bash(git restore:*),Bash(git rebase:*),Bash(ls:*),Bash(mkdir:*),Bash(chmod:*),Bash(mv:*),Bash(cp:*),Bash(rm:*),Bash(gh pr edit:*),Bash(gh pr ready:*),Bash(gh issue list:*),Bash(python3:*),Bash(python:*),Bash(pip install:*),Bash(npm install:*),Bash(npm ci:*),WebSearch,WebFetch"
             --append-system-prompt "Your rules are in CLAUDE.md at the repo root: follow them. Read only the docs your task touches (CLAUDE.md has the table)."
