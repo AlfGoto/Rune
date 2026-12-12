@@ -6,7 +6,6 @@ import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import java.util.ArrayDeque;
 import java.util.HashSet;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
@@ -67,7 +66,28 @@ public final class BlockBreaker implements Listener {
     private final Set<UUID> noDurability = new HashSet<>();
 
     /** One player's break waiting for its turns. */
-    private record BreakQueue(Player player, Iterator<Block> blocks, Options options, Predicate<ItemStack> usable) {}
+    private static final class BreakQueue {
+        private final Player player;
+        private final List<Block> blocks;
+        private final Options options;
+        private final Predicate<ItemStack> usable;
+        private int next;
+
+        BreakQueue(Player player, List<Block> blocks, Options options, Predicate<ItemStack> usable) {
+            this.player = player;
+            this.blocks = List.copyOf(blocks);
+            this.options = options;
+            this.usable = usable;
+        }
+
+        boolean hasNext() {
+            return next < blocks.size();
+        }
+
+        int remaining() {
+            return blocks.size() - next;
+        }
+    }
 
     private final ArrayDeque<BreakQueue> queue = new ArrayDeque<>();
 
@@ -117,14 +137,10 @@ public final class BlockBreaker implements Listener {
     /** Blocks still waiting for a later tick (all players). */
     public int pending() {
         int total = 0;
-        for (BreakQueue job : queue) {
-            total += remaining(job);
+        for (BreakQueue entry : queue) {
+            total += entry.remaining();
         }
         return total;
-    }
-
-    private static int remaining(BreakQueue job) {
-        return job.blocks() instanceof CountingIterator counting ? counting.remaining() : 0;
     }
 
     /**
@@ -163,32 +179,8 @@ public final class BlockBreaker implements Listener {
     }
 
     private void breakAll(Player player, List<Block> blocks, Options options, Predicate<ItemStack> usable) {
-        queue.add(new BreakQueue(player, new CountingIterator(blocks), options, usable));
+        queue.add(new BreakQueue(player, blocks, options, usable));
         drain();
-    }
-
-    /** A list iterator that knows how many blocks are left. */
-    private static final class CountingIterator implements Iterator<Block> {
-        private final List<Block> blocks;
-        private int next;
-
-        CountingIterator(List<Block> blocks) {
-            this.blocks = List.copyOf(blocks);
-        }
-
-        int remaining() {
-            return blocks.size() - next;
-        }
-
-        @Override
-        public boolean hasNext() {
-            return next < blocks.size();
-        }
-
-        @Override
-        public Block next() {
-            return blocks.get(next++);
-        }
     }
 
     /** Spends the budget left this tick, one block per queue in turn. */
@@ -199,9 +191,9 @@ public final class BlockBreaker implements Listener {
         draining = true;
         try {
             while (left > 0 && !queue.isEmpty()) {
-                BreakQueue job = queue.poll();
-                if (step(job)) {
-                    queue.add(job);
+                BreakQueue entry = queue.poll();
+                if (step(entry)) {
+                    queue.add(entry);
                 }
             }
         } finally {
@@ -210,14 +202,17 @@ public final class BlockBreaker implements Listener {
     }
 
     /** Breaks the next block of the queue (skipped blocks cost nothing). True when the queue has more to do. */
-    private boolean step(BreakQueue job) {
-        Player player = job.player();
-        Options options = job.options();
-        while (job.blocks().hasNext()) {
-            Block block = job.blocks().next();
+    private boolean step(BreakQueue entry) {
+        Player player = entry.player;
+        Options options = entry.options;
+        while (entry.hasNext()) {
+            Block block = entry.blocks.get(entry.next++);
             ItemStack tool = player.getInventory().getItemInMainHand();
-            if (!player.isOnline() || !job.usable().test(tool)) {
-                return false; // the tool broke or was swapped, or the player left: the rest stops
+            if (!player.isOnline()
+                    || player.isDead()
+                    || !player.getWorld().equals(block.getWorld())
+                    || !entry.usable.test(tool)) {
+                return false; // the tool broke or was swapped, or the player left, died or changed world: the rest stops
             }
             if (block.getType().isAir() || (options.harvestCheck() && !harvestable.test(block, tool))) {
                 continue;
@@ -228,7 +223,7 @@ public final class BlockBreaker implements Listener {
             } else {
                 triggers.as(options.cause(), () -> breakOne(player, block, options.noDurability()));
             }
-            return job.blocks().hasNext();
+            return entry.hasNext();
         }
         return false;
     }

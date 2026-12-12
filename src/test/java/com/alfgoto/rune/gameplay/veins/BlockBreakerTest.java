@@ -207,4 +207,14 @@ class BlockBreakerTest {
         breaker.tick();
         assertEquals(10, broken.size());
     }
+
+    @Test
+    void theRestStopsWhenThePlayerChangesWorld() {
+        player.getInventory().setItemInMainHand(new ItemStack(Material.IRON_PICKAXE));
+        breaker.setBlocksPerTick(10);
+        breaker.breakAll(player, row(0, 50), BlockBreaker.Options.EFFECT);
+        player.teleport(server.addSimpleWorld("other").getSpawnLocation());
+        breaker.tick();
+        assertEquals(10, broken.size());
+    }
 }
