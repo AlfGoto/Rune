@@ -31,8 +31,8 @@ Numbers are the line numbers of Alfred's list.
 
 ### C. Armor
 - ✅ **2. Armor by rarity lines** (→ D6, D7, D8), not by Job: several armor lines, each Common → Uncommon → Rare → …, each line with its own effects getting stronger with rarity. Recipes use materials of the 4 current Jobs, never all 4 at once. OK if it gets broken at the end.
-- ⏳ **16. Enchantment Runes for armor** (Protection, Feather Falling…), rarer for stronger ones.
-- ⏳ **17. Zap Armor Rune**: a zap at a nearby enemy (5 blocks) every second, Rank = damage. Fits every piece; 4 pieces = 4 zaps spread over the second, each with its own Rank. Particle animation.
+- ✅ **16. Enchantment Runes for armor** (→ D16, D17, D18) (Protection, Feather Falling…), rarer for stronger ones.
+- ✅ **17. Zap Armor Rune** (→ D19): a zap at a nearby enemy (5 blocks) every second, Rank = damage. Fits every piece; 4 pieces = 4 zaps spread over the second, each with its own Rank. Particle animation.
 
 ### D. New Runes and Rune ideas
 - ⏳ **3. Till Rune**: tills a big area at once; Rank raises area and cooldown?
@@ -42,7 +42,7 @@ Numbers are the line numbers of Alfred's list.
 - ⏳ **9. One Replant Rune** for trees and crops, taking saplings and seeds from the inventory (always the right ones).
 - ⏳ **10. Ender chest size Player Rune**; shrinking drops the items of the lost slots. Maybe hard.
 - ⏳ **12. Health bar Rune**: see mob/player health above their head.
-- ⏳ **15. Rune versions of every vanilla enchantment** (what is missing?).
+- ✅ **15. Rune versions of every vanilla enchantment** (what is missing?). → D17, D18 (tools and armor covered; weapon enchantments come with their Jobs)
 - ⏳ **31. Allay Runes**: one Allay follows the player and takes the effects of all its Runes (damage around it, mines ores…). Player Runes and Tool Runes (bow: shoots where you shoot; sword: carries your sword). Max 10 blocks away, follows across dimensions, can never be duplicated. Own Rune look. Each Job can unlock Allay Runes.
 - 🔜 **14. Sword Runes** (with the sword Job): a sword planted on the ground that hits an area; damage, attack speed, crit Runes.
 
@@ -163,3 +163,44 @@ Numbers are the line numbers of Alfred's list.
 - The **block is an item only, not placeable for now** (no new Custom Block slot used: 4 of 5 stay free).
 - Used in the high Rarities of the **Bulwark** line (tank).
 - Replaces "test ore, no world generation" in `docs/jobs/mining.md` (Tungsten ore).
+
+### D15. Rare materials in existing tools (Q13, 2026-12-12)
+- Surviving Rune Tool recipes can use rare materials, **only of their own Job** (a pickaxe uses tungsten, an axe a Golden Log or Golden Sapling, a hoe golden seeds, a shovel Finds).
+- A rare material **replaces** an ingredient that is **as rare or less rare** (e.g. a diamond), it is never just added on top.
+- Which recipes: small decision for agents (mostly Epic and Legendary). Components stay unchanged.
+
+### D16. Resistance Runes move to armor (Q14, 2026-12-12)
+- The 4 Resistances (Fire, Blast, Projectile, Fall) become **Armor Runes**: no longer `PLAYER`.
+- Fire, Blast, Projectile fit **every armor piece**. Fall (Feather Falling) fits **boots only**, like vanilla.
+- Stacking across pieces, still clamped to 80% per damage type.
+- Player Runes keep the body effects (Vitality, Aegis, Swiftness, Double Jump, Growth, Shrink, Recharge).
+
+### D17. Vanilla names for vanilla effects (Q15, 2026-12-12)
+- **A Rune that copies a vanilla enchantment has exactly the vanilla name** (EN and the vanilla FR name). No "Rune of …", no invented synonym. Ids follow (no players yet, D2).
+- Renames: Sturdy → **Unbreaking**; Haste → **Efficiency**; Resistance: Fire / Blast / Projectile → **Fire / Blast / Projectile Protection**; Resistance: Fall → **Feather Falling**; "Rune of Fortune" → **Fortune**; "Rune of Silk Touch" → **Silk Touch**. Mending is already right.
+- Runes with no vanilla equivalent keep their own names (Smelt, Magnet, Veinminer…).
+- Same rule for every future Rune (weapon enchantments with Combat / Archery…).
+
+### D18. Armor enchantment Runes (Q15, 2026-12-12)
+| Rune | Fits | Rarity |
+|---|---|---|
+| Protection | any armor piece | Common |
+| Fire / Blast / Projectile Protection | any armor piece | Uncommon |
+| Unbreaking (existing, tools) | + every armor piece | Uncommon |
+| Respiration | helmet | Uncommon |
+| Aqua Affinity | helmet | Uncommon (on/off, 1 Rank) |
+| Soul Speed | boots | Uncommon |
+| Feather Falling | boots | Rare |
+| Thorns | any armor piece | Rare |
+| Depth Strider | boots | Rare |
+| Swift Sneak | leggings | Rare |
+| Frost Walker | boots | Epic |
+- Every one **scales with Rank**.
+- **Rule (Alfred):** a Rune that fits **only one piece** is **less common and scales less**; a Rune that fits many places (Unbreaking, Protection) is more common. Exact numbers and Max Ranks = small decisions.
+- Mending already fits armor.
+
+### D19. Zap Rune (Q16, 2026-12-12)
+- Armor Rune, **Rare**, fits **every armor piece**. Rank raises the damage.
+- Each second, a zap hits **one hostile mob** (or a mob attacking the player) within **5 blocks**. Never players, never passive animals.
+- **Exception to Stacking:** Zap on several pieces does **not** add up. **Each piece fires its own zap with its own Rank**, offset in time: 4 pieces = a zap every 0.25 s (e.g. three Rank 4 and one Rank 1 = three strong zaps, one weak).
+- Particle animation for the zap (an arc from the player to the target): small decision, but must look good (item 18).
