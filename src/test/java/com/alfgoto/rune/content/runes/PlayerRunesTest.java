@@ -112,9 +112,9 @@ class PlayerRunesTest {
         ItemStack pick = items.create(
                 items.register(RuneItem.tool("pr_pick", Rarity.LEGENDARY, ToolKind.PICKAXE, "test_rune", ToolSpec.DEFAULT)),
                 1);
-        assertEquals(Result.INSTALLED, toolLoadout.install(pick, rune("specialist_iron"), 1));
-        assertEquals(Result.ALREADY_INSTALLED, toolLoadout.install(pick, rune("specialist_iron"), 2));
-        assertEquals(Result.INSTALLED, toolLoadout.install(pick, rune("specialist_coal"), 1));
+        assertEquals(Result.INSTALLED, toolLoadout.install(pick, rune("resistance_fire"), 1));
+        assertEquals(Result.ALREADY_INSTALLED, toolLoadout.install(pick, rune("resistance_fire"), 2));
+        assertEquals(Result.INSTALLED, toolLoadout.install(pick, rune("resistance_blast"), 1));
         assertEquals(2, toolLoadout.installed(pick).size());
     }
 

@@ -136,11 +136,11 @@ class WikiExportTest {
     @Test
     void variantsAreInsideTheirRuneFile() throws IOException {
         Map<String, String> files = WikiExport.render(WikiExport.defaultConfig());
-        JsonObject specialist = json(files, "runes/specialist.json");
+        JsonObject affinity = json(files, "runes/affinity.json");
 
-        assertTrue(specialist.getAsJsonArray("variants").size() >= 8);
-        assertEquals("Specialist", specialist.get("name").getAsString());
-        assertFalse(files.containsKey("runes/specialist_coal.json"));
+        assertTrue(affinity.getAsJsonArray("variants").size() >= 8);
+        assertEquals("Affinity", affinity.get("name").getAsString());
+        assertFalse(files.containsKey("runes/affinity_jungle.json"));
         assertFalse(files.containsKey("runes/test_pickaxe.json"));
     }
 

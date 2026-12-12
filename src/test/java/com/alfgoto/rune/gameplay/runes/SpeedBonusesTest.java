@@ -84,17 +84,17 @@ class SpeedBonusesTest {
     @Test
     void aVariantOnlyAppliesWhereItsRuleSays() {
         speed.register("haste", (p, b) -> true);
-        speed.register("specialist_iron", (p, b) -> b.getType() == Material.IRON_ORE);
+        speed.register("iron_only", (p, b) -> b.getType() == Material.IRON_ORE);
         ItemStack pick = pick();
         loadout.install(pick, rune("haste", 8), 1);
-        loadout.install(pick, rune("specialist_iron", 20), 2); // +40
+        loadout.install(pick, rune("iron_only", 20), 2); // +40
         var world = server.addSimpleWorld("w3");
         var iron = world.getBlockAt(0, 64, 0);
         iron.setType(Material.IRON_ORE);
         var stone = world.getBlockAt(1, 64, 0);
         stone.setType(Material.STONE);
 
-        assertEquals(48, speed.percent(pick, player, iron)); // Haste + Specialist
+        assertEquals(48, speed.percent(pick, player, iron)); // Haste + iron_only
         assertEquals(8, speed.percent(pick, player, stone)); // Haste only
     }
 
@@ -128,10 +128,10 @@ class SpeedBonusesTest {
     @Test
     void listenerPutsTheBonusOnTheBlockBreakSpeedAndReplacesItEachBlock() {
         speed.register("haste", (p, b) -> true);
-        speed.register("specialist_iron", (p, b) -> b.getType() == Material.IRON_ORE);
+        speed.register("iron_only", (p, b) -> b.getType() == Material.IRON_ORE);
         ItemStack pick = pick();
         loadout.install(pick, rune("haste", 8), 2); // +16
-        loadout.install(pick, rune("specialist_iron", 20), 1); // +20
+        loadout.install(pick, rune("iron_only", 20), 1); // +20
         var world = server.addSimpleWorld("w5");
         var iron = world.getBlockAt(0, 64, 0);
         iron.setType(Material.IRON_ORE);
