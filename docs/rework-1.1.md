@@ -138,3 +138,28 @@ Numbers are the line numbers of Alfred's list.
   - **Woodcutting:** may need the same (wood alone is cheap): to decide when its new gear is designed.
   - **Other Jobs:** Finds are rare and mostly gate the high armor and gear tiers.
 - Raw tungsten counts as a Mining material (it comes from an ore, not a random roll).
+
+### D11. Only Excavation Finds give bonus XP (Q9, 2026-12-12)
+- An **Excavation** Find gives bonus Excavation XP (amount by its Rarity: small decision). Area effects still roll Finds at ×0.25.
+- Finds of every other Job give **no** extra XP: only the item.
+- A Find never gives a Cache roll.
+
+### D12. Farming Finds = golden seeds (Q10, 2026-12-12)
+- For now, **each seed crop** has one Find: a **golden seed** that cannot be planted (wheat, beetroot, pumpkin, melon, torchflower, pitcher). It is a rare crafting ingredient.
+- Other crops (carrot, potato, berries…) get their Find later.
+- **Really rare: about 1/1000 per Harvest or rarer** (exact chances = small decision, tune in config).
+- Mirrors Woodcutting's Golden Sapling.
+
+### D13. Woodcutting Finds: Golden Log and Golden Sapling (Q11, 2026-12-12)
+- **Golden Log**: rolls once per **Felled Tree** (placed logs never count, so it can't be farmed).
+- **Golden Sapling**: in the **leaves' drop table**, so it can drop when leaves are broken or decay. Bone-meal-grown leaves roll at ×0.25 (same rule as everything grown by bone meal).
+- Both are crafting ingredients only: neither can be placed or planted.
+- **Really rare for both** (about 1/1000 or rarer; exact chances = small decision).
+
+### D14. Tungsten becomes a real ore (Q12, 2026-12-12)
+- The texture is **deepslate** (deepslate iron ore with steel-blue spots), so tungsten **generates below Y −40 only, really really rare** (exact vein size and count = small decision).
+- One ore only (the existing deepslate one, note 20). No stone version.
+- Chain: ore → **raw tungsten** (drop) → smelt → **tungsten ingot** → 9 ingots = **tungsten block**.
+- The **block is an item only, not placeable for now** (no new Custom Block slot used: 4 of 5 stay free).
+- Used in the high Rarities of the **Bulwark** line (tank).
+- Replaces "test ore, no world generation" in `docs/jobs/mining.md` (Tungsten ore).
