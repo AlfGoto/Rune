@@ -7,7 +7,7 @@ import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.woodcutting.RelicTraits;
 import java.util.LinkedHashSet;
@@ -29,7 +29,7 @@ import org.bukkit.inventory.ItemStack;
 final class TimberfallListener implements Listener {
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects effects;
     private final BlockTracker tracker;
     private final TreeScan scan;
     private final BlockBreaker multiBreak;
@@ -37,13 +37,13 @@ final class TimberfallListener implements Listener {
 
     TimberfallListener(
             ItemRegistry items,
-            ToolLoadout loadout,
+            ActiveEffects effects,
             BlockTracker tracker,
             TreeScan scan,
             BlockBreaker multiBreak,
             Predicate<ItemStack> isBroken) {
         this.items = items;
-        this.loadout = loadout;
+        this.effects = effects;
         this.tracker = tracker;
         this.scan = scan;
         this.multiBreak = multiBreak;
@@ -63,7 +63,7 @@ final class TimberfallListener implements Listener {
             return;
         }
         int cap = (int) Math.min(Integer.MAX_VALUE, Stacking.total(
-                RelicTraits.TIMBERFALL, loadout.sources(event.item(), event.player())));
+                RelicTraits.TIMBERFALL, effects.tool(event.player())));
         if (cap <= 1) {
             return;
         }

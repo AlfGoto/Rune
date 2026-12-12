@@ -15,7 +15,8 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.google.auto.service.AutoService;
@@ -35,6 +36,7 @@ public final class RelicsModule implements RuneModule {
         return Set.of(
                 ItemsModule.class,
                 RunesModule.class,
+                ActiveEffectsModule.class,
                 TriggersModule.class,
                 BlockBreakerModule.class,
                 TreesModule.class,
@@ -45,22 +47,22 @@ public final class RelicsModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         ItemRegistry items = ctx.get(ItemRegistry.class);
-        ToolLoadout loadout = ctx.get(ToolLoadout.class);
+        ActiveEffects effects = ctx.get(ActiveEffects.class);
         BlockTracker tracker = ctx.get(BlockTracker.class);
         TreeScan scan = ctx.get(TreeScan.class);
         BlockBreaker multiBreak = ctx.get(BlockBreaker.class);
         Predicate<ItemStack> isBroken = ctx.get(BrokenToolListener.class)::isBroken;
-        ctx.listen(new TimberfallListener(items, loadout, tracker, scan, multiBreak, isBroken));
+        ctx.listen(new TimberfallListener(items, effects, tracker, scan, multiBreak, isBroken));
         var config = ctx.config();
         // A right-click on a block with a fang Trait must not strip a log, even on cooldown.
         ctx.get(Triggers.class).addClickUse((player, tool) -> items.of(tool).isPresent()
                 && !isBroken.test(tool)
-                && (Stacking.total(RelicTraits.FANG_LINE, loadout.sources(tool, player)) > 0
-                        || Stacking.total(RelicTraits.FANG_WAVE, loadout.sources(tool, player)) > 0));
+                && (Stacking.total(RelicTraits.FANG_LINE, effects.tool(player)) > 0
+                        || Stacking.total(RelicTraits.FANG_WAVE, effects.tool(player)) > 0));
         ctx.listen(new FangLineListener(
                 ctx.plugin(),
                 items,
-                loadout,
+                effects,
                 ctx.get(CooldownService.class),
                 tracker,
                 scan,
@@ -72,7 +74,7 @@ public final class RelicsModule implements RuneModule {
         ctx.listen(new FangWaveListener(
                 ctx.plugin(),
                 items,
-                loadout,
+                effects,
                 ctx.get(CooldownService.class),
                 tracker,
                 scan,

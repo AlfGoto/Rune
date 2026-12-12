@@ -8,7 +8,8 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
@@ -22,7 +23,7 @@ public final class OreSenseModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class, ItemsModule.class, BlockRevealModule.class, CoreRunesModule.class,
+        return Set.of(RunesModule.class, ActiveEffectsModule.class, ItemsModule.class, BlockRevealModule.class, CoreRunesModule.class,
                 BlockTrackingModule.class);
     }
 
@@ -32,7 +33,7 @@ public final class OreSenseModule implements RuneModule {
         int seconds = whole(ctx, "seconds", DEFAULT_SECONDS, 600);
         ctx.listen(new OreSenseListener(
                 ctx.get(ItemRegistry.class),
-                ctx.get(ToolLoadout.class),
+                ctx.get(ActiveEffects.class),
                 ctx.get(BlockReveal.class),
                 ctx.get(BlockTracker.class),
                 () -> ThreadLocalRandom.current().nextDouble(),

@@ -4,7 +4,7 @@ import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.Set;
 import java.util.function.DoubleSupplier;
 import org.bukkit.GameMode;
@@ -30,17 +30,17 @@ public final class NuggetDropListener implements Listener {
     static final Set<Material> BLOCKS = Set.of(Material.GRAVEL, Material.SAND, Material.RED_SAND);
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects effects;
     private final DoubleSupplier areaMultiplier;
     private final DoubleSupplier random;
 
     public NuggetDropListener(
             ItemRegistry items,
-            ToolLoadout loadout,
+            ActiveEffects effects,
             DoubleSupplier areaMultiplier,
             DoubleSupplier random) {
         this.items = items;
-        this.loadout = loadout;
+        this.effects = effects;
         this.areaMultiplier = areaMultiplier;
         this.random = random;
     }
@@ -60,7 +60,7 @@ public final class NuggetDropListener implements Listener {
         }
         boolean areaBreak = event.cause() == BreakCause.EFFECT || event.cause() == BreakCause.ALLAY;
         double area = areaBreak ?areaMultiplier.getAsDouble() : 1;
-        double chance = Stacking.total(ID, loadout.sources(tool, event.player())) * area;
+        double chance = Stacking.total(ID, effects.tool(event.player())) * area;
         int count = Stacking.rolls(chance, random);
         Location at = block.getLocation().add(0.5, 0.5, 0.5);
         for (int i = 0; i < count; i++) {

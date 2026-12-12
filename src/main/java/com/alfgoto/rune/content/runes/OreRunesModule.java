@@ -12,7 +12,8 @@ import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.alfgoto.rune.text.Rarity;
@@ -28,6 +29,7 @@ public final class OreRunesModule implements RuneModule {
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(
                 RunesModule.class,
+                ActiveEffectsModule.class,
                 ItemsModule.class,
                 BlockTrackingModule.class,
                 CoreRunesModule.class,
@@ -44,13 +46,13 @@ public final class OreRunesModule implements RuneModule {
                 .register();
         ctx.listen(new VeinminerListener(
                 ctx.get(ItemRegistry.class),
-                ctx.get(ToolLoadout.class),
+                ctx.get(ActiveEffects.class),
                 ctx.get(BlockTracker.class),
                 ctx.get(BlockBreaker.class),
                 ctx.get(BrokenToolListener.class)::isBroken));
         ctx.listen(new OreBloomListener(
                 ctx.get(ItemRegistry.class),
-                ctx.get(ToolLoadout.class),
+                ctx.get(ActiveEffects.class),
                 ctx.get(BlockTracker.class),
                 () -> ThreadLocalRandom.current().nextDouble()));
     }

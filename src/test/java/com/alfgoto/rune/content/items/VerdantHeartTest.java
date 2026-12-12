@@ -12,6 +12,7 @@ import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.structureloot.StructureLoot;
 import com.alfgoto.rune.text.Rarity;
@@ -59,7 +60,7 @@ class VerdantHeartTest {
         VerdantHeartModule.pulse(
                 player,
                 items,
-                loadout,
+                plugin.context().get(ActiveEffects.class),
                 plugin.context().get(BrokenToolListener.class),
                 plugin.context().get(BlockTracker.class),
                 plugin.context().get(CustomBlocks.class),
