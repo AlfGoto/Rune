@@ -17,7 +17,7 @@ import org.bukkit.event.block.BlockDropItemEvent;
 
 /**
  * The one place that changes the drops of a block (audit F3). One Bukkit listener runs fixed {@link Stage stages}:
- * Replace (Silk Touch, Smelt, Fortune), then Multiply (Triple Ores / Logs, gems, gourds, Double Harvest), then
+ * Replace (Smelt, Fortune), then Multiply (Triple Ores / Logs, gems, gourds, Double Harvest), then
  * Route (Ender, Magnet, and the inventory route of Ore Pull and Sandworm). The order is the stage, never an event
  * priority. Inside a stage, steps run in registration order.
  *
@@ -28,7 +28,7 @@ public final class DropPipeline implements Listener {
 
     /** The fixed order of the stages. */
     public enum Stage {
-        /** Changes what drops: Silk Touch, Smelt, Fortune. */
+        /** Changes what drops: Smelt, Fortune (Silk Touch is a BlockBreakEvent handler, not a step). */
         REPLACE,
         /** Gives more of what drops: Triple Ores / Logs, gems, gourds, Double Harvest. */
         MULTIPLY,

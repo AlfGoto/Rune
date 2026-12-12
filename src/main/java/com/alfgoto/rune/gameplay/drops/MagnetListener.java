@@ -32,7 +32,7 @@ public final class MagnetListener implements DropPipeline.Step {
 
     private final ItemRegistry items;
     private final ToolLoadout loadout;
-    /** Runs a task at the end of the current tick (an area break is finished by then). */
+    /** Runs a task on the next tick (an area break is finished by then). */
     private final Consumer<Runnable> later;
     /** Players whose sweep of the nearby items is already waiting: one sweep per area use, not one per block. */
     private final Set<UUID> sweeping = new HashSet<>();

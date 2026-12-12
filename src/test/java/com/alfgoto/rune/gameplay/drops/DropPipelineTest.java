@@ -7,11 +7,22 @@ import java.util.ArrayList;
 import java.util.List;
 import org.bukkit.Material;
 import org.bukkit.event.block.BlockDropItemEvent;
+import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.Test;
 
 /** The stages of the {@link DropPipeline}: the order comes from the stage, not from when a module registers. */
 class DropPipelineTest extends DropTestBase {
+
+    private static int count(Inventory inventory, Material material) {
+        int total = 0;
+        for (ItemStack stack : inventory.getStorageContents()) {
+            if (stack != null && stack.getType() == material) {
+                total += stack.getAmount();
+            }
+        }
+        return total;
+    }
 
     @Test
     void stagesRunInOrderWhateverTheRegistrationOrder() {
@@ -45,9 +56,7 @@ class DropPipelineTest extends DropTestBase {
         BlockDropItemEvent event = drops(block(Material.IRON_ORE), new ItemStack(Material.RAW_IRON, 3));
         pipeline.withInventoryRoute(player, () -> pipeline.onDrops(event));
         assertEquals(List.of(), result(event));
-        assertEquals(6, player.getInventory().first(Material.RAW_IRON) >= 0
-                ? player.getInventory().getItem(player.getInventory().first(Material.RAW_IRON)).getAmount()
-                : 0);
+        assertEquals(6, count(player.getInventory(), Material.RAW_IRON));
     }
 
     @Test
