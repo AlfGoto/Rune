@@ -4,6 +4,7 @@ import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
+import com.alfgoto.rune.gameplay.area.Dash;
 import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectBinding;
 import com.alfgoto.rune.gameplay.effects.EffectRegistry;
@@ -18,7 +19,6 @@ import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.SpeedModule;
 import com.alfgoto.rune.gameplay.woodcutting.LeafRules;
 import com.alfgoto.rune.gameplay.woodcutting.ReplantRules;
-import com.alfgoto.rune.gameplay.woodcutting.TreeDash;
 import com.alfgoto.rune.gameplay.woodcutting.WoodcuttingModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
@@ -69,7 +69,7 @@ public final class WoodcuttingRunesModule implements RuneModule {
      * log: nothing happens. A log out of range: a message. Neither starts the cooldown.
      */
     private static void treeDash(RuneContext ctx) {
-        String id = TreeDash.TREE_DASH;
+        String id = Dash.TREE_DASH;
         var config = ctx.config();
         var base = config.runeNumber(id, "base");
         var perRank = config.runeNumber(id, "per-rank");
@@ -98,7 +98,7 @@ public final class WoodcuttingRunesModule implements RuneModule {
                         .when(context -> {
                             Player player = context.player();
                             found.remove(player.getUniqueId());
-                            var target = TreeDash.lookedAtLog(player, lookReach.getAsDouble());
+                            var target = Dash.lookedAtLog(player, lookReach.getAsDouble());
                             if (target.isEmpty()) {
                                 return false;
                             }
@@ -116,7 +116,7 @@ public final class WoodcuttingRunesModule implements RuneModule {
                         .does(context -> {
                             Block log = found.remove(context.player().getUniqueId());
                             if (log != null) {
-                                TreeDash.dash(
+                                Dash.dash(
                                         context.player(),
                                         log,
                                         speedPerBlock.getAsDouble(),

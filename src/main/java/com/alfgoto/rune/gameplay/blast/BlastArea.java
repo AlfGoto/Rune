@@ -1,7 +1,7 @@
 package com.alfgoto.rune.gameplay.blast;
 
+import com.alfgoto.rune.gameplay.area.Shapes;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.function.Predicate;
 import org.bukkit.FluidCollisionMode;
@@ -38,31 +38,19 @@ public final class BlastArea {
 
     private static List<Block> around(Block origin, Axis flatAxis, Predicate<Block> accept) {
         List<Block> blocks = new ArrayList<>();
-        for (int x = -1; x <= 1; x++) {
-            for (int y = -1; y <= 1; y++) {
-                for (int z = -1; z <= 1; z++) {
-                    boolean outOfPlane = (flatAxis == Axis.X && x != 0)
-                            || (flatAxis == Axis.Y && y != 0)
-                            || (flatAxis == Axis.Z && z != 0);
-                    if ((x == 0 && y == 0 && z == 0) || outOfPlane) {
-                        continue;
-                    }
-                    Block block = origin.getRelative(x, y, z);
-                    if (accept.test(block)) {
-                        blocks.add(block);
-                    }
-                }
+        for (Shapes.Offset offset : Shapes.cube(1, Shapes.NO_CAP)) {
+            boolean outOfPlane = (flatAxis == Axis.X && offset.x() != 0)
+                    || (flatAxis == Axis.Y && offset.y() != 0)
+                    || (flatAxis == Axis.Z && offset.z() != 0);
+            if (outOfPlane || offset.distanceSquared() == 0) {
+                continue;
+            }
+            Block block = offset.of(origin);
+            if (accept.test(block)) {
+                blocks.add(block);
             }
         }
-        blocks.sort(Comparator.comparingInt((Block b) -> distanceSquared(origin, b)));
         return blocks;
-    }
-
-    private static int distanceSquared(Block a, Block b) {
-        int dx = a.getX() - b.getX();
-        int dy = a.getY() - b.getY();
-        int dz = a.getZ() - b.getZ();
-        return dx * dx + dy * dy + dz * dz;
     }
 
     /**
