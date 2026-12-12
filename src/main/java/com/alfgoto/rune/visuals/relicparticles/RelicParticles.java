@@ -34,7 +34,7 @@ public final class RelicParticles {
     private final Supplier<Double> roll;
 
     public RelicParticles(ItemRegistry items) {
-        this(items,RelicParticles::spawn, new Random()::nextDouble);
+        this(items, RelicParticles::spawn, new Random()::nextDouble);
     }
 
     RelicParticles(ItemRegistry items, Emitter emitter, Supplier<Double> roll) {
