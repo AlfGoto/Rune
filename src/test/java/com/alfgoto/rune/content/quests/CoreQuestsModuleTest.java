@@ -205,11 +205,11 @@ class CoreQuestsModuleTest {
     }
 
     @Test
-    void woodToolCountsTheJungleAxeOnly() {
+    void woodToolCountsTheOrchardAxeOnly() {
         ItemRegistry items = new ItemRegistry(plugin);
-        RuneItem jungle = items.register(
-                RuneItem.tool("jungle_axe", Rarity.RARE, ToolKind.AXE, "jungle_axe", ToolSpec.DEFAULT));
-        assertTrue(CoreQuestsModule.isHeldItem(items, items.create(jungle, 1), CoreQuestsModule.WOOD_TOOL_ID));
+        RuneItem orchard = items.register(
+                RuneItem.tool("orchard_axe", Rarity.UNCOMMON, ToolKind.AXE, "orchard_axe", ToolSpec.DEFAULT));
+        assertTrue(CoreQuestsModule.isHeldItem(items, items.create(orchard, 1), CoreQuestsModule.WOOD_TOOL_ID));
         assertFalse(CoreQuestsModule.isHeldItem(
                 items, new ItemStack(Material.WOODEN_AXE), CoreQuestsModule.WOOD_TOOL_ID));
     }

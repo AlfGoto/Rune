@@ -29,7 +29,7 @@ import java.util.Set;
 import org.bukkit.Material;
 
 /**
- * Gaia's Shovel (docs/jobs/excavation.md), mirrors Worldpick and Yggdrasil: Legendary, diamond tier, Capacity 18.
+ * Gaia's Shovel (docs/jobs/excavation.md), mirrors Worldpick: Legendary, diamond tier, Capacity 18.
  * Affinity everywhere (always on, no Place check) plus every extra of its 5 shovels, without drawbacks: Dolphin's
  * Grace in water (Beach), poison immunity (Amber), lightning immunity and thunderstorm speed (Fulgurite), Frost
  * Walker (Frost), never slowed on soul sand (Soul). The listeners of those extras read the Trait ids, so they work

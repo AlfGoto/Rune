@@ -37,7 +37,7 @@ import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
 
-/** Heartwood Axe, Yggdrasil and Elder Axe (docs/jobs/woodcutting.md, #95). */
+/** Heartwood Axe and Elder Axe (docs/jobs/woodcutting.md, #95). */
 class SturdyLineAxesTest {
 
     private ServerMock server;
@@ -72,19 +72,6 @@ class SturdyLineAxesTest {
         assertEquals(17, loadout.capacity(items.create(items.get("heartwood_axe"), 1)));
         assertEquals(95, total("heartwood_axe", "sturdy"));
         assertEquals(-20, total("heartwood_axe", "haste"));
-    }
-
-    @Test
-    void yggdrasilHasAffinityEverywhereAndTheExtrasOfItsAxes() {
-        assertEquals(Rarity.LEGENDARY, items.get("yggdrasil").rarity());
-        assertEquals(18, loadout.capacity(items.create(items.get("yggdrasil"), 1)));
-        assertEquals(25, total("yggdrasil", "trait_affinity_everywhere"));
-        assertEquals(50, total("yggdrasil", AxeTraits.CLIMB_SPEED));
-        assertEquals(6, total("yggdrasil", AxeTraits.FELLED_TREE_REGENERATION));
-        assertEquals(8, total("yggdrasil", AxeTraits.STEM_FIRE_RESISTANCE));
-        assertEquals(1, total("yggdrasil", AxeTraits.END_SLOW_FALLING));
-        assertEquals(1, total("yggdrasil", AxeTraits.SHULKER_IMMUNITY));
-        assertEquals(1, total("yggdrasil", AxeTraits.POWDER_SNOW_IMMUNITY));
     }
 
     @Test
@@ -137,15 +124,11 @@ class SturdyLineAxesTest {
     @Test
     void recipesUseTheDocumentedIngredients() {
         assertEquals(18, book.find("heartwood_axe").orElseThrow().level());
-        assertEquals(18, book.find("yggdrasil").orElseThrow().level());
         assertTrue(book.find("elder_axe").orElseThrow().blueprint());
         assertEquals(
                 Map.of(Material.DIAMOND_BLOCK, 2L, Material.TOTEM_OF_UNDYING, 1L, Material.PAPER, 2L,
                         Material.WOODEN_AXE, 1L),
                 counts("heartwood_axe"));
-        assertEquals(
-                Map.of(Material.BEACON, 2L, Material.PAPER, 1L, Material.WOODEN_AXE, 5L),
-                counts("yggdrasil"));
         assertEquals(
                 Map.of(Material.NETHERITE_BLOCK, 2L, Material.BEACON, 2L, Material.CREAKING_HEART, 1L,
                         Material.PAPER, 1L, Material.WOODEN_AXE, 1L),

@@ -28,8 +28,7 @@ import java.util.Set;
 import org.bukkit.Material;
 
 /**
- * Demeter's Hoe (docs/jobs/farming.md): Legendary, diamond tier, Capacity 18. Affinity everywhere (always on, the
- * Yggdrasil rule) and every extra of the 5 hoes it consumes, without their drawbacks: the extra cocoa and bamboo of
+ * Demeter's Hoe (docs/jobs/farming.md): Legendary, diamond tier, Capacity 18. Affinity everywhere (always on) and every extra of the 5 hoes it consumes, without their drawbacks: the extra cocoa and bamboo of
  * the Jungle Hoe, no cactus damage, Fire Resistance in the Nether, no underwater penalty, Night Vision underground.
  * The listeners of those hoes read the Trait bindings, so this item only declares them. Recipe (Farming 18, the
  * level of its last ingredient, the Mushroom Hoe; no Blueprint): the 5 hoes + Legendary Core + 2 beacons (8 cells).
