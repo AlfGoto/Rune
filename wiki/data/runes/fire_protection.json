@@ -2,11 +2,11 @@
   "fits": [
     "player"
   ],
-  "id": "resistance_fire",
+  "id": "fire_protection",
   "jobs": [],
   "kind": "passive",
   "maxRank": 5,
-  "name": "Resistance: Fire",
+  "name": "Fire Protection",
   "ranks": [
     {
       "capacityCost": 2,

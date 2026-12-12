@@ -2,11 +2,11 @@
   "fits": [
     "player"
   ],
-  "id": "resistance_blast",
+  "id": "blast_protection",
   "jobs": [],
   "kind": "passive",
   "maxRank": 5,
-  "name": "Resistance: Blast",
+  "name": "Blast Protection",
   "ranks": [
     {
       "capacityCost": 2,

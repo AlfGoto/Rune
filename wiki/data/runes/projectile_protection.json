@@ -2,11 +2,11 @@
   "fits": [
     "player"
   ],
-  "id": "resistance_projectile",
+  "id": "projectile_protection",
   "jobs": [],
   "kind": "passive",
   "maxRank": 5,
-  "name": "Resistance: Projectile",
+  "name": "Projectile Protection",
   "ranks": [
     {
       "capacityCost": 2,

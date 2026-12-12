@@ -2,11 +2,11 @@
   "fits": [
     "player"
   ],
-  "id": "resistance_fall",
+  "id": "feather_falling",
   "jobs": [],
   "kind": "passive",
   "maxRank": 5,
-  "name": "Resistance: Fall",
+  "name": "Feather Falling",
   "ranks": [
     {
       "capacityCost": 2,

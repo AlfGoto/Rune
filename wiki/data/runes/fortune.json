@@ -9,7 +9,7 @@
   "jobs": [],
   "kind": "passive",
   "maxRank": 3,
-  "name": "Rune of Fortune",
+  "name": "Fortune",
   "ranks": [
     {
       "capacityCost": 2,
