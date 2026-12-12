@@ -114,7 +114,7 @@ public final class Rune implements Identified {
     /**
      * Declares an extra named value for the description of this Rune (a radius, a duration...), per Rank. The
      * description template reads it as {@code {name}}. {@code value} and {@code cooldown} are always provided
-     * and cannot be used as names. Call it before the Rune is registered.
+     * and cannot be used as names. Call it before the Rune is used (menus, lore).
      */
     public Rune withDescriptionValue(String name, RankValues values) {
         Objects.requireNonNull(values, "values");
@@ -133,7 +133,7 @@ public final class Rune implements Identified {
     /**
      * Makes this Rune a variant: its description is the shared template {@code rune.item.<templateId>.desc}
      * shared by several Runes, and the placeholder {@code target} is the text of the lang key
-     * {@code targetLangKey} (a Place). Call it before the Rune is registered.
+     * {@code targetLangKey} (a Place). Call it before the Rune is used (menus, lore).
      */
     public Rune withDescriptionTemplate(String templateId, String targetLangKey) {
         if (!templateId.matches("[a-z][a-z0-9_]*")) {
@@ -179,7 +179,7 @@ public final class Rune implements Identified {
 
     /**
      * Sets a fixed Capacity Cost for every Rank instead of the Rarity rule (D27). Only for pure utility Runes that
-     * are not strong. Call it before the Rune is registered.
+     * are not strong. Call it before the Rune is used (menus, lore).
      */
     public Rune withCapacityCost(long cost) {
         if (cost < 1) {
@@ -196,7 +196,7 @@ public final class Rune implements Identified {
                 : java.util.OptionalLong.of(capacityCostOverride);
     }
 
-    /** Sets how this Rune looks (D36 hook). Call it before the Rune is registered. */
+    /** Sets how this Rune looks (D36 hook). Call it before the Rune is used (menus, lore). */
     public Rune withLook(RuneLook look) {
         this.look = Objects.requireNonNull(look, "look");
         return this;
