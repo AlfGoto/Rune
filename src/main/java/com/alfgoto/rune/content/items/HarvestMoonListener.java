@@ -3,6 +3,7 @@ package com.alfgoto.rune.content.items;
 import com.alfgoto.rune.content.runes.HarvestWaveModule;
 import com.alfgoto.rune.foundations.triggers.ClickType;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.farming.AreaHarvest;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -15,8 +16,6 @@ import java.util.UUID;
 import java.util.function.Predicate;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.Particle;
-import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -93,8 +92,6 @@ final class HarvestMoonListener implements Listener {
         double cooldown = Stacking.total(HarvestMoonModule.COOLDOWN_ID, sources);
         readyAt.put(player.getUniqueId(), now + Math.round(Cooldowns.reduced(cooldown, loadout, tool) * 1000));
         area.harvest(player, crops, held -> items.of(held).isPresent() && !isBroken.test(held));
-        player.getWorld().playSound(at, Sound.ITEM_CROP_PLANT, 1f, 0.6f);
-        player.getWorld()
-                .spawnParticle(Particle.SWEEP_ATTACK, at.clone().add(0, 0.5, 0), 16, radius / 3.0, 0.2, radius / 3.0, 0);
+        EffectUsedEvent.fire(player, HarvestMoonModule.EFFECT_ID, at, List.of(), radius);
     }
 }

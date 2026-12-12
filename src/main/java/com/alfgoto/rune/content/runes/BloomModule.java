@@ -14,6 +14,7 @@ import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
@@ -30,8 +31,6 @@ import java.util.Set;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Material;
-import org.bukkit.Particle;
-import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.Ageable;
@@ -213,9 +212,6 @@ public final class BloomModule implements RuneModule {
     }
 
     private static void announce(Player player) {
-        var world = player.getWorld();
-        var at = player.getLocation();
-        world.playSound(at, Sound.ITEM_BONE_MEAL_USE, 1f, 1f);
-        world.spawnParticle(Particle.HAPPY_VILLAGER, at.clone().add(0, 1, 0), 30, 2, 0.5, 2, 0);
+        EffectUsedEvent.fire(player, ID, player.getLocation(), List.of(), 0);
     }
 }

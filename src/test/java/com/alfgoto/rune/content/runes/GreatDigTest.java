@@ -5,9 +5,11 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.text.Rarity;
+import java.util.List;
 import java.util.Set;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -22,6 +24,7 @@ import org.mockbukkit.mockbukkit.ServerMock;
 class GreatDigTest {
 
     private ServerMock server;
+    private RunePlugin plugin;
     private RuneRegistry runes;
     private World world;
 
@@ -29,7 +32,7 @@ class GreatDigTest {
     void setUp() {
         server = MockBukkit.mock();
         server.addPlayer();
-        RunePlugin plugin = MockBukkit.load(RunePlugin.class);
+        plugin = MockBukkit.load(RunePlugin.class);
         world = server.addSimpleWorld("great_dig");
         runes = plugin.context().get(RuneRegistry.class);
     }
@@ -70,6 +73,32 @@ class GreatDigTest {
         assertEquals(257, GreatDigModule.sphere(center, 4).size());
         assertEquals(center, GreatDigModule.sphere(center, 2).get(0));
         assertFalse(GreatDigModule.sphere(center, 2).contains(world.getBlockAt(2, 11, 0)));
+    }
+
+    @Test
+    void greatDigFiresTheEffectUsedEventOnceWithItsCenterAndRadius() {
+        var player = server.addPlayer();
+        var seen = new java.util.ArrayList<EffectUsedEvent>();
+        server.getPluginManager()
+                .registerEvents(
+                        new org.bukkit.event.Listener() {
+                            @org.bukkit.event.EventHandler
+                            public void on(EffectUsedEvent event) {
+                                seen.add(event);
+                            }
+                        },
+                        plugin);
+        Block center = world.getBlockAt(0, 10, 0);
+        center.setType(Material.DIRT);
+
+        GreatDigModule.announce(player, center, 3);
+
+        assertEquals(1, seen.size());
+        assertEquals("great_dig", seen.get(0).effectId());
+        assertEquals(player, seen.get(0).player());
+        assertEquals(3, seen.get(0).radius());
+        assertEquals(List.of(center), seen.get(0).blocks());
+        assertEquals(0.5, seen.get(0).center().getX());
     }
 
     @Test

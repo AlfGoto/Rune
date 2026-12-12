@@ -10,6 +10,7 @@ import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
@@ -30,10 +31,7 @@ import java.util.Set;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.Particle;
-import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 
@@ -60,18 +58,7 @@ public final class GreatFellModule implements RuneModule {
 
     /** Sounds and particles around the player when Great Fell fires: a burst, and a ring at the radius. */
     private static void announce(Player player, int radius) {
-        Location at = player.getLocation();
-        var world = player.getWorld();
-        world.playSound(at, Sound.ENTITY_WITHER_BREAK_BLOCK, 1f, 0.7f);
-        world.playSound(at, Sound.BLOCK_WOOD_BREAK, 2f, 0.6f);
-        world.spawnParticle(Particle.SWEEP_ATTACK, at.clone().add(0, 1, 0), 12, 1.5, 0.5, 1.5, 0);
-        world.spawnParticle(Particle.HAPPY_VILLAGER, at.clone().add(0, 1, 0), 40, 1.5, 1, 1.5, 0);
-        int points = Math.max(16, radius * 6);
-        for (int i = 0; i < points; i++) {
-            double angle = 2 * Math.PI * i / points;
-            Location ring = at.clone().add(Math.cos(angle) * radius, 0.2, Math.sin(angle) * radius);
-            world.spawnParticle(Particle.CLOUD, ring, 1, 0, 0.1, 0, 0.02);
-        }
+        EffectUsedEvent.fire(player, ID, player.getLocation(), List.of(), radius);
     }
 
     @Override
