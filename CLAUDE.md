@@ -9,6 +9,7 @@ Always read, in this order:
 0. `docs/rework-1.1.md` (**the 1.1 rework in progress: when it disagrees with an older doc, it wins**).
 1. `CONTEXT.md` (glossary). Use its terms, never its _Avoid_ words.
 2. `docs/adr/` (short, 6 files). Dependency rule in ADR 0003: **Content → Gameplay → Foundations, nothing depends on Visuals.**
+3. **Before writing code:** `docs/architecture.md` (one table: what to use for each job). **Use those services, never write your own copy.**
 
 Then read **only what the task touches** (use `grep -n '^## ' <file>` to find the section, then read that section):
 
@@ -39,7 +40,8 @@ Build only what `docs/` decided or what Alfred asked for in the issue. Never add
 
 ## Code rules
 
-- Balancing numbers go in `config.yml`. Player-facing text goes in language files (English + French), never hardcoded.
+- **Reuse first:** a break loop, drop change, cooldown, timer, area scan, attribute change, per-player display, Find roll or new Rune always goes through the service in `docs/architecture.md`. If none fits, say what was missing in the PR. When you add a service, add its row there.
+- Balancing numbers go in `src/main/resources/config/<module>.yml` (merged into one `config.yml` at build). Player-facing text goes in language files (English + French), never hardcoded.
 - Adding a feature never edits a shared file (ADR 0004: self-registering modules).
 - Run `./gradlew test` before pushing. **Never wait for CI** (no `gh pr checks --watch`, no sleep loops: the runner is billed while it waits). Push once, at the end.
 

@@ -18,7 +18,7 @@ import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.List;
@@ -60,20 +60,19 @@ public final class VerdantHeartModule implements RuneModule {
                         .described("radius", radius)
                         .described("seconds", interval)
                         .withParticles(RelicLooks.VERDANT_HEART)));
-        ToolLoadout loadout = ctx.get(ToolLoadout.class);
         BlockTracker tracker = ctx.get(BlockTracker.class);
         CustomBlocks custom = ctx.get(CustomBlocks.class);
         BrokenToolListener broken = ctx.get(BrokenToolListener.class);
         int ticks = interval * 20;
         ctx.get(Heartbeat.class).every(ticks, (player, effects) ->
-                pulse(player, items, loadout, broken, tracker, custom, height, maxBlocks, maxStack));
+                pulse(player, items, effects, broken, tracker, custom, height, maxBlocks, maxStack));
     }
 
     /** Grows every crop around {@code player} one stage if the item in the main hand has the aura. */
     static void pulse(
             Player player,
             ItemRegistry items,
-            ToolLoadout loadout,
+            ActiveEffects effects,
             BrokenToolListener broken,
             BlockTracker tracker,
             CustomBlocks custom,
@@ -84,7 +83,7 @@ public final class VerdantHeartModule implements RuneModule {
         if (items.of(tool).isEmpty() || broken.isBroken(tool)) {
             return;
         }
-        int radius = (int) Math.floor(Stacking.total(EFFECT_ID, loadout.sources(tool, player)));
+        int radius = (int) Math.floor(Stacking.total(EFFECT_ID, effects.tool(player)));
         if (radius < 1) {
             return;
         }

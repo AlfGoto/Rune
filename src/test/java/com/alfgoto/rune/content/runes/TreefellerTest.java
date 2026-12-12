@@ -17,6 +17,7 @@ import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.text.Rarity;
@@ -81,7 +82,12 @@ class TreefellerTest {
             return true;
         });
         return new TreefellerListener(
-                items, loadout, tracker, plugin.context().get(TreeScan.class), multi, stack -> false);
+                items,
+                plugin.context().get(ActiveEffects.class),
+                tracker,
+                plugin.context().get(TreeScan.class),
+                multi,
+                stack -> false);
     }
 
     private void chop(Block block, ItemStack tool, BreakCause cause) {

@@ -1,0 +1,46 @@
+# Architecture: what to use, when
+
+**Read this before writing code.** If a service below does the job, use it. **Never write your own copy.**
+If none fits, say so in the PR (one line: what was missing). Do not add a new shared service on your own.
+
+Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content → Gameplay → Foundations; nothing depends on Visuals.
+
+## Services
+
+| You need to… | Use | Never |
+|---|---|---|
+| **Add a Rune** | `RuneSpec.configured(ctx, id).rarity(…).fits(…).register()` (`gameplay.runes`). Numbers in `config/runes.yml` | `new Rune(…)`, an empty Effect as a name |
+| Read a Rune / Trait value on a player | `ActiveEffects.total(player, id)`; per armor piece: `perPiece`; held tool only: `tool(player)` | `loadout.sources(…)` + `Stacking.total` in a listener |
+| React when a player's Runes or gear change | `LoadoutChangeEvent` (install / uninstall / Rank), `ActiveEffects` refreshes itself | Polling items every tick |
+| Refuse removing a Rune | `LoadoutGuard`, registered with `ctx.get(LoadoutGuards.class).register(…)` | A check inside a menu |
+| **Break extra blocks** (area, vein, Boomerang, Allay) | `BlockBreaker.breakAll(player, blocks, Options.EFFECT / TOOL / ALLAY)`. Start check: `BlockBreaker.startsArea(event)`. It spreads big breaks over ticks (D43) | `player.breakBlock` in a loop, `breakNaturally`, your own guard |
+| Know if a broken block was placed / bone-mealed | `event.origin()` (`BlockOrigin`) on `RuneBlockBreakEvent`; `origin.mayMultiply()` | Reading `BlockTracker` tags in a drop / Find listener |
+| **Change drops** (Smelt, Fortune, multiply, send to inventory) | `DropPipeline.register(Stage.REPLACE / MULTIPLY / ROUTE, step)` | A `BlockDropItemEvent` handler |
+| Tag or check placed blocks | `BlockTracker` (in-memory cache over chunk PDC) | Your own PDC storage for blocks |
+| A cooldown | `CooldownService.start(player, key, seconds)` / `remaining` / `blocked`. Key = Rune id or `trait:<id>`. Recharge is applied for you | A `Map<UUID, Long>` |
+| Something every N ticks per player | `Heartbeat.every(ticks, phase, (player, effects) -> …)`. Use `phase` to spread work (Zap: 0/5/10/15) | `runTaskTimer` |
+| Change speed, scale, step height… for a while | `AttributeLayers.set / clear(owner, attribute, effectId)` (layers compose) | `new AttributeModifier` in a feature |
+| Blocks in an area | `Shapes.square / disc / box / cylinder / sphere / cube / line / cone(…, cap)` (`foundations.area`) | Nested `for x / y / z` loops |
+| Dash towards a block | `Dash` (`gameplay.area`) | Your own velocity code |
+| Show something to **one player only** | `PrivateDisplays.showBlock / showText / showTextOn(entity) / fakeBlock`. Outline ores: `BlockReveal` | Spawning a display everyone sees, `sendBlockChange` yourself |
+| Particles / sound when an effect fires | `EffectUsedEvent.fire(player, effectId, center, blocks, radius)`; the look is a preset in `visuals/feedback/EffectPresets` | `spawnParticle` / `playSound` in gameplay or content |
+| **A Find** (rare item from a Job action) | `FindDef` with a `FindSource` (`BLOCK`, `FELLED_TREE`, `LEAVES`, `HARVEST`) in `FindRegistry`; per-Job XP in `config/finds.yml` | Your own roll in a listener |
+| Something that counts as a Job action (Quests, Caches) | Listen to `JobActionEvent` | Re-checking natural blocks yourself |
+| A whole tree was cut | `TreeFelled` (once per tree) | Your own trunk scan |
+| A right-click use on an item | `Triggers.addClickUse` (stops vanilla stripping / tilling) | Cancelling `PlayerInteractEvent` yourself |
+| What a Job Level unlocks | `JobUnlocks` (`gameplay.jobs`): Unlock Tree, Codex, wiki | Rebuilding the list |
+| Runes that can drop / be rolled | `RuneRegistry.obtainable()` | Filtering `test_` yourself |
+| Is this test content? | `TestContent.isTest(id)` | `startsWith("test_")` |
+| Give loot / open a Cache | `LootRoller.roll` (pure), `Caches` | Your own weights |
+| World-gen ore | `OreVeins.add(new OreVein(…))` | Your own populator |
+| A config number | `config/<module>.yml` + `ctx.config()`. The bundled file is the only default | A default value in code |
+| Player-facing text | Lang files EN + FR (`lang/en_us`, `lang/fr_fr`), `Text` helpers | A hardcoded string |
+| A menu | `Menu` + `MenuCanvas` (Drawn menus, `docs/art-direction.md`) | A raw `Inventory` |
+| Item name / lore | `ItemRenderer` (Visuals, via `ItemRedrawer`) | Setting lore in gameplay |
+
+## Rules that go with them
+
+- **Placed blocks never multiply drops** and give no Finds: always go through `BlockOrigin` (D39).
+- **Area work has a budget**: never break or scan thousands of blocks in one tick yourself (D43).
+- **One feature = new files**, registered by its own module (ADR 0004). Don't edit a shared file to add one.
+- When you add a service, add **one row** to this table in the same PR.

@@ -9,7 +9,7 @@ import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.woodcutting.RelicTraits;
 import java.util.ArrayList;
@@ -46,7 +46,7 @@ final class FangLineListener implements Listener {
 
     private final Plugin plugin;
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects effects;
     private final BlockTracker tracker;
     private final TreeScan scan;
     private final BlockBreaker multiBreak;
@@ -59,7 +59,7 @@ final class FangLineListener implements Listener {
     FangLineListener(
             Plugin plugin,
             ItemRegistry items,
-            ToolLoadout loadout,
+            ActiveEffects effects,
             CooldownService cooldowns,
             BlockTracker tracker,
             TreeScan scan,
@@ -70,7 +70,7 @@ final class FangLineListener implements Listener {
             double cooldownSeconds) {
         this.plugin = plugin;
         this.items = items;
-        this.loadout = loadout;
+        this.effects = effects;
         this.cooldowns = cooldowns;
         this.tracker = tracker;
         this.scan = scan;
@@ -98,7 +98,7 @@ final class FangLineListener implements Listener {
         if (event.click() != ClickType.RIGHT || items.of(tool).isEmpty() || isBroken.test(tool)) {
             return;
         }
-        if (Stacking.total(RelicTraits.FANG_LINE, loadout.sources(tool, player)) <= 0) {
+        if (Stacking.total(RelicTraits.FANG_LINE, effects.tool(player)) <= 0) {
             return;
         }
         if (cooldowns.blocked(player, COOLDOWN_KEY, tool)) {
