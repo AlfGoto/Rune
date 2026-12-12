@@ -6,6 +6,7 @@ import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
+import org.bukkit.plugin.Plugin;
 
 /**
  * Elder Axe: while it is in the main hand and the player stands under leaves, it repairs itself, once a second.
@@ -14,24 +15,30 @@ import org.bukkit.inventory.meta.Damageable;
  */
 final class LeafRepairListener {
 
+    private final Plugin plugin;
     private final HeldAxe held;
     private final int reach;
 
-    LeafRepairListener(HeldAxe held, int reach) {
+    LeafRepairListener(Plugin plugin, HeldAxe held, int reach) {
+        this.plugin = plugin;
         this.held = held;
         this.reach = reach;
     }
 
-    /** The Heartbeat check, every {@link #PERIOD_TICKS} ticks (every second). */
-    static final int PERIOD_TICKS = 20;
+    /** Starts the repeating check (every second). */
+    void start() {
+        plugin.getServer().getScheduler().runTaskTimer(plugin, this::tick, 20L, 20L);
+    }
 
-    void tick(Player player) {
-        int amount = (int) held.value(player, AxeTraits.LEAF_SELF_REPAIR);
-        if (amount > 0 && underLeaves(player.getEyeLocation(), reach)) {
-            ItemStack tool = player.getInventory().getItemInMainHand();
-            if (tool.getItemMeta() instanceof Damageable meta && meta.hasDamage()) {
-                repair(tool, amount);
-                player.getInventory().setItemInMainHand(tool);
+    private void tick() {
+        for (Player player : plugin.getServer().getOnlinePlayers()) {
+            int amount = (int) held.value(player, AxeTraits.LEAF_SELF_REPAIR);
+            if (amount > 0 && underLeaves(player.getEyeLocation(), reach)) {
+                ItemStack tool = player.getInventory().getItemInMainHand();
+                if (tool.getItemMeta() instanceof Damageable meta && meta.hasDamage()) {
+                    repair(tool, amount);
+                    player.getInventory().setItemInMainHand(tool);
+                }
             }
         }
     }

@@ -3,7 +3,6 @@ package com.alfgoto.rune.gameplay.runes;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import com.alfgoto.rune.RunePlugin;
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.AfterEach;
@@ -11,21 +10,18 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
-import org.mockbukkit.mockbukkit.entity.PlayerMock;
 
 /** The Heartbeat: phases spread subscribers over a cycle (the Zap case, D19). */
 class HeartbeatTest {
 
     private ServerMock server;
-    private PlayerMock player;
     private Heartbeat heartbeat;
 
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        player = server.addPlayer();
-        RunePlugin plugin = MockBukkit.load(RunePlugin.class);
-        heartbeat = new Heartbeat(server::getOnlinePlayers, plugin.context().get(ActiveEffects.class));
+        server.addPlayer();
+        heartbeat = new Heartbeat(server::getOnlinePlayers, null);
     }
 
     @AfterEach
@@ -55,6 +51,17 @@ class HeartbeatTest {
             heartbeat.tick();
         }
         assertEquals(5 * 2, runs[0]);
+    }
+
+    @Test
+    void aThrowingBeatDoesNotStopTheNextOne() {
+        int[] runs = {0};
+        heartbeat.every(1, (p, effects) -> {
+            throw new IllegalStateException("boom");
+        });
+        heartbeat.every(1, (p, effects) -> runs[0]++);
+        heartbeat.tick();
+        assertEquals(1, runs[0]);
     }
 
     @Test

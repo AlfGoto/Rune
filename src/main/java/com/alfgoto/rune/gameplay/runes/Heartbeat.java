@@ -4,6 +4,8 @@ import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Supplier;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import org.bukkit.entity.Player;
 
 /**
@@ -20,6 +22,8 @@ public final class Heartbeat {
     public interface Beat {
         void run(Player player, ActiveEffects effects);
     }
+
+    private static final Logger LOG = Logger.getLogger(Heartbeat.class.getName());
 
     private record Subscription(int every, int phase, Beat beat) {}
 
@@ -58,7 +62,11 @@ public final class Heartbeat {
                 online = List.copyOf(players.get());
             }
             for (Player player : online) {
-                sub.beat().run(player, effects);
+                try {
+                    sub.beat().run(player, effects);
+                } catch (RuntimeException e) {
+                    LOG.log(Level.SEVERE, "Heartbeat beat failed for " + player.getName(), e);
+                }
             }
         }
     }
