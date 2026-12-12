@@ -82,7 +82,7 @@ public final class DowserShovelListener {
             if (seconds % (interval > 0 ? interval : intervalSeconds) != 0) {
                 continue;
             }
-            List<Block> shown = scan(player, tool, radius);
+            List<Block> shown = scan(player, radius);
             if (!shown.isEmpty()) {
                 plugin.getServer().getPluginManager()
                         .callEvent(new OreRevealEvent(player, shown, glowSeconds * 20));
@@ -91,7 +91,7 @@ public final class DowserShovelListener {
     }
 
     /** The natural blocks within {@code radius} of the player that drop a Find when the player digs them. */
-    List<Block> scan(Player player, ItemStack tool, int radius) {
+    List<Block> scan(Player player, int radius) {
         World world = player.getWorld();
         Block center = player.getLocation().getBlock();
         double multiplier = finds.findChance().multiplier(player);

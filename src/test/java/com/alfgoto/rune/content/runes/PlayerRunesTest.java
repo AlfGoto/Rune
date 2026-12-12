@@ -15,7 +15,6 @@ import com.alfgoto.rune.gameplay.jobs.LevelCurve;
 import com.alfgoto.rune.gameplay.playerrunes.AegisRune;
 import com.alfgoto.rune.gameplay.playerrunes.AttributeRunes;
 import com.alfgoto.rune.gameplay.playerrunes.DoubleJump;
-import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerRuneIds;
 import com.alfgoto.rune.gameplay.playerrunes.Protections;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;

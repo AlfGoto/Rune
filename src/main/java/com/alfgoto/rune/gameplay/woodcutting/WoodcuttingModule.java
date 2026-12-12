@@ -13,7 +13,6 @@ import com.alfgoto.rune.gameplay.places.PlacesModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
@@ -37,17 +36,16 @@ public final class WoodcuttingModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         ItemRegistry items = ctx.get(ItemRegistry.class);
-        ToolLoadout loadout = ctx.get(ToolLoadout.class);
         ActiveEffects active = ctx.get(ActiveEffects.class);
         ctx.listen(new LeafListener(items, active, ctx.get(BlockTracker.class), () -> ThreadLocalRandom.current().nextDouble()));
-        ctx.listen(new CanopyListener(ctx.plugin(), items, loadout));
+        ctx.listen(new CanopyListener(ctx.plugin(), items, active));
         Predicate<ItemStack> isBroken = ctx.get(BrokenToolListener.class)::isBroken;
         ctx.listen(new ReplantListener(ctx.plugin(), items, active));
         // Woodcutting Relic Traits that act on trees and mobs (traits.creaking_axe in config).
         ctx.listen(new RegrowListener(ctx.plugin(), items, active));
         double gazeRadius = ctx.config().traitNumber(RelicTraits.FREEZE_GAZERS, "radius");
         double gazeDot = ctx.config().traitNumber(RelicTraits.FREEZE_GAZERS, "min_dot");
-        GazeFreezeTask gaze = new GazeFreezeTask(ctx.plugin(), items, loadout, isBroken, gazeRadius, gazeDot);
+        GazeFreezeTask gaze = new GazeFreezeTask(ctx.plugin(), items, active, isBroken, gazeRadius, gazeDot);
         ctx.listen(gaze);
         gaze.start();
 

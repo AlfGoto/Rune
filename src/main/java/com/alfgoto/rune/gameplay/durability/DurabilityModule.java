@@ -6,6 +6,8 @@ import com.alfgoto.rune.gameplay.excavation.SkyRepair;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.google.auto.service.AutoService;
@@ -18,7 +20,7 @@ public final class DurabilityModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, ActiveEffectsModule.class);
     }
 
     @Override
@@ -34,7 +36,7 @@ public final class DurabilityModule implements RuneModule {
                 DarknessRepair.PERIOD_TICKS);
         ctx.plugin().getServer().getScheduler().runTaskTimer(
                 ctx.plugin(),
-                new SkyRepair(ctx.plugin(), ctx.get(ItemRegistry.class), ctx.get(ToolLoadout.class),
+                new SkyRepair(ctx.plugin(), ctx.get(ItemRegistry.class), ctx.get(ActiveEffects.class),
                         ctx.get(BrokenToolListener.class)::isBroken),
                 SkyRepair.PERIOD_TICKS,
                 SkyRepair.PERIOD_TICKS);

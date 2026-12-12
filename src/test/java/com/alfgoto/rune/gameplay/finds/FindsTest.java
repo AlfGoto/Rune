@@ -19,7 +19,6 @@ import org.bukkit.block.data.Ageable;
 import org.bukkit.event.block.LeavesDecayEvent;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import java.util.Set;
 import java.util.UUID;
 import org.bukkit.Material;
