@@ -21,7 +21,7 @@ Woodcutting Runes have descriptions too (EN + FR, one per Rune, checked by a tes
 - Account Rate: **0.8**.
 
 ### Felled Tree
-A tree is felled when the player breaks the last natural log of its trunk (the logs of the same wood type connected to the one they broke). The first break scans the whole connected trunk (not only at or above the broken log) and starts an in-memory felling session with those log positions. Each break removes its log; logs that are gone for another reason (fire, explosions, other players) are dropped too. The tree is felled, exactly once, when no log is left, in any break order. Sessions last 30 minutes and track up to 200 logs. Cutting only the top does not fell the tree. Everything that says "per tree" (Rhythm, Birch / Cherry / Verdant axes, Replant, Motherroot, tree Quests) counts Felled Trees (except Reforestation: it counts trees grown from saplings).
+A tree is felled when the player breaks the last natural log of its trunk (the logs of the same wood type connected to the one they broke). The first break scans the whole connected trunk (not only at or above the broken log) and starts an in-memory felling session with those log positions. Each break removes its log; logs that are gone for another reason (fire, explosions, other players) are dropped too. The tree is felled, exactly once, when no log is left, in any break order. Sessions last 30 minutes and track up to 200 logs. Cutting only the top does not fell the tree. Everything that says "per tree" (Rhythm, Verdant axe, Replant, Motherroot, tree Quests) counts Felled Trees (except Reforestation: it counts trees grown from saplings).
 
 ## Job XP per block
 
@@ -73,8 +73,6 @@ Players start with the vanilla wooden axe (no Capacity). First Rune axes unlock 
 STURDY     Flint Hatchet (C) ─► Woodsman's (U) ─► Heartwood (E) ─► Elder Axe (L)
 SPEED      Stone Hatchet (C) ─► Copper (U) ─► Breeze (R) ─► Tempest (E)
 HARVEST    Orchard (U) ─► Golden Bough (R) ─► Verdant (E)
-ESSENCES   Spruce (U) + Jungle (R) + Cherry (R) + Crimson (R) + Chorus (E) ─► Yggdrasil (L)
-           standalone: Birch (U), Poplar (U), Warped (R), Acacia (R), Mangrove (R), Pale Oak (R)
 RELICS     Timberfall, Evoker's Hatchet, Creaking Axe, Motherroot
 FUSED      Timberfall + Evoker's Hatchet ─► Worldfeller
            Creaking Axe + Motherroot ─► Grovewarden
@@ -87,28 +85,16 @@ FUSED      Timberfall + Evoker's Hatchet ─► Worldfeller
 | 2 | Stone Hatchet / Hachette de pierre | Common | stone | 3 −1 | Faster · less durable |
 | 4 | Copper Axe / Hache de cuivre | Uncommon | stone | 6 | Faster as it oxidizes; wax to lock the stage |
 | 5 | Woodsman's Axe / Hache de forestier | Uncommon | iron | 6 +2 | Plain, very durable |
-| 6 | Birch Axe / Hache de bouleau | Uncommon | iron | 6 | Affinity: Birch Forest; move speed boost after each Felled Tree |
-| 6 | Spruce Axe / Hache de sapin | Uncommon | iron | 6 | Affinity: Taiga; no slowdown or freezing in powder snow |
-| 7 | Poplar Axe / Hache de peuplier | Uncommon | iron | 6 | Affinity: Dappled Forest; a Felled Tree's leaves fall within about a second (0 XP) |
 | 8 | Orchard Axe / Hache du verger | Uncommon | iron | 6 | More apples and saplings from leaves |
-| 10 | Jungle Axe / Hache de jungle | Rare | diamond | 10 | Affinity: Jungle; climb faster |
-| 10 | Crimson Axe / Hache écarlate | Rare | diamond | 10 | Affinity: Crimson Forest; short fire resistance after each stem |
-| 10 | Warped Axe / Hache biscornue | Rare | diamond | 10 | Affinity: Warped Forest; endermen stay neutral when looked at |
 | 11 | Breeze Axe / Hache des vents | Rare | diamond | 10 −2 | Momentum: faster per log in a row, resets after 2 s |
 | 12 | Golden Bough / Rameau d'or | Rare | diamond | 10 | Golden apples from oak leaves, rarely an enchanted one |
-| 13 | Acacia Axe / Hache d'acacia | Rare | diamond | 10 | Affinity: Savanna; faster in sunlight · slower at night and in rain |
-| 13 | Cherry Axe / Hache de cerisier | Rare | diamond | 10 | Affinity: Cherry Grove; short Regeneration after each Felled Tree |
-| 14 | Mangrove Axe / Hache de palétuvier | Rare | diamond | 10 | Affinity: Swamp; full speed in water and mud |
-| 15 | Pale Oak Axe / Hache de chêne pâle | Rare | iron (−1) | 10 +2 | Affinity: Pale Garden; night vision there, Creakings lose track of you · slower in daylight |
 | 18 | Heartwood Axe / Hache de cœur-de-bois | Epic | diamond | 14 +3 | Nearly unbreakable · slow |
-| 18 | Chorus Axe / Hache de chorus | Epic | diamond | 14 | Affinity: End; Slow Falling in the End; shulker bullets cannot make you levitate |
 | 20 | Tempest Axe / Hache-tempête | Epic | diamond | 14 −3 | Built-in Treefeller (16 blocks) · more durability use |
 | 22 | Verdant Axe / Hache verdoyante | Epic | diamond | 14 | Replants a sapling where a Felled Tree stood |
-| — | Yggdrasil | Legendary | diamond | 18 | Affinity +25% everywhere (always on) + every extra of its 5 axes (climb, Regeneration, Fire Resistance, End Slow Falling, shulker immunity, powder snow immunity) |
 | 22 (Blueprint) | Elder Axe / Hache de l'Ancien | Legendary | diamond | 18 | Sturdy 95% (no slowness); 40% chance to triple logs; +20% mining speed; self-repairs under leaves |
 
 - Elder Axe Blueprint: guaranteed at Woodcutting Level 22.
-- The other essence axes are standalone collectibles, like Affinity Runes.
+- **Removed in 1.1 (D1, `docs/rework-1.1.md`):** the biome axes (Birch, Spruce, Poplar, Jungle, Crimson, Warped, Acacia, Cherry, Mangrove, Pale Oak, Chorus) and Yggdrasil, with their Traits. No migration (D2). The Place Quest "fell trees with a tool" now names the Orchard Axe.
 
 ### Relics
 Only for players at Woodcutting Level 25+. Each also drops, ultra-rarely, from Legendary-tier Woodcutting Quests. Abandoned Camps are common, so their Relic odds per chest are tiny.
@@ -153,24 +139,12 @@ All axe-shaped, so they never clash with pickaxe recipes.
 | Stone Hatchet | 2 cobblestone + 1 flint + 2 sticks |
 | Copper | Stone Hatchet + 3 copper ingots + Reinforced Handle |
 | Woodsman's | Flint Hatchet + 3 iron ingots + Reinforced Handle |
-| Birch | 4 birch logs + 1 feather + Reinforced Handle |
-| Spruce | 4 spruce logs + 1 powder snow bucket + Reinforced Handle |
-| Poplar | 4 poplar logs + 3 poplar leaves (one of each colour) + Reinforced Handle |
 | Orchard | 4 apples + 2 oak saplings + 1 iron ingot + Reinforced Handle |
-| Jungle | 4 jungle logs + 2 cocoa beans + 1 diamond + Gem Setting |
-| Crimson | 4 crimson stems + 2 shroomlights + 1 diamond + Gem Setting |
-| Warped | 4 warped stems + 2 ender pearls + 1 diamond + Gem Setting |
 | Breeze | Copper Axe + 3 breeze rods + 1 diamond + Gem Setting |
 | Golden Bough | Orchard Axe + 2 gold blocks + 1 golden apple + Gem Setting |
-| Acacia | 4 acacia logs + 1 sunflower + 1 diamond + Gem Setting |
-| Cherry | 4 cherry logs + 3 pink petals + 1 diamond + Gem Setting |
-| Mangrove | 4 mangrove logs + 2 mangrove propagules + 1 diamond + Gem Setting |
-| Pale Oak | 4 pale oak logs + 1 creaking heart + 1 diamond + Gem Setting |
 | Heartwood | Woodsman's Axe + 2 Abyssal Plates + 2 diamond blocks + 1 totem of undying |
-| Chorus | 4 chorus flowers + 2 shulker shells + Abyssal Plate + 2 diamond blocks |
 | Tempest | Breeze Axe + 2 Abyssal Plates + 4 breeze rods + 2 diamond blocks (3×3 grid: 8 rods did not fit) |
 | Verdant | Golden Bough + 2 Abyssal Plates + 1 enchanted golden apple + 2 diamond blocks |
-| Yggdrasil | Spruce + Jungle + Cherry + Crimson + Chorus Axes + Legendary Core + 2 beacons. Affinity +25% everywhere (always on, no Place check) and every extra of the 5 axes, always on |
 | Elder Axe | Heartwood Axe + Legendary Core + 2 beacons + 2 netherite blocks + 1 creaking heart (Blueprint required). Mirrors the Briseroc: Heartwood Sturdy 95% without its slowness, 40% chance to triple a log's drops, +20% mining speed, self-repair under leaves |
 
 ## Woodcutting Runes
@@ -236,7 +210,7 @@ Quest Types at launch:
 | Collect | "Cut 64 spruce logs" |
 | Place | "Cut 40 logs in a Dark Forest" |
 | Variety | "Cut 5 different wood types" |
-| Tool | "Fell 20 trees with a Jungle Axe" |
+| Tool | "Fell 20 trees with an Orchard Axe" |
 | Reforestation | "Grow 25 trees from saplings" (only successful growths count; bone meal counts ×1, see `design-decisions.md`) |
 
 Quest Tier (Common → Legendary) multiplies the objective (×1 / ×1.5 / ×2 / ×3 / ×5) and improves the rewards; see `design-decisions.md`. Legendary-tier Woodcutting Quests can, ultra-rarely, reward axe Relics; high Tiers can reward the Treetop Stride Blueprint.

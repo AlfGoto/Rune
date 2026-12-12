@@ -38,10 +38,6 @@
       "name": "Beach Shovel"
     },
     {
-      "id": "birch_axe",
-      "name": "Birch Axe"
-    },
-    {
       "id": "bone_pickaxe",
       "name": "Bone Pickaxe"
     },
@@ -90,16 +86,8 @@
       "name": "Orchard Axe"
     },
     {
-      "id": "poplar_axe",
-      "name": "Poplar Axe"
-    },
-    {
       "id": "prospectors_shovel",
       "name": "Prospector's Shovel"
-    },
-    {
-      "id": "spruce_axe",
-      "name": "Spruce Axe"
     },
     {
       "id": "woodsmans_axe",

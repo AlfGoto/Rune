@@ -21,9 +21,8 @@ import java.util.function.Predicate;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Woodcutting Runes that act on leaves and movement (Leaf Fall, Orchard, Canopy Stride, Replant), the Trait
- * extras of the Birch, Spruce, Poplar and Jungle axes, and Rhythm, the Woodcutting armor mechanic: charges from
- * Felled Trees, the {@code rhythm} Scale and the armor effects.
+ * Woodcutting Runes that act on leaves and movement (Leaf Fall, Orchard, Canopy Stride, Replant) and Rhythm, the
+ * Woodcutting armor mechanic: charges from Felled Trees, the {@code rhythm} Scale and the armor effects.
  */
 @AutoService(RuneModule.class)
 public final class WoodcuttingModule implements RuneModule {
@@ -40,16 +39,7 @@ public final class WoodcuttingModule implements RuneModule {
         ToolLoadout loadout = ctx.get(ToolLoadout.class);
         ctx.listen(new LeafListener(items, loadout, ctx.get(BlockTracker.class), () -> ThreadLocalRandom.current().nextDouble()));
         ctx.listen(new CanopyListener(ctx.plugin(), items, loadout));
-        // Trait extras of the Birch, Spruce, Poplar and Jungle axes.
-        int maxLeaves = (int) ctx.config().traitNumber(AxeTraits.FELLED_TREE_LEAF_FALL, "max_leaves", 600);
-        int leafReach = (int) ctx.config().traitNumber(AxeTraits.FELLED_TREE_LEAF_FALL, "reach", 7);
-        ctx.listen(new FelledTreeTraitListener(ctx.plugin(), items, loadout, maxLeaves, leafReach, () -> ThreadLocalRandom.current().nextDouble()));
         Predicate<ItemStack> isBroken = ctx.get(BrokenToolListener.class)::isBroken;
-        PowderSnowListener powderSnow = new PowderSnowListener(ctx.plugin(), items, loadout, isBroken);
-        powderSnow.start();
-        ctx.listen(new ClimbListener(items, loadout, isBroken));
-        ctx.listen(new StemFireResistanceListener(items, loadout, isBroken));
-        ctx.listen(new EndermanListener(items, loadout, isBroken));
         ctx.listen(new ReplantListener(ctx.plugin(), items, loadout));
         // Woodcutting Relic Traits that act on trees and mobs (traits.creaking_axe in config).
         ctx.listen(new RegrowListener(ctx.plugin(), items, loadout));
@@ -59,21 +49,7 @@ public final class WoodcuttingModule implements RuneModule {
         ctx.listen(gaze);
         gaze.start();
 
-        // Trait extras of the Mangrove, Pale Oak and Chorus axes.
         HeldAxe heldAxe = new HeldAxe(items, loadout, isBroken);
-        int nightVisionTicks =
-                (int) Math.round(ctx.config().traitNumber("pale_oak_axe", "night_vision_seconds", 13) * 20);
-        PaleGardenListener paleGarden = new PaleGardenListener(
-                ctx.plugin(), heldAxe, ctx.get(PlaceDetector.class), nightVisionTicks);
-        paleGarden.start();
-        ctx.listen(paleGarden);
-        int slowFallingTicks =
-                (int) Math.round(ctx.config().traitNumber("chorus_axe", "slow_falling_seconds", 3) * 20);
-        ChorusAxeListener chorus =
-                new ChorusAxeListener(ctx.plugin(), heldAxe, ctx.get(PlaceDetector.class), slowFallingTicks);
-        chorus.start();
-        ctx.listen(chorus);
-
         int regenLevel = (int) ctx.config().traitNumber(RelicTraits.FOREST_GUARD, "regeneration_level", 2);
         int resistLevel = (int) ctx.config().traitNumber(RelicTraits.FOREST_GUARD, "resistance_level", 1);
         new ForestGuardListener(ctx.plugin(), heldAxe, ctx.get(PlaceDetector.class), regenLevel, resistLevel)

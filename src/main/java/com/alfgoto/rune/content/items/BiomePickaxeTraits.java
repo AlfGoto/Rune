@@ -1,8 +1,7 @@
 package com.alfgoto.rune.content.items;
 
 /**
- * The Affinity effect ids that kept items still bind as Traits (the Ocean hoe, Yggdrasil, Demeter's Hoe, Gaia's
- * Shovel). {@link BiomePickaxeRulesModule} registers the rules that say where each one applies. The ids start
+ * The Affinity effect ids that kept items still bind as Traits (the Ocean hoe, Demeter's Hoe, Gaia's Shovel). {@link BiomePickaxeRulesModule} registers the rules that say where each one applies. The ids start
  * with {@code trait_} so they never clash with an Affinity Rune of the same Place.
  */
 public final class BiomePickaxeTraits {
