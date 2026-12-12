@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.items;
 
+import com.alfgoto.rune.content.jobs.CoreJobsModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.crafting.CraftingModule;
@@ -44,7 +45,8 @@ public final class EdenModule implements RuneModule {
                 CraftingModule.class,
                 CoreItemsModule.class,
                 HarvestMoonModule.class,
-                VerdantHeartModule.class);
+                VerdantHeartModule.class,
+                CoreJobsModule.class);
     }
 
     @Override
