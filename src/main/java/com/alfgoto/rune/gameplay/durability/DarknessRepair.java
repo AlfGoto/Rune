@@ -38,7 +38,8 @@ public final class DarknessRepair implements Runnable {
         }
     }
 
-    private void repair(Player player) {
+    /** One repair step for one player (called by the Heartbeat). */
+    public void repair(Player player) {
         ItemStack tool = player.getInventory().getItemInMainHand();
         if (items.of(tool).filter(item -> item.toolSpec().isPresent()).isEmpty()
                 || !(tool.getItemMeta() instanceof Damageable meta)

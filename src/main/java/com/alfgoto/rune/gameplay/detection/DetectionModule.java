@@ -8,12 +8,13 @@ import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
+import com.alfgoto.rune.gameplay.runes.Heartbeat;
+import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.MultiBreak;
 import com.google.auto.service.AutoService;
 import java.util.Set;
-import org.bukkit.scheduler.BukkitTask;
 
 /**
  * Detection: the Warden Pickaxe sonar and the Worldheart ore ping and pull. Bone and the Ore Sense Rune use
@@ -22,11 +23,9 @@ import org.bukkit.scheduler.BukkitTask;
 @AutoService(RuneModule.class)
 public final class DetectionModule implements RuneModule {
 
-    private BukkitTask sonarTask;
-
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class, TriggersModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, TriggersModule.class, HeartbeatModule.class);
     }
 
     @Override
@@ -38,14 +37,7 @@ public final class DetectionModule implements RuneModule {
                 ctx.get(BrokenToolListener.class)::isBroken,
                 (int) ctx.config().traitNumber("warden_pickaxe", "seconds", 8));
         int sonarTicks = (int) Math.max(1, ctx.config().traitNumber("warden_pickaxe", "interval-seconds", 10)) * 20;
-        sonarTask = ctx.plugin()
-                .getServer()
-                .getScheduler()
-                .runTaskTimer(
-                        ctx.plugin(),
-                        () -> ctx.plugin().getServer().getOnlinePlayers().forEach(sonar::ping),
-                        sonarTicks,
-                        sonarTicks);
+        ctx.get(Heartbeat.class).every(sonarTicks, (player, effects) -> sonar.ping(player));
         // Worldheart: an ore ping on every ore mined, and the click that pulls the outlined ores (traits.worldheart).
         RevealedOres revealed = new RevealedOres(ctx.plugin().getServer()::getCurrentTick);
         ctx.listen(revealed);
@@ -71,10 +63,4 @@ public final class DetectionModule implements RuneModule {
                 (int) ctx.config().traitNumber("worldheart", "max-ores", 64)));
     }
 
-    @Override
-    public void disable() {
-        if (sonarTask != null) {
-            sonarTask.cancel();
-        }
-    }
 }
