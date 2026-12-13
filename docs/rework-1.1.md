@@ -32,7 +32,7 @@ Numbers are the line numbers of Alfred's list.
 ### C. Armor
 - ✅ **2. Armor by rarity lines** (→ D6, D7, D8), not by Job: several armor lines, each Common → Uncommon → Rare → …, each line with its own effects getting stronger with rarity. Recipes use materials of the 4 current Jobs, never all 4 at once. OK if it gets broken at the end.
 - ✅ **16. Enchantment Runes for armor** (→ D16, D17, D18) (Protection, Feather Falling…), rarer for stronger ones.
-- ✅ **17. Zap Armor Rune** (→ D19): a zap at a nearby enemy (5 blocks) every second, Rank = damage. Fits every piece; 4 pieces = 4 zaps spread over the second, each with its own Rank. Particle animation.
+- ✅ **17. Zap Armor Rune** (→ D19): a zap at a nearby enemy (8 blocks) every second, Rank = damage. Fits every piece; 4 pieces = 4 zaps spread over the second, each with its own Rank. Particle animation.
 
 ### D. New Runes and Rune ideas
 - ✅ **3. Till Rune** (→ D26): tills a big area at once; Rank raises area and cooldown?
@@ -212,7 +212,7 @@ Numbers are the line numbers of Alfred's list.
 - **Decided:** FR name is **Éclair** (EN: Zap).
 - **Decided:** zaps ignore walls (no line-of-sight check).
 - Armor Rune, **Rare**, fits **every armor piece**. Rank raises the damage.
-- Each second, a zap hits **one hostile mob** (or a mob attacking the player) within **5 blocks**. Never players, never passive animals.
+- Each second, a zap hits **one hostile mob** (or a mob attacking the player) within **8 blocks**. Never players, never passive animals.
 - **Exception to Stacking:** Zap on several pieces does **not** add up. **Each piece fires its own zap with its own Rank**, offset in time: 4 pieces = a zap every 0.25 s (e.g. three Rank 4 and one Rank 1 = three strong zaps, one weak).
 - Particle animation for the zap (an arc from the player to the target): small decision, but must look good (item 18).
 

@@ -157,7 +157,7 @@ runes:
     base: 1
     per-rank: 1
     max-rank: 4
-    range: 5
+    range: 8
     damage-per-rank: 2
   # Life Sight: range in blocks = base + per-rank x (Rank - 1). Health lines above hostile mobs and players.
   life_sight:
