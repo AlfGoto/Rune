@@ -21,7 +21,8 @@ def build_tiles():
         add(f'bare_{rid}', R.compose(rid))
     for rid, vs in R.VARIANTS.items():
         for v, mat in vs.items():
-            add(f'sock_{rid}_{v}', R.socket(rid, mat))
+            if mat:
+                add(f'sock_{rid}_{v}', R.socket(rid, mat))
             add(f'var_{rid}_{v}', R.compose(rid, 1, v))
     for n in range(1, R.MAX_NUMERAL + 1):
         add(f'num_{n}', R.numeral(n))
@@ -205,7 +206,7 @@ def build(outdir, url=None):
     titles = {'protection': '<type> Protection'}
     for rid, vmap in R.VARIANTS.items():
         rarity = R.RUNES[rid][1]
-        t = ''.join(tile(f'var_{rid}_{v}', v.replace('_', ' ').title(), RCOL[rarity], f'socket: {m}', f'socket/{v}.png')
+        t = ''.join(tile(f'var_{rid}_{v}', v.replace('_', ' ').title(), RCOL[rarity], f'socket: {m}' if m else 'no socket', f'socket/{v}.png' if m else '')
                     for v, m in vmap.items())
         vs.append(section(titles[rid], f'{len(vmap)} variants · one logo, the socket colour changes', t))
     boards['Variants'] = board('Rune · Variants (layer2)', 'Variant Runes share one logo; a tiny socket layer paints the material in. '

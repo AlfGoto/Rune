@@ -51,7 +51,7 @@
   "trait": {
     "description": "15% chance of bonus gems",
     "id": "geode_pickaxe",
-    "name": "Chance for bonus gems"
+    "name": "Geode pickaxe"
   },
   "unlock": {
     "job": "mining",

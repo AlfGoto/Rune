@@ -79,6 +79,16 @@ runes:
     base: 8
     per-rank: 4
     max-rank: 5
+  # Allay Guardian (Allay Rune, player or armor): every interval-ticks (30 = 1.5 s) the Allay zaps Rank hostile
+  # mobs (1 / 2 / 3 / 4 / 5) within radius blocks of it, damage each (12 = 6 hearts), as you. Never players or
+  # passive mobs.
+  allay_guardian:
+    base: 1
+    per-rank: 1
+    max-rank: 5
+    interval-ticks: 30
+    radius: 10
+    damage: 12
   # Veinminer: the most blocks one mining breaks (the first included). Rank 1 = base, then times ratio each
   # Rank: 8 / 16 / 32.
   veinminer:
@@ -128,6 +138,11 @@ runes:
     delay-per-rank: -1
     delay-min: 4
   # Protections (Fire, Blast, Projectile Protection, Feather Falling): % less damage of one type. The total of a type is capped at 80% in code.
+  # Protection (all damage): weaker per Rank than the typed ones, it adds to them (same 80% cap per damage type).
+  protection:
+    base: 4
+    per-rank: 4
+    max-rank: 5
   fire_protection:
     base: 8
     per-rank: 8
@@ -157,6 +172,19 @@ runes:
     chance-per-level: 0.15
     min-damage: 1
     max-damage: 4
+  # Zap (D19): Rank = Zap level. Each armor piece zaps one hostile mob in range every second, 5 ticks apart.
+  # Damage = Rank x damage-per-rank (2 = one heart per Rank).
+  zap:
+    base: 1
+    per-rank: 1
+    max-rank: 4
+    range: 8
+    damage-per-rank: 2
+  # Light Step: boots, never tramples farmland (D27). Capacity Cost is fixed to 1 in code.
+  light_step:
+    base: 1
+    per-rank: 0
+    max-rank: 1
   # Life Sight: range in blocks = base + per-rank x (Rank - 1). Health lines above hostile mobs and players.
   life_sight:
     base: 8

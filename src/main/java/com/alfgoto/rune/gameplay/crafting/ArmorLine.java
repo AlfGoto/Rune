@@ -26,7 +26,7 @@ import java.util.function.BiFunction;
  *       makes test content ({@code TestContent}): hidden from the recipe book and from loot.
  *   <li><b>Trait per piece</b>: {@link #trait} gives the effect id the piece's Trait adds. Its value per Rarity is read
  *       from config {@code traits.<line>_<piece>.<rarity>} (e.g. {@code traits.bulwark_boots.rare}). The Trait id is
- *       {@code <line>_<piece>} (lang key {@code rune.trait.<line>_<piece>}, description {@code .desc} with {@code {value}}).
+ *       {@code <line>_<piece>} (lang key {@code rune.trait.<line>_<piece>}, Trait text with {@code {value}}).
  *   <li><b>protection</b>: from the Rarity table of {@code armor.*} in config, unless {@link #defense} overrides a piece.
  *   <li><b>Upgrade chain</b>: the Common piece is crafted from {@link #materials} (the vanilla armor shape); every
  *       higher Rarity is an Upgrade of the same piece one Rarity below plus that Rarity's materials. The old piece is

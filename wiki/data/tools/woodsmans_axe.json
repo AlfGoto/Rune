@@ -46,7 +46,7 @@
   "trait": {
     "description": "500 durability",
     "id": "woodsmans_axe",
-    "name": "Plain · very durable"
+    "name": "Woodsmans axe"
   },
   "unlock": {
     "job": "woodcutting",

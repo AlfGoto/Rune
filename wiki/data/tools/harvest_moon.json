@@ -20,7 +20,7 @@
   "trait": {
     "description": "Harvests crops within 12 blocks, 30 s cooldown",
     "id": "harvest_moon",
-    "name": "Right-click: harvests and replants every mature crop around you, drops go to your inventory"
+    "name": "Harvest moon"
   },
   "unlock": {
     "sources": [

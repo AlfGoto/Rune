@@ -117,7 +117,7 @@ public record ToolSpec(
     }
 
     /**
-     * The same tool with one more named value for its Trait description ({@code rune.trait.<id>.desc}), e.g.
+     * The same tool with one more named value for its Trait description ({@code rune.trait.<id>}), e.g.
      * {@code described("fortune", 15)} fills {@code {fortune}}. The numbers come from the config, like the Trait
      * bindings: they are never written in a lang file.
      */
