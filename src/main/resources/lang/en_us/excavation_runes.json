@@ -8,6 +8,6 @@
   "rune.item.dig_dash": "Dig Dash",
   "rune.item.dig_dash.desc": "Dash to the block you look at, {value} blocks. Cooldown {cooldown} s",
   "rune.item.worm_form": "Worm Form",
-  "rune.item.worm_form.desc": "Tiny, ×2 speed, {value} s. Max Rank: toggle. Recharge {recharge} s",
+  "rune.item.worm_form.desc": "Tiny, ×2 speed, {duration} s (0 = toggle). Recharge {recharge} s",
   "rune.feedback.dig_dash_none": "Look at a block to dig within %s blocks"
 }

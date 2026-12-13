@@ -13,28 +13,28 @@
     {
       "capacityCost": 5,
       "cooldownSeconds": 0,
-      "description": "Tiny, ×2 speed, 5 s. Max Rank: toggle. Recharge 30 s",
+      "description": "Tiny, ×2 speed, 5 s (0 = toggle). Recharge 30 s",
       "rank": 1,
       "value": 5
     },
     {
       "capacityCost": 6,
       "cooldownSeconds": 0,
-      "description": "Tiny, ×2 speed, 10 s. Max Rank: toggle. Recharge 30 s",
+      "description": "Tiny, ×2 speed, 10 s (0 = toggle). Recharge 30 s",
       "rank": 2,
       "value": 10
     },
     {
       "capacityCost": 7,
       "cooldownSeconds": 0,
-      "description": "Tiny, ×2 speed, 15 s. Max Rank: toggle. Recharge 30 s",
+      "description": "Tiny, ×2 speed, 15 s (0 = toggle). Recharge 30 s",
       "rank": 3,
       "value": 15
     },
     {
       "capacityCost": 8,
       "cooldownSeconds": 0,
-      "description": "Tiny, ×2 speed, 20 s. Max Rank: toggle. Recharge 30 s",
+      "description": "Tiny, ×2 speed, 0 s (0 = toggle). Recharge 30 s",
       "rank": 4,
       "value": 20
     }
