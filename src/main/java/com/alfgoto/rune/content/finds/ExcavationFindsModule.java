@@ -10,6 +10,7 @@ import com.alfgoto.rune.gameplay.finds.FindsModule;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.items.RuneItem;
+import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.EnumSet;
@@ -36,24 +37,27 @@ public final class ExcavationFindsModule implements RuneModule {
         ItemRegistry items = ctx.get(ItemRegistry.class);
         FindRegistry finds = ctx.get(FindRegistry.class);
         ConfigurationSection config = ctx.plugin().getConfig().getConfigurationSection("finds");
-        find(ctx, items, finds, config, "ancient_bone", Rarity.COMMON);
-        find(ctx, items, finds, config, "seashell", Rarity.COMMON);
-        find(ctx, items, finds, config, "raw_nugget", Rarity.UNCOMMON);
-        find(ctx, items, finds, config, "truffle", Rarity.UNCOMMON);
-        find(ctx, items, finds, config, "amber", Rarity.RARE);
-        find(ctx, items, finds, config, "frost_crystal", Rarity.RARE);
-        find(ctx, items, finds, config, "fossil", Rarity.RARE);
-        find(ctx, items, finds, config, "fulgurite", Rarity.RARE);
-        find(ctx, items, finds, config, "crystallized_soul", Rarity.EPIC);
+        Job job = CoreJobs.EXCAVATION;
+        find(ctx, items, finds, config, "ancient_bone", Rarity.COMMON, job);
+        find(ctx, items, finds, config, "seashell", Rarity.COMMON, job);
+        find(ctx, items, finds, config, "raw_nugget", Rarity.UNCOMMON, job);
+        find(ctx, items, finds, config, "truffle", Rarity.UNCOMMON, job);
+        find(ctx, items, finds, config, "amber", Rarity.RARE, job);
+        find(ctx, items, finds, config, "frost_crystal", Rarity.RARE, job);
+        find(ctx, items, finds, config, "fossil", Rarity.RARE, job);
+        find(ctx, items, finds, config, "fulgurite", Rarity.RARE, job);
+        find(ctx, items, finds, config, "crystallized_soul", Rarity.EPIC, job);
     }
 
-    private static void find(
+    /** Registers one Find item and its {@link FindDef} from {@code finds.<id>}. Shared by every Job's Finds module. */
+    static void find(
             RuneContext ctx,
             ItemRegistry items,
             FindRegistry finds,
             ConfigurationSection config,
             String id,
-            Rarity rarity) {
+            Rarity rarity,
+            Job job) {
         // Paper base, like the Components. The model is assets/rune/items/<id>.json.
         items.register(new RuneItem(id, rarity, Material.PAPER, id));
         ConfigurationSection section = config == null ? null : config.getConfigurationSection(id);
@@ -92,6 +96,6 @@ public final class ExcavationFindsModule implements RuneModule {
                 section.getInt("min-y", Integer.MIN_VALUE),
                 section.getInt("max-y", Integer.MAX_VALUE),
                 source,
-                CoreJobs.EXCAVATION));
+                job));
     }
 }

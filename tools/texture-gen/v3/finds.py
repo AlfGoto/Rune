@@ -262,8 +262,24 @@ def crystallized_soul():
     return p
 
 
+def golden(vanilla_name):
+    """Golden seed: the vanilla seed texture, tinted onto the gold ramp (no new shape, no hand drawing)."""
+    def draw():
+        from pix import item
+        g = R('gold')
+        return Pix(img=item(vanilla_name)).tint_ranked([g[0], g[1], g[2], g[3]])
+    return draw
+
+
 FINDS = {
     'ancient_bone': ancient_bone, 'seashell': seashell, 'raw_nugget': raw_nugget, 'truffle': truffle,
     'amber': amber, 'fulgurite': fulgurite, 'frost_crystal': frost_crystal, 'fossil': fossil,
     'crystallized_soul': crystallized_soul,
+    # Farming Finds (D12): the golden seeds, a gold tint of each vanilla seed
+    'golden_wheat_seeds': golden('wheat_seeds'),
+    'golden_beetroot_seeds': golden('beetroot_seeds'),
+    'golden_pumpkin_seeds': golden('pumpkin_seeds'),
+    'golden_melon_seeds': golden('melon_seeds'),
+    'golden_torchflower_seeds': golden('torchflower_seeds'),
+    'golden_pitcher_pod': golden('pitcher_pod'),
 }
