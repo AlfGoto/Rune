@@ -150,7 +150,7 @@ Numbers are the line numbers of Alfred's list.
 - A Find never gives a Cache roll.
 - (2026-12-13) The Excavation bonus XP existed but was **off** in `config/finds.yml`: Alfred confirmed it must be **on**.
 
-### D12. Farming Finds = golden seeds (Q10, 2026-12-12)
+### D12. Farming Finds = golden seeds (Q10, 2026-12-12) ***(built)***
 - For now, **each seed crop** has one Find: a **golden seed** that cannot be planted (wheat, beetroot, pumpkin, melon, torchflower, pitcher). It is a rare crafting ingredient.
 - Other crops (carrot, potato, berries…) get their Find later.
 - **Really rare: about 1/1000 per Harvest or rarer** (exact chances = small decision, tune in config).

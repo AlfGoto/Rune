@@ -250,6 +250,24 @@ A slow Custom crop that rewards big fields: Bloom-style speed effects make small
 - Numbers in `custom-blocks.golden_carrot` (config).
 - Replant never replants a golden carrot (decided, Claude, small): it would come back as a plain carrot and lose its tag.
 
+## Finds: golden seeds (1.1, D12 *(built)*)
+Six rare **Finds** roll on a **mature Harvest**. They are crafting ingredients only: **they can never be planted** (the item is a Paper base, not a seed).
+
+| Find (EN / FR) | Crop block | Chance (`finds.<id>.chance`) |
+|---|---|---|
+| Golden Wheat Seeds / Graines de blé dorées | wheat | 1/1,000 |
+| Golden Beetroot Seeds / Graines de betterave dorées | beetroots | 1/1,000 |
+| Golden Pumpkin Seeds / Graines de citrouille dorées | pumpkin (grown fruit) | 1/1,000 |
+| Golden Melon Seeds / Graines de pastèque dorées | melon (grown fruit) | 1/1,000 |
+| Golden Torchflower Seeds / Graines de fleur-torche dorées | torchflower (grown) | 1/2,000 |
+| Golden Pitcher Pod / Gousse de plante-pichet dorée | pitcher plant (grown) | 1/2,000 |
+
+- Rules come from the shared Find engine (`FindSource.HARVEST`): a young crop never rolls, a bone-meal crop rolls at ×0.25, a placed block never rolls, an area effect rolls at ×0.25.
+- Rarity Rare. **No bonus Job XP** (D11) and no Cache roll.
+- Texture: gold tint of each vanilla seed (`tools/texture-gen/v3/finds.py`, `golden()`).
+- Chances were picked by Claude (small decision, tunable). The pitcher plant is two blocks tall: A normal break gives one roll. An area effect can roll both halves, so the real chance can reach double.
+- Crafting uses are not designed yet (they will gate high armor and gear).
+
 ## Still to do
 - Check the estimated XP values in game when the config table is built.
 
