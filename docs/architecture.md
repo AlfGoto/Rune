@@ -9,7 +9,7 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content �
 
 | You need to… | Use | Never |
 |---|---|---|
-| **Add a Rune** | `RuneSpec.configured(ctx, id).rarity(…).fits(…).register()` (`gameplay.runes`). Numbers in `config/runes.yml` | `new Rune(…)`, an empty Effect as a name |
+| **Add a Rune** | `RuneSpec.configured(ctx, id).rarity(…).fits(…).register()` (`gameplay.runes`). Active Runes add `.active(effectSupplier)` (and `.cooldown(…)` if needed). Numbers in `config/runes.yml` | `new Rune(…)`, an empty Effect as a name |
 | Read a Rune / Trait value on a player | `ActiveEffects.total(player, id)`; per armor piece: `perPiece`; held tool only: `tool(player)` | `loadout.sources(…)` + `Stacking.total` in a listener |
 | React when a player's Runes or gear change | `LoadoutChangeEvent` (install / uninstall / Rank), `ActiveEffects` refreshes itself | Polling items every tick |
 | Refuse removing a Rune | `LoadoutGuard`, registered with `ctx.get(LoadoutGuards.class).register(…)` | A check inside a menu |
