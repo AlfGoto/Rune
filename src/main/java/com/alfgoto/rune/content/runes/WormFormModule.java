@@ -22,49 +22,70 @@ import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
-import java.util.ArrayDeque;
-import java.util.Deque;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import com.alfgoto.rune.foundations.displays.PrivateDisplays;
-import com.alfgoto.rune.foundations.displays.PrivateDisplaysModule;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.block.Block;
-import org.bukkit.block.data.BlockData;
-import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.event.block.BlockDamageEvent;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.potion.PotionEffect;
-import org.bukkit.potion.PotionEffectType;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.entity.BlockDisplay;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockDamageEvent;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityExhaustionEvent;
+import org.bukkit.event.entity.EntityExhaustionEvent.ExhaustionReason;
 import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitTask;
+import org.bukkit.util.Transformation;
+import org.bukkit.util.Vector;
 import org.jspecify.annotations.Nullable;
+import org.joml.AxisAngle4f;
+import org.joml.Vector3f;
 
 /**
  * Worm Form / Forme de ver (docs/jobs/excavation.md, D24): Epic Active shovel Rune. The click makes the player
  * smaller, faster and able to step up blocks (three {@link AttributeLayers} layers, so Growth, Shrink and Swiftness
  * keep working) for {@code value} seconds. The toggle Rank has no duration: a click turns it off. The cooldown
  * counts from the end of the effect ({@link CooldownService#startAfter}), so the Rune's own cooldown is 0.
- * Numbers: config {@code runes.worm_form}. D25: the worm is invisible, leaves a trail of fake brown blocks
- * ({@link PrivateDisplays#fakeBlock}, shown to nearby players, never placed) with dirt particles
- * (effect {@code worm_form_trail}), and cannot attack or mine.
+ * Numbers: config {@code runes.worm_form}. D25: the player is invisible with no tool or armor shown, and a worm of
+ * brown {@link BlockDisplay} segments (not saved, seen by everyone) follows the path of the player, with dirt
+ * particles (effect {@code worm_form_trail}) on its body. It cannot attack or mine, and movement hunger is
+ * multiplied by {@code exhaustion-multiplier}.
  */
 @AutoService(RuneModule.class)
 public final class WormFormModule implements RuneModule {
 
     static final String ID = "worm_form";
+
+    private static final double HEAD_SIZE = 0.9;
+    private static final double TAIL_SIZE = 0.5;
+    /** Distance between two segment centers, as a part of their average size (they overlap a little). */
+    private static final double SPACING = 0.8;
+    private static final Material HEAD_BLOCK = Material.PACKED_MUD;
+    private static final List<Material> BODY_BLOCKS = List.of(Material.COARSE_DIRT, Material.ROOTED_DIRT);
+    private static final List<EquipmentSlot> GEAR = List.of(EquipmentSlot.HAND, EquipmentSlot.OFF_HAND,
+            EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET);
+    private static final Set<ExhaustionReason> MOVEMENT = EnumSet.of(ExhaustionReason.WALK,
+            ExhaustionReason.SPRINT, ExhaustionReason.CROUCH, ExhaustionReason.JUMP, ExhaustionReason.JUMP_SPRINT,
+            ExhaustionReason.SWIM, ExhaustionReason.WALK_UNDERWATER, ExhaustionReason.WALK_ON_WATER);
 
     private final Map<UUID, Active> active = new HashMap<>();
     private @Nullable AttributeLayers layers;
@@ -72,17 +93,13 @@ public final class WormFormModule implements RuneModule {
     private @Nullable Numbers numbers;
     private @Nullable ActiveEffects activeEffects;
 
-    /** A running Worm Form: its end task (none for the toggle Rank) and the trail so far (one list per block). */
-    private record Active(@Nullable BukkitTask task, Deque<List<PrivateDisplays.Handle>> trail) {}
-
-    private static final BlockData TRAIL_BLOCK = Material.COARSE_DIRT.createBlockData();
-    private @Nullable PrivateDisplays displays;
-    private final Map<UUID, Block> lastTrailBlock = new HashMap<>();
+    /** A running Worm Form: its end task (none for the toggle Rank) and its worm. */
+    private record Active(@Nullable BukkitTask task, Worm worm) {}
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(RunesModule.class, ItemsModule.class, EffectsModule.class, TriggersModule.class,
-                PrivateDisplaysModule.class, HeartbeatModule.class);
+                HeartbeatModule.class);
     }
 
     @Override
@@ -93,9 +110,9 @@ public final class WormFormModule implements RuneModule {
         var speedBonus = config.runeNumber(ID, "speed-bonus");
         var stepHeightBonus = config.runeNumber(ID, "step-height-bonus");
         var toggleRank = config.runeNumber(ID, "toggle-rank");
-        var trailLength = config.runeNumber(ID, "trail-length");
-        var trailRange = config.runeNumber(ID, "trail-range");
-        var trailInterval = config.runeNumber(ID, "trail-interval");
+        var segments = config.runeNumber(ID, "segments");
+        var updateInterval = config.runeNumber(ID, "update-interval");
+        var exhaustionMultiplier = config.runeNumber(ID, "exhaustion-multiplier");
         var invisibilityTicks = config.runeNumber(ID, "invisibility-ticks");
         var base = config.runeNumber(ID, "base");
         var perRank = config.runeNumber(ID, "per-rank");
@@ -104,7 +121,7 @@ public final class WormFormModule implements RuneModule {
                 .fits(Set.of(Fit.SHOVEL))
                 .job(CoreJobs.EXCAVATION)
                 .require("recharge", "scale-modifier", "speed-bonus", "step-height-bonus", "toggle-rank",
-                        "trail-length", "trail-range", "trail-interval", "invisibility-ticks")
+                        "segments", "update-interval", "exhaustion-multiplier", "invisibility-ticks")
                 .describe("recharge")
                 // Not used at the toggle Rank (its description has no duration).
                 .describe("duration", rank -> rank >= (int) toggleRank.getAsDouble()
@@ -118,9 +135,9 @@ public final class WormFormModule implements RuneModule {
                         speedBonus.getAsDouble(),
                         stepHeightBonus.getAsDouble(),
                         (int) toggleRank.getAsDouble(),
-                        (int) trailLength.getAsDouble(),
-                        trailRange.getAsDouble(),
-                        (int) trailInterval.getAsDouble(),
+                        Math.max(1, (int) segments.getAsDouble()),
+                        Math.max(1, (int) updateInterval.getAsDouble()),
+                        exhaustionMultiplier.getAsDouble(),
                         (int) invisibilityTicks.getAsDouble())))
                 .register()
                 // The toggle Rank has its own description: no duration, "toggle on/off".
@@ -128,10 +145,10 @@ public final class WormFormModule implements RuneModule {
                 .isPresent();
         if (registered) {
             ctx.listen(new Ender());
-            ctx.get(Heartbeat.class).every((int) Math.max(1, trailInterval.getAsDouble()), (player, effects) -> {
+            ctx.get(Heartbeat.class).every((int) Math.max(1, updateInterval.getAsDouble()), (player, effects) -> {
                 Active running = active.get(player.getUniqueId());
                 if (running != null) {
-                    leaveTrail(player, running.trail());
+                    follow(player, running.worm());
                 }
             });
         }
@@ -151,14 +168,13 @@ public final class WormFormModule implements RuneModule {
 
     private record Numbers(
             double recharge, double scale, double speed, double stepHeight, int toggleRank,
-            int trailLength, double trailRange, int trailInterval, int invisibilityTicks) {}
+            int segments, int updateInterval, double exhaustionMultiplier, int invisibilityTicks) {}
 
     private Effect<RuneClickEvent> effect(RuneContext ctx, Numbers numbers) {
         this.cooldowns = ctx.get(CooldownService.class);
         this.layers = new AttributeLayers(ctx.plugin());
         this.numbers = numbers;
         this.activeEffects = ctx.get(ActiveEffects.class);
-        this.displays = ctx.get(PrivateDisplays.class);
         return Effect.builder(ID, EffectTriggers.CLICK).does(context -> {
             Player player = context.player();
             boolean toggle = context.rank() >= numbers.toggleRank();
@@ -189,8 +205,9 @@ public final class WormFormModule implements RuneModule {
             task = Bukkit.getScheduler()
                     .runTaskLater(ctx.plugin(), () -> end(player), Math.round(seconds * 20));
         }
-        active.put(player.getUniqueId(), new Active(task, new ArrayDeque<>()));
+        active.put(player.getUniqueId(), new Active(task, new Worm(player, numbers.segments(), numbers.updateInterval())));
         refreshInvisibility(player);
+        hideGear(player);
         EffectUsedEvent.fire(player, ID, player.getLocation(), List.of(), 0);
     }
 
@@ -203,32 +220,36 @@ public final class WormFormModule implements RuneModule {
     }
 
     /**
-     * Turns the block under the worm into a fake brown block for every player nearby, with dirt particles. Only
-     * when the worm reached a new block. Old trail blocks go back to normal once the trail is too long.
+     * One Heartbeat step: keeps the player invisible and without gear, moves the worm along the path of the
+     * player, and shows dirt particles on its body while it moves.
      */
-    private void leaveTrail(Player player, Deque<List<PrivateDisplays.Handle>> trail) {
-        if (displays == null || numbers == null || !player.isOnline()) {
+    private void follow(Player player, Worm worm) {
+        if (!player.isOnline()) {
             return;
         }
         refreshInvisibility(player);
-        Block under = player.getLocation().subtract(0, 0.1, 0).getBlock();
-        if (!under.getType().isSolid() || under.equals(lastTrailBlock.get(player.getUniqueId()))) {
-            return;
+        hideGear(player);
+        if (worm.follow(player)) {
+            EffectUsedEvent.fire(player, ID + "_trail", worm.middle(), List.of(), 0);
         }
-        lastTrailBlock.put(player.getUniqueId(), under);
-        double range = numbers.trailRange();
-        List<PrivateDisplays.Handle> handles = new java.util.ArrayList<>();
-        for (Player viewer : player.getWorld().getPlayers()) {
-            if (viewer.getLocation().distanceSquared(under.getLocation()) <= range * range) {
-                handles.add(displays.fakeBlock(viewer, under.getLocation(), TRAIL_BLOCK));
-            }
+    }
+
+    /** Armor and held items still show on an invisible player: send empty ones to everyone who sees them. */
+    private void hideGear(Player player) {
+        Map<EquipmentSlot, ItemStack> empty = new EnumMap<>(EquipmentSlot.class);
+        GEAR.forEach(slot -> empty.put(slot, ItemStack.empty()));
+        for (Player viewer : player.getTrackedBy()) {
+            viewer.sendEquipmentChange(player, empty);
         }
-        trail.add(handles);
-        // The cap counts blocks: restore every handle of the oldest blocks.
-        while (trail.size() > numbers.trailLength()) {
-            trail.poll().forEach(PrivateDisplays.Handle::remove);
+    }
+
+    /** Sends the real gear back to the players who see the player. */
+    private void showGear(Player player) {
+        Map<EquipmentSlot, ItemStack> real = new EnumMap<>(EquipmentSlot.class);
+        GEAR.forEach(slot -> real.put(slot, player.getEquipment().getItem(slot)));
+        for (Player viewer : player.getTrackedBy()) {
+            viewer.sendEquipmentChange(player, real);
         }
-        EffectUsedEvent.fire(player, ID + "_trail", under.getLocation(), List.of(under), 0);
     }
 
     /** Puts size, speed and step height back, and starts the recharge from now (the real end). */
@@ -240,9 +261,9 @@ public final class WormFormModule implements RuneModule {
         if (running.task() != null) {
             running.task().cancel();
         }
-        lastTrailBlock.remove(player.getUniqueId());
-        running.trail().forEach(handles -> handles.forEach(PrivateDisplays.Handle::remove));
+        running.worm().remove();
         player.removePotionEffect(PotionEffectType.INVISIBILITY);
+        showGear(player);
         layers.clear(player, Attribute.SCALE, ID);
         layers.clear(player, Attribute.MOVEMENT_SPEED, ID);
         layers.clear(player, Attribute.STEP_HEIGHT, ID);
@@ -250,7 +271,91 @@ public final class WormFormModule implements RuneModule {
         EffectUsedEvent.fire(player, ID, player.getLocation(), List.of(), 0);
     }
 
-    /** Ends Worm Form when the player dies or leaves, or when the toggle Rank is no longer on the held tool. */
+    /**
+     * The worm: a few {@link BlockDisplay} segments, not saved (gone after a crash or restart), seen by everyone.
+     * The head sits on the player; every other segment follows the one in front of it (snake movement). The
+     * display's own teleport interpolation makes it smooth between two Heartbeat steps.
+     */
+    private static final class Worm {
+        private final double[] sizes;
+        private final int interval;
+        private final List<BlockDisplay> parts = new ArrayList<>();
+        private final List<Vector> spots = new ArrayList<>();
+        private @Nullable Vector lastHead;
+
+        Worm(Player player, int segments, int interval) {
+            this.interval = interval;
+            this.sizes = new double[segments];
+            for (int i = 0; i < segments; i++) {
+                sizes[i] = segments == 1 ? HEAD_SIZE : HEAD_SIZE - (HEAD_SIZE - TAIL_SIZE) * i / (segments - 1);
+            }
+            spawn(player.getLocation());
+        }
+
+        private void spawn(Location at) {
+            for (int i = 0; i < sizes.length; i++) {
+                float size = (float) sizes[i];
+                Material block = i == 0 ? HEAD_BLOCK : BODY_BLOCKS.get((i - 1) % BODY_BLOCKS.size());
+                parts.add(at.getWorld().spawn(at, BlockDisplay.class, display -> {
+                    display.setPersistent(false);
+                    display.setBlock(block.createBlockData());
+                    // Centered on the spot, standing on it.
+                    display.setTransformation(new Transformation(
+                            new Vector3f(-size / 2, 0, -size / 2), new AxisAngle4f(),
+                            new Vector3f(size, size, size), new AxisAngle4f()));
+                    display.setTeleportDuration(Math.min(59, interval));
+                }));
+                spots.add(at.toVector());
+            }
+            lastHead = null;
+        }
+
+        /** Moves the worm after the player. Returns true when the head moved (it gets particles). */
+        boolean follow(Player player) {
+            Location head = player.getLocation();
+            boolean lost = parts.isEmpty() || parts.stream().anyMatch(part -> !part.isValid());
+            if (lost || !parts.get(0).getWorld().equals(head.getWorld())
+                    || parts.get(0).getLocation().distanceSquared(head) > 256) {
+                // A teleport or an unloaded chunk: start again on the player instead of crossing the map.
+                remove();
+                spawn(head);
+                return false;
+            }
+            Vector at = head.toVector();
+            boolean moved = lastHead == null || lastHead.distanceSquared(at) > 0.0025;
+            lastHead = at.clone();
+            spots.get(0).copy(at);
+            for (int i = 1; i < spots.size(); i++) {
+                Vector ahead = spots.get(i - 1);
+                Vector spot = spots.get(i);
+                double gap = (sizes[i - 1] + sizes[i]) / 2 * SPACING;
+                Vector away = spot.clone().subtract(ahead);
+                double length = away.length();
+                if (length > gap) {
+                    spot.copy(ahead.clone().add(away.multiply(gap / length)));
+                }
+            }
+            for (int i = 0; i < parts.size(); i++) {
+                Vector spot = spots.get(i);
+                parts.get(i).teleport(new Location(head.getWorld(), spot.getX(), spot.getY(), spot.getZ()));
+            }
+            return moved;
+        }
+
+        /** The center of the middle segment: where the dirt particles show. */
+        Location middle() {
+            int i = parts.size() / 2;
+            return parts.get(i).getLocation().add(0, sizes[i] / 2, 0);
+        }
+
+        void remove() {
+            parts.forEach(BlockDisplay::remove);
+            parts.clear();
+            spots.clear();
+        }
+    }
+
+    /** Ends Worm Form when the player dies, leaves or changes world, or when the toggle Rank is no longer held. */
     private final class Ender implements Listener {
         /** No attacking while in Worm Form: travel and escape only. */
         @EventHandler(ignoreCancelled = true)
@@ -277,6 +382,20 @@ public final class WormFormModule implements RuneModule {
             if (active.containsKey(event.getPlayer().getUniqueId())) {
                 event.setCancelled(true);
             }
+        }
+
+        /** Moving costs the same hunger per second as walking: movement exhaustion is multiplied. */
+        @EventHandler(ignoreCancelled = true)
+        public void onExhaustion(EntityExhaustionEvent event) {
+            if (numbers != null && event.getEntity() instanceof Player player
+                    && active.containsKey(player.getUniqueId()) && MOVEMENT.contains(event.getExhaustionReason())) {
+                event.setExhaustion((float) (event.getExhaustion() * numbers.exhaustionMultiplier()));
+            }
+        }
+
+        @EventHandler
+        public void onWorldChange(PlayerChangedWorldEvent event) {
+            end(event.getPlayer());
         }
 
         @EventHandler

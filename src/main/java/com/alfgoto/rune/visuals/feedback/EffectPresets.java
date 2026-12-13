@@ -95,11 +95,11 @@ final class EffectPresets {
         world.spawnParticle(particle, at, 20, 0.4, 0.3, 0.4, 0.1);
     }
 
-    /** Worm Form trail: a few dirt particles above the new trail block. */
+    /** Worm Form: a few dirt particles on the worm's body (the event center). */
     private static void wormTrail(EffectUsedEvent event) {
-        Location at = event.center().add(0.5, 1.1, 0.5);
+        Location at = event.center();
         at.getWorld().spawnParticle(
-                Particle.BLOCK, at, 10, 0.3, 0.1, 0.3, 0, org.bukkit.Material.DIRT.createBlockData());
+                Particle.BLOCK, at, 8, 0.3, 0.3, 0.3, 0, org.bukkit.Material.DIRT.createBlockData());
     }
 
     /** A dirt burst on every tilled block (capped), one hoe sound. */
