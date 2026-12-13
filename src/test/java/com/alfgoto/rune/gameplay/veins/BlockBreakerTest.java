@@ -235,6 +235,29 @@ class BlockBreakerTest {
     }
 
     @Test
+    void aHotbarBreakMutesActiveEffectsOnlyAroundTheSwap() {
+        List<String> calls = new ArrayList<>();
+        breaker.onSwap((p, on) -> calls.add(on + ":" + p.getInventory().getItemInMainHand().getType()));
+        player.getInventory().setHeldItemSlot(4);
+        player.getInventory().setItemInMainHand(new ItemStack(Material.DIRT));
+        player.getInventory().setItem(0, new ItemStack(Material.IRON_PICKAXE));
+        breaker.breakAll(player, List.of(block(0, Material.STONE)), BlockBreaker.Options.ALLAY, 0);
+        // Muted before the swap (dirt in hand), unmuted after the swap is put back (dirt again).
+        assertEquals(List.of("true:DIRT", "false:DIRT"), calls);
+    }
+
+    @Test
+    void anAllayBreakStopsWhenTheHotbarSlotHoldsAnotherItem() {
+        player.getInventory().setHeldItemSlot(4);
+        player.getInventory().setItem(0, new ItemStack(Material.IRON_PICKAXE));
+        breaker.setBlocksPerTick(10);
+        breaker.breakAll(player, row(0, 50), BlockBreaker.Options.ALLAY, 0);
+        player.getInventory().setItem(0, new ItemStack(Material.IRON_SHOVEL));
+        breaker.tick();
+        assertEquals(10, broken.size());
+    }
+
+    @Test
     void theRestStopsWhenThePlayerChangesWorld() {
         player.getInventory().setItemInMainHand(new ItemStack(Material.IRON_PICKAXE));
         breaker.setBlocksPerTick(10);

@@ -63,6 +63,7 @@ public final class ActiveEffects implements Listener {
     private final ToolLoadout toolLoadout;
     private final Predicate<ItemStack> isBroken;
     private final Map<UUID, Snapshot> snapshots = new ConcurrentHashMap<>();
+    private final java.util.Set<UUID> quiet = ConcurrentHashMap.newKeySet();
 
     public ActiveEffects(
             Plugin plugin, PlayerLoadout playerLoadout, ToolLoadout toolLoadout, Predicate<ItemStack> isBroken) {
@@ -233,7 +234,27 @@ public final class ActiveEffects implements Listener {
     }
 
     private void fireChanged(Player player) {
+        if (quiet.contains(player.getUniqueId())) {
+            return;
+        }
         plugin.getServer().getPluginManager().callEvent(new ActiveEffectsChangedEvent(player));
+    }
+
+    /**
+     * While {@code on}, a change of the player's slots fires no {@link ActiveEffectsChangedEvent} (the Allay swaps a
+     * hotbar tool into the main hand for one break). Turning it off reads the slots once, still silent: the swap is
+     * put back, so nothing changed for the player.
+     */
+    public void quiet(Player player, boolean on) {
+        if (on) {
+            quiet.add(player.getUniqueId());
+            return;
+        }
+        Snapshot snapshot = snapshots.get(player.getUniqueId());
+        if (snapshot != null) {
+            refreshSlots(player, snapshot);
+        }
+        quiet.remove(player.getUniqueId());
     }
 
     /** Reads the player Runes and every slot again; fires the event when something changed. */
