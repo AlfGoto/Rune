@@ -1,0 +1,40 @@
+{
+  "fits": [
+    "player"
+  ],
+  "id": "life_sight",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 4,
+  "name": "Life Sight",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "description": "See enemy and player health within 8 blocks",
+      "rank": 1,
+      "value": 8
+    },
+    {
+      "capacityCost": 3,
+      "description": "See enemy and player health within 16 blocks",
+      "rank": 2,
+      "value": 16
+    },
+    {
+      "capacityCost": 4,
+      "description": "See enemy and player health within 24 blocks",
+      "rank": 3,
+      "value": 24
+    },
+    {
+      "capacityCost": 5,
+      "description": "See enemy and player health within 32 blocks",
+      "rank": 4,
+      "value": 32
+    }
+  ],
+  "rarity": "uncommon",
+  "sources": {
+    "cacheRarity": "uncommon"
+  }
+}
