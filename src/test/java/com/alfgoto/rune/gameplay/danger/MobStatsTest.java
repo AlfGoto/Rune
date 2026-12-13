@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 
 class MobStatsTest {
 
-    private static final MobStats.Settings S = new MobStats.Settings(0.06, 0.04, 0.01, 0.345);
+    private static final MobStats.Settings S = new MobStats.Settings(0.05, 0.05, 0.01, 0.345);
     private static final double ZOMBIE = 0.23;
     private static final double BABY_ZOMBIE = 0.23 * 1.5;
 
@@ -20,6 +20,13 @@ class MobStatsTest {
         assertTrue(far.health() > near.health());
         assertTrue(far.damage() > near.damage());
         assertTrue(far.speed() > near.speed());
+    }
+
+    @Test
+    void spawnByDayDoublesHealthAndDamage() {
+        MobStats.Boost spawn = MobStats.boost(S, 20, ZOMBIE);
+        assertEquals(1.0, spawn.health(), 1e-9);
+        assertEquals(1.0, spawn.damage(), 1e-9);
     }
 
     @Test
@@ -39,8 +46,11 @@ class MobStatsTest {
     void bundledConfigHasMobStats() throws Exception {
         try (var in = getClass().getResourceAsStream("/config.yml")) {
             var config = YamlConfiguration.loadConfiguration(new InputStreamReader(in));
-            assertTrue(config.getDouble("danger.mob-stats.health-per-level") > 0);
-            assertTrue(config.getDouble("danger.mob-stats.damage-per-level") > 0);
+            assertEquals(0.05, config.getDouble("danger.mob-stats.health-per-level"), 1e-9);
+            assertEquals(0.05, config.getDouble("danger.mob-stats.damage-per-level"), 1e-9);
+            assertEquals(20, config.getDouble("danger.base.overworld"));
+            assertEquals(50, config.getDouble("danger.base.nether"));
+            assertEquals(20, config.getDouble("danger.base.end"));
             assertTrue(config.getDouble("danger.mob-stats.speed-per-level") > 0);
             assertTrue(config.getDouble("danger.mob-stats.max-speed") > 0);
         }
