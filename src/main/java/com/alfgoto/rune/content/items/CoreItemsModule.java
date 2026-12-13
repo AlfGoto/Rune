@@ -64,11 +64,13 @@ public final class CoreItemsModule implements RuneModule {
                         "test_trait", -1, TraitBinding.always("smelt", 100), TraitBinding.always("efficiency", -20))
                         .described("smelt", 100)
                         .described("slower", 20)));
-        // Common test armor set (helmet, chestplate, leggings, boots): leather protection, 1 slot, Capacity 3. Test item: keeps the test model.
-        items.register(RuneItem.armor("test_helmet", Rarity.COMMON, "test_rune", ArmorSpec.of(ArmorKind.HELMET)));
-        items.register(RuneItem.armor("test_chestplate", Rarity.COMMON, "test_rune", ArmorSpec.of(ArmorKind.CHESTPLATE)));
-        items.register(RuneItem.armor("test_leggings", Rarity.COMMON, "test_rune", ArmorSpec.of(ArmorKind.LEGGINGS)));
-        items.register(RuneItem.armor("test_boots", Rarity.COMMON, "test_rune", ArmorSpec.of(ArmorKind.BOOTS)));
+        // Common test armor set (helmet, chestplate, leggings, boots): leather protection, 3 slots, Capacity 18
+        // (fits 3 test_rune at max Rank, cost 6 each, so stacking can be tested). Test fixture numbers, not
+        // balancing. Test item: keeps the test model.
+        items.register(RuneItem.armor("test_helmet", Rarity.COMMON, "test_rune", testArmor(ArmorKind.HELMET)));
+        items.register(RuneItem.armor("test_chestplate", Rarity.COMMON, "test_rune", testArmor(ArmorKind.CHESTPLATE)));
+        items.register(RuneItem.armor("test_leggings", Rarity.COMMON, "test_rune", testArmor(ArmorKind.LEGGINGS)));
+        items.register(RuneItem.armor("test_boots", Rarity.COMMON, "test_rune", testArmor(ArmorKind.BOOTS)));
         // The Rune Codex (soulbound, opens the menus). Model: assets/rune/items/rune_codex.json.
         items.register(new RuneItem(Codex.ID, Rarity.COMMON, Material.BOOK, Codex.ID));
         startPickaxes(items, ctx.config());
@@ -105,6 +107,11 @@ public final class CoreItemsModule implements RuneModule {
      * and wears faster (every block of the 3x3 costs durability), Capacity -3. Numbers: config
      * {@code traits.obsidian_pickaxe} and {@code traits.tunneler}.
      */
+    /** A test armor piece: 3 slots, Capacity 18, everything else from Rarity. */
+    private static ArmorSpec testArmor(ArmorKind kind) {
+        return new ArmorSpec(kind, null, null, null, 3, 18, null);
+    }
+
     private static void epicPickaxes(ItemRegistry items, RuneConfig config) {
         double unbreaking = config.traitNumber("obsidian_pickaxe", "unbreaking_percent");
         double obsidianSlower = config.traitNumber("obsidian_pickaxe", "slower_percent");

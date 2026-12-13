@@ -221,7 +221,7 @@ class RuneArmorTest {
     }
 
     @Test
-    void theTestHelmetIsRegistered() {
+    void theTestArmorIsRegistered() {
         assertTrue(plugin.getServer().getPluginManager().isPluginEnabled(plugin));
         ItemRegistry registry = plugin.context().get(ItemRegistry.class);
         for (String id : new String[] {"test_helmet", "test_chestplate", "test_leggings", "test_boots"}) {
