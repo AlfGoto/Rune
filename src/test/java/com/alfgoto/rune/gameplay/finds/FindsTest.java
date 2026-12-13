@@ -14,7 +14,11 @@ import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.foundations.triggers.TreeFelled;
 import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
+import com.alfgoto.rune.text.Rarity;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.block.data.Ageable;
 import org.bukkit.event.block.LeavesDecayEvent;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -380,16 +384,16 @@ class FindsTest {
 
     @Test
     void shippedConfigGivesBonusXpOnlyToExcavation() throws Exception {
-        org.bukkit.configuration.file.YamlConfiguration yaml = new org.bukkit.configuration.file.YamlConfiguration();
+        YamlConfiguration yaml = new YamlConfiguration();
         try (var in = getClass().getClassLoader().getResourceAsStream("config/finds.yml")) {
-            yaml.load(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8));
+            yaml.load(new InputStreamReader(in, StandardCharsets.UTF_8));
         }
         FindSettings settings = FindSettings.from(yaml.getConfigurationSection("finds"));
-        for (com.alfgoto.rune.text.Rarity rarity : com.alfgoto.rune.text.Rarity.values()) {
+        for (Rarity rarity : Rarity.values()) {
             assertTrue(settings.bonusXp("excavation", rarity) > 0, "excavation " + rarity);
-            assertEquals(0, settings.bonusXp("mining", rarity));
-            assertEquals(0, settings.bonusXp("woodcutting", rarity));
-            assertEquals(0, settings.bonusXp("farming", rarity));
+            assertEquals(0, settings.bonusXp(CoreJobs.MINING.id(), rarity));
+            assertEquals(0, settings.bonusXp(CoreJobs.WOODCUTTING.id(), rarity));
+            assertEquals(0, settings.bonusXp(CoreJobs.FARMING.id(), rarity));
         }
     }
 
