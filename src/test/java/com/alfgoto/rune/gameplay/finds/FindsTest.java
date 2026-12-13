@@ -385,7 +385,7 @@ class FindsTest {
     @Test
     void shippedConfigGivesBonusXpOnlyToExcavation() throws Exception {
         YamlConfiguration yaml = new YamlConfiguration();
-        try (var in = getClass().getClassLoader().getResourceAsStream("config/finds.yml")) {
+        try (var in = getClass().getResourceAsStream("/config.yml")) {
             yaml.load(new InputStreamReader(in, StandardCharsets.UTF_8));
         }
         FindSettings settings = FindSettings.from(yaml.getConfigurationSection("finds"));
