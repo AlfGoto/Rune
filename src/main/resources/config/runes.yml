@@ -143,6 +143,14 @@ runes:
     base: 1
     per-rank: 1
     max-rank: 3
+  # Thorns: Rank = level, like vanilla (D46). Chance = chance-per-level x level; damage is a random int min..max.
+  thorns:
+    base: 1
+    per-rank: 1
+    max-rank: 3
+    chance-per-level: 0.15
+    min-damage: 1
+    max-damage: 4
   # Life Sight: range in blocks = base + per-rank x (Rank - 1). Health lines above hostile mobs and players.
   life_sight:
     base: 8
