@@ -1,11 +1,11 @@
 package com.alfgoto.rune.gameplay.detection;
 
-import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.Comparator;
 import java.util.List;
 import org.bukkit.block.Block;

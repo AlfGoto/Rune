@@ -10,7 +10,6 @@ import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
-import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
@@ -96,7 +95,6 @@ public final class GreatDigModule implements RuneModule {
 
     private static Effect<RuneClickEvent> effect(RuneContext ctx) {
         var reach = ctx.config().runeNumber(ID, "reach");
-        ItemRegistry items = ctx.get(ItemRegistry.class);
         BlockBreaker multiBreak = ctx.get(BlockBreaker.class);
         // `when` checks there is a target; `does` looks again (same click, same eye) and digs the sphere.
         return Effect.builder(ID, EffectTriggers.CLICK)

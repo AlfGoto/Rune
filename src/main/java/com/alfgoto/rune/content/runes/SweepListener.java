@@ -1,11 +1,11 @@
 package com.alfgoto.rune.content.runes;
 
-import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.farming.AreaHarvest;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
