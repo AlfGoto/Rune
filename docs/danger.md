@@ -19,9 +19,9 @@
 
 | Key | Value | Meaning |
 |---|---|---|
-| `danger.blocks-per-level` | 100 | Blocks from spawn per 1 level (Overworld) |
+| `danger.blocks-per-level` | 200 | Blocks from spawn per 1 level (Overworld) |
 | `danger.curve.overworld` | 1.0 | Distance multiplier |
-| `danger.curve.nether` | 2.0 | Steeper |
+| `danger.curve.nether` | 4.0 | Steeper: from 1000 blocks, at least 2x the Overworld at night |
 | `danger.curve.end` | 1.0 | Same as the Overworld |
 | `danger.night-bonus` | 5 | Added at night in the Overworld, not underground |
 | `danger.underground-sky-light` | 0 | Sky light at or below = underground |

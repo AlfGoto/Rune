@@ -1,9 +1,9 @@
 danger:
   # Distance part = blocks from the world spawn / blocks-per-level x the dimension's curve.
-  blocks-per-level: 100
+  blocks-per-level: 200
   curve:
     overworld: 1.0
-    nether: 2.0 # steeper
+    nether: 4.0 # steeper: from 1000 blocks, at least 2x the Overworld at night
     end: 1.0 # same as the Overworld
   # Added at night in the Overworld, never underground.
   night-bonus: 5
