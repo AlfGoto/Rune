@@ -37,7 +37,8 @@ public final class Dash {
     }
 
     /**
-     * Pushes the player towards {@code log} and fires {@link EffectUsedEvent} for {@code effectId} (one burst). The push grows with the distance ({@code speedPerBlock}) up to
+     * Pushes the player towards {@code log} and fires {@link EffectUsedEvent} for {@code effectId} (one burst).
+     * The push grows with the distance ({@code speedPerBlock}) up to
      * {@code maxSpeed}, so a close log is a short hop. The push always has at least {@code lift} upwards, so the
      * player leaves the ground: ground friction would stop a flat push after about 3 blocks.
      */
