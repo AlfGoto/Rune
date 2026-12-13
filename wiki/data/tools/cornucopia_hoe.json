@@ -31,24 +31,36 @@
       },
       {
         "count": 1,
+        "id": "golden_melon_seeds",
+        "name": "Golden Melon Seeds",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "golden_pumpkin_seeds",
+        "name": "Golden Pumpkin Seeds",
+        "type": "item"
+      },
+      {
+        "count": 1,
         "id": "diamond",
         "type": "vanilla"
       },
       {
-        "count": 2,
+        "count": 1,
         "id": "melon",
         "type": "vanilla"
       },
       {
-        "count": 2,
+        "count": 1,
         "id": "pumpkin",
         "type": "vanilla"
       }
     ],
     "shape": [
       "MDP",
-      "GAM",
-      " P "
+      "GAS",
+      " Q "
     ]
   },
   "runeSlots": 3,
