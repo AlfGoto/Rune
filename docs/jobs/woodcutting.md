@@ -179,7 +179,7 @@ Woodcutting Finds are **crafting ingredients only**: Paper items, so neither can
 
 Textures: gold tint of the oak log and oak sapling (`tools/texture-gen/v3/finds.py`).
 
-**D15 (rare materials in axes):** Heartwood swaps 1 diamond block for a Golden Log; Verdant swaps 1 diamond block for a Golden Sapling. Both Finds are Epic, so they replace an equal-or-less-rare ingredient. Components unchanged. Other axes unchanged.
+**D15 (rare materials in axes):** Heartwood swaps 1 diamond block for a Golden Log; Verdant swaps 1 diamond block for a Golden Sapling. Both Finds are Epic, so they replace an equal-or-less-rare ingredient. Components unchanged. Other axes unchanged (Tempest keeps its 2 diamond blocks).
 
 ## Woodcutting armor: removed in 1.1 (D6)
 The 20 pieces (Lumberjack's, Feller's, Sylvan, Heartwood, and the 4 Legendary pieces with their Blueprints) and **Rhythm** (charges, Scale, action-bar feedback) are deleted. New armor comes as the rarity lines of D7 and D8 (`docs/rework-1.1.md`).
