@@ -39,9 +39,10 @@ public final class ZapModule implements RuneModule {
         if (registered.isEmpty()) {
             return;
         }
-        var zap = new ZapEffect(
-                config.runeNumber(ID, "range").orElseThrow(),
-                config.runeNumber(ID, "damage-per-rank").orElseThrow());
+        double damagePerRank = config.runeNumber(ID, "damage-per-rank").orElseThrow();
+        // The description shows the damage of one zap at the Rank (Rank x damage-per-rank).
+        registered.get().withDescriptionValue("damage", rank -> rank * damagePerRank);
+        var zap = new ZapEffect(config.runeNumber(ID, "range").orElseThrow(), damagePerRank);
         var heartbeat = ctx.get(Heartbeat.class);
         for (var slot : ActiveEffects.ARMOR_SLOTS) {
             heartbeat.every(

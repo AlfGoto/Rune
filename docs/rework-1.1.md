@@ -208,7 +208,7 @@ Numbers are the line numbers of Alfred's list.
 - Mending already fits armor.
 
 ### D19. Zap Rune (Q16, 2026-12-12) ***(built)***
-- **Built:** Max Rank 4, damage = Rank x 2 (one heart per Rank), range 5, nearest hostile mob (Enemy, or any mob targeting the player). 4 Heartbeat subscriptions, phases 0 / 5 / 10 / 15 (head, chest, legs, feet). Look: zap preset (spark arc + crackle). Logo comes with the design ticket.
+- **Built:** Max Rank 4, damage = Rank x 2 (one heart per Rank), range 8, nearest hostile mob (Enemy, or any mob targeting the player). 4 Heartbeat subscriptions, phases 0 / 5 / 10 / 15 (head, chest, legs, feet). Look: zap preset (spark arc + crackle). Logo comes with the design ticket.
 - **Decided:** FR name is **Éclair** (EN: Zap).
 - **Decided:** zaps ignore walls (no line-of-sight check).
 - Armor Rune, **Rare**, fits **every armor piece**. Rank raises the damage.

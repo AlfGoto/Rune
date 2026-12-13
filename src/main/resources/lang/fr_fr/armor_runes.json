@@ -2,5 +2,5 @@
   "rune.item.thorns": "Épines",
   "rune.item.thorns.desc": "Blesse les attaquants, niveau d'Épines {value}",
   "rune.item.zap": "Éclair",
-  "rune.item.zap.desc": "Foudroie un ennemi proche chaque seconde, niveau {value}"
+  "rune.item.zap.desc": "Foudroie un ennemi chaque seconde : {damage} dégâts"
 }
