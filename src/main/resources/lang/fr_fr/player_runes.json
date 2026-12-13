@@ -18,5 +18,7 @@
   "rune.item.growth": "Croissance",
   "rune.item.growth.desc": "Vous rend {value} % plus grand",
   "rune.item.shrink": "Rétrécissement",
-  "rune.item.shrink.desc": "Vous rend {value} % plus petit"
+  "rune.item.shrink.desc": "Vous rend {value} % plus petit",
+  "rune.item.ender_pocket": "Poche d'Ender",
+  "rune.item.ender_pocket.desc": "Ajoute {value} rangées à votre coffre de l'Ender"
 }
