@@ -11,7 +11,6 @@ import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
-import com.alfgoto.rune.gameplay.items.ToolMastery;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.runes.CapacityCost;
 import com.alfgoto.rune.gameplay.runes.Fit;
@@ -100,11 +99,7 @@ class ItemRenderingTest {
     @Test
     void toolLoreHasNoSlotsCapacityOrMasteryLines() {
         registry.register(RuneItem.tool("lore_pick", Rarity.RARE, ToolKind.PICKAXE, "test_rune", ToolSpec.DEFAULT));
-        ToolMastery mastery = new ToolMastery(
-                MockBukkit.createMockPlugin(), registry, com.alfgoto.rune.foundations.config.ToolConfig.defaults());
-        registry.addRedrawer(new ItemRenderer(runes, registry::toolStats, mastery::status));
         ItemStack stack = registry.create(registry.get("lore_pick"), 1);
-        mastery.add(stack, 620);
         List<Component> lore = stack.getItemMeta().lore();
         assertEquals("rune.item.lore.harvest_tier", ((TranslatableComponent) lore.get(1)).key());
         List<String> keys = lore.stream()

@@ -4,7 +4,6 @@ import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.ArmorStats;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRedrawer;
-import com.alfgoto.rune.gameplay.items.MasteryStatus;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.ToolStats;
@@ -37,7 +36,6 @@ public final class ItemRenderer implements ItemRedrawer {
 
     private final RuneRegistry runes;
     private final Function<RuneItem, Optional<ToolStats>> toolStats;
-    private final Function<ItemStack, Optional<MasteryStatus>> mastery;
     private Function<RuneItem, Optional<ArmorStats>> armorStats = item -> Optional.empty();
     private Function<ItemStack, Optional<String>> blueprintId = stack -> Optional.empty();
 
@@ -56,19 +54,10 @@ public final class ItemRenderer implements ItemRedrawer {
         return this;
     }
 
-    /** {@code toolStats} gives the final stats of a Rune Tool (empty for other items). No Mastery shown. */
+    /** {@code toolStats} gives the final stats of a Rune Tool (empty for other items). */
     public ItemRenderer(RuneRegistry runes, Function<RuneItem, Optional<ToolStats>> toolStats) {
-        this(runes, toolStats, stack -> Optional.empty());
-    }
-
-    /** {@code mastery} gives the Mastery of a stack (empty when its tool has none). */
-    public ItemRenderer(
-            RuneRegistry runes,
-            Function<RuneItem, Optional<ToolStats>> toolStats,
-            Function<ItemStack, Optional<MasteryStatus>> mastery) {
         this.runes = runes;
         this.toolStats = toolStats;
-        this.mastery = mastery;
     }
 
     /** {@code blueprintId} gives the Blueprint id of a Blueprint stack (empty for other items). */
@@ -92,7 +81,7 @@ public final class ItemRenderer implements ItemRedrawer {
                     .map(rune -> runeLore(rune, runes.rankOf(stack)))
                     .orElseGet(() -> armorStats.apply(item)
                             .map(armor -> armorLore(item, armor))
-                            .orElseGet(() -> lore(item, toolStats.apply(item), mastery.apply(stack))));
+                            .orElseGet(() -> lore(item, toolStats.apply(item))));
             if (isBroken.test(meta, item)) {
                 lore = new ArrayList<>(lore);
                 lore.add(0, brokenLine());
@@ -136,10 +125,6 @@ public final class ItemRenderer implements ItemRedrawer {
     }
 
     static List<Component> lore(RuneItem item, Optional<ToolStats> stats) {
-        return lore(item, stats, Optional.empty());
-    }
-
-    static List<Component> lore(RuneItem item, Optional<ToolStats> stats, Optional<MasteryStatus> mastery) {
         List<Component> lore = new ArrayList<>();
         lore.add(Text.rarityLine(item.rarity()).decoration(TextDecoration.ITALIC, false));
         if (stats.isEmpty()) {
