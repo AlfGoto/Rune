@@ -14,31 +14,31 @@
   "ranks": [
     {
       "capacityCost": 5,
-      "description": "The Allay zaps 1 hostile mob(s) every volley",
+      "description": "The Allay zaps 1 nearby hostile mob(s) at once",
       "rank": 1,
       "value": 1
     },
     {
       "capacityCost": 6,
-      "description": "The Allay zaps 2 hostile mob(s) every volley",
+      "description": "The Allay zaps 2 nearby hostile mob(s) at once",
       "rank": 2,
       "value": 2
     },
     {
       "capacityCost": 7,
-      "description": "The Allay zaps 3 hostile mob(s) every volley",
+      "description": "The Allay zaps 3 nearby hostile mob(s) at once",
       "rank": 3,
       "value": 3
     },
     {
       "capacityCost": 8,
-      "description": "The Allay zaps 4 hostile mob(s) every volley",
+      "description": "The Allay zaps 4 nearby hostile mob(s) at once",
       "rank": 4,
       "value": 4
     },
     {
       "capacityCost": 9,
-      "description": "The Allay zaps 5 hostile mob(s) every volley",
+      "description": "The Allay zaps 5 nearby hostile mob(s) at once",
       "rank": 5,
       "value": 5
     }
