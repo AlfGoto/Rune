@@ -262,6 +262,14 @@ VARIANTS = {
 }
 
 
+# a variant whose Rarity differs from its family's (stone = Rarity): Feather Falling is Rare (D18)
+VARIANT_RARITY = {'feather_falling': 'rare'}
+
+
+def variant_rarity(rid, variant=None):
+    return VARIANT_RARITY.get(variant, RUNES[rid][1])
+
+
 def socket(rid, mat):
     cells = socket_cells(rid)
     xs = [c[0] for c in cells]; ys = [c[1] for c in cells]
@@ -314,7 +322,7 @@ def numeral(n, maxed=False):
 # -- composition ----------------------------------------------------------------
 def compose(rid, rank=None, variant=None):
     name, rarity, max_rank = RUNES[rid][:3]
-    p = animated_base(rarity).copy()
+    p = animated_base(variant_rarity(rid, variant)).copy()
     p.blit(logo(rid))
     if variant:
         p.blit(socket(rid, VARIANTS[rid][variant]))

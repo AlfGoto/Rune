@@ -176,7 +176,7 @@ Numbers are the line numbers of Alfred's list.
 - A rare material **replaces** an ingredient that is **as rare or less rare** (e.g. a diamond), it is never just added on top.
 - Which recipes: small decision for agents (mostly Epic and Legendary). Components stay unchanged.
 
-### D16. Resistance Runes move to armor (Q14, 2026-12-12)
+### D16. Resistance Runes move to armor (Q14, 2026-12-12) ***(built)***
 - The 4 Resistances (Fire, Blast, Projectile, Fall) become **Armor Runes**: no longer `PLAYER`.
 - Fire, Blast, Projectile fit **every armor piece**. Fall (Feather Falling) fits **boots only**, like vanilla.
 - Stacking across pieces, still clamped to 80% per damage type.
