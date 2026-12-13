@@ -87,7 +87,7 @@ public final class DropPipeline implements Listener {
     /** An Allay break (D37): the vanilla XP goes to the player, not to orbs at the far spot. */
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onBreak(BlockBreakEvent event) {
-        if (triggers.forcedCause() == BreakCause.ALLAY && event.getExpToDrop() > 0) {
+        if (triggers.forcedCause() != null && triggers.forcedCause().byAllay() && event.getExpToDrop() > 0) {
             event.getPlayer().giveExp(event.getExpToDrop());
             event.setExpToDrop(0);
         }
@@ -99,7 +99,7 @@ public final class DropPipeline implements Listener {
                 step.apply(context);
             }
         }
-        boolean allay = triggers.forcedCause() == BreakCause.ALLAY;
+        boolean allay = triggers.forcedCause() != null && triggers.forcedCause().byAllay();
         if (allay || inventoryRoute.contains(context.player().getUniqueId())) {
             // Same loop as Magnet: what fits leaves the event, a partly fitting drop keeps only the leftover.
             MagnetListener.pull(context.player().getInventory(), context.event().getItems().iterator(), true);

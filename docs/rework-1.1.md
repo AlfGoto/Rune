@@ -309,12 +309,12 @@ Numbers are the line numbers of Alfred's list.
 | Allay Collector | general | Gives you every drop within X blocks of the Allay: **block and mob drops only, never items a player threw** |
 | Allay Guardian | general | Zaps hostile mobs near it, several per volley at higher Ranks |
 | Allay Prospector | Mining | Flies to nearby ores and outlines them through walls |
-| Allay Miner | Mining | **Every 5 s, mines X exposed ores** (ores touching air) near you |
+| Allay Miner ***(reworked, 2026-12-13)*** | Mining | **One exposed ore per trip** (nearest, touching air). **Rank = cooldown: 5 / 4 / 3 / 2 / 1 s.** The pickaxe's effects apply (D37) |
 | Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds (drops collected) |
 | Allay Forester | Woodcutting | Replants saplings from your inventory where you felled trees |
-| Allay Digger | Excavation | Every 5 s, digs X natural shovel blocks near where you dig |
-| Allay Harvester | Farming | **Every 5 s, harvests X mature crops** near it (replants with your seeds) |
-| Allay Gardener | Farming | Every few seconds, grows X nearby crops by one stage (bone meal rule: ×0.25 XP) |
+| Allay Digger | Excavation | **One natural shovel block per trip** near where you dig. Rank = cooldown 5 → 1 s. The shovel's effects apply (D37) |
+| Allay Harvester | Farming | **One mature crop per trip** (replants with your seeds). Rank = cooldown 5 → 1 s. The hoe's effects apply (D37) |
+| Allay Gardener | Farming | **One crop grown one stage per trip** (bone meal rule: ×0.25 XP). Rank = cooldown 5 → 1 s |
 
 - **Names (Alfred, 2026-12-13): every Allay Rune is called "Allay …"** so players see at once what it is (ids `allay_<name>`). Pickaxe Bird became **Allay Miner**; Allay Prospector no longer clashes with the Excavation Prospector Rune.
 - ❌ **Treasure Nose** (more Find chance) is dropped: not fun, too passive.
@@ -330,6 +330,9 @@ Numbers are the line numbers of Alfred's list.
 ### D37. The Allay's work counts as the player's (Q33, 2026-12-12) ***(built: the Allay action + `Options.ALLAY` breaks, with Allay Miner; other Allay Runes follow)***
 - A block the Allay breaks (Pickaxe Bird, Digger, Harvester…) counts **as the player's**: full Job XP, Cache roll, Mastery for the tool the Rune sits on, and that tool's Fortune / Smelt. Finds roll at **×0.25** (like area effects). **No durability** cost.
 - Only natural blocks: placed blocks give 0, as everywhere. Gardener growth counts as bone meal (×0.25).
+- **The tool's effects apply (Alfred, 2026-12-13) ***(built, with Allay Miner)***:** an Allay break is **a break with the tool's effects**, as if the player mined it. The tool's Trait and every **passive** break Rune (Veinminer, Fortune / Smelt, area or chance effects) run from it. Allay Miner + Veinminer = the Allay mines a whole vein.
+  - **Active Runes** (right-click) never fire from the Allay. **Allay Runes never trigger from an Allay break** (no loop).
+  - Built once in `BlockBreaker`: the Allay's first break is `BreakCause.ALLAY` (`startsArea` is true, even while sneaking); every block an effect then breaks is `ALLAY_EFFECT` (still the Allay's: drops to your inventory, no durability, Finds ×0.25, starts nothing more). Allay Digger and Harvester get it for free.
 
 ### D38. Many client versions through ViaVersion (Q34, 2026-12-12)
 - The server stays on the latest Minecraft version (ADR 0001 unchanged). **Players on other game versions join through ViaVersion + ViaBackwards** (free plugins the server owner installs).
