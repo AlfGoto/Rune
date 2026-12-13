@@ -86,7 +86,7 @@ final class CustomDropsListener implements Listener {
             event.getItems().clear();
             return;
         }
-        Optional<ItemStack> drop = items.find(solid.get().itemId()).map(item -> items.create(item, 1));
+        Optional<ItemStack> drop = items.find(solid.get().dropId()).map(item -> items.create(item, 1));
         if (drop.isEmpty()) {
             event.getItems().clear();
             return;
