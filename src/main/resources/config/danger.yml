@@ -24,3 +24,17 @@ danger:
     speed-per-level: 0.01
     # Speed cap: a mob is never faster than a baby zombie (0.23 x 1.5). A mob already faster in vanilla is left alone.
     max-speed: 0.345
+
+  # Mob types (D33). A natural hostile spawn can be swapped for one of these (never an extra spawn).
+  # A type is eligible in its dimension once the Danger Level at the spot reaches min-level.
+  # min-level must stay above the base (Overworld > 20, Nether > 50, End > 20): the spawn is vanilla only.
+  mob-types:
+    swap-chance: 0.15 # chance that an eligible natural hostile spawn is swapped
+    entries:
+      - { type: pillager, dimension: overworld, min-level: 25, weight: 4 } # ~1,000 blocks by day
+      - { type: vindicator, dimension: overworld, min-level: 30, weight: 3 } # ~2,000 blocks
+      - { type: evoker, dimension: overworld, min-level: 40, weight: 1 } # ~4,000 blocks
+      - { type: ravager, dimension: overworld, min-level: 50, weight: 1 } # ~6,000 blocks
+      - { type: piglin_brute, dimension: nether, min-level: 60, weight: 1 } # ~500 blocks
+      - { type: pillager, dimension: end, min-level: 30, weight: 1 }
+      - { type: vindicator, dimension: end, min-level: 40, weight: 1 }
