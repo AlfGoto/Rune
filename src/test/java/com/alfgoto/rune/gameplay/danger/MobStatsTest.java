@@ -3,6 +3,8 @@ package com.alfgoto.rune.gameplay.danger;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.InputStreamReader;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 
 class MobStatsTest {
@@ -31,5 +33,16 @@ class MobStatsTest {
     @Test
     void fasterMobIsNotBoostedNorSlowed() {
         assertEquals(0, MobStats.boost(S, 1000, 0.5).speed());
+    }
+
+    @Test
+    void bundledConfigHasMobStats() throws Exception {
+        try (var in = getClass().getResourceAsStream("/config.yml")) {
+            var config = YamlConfiguration.loadConfiguration(new InputStreamReader(in));
+            assertTrue(config.getDouble("danger.mob-stats.health-per-level") > 0);
+            assertTrue(config.getDouble("danger.mob-stats.damage-per-level") > 0);
+            assertTrue(config.getDouble("danger.mob-stats.speed-per-level") > 0);
+            assertTrue(config.getDouble("danger.mob-stats.max-speed") > 0);
+        }
     }
 }

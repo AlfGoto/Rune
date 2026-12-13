@@ -26,7 +26,7 @@ final class MobBoostListener implements Listener {
         this.settings = settings;
     }
 
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onSpawn(CreatureSpawnEvent event) {
         LivingEntity mob = event.getEntity();
         if (!(mob instanceof Enemy) || mob instanceof Boss) {
