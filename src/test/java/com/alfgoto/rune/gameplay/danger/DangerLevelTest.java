@@ -45,6 +45,13 @@ class DangerLevelTest {
     }
 
     @Test
+    void undergroundOnlyCountsForAnOverworldNight() {
+        assertFalse(DangerLevel.compute(S, Dimension.NETHER, 1000, true, 0).underground());
+        assertFalse(DangerLevel.compute(S, Dimension.NETHER, 1000, false, 0).underground());
+        assertFalse(DangerLevel.compute(S, Dimension.OVERWORLD, 1000, false, 0).underground());
+    }
+
+    @Test
     void nightDoesNotCountUnderground() {
         Breakdown b = DangerLevel.compute(S, Dimension.OVERWORLD, 1000, true, 0);
         assertTrue(b.underground());
