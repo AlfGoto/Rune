@@ -163,6 +163,7 @@ Numbers are the line numbers of Alfred's list.
 - **Really rare for both** (about 1/1000 or rarer; exact chances = small decision).
 
 ### D14. Tungsten becomes a real ore (Q12, 2026-12-12)
+- **Part 1 built:** raw tungsten, ingot, block, smelting and the ore drop. **Part 2 (world generation) is open.**
 - The texture is **deepslate** (deepslate iron ore with steel-blue spots), so tungsten **generates below Y −40 only, really really rare** (exact vein size and count = small decision).
 - One ore only (the existing deepslate one, note 20). No stone version.
 - Chain: ore → **raw tungsten** (drop) → smelt → **tungsten ingot** → 9 ingots = **tungsten block**.

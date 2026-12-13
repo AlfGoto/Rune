@@ -21,6 +21,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.MemoryConfiguration;
 import org.bukkit.inventory.BlastingRecipe;
 import org.bukkit.inventory.FurnaceRecipe;
 import org.bukkit.inventory.ItemStack;
@@ -67,11 +68,12 @@ public final class TungstenItemsModule implements RuneModule {
         book.register(new CraftingRecipe("tungsten_ingot_from_block", mining, 1, INGOT, 9,
                 List.of("B"), Map.of('B', Ingredient.rune(BLOCK))));
 
-        ConfigurationSection smelting =
-                ctx.plugin().getConfig().getConfigurationSection("custom-blocks.tungsten_smelting");
-        double xp = number(smelting, "xp", 0.7);
-        int furnaceTicks = (int) Math.round(number(smelting, "furnace-seconds", 10) * 20);
-        int blastTicks = (int) Math.round(number(smelting, "blast-seconds", 5) * 20);
+        ConfigurationSection root = ctx.plugin().getConfig().getConfigurationSection("custom-blocks");
+        CustomBlocksContentModule.Numbers smelting = new CustomBlocksContentModule.Numbers(
+                root == null ? new MemoryConfiguration() : root, "tungsten_smelting", ctx.logger());
+        double xp = smelting.positive("xp", 0.7);
+        int furnaceTicks = (int) Math.round(smelting.positive("furnace-seconds", 10) * 20);
+        int blastTicks = (int) Math.round(smelting.positive("blast-seconds", 5) * 20);
         ctx.plugin().getServer().getScheduler().runTask(ctx.plugin(), () -> {
             ItemStack raw = items.create(items.get(RAW), 1);
             ItemStack ingot = items.create(items.get(INGOT), 1);
@@ -91,13 +93,5 @@ public final class TungstenItemsModule implements RuneModule {
 
     private static NamespacedKey key(RuneContext ctx, String id) {
         return new NamespacedKey(ctx.plugin(), id);
-    }
-
-    private double number(ConfigurationSection section, String key, double fallback) {
-        if (section != null && section.get(key) instanceof Number value && value.doubleValue() > 0) {
-            return value.doubleValue();
-        }
-        context.logger().severe("Config 'custom-blocks.tungsten_smelting." + key + "' must be a number above 0.");
-        return fallback;
     }
 }

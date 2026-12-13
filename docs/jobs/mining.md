@@ -58,8 +58,8 @@ Job Levels give recipes, Blueprints and milestone Rune Caches — never passive 
 
 **Milestone Caches** (may be raised later): one at every level (D40). Levels that are not on the table give a Common Cache. Table levels (every 5th): Lvl 5 Common, 10 Uncommon, 15 Rare, 20 Rare, 25 Epic, 30 Epic, then Epic every 5 levels with a Legendary Cache every 25 levels (50, 75, 100…).
 
-## Tungsten ore (2026-12-05, Alfred, ADR 0006)
-A **test** Custom ore (a note block on note 20 with its own texture). It proves Custom ores work; it is not in the world.
+## Tungsten ore (ADR 0006, D14)
+A Custom ore (a note block on note 20 with its own texture). It drops raw tungsten. It is not in the world yet: world generation is the next ticket (D14 part 2).
 - **No world generation** (removed 2026-12-05). Only `/rune give tungsten_ore`.
 - 80 XP if natural (none exist yet). Hardness 10: mined with an **iron pickaxe or better**; anything else is slow and drops nothing.
 - Drops **raw tungsten** (1.1, D14 part 1), not itself. The ore item (Epic, `/rune give tungsten_ore`) still places it: a `placed` block, no XP.
