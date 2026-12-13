@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.playerrunes;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.effects.Effect;
@@ -202,7 +203,7 @@ class ProtectionListenerTest {
     @Test
     void protectionRuneFitsEveryPieceAndCutsAllDamage() {
         for (Fit fit : List.of(Fit.HELMET, Fit.CHESTPLATE, Fit.LEGGINGS, Fit.BOOTS)) {
-            assertEquals(true, runes.get(PlayerRuneIds.PROTECTION).fits().contains(fit), fit.name());
+            assertTrue(runes.get(PlayerRuneIds.PROTECTION).fits().contains(fit), fit.name());
         }
         player.getInventory().setChestplate(piece(ArmorKind.CHESTPLATE, PlayerRuneIds.PROTECTION, 5)); // 20%
         assertEquals(8.0, damageAfter(DamageCause.FALL), 1e-9);
