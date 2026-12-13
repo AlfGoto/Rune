@@ -176,6 +176,7 @@ assets/rune/items/locked_slot.json
 assets/rune/models/item/locked_slot.json
 assets/rune/textures/item/locked_slot.png
 assets/rune/items/back_button.json
+assets/rune/items/hidden.json
 assets/rune/models/item/back_button.json
 assets/rune/textures/item/back_button.png
 assets/rune/textures/gui/codex_main.png
