@@ -1,10 +1,11 @@
 danger:
   # Flat Danger Level everywhere, at spawn too, by day too, underground too. Never changes with the player.
   # A new player at the spawn must play safe for the first hour: the base is what they feel.
+  # Overworld/End 20 = x2 health and damage at the spawn by day (with 0.05 per level).
   base:
-    overworld: 5
-    nether: 20 # with curve 4.0 and night +5: Nether >= 2x Overworld at night everywhere
-    end: 5
+    overworld: 20
+    nether: 50 # with curve 4.0 and night +5: Nether >= 2x Overworld at night everywhere (50 vs 25 at the spawn)
+    end: 20
   # Distance part = blocks from the world spawn / blocks-per-level x the dimension's curve.
   blocks-per-level: 200
   curve:
@@ -15,3 +16,11 @@ danger:
   night-bonus: 5
   # Sky light at or below this = underground (no night bonus).
   underground-sky-light: 0
+
+  # Mob stats (D32). Set once at spawn from the Danger Level. Multiplier = 1 + Danger Level x per-level.
+  mob-stats:
+    health-per-level: 0.05
+    damage-per-level: 0.05
+    speed-per-level: 0.01
+    # Speed cap: a mob is never faster than a baby zombie (0.23 x 1.5). A mob already faster in vanilla is left alone.
+    max-speed: 0.345

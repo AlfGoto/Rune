@@ -268,18 +268,18 @@ Numbers are the line numbers of Alfred's list.
 - **Only the wearer sees it** (per-player display, not the vanilla scoreboard).
 - **Rank = range:** 8 / 16 / 24 / 32 blocks, Max Rank 4. Name: small decision.
 
-### D30. Mob strength scales with distance from spawn (Q26, 2026-12-12)
+### D30. Mob strength scales with distance from spawn (Q26, 2026-12-12) ***(built: stats)***
 - **Not** with the player's Account Level: "mobs that grow with you are not fun". Players must feel they get stronger.
 - Mobs get stronger **the farther they are from the world spawn**.
 - **The Nether scales faster** than the Overworld; **the End scales like the Overworld**.
 - Exact curve = small decision (config). What "stronger" means and when it applies: next questions.
 
-### D31. When the boost applies (Q27, 2026-12-12)
+### D31. When the boost applies (Q27, 2026-12-12) ***(built: stats)***
 - The distance boost is **always on, everywhere** (day and night, every dimension).
 - In the **Overworld, night adds an extra boost** on top of the distance boost.
 - Nether and End: distance boost only (no night there); the Nether's curve is steeper (D30).
 
-### D32. What gets stronger (Q28, 2026-12-12)
+### D32. What gets stronger (Q28, 2026-12-12) ***(partly built: stats + speed cap; no new mob types yet)***
 - **Stats:** more health, more damage, faster. **Speed is capped**: never faster than a **baby zombie** (the fastest allowed), so it stays playable.
 - **More kinds of mobs** spawn in boosted areas: ravagers, illagers (pillagers, vindicators, evokers…) and other mobs that don't normally spawn there.
 - **No extra reward** (vanilla XP, Caches) for now: it comes with the sword / bow Jobs.
@@ -291,7 +291,7 @@ Numbers are the line numbers of Alfred's list.
 - **Danger Level** = one number for a spot: distance from the world spawn, × the dimension's curve (Nether steeper, End = Overworld), + a night bonus in the Overworld (not underground). Every mob boost reads it.
 - **Mob stats** grow with it (D32 caps). **New mob types unlock by Danger Level**, one list per dimension: near spawn = vanilla only; farther = some pillagers; very far = vindicators, evokers, ravagers… The table (mob → minimum Danger Level, dimension) lives in config; values = small decision.
 - Admin/test command `/rune danger`: shows the Danger Level where you stand.
-- **Danger is everywhere** (Alfred): flat **base** Danger Level, never changes with the player: 5 in the Overworld and End, 20 in the Nether (keeps Nether ≥ 2x Overworld at night everywhere). A new player at spawn must play safe for the first hour. See `docs/danger.md`.
+- **Danger is everywhere** (Alfred): flat **base** Danger Level, never changes with the player: 20 in the Overworld and End, 50 in the Nether (keeps Nether ≥ 2x Overworld at night everywhere). Mobs at the spawn by day: ×2 health and damage. A new player at spawn must play safe for the first hour. See `docs/danger.md`.
 
 ### D34. The Allay is in 1.1 (Q30, 2026-12-12) ***(partly built: Allay service only)***
 - **Full Allay system + a first batch of Allay Runes for the 4 current Jobs** (and general ones) in 1.1.

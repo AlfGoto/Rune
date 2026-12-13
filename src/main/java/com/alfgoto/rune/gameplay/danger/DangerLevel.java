@@ -52,7 +52,9 @@ public final class DangerLevel {
         double distance = Math.hypot(location.getX() - spawn.getX(), location.getZ() - spawn.getZ());
         long time = world.getTime();
         boolean night = time >= NIGHT_START && time < NIGHT_END;
-        return compute(settings, dimension, distance, night, probe.skyLightAt(location));
+        // Sky light only matters for the Overworld night bonus: skip the read otherwise.
+        int skyLight = night && dimension == Dimension.OVERWORLD ? probe.skyLightAt(location) : 15;
+        return compute(settings, dimension, distance, night, skyLight);
     }
 
     /** Pure math. {@code distance} is horizontal blocks from the world spawn. */
