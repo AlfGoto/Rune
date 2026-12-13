@@ -153,13 +153,10 @@ public final class BlockBreaker implements Listener {
 
     /**
      * The one guard of "an area effect started by the player's own break": the break was made with a tool
-     * ({@code TOOL}, not another effect or the Allay) and the player is not sneaking. Every listener that starts a
+     * ({@code TOOL} or the Allay's first break, not another effect) and the player is not sneaking. Every listener that starts a
      * multi-block break from a {@code RuneBlockBreakEvent} checks it first.
      */
     public static boolean startsArea(RuneBlockBreakEvent event) {
-        if (event.cause() == BreakCause.ALLAY) {
-            return true; // the Allay's own break applies the tool's effects (D37); sneaking is the player's, not the Allay's
-        }
         return isToolBreak(event) && !isSingleBlock(event.player());
     }
 

@@ -140,11 +140,11 @@ class BlockBreakerTest {
         assertTrue(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.TOOL, tool)));
         assertFalse(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.EFFECT, tool)));
         assertFalse(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.ALLAY_EFFECT, tool)));
-        // The Allay's own break applies the tool's effects (D37), sneaking or not.
+        // The Allay's own break applies the tool's effects (D37), unless the player sneaks.
         assertTrue(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.ALLAY, tool)));
         player.setSneaking(true);
         assertFalse(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.TOOL, tool)));
-        assertTrue(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.ALLAY, tool)));
+        assertFalse(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.ALLAY, tool)));
     }
 
     /** Like Veinminer: from a break that may start an area, breaks the next block as an effect. */

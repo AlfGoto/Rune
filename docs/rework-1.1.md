@@ -335,7 +335,7 @@ Numbers are the line numbers of Alfred's list.
 - Only natural blocks: placed blocks give 0, as everywhere. Gardener growth counts as bone meal (×0.25).
 - **The tool's effects apply (Alfred, 2026-12-13) ***(built, with Allay Miner)***:** an Allay break is **a break with the tool's effects**, as if the player mined it. The tool's Trait and every **passive** break Rune (Veinminer, Fortune / Smelt, area or chance effects) run from it. Allay Miner + Veinminer = the Allay mines a whole vein.
   - **Active Runes** (right-click) never fire from the Allay. **Allay Runes never trigger from an Allay break** (no loop).
-  - Built once in `BlockBreaker`: the Allay's first break is `BreakCause.ALLAY` (`startsArea` is true, even while sneaking); every block an effect then breaks is `ALLAY_EFFECT` (still the Allay's: drops to your inventory, no durability, Finds ×0.25, starts nothing more). Allay Digger and Harvester get it for free.
+  - Built once in `BlockBreaker`: the Allay's first break is `BreakCause.ALLAY` (`startsArea` is true, unless the player sneaks: sneaking mines one block); every block an effect then breaks is `ALLAY_EFFECT` (still the Allay's: drops to your inventory, no durability, Finds ×0.25, starts nothing more). Allay Digger and Harvester get it for free.
 
 ### D38. Many client versions through ViaVersion (Q34, 2026-12-12)
 - The server stays on the latest Minecraft version (ADR 0001 unchanged). **Players on other game versions join through ViaVersion + ViaBackwards** (free plugins the server owner installs).
