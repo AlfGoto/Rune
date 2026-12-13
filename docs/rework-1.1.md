@@ -199,7 +199,7 @@ Numbers are the line numbers of Alfred's list.
 | Aqua Affinity | helmet | Uncommon (on/off, 1 Rank) |
 | Soul Speed | boots | Uncommon |
 | Feather Falling *(built)* | boots | Rare |
-| Thorns | any armor piece | Rare ***(built: Max Rank 3, Rank = level of the hidden enchantment)*** |
+| Thorns | any armor piece | Rare ***(built: Max Rank 3, Rank = Thorns level, plain listener, D46)*** |
 | Depth Strider | boots | Rare |
 | Swift Sneak | leggings | Rare |
 | Frost Walker | boots | Epic |
@@ -384,9 +384,11 @@ Not adopted: a full-moon bonus to the Danger Level (proposed, not chosen).
 - **Trigger / Condition stay only for Active Runes.** No more empty Effects registered as a name.
 - ADR 0002 is amended to say this (when the Rune builder, audit F11, is built).
 
-### D46. Hidden vanilla enchantments where no attribute exists (audit Q4, 2026-12-12)
+### D46. No vanilla enchantments on items (audit Q4, 2026-12-12; replaced 2026-12-13)
 - Armor enchantment Runes use **attributes** when one exists (Respiration, Aqua Affinity, Depth Strider, Swift Sneak, Soul Speed, Feather Falling).
-- **Thorns and Frost Walker** use a **hidden real vanilla enchantment**: level = Rank, set and removed only by Rune code, never shown in the tooltip. Vanilla enchanting stays disabled for players.
+- **No vanilla enchantments on items.** Thorns and Frost Walker are Rune code (a listener that reads the worn Rune total), never an item write.
+- Why: a hidden enchantment lives on the item, so it caused bugs (anvil copy, loot Thorns overwritten, worn piece not synced).
+- **Thorns (built):** melee hit on a player by a living attacker → chance 15% × level, 1–4 damage to the attacker, thorns sound and hit. No durability cost. Projectiles do not count.
 
 ### D47. Oldest client: 1.21.4 (audit Q5, 2026-12-12)
 - Players can join from **1.21.4 up** through ViaVersion + ViaBackwards (items use the 1.21.4+ model format). Said in the README.
