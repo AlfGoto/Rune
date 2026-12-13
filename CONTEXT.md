@@ -88,7 +88,7 @@ _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, H
 
 **Volley** — One round of zaps from one copy of the Rune.
 
-**Stacking** — When the same effect comes from several sources (a Trait and a Rune, different Runes sharing an effect such as variants, or the same Rune in several Loadouts), their values add up. Every effect has a value, so everything stacks. Chance effects can go above 100%: each full 100% is a guaranteed trigger and the rest is the chance of one more (e.g. Smelt at 150% always smelts once and has a 50% chance to smelt the result again: cobblestone → stone → smooth stone). Exceptions: Silk Touch is on/off and turns off drop-changing effects (Fortune, Smelt, Ore Bloom) on its tool; Zap does not add up: each armor piece fires its own zap with its own Rank.
+**Stacking** — When the same effect comes from several sources (a Trait and a Rune, different Runes sharing an effect such as variants, or the same Rune in several Loadouts), their values add up. Every effect has a value, so everything stacks. Chance effects can go above 100%: each full 100% is a guaranteed trigger and the rest is the chance of one more (e.g. Smelt at 150% always smelts once and has a 50% chance to smelt the result again: cobblestone → stone → smooth stone). Exceptions: Silk Touch is on/off and turns off drop-changing effects (Fortune, Smelt, Ore Bloom) on its tool; Zap does not add up: each copy (player socket or armor piece) fires its own zap with its own Rank.
 
 **Transmutation** (FR: Transmutation) — At an enchanting table: 3 different Runes of the same Rarity become 1 random other Rune of that Rarity, at the lowest Rank of the three (1.1).
 
