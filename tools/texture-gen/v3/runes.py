@@ -266,12 +266,13 @@ def socket_cells(rid):
 VARIANTS = {
     # variant key = the Rune id (vanilla names, rework D17)
     'protection': {'fire_protection': 'flame', 'blast_protection': 'redstone', 'projectile_protection': 'flint',
-                   'feather_falling': 'breeze'},
+                   'feather_falling': 'breeze',
+                   'protection': None},  # None = no socket colour (all damage, rework D18)
 }
 
 
 # a variant whose Rarity differs from its family's (stone = Rarity): Feather Falling is Rare (D18)
-VARIANT_RARITY = {'feather_falling': 'rare'}
+VARIANT_RARITY = {'feather_falling': 'rare', 'protection': 'common'}
 
 
 def variant_rarity(rid, variant=None):
@@ -332,7 +333,7 @@ def compose(rid, rank=None, variant=None):
     name, rarity, max_rank = RUNES[rid][:3]
     p = animated_base(variant_rarity(rid, variant)).copy()
     p.blit(logo(rid))
-    if variant:
+    if variant and VARIANTS[rid][variant]:
         p.blit(socket(rid, VARIANTS[rid][variant]))
     if rank and max_rank != 1:
         p.blit(numeral(rank, maxed=(rank == max_rank)))
@@ -356,7 +357,8 @@ def export(out=None):
         logo(rid).save(f'{out}/logo/{rid}.png')
     for rid, vs in VARIANTS.items():
         for v, mat in vs.items():
-            socket(rid, mat).save(f'{out}/socket/{v}.png')
+            if mat:
+                socket(rid, mat).save(f'{out}/socket/{v}.png')
     for n in range(1, MAX_NUMERAL + 1):
         numeral(n).save(f'{out}/rank/{n}.png')
         numeral(n, True).save(f'{out}/rank/{n}_max.png')

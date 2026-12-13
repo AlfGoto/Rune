@@ -16,10 +16,20 @@ public final class Protections {
     /** The total reduction of one damage type never passes this, so stacked sources can never give immunity. */
     public static final double MAX_PERCENT = 80;
 
+    /** Damage that no Protection reduces, like vanilla (it ignores armor and enchantments). */
+    private static final EnumSet<DamageCause> UNPROTECTED = EnumSet.of(
+            DamageCause.VOID,
+            DamageCause.KILL,
+            DamageCause.SUICIDE,
+            DamageCause.STARVATION,
+            DamageCause.WORLD_BORDER,
+            DamageCause.CUSTOM);
+
     private static final Map<String, Set<DamageCause>> CAUSES = buildCauses();
 
     private static Map<String, Set<DamageCause>> buildCauses() {
         Map<String, Set<DamageCause>> causes = new LinkedHashMap<>();
+        causes.put(PlayerRuneIds.PROTECTION, EnumSet.complementOf(UNPROTECTED));
         causes.put(
                 PlayerRuneIds.FIRE_PROTECTION,
                 EnumSet.of(DamageCause.FIRE, DamageCause.FIRE_TICK, DamageCause.LAVA, DamageCause.HOT_FLOOR));

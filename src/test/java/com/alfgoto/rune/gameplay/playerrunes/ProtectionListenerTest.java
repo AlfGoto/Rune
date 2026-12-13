@@ -166,6 +166,54 @@ class ProtectionListenerTest {
     }
 
     @Test
+    void protectionCutsEveryDamageTypeButNotTheVoid() {
+        List<Stacking.Source> sources = List.of(new Stacking.Source(PlayerRuneIds.PROTECTION, 12));
+        for (DamageCause cause : List.of(
+                DamageCause.FALL,
+                DamageCause.FIRE,
+                DamageCause.CONTACT,
+                DamageCause.ENTITY_ATTACK,
+                DamageCause.PROJECTILE,
+                DamageCause.ENTITY_EXPLOSION,
+                DamageCause.MAGIC,
+                DamageCause.DROWNING)) {
+            assertEquals(12, ProtectionListener.percentFor(sources, cause), cause.name());
+        }
+        for (DamageCause cause : List.of(DamageCause.VOID, DamageCause.KILL, DamageCause.STARVATION)) {
+            assertEquals(0, ProtectionListener.percentFor(sources, cause), cause.name());
+        }
+    }
+
+    @Test
+    void protectionAddsToTheTypedOnesThenClamps() {
+        List<Stacking.Source> sources = List.of(
+                new Stacking.Source(PlayerRuneIds.PROTECTION, 20),
+                new Stacking.Source(PlayerRuneIds.FIRE_PROTECTION, 30));
+        assertEquals(50, ProtectionListener.percentFor(sources, DamageCause.LAVA));
+        assertEquals(20, ProtectionListener.percentFor(sources, DamageCause.FALL));
+        List<Stacking.Source> many = List.of(
+                new Stacking.Source(PlayerRuneIds.PROTECTION, 50),
+                new Stacking.Source(PlayerRuneIds.FIRE_PROTECTION, 40),
+                new Stacking.Source(PlayerRuneIds.FIRE_PROTECTION, 40));
+        assertEquals(Protections.MAX_PERCENT, ProtectionListener.percentFor(many, DamageCause.FIRE));
+        assertEquals(50, ProtectionListener.percentFor(many, DamageCause.CONTACT));
+    }
+
+    @Test
+    void protectionRuneFitsEveryPieceAndCutsAllDamage() {
+        for (Fit fit : List.of(Fit.HELMET, Fit.CHESTPLATE, Fit.LEGGINGS, Fit.BOOTS)) {
+            assertEquals(true, runes.get(PlayerRuneIds.PROTECTION).fits().contains(fit), fit.name());
+        }
+        player.getInventory().setChestplate(piece(ArmorKind.CHESTPLATE, PlayerRuneIds.PROTECTION, 5)); // 20%
+        assertEquals(8.0, damageAfter(DamageCause.FALL), 1e-9);
+        assertEquals(8.0, damageAfter(DamageCause.ENTITY_ATTACK), 1e-9);
+        assertEquals(8.0, damageAfter(DamageCause.FIRE), 1e-9);
+        player.getInventory().setHelmet(piece(ArmorKind.HELMET, "fire_protection", 5)); // +40% fire
+        assertEquals(4.0, damageAfter(DamageCause.FIRE), 1e-9);
+        assertEquals(8.0, damageAfter(DamageCause.FALL), 1e-9);
+    }
+
+    @Test
     void noRuneMeansNoReduction() {
         assertEquals(10.0, damageAfter(DamageCause.FIRE), 1e-9);
     }
