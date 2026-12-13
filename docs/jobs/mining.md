@@ -56,7 +56,7 @@ XP from level L to L+1 = `50 × L^1.3`.
 
 Job Levels give recipes, Blueprints and milestone Rune Caches — never passive stats.
 
-**Milestone Caches** (may be raised later): one every 5 levels — Lvl 5 Common, 10 Uncommon, 15 Rare, 20 Rare, 25 Epic, 30 Epic, then Epic every 5 levels with a Legendary Cache every 25 levels (50, 75, 100…).
+**Milestone Caches** (may be raised later): one at every level (D40). Levels that are not on the table give a Common Cache. Table levels (every 5th): Lvl 5 Common, 10 Uncommon, 15 Rare, 20 Rare, 25 Epic, 30 Epic, then Epic every 5 levels with a Legendary Cache every 25 levels (50, 75, 100…).
 
 ## Tungsten ore (2026-12-05, Alfred, ADR 0006)
 A **test** Custom ore (a note block on note 20 with its own texture). It proves Custom ores work; it is not in the world.
