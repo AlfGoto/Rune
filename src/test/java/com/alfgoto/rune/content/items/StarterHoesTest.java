@@ -185,8 +185,8 @@ class StarterHoesTest {
         grid[2] = new ItemStack(Material.PUMPKIN);
         grid[3] = items.create(items.get("gem_setting"), 1);
         grid[4] = hoe("farmers_hoe");
-        grid[5] = new ItemStack(Material.MELON);
-        grid[7] = new ItemStack(Material.PUMPKIN);
+        grid[5] = items.create(items.get("golden_melon_seeds"), 1);
+        grid[7] = items.create(items.get("golden_pumpkin_seeds"), 1);
         assertEquals("cornucopia_hoe", book.match(grid).orElseThrow().id());
     }
 

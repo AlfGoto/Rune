@@ -148,9 +148,12 @@ public final class CoreCraftingModule implements RuneModule {
                         'H', Ingredient.rune("reinforced_handle"),
                         'A', Ingredient.rune("flint_hoe"))));
         // Cornucopia Hoe (Farming 12): an Upgrade of the Farmer's Hoe, so its Runes carry over. Grid decided here.
+        // D15: one melon block is Golden Melon Seeds, one pumpkin is Golden Pumpkin Seeds.
         book.register(new CraftingRecipe("cornucopia_hoe", farming, 12, "cornucopia_hoe", 1,
-                List.of("MDP", "GAM", " P "), Map.of(
+                List.of("MDP", "GAS", " Q "), Map.of(
                         'M', Ingredient.vanilla(Material.MELON),
+                        'S', Ingredient.rune("golden_melon_seeds"),
+                        'Q', Ingredient.rune("golden_pumpkin_seeds"),
                         'P', Ingredient.vanilla(Material.PUMPKIN),
                         'D', Ingredient.vanilla(Material.DIAMOND),
                         'G', Ingredient.rune("gem_setting"),

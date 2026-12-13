@@ -25,12 +25,18 @@
       },
       {
         "count": 1,
+        "id": "golden_wheat_seeds",
+        "name": "Golden Wheat Seeds",
+        "type": "item"
+      },
+      {
+        "count": 1,
         "id": "reapers_hoe",
         "name": "Reaper's Hoe",
         "type": "item"
       },
       {
-        "count": 2,
+        "count": 1,
         "id": "diamond_block",
         "type": "vanilla"
       },
@@ -41,7 +47,7 @@
       }
     ],
     "shape": [
-      "DPD",
+      "DPW",
       "GHP"
     ]
   },

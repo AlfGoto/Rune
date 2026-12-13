@@ -175,6 +175,7 @@ Numbers are the line numbers of Alfred's list.
 - Surviving Rune Tool recipes can use rare materials, **only of their own Job** (a pickaxe uses tungsten, an axe a Golden Log or Golden Sapling, a hoe golden seeds, a shovel Finds).
 - A rare material **replaces** an ingredient that is **as rare or less rare** (e.g. a diamond), it is never just added on top.
 - Which recipes: small decision for agents (mostly Epic and Legendary). Components stay unchanged.
+- **Hoes done:** Cornucopia (melon block → Golden Melon Seeds, pumpkin → Golden Pumpkin Seeds), Scythe (diamond block → Golden Wheat Seeds). Shovels need nothing.
 - **Pickaxes done:** Obsidian, Tunneler, Ender: 2 diamond blocks → 2 tungsten blocks (Epic = Epic). Redstone, Geode, Briseroc, Worldheart unchanged (no equal-or-less-rare ingredient to swap).
 
 ### D16. Resistance Runes move to armor (Q14, 2026-12-12) ***(built)***
