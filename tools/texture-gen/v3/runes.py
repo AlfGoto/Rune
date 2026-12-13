@@ -212,6 +212,9 @@ RUNES = {
         '...HX...', '..HXXD..', '.HX..XD.', '...HX...', '..HXXD..', '.HX..XD.', '........', '.hxxxxd.']),
     'ender_pocket': ('Ender Pocket', 'rare', 3, 'ender', 'diamond', [  # an ender chest with a latch
         '........', '.HHHHHD.', 'HXXXXXXD', 'HXXhhXXD', 'HXXxxXXD', 'HXXXXXXD', '.DDDDDD.', '........']),
+    # Armor Runes (D18): a spiky thorn burst
+    'thorns': ('Thorns', 'rare', 3, 'leaves_green', 'iron', [
+        'D..HX..D', '.D.HX.D.', '..DHXD..', 'HHHXXXXD', 'DDDXXXHH', '..DXHD..', '.D.XD.D.', 'D..XD..D']),
     # Size Runes (#457): the same full-size grey player, a big arrow up (green) or down (red)
     'growth': ('Growth', 'common', 150, 'leaves_green', 'iron', [
         '.hx..HX.', '.xd.HXXD', 'hxxdHXXD', 'hxxd.XD.', 'hxxd.XD.', '.xd..XD.', '.xd..XD.', '........']),
@@ -227,6 +230,7 @@ WOODCUTTING = ['leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
 EXCAVATION = ['prospector', 'dig_dash', 'tunnel', 'great_dig']
 FARMING = ['replant', 'sweep', 'bloom', 'harvest_wave']
 PLAYER = ['vitality', 'aegis', 'protection', 'swiftness', 'double_jump', 'growth', 'shrink', 'ender_pocket']
+ARMOR = ['thorns']
 
 
 def _ramp_key(prim, sec):

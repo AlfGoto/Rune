@@ -143,6 +143,11 @@ runes:
     base: 1
     per-rank: 1
     max-rank: 3
+  # Thorns: Rank = level of the hidden vanilla Thorns enchantment on the piece (D46).
+  thorns:
+    base: 1
+    per-rank: 1
+    max-rank: 3
   # Swiftness: % faster movement.
   swiftness:
     base: 5

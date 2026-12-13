@@ -855,3 +855,8 @@ assets/rune/textures/item/golden_log.png
 assets/rune/items/golden_sapling.json
 assets/rune/models/item/golden_sapling.json
 assets/rune/textures/item/golden_sapling.png
+assets/rune/textures/item/rune/logo/thorns.png
+assets/rune/models/item/rune/thorns_1.json
+assets/rune/models/item/rune/thorns_2.json
+assets/rune/models/item/rune/thorns_3.json
+assets/rune/items/thorns.json

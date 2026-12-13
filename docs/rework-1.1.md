@@ -198,7 +198,7 @@ Numbers are the line numbers of Alfred's list.
 | Aqua Affinity | helmet | Uncommon (on/off, 1 Rank) |
 | Soul Speed | boots | Uncommon |
 | Feather Falling | boots | Rare |
-| Thorns | any armor piece | Rare |
+| Thorns | any armor piece | Rare ***(built: Max Rank 3, Rank = level of the hidden enchantment)*** |
 | Depth Strider | boots | Rare |
 | Swift Sneak | leggings | Rare |
 | Frost Walker | boots | Epic |
