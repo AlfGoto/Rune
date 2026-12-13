@@ -26,8 +26,8 @@ import org.bukkit.util.Vector;
  * The one Allay of each player (D36). It appears while at least one Allay Rune is active on the player (Player Rune,
  * worn Armor Rune, Tool Rune in the main hand) and leaves when none is.
  *
- * <p>Safety: the entity is not saved (non-persistent) and carries a marker, so a leftover from a crash or a plugin
- * reload is removed. At most one Allay is registered per player; any other marked Allay is removed.
+ * <p>Safety: the entity is not persistent and carries a marker. Minecraft may still save it with its chunk, so
+ * orphans are removed on load (and a leftover from a crash or a plugin reload is removed). At most one Allay is registered per player; any other marked Allay is removed.
  */
 public final class AllayService {
 
@@ -186,7 +186,9 @@ public final class AllayService {
         Optional<Allay> found = allayOf(player);
         if (found.isEmpty()) {
             // Removed by something else (/kill, another plugin): bring it back if a Rune still asks for it.
-            sync(player);
+            if (isActive(player)) {
+                spawn(player);
+            }
             return;
         }
         Allay allay = found.get();

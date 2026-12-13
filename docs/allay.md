@@ -9,7 +9,7 @@
   - Armor Rune: piece worn.
   - Tool Rune: tool in the main hand.
 - **Leaves** when none is active, on quit, on plugin stop. Comes back on join.
-- **One only.** The entity is not saved and is marked. Leftovers (crash, reload, chunk reload) are removed.
+- **One only.** The entity is not persistent and is marked. Minecraft may still save it with its chunk, so orphans are removed on load (crash, reload, chunk reload).
 - **Stays within 10 blocks** (`allay.max-distance`), except during an action (later Allay Runes). Beyond it, it teleports back.
 - **Follows across dimensions** (teleport when the world differs).
 - **Never** hurt, killed for loot, leashed, captured in a bucket, given items, or duplicated.
