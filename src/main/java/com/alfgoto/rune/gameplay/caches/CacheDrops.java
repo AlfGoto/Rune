@@ -39,11 +39,11 @@ public final class CacheDrops {
 
     /**
      * The Rarity of the Milestone Cache of {@code level} (D40: every Job Level gives one, empty only below
-     * level 1 or with no table). The table decides its levels; above it, every Legendary step gives Legendary,
+     * level 2, since a player starts at level 1, or with no table). The table decides its levels; above it, every Legendary step gives Legendary,
      * every Epic step gives Epic. Any other level gives Common.
      */
     public Optional<Rarity> milestone(int level) {
-        if (level < 1 || config.milestones().isEmpty()) {
+        if (level < 2 || config.milestones().isEmpty()) {
             return Optional.empty();
         }
         int tableEnd = config.milestones().keySet().stream().mapToInt(Integer::intValue).max().orElse(0);
