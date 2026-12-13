@@ -83,7 +83,7 @@ public final class AllayMinerModule implements RuneModule {
                 .look(RuneLook.ALLAY)
                 .require("interval-seconds", "interval-step-seconds", "min-interval-seconds", "radius", "scan-cap")
                 .describe("seconds", rank -> AllayMinerPicks.intervalSeconds(
-                        rank, interval.orElse(5), step.orElse(1), min.orElse(1)))
+                        rank, interval.getAsDouble(), step.getAsDouble(), min.getAsDouble()))
                 .register();
         if (registered.isEmpty()) {
             return;
