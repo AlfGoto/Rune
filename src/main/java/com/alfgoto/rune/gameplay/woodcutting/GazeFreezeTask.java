@@ -1,8 +1,9 @@
 package com.alfgoto.rune.gameplay.woodcutting;
 
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -31,7 +32,7 @@ final class GazeFreezeTask implements Listener {
 
     private final Plugin plugin;
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
     private final Predicate<ItemStack> isBroken;
     private final double radius;
     private final double minDot;
@@ -44,13 +45,13 @@ final class GazeFreezeTask implements Listener {
     GazeFreezeTask(
             Plugin plugin,
             ItemRegistry items,
-            ToolLoadout loadout,
+            ActiveEffects active,
             Predicate<ItemStack> isBroken,
             double radius,
             double minDot) {
         this.plugin = plugin;
         this.items = items;
-        this.loadout = loadout;
+        this.active = active;
         this.isBroken = isBroken;
         this.radius = radius;
         this.minDot = minDot;
@@ -126,7 +127,7 @@ final class GazeFreezeTask implements Listener {
         ItemStack tool = player.getInventory().getItemInMainHand();
         return items.of(tool).isPresent()
                 && !isBroken.test(tool)
-                && loadout.total(tool, RelicTraits.FREEZE_GAZERS) > 0;
+                && Stacking.total(RelicTraits.FREEZE_GAZERS, active.tool(player)) > 0;
     }
 
     private void release(UUID id) {

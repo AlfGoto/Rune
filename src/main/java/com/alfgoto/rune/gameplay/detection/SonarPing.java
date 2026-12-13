@@ -2,7 +2,7 @@ package com.alfgoto.rune.gameplay.detection;
 
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.List;
 import java.util.function.Predicate;
 import org.bukkit.block.Block;
@@ -22,13 +22,13 @@ public final class SonarPing {
     public static final int MAX_RADIUS = 16;
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
     private final Predicate<ItemStack> isBroken;
     private final int ticks;
 
-    public SonarPing(ItemRegistry items, ToolLoadout loadout, Predicate<ItemStack> isBroken, int seconds) {
+    public SonarPing(ItemRegistry items, ActiveEffects active, Predicate<ItemStack> isBroken, int seconds) {
         this.items = items;
-        this.loadout = loadout;
+        this.active = active;
         this.isBroken = isBroken;
         this.ticks = Math.max(1, seconds) * 20;
     }
@@ -40,7 +40,7 @@ public final class SonarPing {
             return;
         }
         int radius = (int) Math.min(
-                MAX_RADIUS, Math.floor(Stacking.total(EFFECT_ID, loadout.sources(tool, player))));
+                MAX_RADIUS, Math.floor(Stacking.total(EFFECT_ID, active.tool(player))));
         if (radius < 1) {
             return;
         }

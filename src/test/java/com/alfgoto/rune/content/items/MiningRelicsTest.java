@@ -131,7 +131,7 @@ class MiningRelicsTest {
     }
 
     private SonarPing sonar() {
-        return new SonarPing(items, loadout, stack -> false, 8);
+        return new SonarPing(items, plugin.context().get(ActiveEffects.class), stack -> false, 8);
     }
 
     @Test

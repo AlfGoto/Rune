@@ -2,7 +2,7 @@ package com.alfgoto.rune.gameplay.drops;
 
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -31,15 +31,15 @@ public final class MagnetListener implements DropPipeline.Step {
     public static final String ENDER = "ender_drops";
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
     /** Runs a task on the next tick (an area break is finished by then). */
     private final Consumer<Runnable> later;
     /** Players whose sweep of the nearby items is already waiting: one sweep per area use, not one per block. */
     private final Set<UUID> sweeping = new HashSet<>();
 
-    public MagnetListener(ItemRegistry items, ToolLoadout loadout, Consumer<Runnable> later) {
+    public MagnetListener(ItemRegistry items, ActiveEffects active, Consumer<Runnable> later) {
         this.items = items;
-        this.loadout = loadout;
+        this.active = active;
         this.later = later;
     }
 
@@ -56,7 +56,7 @@ public final class MagnetListener implements DropPipeline.Step {
         if (items.of(tool).isEmpty()) {
             return;
         }
-        var sources = loadout.sources(tool, player);
+        var sources = active.tool(player);
         if (Stacking.total(ENDER, sources) > 0) {
             pull(player.getEnderChest(), event.getItems().iterator(), true); // what does not fit stays on the ground
         }

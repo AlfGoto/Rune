@@ -10,10 +10,10 @@ import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobsModule;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
-import com.alfgoto.rune.gameplay.playerrunes.PlayerEffects;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerRunesModule;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 
@@ -27,6 +27,7 @@ public final class FindsModule implements RuneModule {
                 ItemsModule.class,
                 RunesModule.class,
                 PlayerRunesModule.class,
+                ActiveEffectsModule.class,
                 TriggersModule.class,
                 JobsModule.class,
                 BlockTrackingModule.class);
@@ -36,7 +37,7 @@ public final class FindsModule implements RuneModule {
     public void enable(RuneContext ctx) {
         FindRegistry registry = ctx.provide(FindRegistry.class, new FindRegistry());
         ItemRegistry items = ctx.get(ItemRegistry.class);
-        FindChance chance = new FindChance(ctx.get(ToolLoadout.class), ctx.get(PlayerEffects.class));
+        FindChance chance = new FindChance(ctx.get(ActiveEffects.class));
         FindSettings settings = FindSettings.from(ctx.plugin().getConfig().getConfigurationSection("finds"));
         FindEngine engine = ctx.provide(FindEngine.class, new FindEngine(
                 registry,

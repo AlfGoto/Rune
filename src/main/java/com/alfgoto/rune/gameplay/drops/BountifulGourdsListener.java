@@ -3,7 +3,7 @@ package com.alfgoto.rune.gameplay.drops;
 import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.function.DoubleSupplier;
 import org.bukkit.entity.Item;
 import org.bukkit.event.block.BlockDropItemEvent;
@@ -20,12 +20,12 @@ public final class BountifulGourdsListener implements DropPipeline.Step {
     public static final String ID = "bountiful_gourds";
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
     private final DoubleSupplier random;
 
-    public BountifulGourdsListener(ItemRegistry items, ToolLoadout loadout, DoubleSupplier random) {
+    public BountifulGourdsListener(ItemRegistry items, ActiveEffects active, DoubleSupplier random) {
         this.items = items;
-        this.loadout = loadout;
+        this.active = active;
         this.random = random;
     }
 
@@ -38,7 +38,7 @@ public final class BountifulGourdsListener implements DropPipeline.Step {
                 || items.of(tool).isEmpty()) {
             return;
         }
-        double percent = Stacking.total(ID, loadout.sources(tool, event.getPlayer()));
+        double percent = Stacking.total(ID, active.tool(event.getPlayer()));
         if (percent <= 0) {
             return;
         }

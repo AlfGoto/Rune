@@ -36,10 +36,10 @@ class SpeedBonusesTest {
     void setUp() {
         server = MockBukkit.mock();
         RunePlugin plugin = MockBukkit.load(RunePlugin.class);
-        items = new ItemRegistry(plugin, ToolConfig.defaults());
-        runes = new RuneRegistry(plugin, items, new CapacityCost(RuneConfig.defaults()));
-        loadout = new ToolLoadout(plugin, items, runes);
-        speed = new SpeedBonuses(loadout);
+        items = plugin.context().get(ItemRegistry.class);
+        runes = plugin.context().get(RuneRegistry.class);
+        loadout = plugin.context().get(ToolLoadout.class);
+        speed = new SpeedBonuses(plugin.context().get(ActiveEffects.class));
         player = server.addPlayer();
     }
 
@@ -67,7 +67,8 @@ class SpeedBonusesTest {
     void noRuneMeansNoBonus() {
         speed.register("efficiency", (p, b) -> true);
         var block = server.addSimpleWorld("w").getBlockAt(0, 64, 0);
-        assertEquals(0, speed.percent(pick(), player, block));
+        player.getInventory().setItemInMainHand(pick());
+        assertEquals(0, speed.percent(player, block));
     }
 
     @Test
@@ -78,7 +79,8 @@ class SpeedBonusesTest {
         loadout.install(pick, efficiency, 1); // +8
         loadout.install(pick, efficiency, 3); // +24
         var block = server.addSimpleWorld("w2").getBlockAt(0, 64, 0);
-        assertEquals(32, speed.percent(pick, player, block));
+        player.getInventory().setItemInMainHand(pick);
+        assertEquals(32, speed.percent(player, block));
     }
 
     @Test
@@ -94,8 +96,9 @@ class SpeedBonusesTest {
         var stone = world.getBlockAt(1, 64, 0);
         stone.setType(Material.STONE);
 
-        assertEquals(48, speed.percent(pick, player, iron)); // Efficiency + iron_only
-        assertEquals(8, speed.percent(pick, player, stone)); // Efficiency only
+        player.getInventory().setItemInMainHand(pick);
+        assertEquals(48, speed.percent(player, iron)); // Efficiency + iron_only
+        assertEquals(8, speed.percent(player, stone)); // Efficiency only
     }
 
     @Test
@@ -114,10 +117,12 @@ class SpeedBonusesTest {
         var attribute = player.getAttribute(org.bukkit.attribute.Attribute.BLOCK_BREAK_SPEED);
         double base = attribute.getValue();
 
+        player.getInventory().setItemInMainHand(pick);
         listener.onStartMining(new org.bukkit.event.block.BlockDamageEvent(player, iron, null, pick, false));
         assertEquals(base * 1.36, attribute.getValue(), 1e-6);
         listener.onStartMining(new org.bukkit.event.block.BlockDamageEvent(player, stone, null, pick, false));
         assertEquals(base * 1.16, attribute.getValue(), 1e-6); // replaced, not added
+        player.getInventory().setItemInMainHand(new ItemStack(Material.STONE_PICKAXE));
         listener.onStartMining(new org.bukkit.event.block.BlockDamageEvent(
                 player, stone, null, new ItemStack(Material.STONE_PICKAXE), false));
         assertEquals(base, attribute.getValue(), 1e-6); // another tool: no bonus
@@ -130,6 +135,7 @@ class SpeedBonusesTest {
         ItemStack pick = pick();
         loadout.install(pick, rune("other", 10), 1); // never registered as a speed effect
         var block = server.addSimpleWorld("w4").getBlockAt(0, 64, 0);
-        assertEquals(0, speed.percent(pick, player, block));
+        player.getInventory().setItemInMainHand(pick);
+        assertEquals(0, speed.percent(player, block));
     }
 }

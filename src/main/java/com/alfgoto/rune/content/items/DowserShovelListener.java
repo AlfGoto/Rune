@@ -3,9 +3,10 @@ package com.alfgoto.rune.content.items;
 import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.gameplay.detection.OreRevealEvent;
 import com.alfgoto.rune.gameplay.finds.FindEngine;
+import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
@@ -32,7 +33,7 @@ public final class DowserShovelListener {
 
     private final Plugin plugin;
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
     private final FindEngine finds;
     private final Predicate<ItemStack> isBroken;
     private final int intervalSeconds;
@@ -41,14 +42,14 @@ public final class DowserShovelListener {
     public DowserShovelListener(
             Plugin plugin,
             ItemRegistry items,
-            ToolLoadout loadout,
+            ActiveEffects active,
             FindEngine finds,
             Predicate<ItemStack> isBroken,
             int intervalSeconds,
             int glowSeconds) {
         this.plugin = plugin;
         this.items = items;
-        this.loadout = loadout;
+        this.active = active;
         this.finds = finds;
         this.isBroken = isBroken;
         this.intervalSeconds = Math.max(1, intervalSeconds);
@@ -70,27 +71,28 @@ public final class DowserShovelListener {
         if (tool == null || items.of(tool).isEmpty() || isBroken.test(tool)) {
             return;
         }
-        int radius = (int) Math.floor(loadout.total(tool, ID));
+        List<Stacking.Source> sources = active.tool(player);
+        int radius = (int) Math.floor(Stacking.total(ID, sources));
         if (radius <= 0) {
             return;
         }
-        int interval = (int) Math.floor(loadout.total(tool, INTERVAL_ID));
+        int interval = (int) Math.floor(Stacking.total(INTERVAL_ID, sources));
         // One run per 20 ticks, so the server tick / 20 counts seconds without a shared counter.
         long seconds = plugin.getServer().getCurrentTick() / 20;
         if (seconds % (interval > 0 ? interval : intervalSeconds) != 0) {
             return;
         }
-        List<Block> shown = scan(player, tool, radius);
+        List<Block> shown = scan(player, radius);
         if (!shown.isEmpty()) {
             plugin.getServer().getPluginManager().callEvent(new OreRevealEvent(player, shown, glowSeconds * 20));
         }
     }
 
     /** The natural blocks within {@code radius} of the player that drop a Find when the player digs them. */
-    List<Block> scan(Player player, ItemStack tool, int radius) {
+    List<Block> scan(Player player, int radius) {
         World world = player.getWorld();
         Block center = player.getLocation().getBlock();
-        double multiplier = finds.findChance().multiplier(player, tool);
+        double multiplier = finds.findChance().multiplier(player);
         List<Block> result = new ArrayList<>();
         for (Shapes.Offset offset : Shapes.sphere(radius, Shapes.NO_CAP)) {
             if (!world.isChunkLoaded((center.getX() + offset.x()) >> 4, (center.getZ() + offset.z()) >> 4)) {

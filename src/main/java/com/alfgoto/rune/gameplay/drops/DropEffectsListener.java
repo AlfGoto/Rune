@@ -4,7 +4,7 @@ import com.alfgoto.rune.gameplay.drops.DropRules.Mode;
 import com.alfgoto.rune.gameplay.drops.DropRules.Stack;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.DoubleSupplier;
@@ -22,29 +22,29 @@ import org.bukkit.inventory.ItemStack;
 
 /**
  * Applies Fortune, Smelt and Silk Touch to the drops of a block a player breaks with a Rune Tool. The rules are in
- * {@link DropRules}; the Runes installed on the tool are read with {@link ToolLoadout#sources}.
+ * {@link DropRules}; the Runes installed on the tool are read with {@link ActiveEffects#tool}.
  */
 public final class DropEffectsListener implements Listener, DropPipeline.Step {
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
     private final Smelting smelting;
     private final DoubleSupplier random;
     /** True for a Custom Block (ADR 0006): it makes its own drops, so Silk Touch leaves it alone. */
     private final Predicate<Block> customBlock;
 
-    public DropEffectsListener(ItemRegistry items, ToolLoadout loadout, Smelting smelting, DoubleSupplier random) {
-        this(items, loadout, smelting, random, block -> false);
+    public DropEffectsListener(ItemRegistry items, ActiveEffects active, Smelting smelting, DoubleSupplier random) {
+        this(items, active, smelting, random, block -> false);
     }
 
     public DropEffectsListener(
             ItemRegistry items,
-            ToolLoadout loadout,
+            ActiveEffects active,
             Smelting smelting,
             DoubleSupplier random,
             Predicate<Block> customBlock) {
         this.items = items;
-        this.loadout = loadout;
+        this.active = active;
         this.smelting = smelting;
         this.random = random;
         this.customBlock = customBlock;
@@ -63,7 +63,7 @@ public final class DropEffectsListener implements Listener, DropPipeline.Step {
         if (!context.origin().mayMultiply()) {
             return;
         }
-        List<Stacking.Source> sources = loadout.sources(tool, event.getPlayer());
+        List<Stacking.Source> sources = active.tool(event.getPlayer());
         switch (DropRules.mode(sources)) {
             case UNCHANGED -> {}
             case SILK -> {} // handled in onBreak
@@ -80,7 +80,7 @@ public final class DropEffectsListener implements Listener, DropPipeline.Step {
     public void onBreak(BlockBreakEvent event) {
         ItemStack tool = event.getPlayer().getInventory().getItemInMainHand();
         if (items.of(tool).isEmpty() || customBlock.test(event.getBlock())
-                || DropRules.mode(loadout.sources(tool, event.getPlayer())) != Mode.SILK) {
+                || DropRules.mode(active.tool(event.getPlayer())) != Mode.SILK) {
             return;
         }
         ItemStack silkTool = tool.clone();

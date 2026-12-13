@@ -88,8 +88,8 @@ public final class FindEngine {
             return; // placed, fluid-made or not mature: never a Find
         }
         double area = areaBreak ? settings.area() : 1;
-        double multiplier = player == null ? 1 : findChance.multiplier(player, tool);
-        double triple = player == null ? 0 : findChance.tripleChance(player, tool);
+        double multiplier = player == null ? 1 : findChance.multiplier(player);
+        double triple = player == null ? 0 : findChance.tripleChance(player);
         boolean thundering = at.getWorld().isThundering();
         for (FindDef def : candidates) {
             if (def.thunderstorm() && !thundering) {

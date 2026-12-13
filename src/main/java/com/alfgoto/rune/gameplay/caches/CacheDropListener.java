@@ -6,7 +6,7 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
 import com.alfgoto.rune.gameplay.jobs.JobLevelListener;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.text.Rarity;
 import com.alfgoto.rune.text.Text;
 import java.util.UUID;
@@ -33,15 +33,15 @@ final class CacheDropListener implements Listener, JobLevelListener {
     private final CacheDrops rules;
     private final DoubleSupplier random;
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
 
     CacheDropListener(
-            Caches caches, CacheDrops rules, DoubleSupplier random, ItemRegistry items, ToolLoadout loadout) {
+            Caches caches, CacheDrops rules, DoubleSupplier random, ItemRegistry items, ActiveEffects active) {
         this.caches = caches;
         this.rules = rules;
         this.random = random;
         this.items = items;
-        this.loadout = loadout;
+        this.active = active;
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -63,7 +63,7 @@ final class CacheDropListener implements Listener, JobLevelListener {
         if (tool == null || items.of(tool).isEmpty()) {
             return 0;
         }
-        return Stacking.total(CACHE_HUNTER, loadout.sources(tool, event.player()));
+        return Stacking.total(CACHE_HUNTER, active.tool(event.player()));
     }
 
     @Override

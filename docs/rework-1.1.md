@@ -368,6 +368,7 @@ Not adopted: a full-moon bonus to the Danger Level (proposed, not chosen).
 
 ### D44. Broken armor gives no effects (audit Q2, 2026-12-12)
 - A Broken Rune Armor piece gives **no Rune and no Trait effects** (and no protection), like a Broken tool. It keeps its Runes.
+- Built for **tools** (F4): `ActiveEffects.tool` is empty for a Broken tool, so a Broken tool gives no Drop, Woodcutting, Detection, Speed or Find Rune. `DarknessRepair` still reads `ToolLoadout`, so it repairs a Broken tool.
 
 ### D45. Effects are named values (audit Q3, 2026-12-12) ***(built)***
 - **Passive Runes and Traits are named values** (effect id + value per Rank) read by the system that needs them (drops, speed, protection…).

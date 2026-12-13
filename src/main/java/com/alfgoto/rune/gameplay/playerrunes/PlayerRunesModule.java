@@ -33,7 +33,6 @@ public final class PlayerRunesModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         ActiveEffects active = ctx.get(ActiveEffects.class);
-        PlayerEffects effects = ctx.provide(PlayerEffects.class, new PlayerEffects(active));
         Heartbeat heartbeat = ctx.get(Heartbeat.class);
 
         attributes = new AttributeRunes(ctx.plugin(), active);
@@ -41,7 +40,7 @@ public final class PlayerRunesModule implements RuneModule {
         heartbeat.every(PERIOD_TICKS, (player, e) -> attributes.apply(player));
 
         AegisRune.Settings.from(ctx.config()).ifPresentOrElse(settings -> {
-            aegis = new AegisRune(ctx.plugin(), effects, settings);
+            aegis = new AegisRune(ctx.plugin(), active, settings);
             ctx.listen(aegis);
             heartbeat.every(PERIOD_TICKS, (player, e) -> aegis.tick(player, PERIOD_TICKS));
         }, () -> ctx.logger().severe("Config 'runes.aegis' needs base, per-rank, delay-base, delay-per-rank and delay-min numbers. Aegis does nothing."));
@@ -50,7 +49,7 @@ public final class PlayerRunesModule implements RuneModule {
 
         double upward = ctx.config().runeNumber("double_jump", "upward").orElseThrow();
         double boost = ctx.config().runeNumber("double_jump", "horizontal-boost").orElseThrow();
-        doubleJump = new DoubleJump(ctx.plugin(), effects, upward, boost);
+        doubleJump = new DoubleJump(ctx.plugin(), active, upward, boost);
         ctx.listen(doubleJump);
         heartbeat.every(PERIOD_TICKS, (player, e) -> doubleJump.tick(player, player.isOnGround()));
     }

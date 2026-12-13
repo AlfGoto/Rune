@@ -2,7 +2,8 @@ package com.alfgoto.rune.gameplay.woodcutting;
 
 import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import org.bukkit.Location;
 import org.bukkit.Tag;
 import org.bukkit.attribute.Attribute;
@@ -32,13 +33,13 @@ final class CanopyListener implements Listener {
 
     private final Plugin plugin;
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
     private final AttributeLayers layers;
 
-    CanopyListener(Plugin plugin, ItemRegistry items, ToolLoadout loadout) {
+    CanopyListener(Plugin plugin, ItemRegistry items, ActiveEffects active) {
         this.plugin = plugin;
         this.items = items;
-        this.loadout = loadout;
+        this.active = active;
         this.layers = new AttributeLayers(plugin);
     }
 
@@ -48,13 +49,13 @@ final class CanopyListener implements Listener {
             return;
         }
         Player player = event.getPlayer();
-        refresh(player, player.getInventory().getItemInMainHand(), event.getTo());
+        refresh(player, event.getTo());
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onHeld(PlayerItemHeldEvent event) {
-        Player player = event.getPlayer();
-        refresh(player, player.getInventory().getItem(event.getNewSlot()), player.getLocation());
+        // The held slot changes after this event: refresh one tick later, when the new tool is in the main hand.
+        later(event.getPlayer());
     }
 
     // The axe can leave the main hand without a held-slot change. Refresh one tick later, once the item moved.
@@ -78,17 +79,18 @@ final class CanopyListener implements Listener {
     private void later(Player player) {
         plugin.getServer().getScheduler().runTask(plugin, () -> {
             if (player.isOnline()) {
-                refresh(player, player.getInventory().getItemInMainHand(), player.getLocation());
+                refresh(player, player.getLocation());
             }
         });
     }
 
-    private void refresh(Player player, ItemStack tool, Location at) {
+    private void refresh(Player player, Location at) {
+        ItemStack tool = player.getInventory().getItemInMainHand();
         double percent = 0;
         if (tool != null && items.of(tool).isPresent()) {
             Block below = at.getBlock().getRelative(BlockFace.DOWN);
             if (Tag.LEAVES.isTagged(below.getType()) || Tag.LOGS.isTagged(below.getType())) {
-                percent = Math.max(0, loadout.total(tool, LeafRules.CANOPY_STRIDE));
+                percent = Math.max(0, Stacking.total(LeafRules.CANOPY_STRIDE, active.tool(player)));
             }
         }
         layers.set(
