@@ -21,6 +21,7 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content �
 | A cooldown | `CooldownService.start(player, key, seconds)` / `remaining` / `blocked`. Key = Rune id or `trait:<id>`. Recharge is applied for you. Cooldown from the **end** of an effect: `startAfter(player, key, effectSeconds, cooldownSeconds)` at the start, then `start` at the real end (Worm Form) | A `Map<UUID, Long>` |
 | Something every N ticks per player | `Heartbeat.every(ticks, phase, (player, effects) -> …)`. Use `phase` to spread work (Zap: 0/5/10/15) | `runTaskTimer` |
 | Change speed, scale, step height… for a while | `AttributeLayers.set / clear(owner, attribute, effectId)` (layers compose) | `new AttributeModifier` in a feature |
+| The Danger Level of a spot (mob boost, mob types) | `ctx.get(DangerLevel.class).at(location)` (`gameplay.danger`); numbers in `config/danger.yml`; rule in `docs/danger.md` | Your own distance / night maths |
 | Blocks in an area | `Shapes.square / disc / box / cylinder / sphere / cube / line / cone(…, cap)` (`foundations.area`) | Nested `for x / y / z` loops |
 | The player's **Allay** (spawn / follow / protect) | `AllayService` (`gameplay.allay`), driven by `ActiveEffectsChangedEvent`; an Allay Rune = `RuneSpec….look(RuneLook.ALLAY)`. `docs/allay.md` | Spawning an Allay yourself, a second Allay |
 | Dash towards a block | `Dash` (`gameplay.area`) | Your own velocity code |
