@@ -25,6 +25,7 @@ final class EffectPresets {
         presets.put("tree_dash", event -> dash(event, Sound.ENTITY_PLAYER_ATTACK_SWEEP, Particle.HAPPY_VILLAGER));
         presets.put("plow", EffectPresets::plow);
         presets.put("allay_miner", EffectPresets::allayMiner);
+        presets.put("allay_guardian", EffectPresets::zap);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 12, 3, 3));
         presets.put("harvest_moon", event -> harvest(event, 0.6f, 16, event.radius() / 3.0, event.radius() / 3.0));
     }
@@ -70,6 +71,31 @@ final class EffectPresets {
         for (var block : event.blocks()) {
             world.spawnParticle(Particle.CRIT, block.getLocation().add(0.5, 0.5, 0.5), 8, 0.3, 0.3, 0.3, 0.2);
         }
+    }
+
+    /** Zap: a bright arc of sparks from the center (the Allay) to the hit mob, a crackle and a burst on it. */
+    private static void zap(EffectUsedEvent event) {
+        if (event.blocks().isEmpty()) {
+            return;
+        }
+        Location from = event.center();
+        World world = from.getWorld();
+        Location to = event.blocks().get(0).getLocation().add(0.5, 1.0, 0.5);
+        var step = to.toVector().subtract(from.toVector());
+        int points = (int) Math.max(4, step.length() * 4);
+        step.multiply(1.0 / points);
+        Location at = from.clone();
+        for (int i = 0; i <= points; i++) {
+            world.spawnParticle(Particle.ELECTRIC_SPARK, at, 2, 0.08, 0.08, 0.08, 0);
+            if (i % 3 == 0) {
+                world.spawnParticle(Particle.END_ROD, at, 1, 0, 0, 0, 0);
+            }
+            at.add(step);
+        }
+        world.spawnParticle(Particle.ELECTRIC_SPARK, to, 25, 0.4, 0.5, 0.4, 0.3);
+        world.spawnParticle(Particle.CRIT, to, 10, 0.3, 0.5, 0.3, 0.3);
+        world.playSound(from, Sound.ENTITY_ALLAY_ITEM_GIVEN, 1f, 1.8f);
+        world.playSound(to, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.4f, 2f);
     }
 
     /** Blast Mine / Great Blast: one explosion puff at the mined block. */

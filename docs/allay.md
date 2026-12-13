@@ -25,7 +25,7 @@ Code: `gameplay.allay.AllayService` (see `docs/architecture.md`). Numbers: `conf
 | Rune | Job | What the Allay does |
 |---|---|---|
 | Allay Collector | general | Gives you every block or mob drop within X blocks of it (never thrown items) |
-| Allay Guardian | general | Zaps hostile mobs near it, several per volley at higher Ranks |
+| Allay Guardian ***(built)*** | general | Zaps hostile mobs near it, several per volley at higher Ranks |
 | Allay Prospector | Mining | Flies to nearby ores and outlines them through walls |
 | Allay Miner ***(built)*** | Mining | Every 5 s, mines X exposed ores near you |
 | Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds |
@@ -90,3 +90,13 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - Look: `allay_miner` preset in `EffectPresets` (sparks, crit particles, Allay sound).
 - Small decisions: Rare, radius 8, 5 Ranks.
 - **Missing:** its own item texture. It shows the Ore Sense model until a design ticket gives the Allay Rune look.
+
+## Allay Guardian (D35)
+
+- Epic, fits the player and every armor piece. Rank 1-5 = **Rank mobs per volley**. Config `runes.allay_guardian`.
+- Every `interval-ticks` (30 = 1.5 s, via `Heartbeat`), the Allay zaps the Rank nearest **hostile mobs** within `radius` (10) of **it**, `damage` (6 = 3 hearts) each, as the player. Never players or passive mobs.
+- It zaps from where it is (no trip). Needs the Allay to exist.
+- Look: `allay_guardian` preset in `EffectPresets`: a line of electric sparks and end-rod points from the Allay to each mob, a crackle and a burst on the mob.
+- Targets come from `ZapTargets` (`gameplay.zap`): built here because no Zap code existed yet. The Zap Armor Rune (D19) should reuse it.
+- Small decisions: Epic, radius 10, damage 6, 30 ticks, 5 Ranks (strong, D35: raise if weak).
+- **Missing:** its own item texture (shows the Ore Sense model, like Allay Miner).
