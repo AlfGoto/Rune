@@ -5,21 +5,16 @@ import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
-import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.effects.Effect;
-import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
-import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
-import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.runes.Fit;
-import com.alfgoto.rune.gameplay.runes.Rune;
-import com.alfgoto.rune.gameplay.runes.RuneRegistry;
+import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
@@ -33,7 +28,6 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
@@ -92,61 +86,43 @@ public final class GreatDigModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        var config = ctx.config();
-        var base = config.runeNumber(ID, "base");
-        var perRank = config.runeNumber(ID, "per-rank");
-        var maxRank = config.runeNumber(ID, "max-rank");
-        var cooldown = config.runeNumber(ID, "cooldown");
-        var cooldownPerRank = config.runeNumber(ID, "cooldown-per-rank");
-        var reach = config.runeNumber(ID, "reach");
-        if (base.isEmpty()
-                || perRank.isEmpty()
-                || maxRank.isEmpty()
-                || cooldown.isEmpty()
-                || cooldownPerRank.isEmpty()
-                || reach.isEmpty()) {
-            ctx.logger().severe("Config 'runes." + ID + "' needs base, per-rank, max-rank, cooldown,"
-                    + " cooldown-per-rank and reach numbers. Rune '" + ID + "' is not registered.");
-            return;
-        }
+        RuneSpec.configured(ctx, ID)
+                .rarity(Rarity.LEGENDARY)
+                .fits(Set.of(Fit.SHOVEL))
+                .job(CoreJobs.EXCAVATION)
+                .require("reach", "cooldown-per-rank")
+                .active(() -> effect(ctx))
+                .register();
+    }
+
+    private static Effect<RuneClickEvent> effect(RuneContext ctx) {
+        var reach = ctx.config().runeNumber(ID, "reach");
         ItemRegistry items = ctx.get(ItemRegistry.class);
         BlockBreaker multiBreak = ctx.get(BlockBreaker.class);
         var isBroken = ctx.get(BrokenToolListener.class);
         // `when` checks there is a target; `does` looks again (same click, same eye) and digs the sphere.
-        Effect<RuneClickEvent> effect = ctx.get(EffectRegistry.class)
-                .register(Effect.builder(ID, EffectTriggers.CLICK)
-                        .when(context -> {
-                            if (lookedAt(context.player(), reach.getAsDouble()) != null) {
-                                return true;
-                            }
-                            context.player()
-                                    .sendActionBar(Component.translatable(
-                                                    "rune.feedback.great_dig_none",
-                                                    "Look at a block to dig within %s blocks",
-                                                    Component.text((int) reach.getAsDouble()))
-                                            .color(NamedTextColor.RED));
-                            return false;
-                        })
-                        .does(context -> {
-                            Block target = lookedAt(context.player(), reach.getAsDouble());
-                            if (target != null) {
-                                announce(context.player(), target, (int) context.value());
-                                multiBreak.breakAll(
-                                        context.player(),
-                                        sphere(target, (int) context.value()),
-                                        tool -> items.of(tool).isPresent() && !isBroken.isBroken(tool));
-                            }
-                        }));
-        // Model: assets/rune/items/great_dig.json, layered with the Rank (docs/art-direction.md, "Runes").
-        ctx.get(RuneRegistry.class)
-                .register(Rune.active(
-                        new RuneItem(ID, Rarity.LEGENDARY, Material.PAPER, ID),
-                        effect.with(
-                                base.getAsDouble(),
-                                perRank.getAsDouble(),
-                                (int) Math.max(1, maxRank.getAsDouble())),
-                        Set.of(Fit.SHOVEL),
-                        CoreJobs.EXCAVATION,
-                        RankValues.of(cooldown.getAsDouble(), cooldownPerRank.getAsDouble())));
+        return Effect.builder(ID, EffectTriggers.CLICK)
+                .when(context -> {
+                    if (lookedAt(context.player(), reach.getAsDouble()) != null) {
+                        return true;
+                    }
+                    context.player()
+                            .sendActionBar(Component.translatable(
+                                            "rune.feedback.great_dig_none",
+                                            "Look at a block to dig within %s blocks",
+                                            Component.text((int) reach.getAsDouble()))
+                                    .color(NamedTextColor.RED));
+                    return false;
+                })
+                .does(context -> {
+                    Block target = lookedAt(context.player(), reach.getAsDouble());
+                    if (target != null) {
+                        announce(context.player(), target, (int) context.value());
+                        multiBreak.breakAll(
+                                context.player(),
+                                sphere(target, (int) context.value()),
+                                tool -> items.of(tool).isPresent() && !isBroken.isBroken(tool));
+                    }
+                });
     }
 }

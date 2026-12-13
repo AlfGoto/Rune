@@ -1,17 +1,23 @@
 package com.alfgoto.rune.gameplay.runes;
 
 import com.alfgoto.rune.foundations.module.RuneContext;
+import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectRegistry;
 import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.items.RuneItem;
+import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.text.Rarity;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.Set;
+import java.util.function.IntToDoubleFunction;
+import java.util.function.Supplier;
 import org.bukkit.Material;
 import org.jspecify.annotations.Nullable;
 
@@ -20,8 +26,8 @@ import org.jspecify.annotations.Nullable;
  * optional), registers the Effect and the Rune, and checks the config once. A missing number logs one error and
  * the Rune is not registered.
  *
- * <p>Passive Runes are named values (D45): the system that needs the value reads it by the effect id. Active
- * Runes will be added when they migrate.
+ * <p>Passive Runes are named values (D45): the system that needs the value reads it by the effect id. An Active
+ * Rune ({@link #active}) keeps its Trigger and Conditions: the module builds the Effect, the spec reads the numbers.
  *
  * <pre>{@code
  * RuneSpec.configured(ctx, "fortune").rarity(Rarity.UNCOMMON).fits(diggers).register();
@@ -39,11 +45,20 @@ public final class RuneSpec {
     private final List<String> describeKeys = new ArrayList<>();
     private @Nullable Long capacityCost;
     private RuneLook look = RuneLook.STANDARD;
+    private String model;
+    private @Nullable Job job;
+    private @Nullable RankValues fixedValues;
+    private int rankValueCap;
+    private final List<String> requiredKeys = new ArrayList<>();
+    private final Map<String, IntToDoubleFunction> describeFunctions = new LinkedHashMap<>();
+    private @Nullable Supplier<Effect<RuneClickEvent>> activeEffect;
+    private @Nullable RankValues fixedCooldown;
 
     private RuneSpec(RuneContext ctx, String id) {
         this.ctx = Objects.requireNonNull(ctx, "ctx");
         this.id = Objects.requireNonNull(id, "id");
         this.effectId = id;
+        this.model = id;
     }
 
     /** Starts a Rune whose numbers are in config {@code runes.<id>}. The model is the Rune id. */
@@ -91,6 +106,61 @@ public final class RuneSpec {
         return this;
     }
 
+    /** The Job of the Rune: a Rune Cache dropped by that Job leans towards it. */
+    public RuneSpec job(Job job) {
+        this.job = Objects.requireNonNull(job, "job");
+        return this;
+    }
+
+    /** The item model when it is not the Rune id (a test Rune sharing a model). */
+    public RuneSpec model(String model) {
+        this.model = Objects.requireNonNull(model, "model");
+        return this;
+    }
+
+    /** Values that are not in {@code runes.<id>} (a test Rune, or numbers under another config path). */
+    public RuneSpec values(RankValues values) {
+        this.fixedValues = Objects.requireNonNull(values, "values");
+        return this;
+    }
+
+    /**
+     * The value is the Rank itself (1, 2, 3...). The Max Rank is config {@code max-rank}, at most {@code cap}
+     * (and {@code cap} when it is optional and missing).
+     */
+    public RuneSpec valueIsRank(int cap) {
+        this.rankValueCap = cap;
+        return this;
+    }
+
+    /** Config numbers the Effect or listener reads itself: checked with the others, not shown in the description. */
+    public RuneSpec require(String... configKeys) {
+        requiredKeys.addAll(List.of(configKeys));
+        return this;
+    }
+
+    /** An extra description value that is not linear in the Rank (a width, a size). */
+    public RuneSpec describe(String name, IntToDoubleFunction valueAtRank) {
+        describeFunctions.put(name, Objects.requireNonNull(valueAtRank, "valueAtRank"));
+        return this;
+    }
+
+    /**
+     * Makes it an Active Rune. {@code effect} builds the click Effect (it is called once, after the config is
+     * checked, so it can read the numbers). The cooldown is config {@code cooldown} plus optional
+     * {@code cooldown-per-rank}, unless {@link #cooldown} is set.
+     */
+    public RuneSpec active(Supplier<Effect<RuneClickEvent>> effect) {
+        this.activeEffect = Objects.requireNonNull(effect, "effect");
+        return this;
+    }
+
+    /** A cooldown that is not in config (a test Rune, or none at all). */
+    public RuneSpec cooldown(RankValues cooldown) {
+        this.fixedCooldown = Objects.requireNonNull(cooldown, "cooldown");
+        return this;
+    }
+
     /** The look of the Rune (D36 hook). */
     public RuneSpec look(RuneLook look) {
         this.look = Objects.requireNonNull(look, "look");
@@ -102,27 +172,51 @@ public final class RuneSpec {
         Rarity rarity = Objects.requireNonNull(this.rarity, "rarity of " + id);
         Set<Fit> fits = Objects.requireNonNull(this.fits, "fits of " + id);
         var config = ctx.config();
-        OptionalDouble base = config.runeNumber(id, "base");
-        OptionalDouble second = config.runeNumber(id, ratio ? "ratio" : "per-rank");
+        boolean fromConfig = fixedValues == null;
+        boolean configCooldown = activeEffect != null && fixedCooldown == null;
+        OptionalDouble base = fromConfig && rankValueCap == 0 ? config.runeNumber(id, "base") : OptionalDouble.of(0);
+        OptionalDouble second = fromConfig && rankValueCap == 0
+                ? config.runeNumber(id, ratio ? "ratio" : "per-rank")
+                : OptionalDouble.of(1);
         OptionalDouble maxRank = config.runeNumber(id, "max-rank");
-        List<String> missingDescribe = describeKeys.stream()
-                .filter(key -> config.runeNumber(id, key).isEmpty())
-                .toList();
-        boolean bad = base.isEmpty()
-                || second.isEmpty()
-                || (ratio && second.getAsDouble() <= 0)
-                || (maxRankRequired && maxRank.isEmpty())
-                || !missingDescribe.isEmpty();
-        if (bad) {
-            ctx.logger().severe("Config 'runes." + id + "' needs base, " + (ratio ? "ratio (above 0)" : "per-rank")
-                    + (maxRankRequired ? ", max-rank" : "")
-                    + (missingDescribe.isEmpty() ? "" : ", " + String.join(", ", missingDescribe))
+        List<String> missing = new ArrayList<>();
+        if (fromConfig && rankValueCap == 0) {
+            if (base.isEmpty()) {
+                missing.add("base");
+            }
+            if (second.isEmpty() || (ratio && second.getAsDouble() <= 0)) {
+                missing.add(ratio ? "ratio (above 0)" : "per-rank");
+            }
+        }
+        if (fromConfig && maxRankRequired && maxRank.isEmpty()) {
+            missing.add("max-rank");
+        }
+        if (configCooldown && config.runeNumber(id, "cooldown").isEmpty()) {
+            missing.add("cooldown");
+        }
+        for (String key : describeKeys) {
+            if (config.runeNumber(id, key).isEmpty()) {
+                missing.add(key);
+            }
+        }
+        for (String key : requiredKeys) {
+            if (config.runeNumber(id, key).isEmpty()) {
+                missing.add(key);
+            }
+        }
+        if (!missing.isEmpty()) {
+            ctx.logger().severe("Config 'runes." + id + "' needs " + String.join(", ", missing)
                     + " numbers. Rune '" + id + "' is not registered.");
             return Optional.empty();
         }
 
         RankValues values;
-        if (maxRank.isPresent()) {
+        if (!fromConfig) {
+            values = fixedValues;
+        } else if (rankValueCap > 0) {
+            int max = maxRank.isPresent() ? (int) Math.max(1, Math.min(rankValueCap, maxRank.getAsDouble())) : rankValueCap;
+            values = RankValues.of(1, 1, max);
+        } else if (maxRank.isPresent()) {
             int max = (int) Math.max(1, maxRank.getAsDouble());
             values = ratio
                     ? RankValues.multiplied(base.getAsDouble(), second.getAsDouble(), max)
@@ -132,12 +226,26 @@ public final class RuneSpec {
         }
 
         EffectRegistry effects = ctx.get(EffectRegistry.class);
-        RuneItem item = new RuneItem(id, rarity, Material.PAPER, id);
-        Rune rune = new Rune(item, effects.register(Effect.named(effectId)).with(values), fits, null);
+        RuneItem item = new RuneItem(id, rarity, Material.PAPER, model);
+        Rune rune;
+        if (activeEffect != null) {
+            RankValues cooldown = fixedCooldown;
+            if (cooldown == null) {
+                double cooldownBase = config.runeNumber(id, "cooldown").getAsDouble();
+                double cooldownGrowth = config.runeNumber(id, "cooldown-per-rank").orElse(0);
+                cooldown = values.maxRank().isPresent()
+                        ? RankValues.of(cooldownBase, cooldownGrowth, values.maxRank().getAsInt())
+                        : RankValues.of(cooldownBase, cooldownGrowth);
+            }
+            rune = Rune.active(item, effects.register(activeEffect.get()).with(values), fits, job, cooldown);
+        } else {
+            rune = new Rune(item, effects.register(Effect.named(effectId)).with(values), fits, job);
+        }
         // Extra numbers the description uses (a radius, a duration), read from the same config section.
         for (String key : describeKeys) {
             rune.withDescriptionValue(key, RankValues.of(config.runeNumber(id, key).getAsDouble(), 0));
         }
+        describeFunctions.forEach(rune::withDescriptionValue);
         if (capacityCost != null) {
             rune.withCapacityCost(capacityCost);
         }
