@@ -17,6 +17,13 @@ custom-blocks:
     harvest-tier: iron
     # Mining XP (ancient debris gives 60)
     xp: 80
+    # World generation: new chunks only, in deepslate only. Y -41 and lower = below Y -40.
+    vein-min-y: -64
+    vein-max-y: -41
+    # Chance that a chunk gets one vein (0.04 = about 1 vein per 25 chunks)
+    vein-chance: 0.04
+    vein-min-size: 2
+    vein-max-size: 4
   tungsten_smelting:
     # Raw tungsten -> tungsten ingot (furnace and blast furnace)
     xp: 0.7

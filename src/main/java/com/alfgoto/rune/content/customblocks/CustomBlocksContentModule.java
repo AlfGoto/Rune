@@ -10,6 +10,8 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.customblocks.CropRules;
 import com.alfgoto.rune.gameplay.customblocks.CustomBlockRules;
 import com.alfgoto.rune.gameplay.customblocks.CustomBlockRulesModule;
+import com.alfgoto.rune.gameplay.customblocks.OreVein;
+import com.alfgoto.rune.gameplay.customblocks.OreVeins;
 import com.alfgoto.rune.gameplay.customblocks.SolidRules;
 import com.alfgoto.rune.gameplay.items.HarvestTier;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -24,6 +26,7 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.logging.Logger;
 import org.bukkit.Material;
+import org.bukkit.World;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.MemoryConfiguration;
 
@@ -88,10 +91,24 @@ public final class CustomBlocksContentModule implements RuneModule {
                 true));
         actions.registerCustom("tungsten_ore", new BlockAction(CoreJobs.MINING, tungsten.positive("xp", 80)));
         // Raw tungsten is what it drops (TungstenItemsModule); the ore item only places it back.
-        // No world generation (Alfred, 2026-12-05): tungsten only proves that Custom ores work. OreVeins can
-        // generate a solid in new chunks when an ore needs it.
+        // World generation (D14 part 2): deepslate only, below Y -40, really rare. New chunks only.
+        ctx.get(OreVeins.class).add(tungstenVein(tungsten));
 
         CustomBlockRulesModule.registerOres(blocks, rules);
+    }
+
+    /** The tungsten vein: deepslate only, from the world floor up to vein-max-y (-41 by default). */
+    static OreVein tungstenVein(Numbers tungsten) {
+        int minSize = tungsten.whole("vein-min-size", 2, 1, 64);
+        return new OreVein(
+                "tungsten_ore",
+                World.Environment.NORMAL,
+                Set.of(Material.DEEPSLATE),
+                tungsten.whole("vein-min-y", -64, -64, -41),
+                tungsten.whole("vein-max-y", -41, -64, -41),
+                tungsten.chance("vein-chance", 0.04),
+                minSize,
+                tungsten.whole("vein-max-size", 4, minSize, 64));
     }
 
     private static HarvestTier tier(String name, Logger logger) {
@@ -137,6 +154,18 @@ public final class CustomBlocksContentModule implements RuneModule {
                 return number.doubleValue();
             }
             error(key, "a number above 0", fallback);
+            return fallback;
+        }
+
+        double chance(String key, double fallback) {
+            Object value = section().get(key);
+            if (value == null) {
+                return fallback;
+            }
+            if (value instanceof Number number && number.doubleValue() > 0 && number.doubleValue() <= 1) {
+                return number.doubleValue();
+            }
+            error(key, "a number above 0 and up to 1", fallback);
             return fallback;
         }
 
