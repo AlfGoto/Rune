@@ -147,19 +147,12 @@ public final class AllayService {
 
     /** The item of the first active Allay Rune that has one, or null (then the hands stay empty). */
     private Material startingItem(Player player) {
-        for (Stacking.Source source : effects.sources(player)) {
-            Material item = source.value() > 0 ? heldByEffect.get(source.effectId()) : null;
-            if (item != null) {
-                return item;
-            }
-        }
-        for (Stacking.Source source : effects.tool(player)) {
-            Material item = source.value() > 0 ? heldByEffect.get(source.effectId()) : null;
-            if (item != null) {
-                return item;
-            }
-        }
-        return null;
+        return java.util.stream.Stream.concat(effects.sources(player).stream(), effects.tool(player).stream())
+                .filter(source -> source.value() > 0)
+                .map(source -> heldByEffect.get(source.effectId()))
+                .filter(java.util.Objects::nonNull)
+                .findFirst()
+                .orElse(null);
     }
 
     private void spawn(Player player) {
@@ -211,11 +204,6 @@ public final class AllayService {
         var equipment = allay.getEquipment();
         equipment.setItemInMainHand(item == null || item.isAir() ? null : new ItemStack(item));
         equipment.setDropChance(EquipmentSlot.HAND, 0f);
-    }
-
-    /** Ends the trip of {@code player}. The Allay keeps what it holds. */
-    private void endTrip(Player player) {
-        trips.remove(player.getUniqueId());
     }
 
     /** Removes the Allay of {@code owner} (and any marked leftover of theirs). */
@@ -286,7 +274,7 @@ public final class AllayService {
             if (sameWorld && trip(player, allay, trip, target)) {
                 return;
             }
-            endTrip(player);
+            trips.remove(player.getUniqueId());
         }
         double distance = sameWorld ? allay.getLocation().distance(target) : Double.MAX_VALUE;
         switch (AllayFollow.decide(sameWorld, distance, followDistance, maxDistance)) {
