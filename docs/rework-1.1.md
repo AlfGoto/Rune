@@ -32,12 +32,12 @@ Numbers are the line numbers of Alfred's list.
 ### C. Armor
 - ✅ **2. Armor by rarity lines** (→ D6, D7, D8), not by Job: several armor lines, each Common → Uncommon → Rare → …, each line with its own effects getting stronger with rarity. Recipes use materials of the 4 current Jobs, never all 4 at once. OK if it gets broken at the end.
 - ✅ **16. Enchantment Runes for armor** (→ D16, D17, D18) (Protection, Feather Falling…), rarer for stronger ones.
-- ✅ **17. Zap Armor Rune** (→ D19): a zap at a nearby enemy (5 blocks) every second, Rank = damage. Fits every piece; 4 pieces = 4 zaps spread over the second, each with its own Rank. Particle animation.
+- ✅ **17. Zap Armor Rune** (→ D19): a zap at a nearby enemy (8 blocks) every second, Rank = damage. Fits every piece; 4 pieces = 4 zaps spread over the second, each with its own Rank. Particle animation.
 
 ### D. New Runes and Rune ideas
 - ✅ **3. Till Rune** (→ D26): tills a big area at once; Rank raises area and cooldown?
 - ✅ **5. Worm Form Rune** (→ D24, D25; was "Earthworm") (shovel, Epic, Active, 4 Ranks): player becomes 1 block tall, double speed (Player speed Runes apply), auto-step like horses. Duration 5 / 10 / 15 s, Rank 4 = toggle. 30 s cooldown after the effect ends. Maybe invisible player + brown blocks to look like a worm. A Relic with the max effect built in? ***(partly built: the Rune, no D25 and no Relic yet)***
-- ✅ **6. No-trample Rune** (→ D27): Epic, 1 Capacity Cost, jumping on farmland never breaks crops.
+- ✅ **6. No-trample Rune** (→ D27): Epic, 1 Capacity Cost, jumping on farmland never breaks crops. ***(built)***
 - ✅ **8. Boomerang on pickaxe and shovel too** (→ D20), with Ranks for range (5 / 6 / 8 / 10, then +2 per Rank, no Max Rank). Never mines a block the tool could not harvest. Later: combo with Multishot (Archery).
 - ✅ **9. One Replant Rune** (→ D21) for trees and crops, taking saplings and seeds from the inventory (always the right ones).
 - ✅ **10. Ender chest size Player Rune** (→ D28); shrinking drops the items of the lost slots. Maybe hard.
@@ -144,11 +144,11 @@ Numbers are the line numbers of Alfred's list.
   - **Other Jobs:** Finds are rare and mostly gate the high armor and gear tiers.
 - Raw tungsten counts as a Mining material (it comes from an ore, not a random roll).
 
-### D11. Only Excavation Finds give bonus XP (Q9, 2026-12-12)
+### D11. Only Excavation Finds give bonus XP (Q9, 2026-12-12) ***(built)***
 - An **Excavation** Find gives bonus Excavation XP (amount by its Rarity: small decision). Area effects still roll Finds at ×0.25.
 - Finds of every other Job give **no** extra XP: only the item.
 - A Find never gives a Cache roll.
-- (2026-12-13) The Excavation bonus XP existed but was **off** in `config/finds.yml`: Alfred confirmed it must be **on**.
+- (2026-12-13) The Excavation bonus XP is now **on** in `config/finds.yml` (`bonus-xp: true`); other Jobs stay off.
 
 ### D12. Farming Finds = golden seeds (Q10, 2026-12-12) ***(built)***
 - For now, **each seed crop** has one Find: a **golden seed** that cannot be planted (wheat, beetroot, pumpkin, melon, torchflower, pitcher). It is a rare crafting ingredient.
@@ -193,7 +193,7 @@ Numbers are the line numbers of Alfred's list.
 ### D18. Armor enchantment Runes (Q15, 2026-12-12)
 | Rune | Fits | Rarity |
 |---|---|---|
-| Protection | any armor piece | Common |
+| Protection *(built: Max Rank 5, 4% per Rank, adds to the typed ones, one 80% cap per damage type)* | any armor piece | Common |
 | Fire / Blast / Projectile Protection *(built)* | any armor piece | Uncommon |
 | Unbreaking (existing, tools) | + every armor piece | Uncommon |
 | Respiration | helmet | Uncommon |
@@ -208,9 +208,12 @@ Numbers are the line numbers of Alfred's list.
 - **Rule (Alfred):** a Rune that fits **only one piece** is **less common and scales less**; a Rune that fits many places (Unbreaking, Protection) is more common. Exact numbers and Max Ranks = small decisions.
 - Mending already fits armor.
 
-### D19. Zap Rune (Q16, 2026-12-12)
+### D19. Zap Rune (Q16, 2026-12-12) ***(built)***
+- **Built:** Max Rank 4, damage = Rank x 2 (one heart per Rank), range 8, nearest hostile mob (Enemy, or any mob targeting the player). 4 Heartbeat subscriptions, phases 0 / 5 / 10 / 15 (head, chest, legs, feet). Look: zap preset (spark arc + crackle). Logo comes with the design ticket.
+- **Decided:** FR name is **Éclair** (EN: Zap).
+- **Decided:** zaps ignore walls (no line-of-sight check).
 - Armor Rune, **Rare**, fits **every armor piece**. Rank raises the damage.
-- Each second, a zap hits **one hostile mob** (or a mob attacking the player) within **5 blocks**. Never players, never passive animals.
+- Each second, a zap hits **one hostile mob** (or a mob attacking the player) within **8 blocks**. Never players, never passive animals.
 - **Exception to Stacking:** Zap on several pieces does **not** add up. **Each piece fires its own zap with its own Rank**, offset in time: 4 pieces = a zap every 0.25 s (e.g. three Rank 4 and one Rank 1 = three strong zaps, one weak).
 - Particle animation for the zap (an arc from the player to the target): small decision, but must look good (item 18).
 
@@ -251,7 +254,7 @@ Numbers are the line numbers of Alfred's list.
 - Area: 3×3 → 5×5 → 7×7 → 9×9. **Cooldown fixed and short (~3 s)**, it does not grow with Rank.
 - Follows "sneaking = plain tool" (no fire while sneaking).
 
-### D27. Light Step and Capacity Cost overrides (Q23, 2026-12-12) ***(built: mechanism only, Light Step not built)***
+### D27. Light Step and Capacity Cost overrides (Q23, 2026-12-12) ***(built)***
 - **Light Step** (FR: Pas léger): boots Armor Rune, **Epic**, Max Rank 1. Jumping or landing on farmland never tramples it.
 - **Capacity Cost override:** a Rune can set its own Capacity Cost instead of "Rarity base + 1 per Rank". Light Step costs **1**. Use it only for pure utility Runes that are not strong (Alfred: "just really useful for a farmer").
 
@@ -307,7 +310,7 @@ Numbers are the line numbers of Alfred's list.
 | Rune | Job | What the Allay does |
 |---|---|---|
 | Allay Collector | general | Gives you every drop within X blocks of the Allay: **block and mob drops only, never items a player threw** |
-| Allay Guardian | general | Zaps hostile mobs near it, several per volley at higher Ranks |
+| Allay Guardian | general | Zaps hostile mobs near it, several per volley at higher Ranks ***(built)*** |
 | Allay Prospector | Mining | Flies to nearby ores and outlines them through walls |
 | Allay Miner | Mining | **Every 5 s, mines X exposed ores** (ores touching air) near you |
 | Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds (drops collected) |
@@ -348,7 +351,7 @@ Numbers are the line numbers of Alfred's list.
 ### D41. Polish items decided as Alfred wrote them (2026-12-12)
 - **27, 30:** answered (facts above). Fallen sand giving 0 XP is the #324 rule, not a bug.
 - **29** *(built)*: a Broken item shows **Broken on the first line** of its tooltip (red). `ItemRenderer` adds it; redrawn when the tool breaks and on the anvil result.
-- **34:** shorter tooltips: no "Right-click to use", no repetition, concise texts; **remove Rune slots and Capacity from Rune Tool and Rune Armor tooltips** (they show in the loadout menu). Keep every text within its width.
+- **34** *(built)*: shorter tooltips: no "Right-click to use", no repetition, concise texts; **remove Rune slots and Capacity from Rune Tool and Rune Armor tooltips** (they show in the loadout menu). Keep every text within its width.
 - **25** *(partly built: recipes and Runes only; items and Blueprints not yet)*: test items and test recipes never show in the recipe book.
   - One shared rule: `TestContent.isTest(id)` (an id starting with `test_`) for Runes, items, recipes and Blueprints.
   - **"Has a drop source" = "not a test Rune"** today: every other Rune is in the Cache and Quest pools by Rarity. `RuneRegistry.obtainable()` is the one place to change if a Rune without a drop source appears.

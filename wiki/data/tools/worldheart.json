@@ -63,7 +63,7 @@
   "trait": {
     "description": "Wide tunnel, sonar on every ore, click pulls ores",
     "id": "worldheart",
-    "name": "Mines 5×5 with no speed loss · every ore mined pings a 24-block sonar · right-click: pulls every outlined ore within 16 blocks into your inventory"
+    "name": "Worldheart"
   },
   "unlock": {
     "job": "mining",

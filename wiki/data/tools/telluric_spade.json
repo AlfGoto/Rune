@@ -57,7 +57,7 @@
   "trait": {
     "description": "95% less wear, 40% Finds x3, 20% faster",
     "id": "telluric_spade",
-    "name": "Nearly unbreakable · chance to triple Finds · digs faster · self-repairs under open sky in daylight"
+    "name": "Telluric spade"
   },
   "unlock": {
     "blueprint": "telluric_spade",

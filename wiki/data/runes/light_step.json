@@ -1,0 +1,22 @@
+{
+  "fits": [
+    "boots"
+  ],
+  "id": "light_step",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 1,
+  "name": "Light Step",
+  "ranks": [
+    {
+      "capacityCost": 1,
+      "description": "You never trample farmland",
+      "rank": 1,
+      "value": 1
+    }
+  ],
+  "rarity": "epic",
+  "sources": {
+    "cacheRarity": "epic"
+  }
+}

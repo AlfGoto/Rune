@@ -52,7 +52,7 @@
   "trait": {
     "description": "Mines a tunnel, 20% slower mining",
     "id": "tunneler",
-    "name": "Mines 3×3 · slower, wears faster"
+    "name": "Tunneler"
   },
   "unlock": {
     "job": "mining",

@@ -51,7 +51,7 @@
   "trait": {
     "description": "Up to 50% faster over 10 blocks in a row",
     "id": "sirocco_shovel",
-    "name": "Momentum: faster per block in a row, resets after a short pause"
+    "name": "Sirocco shovel"
   },
   "unlock": {
     "job": "excavation",
