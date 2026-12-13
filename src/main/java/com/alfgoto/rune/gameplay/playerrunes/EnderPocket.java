@@ -4,9 +4,9 @@ import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.storage.ItemStackCodec;
 import com.alfgoto.rune.storage.PlayerStorage;
 import java.util.Arrays;
-import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -47,10 +47,21 @@ public final class EnderPocket implements Listener {
     }
 
     /** Marks the chest view of this Rune. */
-    private record View(UUID owner, int extraRows) implements InventoryHolder {
+    private static final class View implements InventoryHolder {
+        private final int extraRows;
+        private Inventory inventory;
+
+        View(int extraRows) {
+            this.extraRows = extraRows;
+        }
+
+        int extraRows() {
+            return extraRows;
+        }
+
         @Override
         public Inventory getInventory() {
-            throw new UnsupportedOperationException("Created by Bukkit.createInventory");
+            return inventory;
         }
     }
 
@@ -65,10 +76,12 @@ public final class EnderPocket implements Listener {
             return;
         }
         event.setCancelled(true);
+        View holder = new View(extra);
         Inventory view = Bukkit.createInventory(
-                new View(player.getUniqueId(), extra),
+                holder,
                 (VANILLA_ROWS + extra) * ROW,
                 Component.translatable("container.enderchest"));
+        holder.inventory = view;
         view.setContents(contents(player, extra));
         // Open next tick: a new view cannot be opened inside the open event.
         Bukkit.getScheduler().runTask(plugin, () -> player.openInventory(view));
@@ -76,32 +89,30 @@ public final class EnderPocket implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onClick(InventoryClickEvent event) {
-        sync(event.getView().getTopInventory());
+        sync(event.getView().getTopInventory(), event.getWhoClicked());
     }
 
     @EventHandler(ignoreCancelled = true)
     public void onDrag(InventoryDragEvent event) {
-        sync(event.getView().getTopInventory());
+        sync(event.getView().getTopInventory(), event.getWhoClicked());
     }
 
     @EventHandler
     public void onClose(InventoryCloseEvent event) {
-        save(event.getInventory());
+        if (event.getPlayer() instanceof Player player) {
+            save(event.getInventory(), player);
+        }
     }
 
     /** Saves after the click is applied. */
-    private void sync(Inventory top) {
-        if (top.getHolder() instanceof View) {
-            Bukkit.getScheduler().runTask(plugin, () -> save(top));
+    private void sync(Inventory top, HumanEntity human) {
+        if (top.getHolder() instanceof View && human instanceof Player player) {
+            Bukkit.getScheduler().runTask(plugin, () -> save(top, player));
         }
     }
 
-    private void save(Inventory inventory) {
+    private void save(Inventory inventory, Player player) {
         if (!(inventory.getHolder() instanceof View view)) {
-            return;
-        }
-        Player player = Bukkit.getPlayer(view.owner());
-        if (player == null) {
             return;
         }
         ItemStack[] all = inventory.getContents();

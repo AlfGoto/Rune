@@ -17,6 +17,7 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content â†
 | **Break extra blocks** (area, vein, Boomerang, Allay) | `BlockBreaker.breakAll(player, blocks, Options.EFFECT / TOOL / ALLAY)`. Start check: `BlockBreaker.startsArea(event)`. It spreads big breaks over ticks (D43) | `player.breakBlock` in a loop, `breakNaturally`, your own guard |
 | Know if a broken block was placed / bone-mealed | `event.origin()` (`BlockOrigin`) on `RuneBlockBreakEvent`; `origin.mayMultiply()` | Reading `BlockTracker` tags in a drop / Find listener |
 | **Change drops** (Smelt, Fortune, multiply, send to inventory) | `DropPipeline.register(Stage.REPLACE / MULTIPLY / ROUTE, step)` | A `BlockDropItemEvent` handler |
+| Store ItemStacks as text (Player storage, saves) | `ItemStackCodec.encode / decode` (`storage`, Base64 of Paper item bytes) | Your own serializer |
 | Tag or check placed blocks | `BlockTracker` (in-memory cache over chunk PDC) | Your own PDC storage for blocks |
 | A cooldown | `CooldownService.start(player, key, seconds)` / `remaining` / `blocked`. Key = Rune id or `trait:<id>`. Recharge is applied for you. Cooldown from the **end** of an effect: `startAfter(player, key, effectSeconds, cooldownSeconds)` at the start, then `start` at the real end (Worm Form) | A `Map<UUID, Long>` |
 | Something every N ticks per player | `Heartbeat.every(ticks, phase, (player, effects) -> â€¦)`. Use `phase` to spread work (Zap: 0/5/10/15) | `runTaskTimer` |
