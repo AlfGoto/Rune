@@ -28,6 +28,7 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content â†
 | Particles / sound when an effect fires | `EffectUsedEvent.fire(player, effectId, center, blocks, radius)`; the look is a preset in `visuals/feedback/EffectPresets` | `spawnParticle` / `playSound` in gameplay or content |
 | **A Find** (rare item from a Job action) | `FindDef` with a `FindSource` (`BLOCK`, `FELLED_TREE`, `LEAVES`, `HARVEST`) in `FindRegistry`; per-Job XP in `config/finds.yml` | Your own roll in a listener |
 | Something that counts as a Job action (Quests, Caches) | Listen to `JobActionEvent` | Re-checking natural blocks yourself |
+| Replant: take 1 matching seed / sapling from the inventory and plant it | `Replanter.plant(player, block, data, item)` (`gameplay.planting`): none in the inventory = no plant, Creative pays nothing, not a `placed` block. Used by tree and crop Replant; the Allay's Harvester and Forester reuse it | Your own `removeItem` + `setBlockData` |
 | A whole tree was cut | `TreeFelled` (once per tree) | Your own trunk scan |
 | A right-click use on an item | `Triggers.addClickUse` (stops vanilla stripping / tilling) | Cancelling `PlayerInteractEvent` yourself |
 | What a Job Level unlocks | `JobUnlocks` (`gameplay.jobs`): Unlock Tree, Codex, wiki | Rebuilding the list |

@@ -52,7 +52,7 @@
   "rune.trait.motherroot.desc": "Every Felled Tree regrows at once",
   "rune.trait.orchard_axe.desc": "+{orchard}% apple and sapling rolls from leaves",
   "rune.trait.golden_bough.desc": "{golden}% golden apple, {enchanted}% enchanted, from oak leaves",
-  "rune.trait.verdant_axe.desc": "Replants a sapling after a Felled Tree",
+  "rune.trait.verdant_axe.desc": "Replants a carried sapling after a Felled Tree",
   "rune.trait.worldfeller.desc": "Fang wave of {range} blocks, {cooldown} s cooldown",
   "rune.trait.grovewarden.desc": "Forest Regen {regeneration}, Resistance {resistance}, freezes mobs",
   "rune.trait.worldheart.desc": "Wide tunnel, sonar on every ore, click pulls ores",

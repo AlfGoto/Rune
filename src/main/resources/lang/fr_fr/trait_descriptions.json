@@ -52,7 +52,7 @@
   "rune.trait.motherroot.desc": "Chaque arbre abattu repousse aussitôt",
   "rune.trait.orchard_axe.desc": "+{orchard} % de tirages de pommes et de pousses",
   "rune.trait.golden_bough.desc": "{golden} % de pomme d'or, {enchanted} % d'enchantée (feuilles de chêne)",
-  "rune.trait.verdant_axe.desc": "Replante une pousse après un arbre abattu",
+  "rune.trait.verdant_axe.desc": "Replante une pousse en poche après un arbre abattu",
   "rune.trait.worldfeller.desc": "Vague de crocs de {range} blocs, recharge {cooldown} s",
   "rune.trait.grovewarden.desc": "Régénération {regeneration}, Résistance {resistance}, fige les monstres",
   "rune.trait.worldheart.desc": "Grand tunnel, sonar à chaque minerai, clic : attire-les",

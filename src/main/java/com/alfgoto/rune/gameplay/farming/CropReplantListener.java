@@ -5,10 +5,10 @@ import com.alfgoto.rune.foundations.customblocks.CustomBlocks;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.planting.Replanter;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.woodcutting.ReplantRules;
 import java.util.Map;
-import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.Ageable;
@@ -82,14 +82,7 @@ final class CropReplantListener implements Listener {
     }
 
     private static void plant(Player player, Block block, BlockData young, Material seed) {
-        if (!block.getType().isAir() || !young.isSupported(block)) {
-            return;
-        }
         // The seed is taken only when the crop is really planted; no seed in the inventory, no replant.
-        if (player.getGameMode() != GameMode.CREATIVE
-                && !player.getInventory().removeItem(new ItemStack(seed, 1)).isEmpty()) {
-            return;
-        }
-        block.setBlockData(young);
+        Replanter.plant(player, block, young, seed);
     }
 }
