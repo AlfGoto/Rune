@@ -243,7 +243,7 @@ Numbers are the line numbers of Alfred's list.
 - While in Worm Form the player is **invisible**, with a **brown block trail and dirt particles** where they move (fake blocks sent to players, never placed in the world).
 - **No attacking and no mining** while in Worm Form: it is a travel and escape mode only.
 
-### D26. Plow Rune (Q22, 2026-12-12)
+### D26. Plow Rune (Q22, 2026-12-12) ***(built)***
 - **Plow** (FR: Labour): hoe, **Uncommon**, Active, **Max Rank 4**. Right-click tills every dirt / grass block (what a hoe can till) in a square around the targeted block, **same height only**.
 - Area: 3×3 → 5×5 → 7×7 → 9×9. **Cooldown fixed and short (~3 s)**, it does not grow with Rank.
 - Follows "sneaking = plain tool" (no fire while sneaking).

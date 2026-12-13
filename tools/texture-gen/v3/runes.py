@@ -197,6 +197,8 @@ RUNES = {
         '.HXXXXD.', 'HX....XD', 'X......D', '........', '.h.h.h..', '.x.x.x..', '.x.x.x..', '.d.d.d..']),
     'bloom': ('Bloom', 'epic', 3, 'leaves_green', 'emerald', [
         '.x......', 'xhx..HX.', '.x.HXXD.', '..HXXD..', '....D..x', '....D.xh', '...DD..x', '........']),
+    'plow': ('Plow', 'uncommon', 4, 'dirt', 'wheat', [  # two furrows with sprouts
+        '........', '.HXXXXXD', '.DDDDDDD', '..hx....', '.HXXXXXD', '.DDDDDDD', '..hx....', '........']),
     'harvest_wave': ('Harvest Wave', 'legendary', 3, 'wheat', 'diamond', [
         '..hxxd..', '.h....d.', 'h..HX..d', 'x.HXXD.d', 'x..XDxxd', 'x...D..d', '.d....d.', '..dddd..']),
     # ---- General Player Runes (docs/player-runes.md); Swiftness and Double Jump move to Agility later
@@ -225,7 +227,7 @@ GENERAL = ['recharge']  # Tool Runes with no Job
 WOODCUTTING = ['leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
                'treefeller', 'boomerang', 'great_fell']
 EXCAVATION = ['prospector', 'dig_dash', 'tunnel', 'great_dig']
-FARMING = ['replant', 'sweep', 'bloom', 'harvest_wave']
+FARMING = ['replant', 'sweep', 'bloom', 'plow', 'harvest_wave']
 PLAYER = ['vitality', 'aegis', 'protection', 'swiftness', 'double_jump', 'growth', 'shrink', 'ender_pocket']
 
 
