@@ -1,0 +1,44 @@
+{
+  "fits": [
+    "hoe"
+  ],
+  "id": "plow",
+  "jobs": [],
+  "kind": "active",
+  "maxRank": 4,
+  "name": "Plow",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "cooldownSeconds": 3,
+      "description": "Tills a 3×3 square. Cooldown 3 s",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 3,
+      "cooldownSeconds": 3,
+      "description": "Tills a 5×5 square. Cooldown 3 s",
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 4,
+      "cooldownSeconds": 3,
+      "description": "Tills a 7×7 square. Cooldown 3 s",
+      "rank": 3,
+      "value": 3
+    },
+    {
+      "capacityCost": 5,
+      "cooldownSeconds": 3,
+      "description": "Tills a 9×9 square. Cooldown 3 s",
+      "rank": 4,
+      "value": 4
+    }
+  ],
+  "rarity": "uncommon",
+  "sources": {
+    "cacheRarity": "uncommon"
+  }
+}
