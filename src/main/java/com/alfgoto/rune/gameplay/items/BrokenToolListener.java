@@ -16,7 +16,7 @@ import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.ItemMeta;
 
 /**
- * Broken state: a Rune Tool at 0 durability is unusable but never disappears and keeps its data.
+ * Broken state: a Rune Tool or Rune Armor piece at 0 durability is unusable but never disappears and keeps its data.
  * The vanilla break is stopped (the tool stays at 0 durability), then every use is cancelled.
  * Repair is vanilla: the anvil restores durability for vanilla XP.
  */
