@@ -20,7 +20,7 @@ import org.bukkit.inventory.ItemStack;
  * a Broken piece (no Rune source) loses it. Vanilla enchanting stays disabled for players.
  *
  * <p>Runs on {@link ActiveEffectsChangedEvent} and on armor change. A piece taken off keeps its enchantment until it
- * is worn again (it is inert and hidden); it is corrected the next time it is worn.
+ * is worn again (it is inert and hidden), unless its Rune is removed: that clears it at once.
  */
 public final class HiddenEnchantments implements Listener {
 
@@ -107,6 +107,22 @@ public final class HiddenEnchantments implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onChanged(ActiveEffectsChangedEvent event) {
         sync(event.player());
+    }
+
+    /**
+     * A Rune leaves a piece, worn or not: clear what this helper set on it, so an inert hidden enchantment can never
+     * be copied by an anvil. A worn piece that still has a source is set again by {@link #sync}.
+     */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onLoadoutChange(LoadoutChangeEvent event) {
+        LoadoutChange change = event.change();
+        ItemStack gear = change.gear();
+        if (gear == null || !change.isUninstall()) {
+            return;
+        }
+        for (Enchantment enchantment : bindings.values()) {
+            apply(gear, enchantment, 0);
+        }
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

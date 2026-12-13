@@ -49,4 +49,14 @@ class HiddenEnchantmentsTest {
         assertFalse(HiddenEnchantments.apply(chest, Enchantment.THORNS, 0));
         assertEquals(3, chest.getEnchantmentLevel(Enchantment.THORNS));
     }
+
+    @Test
+    void runeRemovalClearsUnwornPiece() {
+        ItemStack chest = new ItemStack(Material.IRON_CHESTPLATE);
+        HiddenEnchantments hidden = new HiddenEnchantments(null);
+        hidden.bind("thorns", Enchantment.THORNS);
+        HiddenEnchantments.apply(chest, Enchantment.THORNS, 1);
+        hidden.onLoadoutChange(new LoadoutChangeEvent(new LoadoutChange(null, chest, null, 1, 0)));
+        assertEquals(0, chest.getEnchantmentLevel(Enchantment.THORNS));
+    }
 }
