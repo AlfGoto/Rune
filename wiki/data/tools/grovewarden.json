@@ -68,7 +68,7 @@
   "trait": {
     "description": "Forest Regen 2, Resistance 1, freezes mobs",
     "id": "grovewarden",
-    "name": "grovewarden"
+    "name": "Grovewarden"
   },
   "unlock": {
     "job": "woodcutting",

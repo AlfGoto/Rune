@@ -20,7 +20,7 @@
   "trait": {
     "description": "Fells the whole tree, drops pulled from 32 blocks",
     "id": "timberfall",
-    "name": "timberfall"
+    "name": "Timberfall"
   },
   "unlock": {
     "sources": [

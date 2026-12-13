@@ -20,7 +20,7 @@
   "trait": {
     "description": "Digs a 2-block sphere, no water slowdown",
     "id": "tidecarver",
-    "name": "tidecarver"
+    "name": "Tidecarver"
   },
   "unlock": {
     "sources": [

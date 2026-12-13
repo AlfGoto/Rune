@@ -40,7 +40,7 @@
   "trait": {
     "description": "15% extra log chance, 10% slower",
     "id": "flint_hatchet",
-    "name": "flint_hatchet"
+    "name": "Flint hatchet"
   },
   "unlock": {
     "job": "woodcutting",

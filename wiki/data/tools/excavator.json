@@ -51,7 +51,7 @@
   "trait": {
     "description": "Digs a 3×3 square, 20% slower",
     "id": "excavator",
-    "name": "excavator"
+    "name": "Excavator"
   },
   "unlock": {
     "job": "excavation",

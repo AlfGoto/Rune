@@ -51,7 +51,7 @@
   "trait": {
     "description": "95% less durability use, 20% slower digging",
     "id": "sappers_shovel",
-    "name": "sappers_shovel"
+    "name": "Sappers shovel"
   },
   "unlock": {
     "job": "excavation",

@@ -40,7 +40,7 @@
   "trait": {
     "description": "15% extra drop chance, 10% slower",
     "id": "flint_spade",
-    "name": "flint_spade"
+    "name": "Flint spade"
   },
   "unlock": {
     "job": "excavation",

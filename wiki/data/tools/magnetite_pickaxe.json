@@ -46,7 +46,7 @@
   "trait": {
     "description": "Pulls drops from 4 blocks away",
     "id": "magnetite_pickaxe",
-    "name": "magnetite_pickaxe"
+    "name": "Magnetite pickaxe"
   },
   "unlock": {
     "job": "mining",

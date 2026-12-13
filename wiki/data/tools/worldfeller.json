@@ -68,7 +68,7 @@
   "trait": {
     "description": "Fang wave of 16 blocks, 12 s cooldown",
     "id": "worldfeller",
-    "name": "worldfeller"
+    "name": "Worldfeller"
   },
   "unlock": {
     "job": "woodcutting",

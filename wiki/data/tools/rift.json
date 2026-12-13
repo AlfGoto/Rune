@@ -68,7 +68,7 @@
   "trait": {
     "description": "Sphere 2, tunnel 24, 20 s cooldown",
     "id": "rift",
-    "name": "rift"
+    "name": "Rift"
   },
   "unlock": {
     "job": "excavation",

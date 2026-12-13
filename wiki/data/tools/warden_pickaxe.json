@@ -20,7 +20,7 @@
   "trait": {
     "description": "Sonar by itself, 16 blocks",
     "id": "warden_pickaxe",
-    "name": "warden_pickaxe"
+    "name": "Warden pickaxe"
   },
   "unlock": {
     "sources": [

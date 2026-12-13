@@ -20,7 +20,7 @@
   "trait": {
     "description": "Tunnel of 16 blocks, 20 s cooldown",
     "id": "sandworm",
-    "name": "sandworm"
+    "name": "Sandworm"
   },
   "unlock": {
     "sources": [

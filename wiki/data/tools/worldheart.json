@@ -63,7 +63,7 @@
   "trait": {
     "description": "Wide tunnel, sonar on every ore, click pulls ores",
     "id": "worldheart",
-    "name": "worldheart"
+    "name": "Worldheart"
   },
   "unlock": {
     "job": "mining",

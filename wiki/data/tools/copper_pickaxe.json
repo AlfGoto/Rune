@@ -46,7 +46,7 @@
   "trait": {
     "description": "Up to 30% faster as it oxidizes",
     "id": "copper_pickaxe",
-    "name": "copper_pickaxe"
+    "name": "Copper pickaxe"
   },
   "unlock": {
     "job": "mining",

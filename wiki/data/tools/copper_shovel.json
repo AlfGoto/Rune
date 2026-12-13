@@ -46,7 +46,7 @@
   "trait": {
     "description": "Up to 30% faster as it oxidizes",
     "id": "copper_shovel",
-    "name": "copper_shovel"
+    "name": "Copper shovel"
   },
   "unlock": {
     "job": "excavation",

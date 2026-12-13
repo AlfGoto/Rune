@@ -51,7 +51,7 @@
   "trait": {
     "description": "5% golden apple, 0.1% enchanted, from oak leaves",
     "id": "golden_bough",
-    "name": "golden_bough"
+    "name": "Golden bough"
   },
   "unlock": {
     "job": "woodcutting",

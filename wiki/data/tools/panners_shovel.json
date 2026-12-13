@@ -52,7 +52,7 @@
   "trait": {
     "description": "Gravel and sand drop a nugget 3% of the time",
     "id": "panners_shovel",
-    "name": "panners_shovel"
+    "name": "Panners shovel"
   },
   "unlock": {
     "job": "excavation",

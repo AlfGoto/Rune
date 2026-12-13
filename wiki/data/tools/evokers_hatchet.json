@@ -20,7 +20,7 @@
   "trait": {
     "description": "Fang line of 12 blocks, 8 s cooldown",
     "id": "evokers_hatchet",
-    "name": "evokers_hatchet"
+    "name": "Evokers hatchet"
   },
   "unlock": {
     "sources": [

@@ -20,7 +20,7 @@
   "trait": {
     "description": "Mines a wide tunnel with no speed loss",
     "id": "starbreaker",
-    "name": "starbreaker"
+    "name": "Starbreaker"
   },
   "unlock": {
     "sources": [

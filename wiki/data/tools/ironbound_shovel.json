@@ -46,7 +46,7 @@
   "trait": {
     "description": "500 durability",
     "id": "ironbound_shovel",
-    "name": "ironbound_shovel"
+    "name": "Ironbound shovel"
   },
   "unlock": {
     "job": "excavation",

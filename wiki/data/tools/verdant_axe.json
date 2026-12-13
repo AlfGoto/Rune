@@ -57,7 +57,7 @@
   "trait": {
     "description": "Replants a carried sapling after a Felled Tree",
     "id": "verdant_axe",
-    "name": "verdant_axe"
+    "name": "Verdant axe"
   },
   "unlock": {
     "job": "woodcutting",

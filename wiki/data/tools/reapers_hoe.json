@@ -51,7 +51,7 @@
   "trait": {
     "description": "Up to 50% faster over 10 crops/hoe blocks",
     "id": "reapers_hoe",
-    "name": "reapers_hoe"
+    "name": "Reapers hoe"
   },
   "unlock": {
     "job": "farming",
