@@ -243,7 +243,7 @@ Numbers are the line numbers of Alfred's list.
 - **God Emperor of Sand** (FR: Dieu-Empereur des sables, a Dune reference): a **shovel Relic** with Worm Form at max (toggle) built in as its Trait. Other stats: small decisions.
 
 ### D25. Worm Form: invisible travel mode (Q21, 2026-12-12) ***(built)***
-- While in Worm Form the player is **invisible** (tool and armor hidden too) and **becomes a worm**: a few brown block display segments follow their path like a sandworm from Dune, with dirt particles on its body. Nothing is placed in the world; the worm is not saved.
+- While in Worm Form the player is **invisible** (tool and armor hidden too) and **becomes a worm**: a few brown block display segments (the head is exactly on the player, the body follows their path) like a sandworm from Dune, with dirt particles on its body. Nothing is placed in the world; the worm is not saved.
 - Moving costs the same hunger per second as walking (movement exhaustion × 0.5 at ×2 speed).
 - **No attacking and no mining** while in Worm Form: it is a travel and escape mode only.
 

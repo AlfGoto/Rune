@@ -145,7 +145,8 @@ public final class WormFormModule implements RuneModule {
                 .isPresent();
         if (registered) {
             ctx.listen(new Ender());
-            ctx.get(Heartbeat.class).every((int) Math.max(1, updateInterval.getAsDouble()), (player, effects) -> {
+            // Every tick: the head is exactly on the player, with no lag.
+            ctx.get(Heartbeat.class).every(1, (player, effects) -> {
                 Active running = active.get(player.getUniqueId());
                 if (running != null) {
                     follow(player, running.worm());
@@ -205,7 +206,8 @@ public final class WormFormModule implements RuneModule {
             task = Bukkit.getScheduler()
                     .runTaskLater(ctx.plugin(), () -> end(player), Math.round(seconds * 20));
         }
-        active.put(player.getUniqueId(), new Active(task, new Worm(player, numbers.segments(), numbers.updateInterval())));
+        var worm = new Worm(player, numbers.segments());
+        active.put(player.getUniqueId(), new Active(task, worm));
         refreshInvisibility(player);
         hideGear(player);
         EffectUsedEvent.fire(player, ID, player.getLocation(), List.of(), 0);
@@ -224,12 +226,16 @@ public final class WormFormModule implements RuneModule {
      * player, and shows dirt particles on its body while it moves.
      */
     private void follow(Player player, Worm worm) {
-        if (!player.isOnline()) {
+        if (!player.isOnline() || numbers == null) {
             return;
         }
-        refreshInvisibility(player);
-        hideGear(player);
-        if (worm.follow(player)) {
+        // Invisibility and gear do not need to be sent every tick.
+        boolean slow = worm.tick++ % numbers.updateInterval() == 0;
+        if (slow) {
+            refreshInvisibility(player);
+            hideGear(player);
+        }
+        if (worm.follow(player) && slow) {
             EffectUsedEvent.fire(player, ID + "_trail", worm.middle(), List.of(), 0);
         }
     }
@@ -273,18 +279,19 @@ public final class WormFormModule implements RuneModule {
 
     /**
      * The worm: a few {@link BlockDisplay} segments, not saved (gone after a crash or restart), seen by everyone.
-     * The head sits on the player; every other segment follows the one in front of it (snake movement). The
+     * The head is on the player every tick (the player is the worm); every other segment follows the one in front of it (snake movement). The
      * display's own teleport interpolation makes it smooth between two Heartbeat steps.
      */
     private static final class Worm {
         private final double[] sizes;
-        private final int interval;
+        private int tick;
+        private float yaw;
         private final List<BlockDisplay> parts = new ArrayList<>();
         private final List<Vector> spots = new ArrayList<>();
         private @Nullable Vector lastHead;
 
-        Worm(Player player, int segments, int interval) {
-            this.interval = interval;
+        Worm(Player player, int segments) {
+            this.yaw = player.getLocation().getYaw();
             this.sizes = new double[segments];
             for (int i = 0; i < segments; i++) {
                 sizes[i] = segments == 1 ? HEAD_SIZE : HEAD_SIZE - (HEAD_SIZE - TAIL_SIZE) * i / (segments - 1);
@@ -303,7 +310,7 @@ public final class WormFormModule implements RuneModule {
                     display.setTransformation(new Transformation(
                             new Vector3f(-size / 2, 0, -size / 2), new AxisAngle4f(),
                             new Vector3f(size, size, size), new AxisAngle4f()));
-                    display.setTeleportDuration(Math.min(59, interval));
+                    display.setTeleportDuration(1);
                 }));
                 spots.add(at.toVector());
             }
@@ -323,6 +330,14 @@ public final class WormFormModule implements RuneModule {
             }
             Vector at = head.toVector();
             boolean moved = lastHead == null || lastHead.distanceSquared(at) > 0.0025;
+            if (lastHead != null) {
+                double dx = at.getX() - lastHead.getX();
+                double dz = at.getZ() - lastHead.getZ();
+                if (dx * dx + dz * dz > 0.0004) {
+                    // Facing the movement direction (Minecraft yaw: 0 = south, -x = east).
+                    yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+                }
+            }
             lastHead = at.clone();
             spots.get(0).copy(at);
             for (int i = 1; i < spots.size(); i++) {
@@ -337,7 +352,16 @@ public final class WormFormModule implements RuneModule {
             }
             for (int i = 0; i < parts.size(); i++) {
                 Vector spot = spots.get(i);
-                parts.get(i).teleport(new Location(head.getWorld(), spot.getX(), spot.getY(), spot.getZ()));
+                float partYaw = yaw;
+                if (i > 0) {
+                    Vector ahead = spots.get(i - 1);
+                    double dx = ahead.getX() - spot.getX();
+                    double dz = ahead.getZ() - spot.getZ();
+                    if (dx * dx + dz * dz > 1.0E-6) {
+                        partYaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+                    }
+                }
+                parts.get(i).teleport(new Location(head.getWorld(), spot.getX(), spot.getY(), spot.getZ(), partYaw, 0));
             }
             return moved;
         }

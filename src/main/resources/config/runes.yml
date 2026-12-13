@@ -266,8 +266,8 @@ runes:
     scale-modifier: -0.444
     speed-bonus: 1.0
     step-height-bonus: 0.4
-    # D25 worm: block display segments that follow the player; ticks between two worm moves (also its
-    # interpolation time); multiplier of movement hunger (walk, sprint, jump, swim...): 0.5 at x2 speed costs the
+    # D25 worm: block display segments that follow the player; ticks between two Invisibility and gear
+    # refreshes (the worm itself moves every tick, the head is exactly on the player); multiplier of movement hunger (walk, sprint, jump, swim...): 0.5 at x2 speed costs the
     # same per second as walking.
     segments: 5
     update-interval: 3
