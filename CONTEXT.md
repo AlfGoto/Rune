@@ -120,7 +120,7 @@ _Avoid_: skill tree (Job Levels never give passive stats)
 
 ## World
 
-**Danger Level** (FR: Niveau de danger) — How dangerous a spot is: it grows with the distance from the world spawn (faster in the Nether; the End like the Overworld), plus a night bonus in the Overworld that does not apply underground. Mobs get stronger with it (speed capped at a baby zombie's) and new mob types (pillagers, vindicators, ravagers…) start spawning at set Danger Levels. Never based on the player's progress.
+**Danger Level** (FR: Niveau de danger) — How dangerous a spot is: it starts from a flat base (20 in the Overworld and the End, 50 in the Nether), then grows with the distance from the world spawn (faster in the Nether; the End like the Overworld), plus a night bonus in the Overworld that does not apply underground. Mobs get stronger with it (speed capped at a baby zombie's) and new mob types (pillagers, vindicators, ravagers…) start spawning at set Danger Levels. Never based on the player's progress.
 
 ## Places
 
