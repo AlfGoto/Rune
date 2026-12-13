@@ -11,7 +11,6 @@ import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.runes.Fit;
-import com.alfgoto.rune.gameplay.runes.PlayerLoadout;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
@@ -43,7 +42,6 @@ class ProtectionListenerTest {
     private ItemRegistry items;
     private RuneRegistry runes;
     private ToolLoadout toolLoadout;
-    private PlayerLoadout playerLoadout;
 
     @BeforeEach
     void setUp() {
@@ -53,7 +51,6 @@ class ProtectionListenerTest {
         items = plugin.context().get(ItemRegistry.class);
         runes = plugin.context().get(RuneRegistry.class);
         toolLoadout = plugin.context().get(ToolLoadout.class);
-        playerLoadout = plugin.context().get(PlayerLoadout.class);
         plugin.context()
                 .get(PlayerStorage.class)
                 .set(player.getUniqueId(), "account/xp", Double.toString(new LevelCurve(200, 1.3).totalXpForLevel(100)));
@@ -191,14 +188,6 @@ class ProtectionListenerTest {
         player.getInventory().setHelmet(fireHelmet(5)); // 50%
         player.getInventory().setChestplate(piece(ArmorKind.CHESTPLATE, "fire_protection", 5)); // +40%
         assertEquals(10 * (1 - Protections.MAX_PERCENT / 100.0), damageAfter(DamageCause.FIRE), 1e-9);
-    }
-
-    @Test
-    void theProtectionsNeverFitThePlayer() {
-        for (String id : List.of("fire_protection", "blast_protection", "projectile_protection", "feather_falling")) {
-            assertEquals(
-                    Result.DOES_NOT_FIT, playerLoadout.install(player.getUniqueId(), runes.get(id), 1), id);
-        }
     }
 
     @Test

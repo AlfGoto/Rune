@@ -192,12 +192,12 @@ Numbers are the line numbers of Alfred's list.
 | Rune | Fits | Rarity |
 |---|---|---|
 | Protection | any armor piece | Common |
-| Fire / Blast / Projectile Protection | any armor piece | Uncommon |
+| Fire / Blast / Projectile Protection *(built)* | any armor piece | Uncommon |
 | Unbreaking (existing, tools) | + every armor piece | Uncommon |
 | Respiration | helmet | Uncommon |
 | Aqua Affinity | helmet | Uncommon (on/off, 1 Rank) |
 | Soul Speed | boots | Uncommon |
-| Feather Falling | boots | Rare |
+| Feather Falling *(built)* | boots | Rare |
 | Thorns | any armor piece | Rare |
 | Depth Strider | boots | Rare |
 | Swift Sneak | leggings | Rare |
