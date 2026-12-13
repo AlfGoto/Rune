@@ -16,7 +16,8 @@ import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.List;
@@ -40,6 +41,7 @@ public final class PannersShovelModule implements RuneModule {
                 ItemsModule.class,
                 CraftingModule.class,
                 RunesModule.class,
+                ActiveEffectsModule.class,
                 BlockTrackingModule.class,
                 CoreItemsModule.class,
                 CoreJobsModule.class,
@@ -65,7 +67,7 @@ public final class PannersShovelModule implements RuneModule {
         double area = ctx.plugin().getConfig().getDouble("finds.area-multiplier", 0.25);
         ctx.listen(new NuggetDropListener(
                 ctx.get(ItemRegistry.class),
-                ctx.get(ToolLoadout.class),
+                ctx.get(ActiveEffects.class),
                 () -> area,
                 () -> ThreadLocalRandom.current().nextDouble()));
     }

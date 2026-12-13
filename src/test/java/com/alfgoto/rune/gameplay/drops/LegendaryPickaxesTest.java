@@ -109,7 +109,7 @@ class LegendaryPickaxesTest {
         briseroc.setItemMeta(meta);
         player.getInventory().setItemInMainHand(briseroc);
         player.teleport(world.getBlockAt(0, 10, 0).getLocation());
-        new DarknessRepair(plugin, items, loadout).run();
+        new DarknessRepair(items, loadout).repair(player);
         int damage = ((Damageable) player.getInventory().getItemInMainHand().getItemMeta()).getDamage();
         // MockBukkit reports full light everywhere and cannot set it, so only the light case is testable here:
         // no repair. The dark case (2 points per second) is checked in game (see the PR's How to test).

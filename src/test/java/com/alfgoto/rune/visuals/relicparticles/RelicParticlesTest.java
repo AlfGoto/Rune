@@ -56,7 +56,7 @@ class RelicParticlesTest {
     }
 
     private RelicParticles task(double roll) {
-        return new RelicParticles(plugin, items, (p, particle) -> shown.add(particle), () -> roll);
+        return new RelicParticles(items, (p, particle) -> shown.add(particle), () -> roll);
     }
 
     private ItemStack relic(String id) {
@@ -103,14 +103,5 @@ class RelicParticlesTest {
         shown.clear();
         task(0.01).pulse(player);
         assertTrue(shown.stream().anyMatch(p -> p.particle() == Particle.SCULK_CHARGE));
-    }
-
-    @Test
-    void oneTaskCoversEveryPlayer() {
-        PlayerMock other = server.addPlayer();
-        player.getInventory().setItemInMainHand(relic("starbreaker"));
-        other.getInventory().setItemInMainHand(relic("starbreaker"));
-        task(0).run();
-        assertEquals(2, shown.size());
     }
 }

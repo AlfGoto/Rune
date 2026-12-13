@@ -16,6 +16,7 @@ import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.SpeedBonuses;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.text.Rarity;
 import java.util.Optional;
@@ -72,7 +73,7 @@ class OreRunesTest {
     }
 
     private OreBloomListener bloom(double random) {
-        return new OreBloomListener(items, loadout, tracker, () -> random);
+        return new OreBloomListener(items, plugin.context().get(ActiveEffects.class), tracker, () -> random);
     }
 
     private void mine(OreBloomListener listener, Block block, ItemStack tool) {

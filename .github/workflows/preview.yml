@@ -83,7 +83,14 @@ jobs:
           EOF
           # Same config as the plugin default, but the pack comes from the preview Release.
           mkdir -p run/plugins/Rune
-          cp src/main/resources/config.yml run/plugins/Rune/config.yml
+          # config.yml is built from src/main/resources/config/*.yml (ADR 0004): merge it first.
+          # Older PR branches still have the single file: copy it as before.
+          if [ -f src/main/resources/config.yml ]; then
+            cp src/main/resources/config.yml run/plugins/Rune/config.yml
+          else
+            env -u GH_TOKEN ./gradlew mergeConfig --no-daemon -q
+            cp build/generated/config/config.yml run/plugins/Rune/config.yml
+          fi
           sed -i "s|external-url: \"\"|external-url: \"https://github.com/$REPO/releases/download/preview/rune-pack.zip\"|" run/plugins/Rune/config.yml
           grep -q "releases/download/preview" run/plugins/Rune/config.yml || { echo "external-url not set"; exit 1; }
           # Tiny RCON client: used to op AlfGoto and to watch the player count.

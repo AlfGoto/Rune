@@ -15,8 +15,10 @@ import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
+import com.alfgoto.rune.gameplay.runes.Heartbeat;
+import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.List;
@@ -26,7 +28,6 @@ import org.bukkit.Sound;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.scheduler.BukkitTask;
 
 /**
  * The Verdant Heart (docs/jobs/farming.md): a Farming Relic. While it is in the main hand, every
@@ -39,11 +40,10 @@ public final class VerdantHeartModule implements RuneModule {
 
     public static final String EFFECT_ID = "verdant_aura";
 
-    private BukkitTask task;
-
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class, BlockTrackingModule.class, CustomBlocksModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, BlockTrackingModule.class, CustomBlocksModule.class,
+                HeartbeatModule.class);
     }
 
     @Override
@@ -60,34 +60,19 @@ public final class VerdantHeartModule implements RuneModule {
                         .described("radius", radius)
                         .described("seconds", interval)
                         .withParticles(RelicLooks.VERDANT_HEART)));
-        ToolLoadout loadout = ctx.get(ToolLoadout.class);
         BlockTracker tracker = ctx.get(BlockTracker.class);
         CustomBlocks custom = ctx.get(CustomBlocks.class);
         BrokenToolListener broken = ctx.get(BrokenToolListener.class);
         int ticks = interval * 20;
-        task = ctx.plugin()
-                .getServer()
-                .getScheduler()
-                .runTaskTimer(
-                        ctx.plugin(),
-                        () -> ctx.plugin().getServer().getOnlinePlayers().forEach(player ->
-                                pulse(player, items, loadout, broken, tracker, custom, height, maxBlocks, maxStack)),
-                        ticks,
-                        ticks);
-    }
-
-    @Override
-    public void disable() {
-        if (task != null) {
-            task.cancel();
-        }
+        ctx.get(Heartbeat.class).every(ticks, (player, effects) ->
+                pulse(player, items, effects, broken, tracker, custom, height, maxBlocks, maxStack));
     }
 
     /** Grows every crop around {@code player} one stage if the item in the main hand has the aura. */
     static void pulse(
             Player player,
             ItemRegistry items,
-            ToolLoadout loadout,
+            ActiveEffects effects,
             BrokenToolListener broken,
             BlockTracker tracker,
             CustomBlocks custom,
@@ -98,7 +83,7 @@ public final class VerdantHeartModule implements RuneModule {
         if (items.of(tool).isEmpty() || broken.isBroken(tool)) {
             return;
         }
-        int radius = (int) Math.floor(Stacking.total(EFFECT_ID, loadout.sources(tool, player)));
+        int radius = (int) Math.floor(Stacking.total(EFFECT_ID, effects.tool(player)));
         if (radius < 1) {
             return;
         }

@@ -10,7 +10,6 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
-import org.bukkit.plugin.Plugin;
 
 /**
  * Telluric Spade self-repair: once a second, a player who holds a tool with the {@link #ID} Trait in the main hand,
@@ -18,7 +17,7 @@ import org.bukkit.plugin.Plugin;
  * nothing blocks the column above the head (leaves count as cover); daylight = day time in a world with a day
  * cycle, and no thunderstorm. A Broken tool is not repaired: it is fixed at an anvil.
  */
-public final class SkyRepair implements Runnable {
+public final class SkyRepair {
 
     /** Effect id: durability points repaired each second under open sky in daylight. */
     public static final String ID = "sky_repair";
@@ -26,26 +25,18 @@ public final class SkyRepair implements Runnable {
     /** The timer period: once a second. */
     public static final long PERIOD_TICKS = 20;
 
-    private final Plugin plugin;
     private final ItemRegistry items;
     private final ActiveEffects active;
     private final Predicate<ItemStack> isBroken;
 
-    public SkyRepair(Plugin plugin, ItemRegistry items, ActiveEffects active, Predicate<ItemStack> isBroken) {
-        this.plugin = plugin;
+    public SkyRepair(ItemRegistry items, ActiveEffects active, Predicate<ItemStack> isBroken) {
         this.items = items;
         this.active = active;
         this.isBroken = isBroken;
     }
 
-    @Override
-    public void run() {
-        for (Player player : plugin.getServer().getOnlinePlayers()) {
-            repair(player);
-        }
-    }
-
-    private void repair(Player player) {
+    /** One repair step for one player (called by the Heartbeat). */
+    public void repair(Player player) {
         ItemStack tool = player.getInventory().getItemInMainHand();
         if (items.of(tool).filter(item -> item.toolSpec().isPresent()).isEmpty()
                 || isBroken.test(tool)

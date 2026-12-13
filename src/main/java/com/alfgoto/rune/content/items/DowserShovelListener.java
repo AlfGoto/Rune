@@ -6,6 +6,7 @@ import com.alfgoto.rune.gameplay.finds.FindEngine;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
@@ -37,7 +38,6 @@ public final class DowserShovelListener {
     private final Predicate<ItemStack> isBroken;
     private final int intervalSeconds;
     private final int glowSeconds;
-    private long seconds;
 
     public DowserShovelListener(
             Plugin plugin,
@@ -56,39 +56,35 @@ public final class DowserShovelListener {
         this.glowSeconds = Math.max(1, glowSeconds);
     }
 
-    /** Starts the repeating scan. */
-    public void start() {
-        plugin.getServer().getScheduler().runTaskTimer(plugin, () -> {
-            tick();
-            seconds++;
-        }, 1L, 20L);
+    /** Subscribes the scan: once a second, on tick 1 of the cycle (as the old timer did). */
+    public void start(Heartbeat heartbeat) {
+        heartbeat.every(20, 1, (player, effects) -> scanFor(player));
     }
 
-    void tick() {
-        for (Player player : plugin.getServer().getOnlinePlayers()) {
-            // A dig in creative drops no Find (FindDropListener) and spectators cannot dig: nothing may glow.
-            GameMode mode = player.getGameMode();
-            if (mode == GameMode.CREATIVE || mode == GameMode.SPECTATOR) {
-                continue;
-            }
-            ItemStack tool = player.getInventory().getItemInMainHand();
-            if (tool == null || items.of(tool).isEmpty() || isBroken.test(tool)) {
-                continue;
-            }
-            List<Stacking.Source> sources = active.tool(player);
-            int radius = (int) Math.floor(Stacking.total(ID, sources));
-            if (radius <= 0) {
-                continue;
-            }
-            int interval = (int) Math.floor(Stacking.total(INTERVAL_ID, sources));
-            if (seconds % (interval > 0 ? interval : intervalSeconds) != 0) {
-                continue;
-            }
-            List<Block> shown = scan(player, radius);
-            if (!shown.isEmpty()) {
-                plugin.getServer().getPluginManager()
-                        .callEvent(new OreRevealEvent(player, shown, glowSeconds * 20));
-            }
+    void scanFor(Player player) {
+        // A dig in creative drops no Find (FindDropListener) and spectators cannot dig: nothing may glow.
+        GameMode mode = player.getGameMode();
+        if (mode == GameMode.CREATIVE || mode == GameMode.SPECTATOR) {
+            return;
+        }
+        ItemStack tool = player.getInventory().getItemInMainHand();
+        if (tool == null || items.of(tool).isEmpty() || isBroken.test(tool)) {
+            return;
+        }
+        List<Stacking.Source> sources = active.tool(player);
+        int radius = (int) Math.floor(Stacking.total(ID, sources));
+        if (radius <= 0) {
+            return;
+        }
+        int interval = (int) Math.floor(Stacking.total(INTERVAL_ID, sources));
+        // One run per 20 ticks, so the server tick / 20 counts seconds without a shared counter.
+        long seconds = plugin.getServer().getCurrentTick() / 20;
+        if (seconds % (interval > 0 ? interval : intervalSeconds) != 0) {
+            return;
+        }
+        List<Block> shown = scan(player, radius);
+        if (!shown.isEmpty()) {
+            plugin.getServer().getPluginManager().callEvent(new OreRevealEvent(player, shown, glowSeconds * 20));
         }
     }
 

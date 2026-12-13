@@ -12,6 +12,7 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
@@ -76,7 +77,7 @@ class TunnelTest {
             b.setType(Material.AIR);
             return true;
         });
-        TunnelListener listener = new TunnelListener(items, loadout, multi, stack -> false);
+        TunnelListener listener = new TunnelListener(items, plugin.context().get(ActiveEffects.class), multi, stack -> false);
         player.getInventory().setItemInMainHand(tool);
         listener.onBlockBreak(new RuneBlockBreakEvent(player, block, cause, tool));
     }

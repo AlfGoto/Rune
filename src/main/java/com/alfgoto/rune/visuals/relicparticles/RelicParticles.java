@@ -12,15 +12,14 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.plugin.Plugin;
 
 /**
- * The one repeating task for every Relic particle: every pulse, a player who holds a Relic in the main hand
+ * The Relic particles, one pulse per player from the Heartbeat: every pulse, a player who holds a Relic in the main hand
  * gets that Relic's few particles around the item, seen by everyone nearby. Players holding nothing relevant
  * (or the Relic in the off hand or the inventory) are skipped. The particles themselves are chosen on the
  * Relic's definition ({@link ToolSpec#particles()}). Reads gameplay data, changes none.
  */
-public final class RelicParticles implements Runnable {
+public final class RelicParticles {
 
     /** Draws one particle for a player. A seam so tests can watch what would be shown. */
     @FunctionalInterface
@@ -30,31 +29,22 @@ public final class RelicParticles implements Runnable {
 
     private static final double SPREAD = 0.25;
 
-    private final Plugin plugin;
     private final ItemRegistry items;
     private final Emitter emitter;
     private final Supplier<Double> roll;
 
-    public RelicParticles(Plugin plugin, ItemRegistry items) {
-        this(plugin, items, RelicParticles::spawn, new Random()::nextDouble);
+    public RelicParticles(ItemRegistry items) {
+        this(items, RelicParticles::spawn, new Random()::nextDouble);
     }
 
-    RelicParticles(Plugin plugin, ItemRegistry items, Emitter emitter, Supplier<Double> roll) {
-        this.plugin = plugin;
+    RelicParticles(ItemRegistry items, Emitter emitter, Supplier<Double> roll) {
         this.items = items;
         this.emitter = emitter;
         this.roll = roll;
     }
 
-    @Override
-    public void run() {
-        for (Player player : plugin.getServer().getOnlinePlayers()) {
-            pulse(player);
-        }
-    }
-
     /** One pulse for one player: only the main hand counts. */
-    void pulse(Player player) {
+    public void pulse(Player player) {
         ItemStack held = player.getInventory().getItemInMainHand();
         for (RelicParticle particle : particlesOf(held)) {
             if (particle.chance() >= 1 || roll.get() < particle.chance()) {

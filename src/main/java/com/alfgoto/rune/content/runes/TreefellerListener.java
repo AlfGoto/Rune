@@ -7,7 +7,7 @@ import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.List;
 import java.util.function.Predicate;
@@ -28,7 +28,7 @@ final class TreefellerListener implements Listener {
     static final String EFFECT_ID = "treefeller";
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects effects;
     private final BlockTracker tracker;
     private final TreeScan scan;
     private final BlockBreaker multiBreak;
@@ -36,13 +36,13 @@ final class TreefellerListener implements Listener {
 
     TreefellerListener(
             ItemRegistry items,
-            ToolLoadout loadout,
+            ActiveEffects effects,
             BlockTracker tracker,
             TreeScan scan,
             BlockBreaker multiBreak,
             Predicate<ItemStack> isBroken) {
         this.items = items;
-        this.loadout = loadout;
+        this.effects = effects;
         this.tracker = tracker;
         this.scan = scan;
         this.multiBreak = multiBreak;
@@ -61,7 +61,7 @@ final class TreefellerListener implements Listener {
         if (!Tag.LOGS.isTagged(origin.getType()) || tracker.has(origin, BlockTag.PLACED)) {
             return;
         }
-        int cap = (int) Stacking.total(EFFECT_ID, loadout.sources(event.item(), event.player()));
+        int cap = (int) Stacking.total(EFFECT_ID, effects.tool(event.player()));
         if (cap <= 1) {
             return;
         }

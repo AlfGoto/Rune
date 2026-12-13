@@ -21,7 +21,8 @@ import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.alfgoto.rune.text.Rarity;
@@ -47,6 +48,7 @@ public final class GourdCleaverModule implements RuneModule {
         return Set.of(
                 ItemsModule.class,
                 RunesModule.class,
+                ActiveEffectsModule.class,
                 CraftingModule.class,
                 TriggersModule.class,
                 BlockBreakerModule.class,
@@ -78,7 +80,7 @@ public final class GourdCleaverModule implements RuneModule {
 
         ctx.listen(new GourdVeinListener(
                 items,
-                ctx.get(ToolLoadout.class),
+                ctx.get(ActiveEffects.class),
                 ctx.get(BlockTracker.class),
                 ctx.get(BlockBreaker.class),
                 ctx.get(BrokenToolListener.class)::isBroken));
