@@ -6,7 +6,6 @@ import com.alfgoto.rune.storage.ItemStackCodec;
 import com.alfgoto.rune.storage.PlayerStorage;
 import java.util.Arrays;
 import java.util.Optional;
-import java.util.function.IntUnaryOperator;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.HumanEntity;
@@ -43,14 +42,10 @@ public final class EnderPocket implements Listener {
     private final ActiveEffects effects;
     private final PlayerStorage storage;
 
-    private final IntUnaryOperator rowsAtRank;
-
-    /** {@code rowsAtRank}: the extra rows at a Rank (0 for Rank 0), from config. */
-    public EnderPocket(Plugin plugin, ActiveEffects effects, PlayerStorage storage, IntUnaryOperator rowsAtRank) {
+    public EnderPocket(Plugin plugin, ActiveEffects effects, PlayerStorage storage) {
         this.plugin = plugin;
         this.effects = effects;
         this.storage = storage;
-        this.rowsAtRank = rowsAtRank;
     }
 
     /**
@@ -61,7 +56,8 @@ public final class EnderPocket implements Listener {
         if (change.player() == null || !PlayerRuneIds.ENDER_POCKET.equals(change.rune().id())) {
             return Optional.empty();
         }
-        int keptSlots = rowsAtRank.applyAsInt(change.toRank()) * ROW;
+        int keptRows = change.toRank() <= 0 ? 0 : (int) change.rune().effect().valueAt(change.toRank());
+        int keptSlots = keptRows * ROW;
         ItemStack[] stored = storage.get(change.player(), KEY)
                 .map(ItemStackCodec::decode)
                 .orElseGet(() -> new ItemStack[0]);

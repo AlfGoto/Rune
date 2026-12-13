@@ -1,7 +1,6 @@
 package com.alfgoto.rune.gameplay.playerrunes;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
@@ -15,6 +14,7 @@ import com.alfgoto.rune.storage.PdcPlayerStorage;
 import com.alfgoto.rune.storage.PlayerStorage;
 import com.alfgoto.rune.text.Rarity;
 import java.util.Set;
+import java.util.UUID;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
@@ -26,6 +26,7 @@ import org.mockbukkit.mockbukkit.MockBukkit;
 class EnderPocketTest {
 
     private RunePlugin plugin;
+    private UUID playerId;
 
     @BeforeEach
     void setUp() {
@@ -51,15 +52,13 @@ class EnderPocketTest {
         assertEquals(Material.AIR, back[1] == null ? Material.AIR : back[1].getType());
     }
 
-    private java.util.UUID playerId;
-
     private final Rune rune = new Rune(
             new RuneItem(PlayerRuneIds.ENDER_POCKET, Rarity.RARE, Material.PAPER, "test_rune"),
             Effect.named(PlayerRuneIds.ENDER_POCKET).with(1, 1),
             Set.of(Fit.PLAYER));
 
     private EnderPocket pocket(PlayerStorage storage) {
-        return new EnderPocket(plugin, null, storage, rank -> rank <= 0 ? 0 : rank);
+        return new EnderPocket(plugin, null, storage);
     }
 
     private void store(PlayerStorage storage, int slot) {

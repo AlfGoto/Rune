@@ -21,13 +21,7 @@ public final class EnderPocketModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        double base = ctx.config().runeNumber(PlayerRuneIds.ENDER_POCKET, "base").orElse(1);
-        double perRank = ctx.config().runeNumber(PlayerRuneIds.ENDER_POCKET, "per-rank").orElse(1);
-        EnderPocket pocket = new EnderPocket(
-                ctx.plugin(),
-                ctx.get(ActiveEffects.class),
-                ctx.get(PlayerStorage.class),
-                rank -> rank <= 0 ? 0 : (int) (base + perRank * (rank - 1)));
+        EnderPocket pocket = new EnderPocket(ctx.plugin(), ctx.get(ActiveEffects.class), ctx.get(PlayerStorage.class));
         ctx.listen(pocket);
         ctx.get(LoadoutGuards.class).register(pocket::guard);
     }
