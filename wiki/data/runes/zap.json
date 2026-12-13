@@ -1,0 +1,43 @@
+{
+  "fits": [
+    "helmet",
+    "chestplate",
+    "leggings",
+    "boots"
+  ],
+  "id": "zap",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 4,
+  "name": "Zap",
+  "ranks": [
+    {
+      "capacityCost": 3,
+      "description": "Zaps a nearby enemy every second for 2 damage",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 4,
+      "description": "Zaps a nearby enemy every second for 4 damage",
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 5,
+      "description": "Zaps a nearby enemy every second for 6 damage",
+      "rank": 3,
+      "value": 3
+    },
+    {
+      "capacityCost": 6,
+      "description": "Zaps a nearby enemy every second for 8 damage",
+      "rank": 4,
+      "value": 4
+    }
+  ],
+  "rarity": "rare",
+  "sources": {
+    "cacheRarity": "rare"
+  }
+}

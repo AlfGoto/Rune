@@ -32,12 +32,12 @@ Numbers are the line numbers of Alfred's list.
 ### C. Armor
 - ✅ **2. Armor by rarity lines** (→ D6, D7, D8), not by Job: several armor lines, each Common → Uncommon → Rare → …, each line with its own effects getting stronger with rarity. Recipes use materials of the 4 current Jobs, never all 4 at once. OK if it gets broken at the end.
 - ✅ **16. Enchantment Runes for armor** (→ D16, D17, D18) (Protection, Feather Falling…), rarer for stronger ones.
-- ✅ **17. Zap Armor Rune** (→ D19): a zap at a nearby enemy (5 blocks) every second, Rank = damage. Fits every piece; 4 pieces = 4 zaps spread over the second, each with its own Rank. Particle animation.
+- ✅ **17. Zap Armor Rune** (→ D19): a zap at a nearby enemy (8 blocks) every second, Rank = damage. Fits every piece; 4 pieces = 4 zaps spread over the second, each with its own Rank. Particle animation.
 
 ### D. New Runes and Rune ideas
 - ✅ **3. Till Rune** (→ D26): tills a big area at once; Rank raises area and cooldown?
 - ✅ **5. Worm Form Rune** (→ D24, D25; was "Earthworm") (shovel, Epic, Active, 4 Ranks): player becomes 1 block tall, double speed (Player speed Runes apply), auto-step like horses. Duration 5 / 10 / 15 s, Rank 4 = toggle. 30 s cooldown after the effect ends. Maybe invisible player + brown blocks to look like a worm. A Relic with the max effect built in? ***(partly built: the Rune, no D25 and no Relic yet)***
-- ✅ **6. No-trample Rune** (→ D27): Epic, 1 Capacity Cost, jumping on farmland never breaks crops.
+- ✅ **6. No-trample Rune** (→ D27): Epic, 1 Capacity Cost, jumping on farmland never breaks crops. ***(built)***
 - ✅ **8. Boomerang on pickaxe and shovel too** (→ D20), with Ranks for range (5 / 6 / 8 / 10, then +2 per Rank, no Max Rank). Never mines a block the tool could not harvest. Later: combo with Multishot (Archery).
 - ✅ **9. One Replant Rune** (→ D21) for trees and crops, taking saplings and seeds from the inventory (always the right ones).
 - ✅ **10. Ender chest size Player Rune** (→ D28); shrinking drops the items of the lost slots. Maybe hard.
@@ -208,9 +208,12 @@ Numbers are the line numbers of Alfred's list.
 - **Rule (Alfred):** a Rune that fits **only one piece** is **less common and scales less**; a Rune that fits many places (Unbreaking, Protection) is more common. Exact numbers and Max Ranks = small decisions.
 - Mending already fits armor.
 
-### D19. Zap Rune (Q16, 2026-12-12)
+### D19. Zap Rune (Q16, 2026-12-12) ***(built)***
+- **Built:** Max Rank 4, damage = Rank x 2 (one heart per Rank), range 8, nearest hostile mob (Enemy, or any mob targeting the player). 4 Heartbeat subscriptions, phases 0 / 5 / 10 / 15 (head, chest, legs, feet). Look: zap preset (spark arc + crackle). Logo comes with the design ticket.
+- **Decided:** FR name is **Éclair** (EN: Zap).
+- **Decided:** zaps ignore walls (no line-of-sight check).
 - Armor Rune, **Rare**, fits **every armor piece**. Rank raises the damage.
-- Each second, a zap hits **one hostile mob** (or a mob attacking the player) within **5 blocks**. Never players, never passive animals.
+- Each second, a zap hits **one hostile mob** (or a mob attacking the player) within **8 blocks**. Never players, never passive animals.
 - **Exception to Stacking:** Zap on several pieces does **not** add up. **Each piece fires its own zap with its own Rank**, offset in time: 4 pieces = a zap every 0.25 s (e.g. three Rank 4 and one Rank 1 = three strong zaps, one weak).
 - Particle animation for the zap (an arc from the player to the target): small decision, but must look good (item 18).
 
@@ -251,7 +254,7 @@ Numbers are the line numbers of Alfred's list.
 - Area: 3×3 → 5×5 → 7×7 → 9×9. **Cooldown fixed and short (~3 s)**, it does not grow with Rank.
 - Follows "sneaking = plain tool" (no fire while sneaking).
 
-### D27. Light Step and Capacity Cost overrides (Q23, 2026-12-12) ***(built: mechanism only, Light Step not built)***
+### D27. Light Step and Capacity Cost overrides (Q23, 2026-12-12) ***(built)***
 - **Light Step** (FR: Pas léger): boots Armor Rune, **Epic**, Max Rank 1. Jumping or landing on farmland never tramples it.
 - **Capacity Cost override:** a Rune can set its own Capacity Cost instead of "Rarity base + 1 per Rank". Light Step costs **1**. Use it only for pure utility Runes that are not strong (Alfred: "just really useful for a farmer").
 
