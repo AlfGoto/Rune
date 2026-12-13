@@ -280,7 +280,7 @@ Numbers are the line numbers of Alfred's list.
 - In the **Overworld, night adds an extra boost** on top of the distance boost.
 - Nether and End: distance boost only (no night there); the Nether's curve is steeper (D30).
 
-### D32. What gets stronger (Q28, 2026-12-12) ***(partly built: stats + speed cap; no new mob types yet)***
+### D32. What gets stronger (Q28, 2026-12-12) ***(built: stats + speed cap + mob types)***
 - **Stats:** more health, more damage, faster. **Speed is capped**: never faster than a **baby zombie** (the fastest allowed), so it stays playable.
 - **More kinds of mobs** spawn in boosted areas: ravagers, illagers (pillagers, vindicators, evokers…) and other mobs that don't normally spawn there.
 - **No extra reward** (vanilla XP, Caches) for now: it comes with the sword / bow Jobs.
@@ -288,7 +288,7 @@ Numbers are the line numbers of Alfred's list.
 - **Caves: no night bonus.** In the Overworld, a mob underground gets the distance boost only (not too strong in caves). "Underground" = small decision (e.g. no sky light where the mob spawns).
 - No more spawns overall (lag).
 
-### D33. Danger Level (Q29, 2026-12-12)
+### D33. Danger Level (Q29, 2026-12-12) ***(built: Danger Level + mob types)***
 - **Danger Level** = one number for a spot: distance from the world spawn, × the dimension's curve (Nether steeper, End = Overworld), + a night bonus in the Overworld (not underground). Every mob boost reads it.
 - **Mob stats** grow with it (D32 caps). **New mob types unlock by Danger Level**, one list per dimension: near spawn = vanilla only; farther = some pillagers; very far = vindicators, evokers, ravagers… The table (mob → minimum Danger Level, dimension) lives in config; values = small decision.
 - Admin/test command `/rune danger`: shows the Danger Level where you stand.
