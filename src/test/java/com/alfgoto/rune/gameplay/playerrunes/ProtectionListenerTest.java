@@ -21,6 +21,7 @@ import com.alfgoto.rune.gameplay.jobs.LevelCurve;
 import com.alfgoto.rune.text.Rarity;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import org.bukkit.Material;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
@@ -97,6 +98,62 @@ class ProtectionListenerTest {
         assertEquals(Protections.MAX_PERCENT, ProtectionListener.percentFor(sources, DamageCause.FIRE));
         assertEquals(0, ProtectionListener.percentFor(sources, DamageCause.FALL));
         assertEquals(0, ProtectionListener.percentFor(List.of(), DamageCause.FIRE));
+    }
+
+    @Test
+    void eachProtectionCutsItsOwnCausesOnly() {
+        record Case(String effect, Set<DamageCause> causes) {}
+        List<Case> cases = List.of(
+                new Case(
+                        PlayerRuneIds.FIRE_PROTECTION,
+                        Set.of(DamageCause.FIRE, DamageCause.FIRE_TICK, DamageCause.LAVA, DamageCause.HOT_FLOOR)),
+                new Case(
+                        PlayerRuneIds.BLAST_PROTECTION,
+                        Set.of(DamageCause.BLOCK_EXPLOSION, DamageCause.ENTITY_EXPLOSION)),
+                new Case(PlayerRuneIds.PROJECTILE_PROTECTION, Set.of(DamageCause.PROJECTILE)),
+                new Case(PlayerRuneIds.FEATHER_FALLING, Set.of(DamageCause.FALL)));
+        for (Case c : cases) {
+            List<Stacking.Source> sources = List.of(new Stacking.Source(c.effect(), 25));
+            for (Case other : cases) {
+                for (DamageCause cause : other.causes()) {
+                    assertEquals(
+                            other == c ? 25 : 0,
+                            ProtectionListener.percentFor(sources, cause),
+                            c.effect() + " vs " + cause);
+                }
+            }
+            assertEquals(0, ProtectionListener.percentFor(sources, DamageCause.CONTACT));
+        }
+    }
+
+    @Test
+    void blastProjectileAndFeatherFallingPlayerRunesCutDamage() {
+        UUID id = player.getUniqueId();
+        assertEquals(Result.INSTALLED, playerLoadout.install(id, runes.get("blast_protection"), 5)); // 40%
+        assertEquals(6.0, damageAfter(DamageCause.ENTITY_EXPLOSION), 1e-9);
+        assertEquals(6.0, damageAfter(DamageCause.BLOCK_EXPLOSION), 1e-9);
+        assertEquals(10.0, damageAfter(DamageCause.PROJECTILE), 1e-9);
+        assertEquals(Result.INSTALLED, playerLoadout.install(id, runes.get("projectile_protection"), 5));
+        assertEquals(6.0, damageAfter(DamageCause.PROJECTILE), 1e-9);
+        assertEquals(10.0, damageAfter(DamageCause.FALL), 1e-9);
+        assertEquals(Result.INSTALLED, playerLoadout.install(id, runes.get("feather_falling"), 5));
+        assertEquals(6.0, damageAfter(DamageCause.FALL), 1e-9);
+    }
+
+    @Test
+    void clampIsPerDamageTypeAndNeverImmune() {
+        List<Stacking.Source> sources = List.of(
+                new Stacking.Source("fire_protection", 60),
+                new Stacking.Source("fire_protection", 60),
+                new Stacking.Source("blast_protection", 50));
+        assertEquals(Protections.MAX_PERCENT, ProtectionListener.percentFor(sources, DamageCause.LAVA));
+        assertEquals(50, ProtectionListener.percentFor(sources, DamageCause.ENTITY_EXPLOSION));
+        assertEquals(0, ProtectionListener.percentFor(sources, DamageCause.PROJECTILE));
+        // exactly at the cap stays at the cap
+        assertEquals(
+                Protections.MAX_PERCENT,
+                ProtectionListener.percentFor(
+                        List.of(new Stacking.Source("feather_falling", Protections.MAX_PERCENT)), DamageCause.FALL));
     }
 
     @Test
