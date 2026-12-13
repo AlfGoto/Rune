@@ -14,6 +14,7 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content �
 | Read a Rune / Trait value on a player | `ActiveEffects.total(player, id)`; per armor piece: `perPiece`; held tool only: `tool(player)` | `loadout.sources(…)` + `Stacking.total` in a listener |
 | React when a player's Runes or gear change | `LoadoutChangeEvent` (install / uninstall / Rank), `ActiveEffects` refreshes itself | Polling items every tick |
 | Refuse removing a Rune | `LoadoutGuard`, registered with `ctx.get(LoadoutGuards.class).register(…)` | A check inside a menu |
+| **Transmutation** (3 Runes → 1, D22/D23) | `Transmutation.transmute(inputs, pool, random)` (`gameplay.runes`, pure). Pool = `RuneRegistry.obtainable()` mapped with `Transmutation.Entry.of` | Your own Rarity / Rank / test-Rune filter in a menu |
 | **Break extra blocks** (area, vein, Boomerang, Allay) | `BlockBreaker.breakAll(player, blocks, Options.EFFECT / TOOL / ALLAY)`. Start check: `BlockBreaker.startsArea(event)`. It spreads big breaks over ticks (D43) | `player.breakBlock` in a loop, `breakNaturally`, your own guard |
 | Know if a broken block was placed / bone-mealed | `event.origin()` (`BlockOrigin`) on `RuneBlockBreakEvent`; `origin.mayMultiply()` | Reading `BlockTracker` tags in a drop / Find listener |
 | **Change drops** (Smelt, Fortune, multiply, send to inventory) | `DropPipeline.register(Stage.REPLACE / MULTIPLY / ROUTE, step)` | A `BlockDropItemEvent` handler |

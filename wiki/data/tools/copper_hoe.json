@@ -46,7 +46,7 @@
   "trait": {
     "description": "Up to 30% faster as it oxidizes",
     "id": "copper_hoe",
-    "name": "Faster as it oxidizes (by crops harvested) · wax locks the stage"
+    "name": "Copper hoe"
   },
   "unlock": {
     "job": "farming",

@@ -1,7 +1,6 @@
 {
   "rune.item.lore.broken": "Cassé",
   "rune.item.lore.stats_placeholder": "Pas encore de stats",
-  "rune.item.lore.active_use": "Clic droit pour utiliser",
   "rune.item.lore.max_rank": "Rang max",
   "rune.item.lore.capacity_cost": "Coût de capacité : %s",
   "rune.item.lore.fits": "Compatible : %s",
@@ -23,12 +22,6 @@
   "rune.item.lore.harvest_tier": "Niveau de récolte : %s",
   "rune.item.lore.defense": "Protection : %s",
   "rune.item.lore.toughness": "Robustesse : %s",
-  "rune.item.lore.slots": "Emplacements de Runes : %s",
-  "rune.item.lore.capacity": "Capacité : %s",
-  "rune.item.lore.trait": "Trait : %s",
-  "rune.item.lore.mastery": "Maîtrise : +%s / +%s de capacité",
-  "rune.item.lore.mastery_next": "Prochain +1 de capacité : %s / %s",
-  "rune.item.lore.mastery_max": "Maîtrise : +%s de capacité (max)",
   "rune.harvest_tier.stone": "Pierre",
   "rune.harvest_tier.iron": "Fer",
   "rune.harvest_tier.diamond": "Diamant"

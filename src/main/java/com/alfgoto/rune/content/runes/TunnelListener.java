@@ -1,6 +1,7 @@
 package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
@@ -72,9 +73,12 @@ final class TunnelListener implements Listener {
         if (face == null || !face.isCartesian()) {
             face = lookFace(event.player());
         }
-        multiBreak.breakAll(
-                event.player(),
-                blocks(event.block(), face, event.player().getFacing(), rank));
+        List<Block> area = blocks(event.block(), face, event.player().getFacing(), rank);
+        if (!area.isEmpty() && !BlockBreaker.isSingleBlock(event.player())) {
+            EffectUsedEvent.fire(
+                    event.player(), EFFECT_ID, event.block().getLocation().add(0.5, 0.5, 0.5), area, rank);
+        }
+        multiBreak.breakAll(event.player(), area);
     }
 
     /**

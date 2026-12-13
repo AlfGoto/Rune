@@ -2,10 +2,12 @@ package com.alfgoto.rune.gameplay.woodcutting;
 
 import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.woodcutting.LeafRules.Offset;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.DoubleSupplier;
 import org.bukkit.Material;
@@ -78,13 +80,22 @@ final class LeafListener implements Listener {
         if (radius < 1) {
             return;
         }
+        List<Block> falling = new ArrayList<>();
         for (Offset offset : LeafRules.offsets(radius)) {
             Block leaves = log.getRelative(offset.x(), offset.y(), offset.z());
             // Leaves a player placed do not decay in vanilla, so they do not fall either.
             if (leaves.getBlockData() instanceof Leaves data && !data.isPersistent()) {
-                leafDrops(random, player, tool, sources, leaves);
-                leaves.breakNaturally();
+                falling.add(leaves);
             }
+        }
+        if (falling.isEmpty()) {
+            return;
+        }
+        // One burst per log, fired before the leaves go.
+        EffectUsedEvent.fire(player, LeafRules.LEAF_FALL, log.getLocation().add(0.5, 0.5, 0.5), falling, radius);
+        for (Block leaves : falling) {
+            leafDrops(random, player, tool, sources, leaves);
+            leaves.breakNaturally();
         }
     }
 
