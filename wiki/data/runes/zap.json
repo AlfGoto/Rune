@@ -13,25 +13,25 @@
   "ranks": [
     {
       "capacityCost": 3,
-      "description": "Zaps a nearby enemy every second, Zap level 1",
+      "description": "Zaps a nearby enemy every second for 2 damage",
       "rank": 1,
       "value": 1
     },
     {
       "capacityCost": 4,
-      "description": "Zaps a nearby enemy every second, Zap level 2",
+      "description": "Zaps a nearby enemy every second for 4 damage",
       "rank": 2,
       "value": 2
     },
     {
       "capacityCost": 5,
-      "description": "Zaps a nearby enemy every second, Zap level 3",
+      "description": "Zaps a nearby enemy every second for 6 damage",
       "rank": 3,
       "value": 3
     },
     {
       "capacityCost": 6,
-      "description": "Zaps a nearby enemy every second, Zap level 4",
+      "description": "Zaps a nearby enemy every second for 8 damage",
       "rank": 4,
       "value": 4
     }
