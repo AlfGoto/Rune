@@ -6,7 +6,6 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
-import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
@@ -45,7 +44,6 @@ public final class TunnelModule implements RuneModule {
         ctx.listen(new TunnelListener(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ActiveEffects.class),
-                ctx.get(BlockBreaker.class),
-                ctx.get(BrokenToolListener.class)::isBroken));
+                ctx.get(BlockBreaker.class)));
     }
 }

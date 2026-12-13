@@ -5,13 +5,11 @@ import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.function.Predicate;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.Ageable;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.ItemStack;
 
 /**
  * The shared area rules of the Farming effects (docs/jobs/farming.md): Sweep, and later Scythe, Harvest Wave, Harvest
@@ -56,13 +54,13 @@ public final class AreaHarvest {
      * Harvests the mature crops among the blocks for the player. Does nothing while the player sneaks. Stops when
      * the main-hand item is no longer usable.
      */
-    public void harvest(Player player, Collection<Block> blocks, Predicate<ItemStack> usable) {
+    public void harvest(Player player, Collection<Block> blocks) {
         if (BlockBreaker.isSingleBlock(player)) {
             return;
         }
         List<Block> mature = matureOnly(blocks);
         if (!mature.isEmpty()) {
-            multiBreak.breakAll(player, mature, usable);
+            multiBreak.breakAll(player, mature);
         }
     }
 

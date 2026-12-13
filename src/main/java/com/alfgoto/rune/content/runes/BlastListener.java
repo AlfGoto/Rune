@@ -1,6 +1,5 @@
 package com.alfgoto.rune.content.runes;
 
-import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.blast.BlastArea;
 import com.alfgoto.rune.gameplay.blast.BlastCharges;
@@ -9,13 +8,11 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.List;
-import java.util.function.Predicate;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.inventory.ItemStack;
 
 /**
  * Blast Mine and Great Blast (docs/jobs/mining.md): after the click opened the Rune's window, every pickaxe block the
@@ -32,26 +29,22 @@ final class BlastListener implements Listener {
     private final ActiveEffects effects;
     private final BlastCharges charges;
     private final BlockBreaker multiBreak;
-    private final Predicate<ItemStack> isBroken;
 
     BlastListener(
             ItemRegistry items,
             ActiveEffects effects,
             BlastCharges charges,
-            BlockBreaker multiBreak,
-            Predicate<ItemStack> isBroken) {
+            BlockBreaker multiBreak) {
         this.items = items;
         this.effects = effects;
         this.charges = charges;
         this.multiBreak = multiBreak;
-        this.isBroken = isBroken;
     }
 
     @EventHandler
     public void onBlockBreak(RuneBlockBreakEvent event) {
         // Only the player's own break sets a blast off: blocks broken by an effect never start another one.
-        if (event.cause() != BreakCause.TOOL
-                || BlockBreaker.isSingleBlock(event.player())
+        if (!BlockBreaker.startsArea(event)
                 || items.of(event.item()).isEmpty()
                 || !Tag.MINEABLE_PICKAXE.isTagged(event.block().getType())) {
             return;
@@ -66,7 +59,7 @@ final class BlastListener implements Listener {
         } else {
             return;
         }
-        multiBreak.breakAll(event.player(), blocks, tool -> items.of(tool).isPresent() && !isBroken.test(tool));
+        multiBreak.breakAll(event.player(), blocks);
     }
 
     @EventHandler

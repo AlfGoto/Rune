@@ -6,7 +6,6 @@ import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
-import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
@@ -48,8 +47,7 @@ public final class OreRunesModule implements RuneModule {
                 ctx.get(ItemRegistry.class),
                 ctx.get(ActiveEffects.class),
                 ctx.get(BlockTracker.class),
-                ctx.get(BlockBreaker.class),
-                ctx.get(BrokenToolListener.class)::isBroken));
+                ctx.get(BlockBreaker.class)));
         ctx.listen(new OreBloomListener(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ActiveEffects.class),

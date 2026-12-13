@@ -86,8 +86,7 @@ class TreefellerTest {
                 plugin.context().get(ActiveEffects.class),
                 tracker,
                 plugin.context().get(TreeScan.class),
-                multi,
-                stack -> false);
+                multi);
     }
 
     private void chop(Block block, ItemStack tool, BreakCause cause) {

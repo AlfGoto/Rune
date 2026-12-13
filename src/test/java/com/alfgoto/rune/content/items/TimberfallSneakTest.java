@@ -63,8 +63,7 @@ class TimberfallSneakTest {
                         plugin.context().get(ActiveEffects.class),
                         plugin.context().get(BlockTracker.class),
                         plugin.context().get(TreeScan.class),
-                        multi,
-                        stack -> false)
+                        multi)
                 .onBlockBreak(new RuneBlockBreakEvent(player, world.getBlockAt(0, 10, 0), BreakCause.TOOL, tool));
     }
 

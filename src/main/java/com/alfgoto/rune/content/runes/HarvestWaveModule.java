@@ -82,8 +82,7 @@ public final class HarvestWaveModule implements RuneModule {
                     var at = player.getLocation();
                     area.harvest(
                             player,
-                            scan(at.getBlock(), (int) context.value(), scanHeight, scanMax),
-                            tool -> items.of(tool).isPresent() && !broken.isBroken(tool));
+                            scan(at.getBlock(), (int) context.value(), scanHeight, scanMax));
                     EffectUsedEvent.fire(player, ID, at, List.of(), context.value());
                 });
     }

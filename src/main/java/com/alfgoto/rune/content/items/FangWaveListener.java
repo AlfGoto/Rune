@@ -110,7 +110,7 @@ final class FangWaveListener implements Listener {
         direction.normalize();
         spawnFangs(player, direction);
         multiBreak.breakAll(
-                player, treesInCone(player.getLocation(), direction), held -> items.of(held).isPresent() && !isBroken.test(held));
+                player, treesInCone(player.getLocation(), direction));
     }
 
     /** Rows of fangs every 2 blocks, as wide as the cone at that distance; a row runs a tick after the one before. */

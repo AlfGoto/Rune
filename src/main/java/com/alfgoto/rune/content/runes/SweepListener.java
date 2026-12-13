@@ -1,15 +1,13 @@
 package com.alfgoto.rune.content.runes;
 
-import com.alfgoto.rune.foundations.triggers.BreakCause;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.farming.AreaHarvest;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
-import java.util.function.Predicate;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.inventory.ItemStack;
 
 /**
  * The Sweep Rune (docs/jobs/farming.md): harvesting a mature crop with a hoe that has it also harvests the mature
@@ -22,13 +20,11 @@ final class SweepListener implements Listener {
     private final ItemRegistry items;
     private final ActiveEffects effects;
     private final AreaHarvest area;
-    private final Predicate<ItemStack> isBroken;
 
-    SweepListener(ItemRegistry items, ActiveEffects effects, AreaHarvest area, Predicate<ItemStack> isBroken) {
+    SweepListener(ItemRegistry items, ActiveEffects effects, AreaHarvest area) {
         this.items = items;
         this.effects = effects;
         this.area = area;
-        this.isBroken = isBroken;
     }
 
     /** Side of the square at the Rank: 2, 3, 4, 5. */
@@ -39,7 +35,7 @@ final class SweepListener implements Listener {
     @EventHandler
     public void onBlockBreak(RuneBlockBreakEvent event) {
         // Only the player's own harvest of a mature crop starts a sweep: an effect break never starts another.
-        if (event.cause() != BreakCause.TOOL
+        if (!BlockBreaker.isToolBreak(event)
                 || items.of(event.item()).isEmpty()
                 || !AreaHarvest.isMature(event.block())) {
             return;
@@ -50,7 +46,6 @@ final class SweepListener implements Listener {
         }
         area.harvest(
                 event.player(),
-                AreaHarvest.square(event.block(), event.player().getFacing(), size(rank)),
-                tool -> items.of(tool).isPresent() && !isBroken.test(tool));
+                AreaHarvest.square(event.block(), event.player().getFacing(), size(rank)));
     }
 }

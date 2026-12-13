@@ -1,6 +1,5 @@
 package com.alfgoto.rune.content.items;
 
-import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -12,7 +11,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.function.Predicate;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -23,7 +21,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
 /**
@@ -43,15 +40,13 @@ final class TunnelerListener implements Listener {
     private final ItemRegistry items;
     private final ActiveEffects effects;
     private final BlockBreaker multiBreak;
-    private final Predicate<ItemStack> isBroken;
     /** The face each player last started to mine: the break event does not tell it. */
     private final Map<UUID, BlockFace> faces = new HashMap<>();
 
-    TunnelerListener(ItemRegistry items, ActiveEffects effects, BlockBreaker multiBreak, Predicate<ItemStack> isBroken) {
+    TunnelerListener(ItemRegistry items, ActiveEffects effects, BlockBreaker multiBreak) {
         this.items = items;
         this.effects = effects;
         this.multiBreak = multiBreak;
-        this.isBroken = isBroken;
     }
 
     @EventHandler
@@ -69,8 +64,7 @@ final class TunnelerListener implements Listener {
     @EventHandler
     public void onBlockBreak(RuneBlockBreakEvent event) {
         // Only the player's own break starts a tunnel: blocks broken by an effect never start another one.
-        if (event.cause() != BreakCause.TOOL
-                || BlockBreaker.isSingleBlock(event.player())
+        if (!BlockBreaker.startsArea(event)
                 || items.of(event.item()).isEmpty()) {
             return;
         }
@@ -96,7 +90,7 @@ final class TunnelerListener implements Listener {
         } else {
             square = TunnelScan.square(mined, face, radius, TunnelerListener::isMineable);
         }
-        multiBreak.breakAll(event.player(), square, tool -> items.of(tool).isPresent() && !isBroken.test(tool));
+        multiBreak.breakAll(event.player(), square);
     }
 
     /** A block a pickaxe mines: no air, fluids or unbreakable blocks (bedrock...). */

@@ -77,7 +77,7 @@ class VeinminerTest {
             block.setType(Material.AIR);
             return true;
         });
-        return new VeinminerListener(items, plugin.context().get(ActiveEffects.class), tracker, multi, stack -> false);
+        return new VeinminerListener(items, plugin.context().get(ActiveEffects.class), tracker, multi);
     }
 
     private void mine(Block block, ItemStack tool, BreakCause cause) {

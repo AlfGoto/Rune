@@ -9,7 +9,6 @@ import com.alfgoto.rune.gameplay.detection.VisibleOre;
 import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
-import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
@@ -56,8 +55,7 @@ public final class ActiveMiningRunesModule implements RuneModule {
                 ctx.get(ItemRegistry.class),
                 ctx.get(ActiveEffects.class),
                 charges,
-                ctx.get(BlockBreaker.class),
-                ctx.get(BrokenToolListener.class)::isBroken));
+                ctx.get(BlockBreaker.class)));
     }
 
     /**

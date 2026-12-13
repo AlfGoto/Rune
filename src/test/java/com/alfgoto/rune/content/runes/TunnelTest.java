@@ -77,7 +77,7 @@ class TunnelTest {
             b.setType(Material.AIR);
             return true;
         });
-        TunnelListener listener = new TunnelListener(items, plugin.context().get(ActiveEffects.class), multi, stack -> false);
+        TunnelListener listener = new TunnelListener(items, plugin.context().get(ActiveEffects.class), multi);
         player.getInventory().setItemInMainHand(tool);
         listener.onBlockBreak(new RuneBlockBreakEvent(player, block, cause, tool));
     }

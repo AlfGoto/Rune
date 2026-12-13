@@ -1,6 +1,6 @@
 package com.alfgoto.rune.gameplay.detection;
 
-import com.alfgoto.rune.foundations.triggers.BreakCause;
+import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -35,7 +35,7 @@ public final class OrePing implements Listener {
 
     @EventHandler
     public void onBlockBreak(RuneBlockBreakEvent event) {
-        if (event.cause() != BreakCause.TOOL
+        if (!BlockBreaker.isToolBreak(event)
                 || !StoneFamily.isOre(event.block())
                 || items.of(event.item()).isEmpty()) {
             return;
