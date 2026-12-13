@@ -114,6 +114,11 @@ public final class AllayMinerModule implements RuneModule {
         }
         Location spot = airNextTo(picked.get(0));
         allay.send(player, spot, () -> {
+            // The player may have swapped tools during the flight: the Rune must still be on the held tool.
+            if (Stacking.total(ID, effects.tool(player)) <= 0
+                    || !breaker.usable(player.getInventory().getItemInMainHand())) {
+                return;
+            }
             // The world may have changed during the flight: check again.
             List<Block> still = picked.stream().filter(block -> isTarget(block, tracker)).toList();
             if (still.isEmpty()) {
