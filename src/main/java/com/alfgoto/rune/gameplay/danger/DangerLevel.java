@@ -63,8 +63,10 @@ public final class DangerLevel {
                     case END -> settings.endCurve();
                 };
         double distancePart = distance / settings.blocksPerLevel() * curve;
-        boolean underground = skyLight <= settings.undergroundSkyLight();
-        boolean nightApplies = night && dimension == Dimension.OVERWORLD && !underground;
+        // Underground only counts when it blocks a night bonus (Overworld, night).
+        boolean overworldNight = night && dimension == Dimension.OVERWORLD;
+        boolean underground = overworldNight && skyLight <= settings.undergroundSkyLight();
+        boolean nightApplies = overworldNight && !underground;
         double nightPart = nightApplies ? settings.nightBonus() : 0;
         return new Breakdown(
                 dimension, distance, curve, distancePart, nightApplies, underground, nightPart, distancePart + nightPart);

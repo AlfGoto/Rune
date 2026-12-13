@@ -13,6 +13,7 @@
   - night (world time 13000 to 23000),
   - **not underground**.
 - **Underground** (small decision) = sky light at the spot ≤ `underground-sky-light`. Read through `WorldProbe.skyLightAt`.
+  - It is only reported when it blocks a night bonus (Overworld, night). By day or in the Nether it is always "no".
 
 ## Config (`config/danger.yml`)
 
