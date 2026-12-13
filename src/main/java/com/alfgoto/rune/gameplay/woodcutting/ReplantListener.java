@@ -20,9 +20,9 @@ import org.bukkit.plugin.Plugin;
  * Replant: when the player fells a tree with a Rune Tool that has the Rune (or the Trait), a sapling of the
  * same wood type is planted where the tree stood. It uses one sapling (propagule, fungus) from the player's
  * inventory per log of the base; with none, nothing is planted. It is skipped where the sapling could not
- * stand (no soil, something in the way). Creative players pay nothing. The sapling is planted one tick later because the last log is still
- * in the world while {@link TreeFelled} runs. Planting does not fire a block place event, so it is not a
- * player-placed block.
+ * stand (no soil, something in the way). Creative players pay nothing. The sapling is planted one tick later
+ * because the last log is still in the world while {@link TreeFelled} runs. Planting does not fire a block
+ * place event, so it is not a player-placed block.
  */
 final class ReplantListener implements Listener {
 
@@ -53,6 +53,9 @@ final class ReplantListener implements Listener {
             return;
         }
         plugin.getServer().getScheduler().runTask(plugin, () -> {
+            if (!player.isOnline()) {
+                return;
+            }
             for (Block base : bases) {
                 Replanter.plant(player, base, sapling.get().createBlockData(), sapling.get());
             }

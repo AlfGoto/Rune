@@ -37,7 +37,7 @@ public final class Replanter {
     }
 
     /** True when the spot is free (air or replaceable) and {@code data} can stand there. */
-    public static boolean canPlant(Block block, BlockData data) {
+    private static boolean canPlant(Block block, BlockData data) {
         return (block.getType().isAir() || block.isReplaceable()) && data.isSupported(block);
     }
 }

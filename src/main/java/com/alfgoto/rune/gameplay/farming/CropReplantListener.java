@@ -24,9 +24,10 @@ import org.bukkit.plugin.Plugin;
  * Replant on a hoe (docs/jobs/farming.md): harvesting a mature age crop (wheat, carrots, potatoes, beetroots, nether
  * wart, cocoa) with a Rune Tool that has the Rune puts the same crop back at age 0. It uses one seed from the
  * player's inventory (wheat seeds, carrot, potato, beetroot seeds, nether wart, cocoa beans); with none, nothing is
- * replanted. Creative players pay nothing. It is skipped where the crop could not stand. Stack plants (cane, cactus, bamboo, kelp) and stems have nothing to
- * replant: their base stays. The crop is set one tick later, after the break has finished. Planting does not fire a
- * block place event, so the new crop is not a player-placed block.
+ * replanted. Creative players pay nothing. It is skipped where the crop could not stand. Stack plants (cane,
+ * cactus, bamboo, kelp) and stems have nothing to replant: their base stays. The crop is set one tick later, after
+ * the break has finished. Planting does not fire a block place event, so the new crop is not a player-placed
+ * block.
  */
 final class CropReplantListener implements Listener {
 
@@ -82,6 +83,9 @@ final class CropReplantListener implements Listener {
     }
 
     private static void plant(Player player, Block block, BlockData young, Material seed) {
+        if (!player.isOnline()) {
+            return;
+        }
         // The seed is taken only when the crop is really planted; no seed in the inventory, no replant.
         Replanter.plant(player, block, young, seed);
     }
