@@ -46,7 +46,10 @@ Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → 
 **One shared action: fly to the spot, act, fly back.** Code: `AllayService.send(player, spot, held, atSpot)`.
 
 - The Allay flies to `spot` (it may go beyond `allay.max-distance`), runs `atSpot` when closer than `allay.arrive-distance`, then flies back. Normal follow resumes when it is home.
-- **It holds `held` in its main hand for the whole trip** (out, act, back). Empty-handed otherwise (just following you).
+- **It keeps its tool.** It never goes back to empty hands after a trip.
+  - When it appears, it already holds the item of one of its active Allay Runes (table below). Empty hands only if none has an item (Allay Collector alone).
+  - `held` goes in its main hand when a trip starts and **stays** after the trip. It switches only when a new action needs a different item (iron pickaxe → iron axe). Null `held` = keep what it holds.
+  - Each Allay Rune module registers its item with `AllayService.registerHeld(effectId, item)`.
   - Display only: drop chance 0, can't be taken (interaction is cancelled), never changes what is broken (the break uses the player's main-hand tool).
   - Never picks up items: `setCanPickupItems(false)`, AI off, and `EntityPickupItemEvent` is cancelled for it, whatever it holds.
 - One trip at a time per player (`busy`). No Allay or already busy: `send` returns false.
@@ -62,6 +65,8 @@ Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → 
 - Natural blocks only: placed, grown and fluid-made blocks are never picked.
 
 ## What the Allay holds (small decision, change if wrong in game)
+
+Shown when it appears and kept after each trip. It switches only when another Rune's action needs another item.
 
 | Rune | Holds |
 |---|---|

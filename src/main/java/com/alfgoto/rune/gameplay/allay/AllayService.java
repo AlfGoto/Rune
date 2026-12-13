@@ -46,6 +46,7 @@ public final class AllayService {
     private final double arriveDistance;
     private final int actionTimeoutBeats;
     private final Map<UUID, Trip> trips = new ConcurrentHashMap<>();
+    private final Map<String, Material> heldByEffect = new ConcurrentHashMap<>();
 
     /** One Allay action in progress: fly to the spot, act, fly back (D35). */
     private static final class Trip {
@@ -139,6 +140,28 @@ public final class AllayService {
         }
     }
 
+    /** Says which item the Allay shows for the Allay Rune with this effect id (it holds it when it appears). */
+    public void registerHeld(String effectId, Material item) {
+        heldByEffect.put(effectId, item);
+    }
+
+    /** The item of the first active Allay Rune that has one, or null (then the hands stay empty). */
+    private Material startingItem(Player player) {
+        for (Stacking.Source source : effects.sources(player)) {
+            Material item = source.value() > 0 ? heldByEffect.get(source.effectId()) : null;
+            if (item != null) {
+                return item;
+            }
+        }
+        for (Stacking.Source source : effects.tool(player)) {
+            Material item = source.value() > 0 ? heldByEffect.get(source.effectId()) : null;
+            if (item != null) {
+                return item;
+            }
+        }
+        return null;
+    }
+
     private void spawn(Player player) {
         // A marked Allay of this owner that we lost track of is removed first: never two.
         removeMarked(player.getUniqueId());
@@ -155,6 +178,7 @@ public final class AllayService {
                     .set(ownerKey, PersistentDataType.STRING, player.getUniqueId().toString());
         });
         allays.put(player.getUniqueId(), allay.getUniqueId());
+        hold(allay, startingItem(player));
     }
 
     /** Whether the Allay of {@code player} is away on an action. */
@@ -167,15 +191,18 @@ public final class AllayService {
      * {@code atSpot} when it arrives, then flies back. False when the player has no Allay or it is already busy.
      * {@code atSpot} runs on the main thread, at most once, and not at all if the trip is cancelled.
      *
-     * <p>{@code held} is shown in the Allay's hand for the whole trip (out, act, back), then its hands are empty
-     * again. Display only: it never drops, and it never changes what is broken. Null or air = empty hands.
+     * <p>{@code held} is shown in the Allay's hand and <b>stays</b> after the trip: it only changes when a later
+     * action needs another item. Display only: it never drops, and it never changes what is broken. Null or air =
+     * keep what it holds.
      */
     public boolean send(Player player, Location spot, Material held, Runnable atSpot) {
         if (allayOf(player).isEmpty() || busy(player) || !spot.getWorld().equals(player.getWorld())) {
             return false;
         }
         trips.put(player.getUniqueId(), new Trip(spot.clone(), atSpot));
-        allayOf(player).ifPresent(allay -> hold(allay, held));
+        if (held != null && !held.isAir()) {
+            allayOf(player).ifPresent(allay -> hold(allay, held));
+        }
         return true;
     }
 
@@ -186,11 +213,9 @@ public final class AllayService {
         equipment.setDropChance(EquipmentSlot.HAND, 0f);
     }
 
-    /** Ends the trip of {@code player}: the Allay's hands are empty again. */
+    /** Ends the trip of {@code player}. The Allay keeps what it holds. */
     private void endTrip(Player player) {
-        if (trips.remove(player.getUniqueId()) != null) {
-            allayOf(player).ifPresent(allay -> hold(allay, null));
-        }
+        trips.remove(player.getUniqueId());
     }
 
     /** Removes the Allay of {@code owner} (and any marked leftover of theirs). */

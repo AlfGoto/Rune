@@ -79,6 +79,7 @@ public final class AllayMinerModule implements RuneModule {
             return;
         }
         AllayService allay = ctx.get(AllayService.class);
+        allay.registerHeld(ID, Material.IRON_PICKAXE);
         BlockBreaker breaker = ctx.get(BlockBreaker.class);
         BlockTracker tracker = ctx.get(BlockTracker.class);
         int rad = (int) radius.getAsDouble();
