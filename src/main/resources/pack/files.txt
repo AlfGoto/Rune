@@ -812,3 +812,8 @@ assets/rune/textures/item/rift.png.mcmeta
 assets/rune/textures/item/harvest_moon.png.mcmeta
 assets/rune/textures/item/verdant_heart.png.mcmeta
 assets/rune/textures/item/eden.png.mcmeta
+assets/rune/models/item/rune/worm_form_1.json
+assets/rune/models/item/rune/worm_form_2.json
+assets/rune/models/item/rune/worm_form_3.json
+assets/rune/models/item/rune/worm_form_4.json
+assets/rune/items/worm_form.json

@@ -220,6 +220,20 @@ runes:
     speed-per-block: 0.3
     max-speed: 3.0
     lift: 0.5
+  # Worm Form (Active, shovel, D24): the value is the duration in seconds (5 / 10 / 15). The Rank `toggle-rank` has
+  # no duration: a click turns it on and off. While it lasts the player is smaller (`scale-modifier`: -0.444 = 1
+  # block tall, multiplies with Growth / Shrink), faster (`speed-bonus`: 1 = x2, multiplies with Swiftness) and
+  # steps up `step-height-bonus` more blocks (0.4 = a horse's 1.0). `recharge` = cooldown in seconds, counted from
+  # the end of the effect (the Rune's own cooldown is 0).
+  worm_form:
+    base: 5
+    per-rank: 5
+    max-rank: 4
+    toggle-rank: 4
+    recharge: 30
+    scale-modifier: -0.444
+    speed-bonus: 1.0
+    step-height-bonus: 0.4
   # Bloom (Active, hoe): radius in blocks (3 / 5 / 7). The click grows every crop in the disc by one stage (cane and
   # cactus gain one block, up to 3 tall). height: blocks searched up and down; max-blocks: most crops one use grows.
   # Cooldown in seconds: 60 / 45 / 30. Nothing to grow: no cooldown. Grown crops are tagged like bone meal.
