@@ -159,6 +159,11 @@ runes:
     max-rank: 4
     range: 8
     damage-per-rank: 2
+  # Light Step: boots, never tramples farmland (D27). Capacity Cost is fixed to 1 in code.
+  light_step:
+    base: 1
+    per-rank: 0
+    max-rank: 1
   # Life Sight: range in blocks = base + per-rank x (Rank - 1). Health lines above hostile mobs and players.
   life_sight:
     base: 8

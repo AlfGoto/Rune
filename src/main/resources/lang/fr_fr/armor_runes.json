@@ -1,4 +1,6 @@
 {
+  "rune.item.light_step": "Pas léger",
+  "rune.item.light_step.desc": "Tu ne piétines jamais les terres agricoles",
   "rune.item.thorns": "Épines",
   "rune.item.thorns.desc": "Blesse les attaquants, niveau d'Épines {value}",
   "rune.item.zap": "Éclair",
