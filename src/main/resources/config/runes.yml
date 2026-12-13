@@ -122,6 +122,11 @@ runes:
     delay-per-rank: -1
     delay-min: 4
   # Protections (Fire, Blast, Projectile Protection, Feather Falling): % less damage of one type. The total of a type is capped at 80% in code.
+  # Protection (all damage): weaker per Rank than the typed ones, it adds to them (same 80% cap per damage type).
+  protection:
+    base: 4
+    per-rank: 4
+    max-rank: 5
   fire_protection:
     base: 8
     per-rank: 8

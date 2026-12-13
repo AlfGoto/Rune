@@ -877,6 +877,12 @@ assets/rune/models/item/rune/plow_2.json
 assets/rune/models/item/rune/plow_3.json
 assets/rune/models/item/rune/plow_4.json
 assets/rune/items/plow.json
+assets/rune/models/item/rune/protection_1.json
+assets/rune/models/item/rune/protection_2.json
+assets/rune/models/item/rune/protection_3.json
+assets/rune/models/item/rune/protection_4.json
+assets/rune/models/item/rune/protection_5.json
+assets/rune/items/protection.json
 assets/rune/textures/item/rune/logo/light_step.png
 assets/rune/models/item/rune/light_step.json
 assets/rune/items/light_step.json

@@ -193,7 +193,7 @@ Numbers are the line numbers of Alfred's list.
 ### D18. Armor enchantment Runes (Q15, 2026-12-12)
 | Rune | Fits | Rarity |
 |---|---|---|
-| Protection | any armor piece | Common |
+| Protection *(built: Max Rank 5, 4% per Rank, adds to the typed ones, one 80% cap per damage type)* | any armor piece | Common |
 | Fire / Blast / Projectile Protection *(built)* | any armor piece | Uncommon |
 | Unbreaking (existing, tools) | + every armor piece | Uncommon |
 | Respiration | helmet | Uncommon |

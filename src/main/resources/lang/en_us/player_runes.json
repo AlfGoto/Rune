@@ -3,6 +3,8 @@
   "rune.item.vitality.desc": "Adds {hearts} hearts of max health",
   "rune.item.aegis": "Aegis",
   "rune.item.aegis.desc": "Up to {hearts} absorption hearts, one more every {delay} s",
+  "rune.item.protection": "Protection",
+  "rune.item.protection.desc": "Takes {value}% less damage of any kind",
   "rune.item.fire_protection": "Fire Protection",
   "rune.item.fire_protection.desc": "Takes {value}% less fire and lava damage",
   "rune.item.blast_protection": "Blast Protection",
