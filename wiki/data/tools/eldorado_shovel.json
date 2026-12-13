@@ -58,7 +58,7 @@
   "trait": {
     "description": "Blocks that drop a Find glow (12), +100% Finds",
     "id": "eldorado_shovel",
-    "name": "Stronger Dowsing · nuggets from gravel and sand · more Finds"
+    "name": "eldorado_shovel"
   },
   "unlock": {
     "blueprint": "eldorado_shovel",

@@ -45,7 +45,7 @@
   "trait": {
     "description": "Digs 15% faster, 100 durability",
     "id": "stone_spade",
-    "name": "Digs faster · less durable"
+    "name": "stone_spade"
   },
   "unlock": {
     "job": "excavation",

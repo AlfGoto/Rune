@@ -46,7 +46,7 @@
   "trait": {
     "description": "Up to 30% faster as it oxidizes",
     "id": "copper_pickaxe",
-    "name": "Faster as it oxidizes · wax locks the stage"
+    "name": "copper_pickaxe"
   },
   "unlock": {
     "job": "mining",

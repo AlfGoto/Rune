@@ -20,7 +20,7 @@
   "trait": {
     "description": "Fang line of 12 blocks, 8 s cooldown",
     "id": "evokers_hatchet",
-    "name": "Right-click: a line of evoker fangs fells trees and hurts mobs"
+    "name": "evokers_hatchet"
   },
   "unlock": {
     "sources": [

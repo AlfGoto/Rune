@@ -20,7 +20,7 @@
   "trait": {
     "description": "Every Felled Tree regrows at once",
     "id": "motherroot",
-    "name": "Every Felled Tree regrows at once (less XP)"
+    "name": "motherroot"
   },
   "unlock": {
     "sources": [

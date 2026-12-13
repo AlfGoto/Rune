@@ -45,7 +45,7 @@
   "trait": {
     "description": "Chops 15% faster, 100 durability",
     "id": "stone_hatchet",
-    "name": "Mines faster · less durable"
+    "name": "stone_hatchet"
   },
   "unlock": {
     "job": "woodcutting",

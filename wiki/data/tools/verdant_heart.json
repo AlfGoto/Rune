@@ -20,7 +20,7 @@
   "trait": {
     "description": "Crops within 5 blocks grow a stage every 10 s",
     "id": "verdant_heart",
-    "name": "While held, crops around you grow by themselves (reduced XP)"
+    "name": "verdant_heart"
   },
   "unlock": {
     "sources": [

@@ -20,7 +20,7 @@
   "trait": {
     "description": "Freezes mobs you look at within 24 blocks",
     "id": "creaking_axe",
-    "name": "While held, hostile mobs you look at freeze"
+    "name": "creaking_axe"
   },
   "unlock": {
     "sources": [

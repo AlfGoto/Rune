@@ -57,7 +57,7 @@
   "trait": {
     "description": "95% less wear, 40% triple ores, 20% faster",
     "id": "briseroc",
-    "name": "Nearly unbreakable · chance to triple ores · mines faster · self-repairs in total darkness"
+    "name": "briseroc"
   },
   "unlock": {
     "blueprint": "briseroc",

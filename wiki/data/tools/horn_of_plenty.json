@@ -57,7 +57,7 @@
   "trait": {
     "description": "95% less wear, 20% double harvest, 20% faster",
     "id": "horn_of_plenty",
-    "name": "Nearly unbreakable · extra gourds · chance to double a harvest · mines faster"
+    "name": "horn_of_plenty"
   },
   "unlock": {
     "blueprint": "horn_of_plenty",

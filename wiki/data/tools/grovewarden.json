@@ -68,7 +68,7 @@
   "trait": {
     "description": "Forest Regen 2, Resistance 1, freezes mobs",
     "id": "grovewarden",
-    "name": "Regeneration II and Resistance I in forests · hostile mobs you look at freeze · Felled Trees regrow"
+    "name": "grovewarden"
   },
   "unlock": {
     "job": "woodcutting",

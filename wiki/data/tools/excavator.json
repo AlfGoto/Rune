@@ -51,7 +51,7 @@
   "trait": {
     "description": "Digs a 3×3 square, 20% slower",
     "id": "excavator",
-    "name": "Digs 3×3 · slower, uses more durability · sneak to dig one block"
+    "name": "excavator"
   },
   "unlock": {
     "job": "excavation",

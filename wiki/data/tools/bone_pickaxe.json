@@ -46,7 +46,7 @@
   "trait": {
     "description": "5% chance to outline ores within 8 blocks",
     "id": "bone_pickaxe",
-    "name": "Breaking stone may reveal ores"
+    "name": "bone_pickaxe"
   },
   "unlock": {
     "job": "mining",

@@ -57,7 +57,7 @@
   "trait": {
     "description": "Harvests 3×3, 20% slower, 50% more wear",
     "id": "scythe",
-    "name": "Harvests 3×3 · slower, uses more durability · sneak to harvest one block"
+    "name": "scythe"
   },
   "unlock": {
     "job": "farming",

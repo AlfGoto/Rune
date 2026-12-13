@@ -51,7 +51,7 @@
   "trait": {
     "description": "Up to 50% faster over 10 crops/hoe blocks",
     "id": "reapers_hoe",
-    "name": "Momentum: faster per crop or hoe block in a row, resets after a short pause"
+    "name": "reapers_hoe"
   },
   "unlock": {
     "job": "farming",

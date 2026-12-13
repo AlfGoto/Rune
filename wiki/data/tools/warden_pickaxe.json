@@ -20,7 +20,7 @@
   "trait": {
     "description": "Sonar by itself, 16 blocks",
     "id": "warden_pickaxe",
-    "name": "Pings a sonar by itself that outlines all ores within 16 blocks"
+    "name": "warden_pickaxe"
   },
   "unlock": {
     "sources": [

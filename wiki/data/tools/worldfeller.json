@@ -68,7 +68,7 @@
   "trait": {
     "description": "Fang wave of 16 blocks, 12 s cooldown",
     "id": "worldfeller",
-    "name": "Right-click: a wave of fangs fells every tree in a cone · drops go straight to the inventory"
+    "name": "worldfeller"
   },
   "unlock": {
     "job": "woodcutting",

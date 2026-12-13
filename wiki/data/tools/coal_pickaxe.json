@@ -45,7 +45,7 @@
   "trait": {
     "description": "Mines 15% faster, 100 durability",
     "id": "coal_pickaxe",
-    "name": "Mines faster · lower durability"
+    "name": "coal_pickaxe"
   },
   "unlock": {
     "job": "mining",

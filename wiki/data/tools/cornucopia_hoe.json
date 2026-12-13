@@ -69,7 +69,7 @@
   "trait": {
     "description": "50% more from grown pumpkins and melons",
     "id": "cornucopia_hoe",
-    "name": "Grown pumpkins and melons drop extra"
+    "name": "cornucopia_hoe"
   },
   "unlock": {
     "job": "farming",

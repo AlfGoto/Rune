@@ -51,7 +51,7 @@
   "trait": {
     "description": "500 durability",
     "id": "farmers_hoe",
-    "name": "Plain · very durable"
+    "name": "farmers_hoe"
   },
   "unlock": {
     "job": "farming",

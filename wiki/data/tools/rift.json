@@ -68,7 +68,7 @@
   "trait": {
     "description": "Sphere 2, tunnel 24, 20 s cooldown",
     "id": "rift",
-    "name": "Digs a sphere with no speed loss · right-click: digs a 5×5 tunnel ahead, drops go to the inventory"
+    "name": "rift"
   },
   "unlock": {
     "job": "excavation",
