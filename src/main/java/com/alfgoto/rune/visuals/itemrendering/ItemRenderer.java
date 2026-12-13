@@ -38,6 +38,15 @@ public final class ItemRenderer implements ItemRedrawer {
     private Function<RuneItem, Optional<ArmorStats>> armorStats = item -> Optional.empty();
     private Function<ItemStack, Optional<String>> blueprintId = stack -> Optional.empty();
 
+    private java.util.function.BiPredicate<org.bukkit.inventory.meta.ItemMeta, RuneItem> isBroken =
+            ItemRenderer::isBrokenGear;
+
+    /** Replaces how a Broken piece is detected (tests: the mock server has no max durability). */
+    ItemRenderer withBrokenCheck(java.util.function.BiPredicate<org.bukkit.inventory.meta.ItemMeta, RuneItem> check) {
+        this.isBroken = check;
+        return this;
+    }
+
     /** {@code armorStats} gives the final stats of a Rune Armor piece (empty for other items). */
     public ItemRenderer withArmor(Function<RuneItem, Optional<ArmorStats>> armorStats) {
         this.armorStats = armorStats;
@@ -76,12 +85,30 @@ public final class ItemRenderer implements ItemRedrawer {
             meta.itemName(Text.translatable(item.translationKey(), item.fallbackName())
                     .color(item.rarity().color())
                     .decoration(TextDecoration.ITALIC, false));
-            meta.lore(runes.find(item.id())
+            List<Component> lore = runes.find(item.id())
                     .map(rune -> runeLore(rune, runes.rankOf(stack)))
                     .orElseGet(() -> armorStats.apply(item)
                             .map(armor -> armorLore(item, armor))
-                            .orElseGet(() -> lore(item, toolStats.apply(item), mastery.apply(stack)))));
+                            .orElseGet(() -> lore(item, toolStats.apply(item), mastery.apply(stack))));
+            if (isBroken.test(meta, item)) {
+                lore = new ArrayList<>(lore);
+                lore.add(0, brokenLine());
+            }
+            meta.lore(lore);
         });
+    }
+
+    /** True for a Rune Tool or Rune Armor piece at 0 durability. */
+    static boolean isBrokenGear(org.bukkit.inventory.meta.ItemMeta meta, RuneItem item) {
+        return (item.toolSpec().isPresent() || item.armorSpec().isPresent())
+                && meta instanceof org.bukkit.inventory.meta.Damageable d
+                && d.hasMaxDamage()
+                && d.getDamage() >= d.getMaxDamage();
+    }
+
+    /** The red "Broken" line, first line of a Broken tool or armor piece. */
+    static Component brokenLine() {
+        return line(Text.translatable("rune.item.lore.broken", "Broken").color(NamedTextColor.RED));
     }
 
     /** "Blueprint: <recipe>" in the Rarity colour, with the Rarity and what using it does. */

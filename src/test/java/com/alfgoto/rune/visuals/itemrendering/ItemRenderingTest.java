@@ -165,6 +165,35 @@ class ItemRenderingTest {
     }
 
     @Test
+    void brokenToolShowsBrokenFirstAndItGoesWhenRepaired() {
+        boolean[] broken = {false};
+        registry.addRedrawer(new ItemRenderer(runes, registry::toolStats).withBrokenCheck((m, i) -> broken[0]));
+        registry.register(RuneItem.tool("broken_pick", Rarity.RARE, ToolKind.PICKAXE, "test_rune", ToolSpec.DEFAULT));
+        ItemStack stack = registry.create(registry.get("broken_pick"), 1);
+        assertEquals(false, firstIsBroken(stack));
+        broken[0] = true;
+        registry.redraw(stack);
+        assertEquals(true, firstIsBroken(stack));
+        broken[0] = false;
+        registry.redraw(stack);
+        assertEquals(false, firstIsBroken(stack));
+    }
+
+    @Test
+    void healthyOrNonGearItemsAreNeverBroken() {
+        registry.register(RuneItem.tool("healthy_pick", Rarity.RARE, ToolKind.PICKAXE, "test_rune", ToolSpec.DEFAULT));
+        ItemStack pick = registry.create(registry.get("healthy_pick"), 1);
+        assertEquals(false, ItemRenderer.isBrokenGear(pick.getItemMeta(), registry.get("healthy_pick")));
+        ItemStack thing = registry.create(registry.get("rare_thing"), 1);
+        assertEquals(false, ItemRenderer.isBrokenGear(thing.getItemMeta(), registry.get("rare_thing")));
+    }
+
+    private static boolean firstIsBroken(ItemStack stack) {
+        return stack.getItemMeta().lore().get(0) instanceof TranslatableComponent t
+                && t.key().equals("rune.item.lore.broken");
+    }
+
+    @Test
     void vanillaStackIsLeftAlone() {
         ItemStack stack = new ItemStack(Material.PAPER);
         registry.update(stack, m -> {});

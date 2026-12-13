@@ -68,16 +68,22 @@ public final class BrokenToolListener implements Listener {
             // A Broken piece gives no protection: drop its attribute modifiers until it is repaired.
             ArmorComponents.clear(stack);
         }
+        items.redraw(stack);
     }
 
     /** Anvil repair: a repaired armor piece gets its protection back. */
     @EventHandler
     public void onAnvil(PrepareAnvilEvent event) {
         ItemStack result = event.getResult();
-        if (result != null && isRuneArmor(result) && !isBroken(result)) {
-            restoreProtection(result);
-            event.setResult(result);
+        if (result == null || !isRuneGear(result)) {
+            return;
         }
+        if (isRuneArmor(result) && !isBroken(result)) {
+            restoreProtection(result);
+        }
+        // The result is a copy of the Broken piece: redraw so the Broken line goes when repaired.
+        items.redraw(result);
+        event.setResult(result);
     }
 
     private void restoreProtection(ItemStack stack) {
