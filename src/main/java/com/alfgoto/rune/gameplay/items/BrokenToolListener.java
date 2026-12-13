@@ -13,9 +13,10 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemDamageEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
+import org.bukkit.inventory.meta.ItemMeta;
 
 /**
- * Broken state: a Rune Tool at 0 durability is unusable but never disappears and keeps its data.
+ * Broken state: a Rune Tool or Rune Armor piece at 0 durability is unusable but never disappears and keeps its data.
  * The vanilla break is stopped (the tool stays at 0 durability), then every use is cancelled.
  * Repair is vanilla: the anvil restores durability for vanilla XP.
  */
@@ -42,13 +43,18 @@ public final class BrokenToolListener implements Listener {
 
     /** True when {@code stack} is a Rune Tool or Rune Armor piece with no durability left. */
     public boolean isBroken(ItemStack stack) {
-        if (stack == null || !isRuneGear(stack)) {
+        if (stack == null) {
             return false;
         }
-        if (!(stack.getItemMeta() instanceof Damageable meta) || !meta.hasMaxDamage()) {
-            return false;
-        }
-        return meta.getDamage() >= meta.getMaxDamage();
+        return items.of(stack).filter(item -> isBroken(stack.getItemMeta(), item)).isPresent();
+    }
+
+    /** The one Broken rule: a Rune Tool or Rune Armor piece with its durability used up. */
+    public static boolean isBroken(ItemMeta meta, RuneItem item) {
+        return (item.toolSpec().isPresent() || item.armorSpec().isPresent())
+                && meta instanceof Damageable d
+                && d.hasMaxDamage()
+                && d.getDamage() >= d.getMaxDamage();
     }
 
     /** The last hit leaves the tool at 0 durability instead of destroying it. */
@@ -68,16 +74,24 @@ public final class BrokenToolListener implements Listener {
             // A Broken piece gives no protection: drop its attribute modifiers until it is repaired.
             ArmorComponents.clear(stack);
         }
+        items.redraw(stack);
     }
 
     /** Anvil repair: a repaired armor piece gets its protection back. */
     @EventHandler
     public void onAnvil(PrepareAnvilEvent event) {
         ItemStack result = event.getResult();
-        if (result != null && isRuneArmor(result) && !isBroken(result)) {
-            restoreProtection(result);
-            event.setResult(result);
+        if (result == null || !isRuneGear(result)) {
+            return;
         }
+        if (isRuneArmor(result) && !isBroken(result)) {
+            restoreProtection(result);
+        }
+        // Redraw only a repair of a Broken piece (the Broken line goes). Other results keep their rename.
+        if (isBroken(event.getInventory().getFirstItem())) {
+            items.redraw(result);
+        }
+        event.setResult(result);
     }
 
     private void restoreProtection(ItemStack stack) {

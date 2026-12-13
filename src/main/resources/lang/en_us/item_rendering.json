@@ -1,4 +1,5 @@
 {
+  "rune.item.lore.broken": "Broken",
   "rune.item.lore.stats_placeholder": "No stats yet",
   "rune.item.lore.active_use": "Right-click to use",
   "rune.item.lore.max_rank": "Max Rank",

@@ -49,7 +49,7 @@ _Avoid_: Foraging, Lumberjack
 
 ## Runes
 
-**Rune** — A physical item that grants an effect when installed. A Rune that copies a vanilla enchantment has exactly the vanilla name (Efficiency, Unbreaking, Feather Falling…). Has a Rarity, a Rank, a Capacity Cost, and a list of compatible places (player, tool types, armor pieces). In code, each compatible place is a `Fit`. Runes that share an effect but differ in a parameter (e.g. Fire Protection vs Blast Protection) are different Runes.
+**Rune** — A physical item that grants an effect when installed. A Rune that copies a vanilla enchantment has exactly the vanilla name (Efficiency, Unbreaking, Feather Falling…). Has a Rarity, a Rank, a Capacity Cost, and a list of compatible places (player, tool types, armor pieces). In code, each compatible place is a `Fit`. Runes that share an effect but differ in a parameter (e.g. Fire Protection vs Blast Protection, both Armor Runes) are different Runes.
 _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, Haste, Resistance: Fall)
 
 **Effect** — "When a Trigger fires, if its Conditions pass, do an action." Registered by id. It holds no numbers: a Rune or a Trait binds it to a base value and a growth per Rank. Runes and Traits are both built on Effects.
@@ -66,9 +66,9 @@ _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, H
 
 **Allay Rune** — A Rune whose effect is done by the Allay (e.g. Allay Collector, Allay Miner). Every Allay Rune name starts with "Allay". Fits the player, armor or a tool depending on the Rune. Must be strong and visible, never a small passive boost. Has its own Rune look.
 
-**Player Rune** — A Rune installed on the player. Always passive (e.g. Speed, Growth, Shrink). Kept on death. Every Player Rune is player-only: it fits `PLAYER` and never goes in armor (see `docs/player-runes.md`).
+**Player Rune** — A Rune installed on the player. Always passive (e.g. Swiftness, Growth, Shrink). Kept on death. Every Player Rune is player-only: it fits `PLAYER` and never goes in armor (see `docs/player-runes.md`).
 
-**Armor Rune** — A Rune installed in a piece of Rune Armor. Always passive. Only Runes whose Fits name that armor piece can go here; Player Runes (`PLAYER`) never do. Travels with the armor.
+**Armor Rune** — A Rune installed in a piece of Rune Armor. Always passive. Only Runes whose Fits name that armor piece can go here; Player Runes (`PLAYER`) never do. Travels with the armor. Examples: Fire, Blast and Projectile Protection (every piece), Feather Falling (boots only).
 
 **Tool Rune** — A Rune installed in a Rune Tool. Passive or Active. Travels with the tool.
 
@@ -159,7 +159,7 @@ _Avoid_: Job armor, armor set (for a line)
 
 **Blueprint** — An item that unlocks the recipe for a craftable Legendary Rune Tool or Rune Armor piece (not a Relic). Each Blueprint has its own source: a guaranteed Job Level milestone, structure chests, a vault, or a Quest reward. The player right-clicks it to use it: the recipe is unlocked for good and the Blueprint is consumed. Its id is its recipe's id. It looks like a parchment sheet with an ink drawing of the item it unlocks.
 
-**Broken** — State of a Rune Tool at 0 durability: unusable but keeps its Runes. Repaired at an anvil. Repair Runes (Mending, Renewal) never repair a Broken item.
+**Broken** — State of a Rune Tool or Rune Armor piece at 0 durability: unusable but keeps its Runes. Repaired at an anvil. Repair Runes (Mending, Renewal) never repair a Broken item.
 
 **Repair Kit** (FR: Kit de réparation) — The item that repairs Rune Tools and Rune Armor at the anvil, in place of the vanilla repair material: each Repair Kit restores a share of max durability, for a small fixed vanilla XP cost that never grows (no "Too Expensive!"). Crafted from materials of several Jobs (a diamond, an Amber, a golden carrot, pale oak logs) and found in Rune Caches. The vanilla repair material (planks, leather) only repairs Common Rune gear.
 

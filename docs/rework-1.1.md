@@ -150,7 +150,7 @@ Numbers are the line numbers of Alfred's list.
 - A Find never gives a Cache roll.
 - (2026-12-13) The Excavation bonus XP existed but was **off** in `config/finds.yml`: Alfred confirmed it must be **on**.
 
-### D12. Farming Finds = golden seeds (Q10, 2026-12-12)
+### D12. Farming Finds = golden seeds (Q10, 2026-12-12) ***(built)***
 - For now, **each seed crop** has one Find: a **golden seed** that cannot be planted (wheat, beetroot, pumpkin, melon, torchflower, pitcher). It is a rare crafting ingredient.
 - Other crops (carrot, potato, berries…) get their Find later.
 - **Really rare: about 1/1000 per Harvest or rarer** (exact chances = small decision, tune in config).
@@ -176,7 +176,7 @@ Numbers are the line numbers of Alfred's list.
 - A rare material **replaces** an ingredient that is **as rare or less rare** (e.g. a diamond), it is never just added on top.
 - Which recipes: small decision for agents (mostly Epic and Legendary). Components stay unchanged.
 
-### D16. Resistance Runes move to armor (Q14, 2026-12-12)
+### D16. Resistance Runes move to armor (Q14, 2026-12-12) ***(built)***
 - The 4 Resistances (Fire, Blast, Projectile, Fall) become **Armor Runes**: no longer `PLAYER`.
 - Fire, Blast, Projectile fit **every armor piece**. Fall (Feather Falling) fits **boots only**, like vanilla.
 - Stacking across pieces, still clamped to 80% per damage type.
@@ -192,12 +192,12 @@ Numbers are the line numbers of Alfred's list.
 | Rune | Fits | Rarity |
 |---|---|---|
 | Protection | any armor piece | Common |
-| Fire / Blast / Projectile Protection | any armor piece | Uncommon |
+| Fire / Blast / Projectile Protection *(built)* | any armor piece | Uncommon |
 | Unbreaking (existing, tools) | + every armor piece | Uncommon |
 | Respiration | helmet | Uncommon |
 | Aqua Affinity | helmet | Uncommon (on/off, 1 Rank) |
 | Soul Speed | boots | Uncommon |
-| Feather Falling | boots | Rare |
+| Feather Falling *(built)* | boots | Rare |
 | Thorns | any armor piece | Rare |
 | Depth Strider | boots | Rare |
 | Swift Sneak | leggings | Rare |
@@ -243,7 +243,7 @@ Numbers are the line numbers of Alfred's list.
 - While in Worm Form the player is **invisible**, with a **brown block trail and dirt particles** where they move (fake blocks sent to players, never placed in the world).
 - **No attacking and no mining** while in Worm Form: it is a travel and escape mode only.
 
-### D26. Plow Rune (Q22, 2026-12-12)
+### D26. Plow Rune (Q22, 2026-12-12) ***(built)***
 - **Plow** (FR: Labour): hoe, **Uncommon**, Active, **Max Rank 4**. Right-click tills every dirt / grass block (what a hoe can till) in a square around the targeted block, **same height only**.
 - Area: 3×3 → 5×5 → 7×7 → 9×9. **Cooldown fixed and short (~3 s)**, it does not grow with Rank.
 - Follows "sneaking = plain tool" (no fire while sneaking).
@@ -344,9 +344,9 @@ Numbers are the line numbers of Alfred's list.
 
 ### D41. Polish items decided as Alfred wrote them (2026-12-12)
 - **27, 30:** answered (facts above). Fallen sand giving 0 XP is the #324 rule, not a bug.
-- **29:** a Broken item shows **Broken on the first line** of its tooltip.
+- **29** *(built)*: a Broken item shows **Broken on the first line** of its tooltip (red). `ItemRenderer` adds it; redrawn when the tool breaks and on the anvil result.
 - **34:** shorter tooltips: no "Right-click to use", no repetition, concise texts; **remove Rune slots and Capacity from Rune Tool and Rune Armor tooltips** (they show in the loadout menu). Keep every text within its width.
-- **25:** test items and test recipes never show in the recipe book.
+- **25** *(partly built: recipes and Runes only; items and Blueprints not yet)*: test items and test recipes never show in the recipe book.
   - One shared rule: `TestContent.isTest(id)` (an id starting with `test_`) for Runes, items, recipes and Blueprints.
   - **"Has a drop source" = "not a test Rune"** today: every other Rune is in the Cache and Quest pools by Rarity. `RuneRegistry.obtainable()` is the one place to change if a Rune without a drop source appears.
   - **Test armor** (`test_helmet`, `test_chestplate`, `test_leggings`, `test_boots`; Common) exists only to test armor Runes. Hidden like every `test_` id.
