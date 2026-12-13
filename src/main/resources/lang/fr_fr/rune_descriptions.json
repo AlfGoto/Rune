@@ -22,5 +22,6 @@
   "rune.item.boomerang.desc": "Lance la hache à {value} blocs : casse une bûche",
   "rune.item.harvest_wave.desc": "Récolte les cultures mûres à {value} blocs. Recharge {cooldown} s",
   "rune.item.bloom.desc": "Cultures à {value} blocs : +1 stade. Recharge {cooldown} s",
-  "rune.item.great_fell.desc": "Abat tous les arbres dans {value} blocs. Recharge {cooldown} s"
+  "rune.item.great_fell.desc": "Abat tous les arbres dans {value} blocs. Recharge {cooldown} s",
+  "rune.item.allay_miner.desc": "Toutes les 5 s, l'Allay mine {value} minerais exposés"
 }

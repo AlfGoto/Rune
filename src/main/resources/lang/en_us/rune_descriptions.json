@@ -22,5 +22,6 @@
   "rune.item.boomerang.desc": "Throws your axe {value} blocks to break a log, then it returns",
   "rune.item.harvest_wave.desc": "Harvests mature crops within {value} blocks. Cooldown {cooldown} s",
   "rune.item.bloom.desc": "Crops within {value} blocks grow +1 stage. Cooldown {cooldown} s",
-  "rune.item.great_fell.desc": "Fells every tree within {value} blocks. Cooldown {cooldown} s"
+  "rune.item.great_fell.desc": "Fells every tree within {value} blocks. Cooldown {cooldown} s",
+  "rune.item.allay_miner.desc": "Every 5 s, the Allay mines {value} exposed ores nearby"
 }

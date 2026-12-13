@@ -23,6 +23,7 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content �
 | Change speed, scale, step height… for a while | `AttributeLayers.set / clear(owner, attribute, effectId)` (layers compose) | `new AttributeModifier` in a feature |
 | Blocks in an area | `Shapes.square / disc / box / cylinder / sphere / cube / line / cone(…, cap)` (`foundations.area`) | Nested `for x / y / z` loops |
 | The player's **Allay** (spawn / follow / protect) | `AllayService` (`gameplay.allay`), driven by `ActiveEffectsChangedEvent`; an Allay Rune = `RuneSpec….look(RuneLook.ALLAY)`. `docs/allay.md` | Spawning an Allay yourself, a second Allay |
+| **An Allay action** (fly to a spot, act, fly back) | `AllayService.send(player, spot, atSpot)`; break blocks in `atSpot` with `BlockBreaker.Options.ALLAY` | Moving the Allay yourself |
 | Dash towards a block | `Dash` (`gameplay.area`) | Your own velocity code |
 | Show something to **one player only** | `PrivateDisplays.showBlock / showText / showTextOn(entity) / fakeBlock`. Outline ores: `BlockReveal` | Spawning a display everyone sees, `sendBlockChange` yourself |
 | Particles / sound when an effect fires | `EffectUsedEvent.fire(player, effectId, center, blocks, radius)`; the look is a preset in `visuals/feedback/EffectPresets` | `spawnParticle` / `playSound` in gameplay or content |

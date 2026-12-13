@@ -18,6 +18,7 @@ final class EffectPresets {
         presets.put("great_dig", EffectPresets::greatDig);
         presets.put("great_fell", EffectPresets::greatFell);
         presets.put("bloom", EffectPresets::bloom);
+        presets.put("allay_miner", EffectPresets::allayMiner);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 12, 3, 3));
         presets.put("harvest_moon", event -> harvest(event, 0.6f, 16, event.radius() / 3.0, event.radius() / 3.0));
     }
@@ -51,6 +52,17 @@ final class EffectPresets {
             double angle = 2 * Math.PI * i / points;
             Location ring = at.clone().add(Math.cos(angle) * radius, 0.2, Math.sin(angle) * radius);
             world.spawnParticle(Particle.CLOUD, ring, 1, 0, 0.1, 0, 0.02);
+        }
+    }
+
+    private static void allayMiner(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.ENTITY_ALLAY_ITEM_GIVEN, 1f, 1.4f);
+        world.playSound(at, Sound.BLOCK_AMETHYST_BLOCK_BREAK, 1f, 0.8f);
+        world.spawnParticle(Particle.ELECTRIC_SPARK, at, 20, 0.4, 0.4, 0.4, 0.1);
+        for (var block : event.blocks()) {
+            world.spawnParticle(Particle.CRIT, block.getLocation().add(0.5, 0.5, 0.5), 8, 0.3, 0.3, 0.3, 0.2);
         }
     }
 

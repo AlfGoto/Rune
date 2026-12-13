@@ -20,14 +20,14 @@
 
 Code: `gameplay.allay.AllayService` (see `docs/architecture.md`). Numbers: `config/allay.yml`.
 
-## The 9 Runes (D35, not built yet)
+## The 9 Runes (D35, Miner built)
 
 | Rune | Job | What the Allay does |
 |---|---|---|
 | Allay Collector | general | Gives you every block or mob drop within X blocks of it (never thrown items) |
 | Allay Guardian | general | Zaps hostile mobs near it, several per volley at higher Ranks |
 | Allay Prospector | Mining | Flies to nearby ores and outlines them through walls |
-| Allay Miner | Mining | Every 5 s, mines X exposed ores near you |
+| Allay Miner ***(built)*** | Mining | Every 5 s, mines X exposed ores near you |
 | Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds |
 | Allay Forester | Woodcutting | Replants saplings from your inventory where you felled trees |
 | Allay Digger | Excavation | Every 5 s, digs X natural shovel blocks near where you dig |
@@ -40,3 +40,30 @@ Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → 
 
 - Follow beat every 2 ticks (`Heartbeat`); hover within 3 blocks, fly at 0.35 blocks/tick otherwise.
 - The Allay is spawned 1.5 blocks above the player; AI is off, the service moves it.
+
+## The Allay action (D35, D37)
+
+**One shared action: fly to the spot, act, fly back.** Code: `AllayService.send(player, spot, atSpot)`.
+
+- The Allay flies to `spot` (it may go beyond `allay.max-distance`), runs `atSpot` when closer than `allay.arrive-distance`, then flies back. Normal follow resumes when it is home.
+- One trip at a time per player (`busy`). No Allay or already busy: `send` returns false.
+- Safety: a leg longer than `allay.action-timeout-beats` beats (2 ticks each) ends; the normal follow teleports it back if too far.
+- A trip is cancelled on world change, quit or Allay removal; `atSpot` then never runs.
+
+## Its breaks count as yours (D37, built)
+
+`BlockBreaker.breakAll(player, blocks, Options.ALLAY)`: breaks as the player with the **main-hand tool**.
+
+- Full Job XP, Cache roll, Mastery of that tool, its Fortune / Smelt.
+- Finds ×0.25. **No durability.** Harvest check (never breaks what the tool can't harvest).
+- Natural blocks only: placed, grown and fluid-made blocks are never picked.
+
+## Allay Miner (D35)
+
+- Rare, pickaxe, Mining. Rank 1-5 = X ores per beat. Config `runes.allay_miner`.
+- Every `interval-ticks` (100 = 5 s, via `Heartbeat`), if the pickaxe is held and the Allay is free:
+  - scan a sphere of `radius` (8) around the player (cap `scan-cap`): keep **exposed** (touching air), **natural** ores the pickaxe can harvest;
+  - take the X nearest to the player; the Allay flies next to the nearest one, mines them all, comes back.
+- Look: `allay_miner` preset in `EffectPresets` (sparks, crit particles, Allay sound).
+- Small decisions: Rare, radius 8, 5 Ranks.
+- **Missing:** its own item texture. It shows the Ore Sense model until a design ticket gives the Allay Rune look.
