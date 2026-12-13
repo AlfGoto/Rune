@@ -18,9 +18,13 @@ import com.google.auto.service.AutoService;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
+import org.bukkit.block.BlockState;
 import org.bukkit.entity.Player;
+import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.inventory.EquipmentSlot;
 
 /**
  * Plow / Labour (docs/jobs/farming.md, D26): an Uncommon Active hoe Rune. A right-click on a block tills every
@@ -46,7 +50,7 @@ public final class PlowModule implements RuneModule {
                 .rarity(Rarity.UNCOMMON)
                 .fits(Set.of(Fit.HOE))
                 // Square side: 3 / 5 / 7 / 9.
-                .describe("size", rank -> 2 * (1 + (rank - 1)) + 1)
+                .describe("size", rank -> 2 * rank + 1)
                 .active(PlowModule::effect)
                 .register();
     }
@@ -64,8 +68,15 @@ public final class PlowModule implements RuneModule {
                     if (target == null) {
                         return;
                     }
-                    List<Block> tilled = targets(target, (int) context.value());
-                    tilled.forEach(PlowModule::till);
+                    List<Block> tilled = new ArrayList<>();
+                    for (Block block : targets(target, (int) context.value())) {
+                        if (till(player, block)) {
+                            tilled.add(block);
+                        }
+                    }
+                    if (tilled.isEmpty()) {
+                        return;
+                    }
                     EffectUsedEvent.fire(player, ID, target.getLocation().add(0.5, 1, 0.5), tilled, context.value());
                 });
     }
@@ -90,7 +101,20 @@ public final class PlowModule implements RuneModule {
         };
     }
 
-    private static void till(Block block) {
+    /**
+     * Tills one block. A {@link BlockPlaceEvent} is fired (hoe in hand, so Block Tracking keeps the tags), so claims
+     * and protection plugins can refuse it: a refused block goes back as it was.
+     */
+    private static boolean till(Player player, Block block) {
+        BlockState replaced = block.getState();
         block.setType(block.getType() == Material.COARSE_DIRT ? Material.DIRT : Material.FARMLAND);
+        BlockPlaceEvent place = new BlockPlaceEvent(
+                block, replaced, block, player.getInventory().getItemInMainHand(), player, true, EquipmentSlot.HAND);
+        Bukkit.getPluginManager().callEvent(place);
+        if (place.isCancelled() || !place.canBuild()) {
+            replaced.update(true, false);
+            return false;
+        }
+        return true;
     }
 }
