@@ -3,6 +3,7 @@ package com.alfgoto.rune.content.runes;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.blast.BlastArea;
 import com.alfgoto.rune.gameplay.blast.BlastCharges;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
@@ -49,16 +50,24 @@ final class BlastListener implements Listener {
                 || !Tag.MINEABLE_PICKAXE.isTagged(event.block().getType())) {
             return;
         }
-        var id = event.player().getUniqueId();
+        var uuid = event.player().getUniqueId();
         List<Block> blocks;
-        if (installed(event, GREAT_BLAST) && charges.isArmed(id, GREAT_BLAST)) {
+        String id;
+        double radius;
+        if (installed(event, GREAT_BLAST) && charges.isArmed(uuid, GREAT_BLAST)) {
+            id = GREAT_BLAST;
+            radius = 1.5;
             blocks = BlastArea.cube(event.block(), BlastListener::breakable);
-        } else if (installed(event, BLAST_MINE) && charges.isArmed(id, BLAST_MINE)) {
+        } else if (installed(event, BLAST_MINE) && charges.isArmed(uuid, BLAST_MINE)) {
+            id = BLAST_MINE;
+            radius = 1;
             blocks = BlastArea.square(
                     event.block(), BlastArea.faceAxis(event.player(), event.block()), BlastListener::breakable);
         } else {
             return;
         }
+        // One burst per blast, fired before the blocks change.
+        EffectUsedEvent.fire(event.player(), id, event.block().getLocation().add(0.5, 0.5, 0.5), blocks, radius);
         multiBreak.breakAll(event.player(), blocks);
     }
 

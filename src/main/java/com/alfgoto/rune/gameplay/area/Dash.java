@@ -1,5 +1,7 @@
 package com.alfgoto.rune.gameplay.area;
 
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
+import java.util.List;
 import java.util.Optional;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
@@ -35,11 +37,12 @@ public final class Dash {
     }
 
     /**
-     * Pushes the player towards {@code log}. The push grows with the distance ({@code speedPerBlock}) up to
+     * Pushes the player towards {@code log} and fires {@link EffectUsedEvent} for {@code effectId} (one burst). The push grows with the distance ({@code speedPerBlock}) up to
      * {@code maxSpeed}, so a close log is a short hop. The push always has at least {@code lift} upwards, so the
      * player leaves the ground: ground friction would stop a flat push after about 3 blocks.
      */
-    public static void dash(Player player, Block log, double speedPerBlock, double maxSpeed, double lift) {
+    public static void dash(
+            Player player, String effectId, Block log, double speedPerBlock, double maxSpeed, double lift) {
         Vector to = centerOf(log).subtract(player.getEyeLocation().toVector());
         double distance = to.length();
         if (distance < 1.0E-6) {
@@ -48,6 +51,7 @@ public final class Dash {
         double speed = Math.min(maxSpeed, distance * speedPerBlock);
         Vector push = to.normalize().multiply(speed);
         push.setY(Math.max(push.getY(), lift));
+        EffectUsedEvent.fire(player, effectId, player.getLocation(), List.of(log), distance);
         player.setVelocity(push);
     }
 

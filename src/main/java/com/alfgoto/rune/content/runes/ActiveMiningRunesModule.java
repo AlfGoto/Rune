@@ -94,7 +94,7 @@ public final class ActiveMiningRunesModule implements RuneModule {
                                 Block ore = found.remove(context.player().getUniqueId());
                                 if (ore != null) {
                                     // The push is the one of Tree Dash: it works on any block.
-                                    Dash.dash(context.player(), ore, speedPerBlock, maxSpeed, lift);
+                                    Dash.dash(context.player(), ORE_DASH, ore, speedPerBlock, maxSpeed, lift);
                                 }
                             });
                 })
