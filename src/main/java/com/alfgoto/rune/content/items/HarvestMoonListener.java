@@ -7,8 +7,8 @@ import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.farming.AreaHarvest;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import java.util.List;
 import java.util.function.Predicate;
 import net.kyori.adventure.text.Component;
@@ -28,7 +28,7 @@ final class HarvestMoonListener implements Listener {
     private static final String COOLDOWN_KEY = "trait:harvest_moon";
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects effects;
     private final Predicate<ItemStack> isBroken;
     private final AreaHarvest area;
     private final int height;
@@ -37,14 +37,14 @@ final class HarvestMoonListener implements Listener {
 
     HarvestMoonListener(
             ItemRegistry items,
-            ToolLoadout loadout,
+            ActiveEffects effects,
             CooldownService cooldowns,
             Predicate<ItemStack> isBroken,
             AreaHarvest area,
             int height,
             int maxBlocks) {
         this.items = items;
-        this.loadout = loadout;
+        this.effects = effects;
         this.cooldowns = cooldowns;
         this.isBroken = isBroken;
         this.area = area;
@@ -59,7 +59,7 @@ final class HarvestMoonListener implements Listener {
         if (event.click() != ClickType.RIGHT || items.of(tool).isEmpty() || isBroken.test(tool)) {
             return;
         }
-        var sources = loadout.sources(tool, player);
+        var sources = effects.tool(player);
         int radius = (int) Stacking.total(HarvestMoonModule.EFFECT_ID, sources);
         if (radius < 1) {
             return;

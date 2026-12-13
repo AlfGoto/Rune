@@ -9,7 +9,7 @@ import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.ArrayList;
 import java.util.List;
@@ -60,7 +60,7 @@ class TimberfallSneakTest {
         player.getInventory().setItemInMainHand(tool);
         new TimberfallListener(
                         items,
-                        plugin.context().get(ToolLoadout.class),
+                        plugin.context().get(ActiveEffects.class),
                         plugin.context().get(BlockTracker.class),
                         plugin.context().get(TreeScan.class),
                         multi,

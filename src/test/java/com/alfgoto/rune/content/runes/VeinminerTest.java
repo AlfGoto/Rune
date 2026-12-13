@@ -14,6 +14,7 @@ import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.text.Rarity;
@@ -76,7 +77,7 @@ class VeinminerTest {
             block.setType(Material.AIR);
             return true;
         });
-        return new VeinminerListener(items, loadout, tracker, multi, stack -> false);
+        return new VeinminerListener(items, plugin.context().get(ActiveEffects.class), tracker, multi, stack -> false);
     }
 
     private void mine(Block block, ItemStack tool, BreakCause cause) {

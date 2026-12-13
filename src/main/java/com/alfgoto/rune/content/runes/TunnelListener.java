@@ -4,7 +4,7 @@ import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -35,15 +35,15 @@ final class TunnelListener implements Listener {
     static final String EFFECT_ID = "tunnel";
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects effects;
     private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
     /** The face each player last started to dig: the break event does not tell it. */
     private final Map<UUID, BlockFace> faces = new HashMap<>();
 
-    TunnelListener(ItemRegistry items, ToolLoadout loadout, BlockBreaker multiBreak, Predicate<ItemStack> isBroken) {
+    TunnelListener(ItemRegistry items, ActiveEffects effects, BlockBreaker multiBreak, Predicate<ItemStack> isBroken) {
         this.items = items;
-        this.loadout = loadout;
+        this.effects = effects;
         this.multiBreak = multiBreak;
         this.isBroken = isBroken;
     }
@@ -71,7 +71,7 @@ final class TunnelListener implements Listener {
                 || !isDiggable(event.block())) {
             return;
         }
-        int rank = (int) Math.round(Stacking.total(EFFECT_ID, loadout.sources(event.item(), event.player())));
+        int rank = (int) Math.round(Stacking.total(EFFECT_ID, effects.tool(event.player())));
         if (rank < 1) {
             return;
         }

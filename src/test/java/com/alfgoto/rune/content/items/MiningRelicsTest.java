@@ -13,6 +13,7 @@ import com.alfgoto.rune.gameplay.detection.OreRevealEvent;
 import com.alfgoto.rune.gameplay.detection.SonarPing;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.structureloot.StructureLoot;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
@@ -89,7 +90,7 @@ class MiningRelicsTest {
             block.setType(Material.AIR);
             return true;
         });
-        new TunnelerListener(items, loadout, multi, stack -> false)
+        new TunnelerListener(items, plugin.context().get(ActiveEffects.class), multi, stack -> false)
                 .onBlockBreak(new RuneBlockBreakEvent(player, world.getBlockAt(0, 10, 0), cause, tool));
     }
 

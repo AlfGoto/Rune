@@ -5,8 +5,8 @@ import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.VeinScan;
 import java.util.List;
@@ -28,19 +28,19 @@ final class VeinminerListener implements Listener {
     static final String EFFECT_ID = "veinminer";
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects effects;
     private final BlockTracker tracker;
     private final BlockBreaker multiBreak;
     private final Predicate<ItemStack> isBroken;
 
     VeinminerListener(
             ItemRegistry items,
-            ToolLoadout loadout,
+            ActiveEffects effects,
             BlockTracker tracker,
             BlockBreaker multiBreak,
             Predicate<ItemStack> isBroken) {
         this.items = items;
-        this.loadout = loadout;
+        this.effects = effects;
         this.tracker = tracker;
         this.multiBreak = multiBreak;
         this.isBroken = isBroken;
@@ -58,7 +58,7 @@ final class VeinminerListener implements Listener {
         if (!StoneFamily.isOre(ore) || !tracker.tags(event.block()).isEmpty()) {
             return;
         }
-        int cap = (int) Stacking.total(EFFECT_ID, loadout.sources(event.item(), event.player()));
+        int cap = (int) Stacking.total(EFFECT_ID, effects.tool(event.player()));
         if (cap <= 1) {
             return;
         }

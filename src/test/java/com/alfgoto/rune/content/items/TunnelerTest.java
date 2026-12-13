@@ -12,6 +12,7 @@ import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.TunnelScan;
@@ -63,7 +64,7 @@ class TunnelerTest {
             block.setType(Material.AIR);
             return true;
         });
-        return new TunnelerListener(items, loadout, multi, stack -> false);
+        return new TunnelerListener(items, plugin.context().get(ActiveEffects.class), multi, stack -> false);
     }
 
     private void mine(String toolId, BreakCause cause) {

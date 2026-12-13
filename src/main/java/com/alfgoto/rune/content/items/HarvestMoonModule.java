@@ -17,7 +17,8 @@ import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.alfgoto.rune.gameplay.woodcutting.ReplantRules;
@@ -41,7 +42,7 @@ public final class HarvestMoonModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class, TriggersModule.class, BlockTrackingModule.class, BlockBreakerModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, ActiveEffectsModule.class, TriggersModule.class, BlockTrackingModule.class, BlockBreakerModule.class);
     }
 
     @Override
@@ -62,14 +63,14 @@ public final class HarvestMoonModule implements RuneModule {
                         .described("radius", radius)
                         .described("cooldown", cooldown)
                         .withParticles(RelicLooks.HARVEST_MOON)));
-        ToolLoadout loadout = ctx.get(ToolLoadout.class);
+        ActiveEffects effects = ctx.get(ActiveEffects.class);
         BrokenToolListener broken = ctx.get(BrokenToolListener.class);
         // The click must not till the ground, even while the Relic recharges.
         ctx.get(Triggers.class).addClickUse((player, tool) -> items.of(tool).isPresent()
                 && !broken.isBroken(tool)
-                && Stacking.total(EFFECT_ID, loadout.sources(tool, player)) > 0);
+                && Stacking.total(EFFECT_ID, effects.tool(player)) > 0);
         AreaHarvest area = new AreaHarvest(ctx.get(BlockBreaker.class));
         ctx.listen(new HarvestMoonListener(
-                items, loadout, ctx.get(CooldownService.class), broken::isBroken, area, height, maxBlocks));
+                items, effects, ctx.get(CooldownService.class), broken::isBroken, area, height, maxBlocks));
     }
 }
