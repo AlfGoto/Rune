@@ -40,6 +40,16 @@
 
 `/rune danger` prints the total and its parts: base, distance part, dimension, night bonus yes/no (and "underground" when it blocks the night bonus).
 
+## Mob stats (D30, D31, D32 stats + speed cap) ***(built)***
+
+Code: `MobBoostListener` on `CreatureSpawnEvent` (`MobBoostModule`), maths in `MobStats`.
+
+- Hostile mobs (`Enemy`, not bosses) get a boost **once, at spawn**, from the Danger Level at their spawn spot. Nothing runs per tick.
+- One `AttributeLayers` layer (`danger_boost`) per stat, so it never stacks twice.
+- Boost = `Danger Level x per-level`, as a `MULTIPLY_SCALAR_1` amount (health 0.06, damage 0.04, speed 0.01 per level; small decision).
+- **Speed cap:** final speed never above a **baby zombie** (0.345 = 0.23 x 1.5). A mob already faster in vanilla is left alone.
+- Config: `danger.mob-stats.*` in `config/danger.yml`.
+
 ## Still open
 
-D30–D33 stay open until built: mob stats, mob types per Danger Level, speed cap.
+D33 mob types per Danger Level (ravagers, illagers…) is not built yet.

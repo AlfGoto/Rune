@@ -15,3 +15,11 @@ danger:
   night-bonus: 5
   # Sky light at or below this = underground (no night bonus).
   underground-sky-light: 0
+
+# Mob stats (D32). Set once at spawn from the Danger Level. Multiplier = 1 + Danger Level x per-level.
+mob-stats:
+  health-per-level: 0.06
+  damage-per-level: 0.04
+  speed-per-level: 0.01
+  # Speed cap: a mob is never faster than a baby zombie (0.23 x 1.5). A mob already faster in vanilla is left alone.
+  max-speed: 0.345

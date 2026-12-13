@@ -266,18 +266,18 @@ Numbers are the line numbers of Alfred's list.
 - **Only the wearer sees it** (per-player display, not the vanilla scoreboard).
 - **Rank = range:** 8 / 16 / 24 / 32 blocks, Max Rank 4. Name: small decision.
 
-### D30. Mob strength scales with distance from spawn (Q26, 2026-12-12)
+### D30. Mob strength scales with distance from spawn (Q26, 2026-12-12) ***(built: stats)***
 - **Not** with the player's Account Level: "mobs that grow with you are not fun". Players must feel they get stronger.
 - Mobs get stronger **the farther they are from the world spawn**.
 - **The Nether scales faster** than the Overworld; **the End scales like the Overworld**.
 - Exact curve = small decision (config). What "stronger" means and when it applies: next questions.
 
-### D31. When the boost applies (Q27, 2026-12-12)
+### D31. When the boost applies (Q27, 2026-12-12) ***(built: stats)***
 - The distance boost is **always on, everywhere** (day and night, every dimension).
 - In the **Overworld, night adds an extra boost** on top of the distance boost.
 - Nether and End: distance boost only (no night there); the Nether's curve is steeper (D30).
 
-### D32. What gets stronger (Q28, 2026-12-12)
+### D32. What gets stronger (Q28, 2026-12-12) ***(partly built: stats + speed cap; no new mob types yet)***
 - **Stats:** more health, more damage, faster. **Speed is capped**: never faster than a **baby zombie** (the fastest allowed), so it stays playable.
 - **More kinds of mobs** spawn in boosted areas: ravagers, illagers (pillagers, vindicators, evokers…) and other mobs that don't normally spawn there.
 - **No extra reward** (vanilla XP, Caches) for now: it comes with the sword / bow Jobs.
