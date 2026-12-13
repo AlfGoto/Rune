@@ -84,7 +84,11 @@ _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, H
 
 **Trait description** — The short text on a Rune Tool or Rune Armor piece that says what the Trait does, with its numbers from `config.yml` ("Mines 15% faster, 100 durability"). Same engine as a Rune description (the one lang key `rune.trait.<id>`). It says drawbacks too, and the rule and max of a Trait that changes in play.
 
-**Stacking** — When the same effect comes from several sources (a Trait and a Rune, different Runes sharing an effect such as variants, or the same Rune in several Loadouts), their values add up. Every effect has a value, so everything stacks. Chance effects can go above 100%: each full 100% is a guaranteed trigger and the rest is the chance of one more (e.g. Smelt at 150% always smelts once and has a 50% chance to smelt the result again: cobblestone → stone → smooth stone). Exceptions: Silk Touch is on/off and turns off drop-changing effects (Fortune, Smelt, Ore Bloom) on its tool; Zap does not add up: each armor piece fires its own zap with its own Rank.
+**Zap** — One hit from a Zap effect on one hostile mob.
+
+**Volley** — One round of zaps from one copy of the Rune.
+
+**Stacking** — When the same effect comes from several sources (a Trait and a Rune, different Runes sharing an effect such as variants, or the same Rune in several Loadouts), their values add up. Every effect has a value, so everything stacks. Chance effects can go above 100%: each full 100% is a guaranteed trigger and the rest is the chance of one more (e.g. Smelt at 150% always smelts once and has a 50% chance to smelt the result again: cobblestone → stone → smooth stone). Exceptions: Silk Touch is on/off and turns off drop-changing effects (Fortune, Smelt, Ore Bloom) on its tool; Zap does not add up: each copy (player socket or armor piece) fires its own zap with its own Rank.
 
 **Transmutation** (FR: Transmutation) — At an enchanting table: 3 different Runes of the same Rarity become 1 random other Rune of that Rarity, at the lowest Rank of the three (1.1).
 
