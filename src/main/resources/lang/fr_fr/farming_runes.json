@@ -1,6 +1,8 @@
 {
   "rune.item.bloom": "Rune de Floraison",
   "rune.item.harvest_wave": "Vague de moisson",
+  "rune.item.plow": "Labour",
+  "rune.item.plow.desc": "Laboure un carré de {size}×{size}. Recharge {cooldown} s",
   "rune.item.sweep": "Fauchage",
   "rune.item.sweep.desc": "Récolte aussi les cultures mûres autour : {size}×{size}"
 }

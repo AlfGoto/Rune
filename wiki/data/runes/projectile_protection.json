@@ -1,6 +1,9 @@
 {
   "fits": [
-    "player"
+    "helmet",
+    "chestplate",
+    "leggings",
+    "boots"
   ],
   "id": "projectile_protection",
   "jobs": [],
