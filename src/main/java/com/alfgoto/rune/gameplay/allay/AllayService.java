@@ -19,6 +19,9 @@ import org.bukkit.World;
 import org.bukkit.entity.Allay;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.Material;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
@@ -163,13 +166,31 @@ public final class AllayService {
      * The shared Allay action (D35): the Allay flies to {@code spot} (it may go beyond its max distance), runs
      * {@code atSpot} when it arrives, then flies back. False when the player has no Allay or it is already busy.
      * {@code atSpot} runs on the main thread, at most once, and not at all if the trip is cancelled.
+     *
+     * <p>{@code held} is shown in the Allay's hand for the whole trip (out, act, back), then its hands are empty
+     * again. Display only: it never drops, and it never changes what is broken. Null or air = empty hands.
      */
-    public boolean send(Player player, Location spot, Runnable atSpot) {
+    public boolean send(Player player, Location spot, Material held, Runnable atSpot) {
         if (allayOf(player).isEmpty() || busy(player) || !spot.getWorld().equals(player.getWorld())) {
             return false;
         }
         trips.put(player.getUniqueId(), new Trip(spot.clone(), atSpot));
+        allayOf(player).ifPresent(allay -> hold(allay, held));
         return true;
+    }
+
+    /** Puts {@code item} in the main hand of {@code allay} (display only: never drops); null or air empties it. */
+    static void hold(Allay allay, Material item) {
+        var equipment = allay.getEquipment();
+        equipment.setItemInMainHand(item == null || item.isAir() ? null : new ItemStack(item));
+        equipment.setDropChance(EquipmentSlot.HAND, 0f);
+    }
+
+    /** Ends the trip of {@code player}: the Allay's hands are empty again. */
+    private void endTrip(Player player) {
+        if (trips.remove(player.getUniqueId()) != null) {
+            allayOf(player).ifPresent(allay -> hold(allay, null));
+        }
     }
 
     /** Removes the Allay of {@code owner} (and any marked leftover of theirs). */
@@ -240,7 +261,7 @@ public final class AllayService {
             if (sameWorld && trip(player, allay, trip, target)) {
                 return;
             }
-            trips.remove(player.getUniqueId());
+            endTrip(player);
         }
         double distance = sameWorld ? allay.getLocation().distance(target) : Double.MAX_VALUE;
         switch (AllayFollow.decide(sameWorld, distance, followDistance, maxDistance)) {

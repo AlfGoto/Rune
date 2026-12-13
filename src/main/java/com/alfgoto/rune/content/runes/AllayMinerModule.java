@@ -27,6 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
@@ -113,7 +114,7 @@ public final class AllayMinerModule implements RuneModule {
             return;
         }
         Location spot = airNextTo(picked.get(0));
-        allay.send(player, spot, () -> {
+        allay.send(player, spot, Material.IRON_PICKAXE, () -> {
             // The player may have swapped tools during the flight: the Rune must still be on the held tool.
             if (Stacking.total(ID, effects.tool(player)) <= 0
                     || !breaker.usable(player.getInventory().getItemInMainHand())) {

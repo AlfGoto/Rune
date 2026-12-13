@@ -43,9 +43,12 @@ Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → 
 
 ## The Allay action (D35, D37)
 
-**One shared action: fly to the spot, act, fly back.** Code: `AllayService.send(player, spot, atSpot)`.
+**One shared action: fly to the spot, act, fly back.** Code: `AllayService.send(player, spot, held, atSpot)`.
 
 - The Allay flies to `spot` (it may go beyond `allay.max-distance`), runs `atSpot` when closer than `allay.arrive-distance`, then flies back. Normal follow resumes when it is home.
+- **It holds `held` in its main hand for the whole trip** (out, act, back). Empty-handed otherwise (just following you).
+  - Display only: drop chance 0, can't be taken (interaction is cancelled), never changes what is broken (the break uses the player's main-hand tool).
+  - Never picks up items: `setCanPickupItems(false)`, AI off, and `EntityPickupItemEvent` is cancelled for it, whatever it holds.
 - One trip at a time per player (`busy`). No Allay or already busy: `send` returns false.
 - Safety: a leg longer than `allay.action-timeout-beats` beats (2 ticks each) ends; the normal follow teleports it back if too far.
 - A trip is cancelled on world change, quit or Allay removal; `atSpot` then never runs.
@@ -57,6 +60,19 @@ Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → 
 - Full Job XP, Cache roll, Mastery of that tool, its Fortune / Smelt.
 - Finds ×0.25. **No durability.** Harvest check (never breaks what the tool can't harvest).
 - Natural blocks only: placed, grown and fluid-made blocks are never picked.
+
+## What the Allay holds (small decision, change if wrong in game)
+
+| Rune | Holds |
+|---|---|
+| Allay Miner ***(built)***, Allay Prospector | iron pickaxe |
+| Allay Leaf Clearer | iron axe |
+| Allay Forester | the sapling it plants |
+| Allay Digger | iron shovel |
+| Allay Harvester | iron hoe |
+| Allay Gardener | bone meal |
+| Allay Guardian | iron sword |
+| Allay Collector | nothing |
 
 ## Allay Miner (D35)
 
