@@ -46,9 +46,13 @@ public final class HiddenEnchantments implements Listener {
         }
         if (level <= 0) {
             stack.removeEnchantment(enchantment);
+            if (stack.getEnchantments().isEmpty()) {
+                stack.resetData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE);
+            }
         } else {
             stack.addUnsafeEnchantment(enchantment, level);
             hideInTooltip(stack);
+            stack.setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, false);
         }
         return true;
     }
