@@ -268,7 +268,9 @@ public final class BlockBreaker implements Listener {
         } finally {
             if (swap) {
                 ItemStack used = inventory.getItemInMainHand();
-                inventory.setItemInMainHand(hand);
+                // Drops may have merged into the held stack (now in toolSlot): keep what is there, not the snapshot.
+                ItemStack nowInSlot = inventory.getItem(toolSlot);
+                inventory.setItemInMainHand(nowInSlot);
                 inventory.setItem(toolSlot, used);
             }
             if (added) {

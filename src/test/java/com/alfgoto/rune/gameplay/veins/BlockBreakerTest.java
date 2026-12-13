@@ -209,6 +209,32 @@ class BlockBreakerTest {
     }
 
     @Test
+    void aHotbarBreakKeepsADropThatMergedIntoTheHeldStack() {
+        // The break adds a coal to the player, like the Route stage does while the tool is swapped in.
+        BlockBreaker merging = new BlockBreaker(
+                plugin.context().get(Triggers.class),
+                (p, block) -> {
+                    p.getInventory().addItem(new ItemStack(Material.COAL, 1));
+                    block.setType(Material.AIR);
+                    return true;
+                },
+                stack -> true,
+                (block, tool) -> true);
+        player.getInventory().setHeldItemSlot(4);
+        player.getInventory().setItemInMainHand(new ItemStack(Material.COAL, 10));
+        player.getInventory().setItem(0, new ItemStack(Material.IRON_PICKAXE));
+        merging.breakAll(player, List.of(block(0, Material.COAL_ORE)), BlockBreaker.Options.ALLAY, 0);
+        assertEquals(Material.IRON_PICKAXE, player.getInventory().getItem(0).getType());
+        int coal = 0;
+        for (ItemStack stack : player.getInventory().getContents()) {
+            if (stack != null && stack.getType() == Material.COAL) {
+                coal += stack.getAmount();
+            }
+        }
+        assertEquals(11, coal);
+    }
+
+    @Test
     void theRestStopsWhenThePlayerChangesWorld() {
         player.getInventory().setItemInMainHand(new ItemStack(Material.IRON_PICKAXE));
         breaker.setBlocksPerTick(10);
