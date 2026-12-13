@@ -7,6 +7,7 @@ import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
+import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
@@ -183,9 +184,9 @@ class ItemRenderingTest {
     void healthyOrNonGearItemsAreNeverBroken() {
         registry.register(RuneItem.tool("healthy_pick", Rarity.RARE, ToolKind.PICKAXE, "test_rune", ToolSpec.DEFAULT));
         ItemStack pick = registry.create(registry.get("healthy_pick"), 1);
-        assertEquals(false, ItemRenderer.isBrokenGear(pick.getItemMeta(), registry.get("healthy_pick")));
+        assertEquals(false, BrokenToolListener.isBroken(pick.getItemMeta(), registry.get("healthy_pick")));
         ItemStack thing = registry.create(registry.get("rare_thing"), 1);
-        assertEquals(false, ItemRenderer.isBrokenGear(thing.getItemMeta(), registry.get("rare_thing")));
+        assertEquals(false, BrokenToolListener.isBroken(thing.getItemMeta(), registry.get("rare_thing")));
     }
 
     private static boolean firstIsBroken(ItemStack stack) {

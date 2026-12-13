@@ -2,6 +2,7 @@ package com.alfgoto.rune.visuals.itemrendering;
 
 import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.ArmorStats;
+import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRedrawer;
 import com.alfgoto.rune.gameplay.items.MasteryStatus;
 import com.alfgoto.rune.gameplay.items.RuneItem;
@@ -17,12 +18,14 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.BiPredicate;
 import java.util.function.Function;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 /**
  * Builds the name and lore of a Rune item from its data: the name in its Rarity colour, then the
@@ -38,11 +41,11 @@ public final class ItemRenderer implements ItemRedrawer {
     private Function<RuneItem, Optional<ArmorStats>> armorStats = item -> Optional.empty();
     private Function<ItemStack, Optional<String>> blueprintId = stack -> Optional.empty();
 
-    private java.util.function.BiPredicate<org.bukkit.inventory.meta.ItemMeta, RuneItem> isBroken =
-            ItemRenderer::isBrokenGear;
+    private BiPredicate<ItemMeta, RuneItem> isBroken =
+            BrokenToolListener::isBroken;
 
     /** Replaces how a Broken piece is detected (tests: the mock server has no max durability). */
-    ItemRenderer withBrokenCheck(java.util.function.BiPredicate<org.bukkit.inventory.meta.ItemMeta, RuneItem> check) {
+    ItemRenderer withBrokenCheck(BiPredicate<ItemMeta, RuneItem> check) {
         this.isBroken = check;
         return this;
     }
@@ -96,14 +99,6 @@ public final class ItemRenderer implements ItemRedrawer {
             }
             meta.lore(lore);
         });
-    }
-
-    /** True for a Rune Tool or Rune Armor piece at 0 durability. */
-    static boolean isBrokenGear(org.bukkit.inventory.meta.ItemMeta meta, RuneItem item) {
-        return (item.toolSpec().isPresent() || item.armorSpec().isPresent())
-                && meta instanceof org.bukkit.inventory.meta.Damageable d
-                && d.hasMaxDamage()
-                && d.getDamage() >= d.getMaxDamage();
     }
 
     /** The red "Broken" line, first line of a Broken tool or armor piece. */

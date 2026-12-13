@@ -13,6 +13,7 @@ import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemDamageEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.Damageable;
+import org.bukkit.inventory.meta.ItemMeta;
 
 /**
  * Broken state: a Rune Tool at 0 durability is unusable but never disappears and keeps its data.
@@ -42,13 +43,18 @@ public final class BrokenToolListener implements Listener {
 
     /** True when {@code stack} is a Rune Tool or Rune Armor piece with no durability left. */
     public boolean isBroken(ItemStack stack) {
-        if (stack == null || !isRuneGear(stack)) {
+        if (stack == null) {
             return false;
         }
-        if (!(stack.getItemMeta() instanceof Damageable meta) || !meta.hasMaxDamage()) {
-            return false;
-        }
-        return meta.getDamage() >= meta.getMaxDamage();
+        return items.of(stack).filter(item -> isBroken(stack.getItemMeta(), item)).isPresent();
+    }
+
+    /** The one Broken rule: a Rune Tool or Rune Armor piece with its durability used up. */
+    public static boolean isBroken(ItemMeta meta, RuneItem item) {
+        return (item.toolSpec().isPresent() || item.armorSpec().isPresent())
+                && meta instanceof Damageable d
+                && d.hasMaxDamage()
+                && d.getDamage() >= d.getMaxDamage();
     }
 
     /** The last hit leaves the tool at 0 durability instead of destroying it. */
