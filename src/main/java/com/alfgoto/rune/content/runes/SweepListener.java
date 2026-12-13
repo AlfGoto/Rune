@@ -1,11 +1,14 @@
 package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.farming.AreaHarvest;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
+import java.util.List;
+import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
@@ -44,8 +47,12 @@ final class SweepListener implements Listener {
         if (rank < 1) {
             return;
         }
-        area.harvest(
-                event.player(),
-                AreaHarvest.square(event.block(), event.player().getFacing(), size(rank)));
+        List<Block> square = AreaHarvest.square(event.block(), event.player().getFacing(), size(rank));
+        // One burst per sweep (the Scythe has Sweep built in, so it comes here too). Sneaking harvests one block.
+        if (!BlockBreaker.isSingleBlock(event.player()) && square.stream().anyMatch(AreaHarvest::isMature)) {
+            EffectUsedEvent.fire(
+                    event.player(), EFFECT_ID, event.block().getLocation().add(0.5, 0.2, 0.5), square, size(rank));
+        }
+        area.harvest(event.player(), square);
     }
 }

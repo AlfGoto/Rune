@@ -23,6 +23,12 @@ final class EffectPresets {
         presets.put("ore_dash", event -> dash(event, Sound.BLOCK_AMETHYST_BLOCK_CHIME, Particle.CRIT));
         presets.put("dig_dash", event -> dash(event, Sound.BLOCK_GRAVEL_BREAK, Particle.CLOUD));
         presets.put("tree_dash", event -> dash(event, Sound.ENTITY_PLAYER_ATTACK_SWEEP, Particle.HAPPY_VILLAGER));
+        presets.put("veinminer", EffectPresets::veinminer);
+        presets.put("treefeller", EffectPresets::treefeller);
+        presets.put("tunnel", EffectPresets::tunnel);
+        presets.put("sweep", EffectPresets::sweep);
+        presets.put("cascade", EffectPresets::cascade);
+        presets.put("leaf_fall", EffectPresets::leafFall);
         presets.put("plow", EffectPresets::plow);
         presets.put("allay_miner", EffectPresets::allayMiner);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 12, 3, 3));
@@ -92,6 +98,81 @@ final class EffectPresets {
         world.playSound(at, sound, 1f, 1f);
         world.spawnParticle(Particle.CLOUD, at, 15, 0.3, 0.1, 0.3, 0.05);
         world.spawnParticle(particle, at, 20, 0.4, 0.3, 0.4, 0.1);
+    }
+
+    /** Veinminer: sparks on a few blocks of the vein (capped), one chime. */
+    private static void veinminer(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 0.8f);
+        world.playSound(at, Sound.BLOCK_STONE_BREAK, 1.5f, 0.7f);
+        world.spawnParticle(Particle.CRIT, at, 15, 0.4, 0.4, 0.4, 0.2);
+        spark(event, Particle.ELECTRIC_SPARK, 12, 4);
+    }
+
+    /** Treefeller: a crack, a sweep and sparkles at the felled log, sparkles on a few blocks of the tree. */
+    private static void treefeller(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.BLOCK_WOOD_BREAK, 2f, 0.6f);
+        world.playSound(at, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 0.7f);
+        world.spawnParticle(Particle.SWEEP_ATTACK, at, 3, 0.4, 0.4, 0.4, 0);
+        world.spawnParticle(Particle.HAPPY_VILLAGER, at, 20, 0.6, 0.6, 0.6, 0);
+        spark(event, Particle.HAPPY_VILLAGER, 12, 4);
+    }
+
+    /** Tunnel: a dust burst at the dug block, one gravel sound. */
+    private static void tunnel(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.BLOCK_GRAVEL_BREAK, 1.5f, 0.7f);
+        world.playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 0.4f, 1.6f);
+        world.spawnParticle(Particle.CLOUD, at, 15, 0.5, 0.5, 0.5, 0.04);
+        world.spawnParticle(Particle.BLOCK, at, 30, 0.6, 0.6, 0.6, 0, at.getBlock().getBlockData());
+    }
+
+    /** Sweep (and Scythe): one sweeping slash over the crops, one sound. */
+    private static void sweep(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 1.2f);
+        world.playSound(at, Sound.ITEM_CROP_PLANT, 1f, 0.9f);
+        double spread = Math.max(0.5, event.radius() / 2.0);
+        world.spawnParticle(Particle.SWEEP_ATTACK, at, 4, spread, 0.2, spread, 0);
+        world.spawnParticle(Particle.HAPPY_VILLAGER, at, 10, spread, 0.3, spread, 0);
+    }
+
+    /** Cascade: a puff at the broken block and a few sparkles along the falling column. */
+    private static void cascade(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.BLOCK_BAMBOO_BREAK, 1.5f, 0.8f);
+        world.spawnParticle(Particle.CLOUD, at, 8, 0.3, 0.3, 0.3, 0.03);
+        spark(event, Particle.HAPPY_VILLAGER, 6, 3);
+    }
+
+    /** Leaf Fall: leaves drift down around the log. */
+    private static void leafFall(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.BLOCK_AZALEA_LEAVES_BREAK, 1.5f, 0.8f);
+        double spread = Math.max(1, event.radius() / 2.0);
+        world.spawnParticle(Particle.BLOCK, at.clone().add(0, 1, 0), 30, spread, spread, spread, 0,
+                org.bukkit.Material.OAK_LEAVES.createBlockData());
+        world.spawnParticle(Particle.HAPPY_VILLAGER, at, 10, spread, spread, spread, 0);
+    }
+
+    /** A small burst on a few evenly spread blocks of the event (never one per block). */
+    private static void spark(EffectUsedEvent event, Particle particle, int maxBlocks, int count) {
+        var blocks = event.blocks();
+        if (blocks.isEmpty()) {
+            return;
+        }
+        int step = Math.max(1, blocks.size() / maxBlocks);
+        World world = event.center().getWorld();
+        for (int i = 0; i < blocks.size(); i += step) {
+            world.spawnParticle(particle, blocks.get(i).getLocation().add(0.5, 0.5, 0.5), count, 0.3, 0.3, 0.3, 0.05);
+        }
     }
 
     /** A dirt burst on every tilled block (capped), one hoe sound. */
