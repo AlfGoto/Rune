@@ -73,6 +73,12 @@ runes:
     interval-ticks: 100
     radius: 8
     scan-cap: 3000
+  # Allay Collector (Allay Rune, player or armor): block and mob drops within value blocks of the Allay go to your
+  # inventory (never thrown items). Rank 1-5 = 8 / 12 / 16 / 20 / 24 blocks (D35: strong and visible).
+  allay_collector:
+    base: 8
+    per-rank: 4
+    max-rank: 5
   # Veinminer: the most blocks one mining breaks (the first included). Rank 1 = base, then times ratio each
   # Rank: 8 / 16 / 32.
   veinminer:

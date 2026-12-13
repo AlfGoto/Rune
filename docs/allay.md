@@ -81,6 +81,18 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 | Allay Guardian | iron sword |
 | Allay Collector | nothing |
 
+## Allay Collector (D35, built)
+
+- Epic, general. **Fits: Player, any armor piece.** Rank 1-5 = X = 8 / 12 / 16 / 20 / 24 blocks. Config `runes.allay_collector`.
+- Every **block drop** and **mob drop** within X blocks of the Allay goes to your inventory (any block, not only yours).
+  - Block drops: `DropPipeline` Route stage (after Fortune / Smelt), same pull as Magnet.
+  - Mob drops: the death event drop list. Player deaths are ignored.
+  - **Never an item a player threw**: those are never in a block or death drop list, so they are never seen.
+- Inventory full: the rest stays on the ground where it fell.
+- Nothing to fly: the Allay does not move for it, it holds nothing.
+- Small decisions: Epic, 5 Ranks, big numbers (D35: strong and visible). No sound or particle yet (no design ticket).
+- **Missing:** its own item texture (shows the Ore Sense model like the Miner).
+
 ## Allay Miner (D35)
 
 - Rare, pickaxe, Mining. Rank 1-5 = X ores per beat. Config `runes.allay_miner`.
