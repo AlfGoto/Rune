@@ -1,0 +1,11 @@
+danger:
+  # Distance part = blocks from the world spawn / blocks-per-level x the dimension's curve.
+  blocks-per-level: 100
+  curve:
+    overworld: 1.0
+    nether: 2.0 # steeper
+    end: 1.0 # same as the Overworld
+  # Added at night in the Overworld, never underground.
+  night-bonus: 5
+  # Sky light at or below this = underground (no night bonus).
+  underground-sky-light: 0

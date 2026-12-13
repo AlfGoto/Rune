@@ -1,0 +1,11 @@
+{
+  "rune.command.danger.total": "Danger Level: %s",
+  "rune.command.danger.distance": "- Distance: %s blocks from spawn x %s = %s",
+  "rune.command.danger.dimension": "- Dimension: %s",
+  "rune.command.danger.dimension.overworld": "Overworld",
+  "rune.command.danger.dimension.nether": "Nether",
+  "rune.command.danger.dimension.end": "End",
+  "rune.command.danger.night.yes": "- Night bonus: yes (+%s)",
+  "rune.command.danger.night.no": "- Night bonus: no",
+  "rune.command.danger.underground": "- Underground: no night bonus here"
+}

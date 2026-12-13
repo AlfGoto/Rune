@@ -18,6 +18,11 @@ public final class BukkitWorldProbe implements WorldProbe {
     }
 
     @Override
+    public int skyLightAt(Location location) {
+        return location.getBlock().getLightFromSky();
+    }
+
+    @Override
     public Set<String> structuresAt(Location location) {
         Set<String> found = new HashSet<>();
         World world = location.getWorld();
