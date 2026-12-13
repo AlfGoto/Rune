@@ -74,6 +74,11 @@ public final class Triggers implements Listener {
         }
     }
 
+    /** The cause the breaks made right now are forced to (see {@link #as}), or null outside an effect. */
+    public BreakCause forcedCause() {
+        return forcedCause;
+    }
+
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBlockBreak(BlockBreakEvent event) {
         ItemStack item = event.getPlayer().getInventory().getItemInMainHand();

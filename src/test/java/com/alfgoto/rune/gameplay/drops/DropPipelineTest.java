@@ -75,6 +75,31 @@ class DropPipelineTest extends DropTestBase {
     }
 
     @Test
+    void anAllayBreakGivesTheDropsToTheInventory() {
+        DropPipeline pipeline = new DropPipeline(triggers);
+        BlockDropItemEvent event = drops(block(Material.IRON_ORE), new ItemStack(Material.RAW_IRON, 3));
+        triggers.as(com.alfgoto.rune.foundations.triggers.BreakCause.ALLAY, () -> pipeline.onDrops(event));
+        assertEquals(List.of(), result(event));
+        assertEquals(3, count(player.getInventory(), Material.RAW_IRON));
+    }
+
+    @Test
+    void anAllayBreakWithAFullInventoryDropsTheRestAtThePlayersFeet() {
+        DropPipeline pipeline = new DropPipeline(triggers);
+        for (int i = 0; i < player.getInventory().getStorageContents().length; i++) {
+            player.getInventory().setItem(i, new ItemStack(Material.DIRT, 64));
+        }
+        BlockDropItemEvent event = drops(block(Material.IRON_ORE), new ItemStack(Material.RAW_IRON, 3));
+        triggers.as(com.alfgoto.rune.foundations.triggers.BreakCause.ALLAY, () -> pipeline.onDrops(event));
+        assertEquals(List.of(), result(event));
+        int onGround = world.getEntitiesByClass(org.bukkit.entity.Item.class).stream()
+                .filter(i -> i.getItemStack().getType() == Material.RAW_IRON)
+                .mapToInt(i -> i.getItemStack().getAmount())
+                .sum();
+        assertEquals(3, onGround);
+    }
+
+    @Test
     void outsideTheInventoryRouteTheDropsStayInTheEvent() {
         DropPipeline pipeline = new DropPipeline(triggers);
         BlockDropItemEvent event = drops(block(Material.IRON_ORE), new ItemStack(Material.RAW_IRON, 3));

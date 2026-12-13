@@ -31,7 +31,7 @@ Code: `gameplay.allay.AllayService` (see `docs/architecture.md`). Numbers: `conf
 | Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds |
 | Allay Forester | Woodcutting | Replants saplings from your inventory where you felled trees |
 | Allay Digger | Excavation | Every 5 s, digs X natural shovel blocks near where you dig |
-| Allay Harvester | Farming | Every 5 s, harvests X mature crops near it (replants) |
+| Allay Harvester | Farming | Every 5 s, harvests X mature crops near it (replants with seeds from your inventory; none = no replant) |
 | Allay Gardener | Farming | Every few seconds, grows X nearby crops one stage (×0.25 XP) |
 
 Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → axe; Digger → shovel; Harvester and Gardener → hoe; Collector and Guardian → player or armor.
@@ -63,6 +63,8 @@ Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → 
 - Full Job XP, Cache roll, Mastery of that tool, its Fortune / Smelt.
 - Finds ×0.25. **No durability.** Harvest check (never breaks what the tool can't harvest).
 - Natural blocks only: placed, grown and fluid-made blocks are never picked.
+- **Drops go to your inventory** (Route stage of `DropPipeline`, after Fortune / Smelt). Inventory full: the rest drops **at your feet**, never at the far spot. Vanilla XP goes to you too.
+- **Replants** (Harvester, Forester) use `Replanter`: the seed or sapling comes **from your inventory**, never from the harvested drops. None = no replant.
 
 ## What the Allay holds (small decision, change if wrong in game)
 
