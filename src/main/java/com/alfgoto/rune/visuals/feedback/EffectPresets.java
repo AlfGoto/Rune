@@ -33,7 +33,7 @@ final class EffectPresets {
         presets.put("leaf_fall", EffectPresets::leafFall);
         presets.put("plow", EffectPresets::plow);
         presets.put("allay_miner", EffectPresets::allayMiner);
-        presets.put("allay_guardian", EffectPresets::zap);
+        presets.put("allay_guardian", EffectPresets::allayGuardian);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 12, 3, 3));
         presets.put("harvest_moon", event -> harvest(event, 0.6f, 16, event.radius() / 3.0, event.radius() / 3.0));
     }
@@ -103,8 +103,8 @@ final class EffectPresets {
         }
     }
 
-    /** Zap: a bright arc of sparks from the center (the Allay) to the hit mob, a crackle and a burst on it. */
-    private static void zap(EffectUsedEvent event) {
+    /** Allay Guardian: a bright arc of sparks from the center (the Allay) to the hit mob, a crackle and a burst on it. */
+    private static void allayGuardian(EffectUsedEvent event) {
         if (event.blocks().isEmpty()) {
             return;
         }
