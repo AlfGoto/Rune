@@ -32,6 +32,7 @@ final class EffectPresets {
         presets.put("leaf_fall", EffectPresets::leafFall);
         presets.put("plow", EffectPresets::plow);
         presets.put("allay_miner", EffectPresets::allayMiner);
+        presets.put("allay_forester", EffectPresets::allayForester);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 12, 3, 3));
         presets.put("harvest_moon", event -> harvest(event, 0.6f, 16, event.radius() / 3.0, event.radius() / 3.0));
     }
@@ -76,6 +77,16 @@ final class EffectPresets {
         world.spawnParticle(Particle.ELECTRIC_SPARK, at, 20, 0.4, 0.4, 0.4, 0.1);
         for (var block : event.blocks()) {
             world.spawnParticle(Particle.CRIT, block.getLocation().add(0.5, 0.5, 0.5), 8, 0.3, 0.3, 0.3, 0.2);
+        }
+    }
+
+    private static void allayForester(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.ENTITY_ALLAY_ITEM_GIVEN, 1f, 1.2f);
+        world.playSound(at, Sound.ITEM_BONE_MEAL_USE, 1f, 1f);
+        for (var block : event.blocks()) {
+            world.spawnParticle(Particle.HAPPY_VILLAGER, block.getLocation().add(0.5, 0.5, 0.5), 15, 0.4, 0.4, 0.4, 0);
         }
     }
 

@@ -73,6 +73,13 @@ runes:
     interval-ticks: 100
     radius: 8
     scan-cap: 3000
+  # Allay Forester (Allay Rune, axe): after a Felled Tree the Allay plants Rank saplings from your inventory:
+  # one on each base log, then extra ones on free soil within spot-radius blocks (Rank 1 / 2 / 3 / 4).
+  allay_forester:
+    base: 1
+    per-rank: 1
+    max-rank: 4
+    spot-radius: 4
   # Veinminer: the most blocks one mining breaks (the first included). Rank 1 = base, then times ratio each
   # Rank: 8 / 16 / 32.
   veinminer:
