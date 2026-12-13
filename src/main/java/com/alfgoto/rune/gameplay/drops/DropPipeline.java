@@ -13,7 +13,10 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockDropItemEvent;
+import org.bukkit.inventory.ItemStack;
+import com.alfgoto.rune.foundations.triggers.BreakCause;
 
 /**
  * The one place that changes the drops of a block (audit F3). One Bukkit listener runs fixed {@link Stage stages}:
@@ -81,15 +84,34 @@ public final class DropPipeline implements Listener {
         run(DropContext.of(event, triggers));
     }
 
+    /** An Allay break (D37): the vanilla XP goes to the player, not to orbs at the far spot. */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onBreak(BlockBreakEvent event) {
+        if (triggers.forcedCause() == BreakCause.ALLAY && event.getExpToDrop() > 0) {
+            event.getPlayer().giveExp(event.getExpToDrop());
+            event.setExpToDrop(0);
+        }
+    }
+
     void run(DropContext context) {
         for (Stage stage : Stage.values()) {
             for (Step step : steps.get(stage)) {
                 step.apply(context);
             }
         }
-        if (inventoryRoute.contains(context.player().getUniqueId())) {
+        boolean allay = triggers.forcedCause() == BreakCause.ALLAY;
+        if (allay || inventoryRoute.contains(context.player().getUniqueId())) {
             // Same loop as Magnet: what fits leaves the event, a partly fitting drop keeps only the leftover.
             MagnetListener.pull(context.player().getInventory(), context.event().getItems().iterator(), true);
+        }
+        if (allay) {
+            // The Allay's drops (after Fortune / Smelt) go to the inventory; what does not fit lands at the player's feet.
+            Player player = context.player();
+            for (var it = context.event().getItems().iterator(); it.hasNext(); ) {
+                ItemStack left = it.next().getItemStack();
+                it.remove();
+                player.getWorld().dropItemNaturally(player.getLocation(), left);
+            }
         }
     }
 }

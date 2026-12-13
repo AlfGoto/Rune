@@ -58,11 +58,12 @@ public final class ScytheModule implements RuneModule {
                         .described("slower", slower)
                         .described("extra", extraUse)));
 
-        // Farming 20. Layout in docs/jobs/farming.md.
+        // Farming 20. One diamond block is replaced by Golden Wheat Seeds (D15). Layout in docs/jobs/farming.md.
         ctx.get(RecipeBook.class).register(new CraftingRecipe("scythe",
                 ctx.get(JobRegistry.class).registry().get("farming"), 20, "scythe", 1,
-                List.of("DPD", "GHP"), Map.of(
+                List.of("DPW", "GHP"), Map.of(
                         'D', Ingredient.vanilla(Material.DIAMOND_BLOCK),
+                        'W', Ingredient.rune("golden_wheat_seeds"),
                         'P', Ingredient.rune("abyssal_plate"),
                         'G', Ingredient.vanilla(Material.GRINDSTONE),
                         'H', Ingredient.rune("reapers_hoe"))));

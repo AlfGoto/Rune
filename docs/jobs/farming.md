@@ -147,8 +147,8 @@ Components are shared with every Job (see `mining.md`). **No custom Find items: 
 | Copper Hoe | Stone Hoe + 3 copper ingots + Reinforced Handle |
 | Farmer's Hoe | Flint Hoe + 3 iron ingots + 1 hay bale + Reinforced Handle |
 | Reaper's Hoe | Copper Hoe + 3 breeze rods + 1 diamond + Gem Setting |
-| Cornucopia Hoe | Farmer's Hoe + 2 melon blocks + 2 pumpkins + 1 diamond + Gem Setting |
-| Scythe | Reaper's Hoe + 2 Abyssal Plates + 2 diamond blocks + 1 grindstone |
+| Cornucopia Hoe | Farmer's Hoe + 1 melon block + 1 pumpkin + 1 **Golden Melon Seeds** + 1 **Golden Pumpkin Seeds** + 1 diamond + Gem Setting |
+| Scythe | Reaper's Hoe + 2 Abyssal Plates + 1 diamond block + 1 **Golden Wheat Seeds** + 1 grindstone |
 | Horn of Plenty (Blueprint) | Cornucopia Hoe + Legendary Core + 2 beacons + 2 netherite blocks + 1 enchanted golden apple |
 | Eden (Fused) | 3×3 grid `NMN` / `CHC` / `BVB`: N = netherite block, M = Harvest Moon, C = Legendary Core, H = heavy core, B = beacon, V = Verdant Heart (trimmed from 12 ingredients to fit 9 cells, decided) |
 
@@ -269,7 +269,7 @@ Six rare **Finds** roll on a **mature Harvest**. They are crafting ingredients o
 - Rarity Rare. **No bonus Job XP** (D11) and no Cache roll.
 - Texture: gold tint of each vanilla seed (`tools/texture-gen/v3/finds.py`, `golden()`).
 - Chances were picked by Claude (small decision, tunable). The pitcher plant is two blocks tall: A normal break gives one roll. An area effect can roll both halves, so the real chance can reach double.
-- Crafting uses are not designed yet (they will gate high armor and gear).
+- Crafting uses (D15): the Cornucopia Hoe (melon block → Golden Melon Seeds, pumpkin → Golden Pumpkin Seeds) and the Scythe (diamond block → Golden Wheat Seeds). Horn of Plenty and the other hoes are unchanged (no equal-or-less-rare ingredient fits). Beetroot, Torchflower and Pitcher seeds are for armor.
 
 ## Still to do
 - Check the estimated XP values in game when the config table is built.
