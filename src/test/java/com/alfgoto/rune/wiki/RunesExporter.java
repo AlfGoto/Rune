@@ -76,10 +76,10 @@ public final class RunesExporter implements WikiExporter {
 
     private static JsonArray ranks(WikiContext context, RuneRegistry registry, Rune rune) {
         int last = rune.maxRank().orElse(OPEN_RANKS);
-        String key = "rune.item." + rune.id() + ".desc";
-        String template = context.english().has(key) ? context.english().get(key).getAsString() : null;
         JsonArray ranks = new JsonArray();
         for (int rank = 1; rank <= last; rank++) {
+            String key = rune.descriptionKey(rank);
+            String template = context.english().has(key) ? context.english().get(key).getAsString() : null;
             Map<String, Double> values = rune.descriptionValues(rank);
             JsonObject row = new JsonObject();
             row.addProperty("rank", rank);

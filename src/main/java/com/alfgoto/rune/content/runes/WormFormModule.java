@@ -79,7 +79,7 @@ public final class WormFormModule implements RuneModule {
                 .job(CoreJobs.EXCAVATION)
                 .require("recharge", "scale-modifier", "speed-bonus", "step-height-bonus", "toggle-rank")
                 .describe("recharge")
-                // 0 at the toggle Rank: it has no duration, a click turns it off.
+                // Not used at the toggle Rank (its description has no duration).
                 .describe("duration", rank -> rank >= (int) toggleRank.getAsDouble()
                         ? 0
                         : base.getAsDouble() + perRank.getAsDouble() * (rank - 1))
@@ -92,6 +92,8 @@ public final class WormFormModule implements RuneModule {
                         stepHeightBonus.getAsDouble(),
                         (int) toggleRank.getAsDouble())))
                 .register()
+                // The toggle Rank has its own description: no duration, "toggle on/off".
+                .map(rune -> rune.withToggleDescription((int) toggleRank.getAsDouble()))
                 .isPresent();
         if (registered) {
             ctx.listen(new Ender());
