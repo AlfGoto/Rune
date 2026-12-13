@@ -12,6 +12,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.logging.Level;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
@@ -260,7 +261,10 @@ public final class AllayService {
         Location goal = trip.returning ? home : trip.spot;
         double distance = allay.getLocation().distance(goal);
         if (!trip.returning) {
-            if (distance > arriveDistance && !late) {
+            if (distance > arriveDistance) {
+                if (late) {
+                    return false; // never arrived: the trip ends, no action
+                }
                 fly(allay, goal);
                 return true;
             }
@@ -269,7 +273,7 @@ public final class AllayService {
             try {
                 trip.atSpot.run();
             } catch (RuntimeException e) {
-                plugin.getLogger().log(java.util.logging.Level.SEVERE, "Allay action failed", e);
+                plugin.getLogger().log(Level.SEVERE, "Allay action failed", e);
             }
             return true;
         }
