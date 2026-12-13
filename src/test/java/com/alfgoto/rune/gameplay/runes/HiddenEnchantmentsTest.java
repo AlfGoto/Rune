@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.papermc.paper.datacomponent.DataComponentTypes;
+import io.papermc.paper.datacomponent.item.TooltipDisplay;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemStack;
@@ -37,5 +38,15 @@ class HiddenEnchantmentsTest {
         assertFalse(HiddenEnchantments.apply(chest, Enchantment.THORNS, 2));
         assertTrue(HiddenEnchantments.apply(chest, Enchantment.THORNS, 0));
         assertEquals(0, chest.getEnchantmentLevel(Enchantment.THORNS));
+        TooltipDisplay display = chest.getData(DataComponentTypes.TOOLTIP_DISPLAY);
+        assertTrue(display == null || !display.hiddenComponents().contains(DataComponentTypes.ENCHANTMENTS));
+    }
+
+    @Test
+    void keepsLootEnchantment() {
+        ItemStack chest = new ItemStack(Material.IRON_CHESTPLATE);
+        chest.addUnsafeEnchantment(Enchantment.THORNS, 3);
+        assertFalse(HiddenEnchantments.apply(chest, Enchantment.THORNS, 0));
+        assertEquals(3, chest.getEnchantmentLevel(Enchantment.THORNS));
     }
 }

@@ -45,8 +45,13 @@ public final class HiddenEnchantments implements Listener {
             return false;
         }
         if (level <= 0) {
+            // The hidden ENCHANTMENTS flag marks what this helper set: never strip a real (loot) enchantment.
+            if (!isMarked(stack)) {
+                return false;
+            }
             stack.removeEnchantment(enchantment);
             if (stack.getEnchantments().isEmpty()) {
+                unhideInTooltip(stack);
                 stack.resetData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE);
             }
         } else {
@@ -55,6 +60,25 @@ public final class HiddenEnchantments implements Listener {
             stack.setData(DataComponentTypes.ENCHANTMENT_GLINT_OVERRIDE, false);
         }
         return true;
+    }
+
+    private static boolean isMarked(ItemStack stack) {
+        TooltipDisplay display = stack.getData(DataComponentTypes.TOOLTIP_DISPLAY);
+        return display != null && display.hiddenComponents().contains(DataComponentTypes.ENCHANTMENTS);
+    }
+
+    private static void unhideInTooltip(ItemStack stack) {
+        TooltipDisplay old = stack.getData(DataComponentTypes.TOOLTIP_DISPLAY);
+        if (old == null) {
+            return;
+        }
+        TooltipDisplay.Builder builder = TooltipDisplay.tooltipDisplay().hideTooltip(old.hideTooltip());
+        for (var component : old.hiddenComponents()) {
+            if (component != DataComponentTypes.ENCHANTMENTS) {
+                builder.addHiddenComponents(component);
+            }
+        }
+        stack.setData(DataComponentTypes.TOOLTIP_DISPLAY, builder.build());
     }
 
     private static void hideInTooltip(ItemStack stack) {
