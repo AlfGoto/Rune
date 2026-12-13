@@ -1,12 +1,11 @@
 # General Player Runes (2026-11-29, Alfred, #296)
 
-General Player Runes (ten Runes in this table; Aegis also has its own section below). Fit: `PLAYER`. Numbers live in `config.yml` under `runes.<id>` (`base`, `per-rank`, `max-rank`) and are tuned later by playtests. Value at Rank N = base + per-rank x (N - 1).
+General Player Runes (the Runes in this table; Aegis also has its own section below). The four Protections used to be here: since D16 they are **Armor Runes**, see the last section. Fit: `PLAYER`. Numbers live in `config.yml` under `runes.<id>` (`base`, `per-rank`, `max-rank`) and are tuned later by playtests. Value at Rank N = base + per-rank x (N - 1).
 
 | Id | Effect | Rarity | Base / per Rank | Max Rank |
 |---|---|---|---|---|
 | `vitality` | Extra max health (`Attribute.MAX_HEALTH` modifier, own key) | Rare | +2 HP (1 heart) / +2 HP | 5 |
 | `aegis` | Absorption hearts that refill (`Attribute.MAX_ABSORPTION` modifier, own key) | Rare | +2 HP (1 heart) / +2 HP, one heart every 10 s / -1 s (min 4 s) | 7 |
-| `fire_protection`, `blast_protection`, `projectile_protection`, `feather_falling` | Less damage of that type | Uncommon | 8% / +8% | 5 (40%) |
 | `swiftness` | Faster movement (`Attribute.MOVEMENT_SPEED`, `MULTIPLY_SCALAR_1`, own key) | Uncommon | 5% / +5% | 5 (25%) |
 | `double_jump` | One extra jump in the air | Epic | 1 jump | 1 |
 | `growth` | Bigger player (`Attribute.SCALE`, see "Growth and Shrink") | Common | +10% / +10% | 150 (x16) |
@@ -22,11 +21,18 @@ They have no Job, so Rune Caches can give them with the other general passive Ru
 - A lower Rank only hides rows: their items stay stored and come back with the Rank. The removal guard (refuse removing the Rune while rows hold items) is the next ticket; D28 stays open until then.
 - No texture yet (default model).
 
-## Protections (Fire, Blast, Projectile Protection, Feather Falling)
+## Protections: Armor Runes (D16, built)
 
-- One Rune per damage type, one effect id each.
+Not Player Runes anymore: they **never fit `PLAYER`**. Code: `content.runes.ArmorProtectionRunesModule`.
+
+| Rune | Fits | Rarity |
+|---|---|---|
+| `fire_protection`, `blast_protection`, `projectile_protection` | every armor piece | Uncommon |
+| `feather_falling` | boots only (like vanilla) | Rare |
+
+- Numbers: 8% / +8% per Rank, Max Rank 5 (`runes.<id>` in config).
 - Causes (`EntityDamageEvent.DamageCause`): fire = FIRE, FIRE_TICK, LAVA, HOT_FLOOR; blast = BLOCK_EXPLOSION, ENTITY_EXPLOSION; projectile = PROJECTILE; fall = FALL.
-- The damage is multiplied by `1 - reduction`. The stacked reduction of a type is **clamped to 80% in code** (`Protections.MAX_PERCENT`), so no future source can give immunity.
+- `ProtectionListener` reads `ActiveEffects.total` (worn pieces, Broken pieces give nothing). The damage is multiplied by `1 - reduction`. Pieces stack, and the total of a type is **clamped to 80% in code** (`Protections.MAX_PERCENT`).
 - Not in this version: Poison/Wither, Freeze, Drowning, Magic.
 
 ## Vitality and Swiftness

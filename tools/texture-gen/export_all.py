@@ -78,7 +78,7 @@ def rune_files():
         lines += save_frames([runes.numeral(n, True)], 'item/rune/rank/%d_max' % n)
 
     def one(item_id, rid, variant):
-        rarity, max_rank = runes.RUNES[rid][1], runes.RUNES[rid][2]
+        rarity, max_rank = runes.variant_rarity(rid, variant), runes.RUNES[rid][2]
         layers = ['rune:item/rune/base/' + rarity, 'rune:item/rune/logo/' + rid]
         if variant:
             layers.append('rune:item/rune/socket/' + variant)
