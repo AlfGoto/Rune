@@ -289,7 +289,7 @@ Numbers are the line numbers of Alfred's list.
 - **Mob stats** grow with it (D32 caps). **New mob types unlock by Danger Level**, one list per dimension: near spawn = vanilla only; farther = some pillagers; very far = vindicators, evokers, ravagers… The table (mob → minimum Danger Level, dimension) lives in config; values = small decision.
 - Admin/test command `/rune danger`: shows the Danger Level where you stand.
 
-### D34. The Allay is in 1.1 (Q30, 2026-12-12)
+### D34. The Allay is in 1.1 (Q30, 2026-12-12) ***(partly built: Allay service only)***
 - **Full Allay system + a first batch of Allay Runes for the 4 current Jobs** (and general ones) in 1.1.
 - Bow, sword and fishing Allay Runes come with those Jobs (cross-Job mechanics, item 35).
 - Alfred's idea, kept: an Allay Rune that **gives you every item dropped within X blocks of the Allay** ("a lot of potential").
@@ -314,7 +314,7 @@ Numbers are the line numbers of Alfred's list.
 - **Names (Alfred, 2026-12-13): every Allay Rune is called "Allay …"** so players see at once what it is (ids `allay_<name>`). Pickaxe Bird became **Allay Miner**; Allay Prospector no longer clashes with the Excavation Prospector Rune.
 - ❌ **Treasure Nose** (more Find chance) is dropped: not fun, too passive.
 
-### D36. Where Allay Runes go (Q32, 2026-12-12) ***(built: `RuneLook` hook only)***
+### D36. Where Allay Runes go (Q32, 2026-12-12) ***(built: Allay service + `test_allay`; no Allay Runes yet)***
 - An Allay Rune fits **the player, an armor piece or a tool, depending on the Rune** (its Fits, like any Rune).
 - **There is one Allay per player.** It appears while at least one Allay Rune is active and leaves when none is: a Player Rune is always active, an Armor Rune while the piece is worn, a Tool Rune while the tool is in the main hand.
 - The Allay does the effects of **all** active Allay Runes at once (one Allay, not one per Rune).
@@ -322,7 +322,7 @@ Numbers are the line numbers of Alfred's list.
 - Allay Runes have their own Rune look (different from other Runes) so they are easy to spot.
 - From Alfred's list: the Allay stays within 10 blocks (except during an action, D35), follows the player across dimensions, and can never be duplicated, captured or killed for loot.
 
-### D37. The Allay's work counts as the player's (Q33, 2026-12-12)
+### D37. The Allay's work counts as the player's (Q33, 2026-12-12) ***(partly built: Allay service only, no Allay work yet)***
 - A block the Allay breaks (Pickaxe Bird, Digger, Harvester…) counts **as the player's**: full Job XP, Cache roll, Mastery for the tool the Rune sits on, and that tool's Fortune / Smelt. Finds roll at **×0.25** (like area effects). **No durability** cost.
 - Only natural blocks: placed blocks give 0, as everywhere. Gardener growth counts as bone meal (×0.25).
 
