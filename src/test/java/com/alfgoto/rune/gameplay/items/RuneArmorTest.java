@@ -224,6 +224,8 @@ class RuneArmorTest {
     void theTestHelmetIsRegistered() {
         assertTrue(plugin.getServer().getPluginManager().isPluginEnabled(plugin));
         ItemRegistry registry = plugin.context().get(ItemRegistry.class);
-        assertTrue(registry.find("test_helmet").flatMap(i -> i.armorSpec()).isPresent());
+        for (String id : new String[] {"test_helmet", "test_chestplate", "test_leggings", "test_boots"}) {
+            assertTrue(registry.find(id).flatMap(i -> i.armorSpec()).isPresent(), id);
+        }
     }
 }
