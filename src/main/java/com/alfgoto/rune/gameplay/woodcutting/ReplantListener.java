@@ -48,16 +48,17 @@ final class ReplantListener implements Listener {
             return;
         }
         // The wood type comes from the last log: it is the only log still in the world (the bases may be air).
-        Optional<Material> sapling = ReplantRules.saplingFor(event.lastLog().getType());
-        if (sapling.isEmpty()) {
+        Optional<Material> found = ReplantRules.saplingFor(event.lastLog().getType());
+        if (found.isEmpty()) {
             return;
         }
+        Material sapling = found.get();
         plugin.getServer().getScheduler().runTask(plugin, () -> {
             if (!player.isOnline()) {
                 return;
             }
             for (Block base : bases) {
-                Replanter.plant(player, base, sapling.get().createBlockData(), sapling.get());
+                Replanter.plant(player, base, sapling.createBlockData(), sapling);
             }
         });
     }
