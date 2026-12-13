@@ -1,6 +1,7 @@
 """Plain Rune items that are not tools, armor or Finds: one draw function per item id (minecraft:item/generated)."""
-from pix import Pix, item, lighten
+from pix import Pix, item, block, lighten
 from palettes import R
+from blocks import TUNGSTEN
 
 
 def everflow_bucket():
@@ -17,6 +18,24 @@ def everflow_bucket():
     return p
 
 
+def raw_tungsten():
+    """Raw tungsten (Mining): the vanilla raw iron shape in the tungsten steel-blue ramp."""
+    return Pix(img=item('raw_iron')).tint_ranked(TUNGSTEN)
+
+
+def tungsten_ingot():
+    """Tungsten ingot: the vanilla iron ingot shape in the tungsten steel-blue ramp."""
+    return Pix(img=item('iron_ingot')).tint_ranked(TUNGSTEN)
+
+
+def tungsten_block():
+    """Tungsten block (an item only, never placed): the vanilla iron block face in the tungsten ramp."""
+    return Pix(img=block('iron_block')).tint_ranked(TUNGSTEN)
+
+
 ITEMS = {
+    'raw_tungsten': raw_tungsten,
+    'tungsten_ingot': tungsten_ingot,
+    'tungsten_block': tungsten_block,
     'everflow_bucket': everflow_bucket,
 }

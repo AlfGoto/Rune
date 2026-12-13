@@ -17,3 +17,8 @@ custom-blocks:
     harvest-tier: iron
     # Mining XP (ancient debris gives 60)
     xp: 80
+  tungsten_smelting:
+    # Raw tungsten -> tungsten ingot (furnace and blast furnace)
+    xp: 0.7
+    furnace-seconds: 10
+    blast-seconds: 5
