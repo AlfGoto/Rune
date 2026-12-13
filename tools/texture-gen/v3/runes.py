@@ -146,6 +146,9 @@ RUNES = {
         '.HXXXXD.', 'HXXXXXXD', 'HXD..HXD', 'HXD..HXD', 'HXD..HXD', 'HXD..HXD', 'hxd..hxd', 'hxd..hxd']),
     'ore_sense': ('Ore Sense', 'uncommon', 3, 'soul', 'sculk', [
         '........', '..HXXX..', '.HX..XD.', 'HX.hx.XD', 'HX.xd.XD', '.XX..XD.', '..XXXD..', '........']),
+    # Allay look is not designed yet (D36): same eye logo as Ore Sense, Rare stone, 5 Ranks (gold numeral at V).
+    'allay_miner': ('Allay Miner', 'rare', 5, 'diamond', 'sculk', [
+        '........', '..HXXX..', '.HX..XD.', 'HX.hx.XD', 'HX.xd.XD', '.XX..XD.', '..XXXD..', '........']),
     'deepstride': ('Deepstride', 'uncommon', None, 'soul', None, [
         '...HX...', '...HX...', '...HX...', '...HX...', 'HXXHXXXD', '.HXXXXD.', '..HXXD..', '...XD...']),
     'smelt': ('Smelt', 'rare', 3, 'flame', None, [
@@ -227,7 +230,7 @@ RUNES = {
 }
 
 MINING = ['efficiency', 'unbreaking', 'fortune', 'magnet', 'ore_sense', 'deepstride', 'smelt',
-          'cache_hunter', 'ore_dash', 'blast_mine', 'ore_bloom', 'silk_touch', 'great_blast', 'veinminer']
+          'cache_hunter', 'ore_dash', 'blast_mine', 'ore_bloom', 'silk_touch', 'great_blast', 'veinminer', 'allay_miner']
 GENERAL = ['recharge']  # Tool Runes with no Job
 WOODCUTTING = ['leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
                'treefeller', 'boomerang', 'great_fell']

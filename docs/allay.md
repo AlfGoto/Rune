@@ -92,4 +92,4 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - **Effects that can't run from an Allay break:** none found yet. Click Traits (Fang Line, Ore Pull…) need a click, so they never fire.
 - Look: `allay_miner` preset in `EffectPresets` (sparks, crit particles, Allay sound).
 - Small decisions: Rare, radius 8, 5 Ranks.
-- **Missing:** its own item texture. It shows the Ore Sense model until a design ticket gives the Allay Rune look.
+- Item texture: its own `allay_miner` item definition, one model per Rank I to V (gold at V). The logo is a stand-in (the Ore Sense eye, diamond + sculk) until a design ticket gives the Allay Rune look. (It used the Ore Sense model before, which stops at Rank III.)
