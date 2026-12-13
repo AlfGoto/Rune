@@ -4,6 +4,7 @@ import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
@@ -56,6 +57,9 @@ final class GourdVeinListener implements Listener {
             return;
         }
         List<Block> vein = VeinScan.find(origin, cap - 1, this::isGrownGourd);
+        if (!vein.isEmpty() && !BlockBreaker.isSingleBlock(event.player())) {
+            EffectUsedEvent.fire(event.player(), EFFECT_ID, origin.getLocation().add(0.5, 0.5, 0.5), vein, 0);
+        }
         multiBreak.breakAll(event.player(), vein);
     }
 

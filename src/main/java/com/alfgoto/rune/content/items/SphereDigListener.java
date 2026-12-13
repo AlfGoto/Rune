@@ -2,6 +2,7 @@ package com.alfgoto.rune.content.items;
 
 import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
@@ -46,9 +47,11 @@ final class SphereDigListener implements Listener {
         if (radius < 1) {
             return;
         }
-        multiBreak.breakAll(
-                event.player(),
-                sphere(event.block(), (int) radius, SphereDigListener::isDiggable));
+        List<Block> area = sphere(event.block(), (int) radius, SphereDigListener::isDiggable);
+        if (!area.isEmpty() && !BlockBreaker.isSingleBlock(event.player())) {
+            EffectUsedEvent.fire(event.player(), EFFECT_ID, event.block().getLocation().add(0.5, 0.5, 0.5), area, radius);
+        }
+        multiBreak.breakAll(event.player(), area);
     }
 
     /** The blocks within {@code radius} of {@code origin} that {@code accept} says yes to. Not the origin. */
