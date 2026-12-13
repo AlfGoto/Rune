@@ -324,7 +324,7 @@ Numbers are the line numbers of Alfred's list.
 - Allay Runes have their own Rune look (different from other Runes) so they are easy to spot.
 - From Alfred's list: the Allay stays within 10 blocks (except during an action, D35), follows the player across dimensions, and can never be duplicated, captured or killed for loot.
 
-### D37. The Allay's work counts as the player's (Q33, 2026-12-12) ***(partly built: Allay service only, no Allay work yet)***
+### D37. The Allay's work counts as the player's (Q33, 2026-12-12) ***(built: the Allay action + `Options.ALLAY` breaks, with Allay Miner; other Allay Runes follow)***
 - A block the Allay breaks (Pickaxe Bird, Digger, Harvester…) counts **as the player's**: full Job XP, Cache roll, Mastery for the tool the Rune sits on, and that tool's Fortune / Smelt. Finds roll at **×0.25** (like area effects). **No durability** cost.
 - Only natural blocks: placed blocks give 0, as everywhere. Gardener growth counts as bone meal (×0.25).
 

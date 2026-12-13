@@ -33,7 +33,9 @@ public final class AllayModule implements RuneModule {
                         ctx.get(RuneRegistry.class),
                         config.getDouble("allay.max-distance"),
                         config.getDouble("allay.follow-distance"),
-                        config.getDouble("allay.speed")));
+                        config.getDouble("allay.speed"),
+                        config.getDouble("allay.arrive-distance"),
+                        config.getInt("allay.action-timeout-beats")));
         // A leftover from a crash or a plugin reload is removed before anything spawns.
         service.removeAll();
         ctx.listen(new AllayListener(service));

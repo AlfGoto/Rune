@@ -1,0 +1,49 @@
+{
+  "fits": [
+    "pickaxe"
+  ],
+  "id": "allay_miner",
+  "jobs": [
+    "mining"
+  ],
+  "kind": "passive",
+  "maxRank": 5,
+  "name": "Rune of Allay Miner",
+  "ranks": [
+    {
+      "capacityCost": 3,
+      "description": "The Allay mines 1 exposed ore(s) nearby",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 4,
+      "description": "The Allay mines 2 exposed ore(s) nearby",
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 5,
+      "description": "The Allay mines 3 exposed ore(s) nearby",
+      "rank": 3,
+      "value": 3
+    },
+    {
+      "capacityCost": 6,
+      "description": "The Allay mines 4 exposed ore(s) nearby",
+      "rank": 4,
+      "value": 4
+    },
+    {
+      "capacityCost": 7,
+      "description": "The Allay mines 5 exposed ore(s) nearby",
+      "rank": 5,
+      "value": 5
+    }
+  ],
+  "rarity": "rare",
+  "sources": {
+    "cacheJob": "mining",
+    "cacheRarity": "rare"
+  }
+}

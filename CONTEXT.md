@@ -62,6 +62,8 @@ _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, H
 
 **Allay** — A companion that follows a player while at least one of their Allay Runes is active (installed on the player, on worn armor or on the held tool). One Allay per player; it does the effects of all their active Allay Runes, stays within 10 blocks except while doing an action, follows across dimensions, and can never be duplicated or killed for loot (1.1).
 
+**Allay action** — One trip of the Allay: it flies to a spot, does its action there, flies back. A late Allay ends the trip with no action. Done by `AllayService.send`.
+
 **Allay Rune** — A Rune whose effect is done by the Allay (e.g. Allay Collector, Allay Miner). Every Allay Rune name starts with "Allay". Fits the player, armor or a tool depending on the Rune. Must be strong and visible, never a small passive boost. Has its own Rune look.
 
 **Player Rune** — A Rune installed on the player. Always passive (e.g. Speed, Growth, Shrink). Kept on death. Every Player Rune is player-only: it fits `PLAYER` and never goes in armor (see `docs/player-runes.md`).
