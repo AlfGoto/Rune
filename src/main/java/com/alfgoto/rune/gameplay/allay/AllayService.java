@@ -185,6 +185,8 @@ public final class AllayService {
     public void follow(Player player) {
         Optional<Allay> found = allayOf(player);
         if (found.isEmpty()) {
+            // Removed by something else (/kill, another plugin): bring it back if a Rune still asks for it.
+            sync(player);
             return;
         }
         Allay allay = found.get();
