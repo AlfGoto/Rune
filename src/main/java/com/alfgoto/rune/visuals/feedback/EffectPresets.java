@@ -23,6 +23,7 @@ final class EffectPresets {
         presets.put("ore_dash", event -> dash(event, Sound.BLOCK_AMETHYST_BLOCK_CHIME, Particle.CRIT));
         presets.put("dig_dash", event -> dash(event, Sound.BLOCK_GRAVEL_BREAK, Particle.CLOUD));
         presets.put("tree_dash", event -> dash(event, Sound.ENTITY_PLAYER_ATTACK_SWEEP, Particle.HAPPY_VILLAGER));
+        presets.put("plow", EffectPresets::plow);
         presets.put("allay_miner", EffectPresets::allayMiner);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 12, 3, 3));
         presets.put("harvest_moon", event -> harvest(event, 0.6f, 16, event.radius() / 3.0, event.radius() / 3.0));
@@ -91,6 +92,22 @@ final class EffectPresets {
         world.playSound(at, sound, 1f, 1f);
         world.spawnParticle(Particle.CLOUD, at, 15, 0.3, 0.1, 0.3, 0.05);
         world.spawnParticle(particle, at, 20, 0.4, 0.3, 0.4, 0.1);
+    }
+
+    /** A dirt burst on every tilled block (capped), one hoe sound. */
+    private static void plow(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.ITEM_HOE_TILL, 1.5f, 0.8f);
+        int shown = 0;
+        for (var block : event.blocks()) {
+            if (shown++ >= 40) {
+                break;
+            }
+            world.spawnParticle(
+                    Particle.BLOCK, block.getLocation().add(0.5, 1.05, 0.5), 6, 0.3, 0.1, 0.3, 0,
+                    org.bukkit.Material.DIRT.createBlockData());
+        }
     }
 
     private static void bloom(EffectUsedEvent event) {

@@ -16,7 +16,7 @@ import com.google.auto.service.AutoService;
 import java.util.Set;
 
 /**
- * The general Player Runes of docs/player-runes.md: Vitality, Aegis, the four Protections, Swiftness,
+ * The general Player Runes of docs/player-runes.md: Vitality, Aegis, Swiftness,
  * Double Jump, Growth and Shrink.
  * They fit the player only ({@link Fit#PLAYER}), so Rune Armor never takes them. Numbers
  * (base, per-rank, max-rank) are in config.yml under {@code runes.<id>}; the effects run in
@@ -35,10 +35,6 @@ public final class CorePlayerRunesModule implements RuneModule {
     public void enable(RuneContext ctx) {
         register(ctx, PlayerRuneIds.VITALITY, Rarity.RARE);
         register(ctx, PlayerRuneIds.AEGIS, Rarity.RARE);
-        register(ctx, PlayerRuneIds.FIRE_PROTECTION, Rarity.UNCOMMON);
-        register(ctx, PlayerRuneIds.BLAST_PROTECTION, Rarity.UNCOMMON);
-        register(ctx, PlayerRuneIds.PROJECTILE_PROTECTION, Rarity.UNCOMMON);
-        register(ctx, PlayerRuneIds.FEATHER_FALLING, Rarity.UNCOMMON);
         // Swiftness and Double Jump are Agility Runes (Agility = the future 13th Job, issue #296). They are general
         // Runes (no Job) until the Agility Job exists, and will move there then.
         register(ctx, PlayerRuneIds.SWIFTNESS, Rarity.UNCOMMON);

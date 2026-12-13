@@ -49,7 +49,7 @@ _Avoid_: Foraging, Lumberjack
 
 ## Runes
 
-**Rune** — A physical item that grants an effect when installed. A Rune that copies a vanilla enchantment has exactly the vanilla name (Efficiency, Unbreaking, Feather Falling…). Has a Rarity, a Rank, a Capacity Cost, and a list of compatible places (player, tool types, armor pieces). In code, each compatible place is a `Fit`. Runes that share an effect but differ in a parameter (e.g. Fire Protection vs Blast Protection) are different Runes.
+**Rune** — A physical item that grants an effect when installed. A Rune that copies a vanilla enchantment has exactly the vanilla name (Efficiency, Unbreaking, Feather Falling…). Has a Rarity, a Rank, a Capacity Cost, and a list of compatible places (player, tool types, armor pieces). In code, each compatible place is a `Fit`. Runes that share an effect but differ in a parameter (e.g. Fire Protection vs Blast Protection, both Armor Runes) are different Runes.
 _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, Haste, Resistance: Fall)
 
 **Effect** — "When a Trigger fires, if its Conditions pass, do an action." Registered by id. It holds no numbers: a Rune or a Trait binds it to a base value and a growth per Rank. Runes and Traits are both built on Effects.
@@ -66,9 +66,9 @@ _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, H
 
 **Allay Rune** — A Rune whose effect is done by the Allay (e.g. Allay Collector, Allay Miner). Every Allay Rune name starts with "Allay". Fits the player, armor or a tool depending on the Rune. Must be strong and visible, never a small passive boost. Has its own Rune look.
 
-**Player Rune** — A Rune installed on the player. Always passive (e.g. Speed, Growth, Shrink). Kept on death. Every Player Rune is player-only: it fits `PLAYER` and never goes in armor (see `docs/player-runes.md`).
+**Player Rune** — A Rune installed on the player. Always passive (e.g. Swiftness, Growth, Shrink). Kept on death. Every Player Rune is player-only: it fits `PLAYER` and never goes in armor (see `docs/player-runes.md`).
 
-**Armor Rune** — A Rune installed in a piece of Rune Armor. Always passive. Only Runes whose Fits name that armor piece can go here; Player Runes (`PLAYER`) never do. Travels with the armor.
+**Armor Rune** — A Rune installed in a piece of Rune Armor. Always passive. Only Runes whose Fits name that armor piece can go here; Player Runes (`PLAYER`) never do. Travels with the armor. Examples: Fire, Blast and Projectile Protection (every piece), Feather Falling (boots only).
 
 **Tool Rune** — A Rune installed in a Rune Tool. Passive or Active. Travels with the tool.
 

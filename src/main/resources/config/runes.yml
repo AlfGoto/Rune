@@ -260,6 +260,14 @@ runes:
     height: 2
     max-blocks: 400
     max-height: 3
+  # Plow (Active, hoe, D26): radius of the flat square it tills (1 / 2 / 3 / 4 = 3×3 / 5×5 / 7×7 / 9×9).
+  # Fixed short cooldown in seconds (it does not grow with Rank). Nothing tillable: no cooldown.
+  plow:
+    base: 1
+    per-rank: 1
+    max-rank: 4
+    cooldown: 3
+    cooldown-per-rank: 0
   # Harvest Wave (Active, hoe): radius in blocks (5 / 7 / 9). The click harvests every mature crop in the disc
   # (same area rules as Sweep). height: blocks searched up and down; max-blocks: most crops one use harvests.
   # Cooldown in seconds: 25 / 18.75 / 12.5. Nothing to harvest: no cooldown.

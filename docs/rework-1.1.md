@@ -176,7 +176,7 @@ Numbers are the line numbers of Alfred's list.
 - A rare material **replaces** an ingredient that is **as rare or less rare** (e.g. a diamond), it is never just added on top.
 - Which recipes: small decision for agents (mostly Epic and Legendary). Components stay unchanged.
 
-### D16. Resistance Runes move to armor (Q14, 2026-12-12)
+### D16. Resistance Runes move to armor (Q14, 2026-12-12) ***(built)***
 - The 4 Resistances (Fire, Blast, Projectile, Fall) become **Armor Runes**: no longer `PLAYER`.
 - Fire, Blast, Projectile fit **every armor piece**. Fall (Feather Falling) fits **boots only**, like vanilla.
 - Stacking across pieces, still clamped to 80% per damage type.
@@ -192,12 +192,12 @@ Numbers are the line numbers of Alfred's list.
 | Rune | Fits | Rarity |
 |---|---|---|
 | Protection | any armor piece | Common |
-| Fire / Blast / Projectile Protection | any armor piece | Uncommon |
+| Fire / Blast / Projectile Protection *(built)* | any armor piece | Uncommon |
 | Unbreaking (existing, tools) | + every armor piece | Uncommon |
 | Respiration | helmet | Uncommon |
 | Aqua Affinity | helmet | Uncommon (on/off, 1 Rank) |
 | Soul Speed | boots | Uncommon |
-| Feather Falling | boots | Rare |
+| Feather Falling *(built)* | boots | Rare |
 | Thorns | any armor piece | Rare |
 | Depth Strider | boots | Rare |
 | Swift Sneak | leggings | Rare |
@@ -243,7 +243,7 @@ Numbers are the line numbers of Alfred's list.
 - While in Worm Form the player is **invisible**, with a **brown block trail and dirt particles** where they move (fake blocks sent to players, never placed in the world).
 - **No attacking and no mining** while in Worm Form: it is a travel and escape mode only.
 
-### D26. Plow Rune (Q22, 2026-12-12)
+### D26. Plow Rune (Q22, 2026-12-12) ***(built)***
 - **Plow** (FR: Labour): hoe, **Uncommon**, Active, **Max Rank 4**. Right-click tills every dirt / grass block (what a hoe can till) in a square around the targeted block, **same height only**.
 - Area: 3×3 → 5×5 → 7×7 → 9×9. **Cooldown fixed and short (~3 s)**, it does not grow with Rank.
 - Follows "sneaking = plain tool" (no fire while sneaking).

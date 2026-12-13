@@ -1,6 +1,6 @@
 {
   "fits": [
-    "player"
+    "boots"
   ],
   "id": "feather_falling",
   "jobs": [],
@@ -9,38 +9,38 @@
   "name": "Feather Falling",
   "ranks": [
     {
-      "capacityCost": 2,
+      "capacityCost": 3,
       "description": "Takes 8% less fall damage",
       "rank": 1,
       "value": 8
     },
     {
-      "capacityCost": 3,
+      "capacityCost": 4,
       "description": "Takes 16% less fall damage",
       "rank": 2,
       "value": 16
     },
     {
-      "capacityCost": 4,
+      "capacityCost": 5,
       "description": "Takes 24% less fall damage",
       "rank": 3,
       "value": 24
     },
     {
-      "capacityCost": 5,
+      "capacityCost": 6,
       "description": "Takes 32% less fall damage",
       "rank": 4,
       "value": 32
     },
     {
-      "capacityCost": 6,
+      "capacityCost": 7,
       "description": "Takes 40% less fall damage",
       "rank": 5,
       "value": 40
     }
   ],
-  "rarity": "uncommon",
+  "rarity": "rare",
   "sources": {
-    "cacheRarity": "uncommon"
+    "cacheRarity": "rare"
   }
 }
