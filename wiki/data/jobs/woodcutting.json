@@ -597,7 +597,39 @@
   ],
   "milestoneCaches": [
     {
+      "level": 1,
+      "rarity": "common"
+    },
+    {
+      "level": 2,
+      "rarity": "common"
+    },
+    {
+      "level": 3,
+      "rarity": "common"
+    },
+    {
+      "level": 4,
+      "rarity": "common"
+    },
+    {
       "level": 5,
+      "rarity": "common"
+    },
+    {
+      "level": 6,
+      "rarity": "common"
+    },
+    {
+      "level": 7,
+      "rarity": "common"
+    },
+    {
+      "level": 8,
+      "rarity": "common"
+    },
+    {
+      "level": 9,
       "rarity": "common"
     },
     {
@@ -605,72 +637,360 @@
       "rarity": "uncommon"
     },
     {
+      "level": 11,
+      "rarity": "common"
+    },
+    {
+      "level": 12,
+      "rarity": "common"
+    },
+    {
+      "level": 13,
+      "rarity": "common"
+    },
+    {
+      "level": 14,
+      "rarity": "common"
+    },
+    {
       "level": 15,
       "rarity": "rare"
+    },
+    {
+      "level": 16,
+      "rarity": "common"
+    },
+    {
+      "level": 17,
+      "rarity": "common"
+    },
+    {
+      "level": 18,
+      "rarity": "common"
+    },
+    {
+      "level": 19,
+      "rarity": "common"
     },
     {
       "level": 20,
       "rarity": "rare"
     },
     {
+      "level": 21,
+      "rarity": "common"
+    },
+    {
+      "level": 22,
+      "rarity": "common"
+    },
+    {
+      "level": 23,
+      "rarity": "common"
+    },
+    {
+      "level": 24,
+      "rarity": "common"
+    },
+    {
       "level": 25,
       "rarity": "epic"
+    },
+    {
+      "level": 26,
+      "rarity": "common"
+    },
+    {
+      "level": 27,
+      "rarity": "common"
+    },
+    {
+      "level": 28,
+      "rarity": "common"
+    },
+    {
+      "level": 29,
+      "rarity": "common"
     },
     {
       "level": 30,
       "rarity": "epic"
     },
     {
+      "level": 31,
+      "rarity": "common"
+    },
+    {
+      "level": 32,
+      "rarity": "common"
+    },
+    {
+      "level": 33,
+      "rarity": "common"
+    },
+    {
+      "level": 34,
+      "rarity": "common"
+    },
+    {
       "level": 35,
       "rarity": "epic"
+    },
+    {
+      "level": 36,
+      "rarity": "common"
+    },
+    {
+      "level": 37,
+      "rarity": "common"
+    },
+    {
+      "level": 38,
+      "rarity": "common"
+    },
+    {
+      "level": 39,
+      "rarity": "common"
     },
     {
       "level": 40,
       "rarity": "epic"
     },
     {
+      "level": 41,
+      "rarity": "common"
+    },
+    {
+      "level": 42,
+      "rarity": "common"
+    },
+    {
+      "level": 43,
+      "rarity": "common"
+    },
+    {
+      "level": 44,
+      "rarity": "common"
+    },
+    {
       "level": 45,
       "rarity": "epic"
+    },
+    {
+      "level": 46,
+      "rarity": "common"
+    },
+    {
+      "level": 47,
+      "rarity": "common"
+    },
+    {
+      "level": 48,
+      "rarity": "common"
+    },
+    {
+      "level": 49,
+      "rarity": "common"
     },
     {
       "level": 50,
       "rarity": "legendary"
     },
     {
+      "level": 51,
+      "rarity": "common"
+    },
+    {
+      "level": 52,
+      "rarity": "common"
+    },
+    {
+      "level": 53,
+      "rarity": "common"
+    },
+    {
+      "level": 54,
+      "rarity": "common"
+    },
+    {
       "level": 55,
       "rarity": "epic"
+    },
+    {
+      "level": 56,
+      "rarity": "common"
+    },
+    {
+      "level": 57,
+      "rarity": "common"
+    },
+    {
+      "level": 58,
+      "rarity": "common"
+    },
+    {
+      "level": 59,
+      "rarity": "common"
     },
     {
       "level": 60,
       "rarity": "epic"
     },
     {
+      "level": 61,
+      "rarity": "common"
+    },
+    {
+      "level": 62,
+      "rarity": "common"
+    },
+    {
+      "level": 63,
+      "rarity": "common"
+    },
+    {
+      "level": 64,
+      "rarity": "common"
+    },
+    {
       "level": 65,
       "rarity": "epic"
+    },
+    {
+      "level": 66,
+      "rarity": "common"
+    },
+    {
+      "level": 67,
+      "rarity": "common"
+    },
+    {
+      "level": 68,
+      "rarity": "common"
+    },
+    {
+      "level": 69,
+      "rarity": "common"
     },
     {
       "level": 70,
       "rarity": "epic"
     },
     {
+      "level": 71,
+      "rarity": "common"
+    },
+    {
+      "level": 72,
+      "rarity": "common"
+    },
+    {
+      "level": 73,
+      "rarity": "common"
+    },
+    {
+      "level": 74,
+      "rarity": "common"
+    },
+    {
       "level": 75,
       "rarity": "legendary"
+    },
+    {
+      "level": 76,
+      "rarity": "common"
+    },
+    {
+      "level": 77,
+      "rarity": "common"
+    },
+    {
+      "level": 78,
+      "rarity": "common"
+    },
+    {
+      "level": 79,
+      "rarity": "common"
     },
     {
       "level": 80,
       "rarity": "epic"
     },
     {
+      "level": 81,
+      "rarity": "common"
+    },
+    {
+      "level": 82,
+      "rarity": "common"
+    },
+    {
+      "level": 83,
+      "rarity": "common"
+    },
+    {
+      "level": 84,
+      "rarity": "common"
+    },
+    {
       "level": 85,
       "rarity": "epic"
+    },
+    {
+      "level": 86,
+      "rarity": "common"
+    },
+    {
+      "level": 87,
+      "rarity": "common"
+    },
+    {
+      "level": 88,
+      "rarity": "common"
+    },
+    {
+      "level": 89,
+      "rarity": "common"
     },
     {
       "level": 90,
       "rarity": "epic"
     },
     {
+      "level": 91,
+      "rarity": "common"
+    },
+    {
+      "level": 92,
+      "rarity": "common"
+    },
+    {
+      "level": 93,
+      "rarity": "common"
+    },
+    {
+      "level": 94,
+      "rarity": "common"
+    },
+    {
       "level": 95,
       "rarity": "epic"
+    },
+    {
+      "level": 96,
+      "rarity": "common"
+    },
+    {
+      "level": 97,
+      "rarity": "common"
+    },
+    {
+      "level": 98,
+      "rarity": "common"
+    },
+    {
+      "level": 99,
+      "rarity": "common"
     },
     {
       "level": 100,
@@ -692,6 +1012,21 @@
           "id": "stone_hatchet",
           "kind": "recipe",
           "name": "Stone Hatchet"
+        },
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
         }
       ]
     },
@@ -702,6 +1037,11 @@
           "id": "copper_axe",
           "kind": "recipe",
           "name": "Copper Axe"
+        },
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
         }
       ]
     },
@@ -721,12 +1061,47 @@
       ]
     },
     {
+      "level": 6,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
       "level": 8,
       "unlocks": [
         {
           "id": "orchard_axe",
           "kind": "recipe",
           "name": "Orchard Axe"
+        },
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
         }
       ]
     },
@@ -747,6 +1122,11 @@
           "id": "breeze_axe",
           "kind": "recipe",
           "name": "Breeze Axe"
+        },
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
         }
       ]
     },
@@ -757,6 +1137,31 @@
           "id": "golden_bough",
           "kind": "recipe",
           "name": "Golden Bough"
+        },
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
         }
       ]
     },
@@ -771,12 +1176,47 @@
       ]
     },
     {
+      "level": 16,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 17,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
       "level": 18,
       "unlocks": [
         {
           "id": "heartwood_axe",
           "kind": "recipe",
           "name": "Heartwood Axe"
+        },
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 19,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
         }
       ]
     },
@@ -796,6 +1236,16 @@
       ]
     },
     {
+      "level": 21,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
       "level": 22,
       "unlocks": [
         {
@@ -807,6 +1257,31 @@
           "id": "elder_axe",
           "kind": "blueprint",
           "name": "Elder Axe"
+        },
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 23,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 24,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
         }
       ]
     },
@@ -831,12 +1306,92 @@
       ]
     },
     {
+      "level": 26,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 27,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 28,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 29,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
       "level": 30,
       "unlocks": [
         {
           "id": "epic",
           "kind": "milestone_cache",
           "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 31,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 32,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 33,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 34,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
         }
       ]
     },
@@ -851,12 +1406,92 @@
       ]
     },
     {
+      "level": 36,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 37,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 38,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 39,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
       "level": 40,
       "unlocks": [
         {
           "id": "epic",
           "kind": "milestone_cache",
           "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 41,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 42,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 43,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 44,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
         }
       ]
     },
@@ -871,12 +1506,92 @@
       ]
     },
     {
+      "level": 46,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 47,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 48,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 49,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
       "level": 50,
       "unlocks": [
         {
           "id": "legendary",
           "kind": "milestone_cache",
           "name": "Legendary"
+        }
+      ]
+    },
+    {
+      "level": 51,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 52,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 53,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 54,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
         }
       ]
     },
@@ -891,12 +1606,92 @@
       ]
     },
     {
+      "level": 56,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 57,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 58,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 59,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
       "level": 60,
       "unlocks": [
         {
           "id": "epic",
           "kind": "milestone_cache",
           "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 61,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 62,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 63,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 64,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
         }
       ]
     },
@@ -911,12 +1706,92 @@
       ]
     },
     {
+      "level": 66,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 67,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 68,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 69,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
       "level": 70,
       "unlocks": [
         {
           "id": "epic",
           "kind": "milestone_cache",
           "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 71,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 72,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 73,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 74,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
         }
       ]
     },
@@ -931,12 +1806,92 @@
       ]
     },
     {
+      "level": 76,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 77,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 78,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 79,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
       "level": 80,
       "unlocks": [
         {
           "id": "epic",
           "kind": "milestone_cache",
           "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 81,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 82,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 83,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 84,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
         }
       ]
     },
@@ -951,6 +1906,46 @@
       ]
     },
     {
+      "level": 86,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 87,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 88,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 89,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
       "level": 90,
       "unlocks": [
         {
@@ -961,12 +1956,92 @@
       ]
     },
     {
+      "level": 91,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 92,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 93,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 94,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
       "level": 95,
       "unlocks": [
         {
           "id": "epic",
           "kind": "milestone_cache",
           "name": "Epic"
+        }
+      ]
+    },
+    {
+      "level": 96,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 97,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 98,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
+        }
+      ]
+    },
+    {
+      "level": 99,
+      "unlocks": [
+        {
+          "id": "common",
+          "kind": "milestone_cache",
+          "name": "Common"
         }
       ]
     },
