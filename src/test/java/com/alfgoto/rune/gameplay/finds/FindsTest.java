@@ -329,6 +329,28 @@ class FindsTest {
     }
 
     @Test
+    void theWoodcuttingFindsAreConfiguredAndCannotBePlacedOrPlanted() {
+        var finds = plugin.context().get(FindRegistry.class);
+        var log = finds.candidates(FindSource.FELLED_TREE, Material.OAK_LOG, "plains", 64);
+        assertEquals(1, log.size());
+        assertEquals("golden_log", log.getFirst().id());
+        assertEquals(CoreJobs.WOODCUTTING, log.getFirst().job());
+        assertTrue(log.getFirst().chance() <= 0.001);
+        assertTrue(finds.candidates(FindSource.BLOCK, Material.OAK_LOG, "plains", 64).isEmpty());
+        var sapling = finds.candidates(FindSource.LEAVES, Material.OAK_LEAVES, "plains", 64);
+        assertEquals(1, sapling.size());
+        assertEquals("golden_sapling", sapling.getFirst().id());
+        assertEquals(CoreJobs.WOODCUTTING, sapling.getFirst().job());
+        assertTrue(sapling.getFirst().chance() <= 0.001);
+        // Paper is neither a block nor a seed: it can be neither placed nor planted
+        for (String id : new String[] {"golden_log", "golden_sapling"}) {
+            Material material = items.find(id).orElseThrow().material();
+            assertEquals(Material.PAPER, material);
+            assertFalse(material.isBlock());
+        }
+    }
+
+    @Test
     void aLeavesFindCanDropOnDecay() {
         FindDropListener listener = sourceListener(FindSource.LEAVES, Material.OAK_LEAVES, 1);
         Block leaves = world.getBlockAt(0, 10, 0);

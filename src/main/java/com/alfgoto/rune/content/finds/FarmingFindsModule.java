@@ -38,7 +38,7 @@ public final class FarmingFindsModule implements RuneModule {
             "golden_torchflower_seeds",
             "golden_pitcher_pod"
         }) {
-            ExcavationFindsModule.find(ctx, items, finds, config, id, Rarity.RARE, CoreJobs.FARMING);
+            ConfigFinds.register(ctx, items, finds, config, id, Rarity.RARE, CoreJobs.FARMING);
         }
     }
 }

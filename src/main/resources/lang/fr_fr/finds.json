@@ -13,5 +13,7 @@
   "rune.item.golden_wheat_seeds": "Graines de blé dorées",
   "rune.item.raw_nugget": "Pépite brute",
   "rune.item.seashell": "Coquillage",
-  "rune.item.truffle": "Truffe"
+  "rune.item.truffle": "Truffe",
+  "rune.item.golden_log": "Bûche dorée",
+  "rune.item.golden_sapling": "Pousse dorée"
 }

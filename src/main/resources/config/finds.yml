@@ -80,3 +80,16 @@ finds:
     chance: 0.0005
     source: harvest
     blocks: [PITCHER_PLANT]
+  # Woodcutting Finds (D13): crafting ingredients only, never placed or planted. No bonus XP (only Excavation gives it).
+  # Golden Log: once per Felled Tree (placed logs never count), rolled with the type of its logs. 1/1000.
+  golden_log:
+    chance: 0.001
+    source: felled_tree
+    blocks: [OAK_LOG, SPRUCE_LOG, BIRCH_LOG, JUNGLE_LOG, ACACIA_LOG, DARK_OAK_LOG, MANGROVE_LOG, CHERRY_LOG, PALE_OAK_LOG, CRIMSON_STEM, WARPED_STEM]
+    biomes: []
+  # Golden Sapling: in the leaves' drop table, when leaves are broken or decay (x0.25 for bone-meal-grown leaves). 1/2000.
+  golden_sapling:
+    chance: 0.0005
+    source: leaves
+    blocks: [OAK_LEAVES, SPRUCE_LEAVES, BIRCH_LEAVES, JUNGLE_LEAVES, ACACIA_LEAVES, DARK_OAK_LEAVES, MANGROVE_LEAVES, CHERRY_LEAVES, PALE_OAK_LEAVES, AZALEA_LEAVES, FLOWERING_AZALEA_LEAVES]
+    biomes: []

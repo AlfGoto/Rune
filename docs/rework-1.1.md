@@ -156,7 +156,7 @@ Numbers are the line numbers of Alfred's list.
 - **Really rare: about 1/1000 per Harvest or rarer** (exact chances = small decision, tune in config).
 - Mirrors Woodcutting's Golden Sapling.
 
-### D13. Woodcutting Finds: Golden Log and Golden Sapling (Q11, 2026-12-12)
+### D13. Woodcutting Finds: Golden Log and Golden Sapling (Q11, 2026-12-12) ***(built)***
 - **Golden Log**: rolls once per **Felled Tree** (placed logs never count, so it can't be farmed).
 - **Golden Sapling**: in the **leaves' drop table**, so it can drop when leaves are broken or decay. Bone-meal-grown leaves roll at ×0.25 (same rule as everything grown by bone meal).
 - Both are crafting ingredients only: neither can be placed or planted.

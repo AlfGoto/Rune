@@ -835,3 +835,9 @@ assets/rune/textures/item/golden_torchflower_seeds.png
 assets/rune/items/golden_pitcher_pod.json
 assets/rune/models/item/golden_pitcher_pod.json
 assets/rune/textures/item/golden_pitcher_pod.png
+assets/rune/items/golden_log.json
+assets/rune/models/item/golden_log.json
+assets/rune/textures/item/golden_log.png
+assets/rune/items/golden_sapling.json
+assets/rune/models/item/golden_sapling.json
+assets/rune/textures/item/golden_sapling.png
