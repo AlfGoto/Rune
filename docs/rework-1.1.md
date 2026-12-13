@@ -279,7 +279,7 @@ Numbers are the line numbers of Alfred's list.
 - In the **Overworld, night adds an extra boost** on top of the distance boost.
 - Nether and End: distance boost only (no night there); the Nether's curve is steeper (D30).
 
-### D32. What gets stronger (Q28, 2026-12-12) ***(built: stats + speed cap)***
+### D32. What gets stronger (Q28, 2026-12-12) ***(built: stats + speed cap + mob types)***
 - **Stats:** more health, more damage, faster. **Speed is capped**: never faster than a **baby zombie** (the fastest allowed), so it stays playable.
 - **More kinds of mobs** spawn in boosted areas: ravagers, illagers (pillagers, vindicators, evokers…) and other mobs that don't normally spawn there.
 - **No extra reward** (vanilla XP, Caches) for now: it comes with the sword / bow Jobs.

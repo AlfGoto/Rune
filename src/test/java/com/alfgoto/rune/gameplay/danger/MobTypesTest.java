@@ -16,13 +16,13 @@ class MobTypesTest {
     private static final MobTypes.Settings S = new MobTypes.Settings(
             0.5,
             List.of(
-                    new MobTypes.Entry("pillager", Dimension.OVERWORLD, 25, 3),
+                    new MobTypes.Entry("pillager", Dimension.OVERWORLD, 26, 3),
                     new MobTypes.Entry("ravager", Dimension.OVERWORLD, 50, 1),
                     new MobTypes.Entry("piglin_brute", Dimension.NETHER, 60, 1)));
 
     @Test
     void nothingBelowTheFirstThreshold() {
-        assertNull(MobTypes.pick(S, Dimension.OVERWORLD, 24.9, 0, 0));
+        assertNull(MobTypes.pick(S, Dimension.OVERWORLD, 25.9, 0, 0));
     }
 
     @Test
@@ -51,8 +51,10 @@ class MobTypesTest {
             var rows = config.getMapList("danger.mob-types.entries");
             assertFalse(rows.isEmpty());
             for (var row : rows) {
-                double base = config.getDouble("danger.base." + row.get("dimension"));
-                assertTrue(((Number) row.get("min-level")).doubleValue() > base, String.valueOf(row.get("type")));
+                // The Overworld spawn is 5 higher at night: the floor is base + night bonus.
+                double floor = config.getDouble("danger.base." + row.get("dimension"))
+                        + ("overworld".equals(row.get("dimension")) ? config.getDouble("danger.night-bonus") : 0);
+                assertTrue(((Number) row.get("min-level")).doubleValue() > floor, String.valueOf(row.get("type")));
             }
         } catch (java.io.IOException e) {
             throw new java.io.UncheckedIOException(e);

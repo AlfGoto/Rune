@@ -70,11 +70,11 @@ Code: same `MobBoostListener` (one `CreatureSpawnEvent` listener), maths in `Mob
 - A **natural** hostile spawn (`Monster`, not in water, not already a table mob) can be **swapped** for a mob of the table. Never an extra spawn: the event is cancelled and one mob is spawned in its place, so the count is unchanged.
 - The new mob fires its own spawn event (reason `CUSTOM`, never swapped again) and gets the stat boost there.
 - Roll: `swap-chance` (0.15), then a weighted pick among the types unlocked in this dimension at this Danger Level.
-- **Thresholds are above the base** (Overworld > 20, Nether > 50, End > 20), so the spawn is vanilla only. A test checks it.
+- **Thresholds are above the base + night bonus** (Overworld > 25, Nether > 50, End > 20), so the spawn is vanilla only, even at night. A test checks it.
 
 | Mob | Dimension | Min Danger Level | Weight | About |
 |---|---|---|---|---|
-| Pillager | Overworld | 25 | 4 | 1,000 blocks |
+| Pillager | Overworld | 26 | 4 | 1,200 blocks |
 | Vindicator | Overworld | 30 | 3 | 2,000 blocks |
 | Evoker | Overworld | 40 | 1 | 4,000 blocks |
 | Ravager | Overworld | 50 | 1 | 6,000 blocks |

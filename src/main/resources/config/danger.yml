@@ -27,11 +27,11 @@ danger:
 
   # Mob types (D33). A natural hostile spawn can be swapped for one of these (never an extra spawn).
   # A type is eligible in its dimension once the Danger Level at the spot reaches min-level.
-  # min-level must stay above the base (Overworld > 20, Nether > 50, End > 20): the spawn is vanilla only.
+  # min-level must stay above the base + night bonus (Overworld > 25, Nether > 50, End > 20): the spawn is vanilla only, even at night.
   mob-types:
     swap-chance: 0.15 # chance that an eligible natural hostile spawn is swapped
     entries:
-      - { type: pillager, dimension: overworld, min-level: 25, weight: 4 } # ~1,000 blocks by day
+      - { type: pillager, dimension: overworld, min-level: 26, weight: 4 } # ~1,200 blocks by day
       - { type: vindicator, dimension: overworld, min-level: 30, weight: 3 } # ~2,000 blocks
       - { type: evoker, dimension: overworld, min-level: 40, weight: 1 } # ~4,000 blocks
       - { type: ravager, dimension: overworld, min-level: 50, weight: 1 } # ~6,000 blocks
