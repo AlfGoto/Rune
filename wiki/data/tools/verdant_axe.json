@@ -55,7 +55,7 @@
   "speed": 12,
   "toolType": "axe",
   "trait": {
-    "description": "Replants a sapling after a Felled Tree",
+    "description": "Replants a carried sapling after a Felled Tree",
     "id": "verdant_axe",
     "name": "Replants a sapling where a Felled Tree stood"
   },

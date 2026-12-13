@@ -90,7 +90,7 @@ FUSED      Timberfall + Evoker's Hatchet ─► Worldfeller
 | 12 | Golden Bough / Rameau d'or | Rare | diamond | 10 | Golden apples from oak leaves, rarely an enchanted one |
 | 18 | Heartwood Axe / Hache de cœur-de-bois | Epic | diamond | 14 +3 | Nearly unbreakable · slow |
 | 20 | Tempest Axe / Hache-tempête | Epic | diamond | 14 −3 | Built-in Treefeller (16 blocks) · more durability use |
-| 22 | Verdant Axe / Hache verdoyante | Epic | diamond | 14 | Replants a sapling where a Felled Tree stood |
+| 22 | Verdant Axe / Hache verdoyante | Epic | diamond | 14 | Replants a sapling where a Felled Tree stood (one sapling from your inventory) |
 | 22 (Blueprint) | Elder Axe / Hache de l'Ancien | Legendary | diamond | 18 | Unbreaking 95% (no slowness); 40% chance to triple logs; +20% mining speed; self-repairs under leaves |
 
 - Elder Axe Blueprint: guaranteed at Woodcutting Level 22.
@@ -155,7 +155,7 @@ Generic Mining Runes already fit axes: Efficiency, Unbreaking, Fortune (+1 log /
 | Leaf Fall / Défoliation | Uncommon | 3 | Breaking a log makes leaves fall in radius 2 / 4 / 6 (0 XP) | axe |
 | Orchard / Verger | Uncommon | 3 | +10% apples and saplings from leaves | axe |
 | Canopy Stride / Canopée | Uncommon | none | Faster on leaves and logs, +10% per Rank | axe |
-| Replant / Replantation | Rare | 1 | Replants a sapling where a Felled Tree stood | axe |
+| Replant / Replantation | Rare | 1 | Replants a sapling where a Felled Tree stood, using one matching sapling (propagule, fungus) from your inventory; none, no replant | axe |
 | Tree Dash / Bond forestier *(Active)* | Rare | 3 | Dash to the log you look at, range 8/12/16, cooldown 10 s | axe |
 | Treefeller / Abattage | Epic | 3 | Fells a tree: 16 / 32 / 64 blocks | axe |
 | Boomerang / Boomerang *(Active)* | Epic | 3 | Throws the axe up to 12/16/20 blocks; it breaks the first natural log hit (a log placed by a player stops the axe, nothing breaks; Treefeller included) and comes back; **no cooldown**: thrown again once the axe is back | axe |

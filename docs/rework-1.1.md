@@ -219,7 +219,8 @@ Numbers are the line numbers of Alfred's list.
 - **Range for all 3 tools:** Rank 1 = 5, 2 = 6, 3 = 8, 4 = 10, then **+2 per Rank, no Max Rank**.
 - 🔜 Later, with Archery: Multishot also throws extra tools at the blocks around the target. Rule for future Runes: look for combos like this.
 
-### D21. Replant takes saplings from the inventory (item 9, 2026-12-12)
+### D21. Replant takes saplings from the inventory (item 9, 2026-12-12) ***(built)***
+- Built: shared `Replanter` (`gameplay.planting`), used by `ReplantListener` (trees) and `CropReplantListener` (crops). Both have tests.
 - Fact: Replant is already **one Rune** for axe and hoe, and crops already use one seed from the inventory (none = no replant).
 - Change: **trees too** now use one matching sapling (propagule, fungus) **from the inventory**; none in the inventory = no replant. Always the right one for the wood type.
 - Motherroot (`regrow`) is a Relic Trait, unchanged.
