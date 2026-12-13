@@ -265,7 +265,7 @@ Six rare **Finds** roll on a **mature Harvest**. They are crafting ingredients o
 - Rules come from the shared Find engine (`FindSource.HARVEST`): a young crop never rolls, a bone-meal crop rolls at ×0.25, a placed block never rolls, an area effect rolls at ×0.25.
 - Rarity Rare. **No bonus Job XP** (D11) and no Cache roll.
 - Texture: gold tint of each vanilla seed (`tools/texture-gen/v3/finds.py`, `golden()`).
-- Chances were picked by Claude (small decision, tunable). The pitcher plant is two blocks tall: each half rolls on its own, so its real chance is up to double.
+- Chances were picked by Claude (small decision, tunable). The pitcher plant is two blocks tall: A normal break gives one roll. An area effect can roll both halves, so the real chance can reach double.
 - Crafting uses are not designed yet (they will gate high armor and gear).
 
 ## Still to do

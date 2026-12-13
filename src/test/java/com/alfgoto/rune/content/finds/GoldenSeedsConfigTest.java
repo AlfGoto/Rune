@@ -2,7 +2,6 @@ package com.alfgoto.rune.content.finds;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.gameplay.finds.FindSource;
@@ -46,12 +45,5 @@ class GoldenSeedsConfigTest {
             double chance = section.getDouble("chance");
             assertTrue(chance > 0 && chance <= 0.001, seed.getKey() + " chance " + chance);
         }
-    }
-
-    @Test
-    void aGoldenSeedIsNotAPlantableMaterial() {
-        // the Find item is built on Paper (FarmingFindsModule): never a seed material, so it can never be planted
-        assertNotSame(Material.WHEAT_SEEDS, Material.PAPER);
-        assertTrue(Material.PAPER.isItem() && !Material.PAPER.isBlock());
     }
 }
