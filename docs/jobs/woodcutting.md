@@ -169,6 +169,16 @@ Generic Mining Runes already fit axes: Efficiency, Unbreaking, Fortune (+1 log /
 
 **Great Fell build notes** (#87; `content.runes.GreatFellModule` + `TreeScan.scanForest`, config `runes.great_fell`: base 6, per-rank 3, max-rank 3 → radius 6 / 9 / 12; cooldown 60, cooldown-per-rank −20 → 60 / 40 / 20 s, shortened after the first test; `tree-cap` 200 blocks per tree; `max-blocks` 600 per use): Legendary, Active, axe only. Every natural log within the radius (a sphere around the player) starts a tree. Each tree is felled whole, from its lowest connected log, canopy included (same canopy rules as Treefeller), even where it reaches past the radius. Trees closest to the player go first, until `max-blocks` is reached. The blocks go through `BlockBreaker` (full XP, Cache roll, durability per block, stops when the axe is Broken). Felled Tree counts through the log scan. On use: a wood-break and a wither-break sound, sweep and leaf particles around the player, and a ring of cloud particles at the radius. No tree in range: the action bar says "No tree within N blocks" (`rune.feedback.great_fell_none`), no cooldown.
 
+## Finds (D13, built)
+Woodcutting Finds are **crafting ingredients only**: Paper items, so neither can be placed or planted. They give **no bonus XP** and no Cache roll. Chances in `config/finds.yml` (`golden_log`, `golden_sapling`), shared engine in `gameplay.finds`, module `content.finds.WoodcuttingFindsModule`.
+
+| Find (EN / FR) | Rarity | Source | Chance |
+|---|---|---|---|
+| Golden Log / Bûche dorée | Epic | Once per **Felled Tree** (placed logs never count) | 1/1000 |
+| Golden Sapling / Pousse dorée | Epic | **Leaves' drop table**: leaves broken by a player or decaying; bone-meal-grown leaves ×0.25, area breaks ×0.25, placed leaves never | 1/2000 |
+
+Textures: gold tint of the oak log and oak sapling (`tools/texture-gen/v3/finds.py`).
+
 ## Woodcutting armor: removed in 1.1 (D6)
 The 20 pieces (Lumberjack's, Feller's, Sylvan, Heartwood, and the 4 Legendary pieces with their Blueprints) and **Rhythm** (charges, Scale, action-bar feedback) are deleted. New armor comes as the rarity lines of D7 and D8 (`docs/rework-1.1.md`).
 
