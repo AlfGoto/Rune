@@ -2,6 +2,7 @@ package com.alfgoto.rune.gameplay.playerrunes;
 
 import com.alfgoto.rune.foundations.displays.PrivateDisplays;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.text.Text;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -60,9 +61,17 @@ public final class LifeSight implements Listener {
         return target instanceof Enemy;
     }
 
-    /** The line: a red heart, then {@code health / max}. */
+    /** Lang key of the line ({@code ❤ %s / %s}). */
+    static final String LINE_KEY = "rune.life_sight.line";
+
+    /** The line: a red heart, then {@code health / max} in white. */
     static Component line(int health, int max) {
-        return Component.text("❤ ", NamedTextColor.RED).append(Component.text(health + " / " + max, NamedTextColor.WHITE));
+        return Text.translatable(
+                        LINE_KEY,
+                        "❤ %s / %s",
+                        Component.text(health, NamedTextColor.WHITE),
+                        Component.text(max, NamedTextColor.WHITE))
+                .color(NamedTextColor.RED);
     }
 
     /** Updates the lines of {@code player}: the range is the stacked Life Sight value (0 = none). */

@@ -22,5 +22,6 @@
   "rune.item.ender_pocket": "Poche d'Ender",
   "rune.item.ender_pocket.desc": "Ajoute {value} rangées à votre coffre de l'Ender",
   "rune.item.life_sight": "Vision vitale",
-  "rune.item.life_sight.desc": "Voir la santé des ennemis à {value} blocs"
+  "rune.item.life_sight.desc": "Voir la santé des ennemis et des joueurs à {value} blocs",
+  "rune.life_sight.line": "❤ %s / %s"
 }

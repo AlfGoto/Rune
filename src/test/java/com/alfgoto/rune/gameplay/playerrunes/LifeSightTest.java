@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
+import net.kyori.adventure.text.TranslatableComponent;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.GameMode;
 import org.bukkit.entity.EntityType;
@@ -55,6 +57,13 @@ class LifeSightTest {
 
     @Test
     void lineReadsHealthOverMax() {
-        assertEquals("❤ 14 / 20", PlainTextComponentSerializer.plainText().serialize(LifeSight.line(14, 20)));
+        var line = (TranslatableComponent) LifeSight.line(14, 20);
+        assertEquals(LifeSight.LINE_KEY, line.key());
+        assertEquals("❤ %s / %s", line.fallback());
+        assertEquals(
+                List.of("14", "20"),
+                line.arguments().stream()
+                        .map(a -> PlainTextComponentSerializer.plainText().serialize(a.asComponent()))
+                        .toList());
     }
 }
