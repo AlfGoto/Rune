@@ -227,3 +227,29 @@ traits:
   gourd_cleaver:
     max_blocks: 16
     mastery_actions: 500
+  # Test armor line (ArmorLine builder): one value per Rarity for each piece's Trait. Key = <line>_<piece>.
+  # Numbers only prove the mechanism: a real line has its own.
+  test_helmet:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 5
+  test_chestplate:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 5
+  test_leggings:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 5
+  test_boots:
+    common: 1
+    uncommon: 2
+    rare: 3
+    epic: 4
+    legendary: 5
