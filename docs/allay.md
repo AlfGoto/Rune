@@ -25,7 +25,7 @@ Code: `gameplay.allay.AllayService` (see `docs/architecture.md`). Numbers: `conf
 | Rune | Job | What the Allay does |
 |---|---|---|
 | Allay Collector | general | Gives you every block or mob drop within X blocks of it (never thrown items) |
-| Allay Guardian | general | Zaps hostile mobs near it, several per volley at higher Ranks |
+| Allay Guardian ***(built)*** | general | Zaps hostile mobs near it, several per volley at higher Ranks |
 | Allay Prospector | Mining | Flies to nearby ores and outlines them through walls |
 | Allay Miner ***(built)*** | Mining | One exposed ore per trip; Rank = cooldown 5 / 4 / 3 / 2 / 1 s; the pickaxe's effects apply |
 | Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds |
@@ -93,3 +93,15 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - Look: `allay_miner` preset in `EffectPresets` (sparks, crit particles, Allay sound).
 - Small decisions: Rare, radius 8, 5 Ranks.
 - Item texture: its own `allay_miner` item definition, one model per Rank I to V (gold at V). The logo is a stand-in (the Ore Sense eye, diamond + sculk) until a design ticket gives the Allay Rune look. (It used the Ore Sense model before, which stops at Rank III.)
+
+## Allay Guardian (D35)
+
+- Epic, fits the player and every armor piece. Rank 1-5 = **Rank mobs per volley**. Config `runes.allay_guardian`.
+- Every `interval-ticks` (30 = 1.5 s, via `Heartbeat`), the Allay zaps the Rank nearest **hostile mobs** within `radius` (10) of **it**, `damage` (12 = 6 hearts) each, as the player. Never players or passive mobs.
+- **One volley per copy** (player socket and each armor piece), each with its own Rank: Zap does not add up. Heartbeat phase 10.
+- Targets are inside a true sphere of `radius`, not a box.
+- It zaps from where it is (no trip). Needs the Allay to exist.
+- Look: `allay_guardian` preset in `EffectPresets`: a line of electric sparks and end-rod points from the Allay to each mob, a crackle and a burst on the mob.
+- Targets come from `ZapTargets` (`gameplay.zap`): built here because no Zap code existed yet. The Zap Armor Rune (D19) should reuse it.
+- Small decisions: Epic, radius 10, damage 12 (doubled from 6 on Alfred's request), 30 ticks, 5 Ranks (strong, D35: raise if weak).
+- **Missing:** its own item texture (shows the Ore Sense model, like Allay Miner).
