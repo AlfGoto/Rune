@@ -126,4 +126,18 @@ class JobUnlocksTest {
                 new Unlock(Unlock.Kind.RECIPE, Component.text("r"), icon)));
         assertEquals(List.of(both), JobUnlocks.forTree(List.of(both)));
     }
+
+    @Test
+    void aCacheAtEveryLevelDoesNotGiveTheTreeANodePerLevel() {
+        var drops = new com.alfgoto.rune.gameplay.caches.CacheDrops(
+                com.alfgoto.rune.foundations.config.CacheConfig.defaults());
+        List<UnlockNode> all = JobUnlocks.build(
+                mining, List.of(), List.of(), id -> Optional.empty(), drops::milestone,
+                id -> new RuneItem(id, Rarity.fromId(id.substring("rune_cache_".length())), Material.PAPER, id),
+                30);
+        assertEquals(29, all.size());
+        assertEquals(
+                List.of(10, 15, 20, 25, 30),
+                JobUnlocks.forTree(all).stream().map(UnlockNode::level).toList());
+    }
 }

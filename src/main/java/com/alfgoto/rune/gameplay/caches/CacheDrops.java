@@ -38,8 +38,9 @@ public final class CacheDrops {
     }
 
     /**
-     * The Rarity of the Milestone Cache of {@code level}, or empty when the level has none. The table decides
-     * the first levels; above it, every Legendary step gives Legendary, else every Epic step gives Epic.
+     * The Rarity of the Milestone Cache of {@code level} (D40: every Job Level gives one, empty only below
+     * level 1 or with no table). The table decides its levels; above it, every Legendary step gives Legendary,
+     * every Epic step gives Epic. Any other level gives Common.
      */
     public Optional<Rarity> milestone(int level) {
         if (level < 1 || config.milestones().isEmpty()) {
@@ -47,11 +48,11 @@ public final class CacheDrops {
         }
         int tableEnd = config.milestones().keySet().stream().mapToInt(Integer::intValue).max().orElse(0);
         if (level <= tableEnd) {
-            return Optional.ofNullable(config.milestones().get(level)).map(Rarity::fromId);
+            return Optional.of(Optional.ofNullable(config.milestones().get(level)).map(Rarity::fromId).orElse(Rarity.COMMON));
         }
         if (level % config.legendaryEvery() == 0) {
             return Optional.of(Rarity.LEGENDARY);
         }
-        return level % config.epicEvery() == 0 ? Optional.of(Rarity.EPIC) : Optional.empty();
+        return Optional.of(level % config.epicEvery() == 0 ? Rarity.EPIC : Rarity.COMMON);
     }
 }

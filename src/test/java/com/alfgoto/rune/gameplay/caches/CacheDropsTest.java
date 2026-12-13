@@ -66,9 +66,10 @@ class CacheDropsTest {
     }
 
     @Test
-    void levelsBetweenMilestonesGiveNothing() {
-        for (int level : new int[] {0, 1, 4, 6, 9, 11, 19, 21, 29, 31, 49}) {
-            assertTrue(drops.milestone(level).isEmpty(), "level " + level);
+    void everyLevelGivesACacheAndNormalLevelsAreCommon() {
+        assertTrue(drops.milestone(0).isEmpty());
+        for (int level : new int[] {1, 2, 4, 6, 9, 11, 19, 21, 29, 31, 49}) {
+            assertEquals(Optional.of(Rarity.COMMON), drops.milestone(level), "level " + level);
         }
     }
 
