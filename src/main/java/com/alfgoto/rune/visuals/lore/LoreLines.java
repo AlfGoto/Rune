@@ -36,11 +36,9 @@ import java.util.regex.Pattern;
  *
  * <p>Sources, read from the language files:
  * <ul>
- *   <li>{@code rune.item.<id>.desc} and {@code rune.trait.<id>.desc}: templates with named placeholders
+ *   <li>{@code rune.item.<id>.desc} and {@code rune.trait.<id>}: templates with named placeholders
  *       such as {@code {value}}. A placeholder counts as the width of {@code 000.0}. In the pack they become
  *       positional arguments ({@code %1$s}), in the order of {@link #order}.
- *   <li>{@code rune.trait.<id>}: the Trait line, "Trait: <name>", under the key
- *       {@code rune.item.lore.trait.<id>}.
  * </ul>
  */
 public final class LoreLines {
@@ -50,9 +48,7 @@ public final class LoreLines {
 
     private static final String PLACEHOLDER_SAMPLE = "000.0";
     private static final Pattern PLACEHOLDER = Pattern.compile("\\{([a-z][a-z0-9_]*)}");
-    private static final Pattern DESCRIPTION_KEY = Pattern.compile("rune\\.(item|trait)\\.[a-z0-9_]+\\.desc");
-    private static final Pattern TRAIT_KEY = Pattern.compile("rune\\.trait\\.([a-z0-9_]+)");
-    private static final String TRAIT_LINE = "rune.item.lore.trait.";
+    private static final Pattern DESCRIPTION_KEY = Pattern.compile("rune\\.item\\.[a-z0-9_]+\\.desc|rune\\.trait\\.[a-z0-9_]+");
     /** Words that must stay on the line of the word before them (French punctuation, percent sign). */
     private static final Set<String> STICKY = Set.of("%", ":", ";", "!", "?", "»");
 
@@ -130,7 +126,7 @@ public final class LoreLines {
     }
 
     /**
-     * Checks the Trait of every Rune Tool and Rune Armor piece in {@code items}: its {@code rune.trait.<id>.desc}
+     * Checks the Trait of every Rune Tool and Rune Armor piece in {@code items}: its {@code rune.trait.<id>}
      * must exist (in every language) and only use placeholders the piece provides ({@code traitValues}). One
      * message per problem, each naming the lang key. Empty if everything is fine.
      */
@@ -147,7 +143,7 @@ public final class LoreLines {
             if (trait.isEmpty()) {
                 continue;
             }
-            String key = "rune.trait." + trait.get() + ".desc";
+            String key = "rune.trait." + trait.get();
             Optional<Wrapped> wrapped = find(key);
             if (wrapped.isEmpty()) {
                 errors.add("Lang key '" + key + "' is missing (Trait of '" + item.id() + "')");
@@ -398,18 +394,11 @@ public final class LoreLines {
         Map<String, Map<String, String>> sources = new TreeMap<>();
         for (String language : LangFiles.LANGUAGES) {
             JsonObject json = lang(language);
-            String traitPattern = json.has("rune.item.lore.trait")
-                    ? json.get("rune.item.lore.trait").getAsString()
-                    : "Trait: %s";
             for (Map.Entry<String, JsonElement> entry : json.entrySet()) {
                 String key = entry.getKey();
                 String value = entry.getValue().getAsString();
-                Matcher trait = TRAIT_KEY.matcher(key);
                 if (DESCRIPTION_KEY.matcher(key).matches()) {
                     sources.computeIfAbsent(key, k -> new LinkedHashMap<>()).put(language, value);
-                } else if (trait.matches()) {
-                    sources.computeIfAbsent(TRAIT_LINE + trait.group(1), k -> new LinkedHashMap<>())
-                            .put(language, traitPattern.replace("%s", value));
                 }
             }
         }

@@ -3,6 +3,7 @@ package com.alfgoto.rune.gameplay.jobs;
 import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -23,6 +24,8 @@ import org.bukkit.event.Listener;
  * Effect breaks (Tunneler, Veinminer…) never start a cascade.
  */
 public final class CascadeBreakListener implements Listener {
+
+    public static final String EFFECT_ID = "cascade";
 
     private static final int MAX_HEIGHT = 384;
 
@@ -50,6 +53,8 @@ public final class CascadeBreakListener implements Listener {
         if (falling.isEmpty()) {
             return;
         }
+        EffectUsedEvent.fire(
+                event.player(), EFFECT_ID, broken.getLocation().add(0.5, 0.5, 0.5), falling, falling.size());
         Collections.reverse(falling);
         multiBreak.breakAll(event.player(), falling, item -> true);
     }

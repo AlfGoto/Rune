@@ -5,10 +5,10 @@ finds:
   # A block grown with bone meal (a crop, leaves) rolls at this multiplier (D13). Placed blocks never give a Find.
   bonemeal-multiplier: 0.25
   # Per-Job rules (D11): only Excavation Finds can give bonus Job XP, by Rarity (common to legendary).
-  # Off = a Find is only an item.
+  # Off = a Find is only an item. Excavation is on; every other Job stays off.
   jobs:
     excavation:
-      bonus-xp: false
+      bonus-xp: true
       xp-by-rarity: [10, 25, 60, 150, 400]
   # Each Find can also set `source` (block, felled_tree, leaves, harvest; default block).
   # chance = per natural block dug (0.005 = 1/200). blocks = Material names. biomes = biome keys, empty = anywhere.

@@ -57,7 +57,7 @@
   "trait": {
     "description": "95% less wear, 40% triple logs, 20% faster",
     "id": "elder_axe",
-    "name": "Nearly unbreakable · chance to triple logs · mines faster · repairs itself under leaves"
+    "name": "Elder axe"
   },
   "unlock": {
     "blueprint": "elder_axe",

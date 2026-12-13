@@ -27,3 +27,10 @@ Visuals show what Gameplay does. Gameplay never depends on Visuals (ADR 0003).
     - Ore Dash: amethyst chime and crit sparks.
     - Dig Dash: gravel sound and a cloud.
     - Tree Dash: attack sweep sound and green sparkles (happy villager).
+  - `veinminer`, `treefeller`, `tunnel`, `sweep` (also the Scythe, which has Sweep built in), `cascade`, `leaf_fall` (1.1): fired once per use, before the blocks change (per vein, tree, tunnel, sweep, cascade column, felled log). Skipped when nothing is affected, or when the player sneaks (Tunnel, Sweep).
+    - Veinminer: amethyst chime, stone sound, crit sparks; electric sparks on up to 12 blocks of the vein.
+    - Treefeller: wood crack and sweep sound, slash and green sparkles; sparkles on up to 12 blocks.
+    - Tunnel: gravel sound, cloud and debris of the dug block.
+    - Sweep: sweep and crop sounds, slashes and green sparkles over the square.
+    - Cascade: bamboo sound, puff at the broken block, sparkles on up to 6 blocks of the column.
+    - Leaf Fall: leaf-break sound, leaf debris around the log.

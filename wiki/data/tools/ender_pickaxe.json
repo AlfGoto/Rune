@@ -57,7 +57,7 @@
   "trait": {
     "description": "Drops go to your Ender Chest",
     "id": "ender_pickaxe",
-    "name": "Drops go to your Ender Chest"
+    "name": "Ender pickaxe"
   },
   "unlock": {
     "job": "mining",

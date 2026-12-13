@@ -57,7 +57,7 @@
   "trait": {
     "description": "Breaks up to 16 connected gourds",
     "id": "gourd_cleaver",
-    "name": "Gourd Vein: breaks every connected grown pumpkin and melon"
+    "name": "Gourd cleaver"
   },
   "unlock": {
     "job": "farming",
