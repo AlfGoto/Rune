@@ -28,7 +28,14 @@ public final class ZapTargets {
                 .stream()
                 .map(LivingEntity.class::cast)
                 .toList();
-        return nearest(found, entity -> entity.getLocation().distanceSquared(from), count);
+        return nearest(within(found, entity -> entity.getLocation().distanceSquared(from), radius), entity -> entity.getLocation().distanceSquared(from), count);
+    }
+
+    /** Keeps candidates inside a sphere of {@code radius} (the entity scan is a box, its corners reach further). */
+    public static <T> List<T> within(List<T> candidates, ToDoubleFunction<T> distanceSquared, double radius) {
+        return candidates.stream()
+                .filter(c -> distanceSquared.applyAsDouble(c) <= radius * radius)
+                .toList();
     }
 
     /** The {@code count} candidates with the smallest distance, nearest first. Pure rule, no Bukkit. */

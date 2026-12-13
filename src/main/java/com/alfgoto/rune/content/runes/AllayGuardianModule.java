@@ -32,6 +32,8 @@ import org.bukkit.entity.LivingEntity;
 public final class AllayGuardianModule implements RuneModule {
 
     static final String ID = "allay_guardian";
+    /** Heartbeat phase: keeps the Guardian off the tick of other 30-tick work. */
+    private static final int PHASE = 10;
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
@@ -60,20 +62,23 @@ public final class AllayGuardianModule implements RuneModule {
         allay.registerHeld(ID, Material.IRON_SWORD);
         double reach = radius.getAsDouble();
         double hit = damage.getAsDouble();
-        ctx.get(Heartbeat.class).every((int) interval.getAsDouble(), (player, effects) -> {
-            int volley = (int) effects.total(player, ID);
-            if (volley <= 0) {
-                return;
-            }
+        ctx.get(Heartbeat.class).every((int) interval.getAsDouble(), PHASE, (player, effects) -> {
             var found = allay.allayOf(player);
             if (found.isEmpty()) {
                 return;
             }
             Location from = found.get().getLocation().add(0, 0.5, 0);
-            for (LivingEntity target : ZapTargets.hostilesNear(from, reach, volley)) {
-                // The arc: the preset draws a line from the Allay to the block of the target.
-                EffectUsedEvent.fire(player, ID, from, List.of(target.getLocation().getBlock()), reach);
-                target.damage(hit, player);
+            // Zap does not add up: one volley per copy (player socket, each armor piece), each with its own Rank.
+            for (var source : effects.sources(player)) {
+                if (!ID.equals(source.effectId())) {
+                    continue;
+                }
+                int volley = (int) source.value();
+                for (LivingEntity target : ZapTargets.hostilesNear(from, reach, volley)) {
+                    // The arc: the preset draws a line from the Allay to the block of the target.
+                    EffectUsedEvent.fire(player, ID, from, List.of(target.getLocation().getBlock()), reach);
+                    target.damage(hit, player);
+                }
             }
         });
     }

@@ -21,4 +21,9 @@ class ZapTargetsTest {
     void takesNothingForZero() {
         assertEquals(List.of(), ZapTargets.nearest(List.of(3, 2), d -> d, 0));
     }
+
+    @Test
+    void dropsCandidatesOutsideTheRadius() {
+        assertEquals(List.of(25, 100), ZapTargets.within(List.of(25, 101, 100), d -> d, 10));
+    }
 }
