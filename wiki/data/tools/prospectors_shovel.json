@@ -52,7 +52,7 @@
   "trait": {
     "description": "+50% Find chance",
     "id": "prospectors_shovel",
-    "name": "Finds more Finds"
+    "name": "Prospectors shovel"
   },
   "unlock": {
     "job": "excavation",

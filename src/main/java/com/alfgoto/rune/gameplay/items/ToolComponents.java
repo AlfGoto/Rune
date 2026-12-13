@@ -47,9 +47,14 @@ final class ToolComponents {
         }
     }
 
+    /**
+     * Uses the vanilla base ids ({@code minecraft:base_attack_damage}, {@code minecraft:base_attack_speed}), like
+     * vanilla tools: the tooltip then shows the full value ("1 Attack Damage") instead of a "+x" line, and a
+     * modifier of 0 still gets its line (otherwise "When in Main Hand:" shows with nothing under it).
+     */
     private static AttributeModifier modifier(String name, double amount) {
         return new AttributeModifier(
-                new NamespacedKey("rune", "tool." + name),
+                NamespacedKey.minecraft("base_" + name),
                 amount,
                 AttributeModifier.Operation.ADD_NUMBER,
                 EquipmentSlotGroup.MAINHAND);

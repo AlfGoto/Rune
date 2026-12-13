@@ -20,7 +20,7 @@
   "trait": {
     "description": "Tunnel of 16 blocks, 20 s cooldown",
     "id": "sandworm",
-    "name": "Right-click: digs a 3×3 tunnel ahead, drops go to the inventory"
+    "name": "Sandworm"
   },
   "unlock": {
     "sources": [
