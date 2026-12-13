@@ -1,7 +1,8 @@
 package com.alfgoto.rune.gameplay.excavation;
 
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.function.Predicate;
 import org.bukkit.HeightMap;
 import org.bukkit.Location;
@@ -25,12 +26,12 @@ public final class SkyRepair {
     public static final long PERIOD_TICKS = 20;
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
     private final Predicate<ItemStack> isBroken;
 
-    public SkyRepair(ItemRegistry items, ToolLoadout loadout, Predicate<ItemStack> isBroken) {
+    public SkyRepair(ItemRegistry items, ActiveEffects active, Predicate<ItemStack> isBroken) {
         this.items = items;
-        this.loadout = loadout;
+        this.active = active;
         this.isBroken = isBroken;
     }
 
@@ -43,7 +44,7 @@ public final class SkyRepair {
                 || meta.getDamage() <= 0) {
             return;
         }
-        int points = (int) loadout.total(tool, ID);
+        int points = (int) Stacking.total(ID, active.tool(player));
         if (points <= 0 || !underOpenSky(player.getEyeLocation())) {
             return;
         }

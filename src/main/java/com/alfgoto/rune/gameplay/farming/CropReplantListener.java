@@ -5,7 +5,7 @@ import com.alfgoto.rune.foundations.customblocks.CustomBlocks;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.woodcutting.ReplantRules;
 import java.util.Map;
 import org.bukkit.GameMode;
@@ -41,13 +41,13 @@ final class CropReplantListener implements Listener {
 
     private final Plugin plugin;
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
     private final CustomBlocks customBlocks;
 
-    CropReplantListener(Plugin plugin, ItemRegistry items, ToolLoadout loadout, CustomBlocks customBlocks) {
+    CropReplantListener(Plugin plugin, ItemRegistry items, ActiveEffects active, CustomBlocks customBlocks) {
         this.plugin = plugin;
         this.items = items;
-        this.loadout = loadout;
+        this.active = active;
         this.customBlocks = customBlocks;
     }
 
@@ -67,7 +67,7 @@ final class CropReplantListener implements Listener {
             return;
         }
         ItemStack tool = event.item();
-        if (items.of(tool).isEmpty() || Stacking.total(ReplantRules.REPLANT, loadout.sources(tool)) < 1) {
+        if (items.of(tool).isEmpty() || Stacking.total(ReplantRules.REPLANT, active.tool(event.player())) < 1) {
             return;
         }
         // Same data (cocoa keeps its facing), back to age 0.

@@ -64,7 +64,7 @@ class DropPipelineTest extends DropTestBase {
         hold(com.alfgoto.rune.gameplay.items.ToolKind.PICKAXE, MagnetListener.ID, 8);
         List<Runnable> sweeps = new ArrayList<>();
         DropPipeline pipeline = new DropPipeline(triggers);
-        pipeline.register(Stage.ROUTE, new MagnetListener(items, loadout, sweeps::add));
+        pipeline.register(Stage.ROUTE, new MagnetListener(items, active, sweeps::add));
         for (int x = 0; x < 5; x++) {
             pipeline.onDrops(drops(block(x, Material.IRON_ORE), new ItemStack(Material.RAW_IRON, 1)));
         }

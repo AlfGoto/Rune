@@ -20,7 +20,7 @@ import org.junit.jupiter.api.Test;
 class DropEffectsListenerTest extends DropTestBase {
 
     private DropEffectsListener listener(DoubleSupplier random, Predicate<Block> custom) {
-        return new DropEffectsListener(items, loadout, new Smelting(), random, custom);
+        return new DropEffectsListener(items, active, new Smelting(), random, custom);
     }
 
     private List<String> mine(Block block, DoubleSupplier random, ItemStack... vanilla) {

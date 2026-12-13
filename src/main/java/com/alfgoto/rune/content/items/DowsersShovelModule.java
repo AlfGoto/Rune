@@ -19,10 +19,11 @@ import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerRunesModule;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.List;
@@ -45,6 +46,7 @@ public final class DowsersShovelModule implements RuneModule {
                 ItemsModule.class,
                 CraftingModule.class,
                 RunesModule.class,
+                ActiveEffectsModule.class,
                 PlayerRunesModule.class,
                 BlockTrackingModule.class,
                 CoreItemsModule.class,
@@ -74,11 +76,10 @@ public final class DowsersShovelModule implements RuneModule {
                         'L', Ingredient.rune("echo_lens"),
                         'D', Ingredient.vanilla(Material.DIAMOND_BLOCK))));
 
-        ToolLoadout loadout = ctx.get(ToolLoadout.class);
         new DowserShovelListener(
                 ctx.plugin(),
                 items,
-                loadout,
+                ctx.get(ActiveEffects.class),
                 ctx.get(FindEngine.class),
                 ctx.get(BrokenToolListener.class)::isBroken,
                 interval,

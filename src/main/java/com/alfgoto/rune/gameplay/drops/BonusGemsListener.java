@@ -2,7 +2,7 @@ package com.alfgoto.rune.gameplay.drops;
 
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.Set;
 import java.util.function.DoubleSupplier;
 import org.bukkit.Material;
@@ -24,12 +24,12 @@ public final class BonusGemsListener implements DropPipeline.Step {
             Material.DIAMOND, Material.EMERALD, Material.LAPIS_LAZULI, Material.QUARTZ, Material.AMETHYST_SHARD);
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
     private final DoubleSupplier random;
 
-    public BonusGemsListener(ItemRegistry items, ToolLoadout loadout, DoubleSupplier random) {
+    public BonusGemsListener(ItemRegistry items, ActiveEffects active, DoubleSupplier random) {
         this.items = items;
-        this.loadout = loadout;
+        this.active = active;
         this.random = random;
     }
 
@@ -41,7 +41,7 @@ public final class BonusGemsListener implements DropPipeline.Step {
         if (!multiply || items.of(tool).isEmpty()) {
             return;
         }
-        double chance = Stacking.total(ID, loadout.sources(tool, event.getPlayer()));
+        double chance = Stacking.total(ID, active.tool(event.getPlayer()));
         if (chance <= 0) {
             return;
         }

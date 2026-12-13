@@ -6,6 +6,8 @@ import com.alfgoto.rune.gameplay.excavation.SkyRepair;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
@@ -20,7 +22,7 @@ public final class DurabilityModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class, HeartbeatModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, ActiveEffectsModule.class, HeartbeatModule.class);
     }
 
     @Override
@@ -32,7 +34,7 @@ public final class DurabilityModule implements RuneModule {
         Heartbeat heartbeat = ctx.get(Heartbeat.class);
         DarknessRepair darkness = new DarknessRepair(ctx.get(ItemRegistry.class), ctx.get(ToolLoadout.class));
         heartbeat.every((int) DarknessRepair.PERIOD_TICKS, (player, effects) -> darkness.repair(player));
-        SkyRepair sky = new SkyRepair(ctx.get(ItemRegistry.class), ctx.get(ToolLoadout.class),
+        SkyRepair sky = new SkyRepair(ctx.get(ItemRegistry.class), ctx.get(ActiveEffects.class),
                 ctx.get(BrokenToolListener.class)::isBroken);
         heartbeat.every((int) SkyRepair.PERIOD_TICKS, (player, effects) -> sky.repair(player));
     }

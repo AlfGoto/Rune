@@ -4,7 +4,7 @@ import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import java.util.Comparator;
 import java.util.List;
@@ -22,14 +22,14 @@ public final class OrePing implements Listener {
     public static final String EFFECT_ID = "ore_ping";
 
     private final ItemRegistry items;
-    private final ToolLoadout loadout;
+    private final ActiveEffects active;
     private final int ticks;
     private final int maxOres;
 
-    public OrePing(ItemRegistry items, ToolLoadout loadout, int seconds, int maxOres) {
+    public OrePing(ItemRegistry items, ActiveEffects active, int seconds, int maxOres) {
         this.maxOres = Math.max(1, maxOres);
         this.items = items;
-        this.loadout = loadout;
+        this.active = active;
         this.ticks = Math.max(1, seconds) * 20;
     }
 
@@ -40,7 +40,7 @@ public final class OrePing implements Listener {
                 || items.of(event.item()).isEmpty()) {
             return;
         }
-        int radius = (int) Math.floor(Stacking.total(EFFECT_ID, loadout.sources(event.item(), event.player())));
+        int radius = (int) Math.floor(Stacking.total(EFFECT_ID, active.tool(event.player())));
         if (radius < 1) {
             return;
         }

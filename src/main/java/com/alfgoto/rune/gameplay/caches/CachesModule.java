@@ -14,8 +14,9 @@ import com.alfgoto.rune.gameplay.rewards.LootRoller;
 import com.alfgoto.rune.gameplay.rewards.LootTableRegistry;
 import com.alfgoto.rune.gameplay.rewards.RewardsModule;
 import com.alfgoto.rune.gameplay.runes.IndestructibleItems;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
@@ -26,7 +27,7 @@ public final class CachesModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RewardsModule.class, JobsModule.class, RunesModule.class, TriggersModule.class);
+        return Set.of(ItemsModule.class, RewardsModule.class, JobsModule.class, RunesModule.class, ActiveEffectsModule.class, TriggersModule.class);
     }
 
     @Override
@@ -49,7 +50,7 @@ public final class CachesModule implements RuneModule {
                 new CacheDrops(ctx.config().caches()),
                 () -> ThreadLocalRandom.current().nextDouble(),
                 items,
-                ctx.get(ToolLoadout.class));
+                ctx.get(ActiveEffects.class));
         ctx.listen(drops);
         ctx.get(JobProgress.class).addLevelListener(drops);
     }

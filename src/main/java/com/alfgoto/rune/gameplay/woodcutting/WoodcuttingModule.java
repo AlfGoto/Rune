@@ -10,10 +10,11 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.places.PlaceDetector;
 import com.alfgoto.rune.gameplay.places.PlacesModule;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
@@ -30,7 +31,7 @@ public final class WoodcuttingModule implements RuneModule {
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(
-                ItemsModule.class, RunesModule.class, EffectsModule.class, TreesModule.class, PlacesModule.class,
+                ItemsModule.class, RunesModule.class, ActiveEffectsModule.class, EffectsModule.class, TreesModule.class, PlacesModule.class,
                 HeartbeatModule.class);
     }
 
@@ -38,20 +39,20 @@ public final class WoodcuttingModule implements RuneModule {
     public void enable(RuneContext ctx) {
         ItemRegistry items = ctx.get(ItemRegistry.class);
         Heartbeat heartbeat = ctx.get(Heartbeat.class);
-        ToolLoadout loadout = ctx.get(ToolLoadout.class);
-        ctx.listen(new LeafListener(items, loadout, ctx.get(BlockTracker.class), () -> ThreadLocalRandom.current().nextDouble()));
-        ctx.listen(new CanopyListener(ctx.plugin(), items, loadout));
+        ActiveEffects active = ctx.get(ActiveEffects.class);
+        ctx.listen(new LeafListener(items, active, ctx.get(BlockTracker.class), () -> ThreadLocalRandom.current().nextDouble()));
+        ctx.listen(new CanopyListener(ctx.plugin(), items, active));
         Predicate<ItemStack> isBroken = ctx.get(BrokenToolListener.class)::isBroken;
-        ctx.listen(new ReplantListener(ctx.plugin(), items, loadout));
+        ctx.listen(new ReplantListener(ctx.plugin(), items, active));
         // Woodcutting Relic Traits that act on trees and mobs (traits.creaking_axe in config).
-        ctx.listen(new RegrowListener(ctx.plugin(), items, loadout));
+        ctx.listen(new RegrowListener(ctx.plugin(), items, active));
         double gazeRadius = ctx.config().traitNumber(RelicTraits.FREEZE_GAZERS, "radius");
         double gazeDot = ctx.config().traitNumber(RelicTraits.FREEZE_GAZERS, "min_dot");
-        GazeFreezeTask gaze = new GazeFreezeTask(ctx.plugin(), items, loadout, isBroken, gazeRadius, gazeDot);
+        GazeFreezeTask gaze = new GazeFreezeTask(ctx.plugin(), items, active, isBroken, gazeRadius, gazeDot);
         ctx.listen(gaze);
         gaze.start(heartbeat);
 
-        HeldAxe heldAxe = new HeldAxe(items, loadout, isBroken);
+        HeldAxe heldAxe = new HeldAxe(items, active);
         int regenLevel = (int) ctx.config().traitNumber(RelicTraits.FOREST_GUARD, "regeneration_level");
         int resistLevel = (int) ctx.config().traitNumber(RelicTraits.FOREST_GUARD, "resistance_level");
         new ForestGuardListener(heldAxe, ctx.get(PlaceDetector.class), regenLevel, resistLevel)
