@@ -23,6 +23,7 @@ final class EffectPresets {
         presets.put("ore_dash", event -> dash(event, Sound.BLOCK_AMETHYST_BLOCK_CHIME, Particle.CRIT));
         presets.put("dig_dash", event -> dash(event, Sound.BLOCK_GRAVEL_BREAK, Particle.CLOUD));
         presets.put("tree_dash", event -> dash(event, Sound.ENTITY_PLAYER_ATTACK_SWEEP, Particle.HAPPY_VILLAGER));
+        presets.put("worm_form_trail", EffectPresets::wormTrail);
         presets.put("plow", EffectPresets::plow);
         presets.put("allay_miner", EffectPresets::allayMiner);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 12, 3, 3));
@@ -92,6 +93,13 @@ final class EffectPresets {
         world.playSound(at, sound, 1f, 1f);
         world.spawnParticle(Particle.CLOUD, at, 15, 0.3, 0.1, 0.3, 0.05);
         world.spawnParticle(particle, at, 20, 0.4, 0.3, 0.4, 0.1);
+    }
+
+    /** Worm Form trail: a few dirt particles above the new trail block. */
+    private static void wormTrail(EffectUsedEvent event) {
+        Location at = event.center().add(0.5, 1.1, 0.5);
+        at.getWorld().spawnParticle(
+                Particle.BLOCK, at, 10, 0.3, 0.1, 0.3, 0, org.bukkit.Material.DIRT.createBlockData());
     }
 
     /** A dirt burst on every tilled block (capped), one hoe sound. */

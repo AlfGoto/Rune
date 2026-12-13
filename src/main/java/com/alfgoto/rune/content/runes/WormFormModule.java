@@ -20,12 +20,24 @@ import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import com.alfgoto.rune.foundations.displays.PrivateDisplays;
+import com.alfgoto.rune.foundations.displays.PrivateDisplaysModule;
 import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.block.Block;
+import org.bukkit.block.data.BlockData;
+import org.bukkit.event.block.BlockBreakEvent;
+import org.bukkit.event.block.BlockDamageEvent;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Player;
@@ -41,8 +53,9 @@ import org.jspecify.annotations.Nullable;
  * smaller, faster and able to step up blocks (three {@link AttributeLayers} layers, so Growth, Shrink and Swiftness
  * keep working) for {@code value} seconds. The toggle Rank has no duration: a click turns it off. The cooldown
  * counts from the end of the effect ({@link CooldownService#startAfter}), so the Rune's own cooldown is 0.
- * Numbers: config {@code runes.worm_form}. Invisibility, the block trail and "no attack / no mining" (D25) are
- * not built yet.
+ * Numbers: config {@code runes.worm_form}. D25: the worm is invisible, leaves a trail of fake brown blocks
+ * ({@link PrivateDisplays#fakeBlock}, shown to nearby players, never placed) with dirt particles
+ * (effect {@code worm_form_trail}), and cannot attack or mine.
  */
 @AutoService(RuneModule.class)
 public final class WormFormModule implements RuneModule {
@@ -55,12 +68,17 @@ public final class WormFormModule implements RuneModule {
     private @Nullable Numbers numbers;
     private @Nullable ActiveEffects activeEffects;
 
-    /** A running Worm Form: its end task (none for the toggle Rank). */
-    private record Active(@Nullable BukkitTask task) {}
+    /** A running Worm Form: its end task (none for the toggle Rank), its trail task and the trail so far. */
+    private record Active(@Nullable BukkitTask task, @Nullable BukkitTask trailTask, Deque<PrivateDisplays.Handle> trail) {}
+
+    private static final BlockData TRAIL_BLOCK = Material.COARSE_DIRT.createBlockData();
+    private @Nullable PrivateDisplays displays;
+    private final Map<UUID, Block> lastTrailBlock = new HashMap<>();
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class, ItemsModule.class, EffectsModule.class, TriggersModule.class);
+        return Set.of(RunesModule.class, ItemsModule.class, EffectsModule.class, TriggersModule.class,
+                PrivateDisplaysModule.class);
     }
 
     @Override
@@ -71,13 +89,17 @@ public final class WormFormModule implements RuneModule {
         var speedBonus = config.runeNumber(ID, "speed-bonus");
         var stepHeightBonus = config.runeNumber(ID, "step-height-bonus");
         var toggleRank = config.runeNumber(ID, "toggle-rank");
+        var trailLength = config.runeNumber(ID, "trail-length");
+        var trailRange = config.runeNumber(ID, "trail-range");
+        var trailInterval = config.runeNumber(ID, "trail-interval");
         var base = config.runeNumber(ID, "base");
         var perRank = config.runeNumber(ID, "per-rank");
         boolean registered = RuneSpec.configured(ctx, ID)
                 .rarity(Rarity.EPIC)
                 .fits(Set.of(Fit.SHOVEL))
                 .job(CoreJobs.EXCAVATION)
-                .require("recharge", "scale-modifier", "speed-bonus", "step-height-bonus", "toggle-rank")
+                .require("recharge", "scale-modifier", "speed-bonus", "step-height-bonus", "toggle-rank",
+                        "trail-length", "trail-range", "trail-interval")
                 .describe("recharge")
                 // Not used at the toggle Rank (its description has no duration).
                 .describe("duration", rank -> rank >= (int) toggleRank.getAsDouble()
@@ -90,7 +112,10 @@ public final class WormFormModule implements RuneModule {
                         scaleModifier.getAsDouble(),
                         speedBonus.getAsDouble(),
                         stepHeightBonus.getAsDouble(),
-                        (int) toggleRank.getAsDouble())))
+                        (int) toggleRank.getAsDouble(),
+                        (int) trailLength.getAsDouble(),
+                        trailRange.getAsDouble(),
+                        (int) trailInterval.getAsDouble())))
                 .register()
                 // The toggle Rank has its own description: no duration, "toggle on/off".
                 .map(rune -> rune.withToggleDescription((int) toggleRank.getAsDouble()))
@@ -112,13 +137,16 @@ public final class WormFormModule implements RuneModule {
         }
     }
 
-    private record Numbers(double recharge, double scale, double speed, double stepHeight, int toggleRank) {}
+    private record Numbers(
+            double recharge, double scale, double speed, double stepHeight, int toggleRank,
+            int trailLength, double trailRange, int trailInterval) {}
 
     private Effect<RuneClickEvent> effect(RuneContext ctx, Numbers numbers) {
         this.cooldowns = ctx.get(CooldownService.class);
         this.layers = new AttributeLayers(ctx.plugin());
         this.numbers = numbers;
         this.activeEffects = ctx.get(ActiveEffects.class);
+        this.displays = ctx.get(PrivateDisplays.class);
         return Effect.builder(ID, EffectTriggers.CLICK).does(context -> {
             Player player = context.player();
             boolean toggle = context.rank() >= numbers.toggleRank();
@@ -149,8 +177,40 @@ public final class WormFormModule implements RuneModule {
             task = Bukkit.getScheduler()
                     .runTaskLater(ctx.plugin(), () -> end(player), Math.round(seconds * 20));
         }
-        active.put(player.getUniqueId(), new Active(task));
+        player.addPotionEffect(new PotionEffect(
+                PotionEffectType.INVISIBILITY, PotionEffect.INFINITE_DURATION, 0, false, false, false));
+        Deque<PrivateDisplays.Handle> trail = new ArrayDeque<>();
+        BukkitTask trailTask = Bukkit.getScheduler().runTaskTimer(
+                ctx.plugin(), () -> leaveTrail(player, trail), 1, Math.max(1, numbers.trailInterval()));
+        active.put(player.getUniqueId(), new Active(task, trailTask, trail));
         EffectUsedEvent.fire(player, ID, player.getLocation(), List.of(), 0);
+    }
+
+    /**
+     * Turns the block under the worm into a fake brown block for every player nearby, with dirt particles. Only
+     * when the worm reached a new block. Old trail blocks go back to normal once the trail is too long.
+     */
+    private void leaveTrail(Player player, Deque<PrivateDisplays.Handle> trail) {
+        if (displays == null || numbers == null || !player.isOnline()) {
+            return;
+        }
+        Block under = player.getLocation().subtract(0, 0.1, 0).getBlock();
+        if (!under.getType().isSolid() || under.equals(lastTrailBlock.get(player.getUniqueId()))) {
+            return;
+        }
+        lastTrailBlock.put(player.getUniqueId(), under);
+        double range = numbers.trailRange();
+        for (Player viewer : player.getWorld().getPlayers()) {
+            if (viewer.getLocation().distanceSquared(under.getLocation()) <= range * range) {
+                trail.add(displays.fakeBlock(viewer, under.getLocation(), TRAIL_BLOCK));
+            }
+        }
+        // The cap counts blocks, not viewers: remove every handle of the oldest blocks.
+        int viewers = Math.max(1, player.getWorld().getPlayers().size());
+        while (trail.size() > numbers.trailLength() * viewers) {
+            trail.poll().remove();
+        }
+        EffectUsedEvent.fire(player, ID + "_trail", under.getLocation(), List.of(under), 0);
     }
 
     /** Puts size, speed and step height back, and starts the recharge from now (the real end). */
@@ -162,6 +222,12 @@ public final class WormFormModule implements RuneModule {
         if (running.task() != null) {
             running.task().cancel();
         }
+        if (running.trailTask() != null) {
+            running.trailTask().cancel();
+        }
+        lastTrailBlock.remove(player.getUniqueId());
+        running.trail().forEach(PrivateDisplays.Handle::remove);
+        player.removePotionEffect(PotionEffectType.INVISIBILITY);
         layers.clear(player, Attribute.SCALE, ID);
         layers.clear(player, Attribute.MOVEMENT_SPEED, ID);
         layers.clear(player, Attribute.STEP_HEIGHT, ID);
@@ -171,6 +237,29 @@ public final class WormFormModule implements RuneModule {
 
     /** Ends Worm Form when the player dies or leaves, or when the toggle Rank is no longer on the held tool. */
     private final class Ender implements Listener {
+        /** No attacking while in Worm Form: travel and escape only. */
+        @EventHandler(ignoreCancelled = true)
+        public void onAttack(EntityDamageByEntityEvent event) {
+            if (event.getDamager() instanceof Player player && active.containsKey(player.getUniqueId())) {
+                event.setCancelled(true);
+            }
+        }
+
+        /** No mining while in Worm Form. */
+        @EventHandler(ignoreCancelled = true)
+        public void onBreak(BlockBreakEvent event) {
+            if (active.containsKey(event.getPlayer().getUniqueId())) {
+                event.setCancelled(true);
+            }
+        }
+
+        @EventHandler(ignoreCancelled = true)
+        public void onDamageBlock(BlockDamageEvent event) {
+            if (active.containsKey(event.getPlayer().getUniqueId())) {
+                event.setCancelled(true);
+            }
+        }
+
         @EventHandler
         public void onDeath(PlayerDeathEvent event) {
             end(event.getEntity());
