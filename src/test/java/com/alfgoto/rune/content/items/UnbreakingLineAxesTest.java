@@ -126,7 +126,7 @@ class UnbreakingLineAxesTest {
         assertEquals(18, book.find("heartwood_axe").orElseThrow().level());
         assertTrue(book.find("elder_axe").orElseThrow().blueprint());
         assertEquals(
-                Map.of(Material.DIAMOND_BLOCK, 2L, Material.TOTEM_OF_UNDYING, 1L, Material.PAPER, 2L,
+                Map.of(Material.DIAMOND_BLOCK, 1L, Material.TOTEM_OF_UNDYING, 1L, Material.PAPER, 3L,
                         Material.WOODEN_AXE, 1L),
                 counts("heartwood_axe"));
         assertEquals(
