@@ -77,7 +77,7 @@ final class HarvestMoonListener implements Listener {
         }
         double cooldown = Stacking.total(HarvestMoonModule.COOLDOWN_ID, sources);
         cooldowns.start(player, COOLDOWN_KEY, cooldown);
-        area.harvest(player, crops, held -> items.of(held).isPresent() && !isBroken.test(held));
+        area.harvest(player, crops);
         EffectUsedEvent.fire(player, HarvestMoonModule.EFFECT_ID, at, List.of(), radius);
     }
 }

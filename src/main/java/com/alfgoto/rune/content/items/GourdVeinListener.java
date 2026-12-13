@@ -3,7 +3,6 @@ package com.alfgoto.rune.content.items;
 import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
-import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -11,11 +10,9 @@ import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.VeinScan;
 import java.util.List;
-import java.util.function.Predicate;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.inventory.ItemStack;
 
 /**
  * Gourd Vein (Gourd Cleaver Trait, docs/jobs/farming.md): breaking a grown pumpkin or melon also breaks the grown
@@ -31,26 +28,22 @@ final class GourdVeinListener implements Listener {
     private final ActiveEffects effects;
     private final BlockTracker tracker;
     private final BlockBreaker multiBreak;
-    private final Predicate<ItemStack> isBroken;
 
     GourdVeinListener(
             ItemRegistry items,
             ActiveEffects effects,
             BlockTracker tracker,
-            BlockBreaker multiBreak,
-            Predicate<ItemStack> isBroken) {
+            BlockBreaker multiBreak) {
         this.items = items;
         this.effects = effects;
         this.tracker = tracker;
         this.multiBreak = multiBreak;
-        this.isBroken = isBroken;
     }
 
     @EventHandler
     public void onBlockBreak(RuneBlockBreakEvent event) {
         // Only the player's own break starts a vein: blocks broken by an effect never start another one.
-        if (event.cause() != BreakCause.TOOL
-                || BlockBreaker.isSingleBlock(event.player())
+        if (!BlockBreaker.startsArea(event)
                 || items.of(event.item()).isEmpty()) {
             return;
         }
@@ -63,7 +56,7 @@ final class GourdVeinListener implements Listener {
             return;
         }
         List<Block> vein = VeinScan.find(origin, cap - 1, this::isGrownGourd);
-        multiBreak.breakAll(event.player(), vein, tool -> items.of(tool).isPresent() && !isBroken.test(tool));
+        multiBreak.breakAll(event.player(), vein);
     }
 
     /** A pumpkin or melon that no player placed. */

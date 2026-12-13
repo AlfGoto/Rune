@@ -90,7 +90,7 @@ class MiningRelicsTest {
             block.setType(Material.AIR);
             return true;
         });
-        new TunnelerListener(items, plugin.context().get(ActiveEffects.class), multi, stack -> false)
+        new TunnelerListener(items, plugin.context().get(ActiveEffects.class), multi)
                 .onBlockBreak(new RuneBlockBreakEvent(player, world.getBlockAt(0, 10, 0), cause, tool));
     }
 

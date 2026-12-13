@@ -103,7 +103,7 @@ final class SandwormListener implements Listener {
         cooldowns.start(player, COOLDOWN_KEY, rift ? riftCooldownSeconds : cooldownSeconds);
         // The drops of the tunnel go to the inventory (Route stage of the DropPipeline).
         pipeline.withInventoryRoute(player, () ->
-                multiBreak.breakAll(player, tunnel, held -> items.of(held).isPresent() && !isBroken.test(held)));
+                multiBreak.breakAll(player, tunnel));
     }
 
     /**

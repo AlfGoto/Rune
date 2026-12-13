@@ -157,7 +157,12 @@ public final class BlockBreaker implements Listener {
      * multi-block break from a {@code RuneBlockBreakEvent} checks it first.
      */
     public static boolean startsArea(RuneBlockBreakEvent event) {
-        return event.cause() == BreakCause.TOOL && !isSingleBlock(event.player());
+        return isToolBreak(event) && !isSingleBlock(event.player());
+    }
+
+    /** The break was made with a tool (not another effect, the Allay or bare hands). Sneaking is not checked. */
+    public static boolean isToolBreak(RuneBlockBreakEvent event) {
+        return event.cause() == BreakCause.TOOL;
     }
 
     /** True when {@code stack} is a Rune Tool that is not Broken (the check every area effect makes). */
@@ -167,13 +172,18 @@ public final class BlockBreaker implements Listener {
 
     /**
      * Breaks {@code blocks} one by one for {@code player}, tagged EFFECT. Stops when the main-hand item is no longer
-     * {@code usable} (the tool broke or was swapped).
+     * {@link #usable} (the tool broke or was swapped).
      */
+    public void breakAll(Player player, List<Block> blocks) {
+        breakAll(player, blocks, Options.EFFECT);
+    }
+
+    /** Like {@link #breakAll(Player, List)} with an own stop check (Cascade: no tool needed). */
     public void breakAll(Player player, List<Block> blocks, Predicate<ItemStack> usable) {
         breakAll(player, blocks, Options.EFFECT, usable);
     }
 
-    /** Like {@link #breakAll(Player, List, Predicate)} with the built-in {@link #usable(ItemStack)} check. */
+    /** Like {@link #breakAll(Player, List)} with the given {@link Options}. */
     public void breakAll(Player player, List<Block> blocks, Options options) {
         breakAll(player, blocks, options, this::usable);
     }

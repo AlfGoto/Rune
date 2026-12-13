@@ -10,8 +10,6 @@ import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.farming.AreaHarvest;
-import com.alfgoto.rune.gameplay.items.BrokenToolListener;
-import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
@@ -57,8 +55,6 @@ public final class HarvestWaveModule implements RuneModule {
     private static Effect<RuneClickEvent> effect(RuneContext ctx) {
         var height = ctx.config().runeNumber(ID, "height");
         var maxBlocks = ctx.config().runeNumber(ID, "max-blocks");
-        ItemRegistry items = ctx.get(ItemRegistry.class);
-        BrokenToolListener broken = ctx.get(BrokenToolListener.class);
         AreaHarvest area = new AreaHarvest(ctx.get(BlockBreaker.class));
         int scanHeight = (int) height.getAsDouble();
         int scanMax = (int) maxBlocks.getAsDouble();
@@ -82,8 +78,7 @@ public final class HarvestWaveModule implements RuneModule {
                     var at = player.getLocation();
                     area.harvest(
                             player,
-                            scan(at.getBlock(), (int) context.value(), scanHeight, scanMax),
-                            tool -> items.of(tool).isPresent() && !broken.isBroken(tool));
+                            scan(at.getBlock(), (int) context.value(), scanHeight, scanMax));
                     EffectUsedEvent.fire(player, ID, at, List.of(), context.value());
                 });
     }

@@ -118,7 +118,7 @@ final class FangLineListener implements Listener {
             line.add(player.getLocation().add(direction.clone().multiply(i)));
         }
         spawnFangs(player, line);
-        multiBreak.breakAll(player, treesOnLine(line), held -> items.of(held).isPresent() && !isBroken.test(held));
+        multiBreak.breakAll(player, treesOnLine(line));
     }
 
     /** One fang per block of the line, a tick apart so they run forward like an evoker's. */

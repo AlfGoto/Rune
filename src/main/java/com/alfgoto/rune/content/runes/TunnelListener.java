@@ -1,6 +1,5 @@
 package com.alfgoto.rune.content.runes;
 
-import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -11,7 +10,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.function.Predicate;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
@@ -22,7 +20,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.inventory.ItemStack;
 
 /**
  * The Tunnel Rune (docs/jobs/excavation.md): digging a block with a shovel that has it also digs the blocks around,
@@ -37,15 +34,13 @@ final class TunnelListener implements Listener {
     private final ItemRegistry items;
     private final ActiveEffects effects;
     private final BlockBreaker multiBreak;
-    private final Predicate<ItemStack> isBroken;
     /** The face each player last started to dig: the break event does not tell it. */
     private final Map<UUID, BlockFace> faces = new HashMap<>();
 
-    TunnelListener(ItemRegistry items, ActiveEffects effects, BlockBreaker multiBreak, Predicate<ItemStack> isBroken) {
+    TunnelListener(ItemRegistry items, ActiveEffects effects, BlockBreaker multiBreak) {
         this.items = items;
         this.effects = effects;
         this.multiBreak = multiBreak;
-        this.isBroken = isBroken;
     }
 
     @EventHandler
@@ -65,8 +60,7 @@ final class TunnelListener implements Listener {
         // Always forget the seen face, even when this break starts no tunnel (no stale face left behind).
         BlockFace face = faces.remove(event.player().getUniqueId());
         // Only the player's own break of a shovel block starts a tunnel: blocks broken by an effect never start another.
-        if (event.cause() != BreakCause.TOOL
-                || BlockBreaker.isSingleBlock(event.player())
+        if (!BlockBreaker.startsArea(event)
                 || items.of(event.item()).isEmpty()
                 || !isDiggable(event.block())) {
             return;
@@ -80,8 +74,7 @@ final class TunnelListener implements Listener {
         }
         multiBreak.breakAll(
                 event.player(),
-                blocks(event.block(), face, event.player().getFacing(), rank),
-                tool -> items.of(tool).isPresent() && !isBroken.test(tool));
+                blocks(event.block(), face, event.player().getFacing(), rank));
     }
 
     /**

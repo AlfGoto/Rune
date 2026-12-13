@@ -10,8 +10,6 @@ import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
-import com.alfgoto.rune.gameplay.items.BrokenToolListener;
-import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
@@ -70,10 +68,8 @@ public final class GreatFellModule implements RuneModule {
     private static Effect<RuneClickEvent> effect(RuneContext ctx) {
         var treeCap = ctx.config().runeNumber(ID, "tree-cap").getAsDouble();
         var maxBlocks = ctx.config().runeNumber(ID, "max-blocks").getAsDouble();
-        ItemRegistry items = ctx.get(ItemRegistry.class);
         TreeScan scan = ctx.get(TreeScan.class);
         BlockBreaker multiBreak = ctx.get(BlockBreaker.class);
-        var isBroken = ctx.get(BrokenToolListener.class);
         // `when` finds the trees (same click), `does` fells them.
         Map<UUID, List<Block>> found = new HashMap<>();
         return Effect.builder(ID, EffectTriggers.CLICK)
@@ -103,8 +99,7 @@ public final class GreatFellModule implements RuneModule {
                         announce(context.player(), (int) context.value());
                         multiBreak.breakAll(
                                 context.player(),
-                                blocks,
-                                tool -> items.of(tool).isPresent() && !isBroken.isBroken(tool));
+                                blocks);
                     }
                 });
     }

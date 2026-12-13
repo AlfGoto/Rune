@@ -8,7 +8,6 @@ import com.alfgoto.rune.foundations.trees.TreeScan;
 import com.alfgoto.rune.foundations.trees.TreesModule;
 import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
-import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
@@ -56,7 +55,6 @@ public final class TreefellerModule implements RuneModule {
                 ctx.get(ActiveEffects.class),
                 ctx.get(BlockTracker.class),
                 ctx.get(TreeScan.class),
-                ctx.get(BlockBreaker.class),
-                ctx.get(BrokenToolListener.class)::isBroken));
+                ctx.get(BlockBreaker.class)));
     }
 }

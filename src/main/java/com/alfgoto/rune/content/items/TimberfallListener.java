@@ -3,7 +3,6 @@ package com.alfgoto.rune.content.items;
 import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.trees.TreeScan;
-import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -13,12 +12,10 @@ import com.alfgoto.rune.gameplay.woodcutting.RelicTraits;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.function.Predicate;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.inventory.ItemStack;
 
 /**
  * Timberfall (docs/jobs/woodcutting.md): cutting a natural log with the Relic fells the whole tree: every
@@ -33,28 +30,24 @@ final class TimberfallListener implements Listener {
     private final BlockTracker tracker;
     private final TreeScan scan;
     private final BlockBreaker multiBreak;
-    private final Predicate<ItemStack> isBroken;
 
     TimberfallListener(
             ItemRegistry items,
             ActiveEffects effects,
             BlockTracker tracker,
             TreeScan scan,
-            BlockBreaker multiBreak,
-            Predicate<ItemStack> isBroken) {
+            BlockBreaker multiBreak) {
         this.items = items;
         this.effects = effects;
         this.tracker = tracker;
         this.scan = scan;
         this.multiBreak = multiBreak;
-        this.isBroken = isBroken;
     }
 
     @EventHandler
     public void onBlockBreak(RuneBlockBreakEvent event) {
         // Only the player's own break starts a felling: blocks broken by an effect never start another one.
-        if (event.cause() != BreakCause.TOOL
-                || BlockBreaker.isSingleBlock(event.player())
+        if (!BlockBreaker.startsArea(event)
                 || items.of(event.item()).isEmpty()) {
             return;
         }
@@ -71,6 +64,6 @@ final class TimberfallListener implements Listener {
         tree.addAll(scan.scanTree(origin, cap - 1));
         tree.remove(origin);
         multiBreak.breakAll(
-                event.player(), List.copyOf(tree), tool -> items.of(tool).isPresent() && !isBroken.test(tool));
+                event.player(), List.copyOf(tree));
     }
 }

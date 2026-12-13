@@ -6,7 +6,6 @@ import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.farming.AreaHarvest;
-import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
@@ -43,7 +42,6 @@ public final class SweepModule implements RuneModule {
         ctx.listen(new SweepListener(
                 ctx.get(ItemRegistry.class),
                 ctx.get(ActiveEffects.class),
-                new AreaHarvest(ctx.get(BlockBreaker.class)),
-                ctx.get(BrokenToolListener.class)::isBroken));
+                new AreaHarvest(ctx.get(BlockBreaker.class))));
     }
 }

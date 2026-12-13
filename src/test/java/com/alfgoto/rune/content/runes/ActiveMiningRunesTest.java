@@ -81,7 +81,7 @@ class ActiveMiningRunesTest {
             block.setType(Material.AIR);
             return true;
         });
-        return new BlastListener(items, plugin.context().get(ActiveEffects.class), charges, multi, stack -> false);
+        return new BlastListener(items, plugin.context().get(ActiveEffects.class), charges, multi);
     }
 
     private void mine(Block block, ItemStack tool, BreakCause cause) {

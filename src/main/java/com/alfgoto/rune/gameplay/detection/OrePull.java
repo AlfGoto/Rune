@@ -90,6 +90,6 @@ public final class OrePull implements Listener {
         cooldowns.start(player, COOLDOWN_KEY, cooldownSeconds);
         // The drops of a pulled ore go into the inventory (Route stage of the DropPipeline).
         pipeline.withInventoryRoute(player, () ->
-                multiBreak.breakAll(player, ores, held -> items.of(held).isPresent() && !isBroken.test(held)));
+                multiBreak.breakAll(player, ores));
     }
 }

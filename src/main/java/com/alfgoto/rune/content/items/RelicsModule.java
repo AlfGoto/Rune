@@ -52,7 +52,7 @@ public final class RelicsModule implements RuneModule {
         TreeScan scan = ctx.get(TreeScan.class);
         BlockBreaker multiBreak = ctx.get(BlockBreaker.class);
         Predicate<ItemStack> isBroken = ctx.get(BrokenToolListener.class)::isBroken;
-        ctx.listen(new TimberfallListener(items, effects, tracker, scan, multiBreak, isBroken));
+        ctx.listen(new TimberfallListener(items, effects, tracker, scan, multiBreak));
         var config = ctx.config();
         // A right-click on a block with a fang Trait must not strip a log, even on cooldown.
         ctx.get(Triggers.class).addClickUse((player, tool) -> items.of(tool).isPresent()

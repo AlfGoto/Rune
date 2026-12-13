@@ -97,7 +97,7 @@ class SweepTest {
             return true;
         });
         SweepListener listener = new SweepListener(
-                items, plugin.context().get(ActiveEffects.class), new AreaHarvest(multi), stack -> false);
+                items, plugin.context().get(ActiveEffects.class), new AreaHarvest(multi));
         player.getInventory().setItemInMainHand(tool);
         listener.onBlockBreak(new RuneBlockBreakEvent(player, block, cause, tool));
     }

@@ -64,7 +64,7 @@ class TunnelerTest {
             block.setType(Material.AIR);
             return true;
         });
-        return new TunnelerListener(items, plugin.context().get(ActiveEffects.class), multi, stack -> false);
+        return new TunnelerListener(items, plugin.context().get(ActiveEffects.class), multi);
     }
 
     private void mine(String toolId, BreakCause cause) {

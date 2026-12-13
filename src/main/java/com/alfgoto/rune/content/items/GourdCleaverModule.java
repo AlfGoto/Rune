@@ -11,7 +11,6 @@ import com.alfgoto.rune.gameplay.crafting.CraftingModule;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.Ingredient;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
-import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.items.RuneItem;
@@ -82,7 +81,6 @@ public final class GourdCleaverModule implements RuneModule {
                 items,
                 ctx.get(ActiveEffects.class),
                 ctx.get(BlockTracker.class),
-                ctx.get(BlockBreaker.class),
-                ctx.get(BrokenToolListener.class)::isBroken));
+                ctx.get(BlockBreaker.class)));
     }
 }
