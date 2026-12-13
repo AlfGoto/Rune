@@ -21,6 +21,7 @@ Decided 2026-11-15 (issue #41). Builds on ADR 0002 and `design-decisions.md` ("E
 | `AccountXpReward` | `gameplay.jobs` | Uses `JobProgress.addAccountXpBonus` (no Job XP behind it) |
 | `RerollTokenReward` | `gameplay.quests` | Uses `RerollTokens.grant`, capped at the max held |
 
+- Blueprint loot reward: none for now. `BlueprintReward` was deleted in the 1.1 cleanup (#597) because no table used it. It comes back with the first Blueprint loot-table entry (content ticket): one Blueprint by id, Legendary, not available if the Blueprint is not registered or the player already used it.
 - Tables are filled by a Content module: `content.rewards.CoreLootModule`.
 
 ## How a Rarity shifts the odds
