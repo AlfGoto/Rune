@@ -262,7 +262,7 @@ Numbers are the line numbers of Alfred's list.
 - Name: small decision.
 
 ### D29. Health bar Rune (Q25, 2026-12-12) ***(built: Life Sight)***
-- Player Rune, **Uncommon**. Shows a small health line (e.g. `❤ 14 / 20`) above **hostile mobs and players** only (no animals or villagers).
+- Player Rune, **Uncommon**. Shows a small health line (e.g. `❤ 14`) above **hostile mobs and players** only (no animals or villagers).
 - **Only the wearer sees it** (per-player display, not the vanilla scoreboard).
 - **Rank = range:** 8 / 16 / 24 / 32 blocks, Max Rank 4. Name: small decision.
 

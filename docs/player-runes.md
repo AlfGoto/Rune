@@ -24,7 +24,7 @@ They have no Job, so Rune Caches can give them with the other general passive Ru
 ## Life Sight (D29, #658)
 
 - `life_sight`, Uncommon, Fit `PLAYER`. **Rank = range:** 8 / 16 / 24 / 32 blocks, Max Rank 4. Numbers: `runes.life_sight` (`base` 8, `per-rank` 8, `max-rank` 4).
-- A health line `❤ 14 / 20` (red heart, white numbers, rounded up) above **hostile mobs (`Enemy`) and other players**. No animals, villagers, the wearer, or Spectators.
+- A health line `❤ 14` (red heart, white number, rounded up) above **hostile mobs (`Enemy`) and other players**. No animals, villagers, the wearer, or Spectators.
 - **Only the wearer sees it:** `PrivateDisplays.showTextOn` (text display riding the target, billboard, lifted 0.35 blocks). Code: `gameplay.playerrunes.LifeSight`.
 - `Heartbeat` every 4 ticks: adds lines in range, updates changed text, removes lines out of range or whose target died.
 - Lines go away on quit, on Rune removal (range 0), and on plugin stop.

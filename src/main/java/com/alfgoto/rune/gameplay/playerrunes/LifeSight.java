@@ -12,8 +12,6 @@ import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.GameMode;
-import org.bukkit.attribute.Attribute;
-import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.Enemy;
 import org.bukkit.entity.Entity;
@@ -28,7 +26,7 @@ import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 /**
- * Life Sight (docs/player-runes.md, D29): a health line like {@code ❤ 14 / 20} above hostile mobs and other
+ * Life Sight (docs/player-runes.md, D29): a health line like {@code ❤ 14} above hostile mobs and other
  * players, seen only by the wearer. Range = the stacked value of the effect (8 / 16 / 24 / 32 blocks).
  *
  * <p>Each line is a {@link PrivateDisplays} text display riding the target, so it follows without a per-tick move.
@@ -43,7 +41,7 @@ public final class LifeSight implements Listener {
     private final PrivateDisplays displays;
     private final Map<UUID, Map<UUID, Bar>> bars = new HashMap<>();
 
-    private record Bar(PrivateDisplays.Shown<TextDisplay> shown, int health, int max) {}
+    private record Bar(PrivateDisplays.Shown<TextDisplay> shown, int health) {}
 
     public LifeSight(ActiveEffects effects, PrivateDisplays displays) {
         this.effects = effects;
@@ -61,16 +59,12 @@ public final class LifeSight implements Listener {
         return target instanceof Enemy;
     }
 
-    /** Lang key of the line ({@code ❤ %s / %s}). */
+    /** Lang key of the line ({@code ❤ %s}). */
     static final String LINE_KEY = "rune.life_sight.line";
 
-    /** The line: a red heart, then {@code health / max} in white. */
-    static Component line(int health, int max) {
-        return Text.translatable(
-                        LINE_KEY,
-                        "❤ %s / %s",
-                        Component.text(health, NamedTextColor.WHITE),
-                        Component.text(max, NamedTextColor.WHITE))
+    /** The line: a red heart, then the current health in white. */
+    static Component line(int health) {
+        return Text.translatable(LINE_KEY, "❤ %s", Component.text(health, NamedTextColor.WHITE))
                 .color(NamedTextColor.RED);
     }
 
@@ -105,30 +99,28 @@ public final class LifeSight implements Listener {
 
     private void show(Player player, Map<UUID, Bar> mine, LivingEntity target) {
         int health = (int) Math.ceil(target.getHealth());
-        AttributeInstance maxAttribute = target.getAttribute(Attribute.MAX_HEALTH);
-        int max = (int) Math.ceil(maxAttribute == null ? target.getHealth() : maxAttribute.getValue());
         Bar old = mine.get(target.getUniqueId());
         if (old != null
                 && !old.shown().isRemoved()
                 && old.shown().entity().isValid()
                 && target.getPassengers().contains(old.shown().entity())) {
-            if (old.health() != health || old.max() != max) {
-                old.shown().entity().text(line(health, max));
-                mine.put(target.getUniqueId(), new Bar(old.shown(), health, max));
+            if (old.health() != health) {
+                old.shown().entity().text(line(health));
+                mine.put(target.getUniqueId(), new Bar(old.shown(), health));
             }
             return;
         }
         if (old != null) {
             old.shown().remove(); // lost its ride (teleport, dimension change): make a new one
         }
-        PrivateDisplays.Shown<TextDisplay> shown = displays.showTextOn(player, target, line(health, max), d -> {
+        PrivateDisplays.Shown<TextDisplay> shown = displays.showTextOn(player, target, line(health), d -> {
             d.setBillboard(Display.Billboard.CENTER);
             d.setSeeThrough(false);
             d.setShadowed(true);
             d.setTransformation(new Transformation(
                     new Vector3f(0, LIFT, 0), new Quaternionf(), new Vector3f(1, 1, 1), new Quaternionf()));
         });
-        mine.put(target.getUniqueId(), new Bar(shown, health, max));
+        mine.put(target.getUniqueId(), new Bar(shown, health));
     }
 
     private void clear(UUID playerId) {

@@ -56,12 +56,12 @@ class LifeSightTest {
     }
 
     @Test
-    void lineReadsHealthOverMax() {
-        var line = (TranslatableComponent) LifeSight.line(14, 20);
+    void lineReadsHealth() {
+        var line = (TranslatableComponent) LifeSight.line(14);
         assertEquals(LifeSight.LINE_KEY, line.key());
-        assertEquals("❤ %s / %s", line.fallback());
+        assertEquals("❤ %s", line.fallback());
         assertEquals(
-                List.of("14", "20"),
+                List.of("14"),
                 line.arguments().stream()
                         .map(a -> PlainTextComponentSerializer.plainText().serialize(a.asComponent()))
                         .toList());
