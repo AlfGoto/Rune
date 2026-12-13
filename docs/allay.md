@@ -64,7 +64,7 @@ Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → 
 - Finds ×0.25. **No durability.** Harvest check (never breaks what the tool can't harvest).
 - Natural blocks only: placed, grown and fluid-made blocks are never picked.
 - **Drops go to your inventory** (Route stage of `DropPipeline`, after Fortune / Smelt). Inventory full: the rest drops **at your feet**, never at the far spot. Vanilla XP goes to you too.
-- **Replants** (Harvester, Forester) use `Replanter`: the seed or sapling comes **from your inventory**, never from the harvested drops. None = no replant.
+- **Replants** (Harvester, Forester) (not built yet) will use `Replanter`: the seed or sapling comes **from your inventory**, never from the harvested drops. None = no replant.
 
 ## What the Allay holds (small decision, change if wrong in game)
 

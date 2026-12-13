@@ -99,13 +99,14 @@ public final class DropPipeline implements Listener {
                 step.apply(context);
             }
         }
-        if (inventoryRoute.contains(context.player().getUniqueId())) {
+        boolean allay = triggers.forcedCause() == BreakCause.ALLAY;
+        if (allay || inventoryRoute.contains(context.player().getUniqueId())) {
             // Same loop as Magnet: what fits leaves the event, a partly fitting drop keeps only the leftover.
             MagnetListener.pull(context.player().getInventory(), context.event().getItems().iterator(), true);
-        } else if (triggers.forcedCause() == BreakCause.ALLAY) {
+        }
+        if (allay) {
             // The Allay's drops (after Fortune / Smelt) go to the inventory; what does not fit lands at the player's feet.
             Player player = context.player();
-            MagnetListener.pull(player.getInventory(), context.event().getItems().iterator(), true);
             for (var it = context.event().getItems().iterator(); it.hasNext(); ) {
                 ItemStack left = it.next().getItemStack();
                 it.remove();
