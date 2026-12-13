@@ -37,4 +37,10 @@ class TungstenVeinTest {
         assertTrue(vein.maxY() < -40);
         assertTrue(vein.minY() < -40);
     }
+
+    @Test
+    void minAboveMaxDoesNotCrash() throws Exception {
+        OreVein vein = vein("tungsten_ore:\n  vein-min-y: -41\n  vein-max-y: -64\n");
+        assertTrue(vein.minY() <= vein.maxY());
+    }
 }

@@ -100,12 +100,14 @@ public final class CustomBlocksContentModule implements RuneModule {
     /** The tungsten vein: deepslate only, from the world floor up to vein-max-y (-41 by default). */
     static OreVein tungstenVein(Numbers tungsten) {
         int minSize = tungsten.whole("vein-min-size", 2, 1, 64);
+        int minY = tungsten.whole("vein-min-y", -64, -64, -41);
+        int maxY = tungsten.whole("vein-max-y", -41, minY, -41);
         return new OreVein(
                 "tungsten_ore",
                 World.Environment.NORMAL,
                 Set.of(Material.DEEPSLATE),
-                tungsten.whole("vein-min-y", -64, -64, -41),
-                tungsten.whole("vein-max-y", -41, -64, -41),
+                minY,
+                maxY,
                 tungsten.chance("vein-chance", 0.04),
                 minSize,
                 tungsten.whole("vein-max-size", 4, minSize, 64));
