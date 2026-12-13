@@ -28,7 +28,7 @@ Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in
 ## Finds (FR: Trouvailles)
 - A Find is a rare custom item that can drop when the player digs a natural Excavation block. Each Find comes from certain blocks or places.
 - Finds are the ingredients of Excavation gear recipes.
-- A Find gives no Cache roll. Bonus Job XP for a Find is per Job (D11, `finds.jobs.excavation.bonus-xp`): built but **off** for now (turn it on in a later ticket). Amounts by Rarity (decided, `xp-by-rarity`): Common 10, Uncommon 25, Rare 60, Epic 150, Legendary 400. The block always gives its normal XP.
+- A Find gives no Cache roll. Bonus Job XP for a Find is per Job (D11, `finds.jobs.excavation.bonus-xp`): **on**: Excavation Finds give bonus Excavation XP (other Jobs: none). Amounts by Rarity (decided, `xp-by-rarity`): Common 10, Uncommon 25, Rare 60, Epic 150, Legendary 400. The block always gives its normal XP.
 - A Find drops with a sound and a particle so the player notices it.
 - Multi-block effects (Excavator, Sandworm, Tidecarver, Rift): every block gives full XP and counts for Mastery, but blocks broken by the effect (not the one the player broke) roll Finds at **×0.25**, so area digging does not flood the game with Finds.
 

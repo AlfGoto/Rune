@@ -144,11 +144,11 @@ Numbers are the line numbers of Alfred's list.
   - **Other Jobs:** Finds are rare and mostly gate the high armor and gear tiers.
 - Raw tungsten counts as a Mining material (it comes from an ore, not a random roll).
 
-### D11. Only Excavation Finds give bonus XP (Q9, 2026-12-12)
+### D11. Only Excavation Finds give bonus XP (Q9, 2026-12-12) ***(built)***
 - An **Excavation** Find gives bonus Excavation XP (amount by its Rarity: small decision). Area effects still roll Finds at ×0.25.
 - Finds of every other Job give **no** extra XP: only the item.
 - A Find never gives a Cache roll.
-- (2026-12-13) The Excavation bonus XP existed but was **off** in `config/finds.yml`: Alfred confirmed it must be **on**.
+- (2026-12-13) The Excavation bonus XP is now **on** in `config/finds.yml` (`bonus-xp: true`); other Jobs stay off.
 
 ### D12. Farming Finds = golden seeds (Q10, 2026-12-12) ***(built)***
 - For now, **each seed crop** has one Find: a **golden seed** that cannot be planted (wheat, beetroot, pumpkin, melon, torchflower, pitcher). It is a rare crafting ingredient.

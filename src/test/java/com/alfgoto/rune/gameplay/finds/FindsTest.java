@@ -379,6 +379,21 @@ class FindsTest {
     }
 
     @Test
+    void shippedConfigGivesBonusXpOnlyToExcavation() throws Exception {
+        org.bukkit.configuration.file.YamlConfiguration yaml = new org.bukkit.configuration.file.YamlConfiguration();
+        try (var in = getClass().getClassLoader().getResourceAsStream("config/finds.yml")) {
+            yaml.load(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8));
+        }
+        FindSettings settings = FindSettings.from(yaml.getConfigurationSection("finds"));
+        for (com.alfgoto.rune.text.Rarity rarity : com.alfgoto.rune.text.Rarity.values()) {
+            assertTrue(settings.bonusXp("excavation", rarity) > 0, "excavation " + rarity);
+            assertEquals(0, settings.bonusXp("mining", rarity));
+            assertEquals(0, settings.bonusXp("woodcutting", rarity));
+            assertEquals(0, settings.bonusXp("farming", rarity));
+        }
+    }
+
+    @Test
     void bonusXpIsPerJobAndOffByDefault() {
         FindRegistry registry = new FindRegistry();
         registry.register(new FindDef(
