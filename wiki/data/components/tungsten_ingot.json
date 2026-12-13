@@ -1,0 +1,31 @@
+{
+  "id": "tungsten_ingot",
+  "job": "mining",
+  "name": "Tungsten Ingot",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 9,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "tungsten_block",
+        "name": "Tungsten Block",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "B"
+    ]
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 1,
+    "type": "job_level"
+  },
+  "usedBy": [
+    {
+      "id": "tungsten_block",
+      "name": "Tungsten Block"
+    }
+  ]
+}
