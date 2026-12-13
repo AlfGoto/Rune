@@ -16,7 +16,8 @@ Visuals show what Gameplay does. Gameplay never depends on Visuals (ADR 0003).
 - See "Unlock Tree" in `docs/design-decisions.md`.
 
 ## Rune visual feedback (2026-12-13)
-- Every Active Rune fires `EffectUsedEvent`; `visuals/feedback/EffectPresets` has one preset per effect id.
+- Active Runes with an area or dash effect fire `EffectUsedEvent`; `visuals/feedback/EffectPresets` has one preset per effect id.
+- Boomerang has its own feedback (trident throw and pickup sounds, no event). See the code.
 - **One burst per use, never one particle per block.**
 - Presets:
   - `great_dig`, `great_fell`, `bloom`, `allay_miner`, `harvest_wave`, `harvest_moon`: see the code.
