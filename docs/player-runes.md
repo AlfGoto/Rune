@@ -14,6 +14,14 @@ General Player Runes (ten Runes in this table; Aegis also has its own section be
 
 They have no Job, so Rune Caches can give them with the other general passive Runes. They use their own Rune id as model (textures: `tools/texture-gen/v3/runes.py`). Names and descriptions: `lang/<language>/player_runes.json`.
 
+## Ender Pocket (D28, #656)
+
+- `ender_pocket`, Rare, Fit `PLAYER`, **+1 ender chest row per Rank**, Max Rank 3 (3 + 3 = 6 rows, the limit of a plain chest view). Numbers: `runes.ender_pocket` (`base` 1, `per-rank` 1, `max-rank` 3).
+- Opening an ender chest with the Rune shows a **plain chest view** (no Drawn menu) of 3 + N rows. Code: `gameplay.playerrunes.EnderPocket`.
+- The first 27 slots are the **real vanilla ender chest** (copied in, written back on every click and on close). The extra rows are in `PlayerStorage` under `ender_pocket/items`, as Base64 of the item bytes (`storage.ItemStackCodec`).
+- A lower Rank only hides rows: their items stay stored and come back with the Rank. The removal guard (refuse removing the Rune while rows hold items) is the next ticket; D28 stays open until then.
+- No texture yet (default model).
+
 ## Protections (Fire, Blast, Projectile Protection, Feather Falling)
 
 - One Rune per damage type, one effect id each.
