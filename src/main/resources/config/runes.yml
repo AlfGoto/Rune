@@ -265,6 +265,8 @@ runes:
     trail-length: 40
     trail-range: 48
     trail-interval: 3
+    # Invisibility is short and refreshed every trail check, so a crash ends it within 10 s.
+    invisibility-ticks: 200
   # Bloom (Active, hoe): radius in blocks (3 / 5 / 7). The click grows every crop in the disc by one stage (cane and
   # cactus gain one block, up to 3 tall). height: blocks searched up and down; max-blocks: most crops one use grows.
   # Cooldown in seconds: 60 / 45 / 30. Nothing to grow: no cooldown. Grown crops are tagged like bone meal.

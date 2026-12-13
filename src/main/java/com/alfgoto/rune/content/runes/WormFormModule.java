@@ -16,6 +16,8 @@ import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsChangedEvent;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.Fit;
+import com.alfgoto.rune.gameplay.runes.Heartbeat;
+import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.text.Rarity;
@@ -40,7 +42,9 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
@@ -68,8 +72,8 @@ public final class WormFormModule implements RuneModule {
     private @Nullable Numbers numbers;
     private @Nullable ActiveEffects activeEffects;
 
-    /** A running Worm Form: its end task (none for the toggle Rank), its trail task and the trail so far. */
-    private record Active(@Nullable BukkitTask task, @Nullable BukkitTask trailTask, Deque<PrivateDisplays.Handle> trail) {}
+    /** A running Worm Form: its end task (none for the toggle Rank) and the trail so far (one list per block). */
+    private record Active(@Nullable BukkitTask task, Deque<List<PrivateDisplays.Handle>> trail) {}
 
     private static final BlockData TRAIL_BLOCK = Material.COARSE_DIRT.createBlockData();
     private @Nullable PrivateDisplays displays;
@@ -78,7 +82,7 @@ public final class WormFormModule implements RuneModule {
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(RunesModule.class, ItemsModule.class, EffectsModule.class, TriggersModule.class,
-                PrivateDisplaysModule.class);
+                PrivateDisplaysModule.class, HeartbeatModule.class);
     }
 
     @Override
@@ -92,6 +96,7 @@ public final class WormFormModule implements RuneModule {
         var trailLength = config.runeNumber(ID, "trail-length");
         var trailRange = config.runeNumber(ID, "trail-range");
         var trailInterval = config.runeNumber(ID, "trail-interval");
+        var invisibilityTicks = config.runeNumber(ID, "invisibility-ticks");
         var base = config.runeNumber(ID, "base");
         var perRank = config.runeNumber(ID, "per-rank");
         boolean registered = RuneSpec.configured(ctx, ID)
@@ -99,7 +104,7 @@ public final class WormFormModule implements RuneModule {
                 .fits(Set.of(Fit.SHOVEL))
                 .job(CoreJobs.EXCAVATION)
                 .require("recharge", "scale-modifier", "speed-bonus", "step-height-bonus", "toggle-rank",
-                        "trail-length", "trail-range", "trail-interval")
+                        "trail-length", "trail-range", "trail-interval", "invisibility-ticks")
                 .describe("recharge")
                 // Not used at the toggle Rank (its description has no duration).
                 .describe("duration", rank -> rank >= (int) toggleRank.getAsDouble()
@@ -115,13 +120,20 @@ public final class WormFormModule implements RuneModule {
                         (int) toggleRank.getAsDouble(),
                         (int) trailLength.getAsDouble(),
                         trailRange.getAsDouble(),
-                        (int) trailInterval.getAsDouble())))
+                        (int) trailInterval.getAsDouble(),
+                        (int) invisibilityTicks.getAsDouble())))
                 .register()
                 // The toggle Rank has its own description: no duration, "toggle on/off".
                 .map(rune -> rune.withToggleDescription((int) toggleRank.getAsDouble()))
                 .isPresent();
         if (registered) {
             ctx.listen(new Ender());
+            ctx.get(Heartbeat.class).every((int) Math.max(1, trailInterval.getAsDouble()), (player, effects) -> {
+                Active running = active.get(player.getUniqueId());
+                if (running != null) {
+                    leaveTrail(player, running.trail());
+                }
+            });
         }
     }
 
@@ -139,7 +151,7 @@ public final class WormFormModule implements RuneModule {
 
     private record Numbers(
             double recharge, double scale, double speed, double stepHeight, int toggleRank,
-            int trailLength, double trailRange, int trailInterval) {}
+            int trailLength, double trailRange, int trailInterval, int invisibilityTicks) {}
 
     private Effect<RuneClickEvent> effect(RuneContext ctx, Numbers numbers) {
         this.cooldowns = ctx.get(CooldownService.class);
@@ -177,38 +189,44 @@ public final class WormFormModule implements RuneModule {
             task = Bukkit.getScheduler()
                     .runTaskLater(ctx.plugin(), () -> end(player), Math.round(seconds * 20));
         }
-        player.addPotionEffect(new PotionEffect(
-                PotionEffectType.INVISIBILITY, PotionEffect.INFINITE_DURATION, 0, false, false, false));
-        Deque<PrivateDisplays.Handle> trail = new ArrayDeque<>();
-        BukkitTask trailTask = Bukkit.getScheduler().runTaskTimer(
-                ctx.plugin(), () -> leaveTrail(player, trail), 1, Math.max(1, numbers.trailInterval()));
-        active.put(player.getUniqueId(), new Active(task, trailTask, trail));
+        active.put(player.getUniqueId(), new Active(task, new ArrayDeque<>()));
+        refreshInvisibility(player);
         EffectUsedEvent.fire(player, ID, player.getLocation(), List.of(), 0);
+    }
+
+    /** Short Invisibility, refreshed by the Heartbeat: a crash cannot leave a player invisible for long. */
+    private void refreshInvisibility(Player player) {
+        if (numbers != null) {
+            player.addPotionEffect(new PotionEffect(
+                    PotionEffectType.INVISIBILITY, numbers.invisibilityTicks(), 0, false, false, false));
+        }
     }
 
     /**
      * Turns the block under the worm into a fake brown block for every player nearby, with dirt particles. Only
      * when the worm reached a new block. Old trail blocks go back to normal once the trail is too long.
      */
-    private void leaveTrail(Player player, Deque<PrivateDisplays.Handle> trail) {
+    private void leaveTrail(Player player, Deque<List<PrivateDisplays.Handle>> trail) {
         if (displays == null || numbers == null || !player.isOnline()) {
             return;
         }
+        refreshInvisibility(player);
         Block under = player.getLocation().subtract(0, 0.1, 0).getBlock();
         if (!under.getType().isSolid() || under.equals(lastTrailBlock.get(player.getUniqueId()))) {
             return;
         }
         lastTrailBlock.put(player.getUniqueId(), under);
         double range = numbers.trailRange();
+        List<PrivateDisplays.Handle> handles = new java.util.ArrayList<>();
         for (Player viewer : player.getWorld().getPlayers()) {
             if (viewer.getLocation().distanceSquared(under.getLocation()) <= range * range) {
-                trail.add(displays.fakeBlock(viewer, under.getLocation(), TRAIL_BLOCK));
+                handles.add(displays.fakeBlock(viewer, under.getLocation(), TRAIL_BLOCK));
             }
         }
-        // The cap counts blocks, not viewers: remove every handle of the oldest blocks.
-        int viewers = Math.max(1, player.getWorld().getPlayers().size());
-        while (trail.size() > numbers.trailLength() * viewers) {
-            trail.poll().remove();
+        trail.add(handles);
+        // The cap counts blocks: restore every handle of the oldest blocks.
+        while (trail.size() > numbers.trailLength()) {
+            trail.poll().forEach(PrivateDisplays.Handle::remove);
         }
         EffectUsedEvent.fire(player, ID + "_trail", under.getLocation(), List.of(under), 0);
     }
@@ -222,11 +240,8 @@ public final class WormFormModule implements RuneModule {
         if (running.task() != null) {
             running.task().cancel();
         }
-        if (running.trailTask() != null) {
-            running.trailTask().cancel();
-        }
         lastTrailBlock.remove(player.getUniqueId());
-        running.trail().forEach(PrivateDisplays.Handle::remove);
+        running.trail().forEach(handles -> handles.forEach(PrivateDisplays.Handle::remove));
         player.removePotionEffect(PotionEffectType.INVISIBILITY);
         layers.clear(player, Attribute.SCALE, ID);
         layers.clear(player, Attribute.MOVEMENT_SPEED, ID);
@@ -240,7 +255,11 @@ public final class WormFormModule implements RuneModule {
         /** No attacking while in Worm Form: travel and escape only. */
         @EventHandler(ignoreCancelled = true)
         public void onAttack(EntityDamageByEntityEvent event) {
-            if (event.getDamager() instanceof Player player && active.containsKey(player.getUniqueId())) {
+            Entity damager = event.getDamager();
+            if (damager instanceof Projectile projectile) {
+                damager = projectile.getShooter() instanceof Entity shooter ? shooter : null;
+            }
+            if (damager instanceof Player player && active.containsKey(player.getUniqueId())) {
                 event.setCancelled(true);
             }
         }
