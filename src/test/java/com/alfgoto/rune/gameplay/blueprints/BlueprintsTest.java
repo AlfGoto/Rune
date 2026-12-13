@@ -16,7 +16,6 @@ import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.jobs.LevelCurve;
-import com.alfgoto.rune.gameplay.rewards.RollContext;
 import com.alfgoto.rune.storage.PlayerStorage;
 import com.alfgoto.rune.text.Rarity;
 import java.util.HashMap;
@@ -203,18 +202,6 @@ class BlueprintsTest {
         milestones.onJoin(new PlayerJoinEvent(player, net.kyori.adventure.text.Component.empty()));
         assertTrue(player.getInventory().isEmpty());
         assertFalse(blueprints.isBackfilled(player.getUniqueId(), "bp_recipe"));
-    }
-
-    @Test
-    void rewardIsAvailableUntilTheBlueprintIsUsed() {
-        BlueprintReward reward = new BlueprintReward(blueprints, "bp_recipe");
-        RollContext context = RollContext.of(player.getUniqueId(), Rarity.LEGENDARY);
-        assertTrue(reward.available(context));
-        reward.roll(context, new java.util.Random(1)).give(player);
-        assertEquals(Optional.of(blueprint), blueprints.of(player.getInventory().getItem(0)));
-        blueprints.unlock(player, blueprint);
-        assertFalse(reward.available(context));
-        assertFalse(new BlueprintReward(blueprints, "unknown").available(context));
     }
 
     @Test

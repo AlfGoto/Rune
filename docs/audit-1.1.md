@@ -52,6 +52,7 @@ Each finding: **what · where · why · proposal · effort · unblocks**.
 - **Effort:** M. **Unblocks:** D5, D16, D18, D19, D20, D24, D26, D27, D28, D29, D35, D36.
 
 ### F4. No shared "what is active on this player" snapshot
+- **Done** (#581, #601, #602): `ActiveEffects` snapshot; gameplay, content and visuals read Rune values through it.
 - **What:** every listener calls `loadout.sources(tool, player)` on every event. That clones the item meta and parses a string. `PlayerEffects` merges player + armor, but loses which piece a source came from.
 - **Where:** 66 `Stacking.total` calls in 47 files; `PlayerEffects`, `ToolLoadout.sources`, `HeldTraits` and `AttributeRunes` (polling every 2 ticks).
 - **Why:**
@@ -61,6 +62,7 @@ Each finding: **what · where · why · proposal · effort · unblocks**.
 - **Effort:** M. **Unblocks:** D5, D16, D18, D19, D24, D27, D28, D29, D36; lag.
 
 ### F2. The "placed" check is re-written in 9 listeners, with a nested-break bug
+- **Done** (#578): `BlockOrigin` on every break, one `mayMultiply()` rule.
 - **What:** drop listeners save `placedBreak` in a field at `BlockBreakEvent HIGH`, then read it in `BlockDropItemEvent`. Rules differ per listener.
 - **Where:** `DropEffectsListener`, `TripleOresListener`, `TripleLogsListener`, `BonusGemsListener`, `BountifulGourdsListener`, `DoubleHarvestListener`, `CustomDropsListener`; plus `FindDropListener`, `NuggetDropListener`, `DowserShovelListener` with their own checks. `BlockXpRules` has the real rule.
 - **Why (bugs to confirm with a test):**
@@ -72,6 +74,7 @@ Each finding: **what · where · why · proposal · effort · unblocks**.
 - **Effort:** S. **Unblocks:** D39, D12, D13, D37 (Allay breaks follow the same rule).
 
 ### F3. Drop changes have no order, only event priorities
+- **Done** (#586): one `DropPipeline` with fixed stages.
 - **What:** 10 listeners edit the same `BlockDropItemEvent`. 7 of them are at `HIGHEST`. Their order is the module load order (dependency order, then class name). Javadoc says "runs before Magnet": nothing enforces it.
 - **Where:** `gameplay.drops.*`, `OrePull`, `SandwormListener`, `CustomDropsListener`. Three copies of "put drops in the inventory" (`MagnetListener.pull` reused by `OrePull` and `Sandworm` through their own `HIGHEST` handlers).
 - **Why:** D37 (Allay breaks use the tool's Fortune / Smelt), D35 Collector (drops near the Allay go to you), Harvester. Every new drop effect adds another `HIGHEST` race.
@@ -79,6 +82,7 @@ Each finding: **what · where · why · proposal · effort · unblocks**.
 - **Effort:** M. **Unblocks:** D35, D37, D39.
 
 ### F6. `MultiBreak` is fine, but built 20 times and missing options
+- **Done** (#585, #605): `BlockBreaker` service, one usable-tool check and one area-effect guard.
 - **What:** `new MultiBreak(ctx.get(Triggers.class))` in ~20 modules. Each caller repeats the guard `cause() != TOOL || isSingleBlock(...) || items.of(...).isEmpty()` (11×) and `items.of(t).isPresent() && !isBroken.test(t)` (16×). `isBroken` is threaded through every constructor.
 - **Where:** `gameplay.veins.MultiBreak` and all its callers. `BoomerangModule` calls `player.breakBlock` directly.
 - **Why:**
@@ -116,12 +120,14 @@ Each finding: **what · where · why · proposal · effort · unblocks**.
   - Gaze Freeze: freezes are tracked per player. A mob moves again when nobody looks at it. A quitting player releases theirs.
 
 ### F10. Per-player displays live in Visuals, but 1.1 gameplay needs them
+- **Done** (#577): `PrivateDisplays` lives in Foundations.
 - **What:** `visuals.reveal.BlockReveal` already spawns hidden `BlockDisplay`s shown to one player, with cleanup. It is a Visuals service.
 - **Why:** ADR 0003: nothing depends on Visuals. Prospector (Allay outlines ores, D35), Worm Form fake trail (D25), Health bars only the wearer sees (D29) are gameplay. `CustomBlockListener` also sends fake blocks itself.
 - **Proposal:** `foundations.displays.PrivateDisplays`: block display, text display (riding a mob for health bars: no per-tick move), fake block (`sendBlockChange`). Cleanup on quit, chunk unload, plugin stop. `BlockReveal` sits on top.
 - **Effort:** M. **Unblocks:** D25, D29, D35.
 
 ### F14. Find engine: block-only, one rule set
+- **Done** (#589): Find engine v2 (sources, per-Job rules).
 - **What:** `FindDropListener` rolls only on `RuneBlockBreakEvent`, with fixed sound and particle inline.
 - **Why (D10–D13):**
   - Golden Log rolls **once per Felled Tree**: needs the `TreeFelled` event as a source.
@@ -132,6 +138,7 @@ Each finding: **what · where · why · proposal · effort · unblocks**.
 - **Effort:** M. **Unblocks:** D10, D11, D12, D13 (and D9 materials for D7/D15).
 
 ### F13. Attribute modifiers set by hand in 6 places
+- **Done** (#579): `AttributeLayers` helper.
 - **What:** each feature has its own `set(AttributeInstance…)` helper.
 - **Where:** `AttributeRunes`, `HeldTraits`, `SpeedListener`, `CanopyListener`, `AegisRune`, `CustomMiningListener`.
 - **Why:** Worm Form changes **SCALE** (Growth and Shrink already do), **speed** ×2 that must multiply with Swiftness, and **step height** (D24). Armor enchantment Runes map well to attributes: Respiration (oxygen bonus), Aqua Affinity (submerged mining speed), Depth Strider (water movement), Swift Sneak (sneaking speed), Feather Falling (safe fall / fall damage), Soul Speed (movement efficiency). Without one owner, features overwrite each other.
@@ -147,12 +154,14 @@ Each finding: **what · where · why · proposal · effort · unblocks**.
 - **Effort:** S. **Unblocks:** D26, D35.
 
 ### F15. Effect visuals are inline and uneven
+- **Done** (#580): `EffectUsedEvent` and visual presets.
 - **What:** particles and sounds are written inside each content listener, or missing (see "Visual feedback" below).
 - **Why:** D41 item 18: "using a Rune must look cool". Item 33: visuals get a design ticket first. Today changing a visual means editing gameplay code.
 - **Proposal:** gameplay fires `EffectUsedEvent(player, effectId, center, blocks, radius)`. `radius` is 0 when the effect has none (Great Fell's ring and Harvest Moon's spread need it). A Visuals module plays a preset per effect id (burst at center, ring, arc, trail). Rule: one burst per use, never one particle per block (client lag).
 - **Effort:** S (event + 3 presets). Each Rune's look = its own design ticket. **Unblocks:** D19 (zap arc), D25, D41-18.
 
 ### F16. "Test content" has no shared rule
+- **Done** (#573): shared test-content rule.
 - **What:** `Rune.isTest()` (prefix `test_`) exists for Runes only. The Rune pool filter is copied in `RuneReward` and `CacheReelModule`. Test items, test recipe (`test_item`, Mining 2), test Blueprint are registered like real ones.
 - **Why:** D41-25 (test recipes in the recipe book), D23 (Transmutation never gives test Runes or Runes with no drop source).
 - **Proposal:** `TestContent.isTest(id)` for every registry, and `RuneRegistry.obtainable()` (no test, has a drop source). `RecipeBook` never discovers test recipes.
@@ -165,6 +174,7 @@ Each finding: **what · where · why · proposal · effort · unblocks**.
 - **Effort:** S. **Unblocks:** D40, D41-23, D41-24.
 
 ### F18. No loadout hooks
+- **Done** (#575): loadout change event and veto hook.
 - **What:** `PlayerLoadout` / `ToolLoadout` install and uninstall with no event and no veto.
 - **Why:** D28: the Ender chest Rune cannot be removed or lowered while its extra rows hold items. F4 needs "loadout changed".
 - **Proposal:** `LoadoutChangeEvent` (after) and a `LoadoutGuard` veto list (before, with a lang message).
