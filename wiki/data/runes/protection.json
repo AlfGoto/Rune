@@ -1,0 +1,49 @@
+{
+  "fits": [
+    "helmet",
+    "chestplate",
+    "leggings",
+    "boots"
+  ],
+  "id": "protection",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 5,
+  "name": "Protection",
+  "ranks": [
+    {
+      "capacityCost": 1,
+      "description": "Takes 4% less damage of any kind",
+      "rank": 1,
+      "value": 4
+    },
+    {
+      "capacityCost": 2,
+      "description": "Takes 8% less damage of any kind",
+      "rank": 2,
+      "value": 8
+    },
+    {
+      "capacityCost": 3,
+      "description": "Takes 12% less damage of any kind",
+      "rank": 3,
+      "value": 12
+    },
+    {
+      "capacityCost": 4,
+      "description": "Takes 16% less damage of any kind",
+      "rank": 4,
+      "value": 16
+    },
+    {
+      "capacityCost": 5,
+      "description": "Takes 20% less damage of any kind",
+      "rank": 5,
+      "value": 20
+    }
+  ],
+  "rarity": "common",
+  "sources": {
+    "cacheRarity": "common"
+  }
+}
