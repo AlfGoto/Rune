@@ -358,7 +358,7 @@ class PlayerRunesTest {
         for (String id : List.of("fire_protection", "blast_protection", "projectile_protection", "feather_falling")) {
             assertEquals(Result.DOES_NOT_FIT, playerLoadout.install(player.getUniqueId(), rune(id), 1), id);
             for (ArmorKind kind : ArmorKind.values()) {
-                boolean fits = id.equals("feather_falling") ? kind == ArmorKind.BOOTS : true;
+                boolean fits = !id.equals("feather_falling") || kind == ArmorKind.BOOTS;
                 assertEquals(fits, toolLoadout.fits(armor(kind), rune(id)), id + " " + kind);
             }
         }
