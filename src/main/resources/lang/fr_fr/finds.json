@@ -5,7 +5,15 @@
   "rune.item.fossil": "Fossile",
   "rune.item.frost_crystal": "Cristal de givre",
   "rune.item.fulgurite": "Fulgurite",
+  "rune.item.golden_beetroot_seeds": "Graines de betterave dorées",
+  "rune.item.golden_melon_seeds": "Graines de pastèque dorées",
+  "rune.item.golden_pitcher_pod": "Gousse de plante-pichet dorée",
+  "rune.item.golden_pumpkin_seeds": "Graines de citrouille dorées",
+  "rune.item.golden_torchflower_seeds": "Graines de fleur-torche dorées",
+  "rune.item.golden_wheat_seeds": "Graines de blé dorées",
   "rune.item.raw_nugget": "Pépite brute",
   "rune.item.seashell": "Coquillage",
-  "rune.item.truffle": "Truffe"
+  "rune.item.truffle": "Truffe",
+  "rune.item.golden_log": "Bûche dorée",
+  "rune.item.golden_sapling": "Pousse dorée"
 }

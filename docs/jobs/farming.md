@@ -163,6 +163,9 @@ Generic Runes that already fit tools get the hoe as a new Fit: Efficiency, Unbre
 | Sweep / Fauchage | Epic | 4 | Also harvests mature crops around: 2×2, 3×3, 4×4, 5×5 (a 2×2 or 4×4 is anchored on the broken block and extends toward the direction you face) | hoe |
 | Bloom / Floraison *(Active)* | Epic | 3 | Every crop within radius 3 / 5 / 7 grows +1 stage (×0.25 XP); cooldown 60 / 45 / 30 s (config `runes.bloom`; a click with nothing to grow costs no cooldown). Also grows cane, cactus and nether wart, one block at a time | hoe |
 | Harvest Wave / Vague de moisson *(Active)* | Legendary | 3 | Harvests every mature crop in radius 5 / 7 / 9; cooldown 25 s → 12.5 s | hoe |
+| Plow / Labour *(Active, D26 built)* | Uncommon | 4 | Right-click tills every dirt, grass, path and coarse dirt block (air above) in a flat square around the targeted block, **same height only**: 3×3 / 5×5 / 7×7 / 9×9. Fixed cooldown 3 s (config `runes.plow`). Sneaking = vanilla hoe. | hoe |
+
+**Plow built** (`content.runes.PlowModule`, test `PlowTest`): the target is the block under the crosshair (reach 6). Nothing tillable = no fire, no cooldown. Tilling is not a break or a place, so nothing is tagged `placed`. Coarse dirt becomes dirt, like a hoe. No durability cost (decided small). Look: dirt burst on each tilled block (max 40) + hoe sound (`EffectPresets`, `plow`). Logo: `tools/texture-gen/v3/runes.py`.
 
 **Sweep built** (issue #392; `content.runes.SweepModule` / `SweepListener`, config `runes.sweep.max-rank` = 4) **and the shared area helper `gameplay.farming.AreaHarvest`**, which Scythe, Harvest Wave, Harvest Moon and Eden must call:
 - A **mature** crop is an age crop at its last stage (wheat, carrots, potatoes, beetroots, nether wart, cocoa). Berry bushes are never broken by an area effect (they are right-click Harvests). Young crops are skipped, so they are never touched. Stack plants and fruits are not swept yet (decided small, can grow later).
@@ -249,6 +252,24 @@ A slow Custom crop that rewards big fields: Bloom-style speed effects make small
 - Harvest: **10 XP** (carrot ×10, the growth-time rule). Ripe: drops **2–4 golden carrots**; young: its golden carrot back.
 - Numbers in `custom-blocks.golden_carrot` (config).
 - Replant never replants a golden carrot (decided, Claude, small): it would come back as a plain carrot and lose its tag.
+
+## Finds: golden seeds (1.1, D12 *(built)*)
+Six rare **Finds** roll on a **mature Harvest**. They are crafting ingredients only: **they can never be planted** (the item is a Paper base, not a seed).
+
+| Find (EN / FR) | Crop block | Chance (`finds.<id>.chance`) |
+|---|---|---|
+| Golden Wheat Seeds / Graines de blé dorées | wheat | 1/1,000 |
+| Golden Beetroot Seeds / Graines de betterave dorées | beetroots | 1/1,000 |
+| Golden Pumpkin Seeds / Graines de citrouille dorées | pumpkin (grown fruit) | 1/1,000 |
+| Golden Melon Seeds / Graines de pastèque dorées | melon (grown fruit) | 1/1,000 |
+| Golden Torchflower Seeds / Graines de fleur-torche dorées | torchflower (grown) | 1/2,000 |
+| Golden Pitcher Pod / Gousse de plante-pichet dorée | pitcher plant (grown) | 1/2,000 |
+
+- Rules come from the shared Find engine (`FindSource.HARVEST`): a young crop never rolls, a bone-meal crop rolls at ×0.25, a placed block never rolls, an area effect rolls at ×0.25.
+- Rarity Rare. **No bonus Job XP** (D11) and no Cache roll.
+- Texture: gold tint of each vanilla seed (`tools/texture-gen/v3/finds.py`, `golden()`).
+- Chances were picked by Claude (small decision, tunable). The pitcher plant is two blocks tall: A normal break gives one roll. An area effect can roll both halves, so the real chance can reach double.
+- Crafting uses are not designed yet (they will gate high armor and gear).
 
 ## Still to do
 - Check the estimated XP values in game when the config table is built.

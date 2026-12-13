@@ -5,3 +5,7 @@ allay:
   follow-distance: 3
   # Flight speed towards the player, in blocks per tick.
   speed: 0.35
+  # An Allay action (D35): the Allay flies to the spot, acts when closer than this many blocks, then flies back.
+  arrive-distance: 1.5
+  # Safety: an action trip that lasts more than this many follow beats (2 ticks each) ends (50 = 5 s per leg).
+  action-timeout-beats: 50

@@ -11,7 +11,6 @@ import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.runes.Fit;
-import com.alfgoto.rune.gameplay.runes.PlayerLoadout;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
@@ -21,6 +20,7 @@ import com.alfgoto.rune.gameplay.jobs.LevelCurve;
 import com.alfgoto.rune.text.Rarity;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import org.bukkit.Material;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
@@ -33,7 +33,7 @@ import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
 
-/** ProtectionListener: damage cut by cause, from the player Runes and from armor (D16 moves it there later). */
+/** ProtectionListener: damage cut by cause, from armor Runes (D16). */
 class ProtectionListenerTest {
 
     private ServerMock server;
@@ -42,7 +42,6 @@ class ProtectionListenerTest {
     private ItemRegistry items;
     private RuneRegistry runes;
     private ToolLoadout toolLoadout;
-    private PlayerLoadout playerLoadout;
 
     @BeforeEach
     void setUp() {
@@ -52,7 +51,6 @@ class ProtectionListenerTest {
         items = plugin.context().get(ItemRegistry.class);
         runes = plugin.context().get(RuneRegistry.class);
         toolLoadout = plugin.context().get(ToolLoadout.class);
-        playerLoadout = plugin.context().get(PlayerLoadout.class);
         plugin.context()
                 .get(PlayerStorage.class)
                 .set(player.getUniqueId(), "account/xp", Double.toString(new LevelCurve(200, 1.3).totalXpForLevel(100)));
@@ -100,15 +98,81 @@ class ProtectionListenerTest {
     }
 
     @Test
+    void eachProtectionCutsItsOwnCausesOnly() {
+        record Case(String effect, Set<DamageCause> causes) {}
+        List<Case> cases = List.of(
+                new Case(
+                        PlayerRuneIds.FIRE_PROTECTION,
+                        Set.of(DamageCause.FIRE, DamageCause.FIRE_TICK, DamageCause.LAVA, DamageCause.HOT_FLOOR)),
+                new Case(
+                        PlayerRuneIds.BLAST_PROTECTION,
+                        Set.of(DamageCause.BLOCK_EXPLOSION, DamageCause.ENTITY_EXPLOSION)),
+                new Case(PlayerRuneIds.PROJECTILE_PROTECTION, Set.of(DamageCause.PROJECTILE)),
+                new Case(PlayerRuneIds.FEATHER_FALLING, Set.of(DamageCause.FALL)));
+        for (Case c : cases) {
+            List<Stacking.Source> sources = List.of(new Stacking.Source(c.effect(), 25));
+            for (Case other : cases) {
+                for (DamageCause cause : other.causes()) {
+                    assertEquals(
+                            other == c ? 25 : 0,
+                            ProtectionListener.percentFor(sources, cause),
+                            c.effect() + " vs " + cause);
+                }
+            }
+            assertEquals(0, ProtectionListener.percentFor(sources, DamageCause.CONTACT));
+        }
+    }
+
+    /** A piece of the given kind carrying the real Rune at the Rank. */
+    private ItemStack piece(ArmorKind kind, String runeId, int rank) {
+        ItemStack stack = items.create(
+                items.register(RuneItem.armor(
+                        "pl_" + kind.name().toLowerCase() + "_" + runeId + "_" + rank,
+                        Rarity.LEGENDARY,
+                        "test_rune",
+                        ArmorSpec.of(kind))),
+                1);
+        assertEquals(Result.INSTALLED, toolLoadout.install(stack, runes.get(runeId), rank));
+        return stack;
+    }
+
+    @Test
+    void blastProjectileAndFeatherFallingArmorRunesCutDamage() {
+        player.getInventory().setChestplate(piece(ArmorKind.CHESTPLATE, "blast_protection", 5)); // 40%
+        assertEquals(6.0, damageAfter(DamageCause.ENTITY_EXPLOSION), 1e-9);
+        assertEquals(6.0, damageAfter(DamageCause.BLOCK_EXPLOSION), 1e-9);
+        assertEquals(10.0, damageAfter(DamageCause.PROJECTILE), 1e-9);
+        player.getInventory().setLeggings(piece(ArmorKind.LEGGINGS, "projectile_protection", 5));
+        assertEquals(6.0, damageAfter(DamageCause.PROJECTILE), 1e-9);
+        assertEquals(10.0, damageAfter(DamageCause.FALL), 1e-9);
+        player.getInventory().setBoots(piece(ArmorKind.BOOTS, "feather_falling", 5));
+        assertEquals(6.0, damageAfter(DamageCause.FALL), 1e-9);
+    }
+
+    @Test
+    void clampIsPerDamageTypeAndNeverImmune() {
+        List<Stacking.Source> sources = List.of(
+                new Stacking.Source("fire_protection", 60),
+                new Stacking.Source("fire_protection", 60),
+                new Stacking.Source("blast_protection", 50));
+        assertEquals(Protections.MAX_PERCENT, ProtectionListener.percentFor(sources, DamageCause.LAVA));
+        assertEquals(50, ProtectionListener.percentFor(sources, DamageCause.ENTITY_EXPLOSION));
+        assertEquals(0, ProtectionListener.percentFor(sources, DamageCause.PROJECTILE));
+        // exactly at the cap stays at the cap
+        assertEquals(
+                Protections.MAX_PERCENT,
+                ProtectionListener.percentFor(
+                        List.of(new Stacking.Source("feather_falling", Protections.MAX_PERCENT)), DamageCause.FALL));
+    }
+
+    @Test
     void noRuneMeansNoReduction() {
         assertEquals(10.0, damageAfter(DamageCause.FIRE), 1e-9);
     }
 
     @Test
-    void aPlayerRuneCutsOnlyItsCauses() {
-        assertEquals(
-                Result.INSTALLED,
-                playerLoadout.install(player.getUniqueId(), runes.get("fire_protection"), 5)); // 40%
+    void aProtectionRuneCutsOnlyItsCauses() {
+        player.getInventory().setHelmet(piece(ArmorKind.HELMET, "fire_protection", 5)); // 40%
         assertEquals(6.0, damageAfter(DamageCause.FIRE), 1e-9);
         assertEquals(10.0, damageAfter(DamageCause.FALL), 1e-9);
     }
@@ -120,10 +184,9 @@ class ProtectionListenerTest {
     }
 
     @Test
-    void playerAndArmorStackThenClamp() {
+    void piecesStackThenClamp() {
         player.getInventory().setHelmet(fireHelmet(5)); // 50%
-        assertEquals(
-                Result.INSTALLED, playerLoadout.install(player.getUniqueId(), runes.get("fire_protection"), 5)); // +40%
+        player.getInventory().setChestplate(piece(ArmorKind.CHESTPLATE, "fire_protection", 5)); // +40%
         assertEquals(10 * (1 - Protections.MAX_PERCENT / 100.0), damageAfter(DamageCause.FIRE), 1e-9);
     }
 

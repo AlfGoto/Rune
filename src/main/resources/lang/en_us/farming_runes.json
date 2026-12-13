@@ -1,6 +1,8 @@
 {
   "rune.item.bloom": "Rune of Bloom",
   "rune.item.harvest_wave": "Harvest Wave",
+  "rune.item.plow": "Plow",
+  "rune.item.plow.desc": "Tills a {size}×{size} square. Cooldown {cooldown} s",
   "rune.item.sweep": "Sweep",
   "rune.item.sweep.desc": "Also harvests the mature crops around: {size}×{size}"
 }

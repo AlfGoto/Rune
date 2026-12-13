@@ -11,9 +11,9 @@ import com.google.auto.service.AutoService;
 import java.util.Set;
 
 /**
- * The effects of the general Player Runes (docs/player-runes.md): Vitality, Aegis, Swiftness, the four Protections
- * and Double Jump. The Runes themselves are registered by {@code content.runes.CorePlayerRunesModule}. Double Jump
- * numbers come from {@code runes.double_jump} in config.yml.
+ * The effects of the general Player Runes (docs/player-runes.md): Vitality, Aegis, Swiftness and Double Jump. The
+ * Runes themselves are registered by {@code content.runes.CorePlayerRunesModule}. Double Jump numbers come from
+ * {@code runes.double_jump} in config.yml.
  */
 @AutoService(RuneModule.class)
 public final class PlayerRunesModule implements RuneModule {

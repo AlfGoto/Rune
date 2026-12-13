@@ -64,6 +64,15 @@ runes:
     base: 8
     per-rank: 8
     max-rank: 5
+  # Allay Miner (Allay Rune, pickaxe): every interval-ticks (100 = 5 s) the Allay mines Rank exposed natural ores
+  # within radius blocks of you (X = Rank: 1 / 2 / 3 / 4 / 5). scan-cap: most blocks scanned per beat.
+  allay_miner:
+    base: 1
+    per-rank: 1
+    max-rank: 5
+    interval-ticks: 100
+    radius: 8
+    scan-cap: 3000
   # Veinminer: the most blocks one mining breaks (the first included). Rank 1 = base, then times ratio each
   # Rank: 8 / 16 / 32.
   veinminer:
@@ -129,6 +138,16 @@ runes:
     base: 8
     per-rank: 8
     max-rank: 5
+  # Ender Pocket: extra ender chest rows = base + per-rank x (Rank - 1). A plain chest view stops at 6 rows (3 + 3).
+  ender_pocket:
+    base: 1
+    per-rank: 1
+    max-rank: 3
+  # Life Sight: range in blocks = base + per-rank x (Rank - 1). Health lines above hostile mobs and players.
+  life_sight:
+    base: 8
+    per-rank: 8
+    max-rank: 4
   # Swiftness: % faster movement.
   swiftness:
     base: 5
@@ -246,6 +265,14 @@ runes:
     height: 2
     max-blocks: 400
     max-height: 3
+  # Plow (Active, hoe, D26): radius of the flat square it tills (1 / 2 / 3 / 4 = 3×3 / 5×5 / 7×7 / 9×9).
+  # Fixed short cooldown in seconds (it does not grow with Rank). Nothing tillable: no cooldown.
+  plow:
+    base: 1
+    per-rank: 1
+    max-rank: 4
+    cooldown: 3
+    cooldown-per-rank: 0
   # Harvest Wave (Active, hoe): radius in blocks (5 / 7 / 9). The click harvests every mature crop in the disc
   # (same area rules as Sweep). height: blocks searched up and down; max-blocks: most crops one use harvests.
   # Cooldown in seconds: 25 / 18.75 / 12.5. Nothing to harvest: no cooldown.

@@ -74,7 +74,7 @@ public final class CustomBlocksContentModule implements RuneModule {
                 carrot.whole("max-drops", 4, minDrops, 64)));
         actions.registerCustom("golden_carrot", new BlockAction(CoreJobs.FARMING, carrot.positive("xp", 10)));
 
-        // Tungsten ore: a test Custom ore (no world generation for now).
+        // Tungsten ore: a real Custom ore (D14); no world generation yet.
         Numbers tungsten = new Numbers(root, "tungsten_ore", logger);
         blocks.register(CustomBlock.solid("tungsten_ore", TUNGSTEN_NOTE));
         // Paper underneath, like the Finds: not a block item, so the client never shows a note block when placing.
@@ -84,8 +84,10 @@ public final class CustomBlocksContentModule implements RuneModule {
                 tungsten.positive("hardness", 10),
                 tier(tungsten.section().getString("harvest-tier", "iron"), logger),
                 "tungsten_ore",
+                TungstenItemsModule.RAW,
                 true));
         actions.registerCustom("tungsten_ore", new BlockAction(CoreJobs.MINING, tungsten.positive("xp", 80)));
+        // Raw tungsten is what it drops (TungstenItemsModule); the ore item only places it back.
         // No world generation (Alfred, 2026-12-05): tungsten only proves that Custom ores work. OreVeins can
         // generate a solid in new chunks when an ore needs it.
 
@@ -103,7 +105,7 @@ public final class CustomBlocksContentModule implements RuneModule {
     }
 
     /** Reads checked numbers from one config section, logging an error and using the default on a bad value. */
-    private record Numbers(ConfigurationSection root, String id, String path, Logger logger) {
+    record Numbers(ConfigurationSection root, String id, String path, Logger logger) {
 
         Numbers(ConfigurationSection root, String id, Logger logger) {
             this(root, id, id, logger);

@@ -79,6 +79,7 @@ public final class DigDashModule implements RuneModule {
                     if (block != null) {
                         Dash.dash(
                                 context.player(),
+                                ID,
                                 block,
                                 speedPerBlock.getAsDouble(),
                                 maxSpeed.getAsDouble(),

@@ -105,6 +105,7 @@ public final class WoodcuttingRunesModule implements RuneModule {
                     if (log != null) {
                         Dash.dash(
                                 context.player(),
+                                id,
                                 log,
                                 speedPerBlock.getAsDouble(),
                                 maxSpeed.getAsDouble(),

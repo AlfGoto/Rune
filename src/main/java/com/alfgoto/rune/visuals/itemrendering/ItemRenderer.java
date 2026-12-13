@@ -2,6 +2,7 @@ package com.alfgoto.rune.visuals.itemrendering;
 
 import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.ArmorStats;
+import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRedrawer;
 import com.alfgoto.rune.gameplay.items.MasteryStatus;
 import com.alfgoto.rune.gameplay.items.RuneItem;
@@ -17,12 +18,14 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.BiPredicate;
 import java.util.function.Function;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.JoinConfiguration;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 
 /**
  * Builds the name and lore of a Rune item from its data: the name in its Rarity colour, then the
@@ -37,6 +40,15 @@ public final class ItemRenderer implements ItemRedrawer {
     private final Function<ItemStack, Optional<MasteryStatus>> mastery;
     private Function<RuneItem, Optional<ArmorStats>> armorStats = item -> Optional.empty();
     private Function<ItemStack, Optional<String>> blueprintId = stack -> Optional.empty();
+
+    private BiPredicate<ItemMeta, RuneItem> isBroken =
+            BrokenToolListener::isBroken;
+
+    /** Replaces how a Broken piece is detected (tests: the mock server has no max durability). */
+    ItemRenderer withBrokenCheck(BiPredicate<ItemMeta, RuneItem> check) {
+        this.isBroken = check;
+        return this;
+    }
 
     /** {@code armorStats} gives the final stats of a Rune Armor piece (empty for other items). */
     public ItemRenderer withArmor(Function<RuneItem, Optional<ArmorStats>> armorStats) {
@@ -76,12 +88,22 @@ public final class ItemRenderer implements ItemRedrawer {
             meta.itemName(Text.translatable(item.translationKey(), item.fallbackName())
                     .color(item.rarity().color())
                     .decoration(TextDecoration.ITALIC, false));
-            meta.lore(runes.find(item.id())
+            List<Component> lore = runes.find(item.id())
                     .map(rune -> runeLore(rune, runes.rankOf(stack)))
                     .orElseGet(() -> armorStats.apply(item)
                             .map(armor -> armorLore(item, armor))
-                            .orElseGet(() -> lore(item, toolStats.apply(item), mastery.apply(stack)))));
+                            .orElseGet(() -> lore(item, toolStats.apply(item), mastery.apply(stack))));
+            if (isBroken.test(meta, item)) {
+                lore = new ArrayList<>(lore);
+                lore.add(0, brokenLine());
+            }
+            meta.lore(lore);
         });
+    }
+
+    /** The red "Broken" line, first line of a Broken tool or armor piece. */
+    static Component brokenLine() {
+        return line(Text.translatable("rune.item.lore.broken", "Broken").color(NamedTextColor.RED));
     }
 
     /** "Blueprint: <recipe>" in the Rarity colour, with the Rarity and what using it does. */

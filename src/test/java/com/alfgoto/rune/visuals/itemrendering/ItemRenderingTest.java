@@ -7,6 +7,7 @@ import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
+import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
@@ -162,6 +163,35 @@ class ItemRenderingTest {
         stack.editMeta(m -> m.lore(List.of(Component.text("old"))));
         registry.update(stack, m -> {});
         assertEquals(2, stack.getItemMeta().lore().size());
+    }
+
+    @Test
+    void brokenToolShowsBrokenFirstAndItGoesWhenRepaired() {
+        boolean[] broken = {false};
+        registry.addRedrawer(new ItemRenderer(runes, registry::toolStats).withBrokenCheck((m, i) -> broken[0]));
+        registry.register(RuneItem.tool("broken_pick", Rarity.RARE, ToolKind.PICKAXE, "test_rune", ToolSpec.DEFAULT));
+        ItemStack stack = registry.create(registry.get("broken_pick"), 1);
+        assertEquals(false, firstIsBroken(stack));
+        broken[0] = true;
+        registry.redraw(stack);
+        assertEquals(true, firstIsBroken(stack));
+        broken[0] = false;
+        registry.redraw(stack);
+        assertEquals(false, firstIsBroken(stack));
+    }
+
+    @Test
+    void healthyOrNonGearItemsAreNeverBroken() {
+        registry.register(RuneItem.tool("healthy_pick", Rarity.RARE, ToolKind.PICKAXE, "test_rune", ToolSpec.DEFAULT));
+        ItemStack pick = registry.create(registry.get("healthy_pick"), 1);
+        assertEquals(false, BrokenToolListener.isBroken(pick.getItemMeta(), registry.get("healthy_pick")));
+        ItemStack thing = registry.create(registry.get("rare_thing"), 1);
+        assertEquals(false, BrokenToolListener.isBroken(thing.getItemMeta(), registry.get("rare_thing")));
+    }
+
+    private static boolean firstIsBroken(ItemStack stack) {
+        return stack.getItemMeta().lore().get(0) instanceof TranslatableComponent t
+                && t.key().equals("rune.item.lore.broken");
     }
 
     @Test

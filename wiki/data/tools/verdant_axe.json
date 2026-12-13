@@ -30,7 +30,13 @@
         "type": "item"
       },
       {
-        "count": 2,
+        "count": 1,
+        "id": "golden_sapling",
+        "name": "Golden Sapling",
+        "type": "item"
+      },
+      {
+        "count": 1,
         "id": "diamond_block",
         "type": "vanilla"
       },
@@ -41,7 +47,7 @@
       }
     ],
     "shape": [
-      "DDE",
+      "DSE",
       "PBP"
     ]
   },

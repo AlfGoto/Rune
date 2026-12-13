@@ -142,9 +142,9 @@ All axe-shaped, so they never clash with pickaxe recipes.
 | Orchard | 4 apples + 2 oak saplings + 1 iron ingot + Reinforced Handle |
 | Breeze | Copper Axe + 3 breeze rods + 1 diamond + Gem Setting |
 | Golden Bough | Orchard Axe + 2 gold blocks + 1 golden apple + Gem Setting |
-| Heartwood | Woodsman's Axe + 2 Abyssal Plates + 2 diamond blocks + 1 totem of undying |
+| Heartwood | Woodsman's Axe + 2 Abyssal Plates + 1 diamond block + 1 **Golden Log** + 1 totem of undying |
 | Tempest | Breeze Axe + 2 Abyssal Plates + 4 breeze rods + 2 diamond blocks (3×3 grid: 8 rods did not fit) |
-| Verdant | Golden Bough + 2 Abyssal Plates + 1 enchanted golden apple + 2 diamond blocks |
+| Verdant | Golden Bough + 2 Abyssal Plates + 1 enchanted golden apple + 1 diamond block + 1 **Golden Sapling** |
 | Elder Axe | Heartwood Axe + Legendary Core + 2 beacons + 2 netherite blocks + 1 creaking heart (Blueprint required). Mirrors the Briseroc: Heartwood Unbreaking 95% without its slowness, 40% chance to triple a log's drops, +20% mining speed, self-repair under leaves |
 
 ## Woodcutting Runes
@@ -168,6 +168,18 @@ Generic Mining Runes already fit axes: Efficiency, Unbreaking, Fortune (+1 log /
 **Boomerang build notes** (#87; `content.runes.BoomerangModule` + `gameplay.woodcutting.Boomerang`, config `runes.boomerang`: base 12, per-rank 4, max-rank 3; no cooldown): Epic, Active, axe only. The click looks along the player's view: the axe flies through air and leaves, and the first natural log in range is the target (a log placed by a player counts as a solid block: it stops the axe and nothing breaks). Any other solid block stops it. The log is broken at once as a normal tool break (`player.breakBlock`), so Treefeller on the same axe fells the tree, with full XP, Cache roll and durability. The flight is a display only (an item display of the held axe, 1.5 blocks per tick, out and back, caught within 1.5 blocks). **No cooldown** (decided after the first test: funnier): a click is ignored while the axe is in flight and works again as soon as it is caught (`fly` calls back when done). No log in range: nothing happens.
 
 **Great Fell build notes** (#87; `content.runes.GreatFellModule` + `TreeScan.scanForest`, config `runes.great_fell`: base 6, per-rank 3, max-rank 3 → radius 6 / 9 / 12; cooldown 60, cooldown-per-rank −20 → 60 / 40 / 20 s, shortened after the first test; `tree-cap` 200 blocks per tree; `max-blocks` 600 per use): Legendary, Active, axe only. Every natural log within the radius (a sphere around the player) starts a tree. Each tree is felled whole, from its lowest connected log, canopy included (same canopy rules as Treefeller), even where it reaches past the radius. Trees closest to the player go first, until `max-blocks` is reached. The blocks go through `BlockBreaker` (full XP, Cache roll, durability per block, stops when the axe is Broken). Felled Tree counts through the log scan. On use: a wood-break and a wither-break sound, sweep and leaf particles around the player, and a ring of cloud particles at the radius. No tree in range: the action bar says "No tree within N blocks" (`rune.feedback.great_fell_none`), no cooldown.
+
+## Finds (D13, built)
+Woodcutting Finds are **crafting ingredients only**: Paper items, so neither can be placed or planted. They give **no bonus XP** and no Cache roll. Chances in `config/finds.yml` (`golden_log`, `golden_sapling`), shared engine in `gameplay.finds`, module `content.finds.WoodcuttingFindsModule`.
+
+| Find (EN / FR) | Rarity | Source | Chance |
+|---|---|---|---|
+| Golden Log / Bûche dorée | Epic | Once per **Felled Tree** (placed logs never count) | 1/1000 |
+| Golden Sapling / Pousse dorée | Epic | **Leaves' drop table**: leaves broken by a player or decaying; bone-meal-grown leaves ×0.25, area breaks ×0.25, placed leaves never | 1/2000 |
+
+Textures: gold tint of the oak log and oak sapling (`tools/texture-gen/v3/finds.py`).
+
+**D15 (rare materials in axes):** Heartwood swaps 1 diamond block for a Golden Log; Verdant swaps 1 diamond block for a Golden Sapling. Both Finds are Epic, so they replace an equal-or-less-rare ingredient. Components unchanged. Other axes unchanged.
 
 ## Woodcutting armor: removed in 1.1 (D6)
 The 20 pieces (Lumberjack's, Feller's, Sylvan, Heartwood, and the 4 Legendary pieces with their Blueprints) and **Rhythm** (charges, Scale, action-bar feedback) are deleted. New armor comes as the rarity lines of D7 and D8 (`docs/rework-1.1.md`).

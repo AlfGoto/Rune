@@ -197,6 +197,8 @@ RUNES = {
         '.HXXXXD.', 'HX....XD', 'X......D', '........', '.h.h.h..', '.x.x.x..', '.x.x.x..', '.d.d.d..']),
     'bloom': ('Bloom', 'epic', 3, 'leaves_green', 'emerald', [
         '.x......', 'xhx..HX.', '.x.HXXD.', '..HXXD..', '....D..x', '....D.xh', '...DD..x', '........']),
+    'plow': ('Plow', 'uncommon', 4, 'dirt', 'wheat', [  # two furrows with sprouts
+        '........', '.HXXXXXD', '.DDDDDDD', '..hx....', '.HXXXXXD', '.DDDDDDD', '..hx....', '........']),
     'harvest_wave': ('Harvest Wave', 'legendary', 3, 'wheat', 'diamond', [
         '..hxxd..', '.h....d.', 'h..HX..d', 'x.HXXD.d', 'x..XDxxd', 'x...D..d', '.d....d.', '..dddd..']),
     # ---- General Player Runes (docs/player-runes.md); Swiftness and Double Jump move to Agility later
@@ -210,6 +212,10 @@ RUNES = {
         '........', 'HX..HX..', '.HX..HX.', '..XD..XD', '..XD..XD', '.XD..XD.', 'XD..XD..', '........']),
     'double_jump': ('Double Jump', 'epic', 1, 'feather', 'breeze', [
         '...HX...', '..HXXD..', '.HX..XD.', '...HX...', '..HXXD..', '.HX..XD.', '........', '.hxxxxd.']),
+    'ender_pocket': ('Ender Pocket', 'rare', 3, 'ender', 'diamond', [  # an ender chest with a latch
+        '........', '.HHHHHD.', 'HXXXXXXD', 'HXXhhXXD', 'HXXxxXXD', 'HXXXXXXD', '.DDDDDD.', '........']),
+    'life_sight': ('Life Sight', 'uncommon', 4, 'redstone', 'diamond', [  # an eye with a red pupil
+        '........', '..HHHH..', '.HXXXXD.', 'HXXhhXXD', 'HXXxxXXD', '.DXXXXD.', '..DDDD..', '........']),
     # Size Runes (#457): the same full-size grey player, a big arrow up (green) or down (red)
     'growth': ('Growth', 'common', 150, 'leaves_green', 'iron', [
         '.hx..HX.', '.xd.HXXD', 'hxxdHXXD', 'hxxd.XD.', 'hxxd.XD.', '.xd..XD.', '.xd..XD.', '........']),
@@ -223,8 +229,8 @@ GENERAL = ['recharge']  # Tool Runes with no Job
 WOODCUTTING = ['leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
                'treefeller', 'boomerang', 'great_fell']
 EXCAVATION = ['prospector', 'dig_dash', 'tunnel', 'great_dig']
-FARMING = ['replant', 'sweep', 'bloom', 'harvest_wave']
-PLAYER = ['vitality', 'aegis', 'protection', 'swiftness', 'double_jump', 'growth', 'shrink']
+FARMING = ['replant', 'sweep', 'bloom', 'plow', 'harvest_wave']
+PLAYER = ['vitality', 'aegis', 'protection', 'swiftness', 'double_jump', 'growth', 'shrink', 'ender_pocket', 'life_sight']
 
 
 def _ramp_key(prim, sec):
@@ -258,6 +264,14 @@ VARIANTS = {
     'protection': {'fire_protection': 'flame', 'blast_protection': 'redstone', 'projectile_protection': 'flint',
                    'feather_falling': 'breeze'},
 }
+
+
+# a variant whose Rarity differs from its family's (stone = Rarity): Feather Falling is Rare (D18)
+VARIANT_RARITY = {'feather_falling': 'rare'}
+
+
+def variant_rarity(rid, variant=None):
+    return VARIANT_RARITY.get(variant, RUNES[rid][1])
 
 
 def socket(rid, mat):
@@ -312,7 +326,7 @@ def numeral(n, maxed=False):
 # -- composition ----------------------------------------------------------------
 def compose(rid, rank=None, variant=None):
     name, rarity, max_rank = RUNES[rid][:3]
-    p = animated_base(rarity).copy()
+    p = animated_base(variant_rarity(rid, variant)).copy()
     p.blit(logo(rid))
     if variant:
         p.blit(socket(rid, VARIANTS[rid][variant]))

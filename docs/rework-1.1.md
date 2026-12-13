@@ -41,7 +41,7 @@ Numbers are the line numbers of Alfred's list.
 - ✅ **8. Boomerang on pickaxe and shovel too** (→ D20), with Ranks for range (5 / 6 / 8 / 10, then +2 per Rank, no Max Rank). Never mines a block the tool could not harvest. Later: combo with Multishot (Archery).
 - ✅ **9. One Replant Rune** (→ D21) for trees and crops, taking saplings and seeds from the inventory (always the right ones).
 - ✅ **10. Ender chest size Player Rune** (→ D28); shrinking drops the items of the lost slots. Maybe hard.
-- ✅ **12. Health bar Rune** (→ D29): see mob/player health above their head.
+- ✅ **12. Health bar Rune** (→ D29): see mob/player health above their head. ***(built)***
 - ✅ **15. Rune versions of every vanilla enchantment** (what is missing?). → D17, D18 (tools and armor covered; weapon enchantments come with their Jobs)
 - ✅ **31. Allay Runes** (→ D34…): one Allay follows the player and takes the effects of all its Runes (damage around it, mines ores…). Player Runes and Tool Runes (bow: shoots where you shoot; sword: carries your sword). Max 10 blocks away, follows across dimensions, can never be duplicated. Own Rune look. Each Job can unlock Allay Runes.
 - 🔜 **14. Sword Runes** (with the sword Job): a sword planted on the ground that hits an area; damage, attack speed, crit Runes.
@@ -150,19 +150,20 @@ Numbers are the line numbers of Alfred's list.
 - A Find never gives a Cache roll.
 - (2026-12-13) The Excavation bonus XP existed but was **off** in `config/finds.yml`: Alfred confirmed it must be **on**.
 
-### D12. Farming Finds = golden seeds (Q10, 2026-12-12)
+### D12. Farming Finds = golden seeds (Q10, 2026-12-12) ***(built)***
 - For now, **each seed crop** has one Find: a **golden seed** that cannot be planted (wheat, beetroot, pumpkin, melon, torchflower, pitcher). It is a rare crafting ingredient.
 - Other crops (carrot, potato, berries…) get their Find later.
 - **Really rare: about 1/1000 per Harvest or rarer** (exact chances = small decision, tune in config).
 - Mirrors Woodcutting's Golden Sapling.
 
-### D13. Woodcutting Finds: Golden Log and Golden Sapling (Q11, 2026-12-12)
+### D13. Woodcutting Finds: Golden Log and Golden Sapling (Q11, 2026-12-12) ***(built)***
 - **Golden Log**: rolls once per **Felled Tree** (placed logs never count, so it can't be farmed).
 - **Golden Sapling**: in the **leaves' drop table**, so it can drop when leaves are broken or decay. Bone-meal-grown leaves roll at ×0.25 (same rule as everything grown by bone meal).
 - Both are crafting ingredients only: neither can be placed or planted.
 - **Really rare for both** (about 1/1000 or rarer; exact chances = small decision).
 
 ### D14. Tungsten becomes a real ore (Q12, 2026-12-12)
+- **Part 1 built:** raw tungsten, ingot, block, smelting and the ore drop. **Part 2 (world generation) is open.**
 - The texture is **deepslate** (deepslate iron ore with steel-blue spots), so tungsten **generates below Y −40 only, really really rare** (exact vein size and count = small decision).
 - One ore only (the existing deepslate one, note 20). No stone version.
 - Chain: ore → **raw tungsten** (drop) → smelt → **tungsten ingot** → 9 ingots = **tungsten block**.
@@ -170,12 +171,13 @@ Numbers are the line numbers of Alfred's list.
 - Used in the high Rarities of the **Bulwark** line (tank).
 - Replaces "test ore, no world generation" in `docs/jobs/mining.md` (Tungsten ore).
 
-### D15. Rare materials in existing tools (Q13, 2026-12-12)
+### D15. Rare materials in existing tools (Q13, 2026-12-12) ***(built for the axes)***
 - Surviving Rune Tool recipes can use rare materials, **only of their own Job** (a pickaxe uses tungsten, an axe a Golden Log or Golden Sapling, a hoe golden seeds, a shovel Finds).
 - A rare material **replaces** an ingredient that is **as rare or less rare** (e.g. a diamond), it is never just added on top.
 - Which recipes: small decision for agents (mostly Epic and Legendary). Components stay unchanged.
+- **Pickaxes done:** Obsidian, Tunneler, Ender: 2 diamond blocks → 2 tungsten blocks (Epic = Epic). Redstone, Geode, Briseroc, Worldheart unchanged (no equal-or-less-rare ingredient to swap).
 
-### D16. Resistance Runes move to armor (Q14, 2026-12-12)
+### D16. Resistance Runes move to armor (Q14, 2026-12-12) ***(built)***
 - The 4 Resistances (Fire, Blast, Projectile, Fall) become **Armor Runes**: no longer `PLAYER`.
 - Fire, Blast, Projectile fit **every armor piece**. Fall (Feather Falling) fits **boots only**, like vanilla.
 - Stacking across pieces, still clamped to 80% per damage type.
@@ -191,12 +193,12 @@ Numbers are the line numbers of Alfred's list.
 | Rune | Fits | Rarity |
 |---|---|---|
 | Protection | any armor piece | Common |
-| Fire / Blast / Projectile Protection | any armor piece | Uncommon |
+| Fire / Blast / Projectile Protection *(built)* | any armor piece | Uncommon |
 | Unbreaking (existing, tools) | + every armor piece | Uncommon |
 | Respiration | helmet | Uncommon |
 | Aqua Affinity | helmet | Uncommon (on/off, 1 Rank) |
 | Soul Speed | boots | Uncommon |
-| Feather Falling | boots | Rare |
+| Feather Falling *(built)* | boots | Rare |
 | Thorns | any armor piece | Rare |
 | Depth Strider | boots | Rare |
 | Swift Sneak | leggings | Rare |
@@ -243,7 +245,7 @@ Numbers are the line numbers of Alfred's list.
 - While in Worm Form the player is **invisible**, with a **brown block trail and dirt particles** where they move (fake blocks sent to players, never placed in the world).
 - **No attacking and no mining** while in Worm Form: it is a travel and escape mode only.
 
-### D26. Plow Rune (Q22, 2026-12-12)
+### D26. Plow Rune (Q22, 2026-12-12) ***(built)***
 - **Plow** (FR: Labour): hoe, **Uncommon**, Active, **Max Rank 4**. Right-click tills every dirt / grass block (what a hoe can till) in a square around the targeted block, **same height only**.
 - Area: 3×3 → 5×5 → 7×7 → 9×9. **Cooldown fixed and short (~3 s)**, it does not grow with Rank.
 - Follows "sneaking = plain tool" (no fire while sneaking).
@@ -261,8 +263,8 @@ Numbers are the line numbers of Alfred's list.
 - **The Rune cannot be removed or lowered while the rows it would remove hold items**: the Rune menu refuses with a message ("Empty your ender chest's extra rows first"). Nothing is ever dropped or lost.
 - Name: small decision.
 
-### D29. Health bar Rune (Q25, 2026-12-12)
-- Player Rune, **Uncommon**. Shows a small health line (e.g. `❤ 14 / 20`) above **hostile mobs and players** only (no animals or villagers).
+### D29. Health bar Rune (Q25, 2026-12-12) ***(built: Life Sight)***
+- Player Rune, **Uncommon**. Shows a small health line (e.g. `❤ 14`) above **hostile mobs and players** only (no animals or villagers).
 - **Only the wearer sees it** (per-player display, not the vanilla scoreboard).
 - **Rank = range:** 8 / 16 / 24 / 32 blocks, Max Rank 4. Name: small decision.
 
@@ -289,6 +291,7 @@ Numbers are the line numbers of Alfred's list.
 - **Danger Level** = one number for a spot: distance from the world spawn, × the dimension's curve (Nether steeper, End = Overworld), + a night bonus in the Overworld (not underground). Every mob boost reads it.
 - **Mob stats** grow with it (D32 caps). **New mob types unlock by Danger Level**, one list per dimension: near spawn = vanilla only; farther = some pillagers; very far = vindicators, evokers, ravagers… The table (mob → minimum Danger Level, dimension) lives in config; values = small decision.
 - Admin/test command `/rune danger`: shows the Danger Level where you stand.
+- **Danger is everywhere** (Alfred): flat **base** Danger Level, never changes with the player: 5 in the Overworld and End, 20 in the Nether (keeps Nether ≥ 2x Overworld at night everywhere). A new player at spawn must play safe for the first hour. See `docs/danger.md`.
 
 ### D34. The Allay is in 1.1 (Q30, 2026-12-12) ***(partly built: Allay service only)***
 - **Full Allay system + a first batch of Allay Runes for the 4 current Jobs** (and general ones) in 1.1.
@@ -323,7 +326,7 @@ Numbers are the line numbers of Alfred's list.
 - Allay Runes have their own Rune look (different from other Runes) so they are easy to spot.
 - From Alfred's list: the Allay stays within 10 blocks (except during an action, D35), follows the player across dimensions, and can never be duplicated, captured or killed for loot.
 
-### D37. The Allay's work counts as the player's (Q33, 2026-12-12) ***(partly built: Allay service only, no Allay work yet)***
+### D37. The Allay's work counts as the player's (Q33, 2026-12-12) ***(built: the Allay action + `Options.ALLAY` breaks, with Allay Miner; other Allay Runes follow)***
 - A block the Allay breaks (Pickaxe Bird, Digger, Harvester…) counts **as the player's**: full Job XP, Cache roll, Mastery for the tool the Rune sits on, and that tool's Fortune / Smelt. Finds roll at **×0.25** (like area effects). **No durability** cost.
 - Only natural blocks: placed blocks give 0, as everywhere. Gardener growth counts as bone meal (×0.25).
 
@@ -343,9 +346,9 @@ Numbers are the line numbers of Alfred's list.
 
 ### D41. Polish items decided as Alfred wrote them (2026-12-12)
 - **27, 30:** answered (facts above). Fallen sand giving 0 XP is the #324 rule, not a bug.
-- **29:** a Broken item shows **Broken on the first line** of its tooltip.
+- **29** *(built)*: a Broken item shows **Broken on the first line** of its tooltip (red). `ItemRenderer` adds it; redrawn when the tool breaks and on the anvil result.
 - **34:** shorter tooltips: no "Right-click to use", no repetition, concise texts; **remove Rune slots and Capacity from Rune Tool and Rune Armor tooltips** (they show in the loadout menu). Keep every text within its width.
-- **25:** test items and test recipes never show in the recipe book.
+- **25** *(partly built: recipes and Runes only; items and Blueprints not yet)*: test items and test recipes never show in the recipe book.
   - One shared rule: `TestContent.isTest(id)` (an id starting with `test_`) for Runes, items, recipes and Blueprints.
   - **"Has a drop source" = "not a test Rune"** today: every other Rune is in the Cache and Quest pools by Rarity. `RuneRegistry.obtainable()` is the one place to change if a Rune without a drop source appears.
   - **Test armor** (`test_helmet`, `test_chestplate`, `test_leggings`, `test_boots`; Common) exists only to test armor Runes. Hidden like every `test_` id.

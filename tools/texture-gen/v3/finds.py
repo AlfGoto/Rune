@@ -1,9 +1,9 @@
-"""Excavation Finds: 9 hand-drawn 16x16 item icons (minecraft:item/generated, no rarity border).
+"""Finds (Excavation + the 2 Woodcutting ones, tinted from vanilla): 9 hand-drawn 16x16 item icons (minecraft:item/generated, no rarity border).
 
 Each icon is a fill drawn on a 16x16 grid with ramp letters; the 1px outline is added automatically
 (8-neighbour) so shapes stay clean on diagonals. Ramps come from palettes.py (vanilla samples)."""
 import math
-from pix import Pix, darken, hx
+from pix import Pix, darken, hx, block
 from palettes import R
 
 
@@ -262,8 +262,51 @@ def crystallized_soul():
     return p
 
 
+def golden(vanilla_name):
+    """Golden seed: the vanilla seed texture, tinted onto the gold ramp (no new shape, no hand drawing)."""
+    def draw():
+        from pix import item
+        g = R('gold')
+        return Pix(img=item(vanilla_name)).tint_ranked([g[0], g[1], g[2], g[3]])
+    return draw
+
+
+def golden_log():
+    """The oak log, tinted gold: bark body + a lighter end face on top (docs/jobs/woodcutting.md, Finds)."""
+    g = R('gold')
+    bark = Pix(img=block('oak_log').crop((3, 0, 13, 16))).tint_ranked(g)
+    p = Pix()
+    p.blit(bark.__class__(img=bark.im.crop((0, 0, 10, 11))), 3, 4)  # body
+    top = Pix(img=block('oak_log_top').crop((3, 3, 13, 9))).tint_ranked(g)
+    for y in range(6):  # an ellipse end face
+        for x in range(10):
+            dx, dy = (x - 4.5) / 5.0, (y - 2.5) / 3.0
+            if dx * dx + dy * dy <= 1.0:
+                p.set(x + 3, y + 1, top.get(x, y))
+    for y in range(11):  # round the bottom edge of the body
+        for x in range(10):
+            dx, dy = (x - 4.5) / 5.0, (y - 5.0) / 3.5
+            if y > 5 and dx * dx + dy * dy > 1.0:
+                p.set(x + 3, y + 4, (0, 0, 0, 0))
+    return outline_all(p, darken(g[0], 0.55))
+
+
+def golden_sapling():
+    """The oak sapling, tinted gold."""
+    g = R('gold')
+    p = Pix(img=block('oak_sapling')).tint_ranked(g)
+    return outline_all(p, darken(g[0], 0.55))
+
+
 FINDS = {
     'ancient_bone': ancient_bone, 'seashell': seashell, 'raw_nugget': raw_nugget, 'truffle': truffle,
     'amber': amber, 'fulgurite': fulgurite, 'frost_crystal': frost_crystal, 'fossil': fossil,
-    'crystallized_soul': crystallized_soul,
+    'crystallized_soul': crystallized_soul, 'golden_log': golden_log, 'golden_sapling': golden_sapling,
+    # Farming Finds (D12): the golden seeds, a gold tint of each vanilla seed
+    'golden_wheat_seeds': golden('wheat_seeds'),
+    'golden_beetroot_seeds': golden('beetroot_seeds'),
+    'golden_pumpkin_seeds': golden('pumpkin_seeds'),
+    'golden_melon_seeds': golden('melon_seeds'),
+    'golden_torchflower_seeds': golden('torchflower_seeds'),
+    'golden_pitcher_pod': golden('pitcher_pod'),
 }

@@ -13,6 +13,8 @@ public final class PlayerRuneIds {
     public static final String BLAST_PROTECTION = "blast_protection";
     public static final String PROJECTILE_PROTECTION = "projectile_protection";
     public static final String FEATHER_FALLING = "feather_falling";
+    public static final String ENDER_POCKET = "ender_pocket";
+    public static final String LIFE_SIGHT = "life_sight";
 
     private PlayerRuneIds() {}
 }
