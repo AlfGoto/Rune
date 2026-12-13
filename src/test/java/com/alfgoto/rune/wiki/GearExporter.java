@@ -219,8 +219,8 @@ public final class GearExporter implements WikiExporter {
             }
             JsonObject trait = new JsonObject();
             trait.addProperty("id", traitId);
-            trait.addProperty("name", context.text("rune.trait." + traitId, traitId));
-            String key = "rune.trait." + traitId + ".desc";
+            trait.addProperty("name", traitId);
+            String key = "rune.trait." + traitId;
             if (context.english().has(key)) {
                 trait.addProperty("description", fill(traitId, context.english().get(key).getAsString(), values));
             }

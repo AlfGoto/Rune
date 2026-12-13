@@ -130,8 +130,6 @@ public final class ItemRenderer implements ItemRedrawer {
         if (s.toughness() > 0) {
             lore.add(stat("rune.item.lore.toughness", "Toughness: %s", Component.text(s.toughness())));
         }
-        lore.add(stat("rune.item.lore.slots", "Rune slots: %s", Component.text(s.slots())));
-        lore.add(stat("rune.item.lore.capacity", "Capacity: %s", Component.text(s.capacity())));
         s.trait().ifPresent(trait -> lore.addAll(traitLines(
                 trait, item.armorSpec().map(ArmorSpec::traitValues).orElse(Map.of()))));
         return lore;
@@ -154,27 +152,6 @@ public final class ItemRenderer implements ItemRedrawer {
                 "rune.item.lore.harvest_tier",
                 "Harvest Tier: %s",
                 Text.translatable(s.tier().translationKey(), capitalise(s.tier().id()))));
-        lore.add(stat("rune.item.lore.slots", "Rune slots: %s", Component.text(s.slots())));
-        lore.add(stat(
-                "rune.item.lore.capacity",
-                "Capacity: %s",
-                Component.text(mastery.map(MasteryStatus::capacity).orElse(s.capacity()))));
-        mastery.ifPresent(m -> {
-            if (m.maxed()) {
-                lore.add(stat("rune.item.lore.mastery_max", "Mastery: +%s Capacity (max)", Component.text(m.bonus())));
-                return;
-            }
-            lore.add(stat(
-                    "rune.item.lore.mastery",
-                    "Mastery: +%s / +%s Capacity",
-                    Component.text(m.bonus()),
-                    Component.text(m.maxBonus())));
-            lore.add(stat(
-                    "rune.item.lore.mastery_next",
-                    "Next +1 Capacity: %s / %s",
-                    Component.text(m.towardsNext()),
-                    Component.text(m.perCapacity())));
-        });
         s.trait().ifPresent(trait -> lore.addAll(traitLines(
                 trait, item.toolSpec().map(ToolSpec::traitValues).orElse(Map.of()))));
         return lore;
@@ -203,11 +180,6 @@ public final class ItemRenderer implements ItemRedrawer {
         if (!description.isEmpty()) {
             lore.addAll(description);
             lore.add(Component.empty());
-        }
-        if (rune.isActive()) {
-            lore.add(Text.translatable("rune.item.lore.active_use", "Right-click to use")
-                    .color(NamedTextColor.GOLD)
-                    .decoration(TextDecoration.ITALIC, false));
         }
         if (rune.maxRank().isPresent() && rank >= rune.maxRank().getAsInt()) {
             lore.add(Text.translatable("rune.item.lore.max_rank", "Max Rank")
@@ -290,23 +262,9 @@ public final class ItemRenderer implements ItemRedrawer {
         return out;
     }
 
-    /**
-     * The Trait line of a tool or armor piece, wrapped (one single line if it has no wrapped text), then the
-     * Trait description ({@code rune.trait.<id>.desc}) filled with {@code values}, right under it.
-     */
+    /** The Trait text of a tool or armor piece ({@code rune.trait.<id>}) filled with {@code values}, wrapped. */
     private static List<Component> traitLines(String trait, Map<String, Double> values) {
-        List<Component> lines = new ArrayList<>();
-        Optional<LoreLines.Wrapped> found = LoreLines.find("rune.item.lore.trait." + trait);
-        if (found.isPresent()) {
-            lines.addAll(wrappedLines(found.get(), List.of()));
-        } else {
-            lines.add(stat(
-                    "rune.item.lore.trait",
-                    "Trait: %s",
-                    Text.translatable(Text.key("trait", trait), capitalise(trait.replace('_', ' ')))));
-        }
-        lines.addAll(describe("rune.trait." + trait + ".desc", values));
-        return lines;
+        return describe("rune.trait." + trait, values);
     }
 
     private static Component gray(Component component) {

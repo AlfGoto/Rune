@@ -348,7 +348,7 @@ Numbers are the line numbers of Alfred's list.
 ### D41. Polish items decided as Alfred wrote them (2026-12-12)
 - **27, 30:** answered (facts above). Fallen sand giving 0 XP is the #324 rule, not a bug.
 - **29** *(built)*: a Broken item shows **Broken on the first line** of its tooltip (red). `ItemRenderer` adds it; redrawn when the tool breaks and on the anvil result.
-- **34:** shorter tooltips: no "Right-click to use", no repetition, concise texts; **remove Rune slots and Capacity from Rune Tool and Rune Armor tooltips** (they show in the loadout menu). Keep every text within its width.
+- **34** *(built)*: shorter tooltips: no "Right-click to use", no repetition, concise texts; **remove Rune slots and Capacity from Rune Tool and Rune Armor tooltips** (they show in the loadout menu). Keep every text within its width.
 - **25** *(partly built: recipes and Runes only; items and Blueprints not yet)*: test items and test recipes never show in the recipe book.
   - One shared rule: `TestContent.isTest(id)` (an id starting with `test_`) for Runes, items, recipes and Blueprints.
   - **"Has a drop source" = "not a test Rune"** today: every other Rune is in the Cache and Quest pools by Rarity. `RuneRegistry.obtainable()` is the one place to change if a Rune without a drop source appears.
