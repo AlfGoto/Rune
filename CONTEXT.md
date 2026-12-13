@@ -159,7 +159,7 @@ _Avoid_: Job armor, armor set (for a line)
 
 **Blueprint** — An item that unlocks the recipe for a craftable Legendary Rune Tool or Rune Armor piece (not a Relic). Each Blueprint has its own source: a guaranteed Job Level milestone, structure chests, a vault, or a Quest reward. The player right-clicks it to use it: the recipe is unlocked for good and the Blueprint is consumed. Its id is its recipe's id. It looks like a parchment sheet with an ink drawing of the item it unlocks.
 
-**Broken** — State of a Rune Tool at 0 durability: unusable but keeps its Runes. Repaired at an anvil. Repair Runes (Mending, Renewal) never repair a Broken item.
+**Broken** — State of a Rune Tool or Rune Armor piece at 0 durability: unusable but keeps its Runes. Repaired at an anvil. Repair Runes (Mending, Renewal) never repair a Broken item.
 
 **Repair Kit** (FR: Kit de réparation) — The item that repairs Rune Tools and Rune Armor at the anvil, in place of the vanilla repair material: each Repair Kit restores a share of max durability, for a small fixed vanilla XP cost that never grows (no "Too Expensive!"). Crafted from materials of several Jobs (a diamond, an Amber, a golden carrot, pale oak logs) and found in Rune Caches. The vanilla repair material (planks, leather) only repairs Common Rune gear.
 
