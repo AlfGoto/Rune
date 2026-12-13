@@ -110,7 +110,10 @@ public final class AllayMinerModule implements RuneModule {
         });
     }
 
-    /** One trip for one ore. True when the Allay left (the cooldown starts). */
+    /**
+     * One trip for one ore. True when a scan ran (the Allay left, or no ore was found): the cooldown starts.
+     * False when nothing was scanned (no tool, no Allay, Allay busy): retry at the next check.
+     */
     private static boolean beat(
             Player player,
             ActiveEffects effects,
@@ -133,7 +136,8 @@ public final class AllayMinerModule implements RuneModule {
         }
         Optional<Block> picked = AllayMinerPicks.nearest(candidates, block -> distanceSquared(block, center));
         if (picked.isEmpty()) {
-            return false;
+            // Nothing found: still a full scan, so the cooldown starts (no scan every check).
+            return true;
         }
         Block ore = picked.get();
         Location spot = airNextTo(ore);
