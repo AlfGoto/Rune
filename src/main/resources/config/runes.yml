@@ -74,7 +74,7 @@ runes:
     radius: 8
     scan-cap: 3000
   # Allay Guardian (Allay Rune, player or armor): every interval-ticks (30 = 1.5 s) the Allay zaps Rank hostile
-  # mobs (1 / 2 / 3 / 4 / 5) within radius blocks of it, damage each (6 = 3 hearts), as you. Never players or
+  # mobs (1 / 2 / 3 / 4 / 5) within radius blocks of it, damage each (12 = 6 hearts), as you. Never players or
   # passive mobs.
   allay_guardian:
     base: 1
@@ -82,7 +82,7 @@ runes:
     max-rank: 5
     interval-ticks: 30
     radius: 10
-    damage: 6
+    damage: 12
   # Veinminer: the most blocks one mining breaks (the first included). Rank 1 = base, then times ratio each
   # Rank: 8 / 16 / 32.
   veinminer:

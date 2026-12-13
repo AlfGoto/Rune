@@ -94,11 +94,11 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 ## Allay Guardian (D35)
 
 - Epic, fits the player and every armor piece. Rank 1-5 = **Rank mobs per volley**. Config `runes.allay_guardian`.
-- Every `interval-ticks` (30 = 1.5 s, via `Heartbeat`), the Allay zaps the Rank nearest **hostile mobs** within `radius` (10) of **it**, `damage` (6 = 3 hearts) each, as the player. Never players or passive mobs.
+- Every `interval-ticks` (30 = 1.5 s, via `Heartbeat`), the Allay zaps the Rank nearest **hostile mobs** within `radius` (10) of **it**, `damage` (12 = 6 hearts) each, as the player. Never players or passive mobs.
 - **One volley per copy** (player socket and each armor piece), each with its own Rank: Zap does not add up. Heartbeat phase 10.
 - Targets are inside a true sphere of `radius`, not a box.
 - It zaps from where it is (no trip). Needs the Allay to exist.
 - Look: `allay_guardian` preset in `EffectPresets`: a line of electric sparks and end-rod points from the Allay to each mob, a crackle and a burst on the mob.
 - Targets come from `ZapTargets` (`gameplay.zap`): built here because no Zap code existed yet. The Zap Armor Rune (D19) should reuse it.
-- Small decisions: Epic, radius 10, damage 6, 30 ticks, 5 Ranks (strong, D35: raise if weak).
+- Small decisions: Epic, radius 10, damage 12 (doubled from 6 on Alfred's request), 30 ticks, 5 Ranks (strong, D35: raise if weak).
 - **Missing:** its own item texture (shows the Ore Sense model, like Allay Miner).
