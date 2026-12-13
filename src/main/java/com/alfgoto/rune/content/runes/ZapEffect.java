@@ -14,7 +14,7 @@ import org.bukkit.inventory.EquipmentSlot;
  * Zap (D19): one zap per armor piece per second, each with its own Rank. The four armor slots are four
  * Heartbeat subscriptions, {@link #PHASE_STEP} ticks apart. Not a Bukkit listener: the Heartbeat calls it.
  */
-final class ZapListener {
+final class ZapEffect {
 
     static final int CYCLE_TICKS = 20;
     static final int PHASE_STEP = 5;
@@ -22,7 +22,7 @@ final class ZapListener {
     private final double range;
     private final double damagePerRank;
 
-    ZapListener(double range, double damagePerRank) {
+    ZapEffect(double range, double damagePerRank) {
         this.range = range;
         this.damagePerRank = damagePerRank;
     }

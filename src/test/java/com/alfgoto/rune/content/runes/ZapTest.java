@@ -14,13 +14,13 @@ class ZapTest {
 
     @Test
     void piecesZapFiveTicksApart() {
-        List<Integer> phases = ActiveEffects.ARMOR_SLOTS.stream().map(ZapListener::phase).toList();
+        List<Integer> phases = ActiveEffects.ARMOR_SLOTS.stream().map(ZapEffect::phase).toList();
         assertEquals(List.of(0, 5, 10, 15), phases);
     }
 
     @Test
     void handIsNotAnArmorSlot() {
-        assertThrows(IllegalArgumentException.class, () -> ZapListener.phase(EquipmentSlot.HAND));
+        assertThrows(IllegalArgumentException.class, () -> ZapEffect.phase(EquipmentSlot.HAND));
     }
 
     @Test

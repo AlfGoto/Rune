@@ -39,13 +39,13 @@ public final class ZapModule implements RuneModule {
         if (registered.isEmpty()) {
             return;
         }
-        var zap = new ZapListener(
+        var zap = new ZapEffect(
                 config.runeNumber(ID, "range").orElseThrow(),
                 config.runeNumber(ID, "damage-per-rank").orElseThrow());
         var heartbeat = ctx.get(Heartbeat.class);
         for (var slot : ActiveEffects.ARMOR_SLOTS) {
             heartbeat.every(
-                    ZapListener.CYCLE_TICKS, ZapListener.phase(slot), (player, effects) -> zap.zap(player, effects, slot));
+                    ZapEffect.CYCLE_TICKS, ZapEffect.phase(slot), (player, effects) -> zap.zap(player, effects, slot));
         }
     }
 }
