@@ -34,7 +34,7 @@ Visuals show what Gameplay does. Gameplay never depends on Visuals (ADR 0003).
     - Sweep: sweep and crop sounds, slashes and green sparkles over the square.
     - Cascade: bamboo sound, puff at the broken block, sparkles on up to 6 blocks of the column.
     - Leaf Fall: leaf-break sound, leaf debris around the log.
-  - **Gear Trait feedback (1.1)**: `sandworm`, `rift`, `tunneler`, `starbreaker`, `tidecarver`, `timberfall`, `gourd_vein`, `ore_pull`, `warden_sonar`. Each Trait fires one `EffectUsedEvent` per use, before the blocks change (skipped when nothing is affected or the player sneaks). Ore Pull fires only when ores are pulled.
+  - **Gear Trait feedback (1.1)**: `sandworm`, `rift`, `tunneler`, `starbreaker`, `tidecarver`, `timberfall`, `gourd_vein`, `ore_pull`, `warden_sonar`. Each Trait fires one `EffectUsedEvent` per use, before the blocks change (skipped when nothing is affected; mining Traits also skip when the player sneaks). Ore Pull fires only when ores are pulled.
     - Sandworm, Rift, Tunneler, Starbreaker: gravel and explosion sounds, cloud and debris at the first block, crit sparks on up to 12 blocks along the tunnel. Rift and Starbreaker (the big ones) are lower and bigger.
     - Tidecarver: splash and gravel sounds, bubbles and debris, a ring of splash at the sphere edge.
     - Timberfall: deep wood crack and block-break sound, sweep, green sparkles on up to 16 blocks.

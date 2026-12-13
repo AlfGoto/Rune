@@ -64,11 +64,12 @@ final class TimberfallListener implements Listener {
         Set<Block> tree = new LinkedHashSet<>(scan.scan(origin, cap - 1));
         tree.addAll(scan.scanTree(origin, cap - 1));
         tree.remove(origin);
-        if (!tree.isEmpty() && !BlockBreaker.isSingleBlock(event.player())) {
+        List<Block> blocks = List.copyOf(tree);
+        if (!blocks.isEmpty() && !BlockBreaker.isSingleBlock(event.player())) {
             EffectUsedEvent.fire(event.player(), RelicTraits.TIMBERFALL,
-                    origin.getLocation().add(0.5, 0.5, 0.5), List.copyOf(tree), 0);
+                    origin.getLocation().add(0.5, 0.5, 0.5), blocks, 0);
         }
         multiBreak.breakAll(
-                event.player(), List.copyOf(tree));
+                event.player(), blocks);
     }
 }
