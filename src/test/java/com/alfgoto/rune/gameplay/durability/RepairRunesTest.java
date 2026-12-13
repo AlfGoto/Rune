@@ -44,7 +44,6 @@ class RepairRunesTest {
         runes = plugin.context().get(RuneRegistry.class);
         loadout = plugin.context().get(ToolLoadout.class);
         repair = new RepairRunes(
-                plugin,
                 loadout,
                 plugin.context().get(com.alfgoto.rune.gameplay.items.BrokenToolListener.class));
     }

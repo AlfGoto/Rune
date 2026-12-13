@@ -6,6 +6,8 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.excavation.BrushXpListener;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
+import com.alfgoto.rune.gameplay.runes.Heartbeat;
+import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 
@@ -17,7 +19,7 @@ public final class ExcavationBrushModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(CoreJobsModule.class);
+        return Set.of(CoreJobsModule.class, HeartbeatModule.class);
     }
 
     @Override
@@ -33,6 +35,6 @@ public final class ExcavationBrushModule implements RuneModule {
                 ctx.get(JobRegistry.class).registry().get("excavation"),
                 xp);
         ctx.listen(listener);
-        listener.start();
+        listener.start(ctx.get(Heartbeat.class));
     }
 }

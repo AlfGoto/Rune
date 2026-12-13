@@ -5,6 +5,7 @@ import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
+import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -19,6 +20,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
@@ -54,9 +56,16 @@ public final class BrushXpListener implements Listener {
         this.xp = xp;
     }
 
-    /** Starts the repeating check. */
-    public void start() {
-        plugin.getServer().getScheduler().runTaskTimer(plugin, this::check, CHECK_TICKS, CHECK_TICKS);
+    /** Subscribes the repeating check. */
+    public void start(Heartbeat heartbeat) {
+        heartbeat.every((int) CHECK_TICKS, (player, effects) -> check(player));
+    }
+
+    /** A player who leaves is checked a last time, then forgotten: no Heartbeat beat will reach them again. */
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        check(event.getPlayer());
+        pending.values().removeIf(entry -> entry.player().equals(event.getPlayer().getUniqueId()));
     }
 
     static boolean isSuspicious(Material material) {
@@ -94,11 +103,14 @@ public final class BrushXpListener implements Listener {
         pending.put(block, new Pending(event.getPlayer().getUniqueId(), block, block.getType(), now, brush.clone()));
     }
 
-    void check() {
+    void check(Player owner) {
         long now = plugin.getServer().getCurrentTick();
         Iterator<Pending> it = pending.values().iterator();
         while (it.hasNext()) {
             Pending entry = it.next();
+            if (!entry.player().equals(owner.getUniqueId())) {
+                continue;
+            }
             Material type = entry.block().getType();
             if (type == entry.before() && now - entry.startedAt() <= WINDOW_TICKS) {
                 continue; // still being brushed

@@ -105,11 +105,15 @@ Each finding: **what · where · why · proposal · effort · unblocks**.
 - **Proposal:** one `CooldownService` (player, key): `start(seconds)` applies Recharge from F4, `startAfter(effectEnd)`, `remaining()`. The action bar moves to Feedback (Visuals listens to an event).
 - **Effort:** S. **Unblocks:** D5, D24, D26.
 
-### F9. ~15 separate repeating tasks
+### F9. ~15 separate repeating tasks (DONE: every per-player timer runs on `Heartbeat`; `Boomerang`, the `BlockBreaker` queue and `CustomBlockVisuals` are not per player and keep their own task)
 - **What:** `HeldTraits` (2 ticks), `PlayerRunes` ×3 (2 ticks), `Durability` ×2, `RepairRunes`, `Detection` sonar, `ForestGuard`, `GazeFreeze`, `LeafRepair`, `BrushXp`, `Dowser`, `VerdantHeart`, `RelicParticles`, `CustomBlockVisuals`. Each loops online players and reads their items.
 - **Why:** Zap needs **phase offsets** (4 pieces = one zap every 5 ticks, D19). Allay acts every 5 s (D35). Health bars update (D29). Gardener (D35).
 - **Proposal:** `Heartbeat` service: `every(ticks, phase, (player, effects) -> …)`, one Bukkit task, reads the F4 snapshot. Zap = 4 subscriptions with phases 0/5/10/15. Migrate old timers when touched.
 - **Effort:** S–M. **Unblocks:** D19, D29, D35, D36.
+- **Small decisions (built):**
+  - Dowser: the shared `seconds` counter is `server tick / 20`.
+  - Brush XP: checked per player (only that player's pending blocks). A quitting player is checked once, then forgotten. A brush that finishes as the player quits still counts for Cache and Quests (the player is still online, so `JobActionEvent` fires). Before, only Job XP was paid.
+  - Gaze Freeze: freezes are tracked per player. A mob moves again when nobody looks at it. A quitting player releases theirs.
 
 ### F10. Per-player displays live in Visuals, but 1.1 gameplay needs them
 - **What:** `visuals.reveal.BlockReveal` already spawns hidden `BlockDisplay`s shown to one player, with cleanup. It is a Visuals service.
