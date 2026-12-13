@@ -4,6 +4,7 @@ import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.trees.TreeScan;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
@@ -59,6 +60,9 @@ final class TreefellerListener implements Listener {
             return;
         }
         List<Block> tree = scan.scanTree(origin, cap - 1);
+        if (!tree.isEmpty()) {
+            EffectUsedEvent.fire(event.player(), EFFECT_ID, origin.getLocation().add(0.5, 0.5, 0.5), tree, cap);
+        }
         multiBreak.breakAll(event.player(), tree);
     }
 }
