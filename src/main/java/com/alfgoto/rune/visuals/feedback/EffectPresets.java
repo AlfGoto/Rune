@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
@@ -99,7 +100,7 @@ final class EffectPresets {
     private static void wormTrail(EffectUsedEvent event) {
         Location at = event.center();
         at.getWorld().spawnParticle(
-                Particle.BLOCK, at, 8, 0.3, 0.3, 0.3, 0, org.bukkit.Material.DIRT.createBlockData());
+                Particle.BLOCK, at, 8, 0.3, 0.3, 0.3, 0, Material.DIRT.createBlockData());
     }
 
     /** A dirt burst on every tilled block (capped), one hoe sound. */
@@ -114,7 +115,7 @@ final class EffectPresets {
             }
             world.spawnParticle(
                     Particle.BLOCK, block.getLocation().add(0.5, 1.05, 0.5), 6, 0.3, 0.1, 0.3, 0,
-                    org.bukkit.Material.DIRT.createBlockData());
+                    Material.DIRT.createBlockData());
         }
     }
 
