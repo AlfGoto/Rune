@@ -1,0 +1,7 @@
+allay:
+  # The Allay stays within this many blocks of its player (D36). It teleports back beyond it.
+  max-distance: 10
+  # Closer than this many blocks it hovers; farther it flies towards the player.
+  follow-distance: 3
+  # Flight speed towards the player, in blocks per tick.
+  speed: 0.35

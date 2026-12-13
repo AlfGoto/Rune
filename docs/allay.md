@@ -1,0 +1,42 @@
+# Allay (1.1)
+
+**One Allay per player. It appears with an active Allay Rune, leaves without.** (D34, D36, D37)
+
+## Rules
+
+- **Appears** while at least one Allay Rune is active:
+  - Player Rune: always.
+  - Armor Rune: piece worn.
+  - Tool Rune: tool in the main hand.
+- **Leaves** when none is active, on quit, on plugin stop. Comes back on join.
+- **One only.** The entity is not saved and is marked. Leftovers (crash, reload, chunk reload) are removed.
+- **Stays within 10 blocks** (`allay.max-distance`), except during an action (later Allay Runes). Beyond it, it teleports back.
+- **Follows across dimensions** (teleport when the world differs).
+- **Never** hurt, killed for loot, leashed, captured in a bucket, given items, or duplicated.
+- One Allay does the effects of **all** active Allay Runes.
+- Its work counts as the player's (D37).
+- Allay Runes have the Allay look (`RuneLook.ALLAY`). All are named "Allay …" (id `allay_<name>`).
+- Hidden `test_allay` Rune: fits the player, no effect, to test the Allay alone.
+
+Code: `gameplay.allay.AllayService` (see `docs/architecture.md`). Numbers: `config/allay.yml`.
+
+## The 9 Runes (D35, not built yet)
+
+| Rune | Job | What the Allay does |
+|---|---|---|
+| Allay Collector | general | Gives you every block or mob drop within X blocks of it (never thrown items) |
+| Allay Guardian | general | Zaps hostile mobs near it, several per volley at higher Ranks |
+| Allay Prospector | Mining | Flies to nearby ores and outlines them through walls |
+| Allay Miner | Mining | Every 5 s, mines X exposed ores near you |
+| Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds |
+| Allay Forester | Woodcutting | Replants saplings from your inventory where you felled trees |
+| Allay Digger | Excavation | Every 5 s, digs X natural shovel blocks near where you dig |
+| Allay Harvester | Farming | Every 5 s, harvests X mature crops near it (replants) |
+| Allay Gardener | Farming | Every few seconds, grows X nearby crops one stage (×0.25 XP) |
+
+Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → axe; Digger → shovel; Harvester and Gardener → hoe; Collector and Guardian → player or armor.
+
+## Small decisions (this ticket)
+
+- Follow beat every 2 ticks (`Heartbeat`); hover within 3 blocks, fly at 0.35 blocks/tick otherwise.
+- The Allay is spawned 1.5 blocks above the player; AI is off, the service moves it.

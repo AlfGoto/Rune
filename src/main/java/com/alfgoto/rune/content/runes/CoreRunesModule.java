@@ -8,6 +8,7 @@ import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.runes.Cooldowns;
 import com.alfgoto.rune.gameplay.runes.Fit;
+import com.alfgoto.rune.gameplay.runes.RuneLook;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.effects.RankValues;
@@ -42,6 +43,15 @@ public final class CoreRunesModule implements RuneModule {
                 .rarity(Rarity.RARE)
                 .fits(Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL))
                 .active(() -> Effect.builder("test_active_rune", EffectTriggers.CLICK).does(EffectAction.nothing()))
+                .register();
+
+        // The test Allay Rune (D36): hidden, no effect, fits the player. It only makes the Allay appear.
+        RuneSpec.configured(ctx, "test_allay")
+                .model("test_rune")
+                .values(RankValues.of(1, 1, 1))
+                .rarity(Rarity.COMMON)
+                .fits(Set.of(Fit.PLAYER))
+                .look(RuneLook.ALLAY)
                 .register();
 
         // Drop-changing Runes (docs/jobs/mining.md). Numbers come from config.yml ("runes"). Model: assets/rune/items/<id>.json

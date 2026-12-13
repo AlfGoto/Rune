@@ -3,6 +3,7 @@
   "rune.item.rune_codex": "Codex des Runes",
   "rune.item.test_rune": "Rune de test",
   "rune.item.test_active_rune": "Rune active de test",
+  "rune.item.test_allay": "Rune d'Allay de test",
   "rune.item.fortune": "Fortune",
   "rune.item.fortune.desc": "{value} % de chances d'obtenir un objet en plus",
   "rune.item.smelt": "Rune de Fusion",
