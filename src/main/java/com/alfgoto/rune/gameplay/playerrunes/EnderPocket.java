@@ -1,9 +1,12 @@
 package com.alfgoto.rune.gameplay.playerrunes;
 
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.LoadoutChange;
 import com.alfgoto.rune.storage.ItemStackCodec;
 import com.alfgoto.rune.storage.PlayerStorage;
 import java.util.Arrays;
+import java.util.Optional;
+import java.util.function.IntUnaryOperator;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.HumanEntity;
@@ -40,10 +43,34 @@ public final class EnderPocket implements Listener {
     private final ActiveEffects effects;
     private final PlayerStorage storage;
 
-    public EnderPocket(Plugin plugin, ActiveEffects effects, PlayerStorage storage) {
+    private final IntUnaryOperator rowsAtRank;
+
+    /** {@code rowsAtRank}: the extra rows at a Rank (0 for Rank 0), from config. */
+    public EnderPocket(Plugin plugin, ActiveEffects effects, PlayerStorage storage, IntUnaryOperator rowsAtRank) {
         this.plugin = plugin;
         this.effects = effects;
         this.storage = storage;
+        this.rowsAtRank = rowsAtRank;
+    }
+
+    /**
+     * The {@link com.alfgoto.rune.gameplay.runes.LoadoutGuard}: refuses removing or lowering the Rune while the
+     * rows it would remove hold items. Nothing is ever dropped.
+     */
+    public Optional<Component> guard(LoadoutChange change) {
+        if (change.player() == null || !PlayerRuneIds.ENDER_POCKET.equals(change.rune().id())) {
+            return Optional.empty();
+        }
+        int keptSlots = rowsAtRank.applyAsInt(change.toRank()) * ROW;
+        ItemStack[] stored = storage.get(change.player(), KEY)
+                .map(ItemStackCodec::decode)
+                .orElseGet(() -> new ItemStack[0]);
+        for (int i = keptSlots; i < stored.length; i++) {
+            if (stored[i] != null && !stored[i].getType().isAir()) {
+                return Optional.of(Component.translatable("rune.ender_pocket.refuse"));
+            }
+        }
+        return Optional.empty();
     }
 
     /** Marks the chest view of this Rune. */

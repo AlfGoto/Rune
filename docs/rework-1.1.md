@@ -258,7 +258,7 @@ Numbers are the line numbers of Alfred's list.
 ### Fact (2026-12-12): Rune Caches already drop in every gathering Job
 - Woodcutting, Excavation and Farming Job Actions already roll a Rune Cache, same rule as Mining: chance = **Job XP × 0.05%** (shared `CacheDropListener`, `caches` in config). Low-XP blocks are just rare: dirt ≈ 1/6,700, wheat 1/2,000, oak tree ≈ 1%, while a diamond ore is 1.5%. Drop rates are tuned with item 26.
 
-### D28. Ender chest Rune (Q24, 2026-12-12)
+### D28. Ender chest Rune (Q24, 2026-12-12) ***(built: Ender Pocket)***
 - Player Rune, **Rare**, **+1 ender chest row per Rank**. Opening an ender chest shows a bigger plain chest view (no Drawn menu); the extra items are stored in the player's data.
 - Alfred wanted no Max Rank **if possible without a custom interface**. A plain chest view stops at 6 rows, so **Max Rank 3** (3 + 3 = 6 rows). More rows would need pages = a custom interface: not now.
 - **The Rune cannot be removed or lowered while the rows it would remove hold items**: the Rune menu refuses with a message ("Empty your ender chest's extra rows first"). Nothing is ever dropped or lost.
