@@ -1,0 +1,50 @@
+{
+  "fits": [
+    "player",
+    "helmet",
+    "chestplate",
+    "leggings",
+    "boots"
+  ],
+  "id": "allay_guardian",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 5,
+  "name": "Rune of Allay Guardian",
+  "ranks": [
+    {
+      "capacityCost": 5,
+      "description": "The Allay zaps 1 hostile mob(s) every volley",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 6,
+      "description": "The Allay zaps 2 hostile mob(s) every volley",
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 7,
+      "description": "The Allay zaps 3 hostile mob(s) every volley",
+      "rank": 3,
+      "value": 3
+    },
+    {
+      "capacityCost": 8,
+      "description": "The Allay zaps 4 hostile mob(s) every volley",
+      "rank": 4,
+      "value": 4
+    },
+    {
+      "capacityCost": 9,
+      "description": "The Allay zaps 5 hostile mob(s) every volley",
+      "rank": 5,
+      "value": 5
+    }
+  ],
+  "rarity": "epic",
+  "sources": {
+    "cacheRarity": "epic"
+  }
+}
