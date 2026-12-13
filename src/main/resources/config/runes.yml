@@ -148,6 +148,11 @@ runes:
     base: 1
     per-rank: 1
     max-rank: 3
+  # Life Sight: range in blocks = base + per-rank x (Rank - 1). Health lines above hostile mobs and players.
+  life_sight:
+    base: 8
+    per-rank: 8
+    max-rank: 4
   # Swiftness: % faster movement.
   swiftness:
     base: 5

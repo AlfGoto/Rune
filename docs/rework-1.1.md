@@ -41,7 +41,7 @@ Numbers are the line numbers of Alfred's list.
 - ✅ **8. Boomerang on pickaxe and shovel too** (→ D20), with Ranks for range (5 / 6 / 8 / 10, then +2 per Rank, no Max Rank). Never mines a block the tool could not harvest. Later: combo with Multishot (Archery).
 - ✅ **9. One Replant Rune** (→ D21) for trees and crops, taking saplings and seeds from the inventory (always the right ones).
 - ✅ **10. Ender chest size Player Rune** (→ D28); shrinking drops the items of the lost slots. Maybe hard.
-- ✅ **12. Health bar Rune** (→ D29): see mob/player health above their head.
+- ✅ **12. Health bar Rune** (→ D29): see mob/player health above their head. ***(built)***
 - ✅ **15. Rune versions of every vanilla enchantment** (what is missing?). → D17, D18 (tools and armor covered; weapon enchantments come with their Jobs)
 - ✅ **31. Allay Runes** (→ D34…): one Allay follows the player and takes the effects of all its Runes (damage around it, mines ores…). Player Runes and Tool Runes (bow: shoots where you shoot; sword: carries your sword). Max 10 blocks away, follows across dimensions, can never be duplicated. Own Rune look. Each Job can unlock Allay Runes.
 - 🔜 **14. Sword Runes** (with the sword Job): a sword planted on the ground that hits an area; damage, attack speed, crit Runes.
@@ -171,10 +171,11 @@ Numbers are the line numbers of Alfred's list.
 - Used in the high Rarities of the **Bulwark** line (tank).
 - Replaces "test ore, no world generation" in `docs/jobs/mining.md` (Tungsten ore).
 
-### D15. Rare materials in existing tools (Q13, 2026-12-12)
+### D15. Rare materials in existing tools (Q13, 2026-12-12) ***(built for the axes)***
 - Surviving Rune Tool recipes can use rare materials, **only of their own Job** (a pickaxe uses tungsten, an axe a Golden Log or Golden Sapling, a hoe golden seeds, a shovel Finds).
 - A rare material **replaces** an ingredient that is **as rare or less rare** (e.g. a diamond), it is never just added on top.
 - Which recipes: small decision for agents (mostly Epic and Legendary). Components stay unchanged.
+- **Pickaxes done:** Obsidian, Tunneler, Ender: 2 diamond blocks → 2 tungsten blocks (Epic = Epic). Redstone, Geode, Briseroc, Worldheart unchanged (no equal-or-less-rare ingredient to swap).
 
 ### D16. Resistance Runes move to armor (Q14, 2026-12-12) ***(built)***
 - The 4 Resistances (Fire, Blast, Projectile, Fall) become **Armor Runes**: no longer `PLAYER`.
@@ -261,8 +262,8 @@ Numbers are the line numbers of Alfred's list.
 - **The Rune cannot be removed or lowered while the rows it would remove hold items**: the Rune menu refuses with a message ("Empty your ender chest's extra rows first"). Nothing is ever dropped or lost.
 - Name: small decision.
 
-### D29. Health bar Rune (Q25, 2026-12-12)
-- Player Rune, **Uncommon**. Shows a small health line (e.g. `❤ 14 / 20`) above **hostile mobs and players** only (no animals or villagers).
+### D29. Health bar Rune (Q25, 2026-12-12) ***(built: Life Sight)***
+- Player Rune, **Uncommon**. Shows a small health line (e.g. `❤ 14`) above **hostile mobs and players** only (no animals or villagers).
 - **Only the wearer sees it** (per-player display, not the vanilla scoreboard).
 - **Rank = range:** 8 / 16 / 24 / 32 blocks, Max Rank 4. Name: small decision.
 

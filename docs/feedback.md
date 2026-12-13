@@ -14,3 +14,16 @@ Visuals show what Gameplay does. Gameplay never depends on Visuals (ADR 0003).
 - When a Job Level unlocks something, the vanilla advancement pop-up shows it in the top-right corner (one per new node of the Unlock Tree).
 - No chat announcement for these nodes.
 - See "Unlock Tree" in `docs/design-decisions.md`.
+
+## Rune visual feedback (2026-12-13)
+- Active Runes with an area or dash effect fire `EffectUsedEvent`; `visuals/feedback/EffectPresets` has one preset per effect id.
+- Boomerang has its own feedback (trident throw and pickup sounds, no event). See the code.
+- **One burst per use, never one particle per block.**
+- Presets:
+  - `great_dig`, `great_fell`, `bloom`, `allay_miner`, `harvest_wave`, `harvest_moon`: see the code.
+  - `blast_mine` (1.1): explosion puff, stone cloud and debris at the mined block (20 particles), explode + stone-break sounds. Fired once per blast.
+  - `great_blast` (1.1): same, bigger (45 particles, lower pitch).
+  - `ore_dash`, `dig_dash`, `tree_dash` (1.1): all three play a wind-burst sound and a cloud at the player feet. Fired by `Dash.dash` (the shared push): a new dash gets feedback by passing its id. Each adds its own touch:
+    - Ore Dash: amethyst chime and crit sparks.
+    - Dig Dash: gravel sound and a cloud.
+    - Tree Dash: attack sweep sound and green sparkles (happy villager).

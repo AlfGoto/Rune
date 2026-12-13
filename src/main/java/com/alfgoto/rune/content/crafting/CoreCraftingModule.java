@@ -54,16 +54,17 @@ public final class CoreCraftingModule implements RuneModule {
                         'S', Ingredient.vanilla(Material.STICK))));
 
         // Obsidian (Mining 18) and Tunneler (Mining 20): Upgrades of Ironbound and Redstone. Layouts proposed.
-        Ingredient diamondBlocks = Ingredient.vanilla(Material.DIAMOND_BLOCK);
+        // 1.1 D15: tungsten blocks (Epic) replace the diamond blocks (not rarer) of the Epic pickaxes.
+        Ingredient tungstenBlocks = Ingredient.rune("tungsten_block");
         book.register(new CraftingRecipe("obsidian_pickaxe", mining, 18, "obsidian_pickaxe", 1,
                 List.of("DPD", "GIP"), Map.of(
-                        'D', diamondBlocks,
+                        'D', tungstenBlocks,
                         'P', Ingredient.rune("abyssal_plate"),
                         'G', Ingredient.vanilla(Material.GHAST_TEAR),
                         'I', Ingredient.rune("ironbound_pickaxe"))));
         book.register(new CraftingRecipe("tunneler", mining, 20, "tunneler", 1,
                 List.of("DKD", "SRK"), Map.of(
-                        'D', diamondBlocks,
+                        'D', tungstenBlocks,
                         'K', Ingredient.rune("deep_core"),
                         'S', Ingredient.vanilla(Material.STICKY_PISTON),
                         'R', Ingredient.rune("redstone_pickaxe"))));
@@ -232,8 +233,9 @@ public final class CoreCraftingModule implements RuneModule {
                         'O', Ingredient.rune("orchard_axe"),
                         'G', Ingredient.rune("gem_setting"))));
         book.register(new CraftingRecipe("verdant_axe", woodcutting, 22, "verdant_axe", 1,
-                List.of("DDE", "PBP"), Map.of(
+                List.of("DSE", "PBP"), Map.of(
                         'D', Ingredient.vanilla(Material.DIAMOND_BLOCK),
+                        'S', Ingredient.rune("golden_sapling"),
                         'E', Ingredient.vanilla(Material.ENCHANTED_GOLDEN_APPLE),
                         'P', Ingredient.rune("abyssal_plate"),
                         'B', Ingredient.rune("golden_bough"))));
@@ -241,11 +243,12 @@ public final class CoreCraftingModule implements RuneModule {
 
     /** Heartwood (Woodcutting 18) and the Fused Relics. */
     private static void heartwoodAndFused(RecipeBook book, Job woodcutting) {
-        // Heartwood (Woodcutting 18): Woodsman's Axe + 2 Abyssal Plates + 2 diamond blocks + totem of undying.
+        // Heartwood (Woodcutting 18): Woodsman's Axe + 2 Abyssal Plates + 1 diamond block + 1 Golden Log (D15) + totem of undying.
         // An Upgrade: the Runes of the Woodsman's Axe carry over.
         book.register(new CraftingRecipe("heartwood_axe", woodcutting, 18, "heartwood_axe", 1,
-                List.of("DPD", "TAP"), Map.of(
+                List.of("DPG", "TAP"), Map.of(
                         'D', Ingredient.vanilla(Material.DIAMOND_BLOCK),
+                        'G', Ingredient.rune("golden_log"),
                         'P', Ingredient.rune("abyssal_plate"),
                         'T', Ingredient.vanilla(Material.TOTEM_OF_UNDYING),
                         'A', Ingredient.rune("woodsmans_axe"))));
@@ -324,7 +327,7 @@ public final class CoreCraftingModule implements RuneModule {
                         'C', Ingredient.vanilla(Material.ENDER_CHEST),
                         'E', Ingredient.vanilla(Material.ENDER_EYE),
                         'S', Ingredient.vanilla(Material.SHULKER_SHELL),
-                        'B', Ingredient.vanilla(Material.DIAMOND_BLOCK),
+                        'B', Ingredient.rune("tungsten_block"),
                         'P', Ingredient.rune("geode_pickaxe"))));
     }
 

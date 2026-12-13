@@ -26,8 +26,20 @@
   },
   "usedBy": [
     {
+      "id": "ender_pickaxe",
+      "name": "Ender Pickaxe"
+    },
+    {
+      "id": "obsidian_pickaxe",
+      "name": "Obsidian Pickaxe"
+    },
+    {
       "id": "tungsten_ingot",
       "name": "Tungsten Ingot"
+    },
+    {
+      "id": "tunneler",
+      "name": "Tunneler"
     }
   ]
 }

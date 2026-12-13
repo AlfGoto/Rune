@@ -14,11 +14,14 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Level;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.World;
 import org.bukkit.entity.Allay;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
@@ -43,6 +46,7 @@ public final class AllayService {
     private final double arriveDistance;
     private final int actionTimeoutBeats;
     private final Map<UUID, Trip> trips = new ConcurrentHashMap<>();
+    private final Map<String, Material> heldByEffect = new ConcurrentHashMap<>();
 
     /** One Allay action in progress: fly to the spot, act, fly back (D35). */
     private static final class Trip {
@@ -136,6 +140,21 @@ public final class AllayService {
         }
     }
 
+    /** Says which item the Allay shows for the Allay Rune with this effect id (it holds it when it appears). */
+    public void registerHeld(String effectId, Material item) {
+        heldByEffect.put(effectId, item);
+    }
+
+    /** The item of the first active Allay Rune that has one, or null (then the hands stay empty). */
+    private Material startingItem(Player player) {
+        return java.util.stream.Stream.concat(effects.sources(player).stream(), effects.tool(player).stream())
+                .filter(source -> source.value() > 0)
+                .map(source -> heldByEffect.get(source.effectId()))
+                .filter(java.util.Objects::nonNull)
+                .findFirst()
+                .orElse(null);
+    }
+
     private void spawn(Player player) {
         // A marked Allay of this owner that we lost track of is removed first: never two.
         removeMarked(player.getUniqueId());
@@ -152,6 +171,7 @@ public final class AllayService {
                     .set(ownerKey, PersistentDataType.STRING, player.getUniqueId().toString());
         });
         allays.put(player.getUniqueId(), allay.getUniqueId());
+        hold(allay, startingItem(player));
     }
 
     /** Whether the Allay of {@code player} is away on an action. */
@@ -163,13 +183,27 @@ public final class AllayService {
      * The shared Allay action (D35): the Allay flies to {@code spot} (it may go beyond its max distance), runs
      * {@code atSpot} when it arrives, then flies back. False when the player has no Allay or it is already busy.
      * {@code atSpot} runs on the main thread, at most once, and not at all if the trip is cancelled.
+     *
+     * <p>{@code held} is shown in the Allay's hand and <b>stays</b> after the trip: it only changes when a later
+     * action needs another item. Display only: it never drops, and it never changes what is broken. Null or air =
+     * keep what it holds.
      */
-    public boolean send(Player player, Location spot, Runnable atSpot) {
+    public boolean send(Player player, Location spot, Material held, Runnable atSpot) {
         if (allayOf(player).isEmpty() || busy(player) || !spot.getWorld().equals(player.getWorld())) {
             return false;
         }
         trips.put(player.getUniqueId(), new Trip(spot.clone(), atSpot));
+        if (held != null && !held.isAir()) {
+            allayOf(player).ifPresent(allay -> hold(allay, held));
+        }
         return true;
+    }
+
+    /** Puts {@code item} in the main hand of {@code allay} (display only: never drops); null or air empties it. */
+    static void hold(Allay allay, Material item) {
+        var equipment = allay.getEquipment();
+        equipment.setItemInMainHand(item == null || item.isAir() ? null : new ItemStack(item));
+        equipment.setDropChance(EquipmentSlot.HAND, 0f);
     }
 
     /** Removes the Allay of {@code owner} (and any marked leftover of theirs). */

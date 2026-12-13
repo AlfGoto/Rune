@@ -25,12 +25,18 @@
       },
       {
         "count": 1,
+        "id": "golden_log",
+        "name": "Golden Log",
+        "type": "item"
+      },
+      {
+        "count": 1,
         "id": "woodsmans_axe",
         "name": "Woodsman's Axe",
         "type": "item"
       },
       {
-        "count": 2,
+        "count": 1,
         "id": "diamond_block",
         "type": "vanilla"
       },
@@ -41,7 +47,7 @@
       }
     ],
     "shape": [
-      "DPD",
+      "DPG",
       "TAP"
     ]
   },

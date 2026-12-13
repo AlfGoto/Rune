@@ -142,9 +142,9 @@ All axe-shaped, so they never clash with pickaxe recipes.
 | Orchard | 4 apples + 2 oak saplings + 1 iron ingot + Reinforced Handle |
 | Breeze | Copper Axe + 3 breeze rods + 1 diamond + Gem Setting |
 | Golden Bough | Orchard Axe + 2 gold blocks + 1 golden apple + Gem Setting |
-| Heartwood | Woodsman's Axe + 2 Abyssal Plates + 2 diamond blocks + 1 totem of undying |
+| Heartwood | Woodsman's Axe + 2 Abyssal Plates + 1 diamond block + 1 **Golden Log** + 1 totem of undying |
 | Tempest | Breeze Axe + 2 Abyssal Plates + 4 breeze rods + 2 diamond blocks (3×3 grid: 8 rods did not fit) |
-| Verdant | Golden Bough + 2 Abyssal Plates + 1 enchanted golden apple + 2 diamond blocks |
+| Verdant | Golden Bough + 2 Abyssal Plates + 1 enchanted golden apple + 1 diamond block + 1 **Golden Sapling** |
 | Elder Axe | Heartwood Axe + Legendary Core + 2 beacons + 2 netherite blocks + 1 creaking heart (Blueprint required). Mirrors the Briseroc: Heartwood Unbreaking 95% without its slowness, 40% chance to triple a log's drops, +20% mining speed, self-repair under leaves |
 
 ## Woodcutting Runes
@@ -178,6 +178,8 @@ Woodcutting Finds are **crafting ingredients only**: Paper items, so neither can
 | Golden Sapling / Pousse dorée | Epic | **Leaves' drop table**: leaves broken by a player or decaying; bone-meal-grown leaves ×0.25, area breaks ×0.25, placed leaves never | 1/2000 |
 
 Textures: gold tint of the oak log and oak sapling (`tools/texture-gen/v3/finds.py`).
+
+**D15 (rare materials in axes):** Heartwood swaps 1 diamond block for a Golden Log; Verdant swaps 1 diamond block for a Golden Sapling. Both Finds are Epic, so they replace an equal-or-less-rare ingredient. Components unchanged. Other axes unchanged.
 
 ## Woodcutting armor: removed in 1.1 (D6)
 The 20 pieces (Lumberjack's, Feller's, Sylvan, Heartwood, and the 4 Legendary pieces with their Blueprints) and **Rhythm** (charges, Scale, action-bar feedback) are deleted. New armor comes as the rarity lines of D7 and D8 (`docs/rework-1.1.md`).
