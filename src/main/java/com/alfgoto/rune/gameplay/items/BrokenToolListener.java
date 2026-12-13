@@ -87,8 +87,10 @@ public final class BrokenToolListener implements Listener {
         if (isRuneArmor(result) && !isBroken(result)) {
             restoreProtection(result);
         }
-        // The result is a copy of the Broken piece: redraw so the Broken line goes when repaired.
-        items.redraw(result);
+        // Redraw only a repair of a Broken piece (the Broken line goes). Other results keep their rename.
+        if (isBroken(event.getInventory().getFirstItem())) {
+            items.redraw(result);
+        }
         event.setResult(result);
     }
 
