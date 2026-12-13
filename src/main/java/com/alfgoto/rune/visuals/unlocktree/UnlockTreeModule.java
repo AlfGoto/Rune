@@ -63,14 +63,14 @@ public final class UnlockTreeModule implements RuneModule {
                     for (Job job : jobs.registry().all()) {
                         lines.put(
                                 job,
-                                JobUnlocks.build(
+                                JobUnlocks.forTree(JobUnlocks.build(
                                         job,
                                         recipes.all(),
                                         ctx.config().blueprints().milestones(),
                                         blueprints::find,
                                         cacheDrops::milestone,
                                         items::get,
-                                        maxLevel));
+                                        maxLevel)));
                     }
                     return lines;
                 },

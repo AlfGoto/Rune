@@ -44,7 +44,7 @@ A tree is felled when the player breaks the last natural log of its trunk (the l
 Wood blocks, stripped logs and stripped wood give the same XP as their log.
 
 ## Level curve & milestones
-Shared with every Job (see `mining.md`): XP to next level = `50 × L^1.3`; milestone Rune Cache every 5 levels.
+Shared with every Job (see `mining.md`): XP to next level = `50 × L^1.3`; a Milestone Rune Cache at every level (Common, the table applies on every 5th level; D40).
 
 ## Rune Caches from woodcutting
 - Drop chance per block = `XP × 0.05%` (≈ 1% per simple oak tree, 1% per creaking heart).
