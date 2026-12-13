@@ -151,6 +151,14 @@ runes:
     chance-per-level: 0.15
     min-damage: 1
     max-damage: 4
+  # Zap (D19): Rank = Zap level. Each armor piece zaps one hostile mob in range every second, 5 ticks apart.
+  # Damage = Rank x damage-per-rank (2 = one heart per Rank).
+  zap:
+    base: 1
+    per-rank: 1
+    max-rank: 4
+    range: 8
+    damage-per-rank: 2
   # Light Step: boots, never tramples farmland (D27). Capacity Cost is fixed to 1 in code.
   light_step:
     base: 1

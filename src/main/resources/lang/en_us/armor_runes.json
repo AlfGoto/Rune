@@ -2,5 +2,7 @@
   "rune.item.light_step": "Light Step",
   "rune.item.light_step.desc": "You never trample farmland",
   "rune.item.thorns": "Thorns",
-  "rune.item.thorns.desc": "Hurts attackers back, Thorns level {value}"
+  "rune.item.thorns.desc": "Hurts attackers back, Thorns level {value}",
+  "rune.item.zap": "Zap",
+  "rune.item.zap.desc": "Zaps a nearby enemy every second for {damage} damage"
 }

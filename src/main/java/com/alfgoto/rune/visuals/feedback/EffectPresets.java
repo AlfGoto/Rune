@@ -25,6 +25,7 @@ final class EffectPresets {
         presets.put("dig_dash", event -> dash(event, Sound.BLOCK_GRAVEL_BREAK, Particle.CLOUD));
         presets.put("tree_dash", event -> dash(event, Sound.ENTITY_PLAYER_ATTACK_SWEEP, Particle.HAPPY_VILLAGER));
         presets.put("worm_form_trail", EffectPresets::wormTrail);
+        presets.put("zap", EffectPresets::zap);
         presets.put("veinminer", EffectPresets::veinminer);
         presets.put("treefeller", EffectPresets::treefeller);
         presets.put("tunnel", EffectPresets::tunnel);
@@ -67,6 +68,28 @@ final class EffectPresets {
             Location ring = at.clone().add(Math.cos(angle) * radius, 0.2, Math.sin(angle) * radius);
             world.spawnParticle(Particle.CLOUD, ring, 1, 0, 0.1, 0, 0.02);
         }
+    }
+
+    /** Zap: an electric arc from the player's chest to the target (the event center), plus a crackle. */
+    private static void zap(EffectUsedEvent event) {
+        Location to = event.center();
+        World world = to.getWorld();
+        Location from = event.player().getLocation().add(0, 1.2, 0);
+        if (from.getWorld() != world) {
+            return;
+        }
+        var step = to.toVector().subtract(from.toVector());
+        int points = (int) Math.max(4, step.length() * 4);
+        step.multiply(1.0 / points);
+        Location at = from.clone();
+        for (int i = 0; i <= points; i++) {
+            // A small jitter makes the line look like lightning.
+            world.spawnParticle(Particle.ELECTRIC_SPARK, at, 1, 0.12, 0.12, 0.12, 0);
+            at.add(step);
+        }
+        world.spawnParticle(Particle.ELECTRIC_SPARK, to, 12, 0.3, 0.4, 0.3, 0.2);
+        world.playSound(to, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.4f, 1.8f);
+        world.playSound(from, Sound.BLOCK_AMETHYST_BLOCK_RESONATE, 0.6f, 1.6f);
     }
 
     private static void allayMiner(EffectUsedEvent event) {

@@ -32,7 +32,7 @@ Numbers are the line numbers of Alfred's list.
 ### C. Armor
 - ✅ **2. Armor by rarity lines** (→ D6, D7, D8), not by Job: several armor lines, each Common → Uncommon → Rare → …, each line with its own effects getting stronger with rarity. Recipes use materials of the 4 current Jobs, never all 4 at once. OK if it gets broken at the end.
 - ✅ **16. Enchantment Runes for armor** (→ D16, D17, D18) (Protection, Feather Falling…), rarer for stronger ones.
-- ✅ **17. Zap Armor Rune** (→ D19): a zap at a nearby enemy (5 blocks) every second, Rank = damage. Fits every piece; 4 pieces = 4 zaps spread over the second, each with its own Rank. Particle animation.
+- ✅ **17. Zap Armor Rune** (→ D19): a zap at a nearby enemy (8 blocks) every second, Rank = damage. Fits every piece; 4 pieces = 4 zaps spread over the second, each with its own Rank. Particle animation.
 
 ### D. New Runes and Rune ideas
 - ✅ **3. Till Rune** (→ D26): tills a big area at once; Rank raises area and cooldown?
@@ -144,11 +144,11 @@ Numbers are the line numbers of Alfred's list.
   - **Other Jobs:** Finds are rare and mostly gate the high armor and gear tiers.
 - Raw tungsten counts as a Mining material (it comes from an ore, not a random roll).
 
-### D11. Only Excavation Finds give bonus XP (Q9, 2026-12-12)
+### D11. Only Excavation Finds give bonus XP (Q9, 2026-12-12) ***(built)***
 - An **Excavation** Find gives bonus Excavation XP (amount by its Rarity: small decision). Area effects still roll Finds at ×0.25.
 - Finds of every other Job give **no** extra XP: only the item.
 - A Find never gives a Cache roll.
-- (2026-12-13) The Excavation bonus XP existed but was **off** in `config/finds.yml`: Alfred confirmed it must be **on**.
+- (2026-12-13) The Excavation bonus XP is now **on** in `config/finds.yml` (`bonus-xp: true`); other Jobs stay off.
 
 ### D12. Farming Finds = golden seeds (Q10, 2026-12-12) ***(built)***
 - For now, **each seed crop** has one Find: a **golden seed** that cannot be planted (wheat, beetroot, pumpkin, melon, torchflower, pitcher). It is a rare crafting ingredient.
@@ -208,9 +208,12 @@ Numbers are the line numbers of Alfred's list.
 - **Rule (Alfred):** a Rune that fits **only one piece** is **less common and scales less**; a Rune that fits many places (Unbreaking, Protection) is more common. Exact numbers and Max Ranks = small decisions.
 - Mending already fits armor.
 
-### D19. Zap Rune (Q16, 2026-12-12)
+### D19. Zap Rune (Q16, 2026-12-12) ***(built)***
+- **Built:** Max Rank 4, damage = Rank x 2 (one heart per Rank), range 8, nearest hostile mob (Enemy, or any mob targeting the player). 4 Heartbeat subscriptions, phases 0 / 5 / 10 / 15 (head, chest, legs, feet). Look: zap preset (spark arc + crackle). Logo comes with the design ticket.
+- **Decided:** FR name is **Éclair** (EN: Zap).
+- **Decided:** zaps ignore walls (no line-of-sight check).
 - Armor Rune, **Rare**, fits **every armor piece**. Rank raises the damage.
-- Each second, a zap hits **one hostile mob** (or a mob attacking the player) within **5 blocks**. Never players, never passive animals.
+- Each second, a zap hits **one hostile mob** (or a mob attacking the player) within **8 blocks**. Never players, never passive animals.
 - **Exception to Stacking:** Zap on several pieces does **not** add up. **Each piece fires its own zap with its own Rank**, offset in time: 4 pieces = a zap every 0.25 s (e.g. three Rank 4 and one Rank 1 = three strong zaps, one weak).
 - Particle animation for the zap (an arc from the player to the target): small decision, but must look good (item 18).
 
