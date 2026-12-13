@@ -18,5 +18,7 @@
   "rune.item.growth": "Growth",
   "rune.item.growth.desc": "Makes you {value}% bigger",
   "rune.item.shrink": "Shrink",
-  "rune.item.shrink.desc": "Makes you {value}% smaller"
+  "rune.item.shrink.desc": "Makes you {value}% smaller",
+  "rune.item.ender_pocket": "Ender Pocket",
+  "rune.item.ender_pocket.desc": "Adds {value} rows to your ender chest"
 }
