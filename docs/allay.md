@@ -7,7 +7,9 @@
 - **Appears** while at least one Allay Rune is active:
   - Player Rune: always.
   - Armor Rune: piece worn.
-  - Tool Rune: tool in the main hand.
+  - Tool Rune: **the tool is anywhere in the hotbar** (9 slots, plus main hand and offhand; not the rest of the inventory). A Broken tool never counts. (Alfred, 2026-12-13, D34/D35)
+  - Several hotbar tools with the same Allay Rune: **Ranks do not add up**. The highest Rank is used; on a tie the held tool, then the lowest slot (`ActiveEffects.allayTool`).
+  - Only Allay Runes work from the hotbar. Normal Tool Runes (Fortune, Veinminer...) stay main-hand only.
 - **Leaves** when none is active, on quit, on plugin stop. Comes back on join.
 - **One only.** The entity is not persistent and is marked. Minecraft may still save it with its chunk, so orphans are removed on load (crash, reload, chunk reload).
 - **Stays within 10 blocks** (`allay.max-distance`), except during an action (later Allay Runes). Beyond it, it teleports back.
@@ -50,7 +52,7 @@ Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → 
   - When it appears, it already holds the item of one of its active Allay Runes (table below). Empty hands only if none has an item (Allay Collector alone).
   - `held` goes in its main hand when a trip starts and **stays** after the trip. It switches only when a new action needs a different item (iron pickaxe → iron axe). Null `held` = keep what it holds.
   - Each Allay Rune module registers its item with `AllayService.registerHeld(effectId, item)`.
-  - Display only: drop chance 0, can't be taken (interaction is cancelled), never changes what is broken (the break uses the player's main-hand tool).
+  - Display only: drop chance 0, can't be taken (interaction is cancelled), never changes what is broken (the break uses the hotbar tool that has the Rune).
   - Never picks up items: `setCanPickupItems(false)`, AI off, and `EntityPickupItemEvent` is cancelled for it, whatever it holds.
 - One trip at a time per player (`busy`). No Allay or already busy: `send` returns false.
 - Safety: a leg longer than `allay.action-timeout-beats` beats (2 ticks each) ends; the normal follow teleports it back if too far.
@@ -58,7 +60,7 @@ Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → 
 
 ## Its breaks count as yours (D37, built)
 
-`BlockBreaker.breakAll(player, blocks, Options.ALLAY)`: breaks as the player with the **main-hand tool**.
+`BlockBreaker.breakAll(player, blocks, Options.ALLAY)`: breaks as the player with the **tool that has the Rune** (hotbar; `breakAll(..., Options.ALLAY, slot)`). The tool is swapped into the main hand only during each synchronous break and put back in the same tick, so the hand never visibly changes.
 
 - Full Job XP, Cache roll, Mastery of that tool, its Fortune / Smelt.
 - Finds ×0.25. **No durability.** Harvest check (never breaks what the tool can't harvest).
@@ -84,7 +86,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 ## Allay Miner (D35)
 
 - Rare, pickaxe, Mining. Rank 1-5 = X ores per beat. Config `runes.allay_miner`.
-- Every `interval-ticks` (100 = 5 s, via `Heartbeat`), if the pickaxe is held and the Allay is free:
+- Every `interval-ticks` (100 = 5 s, via `Heartbeat`), if a pickaxe with the Rune is in the hotbar (whatever the player holds) and the Allay is free:
   - scan a sphere of `radius` (8) around the player (cap `scan-cap`): keep **exposed** (touching air), **natural** ores the pickaxe can harvest;
   - take the X nearest to the player; the Allay flies next to the nearest one, mines them all, comes back.
 - Look: `allay_miner` preset in `EffectPresets` (sparks, crit particles, Allay sound).

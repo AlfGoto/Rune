@@ -322,9 +322,11 @@ Numbers are the line numbers of Alfred's list.
 - **Names (Alfred, 2026-12-13): every Allay Rune is called "Allay …"** so players see at once what it is (ids `allay_<name>`). Pickaxe Bird became **Allay Miner**; Allay Prospector no longer clashes with the Excavation Prospector Rune.
 - ❌ **Treasure Nose** (more Find chance) is dropped: not fun, too passive.
 
+- **Hotbar rule (Alfred, 2026-12-13):** a Tool Allay Rune works from **anywhere in the hotbar** (plus offhand), not only the main hand. Broken tools never count. Allay Miner mines with that pickaxe (Harvest check, Fortune, Smelt, Mastery, Job XP from it) whatever the player holds. Same Rune on several tools: highest Rank, then held, then lowest slot; Ranks never add up. Applies to every future tool Allay Rune. Normal Tool Runes stay main-hand.
+
 ### D36. Where Allay Runes go (Q32, 2026-12-12) ***(built: Allay service + `test_allay`; no Allay Runes yet)***
 - An Allay Rune fits **the player, an armor piece or a tool, depending on the Rune** (its Fits, like any Rune).
-- **There is one Allay per player.** It appears while at least one Allay Rune is active and leaves when none is: a Player Rune is always active, an Armor Rune while the piece is worn, a Tool Rune while the tool is in the main hand.
+- **There is one Allay per player.** It appears while at least one Allay Rune is active and leaves when none is: a Player Rune is always active, an Armor Rune while the piece is worn, a Tool Rune while the tool is in the hotbar (see D35 hotbar rule).
 - The Allay does the effects of **all** active Allay Runes at once (one Allay, not one per Rune).
 - Fits of the first batch = small decision. Suggestion: Pickaxe Bird → pickaxe, Leaf Clearer and Forester → axe, Digger → shovel, Harvester and Gardener → hoe, Collector and Guardian → player or armor.
 - Allay Runes have their own Rune look (different from other Runes) so they are easy to spot.

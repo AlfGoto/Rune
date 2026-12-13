@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Predicate;
@@ -53,6 +54,8 @@ public final class ActiveEffects implements Listener {
     private static final class Snapshot {
         List<Stacking.Source> playerSources = List.of();
         final Map<EquipmentSlot, Cached> slots = new EnumMap<>(EquipmentSlot.class);
+        /** The hotbar (0-8) and the offhand (40), for Allay Runes. */
+        final Map<Integer, Cached> hotbar = new ConcurrentHashMap<>();
     }
 
     private final Plugin plugin;
@@ -99,12 +102,65 @@ public final class ActiveEffects implements Listener {
         return sourcesOf(player, snapshot(player), EquipmentSlot.HAND);
     }
 
+    /** A tool in the hotbar or offhand that gives sources: its inventory slot (0-8, or 40 for the offhand). */
+    public record HotbarTool(int slot, List<Stacking.Source> sources) {}
+
+    /** Inventory slot of the offhand. */
+    public static final int OFFHAND_SLOT = 40;
+
+    private static final List<Integer> HOTBAR_SLOTS = List.of(0, 1, 2, 3, 4, 5, 6, 7, 8, OFFHAND_SLOT);
+
+    /** Every Rune Tool in the hotbar or offhand (never a Broken one) with its sources. Cached, no inventory scan. */
+    public List<HotbarTool> hotbar(Player player) {
+        Snapshot snapshot = snapshot(player);
+        List<HotbarTool> tools = new ArrayList<>();
+        for (int slot : HOTBAR_SLOTS) {
+            Cached cached = snapshot.hotbar.get(slot);
+            if (cached != null && cached.piece() != Piece.EMPTY) {
+                tools.add(new HotbarTool(slot, sourcesOf(player, cached, slot)));
+            }
+        }
+        return tools;
+    }
+
+    /**
+     * The hotbar tool an Allay Rune works from (D34, Alfred 2026-12-13): the one with the highest value of
+     * {@code effectId}. Ranks never add up across tools. A tie: the held tool, then the lowest slot.
+     */
+    public Optional<HotbarTool> allayTool(Player player, String effectId) {
+        int held = player.getInventory().getHeldItemSlot();
+        HotbarTool best = null;
+        double bestValue = 0;
+        for (HotbarTool tool : hotbar(player)) {
+            double value = Stacking.total(effectId, tool.sources());
+            if (value <= 0) {
+                continue;
+            }
+            if (best == null || value > bestValue || (value == bestValue && tool.slot() == held && best.slot() != held)) {
+                best = tool;
+                bestValue = value;
+            }
+        }
+        return Optional.ofNullable(best);
+    }
+
     private List<Stacking.Source> sourcesOf(Player player, Snapshot snapshot, EquipmentSlot slot) {
         Cached cached = snapshot.slots.get(slot);
         if (cached == null || cached.piece() == Piece.EMPTY) {
             return List.of();
         }
-        ItemStack live = player.getInventory().getItem(slot);
+        return sourcesOf(player, cached, slot);
+    }
+
+    private List<Stacking.Source> sourcesOf(Player player, Cached cached, EquipmentSlot slot) {
+        return sourcesOf(player, cached, player.getInventory().getItem(slot));
+    }
+
+    private List<Stacking.Source> sourcesOf(Player player, Cached cached, int slot) {
+        return sourcesOf(player, cached, player.getInventory().getItem(slot));
+    }
+
+    private List<Stacking.Source> sourcesOf(Player player, Cached cached, ItemStack live) {
         // Trait bindings first, then the installed Runes (same order as ToolLoadout.sources).
         List<Stacking.Source> sources = new ArrayList<>();
         for (TraitBinding binding : cached.piece().bindings()) {
@@ -145,6 +201,17 @@ public final class ActiveEffects implements Listener {
             Piece piece = read(stack);
             boolean empty = stack == null || stack.getType().isAir();
             snapshot.slots.put(slot, new Cached(empty ? null : stack.clone(), piece));
+            changed |= old == null ? piece != Piece.EMPTY : !old.piece().equals(piece);
+        }
+        for (int slot : HOTBAR_SLOTS) {
+            ItemStack stack = player.getInventory().getItem(slot);
+            Cached old = snapshot.hotbar.get(slot);
+            if (old != null && sameItem(old.key(), stack)) {
+                continue;
+            }
+            Piece piece = read(stack);
+            boolean empty = stack == null || stack.getType().isAir();
+            snapshot.hotbar.put(slot, new Cached(empty ? null : stack.clone(), piece));
             changed |= old == null ? piece != Piece.EMPTY : !old.piece().equals(piece);
         }
         return changed;

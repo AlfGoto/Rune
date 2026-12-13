@@ -101,13 +101,14 @@ public final class AllayService {
         return ids;
     }
 
-    /** Whether {@code player} has an Allay Rune active now (player, worn armor, held tool). */
+    /** Whether {@code player} has an Allay Rune active now (player, worn armor, a tool in the hotbar or offhand). */
     public boolean isActive(Player player) {
         Set<String> ids = allayEffectIds();
         if (ids.isEmpty()) {
             return false;
         }
-        return anyAllay(effects.sources(player), ids) || anyAllay(effects.tool(player), ids);
+        return anyAllay(effects.sources(player), ids)
+                || effects.hotbar(player).stream().anyMatch(tool -> anyAllay(tool.sources(), ids));
     }
 
     /** The Allay of {@code player}, if it exists. */
@@ -147,7 +148,9 @@ public final class AllayService {
 
     /** The item of the first active Allay Rune that has one, or null (then the hands stay empty). */
     private Material startingItem(Player player) {
-        return java.util.stream.Stream.concat(effects.sources(player).stream(), effects.tool(player).stream())
+        return java.util.stream.Stream.concat(
+                        effects.sources(player).stream(),
+                        effects.hotbar(player).stream().flatMap(tool -> tool.sources().stream()))
                 .filter(source -> source.value() > 0)
                 .map(source -> heldByEffect.get(source.effectId()))
                 .filter(java.util.Objects::nonNull)

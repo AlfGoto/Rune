@@ -97,9 +97,14 @@ public final class AllayMinerModule implements RuneModule {
             BlockTracker tracker,
             int radius,
             int cap) {
-        int count = (int) Stacking.total(ID, effects.tool(player));
-        ItemStack tool = player.getInventory().getItemInMainHand();
-        if (count <= 0 || !breaker.usable(tool) || allay.allayOf(player).isEmpty() || allay.busy(player)) {
+        var from = effects.allayTool(player, ID);
+        if (from.isEmpty() || allay.allayOf(player).isEmpty() || allay.busy(player)) {
+            return;
+        }
+        int slot = from.get().slot();
+        int count = (int) Stacking.total(ID, from.get().sources());
+        ItemStack tool = player.getInventory().getItem(slot);
+        if (count <= 0 || !breaker.usable(tool)) {
             return;
         }
         Block center = player.getLocation().getBlock();
@@ -116,18 +121,19 @@ public final class AllayMinerModule implements RuneModule {
         }
         Location spot = airNextTo(picked.get(0));
         allay.send(player, spot, Material.IRON_PICKAXE, () -> {
-            // The player may have swapped tools during the flight: the Rune must still be on the held tool.
-            if (Stacking.total(ID, effects.tool(player)) <= 0
-                    || !breaker.usable(player.getInventory().getItemInMainHand())) {
+            // The player may have moved tools during the flight: pick the best hotbar tool again.
+            var now = effects.allayTool(player, ID);
+            if (now.isEmpty() || !breaker.usable(player.getInventory().getItem(now.get().slot()))) {
                 return;
             }
+            int useSlot = now.get().slot();
             // The world may have changed during the flight: check again.
             List<Block> still = picked.stream().filter(block -> isTarget(block, tracker)).toList();
             if (still.isEmpty()) {
                 return;
             }
             EffectUsedEvent.fire(player, ID, spot, still, 0);
-            breaker.breakAll(player, still, BlockBreaker.Options.ALLAY);
+            breaker.breakAll(player, still, BlockBreaker.Options.ALLAY, useSlot);
         });
     }
 

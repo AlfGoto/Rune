@@ -71,9 +71,12 @@ public final class BlockBreaker implements Listener {
         private final List<Block> blocks;
         private final Options options;
         private final Predicate<ItemStack> usable;
+        /** Inventory slot of the tool to break with, or -1 for the main hand. */
+        private final int toolSlot;
         private int next;
 
-        BreakQueue(Player player, List<Block> blocks, Options options, Predicate<ItemStack> usable) {
+        BreakQueue(Player player, List<Block> blocks, Options options, Predicate<ItemStack> usable, int toolSlot) {
+            this.toolSlot = toolSlot;
             this.player = player;
             this.blocks = List.copyOf(blocks);
             this.options = options;
@@ -188,8 +191,18 @@ public final class BlockBreaker implements Listener {
         breakAll(player, blocks, options, this::usable);
     }
 
+    /**
+     * Breaks with the tool in inventory slot {@code toolSlot} (hotbar 0-8 or offhand 40) whatever the player holds
+     * (Allay Runes from the hotbar). The tool is swapped into the main hand only for the duration of each
+     * synchronous break and put back before the tick ends, so the client never sees it.
+     */
+    public void breakAll(Player player, List<Block> blocks, Options options, int toolSlot) {
+        queue.add(new BreakQueue(player, blocks, options, this::usable, toolSlot));
+        drain();
+    }
+
     private void breakAll(Player player, List<Block> blocks, Options options, Predicate<ItemStack> usable) {
-        queue.add(new BreakQueue(player, blocks, options, usable));
+        queue.add(new BreakQueue(player, blocks, options, usable, -1));
         drain();
     }
 
@@ -217,7 +230,9 @@ public final class BlockBreaker implements Listener {
         Options options = entry.options;
         while (entry.hasNext()) {
             Block block = entry.blocks.get(entry.next++);
-            ItemStack tool = player.getInventory().getItemInMainHand();
+            ItemStack tool = entry.toolSlot < 0
+                    ? player.getInventory().getItemInMainHand()
+                    : player.getInventory().getItem(entry.toolSlot);
             if (!player.isOnline()
                     || player.isDead()
                     || !player.getWorld().equals(block.getWorld())
@@ -229,21 +244,33 @@ public final class BlockBreaker implements Listener {
             }
             budget--;
             if (options.cause() == BreakCause.TOOL) {
-                breakOne(player, block, options.noDurability());
+                breakOne(player, block, options.noDurability(), entry.toolSlot);
             } else {
-                triggers.as(options.cause(), () -> breakOne(player, block, options.noDurability()));
+                triggers.as(options.cause(), () -> breakOne(player, block, options.noDurability(), entry.toolSlot));
             }
             return entry.hasNext();
         }
         return false;
     }
 
-    private void breakOne(Player player, Block block, boolean free) {
+    private void breakOne(Player player, Block block, boolean free, int toolSlot) {
         UUID id = player.getUniqueId();
         boolean added = free && noDurability.add(id);
+        var inventory = player.getInventory();
+        boolean swap = toolSlot >= 0 && toolSlot != inventory.getHeldItemSlot();
+        ItemStack hand = inventory.getItemInMainHand();
+        if (swap) {
+            inventory.setItemInMainHand(inventory.getItem(toolSlot));
+            inventory.setItem(toolSlot, hand);
+        }
         try {
             breaker.test(player, block);
         } finally {
+            if (swap) {
+                ItemStack used = inventory.getItemInMainHand();
+                inventory.setItemInMainHand(hand);
+                inventory.setItem(toolSlot, used);
+            }
             if (added) {
                 noDurability.remove(id);
             }
