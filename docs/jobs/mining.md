@@ -171,11 +171,13 @@ FUSED       Warden Pickaxe + Starbreaker ─► Worldheart (L)
 | Magnetite | 3 raw iron blocks + 1 compass + Reinforced Handle |
 | Redstone | Copper Pickaxe + 2 redstone blocks + 1 diamond + Gem Setting |
 | Geode | Magnetite Pickaxe + 3 amethyst blocks + 1 diamond + Gem Setting |
-| Obsidian | Ironbound Pickaxe + 2 Abyssal Plates + 2 diamond blocks + 1 ghast tear |
-| Tunneler | Redstone Pickaxe + 2 Deep Cores + 1 sticky piston + 2 diamond blocks |
-| Ender | Geode Pickaxe + 1 Ender Chest + 1 shulker shell + 2 eyes of ender + 2 diamond blocks |
+| Obsidian | Ironbound Pickaxe + 2 Abyssal Plates + 2 tungsten blocks + 1 ghast tear |
+| Tunneler | Redstone Pickaxe + 2 Deep Cores + 1 sticky piston + 2 tungsten blocks |
+| Ender | Geode Pickaxe + 1 Ender Chest + 1 shulker shell + 2 eyes of ender + 2 tungsten blocks |
 | Briseroc | Obsidian Pickaxe + Legendary Core + 2 beacons + 2 netherite blocks + 1 heart of the sea (Blueprint required) |
 | Worldheart | Warden Pickaxe + Starbreaker + 2 Legendary Cores + 4 netherite blocks + 2 beacons + 1 heavy core + 16 echo shards |
+
+Obsidian, Tunneler and Ender use tungsten blocks (Epic) in place of diamond blocks (1.1, D15). The others are unchanged.
 
 ## Biome pickaxes: removed in 1.1 (D1)
 

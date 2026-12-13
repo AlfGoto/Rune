@@ -54,16 +54,17 @@ public final class CoreCraftingModule implements RuneModule {
                         'S', Ingredient.vanilla(Material.STICK))));
 
         // Obsidian (Mining 18) and Tunneler (Mining 20): Upgrades of Ironbound and Redstone. Layouts proposed.
-        Ingredient diamondBlocks = Ingredient.vanilla(Material.DIAMOND_BLOCK);
+        // 1.1 D15: tungsten blocks (Epic) replace the diamond blocks (not rarer) of the Epic pickaxes.
+        Ingredient tungstenBlocks = Ingredient.rune("tungsten_block");
         book.register(new CraftingRecipe("obsidian_pickaxe", mining, 18, "obsidian_pickaxe", 1,
                 List.of("DPD", "GIP"), Map.of(
-                        'D', diamondBlocks,
+                        'D', tungstenBlocks,
                         'P', Ingredient.rune("abyssal_plate"),
                         'G', Ingredient.vanilla(Material.GHAST_TEAR),
                         'I', Ingredient.rune("ironbound_pickaxe"))));
         book.register(new CraftingRecipe("tunneler", mining, 20, "tunneler", 1,
                 List.of("DKD", "SRK"), Map.of(
-                        'D', diamondBlocks,
+                        'D', tungstenBlocks,
                         'K', Ingredient.rune("deep_core"),
                         'S', Ingredient.vanilla(Material.STICKY_PISTON),
                         'R', Ingredient.rune("redstone_pickaxe"))));
@@ -324,7 +325,7 @@ public final class CoreCraftingModule implements RuneModule {
                         'C', Ingredient.vanilla(Material.ENDER_CHEST),
                         'E', Ingredient.vanilla(Material.ENDER_EYE),
                         'S', Ingredient.vanilla(Material.SHULKER_SHELL),
-                        'B', Ingredient.vanilla(Material.DIAMOND_BLOCK),
+                        'B', Ingredient.rune("tungsten_block"),
                         'P', Ingredient.rune("geode_pickaxe"))));
     }
 
