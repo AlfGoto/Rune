@@ -84,8 +84,10 @@ public final class CustomBlocksContentModule implements RuneModule {
                 tungsten.positive("hardness", 10),
                 tier(tungsten.section().getString("harvest-tier", "iron"), logger),
                 "tungsten_ore",
+                TungstenItemsModule.RAW,
                 true));
         actions.registerCustom("tungsten_ore", new BlockAction(CoreJobs.MINING, tungsten.positive("xp", 80)));
+        // Raw tungsten is what it drops (TungstenItemsModule); the ore item only places it back.
         // No world generation (Alfred, 2026-12-05): tungsten only proves that Custom ores work. OreVeins can
         // generate a solid in new chunks when an ore needs it.
 

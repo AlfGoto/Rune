@@ -817,3 +817,12 @@ assets/rune/models/item/rune/worm_form_2.json
 assets/rune/models/item/rune/worm_form_3.json
 assets/rune/models/item/rune/worm_form_4.json
 assets/rune/items/worm_form.json
+assets/rune/items/raw_tungsten.json
+assets/rune/models/item/raw_tungsten.json
+assets/rune/textures/item/raw_tungsten.png
+assets/rune/items/tungsten_ingot.json
+assets/rune/models/item/tungsten_ingot.json
+assets/rune/textures/item/tungsten_ingot.png
+assets/rune/items/tungsten_block.json
+assets/rune/models/item/tungsten_block.json
+assets/rune/textures/item/tungsten_block.png
