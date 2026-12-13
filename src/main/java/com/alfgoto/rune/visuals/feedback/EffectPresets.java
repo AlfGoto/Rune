@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
@@ -158,7 +159,7 @@ final class EffectPresets {
         world.playSound(at, Sound.BLOCK_AZALEA_LEAVES_BREAK, 1.5f, 0.8f);
         double spread = Math.max(1, event.radius() / 2.0);
         world.spawnParticle(Particle.BLOCK, at.clone().add(0, 1, 0), 30, spread, spread, spread, 0,
-                org.bukkit.Material.OAK_LEAVES.createBlockData());
+                Material.OAK_LEAVES.createBlockData());
         world.spawnParticle(Particle.HAPPY_VILLAGER, at, 10, spread, spread, spread, 0);
     }
 
@@ -168,7 +169,7 @@ final class EffectPresets {
         if (blocks.isEmpty()) {
             return;
         }
-        int step = Math.max(1, blocks.size() / maxBlocks);
+        int step = Math.max(1, (blocks.size() + maxBlocks - 1) / maxBlocks);
         World world = event.center().getWorld();
         for (int i = 0; i < blocks.size(); i += step) {
             world.spawnParticle(particle, blocks.get(i).getLocation().add(0.5, 0.5, 0.5), count, 0.3, 0.3, 0.3, 0.05);
@@ -187,7 +188,7 @@ final class EffectPresets {
             }
             world.spawnParticle(
                     Particle.BLOCK, block.getLocation().add(0.5, 1.05, 0.5), 6, 0.3, 0.1, 0.3, 0,
-                    org.bukkit.Material.DIRT.createBlockData());
+                    Material.DIRT.createBlockData());
         }
     }
 
