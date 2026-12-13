@@ -13,19 +13,19 @@
   "ranks": [
     {
       "capacityCost": 3,
-      "description": "Hurts attackers back",
+      "description": "Hurts attackers back, Thorns level 1",
       "rank": 1,
       "value": 1
     },
     {
       "capacityCost": 4,
-      "description": "Hurts attackers back",
+      "description": "Hurts attackers back, Thorns level 2",
       "rank": 2,
       "value": 2
     },
     {
       "capacityCost": 5,
-      "description": "Hurts attackers back",
+      "description": "Hurts attackers back, Thorns level 3",
       "rank": 3,
       "value": 3
     }
