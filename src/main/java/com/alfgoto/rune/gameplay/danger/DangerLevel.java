@@ -5,8 +5,9 @@ import org.bukkit.Location;
 import org.bukkit.World;
 
 /**
- * Danger Level (D33): one number for a spot = distance from the world spawn x the dimension's curve, plus a night
- * bonus in the Overworld that does not apply underground.
+ * Danger Level (D33): one number for a spot = a flat base per dimension (danger is everywhere) + distance from the
+ * world spawn x the dimension's curve + a night bonus in the Overworld that does not apply underground. The base never
+ * changes with the player.
  */
 public final class DangerLevel {
 
@@ -27,6 +28,7 @@ public final class DangerLevel {
     public record Breakdown(
             Dimension dimension,
             double distance,
+            double base,
             double curve,
             double distancePart,
             boolean night,
@@ -62,6 +64,12 @@ public final class DangerLevel {
                     case NETHER -> settings.netherCurve();
                     case END -> settings.endCurve();
                 };
+        double base =
+                switch (dimension) {
+                    case OVERWORLD -> settings.overworldBase();
+                    case NETHER -> settings.netherBase();
+                    case END -> settings.endBase();
+                };
         double distancePart = distance / settings.blocksPerLevel() * curve;
         // Underground only counts when it blocks a night bonus (Overworld, night).
         boolean overworldNight = night && dimension == Dimension.OVERWORLD;
@@ -69,7 +77,15 @@ public final class DangerLevel {
         boolean nightApplies = overworldNight && !underground;
         double nightPart = nightApplies ? settings.nightBonus() : 0;
         return new Breakdown(
-                dimension, distance, curve, distancePart, nightApplies, underground, nightPart, distancePart + nightPart);
+                dimension,
+                distance,
+                base,
+                curve,
+                distancePart,
+                nightApplies,
+                underground,
+                nightPart,
+                base + distancePart + nightPart);
     }
 
     private static Dimension dimensionOf(World.Environment environment) {

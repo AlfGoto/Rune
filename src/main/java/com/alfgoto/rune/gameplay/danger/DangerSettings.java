@@ -9,6 +9,9 @@ package com.alfgoto.rune.gameplay.danger;
  * @param endCurve multiplier in the End (same as the Overworld)
  * @param nightBonus flat Danger Level added at night in the Overworld, not underground
  * @param undergroundSkyLight sky light at or below this value counts as underground
+ * @param overworldBase flat Danger Level everywhere in the Overworld (danger is everywhere)
+ * @param netherBase flat Danger Level everywhere in the Nether
+ * @param endBase flat Danger Level everywhere in the End
  */
 public record DangerSettings(
         double blocksPerLevel,
@@ -16,4 +19,7 @@ public record DangerSettings(
         double netherCurve,
         double endCurve,
         double nightBonus,
-        int undergroundSkyLight) {}
+        int undergroundSkyLight,
+        double overworldBase,
+        double netherBase,
+        double endBase) {}

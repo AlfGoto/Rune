@@ -1,9 +1,15 @@
 danger:
+  # Flat Danger Level everywhere, at spawn too, by day too, underground too. Never changes with the player.
+  # A new player at the spawn must play safe for the first hour: the base is what they feel.
+  base:
+    overworld: 5
+    nether: 20 # with curve 4.0 and night +5: Nether >= 2x Overworld at night everywhere
+    end: 5
   # Distance part = blocks from the world spawn / blocks-per-level x the dimension's curve.
   blocks-per-level: 200
   curve:
     overworld: 1.0
-    nether: 4.0 # steeper: from 1000 blocks, at least 2x the Overworld at night
+    nether: 4.0 # steeper
     end: 1.0 # same as the Overworld
   # Added at night in the Overworld, never underground.
   night-bonus: 5

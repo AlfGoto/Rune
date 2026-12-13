@@ -19,7 +19,10 @@ public final class DangerModule implements RuneModule {
                 config.getDouble("danger.curve.nether"),
                 config.getDouble("danger.curve.end"),
                 config.getDouble("danger.night-bonus"),
-                config.getInt("danger.underground-sky-light"));
+                config.getInt("danger.underground-sky-light"),
+                config.getDouble("danger.base.overworld"),
+                config.getDouble("danger.base.nether"),
+                config.getDouble("danger.base.end"));
         DangerLevel danger = ctx.provide(DangerLevel.class, new DangerLevel(settings, new BukkitWorldProbe()));
         ctx.subcommand(new DangerSubcommand(danger));
     }

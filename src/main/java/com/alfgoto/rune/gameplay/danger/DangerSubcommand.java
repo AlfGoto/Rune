@@ -31,6 +31,7 @@ public final class DangerSubcommand implements Subcommand {
         }
         DangerLevel.Breakdown b = danger.at(player.getLocation());
         sender.sendMessage(Component.translatable("rune.command.danger.total", "Danger Level: %s", number(b.total())));
+        sender.sendMessage(Component.translatable("rune.command.danger.base", "- Base: %s", number(b.base())));
         sender.sendMessage(Component.translatable(
                 "rune.command.danger.distance",
                 "- Distance: %s blocks from spawn x %s = %s",

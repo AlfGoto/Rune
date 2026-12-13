@@ -1,5 +1,6 @@
 {
   "rune.command.danger.total": "Niveau de danger : %s",
+  "rune.command.danger.base": "- Base : %s",
   "rune.command.danger.distance": "- Distance : %s blocs du spawn x %s = %s",
   "rune.command.danger.dimension": "- Dimension : %s",
   "rune.command.danger.dimension.overworld": "Overworld",
