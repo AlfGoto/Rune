@@ -36,7 +36,7 @@ Numbers are the line numbers of Alfred's list.
 
 ### D. New Runes and Rune ideas
 - ✅ **3. Till Rune** (→ D26): tills a big area at once; Rank raises area and cooldown?
-- ✅ **5. Worm Form Rune** (→ D24, D25; was "Earthworm") (shovel, Epic, Active, 4 Ranks): player becomes 1 block tall, double speed (Player speed Runes apply), auto-step like horses. Duration 5 / 10 / 15 s, Rank 4 = toggle. 30 s cooldown after the effect ends. Maybe invisible player + brown blocks to look like a worm. A Relic with the max effect built in?
+- ✅ **5. Worm Form Rune** (→ D24, D25; was "Earthworm") (shovel, Epic, Active, 4 Ranks): player becomes 1 block tall, double speed (Player speed Runes apply), auto-step like horses. Duration 5 / 10 / 15 s, Rank 4 = toggle. 30 s cooldown after the effect ends. Maybe invisible player + brown blocks to look like a worm. A Relic with the max effect built in? ***(partly built: the Rune, no D25 and no Relic yet)***
 - ✅ **6. No-trample Rune** (→ D27): Epic, 1 Capacity Cost, jumping on farmland never breaks crops.
 - ✅ **8. Boomerang on pickaxe and shovel too** (→ D20), with Ranks for range (5 / 6 / 8 / 10, then +2 per Rank, no Max Rank). Never mines a block the tool could not harvest. Later: combo with Multishot (Archery).
 - ✅ **9. One Replant Rune** (→ D21) for trees and crops, taking saplings and seeds from the inventory (always the right ones).

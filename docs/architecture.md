@@ -18,7 +18,7 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content �
 | Know if a broken block was placed / bone-mealed | `event.origin()` (`BlockOrigin`) on `RuneBlockBreakEvent`; `origin.mayMultiply()` | Reading `BlockTracker` tags in a drop / Find listener |
 | **Change drops** (Smelt, Fortune, multiply, send to inventory) | `DropPipeline.register(Stage.REPLACE / MULTIPLY / ROUTE, step)` | A `BlockDropItemEvent` handler |
 | Tag or check placed blocks | `BlockTracker` (in-memory cache over chunk PDC) | Your own PDC storage for blocks |
-| A cooldown | `CooldownService.start(player, key, seconds)` / `remaining` / `blocked`. Key = Rune id or `trait:<id>`. Recharge is applied for you | A `Map<UUID, Long>` |
+| A cooldown | `CooldownService.start(player, key, seconds)` / `remaining` / `blocked`. Key = Rune id or `trait:<id>`. Recharge is applied for you. Cooldown from the **end** of an effect: `startAfter(player, key, effectSeconds, cooldownSeconds)` at the start, then `start` at the real end (Worm Form) | A `Map<UUID, Long>` |
 | Something every N ticks per player | `Heartbeat.every(ticks, phase, (player, effects) -> …)`. Use `phase` to spread work (Zap: 0/5/10/15) | `runTaskTimer` |
 | Change speed, scale, step height… for a while | `AttributeLayers.set / clear(owner, attribute, effectId)` (layers compose) | `new AttributeModifier` in a feature |
 | Blocks in an area | `Shapes.square / disc / box / cylinder / sphere / cube / line / cone(…, cap)` (`foundations.area`) | Nested `for x / y / z` loops |

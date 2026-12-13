@@ -32,6 +32,7 @@ public final class Rune implements Identified {
     private final @Nullable RankValues cooldown;
     private final Map<String, java.util.function.IntToDoubleFunction> namedValues = new TreeMap<>();
     private String descriptionId;
+    private int toggleFromRank = Integer.MAX_VALUE;
     private @Nullable String targetKey;
     private @Nullable Long capacityCostOverride;
     private RuneLook look = RuneLook.STANDARD;
@@ -144,9 +145,28 @@ public final class Rune implements Identified {
         return this;
     }
 
+    /**
+     * From {@code rank} on, the description is {@code rune.item.<id>_toggle.desc} instead (a toggle Rank has no
+     * duration to show). Call it before the Rune is used (menus, lore).
+     */
+    public Rune withToggleDescription(int rank) {
+        this.toggleFromRank = rank;
+        return this;
+    }
+
     /** The lang key of this Rune's description template: its own id, or the shared template of a variant. */
     public String descriptionKey() {
         return "rune.item." + descriptionId + ".desc";
+    }
+
+    /** The lang key of the description at {@code rank}: the toggle one from the toggle Rank on, else the normal one. */
+    public String descriptionKey(int rank) {
+        return rank >= toggleFromRank ? "rune.item." + descriptionId + "_toggle.desc" : descriptionKey();
+    }
+
+    /** The lang key of the toggle description, or empty if this Rune has none. */
+    public Optional<String> toggleDescriptionKey() {
+        return toggleFromRank == Integer.MAX_VALUE ? Optional.empty() : Optional.of(descriptionKey(toggleFromRank));
     }
 
     /** The lang key of the {@code target} text of a variant Rune, or empty. */

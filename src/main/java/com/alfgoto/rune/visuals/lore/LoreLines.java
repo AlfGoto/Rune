@@ -123,6 +123,8 @@ public final class LoreLines {
         for (Rune rune : runes) {
             String key = rune.descriptionKey();
             find(key).ifPresent(wrapped -> errors.addAll(missing(key, wrapped.placeholders(), rune)));
+            rune.toggleDescriptionKey().flatMap(LoreLines::find).ifPresent(wrapped ->
+                    errors.addAll(missing(rune.toggleDescriptionKey().get(), wrapped.placeholders(), rune)));
         }
         return errors;
     }

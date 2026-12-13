@@ -61,7 +61,11 @@ class RuneDescriptionCoverageTest {
     }
 
     private static void check(Rune rune, String language, JsonObject lang, List<String> problems) {
-        String key = rune.descriptionKey();
+        check(rune, language, lang, problems, rune.descriptionKey());
+        rune.toggleDescriptionKey().ifPresent(key -> check(rune, language, lang, problems, key));
+    }
+
+    private static void check(Rune rune, String language, JsonObject lang, List<String> problems, String key) {
         if (!lang.has(key)) {
             problems.add(language + ": Rune '" + rune.id() + "' has no description, add the lang key '" + key + "'");
             return;

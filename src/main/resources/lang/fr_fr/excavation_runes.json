@@ -7,5 +7,8 @@
   "rune.item.tunnel.desc": "Creuse une galerie de {width}×{height}",
   "rune.item.dig_dash": "Bond fouisseur",
   "rune.item.dig_dash.desc": "Bondis vers le bloc visé, {value} blocs. Recharge {cooldown} s",
+  "rune.item.worm_form": "Forme de ver",
+  "rune.item.worm_form.desc": "Petit, ×2 vitesse, {duration} s. Recharge {recharge} s",
+  "rune.item.worm_form_toggle.desc": "Petit, ×2 vitesse. Bascule on/off. Recharge {recharge} s",
   "rune.feedback.dig_dash_none": "Regardez un bloc à creuser à moins de %s blocs"
 }

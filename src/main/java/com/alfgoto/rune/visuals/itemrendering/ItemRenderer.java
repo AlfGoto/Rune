@@ -229,7 +229,7 @@ public final class ItemRenderer implements ItemRedrawer {
      * has no description key, or if the template uses a value the Rune does not provide (logged at startup).
      */
     private static List<Component> description(Rune rune, int rank) {
-        return describe(rune.descriptionKey(), rune.descriptionValues(rank), rune.descriptionTarget().orElse(null));
+        return describe(rune.descriptionKey(rank), rune.descriptionValues(rank), rune.descriptionTarget().orElse(null));
     }
 
     /** The lines of the description template {@code key} filled with {@code values}; empty if it cannot be. */
