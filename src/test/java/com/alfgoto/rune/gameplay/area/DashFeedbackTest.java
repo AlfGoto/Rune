@@ -24,7 +24,6 @@ class DashFeedbackTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        server.addPlayer();
         plugin = MockBukkit.load(RunePlugin.class);
     }
 
