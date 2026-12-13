@@ -45,7 +45,7 @@ A **Custom Block** is a vanilla block in disguise. Two kinds:
 | Block | Kind | Rules (config `custom-blocks.<id>`) |
 |---|---|---|
 | Golden carrot | crop on carrots | Planted with a golden carrot on farmland, **Farming Level 20**. Grows **×10 slower**. **10 XP** (carrot ×10). Ripe: 2–4 golden carrots; young: its golden carrot back. Replant (hoe) skips it: it would come back as a plain carrot. |
-| Tungsten ore | solid, **note 20** | **A real ore** (D14): drops raw tungsten; no world generation yet (next ticket), only `/rune give tungsten_ore`. Epic item. Hardness 10, iron pickaxe or better. 80 Mining XP if natural. Drops **raw tungsten** (1.1; the ore item still places it). Texture: deepslate iron ore with steel-blue spots. |
+| Tungsten ore | solid, **note 20** | **A real ore** (D14): drops raw tungsten; generates in new chunks, **deepslate only, Y −64 to −41**, about 1 vein per 25 chunks (D14 part 2). Also `/rune give tungsten_ore`. Epic item. Hardness 10, iron pickaxe or better. 80 Mining XP if natural. Drops **raw tungsten** (1.1; the ore item still places it). Texture: deepslate iron ore with steel-blue spots. |
 | Raw tungsten, tungsten ingot, tungsten block | **items, not blocks** | The tungsten chain (1.1, D14 part 1): ore → raw tungsten → (furnace) ingot → 9 ingots = block. The block is an item only, never placed: no note used. |
 
 ## Consequences

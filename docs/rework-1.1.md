@@ -162,8 +162,8 @@ Numbers are the line numbers of Alfred's list.
 - Both are crafting ingredients only: neither can be placed or planted.
 - **Really rare for both** (about 1/1000 or rarer; exact chances = small decision).
 
-### D14. Tungsten becomes a real ore (Q12, 2026-12-12)
-- **Part 1 built:** raw tungsten, ingot, block, smelting and the ore drop. **Part 2 (world generation) is open.**
+### D14. Tungsten becomes a real ore (Q12, 2026-12-12) ***(built)***
+- **Built:** raw tungsten, ingot, block, smelting, the ore drop, and world generation (deepslate, Y −64 to −41, 2–4 blocks, 0.04 veins per chunk).
 - The texture is **deepslate** (deepslate iron ore with steel-blue spots), so tungsten **generates below Y −40 only, really really rare** (exact vein size and count = small decision).
 - One ore only (the existing deepslate one, note 20). No stone version.
 - Chain: ore → **raw tungsten** (drop) → smelt → **tungsten ingot** → 9 ingots = **tungsten block**.
