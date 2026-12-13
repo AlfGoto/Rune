@@ -115,6 +115,9 @@ Numbers are the line numbers of Alfred's list.
 - Each piece has its own Trait; the line's effects get stronger with Rarity. OK if it gets broken at Legendary.
 - **No set bonus** (not chosen).
 - Recipes use materials of the 4 current Jobs, **never all 4 in one line**.
+- **Unlock (Alfred, 2026-12-13): one Job per line**, even if its recipes use another Job's materials: **Bulwark → Mining, Storm → Woodcutting, Gale → Farming, Verdant → Excavation**.
+  - **Common pieces are Starter Recipes** (known from the start: new players need armor).
+  - Uncommon → Legendary unlock by that Job's Level (levels = small decision, like that Job's tools of the same Rarity). Legendary pieces need **no Blueprint**.
 
 ### D8. Four armor lines (Q7, 2026-12-12)
 | Line | Role | Effects (stronger with Rarity) | Materials |
@@ -145,6 +148,7 @@ Numbers are the line numbers of Alfred's list.
 - An **Excavation** Find gives bonus Excavation XP (amount by its Rarity: small decision). Area effects still roll Finds at ×0.25.
 - Finds of every other Job give **no** extra XP: only the item.
 - A Find never gives a Cache roll.
+- (2026-12-13) The Excavation bonus XP existed but was **off** in `config/finds.yml`: Alfred confirmed it must be **on**.
 
 ### D12. Farming Finds = golden seeds (Q10, 2026-12-12)
 - For now, **each seed crop** has one Find: a **golden seed** that cannot be planted (wheat, beetroot, pumpkin, melon, torchflower, pitcher). It is a rare crafting ingredient.
@@ -297,16 +301,17 @@ Numbers are the line numbers of Alfred's list.
 
 | Rune | Job | What the Allay does |
 |---|---|---|
-| Collector | general | Gives you every drop within X blocks of the Allay |
-| Guardian | general | Zaps hostile mobs near it, several per volley at higher Ranks |
-| Prospector | Mining | Flies to nearby ores and outlines them through walls |
-| Pickaxe Bird | Mining | **Every 5 s, mines X exposed ores** (ores touching air) near you |
-| Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds (drops collected) |
-| Forester | Woodcutting | Replants saplings from your inventory where you felled trees |
-| Digger | Excavation | Every 5 s, digs X natural shovel blocks near where you dig |
-| Harvester | Farming | **Every 5 s, harvests X mature crops** near it (replants with your seeds) |
-| Gardener | Farming | Every few seconds, grows X nearby crops by one stage (bone meal rule: ×0.25 XP) |
+| Allay Collector | general | Gives you every drop within X blocks of the Allay: **block and mob drops only, never items a player threw** |
+| Allay Guardian | general | Zaps hostile mobs near it, several per volley at higher Ranks |
+| Allay Prospector | Mining | Flies to nearby ores and outlines them through walls |
+| Allay Miner | Mining | **Every 5 s, mines X exposed ores** (ores touching air) near you |
+| Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds (drops collected) |
+| Allay Forester | Woodcutting | Replants saplings from your inventory where you felled trees |
+| Allay Digger | Excavation | Every 5 s, digs X natural shovel blocks near where you dig |
+| Allay Harvester | Farming | **Every 5 s, harvests X mature crops** near it (replants with your seeds) |
+| Allay Gardener | Farming | Every few seconds, grows X nearby crops by one stage (bone meal rule: ×0.25 XP) |
 
+- **Names (Alfred, 2026-12-13): every Allay Rune is called "Allay …"** so players see at once what it is (ids `allay_<name>`). Pickaxe Bird became **Allay Miner**; Allay Prospector no longer clashes with the Excavation Prospector Rune.
 - ❌ **Treasure Nose** (more Find chance) is dropped: not fun, too passive.
 
 ### D36. Where Allay Runes go (Q32, 2026-12-12) ***(built: `RuneLook` hook only)***
