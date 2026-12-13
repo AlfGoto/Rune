@@ -14,6 +14,7 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content �
 | Read a Rune / Trait value on a player | `ActiveEffects.total(player, id)`; per armor piece: `perPiece`; held tool only: `tool(player)` | `loadout.sources(…)` + `Stacking.total` in a listener |
 | React when a player's Runes or gear change | `LoadoutChangeEvent` (install / uninstall / Rank), `ActiveEffects` refreshes itself | Polling items every tick |
 | Refuse removing a Rune | `LoadoutGuard`, registered with `ctx.get(LoadoutGuards.class).register(…)` | A check inside a menu |
+| **Transmutation** (3 Runes → 1, D22/D23) | `Transmutation.transmute(inputs, pool, random)` (`gameplay.runes`, pure). Pool = `RuneRegistry.obtainable()` mapped with `Transmutation.Entry.of` | Your own Rarity / Rank / test-Rune filter in a menu |
 | **Break extra blocks** (area, vein, Boomerang, Allay) | `BlockBreaker.breakAll(player, blocks, Options.EFFECT / TOOL / ALLAY)`. Start check: `BlockBreaker.startsArea(event)`. It spreads big breaks over ticks (D43) | `player.breakBlock` in a loop, `breakNaturally`, your own guard |
 | Know if a broken block was placed / bone-mealed | `event.origin()` (`BlockOrigin`) on `RuneBlockBreakEvent`; `origin.mayMultiply()` | Reading `BlockTracker` tags in a drop / Find listener |
 | **Change drops** (Smelt, Fortune, multiply, send to inventory) | `DropPipeline.register(Stage.REPLACE / MULTIPLY / ROUTE, step)` | A `BlockDropItemEvent` handler |
@@ -25,7 +26,7 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content �
 | The Danger Level of a spot (mob boost, mob types) | `ctx.get(DangerLevel.class).at(location)` (`gameplay.danger`); numbers in `config/danger.yml`; rule in `docs/danger.md` | Your own distance / night maths |
 | Blocks in an area | `Shapes.square / disc / box / cylinder / sphere / cube / line / cone(…, cap)` (`foundations.area`) | Nested `for x / y / z` loops |
 | The player's **Allay** (spawn / follow / protect) | `AllayService` (`gameplay.allay`), driven by `ActiveEffectsChangedEvent`; an Allay Rune = `RuneSpec….look(RuneLook.ALLAY)`. `docs/allay.md` | Spawning an Allay yourself, a second Allay |
-| **An Allay action** (fly to a spot, act, fly back) | `AllayService.send(player, spot, held, atSpot)` (`held` = item in its hand, kept after the trip); each Allay Rune registers its item with `registerHeld(effectId, item)`; break blocks in `atSpot` with `BlockBreaker.Options.ALLAY` | Moving the Allay yourself |
+| **An Allay action** (fly to a spot, act, fly back) | `AllayService.send(player, spot, held, atSpot)` (`held` = item in its hand, kept after the trip); each Allay Rune registers its item with `registerHeld(effectId, item)`; break blocks in `atSpot` with `BlockBreaker.Options.ALLAY` (its drops and XP go to the player by themselves; replants use `Replanter`) | Moving the Allay yourself |
 | Dash towards a block | `Dash` (`gameplay.area`) | Your own velocity code |
 | Show something to **one player only** | `PrivateDisplays.showBlock / showText / showTextOn(entity) / fakeBlock`. Outline ores: `BlockReveal` | Spawning a display everyone sees, `sendBlockChange` yourself |
 | Particles / sound when an effect fires | `EffectUsedEvent.fire(player, effectId, center, blocks, radius)`; the look is a preset in `visuals/feedback/EffectPresets` | `spawnParticle` / `playSound` in gameplay or content |

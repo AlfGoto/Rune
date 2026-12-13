@@ -63,10 +63,23 @@ Code: `MobBoostListener` on `CreatureSpawnEvent` (`MobBoostModule`), maths in `M
 
 A vanilla zombie has 20 HP, so near the spawn by day it has 40.
 
-## Note for the mob types ticket (D33)
+## Mob types (D33) ***(built)***
 
-**Thresholds must start above the base** (Overworld > 20, Nether > 50), so the spawn stays vanilla mob types only.
+Code: same `MobBoostListener` (one `CreatureSpawnEvent` listener), maths in `MobTypes`.
 
-## Still open
+- A **natural** hostile spawn (`Monster`, not in water, not already a table mob) can be **swapped** for a mob of the table. Never an extra spawn: the event is cancelled and one mob is spawned in its place, so the count is unchanged.
+- The new mob fires its own spawn event (reason `CUSTOM`, never swapped again) and gets the stat boost there.
+- Roll: `swap-chance` (0.15), then a weighted pick among the types unlocked in this dimension at this Danger Level.
+- **Thresholds are above the base + night bonus** (Overworld > 25, Nether > 50, End > 20), so the spawn is vanilla only, even at night. A test checks it.
 
-D33 mob types per Danger Level (ravagers, illagers…) is not built yet.
+| Mob | Dimension | Min Danger Level | Weight | About |
+|---|---|---|---|---|
+| Pillager | Overworld | 26 | 4 | 1,200 blocks |
+| Vindicator | Overworld | 30 | 3 | 2,000 blocks |
+| Evoker | Overworld | 40 | 1 | 4,000 blocks |
+| Ravager | Overworld | 50 | 1 | 6,000 blocks |
+| Piglin Brute | Nether | 60 | 1 | 500 blocks |
+| Pillager | End | 30 | 1 | 2,000 blocks |
+| Vindicator | End | 40 | 1 | 4,000 blocks |
+
+Config: `danger.mob-types.*` in `config/danger.yml` (small decision: all values can be tuned).

@@ -2,6 +2,7 @@ package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
@@ -59,6 +60,9 @@ final class VeinminerListener implements Listener {
                 event.block(),
                 cap - 1,
                 block -> StoneFamily.sameOre(ore, block.getType()) && tracker.tags(block).isEmpty());
+        if (!vein.isEmpty()) {
+            EffectUsedEvent.fire(event.player(), EFFECT_ID, event.block().getLocation().add(0.5, 0.5, 0.5), vein, cap);
+        }
         multiBreak.breakAll(event.player(), vein);
     }
 }
