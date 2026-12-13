@@ -207,7 +207,8 @@ Numbers are the line numbers of Alfred's list.
 - **Rule (Alfred):** a Rune that fits **only one piece** is **less common and scales less**; a Rune that fits many places (Unbreaking, Protection) is more common. Exact numbers and Max Ranks = small decisions.
 - Mending already fits armor.
 
-### D19. Zap Rune (Q16, 2026-12-12)
+### D19. Zap Rune (Q16, 2026-12-12) ***(built)***
+- **Built:** Max Rank 4, damage = Rank x 2 (one heart per Rank), range 5, nearest hostile mob (Enemy, or any mob targeting the player). 4 Heartbeat subscriptions, phases 0 / 5 / 10 / 15 (head, chest, legs, feet). Look: zap preset (spark arc + crackle). Logo comes with the design ticket.
 - Armor Rune, **Rare**, fits **every armor piece**. Rank raises the damage.
 - Each second, a zap hits **one hostile mob** (or a mob attacking the player) within **5 blocks**. Never players, never passive animals.
 - **Exception to Stacking:** Zap on several pieces does **not** add up. **Each piece fires its own zap with its own Rank**, offset in time: 4 pieces = a zap every 0.25 s (e.g. three Rank 4 and one Rank 1 = three strong zaps, one weak).
