@@ -826,3 +826,9 @@ assets/rune/textures/item/tungsten_ingot.png
 assets/rune/items/tungsten_block.json
 assets/rune/models/item/tungsten_block.json
 assets/rune/textures/item/tungsten_block.png
+assets/rune/items/golden_log.json
+assets/rune/models/item/golden_log.json
+assets/rune/textures/item/golden_log.png
+assets/rune/items/golden_sapling.json
+assets/rune/models/item/golden_sapling.json
+assets/rune/textures/item/golden_sapling.png

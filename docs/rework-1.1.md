@@ -156,7 +156,7 @@ Numbers are the line numbers of Alfred's list.
 - **Really rare: about 1/1000 per Harvest or rarer** (exact chances = small decision, tune in config).
 - Mirrors Woodcutting's Golden Sapling.
 
-### D13. Woodcutting Finds: Golden Log and Golden Sapling (Q11, 2026-12-12)
+### D13. Woodcutting Finds: Golden Log and Golden Sapling (Q11, 2026-12-12) ***(built)***
 - **Golden Log**: rolls once per **Felled Tree** (placed logs never count, so it can't be farmed).
 - **Golden Sapling**: in the **leaves' drop table**, so it can drop when leaves are broken or decay. Bone-meal-grown leaves roll at ×0.25 (same rule as everything grown by bone meal).
 - Both are crafting ingredients only: neither can be placed or planted.
@@ -289,6 +289,7 @@ Numbers are the line numbers of Alfred's list.
 - **Danger Level** = one number for a spot: distance from the world spawn, × the dimension's curve (Nether steeper, End = Overworld), + a night bonus in the Overworld (not underground). Every mob boost reads it.
 - **Mob stats** grow with it (D32 caps). **New mob types unlock by Danger Level**, one list per dimension: near spawn = vanilla only; farther = some pillagers; very far = vindicators, evokers, ravagers… The table (mob → minimum Danger Level, dimension) lives in config; values = small decision.
 - Admin/test command `/rune danger`: shows the Danger Level where you stand.
+- **Danger is everywhere** (Alfred): flat **base** Danger Level, never changes with the player: 5 in the Overworld and End, 20 in the Nether (keeps Nether ≥ 2x Overworld at night everywhere). A new player at spawn must play safe for the first hour. See `docs/danger.md`.
 
 ### D34. The Allay is in 1.1 (Q30, 2026-12-12) ***(partly built: Allay service only)***
 - **Full Allay system + a first batch of Allay Runes for the 4 current Jobs** (and general ones) in 1.1.
