@@ -61,7 +61,7 @@ First hoes (config `traits.flint_hoe`, `traits.stone_hoe`): Flint Hoe = +15% cha
 
 Farmer's Hoe (config `traits.farmers_hoe.durability` = 500, iron tier default is 250): Uncommon, Capacity 6 +2, plain, very durable. Farming 5. An Upgrade of the Flint Hoe (Runes carry over). Grid: `III/HAB` = 3 iron ingots on top; Reinforced Handle, Flint Hoe, hay bale below.
 
-Cornucopia Hoe (config `traits.cornucopia_hoe.extra_percent` = 50): Rare, diamond tier, Capacity 10, Farming 12. An Upgrade of the Farmer's Hoe (Runes carry over). A grown pumpkin or melon drops +50% (each drop stack, rounded by a random roll: a pumpkin has a 50% chance of a second one). A fruit the player placed gives no bonus. Grid (Claude's, tunable): `MDP` / `GAM` / ` P ` (M = melon block, P = pumpkin, D = diamond, G = Gem Setting, A = Farmer's Hoe).
+Cornucopia Hoe (config `traits.cornucopia_hoe.extra_percent` = 50): Rare, diamond tier, Capacity 10, Farming 12. An Upgrade of the Farmer's Hoe (Runes carry over). A grown pumpkin or melon drops +50% (each drop stack, rounded by a random roll: a pumpkin has a 50% chance of a second one). A fruit the player placed gives no bonus. Grid (Claude's, tunable): `MDP` / `GAS` / ` Q ` (M = melon block, P = pumpkin, D = diamond, G = Gem Setting, A = Farmer's Hoe, S = Golden Melon Seeds, Q = Golden Pumpkin Seeds; D15).
 
 Copper Hoe (Farming 4, Upgrade of the Stone Hoe, Runes carry over): Uncommon, stone tier, Capacity 6, `CopperOxidation` like the Copper Pickaxe (300 crops per stage, config `tools.copper`, efficiency 0 / +10 / +20 / +30%, wax with a honeycomb). Only a Harvest counts (a crop at full growth; bone-meal ×0.25). Recipe (Claude's grid, same shape as the other Copper tools): `CCC` / `HS ` (C = copper ingot, H = Reinforced Handle, S = Stone Hoe).
 
@@ -176,7 +176,7 @@ Generic Runes that already fit tools get the hoe as a new Fit: Efficiency, Unbre
 
 **Harvest Wave built** (issue #396; `content.runes.HarvestWaveModule`, config `runes.harvest_wave`): radius 5 / 7 / 9 (a disc, 2 blocks up and down, at most 1000 crops per use), cooldown 25 / 18.75 / 12.5 s. Goes through `AreaHarvest` (mature only, full XP, Replant combo). A click with no mature crop in range shows a message and costs no cooldown.
 
-**Scythe built** (`ScytheModule`, config `traits.scythe`): Epic diamond-tier hoe, Capacity 14 −3 = 11. It has a built-in Sweep at Rank 2 (3×3), so the mature-only rule, "sneaking harvests one block" and the shared `AreaHarvest` all come from `SweepListener`. 20% slower (`slower_percent`) and 50% more durability use (`extra_durability_percent`, a negative Unbreaking). Recipe (Farming 20, an Upgrade of the Reaper's Hoe, Runes carry over): grid `DPD` / `GHP` (D diamond block, P Abyssal Plate, G grindstone, H Reaper's Hoe). Test: `/rune give scythe`.
+**Scythe built** (`ScytheModule`, config `traits.scythe`): Epic diamond-tier hoe, Capacity 14 −3 = 11. It has a built-in Sweep at Rank 2 (3×3), so the mature-only rule, "sneaking harvests one block" and the shared `AreaHarvest` all come from `SweepListener`. 20% slower (`slower_percent`) and 50% more durability use (`extra_durability_percent`, a negative Unbreaking). Recipe (Farming 20, an Upgrade of the Reaper's Hoe, Runes carry over): grid `DPW` / `GHP` (D diamond block, P Abyssal Plate, W Golden Wheat Seeds, G grindstone, H Reaper's Hoe; D15). Test: `/rune give scythe`.
 
 Sweep and Harvest Wave combo with Replant. Harvest Wave is stronger than Sweep and reloads faster than Bloom.
 
