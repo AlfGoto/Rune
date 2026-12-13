@@ -11,4 +11,9 @@ public interface WorldProbe {
 
     /** Keys of the structures whose pieces contain the location, e.g. {@code minecraft:mineshaft}. */
     Set<String> structuresAt(Location location);
+
+    /** Sky light (0 to 15) at the location. Low = underground. Tests that do not care keep the open-sky default. */
+    default int skyLightAt(Location location) {
+        return 15;
+    }
 }
