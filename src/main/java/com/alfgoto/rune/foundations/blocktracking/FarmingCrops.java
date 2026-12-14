@@ -1,5 +1,6 @@
 package com.alfgoto.rune.foundations.blocktracking;
 
+import java.util.Map;
 import java.util.Set;
 import org.bukkit.Material;
 
@@ -15,6 +16,15 @@ public final class FarmingCrops {
             Material.NETHER_WART,
             Material.COCOA,
             Material.SWEET_BERRY_BUSH);
+
+    /** The item that replants each age crop (one seed per replant). */
+    public static final Map<Material, Material> SEEDS = Map.of(
+            Material.WHEAT, Material.WHEAT_SEEDS,
+            Material.CARROTS, Material.CARROT,
+            Material.POTATOES, Material.POTATO,
+            Material.BEETROOTS, Material.BEETROOT_SEEDS,
+            Material.NETHER_WART, Material.NETHER_WART,
+            Material.COCOA, Material.COCOA_BEANS);
 
     /** Plants whose grown form is its own block (they have a young crop block before). */
     public static final Set<Material> GROWN_PLANTS = Set.of(Material.TORCHFLOWER, Material.PITCHER_PLANT);

@@ -43,6 +43,7 @@ final class EffectPresets {
         presets.put("ore_pull", EffectPresets::orePull);
         presets.put("warden_sonar", EffectPresets::wardenSonar);
         presets.put("allay_miner", EffectPresets::allayMiner);
+        presets.put("allay_harvester", EffectPresets::allayHarvester);
         presets.put("allay_forester", EffectPresets::allayForester);
         presets.put("allay_prospector", EffectPresets::allayProspector);
         presets.put("allay_guardian", EffectPresets::allayGuardian);
@@ -102,6 +103,17 @@ final class EffectPresets {
         world.spawnParticle(Particle.ELECTRIC_SPARK, to, 12, 0.3, 0.4, 0.3, 0.2);
         world.playSound(to, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.4f, 1.8f);
         world.playSound(from, Sound.BLOCK_AMETHYST_BLOCK_RESONATE, 0.6f, 1.6f);
+    }
+
+    private static void allayHarvester(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.ENTITY_ALLAY_ITEM_GIVEN, 1f, 1.6f);
+        world.playSound(at, Sound.ITEM_CROP_PLANT, 1f, 1.0f);
+        world.spawnParticle(Particle.HAPPY_VILLAGER, at, 12, 0.4, 0.3, 0.4, 0);
+        for (var block : event.blocks()) {
+            world.spawnParticle(Particle.COMPOSTER, block.getLocation().add(0.5, 0.6, 0.5), 10, 0.3, 0.3, 0.3, 0.1);
+        }
     }
 
     private static void allayMiner(EffectUsedEvent event) {

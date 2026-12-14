@@ -20,7 +20,7 @@
 
 Code: `gameplay.allay.AllayService` (see `docs/architecture.md`). Numbers: `config/allay.yml`.
 
-## The 9 Runes (D35, Miner, Guardian and Prospector built)
+## The 9 Runes (D35, Miner, Harvester, Guardian and Prospector built)
 
 | Rune | Job | What the Allay does |
 |---|---|---|
@@ -31,7 +31,7 @@ Code: `gameplay.allay.AllayService` (see `docs/architecture.md`). Numbers: `conf
 | Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds |
 | Allay Forester ***(built)*** | Woodcutting | Replants saplings from your inventory where you felled trees |
 | Allay Digger | Excavation | One natural shovel block per trip near where you dig; Rank = cooldown 5 → 1 s; the shovel's effects apply |
-| Allay Harvester | Farming | One mature crop per trip (replants with seeds from your inventory; none = no replant); Rank = cooldown 5 → 1 s; the hoe's effects apply |
+| Allay Harvester ***(built)*** | Farming | One mature crop per trip (replants with seeds from your inventory; none = no replant); Rank = cooldown 5 → 1 s; the hoe's effects apply |
 | Allay Gardener | Farming | One crop grown one stage per trip (×0.25 XP); Rank = cooldown 5 → 1 s |
 
 Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → axe; Digger → shovel; Harvester and Gardener → hoe; Collector and Guardian → player or armor.
@@ -65,7 +65,7 @@ Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → 
 - Finds ×0.25. **No durability.** Harvest check (never breaks what the tool can't harvest).
 - Natural blocks only: placed, grown and fluid-made blocks are never picked.
 - **Drops go to your inventory** (Route stage of `DropPipeline`, after Fortune / Smelt). Inventory full: the rest drops **at your feet**, never at the far spot. Vanilla XP goes to you too.
-- **Replants** (Harvester, Forester) (not built yet) will use `Replanter`: the seed or sapling comes **from your inventory**, never from the harvested drops. None = no replant.
+- **Replants** (Harvester built, Forester not yet) use `Replanter`: the seed or sapling comes **from your inventory**, never from the harvested drops. None = no replant.
 
 ## What the Allay holds (small decision, change if wrong in game)
 
@@ -118,6 +118,16 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - Look: `allay_miner` preset in `EffectPresets` (sparks, crit particles, Allay sound).
 - Small decisions: Rare, radius 8, 5 Ranks.
 - Item texture: its own `allay_miner` item definition, one model per Rank I to V (gold at V). The logo is a stand-in (the Ore Sense eye, diamond + sculk) until a design ticket gives the Allay Rune look. (It used the Ore Sense model before, which stops at Rank III.)
+
+## Allay Harvester (D35)
+
+- Rare, hoe, Farming. **One mature crop per trip. Rank = cooldown: 5 / 4 / 3 / 2 / 1 s** (same numbers and beat as Allay Miner). Config `runes.allay_harvester` (`radius` 8, `scan-cap` 3000).
+- Target: the nearest **mature** age crop (last stage) within `radius` of the player: wheat, carrots, potatoes, beetroots, nether wart, cocoa. **Young crops are never touched.** Berry bushes (right-click Harvest) and Custom Block crops are never taken. Planted or grown, a mature crop counts (the growth rule: `BlockOrigin` decides XP, Fortune, Finds as for a player).
+- It breaks the crop as `BreakCause.ALLAY`: **the hoe's effects apply** (area harvest, Fortune, Double Harvest...), sneaking stops them. Full Job XP, Mastery, no durability, drops to your inventory.
+- **Replant:** the seed is taken from your inventory **before** the break (never from the harvested drops). Once the crop is gone, `Replanter.plantPaid` puts it back at age 0. Not planted after 40 ticks, or the spot is taken = the seed is refunded. No seed = no replant (the crop is still harvested).
+- Look: `allay_harvester` preset in `EffectPresets` (happy particles, compost sparks, plant sound). Holds an iron hoe.
+- Small decisions: Rare, radius 8, 5 Ranks (strong, D35: raise if weak).
+- **Missing:** its own item texture (shows the Ore Sense model, which stops at Rank III).
 
 ## Allay Guardian (D35)
 

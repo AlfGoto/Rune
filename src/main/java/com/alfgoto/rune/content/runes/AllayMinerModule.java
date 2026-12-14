@@ -82,7 +82,7 @@ public final class AllayMinerModule implements RuneModule {
                 .job(CoreJobs.MINING)
                 .look(RuneLook.ALLAY)
                 .require("interval-seconds", "interval-step-seconds", "min-interval-seconds", "radius", "scan-cap")
-                .describe("seconds", rank -> AllayMinerPicks.intervalSeconds(
+                .describe("seconds", rank -> AllayTrips.intervalSeconds(
                         rank, interval.getAsDouble(), step.getAsDouble(), min.getAsDouble()))
                 .register();
         if (registered.isEmpty()) {
@@ -105,7 +105,7 @@ public final class AllayMinerModule implements RuneModule {
                 return;
             }
             if (beat(player, effects, allay, breaker, tracker, rad, cap)) {
-                cooldowns.start(player, ID, AllayMinerPicks.intervalSeconds(rank, base, stepSeconds, minSeconds));
+                cooldowns.start(player, ID, AllayTrips.intervalSeconds(rank, base, stepSeconds, minSeconds));
             }
         });
     }
@@ -134,7 +134,7 @@ public final class AllayMinerModule implements RuneModule {
                 candidates.add(block);
             }
         }
-        Optional<Block> picked = AllayMinerPicks.nearest(candidates, block -> distanceSquared(block, center));
+        Optional<Block> picked = AllayTrips.nearest(candidates, block -> AllayTrips.distanceSquared(block, center));
         if (picked.isEmpty()) {
             // Nothing found: still a full scan, so the cooldown starts (no scan every check).
             return true;
@@ -182,10 +182,4 @@ public final class AllayMinerModule implements RuneModule {
         return ore.getLocation().add(0.5, 0.5, 0.5);
     }
 
-    private static int distanceSquared(Block a, Block b) {
-        int x = a.getX() - b.getX();
-        int y = a.getY() - b.getY();
-        int z = a.getZ() - b.getZ();
-        return x * x + y * y + z * z;
-    }
 }
