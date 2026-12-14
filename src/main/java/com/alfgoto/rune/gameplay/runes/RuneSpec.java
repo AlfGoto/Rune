@@ -53,6 +53,7 @@ public final class RuneSpec {
     private final Map<String, IntToDoubleFunction> describeFunctions = new LinkedHashMap<>();
     private @Nullable Supplier<Effect<RuneClickEvent>> activeEffect;
     private @Nullable RankValues fixedCooldown;
+    private boolean hidesTool;
 
     private RuneSpec(RuneContext ctx, String id) {
         this.ctx = Objects.requireNonNull(ctx, "ctx");
@@ -161,6 +162,15 @@ public final class RuneSpec {
         return this;
     }
 
+    /**
+     * While this Rune is active for the player, the tool in their hand is invisible (hand and hotbar). The Rune's
+     * module tells {@link ToolHider#activeWhen} when it is active. No other hiding code is needed.
+     */
+    public RuneSpec hidesTool() {
+        this.hidesTool = true;
+        return this;
+    }
+
     /** The look of the Rune (D36 hook). */
     public RuneSpec look(RuneLook look) {
         this.look = Objects.requireNonNull(look, "look");
@@ -250,6 +260,9 @@ public final class RuneSpec {
             rune.withCapacityCost(capacityCost);
         }
         rune.withLook(look);
+        if (hidesTool) {
+            rune.hidesTool();
+        }
         ctx.get(RuneRegistry.class).register(rune);
         return Optional.of(rune);
     }

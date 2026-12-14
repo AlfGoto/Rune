@@ -24,6 +24,7 @@ final class EffectPresets {
         presets.put("ore_dash", event -> dash(event, Sound.BLOCK_AMETHYST_BLOCK_CHIME, Particle.CRIT));
         presets.put("dig_dash", event -> dash(event, Sound.BLOCK_GRAVEL_BREAK, Particle.CLOUD));
         presets.put("tree_dash", event -> dash(event, Sound.ENTITY_PLAYER_ATTACK_SWEEP, Particle.HAPPY_VILLAGER));
+        presets.put("worm_form_trail", EffectPresets::wormTrail);
         presets.put("zap", EffectPresets::zap);
         presets.put("veinminer", EffectPresets::veinminer);
         presets.put("treefeller", EffectPresets::treefeller);
@@ -149,6 +150,14 @@ final class EffectPresets {
         world.spawnParticle(Particle.CLOUD, at, 15, 0.3, 0.1, 0.3, 0.05);
         world.spawnParticle(particle, at, 20, 0.4, 0.3, 0.4, 0.1);
     }
+
+    /** Worm Form: a few dirt particles on the worm's body (the event center). */
+    private static void wormTrail(EffectUsedEvent event) {
+        Location at = event.center();
+        at.getWorld().spawnParticle(
+                Particle.BLOCK, at, 8, 0.3, 0.3, 0.3, 0, Material.DIRT.createBlockData());
+    }
+
 
     /** Veinminer: sparks on a few blocks of the vein (capped), one chime. */
     private static void veinminer(EffectUsedEvent event) {
