@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.random.RandomGenerator;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import net.kyori.adventure.text.Component;
@@ -40,7 +41,7 @@ public final class QuestTracker implements Listener {
     private final JobProgress jobProgress;
     private final RuneConfig config;
     private final Caches caches;
-    private final java.util.random.RandomGenerator random;
+    private final RandomGenerator random;
     private final StructureLoot relics;
 
     public QuestTracker(
@@ -48,7 +49,7 @@ public final class QuestTracker implements Listener {
             JobProgress jobProgress,
             RuneConfig config,
             Caches caches,
-            java.util.random.RandomGenerator random) {
+            RandomGenerator random) {
         this(book, jobProgress, config, caches, random, null);
     }
 
@@ -58,7 +59,7 @@ public final class QuestTracker implements Listener {
             JobProgress jobProgress,
             RuneConfig config,
             Caches caches,
-            java.util.random.RandomGenerator random,
+            RandomGenerator random,
             StructureLoot relics) {
         this.relics = relics;
         this.book = book;
