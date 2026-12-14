@@ -138,7 +138,7 @@ RUNES = {
     # ---- Mining
     'efficiency': ('Efficiency', 'common', 5, 'candle', None, [
         '.....HX.', '....HX..', '...HX...', '..HXXXX.', '....XD..', '...XD...', '..XD....', '.XD.....']),
-    'unbreaking': ('Unbreaking', 'common', 4, 'iron', None, [
+    'unbreaking': ('Unbreaking', 'uncommon', 4, 'iron', None, [
         'HHHHHHXD', 'HXXXXXXD', 'HXXHHXXD', 'HXXHHXXD', '.HXXXXD.', '.HXXXXD.', '..HXXD..', '...XD...']),
     'fortune': ('Fortune', 'uncommon', 3, 'emerald', None, [
         '.HX..HX.', 'HXXX.XXD', 'HXXXXXXD', '..XXXX..', '..XXXX..', 'HXXXXXXD', 'HXXD.XXD', '.XD..XD.']),

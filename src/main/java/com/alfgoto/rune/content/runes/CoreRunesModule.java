@@ -65,7 +65,10 @@ public final class CoreRunesModule implements RuneModule {
 
         // Tool Runes (docs/jobs/mining.md): Unbreaking is done by gameplay.durability, Magnet by gameplay.drops and
         // Cache Hunter by gameplay.caches. Each only names its value here.
-        rune(ctx, "unbreaking", Rarity.COMMON, diggersAndHoes);
+        // Unbreaking also fits every armor piece (D18): Uncommon.
+        Set<Fit> diggersHoesAndArmor = Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL, Fit.HOE,
+                Fit.HELMET, Fit.CHESTPLATE, Fit.LEGGINGS, Fit.BOOTS);
+        rune(ctx, "unbreaking", Rarity.UNCOMMON, diggersHoesAndArmor);
         rune(ctx, "magnet", Rarity.UNCOMMON, diggersAndHoes);
         rune(ctx, "cache_hunter", Rarity.RARE, diggersAndHoes);
 
