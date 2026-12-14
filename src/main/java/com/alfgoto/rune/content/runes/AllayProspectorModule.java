@@ -167,7 +167,8 @@ public final class AllayProspectorModule implements RuneModule {
     private static Location airNextTo(Block ore) {
         for (BlockFace face : FACES) {
             Block next = ore.getRelative(face);
-            if (next.getType().isAir()) {
+            // Never load a chunk just to look at it (same check as OreScan.findSlice).
+            if (next.getWorld().isChunkLoaded(next.getX() >> 4, next.getZ() >> 4) && next.getType().isAir()) {
                 return next.getLocation().add(0.5, 0.5, 0.5);
             }
         }
