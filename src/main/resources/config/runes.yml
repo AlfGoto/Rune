@@ -90,7 +90,8 @@ runes:
     scan-cap: 3000
   # Allay Digger (Allay Rune, shovel): one exposed natural shovel block within radius blocks per trip. Rank = cooldown:
   # once every interval-seconds at Rank 1, then interval-step-seconds less each Rank (5 / 4 / 3 / 2 / 1 s).
-  # The shovel's own effects apply to that block (D37). scan-cap: most blocks scanned per beat.
+  # The shovel's own effects apply to that block (D37). scan-cap: most blocks in the sphere;
+  # slice-size: blocks checked per beat (every 4 ticks), so no tick scans thousands of blocks (D43).
   allay_digger:
     base: 1
     per-rank: 1
@@ -100,6 +101,7 @@ runes:
     min-interval-seconds: 1
     radius: 8
     scan-cap: 3000
+    slice-size: 400
   # Allay Forester (Allay Rune, axe): after a Felled Tree the Allay plants Rank saplings from your inventory:
   # one on each base log, then extra ones on free soil within spot-radius blocks (Rank 1 / 2 / 3 / 4).
   allay_forester:
