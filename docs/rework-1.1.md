@@ -339,7 +339,8 @@ Numbers are the line numbers of Alfred's list.
 
 ### D38. Many client versions through ViaVersion (Q34, 2026-12-12)
 - The server stays on the latest Minecraft version (ADR 0001 unchanged). **Players on other game versions join through ViaVersion + ViaBackwards** (free plugins the server owner installs).
-- To do: README section "use ViaVersion + ViaBackwards"; CI check that Rune starts with them installed; check what the resource pack shows on older clients (the audit decides how far to go).
+- **README section "use ViaVersion + ViaBackwards": built** (`README.md`, "Other game versions").
+- To do: CI check that Rune starts with them installed; check what the resource pack shows on older clients (the audit decides how far to go).
 - The new-version alert already exists: **Renovate opens a PR when Paper releases a new Minecraft version** (`gradle.properties`, `renovate.json`).
 - Rune does not run on older **server** versions (not chosen: it would slow every feature).
 
