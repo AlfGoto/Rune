@@ -1,0 +1,50 @@
+{
+  "fits": [
+    "player",
+    "helmet",
+    "chestplate",
+    "leggings",
+    "boots"
+  ],
+  "id": "allay_collector",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 5,
+  "name": "Rune of Allay Collector",
+  "ranks": [
+    {
+      "capacityCost": 5,
+      "description": "Drops within 8 blocks of the Allay come to you",
+      "rank": 1,
+      "value": 8
+    },
+    {
+      "capacityCost": 6,
+      "description": "Drops within 12 blocks of the Allay come to you",
+      "rank": 2,
+      "value": 12
+    },
+    {
+      "capacityCost": 7,
+      "description": "Drops within 16 blocks of the Allay come to you",
+      "rank": 3,
+      "value": 16
+    },
+    {
+      "capacityCost": 8,
+      "description": "Drops within 20 blocks of the Allay come to you",
+      "rank": 4,
+      "value": 20
+    },
+    {
+      "capacityCost": 9,
+      "description": "Drops within 24 blocks of the Allay come to you",
+      "rank": 5,
+      "value": 24
+    }
+  ],
+  "rarity": "epic",
+  "sources": {
+    "cacheRarity": "epic"
+  }
+}

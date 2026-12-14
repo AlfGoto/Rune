@@ -24,6 +24,7 @@
   "rune.item.bloom.desc": "Cultures à {value} blocs : +1 stade. Recharge {cooldown} s",
   "rune.item.great_fell.desc": "Abat tous les arbres dans {value} blocs. Recharge {cooldown} s",
   "rune.item.allay_miner.desc": "L'Allay mine un minerai toutes les {seconds} s",
+  "rune.item.allay_collector.desc": "Les butins à {value} blocs de l'Allay viennent à toi",
   "rune.item.allay_guardian.desc": "L'Allay foudroie {value} monstre(s) proches à la fois",
   "rune.item.allay_prospector.desc": "L'Allay montre les minerais à {radius} blocs"
 }
