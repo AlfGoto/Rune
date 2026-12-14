@@ -2,6 +2,8 @@ package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.content.jobs.CoreJobs;
 import com.alfgoto.rune.foundations.area.Shapes;
+import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
+import com.alfgoto.rune.foundations.blocktracking.BlockTrackingModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.TreeFelled;
@@ -9,6 +11,7 @@ import com.alfgoto.rune.gameplay.allay.AllayModule;
 import com.alfgoto.rune.gameplay.allay.AllayService;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
+import com.alfgoto.rune.gameplay.detection.OreScan;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.Fit;
@@ -27,7 +30,6 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
-import org.bukkit.block.data.type.Leaves;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -49,7 +51,7 @@ public final class AllayLeafClearerModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class, EffectsModule.class, AllayModule.class, BlockBreakerModule.class);
+        return Set.of(RunesModule.class, EffectsModule.class, AllayModule.class, BlockBreakerModule.class, BlockTrackingModule.class);
     }
 
     @Override
@@ -76,6 +78,7 @@ public final class AllayLeafClearerModule implements RuneModule {
                 allay,
                 ctx.get(ActiveEffects.class),
                 ctx.get(BlockBreaker.class),
+                ctx.get(BlockTracker.class),
                 (int) height.getAsDouble(),
                 (int) scanCap.getAsDouble(),
                 (int) slice.getAsDouble()));
@@ -86,15 +89,17 @@ public final class AllayLeafClearerModule implements RuneModule {
         private final AllayService allay;
         private final ActiveEffects active;
         private final BlockBreaker breaker;
+        private final BlockTracker tracker;
         private final int height;
         private final int cap;
         private final int slice;
 
-        Clearer(Plugin plugin, AllayService allay, ActiveEffects active, BlockBreaker breaker, int height, int cap, int slice) {
+        Clearer(Plugin plugin, AllayService allay, ActiveEffects active, BlockBreaker breaker, BlockTracker tracker, int height, int cap, int slice) {
             this.plugin = plugin;
             this.allay = allay;
             this.active = active;
             this.breaker = breaker;
+            this.tracker = tracker;
             this.height = height;
             this.cap = cap;
             this.slice = slice;
@@ -103,26 +108,29 @@ public final class AllayLeafClearerModule implements RuneModule {
         @EventHandler(priority = EventPriority.MONITOR)
         public void onTreeFelled(TreeFelled event) {
             Player player = event.player();
-            int radius = (int) Stacking.total(ID, active.tool(player));
-            if (radius <= 0 || event.bases().isEmpty() || allay.allayOf(player).isEmpty() || allay.busy(player)) {
+            var tool = active.allayTool(player, ID);
+            if (tool.isEmpty() || event.bases().isEmpty() || allay.allayOf(player).isEmpty() || allay.busy(player)) {
                 return;
             }
             Block origin = event.bases().get(0);
             Location spot = origin.getLocation().add(0.5, 2.5, 0.5);
-            int slot = player.getInventory().getHeldItemSlot();
             // One tick later: the last log is still in the world while TreeFelled runs.
             plugin.getServer().getScheduler().runTask(plugin, () -> {
                 if (!player.isOnline()) {
                     return;
                 }
-                allay.send(player, spot, Material.IRON_AXE, () -> clear(player, origin, radius, slot));
+                allay.send(player, spot, Material.IRON_AXE, () -> clear(player, origin));
             });
         }
 
-        private void clear(Player player, Block origin, int radius, int slot) {
-            if (Stacking.total(ID, active.tool(player)) <= 0 || !breaker.usable(player.getInventory().getItem(slot))) {
+        private void clear(Player player, Block origin) {
+            // The player may have moved tools during the flight: pick the best hotbar tool again.
+            var now = active.allayTool(player, ID);
+            if (now.isEmpty() || !breaker.usable(player.getInventory().getItem(now.get().slot()))) {
                 return;
             }
+            int slot = now.get().slot();
+            int radius = (int) Stacking.total(ID, now.get().sources());
             // Scanned a slice per tick so no tick checks thousands of blocks (D43); sorted nearest first at the end.
             List<Shapes.Offset> offsets = Shapes.box(radius, 0, height, radius, Shapes.NO_CAP);
             List<Block> leaves = new ArrayList<>();
@@ -132,7 +140,7 @@ public final class AllayLeafClearerModule implements RuneModule {
                 @Override
                 public void run() {
                     int to = cursor + slice;
-                    scanSlice(origin, offsets, cursor, to, leaves);
+                    OreScan.findMatching(origin, offsets, cursor, to, Clearer.this::isNaturalLeaf, leaves);
                     cursor = to;
                     if (cursor < offsets.size()) {
                         return;
@@ -157,18 +165,9 @@ public final class AllayLeafClearerModule implements RuneModule {
             return dx * dx + dy * dy + dz * dz;
         }
 
-        /** Natural leaves (never player-placed: those are persistent) in {@code offsets[from, to)}; skips unloaded chunks. */
-        private static void scanSlice(Block origin, List<Shapes.Offset> offsets, int from, int to, List<Block> out) {
-            var world = origin.getWorld();
-            for (int i = from; i < Math.min(to, offsets.size()); i++) {
-                Block block = offsets.get(i).of(origin);
-                if (world.isChunkLoaded(block.getX() >> 4, block.getZ() >> 4)
-                        && Tag.LEAVES.isTagged(block.getType())
-                        && block.getBlockData() instanceof Leaves data
-                        && !data.isPersistent()) {
-                    out.add(block);
-                }
-            }
+        /** A leaf nobody placed (the tracker tags every player-placed block). */
+        private boolean isNaturalLeaf(Block block) {
+            return Tag.LEAVES.isTagged(block.getType()) && tracker.tags(block).isEmpty();
         }
     }
 }
