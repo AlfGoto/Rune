@@ -25,14 +25,14 @@ Code: `gameplay.allay.AllayService` (see `docs/architecture.md`). Numbers: `conf
 | Rune | Job | What the Allay does |
 |---|---|---|
 | Allay Collector | general | Gives you every block or mob drop within X blocks of it (never thrown items) |
-| Allay Guardian | general | Zaps hostile mobs near it, several per volley at higher Ranks |
+| Allay Guardian ***(built)*** | general | Zaps hostile mobs near it, several per volley at higher Ranks |
 | Allay Prospector | Mining | Flies to nearby ores and outlines them through walls |
-| Allay Miner ***(built)*** | Mining | Every 5 s, mines X exposed ores near you |
+| Allay Miner ***(built)*** | Mining | One exposed ore per trip; Rank = cooldown 5 / 4 / 3 / 2 / 1 s; the pickaxe's effects apply |
 | Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds |
 | Allay Forester | Woodcutting | Replants saplings from your inventory where you felled trees |
-| Allay Digger | Excavation | Every 5 s, digs X natural shovel blocks near where you dig |
-| Allay Harvester | Farming | Every 5 s, harvests X mature crops near it (replants with seeds from your inventory; none = no replant) |
-| Allay Gardener | Farming | Every few seconds, grows X nearby crops one stage (×0.25 XP) |
+| Allay Digger | Excavation | One natural shovel block per trip near where you dig; Rank = cooldown 5 → 1 s; the shovel's effects apply |
+| Allay Harvester | Farming | One mature crop per trip (replants with seeds from your inventory; none = no replant); Rank = cooldown 5 → 1 s; the hoe's effects apply |
+| Allay Gardener | Farming | One crop grown one stage per trip (×0.25 XP); Rank = cooldown 5 → 1 s |
 
 Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → axe; Digger → shovel; Harvester and Gardener → hoe; Collector and Guardian → player or armor.
 
@@ -60,6 +60,7 @@ Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → 
 
 `BlockBreaker.breakAll(player, blocks, Options.ALLAY)`: breaks as the player with the **main-hand tool**.
 
+- **A break with the tool's effects (D37):** the Allay's first break is `BreakCause.ALLAY` and `BlockBreaker.startsArea` is true for it, so the tool's passive break effects run. Their blocks become `ALLAY_EFFECT` (decided once in `BlockBreaker.breakAll`, so Digger and Harvester get it for free).
 - Full Job XP, Cache roll, Mastery of that tool, its Fortune / Smelt.
 - Finds ×0.25. **No durability.** Harvest check (never breaks what the tool can't harvest).
 - Natural blocks only: placed, grown and fluid-made blocks are never picked.
@@ -83,10 +84,24 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 
 ## Allay Miner (D35)
 
-- Rare, pickaxe, Mining. Rank 1-5 = X ores per beat. Config `runes.allay_miner`.
-- Every `interval-ticks` (100 = 5 s, via `Heartbeat`), if the pickaxe is held and the Allay is free:
+- Rare, pickaxe, Mining. **One ore per trip. Rank = cooldown: 5 / 4 / 3 / 2 / 1 s** (`interval-seconds` 5, `interval-step-seconds` 1, `min-interval-seconds` 1). Config `runes.allay_miner`.
+- A `Heartbeat` beat (every 4 ticks) checks the `CooldownService` key `allay_miner` (Recharge applies). If the pickaxe is held, the Allay is free and the cooldown is over:
   - scan a sphere of `radius` (8) around the player (cap `scan-cap`): keep **exposed** (touching air), **natural** ores the pickaxe can harvest;
-  - take the X nearest to the player; the Allay flies next to the nearest one, mines them all, comes back.
+  - take the nearest; the Allay flies next to it, mines it, comes back. The cooldown starts when it leaves.
+- **The pickaxe's effects apply (D37).** The ore breaks as `BreakCause.ALLAY`, so every passive break effect on the pickaxe starts from it (Veinminer, Blast, Ore Sense, Fortune / Smelt…), unless the player sneaks (sneaking mines one block, same as a player's break). Blocks those effects break are `ALLAY_EFFECT`: still the Allay's (inventory drops, no durability, Finds ×0.25), and they start nothing. **Active Runes never fire** (they need a click). **Allay Runes never trigger from an Allay break** (they are timers, not break listeners).
+- **Effects that can't run from an Allay break:** none found yet. Click Traits (Fang Line, Ore Pull…) need a click, so they never fire.
 - Look: `allay_miner` preset in `EffectPresets` (sparks, crit particles, Allay sound).
 - Small decisions: Rare, radius 8, 5 Ranks.
-- **Missing:** its own item texture. It shows the Ore Sense model until a design ticket gives the Allay Rune look.
+- Item texture: its own `allay_miner` item definition, one model per Rank I to V (gold at V). The logo is a stand-in (the Ore Sense eye, diamond + sculk) until a design ticket gives the Allay Rune look. (It used the Ore Sense model before, which stops at Rank III.)
+
+## Allay Guardian (D35)
+
+- Epic, fits the player and every armor piece. Rank 1-5 = **Rank mobs per volley**. Config `runes.allay_guardian`.
+- Every `interval-ticks` (30 = 1.5 s, via `Heartbeat`), the Allay zaps the Rank nearest **hostile mobs** within `radius` (10) of **it**, `damage` (12 = 6 hearts) each, as the player. Never players or passive mobs.
+- **One volley per copy** (player socket and each armor piece), each with its own Rank: Zap does not add up. Heartbeat phase 10.
+- Targets are inside a true sphere of `radius`, not a box.
+- It zaps from where it is (no trip). Needs the Allay to exist.
+- Look: `allay_guardian` preset in `EffectPresets`: a line of electric sparks and end-rod points from the Allay to each mob, a crackle and a burst on the mob.
+- Targets come from `ZapTargets` (`gameplay.zap`): built here because no Zap code existed yet. The Zap Armor Rune (D19) should reuse it.
+- Small decisions: Epic, radius 10, damage 12 (doubled from 6 on Alfred's request), 30 ticks, 5 Ranks (strong, D35: raise if weak).
+- **Missing:** its own item texture (shows the Ore Sense model, like Allay Miner).

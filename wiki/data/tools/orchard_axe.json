@@ -51,7 +51,7 @@
   "trait": {
     "description": "+1000% apple and sapling rolls from leaves",
     "id": "orchard_axe",
-    "name": "More apples and saplings from leaves"
+    "name": "Orchard axe"
   },
   "unlock": {
     "job": "woodcutting",

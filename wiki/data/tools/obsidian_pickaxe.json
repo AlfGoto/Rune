@@ -52,7 +52,7 @@
   "trait": {
     "description": "95% less durability use, 20% slower mining",
     "id": "obsidian_pickaxe",
-    "name": "Nearly unbreakable · mines slowly"
+    "name": "Obsidian pickaxe"
   },
   "unlock": {
     "job": "mining",

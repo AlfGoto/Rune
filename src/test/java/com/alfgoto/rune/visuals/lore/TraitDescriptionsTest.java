@@ -21,7 +21,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 
-/** Trait descriptions on Rune Tools and Rune Armor: {@code rune.trait.<id>.desc}, numbers from the config. */
+/** Trait descriptions on Rune Tools and Rune Armor: {@code rune.trait.<id>}, numbers from the config. */
 class TraitDescriptionsTest {
 
     private ItemRegistry items;
@@ -65,7 +65,7 @@ class TraitDescriptionsTest {
             if (trait == null) {
                 continue;
             }
-            String key = "rune.trait." + trait + ".desc";
+            String key = "rune.trait." + trait;
             LoreLines.find(key).ifPresent(wrapped -> {
                 String problem = key + " (" + wrapped.count() + " lines)";
                 if (wrapped.count() > 2 && !tooLong.contains(problem)) {
@@ -79,9 +79,9 @@ class TraitDescriptionsTest {
     @Test
     void theDescriptionIsRightUnderTheTraitLineWithTheConfigNumbers() {
         List<Component> lore = items.create(items.get("bone_pickaxe"), 1).getItemMeta().lore();
-        int trait = indexOf(lore, "rune.item.lore.trait.bone_pickaxe.0");
-        TranslatableComponent desc = (TranslatableComponent) lore.get(trait + traitLineCount("bone_pickaxe"));
-        assertEquals("rune.trait.bone_pickaxe.desc.0", desc.key());
+        int trait = indexOf(lore, "rune.trait.bone_pickaxe.0");
+        TranslatableComponent desc = (TranslatableComponent) lore.get(trait);
+        assertEquals("rune.trait.bone_pickaxe.0", desc.key());
         assertEquals(NamedTextColor.GRAY, desc.color());
         // {chance} then {radius}: runes.ore_sense.base (5) and runes.ore_sense.radius (8)
         assertEquals(
@@ -105,8 +105,8 @@ class TraitDescriptionsTest {
                         .described("chance", 5)
                         .described("radius", 40)));
         List<Component> lore = items.create(items.get("other_bone"), 1).getItemMeta().lore();
-        int trait = indexOf(lore, "rune.item.lore.trait.bone_pickaxe.0");
-        TranslatableComponent desc = (TranslatableComponent) lore.get(trait + traitLineCount("bone_pickaxe"));
+        int trait = indexOf(lore, "rune.trait.bone_pickaxe.0");
+        TranslatableComponent desc = (TranslatableComponent) lore.get(trait);
         assertEquals(
                 Component.text("40").color(NamedTextColor.WHITE),
                 desc.arguments().get(1).asComponent());
@@ -122,22 +122,18 @@ class TraitDescriptionsTest {
     void everyLanguageHasTheSameNumberOfLinesForADescription() {
         for (String language : LangFiles.LANGUAGES) {
             assertEquals(
-                    LoreLines.find("rune.trait.bone_pickaxe.desc").orElseThrow().count(),
-                    LoreLines.find("rune.trait.bone_pickaxe.desc").orElseThrow().parts().get(language).size());
+                    LoreLines.find("rune.trait.bone_pickaxe").orElseThrow().count(),
+                    LoreLines.find("rune.trait.bone_pickaxe").orElseThrow().parts().get(language).size());
         }
     }
 
     private String text(String trait, String language) {
         return String.join(
                 " ",
-                LoreLines.find("rune.trait." + trait + ".desc")
+                LoreLines.find("rune.trait." + trait)
                         .orElseThrow()
                         .parts()
                         .get(language));
-    }
-
-    private static int traitLineCount(String trait) {
-        return LoreLines.find("rune.item.lore.trait." + trait).orElseThrow().count();
     }
 
     private static int indexOf(List<Component> lore, String key) {
