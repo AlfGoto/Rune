@@ -135,7 +135,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 
 - Rare, shovel, Excavation. **One natural shovel block per trip. Rank = cooldown: 5 / 4 / 3 / 2 / 1 s** (same numbers and beat as Allay Miner). Config `runes.allay_digger` (`radius` 8, `scan-cap` 3000, `slice-size` 400).
 - **Scan spread over ticks (D43):** 400 blocks per beat (every 4 ticks), loaded chunks only; the trip starts when the sphere is done. Allay Miner still scans in one tick (follow-up).
-- Target: the nearest block within `radius` of the player that the shovel mines (`Tag.MINEABLE_SHOVEL`: dirt, grass, sand, gravel, clay, snow...), is **natural** (never placed, grown or fluid-made), touches air, and the shovel can harvest. **Never the block you stand on.**
+- Target: the nearest block within `radius` of the player that the shovel mines (`Tag.MINEABLE_SHOVEL`: dirt, grass, sand, gravel, clay, snow...), is **natural** (never placed, grown or fluid-made), touches air, and the shovel can harvest. **Never the block you stand on** (checked at the start and again when the Allay arrives).
 - It breaks it as `BreakCause.ALLAY`: **the shovel's effects apply** (area digging, Fortune, Smelt...), sneaking stops them. Full Job XP, Mastery, no durability, drops to your inventory.
 - Look: `allay_digger` preset in `EffectPresets` (block crumbs, poof, shovel sound). Holds an iron shovel.
 - Small decisions: Rare, radius 8, 5 Ranks (strong, D35: raise if weak). Around the player, not around the last dig (a timer, like Miner).

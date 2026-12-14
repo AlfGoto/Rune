@@ -187,7 +187,9 @@ public final class AllayDiggerModule implements RuneModule {
             }
             int useSlot = now.get().slot();
             // The world may have changed during the flight: check again.
-            if (!isTarget(target, tracker)) {
+            // The player may have walked onto the target: never dig the floor under them.
+            if (target.equals(player.getLocation().getBlock().getRelative(BlockFace.DOWN))
+                    || !isTarget(target, tracker)) {
                 return;
             }
             EffectUsedEvent.fire(player, ID, spot, List.of(target), 0);
@@ -230,7 +232,7 @@ public final class AllayDiggerModule implements RuneModule {
     private static Location airNextTo(Block target) {
         for (BlockFace face : FACES) {
             Block next = target.getRelative(face);
-            if (next.getType().isAir()) {
+            if (next.getWorld().isChunkLoaded(next.getX() >> 4, next.getZ() >> 4) && next.getType().isAir()) {
                 return next.getLocation().add(0.5, 0.5, 0.5);
             }
         }
