@@ -48,16 +48,58 @@ class ActiveFellingRunesTest {
     }
 
     @Test
-    void boomerangIsEpicActiveAxeRuneWith12_16_20RangeAndNoCooldown() {
+    void boomerangIsEpicActiveRuneForThreeToolsWithNoMaxRankAndNoCooldown() {
         var rune = runes.get("boomerang");
         assertEquals(Rarity.EPIC, rune.rarity());
-        assertEquals(Set.of(Fit.AXE), rune.fits());
+        assertEquals(Set.of(Fit.AXE, Fit.PICKAXE, Fit.SHOVEL), rune.fits());
         assertTrue(rune.isActive());
-        assertEquals(12, rune.effect().valueAt(1));
-        assertEquals(16, rune.effect().valueAt(2));
-        assertEquals(20, rune.effect().valueAt(3));
+        assertTrue(rune.maxRank().isEmpty());
+        assertEquals(5, rune.effect().valueAt(1));
+        assertEquals(6, rune.effect().valueAt(2));
+        assertEquals(8, rune.effect().valueAt(3));
+        assertEquals(10, rune.effect().valueAt(4));
+        assertEquals(12, rune.effect().valueAt(5));
+        assertEquals(32, rune.effect().valueAt(15));
         assertEquals(0, rune.cooldownSeconds(1));
-        assertEquals(0, rune.cooldownSeconds(3));
+        assertEquals(0, rune.cooldownSeconds(5));
+    }
+
+    @Test
+    void boomerangStopsOnPlacedAndUnharvestableBlocksAndFliesThroughLeavesOnlyForTheAxe() {
+        var tracker = plugin.context().get(com.alfgoto.rune.foundations.blocktracking.BlockTracker.class);
+        org.bukkit.Location eye = new org.bukkit.Location(world, 0.5, 11.5, 0.5);
+        eye.setDirection(new org.bukkit.util.Vector(1, 0, 0)); // looks along +x
+        var player = (org.bukkit.entity.Player) java.lang.reflect.Proxy.newProxyInstance(
+                getClass().getClassLoader(),
+                new Class<?>[] {org.bukkit.entity.Player.class},
+                (proxy, method, args) -> "getEyeLocation".equals(method.getName()) ? eye.clone() : null);
+        for (int x = 1; x <= 4; x++) {
+            world.getBlockAt(x, 11, 0).setType(Material.AIR);
+        }
+        Block eyeLine = world.getBlockAt(3, 11, 0);
+        eyeLine.setType(Material.STONE);
+        // natural + harvestable: it is the target
+        assertEquals(java.util.Optional.of(eyeLine),
+                com.alfgoto.rune.gameplay.woodcutting.Boomerang.firstBlock(player, 6, tracker, false, b -> true));
+        // not harvestable: it stops the tool, nothing breaks
+        assertTrue(com.alfgoto.rune.gameplay.woodcutting.Boomerang.firstBlock(player, 6, tracker, false, b -> false)
+                .isEmpty());
+        // out of range
+        assertTrue(com.alfgoto.rune.gameplay.woodcutting.Boomerang.firstBlock(player, 2, tracker, false, b -> true)
+                .isEmpty());
+        // placed: it stops the tool
+        tracker.add(eyeLine, com.alfgoto.rune.foundations.blocktracking.BlockTag.PLACED);
+        assertTrue(com.alfgoto.rune.gameplay.woodcutting.Boomerang.firstBlock(player, 6, tracker, false, b -> true)
+                .isEmpty());
+        // leaves in front of a natural stone: the axe goes through, a pickaxe is stopped by them (leaves are not harvestable)
+        tracker.remove(eyeLine, com.alfgoto.rune.foundations.blocktracking.BlockTag.PLACED);
+        world.getBlockAt(2, eyeLine.getY(), 0).setType(Material.OAK_LEAVES);
+        assertEquals(java.util.Optional.of(eyeLine),
+                com.alfgoto.rune.gameplay.woodcutting.Boomerang.firstBlock(
+                        player, 6, tracker, true, b -> b.getType() == Material.STONE));
+        assertTrue(com.alfgoto.rune.gameplay.woodcutting.Boomerang.firstBlock(
+                        player, 6, tracker, false, b -> b.getType() == Material.STONE)
+                .isEmpty());
     }
 
     @Test

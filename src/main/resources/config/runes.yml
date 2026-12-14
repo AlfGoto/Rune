@@ -83,6 +83,12 @@ runes:
     per-rank: 1
     max-rank: 4
     spot-radius: 4
+  # Allay Collector (Allay Rune, player or armor): block and mob drops within value blocks of the Allay go to your
+  # inventory (never thrown items). Rank 1-5 = 8 / 12 / 16 / 20 / 24 blocks (D35: strong and visible).
+  allay_collector:
+    base: 8
+    per-rank: 4
+    max-rank: 5
   # Allay Prospector (Allay Rune, pickaxe): every interval-ticks the Allay outlines the natural ores within a sphere of
   # radius blocks (radius at Rank 1, radius-step more each Rank: 8 / 12 / 16) through walls for seconds, and flies to
   # the nearest one. max-ores: most outlines per scan (nearest first). scan-cap: most blocks scanned per beat.
@@ -192,6 +198,12 @@ runes:
     chance-per-level: 0.15
     min-damage: 1
     max-damage: 4
+  # Frost Walker (D46): Rank = level. Radius in blocks = base-radius + level (2 + level, like vanilla).
+  frost_walker:
+    base: 1
+    per-rank: 1
+    max-rank: 2
+    base-radius: 2
   # Zap (D19): Rank = Zap level. Each armor piece zaps one hostile mob in range every second, 5 ticks apart.
   # Damage = Rank x damage-per-rank (2 = one heart per Rank).
   zap:
@@ -251,11 +263,12 @@ runes:
     lift: 0.4
     # How far (blocks) the click looks for a log, to tell "out of range" from "not looking at a log".
     look-reach: 64
-  # Boomerang (Active): range in blocks (12 / 16 / 20). No cooldown: it is thrown again once the axe is back.
+  # Boomerang (Active, axe / pickaxe / shovel): range in blocks (5 / 6 / 8 / 10, then +2 per Rank). No Max Rank.
+  # No cooldown: it is thrown again once the tool is back. Rank 1 = base, Rank 2 = second, then + per-rank each Rank.
   boomerang:
-    base: 12
-    per-rank: 4
-    max-rank: 3
+    base: 5
+    second: 6
+    per-rank: 2
   # Great Dig (Active, shovel): sphere radius in blocks (2 / 3 / 4), cooldown in seconds (45 / 30 / 15). reach: how far
   # (blocks) the click looks for the block to dig. No shovel block in sight: no cooldown.
   great_dig:

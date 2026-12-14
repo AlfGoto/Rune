@@ -93,6 +93,20 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - Small decisions: Rare, 4 Ranks, radius 4. Same sapling as Replant (`ReplantRules.saplingFor`).
 - **Missing:** its own item texture (Ore Sense model for now).
 
+## Allay Collector (D35, built)
+
+- Epic, general. **Fits: Player, any armor piece.** Rank 1-5 = X = 8 / 12 / 16 / 20 / 24 blocks. Config `runes.allay_collector`.
+- Every **block drop** and **mob drop** within X blocks of the Allay goes to your inventory (any block, not only yours).
+  - Block drops: `DropPipeline` Route stage (after Fortune / Smelt), same pull as Magnet.
+  - Mob drops: the death event drop list. Player deaths are ignored.
+  - **Never an item a player threw**: those are never in a block or death drop list, so they are never seen.
+- **Several Collectors do not add up:** all copies sit on one Allay, so X = the largest copy (not the sum).
+- Who gets the drop: the breaker if the Allay is in range, else the owner of any Allay in range.
+- Inventory full: the rest stays on the ground where it fell.
+- Nothing to fly: the Allay does not move for it, it holds nothing.
+- Small decisions: Epic, 5 Ranks, big numbers (D35: strong and visible). No sound or particle yet (no design ticket).
+- **Missing:** its own item texture (shows the Ore Sense model like the Miner).
+
 ## Allay Miner (D35)
 
 - Rare, pickaxe, Mining. **One ore per trip. Rank = cooldown: 5 / 4 / 3 / 2 / 1 s** (`interval-seconds` 5, `interval-step-seconds` 1, `min-interval-seconds` 1). Config `runes.allay_miner`.
