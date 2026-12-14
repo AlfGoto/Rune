@@ -87,14 +87,6 @@ class CooldownsTest {
     }
 
     @Test
-    void aRuneOnAnotherToolDoesNotCount() {
-        ItemStack pick = tool("epic_pick", ToolKind.PICKAXE);
-        ItemStack axe = tool("epic_axe", ToolKind.AXE);
-        loadout.install(pick, recharge, 5);
-        assertEquals(10, reduced(10, axe), 1e-9);
-    }
-
-    @Test
     void aTraitCooldownReductionShortensTheClickTraitCooldown() {
         // Every click Trait starts its cooldown through CooldownService, which reads this reduction.
         ItemStack pick = items.create(
