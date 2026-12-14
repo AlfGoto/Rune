@@ -9,6 +9,7 @@ import com.alfgoto.rune.gameplay.drops.DropPipeline;
 import com.alfgoto.rune.gameplay.drops.DropsModule;
 import com.alfgoto.rune.gameplay.drops.MagnetListener;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
+import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
@@ -88,7 +89,12 @@ public final class AllayCollectorModule implements RuneModule {
         }
 
         private boolean collects(Player player, Location at) {
-            double radius = effects.total(player, ID);
+            // Copies share one Allay, so the reach is the largest copy, not the sum.
+            double radius = effects.sources(player).stream()
+                    .filter(source -> source.effectId().equals(ID))
+                    .mapToDouble(Stacking.Source::value)
+                    .max()
+                    .orElse(0);
             if (radius <= 0) {
                 return false;
             }

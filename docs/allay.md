@@ -89,6 +89,8 @@ Shown when it appears and kept after each trip. It switches only when another Ru
   - Block drops: `DropPipeline` Route stage (after Fortune / Smelt), same pull as Magnet.
   - Mob drops: the death event drop list. Player deaths are ignored.
   - **Never an item a player threw**: those are never in a block or death drop list, so they are never seen.
+- **Several Collectors do not add up:** all copies sit on one Allay, so X = the largest copy (not the sum).
+- Who gets the drop: the breaker if the Allay is in range, else the owner of any Allay in range.
 - Inventory full: the rest stays on the ground where it fell.
 - Nothing to fly: the Allay does not move for it, it holds nothing.
 - Small decisions: Epic, 5 Ranks, big numbers (D35: strong and visible). No sound or particle yet (no design ticket).
