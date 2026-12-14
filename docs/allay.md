@@ -73,7 +73,8 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 
 | Rune | Holds |
 |---|---|
-| Allay Miner ***(built)***, Allay Prospector | iron pickaxe || Allay Leaf Clearer | iron axe |
+| Allay Miner ***(built)***, Allay Prospector | iron pickaxe |
+| Allay Leaf Clearer | iron axe |
 | Allay Forester | the sapling it plants |
 | Allay Digger | iron shovel |
 | Allay Harvester | iron hoe |

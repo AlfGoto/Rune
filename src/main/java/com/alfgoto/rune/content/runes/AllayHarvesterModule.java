@@ -53,6 +53,9 @@ public final class AllayHarvesterModule implements RuneModule {
     /** How often the beat checks whether the Rank's cooldown is over (4 ticks = 0.2 s). */
     private static final int CHECK_TICKS = 4;
 
+    /** How many ticks the replant waits for the break (it may be deferred by the shared per-tick budget). */
+    private static final int REPLANT_TRIES = 10;
+
     /** The item that replants each crop (same as the hoe's Replant). */
     private static final Map<Material, Material> SEEDS = Map.of(
             Material.WHEAT, Material.WHEAT_SEEDS,
@@ -168,13 +171,24 @@ public final class AllayHarvesterModule implements RuneModule {
             // Tagged ALLAY: the hoe's passive break effects start from this crop (area harvest...), as if the
             // player harvested it. Their blocks stay the Allay's (BlockBreaker). Active Runes never fire.
             breaker.breakAll(player, List.of(crop), BlockBreaker.Options.ALLAY);
-            // One tick later, after the break has finished. The seed comes from the inventory; none = no replant.
+            // The break may be deferred by the shared per-tick budget: replant only once the crop is gone,
+            // checking each tick (a few tries). The seed comes from the inventory; none = no replant.
             // If the hoe's own Replant planted it already, the spot is taken and nothing is paid twice.
-            plugin.getServer().getScheduler().runTask(plugin, () -> {
-                if (player.isOnline()) {
-                    Replanter.plant(player, crop, young, SEEDS.get(type));
-                }
-            });
+            replantWhenGone(plugin, player, crop, young, SEEDS.get(type), REPLANT_TRIES);
+        });
+    }
+
+    private static void replantWhenGone(
+            Plugin plugin, Player player, Block crop, Ageable young, Material seed, int triesLeft) {
+        plugin.getServer().getScheduler().runTask(plugin, () -> {
+            if (!player.isOnline()) {
+                return;
+            }
+            if (crop.getType().isAir()) {
+                Replanter.plant(player, crop, young, seed);
+            } else if (triesLeft > 1) {
+                replantWhenGone(plugin, player, crop, young, seed, triesLeft - 1);
+            }
         });
     }
 
