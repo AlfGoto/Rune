@@ -136,7 +136,7 @@ public final class QuestTracker implements Listener {
                         Component.text(Numbers.format(accountXp)))
                 .color(NamedTextColor.GREEN));
         player.sendMessage(Component.translatable(
-                        "rune.quest.cache", "Reward: a %s Rune Cache", Text.rarityName(quest.tier()))
+                        "rune.quest.cache", "Reward: %s Rune Cache", Text.rarityName(quest.tier()))
                 .color(NamedTextColor.GREEN));
         for (Drop drop : drops) {
             player.sendMessage(Component.text("- ", NamedTextColor.GRAY).append(drop.describe()));
