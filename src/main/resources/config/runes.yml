@@ -76,6 +76,18 @@ runes:
     min-interval-seconds: 1
     radius: 8
     scan-cap: 3000
+  # Allay Harvester (Allay Rune, hoe): one mature crop within radius blocks per trip, then replanted with a seed
+  # from your inventory. Rank = cooldown: once every interval-seconds at Rank 1, then interval-step-seconds less
+  # each Rank (5 / 4 / 3 / 2 / 1 s). The hoe's own effects apply to that crop (D37). scan-cap: most blocks scanned.
+  allay_harvester:
+    base: 1
+    per-rank: 1
+    max-rank: 5
+    interval-seconds: 5
+    interval-step-seconds: 1
+    min-interval-seconds: 1
+    radius: 8
+    scan-cap: 3000
   # Allay Guardian (Allay Rune, player or armor): every interval-ticks (30 = 1.5 s) the Allay zaps Rank hostile
   # mobs (1 / 2 / 3 / 4 / 5) within radius blocks of it, damage each (12 = 6 hearts), as you. Never players or
   # passive mobs.
