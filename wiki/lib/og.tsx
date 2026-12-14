@@ -27,6 +27,11 @@ function load(rel: string): { src: string; frames: number } | undefined {
   return { src: `data:image/png;base64,${buf.toString("base64")}`, frames };
 }
 
+/** The layers of a sprite that exist on disk, bottom first. */
+function loadLayers(sprite: string[]): { src: string; frames: number }[] {
+  return sprite.map((rel) => load(rel)).filter(Boolean) as { src: string; frames: number }[];
+}
+
 /** Geist from the `geist` package. Satori reads ttf/otf/woff, not woff2; without one it uses its default font. */
 function loadFont(): { name: string; data: Buffer; weight: 700; style: "normal" }[] {
   try {
@@ -66,7 +71,7 @@ export function ogImage({
   sprite?: OgSprite;
 }) {
   const colour = accent(rarity);
-  const layers = (sprite ?? []).map((rel) => load(rel)).filter(Boolean) as { src: string; frames: number }[];
+  const layers = loadLayers(sprite ?? []);
   return new ImageResponse(
     (
       <div
@@ -112,7 +117,9 @@ export const ICON_CONTENT_TYPE = "image/png";
 
 /** Tab icon (favicon): the sprite alone, scaled 4x (a whole number) and kept sharp with CSS. */
 export function iconImage(sprite: OgSprite) {
-  const layers = sprite.map((rel) => load(rel)).filter(Boolean) as { src: string; frames: number }[];
+  let layers = loadLayers(sprite);
+  // No texture yet (e.g. Repair Kit, #483): fall back to the Rune Codex, never a blank tab icon.
+  if (!layers.length) layers = loadLayers(itemSprite("rune_codex"));
   return new ImageResponse(
     (
       <div style={{ display: "flex", position: "relative", overflow: "hidden", width: 64, height: 64 }}>
