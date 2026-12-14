@@ -24,6 +24,7 @@ final class EffectPresets {
         presets.put("ore_dash", event -> dash(event, Sound.BLOCK_AMETHYST_BLOCK_CHIME, Particle.CRIT));
         presets.put("dig_dash", event -> dash(event, Sound.BLOCK_GRAVEL_BREAK, Particle.CLOUD));
         presets.put("tree_dash", event -> dash(event, Sound.ENTITY_PLAYER_ATTACK_SWEEP, Particle.HAPPY_VILLAGER));
+        presets.put("worm_form_trail", EffectPresets::wormTrail);
         presets.put("zap", EffectPresets::zap);
         presets.put("veinminer", EffectPresets::veinminer);
         presets.put("treefeller", EffectPresets::treefeller);
@@ -33,6 +34,7 @@ final class EffectPresets {
         presets.put("leaf_fall", EffectPresets::leafFall);
         presets.put("plow", EffectPresets::plow);
         presets.put("allay_miner", EffectPresets::allayMiner);
+        presets.put("allay_prospector", EffectPresets::allayProspector);
         presets.put("allay_guardian", EffectPresets::allayGuardian);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 12, 3, 3));
         presets.put("harvest_moon", event -> harvest(event, 0.6f, 16, event.radius() / 3.0, event.radius() / 3.0));
@@ -103,6 +105,18 @@ final class EffectPresets {
         }
     }
 
+    /** Allay Prospector: a soft chime and a few sparks where the Allay arrives, a glint on the ore. */
+    private static void allayProspector(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.ENTITY_ALLAY_AMBIENT_WITH_ITEM, 1f, 1.5f);
+        world.playSound(at, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 1.2f);
+        world.spawnParticle(Particle.END_ROD, at, 12, 0.4, 0.4, 0.4, 0.02);
+        for (var block : event.blocks()) {
+            world.spawnParticle(Particle.WAX_OFF, block.getLocation().add(0.5, 0.5, 0.5), 10, 0.4, 0.4, 0.4, 0);
+        }
+    }
+
     /** Allay Guardian: a bright arc of sparks from the center (the Allay) to the hit mob, a crackle and a burst on it. */
     private static void allayGuardian(EffectUsedEvent event) {
         if (event.blocks().isEmpty()) {
@@ -149,6 +163,14 @@ final class EffectPresets {
         world.spawnParticle(Particle.CLOUD, at, 15, 0.3, 0.1, 0.3, 0.05);
         world.spawnParticle(particle, at, 20, 0.4, 0.3, 0.4, 0.1);
     }
+
+    /** Worm Form: a few dirt particles on the worm's body (the event center). */
+    private static void wormTrail(EffectUsedEvent event) {
+        Location at = event.center();
+        at.getWorld().spawnParticle(
+                Particle.BLOCK, at, 8, 0.3, 0.3, 0.3, 0, Material.DIRT.createBlockData());
+    }
+
 
     /** Veinminer: sparks on a few blocks of the vein (capped), one chime. */
     private static void veinminer(EffectUsedEvent event) {

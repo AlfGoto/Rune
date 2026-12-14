@@ -32,5 +32,6 @@
   "rune.quest.progress": "%s : %s/%s",
   "rune.quest.complete": "Quête terminée : %s - %s (%s)",
   "rune.quest.reward": "Récompenses : +%s XP %s, +%s XP de compte",
+  "rune.quest.cache": "Récompense : %s Cache de Runes",
   "rune.quest.new": "Nouvelle quête %s : %s - %s (%s) : %s"
 }
