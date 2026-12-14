@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
+import com.alfgoto.rune.gameplay.items.ArmorKind;
+import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
@@ -112,7 +114,7 @@ class UnbreakingTest {
     private ItemStack armor(int rank) {
         ItemStack piece = items.create(
                 items.register(RuneItem.armor("unbreaking_chest_" + rank, Rarity.LEGENDARY, "test_rune",
-                        com.alfgoto.rune.gameplay.items.ArmorSpec.of(com.alfgoto.rune.gameplay.items.ArmorKind.CHESTPLATE))),
+                        ArmorSpec.of(ArmorKind.CHESTPLATE))),
                 1);
         if (rank > 0) {
             assertEquals(ToolLoadout.Result.INSTALLED, loadout.install(piece, runes.get("unbreaking"), rank));
