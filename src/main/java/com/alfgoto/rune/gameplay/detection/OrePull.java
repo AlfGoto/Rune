@@ -3,6 +3,7 @@ package com.alfgoto.rune.gameplay.detection;
 import com.alfgoto.rune.foundations.triggers.ClickType;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.drops.DropPipeline;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
@@ -87,6 +88,7 @@ public final class OrePull implements Listener {
                     .color(NamedTextColor.RED));
             return;
         }
+        EffectUsedEvent.fire(player, EFFECT_ID, player.getLocation().add(0, 1, 0), ores, radius);
         cooldowns.start(player, COOLDOWN_KEY, cooldownSeconds);
         // The drops of a pulled ore go into the inventory (Route stage of the DropPipeline).
         pipeline.withInventoryRoute(player, () ->

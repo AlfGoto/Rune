@@ -4,6 +4,7 @@ import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.trees.TreeScan;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
@@ -63,7 +64,12 @@ final class TimberfallListener implements Listener {
         Set<Block> tree = new LinkedHashSet<>(scan.scan(origin, cap - 1));
         tree.addAll(scan.scanTree(origin, cap - 1));
         tree.remove(origin);
+        List<Block> blocks = List.copyOf(tree);
+        if (!blocks.isEmpty() && !BlockBreaker.isSingleBlock(event.player())) {
+            EffectUsedEvent.fire(event.player(), RelicTraits.TIMBERFALL,
+                    origin.getLocation().add(0.5, 0.5, 0.5), blocks, 0);
+        }
         multiBreak.breakAll(
-                event.player(), List.copyOf(tree));
+                event.player(), blocks);
     }
 }

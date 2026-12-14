@@ -88,6 +88,13 @@ runes:
     min-interval-seconds: 1
     radius: 8
     scan-cap: 3000
+  # Allay Forester (Allay Rune, axe): after a Felled Tree the Allay plants Rank saplings from your inventory:
+  # one on each base log, then extra ones on free soil within spot-radius blocks (Rank 1 / 2 / 3 / 4).
+  allay_forester:
+    base: 1
+    per-rank: 1
+    max-rank: 4
+    spot-radius: 4
   # Allay Collector (Allay Rune, player or armor): block and mob drops within value blocks of the Allay go to your
   # inventory (never thrown items). Rank 1-5 = 8 / 12 / 16 / 20 / 24 blocks (D35: strong and visible).
   allay_collector:

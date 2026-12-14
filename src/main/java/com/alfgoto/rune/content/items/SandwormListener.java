@@ -3,6 +3,7 @@ package com.alfgoto.rune.content.items;
 import com.alfgoto.rune.foundations.triggers.ClickType;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.drops.DropPipeline;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
@@ -99,6 +100,8 @@ final class SandwormListener implements Listener {
         if (tunnel.isEmpty()) {
             return; // nothing to dig: no cooldown
         }
+        EffectUsedEvent.fire(player, rift ? RIFT_ID : EFFECT_ID,
+                tunnel.get(0).getLocation().add(0.5, 0.5, 0.5), tunnel, rift ? riftLength : length);
         // Recharge applies here too (it was missing: D5).
         cooldowns.start(player, COOLDOWN_KEY, rift ? riftCooldownSeconds : cooldownSeconds);
         // The drops of the tunnel go to the inventory (Route stage of the DropPipeline).

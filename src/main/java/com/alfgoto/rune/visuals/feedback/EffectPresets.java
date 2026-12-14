@@ -33,8 +33,18 @@ final class EffectPresets {
         presets.put("cascade", EffectPresets::cascade);
         presets.put("leaf_fall", EffectPresets::leafFall);
         presets.put("plow", EffectPresets::plow);
+        presets.put("sandworm", event -> bore(event, 0.7f, 30));
+        presets.put("rift", event -> bore(event, 0.5f, 50));
+        presets.put("tunneler", event -> bore(event, 0.9f, 20));
+        presets.put("starbreaker", event -> bore(event, 0.6f, 40));
+        presets.put("tidecarver", EffectPresets::tidecarver);
+        presets.put("timberfall", EffectPresets::timberfall);
+        presets.put("gourd_vein", EffectPresets::gourdVein);
+        presets.put("ore_pull", EffectPresets::orePull);
+        presets.put("warden_sonar", EffectPresets::wardenSonar);
         presets.put("allay_miner", EffectPresets::allayMiner);
         presets.put("allay_harvester", EffectPresets::allayHarvester);
+        presets.put("allay_forester", EffectPresets::allayForester);
         presets.put("allay_prospector", EffectPresets::allayProspector);
         presets.put("allay_guardian", EffectPresets::allayGuardian);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 12, 3, 3));
@@ -114,6 +124,17 @@ final class EffectPresets {
         world.spawnParticle(Particle.ELECTRIC_SPARK, at, 20, 0.4, 0.4, 0.4, 0.1);
         for (var block : event.blocks()) {
             world.spawnParticle(Particle.CRIT, block.getLocation().add(0.5, 0.5, 0.5), 8, 0.3, 0.3, 0.3, 0.2);
+        }
+    }
+
+    /** Allay Forester: a chime and happy particles on each planted sapling. */
+    private static void allayForester(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.ENTITY_ALLAY_ITEM_GIVEN, 1f, 1.2f);
+        world.playSound(at, Sound.ITEM_BONE_MEAL_USE, 1f, 1f);
+        for (var block : event.blocks()) {
+            world.spawnParticle(Particle.HAPPY_VILLAGER, block.getLocation().add(0.5, 0.5, 0.5), 15, 0.4, 0.4, 0.4, 0);
         }
     }
 
@@ -244,6 +265,82 @@ final class EffectPresets {
         world.spawnParticle(Particle.BLOCK, at.clone().add(0, 1, 0), 30, spread, spread, spread, 0,
                 Material.OAK_LEAVES.createBlockData());
         world.spawnParticle(Particle.HAPPY_VILLAGER, at, 10, spread, spread, spread, 0);
+    }
+
+    /** Sandworm / Rift / Tunneler / Starbreaker: a rumble and a dust burst at the first block, sparks along the tunnel. */
+    private static void bore(EffectUsedEvent event, float pitch, int count) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.BLOCK_GRAVEL_BREAK, 1.5f, pitch);
+        world.playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 0.5f, pitch + 0.5f);
+        world.spawnParticle(Particle.CLOUD, at, count / 2, 0.6, 0.6, 0.6, 0.05);
+        world.spawnParticle(Particle.BLOCK, at, count, 0.7, 0.7, 0.7, 0, at.getBlock().getBlockData());
+        spark(event, Particle.CRIT, 12, 3);
+    }
+
+    /** Tidecarver: a watery burst and a ring at the sphere's edge. */
+    private static void tidecarver(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.ENTITY_GENERIC_SPLASH, 1.2f, 0.8f);
+        world.playSound(at, Sound.BLOCK_GRAVEL_BREAK, 1.5f, 0.6f);
+        world.spawnParticle(Particle.BUBBLE_POP, at, 40, 1, 1, 1, 0.1);
+        world.spawnParticle(Particle.BLOCK, at, 30, 1, 1, 1, 0, at.getBlock().getBlockData());
+        double radius = Math.max(1, event.radius());
+        int points = (int) Math.max(16, radius * 6);
+        for (int i = 0; i < points; i++) {
+            double angle = 2 * Math.PI * i / points;
+            world.spawnParticle(Particle.SPLASH, at.clone().add(Math.cos(angle) * radius, 0, Math.sin(angle) * radius),
+                    1, 0, 0.1, 0, 0);
+        }
+    }
+
+    /** Timberfall: a big crack and sweep at the cut log, leaves and sparkles on a few blocks of the tree. */
+    private static void timberfall(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.BLOCK_WOOD_BREAK, 2f, 0.5f);
+        world.playSound(at, Sound.ENTITY_WITHER_BREAK_BLOCK, 0.8f, 0.8f);
+        world.spawnParticle(Particle.SWEEP_ATTACK, at, 5, 0.6, 0.6, 0.6, 0);
+        world.spawnParticle(Particle.HAPPY_VILLAGER, at, 30, 0.8, 0.8, 0.8, 0);
+        spark(event, Particle.HAPPY_VILLAGER, 16, 4);
+    }
+
+    /** Gourd Vein: a squelchy burst of melon bits at the first fruit, sparks on a few more. */
+    private static void gourdVein(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.BLOCK_WOOD_BREAK, 1.2f, 1.3f);
+        world.playSound(at, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1f, 0.9f);
+        world.spawnParticle(Particle.BLOCK, at, 25, 0.5, 0.5, 0.5, 0, Material.MELON.createBlockData());
+        world.spawnParticle(Particle.SWEEP_ATTACK, at, 3, 0.4, 0.4, 0.4, 0);
+        spark(event, Particle.HAPPY_VILLAGER, 10, 4);
+    }
+
+    /** Ore Pull: a deep pull sound and a swirl at the player, one spark per pulled ore (capped). */
+    private static void orePull(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.ENTITY_ENDERMAN_TELEPORT, 0.8f, 1.4f);
+        world.playSound(at, Sound.BLOCK_AMETHYST_BLOCK_RESONATE, 1.2f, 0.8f);
+        world.spawnParticle(Particle.PORTAL, at, 40, 0.5, 0.8, 0.5, 0.5);
+        spark(event, Particle.ELECTRIC_SPARK, 12, 6);
+    }
+
+    /** Warden sonar: a low pulse sound and one expanding ring around the player. */
+    private static void wardenSonar(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.ENTITY_WARDEN_SONIC_CHARGE, 0.8f, 1.5f);
+        world.playSound(at, Sound.BLOCK_SCULK_SENSOR_CLICKING, 1.2f, 0.7f);
+        world.spawnParticle(Particle.SCULK_SOUL, at, 12, 0.4, 0.4, 0.4, 0.05);
+        double radius = Math.max(2, Math.min(event.radius(), 8));
+        int points = 32;
+        for (int i = 0; i < points; i++) {
+            double angle = 2 * Math.PI * i / points;
+            world.spawnParticle(Particle.SCULK_CHARGE_POP,
+                    at.clone().add(Math.cos(angle) * radius, -0.8, Math.sin(angle) * radius), 1, 0, 0, 0, 0);
+        }
     }
 
     /** A small burst on a few evenly spread blocks of the event (never one per block). */

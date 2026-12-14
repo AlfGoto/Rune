@@ -1,6 +1,7 @@
 package com.alfgoto.rune.content.items;
 
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
@@ -89,6 +90,10 @@ final class TunnelerListener implements Listener {
             square.remove(mined);
         } else {
             square = TunnelScan.square(mined, face, radius, TunnelerListener::isMineable);
+        }
+        if (!square.isEmpty() && !BlockBreaker.isSingleBlock(event.player())) {
+            EffectUsedEvent.fire(event.player(), radius == 2 ? WIDE_EFFECT_ID : EFFECT_ID,
+                    mined.getLocation().add(0.5, 0.5, 0.5), square, radius);
         }
         multiBreak.breakAll(event.player(), square);
     }

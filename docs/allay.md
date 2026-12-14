@@ -29,7 +29,7 @@ Code: `gameplay.allay.AllayService` (see `docs/architecture.md`). Numbers: `conf
 | Allay Prospector ***(built)*** | Mining | Flies to nearby ores and outlines them through walls |
 | Allay Miner ***(built)*** | Mining | One exposed ore per trip; Rank = cooldown 5 / 4 / 3 / 2 / 1 s; the pickaxe's effects apply |
 | Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds |
-| Allay Forester | Woodcutting | Replants saplings from your inventory where you felled trees |
+| Allay Forester ***(built)*** | Woodcutting | Replants saplings from your inventory where you felled trees |
 | Allay Digger | Excavation | One natural shovel block per trip near where you dig; Rank = cooldown 5 → 1 s; the shovel's effects apply |
 | Allay Harvester ***(built)*** | Farming | One mature crop per trip (replants with seeds from your inventory; none = no replant); Rank = cooldown 5 → 1 s; the hoe's effects apply |
 | Allay Gardener | Farming | One crop grown one stage per trip (×0.25 XP); Rank = cooldown 5 → 1 s |
@@ -81,6 +81,17 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 | Allay Gardener | bone meal |
 | Allay Guardian | iron sword |
 | Allay Collector | nothing |
+
+## Allay Forester (D35)
+
+- Rare, axe, Woodcutting. Rank 1-4 = X saplings planted per felled tree. Config `runes.allay_forester`.
+- On `TreeFelled`, if the axe has the Rune, the Allay is free and the inventory holds the matching sapling:
+  - the Allay flies to the stump, then plants with `Replanter` (sapling from the inventory, never from drops);
+  - one on each base log first (a 2x2 dark oak gets 4 whatever the Rank), then extra ones on free soil within `spot-radius` (4) of the stump, nearest first, up to X in all;
+  - no sapling = nothing. It holds an oak sapling when it appears, then the sapling it planted.
+- Look: `allay_forester` preset (happy villager particles, bone meal and Allay sounds).
+- Small decisions: Rare, 4 Ranks, radius 4. Same sapling as Replant (`ReplantRules.saplingFor`).
+- **Missing:** its own item texture (Ore Sense model for now).
 
 ## Allay Collector (D35, built)
 
