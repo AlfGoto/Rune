@@ -4,7 +4,6 @@ import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.foundations.triggers.TriggersModule;
-import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.GiveSubcommand;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -44,13 +43,12 @@ public final class RunesModule implements RuneModule {
                         registry,
                         ctx.get(com.alfgoto.rune.gameplay.items.ToolMastery.class),
                         guards));
-        // Recharge is still read from the held tool, through ActiveEffects (D5 moves it to the player: change here).
+        // Recharge (D5) is read from the player (and the armor they wear), through ActiveEffects.
         // The lookup is lazy on purpose: ActiveEffectsModule depends on RunesModule, so listing it in dependsOn()
         // here would be a cycle. ctx.get(ActiveEffects.class) runs on each click, after both modules are enabled.
         CooldownService cooldowns = ctx.provide(
                 CooldownService.class,
-                new CooldownService(player ->
-                        Stacking.total(Cooldowns.EFFECT_ID, ctx.get(ActiveEffects.class).tool(player))));
+                new CooldownService(player -> ctx.get(ActiveEffects.class).total(player, Cooldowns.EFFECT_ID)));
         ctx.listen(cooldowns);
         ActiveRunes activeRunes = ctx.provide(
                 ActiveRunes.class,

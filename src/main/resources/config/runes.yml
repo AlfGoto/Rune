@@ -28,7 +28,7 @@ runes:
     base: 15
     per-rank: 15
     max-rank: 3
-  # Recharge: % shorter cooldown for the active skills of its tool (Active Runes and click Traits). The total
+  # Recharge: % shorter cooldown for every Active Rune and click Trait (Player Rune, D5) (Active Runes and click Traits). The total
   # from all sources is capped at 60% in code (Cooldowns.MAX_PERCENT).
   recharge:
     base: 8

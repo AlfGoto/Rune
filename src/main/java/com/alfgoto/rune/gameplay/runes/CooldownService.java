@@ -17,8 +17,7 @@ import org.bukkit.inventory.ItemStack;
  * memory: it resets when the server restarts or the player leaves.
  *
  * <p>{@link #start} applies the cooldown reduction (Recharge). Where it is read from is one
- * function given at construction (today the held tool, read through {@code ActiveEffects}; D5 moves it to the
- * player). The "is recharging" message is not built here: {@link #blocked} fires a {@link CooldownBlockedEvent}
+ * function given at construction (the player's Runes, read through {@code ActiveEffects}: D5). The "is recharging" message is not built here: {@link #blocked} fires a {@link CooldownBlockedEvent}
  * that Feedback shows.
  */
 public final class CooldownService implements Listener {

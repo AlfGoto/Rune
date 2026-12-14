@@ -8,6 +8,7 @@ General Player Runes (the Runes in this table; Aegis also has its own section be
 | `aegis` | Absorption hearts that refill (`Attribute.MAX_ABSORPTION` modifier, own key) | Rare | +2 HP (1 heart) / +2 HP, one heart every 10 s / -1 s (min 4 s) | 7 |
 | `swiftness` | Faster movement (`Attribute.MOVEMENT_SPEED`, `MULTIPLY_SCALAR_1`, own key) | Uncommon | 5% / +5% | 5 (25%) |
 | `double_jump` | One extra jump in the air | Epic | 1 jump | 1 |
+| `recharge` | Shorter cooldown of every Active Rune on every tool and every click Trait (D5; effect `cooldown_reduction`, read by `CooldownService` from the player) | Common | 8% / +8%, total clamped to 60% | 5 (40%) |
 | `growth` | Bigger player (`Attribute.SCALE`, see "Growth and Shrink") | Common | +10% / +10% | 150 (x16) |
 | `shrink` | Smaller player (`Attribute.SCALE`) | Common | -10% / -10% | 9 (-90%) |
 
