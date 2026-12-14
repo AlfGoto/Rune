@@ -1,7 +1,7 @@
 package com.alfgoto.rune.gameplay.runes;
 
 /**
- * Shortens the cooldown of a tool's active skills (the Recharge Rune and any Trait that gives
+ * Shortens the cooldown of every Active Rune and click Trait (the Recharge Player Rune, D5, and any Trait that gives
  * {@link #EFFECT_ID}). The stacked reduction is clamped to {@link #MAX_PERCENT}, so no source can bring a cooldown
  * to 0. It is applied by {@link CooldownService} when a cooldown starts.
  */

@@ -16,9 +16,9 @@ import org.bukkit.inventory.ItemStack;
  * The one place cooldowns live: per player and per key (a Rune id, or {@code trait:<id>} for a Trait). Kept in
  * memory: it resets when the server restarts or the player leaves.
  *
- * <p>{@link #start} applies the cooldown reduction (Recharge). Where it is read from is one
- * function given at construction (the player's Runes, read through {@code ActiveEffects}: D5). The "is recharging" message is not built here: {@link #blocked} fires a {@link CooldownBlockedEvent}
- * that Feedback shows.
+ * <p>{@link #start} applies the cooldown reduction (Recharge). Where it is read from is one function given at
+ * construction (the player's Runes, read through {@code ActiveEffects}: D5). The "is recharging" message is not
+ * built here: {@link #blocked} fires a {@link CooldownBlockedEvent} that Feedback shows.
  */
 public final class CooldownService implements Listener {
 
