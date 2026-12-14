@@ -9,6 +9,7 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.allay.AllayModule;
 import com.alfgoto.rune.gameplay.allay.AllayService;
 import com.alfgoto.rune.gameplay.detection.OreRevealEvent;
+import com.alfgoto.rune.gameplay.detection.OreScan;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.effects.Stacking;
@@ -18,11 +19,13 @@ import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RuneLook;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.runes.StoneFamily;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 import java.util.Set;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -66,6 +69,8 @@ public final class AllayProspectorModule implements RuneModule {
         var seconds = config.runeNumber(ID, "seconds");
         var maxOres = config.runeNumber(ID, "max-ores");
         var scanCap = config.runeNumber(ID, "scan-cap");
+        var slice = config.runeNumber(ID, "slice-size");
+        var sliceInterval = config.runeNumber(ID, "slice-ticks");
         var registered = RuneSpec.configured(ctx, ID)
                 // Placeholder logo: the Allay Rune look is a design ticket (docs/allay.md).
                 .model("allay_prospector")
@@ -73,7 +78,7 @@ public final class AllayProspectorModule implements RuneModule {
                 .fits(Set.of(Fit.PICKAXE))
                 .job(CoreJobs.MINING)
                 .look(RuneLook.ALLAY)
-                .require("radius", "radius-step", "interval-ticks", "seconds", "max-ores", "scan-cap")
+                .require("radius", "radius-step", "interval-ticks", "seconds", "max-ores", "scan-cap", "slice-size", "slice-ticks")
                 .describe("radius", rank -> AllayProspectorPicks.radius(rank, radius.getAsDouble(), step.getAsDouble()))
                 .register();
         if (registered.isEmpty()) {
@@ -87,24 +92,40 @@ public final class AllayProspectorModule implements RuneModule {
         AllayService allay = ctx.get(AllayService.class);
         allay.registerHeld(ID, Material.IRON_PICKAXE);
         BlockTracker tracker = ctx.get(BlockTracker.class);
-        ctx.get(Heartbeat.class).every((int) interval.getAsDouble(), PHASE, (player, effects) -> {
+        int sliceTicks = (int) sliceInterval.getAsDouble();
+        int sliceSize = (int) slice.getAsDouble();
+        int waitTicks = (int) interval.getAsDouble();
+        Map<UUID, Scan> scans = new HashMap<>();
+        // Spread over ticks (D43): every slice-ticks we check slice-size offsets, then outline and fly at the end.
+        ctx.get(Heartbeat.class).every(sliceTicks, PHASE, (player, effects) -> {
             int rank = (int) Stacking.total(ID, effects.tool(player));
             if (rank <= 0 || allay.allayOf(player).isEmpty()) {
+                scans.remove(player.getUniqueId());
                 return;
             }
-            int rad = AllayProspectorPicks.radius(rank, baseRadius, radiusStep);
-            Block center = player.getLocation().getBlock();
-            List<Block> ores = new ArrayList<>();
-            for (Shapes.Offset offset : Shapes.sphere(rad, cap)) {
-                Block block = offset.of(center);
-                // Never load a chunk just to look at it.
-                if (block.getWorld().isChunkLoaded(block.getX() >> 4, block.getZ() >> 4)
-                        && StoneFamily.isOre(block)
-                        && tracker.tags(block).isEmpty()) {
-                    ores.add(block);
+            Scan scan = scans.computeIfAbsent(player.getUniqueId(), id -> new Scan(waitTicks));
+            if (scan.offsets == null) {
+                scan.wait -= sliceTicks;
+                if (scan.wait > 0) {
+                    return;
                 }
+                int rad = AllayProspectorPicks.radius(rank, baseRadius, radiusStep);
+                scan.center = player.getLocation().getBlock();
+                scan.offsets = Shapes.sphere(rad, cap);
+                scan.cursor = 0;
+                scan.ores = new ArrayList<>();
             }
-            List<Block> shown = AllayProspectorPicks.nearest(ores, max, block -> distanceSquared(block, center));
+            int to = scan.cursor + sliceSize;
+            OreScan.findSlice(scan.center, scan.offsets, scan.cursor, to, block -> tracker.tags(block).isEmpty(), scan.ores);
+            scan.cursor = to;
+            if (scan.cursor < scan.offsets.size()) {
+                return;
+            }
+            Block center = scan.center;
+            List<Block> shown = AllayProspectorPicks.nearest(scan.ores, max, block -> distanceSquared(block, center));
+            scan.offsets = null;
+            scan.ores = null;
+            scan.wait = waitTicks;
             if (shown.isEmpty()) {
                 return;
             }
@@ -112,6 +133,19 @@ public final class AllayProspectorModule implements RuneModule {
             player.getServer().getPluginManager().callEvent(new OreRevealEvent(player, shown, outlineTicks));
             fly(player, allay, shown);
         });
+    }
+
+    /** One player's scan: waits, then walks the sphere offsets slice by slice. */
+    private static final class Scan {
+        int wait;
+        Block center;
+        List<Shapes.Offset> offsets;
+        int cursor;
+        List<Block> ores;
+
+        Scan(int wait) {
+            this.wait = wait;
+        }
     }
 
     /** Sends the Allay to the nearest outlined ore that has air next to it (it breaks nothing). */

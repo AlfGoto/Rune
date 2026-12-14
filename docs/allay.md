@@ -113,6 +113,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
   - scan a sphere of the Rank's radius (cap `scan-cap`, 17500; never loads a chunk): natural ores only (placed, grown and fluid-made ores are skipped);
   - outline the nearest `max-ores` (40) **through walls, for you only**, for `seconds` (8) with `OreRevealEvent` (drawn by `BlockReveal`, same aqua outline as Ore Sense). A new scan pushes the end back, so the outlines never blink;
   - the Allay flies to the nearest outlined ore that has air next to it (one trip at a time) and chimes there. It **breaks nothing**.
+- **Spread over ticks (D43):** the scan is not done in one tick. Every `slice-ticks` (2) it checks `slice-size` (2000) offsets, about **1000 blocks per tick** (`OreScan.findSlice`). At the end it outlines and sends the Allay. Rank 3 (about 17,000 blocks) takes about 9 ticks, then waits `interval-ticks` before the next scan.
 - Ores sealed in rock are outlined but the Allay cannot reach them: it flies to the nearest one it can.
 - Look: `allay_prospector` preset in `EffectPresets` (chime, end-rod sparks, a glint on the ore).
 - Small decisions: Rare, 3 Ranks, radius 8 / 12 / 16, 3 s scan, 8 s outline, 40 outlines (D35: strong and visible; raise if weak).
