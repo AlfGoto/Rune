@@ -50,9 +50,9 @@ public final class BoomerangModule implements RuneModule {
         RuneSpec.configured(ctx, id)
                 .rarity(Rarity.EPIC)
                 .values(RankValues.firstThen(
-                        ctx.config().runeNumber(id, "base").orElse(5),
-                        ctx.config().runeNumber(id, "second").orElse(6),
-                        ctx.config().runeNumber(id, "per-rank").orElse(2)))
+                        ctx.config().runeNumber(id, "base").getAsDouble(),
+                        ctx.config().runeNumber(id, "second").getAsDouble(),
+                        ctx.config().runeNumber(id, "per-rank").getAsDouble()))
                 .fits(Set.of(Fit.AXE, Fit.PICKAXE, Fit.SHOVEL))
                 .cooldown(RankValues.of(0, 0))
                 .active(() -> effect(ctx, id))

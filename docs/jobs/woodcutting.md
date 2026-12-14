@@ -158,7 +158,7 @@ Generic Mining Runes already fit axes: Efficiency, Unbreaking, Fortune (+1 log /
 | Replant / Replantation | Rare | 1 | Replants a sapling where a Felled Tree stood, using one matching sapling (propagule, fungus) from your inventory; none, no replant | axe |
 | Tree Dash / Bond forestier *(Active)* | Rare | 3 | Dash to the log you look at, range 8/12/16, cooldown 10 s | axe |
 | Treefeller / Abattage | Epic | 3 | Fells a tree: 16 / 32 / 64 blocks | axe |
-| Boomerang / Boomerang *(Active)* | Epic | 3 | Throws the axe 5/6/8/10 blocks, then +2 per Rank (**no Max Rank**); it breaks the first natural block hit if the tool can harvest it (a placed block or one the tool cannot harvest stops it, nothing breaks; Treefeller included) and comes back; **no cooldown**: thrown again once the axe is back | axe, pickaxe, shovel |
+| Boomerang / Boomerang *(Active)* | Epic | none | Throws the axe 5/6/8/10 blocks, then +2 per Rank (**no Max Rank**); it breaks the first natural block hit if the tool can harvest it (a placed block or one the tool cannot harvest stops it, nothing breaks; Treefeller included) and comes back; **no cooldown**: thrown again once the axe is back | axe, pickaxe, shovel |
 | Great Fell / Grand Abattage *(Active)* | Legendary | 3 | Fells every tree within radius 6 / 9 / 12; cooldown 60 → 20 s | axe |
 
 **Treefeller rules** (also used by Tempest Axe, Great Fell, Boomerang; Felled Tree uses only the log scan, in every direction, see above): follows natural logs of **the same wood type** as the broken block, connected, **at or above** the broken block only, plus the canopy blocks touching them (leaves, wart blocks, shroomlight). Everything counts towards the block cap, so packed forests (Nether, jungle, dark oak) are never cut whole.
