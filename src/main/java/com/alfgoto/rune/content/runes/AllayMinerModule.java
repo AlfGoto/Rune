@@ -100,7 +100,8 @@ public final class AllayMinerModule implements RuneModule {
         int cap = (int) scanCap.getAsDouble();
         // The cooldown is the Rank's interval (D35); the beat only checks often whether it is over.
         ctx.get(Heartbeat.class).every(CHECK_TICKS, (player, effects) -> {
-            int rank = (int) Stacking.total(ID, effects.tool(player));
+            var held = effects.allayTool(player, ID);
+            int rank = held.isEmpty() ? 0 : (int) Stacking.total(ID, held.get().sources());
             if (rank <= 0 || cooldowns.remaining(player.getUniqueId(), ID) > 0) {
                 return;
             }
@@ -122,8 +123,13 @@ public final class AllayMinerModule implements RuneModule {
             BlockTracker tracker,
             int radius,
             int cap) {
-        ItemStack tool = player.getInventory().getItemInMainHand();
-        if (!breaker.usable(tool) || allay.allayOf(player).isEmpty() || allay.busy(player)) {
+        var from = effects.allayTool(player, ID);
+        if (from.isEmpty() || allay.allayOf(player).isEmpty() || allay.busy(player)) {
+            return false;
+        }
+        int slot = from.get().slot();
+        ItemStack tool = player.getInventory().getItem(slot);
+        if (!breaker.usable(tool)) {
             return false;
         }
         Block center = player.getLocation().getBlock();
@@ -142,11 +148,12 @@ public final class AllayMinerModule implements RuneModule {
         Block ore = picked.get();
         Location spot = airNextTo(ore);
         return allay.send(player, spot, Material.IRON_PICKAXE, () -> {
-            // The player may have swapped tools during the flight: the Rune must still be on the held tool.
-            if (Stacking.total(ID, effects.tool(player)) <= 0
-                    || !breaker.usable(player.getInventory().getItemInMainHand())) {
+            // The player may have moved tools during the flight: pick the best hotbar tool again.
+            var now = effects.allayTool(player, ID);
+            if (now.isEmpty() || !breaker.usable(player.getInventory().getItem(now.get().slot()))) {
                 return;
             }
+            int useSlot = now.get().slot();
             // The world may have changed during the flight: check again.
             if (!isTarget(ore, tracker)) {
                 return;
@@ -154,7 +161,7 @@ public final class AllayMinerModule implements RuneModule {
             EffectUsedEvent.fire(player, ID, spot, List.of(ore), 0);
             // Tagged ALLAY: the pickaxe's passive break effects start from this ore (Veinminer, Blast...), as if the
             // player mined it. Their blocks stay the Allay's (BlockBreaker). Active Runes never fire (no click).
-            breaker.breakAll(player, List.of(ore), BlockBreaker.Options.ALLAY);
+            breaker.breakAll(player, List.of(ore), BlockBreaker.Options.ALLAY, useSlot);
         });
     }
 

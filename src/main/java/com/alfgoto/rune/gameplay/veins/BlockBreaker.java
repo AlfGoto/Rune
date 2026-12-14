@@ -9,6 +9,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.BiConsumer;
 import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 import org.bukkit.block.Block;
@@ -71,9 +72,16 @@ public final class BlockBreaker implements Listener {
         private final List<Block> blocks;
         private final Options options;
         private final Predicate<ItemStack> usable;
+        /** Inventory slot of the tool to break with, or -1 for the main hand. */
+        private final int toolSlot;
+        /** The tool in {@code toolSlot} when the break started: the rest stops when the slot holds another item. */
+        private final ItemStack pinned;
         private int next;
 
-        BreakQueue(Player player, List<Block> blocks, Options options, Predicate<ItemStack> usable) {
+        BreakQueue(Player player, List<Block> blocks, Options options, Predicate<ItemStack> usable, int toolSlot) {
+            this.toolSlot = toolSlot;
+            ItemStack start = toolSlot < 0 ? null : player.getInventory().getItem(toolSlot);
+            this.pinned = start == null ? null : start.clone();
             this.player = player;
             this.blocks = List.copyOf(blocks);
             this.options = options;
@@ -120,6 +128,13 @@ public final class BlockBreaker implements Listener {
         this.breaker = breaker;
         this.usableTool = usableTool;
         this.harvestable = harvestable;
+    }
+
+    private BiConsumer<Player, Boolean> swapQuiet = (player, on) -> {};
+
+    /** Called with true before and false after a hotbar tool is swapped in (the module mutes ActiveEffects). */
+    public void onSwap(BiConsumer<Player, Boolean> swapQuiet) {
+        this.swapQuiet = swapQuiet;
     }
 
     /** Sets the server-wide budget (blocks broken per tick, at least 1). */
@@ -193,14 +208,28 @@ public final class BlockBreaker implements Listener {
         breakAll(player, blocks, options, this::usable);
     }
 
+    /**
+     * Breaks with the tool in inventory slot {@code toolSlot} (hotbar 0-8 or offhand 40) whatever the player holds
+     * (Allay Runes from the hotbar). The tool is swapped into the main hand only for the duration of each
+     * synchronous break and put back before the tick ends, so the client never sees it.
+     */
+    public void breakAll(Player player, List<Block> blocks, Options options, int toolSlot) {
+        breakAll(player, blocks, options, this::usable, toolSlot);
+    }
+
     private void breakAll(Player player, List<Block> blocks, Options options, Predicate<ItemStack> usable) {
+        breakAll(player, blocks, options, usable, -1);
+    }
+
+    private void breakAll(
+            Player player, List<Block> blocks, Options options, Predicate<ItemStack> usable, int toolSlot) {
         // An effect started by an Allay break (Veinminer...) stays the Allay's: no durability, drops to the player,
         // and its blocks start nothing (D37). Decided here once, so every area effect gets it for free.
         BreakCause running = triggers.forcedCause();
         if (running != null && running.byAllay() && options.cause() != BreakCause.ALLAY) {
             options = new Options(BreakCause.ALLAY_EFFECT, true, true);
         }
-        queue.add(new BreakQueue(player, blocks, options, usable));
+        queue.add(new BreakQueue(player, blocks, options, usable, toolSlot));
         drain();
     }
 
@@ -228,11 +257,15 @@ public final class BlockBreaker implements Listener {
         Options options = entry.options;
         while (entry.hasNext()) {
             Block block = entry.blocks.get(entry.next++);
-            ItemStack tool = player.getInventory().getItemInMainHand();
+            ItemStack tool = entry.toolSlot < 0
+                    ? player.getInventory().getItemInMainHand()
+                    : player.getInventory().getItem(entry.toolSlot);
             if (!player.isOnline()
                     || player.isDead()
                     || !player.getWorld().equals(block.getWorld())
-                    || !entry.usable.test(tool)) {
+                    || !entry.usable.test(tool)
+                    // An Allay break costs no durability, so the tool stays similar to itself: another item = stop.
+                    || (entry.pinned != null && options.noDurability() && !entry.pinned.isSimilar(tool))) {
                 return false; // the tool broke or was swapped, or the player left, died or changed world: the rest stops
             }
             if (block.getType().isAir() || (options.harvestCheck() && !harvestable.test(block, tool))) {
@@ -240,21 +273,37 @@ public final class BlockBreaker implements Listener {
             }
             budget--;
             if (options.cause() == BreakCause.TOOL) {
-                breakOne(player, block, options.noDurability());
+                breakOne(player, block, options.noDurability(), entry.toolSlot);
             } else {
-                triggers.as(options.cause(), () -> breakOne(player, block, options.noDurability()));
+                triggers.as(options.cause(), () -> breakOne(player, block, options.noDurability(), entry.toolSlot));
             }
             return entry.hasNext();
         }
         return false;
     }
 
-    private void breakOne(Player player, Block block, boolean free) {
+    private void breakOne(Player player, Block block, boolean free, int toolSlot) {
         UUID id = player.getUniqueId();
         boolean added = free && noDurability.add(id);
+        var inventory = player.getInventory();
+        boolean swap = toolSlot >= 0 && toolSlot != inventory.getHeldItemSlot();
+        ItemStack hand = inventory.getItemInMainHand();
+        if (swap) {
+            swapQuiet.accept(player, true); // the swap is no change of what the player has (Worm Form must not end)
+            inventory.setItemInMainHand(inventory.getItem(toolSlot));
+            inventory.setItem(toolSlot, hand);
+        }
         try {
             breaker.test(player, block);
         } finally {
+            if (swap) {
+                ItemStack used = inventory.getItemInMainHand();
+                // Drops may have merged into the held stack (now in toolSlot): keep what is there, not the snapshot.
+                ItemStack nowInSlot = inventory.getItem(toolSlot);
+                inventory.setItemInMainHand(nowInSlot);
+                inventory.setItem(toolSlot, used);
+                swapQuiet.accept(player, false);
+            }
             if (added) {
                 noDurability.remove(id);
             }

@@ -60,7 +60,7 @@ _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, H
 
 **Condition** — A check an Effect makes after its Trigger fires. All Conditions must pass, or the action does not run. A Condition can read the event, the player, the Rank and the value.
 
-**Allay** — A companion that follows a player while at least one of their Allay Runes is active (installed on the player, on worn armor or on the held tool). One Allay per player; it does the effects of all their active Allay Runes, stays within 10 blocks except while doing an action, follows across dimensions, and can never be duplicated or killed for loot (1.1).
+**Allay** — A companion that follows a player while at least one of their Allay Runes is active (installed on the player, on worn armor or on a tool in the hotbar or offhand). One Allay per player; it does the effects of all their active Allay Runes, stays within 10 blocks except while doing an action, follows across dimensions, and can never be duplicated or killed for loot (1.1).
 
 **Allay action** — One trip of the Allay: it flies to a spot, does its action there, flies back. A late Allay ends the trip with no action. Done by `AllayService.send`.
 
