@@ -1,0 +1,34 @@
+{
+  "fits": [
+    "boots"
+  ],
+  "id": "soul_speed",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Soul Speed",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "description": "Moves 30% faster on soul sand and soul soil",
+      "rank": 1,
+      "value": 30
+    },
+    {
+      "capacityCost": 3,
+      "description": "Moves 60% faster on soul sand and soul soil",
+      "rank": 2,
+      "value": 60
+    },
+    {
+      "capacityCost": 4,
+      "description": "Moves 90% faster on soul sand and soul soil",
+      "rank": 3,
+      "value": 90
+    }
+  ],
+  "rarity": "uncommon",
+  "sources": {
+    "cacheRarity": "uncommon"
+  }
+}
