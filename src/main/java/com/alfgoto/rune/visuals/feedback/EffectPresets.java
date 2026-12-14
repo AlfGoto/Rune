@@ -33,6 +33,7 @@ final class EffectPresets {
         presets.put("leaf_fall", EffectPresets::leafFall);
         presets.put("plow", EffectPresets::plow);
         presets.put("allay_miner", EffectPresets::allayMiner);
+        presets.put("allay_prospector", EffectPresets::allayProspector);
         presets.put("allay_guardian", EffectPresets::allayGuardian);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 12, 3, 3));
         presets.put("harvest_moon", event -> harvest(event, 0.6f, 16, event.radius() / 3.0, event.radius() / 3.0));
@@ -100,6 +101,18 @@ final class EffectPresets {
         world.spawnParticle(Particle.ELECTRIC_SPARK, at, 20, 0.4, 0.4, 0.4, 0.1);
         for (var block : event.blocks()) {
             world.spawnParticle(Particle.CRIT, block.getLocation().add(0.5, 0.5, 0.5), 8, 0.3, 0.3, 0.3, 0.2);
+        }
+    }
+
+    /** Allay Prospector: a soft chime and a few sparks where the Allay arrives, a glint on the ore. */
+    private static void allayProspector(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.ENTITY_ALLAY_AMBIENT_WITH_ITEM, 1f, 1.5f);
+        world.playSound(at, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 1.2f);
+        world.spawnParticle(Particle.END_ROD, at, 12, 0.4, 0.4, 0.4, 0.02);
+        for (var block : event.blocks()) {
+            world.spawnParticle(Particle.WAX_OFF, block.getLocation().add(0.5, 0.5, 0.5), 10, 0.4, 0.4, 0.4, 0);
         }
     }
 

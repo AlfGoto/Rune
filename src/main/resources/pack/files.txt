@@ -884,6 +884,10 @@ assets/rune/models/item/rune/allay_miner_3.json
 assets/rune/models/item/rune/allay_miner_4.json
 assets/rune/models/item/rune/allay_miner_5.json
 assets/rune/items/allay_miner.json
+assets/rune/models/item/rune/allay_prospector_1.json
+assets/rune/models/item/rune/allay_prospector_2.json
+assets/rune/models/item/rune/allay_prospector_3.json
+assets/rune/items/allay_prospector.json
 assets/rune/models/item/rune/protection_1.json
 assets/rune/models/item/rune/protection_2.json
 assets/rune/models/item/rune/protection_3.json

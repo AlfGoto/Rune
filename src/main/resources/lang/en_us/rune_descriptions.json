@@ -24,5 +24,6 @@
   "rune.item.bloom.desc": "Crops within {value} blocks grow +1 stage. Cooldown {cooldown} s",
   "rune.item.great_fell.desc": "Fells every tree within {value} blocks. Cooldown {cooldown} s",
   "rune.item.allay_miner.desc": "The Allay mines an ore every {seconds} s",
-  "rune.item.allay_guardian.desc": "The Allay zaps {value} nearby hostile mob(s) at once"
+  "rune.item.allay_guardian.desc": "The Allay zaps {value} nearby hostile mob(s) at once",
+  "rune.item.allay_prospector.desc": "The Allay outlines ores within {radius} blocks, even in walls"
 }
