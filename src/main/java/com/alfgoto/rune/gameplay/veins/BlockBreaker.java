@@ -153,7 +153,7 @@ public final class BlockBreaker implements Listener {
 
     /**
      * The one guard of "an area effect started by the player's own break": the break was made with a tool
-     * ({@code TOOL}, not another effect or the Allay) and the player is not sneaking. Every listener that starts a
+     * ({@code TOOL} or the Allay's first break, not another effect) and the player is not sneaking. Every listener that starts a
      * multi-block break from a {@code RuneBlockBreakEvent} checks it first.
      */
     public static boolean startsArea(RuneBlockBreakEvent event) {
@@ -162,7 +162,7 @@ public final class BlockBreaker implements Listener {
 
     /** The break was made with a tool (not another effect, the Allay or bare hands). Sneaking is not checked. */
     public static boolean isToolBreak(RuneBlockBreakEvent event) {
-        return event.cause() == BreakCause.TOOL;
+        return event.cause() == BreakCause.TOOL || event.cause() == BreakCause.ALLAY;
     }
 
     /** True when {@code stack} is a Rune Tool that is not Broken (the check every area effect makes). */
@@ -189,6 +189,12 @@ public final class BlockBreaker implements Listener {
     }
 
     private void breakAll(Player player, List<Block> blocks, Options options, Predicate<ItemStack> usable) {
+        // An effect started by an Allay break (Veinminer...) stays the Allay's: no durability, drops to the player,
+        // and its blocks start nothing (D37). Decided here once, so every area effect gets it for free.
+        BreakCause running = triggers.forcedCause();
+        if (running != null && running.byAllay() && options.cause() != BreakCause.ALLAY) {
+            options = new Options(BreakCause.ALLAY_EFFECT, true, true);
+        }
         queue.add(new BreakQueue(player, blocks, options, usable));
         drain();
     }
