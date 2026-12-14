@@ -396,9 +396,6 @@ final class EffectPresets {
         for (var block : event.blocks()) {
             spots.add(block.getLocation().add(0.5, 0.5, 0.5));
         }
-        if (spots.isEmpty()) {
-            spots.add(at);
-        }
         for (Location spot : spots) {
             world.spawnParticle(Particle.HAPPY_VILLAGER, spot, 20, 0.5, 0.5, 0.5, 0);
             world.spawnParticle(Particle.END_ROD, spot, 10, 0.5, 0.5, 0.5, 0.05);

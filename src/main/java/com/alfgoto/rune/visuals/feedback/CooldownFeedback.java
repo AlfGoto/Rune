@@ -36,7 +36,7 @@ public final class CooldownFeedback implements Listener {
         player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_CHIME, 0.6f, 1.6f);
     }
 
-    /** A Rune id, or {@code trait:<id>} of an item; else the id with a capital. */
+    /** A Rune id, or {@code trait:<id>} of an item; else the raw id. */
     Component name(String key) {
         String id = key.startsWith("trait:") ? key.substring("trait:".length()) : key;
         var rune = runes.find(id);
@@ -47,8 +47,7 @@ public final class CooldownFeedback implements Listener {
         if (item.isPresent()) {
             return Component.translatable(item.get().translationKey(), item.get().fallbackName());
         }
-        String words = id.replace('_', ' ');
-        return Component.text(words.isEmpty() ? words : Character.toUpperCase(words.charAt(0)) + words.substring(1));
+        return Component.text(id);
     }
 
     @EventHandler
