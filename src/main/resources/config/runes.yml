@@ -76,6 +76,22 @@ runes:
     min-interval-seconds: 1
     radius: 8
     scan-cap: 3000
+  # Allay Prospector (Allay Rune, pickaxe): every interval-ticks the Allay outlines the natural ores within a sphere of
+  # radius blocks (radius at Rank 1, radius-step more each Rank: 8 / 12 / 16) through walls for seconds, and flies to
+  # the nearest one. max-ores: most outlines per scan (nearest first). scan-cap: most blocks scanned per beat.
+  allay_prospector:
+    base: 1
+    per-rank: 1
+    max-rank: 3
+    radius: 8
+    radius-step: 4
+    interval-ticks: 60
+    seconds: 8
+    max-ores: 40
+    scan-cap: 17500
+    # The scan is spread over ticks (D43): slice-size offsets checked every slice-ticks (2000 / 2 = ~1000 per tick).
+    slice-size: 2000
+    slice-ticks: 2
   # Allay Guardian (Allay Rune, player or armor): every interval-ticks (30 = 1.5 s) the Allay zaps Rank hostile
   # mobs (1 / 2 / 3 / 4 / 5) within radius blocks of it, damage each (12 = 6 hearts), as you. Never players or
   # passive mobs.

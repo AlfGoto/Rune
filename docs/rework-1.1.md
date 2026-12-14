@@ -312,7 +312,7 @@ Numbers are the line numbers of Alfred's list.
 |---|---|---|
 | Allay Collector | general | Gives you every drop within X blocks of the Allay: **block and mob drops only, never items a player threw** |
 | Allay Guardian | general | Zaps hostile mobs near it, several per volley at higher Ranks ***(built)*** |
-| Allay Prospector | Mining | Flies to nearby ores and outlines them through walls |
+| Allay Prospector ***(built)*** | Mining | Flies to nearby ores and outlines them through walls |
 | Allay Miner ***(reworked, 2026-12-13)*** | Mining | **One exposed ore per trip** (nearest, touching air). **Rank = cooldown: 5 / 4 / 3 / 2 / 1 s.** The pickaxe's effects apply (D37) |
 | Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds (drops collected) |
 | Allay Forester | Woodcutting | Replants saplings from your inventory where you felled trees |
@@ -379,7 +379,7 @@ Numbers are the line numbers of Alfred's list.
 
 Not adopted: a full-moon bonus to the Danger Level (proposed, not chosen).
 
-### D43. Big area effects are spread over ticks (audit Q1, 2026-12-12) ***(breaks built; scans later)***
+### D43. Big area effects are spread over ticks (audit Q1, 2026-12-12) ***(breaks built; Allay Prospector scan built, other scans later)***
 - Built: `BlockBreaker` queue, config `area.blocks-per-tick` (256). Each player's break takes turns block by block. `OreScan` / `SonarPing` scans are not spread yet.
 - A multi-block break or scan has a **per-tick block budget for the whole server** (start ~256 blocks per tick, config). The rest runs on the next ticks.
 - Every block still counts once: XP, Cache roll, Mastery, drops.
