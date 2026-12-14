@@ -1,6 +1,7 @@
 package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.content.jobs.CoreJobs;
+import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.TreeFelled;
@@ -19,7 +20,6 @@ import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import org.bukkit.Location;
@@ -32,6 +32,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.plugin.Plugin;
+import org.bukkit.scheduler.BukkitRunnable;
 
 /**
  * Allay Leaf Clearer (docs/allay.md, D35), Rare, axe. When you fell a tree ({@link TreeFelled}), the Allay flies to
@@ -53,6 +54,7 @@ public final class AllayLeafClearerModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         var height = ctx.config().runeNumber(ID, "height");
+        var slice = ctx.config().runeNumber(ID, "slice");
         var scanCap = ctx.config().runeNumber(ID, "scan-cap");
         var registered = RuneSpec.configured(ctx, ID)
                 // Placeholder model: the Allay Rune look is a design ticket (docs/allay.md).
@@ -61,7 +63,7 @@ public final class AllayLeafClearerModule implements RuneModule {
                 .fits(Set.of(Fit.AXE))
                 .job(CoreJobs.WOODCUTTING)
                 .look(RuneLook.ALLAY)
-                .require("height", "scan-cap")
+                .require("height", "scan-cap", "slice")
                 .register();
         if (registered.isEmpty()) {
             return;
@@ -74,7 +76,8 @@ public final class AllayLeafClearerModule implements RuneModule {
                 ctx.get(ActiveEffects.class),
                 ctx.get(BlockBreaker.class),
                 (int) height.getAsDouble(),
-                (int) scanCap.getAsDouble()));
+                (int) scanCap.getAsDouble(),
+                (int) slice.getAsDouble()));
     }
 
     private static final class Clearer implements Listener {
@@ -84,14 +87,16 @@ public final class AllayLeafClearerModule implements RuneModule {
         private final BlockBreaker breaker;
         private final int height;
         private final int cap;
+        private final int slice;
 
-        Clearer(Plugin plugin, AllayService allay, ActiveEffects active, BlockBreaker breaker, int height, int cap) {
+        Clearer(Plugin plugin, AllayService allay, ActiveEffects active, BlockBreaker breaker, int height, int cap, int slice) {
             this.plugin = plugin;
             this.allay = allay;
             this.active = active;
             this.breaker = breaker;
             this.height = height;
             this.cap = cap;
+            this.slice = slice;
         }
 
         @EventHandler(priority = EventPriority.MONITOR)
@@ -117,32 +122,43 @@ public final class AllayLeafClearerModule implements RuneModule {
             if (Stacking.total(ID, active.tool(player)) <= 0 || !breaker.usable(player.getInventory().getItem(slot))) {
                 return;
             }
-            List<Block> leaves = leavesAround(origin, radius);
-            if (leaves.isEmpty()) {
-                return;
-            }
-            EffectUsedEvent.fire(player, ID, origin.getLocation().add(0.5, 3.5, 0.5), leaves, radius);
-            breaker.breakAll(player, leaves, BlockBreaker.Options.ALLAY, slot);
+            // Nearest first (Shapes sorts), scanned a slice per tick so no tick checks thousands of blocks (D43).
+            List<Shapes.Offset> offsets = Shapes.box(radius, 0, height, radius, Shapes.NO_CAP);
+            List<Block> leaves = new ArrayList<>();
+            new BukkitRunnable() {
+                int cursor;
+
+                @Override
+                public void run() {
+                    int to = cursor + slice;
+                    scanSlice(origin, offsets, cursor, to, leaves);
+                    cursor = to;
+                    if (cursor < offsets.size() && leaves.size() < cap) {
+                        return;
+                    }
+                    cancel();
+                    if (!player.isOnline() || leaves.isEmpty()) {
+                        return;
+                    }
+                    List<Block> picked = leaves.size() > cap ? new ArrayList<>(leaves.subList(0, cap)) : leaves;
+                    EffectUsedEvent.fire(player, ID, origin.getLocation().add(0.5, 3.5, 0.5), picked, radius);
+                    breaker.breakAll(player, picked, BlockBreaker.Options.ALLAY, slot);
+                }
+            }.runTaskTimer(plugin, 0L, 1L);
         }
 
-        /** Natural leaves (never player-placed: those are persistent) around the stump, nearest first, capped. */
-        private List<Block> leavesAround(Block origin, int radius) {
-            List<Block> found = new ArrayList<>();
-            for (int dx = -radius; dx <= radius; dx++) {
-                for (int dz = -radius; dz <= radius; dz++) {
-                    for (int dy = 0; dy <= height; dy++) {
-                        Block block = origin.getRelative(dx, dy, dz);
-                        if (Tag.LEAVES.isTagged(block.getType())
-                                && block.getBlockData() instanceof Leaves data
-                                && !data.isPersistent()) {
-                            found.add(block);
-                        }
-                    }
+        /** Natural leaves (never player-placed: those are persistent) in {@code offsets[from, to)}; skips unloaded chunks. */
+        private static void scanSlice(Block origin, List<Shapes.Offset> offsets, int from, int to, List<Block> out) {
+            var world = origin.getWorld();
+            for (int i = from; i < Math.min(to, offsets.size()); i++) {
+                Block block = offsets.get(i).of(origin);
+                if (world.isChunkLoaded(block.getX() >> 4, block.getZ() >> 4)
+                        && Tag.LEAVES.isTagged(block.getType())
+                        && block.getBlockData() instanceof Leaves data
+                        && !data.isPersistent()) {
+                    out.add(block);
                 }
             }
-            found.sort(Comparator.comparingDouble(
-                    block -> block.getLocation().distanceSquared(origin.getLocation())));
-            return found.size() > cap ? new ArrayList<>(found.subList(0, cap)) : found;
         }
     }
 }

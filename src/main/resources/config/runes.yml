@@ -103,6 +103,8 @@ runes:
     max-rank: 4
     height: 24
     scan-cap: 1500
+    # Blocks checked per tick (the scan is spread over ticks, D43).
+    slice: 500
   # Allay Collector (Allay Rune, player or armor): block and mob drops within value blocks of the Allay go to your
   # inventory (never thrown items). Rank 1-5 = 8 / 12 / 16 / 20 / 24 blocks (D35: strong and visible).
   allay_collector:
