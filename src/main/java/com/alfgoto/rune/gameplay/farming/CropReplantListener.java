@@ -8,7 +8,6 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.planting.Replanter;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.woodcutting.ReplantRules;
-import java.util.Map;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.Ageable;
@@ -30,15 +29,6 @@ import org.bukkit.plugin.Plugin;
  * block.
  */
 final class CropReplantListener implements Listener {
-
-    /** The item that replants each crop. */
-    private static final Map<Material, Material> SEEDS = Map.of(
-            Material.WHEAT, Material.WHEAT_SEEDS,
-            Material.CARROTS, Material.CARROT,
-            Material.POTATOES, Material.POTATO,
-            Material.BEETROOTS, Material.BEETROOT_SEEDS,
-            Material.NETHER_WART, Material.NETHER_WART,
-            Material.COCOA, Material.COCOA_BEANS);
 
     private final Plugin plugin;
     private final ItemRegistry items;
@@ -74,7 +64,7 @@ final class CropReplantListener implements Listener {
         // Same data (cocoa keeps its facing), back to age 0.
         Ageable young = (Ageable) ageable.clone();
         young.setAge(0);
-        Material seed = SEEDS.get(type);
+        Material seed = FarmingCrops.SEEDS.get(type);
         if (seed == null) {
             return;
         }

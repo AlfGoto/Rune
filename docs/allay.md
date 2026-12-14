@@ -20,7 +20,7 @@
 
 Code: `gameplay.allay.AllayService` (see `docs/architecture.md`). Numbers: `config/allay.yml`.
 
-## The 9 Runes (D35, Miner built)
+## The 9 Runes (D35, Miner, Harvester, Guardian built)
 
 | Rune | Job | What the Allay does |
 |---|---|---|
