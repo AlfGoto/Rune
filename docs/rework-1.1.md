@@ -38,7 +38,7 @@ Numbers are the line numbers of Alfred's list.
 - ✅ **3. Till Rune** (→ D26): tills a big area at once; Rank raises area and cooldown?
 - ✅ **5. Worm Form Rune** (→ D24, D25; was "Earthworm") (shovel, Epic, Active, 4 Ranks): player becomes 1 block tall, double speed (Player speed Runes apply), auto-step like horses. Duration 5 / 10 / 15 s, Rank 4 = toggle. 30 s cooldown after the effect ends. Invisible player + a brown block worm that follows them (D25). A Relic with the max effect built in? ***(partly built: the Rune, D25 built, no Relic yet)***
 - ✅ **6. No-trample Rune** (→ D27): Epic, 1 Capacity Cost, jumping on farmland never breaks crops. ***(built)***
-- ✅ **8. Boomerang on pickaxe and shovel too** (→ D20), with Ranks for range (5 / 6 / 8 / 10, then +2 per Rank, no Max Rank). Never mines a block the tool could not harvest. Later: combo with Multishot (Archery).
+- ✅ **8. Boomerang on pickaxe and shovel too** (→ D20 ***(built)***), with Ranks for range (5 / 6 / 8 / 10, then +2 per Rank, no Max Rank). Never mines a block the tool could not harvest. Later: combo with Multishot (Archery).
 - ✅ **9. One Replant Rune** (→ D21) for trees and crops, taking saplings and seeds from the inventory (always the right ones).
 - ✅ **10. Ender chest size Player Rune** (→ D28); shrinking drops the items of the lost slots. Maybe hard.
 - ✅ **12. Health bar Rune** (→ D29): see mob/player health above their head. ***(built)***
@@ -217,7 +217,7 @@ Numbers are the line numbers of Alfred's list.
 - **Exception to Stacking:** Zap on several pieces does **not** add up. **Each piece fires its own zap with its own Rank**, offset in time: 4 pieces = a zap every 0.25 s (e.g. three Rank 4 and one Rank 1 = three strong zaps, one weak).
 - Particle animation for the zap (an arc from the player to the target): small decision, but must look good (item 18).
 
-### D20. Boomerang on axe, pickaxe and shovel (Q17, 2026-12-12)
+### D20. Boomerang on axe, pickaxe and shovel (Q17, 2026-12-12) ***(built)***
 - Boomerang fits **axe, pickaxe and shovel** (still Epic, Active, no cooldown).
 - It breaks the **first block it hits** if the tool can harvest it (Harvest Tier) and the block is natural. A placed block, or a block the tool cannot harvest, stops it: nothing breaks. The axe keeps flying through leaves.
 - **Range for all 3 tools:** Rank 1 = 5, 2 = 6, 3 = 8, 4 = 10, then **+2 per Rank, no Max Rank**.

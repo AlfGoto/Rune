@@ -1,33 +1,83 @@
 {
   "fits": [
-    "axe"
+    "pickaxe",
+    "axe",
+    "shovel"
   ],
   "id": "boomerang",
   "jobs": [],
   "kind": "active",
-  "maxRank": 3,
   "name": "Boomerang",
   "ranks": [
     {
       "capacityCost": 5,
       "cooldownSeconds": 0,
-      "description": "Throws your axe 12 blocks to break a log, then it returns",
+      "description": "Throws your tool 5 blocks to break the first block it hits",
       "rank": 1,
-      "value": 12
+      "value": 5
     },
     {
       "capacityCost": 6,
       "cooldownSeconds": 0,
-      "description": "Throws your axe 16 blocks to break a log, then it returns",
+      "description": "Throws your tool 6 blocks to break the first block it hits",
       "rank": 2,
-      "value": 16
+      "value": 6
     },
     {
       "capacityCost": 7,
       "cooldownSeconds": 0,
-      "description": "Throws your axe 20 blocks to break a log, then it returns",
+      "description": "Throws your tool 8 blocks to break the first block it hits",
       "rank": 3,
+      "value": 8
+    },
+    {
+      "capacityCost": 8,
+      "cooldownSeconds": 0,
+      "description": "Throws your tool 10 blocks to break the first block it hits",
+      "rank": 4,
+      "value": 10
+    },
+    {
+      "capacityCost": 9,
+      "cooldownSeconds": 0,
+      "description": "Throws your tool 12 blocks to break the first block it hits",
+      "rank": 5,
+      "value": 12
+    },
+    {
+      "capacityCost": 10,
+      "cooldownSeconds": 0,
+      "description": "Throws your tool 14 blocks to break the first block it hits",
+      "rank": 6,
+      "value": 14
+    },
+    {
+      "capacityCost": 11,
+      "cooldownSeconds": 0,
+      "description": "Throws your tool 16 blocks to break the first block it hits",
+      "rank": 7,
+      "value": 16
+    },
+    {
+      "capacityCost": 12,
+      "cooldownSeconds": 0,
+      "description": "Throws your tool 18 blocks to break the first block it hits",
+      "rank": 8,
+      "value": 18
+    },
+    {
+      "capacityCost": 13,
+      "cooldownSeconds": 0,
+      "description": "Throws your tool 20 blocks to break the first block it hits",
+      "rank": 9,
       "value": 20
+    },
+    {
+      "capacityCost": 14,
+      "cooldownSeconds": 0,
+      "description": "Throws your tool 22 blocks to break the first block it hits",
+      "rank": 10,
+      "value": 22
     }
   ],
   "rarity": "epic",

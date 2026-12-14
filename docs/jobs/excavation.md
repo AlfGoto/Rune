@@ -168,6 +168,7 @@ Generic Runes already fit shovels: Efficiency, Unbreaking, Fortune, Magnet, Smel
 |---|---|---|---|---|
 | Prospector / Prospecteur | Uncommon | 3 | +15% Find chance | shovel |
 | Dig Dash / Bond fouisseur *(Active)* | Rare | 3 | Dash to the shovel block you look at, range 8/12/16, cooldown 20 s | shovel |
+| Boomerang / Boomerang *(Active)* | Epic | none | Throws the shovel 5 / 6 / 8 / 10 blocks, then +2 per Rank; breaks the first natural block it can harvest, no cooldown (shared Rune, see Mining) | axe, pickaxe, shovel |
 | Tunnel / Galerie | Epic | 3 | Digs 1×2, 2×2, 3×3 | shovel |
 | Great Dig / Grand creusement *(Active)* | Legendary | 3 | Digs a sphere of radius 2 / 3 / 4, cooldown 45 → 15 s | shovel |
 | Worm Form / Forme de ver *(Active)* | Epic | 4 | 1 block tall, ×2 speed, auto-step for 5 / 10 / 15 s; Rank 4 = toggle on/off; cooldown 30 s after it ends | shovel |
