@@ -347,7 +347,7 @@ Numbers are the line numbers of Alfred's list.
 - Rule (already in the docs): every effect that multiplies drops (Fortune, Smelt, Cornucopia's extra gourds, Triple Ores, bonus gems, future ones) does nothing on a block whose XP factor is not exactly 1 (placed, fluid-made, bone-meal, young crop). One rule: `BlockXpRules.mayMultiply`, read through `BlockOrigin` (F2 done).
 - Fact: the code already checks it for Fortune, Smelt and Cornucopia (`BountifulGourdsListener`). If Alfred saw it happen, it is a bug to reproduce (which block, which tool): diagnose with the 5-causes method. The audit should make this one shared check so no new effect can forget it.
 
-### D40. More Caches (Q35, 2026-12-12)
+### D40. More Caches (Q35, 2026-12-12) ***(Quest part built; Milestone part later)***
 - **A completed Quest gives a real Rune Cache item**, Rarity = Quest Tier (opened with the Cache reel). It **replaces** the direct loot roll. Job XP and Account XP rewards stay.
 - **A Milestone Cache at every Job Level:** Common on normal levels; the current table on every 5th level (Uncommon at 10, Rare at 15–20, Epic, Legendary every 25…).
 

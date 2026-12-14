@@ -10,7 +10,7 @@ Decided 2026-11-15 (issue #41). Builds on ADR 0002 and `design-decisions.md` ("E
 - `Drop`: `describe()` (a `Component`) and `give(Player)`.
 - `LootTable`: Java builder, a list of entries `(Reward, base weight, Rarity of the entry)`.
 - `RollContext`: player UUID, the source Rarity (Cache Rarity or Quest Tier) and an optional Job **id** (an id, so Rewards does not import Jobs).
-- **Rolling is pure.** It returns a `List<Drop>` and gives nothing. The caller decides when to call `give` (the Cache reel and Quest rewards, later). The `RandomGenerator` is passed in, so tests use a seed.
+- **Rolling is pure.** It returns a `List<Drop>` and gives nothing. The caller decides when to call `give` (the Cache reel). **A completed Quest no longer rolls (1.1, D40):** `QuestTracker` gives a Cache item of the Quest Tier (`Caches.create`), and the roll happens when the player opens it. The `RandomGenerator` is passed in, so tests use a seed.
 - Each reward kind lives in the module that owns the thing:
 
 | Reward | Package | Notes |
