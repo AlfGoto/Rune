@@ -106,3 +106,28 @@ export function ogImage({
     { ...OG_SIZE, fonts: loadFont() },
   );
 }
+
+export const ICON_SIZE = { width: 64, height: 64 };
+export const ICON_CONTENT_TYPE = "image/png";
+
+/** Tab icon (favicon): the sprite alone, scaled 4x (a whole number) and kept sharp with CSS. */
+export function iconImage(sprite: OgSprite) {
+  const layers = sprite.map((rel) => load(rel)).filter(Boolean) as { src: string; frames: number }[];
+  return new ImageResponse(
+    (
+      <div style={{ display: "flex", position: "relative", overflow: "hidden", width: 64, height: 64 }}>
+        {layers.map(({ src, frames }, i) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            key={i}
+            src={src}
+            width={64}
+            height={64 * frames}
+            style={{ position: "absolute", top: 0, left: 0, imageRendering: "pixelated" }}
+          />
+        ))}
+      </div>
+    ),
+    ICON_SIZE,
+  );
+}
