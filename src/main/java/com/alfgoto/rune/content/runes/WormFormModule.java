@@ -11,8 +11,6 @@ import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.effects.RankValues;
-import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsChangedEvent;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
@@ -21,10 +19,9 @@ import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.traits.CopperOxidation;
-import com.alfgoto.rune.gameplay.traits.TraitsModule;
+import com.alfgoto.rune.gameplay.runes.ToolHider;
+import com.alfgoto.rune.gameplay.runes.ToolHiderModule;
 import com.alfgoto.rune.text.Rarity;
-import com.alfgoto.rune.text.Text;
 import com.google.auto.service.AutoService;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -37,7 +34,6 @@ import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.BlockDisplay;
@@ -53,11 +49,9 @@ import org.bukkit.event.entity.EntityExhaustionEvent;
 import org.bukkit.event.entity.EntityExhaustionEvent.ExhaustionReason;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
-import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitTask;
@@ -94,12 +88,8 @@ public final class WormFormModule implements RuneModule {
             ExhaustionReason.SPRINT, ExhaustionReason.CROUCH, ExhaustionReason.JUMP, ExhaustionReason.JUMP_SPRINT,
             ExhaustionReason.SWIM, ExhaustionReason.WALK_UNDERWATER, ExhaustionReason.WALK_ON_WATER);
 
-    /** An empty item model (pack: items/hidden.json): the held tool is invisible, also in the player's own view. */
-    private static final NamespacedKey HIDDEN_MODEL = new NamespacedKey(Text.NAMESPACE, "hidden");
-
     private final Map<UUID, Active> active = new HashMap<>();
-    private @Nullable ItemRegistry items;
-    private @Nullable CopperOxidation copper;
+    private @Nullable ToolHider hider;
     private @Nullable AttributeLayers layers;
     private @Nullable CooldownService cooldowns;
     private @Nullable Numbers numbers;
@@ -110,8 +100,8 @@ public final class WormFormModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class, ItemsModule.class, EffectsModule.class, TriggersModule.class,
-                HeartbeatModule.class, TraitsModule.class);
+        return Set.of(RunesModule.class, EffectsModule.class, TriggersModule.class,
+                HeartbeatModule.class, ToolHiderModule.class);
     }
 
     @Override
@@ -141,6 +131,8 @@ public final class WormFormModule implements RuneModule {
                         : base.getAsDouble() + perRank.getAsDouble() * (rank - 1))
                 // The cooldown is started by this module when the effect ends, not by the click.
                 .cooldown(RankValues.of(0, 0))
+                // The held tool is invisible while Worm Form runs (the shared ToolHider does it).
+                .hidesTool()
                 .active(() -> effect(ctx, new Numbers(
                         recharge.getAsDouble(),
                         scaleModifier.getAsDouble(),
@@ -156,8 +148,8 @@ public final class WormFormModule implements RuneModule {
                 .map(rune -> rune.withToggleDescription((int) toggleRank.getAsDouble()))
                 .isPresent();
         if (registered) {
-            this.items = ctx.get(ItemRegistry.class);
-            this.copper = ctx.get(CopperOxidation.class);
+            this.hider = ctx.get(ToolHider.class);
+            hider.activeWhen(ID, player -> active.containsKey(player.getUniqueId()));
             ctx.listen(new Ender());
             // Every tick: the head is exactly on the player, with no lag.
             ctx.get(Heartbeat.class).every(1, (player, effects) -> {
@@ -224,42 +216,10 @@ public final class WormFormModule implements RuneModule {
         active.put(player.getUniqueId(), new Active(task, worm));
         refreshInvisibility(player);
         hideGear(player);
-        hideHeldTool(player);
+        if (hider != null) {
+            hider.sync(player);
+        }
         EffectUsedEvent.fire(player, ID, player.getLocation(), List.of(), 0);
-    }
-
-    /**
-     * Gives the held Rune Tool the empty model {@code rune:hidden}, so the player does not see it in their hand or
-     * hotbar. Only the model changes: the id and the Runes stay, so the toggle still finds its Rune.
-     */
-    private void hideHeldTool(Player player) {
-        if (items == null) {
-            return;
-        }
-        ItemStack held = player.getInventory().getItemInMainHand();
-        if (items.of(held).isPresent()) {
-            held.editMeta(meta -> meta.setItemModel(HIDDEN_MODEL));
-        }
-    }
-
-    /** Puts the real model back on every {@code rune:hidden} stack (end, join, or a tool moved in the inventory). */
-    private void restoreModels(Player player) {
-        if (items == null || copper == null) {
-            return;
-        }
-        PlayerInventory inventory = player.getInventory();
-        for (ItemStack stack : inventory.getContents()) {
-            if (stack == null || !stack.hasItemMeta() || !HIDDEN_MODEL.equals(stack.getItemMeta().getItemModel())) {
-                continue;
-            }
-            items.of(stack).ifPresent(item -> {
-                // The Copper stage and wax pick the model of a Copper tool.
-                String model = copper.copperTool(stack).isPresent()
-                        ? CopperOxidation.model(item, copper.stage(stack), copper.waxed(stack))
-                        : item.model();
-                stack.editMeta(meta -> meta.setItemModel(new NamespacedKey(Text.NAMESPACE, model)));
-            });
-        }
     }
 
     /** Short Invisibility, refreshed by the Heartbeat: a crash cannot leave a player invisible for long. */
@@ -318,7 +278,10 @@ public final class WormFormModule implements RuneModule {
         }
         running.worm().remove();
         player.removePotionEffect(PotionEffectType.INVISIBILITY);
-        restoreModels(player);
+        // Not active any more: the ToolHider gives the real model back.
+        if (hider != null) {
+            hider.sync(player);
+        }
         showGear(player);
         layers.clear(player, Attribute.SCALE, ID);
         layers.clear(player, Attribute.MOVEMENT_SPEED, ID);
@@ -475,14 +438,6 @@ public final class WormFormModule implements RuneModule {
         @EventHandler
         public void onDeath(PlayerDeathEvent event) {
             end(event.getEntity());
-        }
-
-        /** A tool left hidden by a crash is fixed when the player joins. */
-        @EventHandler
-        public void onJoin(PlayerJoinEvent event) {
-            if (!active.containsKey(event.getPlayer().getUniqueId())) {
-                restoreModels(event.getPlayer());
-            }
         }
 
         @EventHandler
