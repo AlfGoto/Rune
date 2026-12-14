@@ -40,7 +40,7 @@ public final class FindDropListener implements Listener {
         }
         Block block = event.block();
         Material type = block.getType();
-        boolean areaBreak = event.cause() == BreakCause.EFFECT || event.cause() == BreakCause.ALLAY;
+        boolean areaBreak = event.cause().byEffect() || event.cause().byAllay();
         for (FindSource source : new FindSource[] {FindSource.BLOCK, FindSource.HARVEST, FindSource.LEAVES}) {
             engine.roll(source, block, type, event.origin(), event.player(), event.item(), areaBreak);
         }

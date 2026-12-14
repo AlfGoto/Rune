@@ -162,8 +162,8 @@ Numbers are the line numbers of Alfred's list.
 - Both are crafting ingredients only: neither can be placed or planted.
 - **Really rare for both** (about 1/1000 or rarer; exact chances = small decision).
 
-### D14. Tungsten becomes a real ore (Q12, 2026-12-12)
-- **Part 1 built:** raw tungsten, ingot, block, smelting and the ore drop. **Part 2 (world generation) is open.**
+### D14. Tungsten becomes a real ore (Q12, 2026-12-12) ***(built)***
+- **Built:** raw tungsten, ingot, block, smelting, the ore drop, and world generation (deepslate, Y −64 to −41, 2–4 blocks, 0.04 veins per chunk).
 - The texture is **deepslate** (deepslate iron ore with steel-blue spots), so tungsten **generates below Y −40 only, really really rare** (exact vein size and count = small decision).
 - One ore only (the existing deepslate one, note 20). No stone version.
 - Chain: ore → **raw tungsten** (drop) → smelt → **tungsten ingot** → 9 ingots = **tungsten block**.
@@ -312,12 +312,12 @@ Numbers are the line numbers of Alfred's list.
 | Allay Collector | general | Gives you every drop within X blocks of the Allay: **block and mob drops only, never items a player threw** |
 | Allay Guardian | general | Zaps hostile mobs near it, several per volley at higher Ranks ***(built)*** |
 | Allay Prospector | Mining | Flies to nearby ores and outlines them through walls |
-| Allay Miner | Mining | **Every 5 s, mines X exposed ores** (ores touching air) near you |
+| Allay Miner ***(reworked, 2026-12-13)*** | Mining | **One exposed ore per trip** (nearest, touching air). **Rank = cooldown: 5 / 4 / 3 / 2 / 1 s.** The pickaxe's effects apply (D37) |
 | Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds (drops collected) |
 | Allay Forester | Woodcutting | Replants saplings from your inventory where you felled trees |
-| Allay Digger | Excavation | Every 5 s, digs X natural shovel blocks near where you dig |
-| Allay Harvester | Farming | **Every 5 s, harvests X mature crops** near it (replants with your seeds) |
-| Allay Gardener | Farming | Every few seconds, grows X nearby crops by one stage (bone meal rule: ×0.25 XP) |
+| Allay Digger | Excavation | **One natural shovel block per trip** near where you dig. Rank = cooldown 5 → 1 s. The shovel's effects apply (D37) |
+| Allay Harvester | Farming | **One mature crop per trip** (replants with your seeds). Rank = cooldown 5 → 1 s. The hoe's effects apply (D37) |
+| Allay Gardener | Farming | **One crop grown one stage per trip** (bone meal rule: ×0.25 XP). Rank = cooldown 5 → 1 s |
 
 - **Names (Alfred, 2026-12-13): every Allay Rune is called "Allay …"** so players see at once what it is (ids `allay_<name>`). Pickaxe Bird became **Allay Miner**; Allay Prospector no longer clashes with the Excavation Prospector Rune.
 - ❌ **Treasure Nose** (more Find chance) is dropped: not fun, too passive.
@@ -333,6 +333,9 @@ Numbers are the line numbers of Alfred's list.
 ### D37. The Allay's work counts as the player's (Q33, 2026-12-12) ***(built: the Allay action + `Options.ALLAY` breaks, with Allay Miner; other Allay Runes follow)***
 - A block the Allay breaks (Pickaxe Bird, Digger, Harvester…) counts **as the player's**: full Job XP, Cache roll, Mastery for the tool the Rune sits on, and that tool's Fortune / Smelt. Finds roll at **×0.25** (like area effects). **No durability** cost.
 - Only natural blocks: placed blocks give 0, as everywhere. Gardener growth counts as bone meal (×0.25).
+- **The tool's effects apply (Alfred, 2026-12-13) ***(built, with Allay Miner)***:** an Allay break is **a break with the tool's effects**, as if the player mined it. The tool's Trait and every **passive** break Rune (Veinminer, Fortune / Smelt, area or chance effects) run from it. Allay Miner + Veinminer = the Allay mines a whole vein.
+  - **Active Runes** (right-click) never fire from the Allay. **Allay Runes never trigger from an Allay break** (no loop).
+  - Built once in `BlockBreaker`: the Allay's first break is `BreakCause.ALLAY` (`startsArea` is true, unless the player sneaks: sneaking mines one block); every block an effect then breaks is `ALLAY_EFFECT` (still the Allay's: drops to your inventory, no durability, Finds ×0.25, starts nothing more). Allay Digger and Harvester get it for free.
 
 ### D38. Many client versions through ViaVersion (Q34, 2026-12-12)
 - The server stays on the latest Minecraft version (ADR 0001 unchanged). **Players on other game versions join through ViaVersion + ViaBackwards** (free plugins the server owner installs).
