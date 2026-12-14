@@ -878,6 +878,10 @@ assets/rune/models/item/rune/thorns_1.json
 assets/rune/models/item/rune/thorns_2.json
 assets/rune/models/item/rune/thorns_3.json
 assets/rune/items/thorns.json
+assets/rune/textures/item/rune/logo/frost_walker.png
+assets/rune/models/item/rune/frost_walker_1.json
+assets/rune/models/item/rune/frost_walker_2.json
+assets/rune/items/frost_walker.json
 assets/rune/models/item/rune/zap_1.json
 assets/rune/models/item/rune/zap_2.json
 assets/rune/models/item/rune/zap_3.json

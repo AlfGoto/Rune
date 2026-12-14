@@ -1,4 +1,6 @@
 {
+  "rune.item.frost_walker": "Frost Walker",
+  "rune.item.frost_walker.desc": "Freezes water under your feet, Frost Walker level {value}",
   "rune.item.light_step": "Light Step",
   "rune.item.light_step.desc": "You never trample farmland",
   "rune.item.thorns": "Thorns",

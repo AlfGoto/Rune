@@ -1,4 +1,6 @@
 {
+  "rune.item.frost_walker": "Semelles givrantes",
+  "rune.item.frost_walker.desc": "Gèle l'eau sous tes pieds, niveau {value}",
   "rune.item.light_step": "Pas léger",
   "rune.item.light_step.desc": "Tu ne piétines jamais les terres agricoles",
   "rune.item.thorns": "Épines",
