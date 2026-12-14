@@ -30,7 +30,7 @@ Code: `gameplay.allay.AllayService` (see `docs/architecture.md`). Numbers: `conf
 | Allay Guardian ***(built)*** | general | Zaps hostile mobs near it, several per volley at higher Ranks |
 | Allay Prospector ***(built)*** | Mining | Flies to nearby ores and outlines them through walls |
 | Allay Miner ***(built)*** | Mining | One exposed ore per trip; Rank = cooldown 5 / 4 / 3 / 2 / 1 s; the pickaxe's effects apply |
-| Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds |
+| Allay Leaf Clearer ***(built)*** | Woodcutting | When you fell a tree, clears its leaves in seconds |
 | Allay Forester ***(built)*** | Woodcutting | Replants saplings from your inventory where you felled trees |
 | Allay Digger | Excavation | One natural shovel block per trip near where you dig; Rank = cooldown 5 → 1 s; the shovel's effects apply |
 | Allay Harvester ***(built)*** | Farming | One mature crop per trip (replants with seeds from your inventory; none = no replant); Rank = cooldown 5 → 1 s; the hoe's effects apply |
@@ -93,6 +93,15 @@ Shown when it appears and kept after each trip. It switches only when another Ru
   - no sapling = nothing. It holds an oak sapling when it appears, then the sapling it planted.
 - Look: `allay_forester` preset (happy villager particles, bone meal and Allay sounds).
 - Small decisions: Rare, 4 Ranks, radius 4. Same sapling as Replant (`ReplantRules.saplingFor`).
+- **Missing:** its own item texture (Ore Sense model for now).
+
+## Allay Leaf Clearer (D35, built)
+
+- Rare, axe, Woodcutting. **Rank 1-4 = radius 4 / 5 / 6 / 7 blocks** around the stump, up to `height` (24) blocks up, at most `scan-cap` (1500) leaves. Config `runes.allay_leaf_clearer`.
+- On `TreeFelled`, if the axe has the Rune and the Allay is free: it flies to the stump, then breaks every **natural** leaf (never player-placed ones), nearest first, with `BlockBreaker.breakAll(..., Options.ALLAY)`. `BlockBreaker` spreads big breaks over ticks, so it clears in a few seconds.
+- Drops and XP go to you (Allay break). **Leaf Finds (Golden Sapling) roll x0.25** (area break). No durability used.
+- Look: `allay_leaf_clearer` preset (chime, leaf sound, green particles). It holds an iron axe.
+- Small decisions: Rare, 4 Ranks, radius 4-7, height 24.
 - **Missing:** its own item texture (Ore Sense model for now).
 
 ## Allay Collector (D35, built)

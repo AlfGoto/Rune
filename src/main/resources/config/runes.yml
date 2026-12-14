@@ -95,6 +95,14 @@ runes:
     per-rank: 1
     max-rank: 4
     spot-radius: 4
+  # Allay Leaf Clearer (Allay Rune, axe): after a Felled Tree the Allay clears the natural leaves within value blocks
+  # of the stump, up to height blocks up. Rank 1-4 = 4 / 5 / 6 / 7 blocks (D35: strong and visible).
+  allay_leaf_clearer:
+    base: 4
+    per-rank: 1
+    max-rank: 4
+    height: 24
+    scan-cap: 1500
   # Allay Collector (Allay Rune, player or armor): block and mob drops within value blocks of the Allay go to your
   # inventory (never thrown items). Rank 1-5 = 8 / 12 / 16 / 20 / 24 blocks (D35: strong and visible).
   allay_collector:

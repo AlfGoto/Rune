@@ -45,6 +45,7 @@ final class EffectPresets {
         presets.put("allay_miner", EffectPresets::allayMiner);
         presets.put("allay_harvester", EffectPresets::allayHarvester);
         presets.put("allay_forester", EffectPresets::allayForester);
+        presets.put("allay_leaf_clearer", EffectPresets::allayLeafClearer);
         presets.put("allay_prospector", EffectPresets::allayProspector);
         presets.put("allay_guardian", EffectPresets::allayGuardian);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 12, 3, 3));
@@ -135,6 +136,22 @@ final class EffectPresets {
         world.playSound(at, Sound.ITEM_BONE_MEAL_USE, 1f, 1f);
         for (var block : event.blocks()) {
             world.spawnParticle(Particle.HAPPY_VILLAGER, block.getLocation().add(0.5, 0.5, 0.5), 15, 0.4, 0.4, 0.4, 0);
+        }
+    }
+
+    /** Allay Leaf Clearer: a chime and a green burst over the canopy, plus a puff on a sample of the leaves. */
+    private static void allayLeafClearer(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.ENTITY_ALLAY_ITEM_GIVEN, 1f, 1.4f);
+        world.playSound(at, Sound.BLOCK_AZALEA_LEAVES_BREAK, 1.5f, 0.8f);
+        world.spawnParticle(Particle.HAPPY_VILLAGER, at, 40, 1.5, 1.5, 1.5, 0);
+        int shown = 0;
+        for (var block : event.blocks()) {
+            if (shown++ % 3 == 0) {
+                world.spawnParticle(
+                        Particle.HAPPY_VILLAGER, block.getLocation().add(0.5, 0.5, 0.5), 3, 0.3, 0.3, 0.3, 0);
+            }
         }
     }
 
