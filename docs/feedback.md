@@ -41,3 +41,9 @@ Visuals show what Gameplay does. Gameplay never depends on Visuals (ADR 0003).
     - Gourd Vein: wood and sweep sounds, melon debris, sparkles on up to 10 fruits.
     - Ore Pull (Worldheart): enderman and amethyst resonance sounds, portal swirl at the player, electric sparks on up to 12 pulled ores.
     - Warden sonar (new sound): sonic charge and sculk click, sculk souls and one ring of sculk pops around the player (ring radius capped at 8 blocks). Fired once per ping that finds ores.
+
+## Stronger weak effects and the ready cue (D41-18, 1.1)
+- **Ready cue:** `CooldownService.sweep(player)` runs 4 times a second from `Heartbeat` (registered in `HeartbeatModule`) and fires one `CooldownReadyEvent` per ended cooldown. `CooldownFeedback` plays a short chime and shows "<Rune> ready" (green, action bar). **Decided: only cooldowns of 3 s or more give the cue** (the short ones would only be noise). A cooldown restarted before the sweep gives no event.
+- **Bigger presets:** `bloom` (green burst, ring, sparkles on crops; ring radius capped at 10), `harvest_wave`, `harvest_moon` / Eden (wide slash ring and green ring; ring radius capped at 12).
+- **`ore_bloom` (new preset):** chime, then a green + glint burst on each new ore. **Decided: one `EffectUsedEvent` per mined block**, with every new ore in `blocks` (never one event per ore).
+- Bloom's event now carries the crops and the radius.

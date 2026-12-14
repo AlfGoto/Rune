@@ -20,7 +20,7 @@ import org.bukkit.inventory.ItemStack;
  * <p>{@link #start} applies the cooldown reduction (Recharge). Where it is read from is one
  * function given at construction (today the held tool, read through {@code ActiveEffects}; D5 moves it to the
  * player). The "is recharging" message is not built here: {@link #blocked} fires a {@link CooldownBlockedEvent}
- * that Feedback shows. {@link #sweep()} fires a {@link CooldownReadyEvent} when a cooldown ends.
+ * that Feedback shows. {@link #sweep(Player)} fires a {@link CooldownReadyEvent} when a cooldown ends.
  */
 public final class CooldownService implements Listener {
 
@@ -94,24 +94,23 @@ public final class CooldownService implements Listener {
     }
 
     /**
-     * Ends every cooldown that is over and fires one {@link CooldownReadyEvent} for each (once: the key is removed).
-     * Run it a few times per second (RunesModule does). A key started again before the sweep gets no event for the
-     * old cooldown.
+     * Ends the cooldowns of {@code player} that are over and fires one {@link CooldownReadyEvent} for each (once:
+     * the key is removed). Run it a few times per second ({@link Heartbeat}, see HeartbeatModule). A key started
+     * again before the sweep gets no event for the old cooldown.
      */
-    public void sweep() {
+    public void sweep(Player player) {
+        Map<String, Entry> keys = cooldowns.get(player.getUniqueId());
+        if (keys == null) {
+            return;
+        }
         long now = millis.getAsLong();
-        for (Map.Entry<UUID, Map<String, Entry>> perPlayer : List.copyOf(cooldowns.entrySet())) {
-            Player player = Bukkit.getPlayer(perPlayer.getKey());
-            for (Map.Entry<String, Entry> key : List.copyOf(perPlayer.getValue().entrySet())) {
-                if (key.getValue().ready() > now) {
-                    continue;
-                }
-                perPlayer.getValue().remove(key.getKey());
-                if (player != null) {
-                    Bukkit.getPluginManager()
-                            .callEvent(new CooldownReadyEvent(player, key.getKey(), key.getValue().seconds()));
-                }
+        for (Map.Entry<String, Entry> key : List.copyOf(keys.entrySet())) {
+            if (key.getValue().ready() > now) {
+                continue;
             }
+            keys.remove(key.getKey());
+            Bukkit.getPluginManager()
+                    .callEvent(new CooldownReadyEvent(player, key.getKey(), key.getValue().seconds()));
         }
     }
 

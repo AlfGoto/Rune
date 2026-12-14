@@ -1,7 +1,9 @@
 package com.alfgoto.rune.visuals.feedback;
 
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 import org.bukkit.Location;
@@ -384,15 +386,24 @@ final class EffectPresets {
         spark(event, Particle.HAPPY_VILLAGER, 12, 6);
     }
 
-    /** Ore Bloom: a glint, a burst and a crystal chime on the new ore. */
+    /** Ore Bloom: one chime, then a glint and a burst on each new ore of the event (one event per mined block). */
     private static void oreBloom(EffectUsedEvent event) {
         Location at = event.center();
         World world = at.getWorld();
         world.playSound(at, Sound.BLOCK_AMETHYST_CLUSTER_PLACE, 1.2f, 1.2f);
         world.playSound(at, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 1.5f);
-        world.spawnParticle(Particle.HAPPY_VILLAGER, at, 20, 0.5, 0.5, 0.5, 0);
-        world.spawnParticle(Particle.END_ROD, at, 10, 0.5, 0.5, 0.5, 0.05);
-        world.spawnParticle(Particle.WAX_OFF, at, 15, 0.5, 0.5, 0.5, 0);
+        List<Location> spots = new ArrayList<>();
+        for (var block : event.blocks()) {
+            spots.add(block.getLocation().add(0.5, 0.5, 0.5));
+        }
+        if (spots.isEmpty()) {
+            spots.add(at);
+        }
+        for (Location spot : spots) {
+            world.spawnParticle(Particle.HAPPY_VILLAGER, spot, 20, 0.5, 0.5, 0.5, 0);
+            world.spawnParticle(Particle.END_ROD, spot, 10, 0.5, 0.5, 0.5, 0.05);
+            world.spawnParticle(Particle.WAX_OFF, spot, 15, 0.5, 0.5, 0.5, 0);
+        }
     }
 
     /** Harvest Wave / Harvest Moon / Eden: a wide ring that sweeps out from the player, slashes and gold sparkles. */

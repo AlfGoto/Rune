@@ -52,8 +52,6 @@ public final class RunesModule implements RuneModule {
                 new CooldownService(player ->
                         Stacking.total(Cooldowns.EFFECT_ID, ctx.get(ActiveEffects.class).tool(player))));
         ctx.listen(cooldowns);
-        // The "ready again" cue: end finished cooldowns 4 times a second (CooldownReadyEvent).
-        org.bukkit.Bukkit.getScheduler().runTaskTimer(ctx.plugin(), cooldowns::sweep, 5L, 5L);
         ActiveRunes activeRunes = ctx.provide(
                 ActiveRunes.class,
                 new ActiveRunes(loadout, ctx.get(BrokenToolListener.class)::isBroken, cooldowns));

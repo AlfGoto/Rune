@@ -59,15 +59,25 @@ final class OreBloomListener implements Listener {
             return;
         }
         int blooms = Stacking.rolls(Stacking.total(EFFECT_ID, effects.tool(event.player())), random);
+        List<Block> bloomed = new ArrayList<>();
         for (int i = 0; i < blooms; i++) {
-            if (!bloomOnce(event.player(), event.block(), ore)) {
-                return; // no neighbour left
+            Block target = bloomOnce(event.block(), ore);
+            if (target == null) {
+                break; // no neighbour left
             }
+            bloomed.add(target);
+        }
+        if (!bloomed.isEmpty()) {
+            // The look is the "ore_bloom" preset (visuals/feedback/EffectPresets): one event per mined block,
+            // with every new ore in the list.
+            Player player = event.player();
+            EffectUsedEvent.fire(
+                    player, EFFECT_ID, bloomed.get(0).getLocation().add(0.5, 0.5, 0.5), List.copyOf(bloomed), 1);
         }
     }
 
-    /** Picks one random neighbour that can take the ore and turns it into the ore. False if none can. */
-    private boolean bloomOnce(Player player, Block origin, Material ore) {
+    /** Picks one random neighbour that can take the ore and turns it into the ore. Null if none can. */
+    private Block bloomOnce(Block origin, Material ore) {
         List<Block> candidates = new ArrayList<>();
         for (BlockFace face : FACES) {
             Block neighbour = origin.getRelative(face);
@@ -77,12 +87,10 @@ final class OreBloomListener implements Listener {
             }
         }
         if (candidates.isEmpty()) {
-            return false;
+            return null;
         }
         Block target = candidates.get(Math.min(candidates.size() - 1, (int) (random.getAsDouble() * candidates.size())));
         target.setType(StoneFamily.bloomInto(ore, target.getType()).orElseThrow());
-        // The look is the "ore_bloom" preset (visuals/feedback/EffectPresets); one burst per new ore.
-        EffectUsedEvent.fire(player, EFFECT_ID, target.getLocation().add(0.5, 0.5, 0.5), List.of(target), 1);
-        return true;
+        return target;
     }
 }

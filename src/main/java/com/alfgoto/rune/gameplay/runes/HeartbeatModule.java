@@ -19,6 +19,11 @@ public final class HeartbeatModule implements RuneModule {
         var server = ctx.plugin().getServer();
         Heartbeat heartbeat =
                 ctx.provide(Heartbeat.class, new Heartbeat(server::getOnlinePlayers, ctx.get(ActiveEffects.class)));
+        // The "ready again" cue: end finished cooldowns 4 times a second (CooldownReadyEvent).
+        // Registered here, not in RunesModule: ActiveEffectsModule depends on RunesModule, so RunesModule
+        // cannot depend on this module.
+        CooldownService cooldowns = ctx.get(CooldownService.class);
+        heartbeat.every(5, (player, effects) -> cooldowns.sweep(player));
         server.getScheduler().runTaskTimer(ctx.plugin(), heartbeat::tick, 1L, 1L);
     }
 }

@@ -7,7 +7,7 @@ import org.jetbrains.annotations.NotNull;
 
 /**
  * Fired once when a cooldown ends (an Active Rune or a click Trait is ready again). Visuals plays the "ready again"
- * cue. Fired by {@link CooldownService#sweep()}, never when the player leaves.
+ * cue. Fired by {@link CooldownService#sweep(Player)}, never when the player leaves.
  */
 public final class CooldownReadyEvent extends Event {
 
