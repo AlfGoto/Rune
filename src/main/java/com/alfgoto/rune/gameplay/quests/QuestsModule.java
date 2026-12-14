@@ -2,10 +2,10 @@ package com.alfgoto.rune.gameplay.quests;
 
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.gameplay.caches.Caches;
+import com.alfgoto.rune.gameplay.caches.CachesModule;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobsModule;
-import com.alfgoto.rune.gameplay.rewards.LootRoller;
-import com.alfgoto.rune.gameplay.rewards.LootTableRegistry;
 import com.alfgoto.rune.gameplay.rewards.RewardsModule;
 import com.alfgoto.rune.gameplay.structureloot.StructureLoot;
 import com.alfgoto.rune.gameplay.structureloot.StructureLootModule;
@@ -36,8 +36,7 @@ public final class QuestsModule implements RuneModule {
                 book,
                 ctx.get(JobProgress.class),
                 ctx.config(),
-                ctx.get(LootTableRegistry.class),
-                ctx.get(LootRoller.class),
+                ctx.get(Caches.class),
                 ThreadLocalRandom.current(),
                 ctx.get(StructureLoot.class)));
         ctx.subcommand(new QuestSubcommand(book));
@@ -51,6 +50,6 @@ public final class QuestsModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(JobsModule.class, RewardsModule.class, StructureLootModule.class);
+        return Set.of(JobsModule.class, RewardsModule.class, CachesModule.class, StructureLootModule.class);
     }
 }

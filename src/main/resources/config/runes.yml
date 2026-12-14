@@ -83,6 +83,22 @@ runes:
     per-rank: 1
     max-rank: 4
     spot-radius: 4
+  # Allay Prospector (Allay Rune, pickaxe): every interval-ticks the Allay outlines the natural ores within a sphere of
+  # radius blocks (radius at Rank 1, radius-step more each Rank: 8 / 12 / 16) through walls for seconds, and flies to
+  # the nearest one. max-ores: most outlines per scan (nearest first). scan-cap: most blocks scanned per beat.
+  allay_prospector:
+    base: 1
+    per-rank: 1
+    max-rank: 3
+    radius: 8
+    radius-step: 4
+    interval-ticks: 60
+    seconds: 8
+    max-ores: 40
+    scan-cap: 17500
+    # The scan is spread over ticks (D43): slice-size offsets checked every slice-ticks (2000 / 2 = ~1000 per tick).
+    slice-size: 2000
+    slice-ticks: 2
   # Allay Guardian (Allay Rune, player or armor): every interval-ticks (30 = 1.5 s) the Allay zaps Rank hostile
   # mobs (1 / 2 / 3 / 4 / 5) within radius blocks of it, damage each (12 = 6 hearts), as you. Never players or
   # passive mobs.
@@ -299,6 +315,14 @@ runes:
     scale-modifier: -0.444
     speed-bonus: 1.0
     step-height-bonus: 0.4
+    # D25 worm: block display segments that follow the player; ticks between two Invisibility and gear
+    # refreshes (the worm itself moves every tick, the head is exactly on the player); multiplier of movement hunger (walk, sprint, jump, swim...): 0.5 at x2 speed costs the
+    # same per second as walking.
+    segments: 5
+    update-interval: 3
+    exhaustion-multiplier: 0.5
+    # Invisibility is short and refreshed every worm move, so a crash ends it within 10 s.
+    invisibility-ticks: 200
   # Bloom (Active, hoe): radius in blocks (3 / 5 / 7). The click grows every crop in the disc by one stage (cane and
   # cactus gain one block, up to 3 tall). height: blocks searched up and down; max-blocks: most crops one use grows.
   # Cooldown in seconds: 60 / 45 / 30. Nothing to grow: no cooldown. Grown crops are tagged like bone meal.

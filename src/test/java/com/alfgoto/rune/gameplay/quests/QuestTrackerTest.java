@@ -4,17 +4,17 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
+import com.alfgoto.rune.content.caches.CoreCachesModule;
 import com.alfgoto.rune.content.jobs.CoreJobs;
 import com.alfgoto.rune.foundations.config.RuneConfig;
-import com.alfgoto.rune.gameplay.jobs.AccountXpReward;
+import com.alfgoto.rune.gameplay.caches.Caches;
+import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.LevelCurve;
-import com.alfgoto.rune.gameplay.rewards.LootRoller;
-import com.alfgoto.rune.gameplay.rewards.LootTable;
-import com.alfgoto.rune.gameplay.rewards.LootTableRegistry;
 import com.alfgoto.rune.storage.PdcPlayerStorage;
 import com.alfgoto.rune.text.Rarity;
+import java.util.Arrays;
 import java.util.Random;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -29,6 +29,7 @@ class QuestTrackerTest {
     private JobProgress progress;
     private QuestBook book;
     private QuestTracker tracker;
+    private Caches caches;
     private final QuestType mineTest = new QuestType("minetest", CoreJobs.MINING, 3);
 
     @BeforeEach
@@ -42,12 +43,10 @@ class QuestTrackerTest {
         types.register(mineTest);
         RuneConfig config = RuneConfig.defaults();
         book = new QuestBook(storage, progress, types.registry(), config, new Random(1), () -> 0);
-        LootTableRegistry tables = new LootTableRegistry();
-        tables.registry()
-                .register(LootTable.builder(QuestTracker.LOOT_TABLE)
-                        .add(new AccountXpReward(progress, 1000), 1, Rarity.COMMON)
-                        .build());
-        tracker = new QuestTracker(book, progress, config, tables, new LootRoller(config), new Random(2));
+        ItemRegistry items = new ItemRegistry(plugin);
+        CoreCachesModule.items().forEach(items::register);
+        caches = new Caches(plugin, items, null, null, new Random(3));
+        tracker = new QuestTracker(book, progress, config, caches, new Random(2));
         book.set(player.getUniqueId(), 1, mineTest, Rarity.COMMON);
     }
 
@@ -99,6 +98,10 @@ class QuestTrackerTest {
         assertEquals(0, book.progress(player.getUniqueId(), 1), "the new Quest starts at 0");
         assertEquals(3, book.active(player.getUniqueId()).size());
         assertTrue(progress.jobXp(player.getUniqueId(), CoreJobs.MINING) >= jobXpBefore + 50);
-        assertTrue(progress.accountXp(player.getUniqueId()) >= accountBefore + 25 + 1000, "bonus + loot roll");
+        assertEquals(accountBefore + 25, progress.accountXp(player.getUniqueId()), 1e-6, "bonus only, no loot roll");
+        long given = Arrays.stream(player.getInventory().getContents())
+                .filter(stack -> caches.rarityOf(stack).filter(r -> r == Rarity.COMMON).isPresent())
+                .count();
+        assertEquals(1, given, "one Cache of the Quest Tier");
     }
 }
