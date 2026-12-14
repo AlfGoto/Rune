@@ -20,13 +20,13 @@
 
 Code: `gameplay.allay.AllayService` (see `docs/architecture.md`). Numbers: `config/allay.yml`.
 
-## The 9 Runes (D35, Miner, Harvester, Guardian built)
+## The 9 Runes (D35, Miner, Harvester, Guardian and Prospector built)
 
 | Rune | Job | What the Allay does |
 |---|---|---|
 | Allay Collector | general | Gives you every block or mob drop within X blocks of it (never thrown items) |
 | Allay Guardian ***(built)*** | general | Zaps hostile mobs near it, several per volley at higher Ranks |
-| Allay Prospector | Mining | Flies to nearby ores and outlines them through walls |
+| Allay Prospector ***(built)*** | Mining | Flies to nearby ores and outlines them through walls |
 | Allay Miner ***(built)*** | Mining | One exposed ore per trip; Rank = cooldown 5 / 4 / 3 / 2 / 1 s; the pickaxe's effects apply |
 | Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds |
 | Allay Forester | Woodcutting | Replants saplings from your inventory where you felled trees |
@@ -73,7 +73,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 
 | Rune | Holds |
 |---|---|
-| Allay Miner ***(built)***, Allay Prospector | iron pickaxe |
+| Allay Miner ***(built)***, Allay Prospector ***(built)*** | iron pickaxe |
 | Allay Leaf Clearer | iron axe |
 | Allay Forester | the sapling it plants |
 | Allay Digger | iron shovel |
@@ -99,7 +99,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - Rare, hoe, Farming. **One mature crop per trip. Rank = cooldown: 5 / 4 / 3 / 2 / 1 s** (same numbers and beat as Allay Miner). Config `runes.allay_harvester` (`radius` 8, `scan-cap` 3000).
 - Target: the nearest **mature** age crop (last stage) within `radius` of the player: wheat, carrots, potatoes, beetroots, nether wart, cocoa. **Young crops are never touched.** Berry bushes (right-click Harvest) and Custom Block crops are never taken. Planted or grown, a mature crop counts (the growth rule: `BlockOrigin` decides XP, Fortune, Finds as for a player).
 - It breaks the crop as `BreakCause.ALLAY`: **the hoe's effects apply** (area harvest, Fortune, Double Harvest...), sneaking stops them. Full Job XP, Mastery, no durability, drops to your inventory.
-- **Replant:** one tick later, `Replanter.plant` puts the crop back at age 0 with **one seed from your inventory**. No seed = no replant (the crop is still harvested). If the hoe's own Replant planted it first, nothing is paid twice.
+- **Replant:** the seed is taken from your inventory **before** the break (never from the harvested drops). Once the crop is gone, `Replanter.plantPaid` puts it back at age 0. Not planted after 40 ticks, or the spot is taken = the seed is refunded. No seed = no replant (the crop is still harvested).
 - Look: `allay_harvester` preset in `EffectPresets` (happy particles, compost sparks, plant sound). Holds an iron hoe.
 - Small decisions: Rare, radius 8, 5 Ranks (strong, D35: raise if weak).
 - **Missing:** its own item texture (shows the Ore Sense model, which stops at Rank III).
@@ -115,3 +115,16 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - Targets come from `ZapTargets` (`gameplay.zap`): built here because no Zap code existed yet. The Zap Armor Rune (D19) should reuse it.
 - Small decisions: Epic, radius 10, damage 12 (doubled from 6 on Alfred's request), 30 ticks, 5 Ranks (strong, D35: raise if weak).
 - **Missing:** its own item texture (shows the Ore Sense model, like Allay Miner).
+
+## Allay Prospector (D35)
+
+- Rare, pickaxe, Mining, **3 Ranks = range: radius 8 / 12 / 16** (`radius` 8, `radius-step` 4). Config `runes.allay_prospector`.
+- Every `interval-ticks` (60 = 3 s, `Heartbeat` phase 7), while the pickaxe is held and the Allay exists:
+  - scan a sphere of the Rank's radius (cap `scan-cap`, 17500; never loads a chunk): natural ores only (placed, grown and fluid-made ores are skipped);
+  - outline the nearest `max-ores` (40) **through walls, for you only**, for `seconds` (8) with `OreRevealEvent` (drawn by `BlockReveal`, same aqua outline as Ore Sense). A new scan pushes the end back, so the outlines never blink;
+  - the Allay flies to the nearest outlined ore that has air next to it (one trip at a time) and chimes there. It **breaks nothing**.
+- **Spread over ticks (D43):** the scan is not done in one tick. Every `slice-ticks` (2) it checks `slice-size` (2000) offsets, about **1000 blocks per tick** (`OreScan.findSlice`). At the end it outlines and sends the Allay. Rank 3 (about 17,000 blocks, 9 slices every 2 ticks) takes about 18 ticks, then waits `interval-ticks` before the next scan.
+- Ores sealed in rock are outlined but the Allay cannot reach them: it flies to the nearest one it can.
+- Look: `allay_prospector` preset in `EffectPresets` (chime, end-rod sparks, a glint on the ore).
+- Small decisions: Rare, 3 Ranks, radius 8 / 12 / 16, 3 s scan, 8 s outline, 40 outlines (D35: strong and visible; raise if weak).
+- Item texture: its own `allay_prospector` item definition, Rank I to III. The logo is the Allay Miner stand-in until a design ticket gives the Allay Rune look.

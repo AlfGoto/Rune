@@ -36,7 +36,7 @@ Numbers are the line numbers of Alfred's list.
 
 ### D. New Runes and Rune ideas
 - ✅ **3. Till Rune** (→ D26): tills a big area at once; Rank raises area and cooldown?
-- ✅ **5. Worm Form Rune** (→ D24, D25; was "Earthworm") (shovel, Epic, Active, 4 Ranks): player becomes 1 block tall, double speed (Player speed Runes apply), auto-step like horses. Duration 5 / 10 / 15 s, Rank 4 = toggle. 30 s cooldown after the effect ends. Maybe invisible player + brown blocks to look like a worm. A Relic with the max effect built in? ***(partly built: the Rune, no D25 and no Relic yet)***
+- ✅ **5. Worm Form Rune** (→ D24, D25; was "Earthworm") (shovel, Epic, Active, 4 Ranks): player becomes 1 block tall, double speed (Player speed Runes apply), auto-step like horses. Duration 5 / 10 / 15 s, Rank 4 = toggle. 30 s cooldown after the effect ends. Invisible player + a brown block worm that follows them (D25). A Relic with the max effect built in? ***(partly built: the Rune, D25 built, no Relic yet)***
 - ✅ **6. No-trample Rune** (→ D27): Epic, 1 Capacity Cost, jumping on farmland never breaks crops. ***(built)***
 - ✅ **8. Boomerang on pickaxe and shovel too** (→ D20), with Ranks for range (5 / 6 / 8 / 10, then +2 per Rank, no Max Rank). Never mines a block the tool could not harvest. Later: combo with Multishot (Archery).
 - ✅ **9. One Replant Rune** (→ D21) for trees and crops, taking saplings and seeds from the inventory (always the right ones).
@@ -245,8 +245,9 @@ Numbers are the line numbers of Alfred's list.
 - Duration: Rank 1 = 5 s, 2 = 10 s, 3 = 15 s, **Rank 4 = infinite (toggle on/off)**. Cooldown **30 s, starting when the effect ends**.
 - **God Emperor of Sand** (FR: Dieu-Empereur des sables, a Dune reference): a **shovel Relic** with Worm Form at max (toggle) built in as its Trait. Other stats: small decisions.
 
-### D25. Worm Form: invisible travel mode (Q21, 2026-12-12)
-- While in Worm Form the player is **invisible**, with a **brown block trail and dirt particles** where they move (fake blocks sent to players, never placed in the world).
+### D25. Worm Form: invisible travel mode (Q21, 2026-12-12) ***(built)***
+- While in Worm Form the player is **invisible** (tool and armor hidden too, also in the player's own view: the shared `ToolHider` gives the held tool the empty model `rune:hidden` while the Rune is active, see "Runes" in `docs/design-decisions.md`) and **becomes a worm**: a few brown block display segments (the head is exactly on the player, the body follows their path) like a sandworm from Dune, with dirt particles on its body. Nothing is placed in the world; the worm is not saved.
+- Moving costs the same hunger per second as walking (movement exhaustion × 0.5 at ×2 speed).
 - **No attacking and no mining** while in Worm Form: it is a travel and escape mode only.
 
 ### D26. Plow Rune (Q22, 2026-12-12) ***(built)***
@@ -311,7 +312,7 @@ Numbers are the line numbers of Alfred's list.
 |---|---|---|
 | Allay Collector | general | Gives you every drop within X blocks of the Allay: **block and mob drops only, never items a player threw** |
 | Allay Guardian | general | Zaps hostile mobs near it, several per volley at higher Ranks ***(built)*** |
-| Allay Prospector | Mining | Flies to nearby ores and outlines them through walls |
+| Allay Prospector ***(built)*** | Mining | Flies to nearby ores and outlines them through walls |
 | Allay Miner ***(reworked, 2026-12-13)*** | Mining | **One exposed ore per trip** (nearest, touching air). **Rank = cooldown: 5 / 4 / 3 / 2 / 1 s.** The pickaxe's effects apply (D37) |
 | Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds (drops collected) |
 | Allay Forester | Woodcutting | Replants saplings from your inventory where you felled trees |
@@ -339,7 +340,8 @@ Numbers are the line numbers of Alfred's list.
 
 ### D38. Many client versions through ViaVersion (Q34, 2026-12-12)
 - The server stays on the latest Minecraft version (ADR 0001 unchanged). **Players on other game versions join through ViaVersion + ViaBackwards** (free plugins the server owner installs).
-- To do: README section "use ViaVersion + ViaBackwards"; CI check that Rune starts with them installed; check what the resource pack shows on older clients (the audit decides how far to go).
+- **README section "use ViaVersion + ViaBackwards": built** (`README.md`, "Other game versions").
+- To do: CI check that Rune starts with them installed; check what the resource pack shows on older clients (the audit decides how far to go).
 - The new-version alert already exists: **Renovate opens a PR when Paper releases a new Minecraft version** (`gradle.properties`, `renovate.json`).
 - Rune does not run on older **server** versions (not chosen: it would slow every feature).
 
@@ -347,7 +349,7 @@ Numbers are the line numbers of Alfred's list.
 - Rule (already in the docs): every effect that multiplies drops (Fortune, Smelt, Cornucopia's extra gourds, Triple Ores, bonus gems, future ones) does nothing on a block whose XP factor is not exactly 1 (placed, fluid-made, bone-meal, young crop). One rule: `BlockXpRules.mayMultiply`, read through `BlockOrigin` (F2 done).
 - Fact: the code already checks it for Fortune, Smelt and Cornucopia (`BountifulGourdsListener`). If Alfred saw it happen, it is a bug to reproduce (which block, which tool): diagnose with the 5-causes method. The audit should make this one shared check so no new effect can forget it.
 
-### D40. More Caches (Q35, 2026-12-12)
+### D40. More Caches (Q35, 2026-12-12) ***(Quest part built; Milestone part later)***
 - **A completed Quest gives a real Rune Cache item**, Rarity = Quest Tier (opened with the Cache reel). It **replaces** the direct loot roll. Job XP and Account XP rewards stay.
 - **A Milestone Cache at every Job Level:** Common on normal levels; the current table on every 5th level (Uncommon at 10, Rare at 15–20, Epic, Legendary every 25…).
 
@@ -377,7 +379,7 @@ Numbers are the line numbers of Alfred's list.
 
 Not adopted: a full-moon bonus to the Danger Level (proposed, not chosen).
 
-### D43. Big area effects are spread over ticks (audit Q1, 2026-12-12) ***(breaks built; scans later)***
+### D43. Big area effects are spread over ticks (audit Q1, 2026-12-12) ***(breaks built; Allay Prospector scan built, other scans later)***
 - Built: `BlockBreaker` queue, config `area.blocks-per-tick` (256). Each player's break takes turns block by block. `OreScan` / `SonarPing` scans are not spread yet.
 - A multi-block break or scan has a **per-tick block budget for the whole server** (start ~256 blocks per tick, config). The rest runs on the next ticks.
 - Every block still counts once: XP, Cache roll, Mastery, drops.

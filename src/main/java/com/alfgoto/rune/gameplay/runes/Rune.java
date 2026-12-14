@@ -36,6 +36,7 @@ public final class Rune implements Identified {
     private @Nullable String targetKey;
     private @Nullable Long capacityCostOverride;
     private RuneLook look = RuneLook.STANDARD;
+    private boolean hidesTool;
 
     /** A general Rune (no Job). */
     public Rune(RuneItem item, EffectBinding<?> effect, Set<Fit> fits) {
@@ -152,6 +153,17 @@ public final class Rune implements Identified {
     public Rune withToggleDescription(int rank) {
         this.toggleFromRank = rank;
         return this;
+    }
+
+    /** While this Rune is active, the tool that carries it is invisible (see {@link ToolHider}). */
+    public Rune hidesTool() {
+        this.hidesTool = true;
+        return this;
+    }
+
+    /** True when the tool is hidden while this Rune is active. */
+    public boolean hidesToolWhenActive() {
+        return hidesTool;
     }
 
     /** The lang key of this Rune's description template: its own id, or the shared template of a variant. */

@@ -32,6 +32,19 @@ The plugin jar is in `build/libs/`.
 
 It lives in **one** place: `minecraftVersion` in `gradle.properties`.
 
+## Other game versions (ViaVersion)
+
+**Players on older game versions can join.** Install two free plugins on the server:
+
+- **ViaVersion**
+- **ViaBackwards**
+
+Rules:
+
+- The server stays on the **latest Minecraft version** (see `gradle.properties`).
+- The oldest client is **1.21.4**. Items use the 1.21.4+ model format. Older clients would see plain paper.
+- There is **no legacy resource pack**.
+
 ## License
 
 MIT, see `LICENSE`.

@@ -176,6 +176,7 @@ assets/rune/items/locked_slot.json
 assets/rune/models/item/locked_slot.json
 assets/rune/textures/item/locked_slot.png
 assets/rune/items/back_button.json
+assets/rune/items/hidden.json
 assets/rune/models/item/back_button.json
 assets/rune/textures/item/back_button.png
 assets/rune/textures/gui/codex_main.png
@@ -884,6 +885,10 @@ assets/rune/models/item/rune/allay_miner_3.json
 assets/rune/models/item/rune/allay_miner_4.json
 assets/rune/models/item/rune/allay_miner_5.json
 assets/rune/items/allay_miner.json
+assets/rune/models/item/rune/allay_prospector_1.json
+assets/rune/models/item/rune/allay_prospector_2.json
+assets/rune/models/item/rune/allay_prospector_3.json
+assets/rune/items/allay_prospector.json
 assets/rune/models/item/rune/protection_1.json
 assets/rune/models/item/rune/protection_2.json
 assets/rune/models/item/rune/protection_3.json
