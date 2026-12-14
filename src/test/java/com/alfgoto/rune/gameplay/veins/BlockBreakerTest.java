@@ -139,9 +139,52 @@ class BlockBreakerTest {
         ItemStack tool = new ItemStack(Material.IRON_PICKAXE);
         assertTrue(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.TOOL, tool)));
         assertFalse(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.EFFECT, tool)));
-        assertFalse(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.ALLAY, tool)));
+        assertFalse(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.ALLAY_EFFECT, tool)));
+        // The Allay's own break applies the tool's effects (D37), unless the player sneaks.
+        assertTrue(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.ALLAY, tool)));
         player.setSneaking(true);
         assertFalse(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.TOOL, tool)));
+        assertFalse(BlockBreaker.startsArea(new RuneBlockBreakEvent(player, stone, BreakCause.ALLAY, tool)));
+    }
+
+    /** Like Veinminer: from a break that may start an area, breaks the next block as an effect. */
+    public final class VeinSpy implements Listener {
+        private final Block next;
+
+        VeinSpy(Block next) {
+            this.next = next;
+        }
+
+        @EventHandler
+        public void onBreak(RuneBlockBreakEvent event) {
+            if (BlockBreaker.startsArea(event)) {
+                breaker.breakAll(player, List.of(next));
+            }
+        }
+    }
+
+    @Test
+    void anAreaEffectStartedByTheAllayStaysTheAllaysAndStartsNothingMore() {
+        ItemStack pickaxe = new ItemStack(Material.IRON_PICKAXE);
+        player.getInventory().setItemInMainHand(pickaxe);
+        Block first = block(0, Material.STONE);
+        Block second = block(1, Material.STONE);
+        server.getPluginManager().registerEvents(new VeinSpy(second), plugin);
+        breaker.breakAll(player, List.of(first), BlockBreaker.Options.ALLAY);
+        assertEquals(List.of(first, second), broken);
+        assertEquals(List.of(BreakCause.ALLAY, BreakCause.ALLAY_EFFECT), causes);
+        assertEquals(0, damageOf(player.getInventory().getItemInMainHand()));
+    }
+
+    @Test
+    void anAreaEffectStartedByAToolBreakIsStillAPlainEffect() {
+        player.getInventory().setItemInMainHand(new ItemStack(Material.IRON_PICKAXE));
+        Block first = block(0, Material.STONE);
+        Block second = block(1, Material.STONE);
+        server.getPluginManager().registerEvents(new VeinSpy(second), plugin);
+        breaker.breakAll(player, List.of(first), BlockBreaker.Options.TOOL);
+        assertEquals(List.of(BreakCause.TOOL, BreakCause.EFFECT), causes);
+        assertEquals(2, damageOf(player.getInventory().getItemInMainHand()));
     }
 
     private List<Block> row(int z, int count) {

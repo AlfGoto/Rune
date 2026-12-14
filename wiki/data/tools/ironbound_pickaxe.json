@@ -46,7 +46,7 @@
   "trait": {
     "description": "500 durability",
     "id": "ironbound_pickaxe",
-    "name": "Plain · very durable"
+    "name": "Ironbound pickaxe"
   },
   "unlock": {
     "job": "mining",

@@ -13,7 +13,7 @@ import com.google.auto.service.AutoService;
 import java.util.Set;
 
 /**
- * The four Protection Armor Runes (D16): Fire, Blast and Projectile Protection (Uncommon, every armor piece) and
+ * The five Protection Armor Runes (D16, D18): Protection (Common, all damage), Fire, Blast and Projectile Protection (Uncommon, every armor piece) and
  * Feather Falling (Rare, boots only). They never fit the player. The damage is reduced by
  * {@code gameplay.playerrunes.ProtectionListener}, which reads the total of all worn pieces (clamped to 80%).
  * Numbers: config.yml under {@code runes.<id>}.
@@ -30,6 +30,7 @@ public final class ArmorProtectionRunesModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
+        register(ctx, PlayerRuneIds.PROTECTION, Rarity.COMMON, ANY_PIECE);
         register(ctx, PlayerRuneIds.FIRE_PROTECTION, Rarity.UNCOMMON, ANY_PIECE);
         register(ctx, PlayerRuneIds.BLAST_PROTECTION, Rarity.UNCOMMON, ANY_PIECE);
         register(ctx, PlayerRuneIds.PROJECTILE_PROTECTION, Rarity.UNCOMMON, ANY_PIECE);

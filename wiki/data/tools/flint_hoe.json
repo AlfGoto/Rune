@@ -40,7 +40,7 @@
   "trait": {
     "description": "15% extra drop chance, 10% slower",
     "id": "flint_hoe",
-    "name": "Chance of +1 drop · mines slower"
+    "name": "Flint hoe"
   },
   "unlock": {
     "job": "farming",

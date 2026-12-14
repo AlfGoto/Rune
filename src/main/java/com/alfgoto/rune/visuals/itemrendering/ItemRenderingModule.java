@@ -6,7 +6,6 @@ import com.alfgoto.rune.gameplay.blueprints.Blueprints;
 import com.alfgoto.rune.gameplay.blueprints.BlueprintsModule;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
-import com.alfgoto.rune.gameplay.items.ToolMastery;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.visuals.lore.LoreLines;
@@ -20,8 +19,7 @@ public final class ItemRenderingModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         ItemRegistry items = ctx.get(ItemRegistry.class);
-        items.addRedrawer(new ItemRenderer(
-                        ctx.get(RuneRegistry.class), items::toolStats, ctx.get(ToolMastery.class)::status)
+        items.addRedrawer(new ItemRenderer(ctx.get(RuneRegistry.class), items::toolStats)
                 .withArmor(items::armorStats)
                 .withBlueprints(ctx.get(Blueprints.class)::idOf));
         // Content modules fill the Rune registry after this one: check the descriptions once all are enabled.

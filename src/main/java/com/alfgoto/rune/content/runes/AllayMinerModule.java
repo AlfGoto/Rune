@@ -12,6 +12,7 @@ import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
@@ -25,6 +26,7 @@ import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -34,16 +36,20 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Allay Miner (docs/allay.md, D35), Rare, pickaxe. Every {@code interval-ticks} (5 s) the Allay mines X exposed
- * natural ores (touching air) within {@code radius} blocks of the player; X = the Rank. It flies to the nearest ore
- * ({@link AllayService#send}), breaks them through {@link BlockBreaker} with {@link BlockBreaker.Options#ALLAY}
- * (the player's XP, Cache, Mastery, Fortune and Smelt; Finds x0.25; no durability; harvest check) and flies back.
+ * Allay Miner (docs/allay.md, D35), Rare, pickaxe. One trip = one ore: the nearest exposed natural ore (touching
+ * air) within {@code radius} blocks of the player. The Rank sets the cooldown (5 / 4 / 3 / 2 / 1 s). It flies there
+ * ({@link AllayService#send}), breaks the ore through {@link BlockBreaker} with {@link BlockBreaker.Options#ALLAY}
+ * (the player's XP, Cache, Mastery and the pickaxe's passive break effects, e.g. Veinminer, Fortune, Smelt; Finds
+ * x0.25; no durability; harvest check) and flies back.
  * Numbers: config {@code runes.allay_miner}.
  */
 @AutoService(RuneModule.class)
 public final class AllayMinerModule implements RuneModule {
 
     static final String ID = "allay_miner";
+
+    /** How often the beat checks whether the Rank's cooldown is over (4 ticks = 0.2 s). */
+    private static final int CHECK_TICKS = 4;
 
     private static final BlockFace[] FACES = {
         BlockFace.UP, BlockFace.DOWN, BlockFace.NORTH, BlockFace.SOUTH, BlockFace.EAST, BlockFace.WEST
@@ -63,33 +69,53 @@ public final class AllayMinerModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         var config = ctx.config();
-        var interval = config.runeNumber(ID, "interval-ticks");
+        var interval = config.runeNumber(ID, "interval-seconds");
+        var step = config.runeNumber(ID, "interval-step-seconds");
+        var min = config.runeNumber(ID, "min-interval-seconds");
         var radius = config.runeNumber(ID, "radius");
         var scanCap = config.runeNumber(ID, "scan-cap");
         var registered = RuneSpec.configured(ctx, ID)
                 // Placeholder model: the Allay Rune look is a design ticket (docs/allay.md).
-                .model("ore_sense")
+                .model("allay_miner")
                 .rarity(Rarity.RARE)
                 .fits(Set.of(Fit.PICKAXE))
                 .job(CoreJobs.MINING)
                 .look(RuneLook.ALLAY)
-                .require("interval-ticks", "radius", "scan-cap")
+                .require("interval-seconds", "interval-step-seconds", "min-interval-seconds", "radius", "scan-cap")
+                .describe("seconds", rank -> AllayMinerPicks.intervalSeconds(
+                        rank, interval.getAsDouble(), step.getAsDouble(), min.getAsDouble()))
                 .register();
         if (registered.isEmpty()) {
             return;
         }
+        double base = interval.getAsDouble();
+        double stepSeconds = step.getAsDouble();
+        double minSeconds = min.getAsDouble();
+        CooldownService cooldowns = ctx.get(CooldownService.class);
         AllayService allay = ctx.get(AllayService.class);
         allay.registerHeld(ID, Material.IRON_PICKAXE);
         BlockBreaker breaker = ctx.get(BlockBreaker.class);
         BlockTracker tracker = ctx.get(BlockTracker.class);
         int rad = (int) radius.getAsDouble();
         int cap = (int) scanCap.getAsDouble();
-        ctx.get(Heartbeat.class)
-                .every((int) interval.getAsDouble(), (player, effects) ->
-                        beat(player, effects, allay, breaker, tracker, rad, cap));
+        // The cooldown is the Rank's interval (D35); the beat only checks often whether it is over.
+        ctx.get(Heartbeat.class).every(CHECK_TICKS, (player, effects) -> {
+            var held = effects.allayTool(player, ID);
+            int rank = held.isEmpty() ? 0 : (int) Stacking.total(ID, held.get().sources());
+            if (rank <= 0 || cooldowns.remaining(player.getUniqueId(), ID) > 0) {
+                return;
+            }
+            if (beat(player, effects, allay, breaker, tracker, rad, cap)) {
+                cooldowns.start(player, ID, AllayMinerPicks.intervalSeconds(rank, base, stepSeconds, minSeconds));
+            }
+        });
     }
 
-    private static void beat(
+    /**
+     * One trip for one ore. True when a scan ran (the Allay left, or no ore was found): the cooldown starts.
+     * False when nothing was scanned (no tool, no Allay, Allay busy): retry at the next check.
+     */
+    private static boolean beat(
             Player player,
             ActiveEffects effects,
             AllayService allay,
@@ -99,13 +125,12 @@ public final class AllayMinerModule implements RuneModule {
             int cap) {
         var from = effects.allayTool(player, ID);
         if (from.isEmpty() || allay.allayOf(player).isEmpty() || allay.busy(player)) {
-            return;
+            return false;
         }
         int slot = from.get().slot();
-        int count = (int) Stacking.total(ID, from.get().sources());
         ItemStack tool = player.getInventory().getItem(slot);
-        if (count <= 0 || !breaker.usable(tool)) {
-            return;
+        if (!breaker.usable(tool)) {
+            return false;
         }
         Block center = player.getLocation().getBlock();
         List<Block> candidates = new ArrayList<>();
@@ -115,12 +140,14 @@ public final class AllayMinerModule implements RuneModule {
                 candidates.add(block);
             }
         }
-        List<Block> picked = AllayMinerPicks.nearest(candidates, block -> distanceSquared(block, center), count);
+        Optional<Block> picked = AllayMinerPicks.nearest(candidates, block -> distanceSquared(block, center));
         if (picked.isEmpty()) {
-            return;
+            // Nothing found: still a full scan, so the cooldown starts (no scan every check).
+            return true;
         }
-        Location spot = airNextTo(picked.get(0));
-        allay.send(player, spot, Material.IRON_PICKAXE, () -> {
+        Block ore = picked.get();
+        Location spot = airNextTo(ore);
+        return allay.send(player, spot, Material.IRON_PICKAXE, () -> {
             // The player may have moved tools during the flight: pick the best hotbar tool again.
             var now = effects.allayTool(player, ID);
             if (now.isEmpty() || !breaker.usable(player.getInventory().getItem(now.get().slot()))) {
@@ -128,12 +155,13 @@ public final class AllayMinerModule implements RuneModule {
             }
             int useSlot = now.get().slot();
             // The world may have changed during the flight: check again.
-            List<Block> still = picked.stream().filter(block -> isTarget(block, tracker)).toList();
-            if (still.isEmpty()) {
+            if (!isTarget(ore, tracker)) {
                 return;
             }
-            EffectUsedEvent.fire(player, ID, spot, still, 0);
-            breaker.breakAll(player, still, BlockBreaker.Options.ALLAY, useSlot);
+            EffectUsedEvent.fire(player, ID, spot, List.of(ore), 0);
+            // Tagged ALLAY: the pickaxe's passive break effects start from this ore (Veinminer, Blast...), as if the
+            // player mined it. Their blocks stay the Allay's (BlockBreaker). Active Runes never fire (no click).
+            breaker.breakAll(player, List.of(ore), BlockBreaker.Options.ALLAY, useSlot);
         });
     }
 

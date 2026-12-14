@@ -59,14 +59,14 @@ Job Levels give recipes, Blueprints and milestone Rune Caches — never passive 
 **Milestone Caches** (may be raised later): one at every level (D40). Levels that are not on the table give a Common Cache. Table levels (every 5th): Lvl 5 Common, 10 Uncommon, 15 Rare, 20 Rare, 25 Epic, 30 Epic, then Epic every 5 levels with a Legendary Cache every 25 levels (50, 75, 100…).
 
 ## Tungsten ore (ADR 0006, D14)
-A Custom ore (a note block on note 20 with its own texture). It drops raw tungsten. It is not in the world yet: world generation is the next ticket (D14 part 2).
-- **No world generation** (removed 2026-12-05). Only `/rune give tungsten_ore`.
-- 80 XP if natural (none exist yet). Hardness 10: mined with an **iron pickaxe or better**; anything else is slow and drops nothing.
+A Custom ore (a note block on note 20 with its own texture). It drops raw tungsten. It generates in new chunks (D14 part 2).
+- **World generation:** deepslate only, **Y −64 to −41** (below −40, never above), 2–4 blocks per vein, **0.04 veins per chunk (about 1 per 25 chunks)**. New chunks only. Numbers in `custom-blocks.tungsten_ore`. Also `/rune give tungsten_ore`.
+- 80 XP if natural. Hardness 10: mined with an **iron pickaxe or better**; anything else is slow and drops nothing.
 - Drops **raw tungsten** (1.1, D14 part 1), not itself. The ore item (Epic, `/rune give tungsten_ore`) still places it: a `placed` block, no XP.
 - Ore sonars see it. Explosions do not break it.
 - Sounds like a note block (wood): see ADR 0006, known limits.
 - Numbers in `custom-blocks.tungsten_ore` (config).
-- **The chain** (items only, no world generation yet; D14 stays open for it). All are paper-based Rune items, so none can be placed:
+- **The chain** (D14). All are paper-based Rune items, so none can be placed:
   - **Raw tungsten** (Uncommon): a normal Mining drop, not a Find roll. Fortune follows `BlockOrigin.mayMultiply()` like any ore. The Smelt Rune does not turn it into an ingot (it works on vanilla materials).
   - **Tungsten ingot** (Rare): smelt raw tungsten in a furnace (10 s) or blast furnace (5 s), 0.7 XP. Numbers in `custom-blocks.tungsten_smelting`. Recipes take an exact raw tungsten stack, so plain paper never smelts.
   - **Tungsten block** (Epic): 9 ingots in a 3×3 grid; 1 block → 9 ingots. Both recipes are unlocked at Mining level 1.

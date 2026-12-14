@@ -53,7 +53,7 @@
   "trait": {
     "description": "Blocks within 8 blocks that drop a Find glow",
     "id": "dowsers_shovel",
-    "name": "Dowsing"
+    "name": "Dowsers shovel"
   },
   "unlock": {
     "job": "excavation",
