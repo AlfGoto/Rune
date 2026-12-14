@@ -20,6 +20,7 @@ import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import org.bukkit.Location;
@@ -122,7 +123,7 @@ public final class AllayLeafClearerModule implements RuneModule {
             if (Stacking.total(ID, active.tool(player)) <= 0 || !breaker.usable(player.getInventory().getItem(slot))) {
                 return;
             }
-            // Nearest first (Shapes sorts), scanned a slice per tick so no tick checks thousands of blocks (D43).
+            // Scanned a slice per tick so no tick checks thousands of blocks (D43); sorted nearest first at the end.
             List<Shapes.Offset> offsets = Shapes.box(radius, 0, height, radius, Shapes.NO_CAP);
             List<Block> leaves = new ArrayList<>();
             new BukkitRunnable() {
@@ -133,18 +134,27 @@ public final class AllayLeafClearerModule implements RuneModule {
                     int to = cursor + slice;
                     scanSlice(origin, offsets, cursor, to, leaves);
                     cursor = to;
-                    if (cursor < offsets.size() && leaves.size() < cap) {
+                    if (cursor < offsets.size()) {
                         return;
                     }
                     cancel();
                     if (!player.isOnline() || leaves.isEmpty()) {
                         return;
                     }
+                    // Whole scan done: sort by distance, then cut to the cap, so the nearest leaves go first.
+                    leaves.sort(Comparator.comparingDouble(b -> distanceSquared(b, origin)));
                     List<Block> picked = leaves.size() > cap ? new ArrayList<>(leaves.subList(0, cap)) : leaves;
                     EffectUsedEvent.fire(player, ID, origin.getLocation().add(0.5, 3.5, 0.5), picked, radius);
                     breaker.breakAll(player, picked, BlockBreaker.Options.ALLAY, slot);
                 }
             }.runTaskTimer(plugin, 0L, 1L);
+        }
+
+        private static double distanceSquared(Block a, Block b) {
+            double dx = a.getX() - b.getX();
+            double dy = a.getY() - b.getY();
+            double dz = a.getZ() - b.getZ();
+            return dx * dx + dy * dy + dz * dz;
         }
 
         /** Natural leaves (never player-placed: those are persistent) in {@code offsets[from, to)}; skips unloaded chunks. */

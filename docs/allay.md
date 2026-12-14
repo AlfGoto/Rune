@@ -97,9 +97,9 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 
 ## Allay Leaf Clearer (D35, built)
 
-- Rare, axe, Woodcutting. **Rank 1-4 = radius 4 / 5 / 6 / 7 blocks** around the stump, up to `height` (24) blocks up, at most `scan-cap` (1500) leaves. The scan is spread over ticks (`slice` = 500 blocks per tick, never loads a chunk, D43). Config `runes.allay_leaf_clearer`.
+- Rare, axe, Woodcutting. **Rank 1-4 = radius 4 / 5 / 6 / 7 blocks** around the stump, up to `height` (24) blocks up, at most `scan-cap` (1500) leaves (the whole area is scanned, sorted by distance, then cut: the nearest are kept). The scan is spread over ticks (`slice` = 500 blocks per tick, never loads a chunk, D43). Config `runes.allay_leaf_clearer`.
 - On `TreeFelled`, if the axe has the Rune and the Allay is free: it flies to the stump, then breaks every **natural** leaf (never player-placed ones), nearest first, with `BlockBreaker.breakAll(..., Options.ALLAY)`. `BlockBreaker` spreads big breaks over ticks, so it clears in a few seconds.
-- Drops and XP go to you (Allay break). **Leaf Finds (Golden Sapling) roll x0.25** (area break). No durability used.
+- Drops and XP go to you (Allay break). **Leaf Finds (Golden Sapling) roll x0.25** (area break). No durability used. As for any Allay break (D37), the axe's effects apply to the leaves, so **Orchard and Golden Bough fire**; a big tree can give many golden apples (tune in config later).
 - Look: `allay_leaf_clearer` preset (chime, leaf sound, green particles). It holds an iron axe.
 - Small decisions: Rare, 4 Ranks, radius 4-7, height 24.
 - **Missing:** its own item texture (Ore Sense model for now).
