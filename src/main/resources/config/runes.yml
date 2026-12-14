@@ -64,13 +64,16 @@ runes:
     base: 8
     per-rank: 8
     max-rank: 5
-  # Allay Miner (Allay Rune, pickaxe): every interval-ticks (100 = 5 s) the Allay mines Rank exposed natural ores
-  # within radius blocks of you (X = Rank: 1 / 2 / 3 / 4 / 5). scan-cap: most blocks scanned per beat.
+  # Allay Miner (Allay Rune, pickaxe): the Allay mines the nearest exposed natural ore within radius blocks of you,
+  # once every interval-seconds at Rank 1, then interval-step-seconds less each Rank (5 / 4 / 3 / 2 / 1 s).
+  # The pickaxe's own effects apply to that ore (D37). scan-cap: most blocks scanned per beat.
   allay_miner:
     base: 1
     per-rank: 1
     max-rank: 5
-    interval-ticks: 100
+    interval-seconds: 5
+    interval-step-seconds: 1
+    min-interval-seconds: 1
     radius: 8
     scan-cap: 3000
   # Allay Collector (Allay Rune, player or armor): block and mob drops within value blocks of the Allay go to your
