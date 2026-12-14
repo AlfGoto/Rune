@@ -1,5 +1,6 @@
 {
-  "rune.item.great_dig": "Grand creusement",
+  "rune.item.allay_digger": "Rune d'Allay fouisseur",
+  "rune.item.great_dig":"Grand creusement",
   "rune.item.great_dig.desc": "Creuse une sphère de rayon {value}. Recharge {cooldown} s",
   "rune.item.prospector": "Prospecteur",
   "rune.item.prospector.desc": "+{value} % de chance de Trouvaille",

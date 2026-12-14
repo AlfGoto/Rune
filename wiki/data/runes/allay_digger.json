@@ -1,0 +1,49 @@
+{
+  "fits": [
+    "shovel"
+  ],
+  "id": "allay_digger",
+  "jobs": [
+    "excavation"
+  ],
+  "kind": "passive",
+  "maxRank": 5,
+  "name": "Rune of Allay Digger",
+  "ranks": [
+    {
+      "capacityCost": 3,
+      "description": "The Allay digs a block every 5 s",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 4,
+      "description": "The Allay digs a block every 4 s",
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 5,
+      "description": "The Allay digs a block every 3 s",
+      "rank": 3,
+      "value": 3
+    },
+    {
+      "capacityCost": 6,
+      "description": "The Allay digs a block every 2 s",
+      "rank": 4,
+      "value": 4
+    },
+    {
+      "capacityCost": 7,
+      "description": "The Allay digs a block every 1 s",
+      "rank": 5,
+      "value": 5
+    }
+  ],
+  "rarity": "rare",
+  "sources": {
+    "cacheJob": "excavation",
+    "cacheRarity": "rare"
+  }
+}
