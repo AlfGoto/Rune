@@ -6,6 +6,7 @@
   "rune.feedback.active_used": "%s utilisée. Recharge : %s s",
   "rune.feedback.no_revealed_ore": "Aucun minerai entouré à portée",
   "rune.feedback.active_cooldown": "%s se recharge : %s s",
+  "rune.feedback.active_ready": "%s est prête",
   "rune.feedback.tree_dash_out_of_range": "Cette bûche est hors de portée (%s blocs)",
   "rune.feedback.ore_dash_none": "Regardez un minerai à moins de %s blocs",
   "rune.feedback.great_dig_none": "Regardez un bloc à creuser à moins de %s blocs",

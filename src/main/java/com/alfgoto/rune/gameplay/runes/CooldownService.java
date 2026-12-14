@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.runes;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.LongSupplier;
@@ -19,13 +20,16 @@ import org.bukkit.inventory.ItemStack;
  * <p>{@link #start} applies the cooldown reduction (Recharge). Where it is read from is one
  * function given at construction (today the held tool, read through {@code ActiveEffects}; D5 moves it to the
  * player). The "is recharging" message is not built here: {@link #blocked} fires a {@link CooldownBlockedEvent}
- * that Feedback shows.
+ * that Feedback shows. {@link #sweep()} fires a {@link CooldownReadyEvent} when a cooldown ends.
  */
 public final class CooldownService implements Listener {
 
     private final ToDoubleFunction<Player> reductionPercent;
     private final LongSupplier millis;
-    private final Map<UUID, Map<String, Long>> cooldowns = new HashMap<>();
+    private final Map<UUID, Map<String, Entry>> cooldowns = new HashMap<>();
+
+    /** When a key is ready, and how long its cooldown lasted (for the "ready again" event). */
+    private record Entry(long ready, double seconds) {}
 
     /** {@code reductionPercent} gives the cooldown reduction of a player, in percent (clamped by {@link Cooldowns}). */
     public CooldownService(ToDoubleFunction<Player> reductionPercent) {
@@ -43,7 +47,7 @@ public final class CooldownService implements Listener {
         double reduced = Cooldowns.reduce(seconds, reductionPercent.applyAsDouble(player));
         if (reduced > 0) {
             long ready = millis.getAsLong() + Math.round(reduced * 1000);
-            cooldowns.computeIfAbsent(player.getUniqueId(), id -> new HashMap<>()).put(key, ready);
+            cooldowns.computeIfAbsent(player.getUniqueId(), id -> new HashMap<>()).put(key, new Entry(ready, reduced));
         }
         return reduced;
     }
@@ -59,24 +63,21 @@ public final class CooldownService implements Listener {
         double total = Math.max(0, delaySeconds) + reduced;
         if (total > 0) {
             long ready = millis.getAsLong() + Math.round(total * 1000);
-            cooldowns.computeIfAbsent(player.getUniqueId(), id -> new HashMap<>()).put(key, ready);
+            cooldowns.computeIfAbsent(player.getUniqueId(), id -> new HashMap<>()).put(key, new Entry(ready, reduced));
         }
         return reduced;
     }
 
     /** Seconds left before {@code key} is ready again for {@code player}, or 0 when it is ready. */
     public double remaining(UUID player, String key) {
-        Map<String, Long> keys = cooldowns.get(player);
-        Long ready = keys == null ? null : keys.get(key);
-        if (ready == null) {
+        Map<String, Entry> keys = cooldowns.get(player);
+        Entry entry = keys == null ? null : keys.get(key);
+        if (entry == null) {
             return 0;
         }
-        long left = ready - millis.getAsLong();
-        if (left <= 0) {
-            keys.remove(key);
-            return 0;
-        }
-        return left / 1000.0;
+        long left = entry.ready() - millis.getAsLong();
+        // An ended cooldown stays until sweep() fires its CooldownReadyEvent.
+        return left <= 0 ? 0 : left / 1000.0;
     }
 
     /**
@@ -90,6 +91,28 @@ public final class CooldownService implements Listener {
         }
         Bukkit.getPluginManager().callEvent(new CooldownBlockedEvent(player, key, left, tool));
         return true;
+    }
+
+    /**
+     * Ends every cooldown that is over and fires one {@link CooldownReadyEvent} for each (once: the key is removed).
+     * Run it a few times per second (RunesModule does). A key started again before the sweep gets no event for the
+     * old cooldown.
+     */
+    public void sweep() {
+        long now = millis.getAsLong();
+        for (Map.Entry<UUID, Map<String, Entry>> perPlayer : List.copyOf(cooldowns.entrySet())) {
+            Player player = Bukkit.getPlayer(perPlayer.getKey());
+            for (Map.Entry<String, Entry> key : List.copyOf(perPlayer.getValue().entrySet())) {
+                if (key.getValue().ready() > now) {
+                    continue;
+                }
+                perPlayer.getValue().remove(key.getKey());
+                if (player != null) {
+                    Bukkit.getPluginManager()
+                            .callEvent(new CooldownReadyEvent(player, key.getKey(), key.getValue().seconds()));
+                }
+            }
+        }
     }
 
     @EventHandler

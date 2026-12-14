@@ -2,6 +2,7 @@ package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
@@ -10,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.DoubleSupplier;
 import org.bukkit.Material;
-import org.bukkit.Particle;
+import org.bukkit.entity.Player;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.event.EventHandler;
@@ -59,14 +60,14 @@ final class OreBloomListener implements Listener {
         }
         int blooms = Stacking.rolls(Stacking.total(EFFECT_ID, effects.tool(event.player())), random);
         for (int i = 0; i < blooms; i++) {
-            if (!bloomOnce(event.block(), ore)) {
+            if (!bloomOnce(event.player(), event.block(), ore)) {
                 return; // no neighbour left
             }
         }
     }
 
     /** Picks one random neighbour that can take the ore and turns it into the ore. False if none can. */
-    private boolean bloomOnce(Block origin, Material ore) {
+    private boolean bloomOnce(Player player, Block origin, Material ore) {
         List<Block> candidates = new ArrayList<>();
         for (BlockFace face : FACES) {
             Block neighbour = origin.getRelative(face);
@@ -80,8 +81,8 @@ final class OreBloomListener implements Listener {
         }
         Block target = candidates.get(Math.min(candidates.size() - 1, (int) (random.getAsDouble() * candidates.size())));
         target.setType(StoneFamily.bloomInto(ore, target.getType()).orElseThrow());
-        target.getWorld()
-                .spawnParticle(Particle.HAPPY_VILLAGER, target.getLocation().add(0.5, 0.5, 0.5), 8, 0.3, 0.3, 0.3, 0);
+        // The look is the "ore_bloom" preset (visuals/feedback/EffectPresets); one burst per new ore.
+        EffectUsedEvent.fire(player, EFFECT_ID, target.getLocation().add(0.5, 0.5, 0.5), List.of(target), 1);
         return true;
     }
 }
