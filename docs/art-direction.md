@@ -103,7 +103,7 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 | Ore Bloom | Epic | V | pink flower on a stem |
 | Silk Touch | Epic | I | spool of purple thread |
 | Treefeller | Epic | III | falling tree |
-| Boomerang | Epic | III | wooden boomerang |
+| Boomerang | Epic | — | wooden boomerang |
 | Great Blast | Legendary | III | big flame burst, white core |
 | Veinminer | Legendary | III | diamond vein |
 | Great Fell | Legendary | III | three trees |

@@ -165,6 +165,11 @@ public final class BlockBreaker implements Listener {
         return event.cause() == BreakCause.TOOL || event.cause() == BreakCause.ALLAY;
     }
 
+    /** True when {@code tool} can harvest {@code block} (Harvest Tier): the check {@link Options#harvestCheck()} makes. */
+    public boolean canHarvest(Block block, ItemStack tool) {
+        return harvestable.test(block, tool);
+    }
+
     /** True when {@code stack} is a Rune Tool that is not Broken (the check every area effect makes). */
     public boolean usable(ItemStack stack) {
         return stack != null && usableTool.test(stack);

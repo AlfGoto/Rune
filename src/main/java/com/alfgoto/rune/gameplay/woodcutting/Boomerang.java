@@ -3,6 +3,7 @@ package com.alfgoto.rune.gameplay.woodcutting;
 import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import java.util.Optional;
+import java.util.function.Predicate;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.Tag;
@@ -16,7 +17,7 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitRunnable;
 import org.bukkit.util.Vector;
 
-/** Boomerang: the axe flies along the player's look, breaks the first log it meets, and comes back. */
+/** Boomerang: the axe flies along the player's look, breaks the first block it meets (axe, pickaxe or shovel), and comes back. */
 public final class Boomerang {
 
     /** Effect id of Boomerang: the range in blocks. */
@@ -32,27 +33,33 @@ public final class Boomerang {
     private Boomerang() {}
 
     /**
-     * The first natural log (not tagged {@link BlockTag#PLACED}) on the player's look line within {@code range}
-     * blocks. The axe flies through leaves and open air and stops on any other solid block, placed logs included:
-     * then there is no log to break.
+     * The first block on the player's look line within {@code range} blocks, if the thrown tool breaks it: it must be
+     * natural (not tagged {@link BlockTag#PLACED}) and {@code harvestable} (the tool's Harvest Tier). The tool flies
+     * through air and (axe only) leaves, and stops on any other solid block: a placed block or one the tool cannot
+     * harvest stops it, so nothing breaks.
      */
-    public static Optional<Block> firstLog(Player player, double range, BlockTracker tracker) {
+    public static Optional<Block> firstBlock(
+            Player player, double range, BlockTracker tracker, boolean flyThroughLeaves, Predicate<Block> harvestable) {
         Location eye = player.getEyeLocation();
         Vector direction = eye.getDirection().normalize();
         for (double distance = STEP; distance <= range; distance += STEP) {
             Block block = eye.clone().add(direction.clone().multiply(distance)).getBlock();
-            if (Tag.LOGS.isTagged(block.getType()) && !tracker.has(block, BlockTag.PLACED)) {
+            if (block.isPassable()) {
+                continue;
+            }
+            if (flyThroughLeaves && Tag.LEAVES.isTagged(block.getType())) {
+                continue;
+            }
+            if (!tracker.has(block, BlockTag.PLACED) && harvestable.test(block)) {
                 return Optional.of(block);
             }
-            if (!block.isPassable() && !Tag.LEAVES.isTagged(block.getType())) {
-                return Optional.empty();
-            }
+            return Optional.empty();
         }
         return Optional.empty();
     }
 
     /**
-     * Shows the axe flying to {@code target} and back to the player. Display only: the log is broken elsewhere.
+     * Shows the axe flying to {@code target} and back to the player. Display only: the block is broken elsewhere.
      * {@code onDone} runs once, when the axe is back (or the flight is cut short).
      */
     public static void fly(Plugin plugin, Player player, ItemStack axe, Block target, Runnable onDone) {

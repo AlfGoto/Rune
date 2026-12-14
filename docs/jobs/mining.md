@@ -197,6 +197,7 @@ Generic effects fit pickaxe, axe and shovel; cave/ore effects are pickaxe-only.
 | Smelt | Rare | 3 | +25% smelt chance | pickaxe, axe, shovel |
 | Cache Hunter | Rare | 3 | +15% Rune Cache chance | pickaxe, axe, shovel |
 | Ore Dash *(Active)* | Rare | 3 | Dash to the ore you look at, range 8/12/16, cooldown 10 s | pickaxe |
+| Boomerang *(Active)* | Epic | none | Throws the tool 5 / 6 / 8 / 10 blocks, then +2 per Rank; breaks the first natural block it can harvest, no cooldown | axe, pickaxe, shovel |
 | Blast Mine *(Active)* | Epic | 3 | For 3 s every block you mine explodes 3×3, cooldown 30 → 10 s | pickaxe |
 | Ore Bloom | Epic | 5 | Mining an ore: +8% chance a neighbouring stone becomes that ore | pickaxe |
 | Silk Touch | Epic | 1 | Blocks drop themselves; disables Fortune, Smelt, Ore Bloom | pickaxe, axe, shovel |

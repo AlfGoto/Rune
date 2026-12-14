@@ -182,7 +182,7 @@ RUNES = {
         '....HXX.', '...HXXXD', '...HXXXD', 'H...XXD.', '.....hd.', 'HX...hd.', '.....hd.', '....dddd']),
     'treefeller': ('Treefeller', 'epic', 3, 'leaves_green', 'oak_log', [
         '....HXXD', '...HXXXD', '..HXXXXD', '..XXXXD.', '.hdDD...', '.hd.....', 'hd......', 'dd......']),
-    'boomerang': ('Boomerang', 'epic', 3, 'oak', None, [
+    'boomerang': ('Boomerang', 'epic', None, 'oak', None, [
         'HXXD....', 'HXXXD...', '.HXXD...', '..HXXD..', '..HXXD..', '.HXXD...', 'HXXD....', 'HXD.....']),
     'great_fell': ('Great Fell', 'legendary', 3, 'leaves_green', 'oak_log', [
         '.HX..HX.', 'HXXDHXXD', '.hd..hd.', '..HXXD..', '.HXXXXD.', '...hd...', '...hd...', '........']),

@@ -24,12 +24,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import org.bukkit.Tag;
 import org.bukkit.block.Block;
+import org.bukkit.inventory.ItemStack;
 
 /**
- * Boomerang (docs/jobs/woodcutting.md), an Active Rune, Epic, axe only. The value is the range in blocks (config
- * {@code runes.boomerang}). The click breaks the first log on the look line as a normal tool break, so Treefeller
- * on the same axe fells the tree; the axe is shown flying out and back. No log in range: nothing happens and no
+ * Boomerang (D20), an Active Rune, Epic, axe, pickaxe and shovel. The value is the range in blocks (config
+ * {@code runes.boomerang}, no Max Rank). The click breaks the first block on the look line (natural, and the tool can
+ * harvest it) as a normal tool break, so Treefeller on the same axe fells the tree; the tool is shown flying out and
+ * back. A placed or unharvestable block stops it. No block to break: nothing happens and no
  * cooldown, but the axe cannot be thrown again until it is back in the hand.
  */
 @AutoService(RuneModule.class)
@@ -46,7 +49,11 @@ public final class BoomerangModule implements RuneModule {
         // No cooldown: the axe is thrown again once it is back in the hand, so the effect is built lazily.
         RuneSpec.configured(ctx, id)
                 .rarity(Rarity.EPIC)
-                .fits(Set.of(Fit.AXE))
+                .values(RankValues.firstThen(
+                        ctx.config().runeNumber(id, "base").orElse(5),
+                        ctx.config().runeNumber(id, "second").orElse(6),
+                        ctx.config().runeNumber(id, "per-rank").orElse(2)))
+                .fits(Set.of(Fit.AXE, Fit.PICKAXE, Fit.SHOVEL))
                 .cooldown(RankValues.of(0, 0))
                 .active(() -> effect(ctx, id))
                 .register();
@@ -65,7 +72,14 @@ public final class BoomerangModule implements RuneModule {
                     if (flying.contains(context.player().getUniqueId())) {
                         return false;
                     }
-                    var log = Boomerang.firstLog(context.player(), context.value(), tracker);
+                    ItemStack tool = context.event().item();
+                    // The axe flies through leaves; a placed or unharvestable block stops any tool.
+                    var log = Boomerang.firstBlock(
+                            context.player(),
+                            context.value(),
+                            tracker,
+                            Tag.ITEMS_AXES.isTagged(tool.getType()),
+                            block -> breaker.canHarvest(block, tool));
                     log.ifPresent(block -> found.put(context.player().getUniqueId(), block));
                     return log.isPresent();
                 })
