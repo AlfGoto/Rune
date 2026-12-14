@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.detection;
 
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
@@ -46,6 +47,7 @@ public final class SonarPing {
         }
         List<Block> ores = OreScan.find(player.getLocation().getBlock(), radius);
         if (!ores.isEmpty()) {
+            EffectUsedEvent.fire(player, EFFECT_ID, player.getLocation().add(0, 1, 0), List.of(), radius);
             player.getServer().getPluginManager().callEvent(new OreRevealEvent(player, ores, ticks));
         }
     }
