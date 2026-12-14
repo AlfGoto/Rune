@@ -6,27 +6,27 @@ import java.util.List;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
-class AllayMinerPicksTest {
+class AllayTripsTest {
 
     @Test
     void takesTheNearestOne() {
-        assertEquals(Optional.of(1), AllayMinerPicks.nearest(List.of(9, 4, 16, 1), d -> d));
+        assertEquals(Optional.of(1), AllayTrips.nearest(List.of(9, 4, 16, 1), d -> d));
     }
 
     @Test
     void takesNothingWhenThereIsNoCandidate() {
-        assertEquals(Optional.empty(), AllayMinerPicks.nearest(List.<Integer>of(), d -> d));
+        assertEquals(Optional.empty(), AllayTrips.nearest(List.<Integer>of(), d -> d));
     }
 
     @Test
-    void rankNMinesOneOreEverySixMinusNSeconds() {
+    void rankNTakesOneTargetEverySixMinusNSeconds() {
         for (int rank = 1; rank <= 5; rank++) {
-            assertEquals(6 - rank, AllayMinerPicks.intervalSeconds(rank, 5, 1, 1), 1e-9);
+            assertEquals(6 - rank, AllayTrips.intervalSeconds(rank, 5, 1, 1), 1e-9);
         }
     }
 
     @Test
     void intervalNeverGoesBelowTheMinimum() {
-        assertEquals(1, AllayMinerPicks.intervalSeconds(9, 5, 1, 1), 1e-9);
+        assertEquals(1, AllayTrips.intervalSeconds(9, 5, 1, 1), 1e-9);
     }
 }

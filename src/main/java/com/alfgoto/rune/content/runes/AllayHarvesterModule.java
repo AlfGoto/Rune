@@ -11,6 +11,7 @@ import com.alfgoto.rune.gameplay.allay.AllayService;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.farming.AreaHarvest;
 import com.alfgoto.rune.gameplay.planting.Replanter;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
@@ -92,7 +93,7 @@ public final class AllayHarvesterModule implements RuneModule {
                 .job(CoreJobs.FARMING)
                 .look(RuneLook.ALLAY)
                 .require("interval-seconds", "interval-step-seconds", "min-interval-seconds", "radius", "scan-cap")
-                .describe("seconds", rank -> AllayHarvesterPicks.intervalSeconds(
+                .describe("seconds", rank -> AllayTrips.intervalSeconds(
                         rank, interval.getAsDouble(), step.getAsDouble(), min.getAsDouble()))
                 .register();
         if (registered.isEmpty()) {
@@ -116,7 +117,7 @@ public final class AllayHarvesterModule implements RuneModule {
                 return;
             }
             if (beat(plugin, player, effects, allay, breaker, customBlocks, rad, cap)) {
-                cooldowns.start(player, ID, AllayHarvesterPicks.intervalSeconds(rank, base, stepSeconds, minSeconds));
+                cooldowns.start(player, ID, AllayTrips.intervalSeconds(rank, base, stepSeconds, minSeconds));
             }
         });
     }
@@ -146,7 +147,7 @@ public final class AllayHarvesterModule implements RuneModule {
                 candidates.add(block);
             }
         }
-        Optional<Block> picked = AllayHarvesterPicks.nearest(candidates, block -> distanceSquared(block, center));
+        Optional<Block> picked = AllayTrips.nearest(candidates, block -> AllayTrips.distanceSquared(block, center));
         if (picked.isEmpty()) {
             // Nothing found: still a full scan, so the cooldown starts (no scan every check).
             return true;
@@ -194,17 +195,6 @@ public final class AllayHarvesterModule implements RuneModule {
 
     /** A mature age crop (never a young one, a berry bush or a Custom Block crop) that has a seed to replant. */
     private static boolean isTarget(Block block, CustomBlocks customBlocks) {
-        if (!SEEDS.containsKey(block.getType()) || !(block.getBlockData() instanceof Ageable ageable)) {
-            return false;
-        }
-        return AllayHarvesterPicks.harvestable(block.getType(), ageable.getAge(), ageable.getMaximumAge())
-                && customBlocks.at(block).isEmpty();
-    }
-
-    private static int distanceSquared(Block a, Block b) {
-        int x = a.getX() - b.getX();
-        int y = a.getY() - b.getY();
-        int z = a.getZ() - b.getZ();
-        return x * x + y * y + z * z;
+        return SEEDS.containsKey(block.getType()) && AreaHarvest.isMature(block) && customBlocks.at(block).isEmpty();
     }
 }
