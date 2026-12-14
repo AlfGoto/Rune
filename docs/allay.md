@@ -138,7 +138,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - It breaks it as `BreakCause.ALLAY`: **the shovel's effects apply** (area digging, Fortune, Smelt...), sneaking stops them. Full Job XP, Mastery, no durability, drops to your inventory.
 - Look: `allay_digger` preset in `EffectPresets` (block crumbs, poof, shovel sound). Holds an iron shovel.
 - Small decisions: Rare, radius 8, 5 Ranks (strong, D35: raise if weak). Around the player, not around the last dig (a timer, like Miner).
-- **Missing:** its own item texture (default model).
+- **Missing:** its own item texture (shows the Ore Sense model until the Allay Rune look is designed).
 
 ## Allay Guardian (D35)
 
