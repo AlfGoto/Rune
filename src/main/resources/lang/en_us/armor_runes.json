@@ -8,7 +8,7 @@
   "rune.item.depth_strider": "Depth Strider",
   "rune.item.depth_strider.desc": "Moves {value}% faster in water",
   "rune.item.swift_sneak": "Swift Sneak",
-  "rune.item.swift_sneak.desc": "Sneaks {value}% faster",
+  "rune.item.swift_sneak.desc": "Sneaks faster: +0.{value} sneaking speed",
   "rune.item.thorns": "Thorns",
   "rune.item.thorns.desc": "Hurts attackers back, Thorns level {value}",
   "rune.item.zap": "Zap",

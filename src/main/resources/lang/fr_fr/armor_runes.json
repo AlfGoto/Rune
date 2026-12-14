@@ -8,7 +8,7 @@
   "rune.item.depth_strider": "Agilité aquatique",
   "rune.item.depth_strider.desc": "Se déplace {value} % plus vite dans l'eau",
   "rune.item.swift_sneak": "Furtivité rapide",
-  "rune.item.swift_sneak.desc": "Se faufile {value} % plus vite",
+  "rune.item.swift_sneak.desc": "Se faufile plus vite : +0,{value} de vitesse furtive",
   "rune.item.thorns": "Épines",
   "rune.item.thorns.desc": "Blesse les attaquants, niveau d'Épines {value}",
   "rune.item.zap": "Éclair",

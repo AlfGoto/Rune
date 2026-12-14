@@ -10,19 +10,19 @@
   "ranks": [
     {
       "capacityCost": 3,
-      "description": "Sneaks 10% faster",
+      "description": "Sneaks faster: +0.10 sneaking speed",
       "rank": 1,
       "value": 10
     },
     {
       "capacityCost": 4,
-      "description": "Sneaks 20% faster",
+      "description": "Sneaks faster: +0.20 sneaking speed",
       "rank": 2,
       "value": 20
     },
     {
       "capacityCost": 5,
-      "description": "Sneaks 30% faster",
+      "description": "Sneaks faster: +0.30 sneaking speed",
       "rank": 3,
       "value": 30
     }
