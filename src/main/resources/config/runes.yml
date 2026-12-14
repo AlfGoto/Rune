@@ -169,6 +169,12 @@ runes:
     chance-per-level: 0.15
     min-damage: 1
     max-damage: 4
+  # Frost Walker (D46): Rank = level. Radius in blocks = base-radius + level (2 + level, like vanilla).
+  frost_walker:
+    base: 1
+    per-rank: 1
+    max-rank: 2
+    base-radius: 2
   # Zap (D19): Rank = Zap level. Each armor piece zaps one hostile mob in range every second, 5 ticks apart.
   # Damage = Rank x damage-per-rank (2 = one heart per Rank).
   zap:

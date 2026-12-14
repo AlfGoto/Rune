@@ -1,0 +1,28 @@
+{
+  "fits": [
+    "boots"
+  ],
+  "id": "frost_walker",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 2,
+  "name": "Frost Walker",
+  "ranks": [
+    {
+      "capacityCost": 5,
+      "description": "Freezes water under your feet, Frost Walker level 1",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 6,
+      "description": "Freezes water under your feet, Frost Walker level 2",
+      "rank": 2,
+      "value": 2
+    }
+  ],
+  "rarity": "epic",
+  "sources": {
+    "cacheRarity": "epic"
+  }
+}
