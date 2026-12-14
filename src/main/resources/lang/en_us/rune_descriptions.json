@@ -19,12 +19,13 @@
   "rune.item.replant.desc": "Replants trees and crops using a sapling or seed you carry",
   "rune.item.tree_dash.desc": "Dash to the log you look at, {value} blocks. Cooldown {cooldown} s",
   "rune.item.treefeller.desc": "Fells a tree, up to {value} blocks",
-  "rune.item.boomerang.desc": "Throws your axe {value} blocks to break a log, then it returns",
+  "rune.item.boomerang.desc": "Throws your tool {value} blocks to break the first block it hits",
   "rune.item.harvest_wave.desc": "Harvests mature crops within {value} blocks. Cooldown {cooldown} s",
   "rune.item.bloom.desc": "Crops within {value} blocks grow +1 stage. Cooldown {cooldown} s",
   "rune.item.great_fell.desc": "Fells every tree within {value} blocks. Cooldown {cooldown} s",
   "rune.item.allay_harvester.desc": "The Allay harvests and replants a crop every {seconds} s",
   "rune.item.allay_miner.desc": "The Allay mines an ore every {seconds} s",
+  "rune.item.allay_collector.desc": "Drops within {value} blocks of the Allay come to you",
   "rune.item.allay_guardian.desc": "The Allay zaps {value} nearby hostile mob(s) at once",
   "rune.item.allay_prospector.desc": "The Allay outlines ores within {radius} blocks, even in walls"
 }
