@@ -38,7 +38,8 @@ class PlayerRechargeTest {
         RuneRegistry runes = new RuneRegistry(plugin, items, new CapacityCost(RuneConfig.defaults()));
         JobProgress progress = new JobProgress(
                 new PdcPlayerStorage(plugin), new LevelCurve(50, 1.3), new LevelCurve(200, 1.3));
-        loadout = new PlayerLoadout(new PdcPlayerStorage(plugin), runes, new PlayerCapacity(RuneConfig.defaults()), progress);
+        loadout = new PlayerLoadout(
+                new PdcPlayerStorage(plugin), runes, new PlayerCapacity(RuneConfig.defaults()), progress);
         recharge = runes.register(new Rune(
                 new RuneItem("recharge", Rarity.COMMON, Material.PAPER, "test_rune"),
                 Effect.named(Cooldowns.EFFECT_ID).with(8, 8, 5),
