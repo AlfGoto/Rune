@@ -18,18 +18,42 @@ function accent(rarity?: string): string {
   return colour ?? "#8a8f98";
 }
 
-/** A PNG as a data URI plus its height in 16px frames (animated textures are 16xN strips: we show frame 1). */
-function load(rel: string): { src: string; frames: number } | undefined {
+/**
+ * The bytes of public/sprites/<rel>. At `next build` they are on disk. On the Cloudflare Worker
+ * the route is rendered again at request time and the disk is empty, so we read the deployed
+ * static asset through the ASSETS binding instead (fs alone gave a blank, transparent icon).
+ */
+async function readSprite(rel: string): Promise<Buffer | undefined> {
   const file = path.join(SPRITES, rel);
-  if (!fs.existsSync(file)) return undefined;
-  const buf = fs.readFileSync(file);
+  try {
+    if (fs.existsSync(file)) return fs.readFileSync(file);
+  } catch {
+    // no disk on the Worker
+  }
+  try {
+    const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+    const { env } = await getCloudflareContext({ async: true });
+    const assets = (env as unknown as { ASSETS?: { fetch: (url: string) => Promise<Response> } }).ASSETS;
+    if (!assets) return undefined;
+    const res = await assets.fetch(`https://assets.local/sprites/${rel}`);
+    return res.ok ? Buffer.from(await res.arrayBuffer()) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** A PNG as a data URI plus its height in 16px frames (animated textures are 16xN strips: we show frame 1). */
+async function load(rel: string): Promise<{ src: string; frames: number } | undefined> {
+  const buf = await readSprite(rel);
+  if (!buf) return undefined;
   const frames = Math.max(1, Math.round(buf.readUInt32BE(20) / 16)); // IHDR height
   return { src: `data:image/png;base64,${buf.toString("base64")}`, frames };
 }
 
-/** The layers of a sprite that exist on disk, bottom first. */
-function loadLayers(sprite: string[]): { src: string; frames: number }[] {
-  return sprite.map((rel) => load(rel)).filter(Boolean) as { src: string; frames: number }[];
+/** The layers of a sprite that exist, bottom first. */
+async function loadLayers(sprite: string[]): Promise<{ src: string; frames: number }[]> {
+  const layers = await Promise.all(sprite.map((rel) => load(rel)));
+  return layers.filter(Boolean) as { src: string; frames: number }[];
 }
 
 /** Geist from the `geist` package. Satori reads ttf/otf/woff, not woff2; without one it uses its default font. */
@@ -59,7 +83,7 @@ export const itemSprite = (id: string): OgSprite => [`item/${id}.png`];
 
 const SIZE = 384; // 24 x 16: a whole multiple of the 16x16 source
 
-export function ogImage({
+export async function ogImage({
   title,
   subtitle,
   rarity,
@@ -71,7 +95,7 @@ export function ogImage({
   sprite?: OgSprite;
 }) {
   const colour = accent(rarity);
-  const layers = loadLayers(sprite ?? []);
+  const layers = await loadLayers(sprite ?? []);
   return new ImageResponse(
     (
       <div
@@ -116,10 +140,10 @@ export const ICON_SIZE = { width: 64, height: 64 };
 export const ICON_CONTENT_TYPE = "image/png";
 
 /** Tab icon (favicon): the sprite alone, scaled 4x (a whole number) and kept sharp with CSS. */
-export function iconImage(sprite: OgSprite) {
-  let layers = loadLayers(sprite);
+export async function iconImage(sprite: OgSprite) {
+  let layers = await loadLayers(sprite);
   // No texture yet (e.g. Repair Kit, #483): fall back to the Rune Codex, never a blank tab icon.
-  if (!layers.length) layers = loadLayers(itemSprite("rune_codex"));
+  if (!layers.length) layers = await loadLayers(itemSprite("rune_codex"));
   return new ImageResponse(
     (
       <div style={{ display: "flex", position: "relative", overflow: "hidden", width: 64, height: 64 }}>
