@@ -64,7 +64,7 @@ Numbers are the line numbers of Alfred's list.
 - ✅ **25. Test items still show in the recipe book.**
 - ✅ **26. Every Quest gives a Cache; Job advancements (Milestone Caches) more often.**
 - ✅ **27. How does Quest refresh work?** (question, answer below)
-- ✅ **28. Wiki icons**: favicon = Codex, item pages use the item as icon.
+- ✅ **28. Wiki icons**: favicon = Codex, item pages use the item as icon. _(built)_
 - ✅ **29. Broken shows on the first line** of the tooltip.
 - ✅ **30. Fallen sand gives no XP** (bug?).
 - ✅ **32. A "?" button in the Codex** that opens the wiki.
@@ -366,7 +366,7 @@ Numbers are the line numbers of Alfred's list.
 - **22:** textures for the **Repair Kit**, **Mending** and **Renewal** Runes, made with Claude Design (the usual flow), with the other 1.1 textures.
 - **23:** clicking a Job in the Codex opens a **Job page** listing what each Job Level unlocks (recipes, Blueprints, Caches). The crafting recipe on hover only if easy. Needs a **design ticket** first (Drawn menu). The advancement Unlock Tree stays.
 - **24:** wiki: fix the 404 on the pickaxe and armor tabs of Job pages; the items in a Job's unlocks link to their page.
-- **28:** wiki icons: the default favicon is the Rune Codex; an item page uses that item as its icon.
+- **28:** wiki icons: the default favicon is the Rune Codex; an item page uses that item as its icon. _(built)_
 - **32:** a **"?" button on the Codex main page**: clicking it sends the player a clickable link to the wiki (rune-minecraft.com). An inventory cannot open a URL itself.
 - **18:** rule: **using a Rune must look cool.** Every Active Rune and every area effect has visible feedback (particles, sound, animation). The audit lists the Runes that lack it.
 - **33:** rule: anything with visuals (menus, textures, effects that need art) gets a **design ticket before its implementation ticket**.

@@ -11,6 +11,7 @@ How the wiki (ADR 0005) looks. Validated by Alfred on the Design canvas "Rune Wi
   - No card inside a card. Prefer whitespace and 1px hairlines to boxes. At most one tinted panel per page.
   - Never `border-left` on a rounded box.
   - Hierarchy by size, weight and colour, not by containers.
+- **Tab icon:** Rune Codex. Rune, gear and Component pages use their own sprite (a Component with no texture yet falls back to the Codex).
 
 ## Tokens
 Light and dark follow `prefers-color-scheme`. Use them as CSS variables (shadcn theme).
