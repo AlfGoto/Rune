@@ -921,3 +921,7 @@ assets/rune/models/item/rune/light_step.json
 assets/rune/items/light_step.json
 assets/rune/textures/item/rune/logo/worm_form.png
 assets/rune/textures/item/rune/logo/zap.png
+assets/rune/items/god_emperor_of_sand.json
+assets/rune/models/item/god_emperor_of_sand.json
+assets/rune/textures/item/god_emperor_of_sand.png
+assets/rune/textures/item/god_emperor_of_sand.png.mcmeta
