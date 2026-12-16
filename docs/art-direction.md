@@ -120,6 +120,22 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 
 - Farming sockets: the Affinity and Specialist crop sockets were removed in 1.1 (D3, D4).
 
+## Runes: 1.1 logos (2026-12-16)
+Six logos from the validated Design canvas: https://claude.ai/artifact/6E1ADY86Vh2drVrN1reBcr (tickets #644, #659).
+
+| Rune | Logo |
+|---|---|
+| Zap | electric arc |
+| Light Step | feather |
+| Plow | hoe |
+| Worm Form | worm |
+| Ender Pocket | ender chest with a "+" |
+| Life Sight | eye over a health bar |
+
+- Zap and Worm Form had no own logo: Zap models had no logo layer, Worm Form used the Dig Dash logo. Both now use `logo/zap.png` and `logo/worm_form.png`.
+- Grids live in `tools/texture-gen/v3/runes.py`.
+- A logo can give **hand-picked colours** (a dict, with a `_shadow` key) instead of two material ramps.
+
 ## Rune Cache and Rune Codex (2026-11-22)
 - **Rune Cache** `rune_cache_<rarity>`: a sealed coffer (`caches.py`). Body wood + metal bands + a seal in the **Rarity's name colour** (white, green, aqua, magenta, gold): Common oak + cobblestone · Uncommon spruce + copper · Rare dark oak + gold · Epic obsidian + crying obsidian · Legendary netherite + gold, same animated sparkles as the Legendary stone.
 - **Rune Codex** `rune_codex`: the vanilla 26.1 book, indigo leather, gold corners, a glowing cyan rune on the cover.
