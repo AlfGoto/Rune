@@ -243,6 +243,11 @@ RUNES = {
     'life_sight': ('Life Sight', 'uncommon', 4, {'W': 'ffffff', 'w': 'c8c8c8', 'R': 'ff4040', 'r': 'b81c1c',
                                                  'k': '3a0a0a', '_shadow': '140404'}, None, [
         '..wwww..', '.wWrrWw.', 'wWrkkrWw', '.wWrrWw.', '..wwww..', '........', 'RRRRRRrk', 'rrrrrrkk']),
+    # Repair Runes (design ticket #700): own colours in CUSTOM_LOGOS (a grey anvil + green sparkle; a cyan ring + gold hourglass)
+    'mending': ('Mending', 'rare', 3, 'iron', None, [
+        '...hG...', '..hGGq..', '..GGqq..', '...qq...', 'IIIIIIIi', '.kIIIik.', '...Ii...', '.IIIIIi.']),
+    'renewal': ('Renewal', 'epic', 5, 'iron', None, [
+        '..cCCc..', '.C....C.', 'C.ssss.C', 'C..sS..d', 'c..Ss...', 'C.ssss.d', '.C...dCd', '..Cdd...']),
     # Size Runes (#457): the same full-size grey player, a big arrow up (green) or down (red)
     'growth': ('Growth', 'common', 150, 'leaves_green', 'iron', [
         '.hx..HX.', '.xd.HXXD', 'hxxdHXXD', 'hxxd.XD.', 'hxxd.XD.', '.xd..XD.', '.xd..XD.', '........']),
@@ -269,9 +274,20 @@ def _ramp_key(prim, sec):
     return k
 
 
+# Logos with their own palette (key, shadow colour) instead of a material ramp: exact colours of the validated canvas.
+CUSTOM_LOGOS = {
+    'mending': ({'h': 'e8ffc8', 'G': '8fe34a', 'q': '3f8a1a', 'I': 'd8d8d8', 'i': '9a9a9a', 'k': '5a5a5a'}, '0c1a06'),
+    'renewal': ({'c': 'c2f7ff', 'C': '5fd8e8', 'd': '2a8a9a', 's': 'f2d36b', 'S': 'c9a23a'}, '06161a'),
+}
+
+
 def logo(rid):
     _, _, _, prim, sec, grid = RUNES[rid]
-    if isinstance(prim, dict):  # hand-picked colours from a validated Design canvas: {char: 'rrggbb', '_shadow': ...}
+    if rid in CUSTOM_LOGOS:
+        key, shade = CUSTOM_LOGOS[rid]
+        key = {c: hx(v) for c, v in key.items()}
+        shadow = hx(shade)
+    elif isinstance(prim, dict):  # hand-picked colours from a validated Design canvas: {char: 'rrggbb', '_shadow': ...}
         key = {k: hx(v) for k, v in prim.items() if k != '_shadow'}
         shadow = hx(prim['_shadow'])
     else:

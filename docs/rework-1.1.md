@@ -363,7 +363,7 @@ Numbers are the line numbers of Alfred's list.
   - One shared rule: `TestContent.isTest(id)` (an id starting with `test_`) for Runes, items, recipes and Blueprints.
   - **"Has a drop source" = "not a test Rune"** today: every other Rune is in the Cache and Quest pools by Rarity. `RuneRegistry.obtainable()` is the one place to change if a Rune without a drop source appears.
   - **Test armor** (`test_helmet`, `test_chestplate`, `test_leggings`, `test_boots`; Common) exists only to test armor Runes. Hidden like every `test_` id.
-- **22:** textures for the **Repair Kit**, **Mending** and **Renewal** Runes, made with Claude Design (the usual flow), with the other 1.1 textures.
+- **22** *(built)*: textures for the **Repair Kit**, **Mending** and **Renewal** Runes, made with Claude Design (the usual flow), with the other 1.1 textures.
 - **23:** clicking a Job in the Codex opens a **Job page** listing what each Job Level unlocks (recipes, Blueprints, Caches). The crafting recipe on hover only if easy. Needs a **design ticket** first (Drawn menu). The advancement Unlock Tree stays.
 - **24:** wiki: fix the 404 on the pickaxe and armor tabs of Job pages; the items in a Job's unlocks link to their page.
 - **28:** wiki icons: the default favicon is the Rune Codex; an item page uses that item as its icon.
