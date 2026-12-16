@@ -934,6 +934,11 @@ assets/rune/models/item/rune/swift_sneak_1.json
 assets/rune/models/item/rune/swift_sneak_2.json
 assets/rune/models/item/rune/swift_sneak_3.json
 assets/rune/items/swift_sneak.json
+assets/rune/items/repair_kit.json
+assets/rune/models/item/repair_kit.json
+assets/rune/textures/item/repair_kit.png
+assets/rune/textures/item/rune/logo/mending.png
+assets/rune/textures/item/rune/logo/renewal.png
 assets/rune/items/god_emperor_of_sand.json
 assets/rune/models/item/god_emperor_of_sand.json
 assets/rune/textures/item/god_emperor_of_sand.png
