@@ -57,8 +57,8 @@ public final class HelmetWaterRunesModule implements RuneModule {
         listener = new WaterAttributesListener(
                 new AttributeLayers(ctx.plugin()),
                 ctx.get(ActiveEffects.class),
-                respiration ? oxygenPerRank.orElse(0) : 0,
-                aquaAffinity ? submergedBonus.orElse(0) : 0);
+                respiration ? oxygenPerRank.getAsDouble() : 0,
+                aquaAffinity ? submergedBonus.getAsDouble() : 0);
         ctx.listen(listener);
     }
 
