@@ -203,6 +203,16 @@ Every Relic and Fused Relic (15) has an **animated texture** and **particles whi
 | Verdant Heart | happy villager |
 | Eden | happy villager + spore blossom air |
 
+## God Emperor of Sand (shovel Relic, 2026-12-16)
+Texture of the shovel Relic (the item itself comes with its own ticket). Canvas validated by Alfred: https://claude.ai/artifact/FMA3MqX7uYPg2hcuPp3ap7 (design ticket #653).
+
+- File: `god_emperor_of_sand.png`, `minecraft:item/handheld`, built on the vanilla 26.1 `iron_shovel` (same outline, 45° handle).
+- Blade → sand ramp (4 shades). Handle → worm segments (a dark ring every 3 px along the diagonal). Dark outline `2a1a0e`.
+- Motif: round sandworm mouth on the blade (teeth ring, dark spice throat), orange spice collar and pommel. Still reads as a shovel.
+- Animation: 6 frames, `frametime: 5`, `interpolate: false`. One spice-orange glint pixel runs around the mouth.
+- Made by `tools/texture-gen/v3/god_emperor.py` (own module, hooked in `export_all.py`; the glint animation is not in `RELICS`).
+- Particles and Trait: with the Relic ticket.
+
 ## Tooling
 - **Pin the npm `minecraft-assets` version** (palettes are sampled from it): another version re-colours ~56 existing PNGs on export. Open: the version giving 0 drift on `main` is not pinned yet (no `package.json` in `tools/texture-gen`).
 - Generator: `tools/texture-gen/` (Python + Pillow, see its README). A colour change is a one-line edit; `export_all.py` rebuilds every PNG and pack file.
