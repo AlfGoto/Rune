@@ -919,6 +919,11 @@ assets/rune/items/protection.json
 assets/rune/textures/item/rune/logo/light_step.png
 assets/rune/models/item/rune/light_step.json
 assets/rune/items/light_step.json
+assets/rune/items/repair_kit.json
+assets/rune/models/item/repair_kit.json
+assets/rune/textures/item/repair_kit.png
+assets/rune/textures/item/rune/logo/mending.png
+assets/rune/textures/item/rune/logo/renewal.png
 assets/rune/items/god_emperor_of_sand.json
 assets/rune/models/item/god_emperor_of_sand.json
 assets/rune/textures/item/god_emperor_of_sand.png
