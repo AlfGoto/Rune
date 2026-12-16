@@ -203,6 +203,13 @@ Every Relic and Fused Relic (15) has an **animated texture** and **particles whi
 | Verdant Heart | happy villager |
 | Eden | happy villager + spore blossom air |
 
+## Repair Kit, Mending and Renewal (2026-12-16, design ticket #700)
+Canvas (validated by Alfred): https://claude.ai/artifact/PQaFRec2DMzDWgVV5gmtuG
+- **Repair Kit:** plain 16×16 item, a toolbox with an amber plate and a teal spark. Grid in `v3/items.py` (`repair_kit`).
+- **Mending** (Rare): grey anvil with a green sparkle. **Renewal** (Epic): cyan ring around a gold hourglass.
+- Both logos are 8×8 at x4..11 / y3..10 with a 1 px shadow below-right, like every Rune logo. **Their colours are exact hex values** (`CUSTOM_LOGOS` in `v3/runes.py`), not a material ramp: the canvas wins.
+- Same stone per Rarity, same Rank numerals as every other Rune.
+
 ## Tooling
 - **Pin the npm `minecraft-assets` version** (palettes are sampled from it): another version re-colours ~56 existing PNGs on export. Open: the version giving 0 drift on `main` is not pinned yet (no `package.json` in `tools/texture-gen`).
 - Generator: `tools/texture-gen/` (Python + Pillow, see its README). A colour change is a one-line edit; `export_all.py` rebuilds every PNG and pack file.

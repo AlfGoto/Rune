@@ -1,5 +1,5 @@
 """Plain Rune items that are not tools, armor or Finds: one draw function per item id (minecraft:item/generated)."""
-from pix import Pix, item, block, lighten
+from pix import Pix, item, block, lighten, hx
 from palettes import R
 from blocks import TUNGSTEN
 
@@ -33,7 +33,22 @@ def tungsten_block():
     return Pix(img=block('iron_block')).tint_ranked(TUNGSTEN)
 
 
+# Repair Kit (design ticket #700): a plain 16x16 grid, exact colours of the validated canvas.
+REPAIR_KIT_KEY = {'o': '3a2e28', 'L': 'efe4d8', 'P': 'd8c8b8', 'p': 'b3a091', 'm': '8f7c70', 'A': 'ffb347',
+                  'a': 'e0701e', 'd': 'a1fbe8', 'D': '4aedd9', 'k': '4a4a4a', 'i': 'c8c8c8', 'r': '7a6658'}
+REPAIR_KIT_GRID = [
+    "................", "...........dD...", "..........dDk...", ".........iik....",
+    "......ooiko.....", "......o.io......", ".oooooooooooooo.", ".oLLLLLLLLLLLLo.",
+    ".oPPPPPPAaPPPPo.", ".ommmmmmAammmmo.", ".oPPPPPPPPPPPPo.", ".oPrPPPPPPPPrPo.",
+    ".oPPPPPPPPPPPPo.", ".oppppppppppppo.", ".oooooooooooooo.", "................"]
+
+
+def repair_kit():
+    return Pix().grid(REPAIR_KIT_GRID, {c: hx(v) for c, v in REPAIR_KIT_KEY.items()})
+
+
 ITEMS = {
+    'repair_kit': repair_kit,
     'raw_tungsten': raw_tungsten,
     'tungsten_ingot': tungsten_ingot,
     'tungsten_block': tungsten_block,

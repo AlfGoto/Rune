@@ -2,6 +2,7 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "rune:item/rune/base/rare",
-    "layer1": "rune:item/rune/rank/3_max"
+    "layer1": "rune:item/rune/logo/mending",
+    "layer2": "rune:item/rune/rank/3_max"
   }
 }
