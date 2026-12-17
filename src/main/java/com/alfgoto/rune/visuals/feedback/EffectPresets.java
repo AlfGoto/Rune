@@ -1,7 +1,9 @@
 package com.alfgoto.rune.visuals.feedback;
 
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 import org.bukkit.Location;
@@ -48,8 +50,9 @@ final class EffectPresets {
         presets.put("allay_forester", EffectPresets::allayForester);
         presets.put("allay_prospector", EffectPresets::allayProspector);
         presets.put("allay_guardian", EffectPresets::allayGuardian);
-        presets.put("harvest_wave", event -> harvest(event, 0.8f, 12, 3, 3));
-        presets.put("harvest_moon", event -> harvest(event, 0.6f, 16, event.radius() / 3.0, event.radius() / 3.0));
+        presets.put("ore_bloom", EffectPresets::oreBloom);
+        presets.put("harvest_wave", event -> harvest(event, 0.8f, 1.0f));
+        presets.put("harvest_moon", event -> harvest(event, 0.6f, 1.4f));
     }
 
     void play(EffectUsedEvent event) {
@@ -385,17 +388,55 @@ final class EffectPresets {
         }
     }
 
+    /** Bloom: a bone-meal sound, a green burst at the player, an expanding green ring and sparkles on a few crops. */
     private static void bloom(EffectUsedEvent event) {
         Location at = event.center();
         World world = at.getWorld();
-        world.playSound(at, Sound.ITEM_BONE_MEAL_USE, 1f, 1f);
-        world.spawnParticle(Particle.HAPPY_VILLAGER, at.clone().add(0, 1, 0), 30, 2, 0.5, 2, 0);
+        world.playSound(at, Sound.ITEM_BONE_MEAL_USE, 1.5f, 0.9f);
+        world.playSound(at, Sound.BLOCK_AMETHYST_BLOCK_RESONATE, 0.8f, 1.8f);
+        world.spawnParticle(Particle.HAPPY_VILLAGER, at.clone().add(0, 1, 0), 60, 1.5, 0.8, 1.5, 0);
+        ring(world, at.clone().add(0, 0.2, 0), Math.max(2, Math.min(event.radius(), 10)), Particle.HAPPY_VILLAGER);
+        spark(event, Particle.HAPPY_VILLAGER, 12, 6);
     }
 
-    private static void harvest(EffectUsedEvent event, float pitch, int count, double spreadX, double spreadZ) {
+    /** Ore Bloom: one chime, then a glint and a burst on each new ore of the event (one event per mined block). */
+    private static void oreBloom(EffectUsedEvent event) {
         Location at = event.center();
         World world = at.getWorld();
-        world.playSound(at, Sound.ITEM_CROP_PLANT, 1f, pitch);
-        world.spawnParticle(Particle.SWEEP_ATTACK, at.clone().add(0, 0.5, 0), count, spreadX, 0.2, spreadZ, 0);
+        world.playSound(at, Sound.BLOCK_AMETHYST_CLUSTER_PLACE, 1.2f, 1.2f);
+        world.playSound(at, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1f, 1.5f);
+        List<Location> spots = new ArrayList<>();
+        for (var block : event.blocks()) {
+            spots.add(block.getLocation().add(0.5, 0.5, 0.5));
+        }
+        for (Location spot : spots) {
+            world.spawnParticle(Particle.HAPPY_VILLAGER, spot, 20, 0.5, 0.5, 0.5, 0);
+            world.spawnParticle(Particle.END_ROD, spot, 10, 0.5, 0.5, 0.5, 0.05);
+            world.spawnParticle(Particle.WAX_OFF, spot, 15, 0.5, 0.5, 0.5, 0);
+        }
+    }
+
+    /** Harvest Wave / Harvest Moon / Eden: a wide ring that sweeps out from the player, slashes and gold sparkles. */
+    private static void harvest(EffectUsedEvent event, float pitch, float volume) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.ITEM_CROP_PLANT, 1.5f * volume, pitch);
+        world.playSound(at, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 1.2f * volume, pitch + 0.3f);
+        world.spawnParticle(Particle.SWEEP_ATTACK, at.clone().add(0, 0.6, 0), 8, 1.5, 0.2, 1.5, 0);
+        world.spawnParticle(Particle.HAPPY_VILLAGER, at.clone().add(0, 0.8, 0), 40, 2, 0.5, 2, 0);
+        double radius = Math.max(2, Math.min(event.radius(), 12));
+        ring(world, at.clone().add(0, 0.3, 0), radius, Particle.SWEEP_ATTACK);
+        ring(world, at.clone().add(0, 0.3, 0), radius * 0.6, Particle.HAPPY_VILLAGER);
+        world.spawnParticle(Particle.WAX_ON, at.clone().add(0, 1, 0), 20, radius / 3, 0.6, radius / 3, 0);
+    }
+
+    /** One ring of particles (at most 24 points). */
+    private static void ring(World world, Location center, double radius, Particle particle) {
+        int points = (int) Math.min(24, Math.max(12, radius * 4));
+        for (int i = 0; i < points; i++) {
+            double angle = 2 * Math.PI * i / points;
+            world.spawnParticle(particle, center.clone().add(Math.cos(angle) * radius, 0, Math.sin(angle) * radius),
+                    1, 0, 0.05, 0, 0);
+        }
     }
 }

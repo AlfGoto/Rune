@@ -368,7 +368,7 @@ Numbers are the line numbers of Alfred's list.
 - **24:** wiki: fix the 404 on the pickaxe and armor tabs of Job pages; the items in a Job's unlocks link to their page.
 - **28:** wiki icons: the default favicon is the Rune Codex; an item page uses that item as its icon.
 - **32:** a **"?" button on the Codex main page**: clicking it sends the player a clickable link to the wiki (rune-minecraft.com). An inventory cannot open a URL itself.
-- **18:** rule: **using a Rune must look cool.** Every Active Rune and every area effect has visible feedback (particles, sound, animation). The audit lists the Runes that lack it.
+- **18** *(built)*: rule: **using a Rune must look cool.** Every Active Rune and every area effect has visible feedback (particles, sound, animation). The audit lists the Runes that lack it.
 - **33:** rule: anything with visuals (menus, textures, effects that need art) gets a **design ticket before its implementation ticket**.
 - **35:** rule for future Job design: look for **cross-Job mechanics** (e.g. the Allay can fish with the Fishing Job; Multishot × Boomerang).
 - 🔜 **14:** sword Runes come with the sword Job.

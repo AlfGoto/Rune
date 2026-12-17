@@ -116,6 +116,45 @@ class CooldownServiceTest {
     }
 
     @Test
+    void sweepFiresOneReadyEventWhenACooldownEnds() {
+        List<CooldownReadyEvent> heard = new ArrayList<>();
+        server.getPluginManager().registerEvents(new Listener() {
+            @EventHandler
+            public void on(CooldownReadyEvent event) {
+                heard.add(event);
+            }
+        }, MockBukkit.createMockPlugin());
+
+        service.start(player, "great_dig", 15);
+        service.sweep(player);
+        assertEquals(0, heard.size());
+        now.addAndGet(15_000);
+        service.sweep(player);
+        service.sweep(player);
+        assertEquals(1, heard.size());
+        assertEquals("great_dig", heard.get(0).key());
+        assertEquals(15, heard.get(0).cooldownSeconds(), 1e-9);
+    }
+
+    @Test
+    void sweepGivesNoEventWhenTheCooldownWasRestarted() {
+        List<CooldownReadyEvent> heard = new ArrayList<>();
+        server.getPluginManager().registerEvents(new Listener() {
+            @EventHandler
+            public void on(CooldownReadyEvent event) {
+                heard.add(event);
+            }
+        }, MockBukkit.createMockPlugin());
+
+        service.start(player, "great_dig", 10);
+        now.addAndGet(5_000);
+        service.start(player, "great_dig", 10); // restarted before the end
+        now.addAndGet(6_000);
+        service.sweep(player);
+        assertEquals(0, heard.size());
+    }
+
+    @Test
     void blockedFiresAnEventWhileRecharging() {
         List<CooldownBlockedEvent> heard = new ArrayList<>();
         server.getPluginManager().registerEvents(new Listener() {
