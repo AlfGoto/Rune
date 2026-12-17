@@ -927,6 +927,8 @@ assets/rune/models/item/rune/respiration_3.json
 assets/rune/items/respiration.json
 assets/rune/models/item/rune/aqua_affinity.json
 assets/rune/items/aqua_affinity.json
+assets/rune/textures/item/rune/logo/worm_form.png
+assets/rune/textures/item/rune/logo/zap.png
 assets/rune/items/repair_kit.json
 assets/rune/models/item/repair_kit.json
 assets/rune/textures/item/repair_kit.png

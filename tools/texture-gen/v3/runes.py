@@ -193,6 +193,10 @@ RUNES = {
         '.....HXX', '....HXXD', '...XXXD.', '..XD....', '.XD.hx..', 'XD.hxx..', '.hxx..hx', '...hxx..']),
     'tunnel': ('Tunnel', 'epic', 3, 'dirt', 'flame', [
         'HHHHHHHX', 'HXXXXXXD', 'HX....XD', 'HX.hx.XD', 'HX.xd.XD', 'HX....XD', 'XXXXXXXD', 'DDDDDDDD']),
+    # Worm Form (#659): a pink worm curling out of dirt
+    'worm_form': ('Worm Form', 'epic', 4, {'P': 'f5b0b0', 'p': 'd98080', 'q': 'a85a62', 'D': '8b5a3c',
+                                           'd': '6b4329', 'e': '4a2e1c', '_shadow': '140a08'}, None, [
+        '...pPp..', '..pPPPq.', '..Pq....', '...Pp...', '....qP..', '...pPq..', 'DdDPqdDd', 'deddedde']),
     'great_dig': ('Great Dig', 'legendary', 3, 'dirt', 'sand', [
         '..HXXD..', '.HXXXXD.', 'HXXX..XD', 'HXX.hxXD', 'HX.hxxXD', 'HXXhxdXD', '.XXXXXD.', '..XXXD..']),
     # ---- Farming (Replant above is shared)
@@ -200,8 +204,10 @@ RUNES = {
         '.HXXXXD.', 'HX....XD', 'X......D', '........', '.h.h.h..', '.x.x.x..', '.x.x.x..', '.d.d.d..']),
     'bloom': ('Bloom', 'epic', 3, 'leaves_green', 'emerald', [
         '.x......', 'xhx..HX.', '.x.HXXD.', '..HXXD..', '....D..x', '....D.xh', '...DD..x', '........']),
-    'plow': ('Plow', 'uncommon', 4, 'dirt', 'wheat', [  # two furrows with sprouts
-        '........', '.HXXXXXD', '.DDDDDDD', '..hx....', '.HXXXXXD', '.DDDDDDD', '..hx....', '........']),
+    # Plow (#659, Design canvas 6E1ADY86Vh2drVrN1reBcr): a hoe over a grid of tilled squares
+    'plow': ('Plow', 'uncommon', 4, {'I': 'e8e8e8', 'i': 'a8a8a8', 'k': '6b6b6b', 'W': '9c7045', 'F': '9a6a43',
+                                     'f': '6e4a2c', 'd': '4a2e1a', '_shadow': '140d07'}, None, [
+        '.kIIIIi.', '.Ii...W.', '......W.', '.....W..', 'FFfFFfFF', 'ffdffdff', 'FFfFFfFF', 'ffdffdff']),
     'harvest_wave': ('Harvest Wave', 'legendary', 3, 'wheat', 'diamond', [
         '..hxxd..', '.h....d.', 'h..HX..d', 'x.HXXD.d', 'x..XDxxd', 'x...D..d', '.d....d.', '..dddd..']),
     # ---- General Player Runes (docs/player-runes.md); Swiftness and Double Jump move to Agility later
@@ -215,8 +221,10 @@ RUNES = {
         '........', 'HX..HX..', '.HX..HX.', '..XD..XD', '..XD..XD', '.XD..XD.', 'XD..XD..', '........']),
     'double_jump': ('Double Jump', 'epic', 1, 'feather', 'breeze', [
         '...HX...', '..HXXD..', '.HX..XD.', '...HX...', '..HXXD..', '.HX..XD.', '........', '.hxxxxd.']),
-    'ender_pocket': ('Ender Pocket', 'rare', 3, 'ender', 'diamond', [  # an ender chest with a latch
-        '........', '.HHHHHD.', 'HXXXXXXD', 'HXXhhXXD', 'HXXxxXXD', 'HXXXXXXD', '.DDDDDD.', '........']),
+    # Ender Pocket (#659): an ender chest with a green "+"
+    'ender_pocket': ('Ender Pocket', 'rare', 3, {'O': '5f8c84', 'o': '365a58', 'x': '203a3a', 'E': '7ff5c8',
+                                                 'e': '2fb08a', '_shadow': '05100f'}, None, [
+        '......e.', '.....eEe', 'OOOOO.e.', 'OoooOO..', 'OoEeooO.', 'OOOOOOO.', 'OoooooO.', 'OxxxxxO.']),
     # Armor Runes (D18): a spiky thorn burst
     'thorns': ('Thorns', 'rare', 3, 'leaves_green', 'iron', [
         'D..HX..D', '.D.HX.D.', '..DHXD..', 'HHHXXXXD', 'DDDXXXHH', '..DXHD..', '.D.XD.D.', 'D..XD..D']),
@@ -229,11 +237,18 @@ RUNES = {
     # Aqua Affinity (D18): a water drop
     'aqua_affinity': ('Aqua Affinity', 'uncommon', 1, 'diamond', 'iron', [
         '...HX...', '...HX...', '..HXXD..', '..HXXD..', '.HXXXXD.', 'HXXXXXXD', '.XXXXXD.', '..DDDD..']),
-    # Light Step (D27): a boot print with a green sprout
-    'light_step': ('Light Step', 'epic', 1, 'leaves_green', 'iron', [
-        '....hx..', '...hxxd.', '..HXXd..', '.HXX....', 'HXXXXXD.', 'HXXXXXXD', '.DDDDDD.', '........']),
-    'life_sight': ('Life Sight', 'uncommon', 4, 'redstone', 'diamond', [  # an eye with a red pupil
-        '........', '..HHHH..', '.HXXXXD.', 'HXXhhXXD', 'HXXxxXXD', '.DXXXXD.', '..DDDD..', '........']),
+    # Light Step (D27, #644): a feather over tilled farmland
+    'light_step': ('Light Step', 'epic', 1, {'W': 'ffffff', 'w': 'd8d8d8', 'g': 'a0a0a0', 'F': '9a6a43',
+                                             'f': '6e4a2c', 'd': '4a2e1a', '_shadow': '120b06'}, None, [
+        '......WW', '....wWWW', '...wWgW.', '..wWgw..', '..Wgw...', '.g......', 'FfFfFfFf', 'dfdfdfdf']),
+    # Zap (D27, #644): a forked electric arc from a copper armor stud
+    'zap': ('Zap', 'rare', 4, {'W': 'ffffff', 'L': 'a8e4ff', 'B': '4fb3ff', 'c': 'f0956a', 'C': 'c4603a',
+                              'D': '8a3d22', '_shadow': '101a24'}, None, [
+        '.W....W.', '..L..L..', '...BL...', '..WB....', '...LW...', '..BL....', '.cCB....', 'cCCD....']),
+    # Life Sight (#659): an eye over a red health bar
+    'life_sight': ('Life Sight', 'uncommon', 4, {'W': 'ffffff', 'w': 'c8c8c8', 'R': 'ff4040', 'r': 'b81c1c',
+                                                 'k': '3a0a0a', '_shadow': '140404'}, None, [
+        '..wwww..', '.wWrrWw.', 'wWrkkrWw', '.wWrrWw.', '..wwww..', '........', 'RRRRRRrk', 'rrrrrrkk']),
     # Repair Runes (design ticket #700): own colours in CUSTOM_LOGOS (a grey anvil + green sparkle; a cyan ring + gold hourglass)
     'mending': ('Mending', 'rare', 3, 'iron', None, [
         '...hG...', '..hGGq..', '..GGqq..', '...qq...', 'IIIIIIIi', '.kIIIik.', '...Ii...', '.IIIIIi.']),
@@ -251,10 +266,10 @@ MINING = ['efficiency', 'unbreaking', 'fortune', 'magnet', 'ore_sense', 'deepstr
 GENERAL = ['recharge']  # Tool Runes with no Job
 WOODCUTTING = ['leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
                'treefeller', 'boomerang', 'great_fell']
-EXCAVATION = ['prospector', 'dig_dash', 'tunnel', 'great_dig']
+EXCAVATION = ['prospector', 'dig_dash', 'tunnel', 'great_dig', 'worm_form']
 FARMING = ['replant', 'sweep', 'bloom', 'plow', 'harvest_wave']
 PLAYER = ['vitality', 'aegis', 'protection', 'swiftness', 'double_jump', 'growth', 'shrink', 'ender_pocket', 'life_sight']
-ARMOR = ['thorns', 'frost_walker', 'light_step', 'respiration', 'aqua_affinity']
+ARMOR = ['thorns', 'frost_walker', 'light_step', 'zap', 'respiration', 'aqua_affinity']
 
 
 def _ramp_key(prim, sec):
@@ -277,11 +292,15 @@ def logo(rid):
     if rid in CUSTOM_LOGOS:
         key, shade = CUSTOM_LOGOS[rid]
         key = {c: hx(v) for c, v in key.items()}
+        shadow = hx(shade)
+    elif isinstance(prim, dict):  # hand-picked colours from a validated Design canvas: {char: 'rrggbb', '_shadow': ...}
+        key = {k: hx(v) for k, v in prim.items() if k != '_shadow'}
+        shadow = hx(prim['_shadow'])
     else:
         key = _ramp_key(prim, sec)
+        shadow = darken(R(prim)[0], 0.35)
     p = Pix()
     filled = {(LX + x, LY + y) for y, r in enumerate(grid) for x, ch in enumerate(r) if ch != '.'}
-    shadow = hx(shade) if rid in CUSTOM_LOGOS else darken(R(prim)[0], 0.35)
     for x, y in filled:
         if (x + 1, y + 1) not in filled:
             p.set(x + 1, y + 1, shadow)
