@@ -88,6 +88,20 @@ runes:
     min-interval-seconds: 1
     radius: 8
     scan-cap: 3000
+  # Allay Digger (Allay Rune, shovel): one exposed natural shovel block within radius blocks per trip. Rank = cooldown:
+  # once every interval-seconds at Rank 1, then interval-step-seconds less each Rank (5 / 4 / 3 / 2 / 1 s).
+  # The shovel's own effects apply to that block (D37). scan-cap: most blocks in the sphere;
+  # slice-size: blocks checked per beat (every 4 ticks), so no tick scans thousands of blocks (D43).
+  allay_digger:
+    base: 1
+    per-rank: 1
+    max-rank: 5
+    interval-seconds: 5
+    interval-step-seconds: 1
+    min-interval-seconds: 1
+    radius: 8
+    scan-cap: 3000
+    slice-size: 400
   # Allay Gardener (Allay Rune, hoe): one trip = one young crop grown one stage, like bone meal (x0.25 XP when
   # harvested). Rank = cooldown, same numbers as Allay Harvester. scan-cap: most blocks scanned.
   allay_gardener:

@@ -197,7 +197,7 @@ Each finding: **what · where · why · proposal · effort · unblocks**.
   - the Job tabs are computed twice (`components/job-shell.tsx` counts with `getJobGearCounts`, `app/jobs/[id]/[tab]/page.tsx` with `getJobTools`). If they ever disagree, the shell links to a page that was never generated. Fix: one `jobTabs()` in `lib/data.ts`.
   - `wiki/README.md` says "static export", but `next.config.mjs` uses `output: "standalone"` with OpenNext on Cloudflare. Check that `/jobs/<id>/pickaxes` is in the build output.
   - S.
-- **Wiki icons (D41-28):** favicon + per-item icon in `opengraph-image.tsx` / `layout.tsx`. S.
+- **Wiki icons (D41-28) *(built)*:** favicon = Rune Codex (`wiki/app/icon.tsx`). Rune, gear and Component pages override it with `[id]/icon.tsx` (item sprite, 64px PNG = 4x, `image-rendering: pixelated`). The Repair Kit now has its own texture (#701), so it gets its own icon. S.
 
 ---
 

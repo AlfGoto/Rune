@@ -24,6 +24,7 @@
   "rune.item.bloom.desc": "Crops within {value} blocks grow +1 stage. Cooldown {cooldown} s",
   "rune.item.great_fell.desc": "Fells every tree within {value} blocks. Cooldown {cooldown} s",
   "rune.item.allay_gardener.desc": "The Allay grows a crop one stage every {seconds} s",
+  "rune.item.allay_digger.desc": "The Allay digs a block every {seconds} s",
   "rune.item.allay_harvester.desc": "The Allay harvests and replants a crop every {seconds} s",
   "rune.item.allay_forester.desc": "The Allay replants {value} sapling(s) after a fell",
   "rune.item.allay_miner.desc": "The Allay mines an ore every {seconds} s",

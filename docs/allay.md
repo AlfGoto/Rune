@@ -32,7 +32,7 @@ Code: `gameplay.allay.AllayService` (see `docs/architecture.md`). Numbers: `conf
 | Allay Miner ***(built)*** | Mining | One exposed ore per trip; Rank = cooldown 5 / 4 / 3 / 2 / 1 s; the pickaxe's effects apply |
 | Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds |
 | Allay Forester ***(built)*** | Woodcutting | Replants saplings from your inventory where you felled trees |
-| Allay Digger | Excavation | One natural shovel block per trip near where you dig; Rank = cooldown 5 → 1 s; the shovel's effects apply |
+| Allay Digger ***(built)*** | Excavation | One natural shovel block per trip near where you dig; Rank = cooldown 5 → 1 s; the shovel's effects apply |
 | Allay Harvester ***(built)*** | Farming | One mature crop per trip (replants with seeds from your inventory; none = no replant); Rank = cooldown 5 → 1 s; the hoe's effects apply |
 | Allay Gardener ***(built)*** | Farming | One crop grown one stage per trip (×0.25 XP); Rank = cooldown 5 → 1 s |
 
@@ -139,6 +139,16 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - Look: `allay_gardener` preset (happy villager particles on the crop, bone meal and Allay sounds). Holds bone meal.
 - Small decisions: Rare, radius 8, 5 Ranks (strong, D35: raise if weak).
 - **Missing:** its own item texture (shows the Ore Sense model, which stops at Rank III).
+
+## Allay Digger (D35)
+
+- Rare, shovel, Excavation. **One natural shovel block per trip. Rank = cooldown: 5 / 4 / 3 / 2 / 1 s** (same numbers and beat as Allay Miner). Config `runes.allay_digger` (`radius` 8, `scan-cap` 3000, `slice-size` 400).
+- **Scan spread over ticks (D43):** 400 blocks per beat (every 4 ticks), loaded chunks only; the trip starts when the sphere is done. Allay Miner still scans in one tick (follow-up).
+- Target: the nearest block within `radius` of the player that the shovel mines (`Tag.MINEABLE_SHOVEL`: dirt, grass, sand, gravel, clay, snow...), is **natural** (never placed, grown or fluid-made), touches air, and the shovel can harvest. **Never the block you stand on** (checked at the start and again when the Allay arrives).
+- It breaks it as `BreakCause.ALLAY`: **the shovel's effects apply** (area digging, Fortune, Smelt...), sneaking stops them. Full Job XP, Mastery, no durability, drops to your inventory.
+- Look: `allay_digger` preset in `EffectPresets` (block crumbs, poof, shovel sound). Holds an iron shovel.
+- Small decisions: Rare, radius 8, 5 Ranks (strong, D35: raise if weak). Around the player, not around the last dig (a timer, like Miner).
+- **Missing:** its own item texture (shows the Ore Sense model until the Allay Rune look is designed).
 
 ## Allay Guardian (D35)
 

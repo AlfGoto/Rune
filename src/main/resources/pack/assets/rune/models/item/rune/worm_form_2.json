@@ -2,7 +2,7 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "rune:item/rune/base/epic",
-    "layer1": "rune:item/rune/logo/dig_dash",
+    "layer1": "rune:item/rune/logo/worm_form",
     "layer2": "rune:item/rune/rank/2"
   }
 }
