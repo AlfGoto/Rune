@@ -919,6 +919,8 @@ assets/rune/items/protection.json
 assets/rune/textures/item/rune/logo/light_step.png
 assets/rune/models/item/rune/light_step.json
 assets/rune/items/light_step.json
+assets/rune/textures/item/rune/logo/worm_form.png
+assets/rune/textures/item/rune/logo/zap.png
 assets/rune/items/repair_kit.json
 assets/rune/models/item/repair_kit.json
 assets/rune/textures/item/repair_kit.png
