@@ -34,8 +34,7 @@ public final class RepairRunesModule implements RuneModule {
     }
 
     private static void register(RuneContext ctx, String id, Rarity rarity, boolean needsSeconds) {
-        // The repair is done by RepairRunes; the Rune only names the value. No logo yet: the model is the plain
-        // Rarity plate with the Rank, until Alfred makes the logo.
+        // The repair is done by RepairRunes; the Rune only names the value.
         RuneSpec spec = RuneSpec.configured(ctx, id).rarity(rarity).fits(GEAR);
         if (needsSeconds) {
             spec.describe("seconds");
