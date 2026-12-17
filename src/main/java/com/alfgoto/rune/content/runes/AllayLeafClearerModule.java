@@ -2,6 +2,7 @@ package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.content.jobs.CoreJobs;
 import com.alfgoto.rune.foundations.area.Shapes;
+import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.blocktracking.BlockTrackingModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
@@ -165,9 +166,9 @@ public final class AllayLeafClearerModule implements RuneModule {
             return dx * dx + dy * dy + dz * dz;
         }
 
-        /** A leaf nobody placed (the tracker tags every player-placed block). */
+        /** A leaf no player placed. Grown trees (tagged grown-*) count as natural, like in TreeScan. */
         private boolean isNaturalLeaf(Block block) {
-            return Tag.LEAVES.isTagged(block.getType()) && tracker.tags(block).isEmpty();
+            return Tag.LEAVES.isTagged(block.getType()) && !tracker.has(block, BlockTag.PLACED);
         }
     }
 }
