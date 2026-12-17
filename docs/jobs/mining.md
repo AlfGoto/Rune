@@ -69,7 +69,7 @@ A Custom ore (a note block on note 20 with its own texture). It drops raw tungst
 - **The chain** (D14). All are paper-based Rune items, so none can be placed:
   - **Raw tungsten** (Uncommon): a normal Mining drop, not a Find roll. Fortune follows `BlockOrigin.mayMultiply()` like any ore. The Smelt Rune does not turn it into an ingot (it works on vanilla materials).
   - **Tungsten ingot** (Rare): smelt raw tungsten in a furnace (10 s) or blast furnace (5 s), 0.7 XP. Numbers in `custom-blocks.tungsten_smelting`. Recipes take an exact raw tungsten stack, so plain paper never smelts.
-  - **Tungsten block** (Epic): 9 ingots in a 3×3 grid; 1 block → 9 ingots. Both recipes are unlocked at Mining level 1.
+  - **Tungsten block** (Epic): 9 ingots in a 3×3 grid; 1 block → 9 ingots. Both recipes are unlocked at Mining level 1. **It shows as a 3D cube** (item model with `minecraft:block/cube_all`) in the inventory, hand and on the ground, but **it cannot be placed** (paper base, no Custom Block slot used).
   - Textures: vanilla raw iron / iron ingot / iron block in the tungsten steel-blue ramp (`tools/texture-gen/v3/items.py`).
 
 ## Rune Caches from mining
