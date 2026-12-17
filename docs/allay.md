@@ -133,7 +133,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 
 ## Allay Gardener (D35)
 
-- Rare, hoe, Farming. **One young crop grown one stage per trip. Rank = cooldown: 5 / 4 / 3 / 2 / 1 s** (same numbers and beat as Allay Harvester). Config `runes.allay_gardener` (`radius` 8, `scan-cap` 3000). **Fits: hoe.**
+- Rare, hoe, Farming. **One young crop grown one stage per trip. Rank = cooldown: 5 / 4 / 3 / 2 / 1 s** (same numbers and beat as Allay Harvester). Config `runes.allay_gardener` (`radius` 8, `scan-cap` 3000, `slice-size` 400: the scan is spread over beats, D43). Works from anywhere in the hotbar (D35). **Fits: hoe.**
 - Target: the nearest crop below its last stage within `radius` of the player (wheat, carrots, potatoes, beetroots, nether wart, cocoa). Berry bushes and Custom Block crops are never touched. Needs a hoe with the Rune in the hotbar and an Allay.
 - Growth = `BloomModule.grow` (same as Bloom and Verdant Heart): one stage, tagged `grown-bonemeal`. **Harvesting it gives x0.25 XP** (`jobs.bonemeal-multiplier`, D37), never counts for Quests.
 - Look: `allay_gardener` preset (happy villager particles on the crop, bone meal and Allay sounds). Holds bone meal.

@@ -113,6 +113,7 @@ runes:
     min-interval-seconds: 1
     radius: 8
     scan-cap: 3000
+    slice-size: 400
   # Allay Forester (Allay Rune, axe): after a Felled Tree the Allay plants Rank saplings from your inventory:
   # one on each base log, then extra ones on free soil within spot-radius blocks (Rank 1 / 2 / 3 / 4).
   allay_forester:
