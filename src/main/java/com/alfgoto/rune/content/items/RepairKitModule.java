@@ -36,8 +36,7 @@ public final class RepairKitModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         ItemRegistry items = ctx.get(ItemRegistry.class);
-        // No texture yet: the generic test model (rune:test_rune) until repair_kit.png is made.
-        items.register(new RuneItem(RepairKitListener.KIT_ID, Rarity.RARE, Material.PAPER, "test_rune"));
+        items.register(new RuneItem(RepairKitListener.KIT_ID, Rarity.RARE, Material.PAPER, RepairKitListener.KIT_ID));
 
         ctx.get(RecipeBook.class).register(new CraftingRecipe(RepairKitListener.KIT_ID,
                 ctx.get(JobRegistry.class).registry().get("mining"), 1, RepairKitListener.KIT_ID, 2,

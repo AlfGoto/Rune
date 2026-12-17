@@ -120,6 +120,22 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 
 - Farming sockets: the Affinity and Specialist crop sockets were removed in 1.1 (D3, D4).
 
+## Runes: 1.1 logos (2026-12-16)
+Six logos from the validated Design canvas: https://claude.ai/artifact/6E1ADY86Vh2drVrN1reBcr (tickets #644, #659).
+
+| Rune | Logo |
+|---|---|
+| Zap | electric arc |
+| Light Step | feather |
+| Plow | hoe |
+| Worm Form | worm |
+| Ender Pocket | ender chest with a "+" |
+| Life Sight | eye over a health bar |
+
+- Zap and Worm Form had no own logo: Zap models had no logo layer, Worm Form used the Dig Dash logo. Both now use `logo/zap.png` and `logo/worm_form.png`.
+- Grids live in `tools/texture-gen/v3/runes.py`.
+- A logo can give **hand-picked colours** (a dict, with a `_shadow` key) instead of two material ramps.
+
 ## Rune Cache and Rune Codex (2026-11-22)
 - **Rune Cache** `rune_cache_<rarity>`: a sealed coffer (`caches.py`). Body wood + metal bands + a seal in the **Rarity's name colour** (white, green, aqua, magenta, gold): Common oak + cobblestone · Uncommon spruce + copper · Rare dark oak + gold · Epic obsidian + crying obsidian · Legendary netherite + gold, same animated sparkles as the Legendary stone.
 - **Rune Codex** `rune_codex`: the vanilla 26.1 book, indigo leather, gold corners, a glowing cyan rune on the cover.
@@ -202,6 +218,23 @@ Every Relic and Fused Relic (15) has an **animated texture** and **particles whi
 | Harvest Moon | wax on (gold sparks) |
 | Verdant Heart | happy villager |
 | Eden | happy villager + spore blossom air |
+
+## Repair Kit, Mending and Renewal (2026-12-16, design ticket #700)
+Canvas (validated by Alfred): https://claude.ai/artifact/PQaFRec2DMzDWgVV5gmtuG
+- **Repair Kit:** plain 16×16 item, a toolbox with an amber plate and a teal spark. Grid in `v3/items.py` (`repair_kit`).
+- **Mending** (Rare): grey anvil with a green sparkle. **Renewal** (Epic): cyan ring around a gold hourglass.
+- Both logos are 8×8 at x4..11 / y3..10 with a 1 px shadow below-right, like every Rune logo. **Their colours are exact hex values** (`CUSTOM_LOGOS` in `v3/runes.py`), not a material ramp: the canvas wins.
+- Same stone per Rarity, same Rank numerals as every other Rune.
+
+## God Emperor of Sand (shovel Relic, 2026-12-16)
+Texture of the shovel Relic (the item itself comes with its own ticket). Canvas validated by Alfred: https://claude.ai/artifact/FMA3MqX7uYPg2hcuPp3ap7 (design ticket #653).
+
+- File: `god_emperor_of_sand.png`, `minecraft:item/handheld`, built on the vanilla 26.1 `iron_shovel` (same outline, 45° handle).
+- Blade → sand ramp (4 shades). Handle → worm segments (a dark ring every 3 px along the diagonal). Dark outline `2a1a0e`.
+- Motif: round sandworm mouth on the blade (teeth ring, dark spice throat), orange spice collar and pommel. Still reads as a shovel.
+- Animation: 6 frames, `frametime: 5`, `interpolate: false`. One spice-orange glint pixel runs around the mouth.
+- Made by `tools/texture-gen/v3/god_emperor.py` (own module, hooked in `export_all.py`; the glint animation is not in `RELICS`).
+- Particles and Trait: with the Relic ticket.
 
 ## Tooling
 - **Pin the npm `minecraft-assets` version** (palettes are sampled from it): another version re-colours ~56 existing PNGs on export. Open: the version giving 0 drift on `main` is not pinned yet (no `package.json` in `tools/texture-gen`).

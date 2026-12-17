@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(HERE, 'v3'))
 import blueprints  # noqa: E402  (v3, needs no vanilla assets)
 if sys.argv[1:] not in (['blueprints'], ['blocks']):
     import gui  # noqa: E402  (v2 kit/pix: menus)
-    import tools, components, finds, items, runes, caches, icons, menus, relic_animations  # noqa: E402  (v3)
+    import tools, components, finds, items, runes, caches, icons, menus, relic_animations, god_emperor  # noqa: E402  (v3)
 
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', 'src', 'main', 'resources', 'pack'))
 PACK = os.path.join(ROOT, 'assets', 'rune')
@@ -247,6 +247,9 @@ def main():
             anim = relic_animations.frames_for(spec[0], still)   # Relics: strip + .mcmeta over the still
             if anim:
                 lines += save_frames(anim, 'item/' + spec[0], relic_animations.FRAMETIME, interpolate=False)
+    # God Emperor of Sand (v3 god_emperor.py): the still item files + the 6-frame glint strip (own animation, not in RELICS)
+    lines += item_files(god_emperor.FILE, god_emperor.build().im, 'minecraft:item/handheld')
+    lines += save_frames(god_emperor.frames(), 'item/' + god_emperor.FILE, god_emperor.FRAMETIME, interpolate=False)
     # components (generated)
     for key, (disp, rows, k) in components.COMPONENTS.items():
         lines += item_files(key, components.Pix().grid(rows, k).im, 'minecraft:item/generated')
