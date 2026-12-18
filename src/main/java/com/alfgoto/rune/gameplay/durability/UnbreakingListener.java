@@ -11,8 +11,8 @@ import org.bukkit.event.player.PlayerItemDamageEvent;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Lowers the durability a Rune Tool or Rune Armor piece loses when Unbreaking is installed (or a Trait gives it). It runs before the
- * Broken state check, which reads the lowered damage.
+ * Lowers the durability a Rune Tool or Rune Armor piece loses when Unbreaking is installed
+ * (or a Trait gives it). It runs before the Broken state check, which reads the lowered damage.
  */
 public final class UnbreakingListener implements Listener {
 

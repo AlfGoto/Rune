@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.durability;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
@@ -104,7 +105,7 @@ class UnbreakingTest {
         PlayerItemDamageEvent plain = new PlayerItemDamageEvent(player, tool(0), 20);
         server.getPluginManager().callEvent(plain);
         assertEquals(20, plain.getDamage());
-        assertTrue(!plain.isCancelled());
+        assertFalse(plain.isCancelled());
 
         PlayerItemDamageEvent unbreaking = new PlayerItemDamageEvent(player, tool(4), 20);
         server.getPluginManager().callEvent(unbreaking);
@@ -128,7 +129,7 @@ class UnbreakingTest {
         PlayerItemDamageEvent plain = new PlayerItemDamageEvent(player, armor(0), 20);
         server.getPluginManager().callEvent(plain);
         assertEquals(20, plain.getDamage());
-        assertTrue(!plain.isCancelled());
+        assertFalse(plain.isCancelled());
 
         PlayerItemDamageEvent unbreaking = new PlayerItemDamageEvent(player, armor(4), 20);
         server.getPluginManager().callEvent(unbreaking);
