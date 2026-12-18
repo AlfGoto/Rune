@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
+import com.alfgoto.rune.gameplay.items.ArmorKind;
+import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
@@ -79,7 +81,7 @@ class UnbreakingTest {
     @Test
     void theRuneHasTheDocsValues() {
         var unbreaking = runes.get("unbreaking");
-        assertEquals(Rarity.COMMON, unbreaking.item().rarity());
+        assertEquals(Rarity.UNCOMMON, unbreaking.item().rarity());
         assertEquals(25, unbreaking.effect().valueAt(1));
         assertEquals(100, unbreaking.effect().valueAt(4)); // Max Rank 4: -25% per Rank
         assertEquals(4, unbreaking.effect().values().maxRank().orElseThrow());
@@ -105,6 +107,30 @@ class UnbreakingTest {
         assertTrue(!plain.isCancelled());
 
         PlayerItemDamageEvent unbreaking = new PlayerItemDamageEvent(player, tool(4), 20);
+        server.getPluginManager().callEvent(unbreaking);
+        assertTrue(unbreaking.isCancelled()); // 100%: nothing is lost
+    }
+
+    private ItemStack armor(int rank) {
+        ItemStack piece = items.create(
+                items.register(RuneItem.armor("unbreaking_chest_" + rank, Rarity.LEGENDARY, "test_rune",
+                        ArmorSpec.of(ArmorKind.CHESTPLATE))),
+                1);
+        if (rank > 0) {
+            assertEquals(ToolLoadout.Result.INSTALLED, loadout.install(piece, runes.get("unbreaking"), rank));
+        }
+        return piece;
+    }
+
+    @Test
+    @SuppressWarnings("deprecation")
+    void armorLosesLessDurabilityWithUnbreaking() {
+        PlayerItemDamageEvent plain = new PlayerItemDamageEvent(player, armor(0), 20);
+        server.getPluginManager().callEvent(plain);
+        assertEquals(20, plain.getDamage());
+        assertTrue(!plain.isCancelled());
+
+        PlayerItemDamageEvent unbreaking = new PlayerItemDamageEvent(player, armor(4), 20);
         server.getPluginManager().callEvent(unbreaking);
         assertTrue(unbreaking.isCancelled()); // 100%: nothing is lost
     }

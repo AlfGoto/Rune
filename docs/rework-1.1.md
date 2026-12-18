@@ -195,7 +195,7 @@ Numbers are the line numbers of Alfred's list.
 |---|---|---|
 | Protection *(built: Max Rank 5, 4% per Rank, adds to the typed ones, one 80% cap per damage type)* | any armor piece | Common |
 | Fire / Blast / Projectile Protection *(built)* | any armor piece | Uncommon |
-| Unbreaking (existing, tools) | + every armor piece | Uncommon |
+| Unbreaking ***(built: tools + every armor piece, same numbers, Uncommon; `UnbreakingListener` also handles armor wear)*** | + every armor piece | Uncommon |
 | Respiration | helmet | Uncommon |
 | Aqua Affinity | helmet | Uncommon (on/off, 1 Rank) |
 | Soul Speed | boots | Uncommon |
