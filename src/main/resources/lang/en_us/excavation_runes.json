@@ -1,4 +1,5 @@
 {
+  "rune.item.allay_digger": "Rune of Allay Digger",
   "rune.item.great_dig": "Great Dig",
   "rune.item.great_dig.desc": "Digs a sphere of radius {value}. Cooldown {cooldown} s",
   "rune.item.prospector": "Prospector",

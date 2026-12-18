@@ -98,16 +98,18 @@ public final class BloomModule implements RuneModule {
                 })
                 .does(context -> {
                     Player player = context.player();
-                    for (Block crop : scan(
+                    List<Block> crops = scan(
                             player.getLocation().getBlock(),
                             (int) context.value(),
                             scanHeight,
                             scanMax,
                             stackMax,
-                            custom)) {
+                            custom);
+                    // Fired before the crops grow; the preset shows a few of them, never one burst per crop.
+                    announce(player, crops, context.value());
+                    for (Block crop : crops) {
                         grow(tracker, crop);
                     }
-                    announce(player);
                 });
     }
 
@@ -183,7 +185,7 @@ public final class BloomModule implements RuneModule {
         }
     }
 
-    private static void announce(Player player) {
-        EffectUsedEvent.fire(player, ID, player.getLocation(), List.of(), 0);
+    private static void announce(Player player, List<Block> crops, double radius) {
+        EffectUsedEvent.fire(player, ID, player.getLocation(), crops, radius);
     }
 }

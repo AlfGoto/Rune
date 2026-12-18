@@ -11,7 +11,7 @@ import org.bukkit.event.player.PlayerItemDamageEvent;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Lowers the durability a Rune Tool loses when Unbreaking is installed (or a Trait gives it). It runs before the
+ * Lowers the durability a Rune Tool or Rune Armor piece loses when Unbreaking is installed (or a Trait gives it). It runs before the
  * Broken state check, which reads the lowered damage.
  */
 public final class UnbreakingListener implements Listener {
@@ -29,7 +29,7 @@ public final class UnbreakingListener implements Listener {
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onItemDamage(PlayerItemDamageEvent event) {
         ItemStack tool = event.getItem();
-        if (items.of(tool).filter(item -> item.toolSpec().isPresent()).isEmpty()) {
+        if (items.of(tool).filter(item -> item.toolSpec().isPresent() || item.armorSpec().isPresent()).isEmpty()) {
             return;
         }
         double percent = Stacking.total(Unbreaking.ID, loadout.sources(tool, event.getPlayer()));

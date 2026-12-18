@@ -195,9 +195,9 @@ Numbers are the line numbers of Alfred's list.
 |---|---|---|
 | Protection *(built: Max Rank 5, 4% per Rank, adds to the typed ones, one 80% cap per damage type)* | any armor piece | Common |
 | Fire / Blast / Projectile Protection *(built)* | any armor piece | Uncommon |
-| Unbreaking (existing, tools) | + every armor piece | Uncommon |
 | Respiration ***(built: Max Rank 3, oxygen bonus attribute +1 per Rank, D46)*** | helmet | Uncommon |
 | Aqua Affinity ***(built: on/off, submerged mining speed attribute +0.8 = normal speed, D46)*** | helmet | Uncommon (on/off, 1 Rank) |
+| Unbreaking ***(built: tools + every armor piece, same numbers, Uncommon; `UnbreakingListener` also handles armor wear)*** | + every armor piece | Uncommon |
 | Soul Speed | boots | Uncommon |
 | Feather Falling *(built)* | boots | Rare |
 | Thorns | any armor piece | Rare ***(built: Max Rank 3, Rank = Thorns level, plain listener, D46)*** |
@@ -316,7 +316,7 @@ Numbers are the line numbers of Alfred's list.
 | Allay Miner ***(reworked, 2026-12-13)*** | Mining | **One exposed ore per trip** (nearest, touching air). **Rank = cooldown: 5 / 4 / 3 / 2 / 1 s.** The pickaxe's effects apply (D37) |
 | Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds (drops collected) |
 | Allay Forester | Woodcutting | Replants saplings from your inventory where you felled trees |
-| Allay Digger | Excavation | **One natural shovel block per trip** near where you dig. Rank = cooldown 5 → 1 s. The shovel's effects apply (D37) |
+| Allay Digger | Excavation | **One natural shovel block per trip** near where you dig. Rank = cooldown 5 → 1 s. The shovel's effects apply (D37) ***(built)*** |
 | Allay Harvester | Farming | **One mature crop per trip** (replants with your seeds). Rank = cooldown 5 → 1 s. The hoe's effects apply (D37) ***(built)*** |
 | Allay Gardener | Farming | **One crop grown one stage per trip** (bone meal rule: ×0.25 XP). Rank = cooldown 5 → 1 s |
 
@@ -368,7 +368,7 @@ Numbers are the line numbers of Alfred's list.
 - **24:** wiki: fix the 404 on the pickaxe and armor tabs of Job pages; the items in a Job's unlocks link to their page.
 - **28:** wiki icons: the default favicon is the Rune Codex; an item page uses that item as its icon.
 - **32:** a **"?" button on the Codex main page**: clicking it sends the player a clickable link to the wiki (rune-minecraft.com). An inventory cannot open a URL itself.
-- **18:** rule: **using a Rune must look cool.** Every Active Rune and every area effect has visible feedback (particles, sound, animation). The audit lists the Runes that lack it.
+- **18** *(built)*: rule: **using a Rune must look cool.** Every Active Rune and every area effect has visible feedback (particles, sound, animation). The audit lists the Runes that lack it.
 - **33:** rule: anything with visuals (menus, textures, effects that need art) gets a **design ticket before its implementation ticket**.
 - **35:** rule for future Job design: look for **cross-Job mechanics** (e.g. the Allay can fish with the Fishing Job; Multishot × Boomerang).
 - 🔜 **14:** sword Runes come with the sword Job.
