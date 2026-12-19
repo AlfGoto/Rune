@@ -1,0 +1,51 @@
+{
+  "capacity": 10,
+  "category": "standard",
+  "durability": 165,
+  "id": "storm_rare_helmet",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Rare Storm Helmet",
+  "protection": 2,
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "storm_uncommon_helmet",
+        "name": "Uncommon Storm Helmet",
+        "type": "item"
+      },
+      {
+        "count": 5,
+        "id": "diamond",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "MPM"
+    ]
+  },
+  "runeSlots": 3,
+  "slot": "helmet",
+  "toughness": 0,
+  "trait": {
+    "description": "10% chance of lightning on hit",
+    "id": "storm_helmet",
+    "name": "Storm helmet"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 11,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "storm_uncommon_helmet",
+      "name": "Uncommon Storm Helmet"
+    }
+  ],
+  "upgradesInto": []
+}

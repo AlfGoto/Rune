@@ -1,0 +1,46 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 80,
+  "id": "storm_common_chestplate",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Common Storm Chestplate",
+  "protection": 3,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 8,
+        "id": "copper_ingot",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "M M",
+      "MMM",
+      "MMM"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "chestplate",
+  "toughness": 0,
+  "trait": {
+    "description": "+6% melee damage",
+    "id": "storm_chestplate",
+    "name": "Storm chestplate"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 1,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "storm_uncommon_chestplate",
+      "name": "Uncommon Storm Chestplate"
+    }
+  ]
+}
