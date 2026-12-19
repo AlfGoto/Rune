@@ -46,6 +46,7 @@ public final class CodexModule implements RuneModule {
                 ctx.get(ItemRegistry.class),
                 ctx.get(RuneRegistry.class)));
         ctx.listen(new QuestsMenuRefresher());
+        ctx.listen(new RecipeViewListener(ctx.plugin()));
     }
 
     @Override

@@ -197,6 +197,57 @@ class CodexTest {
     }
 
     @Test
+    void clickingARecipeRowShowsItInAReadOnlyCraftingTableAndClosingReturnsToThePage() {
+        JobRegistry jobs = plugin.context().get(JobRegistry.class);
+        Job job = jobs.registry().all().iterator().next();
+        var items = plugin.context().get(ItemRegistry.class);
+        var icon = items.all().iterator().next();
+        var recipe = new com.alfgoto.rune.gameplay.crafting.CraftingRecipe(
+                "test_view",
+                job,
+                2,
+                icon.id(),
+                3,
+                List.of("SS", " S"),
+                java.util.Map.of('S', com.alfgoto.rune.gameplay.crafting.Ingredient.vanilla(Material.STICK)));
+        List<UnlockNode> nodes =
+                List.of(new UnlockNode(job, 2, List.of(new Unlock(Unlock.Kind.RECIPE, Component.text("Thing"), icon, recipe))));
+        CodexMenus menus = new CodexMenus(
+                jobs.registry(),
+                plugin.context().get(JobProgress.class),
+                plugin.context().get(PlayerCapacity.class),
+                plugin.context().get(QuestBook.class),
+                plugin.runeConfig(),
+                plugin.context().get(PlayerLoadout.class),
+                plugin.context().get(RuneRegistry.class),
+                items,
+                j -> nodes);
+        JobPageMenu page = (JobPageMenu) menus.jobPage(player, menus.main(player), job);
+        page.open(player);
+
+        click(JobPageMenu.ROW_SLOTS[0] + 1, ClickType.LEFT, InventoryAction.PICKUP_ALL);
+        RecipeView view = assertInstanceOf(RecipeView.class, player.getOpenInventory().getTopInventory().getHolder());
+        var inventory = view.getInventory();
+        assertEquals(Material.STICK, inventory.getItem(RecipeView.FIRST_GRID_SLOT).getType());
+        assertEquals(Material.STICK, inventory.getItem(RecipeView.FIRST_GRID_SLOT + 1).getType());
+        assertNull(inventory.getItem(RecipeView.FIRST_GRID_SLOT + 2));
+        assertNull(inventory.getItem(RecipeView.FIRST_GRID_SLOT + 3));
+        assertEquals(Material.STICK, inventory.getItem(RecipeView.FIRST_GRID_SLOT + 4).getType());
+        assertEquals(3, inventory.getItem(RecipeView.RESULT_SLOT).getAmount());
+
+        assertTrue(click(RecipeView.RESULT_SLOT, ClickType.SHIFT_LEFT, InventoryAction.MOVE_TO_OTHER_INVENTORY)
+                .isCancelled());
+        assertTrue(click(RecipeView.FIRST_GRID_SLOT, ClickType.NUMBER_KEY, InventoryAction.HOTBAR_SWAP)
+                .isCancelled());
+        assertNotNull(inventory.getItem(RecipeView.RESULT_SLOT));
+        assertNotNull(inventory.getItem(RecipeView.FIRST_GRID_SLOT));
+
+        player.closeInventory();
+        server.getScheduler().performOneTick();
+        assertSame(page, player.getOpenInventory().getTopInventory().getHolder());
+    }
+
+    @Test
     void everySlotOfAChapterButtonOpensItsPage() {
         Object[][] chapters = {
             {CodexMenus.JOBS_FIRST, JobsMenu.class},

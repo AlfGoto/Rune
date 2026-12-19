@@ -19,6 +19,7 @@ import com.alfgoto.rune.visuals.menu.MenuStrings;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.function.Consumer;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TranslatableComponent;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -28,7 +29,8 @@ import org.bukkit.inventory.ItemStack;
 
 /**
  * The Job page of the Rune Codex: one row per unlocked item (recipe or Blueprint, never a Milestone Cache), 4
- * rows per page, sorted by Job Level. Hovering a row shows its crafting grid. The rows come from
+ * rows per page, sorted by Job Level. Hovering a row shows the item's own tooltip plus its Job Level;
+ * clicking it opens the recipe ({@link RecipeView}). The rows come from
  * {@code JobUnlocks}, the same list as the Unlock Tree and the wiki.
  * Layout positions match {@code tools/texture-gen/v3/menus.py} ("Codex Job page").
  */
@@ -154,26 +156,27 @@ final class JobPageMenu extends Menu {
                 .text(46, y0 + 5, label(text, unlock), reached ? CodexMenus.INK : CodexMenus.INK_LIGHT,
                         MenuFont.NORMAL, Align.LEFT, 118);
 
-        Component title = CodexMenus.plain(Text.translatable(
-                        "rune.menu.job_page.row", "Lv %s \u00b7 %s", Component.text(row.level()), unlock.name())
+        ItemStack item = items.create(unlock.icon(), 1);
+        boolean hasRecipe = unlock.recipe() != null;
+        Component hint = CodexMenus.plain(Text.translatable(
+                        hasRecipe ? "rune.menu.job_page.hint" : "rune.menu.job_page.level",
+                        hasRecipe ? "Lv %s \u00b7 Click to see the recipe" : "Lv %s",
+                        Component.text(row.level()))
                 .color(reached ? NamedTextColor.GREEN : NamedTextColor.GRAY));
-        List<Component> lore = new ArrayList<>();
-        lore.add(CodexMenus.plain(Text.translatable(unlock.kind().lineKey(), unlock.kind().lineFallback(), unlock.name())
-                .color(NamedTextColor.GRAY)));
-        if (unlock.recipe() != null) {
-            lore.add(Component.empty());
-            lore.addAll(RecipeGrid.lines(unlock.recipe(), items));
-        }
-        Button rest = Button.invisible(title, lore, p -> {});
+        item.editMeta(meta -> {
+            List<Component> lore = meta.lore() == null ? new ArrayList<>() : new ArrayList<>(meta.lore());
+            lore.add(hint);
+            meta.lore(lore);
+        });
+        Consumer<Player> click = hasRecipe ? p -> new RecipeView(unlock.recipe(), items, this).open(p) : p -> {};
+        // The rest of the row shows the same tooltip over the drawn plaque and name, with no icon.
+        ItemStack blank = item.clone();
+        blank.editMeta(meta -> meta.setItemModel(Button.BLANK));
+        Button rest = new Button(blank, click);
         for (int col = 0; col < 9; col++) {
             set(first + col, rest);
         }
-        ItemStack item = items.create(unlock.icon(), 1);
-        item.editMeta(meta -> {
-            meta.displayName(title);
-            meta.lore(lore);
-        });
-        set(first + 1, new Button(item, p -> {}));
+        set(first + 1, new Button(item, click));
     }
 
     /** The unlocked item's name in the player's language, as plain text for the drawn row ("Blueprint: X" for a Blueprint). */

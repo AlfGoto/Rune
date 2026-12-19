@@ -20,11 +20,9 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'v3'))
 import blueprints  # noqa: E402  (v3, needs no vanilla assets)
 import bulwark, gale, storm, verdant  # noqa: E402  (v3 armor lines, need no vanilla assets)
-if sys.argv[1:] == ['glyphs']:
-    import icons, ingredient_glyphs  # noqa: E402  (v3 font glyphs, need no vanilla assets)
-elif sys.argv[1:] not in (['blueprints'], ['blocks'], ['armor']):
+if sys.argv[1:] not in (['blueprints'], ['blocks'], ['armor']):
     import gui  # noqa: E402  (v2 kit/pix: menus)
-    import tools, components, finds, items, runes, caches, icons, ingredient_glyphs, menus, relic_animations, god_emperor  # noqa: E402  (v3)
+    import tools, components, finds, items, runes, caches, icons, menus, relic_animations, god_emperor  # noqa: E402  (v3)
 
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', 'src', 'main', 'resources', 'pack'))
 PACK = os.path.join(ROOT, 'assets', 'rune')
@@ -135,22 +133,14 @@ def icon_files():
     one bitmap row each in the rune:glyphs font."""
     icons.strip().save(os.path.join(PACK, 'textures', 'font', 'rarity.png'))
     icons.job_strip().save(os.path.join(PACK, 'textures', 'font', 'jobs.png'))
-    ids = ingredient_glyphs.item_ids(PACK)
-    ingredient_glyphs.sheet(PACK, ids).save(os.path.join(PACK, 'textures', 'font', 'ingredients.png'))
-    listing = os.path.join(ROOT, '..', 'glyphs')
-    os.makedirs(listing, exist_ok=True)
-    with open(os.path.join(listing, 'ingredients.txt'), 'w') as f:
-        f.write('\n'.join(ids) + '\n')
     font = {"providers": [
         {"type": "bitmap", "file": "rune:font/placeholder.png", "height": 8, "ascent": 7, "chars": ["\ue0ff"]},
         {"type": "bitmap", "file": "rune:font/rarity.png", "height": 8, "ascent": 7, "chars": [icons.chars()]},
         {"type": "bitmap", "file": "rune:font/jobs.png", "height": 8, "ascent": 7, "chars": [icons.job_chars()]},
-        {"type": "bitmap", "file": "rune:font/ingredients.png", "height": 8, "ascent": 7,
-         "chars": ingredient_glyphs.chars(len(ids))},
     ]}
     write_json(os.path.join(PACK, 'font', 'glyphs.json'), font)
     return ['assets/rune/textures/font/rarity.png', 'assets/rune/textures/font/jobs.png',
-            'assets/rune/textures/font/ingredients.png', 'assets/rune/font/glyphs.json']
+            'assets/rune/font/glyphs.json']
 
 
 def menu_files():
@@ -263,10 +253,6 @@ def append_listed(lines):
 
 
 def main():
-    if sys.argv[1:] == ['glyphs']:   # only the font glyphs (no vanilla assets needed)
-        lines = icon_files()
-        print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
-        return
     if sys.argv[1:] == ['blueprints']:   # only the Blueprints (no vanilla assets needed)
         lines = blueprint_files()
         print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
