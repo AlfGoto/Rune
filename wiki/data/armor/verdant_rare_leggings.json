@@ -48,5 +48,10 @@
       "name": "Verdant Uncommon Leggings"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "verdant_epic_leggings",
+      "name": "Verdant Epic Leggings"
+    }
+  ]
 }
