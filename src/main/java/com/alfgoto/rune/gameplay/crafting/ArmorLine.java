@@ -59,6 +59,7 @@ public final class ArmorLine {
     private final Map<ArmorKind, int[]> defenses = new EnumMap<>(ArmorKind.class);
     private final Map<Rarity, Ingredient> materials = new EnumMap<>(Rarity.class);
     private final Map<Rarity, Integer> levels = new EnumMap<>(Rarity.class);
+    private Rarity highest = Rarity.LEGENDARY;
     private BiFunction<ArmorKind, Rarity, String> model = (kind, rarity) -> {
         throw new IllegalStateException("ArmorLine needs a model");
     };
@@ -126,6 +127,19 @@ public final class ArmorLine {
         return this;
     }
 
+    /**
+     * The highest Rarity this line has for now (default Legendary). A line built in steps (Common to Rare first)
+     * only declares materials, levels and Traits up to it; the later ticket just removes the call.
+     */
+    public ArmorLine upTo(Rarity highest) {
+        this.highest = Objects.requireNonNull(highest, "highest");
+        return this;
+    }
+
+    private List<Rarity> rarities() {
+        return List.of(RARITIES).subList(0, highest.ordinal() + 1);
+    }
+
     /** What {@link #register} made. */
     public record Built(List<RuneItem> pieces, List<CraftingRecipe> recipes) {}
 
@@ -136,7 +150,7 @@ public final class ArmorLine {
     public Built register(ItemRegistry items, RecipeBook book, RuneConfig config) {
         validate();
         Map<String, RuneItem> pieces = new LinkedHashMap<>();
-        for (Rarity rarity : RARITIES) {
+        for (Rarity rarity : rarities()) {
             for (ArmorKind kind : ArmorKind.values()) {
                 pieces.put(pieceId(line, rarity, kind), piece(rarity, kind, config));
             }
@@ -144,7 +158,7 @@ public final class ArmorLine {
         List<RuneItem> registered = new ArrayList<>();
         pieces.values().forEach(piece -> registered.add(items.register(piece)));
         List<CraftingRecipe> recipes = new ArrayList<>();
-        for (Rarity rarity : RARITIES) {
+        for (Rarity rarity : rarities()) {
             for (ArmorKind kind : ArmorKind.values()) {
                 recipes.add(book.register(recipe(rarity, kind)));
             }
@@ -158,7 +172,7 @@ public final class ArmorLine {
                 throw new IllegalStateException("Armor line '" + line + "' has no Trait for " + kind.id());
             }
         }
-        for (Rarity rarity : RARITIES) {
+        for (Rarity rarity : rarities()) {
             if (!materials.containsKey(rarity)) {
                 throw new IllegalStateException("Armor line '" + line + "' has no materials for " + rarity.id());
             }
