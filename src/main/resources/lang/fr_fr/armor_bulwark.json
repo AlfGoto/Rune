@@ -1,0 +1,18 @@
+{
+  "rune.item.bulwark_common_helmet": "Casque du Rempart",
+  "rune.item.bulwark_common_chestplate": "Plastron du Rempart",
+  "rune.item.bulwark_common_leggings": "Jambières du Rempart",
+  "rune.item.bulwark_common_boots": "Bottes du Rempart",
+  "rune.item.bulwark_uncommon_helmet": "Casque du Rempart renforcé",
+  "rune.item.bulwark_uncommon_chestplate": "Plastron du Rempart renforcé",
+  "rune.item.bulwark_uncommon_leggings": "Jambières du Rempart renforcées",
+  "rune.item.bulwark_uncommon_boots": "Bottes du Rempart renforcées",
+  "rune.item.bulwark_rare_helmet": "Casque du Rempart trempé",
+  "rune.item.bulwark_rare_chestplate": "Plastron du Rempart trempé",
+  "rune.item.bulwark_rare_leggings": "Jambières du Rempart trempées",
+  "rune.item.bulwark_rare_boots": "Bottes du Rempart trempées",
+  "rune.trait.bulwark_helmet": "{value} % de dégâts de projectiles en moins",
+  "rune.trait.bulwark_chestplate": "{value} % de dégâts en moins",
+  "rune.trait.bulwark_leggings": "Épines {value} : blesse les attaquants au corps à corps",
+  "rune.trait.bulwark_boots": "{value} % de résistance au recul"
+}

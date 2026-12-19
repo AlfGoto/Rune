@@ -1073,6 +1073,26 @@
           "id": "ironbound_pickaxe",
           "kind": "recipe",
           "name": "Ironbound Pickaxe"
+        },
+        {
+          "id": "bulwark_uncommon_helmet",
+          "kind": "recipe",
+          "name": "Reinforced Bulwark Helmet"
+        },
+        {
+          "id": "bulwark_uncommon_chestplate",
+          "kind": "recipe",
+          "name": "Reinforced Bulwark Chestplate"
+        },
+        {
+          "id": "bulwark_uncommon_leggings",
+          "kind": "recipe",
+          "name": "Reinforced Bulwark Leggings"
+        },
+        {
+          "id": "bulwark_uncommon_boots",
+          "kind": "recipe",
+          "name": "Reinforced Bulwark Boots"
         }
       ]
     },
@@ -1093,6 +1113,31 @@
           "id": "magnetite_pickaxe",
           "kind": "recipe",
           "name": "Magnetite Pickaxe"
+        }
+      ]
+    },
+    {
+      "level": 10,
+      "unlocks": [
+        {
+          "id": "bulwark_rare_helmet",
+          "kind": "recipe",
+          "name": "Tempered Bulwark Helmet"
+        },
+        {
+          "id": "bulwark_rare_chestplate",
+          "kind": "recipe",
+          "name": "Tempered Bulwark Chestplate"
+        },
+        {
+          "id": "bulwark_rare_leggings",
+          "kind": "recipe",
+          "name": "Tempered Bulwark Leggings"
+        },
+        {
+          "id": "bulwark_rare_boots",
+          "kind": "recipe",
+          "name": "Tempered Bulwark Boots"
         }
       ]
     },

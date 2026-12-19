@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.BiFunction;
+import java.util.function.Function;
 
 /**
  * One armor line (D7): 4 pieces (helmet, chestplate, leggings, boots) x 5 Rarities = 20 pieces, declared from one
@@ -60,6 +61,7 @@ public final class ArmorLine {
     private final Map<Rarity, Ingredient> materials = new EnumMap<>(Rarity.class);
     private final Map<Rarity, Integer> levels = new EnumMap<>(Rarity.class);
     private Rarity highest = Rarity.LEGENDARY;
+    private Function<Rarity, String> equipment = rarity -> null;
     private BiFunction<ArmorKind, Rarity, String> model = (kind, rarity) -> {
         throw new IllegalStateException("ArmorLine needs a model");
     };
@@ -131,6 +133,12 @@ public final class ArmorLine {
      * The highest Rarity this line has for now (default Legendary). A line built in steps (Common to Rare first)
      * only declares materials, levels and Traits up to it; the later ticket just removes the call.
      */
+    /** The worn-layer equipment asset of each Rarity (e.g. {@code rune:bulwark_common}); the default is the vanilla look. */
+    public ArmorLine equipment(Function<Rarity, String> equipment) {
+        this.equipment = Objects.requireNonNull(equipment, "equipment");
+        return this;
+    }
+
     public ArmorLine upTo(Rarity highest) {
         this.highest = Objects.requireNonNull(highest, "highest");
         return this;
