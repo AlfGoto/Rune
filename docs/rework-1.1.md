@@ -118,6 +118,7 @@ Numbers are the line numbers of Alfred's list.
 - **Unlock (Alfred, 2026-12-13): one Job per line**, even if its recipes use another Job's materials: **Bulwark → Mining, Storm → Woodcutting, Gale → Farming, Verdant → Excavation**.
   - **Common pieces are Starter Recipes** (known from the start: new players need armor).
   - Uncommon → Legendary unlock by that Job's Level (levels = small decision, like that Job's tools of the same Rarity). Legendary pieces need **no Blueprint**.
+  - ***(built: Bulwark Common to Rare, 12 pieces, Mining 5 / 10. Epic and Legendary still to do. See `docs/armor-lines.md`.)***
 
 ### D8. Four armor lines (Q7, 2026-12-12)
 | Line | Role | Effects (stronger with Rarity) | Materials |

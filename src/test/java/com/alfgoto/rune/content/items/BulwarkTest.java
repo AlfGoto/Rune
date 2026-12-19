@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
+import com.alfgoto.rune.content.runes.ThornsModule;
 import com.alfgoto.rune.gameplay.crafting.ArmorLine;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
@@ -73,6 +74,6 @@ class BulwarkTest {
         player.getInventory().setBoots(items.create(items.get(id(Rarity.RARE, ArmorKind.BOOTS)), 1));
         player.getInventory().setLeggings(items.create(items.get(id(Rarity.UNCOMMON, ArmorKind.LEGGINGS)), 1));
         assertEquals(30.0, effects.total(player, BulwarkModule.KNOCKBACK));
-        assertEquals(2.0, effects.total(player, "thorns"));
+        assertEquals(2.0, effects.total(player, ThornsModule.ID));
     }
 }
