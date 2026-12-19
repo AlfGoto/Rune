@@ -26,6 +26,8 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -51,6 +53,12 @@ public final class CodexMenus {
 
     static final int QUESTS_FIRST = 23;
     static final int RUNES_FIRST = 41;
+
+    /** The "?" button (the drawn red ribbon and seal): one slot, x 79, y 17. */
+    static final int HELP_SLOT = 4;
+
+    /** The wiki a click on the "?" button links to. */
+    static final String WIKI_URL = "https://rune-minecraft.com";
 
     static final TextColor INK = TextColor.color(74, 52, 30);
     static final TextColor INK_LIGHT = TextColor.color(110, 90, 60);
@@ -142,7 +150,26 @@ public final class CodexMenus {
         chapter(main, RUNES_FIRST,
                 Text.translatable("rune.menu.codex.runes", "Runes").color(NamedTextColor.LIGHT_PURPLE),
                 p -> runesPage(p, main).open(p));
+        main.set(HELP_SLOT, Button.invisible(
+                Text.translatable("rune.menu.codex.help", "Rune wiki").color(NamedTextColor.GOLD),
+                List.of(plain(Text.translatable("rune.menu.codex.help_hint", "Click for the link").color(NamedTextColor.GRAY))),
+                CodexMenus::sendWikiLink));
         return main;
+    }
+
+    /** Closes the menu and sends the clickable wiki link (an inventory cannot open a URL itself). */
+    static void sendWikiLink(Player player) {
+        player.closeInventory();
+        player.sendMessage(wikiLink());
+    }
+
+    /** The chat line: "Open the Rune wiki", underlined, clicking opens the wiki URL. */
+    static Component wikiLink() {
+        return Text.translatable("rune.menu.codex.help_link", "Open the Rune wiki")
+                .color(NamedTextColor.AQUA)
+                .decorate(TextDecoration.UNDERLINED)
+                .clickEvent(ClickEvent.openUrl(WIKI_URL))
+                .hoverEvent(HoverEvent.showText(Component.text(WIKI_URL, NamedTextColor.GRAY)));
     }
 
     /** The 8 slots of a chapter button, from its top-left slot. */
