@@ -1,0 +1,52 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 407,
+  "id": "bulwark_legendary_helmet",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Titan Bulwark Helmet",
+  "protection": 3,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "bulwark_epic_helmet",
+        "name": "Tungsten Bulwark Helmet",
+        "type": "item"
+      },
+      {
+        "count": 5,
+        "id": "crystallized_soul",
+        "name": "Crystallized Soul",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "MPM"
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "helmet",
+  "toughness": 3,
+  "trait": {
+    "description": "20% less projectile damage",
+    "id": "bulwark_helmet",
+    "name": "Bulwark helmet"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 22,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "bulwark_epic_helmet",
+      "name": "Tungsten Bulwark Helmet"
+    }
+  ],
+  "upgradesInto": []
+}

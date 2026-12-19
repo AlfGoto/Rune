@@ -1,0 +1,57 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 429,
+  "id": "bulwark_epic_boots",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Tungsten Bulwark Boots",
+  "protection": 3,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "bulwark_rare_boots",
+        "name": "Tempered Bulwark Boots",
+        "type": "item"
+      },
+      {
+        "count": 4,
+        "id": "tungsten_ingot",
+        "name": "Tungsten Ingot",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "M M"
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "boots",
+  "toughness": 2,
+  "trait": {
+    "description": "40% knockback resistance",
+    "id": "bulwark_boots",
+    "name": "Bulwark boots"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "bulwark_rare_boots",
+      "name": "Tempered Bulwark Boots"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "bulwark_legendary_boots",
+      "name": "Titan Bulwark Boots"
+    }
+  ]
+}
