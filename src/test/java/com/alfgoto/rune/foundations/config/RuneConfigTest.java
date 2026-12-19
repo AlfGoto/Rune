@@ -131,6 +131,8 @@ class RuneConfigTest {
                     5: common
                   epic-every: 5
                   legendary-every: 25
+                unlock-tree:
+                  max-level: 50
                 blueprints:
                   milestones:
                     mining:
@@ -296,6 +298,8 @@ class RuneConfigTest {
                     5: common
                   epic-every: 5
                   legendary-every: 25
+                unlock-tree:
+                  max-level: 50
                 blueprints:
                   milestones:
                     mining:
@@ -315,7 +319,7 @@ class RuneConfigTest {
     @Test
     void missingValuesLogAndFallBack() throws Exception {
         RuneConfig c = load("");
-        assertEquals(62, errors.size()); // 60 values + blueprints + structure-loot
+        assertEquals(63, errors.size()); // 61 values + blueprints + structure-loot
         assertTrue(errors.stream().anyMatch(e -> e.contains("vanilla-overrides.book-cache-rarity")));
         assertEquals(TraitConfig.defaults(), c.traits());
         assertEquals(5, c.playerCapacityBase());
@@ -461,6 +465,8 @@ class RuneConfigTest {
                     5: common
                   epic-every: 5
                   legendary-every: 25
+                unlock-tree:
+                  max-level: 50
                 blueprints:
                   milestones:
                     mining:

@@ -16,7 +16,9 @@ public enum MenuBackground {
     GEAR_2('\ue106'),
     GEAR_3('\ue107'),
     GEAR_4('\ue108'),
-    GEAR_5('\ue109');
+    GEAR_5('\ue109'),
+    /** The Codex Job page: an open Codex page with the Job header and 4 unlock rows. */
+    CODEX_JOB('\ue10a');
 
     /** Every background is a full 6-row chest window. */
     public static final int ROWS = 6;

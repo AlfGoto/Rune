@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.jobs;
 
+import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import java.util.Objects;
 import net.kyori.adventure.text.Component;
@@ -10,8 +11,14 @@ import net.kyori.adventure.text.Component;
  * @param kind recipe, Milestone Cache or Blueprint
  * @param name its name, translatable
  * @param icon the item the node icon shows
+ * @param recipe the crafting recipe it gives (a recipe, or a Blueprint's recipe), or {@code null} (a Cache has none)
  */
-public record Unlock(Kind kind, Component name, RuneItem icon) {
+public record Unlock(Kind kind, Component name, RuneItem icon, CraftingRecipe recipe) {
+
+    /** An unlock with no crafting recipe to show. */
+    public Unlock(Kind kind, Component name, RuneItem icon) {
+        this(kind, name, icon, null);
+    }
 
     /** The kinds of unlock, from the weakest to the strongest frame (task, goal, challenge). */
     public enum Kind {

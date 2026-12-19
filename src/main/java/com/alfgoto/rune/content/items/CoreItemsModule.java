@@ -47,8 +47,6 @@ public final class CoreItemsModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         ItemRegistry items = ctx.get(ItemRegistry.class);
-        // Uses the test model of the resource pack (assets/rune/items/test_rune.json).
-        items.register(new RuneItem("test_item", Rarity.COMMON, Material.PAPER, "test_rune"));
         // Common = stone Harvest Tier: it mines iron ore but gives no drops on diamond ore.
         // Shows the Flint Pickaxe texture so the pack can be checked in game.
         items.register(RuneItem.tool("test_pickaxe", Rarity.COMMON, ToolKind.PICKAXE, "flint_pickaxe", ToolSpec.DEFAULT));

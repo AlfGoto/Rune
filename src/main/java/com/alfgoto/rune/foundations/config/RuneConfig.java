@@ -37,6 +37,7 @@ public final class RuneConfig {
     public static final String REWARDS_RARITY_BOOST = "rewards.rarity-boost";
     public static final String REWARDS_ROLLS_BY_RARITY = "rewards.rolls-by-rarity";
     public static final String REWARDS_JOB_BIAS = "rewards.job-bias";
+    public static final String UNLOCK_TREE_MAX_LEVEL = "unlock-tree.max-level";
     public static final String BOOK_CACHE_RARITY = "vanilla-overrides.book-cache-rarity";
 
     /** One multiplier per Rarity. */
@@ -68,6 +69,7 @@ public final class RuneConfig {
     private final ToolConfig tools;
     private final ArmorConfig armor;
     private final SpeedRuneConfig speedRunes;
+    private int unlockTreeMaxLevel;
     private CacheConfig caches;
     private BlueprintConfig blueprints;
     private StructureLootConfig structureLoot;
@@ -204,6 +206,7 @@ public final class RuneConfig {
         loaded.logger = logger;
         loaded.runes = section.getConfigurationSection("runes");
         loaded.traitSection = section.getConfigurationSection("traits");
+        loaded.unlockTreeMaxLevel = readCount(section, logger, UNLOCK_TREE_MAX_LEVEL);
         loaded.caches = CacheConfig.load(section, logger);
         loaded.blueprints = BlueprintConfig.load(section, logger);
         loaded.structureLoot = StructureLootConfig.load(section, logger);
@@ -229,6 +232,11 @@ public final class RuneConfig {
     /** Rarity of the Rune Cache that replaces each enchanted book in loot, fishing and trades. */
     public Rarity bookCacheRarity() {
         return bookCacheRarity;
+    }
+
+    /** The last Job Level the Unlock Tree and the Job page check for unlocks ({@code unlock-tree.max-level}). */
+    public int unlockTreeMaxLevel() {
+        return unlockTreeMaxLevel;
     }
 
     /** Rune Cache drop chance and Milestone Cache table. */

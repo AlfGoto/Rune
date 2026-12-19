@@ -17,6 +17,7 @@ import com.alfgoto.rune.visuals.menu.MenuStrings;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.function.Consumer;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
@@ -165,7 +166,8 @@ final class JobsMenu extends Menu {
             meta.displayName(name);
             meta.lore(lore);
         });
-        fill(first, new Button(icon, p -> {}), Button.invisible(name, lore, p -> {}));
+        Consumer<Player> open = p -> menus.jobPage(p, this, job).open(p);
+        fill(first, new Button(icon, open), Button.invisible(name, lore, open));
     }
 
     private void lockedCard(MenuCanvas canvas, MenuStrings text, String jobId, int first, int x0, int y0, boolean top) {

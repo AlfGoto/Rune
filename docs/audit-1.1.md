@@ -162,7 +162,7 @@ Each finding: **what · where · why · proposal · effort · unblocks**.
 
 ### F16. "Test content" has no shared rule
 - **Done** (#573): shared test-content rule.
-- **What:** `Rune.isTest()` (prefix `test_`) exists for Runes only. The Rune pool filter is copied in `RuneReward` and `CacheReelModule`. Test items, test recipe (`test_item`, Mining 2), test Blueprint are registered like real ones.
+- **What:** `Rune.isTest()` (prefix `test_`) exists for Runes only. The Rune pool filter is copied in `RuneReward` and `CacheReelModule`. Test items are registered like real ones (`test_item`, its recipe and test Blueprint were removed 2026-12-19).
 - **Why:** D41-25 (test recipes in the recipe book), D23 (Transmutation never gives test Runes or Runes with no drop source).
 - **Proposal:** `TestContent.isTest(id)` for every registry, and `RuneRegistry.obtainable()` (no test, has a drop source). `RecipeBook` never discovers test recipes.
 - **Effort:** S. **Unblocks:** D23, D41-25.

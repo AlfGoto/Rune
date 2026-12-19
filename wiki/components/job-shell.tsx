@@ -80,6 +80,13 @@ export function JobShell({
                   </li>
                 ))}
               </ul>
+              <p className="mt-3 text-sm text-muted-foreground">
+                Every Job Level can give a Rune Cache, see{" "}
+                <Link href="/rune-caches" className="underline hover:text-foreground">
+                  Rune Caches
+                </Link>
+                .
+              </p>
             </section>
           )}
           {aside}

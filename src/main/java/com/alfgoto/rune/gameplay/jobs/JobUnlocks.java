@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.jobs;
 
 import com.alfgoto.rune.foundations.config.BlueprintConfig;
+import com.alfgoto.rune.foundations.registry.TestContent;
 import com.alfgoto.rune.gameplay.blueprints.Blueprint;
 import com.alfgoto.rune.gameplay.blueprints.Blueprints;
 import com.alfgoto.rune.gameplay.caches.Caches;
@@ -10,6 +11,7 @@ import com.alfgoto.rune.text.Rarity;
 import com.alfgoto.rune.text.Text;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -22,7 +24,9 @@ import net.kyori.adventure.text.Component;
  * Builds the nodes of one Job's line from its unlock data: recipes (by Job Level), Blueprint milestones
  * (config) and Milestone Caches. Plain data in, plain data out: no server needed.
  *
- * <p>The Codex Job page and the wiki show every node. The Unlock Tree shows {@link #forTree}.
+ * <p>Every Job gives Milestone Caches, so they are not a Job unlock: the Unlock Tree, the
+ * Codex Job page and the wiki Job pages ({@link #withoutCaches}) all drop them (D41-23). The wiki links to its
+ * Rune Caches page instead.
  */
 public final class JobUnlocks {
 
@@ -32,16 +36,19 @@ public final class JobUnlocks {
     private JobUnlocks() {}
 
     /**
-     * The nodes the Unlock Tree shows: a level with a recipe, a Blueprint or a non-Common Cache. A level that
-     * only has a Common Cache is hidden (D40 puts a Cache at every level).
+     * {@code nodes} with every Cache unlock dropped (any Rarity); a level left with nothing is dropped too. The
+     * Unlock Tree, the Codex Job page and the wiki all use it.
      */
-    public static List<UnlockNode> forTree(List<UnlockNode> nodes) {
-        return nodes.stream().filter(JobUnlocks::showsInTree).toList();
-    }
-
-    private static boolean showsInTree(UnlockNode node) {
-        return node.unlocks().stream()
-                .anyMatch(u -> u.kind() != Unlock.Kind.CACHE || u.icon().rarity() != Rarity.COMMON);
+    public static List<UnlockNode> withoutCaches(List<UnlockNode> nodes) {
+        List<UnlockNode> kept = new ArrayList<>();
+        for (UnlockNode node : nodes) {
+            List<Unlock> unlocks =
+                    node.unlocks().stream().filter(u -> u.kind() != Unlock.Kind.CACHE).toList();
+            if (!unlocks.isEmpty()) {
+                kept.add(unlocks.size() == node.unlocks().size() ? node : new UnlockNode(node.job(), node.level(), unlocks));
+            }
+        }
+        return kept;
     }
 
     /**
@@ -62,27 +69,40 @@ public final class JobUnlocks {
             IntFunction<Optional<Rarity>> cacheMilestone,
             Function<String, RuneItem> items,
             int maxLevel) {
+        Map<String, CraftingRecipe> blueprintRecipes = new HashMap<>();
+        for (CraftingRecipe recipe : recipes) {
+            if (recipe.blueprint()) {
+                blueprintRecipes.put(recipe.id(), recipe);
+            }
+        }
         Map<Integer, List<Unlock>> byLevel = new TreeMap<>();
         for (CraftingRecipe recipe : recipes) {
-            if (recipe.job().equals(job) && !recipe.blueprint() && recipe.level() >= FIRST_UNLOCK_LEVEL) {
+            if (recipe.job().equals(job)
+                    && !recipe.blueprint()
+                    && recipe.level() >= FIRST_UNLOCK_LEVEL
+                    && !TestContent.isTest(recipe.id())) {
                 RuneItem result = items.apply(recipe.result());
                 byLevel.computeIfAbsent(recipe.level(), l -> new ArrayList<>())
                         .add(new Unlock(
                                 Unlock.Kind.RECIPE,
                                 Component.translatable(result.translationKey(), result.fallbackName()),
-                                result));
+                                result,
+                                recipe));
             }
         }
         for (BlueprintConfig.Milestone milestone : blueprintMilestones) {
             Blueprint blueprint = milestone.job().equals(job.id())
                     ? blueprints.apply(milestone.blueprint()).orElse(null)
                     : null;
-            if (blueprint != null && milestone.level() >= FIRST_UNLOCK_LEVEL) {
+            if (blueprint != null
+                    && milestone.level() >= FIRST_UNLOCK_LEVEL
+                    && !TestContent.isTest(blueprint.id())) {
                 byLevel.computeIfAbsent(milestone.level(), l -> new ArrayList<>())
                         .add(new Unlock(
                                 Unlock.Kind.BLUEPRINT,
                                 Component.translatable(blueprint.translationKey(), blueprint.fallbackName()),
-                                items.apply(Blueprints.ITEM_ID)));
+                                items.apply(Blueprints.ITEM_ID),
+                                blueprintRecipes.get(blueprint.id())));
             }
         }
         for (int level = FIRST_UNLOCK_LEVEL; level <= maxLevel; level++) {

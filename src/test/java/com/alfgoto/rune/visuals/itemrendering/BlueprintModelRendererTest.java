@@ -35,9 +35,9 @@ class BlueprintModelRendererTest {
 
     @Test
     void blueprintIdGoesIntoCustomModelData() {
-        ItemStack stack = blueprints.create(blueprints.find("test_blueprint").orElseThrow());
+        ItemStack stack = blueprints.create(blueprints.find("elder_axe").orElseThrow());
         assertEquals(new NamespacedKey("rune", "blueprint"), stack.getItemMeta().getItemModel());
-        assertEquals(List.of("test_blueprint"), stack.getData(DataComponentTypes.CUSTOM_MODEL_DATA).strings());
+        assertEquals(List.of("elder_axe"), stack.getData(DataComponentTypes.CUSTOM_MODEL_DATA).strings());
     }
 
     @Test
