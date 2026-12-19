@@ -170,7 +170,7 @@ Numbers are the line numbers of Alfred's list.
 - One ore only (the existing deepslate one, note 20). No stone version.
 - Chain: ore → **raw tungsten** (drop) → smelt → **tungsten ingot** → 9 ingots = **tungsten block**.
 - The **block is an item only, not placeable for now** (no new Custom Block slot used: 4 of 5 stay free).
-- Used in the high Rarities of the **Bulwark** line (tank).
+- Used in the high Rarities of the **Bulwark** line (tank) and the Epic **Storm** line (damage, Mining material, D8 and D9; decided).
 - Replaces "test ore, no world generation" in `docs/jobs/mining.md` (Tungsten ore).
 
 ### D15. Rare materials in existing tools (Q13, 2026-12-12) ***(built for the axes)***
