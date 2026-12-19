@@ -4,13 +4,16 @@ import com.alfgoto.rune.content.jobs.CoreJobs;
 import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.foundations.triggers.ClickType;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
+import com.alfgoto.rune.foundations.triggers.Triggers;
 import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.effects.RankValues;
+import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsChangedEvent;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
@@ -76,6 +79,12 @@ public final class WormFormModule implements RuneModule {
 
     static final String ID = "worm_form";
 
+    /**
+     * The Trait effect id of the God Emperor of Sand Relic: Worm Form at the toggle Rank, built in. Its value is the
+     * Rank. The Relic has no installed Rune, so this module reads the click itself ({@link RelicClick}).
+     */
+    public static final String RELIC_ID = "worm_form_relic";
+
     private static final double HEAD_SIZE = 0.9;
     private static final double TAIL_SIZE = 0.5;
     /** Distance between two segment centers, as a part of their average size (they overlap a little). */
@@ -94,6 +103,7 @@ public final class WormFormModule implements RuneModule {
     private @Nullable CooldownService cooldowns;
     private @Nullable Numbers numbers;
     private @Nullable ActiveEffects activeEffects;
+    private @Nullable RuneContext context;
 
     /** A running Worm Form: its end task (none for the toggle Rank) and its worm. */
     private record Active(@Nullable BukkitTask task, Worm worm) {}
@@ -151,6 +161,12 @@ public final class WormFormModule implements RuneModule {
             this.hider = ctx.get(ToolHider.class);
             hider.activeWhen(ID, player -> active.containsKey(player.getUniqueId()));
             ctx.listen(new Ender());
+            this.context = ctx;
+            ctx.listen(new RelicClick());
+            // A right-click on a block must not path or till it when the Relic toggles Worm Form.
+            ctx.get(Triggers.class).addClickUse((player, tool) -> holdsRelic(player));
+            // The Relic has no Rune for the ToolHider to find: it hides the held Relic with its own rule.
+            hider.hideWhen((player, tool) -> active.containsKey(player.getUniqueId()) && holdsRelic(player));
             // Every tick: the head is exactly on the player, with no lag.
             ctx.get(Heartbeat.class).every(1, (player, effects) -> {
                 Active running = active.get(player.getUniqueId());
@@ -184,6 +200,9 @@ public final class WormFormModule implements RuneModule {
         this.activeEffects = ctx.get(ActiveEffects.class);
         return Effect.builder(ID, EffectTriggers.CLICK).does(context -> {
             Player player = context.player();
+            if (holdsRelic(player)) {
+                return; // the Relic's own click (RelicClick) handles it: never toggle twice
+            }
             boolean toggle = context.rank() >= numbers.toggleRank();
             if (active.containsKey(player.getUniqueId())) {
                 // Only the toggle Rank can be clicked while it runs (a timed one is blocked by its cooldown).
@@ -194,6 +213,28 @@ public final class WormFormModule implements RuneModule {
             }
             start(ctx, player, toggle ? 0 : context.value());
         });
+    }
+
+    /** Whether the held tool of {@code player} is the Relic (a Trait with Worm Form built in, not Broken). */
+    private boolean holdsRelic(Player player) {
+        return activeEffects != null && Stacking.total(RELIC_ID, activeEffects.tool(player)) > 0;
+    }
+
+    /** The God Emperor of Sand: a right-click toggles Worm Form (the toggle Rank, no duration). */
+    private final class RelicClick implements Listener {
+        @EventHandler
+        public void onClick(RuneClickEvent event) {
+            Player player = event.player();
+            if (event.click() != ClickType.RIGHT || numbers == null || context == null
+                    || cooldowns == null || !holdsRelic(player)) {
+                return;
+            }
+            if (active.containsKey(player.getUniqueId())) {
+                end(player);
+            } else if (!cooldowns.blocked(player, ID, event.item())) {
+                start(context, player, 0);
+            }
+        }
     }
 
     private void start(RuneContext ctx, Player player, double seconds) {
@@ -453,7 +494,8 @@ public final class WormFormModule implements RuneModule {
             if (running == null || running.task() != null || activeEffects == null) {
                 return;
             }
-            boolean held = activeEffects.tool(player).stream().anyMatch(source -> source.effectId().equals(ID));
+            boolean held = holdsRelic(player)
+                    || activeEffects.tool(player).stream().anyMatch(source -> source.effectId().equals(ID));
             if (!held) {
                 end(player);
             }

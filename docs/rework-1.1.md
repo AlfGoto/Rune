@@ -36,7 +36,7 @@ Numbers are the line numbers of Alfred's list.
 
 ### D. New Runes and Rune ideas
 - ✅ **3. Till Rune** (→ D26): tills a big area at once; Rank raises area and cooldown?
-- ✅ **5. Worm Form Rune** (→ D24, D25; was "Earthworm") (shovel, Epic, Active, 4 Ranks): player becomes 1 block tall, double speed (Player speed Runes apply), auto-step like horses. Duration 5 / 10 / 15 s, Rank 4 = toggle. 30 s cooldown after the effect ends. Invisible player + a brown block worm that follows them (D25). A Relic with the max effect built in? ***(partly built: the Rune, D25 built, no Relic yet)***
+- ✅ **5. Worm Form Rune** (→ D24, D25; was "Earthworm") (shovel, Epic, Active, 4 Ranks): player becomes 1 block tall, double speed (Player speed Runes apply), auto-step like horses. Duration 5 / 10 / 15 s, Rank 4 = toggle. 30 s cooldown after the effect ends. Invisible player + a brown block worm that follows them (D25). A Relic with the max effect built in: the God Emperor of Sand. ***(built)***
 - ✅ **6. No-trample Rune** (→ D27): Epic, 1 Capacity Cost, jumping on farmland never breaks crops. ***(built)***
 - ✅ **8. Boomerang on pickaxe and shovel too** (→ D20 ***(built)***), with Ranks for range (5 / 6 / 8 / 10, then +2 per Rank, no Max Rank). Never mines a block the tool could not harvest. Later: combo with Multishot (Archery).
 - ✅ **9. One Replant Rune** (→ D21) for trees and crops, taking saplings and seeds from the inventory (always the right ones).
@@ -239,7 +239,7 @@ Numbers are the line numbers of Alfred's list.
 - Inputs can be **any Rank**. The output gets the **lowest Rank of the 3 inputs** (capped at the result's Max Rank).
 - The result is **never one of the 3 input Runes**. Test Runes and Runes with no drop source are never a result.
 
-### D24. Worm Form and the God Emperor of Sand (Q20, 2026-12-12)
+### D24. Worm Form and the God Emperor of Sand (Q20, 2026-12-12) ***(built)***
 - The worm Rune is named **Worm Form** (FR: Forme de ver). Not "Excavator" (an Epic shovel already has that name) nor "Sandworm" (taken).
 - Shovel, **Epic**, Active, **Max Rank 4**: the player becomes **1 block tall**, moves **×2 faster** (multiplies with Player speed Runes such as Swiftness) and gets **auto-step** like a horse. Works anywhere.
 - Duration: Rank 1 = 5 s, 2 = 10 s, 3 = 15 s, **Rank 4 = infinite (toggle on/off)**. Cooldown **30 s, starting when the effect ends**.

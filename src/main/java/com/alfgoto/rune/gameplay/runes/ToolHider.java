@@ -4,8 +4,11 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout.Installed;
 import com.alfgoto.rune.gameplay.traits.CopperOxidation;
 import com.alfgoto.rune.text.Text;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.function.BiPredicate;
 import java.util.function.Predicate;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Player;
@@ -35,6 +38,7 @@ public final class ToolHider {
     private final ItemRegistry items;
     private final CopperOxidation copper;
     private final Map<String, Predicate<Player>> activeWhen = new HashMap<>();
+    private final List<BiPredicate<Player, ItemStack>> extraRules = new ArrayList<>();
 
     public ToolHider(Plugin plugin, ToolLoadout loadout, ItemRegistry items, CopperOxidation copper) {
         this.loadout = loadout;
@@ -47,10 +51,21 @@ public final class ToolHider {
         activeWhen.put(runeId, active);
     }
 
+    /**
+     * For a tool whose effect is a built-in Trait, not an installed Rune (the God Emperor of Sand): hides the held
+     * {@code stack} of {@code player} when the rule is true.
+     */
+    public void hideWhen(BiPredicate<Player, ItemStack> rule) {
+        extraRules.add(rule);
+    }
+
     /** Whether {@code stack}, held in the main hand by {@code player}, carries an active Rune that hides it. */
     boolean shouldHide(Player player, @Nullable ItemStack stack) {
         if (stack == null || stack.isEmpty() || !stack.hasItemMeta()) {
             return false;
+        }
+        if (extraRules.stream().anyMatch(rule -> rule.test(player, stack))) {
+            return true;
         }
         for (Installed installed : loadout.installed(stack)) {
             Predicate<Player> active = activeWhen.get(installed.rune().id());

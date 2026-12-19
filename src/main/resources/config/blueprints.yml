@@ -37,6 +37,9 @@ structure-loot:
   # Excavation Relics: desert pyramid chests, and Legendary Excavation Quests (docs/jobs/excavation.md)
   - {table: "minecraft:chests/desert_pyramid", item: sandworm, chance: 0.02, job: excavation, min-level: 25}
   - {table: "rune:quests/excavation", item: sandworm, chance: 0.01, job: excavation, min-level: 25}
+  # God Emperor of Sand (Excavation Relic, D24): desert pyramid chests (rarer than the Sandworm), Legendary Excavation Quests.
+  - {table: "minecraft:chests/desert_pyramid", item: god_emperor_of_sand, chance: 0.005, job: excavation, min-level: 25}
+  - {table: "rune:quests/excavation", item: god_emperor_of_sand, chance: 0.005, job: excavation, min-level: 25}
   - {table: "minecraft:chests/woodland_mansion", item: timberfall, chance: 0.01, job: woodcutting, min-level: 25}
   - {table: "minecraft:chests/woodland_mansion", item: evokers_hatchet, chance: 0.01, job: woodcutting, min-level: 25}
   - {table: "minecraft:chests/buried_treasure", item: motherroot, chance: 0.005, job: woodcutting, min-level: 25}

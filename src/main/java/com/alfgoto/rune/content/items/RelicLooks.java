@@ -54,6 +54,11 @@ final class RelicLooks {
     /** Sand grains trickling down. */
     static final RelicParticle[] SANDWORM = {SAND_DUST};
 
+    /** Sand grains falling, and a rare orange spark of spice. */
+    static final RelicParticle[] GOD_EMPEROR = {
+        SAND_DUST, RelicParticle.rare(Particle.WAX_ON, 3, 0.3)
+    };
+
     /** Purple light pulled into the crack, and sand falling out of it. */
     static final RelicParticle[] RIFT = {RelicParticle.of(Particle.REVERSE_PORTAL, 3), SAND_DUST};
 
