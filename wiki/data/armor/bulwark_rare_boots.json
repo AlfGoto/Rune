@@ -47,5 +47,10 @@
       "name": "Reinforced Bulwark Boots"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "bulwark_epic_boots",
+      "name": "Tungsten Bulwark Boots"
+    }
+  ]
 }

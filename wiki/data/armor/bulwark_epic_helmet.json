@@ -1,0 +1,57 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 363,
+  "id": "bulwark_epic_helmet",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Tungsten Bulwark Helmet",
+  "protection": 3,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "bulwark_rare_helmet",
+        "name": "Tempered Bulwark Helmet",
+        "type": "item"
+      },
+      {
+        "count": 5,
+        "id": "tungsten_ingot",
+        "name": "Tungsten Ingot",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "MPM"
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "helmet",
+  "toughness": 2,
+  "trait": {
+    "description": "16% less projectile damage",
+    "id": "bulwark_helmet",
+    "name": "Bulwark helmet"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "bulwark_rare_helmet",
+      "name": "Tempered Bulwark Helmet"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "bulwark_legendary_helmet",
+      "name": "Titan Bulwark Helmet"
+    }
+  ]
+}

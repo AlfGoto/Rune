@@ -48,5 +48,10 @@
       "name": "Reinforced Bulwark Chestplate"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "bulwark_epic_chestplate",
+      "name": "Tungsten Bulwark Chestplate"
+    }
+  ]
 }

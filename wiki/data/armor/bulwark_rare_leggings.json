@@ -48,5 +48,10 @@
       "name": "Reinforced Bulwark Leggings"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "bulwark_epic_leggings",
+      "name": "Tungsten Bulwark Leggings"
+    }
+  ]
 }

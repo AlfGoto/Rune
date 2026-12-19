@@ -1,0 +1,58 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 528,
+  "id": "bulwark_epic_chestplate",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Tungsten Bulwark Chestplate",
+  "protection": 8,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "bulwark_rare_chestplate",
+        "name": "Tempered Bulwark Chestplate",
+        "type": "item"
+      },
+      {
+        "count": 8,
+        "id": "tungsten_ingot",
+        "name": "Tungsten Ingot",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "MMM",
+      "MMM"
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "chestplate",
+  "toughness": 2,
+  "trait": {
+    "description": "16% less damage",
+    "id": "bulwark_chestplate",
+    "name": "Bulwark chestplate"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "bulwark_rare_chestplate",
+      "name": "Tempered Bulwark Chestplate"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "bulwark_legendary_chestplate",
+      "name": "Titan Bulwark Chestplate"
+    }
+  ]
+}

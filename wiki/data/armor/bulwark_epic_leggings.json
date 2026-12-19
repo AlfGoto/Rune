@@ -1,0 +1,58 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 495,
+  "id": "bulwark_epic_leggings",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Tungsten Bulwark Leggings",
+  "protection": 6,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "bulwark_rare_leggings",
+        "name": "Tempered Bulwark Leggings",
+        "type": "item"
+      },
+      {
+        "count": 7,
+        "id": "tungsten_ingot",
+        "name": "Tungsten Ingot",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "MPM",
+      "M M"
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "leggings",
+  "toughness": 2,
+  "trait": {
+    "description": "Thorns 4: hurts melee attackers",
+    "id": "bulwark_leggings",
+    "name": "Bulwark leggings"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "bulwark_rare_leggings",
+      "name": "Tempered Bulwark Leggings"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "bulwark_legendary_leggings",
+      "name": "Titan Bulwark Leggings"
+    }
+  ]
+}
