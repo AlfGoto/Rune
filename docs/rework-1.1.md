@@ -59,10 +59,10 @@ Numbers are the line numbers of Alfred's list.
 ### H. Fixes and polish
 - ✅ **20. Multiplying effects (Fortune, Cornucopia Hoe) never on player-placed blocks.** → D39
 - ✅ **22. Missing textures**: Repair Kit, Mending Rune, Renewal Rune.
-- ✅ **23. Codex Job tab**: click a Job in the Codex → a page with its unlocks (the advancement Unlock Tree is not enough). Crafting recipe on hover, only if easy.
+- ✅ **23. Codex Job tab**: click a Job in the Codex → a page with its unlocks (the advancement Unlock Tree is not enough). Crafting recipe on hover, only if easy. ***(built, D41-23; one row per item, hover = the item's own tooltip, click = the recipe in a read-only crafting table window; no Caches in the Codex, the Unlock Tree or the wiki Job pages: every Job gives them, the wiki links to Rune Caches)***
 - ✅ **24. Wiki**: 404 on the pickaxe and armor tabs of Jobs; make unlocks clickable (link to the tool page).
 - ✅ **25. Test items still show in the recipe book.**
-- ✅ **26. Every Quest gives a Cache; Job advancements (Milestone Caches) more often.**
+- ✅ **26. Every Quest gives a Cache; Job advancements (Milestone Caches) more often.** *(The Unlock Tree part is dropped: no Caches there, see item 23.)*
 - ✅ **27. How does Quest refresh work?** (question, answer below)
 - ✅ **28. Wiki icons**: favicon = Codex, item pages use the item as icon.
 - ✅ **29. Broken shows on the first line** of the tooltip.
@@ -366,7 +366,7 @@ Numbers are the line numbers of Alfred's list.
   - **"Has a drop source" = "not a test Rune"** today: every other Rune is in the Cache and Quest pools by Rarity. `RuneRegistry.obtainable()` is the one place to change if a Rune without a drop source appears.
   - **Test armor** (`test_helmet`, `test_chestplate`, `test_leggings`, `test_boots`; Common) exists only to test armor Runes. Hidden like every `test_` id.
 - **22** *(built)*: textures for the **Repair Kit**, **Mending** and **Renewal** Runes, made with Claude Design (the usual flow), with the other 1.1 textures.
-- **23:** clicking a Job in the Codex opens a **Job page** listing what each Job Level unlocks (recipes, Blueprints, Caches). The crafting recipe on hover only if easy. Needs a **design ticket** first (Drawn menu). The advancement Unlock Tree stays.
+- **23** *(built; Alfred's decision 2026-12-19)*: clicking a Job in the Codex opens a **Job page** with **one row per unlocked item** (recipe or Blueprint) and its Job Level, sorted by level. **Hover = the item's real tooltip** (name, Rarity, stats) plus one line "Lv N · Click to see the recipe". **Click = the recipe in a read-only vanilla crafting table window** (`RecipeView`, `InventoryType.WORKBENCH`): real ingredients (vanilla and Rune items) in the 3×3 grid, the result with its amount in the result slot; every click and drag is cancelled by `MenuListener`; Esc / E reopens the Job page on the same page (`RecipeViewListener`). Blueprint rows show the Blueprint's recipe the same way. (Replaces the text grid of glyphs, deleted.) **No Milestone Caches** in the Job page **nor in the Unlock Tree** (any Rarity); nor in the wiki Job pages (they link to Rune Caches). Needs a **design ticket** first (Drawn menu). The advancement Unlock Tree stays.
 - **24:** wiki: fix the 404 on the pickaxe and armor tabs of Job pages; the items in a Job's unlocks link to their page.
 - **28:** wiki icons: the default favicon is the Rune Codex; an item page uses that item as its icon.
 - **32:** a **"?" button on the Codex main page**: clicking it sends the player a clickable link to the wiki (rune-minecraft.com). An inventory cannot open a URL itself.

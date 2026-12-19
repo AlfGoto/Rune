@@ -22,8 +22,8 @@ import java.util.Set;
 import org.bukkit.Material;
 
 /**
- * Registers the Blueprint item and one test Blueprint (4 stone → Test Item). The real Blueprints (Briseroc,
- * Elder Axe…) come with the content tickets of their gear.
+ * Registers the Blueprint item and the Blueprints of the gear in this module. The other Blueprints (Briseroc…)
+ * come with the content tickets of their gear.
  */
 @AutoService(RuneModule.class)
 public final class CoreBlueprintsModule implements RuneModule {
@@ -37,18 +37,9 @@ public final class CoreBlueprintsModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         // Model "blueprint": paper + an ink drawing of the item, picked from the Blueprint id
-        // (BlueprintModelRenderer, tools/texture-gen/v3/blueprints.py). test_blueprint shows the plain paper.
+        // (BlueprintModelRenderer, tools/texture-gen/v3/blueprints.py).
         ctx.get(ItemRegistry.class)
                 .register(new RuneItem(Blueprints.ITEM_ID, Rarity.LEGENDARY, Material.NAME_TAG, "blueprint"));
-        ctx.get(RecipeBook.class)
-                .register(CraftingRecipe.blueprint(
-                        "test_blueprint",
-                        ctx.get(JobRegistry.class).registry().get("mining"),
-                        "test_item",
-                        1,
-                        List.of("SS", "SS"),
-                        Map.of('S', Ingredient.vanilla(Material.STONE))));
-        ctx.get(Blueprints.class).register(new Blueprint("test_blueprint"));
 
         // Elder Axe: Heartwood Axe + Legendary Core + 2 beacons + 2 netherite blocks + creaking heart. Its Blueprint is
         // given at Woodcutting Level 22 (config blueprints.milestones).

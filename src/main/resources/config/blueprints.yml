@@ -67,6 +67,3 @@ structure-loot:
   - {table: "minecraft:chests/village/village_tannery", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
   - {table: "minecraft:chests/village/village_temple", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
   - {table: "minecraft:chests/village/village_armorer", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
-  # Test entries: no vanilla chest uses this key, so only /rune debug loot-chest rune:test_chest gives them.
-  - {table: "rune:test_chest", item: test_item, chance: 1.0, job: mining, min-level: 25}
-  - {table: "rune:test_chest", blueprint: test_blueprint, chance: 1.0, job: mining, min-level: 25}

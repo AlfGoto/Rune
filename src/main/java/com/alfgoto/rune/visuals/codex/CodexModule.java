@@ -2,11 +2,15 @@ package com.alfgoto.rune.visuals.codex;
 
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.gameplay.crafting.CraftingModule;
+import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.items.Codex;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
+import com.alfgoto.rune.gameplay.jobs.JobUnlockSource;
+import com.alfgoto.rune.gameplay.jobs.JobUnlocksModule;
 import com.alfgoto.rune.gameplay.jobs.JobsModule;
 import com.alfgoto.rune.gameplay.quests.QuestBook;
 import com.alfgoto.rune.gameplay.quests.QuestsModule;
@@ -25,6 +29,8 @@ public final class CodexModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
+        ItemRegistry itemRegistry = ctx.get(ItemRegistry.class);
+        JobUnlockSource unlocks = ctx.get(JobUnlockSource.class);
         CodexMenus menus = new CodexMenus(
                 ctx.get(JobRegistry.class).registry(),
                 ctx.get(JobProgress.class),
@@ -33,7 +39,9 @@ public final class CodexModule implements RuneModule {
                 ctx.config(),
                 ctx.get(PlayerLoadout.class),
                 ctx.get(RuneRegistry.class),
-                ctx.get(ItemRegistry.class));
+                itemRegistry,
+                unlocks::of,
+                ctx.get(RecipeBook.class)::forResult);
         ctx.listen(new CodexClickListener(ctx.plugin(), ctx.get(Codex.class), menus));
         ctx.listen(new GearLoadoutListener(
                 ctx.plugin(),
@@ -41,10 +49,12 @@ public final class CodexModule implements RuneModule {
                 ctx.get(ItemRegistry.class),
                 ctx.get(RuneRegistry.class)));
         ctx.listen(new QuestsMenuRefresher());
+        ctx.listen(new RecipeViewListener(ctx.plugin()));
     }
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, JobsModule.class, QuestsModule.class, RunesModule.class, MenuModule.class);
+        return Set.of(ItemsModule.class, JobsModule.class, QuestsModule.class, RunesModule.class, MenuModule.class,
+                JobUnlocksModule.class, CraftingModule.class);
     }
 }
