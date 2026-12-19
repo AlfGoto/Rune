@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { JobIcon } from "@/components/job-icon";
-import { JOB_TOOL, getJobArmor, getJobGearCounts, getJobQuests, getJobRunes, getJobUnlockRows, type JobDetail } from "@/lib/data";
+import { JOB_TOOL, getJobArmor, getJobRunes, getJobTools, getJobUnlockRows, jobTabs, type JobDetail } from "@/lib/data";
 
 function plural(n: number, one: string, many = `${one}s`) {
   return `${n} ${n === 1 ? one : many}`;
@@ -24,7 +24,8 @@ export function JobShell({
   children: ReactNode;
 }) {
   const runes = getJobRunes(job.id);
-  const { tools, armor } = getJobGearCounts(job.id);
+  const tools = getJobTools(job.id).length;
+  const armor = getJobArmor(job.id).length;
   const tool = JOB_TOOL[job.id];
   const counts = [
     plural(runes.length, "Rune"),
@@ -32,14 +33,7 @@ export function JobShell({
     armor > 0 ? plural(armor, "armor piece") : null,
   ].filter(Boolean);
 
-  const tabs: { id: JobTab; label: string; href: string }[] = [{ id: "runes", label: "Runes", href: `/jobs/${job.id}` }];
-  if (tool && tools > 0) {
-    const label = tool.plural.charAt(0).toUpperCase() + tool.plural.slice(1);
-    tabs.push({ id: tool.plural, label, href: `/jobs/${job.id}/${tool.plural}` });
-  }
-  if (getJobArmor(job.id).length > 0) tabs.push({ id: "armor", label: "Armor", href: `/jobs/${job.id}/armor` });
-  if (getJobQuests(job.id)) tabs.push({ id: "quests", label: "Quests", href: `/jobs/${job.id}/quests` });
-  if (job.blockXp) tabs.push({ id: "xp", label: "XP per block", href: `/jobs/${job.id}/xp` });
+  const tabs = jobTabs(job.id);
 
   const unlocks = getJobUnlockRows(job.id);
 
