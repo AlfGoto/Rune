@@ -48,5 +48,10 @@
       "name": "Uncommon Storm Leggings"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "storm_epic_leggings",
+      "name": "Epic Storm Leggings"
+    }
+  ]
 }

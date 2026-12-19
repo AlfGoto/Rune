@@ -1,7 +1,6 @@
 package com.alfgoto.rune.content.items;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
@@ -15,7 +14,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 
-/** The Storm line: Common to Rare only (12 pieces), Traits worth the config numbers. */
+/** The Storm line: all 5 Rarities (20 pieces), Traits worth the config numbers, rare materials at the top. */
 class StormArmorLineTest {
 
     private RunePlugin plugin;
@@ -32,14 +31,13 @@ class StormArmorLineTest {
     }
 
     @Test
-    void twelvePiecesExistAndEpicDoesNot() {
+    void twentyPiecesExist() {
         ItemRegistry items = plugin.context().get(ItemRegistry.class);
-        for (Rarity rarity : new Rarity[] {Rarity.COMMON, Rarity.UNCOMMON, Rarity.RARE}) {
+        for (Rarity rarity : Rarity.values()) {
             for (ArmorKind kind : ArmorKind.values()) {
                 assertEquals(rarity, items.get(ArmorLine.pieceId("storm", rarity, kind)).rarity());
             }
         }
-        assertTrue(items.find(ArmorLine.pieceId("storm", Rarity.EPIC, ArmorKind.HELMET)).isEmpty());
     }
 
     @Test
@@ -66,6 +64,22 @@ class StormArmorLineTest {
         assertEquals(11, rare.level());
         assertTrue(rare.ingredients().values().stream()
                 .anyMatch(i -> i.isRune() && i.itemId().equals("storm_uncommon_boots")));
-        assertFalse(book.find(ArmorLine.pieceId("storm", Rarity.EPIC, ArmorKind.BOOTS)).isPresent());
+    }
+
+    @Test
+    void epicAndLegendaryUseTheRareMaterialsAndUpgradeTheRarePiece() {
+        RecipeBook book = plugin.context().get(RecipeBook.class);
+        var epic = book.find(ArmorLine.pieceId("storm", Rarity.EPIC, ArmorKind.CHESTPLATE)).orElseThrow();
+        assertEquals(18, epic.level());
+        assertTrue(epic.ingredients().values().stream()
+                .anyMatch(i -> i.isRune() && i.itemId().equals("storm_rare_chestplate")));
+        assertTrue(epic.ingredients().values().stream()
+                .anyMatch(i -> i.isRune() && i.itemId().equals("tungsten_ingot")));
+        var legendary = book.find(ArmorLine.pieceId("storm", Rarity.LEGENDARY, ArmorKind.HELMET)).orElseThrow();
+        assertEquals(25, legendary.level());
+        assertTrue(legendary.ingredients().values().stream()
+                .anyMatch(i -> i.isRune() && i.itemId().equals("storm_epic_helmet")));
+        assertTrue(legendary.ingredients().values().stream()
+                .anyMatch(i -> i.isRune() && i.itemId().equals("golden_log")));
     }
 }

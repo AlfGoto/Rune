@@ -1,0 +1,52 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 407,
+  "id": "storm_legendary_helmet",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Legendary Storm Helmet",
+  "protection": 3,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 5,
+        "id": "golden_log",
+        "name": "Golden Log",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "storm_epic_helmet",
+        "name": "Epic Storm Helmet",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "MPM"
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "helmet",
+  "toughness": 3,
+  "trait": {
+    "description": "20% chance of lightning on hit",
+    "id": "storm_helmet",
+    "name": "Storm helmet"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 25,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "storm_epic_helmet",
+      "name": "Epic Storm Helmet"
+    }
+  ],
+  "upgradesInto": []
+}

@@ -40,6 +40,22 @@
       "name": "Tungsten Bulwark Leggings"
     },
     {
+      "id": "storm_epic_boots",
+      "name": "Epic Storm Boots"
+    },
+    {
+      "id": "storm_epic_chestplate",
+      "name": "Epic Storm Chestplate"
+    },
+    {
+      "id": "storm_epic_helmet",
+      "name": "Epic Storm Helmet"
+    },
+    {
+      "id": "storm_epic_leggings",
+      "name": "Epic Storm Leggings"
+    },
+    {
       "id": "tungsten_block",
       "name": "Tungsten Block"
     }

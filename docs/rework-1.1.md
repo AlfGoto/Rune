@@ -125,10 +125,10 @@ Numbers are the line numbers of Alfred's list.
 |---|---|---|---|
 | **Bulwark** | Tank | Protection, knockback resistance, thorns | Mining + Excavation |
 | **Gale** | Movement | Speed, jump, no fall damage | Woodcutting + Farming |
-| **Storm** | Damage | Harder hits, lightning on hit *(built: Common to Rare; Epic and Legendary later)* | Mining + Woodcutting |
+| **Storm** | Damage | Harder hits, lightning on hit *(built: all 5 Rarities)* | Mining + Woodcutting |
 | **Verdant** | Survival | Regeneration, less hunger, healing from food, extra saturation from eating (boots) | Farming + Excavation |
 - Names and exact effects can be tuned. Numbers per piece = small decisions.
-- ***(built, partly)***: **Gale** and **Verdant**, Common to Rare (12 pieces each), see `docs/armor-lines.md`. Epic, Legendary and the other lines come in their own tickets.
+- ***(built, partly)***: **Gale** and **Verdant**, Common to Rare (12 pieces each), and **Storm**, all 5 Rarities (20 pieces), see `docs/armor-lines.md`. Epic and Legendary for the other lines come in their own tickets.
 
 ### D9. Rare Job materials gate the top armor tiers (Alfred's idea after Q7, being designed)
 - Idea: every Job has **rare materials** you only get by investing time in it; the high Rarities of the armor lines (and maybe some existing tools) need them.
@@ -170,7 +170,7 @@ Numbers are the line numbers of Alfred's list.
 - One ore only (the existing deepslate one, note 20). No stone version.
 - Chain: ore → **raw tungsten** (drop) → smelt → **tungsten ingot** → 9 ingots = **tungsten block**.
 - The **block is an item only, not placeable for now** (no new Custom Block slot used: 4 of 5 stay free).
-- Used in the high Rarities of the **Bulwark** line (tank).
+- Used in the high Rarities of the **Bulwark** line (tank) and the Epic **Storm** line (damage, Mining material, D8 and D9; decided).
 - Replaces "test ore, no world generation" in `docs/jobs/mining.md` (Tungsten ore).
 
 ### D15. Rare materials in existing tools (Q13, 2026-12-12) ***(built for the axes)***

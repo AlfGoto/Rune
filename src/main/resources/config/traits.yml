@@ -235,18 +235,26 @@ traits:
     common: 4
     uncommon: 7
     rare: 10
+    epic: 14
+    legendary: 20
   storm_chestplate:
     common: 6
     uncommon: 10
     rare: 15
+    epic: 22
+    legendary: 32
   storm_leggings:
     common: 4
     uncommon: 7
     rare: 11
+    epic: 16
+    legendary: 24
   storm_boots:
     common: 3
     uncommon: 5
     rare: 8
+    epic: 11
+    legendary: 16
   # Test armor line (ArmorLine builder): one value per Rarity for each piece's Trait. Key = <line>_<piece>.
   # Numbers only prove the mechanism: a real line has its own.
   test_helmet:
