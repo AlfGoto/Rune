@@ -1,0 +1,174 @@
+package com.alfgoto.rune.visuals.codex;
+
+import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.jobs.Job;
+import com.alfgoto.rune.gameplay.jobs.JobProgress;
+import com.alfgoto.rune.gameplay.jobs.Unlock;
+import com.alfgoto.rune.gameplay.jobs.UnlockNode;
+import com.alfgoto.rune.text.Text;
+import com.alfgoto.rune.visuals.menu.Button;
+import com.alfgoto.rune.visuals.menu.Menu;
+import com.alfgoto.rune.visuals.menu.MenuBackground;
+import com.alfgoto.rune.visuals.menu.MenuCanvas;
+import com.alfgoto.rune.visuals.menu.MenuCanvas.Align;
+import com.alfgoto.rune.visuals.menu.MenuCanvas.Bar;
+import com.alfgoto.rune.visuals.menu.MenuFont;
+import com.alfgoto.rune.visuals.menu.MenuImage;
+import com.alfgoto.rune.visuals.menu.MenuStrings;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.TranslatableComponent;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
+import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
+
+/**
+ * The Job page of the Rune Codex: what each Job Level unlocks (recipes, Blueprints, Milestone Caches), 4
+ * levels per page. The rows come from {@code JobUnlocks}, the same list as the Unlock Tree and the wiki.
+ * Layout positions match {@code tools/texture-gen/v3/menus.py} ("Codex Job page").
+ */
+final class JobPageMenu extends Menu {
+
+    static final int ICON_SLOT = 0;
+
+    /** First slot (the level plaque) of each row; the unlock's item sits in the next slot. */
+    static final int[] ROW_SLOTS = {9, 18, 27, 36};
+
+    static final int BACK_SLOT = 45;
+    static final int PREVIOUS_SLOT = 52;
+    static final int NEXT_SLOT = 53;
+
+    private static final int RIBBON_X = 155;
+
+    private final Player player;
+    private final CodexMenus menus;
+    private final ItemRegistry items;
+    private final Job job;
+    private final List<UnlockNode> nodes;
+    private int page;
+
+    JobPageMenu(Player player, Menu parent, CodexMenus menus, ItemRegistry items, Job job, List<UnlockNode> nodes) {
+        super(Component.empty(), MenuBackground.ROWS, parent);
+        this.player = player;
+        this.menus = menus;
+        this.items = items;
+        this.job = job;
+        this.nodes = List.copyOf(nodes);
+        draw();
+    }
+
+    @Override
+    protected int backSlot() {
+        return BACK_SLOT;
+    }
+
+    @Override
+    protected Button backButton() {
+        return Button.invisible(Text.translatable("rune.menu.back", "Back").color(NamedTextColor.YELLOW), List.of(),
+                this::back);
+    }
+
+    int pageCount() {
+        return Math.max(1, (nodes.size() + ROW_SLOTS.length - 1) / ROW_SLOTS.length);
+    }
+
+    int page() {
+        return page;
+    }
+
+    void setPage(int page) {
+        this.page = Math.max(0, Math.min(page, pageCount() - 1));
+        draw();
+    }
+
+    private void draw() {
+        clear();
+        UUID id = player.getUniqueId();
+        MenuStrings text = MenuStrings.of(player);
+        JobProgress progress = menus.progress();
+        int level = progress.jobLevel(id, job);
+
+        MenuCanvas canvas = MenuCanvas.on(MenuBackground.CODEX_JOB)
+                .text(28, 8, text.get(job.translationKey(), job.fallbackName()), CodexMenus.INK, MenuFont.NORMAL,
+                        Align.LEFT, 120)
+                .text(28, 19, text.get("rune.menu.jobs.level", "Level %s", level), CodexMenus.LEVEL_BLUE,
+                        MenuFont.SMALL, Align.LEFT, 120)
+                .bar(29, 28, 117, CodexMenus.share(progress.jobXp(id, job), progress.jobCurve(), level), Bar.GREEN);
+        MenuImage ribbon = MenuImage.ribbon(job.id());
+        if (ribbon != null) {
+            canvas.image(ribbon, RIBBON_X);
+        }
+
+        Component jobName = CodexMenus.plain(
+                Component.translatable(job.translationKey(), job.fallbackName()).color(NamedTextColor.GOLD));
+        List<Component> jobLore = menus.jobLore(id, job);
+        ItemStack icon = new ItemStack(JobsMenu.icon(job));
+        icon.editMeta(meta -> {
+            meta.displayName(jobName);
+            meta.lore(jobLore);
+        });
+        set(ICON_SLOT, new Button(icon, p -> {}));
+
+        int from = page * ROW_SLOTS.length;
+        for (int r = 0; r < ROW_SLOTS.length && from + r < nodes.size(); r++) {
+            row(canvas, text, nodes.get(from + r), ROW_SLOTS[r], level);
+        }
+        if (nodes.isEmpty()) {
+            canvas.lines(88, 60, 10, 3, text.get("rune.menu.job_page.empty", "Nothing to unlock yet."),
+                    CodexMenus.INK_LIGHT, MenuFont.NORMAL, Align.CENTER, 140);
+        }
+
+        if (page > 0) {
+            canvas.image(MenuImage.JOBS_PREVIOUS, 7 + 18 * (PREVIOUS_SLOT % 9));
+            set(PREVIOUS_SLOT, Button.invisible(Text.translatable("rune.menu.previous", "Previous page")
+                    .color(NamedTextColor.YELLOW), List.of(), p -> setPage(page - 1)));
+        }
+        if (page < pageCount() - 1) {
+            canvas.image(MenuImage.JOBS_NEXT, 7 + 18 * (NEXT_SLOT % 9));
+            set(NEXT_SLOT, Button.invisible(Text.translatable("rune.menu.next", "Next page")
+                    .color(NamedTextColor.YELLOW), List.of(), p -> setPage(page + 1)));
+        }
+        retitle(canvas.build());
+    }
+
+    private void row(MenuCanvas canvas, MenuStrings text, UnlockNode node, int first, int jobLevel) {
+        int y0 = 17 + 18 * (first / 9);
+        boolean reached = jobLevel >= node.level();
+        List<String> names = node.unlocks().stream().map(u -> label(text, u)).toList();
+        canvas.text(16, y0 + 5, String.valueOf(node.level()),
+                        reached ? CodexMenus.CHAPTER_VALUE : NamedTextColor.GRAY, MenuFont.SMALL, Align.CENTER, 14)
+                .text(46, y0 + 5, String.join(", ", names), reached ? CodexMenus.INK : CodexMenus.INK_LIGHT,
+                        MenuFont.NORMAL, Align.LEFT, 118);
+
+        Component title = CodexMenus.plain(Text.translatable(
+                        "rune.menu.jobs.level", "Level %s", Component.text(node.level()))
+                .color(reached ? NamedTextColor.GREEN : NamedTextColor.GRAY));
+        List<Component> lore = new ArrayList<>();
+        for (Unlock unlock : node.unlocks()) {
+            lore.add(CodexMenus.plain(Component.text("- ", NamedTextColor.DARK_GRAY)
+                    .append(Text.translatable(unlock.kind().lineKey(), unlock.kind().lineFallback(), unlock.name())
+                            .color(NamedTextColor.GRAY))));
+        }
+        Button rest = Button.invisible(title, lore, p -> {});
+        for (int col = 0; col < 9; col++) {
+            set(first + col, rest);
+        }
+        ItemStack item = items.create(node.main().icon(), 1);
+        item.editMeta(meta -> {
+            meta.displayName(title);
+            meta.lore(lore);
+        });
+        set(first + 1, new Button(item, p -> {}));
+    }
+
+    /** "Recipe: Iron Pickaxe", in the player's language, as plain text for the drawn row. */
+    private static String label(MenuStrings text, Unlock unlock) {
+        String name = unlock.name() instanceof TranslatableComponent t
+                ? text.get(t.key(), t.fallback() == null ? t.key() : t.fallback())
+                : PlainTextComponentSerializer.plainText().serialize(unlock.name());
+        return text.get(unlock.kind().lineKey(), unlock.kind().lineFallback(), name);
+    }
+}

@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
@@ -146,6 +147,44 @@ class CodexTest {
         assertTrue(PlainTextComponentSerializer.plainText()
                 .serialize(jobIcon.lore().get(0))
                 .contains(String.valueOf(level)));
+    }
+
+    @Test
+    void aJobCardOpensItsPageWithFourLevelsPerPageAndBackReturnsToJobs() {
+        JobRegistry jobs = plugin.context().get(JobRegistry.class);
+        Job job = jobs.registry().all().iterator().next();
+        var items = plugin.context().get(com.alfgoto.rune.gameplay.items.ItemRegistry.class);
+        var icon = items.all().iterator().next();
+        java.util.List<com.alfgoto.rune.gameplay.jobs.UnlockNode> nodes = new java.util.ArrayList<>();
+        for (int level = 2; level <= 6; level++) {
+            nodes.add(new com.alfgoto.rune.gameplay.jobs.UnlockNode(
+                    job,
+                    level,
+                    java.util.List.of(new com.alfgoto.rune.gameplay.jobs.Unlock(
+                            com.alfgoto.rune.gameplay.jobs.Unlock.Kind.RECIPE, Component.text("Thing " + level), icon))));
+        }
+        CodexMenus menus = new CodexMenus(
+                jobs.registry(),
+                plugin.context().get(JobProgress.class),
+                plugin.context().get(com.alfgoto.rune.gameplay.runes.PlayerCapacity.class),
+                plugin.context().get(com.alfgoto.rune.gameplay.quests.QuestBook.class),
+                plugin.runeConfig(),
+                plugin.context().get(com.alfgoto.rune.gameplay.runes.PlayerLoadout.class),
+                plugin.context().get(com.alfgoto.rune.gameplay.runes.RuneRegistry.class),
+                items,
+                j -> nodes);
+        JobsMenu jobsPage = (JobsMenu) menus.jobsPage(player, menus.main(player));
+        jobsPage.open(player);
+
+        click(jobsPage.cardSlot(job), ClickType.LEFT, InventoryAction.PICKUP_ALL);
+        JobPageMenu page = assertInstanceOf(JobPageMenu.class, player.getOpenInventory().getTopInventory().getHolder());
+        assertEquals(2, page.pageCount());
+        assertNotNull(page.getInventory().getItem(JobPageMenu.ROW_SLOTS[3] + 1));
+        page.setPage(1);
+        assertEquals(1, page.page());
+        assertNotNull(page.getInventory().getItem(JobPageMenu.ROW_SLOTS[0] + 1));
+        click(JobPageMenu.BACK_SLOT, ClickType.LEFT, InventoryAction.PICKUP_ALL);
+        assertSame(jobsPage, player.getOpenInventory().getTopInventory().getHolder());
     }
 
     @Test

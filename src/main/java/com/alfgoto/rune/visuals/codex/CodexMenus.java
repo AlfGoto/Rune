@@ -7,6 +7,7 @@ import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.LevelCurve;
 import com.alfgoto.rune.gameplay.jobs.Numbers;
+import com.alfgoto.rune.gameplay.jobs.UnlockNode;
 import com.alfgoto.rune.gameplay.quests.Quest;
 import com.alfgoto.rune.gameplay.quests.QuestBook;
 import com.alfgoto.rune.gameplay.runes.PlayerCapacity;
@@ -25,6 +26,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
@@ -73,7 +75,9 @@ public final class CodexMenus {
     private final PlayerLoadout loadout;
     private final RuneRegistry runes;
     private final ItemRegistry items;
+    private final Function<Job, List<UnlockNode>> unlocks;
 
+    /** Menus whose Job pages list no unlocks (tests). */
     public CodexMenus(
             Registry<Job> jobs,
             JobProgress progress,
@@ -83,6 +87,21 @@ public final class CodexMenus {
             PlayerLoadout loadout,
             RuneRegistry runes,
             ItemRegistry items) {
+        this(jobs, progress, capacity, quests, config, loadout, runes, items, job -> List.of());
+    }
+
+    /** {@code unlocks} gives the nodes of a Job's page (built with {@code JobUnlocks}, read when the page opens). */
+    public CodexMenus(
+            Registry<Job> jobs,
+            JobProgress progress,
+            PlayerCapacity capacity,
+            QuestBook quests,
+            RuneConfig config,
+            PlayerLoadout loadout,
+            RuneRegistry runes,
+            ItemRegistry items,
+            Function<Job, List<UnlockNode>> unlocks) {
+        this.unlocks = unlocks;
         this.jobs = jobs;
         this.progress = progress;
         this.capacity = capacity;
@@ -106,6 +125,11 @@ public final class CodexMenus {
     /** The Jobs page: Account Level, then one card per Job with its level and XP. */
     public Menu jobsPage(Player player, Menu parent) {
         return new JobsMenu(player, parent, this, List.copyOf(jobs.all()));
+    }
+
+    /** The Job page: what each Job Level unlocks, 4 levels per page. */
+    Menu jobPage(Player player, Menu parent, Job job) {
+        return new JobPageMenu(player, parent, this, items, job, unlocks.apply(job));
     }
 
     /** The main menu: the open book. */

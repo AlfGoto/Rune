@@ -46,7 +46,11 @@ public enum MenuImage {
     GEAR_GEM_UNCOMMON('\ue171', 7),
     GEAR_GEM_RARE('\ue172', 7),
     GEAR_GEM_EPIC('\ue173', 7),
-    GEAR_GEM_LEGENDARY('\ue174', 7);
+    GEAR_GEM_LEGENDARY('\ue174', 7),
+    JOB_RIBBON_MINING('\ue180', 11),
+    JOB_RIBBON_WOODCUTTING('\ue181', 11),
+    JOB_RIBBON_EXCAVATION('\ue182', 11),
+    JOB_RIBBON_FARMING('\ue183', 11);
 
     private final char glyph;
     private final int width;
@@ -83,6 +87,17 @@ public enum MenuImage {
     /** The Rarity gem drawn before the item name in the Gear Loadout title. */
     public static MenuImage gearGem(Rarity rarity) {
         return values()[GEAR_GEM_COMMON.ordinal() + rarity.ordinal()];
+    }
+
+    /** The bookmark ribbon of a Job's page, or null for a Job with no ribbon yet. */
+    public static MenuImage ribbon(String jobId) {
+        return switch (jobId) {
+            case "mining" -> JOB_RIBBON_MINING;
+            case "woodcutting" -> JOB_RIBBON_WOODCUTTING;
+            case "excavation" -> JOB_RIBBON_EXCAVATION;
+            case "farming" -> JOB_RIBBON_FARMING;
+            default -> null;
+        };
     }
 
     /** The Capacity orb filled to {@code used / max}, in tenths (rounded down, never empty if anything is used). */

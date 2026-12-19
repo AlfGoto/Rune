@@ -165,7 +165,8 @@ final class JobsMenu extends Menu {
             meta.displayName(name);
             meta.lore(lore);
         });
-        fill(first, new Button(icon, p -> {}), Button.invisible(name, lore, p -> {}));
+        java.util.function.Consumer<Player> open = p -> menus.jobPage(p, this, job).open(p);
+        fill(first, new Button(icon, open), Button.invisible(name, lore, open));
     }
 
     private void lockedCard(MenuCanvas canvas, MenuStrings text, String jobId, int first, int x0, int y0, boolean top) {
