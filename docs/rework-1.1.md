@@ -128,6 +128,7 @@ Numbers are the line numbers of Alfred's list.
 | **Storm** | Damage | Harder hits, lightning on hit | Mining + Woodcutting |
 | **Verdant** | Survival | Regeneration, less hunger, healing from food | Farming + Excavation |
 - Names and exact effects can be tuned. Numbers per piece = small decisions.
+- ***(built, partly)***: **Gale**, Common to Rare (12 pieces), see `docs/armor-lines.md`. Epic, Legendary and the other lines come in their own tickets.
 
 ### D9. Rare Job materials gate the top armor tiers (Alfred's idea after Q7, being designed)
 - Idea: every Job has **rare materials** you only get by investing time in it; the high Rarities of the armor lines (and maybe some existing tools) need them.

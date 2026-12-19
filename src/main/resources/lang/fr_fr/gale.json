@@ -1,0 +1,18 @@
+{
+  "rune.item.gale_common_helmet": "Capuche de bourrasque",
+  "rune.item.gale_common_chestplate": "Tunique de bourrasque",
+  "rune.item.gale_common_leggings": "Pantalon de bourrasque",
+  "rune.item.gale_common_boots": "Souliers de bourrasque",
+  "rune.item.gale_uncommon_helmet": "Capuche de bourrasque en bambou",
+  "rune.item.gale_uncommon_chestplate": "Tunique de bourrasque en bambou",
+  "rune.item.gale_uncommon_leggings": "Pantalon de bourrasque en bambou",
+  "rune.item.gale_uncommon_boots": "Souliers de bourrasque en bambou",
+  "rune.item.gale_rare_helmet": "Capuche de bourrasque en cerisier",
+  "rune.item.gale_rare_chestplate": "Tunique de bourrasque en cerisier",
+  "rune.item.gale_rare_leggings": "Pantalon de bourrasque en cerisier",
+  "rune.item.gale_rare_boots": "Souliers de bourrasque en cerisier",
+  "rune.trait.gale_helmet": "Marche {value}% plus vite",
+  "rune.trait.gale_chestplate": "Subit {value}% de dégâts de chute en moins",
+  "rune.trait.gale_leggings": "Marche {value}% plus vite",
+  "rune.trait.gale_boots": "Saute {value}% plus haut"
+}
