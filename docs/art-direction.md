@@ -136,6 +136,15 @@ Six logos from the validated Design canvas: https://claude.ai/artifact/6E1ADY86V
 - Grids live in `tools/texture-gen/v3/runes.py`.
 - A logo can give **hand-picked colours** (a dict, with a `_shadow` key) instead of two material ramps.
 
+## Allay Runes (2026-12-19, design ticket #676)
+Validated Design canvas: https://claude.ai/artifact/MQRUQjqCHUrt6NUnpuQdjD (Alfred: "perfect"). Ported pixel for pixel into `tools/texture-gen/v3/runes.py`.
+
+- **Own stone per Rarity:** `item/rune/base/allay_<rarity>.png` = the normal stone + `tell()` (Allay-blue wings on both sides, bigger with Rarity). Rare: the gem becomes an Allay crystal. Common / Uncommon: a small cyan inlay at the top centre. Legendary: animated like the normal one (same `.mcmeta`), gold-tipped wings.
+- **Wiring:** a Rune with `RuneLook.ALLAY` uses `allay_<rarity>` as layer 0 (`runes.base_name`). Every Allay Rune module sets `.model(ID)`: its own item definition and one model per Rank.
+- **9 logos** `logo/allay_<name>.png` (collector, guardian, prospector, miner, leaf_clearer, forester, digger, harvester, gardener): hand-picked colours (Allay blue ramp `c2f3ff` / `5fd0f2` / `2b8ec7` + the material colours), shadow `0a1420`. Grids live in `ALLAY_RUNES`.
+- The canvas shows every logo on `allay_rare`; the pack uses each Rune's real Rarity (Collector and Guardian are Epic).
+- Nothing on the canvas needed hand drawing: everything is generated.
+
 ## Rune Cache and Rune Codex (2026-11-22)
 - **Rune Cache** `rune_cache_<rarity>`: a sealed coffer (`caches.py`). Body wood + metal bands + a seal in the **Rarity's name colour** (white, green, aqua, magenta, gold): Common oak + cobblestone · Uncommon spruce + copper · Rare dark oak + gold · Epic obsidian + crying obsidian · Legendary netherite + gold, same animated sparkles as the Legendary stone.
 - **Rune Codex** `rune_codex`: the vanilla 26.1 book, indigo leather, gold corners, a glowing cyan rune on the cover.

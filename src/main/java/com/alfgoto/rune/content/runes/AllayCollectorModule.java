@@ -50,8 +50,7 @@ public final class AllayCollectorModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         var registered = RuneSpec.configured(ctx, ID)
-                // Placeholder model: the Allay Rune look is a design ticket (docs/allay.md).
-                .model("ore_sense")
+                .model(ID)
                 .rarity(Rarity.EPIC)
                 .fits(Set.of(Fit.PLAYER, Fit.HELMET, Fit.CHESTPLATE, Fit.LEGGINGS, Fit.BOOTS))
                 .look(RuneLook.ALLAY)

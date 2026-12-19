@@ -48,8 +48,7 @@ public final class AllayGuardianModule implements RuneModule {
         var damage = config.runeNumber(ID, "damage");
         Set<Fit> fits = EnumSet.of(Fit.PLAYER, Fit.HELMET, Fit.CHESTPLATE, Fit.LEGGINGS, Fit.BOOTS);
         var registered = RuneSpec.configured(ctx, ID)
-                // Placeholder model: the Allay Rune look is a design ticket (docs/allay.md).
-                .model("ore_sense")
+                .model(ID)
                 .rarity(Rarity.EPIC)
                 .fits(fits)
                 .look(RuneLook.ALLAY)

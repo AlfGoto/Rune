@@ -146,9 +146,6 @@ RUNES = {
         '.HXXXXD.', 'HXXXXXXD', 'HXD..HXD', 'HXD..HXD', 'HXD..HXD', 'HXD..HXD', 'hxd..hxd', 'hxd..hxd']),
     'ore_sense': ('Ore Sense', 'uncommon', 3, 'soul', 'sculk', [
         '........', '..HXXX..', '.HX..XD.', 'HX.hx.XD', 'HX.xd.XD', '.XX..XD.', '..XXXD..', '........']),
-    # Allay look is not designed yet (D36): same eye logo as Ore Sense, Rare stone, 5 Ranks (gold numeral at V).
-    'allay_miner': ('Allay Miner', 'rare', 5, 'diamond', 'sculk', [
-        '........', '..HXXX..', '.HX..XD.', 'HX.hx.XD', 'HX.xd.XD', '.XX..XD.', '..XXXD..', '........']),
     'deepstride': ('Deepstride', 'uncommon', None, 'soul', None, [
         '...HX...', '...HX...', '...HX...', '...HX...', 'HXXHXXXD', '.HXXXXD.', '..HXXD..', '...XD...']),
     'smelt': ('Smelt', 'rare', 3, 'flame', None, [
@@ -270,8 +267,67 @@ RUNES = {
         '.hx..XD.', '.xd..XD.', 'hxxd.XD.', 'hxxd.XD.', 'hxxdHXXD', '.xd.HXXD', '.xd..XD.', '........']),
 }
 
+# -- Allay Runes (docs/art-direction.md, "Allay Runes") ---------------------------
+# Validated Claude Design canvas: https://claude.ai/artifact/MQRUQjqCHUrt6NUnpuQdjD (issue #676).
+# Own stone per Rarity (`allay_<rarity>` = base + wings + crystal) and 9 logos with their own colours.
+AL = {'a': 'c2f3ff', 'A': '5fd0f2', 'Z': '2b8ec7'}
+_ALC = dict(Y='fff3a0', y='f2c94c', n='c08a52', N='8f5e32', M='5e3a1c', I='e8e8e8', i='a8a8a8', k='6b6b6b',
+            G='7ccf4a', g='4a9a2a', q='2f6a1a', D='9a6a43', d='6e4a2c', e='4a2e1a', W='f2d36b', w='c9a23a',
+            v='8a6a1f', O='ffd75e', o='c99a2e')
+_ALKEY = {**AL, **_ALC, '_shadow': '0a1420'}
+# id: (name, rarity, max rank, grid): Rarity and Ranks match the Rune modules
+ALLAY_RUNES = {
+    'allay_collector': ('Allay Collector', 'epic', 5, ["a.....a.", ".A...A..", "..a.a...", "...nn...", "..NnnN..", ".NnnnnN.", ".NnnnnN.", "..MMMM.."]),
+    'allay_guardian': ('Allay Guardian', 'epic', 5, [".aA.....", "aAAa..Y.", ".AZ..Yy.", "..Z.Yy..", "...YYYy.", "....yY..", "...yY...", "...y...."]),
+    'allay_prospector': ('Allay Prospector', 'rare', 3, ["..aA....", ".aAAa...", "..AZ....", "AaAaAaA.", "a.....a.", "A.Oo..A.", "a..oO.a.", "AaAaAaA."]),
+    'allay_miner': ('Allay Miner', 'rare', 5, [".aA.....", "aAAa....", ".AZ.III.", "..ZI.kIi", "....k..I", "...k....", "..k.....", ".k......"]),
+    'allay_leaf_clearer': ('Allay Leaf Clearer', 'rare', 4, ["........", "GG..a.G.", "Gga..aGg", "qgG.a..q", "qg.a..G.", "q....Gg.", "q.......", "q......."]),
+    'allay_forester': ('Allay Forester', 'rare', 4, [".aA.....", "aAAa.Gg.", ".AZaGGgG", "..Z..qg.", ".....q..", "....Gq..", ".....q..", "...gqqg."]),
+    'allay_digger': ('Allay Digger', 'rare', 5, [".....aA.", "....aAAZ", "....AAZ.", "...Z....", "..Z.....", ".Z..Dd..", "aZ.DDdd.", "...dee.."]),
+    'allay_harvester': ('Allay Harvester', 'rare', 5, ["..aAAa..", ".a....A.", "a.W.W..Z", ".WwWwW..", "..w.w.w.", "..v.v.v.", "..v.v.v.", "........"]),
+    'allay_gardener': ('Allay Gardener', 'rare', 5, [".a....a.", "aAa..aAa", ".a....a.", "...G....", "..GgGg..", "...qg...", "...q....", "..qqqq.."]),
+}
+for _id, (_n, _r, _m, _g) in ALLAY_RUNES.items():
+    RUNES[_id] = (_n, _r, _m, _ALKEY, None, _g)
+
+# Allay tell: wings on both sides of the tablet, bigger with Rarity; the Rare gem becomes an Allay crystal
+_WING = {1: [(1, 6, 'a'), (1, 7, 'A')],
+         2: [(1, 5, 'a'), (1, 6, 'A'), (0, 6, 'a'), (1, 7, 'A'), (0, 7, 'Z')],
+         3: [(1, 4, 'a'), (1, 5, 'a'), (0, 5, 'a'), (1, 6, 'A'), (0, 6, 'A'), (1, 7, 'A'), (0, 7, 'Z'), (1, 8, 'Z')]}
+_WING_SIZE = {'common': 1, 'uncommon': 2, 'rare': 2, 'epic': 3, 'legendary': 3}
+
+
+def tell(p, rarity):
+    for x, y, c in _WING[_WING_SIZE[rarity]]:
+        col = hx('f2d36b') if (rarity == 'legendary' and c == 'a') else hx(AL[c])  # gold-tipped Legendary wings
+        p.set(x, y, col)
+        p.set(15 - x, y, col)
+    if rarity == 'rare':
+        p.set(7, 1, hx(AL['a'])); p.set(8, 1, hx(AL['A'])); p.set(7, 2, hx(AL['A'])); p.set(8, 2, hx(AL['Z']))
+    if rarity in ('common', 'uncommon'):  # small cyan inlay at top centre
+        p.set(7, 2, hx(AL['A'])); p.set(8, 2, hx(AL['Z']))
+    return p
+
+
+def allay_base(rarity):
+    return tell(base(rarity), rarity)
+
+
+def allay_frames():
+    return [tell(f, 'legendary') for f in legendary_frames()]
+
+
+def is_allay(rid):
+    return rid in ALLAY_RUNES
+
+
+def base_name(rid, rarity):
+    """Layer-0 texture name: `allay_<rarity>` for Allay Runes (RuneLook.ALLAY), else `<rarity>`."""
+    return ('allay_' if is_allay(rid) else '') + rarity
+
+
 MINING = ['efficiency', 'unbreaking', 'fortune', 'magnet', 'ore_sense', 'deepstride', 'smelt',
-          'cache_hunter', 'ore_dash', 'blast_mine', 'ore_bloom', 'silk_touch', 'great_blast', 'veinminer', 'allay_miner']
+          'cache_hunter', 'ore_dash', 'blast_mine', 'ore_bloom', 'silk_touch', 'great_blast', 'veinminer']
 GENERAL = ['recharge']  # Tool Runes with no Job
 WOODCUTTING = ['leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
                'treefeller', 'boomerang', 'great_fell']
@@ -390,7 +446,11 @@ def numeral(n, maxed=False):
 # -- composition ----------------------------------------------------------------
 def compose(rid, rank=None, variant=None):
     name, rarity, max_rank = RUNES[rid][:3]
-    p = animated_base(variant_rarity(rid, variant)).copy()
+    rarity = variant_rarity(rid, variant)
+    if is_allay(rid):
+        p = allay_frames()[0] if rarity == 'legendary' else allay_base(rarity)
+    else:
+        p = animated_base(rarity).copy()
     p.blit(logo(rid))
     if variant and VARIANTS[rid][variant]:
         p.blit(socket(rid, VARIANTS[rid][variant]))
@@ -412,6 +472,16 @@ def export(out=None):
                 fh.write('{"animation": {"frametime": %d}}\n' % FRAMETIME)
         else:
             base(r).save(f'{out}/base/{r}.png')
+        if r == 'legendary':
+            fr = allay_frames()
+            strip = Pix(16, 16 * len(fr))
+            for i, f in enumerate(fr):
+                strip.blit(f, 0, 16 * i)
+            strip.save(f'{out}/base/allay_{r}.png')
+            with open(f'{out}/base/allay_{r}.png.mcmeta', 'w') as fh:
+                fh.write('{"animation": {"frametime": %d}}\n' % FRAMETIME)
+        else:
+            allay_base(r).save(f'{out}/base/allay_{r}.png')
     for rid in RUNES:
         logo(rid).save(f'{out}/logo/{rid}.png')
     for rid, vs in VARIANTS.items():

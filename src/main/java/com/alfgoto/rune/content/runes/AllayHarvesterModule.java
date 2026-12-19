@@ -77,8 +77,7 @@ public final class AllayHarvesterModule implements RuneModule {
         var radius = config.runeNumber(ID, "radius");
         var scanCap = config.runeNumber(ID, "scan-cap");
         var registered = RuneSpec.configured(ctx, ID)
-                // Placeholder model: the Allay Rune look is a design ticket (docs/allay.md).
-                .model("ore_sense")
+                .model(ID)
                 .rarity(Rarity.RARE)
                 .fits(Set.of(Fit.HOE))
                 .job(CoreJobs.FARMING)

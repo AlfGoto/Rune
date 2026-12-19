@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "rune:item/rune/base/rare",
+    "layer0": "rune:item/rune/base/allay_rare",
     "layer1": "rune:item/rune/logo/allay_miner",
     "layer2": "rune:item/rune/rank/3"
   }
