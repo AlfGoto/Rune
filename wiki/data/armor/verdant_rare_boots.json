@@ -47,5 +47,10 @@
       "name": "Verdant Uncommon Boots"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "verdant_epic_boots",
+      "name": "Verdant Epic Boots"
+    }
+  ]
 }

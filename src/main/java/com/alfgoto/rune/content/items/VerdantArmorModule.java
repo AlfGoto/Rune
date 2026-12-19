@@ -23,9 +23,9 @@ import org.bukkit.Material;
 import org.bukkit.configuration.file.FileConfiguration;
 
 /**
- * The Verdant armor line (D8, survival): Common, Uncommon and Rare for now (12 pieces). Unlocked by Excavation (D7);
+ * The Verdant armor line (D8, survival): Common to Legendary (20 pieces). Unlocked by Excavation (D7);
  * recipes use Farming and Excavation materials. Each piece has its own Trait, see {@link VerdantListener}; numbers in
- * config {@code config/verdant.yml}. Epic and Legendary come in their own ticket ({@code upTo}).
+ * config {@code config/verdant.yml}.
  */
 @AutoService(RuneModule.class)
 public final class VerdantArmorModule implements RuneModule {
@@ -48,7 +48,6 @@ public final class VerdantArmorModule implements RuneModule {
     public void enable(RuneContext ctx) {
         FileConfiguration levels = ctx.plugin().getConfig();
         ArmorLine.named(LINE, CoreJobs.EXCAVATION)
-                .upTo(Rarity.RARE)
                 .model((kind, rarity) -> ArmorLine.pieceId(LINE, rarity, kind))
                 .trait(ArmorKind.HELMET, VerdantListener.FOOD_HEAL)
                 .trait(ArmorKind.CHESTPLATE, VerdantListener.REGEN)
@@ -58,8 +57,13 @@ public final class VerdantArmorModule implements RuneModule {
                 .materials(Rarity.COMMON, Ingredient.vanilla(Material.WHEAT))
                 .materials(Rarity.UNCOMMON, Ingredient.vanilla(Material.CLAY_BALL))
                 .materials(Rarity.RARE, Ingredient.vanilla(Material.HAY_BLOCK))
+                // Rare materials (D9): a Farming Find, then an Excavation Find (ids of the Finds modules).
+                .materials(Rarity.EPIC, Ingredient.rune("golden_wheat_seeds"))
+                .materials(Rarity.LEGENDARY, Ingredient.rune("crystallized_soul"))
                 .level(Rarity.UNCOMMON, levels.getInt("verdant.unlock-level.uncommon"))
                 .level(Rarity.RARE, levels.getInt("verdant.unlock-level.rare"))
+                .level(Rarity.EPIC, levels.getInt("verdant.unlock-level.epic"))
+                .level(Rarity.LEGENDARY, levels.getInt("verdant.unlock-level.legendary"))
                 .register(ctx.get(ItemRegistry.class), ctx.get(RecipeBook.class), ctx.config());
         var listener = new VerdantListener(ctx.plugin(), ctx.get(ActiveEffects.class));
         ctx.listen(listener);

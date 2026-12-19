@@ -47,5 +47,10 @@
       "name": "Verdant Uncommon Helmet"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "verdant_epic_helmet",
+      "name": "Verdant Epic Helmet"
+    }
+  ]
 }
