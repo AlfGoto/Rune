@@ -28,6 +28,7 @@ final class EffectPresets {
         presets.put("tree_dash", event -> dash(event, Sound.ENTITY_PLAYER_ATTACK_SWEEP, Particle.HAPPY_VILLAGER));
         presets.put("worm_form_trail", EffectPresets::wormTrail);
         presets.put("zap", EffectPresets::zap);
+        presets.put("storm_strike", EffectPresets::stormStrike);
         presets.put("veinminer", EffectPresets::veinminer);
         presets.put("treefeller", EffectPresets::treefeller);
         presets.put("tunnel", EffectPresets::tunnel);
@@ -109,6 +110,17 @@ final class EffectPresets {
         world.spawnParticle(Particle.ELECTRIC_SPARK, to, 12, 0.3, 0.4, 0.3, 0.2);
         world.playSound(to, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.4f, 1.8f);
         world.playSound(from, Sound.BLOCK_AMETHYST_BLOCK_RESONATE, 0.6f, 1.6f);
+    }
+
+    /** Storm armor: a bolt of sparks falls on the target (the event center), with thunder. */
+    private static void stormStrike(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        for (double y = 0; y <= 4; y += 0.5) {
+            world.spawnParticle(Particle.ELECTRIC_SPARK, at.clone().add(0, y, 0), 3, 0.15, 0.1, 0.15, 0.02);
+        }
+        world.spawnParticle(Particle.ELECTRIC_SPARK, at.clone().add(0, 1, 0), 20, 0.4, 0.5, 0.4, 0.3);
+        world.playSound(at, Sound.ENTITY_LIGHTNING_BOLT_THUNDER, 0.5f, 1.6f);
     }
 
     private static void allayGardener(EffectUsedEvent event) {

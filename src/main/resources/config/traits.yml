@@ -227,6 +227,26 @@ traits:
   gourd_cleaver:
     max_blocks: 16
     mastery_actions: 500
+  # Storm armor line (Common to Rare). helmet and boots = % chance of lightning per hit (each piece rolls);
+  # chestplate and leggings = % more melee damage (they add up). lightning_damage = HP of one strike.
+  storm:
+    lightning_damage: 4
+  storm_helmet:
+    common: 4
+    uncommon: 7
+    rare: 10
+  storm_chestplate:
+    common: 6
+    uncommon: 10
+    rare: 15
+  storm_leggings:
+    common: 4
+    uncommon: 7
+    rare: 11
+  storm_boots:
+    common: 3
+    uncommon: 5
+    rare: 8
   # Test armor line (ArmorLine builder): one value per Rarity for each piece's Trait. Key = <line>_<piece>.
   # Numbers only prove the mechanism: a real line has its own.
   test_helmet:

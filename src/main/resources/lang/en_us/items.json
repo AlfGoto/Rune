@@ -110,5 +110,17 @@
   "rune.item.test_legendary_helmet": "Test Legendary Helmet",
   "rune.item.test_legendary_chestplate": "Test Legendary Chestplate",
   "rune.item.test_legendary_leggings": "Test Legendary Leggings",
-  "rune.item.test_legendary_boots": "Test Legendary Boots"
+  "rune.item.test_legendary_boots": "Test Legendary Boots",
+  "rune.item.storm_common_helmet": "Common Storm Helmet",
+  "rune.item.storm_common_chestplate": "Common Storm Chestplate",
+  "rune.item.storm_common_leggings": "Common Storm Leggings",
+  "rune.item.storm_common_boots": "Common Storm Boots",
+  "rune.item.storm_uncommon_helmet": "Uncommon Storm Helmet",
+  "rune.item.storm_uncommon_chestplate": "Uncommon Storm Chestplate",
+  "rune.item.storm_uncommon_leggings": "Uncommon Storm Leggings",
+  "rune.item.storm_uncommon_boots": "Uncommon Storm Boots",
+  "rune.item.storm_rare_helmet": "Rare Storm Helmet",
+  "rune.item.storm_rare_chestplate": "Rare Storm Chestplate",
+  "rune.item.storm_rare_leggings": "Rare Storm Leggings",
+  "rune.item.storm_rare_boots": "Rare Storm Boots"
 }
