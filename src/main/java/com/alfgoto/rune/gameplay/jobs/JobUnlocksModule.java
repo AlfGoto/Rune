@@ -35,7 +35,7 @@ public final class JobUnlocksModule implements RuneModule {
         RecipeBook recipes = ctx.get(RecipeBook.class);
         Blueprints blueprints = ctx.get(Blueprints.class);
         ItemRegistry items = ctx.get(ItemRegistry.class);
-        CacheDrops cacheDrops = new CacheDrops(ctx.config().caches());
+        CacheDrops cacheDrops = ctx.get(CacheDrops.class);
         int maxLevel = Math.max(1, ctx.plugin().getConfig().getInt("unlock-tree.max-level"));
         ctx.provide(
                 JobUnlockSource.class,
