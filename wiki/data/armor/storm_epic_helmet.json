@@ -1,0 +1,57 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 363,
+  "id": "storm_epic_helmet",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Epic Storm Helmet",
+  "protection": 3,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "storm_rare_helmet",
+        "name": "Rare Storm Helmet",
+        "type": "item"
+      },
+      {
+        "count": 5,
+        "id": "tungsten_ingot",
+        "name": "Tungsten Ingot",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "MPM"
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "helmet",
+  "toughness": 2,
+  "trait": {
+    "description": "14% chance of lightning on hit",
+    "id": "storm_helmet",
+    "name": "Storm helmet"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "storm_rare_helmet",
+      "name": "Rare Storm Helmet"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "storm_legendary_helmet",
+      "name": "Legendary Storm Helmet"
+    }
+  ]
+}

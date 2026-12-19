@@ -1,0 +1,53 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 555,
+  "id": "storm_legendary_leggings",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Legendary Storm Leggings",
+  "protection": 6,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 7,
+        "id": "golden_log",
+        "name": "Golden Log",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "storm_epic_leggings",
+        "name": "Epic Storm Leggings",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "MPM",
+      "M M"
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "leggings",
+  "toughness": 3,
+  "trait": {
+    "description": "+24% melee damage",
+    "id": "storm_leggings",
+    "name": "Storm leggings"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 25,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "storm_epic_leggings",
+      "name": "Epic Storm Leggings"
+    }
+  ],
+  "upgradesInto": []
+}
