@@ -62,5 +62,9 @@
   "rune.trait.test_helmet": "{value} points de test",
   "rune.trait.test_chestplate": "{value} points de test",
   "rune.trait.test_leggings": "{value} points de test",
-  "rune.trait.test_boots": "{value} points de test"
+  "rune.trait.test_boots": "{value} points de test",
+  "rune.trait.storm_helmet": "{value}% de chance de foudre à chaque coup",
+  "rune.trait.storm_chestplate": "+{value}% de dégâts au corps à corps",
+  "rune.trait.storm_leggings": "+{value}% de dégâts au corps à corps",
+  "rune.trait.storm_boots": "{value}% de chance de foudre à chaque coup"
 }

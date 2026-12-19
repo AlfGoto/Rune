@@ -1,0 +1,57 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 240,
+  "id": "storm_uncommon_chestplate",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Uncommon Storm Chestplate",
+  "protection": 5,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "storm_common_chestplate",
+        "name": "Common Storm Chestplate",
+        "type": "item"
+      },
+      {
+        "count": 8,
+        "id": "dark_oak_log",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "MMM",
+      "MMM"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "chestplate",
+  "toughness": 0,
+  "trait": {
+    "description": "+10% melee damage",
+    "id": "storm_chestplate",
+    "name": "Storm chestplate"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 4,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "storm_common_chestplate",
+      "name": "Common Storm Chestplate"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "storm_rare_chestplate",
+      "name": "Rare Storm Chestplate"
+    }
+  ]
+}

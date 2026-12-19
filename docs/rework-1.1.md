@@ -125,7 +125,7 @@ Numbers are the line numbers of Alfred's list.
 |---|---|---|---|
 | **Bulwark** | Tank | Protection, knockback resistance, thorns | Mining + Excavation |
 | **Gale** | Movement | Speed, jump, no fall damage | Woodcutting + Farming |
-| **Storm** | Damage | Harder hits, lightning on hit | Mining + Woodcutting |
+| **Storm** | Damage | Harder hits, lightning on hit *(built: Common to Rare; Epic and Legendary later)* | Mining + Woodcutting |
 | **Verdant** | Survival | Regeneration, less hunger, healing from food | Farming + Excavation |
 - Names and exact effects can be tuned. Numbers per piece = small decisions.
 - ***(built, partly)***: **Gale**, Common to Rare (12 pieces), see `docs/armor-lines.md`. Epic, Legendary and the other lines come in their own tickets.
