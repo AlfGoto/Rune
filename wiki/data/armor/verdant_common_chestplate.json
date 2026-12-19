@@ -1,0 +1,46 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 80,
+  "id": "verdant_common_chestplate",
+  "job": "excavation",
+  "kind": "armor",
+  "name": "Verdant Common Chestplate",
+  "protection": 3,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 8,
+        "id": "wheat",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "M M",
+      "MMM",
+      "MMM"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "chestplate",
+  "toughness": 0,
+  "trait": {
+    "description": "Regenerates 1 HP every 10 s",
+    "id": "verdant_chestplate",
+    "name": "Verdant chestplate"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 1,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "verdant_uncommon_chestplate",
+      "name": "Verdant Uncommon Chestplate"
+    }
+  ]
+}

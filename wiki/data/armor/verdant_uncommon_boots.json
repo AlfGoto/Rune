@@ -1,0 +1,56 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 195,
+  "id": "verdant_uncommon_boots",
+  "job": "excavation",
+  "kind": "armor",
+  "name": "Verdant Uncommon Boots",
+  "protection": 1,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "verdant_common_boots",
+        "name": "Verdant Common Boots",
+        "type": "item"
+      },
+      {
+        "count": 4,
+        "id": "clay_ball",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "M M"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "boots",
+  "toughness": 0,
+  "trait": {
+    "description": "Eating gives 2 extra saturation",
+    "id": "verdant_boots",
+    "name": "Verdant boots"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 5,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "verdant_common_boots",
+      "name": "Verdant Common Boots"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "verdant_rare_boots",
+      "name": "Verdant Rare Boots"
+    }
+  ]
+}
