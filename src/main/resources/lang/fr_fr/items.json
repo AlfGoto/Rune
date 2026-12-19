@@ -122,5 +122,17 @@
   "rune.item.verdant_rare_helmet": "Casque verdoyant rare",
   "rune.item.verdant_rare_chestplate": "Plastron verdoyant rare",
   "rune.item.verdant_rare_leggings": "Jambières verdoyantes rares",
-  "rune.item.verdant_rare_boots": "Bottes verdoyantes rares"
+  "rune.item.verdant_rare_boots": "Bottes verdoyantes rares",
+  "rune.item.storm_common_helmet": "Casque de tempête commun",
+  "rune.item.storm_common_chestplate": "Plastron de tempête commun",
+  "rune.item.storm_common_leggings": "Jambières de tempête communes",
+  "rune.item.storm_common_boots": "Bottes de tempête communes",
+  "rune.item.storm_uncommon_helmet": "Casque de tempête peu commun",
+  "rune.item.storm_uncommon_chestplate": "Plastron de tempête peu commun",
+  "rune.item.storm_uncommon_leggings": "Jambières de tempête peu communes",
+  "rune.item.storm_uncommon_boots": "Bottes de tempête peu communes",
+  "rune.item.storm_rare_helmet": "Casque de tempête rare",
+  "rune.item.storm_rare_chestplate": "Plastron de tempête rare",
+  "rune.item.storm_rare_leggings": "Jambières de tempête rares",
+  "rune.item.storm_rare_boots": "Bottes de tempête rares"
 }

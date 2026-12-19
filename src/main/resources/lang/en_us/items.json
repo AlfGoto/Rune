@@ -122,5 +122,17 @@
   "rune.item.verdant_rare_helmet": "Verdant Rare Helmet",
   "rune.item.verdant_rare_chestplate": "Verdant Rare Chestplate",
   "rune.item.verdant_rare_leggings": "Verdant Rare Leggings",
-  "rune.item.verdant_rare_boots": "Verdant Rare Boots"
+  "rune.item.verdant_rare_boots": "Verdant Rare Boots",
+  "rune.item.storm_common_helmet": "Common Storm Helmet",
+  "rune.item.storm_common_chestplate": "Common Storm Chestplate",
+  "rune.item.storm_common_leggings": "Common Storm Leggings",
+  "rune.item.storm_common_boots": "Common Storm Boots",
+  "rune.item.storm_uncommon_helmet": "Uncommon Storm Helmet",
+  "rune.item.storm_uncommon_chestplate": "Uncommon Storm Chestplate",
+  "rune.item.storm_uncommon_leggings": "Uncommon Storm Leggings",
+  "rune.item.storm_uncommon_boots": "Uncommon Storm Boots",
+  "rune.item.storm_rare_helmet": "Rare Storm Helmet",
+  "rune.item.storm_rare_chestplate": "Rare Storm Chestplate",
+  "rune.item.storm_rare_leggings": "Rare Storm Leggings",
+  "rune.item.storm_rare_boots": "Rare Storm Boots"
 }

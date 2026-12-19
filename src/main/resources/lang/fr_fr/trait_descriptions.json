@@ -66,5 +66,9 @@
   "rune.trait.verdant_helmet": "Manger soigne {value} PV",
   "rune.trait.verdant_chestplate": "Régénère {value} PV toutes les 10 s",
   "rune.trait.verdant_leggings": "{value} % de chances de ne pas perdre de faim",
-  "rune.trait.verdant_boots": "Manger donne {value} de saturation en plus"
+  "rune.trait.verdant_boots": "Manger donne {value} de saturation en plus",
+  "rune.trait.storm_helmet": "{value}% de chance de foudre à chaque coup",
+  "rune.trait.storm_chestplate": "+{value}% de dégâts au corps à corps",
+  "rune.trait.storm_leggings": "+{value}% de dégâts au corps à corps",
+  "rune.trait.storm_boots": "{value}% de chance de foudre à chaque coup"
 }

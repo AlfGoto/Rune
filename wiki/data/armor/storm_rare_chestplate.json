@@ -1,0 +1,52 @@
+{
+  "capacity": 10,
+  "category": "standard",
+  "durability": 240,
+  "id": "storm_rare_chestplate",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Rare Storm Chestplate",
+  "protection": 6,
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "storm_uncommon_chestplate",
+        "name": "Uncommon Storm Chestplate",
+        "type": "item"
+      },
+      {
+        "count": 8,
+        "id": "diamond",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "MMM",
+      "MMM"
+    ]
+  },
+  "runeSlots": 3,
+  "slot": "chestplate",
+  "toughness": 0,
+  "trait": {
+    "description": "+15% melee damage",
+    "id": "storm_chestplate",
+    "name": "Storm chestplate"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 11,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "storm_uncommon_chestplate",
+      "name": "Uncommon Storm Chestplate"
+    }
+  ],
+  "upgradesInto": []
+}

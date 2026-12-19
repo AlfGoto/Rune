@@ -1,0 +1,56 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 195,
+  "id": "storm_uncommon_boots",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Uncommon Storm Boots",
+  "protection": 1,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "storm_common_boots",
+        "name": "Common Storm Boots",
+        "type": "item"
+      },
+      {
+        "count": 4,
+        "id": "dark_oak_log",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "M M"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "boots",
+  "toughness": 0,
+  "trait": {
+    "description": "5% chance of lightning on hit",
+    "id": "storm_boots",
+    "name": "Storm boots"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 4,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "storm_common_boots",
+      "name": "Common Storm Boots"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "storm_rare_boots",
+      "name": "Rare Storm Boots"
+    }
+  ]
+}
