@@ -1,0 +1,53 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 592,
+  "id": "storm_legendary_chestplate",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Legendary Storm Chestplate",
+  "protection": 8,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 8,
+        "id": "golden_log",
+        "name": "Golden Log",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "storm_epic_chestplate",
+        "name": "Epic Storm Chestplate",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "MMM",
+      "MMM"
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "chestplate",
+  "toughness": 3,
+  "trait": {
+    "description": "+32% melee damage",
+    "id": "storm_chestplate",
+    "name": "Storm chestplate"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 25,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "storm_epic_chestplate",
+      "name": "Epic Storm Chestplate"
+    }
+  ],
+  "upgradesInto": []
+}

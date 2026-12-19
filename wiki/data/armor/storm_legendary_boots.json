@@ -1,0 +1,52 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 481,
+  "id": "storm_legendary_boots",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Legendary Storm Boots",
+  "protection": 3,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 4,
+        "id": "golden_log",
+        "name": "Golden Log",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "storm_epic_boots",
+        "name": "Epic Storm Boots",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "M M"
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "boots",
+  "toughness": 3,
+  "trait": {
+    "description": "16% chance of lightning on hit",
+    "id": "storm_boots",
+    "name": "Storm boots"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 25,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "storm_epic_boots",
+      "name": "Epic Storm Boots"
+    }
+  ],
+  "upgradesInto": []
+}

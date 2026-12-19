@@ -48,5 +48,10 @@
       "name": "Uncommon Storm Chestplate"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "storm_epic_chestplate",
+      "name": "Epic Storm Chestplate"
+    }
+  ]
 }

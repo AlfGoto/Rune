@@ -1108,6 +1108,26 @@
           "id": "heartwood_axe",
           "kind": "recipe",
           "name": "Heartwood Axe"
+        },
+        {
+          "id": "storm_epic_helmet",
+          "kind": "recipe",
+          "name": "Epic Storm Helmet"
+        },
+        {
+          "id": "storm_epic_chestplate",
+          "kind": "recipe",
+          "name": "Epic Storm Chestplate"
+        },
+        {
+          "id": "storm_epic_leggings",
+          "kind": "recipe",
+          "name": "Epic Storm Leggings"
+        },
+        {
+          "id": "storm_epic_boots",
+          "kind": "recipe",
+          "name": "Epic Storm Boots"
         }
       ]
     },
@@ -1148,6 +1168,26 @@
           "id": "grovewarden",
           "kind": "recipe",
           "name": "Grovewarden"
+        },
+        {
+          "id": "storm_legendary_helmet",
+          "kind": "recipe",
+          "name": "Legendary Storm Helmet"
+        },
+        {
+          "id": "storm_legendary_chestplate",
+          "kind": "recipe",
+          "name": "Legendary Storm Chestplate"
+        },
+        {
+          "id": "storm_legendary_leggings",
+          "kind": "recipe",
+          "name": "Legendary Storm Leggings"
+        },
+        {
+          "id": "storm_legendary_boots",
+          "kind": "recipe",
+          "name": "Legendary Storm Boots"
         }
       ]
     }
