@@ -18,9 +18,4 @@ class RepairKitUnlockTest {
             assertEquals(2, config.getInt("repair-kit.unlock-level", -1));
         }
     }
-
-    @Test
-    void defaultIsLevelTwo() {
-        assertEquals(2, RepairKitModule.DEFAULT_UNLOCK_LEVEL);
-    }
 }

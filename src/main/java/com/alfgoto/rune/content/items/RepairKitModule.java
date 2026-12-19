@@ -28,9 +28,6 @@ import org.bukkit.configuration.file.FileConfiguration;
 @AutoService(RuneModule.class)
 public final class RepairKitModule implements RuneModule {
 
-    /** Mining Level of the recipe when the config has no repair-kit.unlock-level. */
-    static final int DEFAULT_UNLOCK_LEVEL = 2;
-
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(ItemsModule.class, CraftingModule.class, CoreItemsModule.class, CoreJobsModule.class);
@@ -44,7 +41,7 @@ public final class RepairKitModule implements RuneModule {
         FileConfiguration config = ctx.plugin().getConfig();
         ctx.get(RecipeBook.class).register(new CraftingRecipe(RepairKitListener.KIT_ID,
                 ctx.get(JobRegistry.class).registry().get("mining"),
-                config.getInt("repair-kit.unlock-level", DEFAULT_UNLOCK_LEVEL), RepairKitListener.KIT_ID, 2,
+                config.getInt("repair-kit.unlock-level"), RepairKitListener.KIT_ID, 2,
                 List.of(" A ", "LDL", " G "), Map.of(
                         'A', Ingredient.rune("amber"),
                         'D', Ingredient.vanilla(Material.DIAMOND),
