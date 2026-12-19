@@ -1073,26 +1073,6 @@
           "id": "ironbound_pickaxe",
           "kind": "recipe",
           "name": "Ironbound Pickaxe"
-        },
-        {
-          "id": "test_uncommon_helmet",
-          "kind": "recipe",
-          "name": "Test Uncommon Helmet"
-        },
-        {
-          "id": "test_uncommon_chestplate",
-          "kind": "recipe",
-          "name": "Test Uncommon Chestplate"
-        },
-        {
-          "id": "test_uncommon_leggings",
-          "kind": "recipe",
-          "name": "Test Uncommon Leggings"
-        },
-        {
-          "id": "test_uncommon_boots",
-          "kind": "recipe",
-          "name": "Test Uncommon Boots"
         }
       ]
     },
@@ -1113,31 +1093,6 @@
           "id": "magnetite_pickaxe",
           "kind": "recipe",
           "name": "Magnetite Pickaxe"
-        }
-      ]
-    },
-    {
-      "level": 10,
-      "unlocks": [
-        {
-          "id": "test_rare_helmet",
-          "kind": "recipe",
-          "name": "Test Rare Helmet"
-        },
-        {
-          "id": "test_rare_chestplate",
-          "kind": "recipe",
-          "name": "Test Rare Chestplate"
-        },
-        {
-          "id": "test_rare_leggings",
-          "kind": "recipe",
-          "name": "Test Rare Leggings"
-        },
-        {
-          "id": "test_rare_boots",
-          "kind": "recipe",
-          "name": "Test Rare Boots"
         }
       ]
     },
@@ -1163,31 +1118,6 @@
           "id": "abyssal_plate",
           "kind": "recipe",
           "name": "Abyssal Plate"
-        }
-      ]
-    },
-    {
-      "level": 15,
-      "unlocks": [
-        {
-          "id": "test_epic_helmet",
-          "kind": "recipe",
-          "name": "Test Epic Helmet"
-        },
-        {
-          "id": "test_epic_chestplate",
-          "kind": "recipe",
-          "name": "Test Epic Chestplate"
-        },
-        {
-          "id": "test_epic_leggings",
-          "kind": "recipe",
-          "name": "Test Epic Leggings"
-        },
-        {
-          "id": "test_epic_boots",
-          "kind": "recipe",
-          "name": "Test Epic Boots"
         }
       ]
     },
@@ -1223,26 +1153,6 @@
           "id": "legendary_core",
           "kind": "recipe",
           "name": "Legendary Core"
-        },
-        {
-          "id": "test_legendary_helmet",
-          "kind": "recipe",
-          "name": "Test Legendary Helmet"
-        },
-        {
-          "id": "test_legendary_chestplate",
-          "kind": "recipe",
-          "name": "Test Legendary Chestplate"
-        },
-        {
-          "id": "test_legendary_leggings",
-          "kind": "recipe",
-          "name": "Test Legendary Leggings"
-        },
-        {
-          "id": "test_legendary_boots",
-          "kind": "recipe",
-          "name": "Test Legendary Boots"
         }
       ]
     },
