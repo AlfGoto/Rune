@@ -19,9 +19,9 @@ import java.util.Set;
 import org.bukkit.Material;
 
 /**
- * The Storm armor line (D7, D8): the Damage line, unlocked by Woodcutting, Common to Rare (12 pieces). The helmet
+ * The Storm armor line (D7, D8): the Damage line, unlocked by Woodcutting, all 5 Rarities (20 pieces). The helmet
  * and boots add lightning on hit ({@link #STRIKE}), the chestplate and leggings add harder hits ({@link #MIGHT});
- * {@link StormListener} does both. Materials mix Mining (copper, diamond) and Woodcutting (dark oak log). Numbers:
+ * {@link StormListener} does both. Materials mix Mining (copper, diamond, tungsten ingot) and Woodcutting (dark oak log, Golden Log). Numbers:
  * config {@code traits.storm_<piece>.<rarity>} and {@code traits.storm}. Table: {@code docs/armor-lines.md}.
  */
 @AutoService(RuneModule.class)
@@ -41,7 +41,6 @@ public final class StormArmorLineModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         ArmorLine.named(LINE, ctx.get(JobRegistry.class).registry().get("woodcutting"))
-                .upTo(Rarity.RARE)
                 .model((kind, rarity) -> ArmorLine.pieceId(LINE, rarity, kind))
                 .trait(ArmorKind.HELMET, STRIKE)
                 .trait(ArmorKind.CHESTPLATE, MIGHT)
@@ -50,8 +49,14 @@ public final class StormArmorLineModule implements RuneModule {
                 .materials(Rarity.COMMON, Ingredient.vanilla(Material.COPPER_INGOT))
                 .materials(Rarity.UNCOMMON, Ingredient.vanilla(Material.DARK_OAK_LOG))
                 .materials(Rarity.RARE, Ingredient.vanilla(Material.DIAMOND))
+                // D9: rare Job materials gate the top tiers (Mining: tungsten ingot; Woodcutting: Golden Log).
+                .materials(Rarity.EPIC, Ingredient.rune("tungsten_ingot"))
+                .materials(Rarity.LEGENDARY, Ingredient.rune("golden_log"))
                 .level(Rarity.UNCOMMON, 4)
                 .level(Rarity.RARE, 11)
+                .level(Rarity.EPIC, 18)
+                .level(Rarity.LEGENDARY, 25)
+                .equipment(rarity -> "rune:" + LINE + "_" + rarity.id())
                 .register(ctx.get(ItemRegistry.class), ctx.get(RecipeBook.class), ctx.config());
         ctx.listen(new StormListener(ctx.get(ActiveEffects.class), ctx.config().traitNumber(LINE, "lightning_damage")));
     }

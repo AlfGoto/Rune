@@ -1,0 +1,58 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 528,
+  "id": "storm_epic_chestplate",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Epic Storm Chestplate",
+  "protection": 8,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "storm_rare_chestplate",
+        "name": "Rare Storm Chestplate",
+        "type": "item"
+      },
+      {
+        "count": 8,
+        "id": "tungsten_ingot",
+        "name": "Tungsten Ingot",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "MMM",
+      "MMM"
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "chestplate",
+  "toughness": 2,
+  "trait": {
+    "description": "+22% melee damage",
+    "id": "storm_chestplate",
+    "name": "Storm chestplate"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "storm_rare_chestplate",
+      "name": "Rare Storm Chestplate"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "storm_legendary_chestplate",
+      "name": "Legendary Storm Chestplate"
+    }
+  ]
+}

@@ -133,5 +133,13 @@
   "rune.item.storm_rare_helmet": "Rare Storm Helmet",
   "rune.item.storm_rare_chestplate": "Rare Storm Chestplate",
   "rune.item.storm_rare_leggings": "Rare Storm Leggings",
-  "rune.item.storm_rare_boots": "Rare Storm Boots"
+  "rune.item.storm_rare_boots": "Rare Storm Boots",
+  "rune.item.storm_epic_helmet": "Epic Storm Helmet",
+  "rune.item.storm_epic_chestplate": "Epic Storm Chestplate",
+  "rune.item.storm_epic_leggings": "Epic Storm Leggings",
+  "rune.item.storm_epic_boots": "Epic Storm Boots",
+  "rune.item.storm_legendary_helmet": "Legendary Storm Helmet",
+  "rune.item.storm_legendary_chestplate": "Legendary Storm Chestplate",
+  "rune.item.storm_legendary_leggings": "Legendary Storm Leggings",
+  "rune.item.storm_legendary_boots": "Legendary Storm Boots"
 }

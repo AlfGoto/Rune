@@ -47,5 +47,10 @@
       "name": "Uncommon Storm Helmet"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "storm_epic_helmet",
+      "name": "Epic Storm Helmet"
+    }
+  ]
 }
