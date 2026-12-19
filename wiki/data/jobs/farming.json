@@ -967,6 +967,26 @@
           "name": "Copper Hoe"
         },
         {
+          "id": "gale_uncommon_helmet",
+          "kind": "recipe",
+          "name": "Gale Bamboo Hood"
+        },
+        {
+          "id": "gale_uncommon_chestplate",
+          "kind": "recipe",
+          "name": "Gale Bamboo Tunic"
+        },
+        {
+          "id": "gale_uncommon_leggings",
+          "kind": "recipe",
+          "name": "Gale Bamboo Trousers"
+        },
+        {
+          "id": "gale_uncommon_boots",
+          "kind": "recipe",
+          "name": "Gale Bamboo Shoes"
+        },
+        {
           "id": "common",
           "kind": "milestone_cache",
           "name": "Common"
@@ -1045,6 +1065,26 @@
           "id": "reapers_hoe",
           "kind": "recipe",
           "name": "Reaper's Hoe"
+        },
+        {
+          "id": "gale_rare_helmet",
+          "kind": "recipe",
+          "name": "Gale Cherry Hood"
+        },
+        {
+          "id": "gale_rare_chestplate",
+          "kind": "recipe",
+          "name": "Gale Cherry Tunic"
+        },
+        {
+          "id": "gale_rare_leggings",
+          "kind": "recipe",
+          "name": "Gale Cherry Trousers"
+        },
+        {
+          "id": "gale_rare_boots",
+          "kind": "recipe",
+          "name": "Gale Cherry Shoes"
         },
         {
           "id": "common",

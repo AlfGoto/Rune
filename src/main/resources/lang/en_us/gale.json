@@ -1,0 +1,18 @@
+{
+  "rune.item.gale_common_helmet": "Gale Hood",
+  "rune.item.gale_common_chestplate": "Gale Tunic",
+  "rune.item.gale_common_leggings": "Gale Trousers",
+  "rune.item.gale_common_boots": "Gale Shoes",
+  "rune.item.gale_uncommon_helmet": "Gale Bamboo Hood",
+  "rune.item.gale_uncommon_chestplate": "Gale Bamboo Tunic",
+  "rune.item.gale_uncommon_leggings": "Gale Bamboo Trousers",
+  "rune.item.gale_uncommon_boots": "Gale Bamboo Shoes",
+  "rune.item.gale_rare_helmet": "Gale Cherry Hood",
+  "rune.item.gale_rare_chestplate": "Gale Cherry Tunic",
+  "rune.item.gale_rare_leggings": "Gale Cherry Trousers",
+  "rune.item.gale_rare_boots": "Gale Cherry Shoes",
+  "rune.trait.gale_helmet": "Walk {value}% faster",
+  "rune.trait.gale_chestplate": "Take {value}% less fall damage",
+  "rune.trait.gale_leggings": "Walk {value}% faster",
+  "rune.trait.gale_boots": "Jump {value}% higher"
+}
