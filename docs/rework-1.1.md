@@ -67,7 +67,7 @@ Numbers are the line numbers of Alfred's list.
 - ✅ **28. Wiki icons**: favicon = Codex, item pages use the item as icon.
 - ✅ **29. Broken shows on the first line** of the tooltip.
 - ✅ **30. Fallen sand gives no XP** (bug?).
-- ✅ **32. A "?" button in the Codex** that opens the wiki.
+- ✅ **32. A "?" button in the Codex** that opens the wiki *(built)*.
 - ✅ **34. Shorter hover texts**: no "Right-click", no repetition; remove Rune slots and Capacity from tool/armor tooltips (visible in the loadout menu).
 
 ## Facts found (for the discussion)
