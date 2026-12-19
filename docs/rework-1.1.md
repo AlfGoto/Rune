@@ -342,10 +342,11 @@ Numbers are the line numbers of Alfred's list.
   - **Active Runes** (right-click) never fire from the Allay. **Allay Runes never trigger from an Allay break** (no loop).
   - Built once in `BlockBreaker`: the Allay's first break is `BreakCause.ALLAY` (`startsArea` is true, unless the player sneaks: sneaking mines one block); every block an effect then breaks is `ALLAY_EFFECT` (still the Allay's: drops to your inventory, no durability, Finds ×0.25, starts nothing more). Allay Digger and Harvester get it for free.
 
-### D38. Many client versions through ViaVersion (Q34, 2026-12-12)
+### D38. Many client versions through ViaVersion (Q34, 2026-12-12) ***(CI check built)***
 - The server stays on the latest Minecraft version (ADR 0001 unchanged). **Players on other game versions join through ViaVersion + ViaBackwards** (free plugins the server owner installs).
 - **README section "use ViaVersion + ViaBackwards": built** (`README.md`, "Other game versions").
-- To do: CI check that Rune starts with them installed; check what the resource pack shows on older clients (the audit decides how far to go).
+- **CI check: built.** The `via-start` job in `.github/workflows/test.yml` starts Paper with Rune + ViaVersion + ViaBackwards on every PR that touches code. It fails if Rune does not enable, logs an error or a stack trace on start, or the server never finishes starting. Via versions are pinned in the job (`VIAVERSION_VERSION`, `VIABACKWARDS_VERSION`): bump them by hand when Renovate bumps `minecraftVersion`.
+- To do: check what the resource pack shows on older clients (the audit decides how far to go).
 - The new-version alert already exists: **Renovate opens a PR when Paper releases a new Minecraft version** (`gradle.properties`, `renovate.json`).
 - Rune does not run on older **server** versions (not chosen: it would slow every feature).
 
