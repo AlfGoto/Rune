@@ -1,0 +1,56 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 165,
+  "id": "bulwark_uncommon_helmet",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Reinforced Bulwark Helmet",
+  "protection": 2,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "bulwark_common_helmet",
+        "name": "Bulwark Helmet",
+        "type": "item"
+      },
+      {
+        "count": 5,
+        "id": "brick",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "MPM"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "helmet",
+  "toughness": 0,
+  "trait": {
+    "description": "8% less projectile damage",
+    "id": "bulwark_helmet",
+    "name": "Bulwark helmet"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 5,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "bulwark_common_helmet",
+      "name": "Bulwark Helmet"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "bulwark_rare_helmet",
+      "name": "Tempered Bulwark Helmet"
+    }
+  ]
+}
