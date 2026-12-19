@@ -49,7 +49,6 @@ public final class BulwarkModule implements RuneModule {
     /** Effect id of the boots Trait: knockback resistance, in percent (100 = no knockback). */
     public static final String KNOCKBACK = "bulwark_knockback";
 
-    private static final String TUNGSTEN_INGOT = "tungsten_ingot";
     private static final String CRYSTALLIZED_SOUL = "crystallized_soul";
 
     /** Checks 4 times a second, so a piece put on or taken off is felt at once. */
@@ -85,7 +84,7 @@ public final class BulwarkModule implements RuneModule {
                 .materials(Rarity.UNCOMMON, Ingredient.vanilla(Material.BRICK))
                 .materials(Rarity.RARE, Ingredient.vanilla(Material.IRON_INGOT))
                 // D9: tungsten (Mining) at Epic, a Crystallized Soul (Excavation Find) at Legendary.
-                .materials(Rarity.EPIC, Ingredient.rune(TUNGSTEN_INGOT))
+                .materials(Rarity.EPIC, Ingredient.rune(TungstenItemsModule.INGOT))
                 .materials(Rarity.LEGENDARY, Ingredient.rune(CRYSTALLIZED_SOUL))
                 .level(Rarity.UNCOMMON, 5)
                 .level(Rarity.RARE, 10)

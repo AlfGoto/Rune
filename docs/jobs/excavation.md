@@ -42,7 +42,7 @@ Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in
 | Fulgurite | Rare | desert or badlands sand, **during a thunderstorm** | 1/3,000 |
 | Frost Crystal / Cristal de givre | Rare | snow in frozen peaks | 1/3,000 |
 | Fossil / Fossile | Rare | gravel or clay below Y 0 | 1/3,000 |
-| Crystallized Soul / Âme cristallisée | Epic | soul sand and soul soil | 1/10,000 |
+| Crystallized Soul / Âme cristallisée | Epic | soul sand and soul soil | 1/1,000 |
 
 ### Find engine (built)
 - Config: `finds.area-multiplier` (0.25), `finds.bonemeal-multiplier` (0.25), `finds.jobs.<job>` (`bonus-xp`, `xp-by-rarity`), per Find `source` (`block` default, `felled_tree`, `leaves`, `harvest`) and `finds.<id>.chance` (0 to 1), `blocks` (Material names), `biomes` (biome keys, empty = anywhere). Optional `thunderstorm: true` = drops only while the world has a thunderstorm. Optional `min-y` / `max-y` (block Y, both included) limit a Find by height. Built so far: Ancient Bone (`DIRT`, `GRAVEL`), Seashell (`SAND` in beach and ocean biomes), Raw Nugget (`GRAVEL` in `river`, `frozen_river`), Truffle (`PODZOL` in `taiga`, `snowy_taiga`, both old growth taigas, `dark_forest`), Amber (`DIRT`, `PODZOL` in the 3 jungle biomes), Frost Crystal (`SNOW_BLOCK`, `SNOW` in `frozen_peaks`), Fossil (`GRAVEL`, `CLAY`, `max-y: -1` = below Y 0), Fulgurite (`SAND`, `RED_SAND` in `desert`, `badlands`, `eroded_badlands`, `wooded_badlands`; thunderstorm only. Red sand counts as badlands) and Crystallized Soul (`SOUL_SAND`, `SOUL_SOIL`, any biome). The Rare ones are 1/3,000 (`0.000333`). The Uncommon ones (Raw Nugget, Truffle) are 1/800 (`0.00125`).

@@ -140,7 +140,7 @@ class FindsTest {
         assertTrue(finds.candidates(Material.SAND, "plains", 64).isEmpty());
         assertEquals(1, finds.candidates(Material.SOUL_SAND, "nether_wastes", 64).size());
         assertEquals(1, finds.candidates(Material.SOUL_SOIL, "soul_sand_valley", 64).size());
-        assertEquals(0.0001, finds.candidates(Material.SOUL_SAND, "soul_sand_valley", 64).getFirst().chance());
+        assertEquals(0.001, finds.candidates(Material.SOUL_SAND, "soul_sand_valley", 64).getFirst().chance());
         assertTrue(items.find("fulgurite").isPresent());
         assertTrue(items.find("crystallized_soul").isPresent());
         assertTrue(finds.candidates(Material.DIRT, "beach", 64).stream().noneMatch(d -> d.id().equals("seashell")));
