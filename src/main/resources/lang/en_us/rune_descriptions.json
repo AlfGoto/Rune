@@ -1,6 +1,6 @@
 {
   "rune.item.unbreaking.desc": "Uses {value}% less durability",
-  "rune.item.recharge.desc": "Active skills of this tool recharge {value}% faster",
+  "rune.item.recharge.desc": "Active Runes recharge {value}% faster",
   "rune.item.mending.desc": "Picked-up XP repairs this item: {value} durability per XP",
   "rune.item.renewal.desc": "Repairs {value} durability every {seconds} s",
   "rune.item.magnet.desc": "Pulls drops within {value} blocks into your inventory",

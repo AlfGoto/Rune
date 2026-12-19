@@ -72,12 +72,13 @@ public final class CoreRunesModule implements RuneModule {
         rune(ctx, "magnet", Rarity.UNCOMMON, diggersAndHoes);
         rune(ctx, "cache_hunter", Rarity.RARE, diggersAndHoes);
 
-        // Recharge: shorter cooldowns for the active skills of its tool (gameplay.runes.Cooldowns). Its effect id
-        // is cooldown_reduction, so a Trait can add to it later.
+        // Recharge (D5): a Player Rune. It shortens the cooldown of every Active Rune on every tool and of every
+        // click Trait (gameplay.runes.CooldownService reads it from the player). Its effect id is
+        // cooldown_reduction, so a Trait can add to it later.
         RuneSpec.configured(ctx, "recharge")
                 .effectId(Cooldowns.EFFECT_ID)
                 .rarity(Rarity.COMMON)
-                .fits(diggers)
+                .fits(Set.of(Fit.PLAYER))
                 .register();
 
         // Ore Runes (docs/jobs/mining.md), pickaxe only. Ore Sense is shown by visuals.reveal.OreSenseListener

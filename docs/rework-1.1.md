@@ -98,7 +98,7 @@ Numbers are the line numbers of Alfred's list.
 - Every Specialist variant goes: `<ore>`, `<wood>`, `<crop>`. They add no interesting gameplay.
 - Haste stays (now Efficiency, D17) as the general speed Rune.
 
-### D5. Recharge is a Player Rune (Q4, 2026-12-12)
+### D5. Recharge is a Player Rune (Q4, 2026-12-12) ***(built)***
 - Recharge fits **`PLAYER` only**. It no longer fits any tool.
 - It cuts the cooldown of **every** Active Rune on every tool, and of every click Trait (Fang Line, Fang Wave, Ore Pull, later ones).
 - Numbers unchanged: −8% per Rank, Max Rank 5, total clamped to 60%. Still applied when a cooldown starts.
