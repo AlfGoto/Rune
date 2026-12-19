@@ -1,0 +1,57 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 225,
+  "id": "gale_uncommon_leggings",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Gale Bamboo Trousers",
+  "protection": 4,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gale_common_leggings",
+        "name": "Gale Trousers",
+        "type": "item"
+      },
+      {
+        "count": 7,
+        "id": "bamboo_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "MPM",
+      "M M"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "leggings",
+  "toughness": 0,
+  "trait": {
+    "description": "Walk 8% faster",
+    "id": "gale_leggings",
+    "name": "Gale leggings"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 4,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "gale_common_leggings",
+      "name": "Gale Trousers"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "gale_rare_leggings",
+      "name": "Gale Cherry Trousers"
+    }
+  ]
+}
