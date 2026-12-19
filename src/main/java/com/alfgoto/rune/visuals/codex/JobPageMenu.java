@@ -168,7 +168,7 @@ final class JobPageMenu extends Menu {
             lore.add(hint);
             meta.lore(lore);
         });
-        Consumer<Player> click = hasRecipe ? p -> new RecipeView(unlock.recipe(), items, this).open(p) : p -> {};
+        Consumer<Player> click = hasRecipe ? p -> new RecipeView(unlock.recipe(), items, menus::recipeOf, this).open(p) : p -> {};
         // The rest of the row shows the same tooltip over the drawn plaque and name, with no icon.
         ItemStack blank = item.clone();
         blank.editMeta(meta -> meta.setItemModel(Button.BLANK));

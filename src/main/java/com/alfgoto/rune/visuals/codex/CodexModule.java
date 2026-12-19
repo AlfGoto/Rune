@@ -2,6 +2,8 @@ package com.alfgoto.rune.visuals.codex;
 
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.gameplay.crafting.CraftingModule;
+import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.items.Codex;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
@@ -38,7 +40,8 @@ public final class CodexModule implements RuneModule {
                 ctx.get(PlayerLoadout.class),
                 ctx.get(RuneRegistry.class),
                 itemRegistry,
-                unlocks::of);
+                unlocks::of,
+                ctx.get(RecipeBook.class)::forResult);
         ctx.listen(new CodexClickListener(ctx.plugin(), ctx.get(Codex.class), menus));
         ctx.listen(new GearLoadoutListener(
                 ctx.plugin(),
@@ -52,6 +55,6 @@ public final class CodexModule implements RuneModule {
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(ItemsModule.class, JobsModule.class, QuestsModule.class, RunesModule.class, MenuModule.class,
-                JobUnlocksModule.class);
+                JobUnlocksModule.class, CraftingModule.class);
     }
 }

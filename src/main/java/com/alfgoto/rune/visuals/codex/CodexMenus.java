@@ -2,6 +2,7 @@ package com.alfgoto.rune.visuals.codex;
 
 import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.foundations.registry.Registry;
+import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
@@ -24,6 +25,7 @@ import com.alfgoto.rune.visuals.menu.MenuFont;
 import com.alfgoto.rune.visuals.menu.MenuStrings;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -76,8 +78,12 @@ public final class CodexMenus {
     private final RuneRegistry runes;
     private final ItemRegistry items;
     private final Function<Job, List<UnlockNode>> unlocks;
+    private final Function<String, Optional<CraftingRecipe>> recipes;
 
-    /** {@code unlocks} gives the nodes of a Job's page (built with {@code JobUnlocks}, read when the page opens). */
+    /**
+     * {@code unlocks} gives the nodes of a Job's page (built with {@code JobUnlocks}, read when the page opens).
+     * {@code recipes} gives the recipe that makes a Rune item id (clicking an ingredient in a recipe view).
+     */
     public CodexMenus(
             Registry<Job> jobs,
             JobProgress progress,
@@ -87,8 +93,10 @@ public final class CodexMenus {
             PlayerLoadout loadout,
             RuneRegistry runes,
             ItemRegistry items,
-            Function<Job, List<UnlockNode>> unlocks) {
+            Function<Job, List<UnlockNode>> unlocks,
+            Function<String, Optional<CraftingRecipe>> recipes) {
         this.unlocks = unlocks;
+        this.recipes = recipes;
         this.jobs = jobs;
         this.progress = progress;
         this.capacity = capacity;
@@ -112,6 +120,10 @@ public final class CodexMenus {
     /** The Jobs page: Account Level, then one card per Job with its level and XP. */
     public Menu jobsPage(Player player, Menu parent) {
         return new JobsMenu(player, parent, this, List.copyOf(jobs.all()));
+    }
+
+    Optional<CraftingRecipe> recipeOf(String itemId) {
+        return recipes.apply(itemId);
     }
 
     /** The Job page: what each Job Level unlocks, 4 levels per page. */

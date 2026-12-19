@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -142,7 +143,8 @@ class CodexTest {
                 plugin.context().get(com.alfgoto.rune.gameplay.runes.PlayerLoadout.class),
                 plugin.context().get(com.alfgoto.rune.gameplay.runes.RuneRegistry.class),
                 plugin.context().get(com.alfgoto.rune.gameplay.items.ItemRegistry.class),
-                j -> List.of());
+                j -> List.of(),
+                id -> java.util.Optional.empty());
 
         Menu page = menus.jobsPage(player, menus.main(player));
 
@@ -181,7 +183,8 @@ class CodexTest {
                 plugin.context().get(PlayerLoadout.class),
                 plugin.context().get(RuneRegistry.class),
                 items,
-                j -> nodes);
+                j -> nodes,
+                id -> java.util.Optional.empty());
         JobsMenu jobsPage = (JobsMenu) menus.jobsPage(player, menus.main(player));
         jobsPage.open(player);
 
@@ -221,7 +224,8 @@ class CodexTest {
                 plugin.context().get(PlayerLoadout.class),
                 plugin.context().get(RuneRegistry.class),
                 items,
-                j -> nodes);
+                j -> nodes,
+                id -> java.util.Optional.empty());
         JobPageMenu page = (JobPageMenu) menus.jobPage(player, menus.main(player), job);
         page.open(player);
 
@@ -242,6 +246,56 @@ class CodexTest {
         assertNotNull(inventory.getItem(RecipeView.RESULT_SLOT));
         assertNotNull(inventory.getItem(RecipeView.FIRST_GRID_SLOT));
 
+        player.closeInventory();
+        server.getScheduler().performOneTick();
+        assertSame(page, player.getOpenInventory().getTopInventory().getHolder());
+    }
+
+    @Test
+    void clickingAnIngredientOpensItsRecipeAndEscGoesBackOneStepAtATime() {
+        JobRegistry jobs = plugin.context().get(JobRegistry.class);
+        Job job = jobs.registry().all().iterator().next();
+        var items = plugin.context().get(ItemRegistry.class);
+        var icon = items.all().iterator().next();
+        var inner = new com.alfgoto.rune.gameplay.crafting.CraftingRecipe(
+                "test_inner", job, 2, icon.id(), 1, List.of("S"),
+                java.util.Map.of('S', com.alfgoto.rune.gameplay.crafting.Ingredient.vanilla(Material.STICK)));
+        var outer = new com.alfgoto.rune.gameplay.crafting.CraftingRecipe(
+                "test_outer", job, 2, icon.id(), 1, List.of("RS"),
+                java.util.Map.of(
+                        'R', com.alfgoto.rune.gameplay.crafting.Ingredient.rune(icon.id()),
+                        'S', com.alfgoto.rune.gameplay.crafting.Ingredient.vanilla(Material.STICK)));
+        List<UnlockNode> nodes =
+                List.of(new UnlockNode(job, 2, List.of(new Unlock(Unlock.Kind.RECIPE, Component.text("Thing"), icon, outer))));
+        CodexMenus menus = new CodexMenus(
+                jobs.registry(),
+                plugin.context().get(JobProgress.class),
+                plugin.context().get(PlayerCapacity.class),
+                plugin.context().get(QuestBook.class),
+                plugin.runeConfig(),
+                plugin.context().get(PlayerLoadout.class),
+                plugin.context().get(RuneRegistry.class),
+                items,
+                j -> nodes,
+                id -> id.equals(icon.id()) ? java.util.Optional.of(inner) : java.util.Optional.empty());
+        JobPageMenu page = (JobPageMenu) menus.jobPage(player, menus.main(player), job);
+        page.open(player);
+        click(JobPageMenu.ROW_SLOTS[0] + 1, ClickType.LEFT, InventoryAction.PICKUP_ALL);
+        RecipeView first = assertInstanceOf(RecipeView.class, player.getOpenInventory().getTopInventory().getHolder());
+
+        // The vanilla stick has no recipe: nothing happens.
+        assertTrue(click(RecipeView.FIRST_GRID_SLOT + 1, ClickType.LEFT, InventoryAction.PICKUP_ALL).isCancelled());
+        assertSame(first, player.getOpenInventory().getTopInventory().getHolder());
+
+        // The Rune ingredient has a recipe: it opens in a new view.
+        assertTrue(click(RecipeView.FIRST_GRID_SLOT, ClickType.LEFT, InventoryAction.PICKUP_ALL).isCancelled());
+        RecipeView second = assertInstanceOf(RecipeView.class, player.getOpenInventory().getTopInventory().getHolder());
+        assertNotSame(first, second);
+        assertEquals(Material.STICK, second.getInventory().getItem(RecipeView.FIRST_GRID_SLOT).getType());
+
+        player.closeInventory();
+        server.getScheduler().performOneTick();
+        assertSame(first, player.getOpenInventory().getTopInventory().getHolder());
         player.closeInventory();
         server.getScheduler().performOneTick();
         assertSame(page, player.getOpenInventory().getTopInventory().getHolder());
@@ -361,7 +415,8 @@ class CodexTest {
                 ctx.get(com.alfgoto.rune.gameplay.runes.PlayerLoadout.class),
                 ctx.get(com.alfgoto.rune.gameplay.runes.RuneRegistry.class),
                 ctx.get(com.alfgoto.rune.gameplay.items.ItemRegistry.class),
-                job -> List.of());
+                job -> List.of(),
+                id -> java.util.Optional.empty());
         return menus.questsPage(player, menus.main(player));
     }
 
