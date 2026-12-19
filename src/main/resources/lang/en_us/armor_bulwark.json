@@ -1,0 +1,18 @@
+{
+  "rune.item.bulwark_common_helmet": "Bulwark Helmet",
+  "rune.item.bulwark_common_chestplate": "Bulwark Chestplate",
+  "rune.item.bulwark_common_leggings": "Bulwark Leggings",
+  "rune.item.bulwark_common_boots": "Bulwark Boots",
+  "rune.item.bulwark_uncommon_helmet": "Reinforced Bulwark Helmet",
+  "rune.item.bulwark_uncommon_chestplate": "Reinforced Bulwark Chestplate",
+  "rune.item.bulwark_uncommon_leggings": "Reinforced Bulwark Leggings",
+  "rune.item.bulwark_uncommon_boots": "Reinforced Bulwark Boots",
+  "rune.item.bulwark_rare_helmet": "Tempered Bulwark Helmet",
+  "rune.item.bulwark_rare_chestplate": "Tempered Bulwark Chestplate",
+  "rune.item.bulwark_rare_leggings": "Tempered Bulwark Leggings",
+  "rune.item.bulwark_rare_boots": "Tempered Bulwark Boots",
+  "rune.trait.bulwark_helmet": "{value}% less projectile damage",
+  "rune.trait.bulwark_chestplate": "{value}% less damage",
+  "rune.trait.bulwark_leggings": "Thorns {value}: hurts melee attackers",
+  "rune.trait.bulwark_boots": "{value}% knockback resistance"
+}

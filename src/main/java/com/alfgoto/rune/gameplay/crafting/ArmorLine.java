@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.function.BiFunction;
+import java.util.function.Function;
 
 /**
  * One armor line (D7): 4 pieces (helmet, chestplate, leggings, boots) x 5 Rarities = 20 pieces, declared from one
@@ -59,6 +60,8 @@ public final class ArmorLine {
     private final Map<ArmorKind, int[]> defenses = new EnumMap<>(ArmorKind.class);
     private final Map<Rarity, Ingredient> materials = new EnumMap<>(Rarity.class);
     private final Map<Rarity, Integer> levels = new EnumMap<>(Rarity.class);
+    private Rarity top = Rarity.LEGENDARY;
+    private Function<Rarity, String> equipment = rarity -> null;
     private BiFunction<ArmorKind, Rarity, String> model = (kind, rarity) -> {
         throw new IllegalStateException("ArmorLine needs a model");
     };
@@ -96,6 +99,23 @@ public final class ArmorLine {
         return this;
     }
 
+    /**
+     * The worn-layer equipment asset of each Rarity (e.g. {@code rune:bulwark_common}); the default is the vanilla look.
+     */
+    public ArmorLine equipment(Function<Rarity, String> equipment) {
+        this.equipment = Objects.requireNonNull(equipment, "equipment");
+        return this;
+    }
+
+    /**
+     * Builds the line only up to {@code rarity} (a line shipped in parts: Common to Rare, then Epic and Legendary).
+     * Default: every Rarity. Materials and Job Levels are then only needed up to that Rarity.
+     */
+    public ArmorLine upTo(Rarity rarity) {
+        this.top = Objects.requireNonNull(rarity, "rarity");
+        return this;
+    }
+
     /** The Trait of a piece: it adds {@code effectId}, worth the config value of its Rarity. */
     public ArmorLine trait(ArmorKind kind, String effectId) {
         traitEffects.put(kind, Objects.requireNonNull(effectId, "effectId"));
@@ -130,13 +150,13 @@ public final class ArmorLine {
     public record Built(List<RuneItem> pieces, List<CraftingRecipe> recipes) {}
 
     /**
-     * Registers the 20 pieces and their 20 recipes (4 from materials, 16 Upgrades). Fails at once, and registers
+     * Registers the pieces and their recipes (20 each for a full line: 4 from materials, 16 Upgrades). Fails at once, and registers
      * nothing, when the table is incomplete.
      */
     public Built register(ItemRegistry items, RecipeBook book, RuneConfig config) {
         validate();
         Map<String, RuneItem> pieces = new LinkedHashMap<>();
-        for (Rarity rarity : RARITIES) {
+        for (Rarity rarity : built()) {
             for (ArmorKind kind : ArmorKind.values()) {
                 pieces.put(pieceId(line, rarity, kind), piece(rarity, kind, config));
             }
@@ -144,12 +164,17 @@ public final class ArmorLine {
         List<RuneItem> registered = new ArrayList<>();
         pieces.values().forEach(piece -> registered.add(items.register(piece)));
         List<CraftingRecipe> recipes = new ArrayList<>();
-        for (Rarity rarity : RARITIES) {
+        for (Rarity rarity : built()) {
             for (ArmorKind kind : ArmorKind.values()) {
                 recipes.add(book.register(recipe(rarity, kind)));
             }
         }
         return new Built(List.copyOf(registered), List.copyOf(recipes));
+    }
+
+    /** The Rarities this line builds: Common up to {@link #upTo}. */
+    private List<Rarity> built() {
+        return List.of(RARITIES).subList(0, top.ordinal() + 1);
     }
 
     private void validate() {
@@ -158,7 +183,7 @@ public final class ArmorLine {
                 throw new IllegalStateException("Armor line '" + line + "' has no Trait for " + kind.id());
             }
         }
-        for (Rarity rarity : RARITIES) {
+        for (Rarity rarity : built()) {
             if (!materials.containsKey(rarity)) {
                 throw new IllegalStateException("Armor line '" + line + "' has no materials for " + rarity.id());
             }
@@ -174,6 +199,10 @@ public final class ArmorLine {
         ArmorSpec spec = ArmorSpec.of(kind)
                 .withTrait(traitId, 0, TraitBinding.always(traitEffects.get(kind), value))
                 .described("value", value);
+        String worn = equipment.apply(rarity);
+        if (worn != null) {
+            spec = spec.withEquipment(worn);
+        }
         int[] defense = defenses.get(kind);
         if (defense != null) {
             spec = new ArmorSpec(
