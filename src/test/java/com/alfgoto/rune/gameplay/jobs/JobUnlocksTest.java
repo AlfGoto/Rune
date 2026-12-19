@@ -109,26 +109,30 @@ class JobUnlocksTest {
     }
 
     @Test
-    void theTreeFilterHidesALevelThatOnlyHasACommonCache() {
+    void theTreeFilterDropsEveryCacheOfAnyRarity() {
         List<UnlockNode> nodes = List.of(
                 node(3, Unlock.Kind.CACHE, Rarity.COMMON),
                 node(4, Unlock.Kind.CACHE, Rarity.UNCOMMON),
-                node(5, Unlock.Kind.RECIPE, Rarity.COMMON),
-                node(6, Unlock.Kind.BLUEPRINT, Rarity.COMMON));
-        assertEquals(List.of(4, 5, 6), JobUnlocks.forTree(nodes).stream().map(UnlockNode::level).toList());
+                node(5, Unlock.Kind.CACHE, Rarity.LEGENDARY),
+                node(6, Unlock.Kind.RECIPE, Rarity.COMMON),
+                node(7, Unlock.Kind.BLUEPRINT, Rarity.COMMON));
+        assertEquals(List.of(6, 7), JobUnlocks.forTree(nodes).stream().map(UnlockNode::level).toList());
     }
 
     @Test
-    void theTreeFilterKeepsALevelWithACommonCacheAndARecipe() {
-        RuneItem icon = new RuneItem("icon", Rarity.COMMON, Material.PAPER, "icon");
+    void aLevelWithACacheAndARecipeKeepsOnlyTheRecipe() {
+        RuneItem icon = new RuneItem("icon", Rarity.EPIC, Material.PAPER, "icon");
+        Unlock recipe = new Unlock(Unlock.Kind.RECIPE, Component.text("r"), icon);
         UnlockNode both = new UnlockNode(mining, 3, List.of(
-                new Unlock(Unlock.Kind.CACHE, Component.text("c"), icon),
-                new Unlock(Unlock.Kind.RECIPE, Component.text("r"), icon)));
-        assertEquals(List.of(both), JobUnlocks.forTree(List.of(both)));
+                new Unlock(Unlock.Kind.CACHE, Component.text("c"), icon), recipe));
+        List<UnlockNode> tree = JobUnlocks.forTree(List.of(both));
+        assertEquals(1, tree.size());
+        assertEquals(List.of(recipe), tree.get(0).unlocks());
+        assertEquals(3, tree.get(0).level());
     }
 
     @Test
-    void aCacheAtEveryLevelDoesNotGiveTheTreeANodePerLevel() {
+    void aCacheAtEveryLevelLeavesTheTreeEmpty() {
         var drops = new com.alfgoto.rune.gameplay.caches.CacheDrops(
                 com.alfgoto.rune.foundations.config.CacheConfig.defaults());
         List<UnlockNode> all = JobUnlocks.build(
@@ -136,8 +140,24 @@ class JobUnlocksTest {
                 id -> new RuneItem(id, Rarity.fromId(id.substring("rune_cache_".length())), Material.PAPER, id),
                 30);
         assertEquals(29, all.size());
-        assertEquals(
-                List.of(10, 15, 20, 25, 30),
-                JobUnlocks.forTree(all).stream().map(UnlockNode::level).toList());
+        assertTrue(JobUnlocks.forTree(all).isEmpty());
+        assertEquals(29, all.size(), "the wiki still gets every Cache node");
+    }
+
+    @Test
+    void aRecipeUnlockCarriesItsRecipeAndABlueprintUnlockCarriesTheBlueprintRecipe() {
+        CraftingRecipe plain = recipe("flint", mining, 2);
+        CraftingRecipe legendary = CraftingRecipe.blueprint(
+                "briseroc", mining, "briseroc", 1, List.of("X"), Map.of('X', Ingredient.vanilla(Material.DIAMOND)));
+        List<UnlockNode> nodes = JobUnlocks.build(
+                mining,
+                List.of(plain, legendary),
+                List.of(new BlueprintConfig.Milestone("mining", 10, "briseroc")),
+                id -> Optional.of(new Blueprint(id)),
+                level -> Optional.empty(),
+                JobUnlocksTest::item,
+                1);
+        assertEquals(plain, nodes.get(0).unlocks().get(0).recipe());
+        assertEquals(legendary, nodes.get(1).unlocks().get(0).recipe());
     }
 }
