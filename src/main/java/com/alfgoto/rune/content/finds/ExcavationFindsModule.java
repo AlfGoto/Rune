@@ -19,6 +19,8 @@ import org.bukkit.configuration.ConfigurationSection;
 @AutoService(RuneModule.class)
 public final class ExcavationFindsModule implements RuneModule {
 
+    public static final String CRYSTALLIZED_SOUL = "crystallized_soul";
+
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(ItemsModule.class, FindsModule.class);
@@ -37,7 +39,7 @@ public final class ExcavationFindsModule implements RuneModule {
         find(ctx, items, finds, config, "frost_crystal", Rarity.RARE);
         find(ctx, items, finds, config, "fossil", Rarity.RARE);
         find(ctx, items, finds, config, "fulgurite", Rarity.RARE);
-        find(ctx, items, finds, config, "crystallized_soul", Rarity.EPIC);
+        find(ctx, items, finds, config, CRYSTALLIZED_SOUL, Rarity.EPIC);
     }
 
     private static void find(

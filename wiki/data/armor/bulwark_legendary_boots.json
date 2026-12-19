@@ -1,0 +1,52 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 481,
+  "id": "bulwark_legendary_boots",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Titan Bulwark Boots",
+  "protection": 3,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "bulwark_epic_boots",
+        "name": "Tungsten Bulwark Boots",
+        "type": "item"
+      },
+      {
+        "count": 4,
+        "id": "crystallized_soul",
+        "name": "Crystallized Soul",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "M M"
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "boots",
+  "toughness": 3,
+  "trait": {
+    "description": "50% knockback resistance",
+    "id": "bulwark_boots",
+    "name": "Bulwark boots"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 22,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "bulwark_epic_boots",
+      "name": "Tungsten Bulwark Boots"
+    }
+  ],
+  "upgradesInto": []
+}

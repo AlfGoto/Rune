@@ -1,0 +1,53 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 555,
+  "id": "bulwark_legendary_leggings",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Titan Bulwark Leggings",
+  "protection": 6,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "bulwark_epic_leggings",
+        "name": "Tungsten Bulwark Leggings",
+        "type": "item"
+      },
+      {
+        "count": 7,
+        "id": "crystallized_soul",
+        "name": "Crystallized Soul",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "MPM",
+      "M M"
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "leggings",
+  "toughness": 3,
+  "trait": {
+    "description": "Thorns 5: hurts melee attackers",
+    "id": "bulwark_leggings",
+    "name": "Bulwark leggings"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 22,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "bulwark_epic_leggings",
+      "name": "Tungsten Bulwark Leggings"
+    }
+  ],
+  "upgradesInto": []
+}

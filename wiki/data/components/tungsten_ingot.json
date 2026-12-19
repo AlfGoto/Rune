@@ -24,6 +24,22 @@
   },
   "usedBy": [
     {
+      "id": "bulwark_epic_boots",
+      "name": "Tungsten Bulwark Boots"
+    },
+    {
+      "id": "bulwark_epic_chestplate",
+      "name": "Tungsten Bulwark Chestplate"
+    },
+    {
+      "id": "bulwark_epic_helmet",
+      "name": "Tungsten Bulwark Helmet"
+    },
+    {
+      "id": "bulwark_epic_leggings",
+      "name": "Tungsten Bulwark Leggings"
+    },
+    {
       "id": "storm_epic_boots",
       "name": "Epic Storm Boots"
     },

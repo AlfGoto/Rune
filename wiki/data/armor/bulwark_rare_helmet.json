@@ -47,5 +47,10 @@
       "name": "Reinforced Bulwark Helmet"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "bulwark_epic_helmet",
+      "name": "Tungsten Bulwark Helmet"
+    }
+  ]
 }

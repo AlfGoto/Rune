@@ -28,15 +28,15 @@ Ids: `gale_<rarity>_<piece>` (e.g. `gale_rare_boots`). Epic names: "Gale Gilded 
 
 ## Bulwark (Tank, unlocked by Mining)
 
-**Built: Common, Uncommon, Rare (12 pieces).** Epic and Legendary come in a later ticket (`ArmorLine.upTo`).
+**Built: all 5 Rarities (20 pieces).**
 Materials: Mining + Excavation. Worn look and icons: `docs/art-direction.md`.
 
-| Piece | Trait (effect) | Common | Uncommon | Rare |
-|---|---|---|---|---|
-| Helmet | Projectile Protection (`projectile_protection`, %) | 4 | 8 | 12 |
-| Chestplate | Protection (`protection`, %) | 4 | 8 | 12 |
-| Leggings | Thorns (`thorns`, level) | 1 | 2 | 3 |
-| Boots | Knockback resistance (`bulwark_knockback`, %) | 10 | 20 | 30 |
+| Piece | Trait (effect) | Common | Uncommon | Rare | Epic | Legendary |
+|---|---|---|---|---|---|---|
+| Helmet | Projectile Protection (`projectile_protection`, %) | 4 | 8 | 12 | 16 | 20 |
+| Chestplate | Protection (`protection`, %) | 4 | 8 | 12 | 16 | 20 |
+| Leggings | Thorns (`thorns`, level) | 1 | 2 | 3 | 4 | 5 |
+| Boots | Knockback resistance (`bulwark_knockback`, %) | 10 | 20 | 30 | 40 | 50 |
 
 - Protection and Thorns are the same effects as the Protection and Thorns Runes: they **stack** with them (Protection capped at 80%, D46 for Thorns).
 - Knockback resistance is an `AttributeLayers` layer, checked 4 times a second.
@@ -47,8 +47,12 @@ Materials: Mining + Excavation. Worn look and icons: `docs/art-direction.md`.
 | Common | Cobblestone, vanilla armor shape | Starter Recipe (Mining 1) |
 | Uncommon | Brick + the Common piece | Mining 5 |
 | Rare | Iron Ingot + the Uncommon piece | Mining 10 |
+| Epic | **Tungsten Ingot** (Mining, D9) + the Rare piece | Mining 18 |
+| Legendary | **Crystallized Soul** (Excavation Find, Epic) + the Epic piece | Mining 22 |
 
-Names: Bulwark / Reinforced Bulwark / Tempered Bulwark + piece (FR: du Rempart / renforcé / trempé).
+Upgrade grids are the shared `ArmorLine` ones. Legendary needs no Blueprint. Levels match Obsidian (18) and Briseroc (22).
+
+Names: Bulwark / Reinforced / Tempered / Tungsten / Titan Bulwark + piece (FR: du Rempart / renforcé / trempé / de tungstène / titanesque).
 
 ## Verdant (survival, Excavation) — built (Common to Legendary, 20 pieces)
 

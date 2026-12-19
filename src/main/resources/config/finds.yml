@@ -50,7 +50,7 @@ finds:
     # Only drops while the world has a thunderstorm.
     thunderstorm: true
   crystallized_soul:
-    chance: 0.0001
+    chance: 0.001
     blocks: [SOUL_SAND, SOUL_SOIL]
     biomes: []
   # Farming Finds (D12): golden seeds, crafting ingredients that can never be planted. They roll on a mature Harvest

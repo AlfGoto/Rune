@@ -1,5 +1,7 @@
 package com.alfgoto.rune.content.items;
 
+import com.alfgoto.rune.content.customblocks.TungstenItemsModule;
+import com.alfgoto.rune.content.finds.ExcavationFindsModule;
 import com.alfgoto.rune.content.jobs.CoreJobsModule;
 import com.alfgoto.rune.content.runes.ThornsModule;
 import com.alfgoto.rune.foundations.attributes.AttributeLayers;
@@ -28,8 +30,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
 /**
- * The Bulwark armor line (D7, D8): the Tank line, Common to Rare (12 pieces). Unlocked by Mining, recipes use
- * Mining + Excavation materials. Epic and Legendary come in a later ticket ({@link ArmorLine#upTo}).
+ * The Bulwark armor line (D7, D8): the Tank line, Common to Legendary (20 pieces). Unlocked by Mining, recipes use
+ * Mining + Excavation materials (Epic: tungsten ingot, Legendary: Crystallized Soul).
  *
  * <p>Traits (numbers: config {@code traits.bulwark_<piece>.<rarity>}, docs/armor-lines.md):
  * <ul>
@@ -60,6 +62,8 @@ public final class BulwarkModule implements RuneModule {
                 CraftingModule.class,
                 CoreJobsModule.class,
                 ThornsModule.class,
+                TungstenItemsModule.class,
+                ExcavationFindsModule.class,
                 ActiveEffectsModule.class,
                 HeartbeatModule.class);
     }
@@ -67,7 +71,6 @@ public final class BulwarkModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         ArmorLine.named(LINE, ctx.get(JobRegistry.class).registry().get("mining"))
-                .upTo(Rarity.RARE)
                 .model((kind, rarity) -> ArmorLine.pieceId(LINE, rarity, kind))
                 .equipment(rarity -> "rune:" + LINE + "_" + rarity.id())
                 .trait(ArmorKind.HELMET, PlayerRuneIds.PROJECTILE_PROTECTION)
@@ -78,8 +81,13 @@ public final class BulwarkModule implements RuneModule {
                 .materials(Rarity.COMMON, Ingredient.vanilla(Material.COBBLESTONE))
                 .materials(Rarity.UNCOMMON, Ingredient.vanilla(Material.BRICK))
                 .materials(Rarity.RARE, Ingredient.vanilla(Material.IRON_INGOT))
+                // D9: tungsten (Mining) at Epic, a Crystallized Soul (Excavation Find) at Legendary.
+                .materials(Rarity.EPIC, Ingredient.rune(TungstenItemsModule.INGOT))
+                .materials(Rarity.LEGENDARY, Ingredient.rune(ExcavationFindsModule.CRYSTALLIZED_SOUL))
                 .level(Rarity.UNCOMMON, 5)
                 .level(Rarity.RARE, 10)
+                .level(Rarity.EPIC, 18)
+                .level(Rarity.LEGENDARY, 22)
                 .register(ctx.get(ItemRegistry.class), ctx.get(RecipeBook.class), ctx.config());
 
         plugin = ctx.plugin();
