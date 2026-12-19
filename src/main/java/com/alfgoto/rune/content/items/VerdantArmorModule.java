@@ -20,11 +20,12 @@ import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 import org.bukkit.Material;
+import org.bukkit.configuration.file.FileConfiguration;
 
 /**
  * The Verdant armor line (D8, survival): Common, Uncommon and Rare for now (12 pieces). Unlocked by Excavation (D7);
  * recipes use Farming and Excavation materials. Each piece has its own Trait, see {@link VerdantListener}; numbers in
- * config {@code traits.verdant_<piece>.<rarity>}. Epic and Legendary come in their own ticket ({@code upTo}).
+ * config {@code config/verdant.yml}. Epic and Legendary come in their own ticket ({@code upTo}).
  */
 @AutoService(RuneModule.class)
 public final class VerdantArmorModule implements RuneModule {
@@ -45,6 +46,7 @@ public final class VerdantArmorModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
+        FileConfiguration levels = ctx.plugin().getConfig();
         ArmorLine.named(LINE, CoreJobs.EXCAVATION)
                 .upTo(Rarity.RARE)
                 .model((kind, rarity) -> ArmorLine.pieceId(LINE, rarity, kind))
@@ -56,8 +58,8 @@ public final class VerdantArmorModule implements RuneModule {
                 .materials(Rarity.COMMON, Ingredient.vanilla(Material.WHEAT))
                 .materials(Rarity.UNCOMMON, Ingredient.vanilla(Material.CLAY_BALL))
                 .materials(Rarity.RARE, Ingredient.vanilla(Material.HAY_BLOCK))
-                .level(Rarity.UNCOMMON, 5)
-                .level(Rarity.RARE, 11)
+                .level(Rarity.UNCOMMON, levels.getInt("verdant.unlock-level.uncommon"))
+                .level(Rarity.RARE, levels.getInt("verdant.unlock-level.rare"))
                 .register(ctx.get(ItemRegistry.class), ctx.get(RecipeBook.class), ctx.config());
         var listener = new VerdantListener(ctx.plugin(), ctx.get(ActiveEffects.class));
         ctx.listen(listener);

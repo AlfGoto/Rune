@@ -24,7 +24,7 @@ Ids: `gale_<rarity>_<piece>` (e.g. `gale_rare_boots`).
 
 ## Verdant (survival, Excavation) — Common to Rare built
 
-**Unlocked by Excavation.** Common = Starter Recipes (level 1). Uncommon = level 5, Rare = level 11 (like Excavation tools of the same Rarity).
+**Unlocked by Excavation.** Common = Starter Recipes (level 1). Uncommon = level 5, Rare = level 11 (like Excavation tools of the same Rarity). Levels are in `config/verdant.yml` (`verdant.unlock-level.<rarity>`).
 **Materials: Farming + Excavation only.** Epic and Legendary come in their own ticket (`ArmorLine.upTo`).
 
 | Piece | Trait | Common | Uncommon | Rare |
