@@ -314,7 +314,7 @@ Numbers are the line numbers of Alfred's list.
 | Allay Guardian | general | Zaps hostile mobs near it, several per volley at higher Ranks ***(built)*** |
 | Allay Prospector ***(built)*** | Mining | Flies to nearby ores and outlines them through walls |
 | Allay Miner ***(reworked, 2026-12-13)*** | Mining | **One exposed ore per trip** (nearest, touching air). **Rank = cooldown: 5 / 4 / 3 / 2 / 1 s.** The pickaxe's effects apply (D37) |
-| Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds (drops collected) |
+| Allay Leaf Clearer ***(built)*** | Woodcutting | When you fell a tree, clears its leaves in seconds (drops collected) |
 | Allay Forester | Woodcutting | Replants saplings from your inventory where you felled trees |
 | Allay Digger | Excavation | **One natural shovel block per trip** near where you dig. Rank = cooldown 5 → 1 s. The shovel's effects apply (D37) ***(built)*** |
 | Allay Harvester | Farming | **One mature crop per trip** (replants with your seeds). Rank = cooldown 5 → 1 s. The hoe's effects apply (D37) ***(built)*** |

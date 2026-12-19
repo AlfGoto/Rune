@@ -27,6 +27,7 @@
   "rune.item.allay_digger.desc": "The Allay digs a block every {seconds} s",
   "rune.item.allay_harvester.desc": "The Allay harvests and replants a crop every {seconds} s",
   "rune.item.allay_forester.desc": "The Allay replants {value} sapling(s) after a fell",
+  "rune.item.allay_leaf_clearer.desc": "The Allay clears leaves {value} blocks around a felled tree",
   "rune.item.allay_miner.desc": "The Allay mines an ore every {seconds} s",
   "rune.item.allay_collector.desc": "Drops within {value} blocks of the Allay come to you",
   "rune.item.allay_guardian.desc": "The Allay zaps {value} nearby hostile mob(s) at once",

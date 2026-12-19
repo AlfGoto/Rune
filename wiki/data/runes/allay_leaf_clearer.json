@@ -1,0 +1,43 @@
+{
+  "fits": [
+    "axe"
+  ],
+  "id": "allay_leaf_clearer",
+  "jobs": [
+    "woodcutting"
+  ],
+  "kind": "passive",
+  "maxRank": 4,
+  "name": "Rune of Allay Leaf Clearer",
+  "ranks": [
+    {
+      "capacityCost": 3,
+      "description": "The Allay clears leaves 4 blocks around a felled tree",
+      "rank": 1,
+      "value": 4
+    },
+    {
+      "capacityCost": 4,
+      "description": "The Allay clears leaves 5 blocks around a felled tree",
+      "rank": 2,
+      "value": 5
+    },
+    {
+      "capacityCost": 5,
+      "description": "The Allay clears leaves 6 blocks around a felled tree",
+      "rank": 3,
+      "value": 6
+    },
+    {
+      "capacityCost": 6,
+      "description": "The Allay clears leaves 7 blocks around a felled tree",
+      "rank": 4,
+      "value": 7
+    }
+  ],
+  "rarity": "rare",
+  "sources": {
+    "cacheJob": "woodcutting",
+    "cacheRarity": "rare"
+  }
+}

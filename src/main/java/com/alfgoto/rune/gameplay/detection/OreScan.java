@@ -36,12 +36,24 @@ public final class OreScan {
             int to,
             Predicate<Block> accept,
             List<Block> into) {
+        findMatching(center, offsets, from, to, block -> StoneFamily.isOre(block) && accept.test(block), into);
+    }
+
+    /**
+     * Same slice scan for any block: adds the blocks that pass {@code match} (for example leaves that are not
+     * placed). Never loads a chunk.
+     */
+    public static void findMatching(
+            Block center,
+            List<Shapes.Offset> offsets,
+            int from,
+            int to,
+            Predicate<Block> match,
+            List<Block> into) {
         var world = center.getWorld();
         for (int i = from; i < Math.min(to, offsets.size()); i++) {
             Block block = offsets.get(i).of(center);
-            if (world.isChunkLoaded(block.getX() >> 4, block.getZ() >> 4)
-                    && StoneFamily.isOre(block)
-                    && accept.test(block)) {
+            if (world.isChunkLoaded(block.getX() >> 4, block.getZ() >> 4) && match.test(block)) {
                 into.add(block);
             }
         }
