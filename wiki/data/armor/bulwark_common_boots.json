@@ -1,0 +1,45 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 65,
+  "id": "bulwark_common_boots",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Bulwark Boots",
+  "protection": 1,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 4,
+        "id": "cobblestone",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "M M",
+      "M M"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "boots",
+  "toughness": 0,
+  "trait": {
+    "description": "10% knockback resistance",
+    "id": "bulwark_boots",
+    "name": "Bulwark boots"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 1,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "bulwark_uncommon_boots",
+      "name": "Reinforced Bulwark Boots"
+    }
+  ]
+}

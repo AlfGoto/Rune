@@ -1,0 +1,46 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 75,
+  "id": "bulwark_common_leggings",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Bulwark Leggings",
+  "protection": 2,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 7,
+        "id": "cobblestone",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "M M",
+      "M M"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "leggings",
+  "toughness": 0,
+  "trait": {
+    "description": "Thorns 1: hurts melee attackers",
+    "id": "bulwark_leggings",
+    "name": "Bulwark leggings"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 1,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "bulwark_uncommon_leggings",
+      "name": "Reinforced Bulwark Leggings"
+    }
+  ]
+}

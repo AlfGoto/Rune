@@ -1,0 +1,45 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 55,
+  "id": "bulwark_common_helmet",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Bulwark Helmet",
+  "protection": 1,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 5,
+        "id": "cobblestone",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "M M"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "helmet",
+  "toughness": 0,
+  "trait": {
+    "description": "4% less projectile damage",
+    "id": "bulwark_helmet",
+    "name": "Bulwark helmet"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 1,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "bulwark_uncommon_helmet",
+      "name": "Reinforced Bulwark Helmet"
+    }
+  ]
+}
