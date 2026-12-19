@@ -1,0 +1,57 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 225,
+  "id": "storm_uncommon_leggings",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Uncommon Storm Leggings",
+  "protection": 4,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "storm_common_leggings",
+        "name": "Common Storm Leggings",
+        "type": "item"
+      },
+      {
+        "count": 7,
+        "id": "dark_oak_log",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "MPM",
+      "M M"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "leggings",
+  "toughness": 0,
+  "trait": {
+    "description": "+7% melee damage",
+    "id": "storm_leggings",
+    "name": "Storm leggings"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 4,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "storm_common_leggings",
+      "name": "Common Storm Leggings"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "storm_rare_leggings",
+      "name": "Rare Storm Leggings"
+    }
+  ]
+}
