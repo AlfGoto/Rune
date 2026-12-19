@@ -1,0 +1,45 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 55,
+  "id": "verdant_common_helmet",
+  "job": "excavation",
+  "kind": "armor",
+  "name": "Verdant Common Helmet",
+  "protection": 1,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 5,
+        "id": "wheat",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "M M"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "helmet",
+  "toughness": 0,
+  "trait": {
+    "description": "Eating heals 1 HP",
+    "id": "verdant_helmet",
+    "name": "Verdant helmet"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 1,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "verdant_uncommon_helmet",
+      "name": "Verdant Uncommon Helmet"
+    }
+  ]
+}

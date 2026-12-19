@@ -110,5 +110,17 @@
   "rune.item.test_legendary_helmet": "Test Legendary Helmet",
   "rune.item.test_legendary_chestplate": "Test Legendary Chestplate",
   "rune.item.test_legendary_leggings": "Test Legendary Leggings",
-  "rune.item.test_legendary_boots": "Test Legendary Boots"
+  "rune.item.test_legendary_boots": "Test Legendary Boots",
+  "rune.item.verdant_common_helmet": "Verdant Common Helmet",
+  "rune.item.verdant_common_chestplate": "Verdant Common Chestplate",
+  "rune.item.verdant_common_leggings": "Verdant Common Leggings",
+  "rune.item.verdant_common_boots": "Verdant Common Boots",
+  "rune.item.verdant_uncommon_helmet": "Verdant Uncommon Helmet",
+  "rune.item.verdant_uncommon_chestplate": "Verdant Uncommon Chestplate",
+  "rune.item.verdant_uncommon_leggings": "Verdant Uncommon Leggings",
+  "rune.item.verdant_uncommon_boots": "Verdant Uncommon Boots",
+  "rune.item.verdant_rare_helmet": "Verdant Rare Helmet",
+  "rune.item.verdant_rare_chestplate": "Verdant Rare Chestplate",
+  "rune.item.verdant_rare_leggings": "Verdant Rare Leggings",
+  "rune.item.verdant_rare_boots": "Verdant Rare Boots"
 }

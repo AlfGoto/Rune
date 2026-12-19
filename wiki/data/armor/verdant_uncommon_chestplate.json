@@ -1,0 +1,57 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 240,
+  "id": "verdant_uncommon_chestplate",
+  "job": "excavation",
+  "kind": "armor",
+  "name": "Verdant Uncommon Chestplate",
+  "protection": 5,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "verdant_common_chestplate",
+        "name": "Verdant Common Chestplate",
+        "type": "item"
+      },
+      {
+        "count": 8,
+        "id": "clay_ball",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "MMM",
+      "MMM"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "chestplate",
+  "toughness": 0,
+  "trait": {
+    "description": "Regenerates 2 HP every 10 s",
+    "id": "verdant_chestplate",
+    "name": "Verdant chestplate"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 5,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "verdant_common_chestplate",
+      "name": "Verdant Common Chestplate"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "verdant_rare_chestplate",
+      "name": "Verdant Rare Chestplate"
+    }
+  ]
+}

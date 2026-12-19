@@ -977,6 +977,26 @@
           "name": "Ironbound Shovel"
         },
         {
+          "id": "verdant_uncommon_helmet",
+          "kind": "recipe",
+          "name": "Verdant Uncommon Helmet"
+        },
+        {
+          "id": "verdant_uncommon_chestplate",
+          "kind": "recipe",
+          "name": "Verdant Uncommon Chestplate"
+        },
+        {
+          "id": "verdant_uncommon_leggings",
+          "kind": "recipe",
+          "name": "Verdant Uncommon Leggings"
+        },
+        {
+          "id": "verdant_uncommon_boots",
+          "kind": "recipe",
+          "name": "Verdant Uncommon Boots"
+        },
+        {
           "id": "common",
           "kind": "milestone_cache",
           "name": "Common"
@@ -1045,6 +1065,26 @@
           "id": "sirocco_shovel",
           "kind": "recipe",
           "name": "Sirocco Shovel"
+        },
+        {
+          "id": "verdant_rare_helmet",
+          "kind": "recipe",
+          "name": "Verdant Rare Helmet"
+        },
+        {
+          "id": "verdant_rare_chestplate",
+          "kind": "recipe",
+          "name": "Verdant Rare Chestplate"
+        },
+        {
+          "id": "verdant_rare_leggings",
+          "kind": "recipe",
+          "name": "Verdant Rare Leggings"
+        },
+        {
+          "id": "verdant_rare_boots",
+          "kind": "recipe",
+          "name": "Verdant Rare Boots"
         },
         {
           "id": "common",
