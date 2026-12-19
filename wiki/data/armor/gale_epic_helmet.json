@@ -1,0 +1,62 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 363,
+  "id": "gale_epic_helmet",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Gale Gilded Hood",
+  "protection": 3,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gale_rare_helmet",
+        "name": "Gale Cherry Hood",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "golden_sapling",
+        "name": "Golden Sapling",
+        "type": "item"
+      },
+      {
+        "count": 4,
+        "id": "pale_oak_log",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "MPR"
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "helmet",
+  "toughness": 2,
+  "trait": {
+    "description": "Walk 8% faster",
+    "id": "gale_helmet",
+    "name": "Gale helmet"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 17,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "gale_rare_helmet",
+      "name": "Gale Cherry Hood"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "gale_legendary_helmet",
+      "name": "Gale Golden Hood"
+    }
+  ]
+}

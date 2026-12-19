@@ -47,5 +47,10 @@
       "name": "Gale Bamboo Shoes"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "gale_epic_boots",
+      "name": "Gale Gilded Shoes"
+    }
+  ]
 }

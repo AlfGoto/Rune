@@ -1,0 +1,63 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 481,
+  "id": "gale_legendary_boots",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Gale Golden Shoes",
+  "protection": 3,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gale_epic_boots",
+        "name": "Gale Gilded Shoes",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "golden_log",
+        "name": "Golden Log",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "golden_wheat_seeds",
+        "name": "Golden Wheat Seeds",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "melon",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "S R"
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "boots",
+  "toughness": 3,
+  "trait": {
+    "description": "Jump 70% higher",
+    "id": "gale_boots",
+    "name": "Gale boots"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 23,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "gale_epic_boots",
+      "name": "Gale Gilded Shoes"
+    }
+  ],
+  "upgradesInto": []
+}

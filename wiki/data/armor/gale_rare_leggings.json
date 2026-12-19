@@ -48,5 +48,10 @@
       "name": "Gale Bamboo Trousers"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "gale_epic_leggings",
+      "name": "Gale Gilded Trousers"
+    }
+  ]
 }

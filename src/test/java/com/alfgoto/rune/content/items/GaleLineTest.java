@@ -16,7 +16,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 
-/** The Gale line: 12 pieces (Common to Rare), Farming unlock, Traits with real numbers. */
+/** The Gale line: 20 pieces, Farming unlock, Traits with real numbers, rare materials at Epic and Legendary. */
 class GaleLineTest {
 
     private RunePlugin plugin;
@@ -39,15 +39,15 @@ class GaleLineTest {
     }
 
     @Test
-    void twelvePiecesExist() {
+    void twentyPiecesExist() {
         int count = 0;
-        for (Rarity rarity : new Rarity[] {Rarity.COMMON, Rarity.UNCOMMON, Rarity.RARE}) {
+        for (Rarity rarity : Rarity.values()) {
             for (ArmorKind kind : ArmorKind.values()) {
                 assertEquals(rarity, items.get(id(rarity, kind)).rarity());
                 count++;
             }
         }
-        assertEquals(12, count);
+        assertEquals(20, count);
     }
 
     @Test
@@ -73,5 +73,31 @@ class GaleLineTest {
         assertEquals(100.0, effects.total(player, GaleEffects.CHESTPLATE_FALL));
         assertEquals(0.0, effects.total(player, GaleEffects.HELMET_SPEED));
         assertEquals(0.0, effects.total(player, GaleEffects.LEGGINGS_SPEED));
+    }
+
+    @Test
+    void epicAndLegendaryUseRareMaterialsAndKeepRunes() {
+        RecipeBook book = plugin.context().get(RecipeBook.class);
+        for (ArmorKind kind : ArmorKind.values()) {
+            CraftingRecipe epic = book.find(id(Rarity.EPIC, kind)).orElseThrow();
+            assertEquals(id(Rarity.RARE, kind), epic.ingredients().get('P').itemId());
+            assertEquals("golden_sapling", epic.ingredients().get('R').itemId());
+            CraftingRecipe legendary = book.find(id(Rarity.LEGENDARY, kind)).orElseThrow();
+            assertEquals(id(Rarity.EPIC, kind), legendary.ingredients().get('P').itemId());
+            assertEquals("golden_log", legendary.ingredients().get('R').itemId());
+            assertEquals("golden_wheat_seeds", legendary.ingredients().get('S').itemId());
+            assertEquals(17, epic.level());
+            assertEquals(23, legendary.level());
+        }
+    }
+
+    @Test
+    void epicAndLegendaryTraitsAreStronger() {
+        ActiveEffects effects = plugin.context().get(ActiveEffects.class);
+        Player player = MockBukkit.getMock().addPlayer();
+        player.getInventory().setBoots(items.create(items.get(id(Rarity.LEGENDARY, ArmorKind.BOOTS)), 1));
+        player.getInventory().setLeggings(items.create(items.get(id(Rarity.EPIC, ArmorKind.LEGGINGS)), 1));
+        assertEquals(70.0, effects.total(player, GaleEffects.BOOTS_JUMP));
+        assertEquals(16.0, effects.total(player, GaleEffects.LEGGINGS_SPEED));
     }
 }

@@ -47,5 +47,10 @@
       "name": "Gale Bamboo Hood"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "gale_epic_helmet",
+      "name": "Gale Gilded Hood"
+    }
+  ]
 }

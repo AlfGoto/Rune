@@ -59,6 +59,7 @@ public final class ArmorLine {
     private final Map<ArmorKind, String> traitEffects = new EnumMap<>(ArmorKind.class);
     private final Map<ArmorKind, int[]> defenses = new EnumMap<>(ArmorKind.class);
     private final Map<Rarity, Ingredient> materials = new EnumMap<>(Rarity.class);
+    private final Map<Rarity, List<Ingredient>> rareMaterials = new EnumMap<>(Rarity.class);
     private final Map<Rarity, Integer> levels = new EnumMap<>(Rarity.class);
     private Rarity highest = Rarity.LEGENDARY;
     private Function<Rarity, String> equipment = rarity -> null;
@@ -117,6 +118,18 @@ public final class ArmorLine {
     /** The ingredient of a Rarity's recipes (the 8 to 5 cells of the shape that are not the previous piece). */
     public ArmorLine materials(Rarity rarity, Ingredient material) {
         materials.put(Objects.requireNonNull(rarity, "rarity"), Objects.requireNonNull(material, "material"));
+        return this;
+    }
+
+    /**
+     * Rare materials (Finds, D9) of a Rarity: each one replaces one material cell of every recipe of that Rarity
+     * (counted from the last cell), one item each. Never more than 3.
+     */
+    public ArmorLine rareMaterials(Rarity rarity, Ingredient... rare) {
+        if (rare.length == 0 || rare.length > 3) {
+            throw new IllegalArgumentException("1 to 3 rare materials, got " + rare.length);
+        }
+        rareMaterials.put(Objects.requireNonNull(rarity, "rarity"), List.of(rare));
         return this;
     }
 
@@ -225,6 +238,29 @@ public final class ArmorLine {
             shape = UPGRADE_SHAPES.get(kind);
             ingredients.put('P', Ingredient.rune(pieceId(line, RARITIES[rarity.ordinal() - 1], kind)));
         }
+        List<Ingredient> rare = rareMaterials.getOrDefault(rarity, List.of());
+        if (!rare.isEmpty()) {
+            shape = new ArrayList<>(shape);
+            for (int i = 0; i < rare.size(); i++) {
+                char symbol = (char) ('R' + i); // R, S, T
+                replaceLastMaterial(shape, symbol);
+                ingredients.put(symbol, rare.get(i));
+            }
+        }
         return new CraftingRecipe(id, job, levels.get(rarity), id, 1, shape, ingredients);
+    }
+
+    /** Puts {@code symbol} in the last {@code M} cell of the shape (rows are replaced in the list). */
+    private static void replaceLastMaterial(List<String> shape, char symbol) {
+        for (int row = shape.size() - 1; row >= 0; row--) {
+            int col = shape.get(row).lastIndexOf('M');
+            if (col >= 0) {
+                char[] cells = shape.get(row).toCharArray();
+                cells[col] = symbol;
+                shape.set(row, new String(cells));
+                return;
+            }
+        }
+        throw new IllegalStateException("No material cell left in " + shape);
     }
 }

@@ -1,0 +1,63 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 495,
+  "id": "gale_epic_leggings",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Gale Gilded Trousers",
+  "protection": 6,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gale_rare_leggings",
+        "name": "Gale Cherry Trousers",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "golden_sapling",
+        "name": "Golden Sapling",
+        "type": "item"
+      },
+      {
+        "count": 6,
+        "id": "pale_oak_log",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "MPM",
+      "M R"
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "leggings",
+  "toughness": 2,
+  "trait": {
+    "description": "Walk 16% faster",
+    "id": "gale_leggings",
+    "name": "Gale leggings"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 17,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "gale_rare_leggings",
+      "name": "Gale Cherry Trousers"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "gale_legendary_leggings",
+      "name": "Gale Golden Trousers"
+    }
+  ]
+}

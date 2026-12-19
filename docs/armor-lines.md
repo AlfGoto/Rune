@@ -7,21 +7,23 @@ Common pieces are **Starter Recipes**. Every higher piece is an **Upgrade** of t
 ## Gale (Movement)
 
 - **Unlocked by Farming.** Common = Starter Recipes. Uncommon = Farming Level 4. Rare = Farming Level 11 (same as the hoes of that Rarity).
-- **Built so far: Common, Uncommon, Rare (12 pieces).** Epic and Legendary come in their own ticket.
+- **Built: all 5 Rarities (20 pieces).** Epic = Farming Level 17, Legendary = Farming Level 23 (no Blueprint).
 - Each piece is an Upgrade of the one below: Runes carry over.
-- Materials (Farming + Woodcutting): Common = Wheat, Uncommon = Block of Bamboo, Rare = Cherry Log.
+- Materials (Farming + Woodcutting): Common = Wheat, Uncommon = Block of Bamboo, Rare = Cherry Log, Epic = Pale Oak Log, Legendary = Melon.
+- **Rare materials (D9, `ArmorLine.rareMaterials`)**: one cell of the grid each, one item per piece.
+  Epic = 1 **Golden Sapling**. Legendary = 1 **Golden Log** + 1 **Golden Wheat Seeds** (both replace a material cell, counted from the last cell).
 - Upgrade grid: the vanilla armor shape with the old piece in place of one material. Tunic and Shoes: old piece in the middle of the top row. Hood and Trousers: old piece in the middle of the second row.
 - Unlock Levels are in `config/gale.yml` (`gale.unlock-level.<rarity>`).
 - Effects use `ActiveEffects` and `AttributeLayers` (walk speed, jump strength); fall damage is cut in a listener.
 
 | Piece | Rarity | Trait | Numbers | Recipe |
 |---|---|---|---|---|
-| Gale Hood (helmet) | Common / Uncommon / Rare | Walk faster | 2% / 4% / 6% | 5 Wheat / Upgrade + 5 Bamboo Block / Upgrade + 5 Cherry Log |
-| Gale Tunic (chestplate) | Common / Uncommon / Rare | Less fall damage | 25% / 60% / **100% (none)** | 8 Wheat / Upgrade + 8 Bamboo Block / Upgrade + 8 Cherry Log |
-| Gale Trousers (leggings) | Common / Uncommon / Rare | Walk faster | 4% / 8% / 12% | 7 Wheat / Upgrade + 7 Bamboo Block / Upgrade + 7 Cherry Log |
-| Gale Shoes (boots) | Common / Uncommon / Rare | Jump higher | 10% / 20% / 35% | 4 Wheat / Upgrade + 4 Bamboo Block / Upgrade + 4 Cherry Log |
+| Gale Hood (helmet) | Common to Legendary | Walk faster | 2% / 4% / 6% / 8% / 10% | 5 Wheat / Upgrade + 5 Bamboo Block / Upgrade + 5 Cherry Log / Upgrade + 4 Pale Oak Log + Golden Sapling / Upgrade + 3 Melon + Golden Log + Golden Wheat Seeds |
+| Gale Tunic (chestplate) | Common to Legendary | Less fall damage | 25% / 60% / **100% (none)** / 100% / 100% (already none at Rare) | 8 Wheat / Upgrade + 8 Bamboo Block / Upgrade + 8 Cherry Log / Upgrade + 7 Pale Oak Log + Golden Sapling / Upgrade + 6 Melon + Golden Log + Golden Wheat Seeds |
+| Gale Trousers (leggings) | Common to Legendary | Walk faster | 4% / 8% / 12% / 16% / 20% | 7 Wheat / Upgrade + 7 Bamboo Block / Upgrade + 7 Cherry Log / Upgrade + 6 Pale Oak Log + Golden Sapling / Upgrade + 5 Melon + Golden Log + Golden Wheat Seeds |
+| Gale Shoes (boots) | Common to Legendary | Jump higher | 10% / 20% / 35% / 50% / 70% | 4 Wheat / Upgrade + 4 Bamboo Block / Upgrade + 4 Cherry Log / Upgrade + 3 Pale Oak Log + Golden Sapling / Upgrade + 2 Melon + Golden Log + Golden Wheat Seeds |
 
-Ids: `gale_<rarity>_<piece>` (e.g. `gale_rare_boots`).
+Ids: `gale_<rarity>_<piece>` (e.g. `gale_rare_boots`). Epic names: "Gale Gilded …"; Legendary: "Gale Golden …" (FR: dorée / en or). The chestplate is already at 100% at Rare, so it does not grow.
 
 ## Bulwark (Tank, unlocked by Mining)
 

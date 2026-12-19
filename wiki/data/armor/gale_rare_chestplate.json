@@ -48,5 +48,10 @@
       "name": "Gale Bamboo Tunic"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "gale_epic_chestplate",
+      "name": "Gale Gilded Tunic"
+    }
+  ]
 }

@@ -1034,6 +1034,31 @@
       ]
     },
     {
+      "level": 17,
+      "unlocks": [
+        {
+          "id": "gale_epic_helmet",
+          "kind": "recipe",
+          "name": "Gale Gilded Hood"
+        },
+        {
+          "id": "gale_epic_chestplate",
+          "kind": "recipe",
+          "name": "Gale Gilded Tunic"
+        },
+        {
+          "id": "gale_epic_leggings",
+          "kind": "recipe",
+          "name": "Gale Gilded Trousers"
+        },
+        {
+          "id": "gale_epic_boots",
+          "kind": "recipe",
+          "name": "Gale Gilded Shoes"
+        }
+      ]
+    },
+    {
       "level": 20,
       "unlocks": [
         {
@@ -1055,6 +1080,31 @@
           "id": "horn_of_plenty",
           "kind": "blueprint",
           "name": "Horn of Plenty"
+        }
+      ]
+    },
+    {
+      "level": 23,
+      "unlocks": [
+        {
+          "id": "gale_legendary_helmet",
+          "kind": "recipe",
+          "name": "Gale Golden Hood"
+        },
+        {
+          "id": "gale_legendary_chestplate",
+          "kind": "recipe",
+          "name": "Gale Golden Tunic"
+        },
+        {
+          "id": "gale_legendary_leggings",
+          "kind": "recipe",
+          "name": "Gale Golden Trousers"
+        },
+        {
+          "id": "gale_legendary_boots",
+          "kind": "recipe",
+          "name": "Gale Golden Shoes"
         }
       ]
     },
