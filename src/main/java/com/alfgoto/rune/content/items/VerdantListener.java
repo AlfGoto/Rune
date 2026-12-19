@@ -16,7 +16,7 @@ import org.bukkit.plugin.Plugin;
 
 /**
  * The four Verdant Traits (D8), each read with {@link ActiveEffects#total} (one piece gives each, so no Stacking
- * question). Values come from the pieces ({@code traits.verdant_<piece>.<rarity>}); nothing is hardcoded here.
+ * question). Values come from config ({@code traits.verdant_<piece>.<rarity>}); only the regeneration beat is a constant.
  * <ul>
  *   <li>helmet {@link #FOOD_HEAL}: HP healed when you finish eating
  *   <li>chestplate {@link #REGEN}: HP regenerated per 10 s, always on
@@ -44,8 +44,8 @@ final class VerdantListener implements Listener {
     }
 
     /** Heartbeat: the chestplate's Regeneration. Nothing for a full-health player. */
-    void regenerate(Player player, ActiveEffects effects) {
-        double perTenSeconds = effects.total(player, REGEN);
+    void regenerate(Player player, ActiveEffects active) {
+        double perTenSeconds = active.total(player, REGEN);
         if (perTenSeconds <= 0 || player.isDead() || player.getGameMode() == GameMode.SPECTATOR) {
             return;
         }
