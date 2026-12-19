@@ -49,6 +49,8 @@ final class StormListener implements Listener {
         for (double chance : effects.perPiece(player, StormArmorLineModule.STRIKE).values()) {
             if (chance > 0 && ThreadLocalRandom.current().nextDouble() * 100 < chance) {
                 EffectUsedEvent.fire(player, StormArmorLineModule.STRIKE, target.getLocation(), List.of(), 0);
+                // The melee hit just started the invulnerability window: reset it so the strike lands in full.
+                target.setNoDamageTicks(0);
                 target.damage(
                         lightningDamage,
                         DamageSource.builder(DamageType.LIGHTNING_BOLT)
