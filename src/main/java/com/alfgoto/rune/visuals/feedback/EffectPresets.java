@@ -57,6 +57,9 @@ final class EffectPresets {
         presets.put("ore_bloom", EffectPresets::oreBloom);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 1.0f));
         presets.put("harvest_moon", event -> harvest(event, 0.6f, 1.4f));
+        presets.put("verdant_regen", event -> verdant(event, Particle.HEART, 1, null));
+        presets.put("verdant_food_heal", event -> verdant(event, Particle.HAPPY_VILLAGER, 8, Sound.ENTITY_PLAYER_BURP));
+        presets.put("verdant_hunger_save", event -> verdant(event, Particle.COMPOSTER, 3, null));
     }
 
     void play(EffectUsedEvent event) {
@@ -460,6 +463,16 @@ final class EffectPresets {
             world.spawnParticle(Particle.HAPPY_VILLAGER, spot, 20, 0.5, 0.5, 0.5, 0);
             world.spawnParticle(Particle.END_ROD, spot, 10, 0.5, 0.5, 0.5, 0.05);
             world.spawnParticle(Particle.WAX_OFF, spot, 15, 0.5, 0.5, 0.5, 0);
+        }
+    }
+
+    /** Verdant armor: a few particles around the player, with an optional sound. Small: these fire often. */
+    private static void verdant(EffectUsedEvent event, Particle particle, int count, Sound sound) {
+        Location at = event.player().getLocation().add(0, 1.2, 0);
+        World world = at.getWorld();
+        world.spawnParticle(particle, at, count, 0.3, 0.4, 0.3, 0);
+        if (sound != null) {
+            world.playSound(at, sound, 0.6f, 1.2f);
         }
     }
 

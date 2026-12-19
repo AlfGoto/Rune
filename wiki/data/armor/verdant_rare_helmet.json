@@ -1,0 +1,51 @@
+{
+  "capacity": 10,
+  "category": "standard",
+  "durability": 165,
+  "id": "verdant_rare_helmet",
+  "job": "excavation",
+  "kind": "armor",
+  "name": "Verdant Rare Helmet",
+  "protection": 2,
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "verdant_uncommon_helmet",
+        "name": "Verdant Uncommon Helmet",
+        "type": "item"
+      },
+      {
+        "count": 5,
+        "id": "hay_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "MPM"
+    ]
+  },
+  "runeSlots": 3,
+  "slot": "helmet",
+  "toughness": 0,
+  "trait": {
+    "description": "Eating heals 3 HP",
+    "id": "verdant_helmet",
+    "name": "Verdant helmet"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 11,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "verdant_uncommon_helmet",
+      "name": "Verdant Uncommon Helmet"
+    }
+  ],
+  "upgradesInto": []
+}

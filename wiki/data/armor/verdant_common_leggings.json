@@ -1,0 +1,46 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 75,
+  "id": "verdant_common_leggings",
+  "job": "excavation",
+  "kind": "armor",
+  "name": "Verdant Common Leggings",
+  "protection": 2,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 7,
+        "id": "wheat",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "M M",
+      "M M"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "leggings",
+  "toughness": 0,
+  "trait": {
+    "description": "10% chance to lose no hunger",
+    "id": "verdant_leggings",
+    "name": "Verdant leggings"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 1,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "verdant_uncommon_leggings",
+      "name": "Verdant Uncommon Leggings"
+    }
+  ]
+}
