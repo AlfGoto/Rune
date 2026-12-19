@@ -51,17 +51,17 @@ Upgrade grids are the shared `ArmorLine` ones. Legendary needs no Blueprint. Lev
 
 Names: Bulwark / Reinforced / Tempered / Tungsten / Titan Bulwark + piece (FR: du Rempart / renforcé / trempé / de tungstène / titanesque).
 
-## Verdant (survival, Excavation) — Common to Rare built
+## Verdant (survival, Excavation) — built (Common to Legendary, 20 pieces)
 
-**Unlocked by Excavation.** Common = Starter Recipes (level 1). Uncommon = level 5, Rare = level 11 (like Excavation tools of the same Rarity). Levels are in `config/verdant.yml` (`verdant.unlock-level.<rarity>`).
-**Materials: Farming + Excavation only.** Epic and Legendary come in their own ticket (`ArmorLine.upTo`).
+**Unlocked by Excavation.** Common = Starter Recipes (level 1). Uncommon = level 5, Rare = level 11, Epic = 17, Legendary = 23 (Epic/Legendary levels are decided, tunable). Levels are in `config/verdant.yml` (`verdant.unlock-level.<rarity>`).
+**Materials: Farming + Excavation only.** Legendary pieces need no Blueprint.
 
-| Piece | Trait | Common | Uncommon | Rare |
-|---|---|---|---|---|
-| Helmet | **Eating heals** HP (`verdant_food_heal`) | 1 | 2 | 3 |
-| Chestplate | **Regeneration**: HP every 10 s, any hunger (`verdant_regen`) | 1 | 2 | 3 |
-| Leggings | **Less hunger**: % chance a hunger loss is cancelled (`verdant_hunger_save`) | 10 | 20 | 30 |
-| Boots | **Eating saturates**: extra saturation (`verdant_food_saturation`) | 1 | 2 | 3 |
+| Piece | Trait | Common | Uncommon | Rare | Epic | Legendary |
+|---|---|---|---|---|---|---|
+| Helmet | **Eating heals** HP (`verdant_food_heal`) | 1 | 2 | 3 | 4 | 6 |
+| Chestplate | **Regeneration**: HP every 10 s, any hunger (`verdant_regen`) | 1 | 2 | 3 | 4 | 6 |
+| Leggings | **Less hunger**: % chance a hunger loss is cancelled (`verdant_hunger_save`) | 10 | 20 | 30 | 45 | 65 |
+| Boots | **Eating saturates**: extra saturation (`verdant_food_saturation`) | 1 | 2 | 3 | 4 | 6 |
 
 HP: 1 = half a heart.
 
@@ -70,6 +70,8 @@ HP: 1 = half a heart.
 | Common | Wheat (Farming) | 1 (Starter) |
 | Uncommon | Clay ball (Excavation) + previous piece | 5 |
 | Rare | Hay bale (Farming) + previous piece | 11 |
+| Epic | **Golden Wheat Seeds** (Farming Find) + previous piece | 17 |
+| Legendary | **Crystallized Soul** (Excavation Find) + previous piece | 23 |
 
 Upgrade grids: helmet `MMM`/`MPM`, chestplate `MPM`/`MMM`/`MMM`, leggings `MMM`/`MPM`/`M M`, boots `MPM`/`M M` (`M` = material, `P` = previous piece).
 

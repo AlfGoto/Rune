@@ -3,6 +3,8 @@ verdant:
   unlock-level:
     uncommon: 5
     rare: 11
+    epic: 17
+    legendary: 23
 
 traits:
   # Verdant armor line (survival, D8): one value per Rarity for each piece Trait. Key = <line>_<piece>.
@@ -12,15 +14,23 @@ traits:
     common: 1
     uncommon: 2
     rare: 3
+    epic: 4
+    legendary: 6
   verdant_chestplate:
     common: 1
     uncommon: 2
     rare: 3
+    epic: 4
+    legendary: 6
   verdant_leggings:
     common: 10
     uncommon: 20
     rare: 30
+    epic: 45
+    legendary: 65
   verdant_boots:
     common: 1
     uncommon: 2
     rare: 3
+    epic: 4
+    legendary: 6

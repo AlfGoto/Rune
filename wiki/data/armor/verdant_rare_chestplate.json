@@ -48,5 +48,10 @@
       "name": "Verdant Uncommon Chestplate"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "verdant_epic_chestplate",
+      "name": "Verdant Epic Chestplate"
+    }
+  ]
 }

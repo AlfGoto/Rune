@@ -1,7 +1,6 @@
 package com.alfgoto.rune.content.items;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -21,7 +20,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 
-/** The Verdant line: 12 pieces (Common to Rare), their Traits and the Upgrade chain. */
+/** The Verdant line: 20 pieces (Common to Legendary), their Traits and the Upgrade chain. */
 class VerdantArmorTest {
 
     private RunePlugin plugin;
@@ -44,14 +43,13 @@ class VerdantArmorTest {
     }
 
     @Test
-    void twelvePiecesExistAndEpicDoesNotYet() {
-        for (Rarity rarity : new Rarity[] {Rarity.COMMON, Rarity.UNCOMMON, Rarity.RARE}) {
+    void twentyPiecesExist() {
+        for (Rarity rarity : Rarity.values()) {
             for (ArmorKind kind : ArmorKind.values()) {
                 RuneItem item = items.get(id(rarity, kind));
                 assertEquals(rarity, item.rarity());
             }
         }
-        assertFalse(items.find(id(Rarity.EPIC, ArmorKind.HELMET)).isPresent());
     }
 
     @Test
@@ -59,7 +57,7 @@ class VerdantArmorTest {
         ActiveEffects effects = plugin.context().get(ActiveEffects.class);
         Player player = MockBukkit.getMock().addPlayer();
         double previous = 0;
-        for (Rarity rarity : new Rarity[] {Rarity.COMMON, Rarity.UNCOMMON, Rarity.RARE}) {
+        for (Rarity rarity : Rarity.values()) {
             player.getInventory()
                     .setChestplate(items.create(items.get(id(rarity, ArmorKind.CHESTPLATE)), 1));
             double value = effects.total(player, VerdantListener.REGEN);
@@ -93,6 +91,10 @@ class VerdantArmorTest {
         assertEquals(1, common.level());
         assertEquals(11, rare.level());
         assertNotNull(rare.ingredients().get('P'));
-        assertFalse(book.find(id(Rarity.EPIC, ArmorKind.BOOTS)).isPresent());
+        CraftingRecipe epic = book.find(id(Rarity.EPIC, ArmorKind.BOOTS)).orElseThrow();
+        CraftingRecipe legendary = book.find(id(Rarity.LEGENDARY, ArmorKind.BOOTS)).orElseThrow();
+        assertTrue(epic.level() > rare.level());
+        assertTrue(legendary.level() > epic.level());
+        assertNotNull(epic.ingredients().get('P'));
     }
 }

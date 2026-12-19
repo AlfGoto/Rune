@@ -119,9 +119,10 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # The review workflow asks "@claude please fix…" as claude[bot] (review ↔ fix loop).
           allowed_bots: "claude[bot]"
-          # claude[bot] opens most PRs, but the action can't confirm a bot has write access,
-          # so it blocks ./gradlew on them. Trust only PRs written by claude[bot]; others stay restricted.
-          restrict_untrusted_prs: ${{ (github.event.issue.user.login || github.event.pull_request.user.login) == 'claude[bot]' && 'false' || 'true' }}
+          # Restricted mode blocks ./gradlew, npm and gh. It only matters for PR code from someone untrusted.
+          # Trusted: plain issues (no PR code, the checkout is main), and PRs written by claude[bot] or the repo owner.
+          # Before, every issue opened by AlfGoto ran restricted, so the agent could not build (#693).
+          restrict_untrusted_prs: ${{ (github.event_name == 'issues' || (github.event_name == 'issue_comment' && !github.event.issue.pull_request) || (github.event.issue.user.login || github.event.pull_request.user.login) == 'claude[bot]' || (github.event.issue.user.login || github.event.pull_request.user.login) == github.repository_owner) && 'false' || 'true' }}
           # Normal: "@claude". Human reply to Claude: the comment's first word (see `reply` job).
           trigger_phrase: ${{ needs.reply.outputs.phrase || '@claude' }}
           # Lets Claude read CI results on the PR.
@@ -133,8 +134,9 @@ jobs:
           # No rebase, no reset, no force push. The action pushes itself.
           # No gh pr merge: Alfred merges.
           # Python + npm install: for tools/texture-gen (python3 export_all.py, npm install minecraft-assets).
+          # npm run / npx / node: to build and test the wiki (cd wiki && npm run build). git cherry-pick: to move a commit to a fresh branch.
           claude_args: |
             --model claude-sonnet-5-5
             --max-turns 60
-            --allowedTools "Bash(git fetch:*),Bash(git pull:*),Bash(git merge:*),Bash(git add:*),Bash(git commit:*),Bash(./gradlew:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr checks:*),Bash(gh pr comment:*),Bash(gh issue view:*),Bash(gh issue comment:*),Bash(cd:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(gradle:*),Bash(java:*),Bash(javap:*),Bash(jar:*),Bash(unzip:*),Bash(git checkout:*),Bash(git switch:*),Bash(git branch:*),Bash(git show:*),Bash(git rm:*),Bash(git mv:*),Bash(git restore:*),Bash(git rebase:*),Bash(ls:*),Bash(mkdir:*),Bash(chmod:*),Bash(mv:*),Bash(cp:*),Bash(rm:*),Bash(gh pr edit:*),Bash(gh pr ready:*),Bash(gh issue list:*),Bash(python3:*),Bash(python:*),Bash(pip install:*),Bash(npm install:*),Bash(npm ci:*),WebSearch,WebFetch"
+            --allowedTools "Bash(git fetch:*),Bash(git pull:*),Bash(git merge:*),Bash(git add:*),Bash(git commit:*),Bash(./gradlew:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr checks:*),Bash(gh pr comment:*),Bash(gh issue view:*),Bash(gh issue comment:*),Bash(cd:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(gradle:*),Bash(java:*),Bash(javap:*),Bash(jar:*),Bash(unzip:*),Bash(git checkout:*),Bash(git switch:*),Bash(git branch:*),Bash(git show:*),Bash(git rm:*),Bash(git mv:*),Bash(git restore:*),Bash(git rebase:*),Bash(ls:*),Bash(mkdir:*),Bash(chmod:*),Bash(mv:*),Bash(cp:*),Bash(rm:*),Bash(gh pr edit:*),Bash(gh pr ready:*),Bash(gh issue list:*),Bash(python3:*),Bash(python:*),Bash(pip install:*),Bash(npm install:*),Bash(npm ci:*),Bash(npm run:*),Bash(npm test:*),Bash(npx:*),Bash(node:*),Bash(git cherry-pick:*),Bash(gh pr list:*),WebSearch,WebFetch"
             --append-system-prompt "Your rules are in CLAUDE.md at the repo root: follow them. Read only the docs your task touches (CLAUDE.md has the table)."

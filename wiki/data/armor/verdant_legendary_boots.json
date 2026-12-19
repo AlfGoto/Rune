@@ -1,0 +1,52 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 481,
+  "id": "verdant_legendary_boots",
+  "job": "excavation",
+  "kind": "armor",
+  "name": "Verdant Legendary Boots",
+  "protection": 3,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 4,
+        "id": "crystallized_soul",
+        "name": "Crystallized Soul",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "verdant_epic_boots",
+        "name": "Verdant Epic Boots",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "M M"
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "boots",
+  "toughness": 3,
+  "trait": {
+    "description": "Eating gives 6 extra saturation",
+    "id": "verdant_boots",
+    "name": "Verdant boots"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 23,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "verdant_epic_boots",
+      "name": "Verdant Epic Boots"
+    }
+  ],
+  "upgradesInto": []
+}
