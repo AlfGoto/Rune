@@ -1,0 +1,106 @@
+name: via-start
+
+# D38: Rune must start on a Paper server that also runs ViaVersion + ViaBackwards.
+# A Via break almost only comes with a version change, so this runs ONLY when:
+# - the Minecraft version changes (gradle.properties, bumped by Renovate),
+# - this file changes (the pinned Via versions live here).
+# Normal feature PRs never run it (0 Actions minutes).
+on:
+  pull_request:
+    paths:
+      - 'gradle.properties'
+      - '.github/workflows/via-start.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: via-start-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  via-start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Pinned. Bump by hand (both together) when Renovate bumps minecraftVersion.
+      # 5.13.2 supports Minecraft 26.1 to 26.4.1.
+      VIAVERSION_VERSION: "5.13.2"
+      VIABACKWARDS_VERSION: "5.13.2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare the server folder
+        run: |
+          mkdir -p run/plugins
+          echo "eula=true" > run/eula.txt
+          # Offline + small world: faster start, no Mojang login needed in CI.
+          cat > run/server.properties <<PROPS
+          online-mode=false
+          view-distance=2
+          simulation-distance=2
+          spawn-protection=0
+          PROPS
+
+      - name: Download ViaVersion + ViaBackwards (pinned)
+        run: |
+          get() {
+            # Modrinth: version object by project + version number, then its primary file.
+            meta=$(curl -fsSL "https://api.modrinth.com/v2/project/$1/version/$2")
+            url=$(echo "$meta" | jq -r '(.files | map(select(.primary)) | .[0] // .files[0]) | .url')
+            sha=$(echo "$meta" | jq -r '(.files | map(select(.primary)) | .[0] // .files[0]) | .hashes.sha512')
+            [ -n "$url" ] && [ "$url" != "null" ] || { echo "No file for $1 $2"; exit 1; }
+            curl -fsSL "$url" -o "run/plugins/$1-$2.jar"
+            echo "$sha  run/plugins/$1-$2.jar" | sha512sum -c -
+          }
+          get viaversion "$VIAVERSION_VERSION"
+          get viabackwards "$VIABACKWARDS_VERSION"
+          ls -l run/plugins
+
+      - name: Start Paper with Rune + Via plugins
+        run: |
+          nohup ./gradlew runServer --no-daemon > server.log 2>&1 &
+          for i in $(seq 1 120); do
+            grep -q 'Done (' server.log && break
+            grep -q 'BUILD FAILED' server.log && break
+            sleep 5
+          done
+          # Let late startup tasks log (scheduled on the first ticks).
+          sleep 10
+          # Freeze the startup log before stopping, so shutdown lines are not checked.
+          cp server.log start.log
+          pkill -f runServer || true
+
+      - name: Check the log
+        run: |
+          fail() { echo "::error::$1"; tail -n 150 start.log; exit 1; }
+          grep -q 'Done (' start.log                       || fail "The server never finished starting."
+          grep -q 'Enabling ViaVersion' start.log          || fail "ViaVersion did not enable."
+          grep -q 'Enabling ViaBackwards' start.log        || fail "ViaBackwards did not enable."
+          grep -q 'Enabling Rune' start.log                || fail "Rune did not enable."
+          grep -qE "Could not load .*plugins/Rune|Error occurred while enabling Rune" start.log \
+                                                            && fail "Rune failed to load or enable."
+          grep -q 'Disabling Rune' start.log                && fail "Rune disabled itself on start."
+          # Any ERROR line from Rune (its logger or its classes) during start.
+          if grep -E 'ERROR\]' start.log | grep -qE '\[Rune\]|com\.alfgoto\.rune'; then
+            grep -E 'ERROR\]' start.log | grep -E '\[Rune\]|com\.alfgoto\.rune'
+            fail "Rune logged an error on start."
+          fi
+          # Stack traces from Rune classes (printed without an ERROR prefix on their own lines).
+          grep -qE '^\s+at com\.alfgoto\.rune\.' start.log && fail "A Rune stack trace was logged on start."
+          echo "Rune started with ViaVersion $VIAVERSION_VERSION + ViaBackwards $VIABACKWARDS_VERSION."
+
+      - name: Upload the server log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: via-start-server-log
+          path: |
+            server.log
+            start.log
+          if-no-files-found: ignore
