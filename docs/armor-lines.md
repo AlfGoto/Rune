@@ -49,7 +49,7 @@ Names: Bulwark / Reinforced Bulwark / Tempered Bulwark + piece (FR: du Rempart /
 
 ## Verdant (survival, Excavation) — built (Common to Legendary, 20 pieces)
 
-**Unlocked by Excavation.** Common = Starter Recipes (level 1). Uncommon = level 5, Rare = level 11, Epic = 17, Legendary = 23 (Epic/Legendary levels are Claude's call, tunable). Levels are in `config/verdant.yml` (`verdant.unlock-level.<rarity>`).
+**Unlocked by Excavation.** Common = Starter Recipes (level 1). Uncommon = level 5, Rare = level 11, Epic = 17, Legendary = 23 (Epic/Legendary levels are decided, tunable). Levels are in `config/verdant.yml` (`verdant.unlock-level.<rarity>`).
 **Materials: Farming + Excavation only.** Legendary pieces need no Blueprint.
 
 | Piece | Trait | Common | Uncommon | Rare | Epic | Legendary |
