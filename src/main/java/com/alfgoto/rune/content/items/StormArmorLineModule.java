@@ -21,8 +21,9 @@ import org.bukkit.Material;
 /**
  * The Storm armor line (D7, D8): the Damage line, unlocked by Woodcutting, all 5 Rarities (20 pieces). The helmet
  * and boots add lightning on hit ({@link #STRIKE}), the chestplate and leggings add harder hits ({@link #MIGHT});
- * {@link StormListener} does both. Materials mix Mining (copper, diamond, tungsten ingot) and Woodcutting (dark oak log, Golden Log). Numbers:
- * config {@code traits.storm_<piece>.<rarity>} and {@code traits.storm}. Table: {@code docs/armor-lines.md}.
+ * {@link StormListener} does both. Materials mix Mining (copper, diamond, tungsten ingot) and Woodcutting (dark oak
+ * log, Golden Log). Numbers: config {@code traits.storm_<piece>.<rarity>} and {@code traits.storm}. Table:
+ * {@code docs/armor-lines.md}.
  */
 @AutoService(RuneModule.class)
 public final class StormArmorLineModule implements RuneModule {
