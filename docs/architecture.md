@@ -38,7 +38,7 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content â†
 | Replant: take 1 matching seed / sapling from the inventory and plant it | `Replanter.plant(player, block, data, item)` (`gameplay.planting`): none in the inventory = no plant, Creative pays nothing, not a `placed` block. Used by tree and crop Replant; the Allay's Harvester (built) and Forester reuse it | Your own `removeItem` + `setBlockData` |
 | A whole tree was cut | `TreeFelled` (once per tree) | Your own trunk scan |
 | A right-click use on an item | `Triggers.addClickUse` (stops vanilla stripping / tilling) | Cancelling `PlayerInteractEvent` yourself |
-| What a Job Level unlocks | `JobUnlocks` (`gameplay.jobs`): Unlock Tree, Codex, wiki. In game, take the nodes from `JobUnlockSource` (provided by `UnlockTreeModule`) | Rebuilding the list, or a second `JobUnlocks.build` call |
+| What a Job Level unlocks | `JobUnlocks` (`gameplay.jobs`): Unlock Tree, Codex, wiki. In game, take the nodes from `JobUnlockSource` (provided by `JobUnlocksModule`, Gameplay) | Rebuilding the list, or a second `JobUnlocks.build` call |
 | Runes that can drop / be rolled | `RuneRegistry.obtainable()` | Filtering `test_` yourself |
 | Is this test content? | `TestContent.isTest(id)` | `startsWith("test_")` |
 | Give loot / open a Cache | `LootRoller.roll` (pure), `Caches` | Your own weights |

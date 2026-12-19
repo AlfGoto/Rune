@@ -7,6 +7,8 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
+import com.alfgoto.rune.gameplay.jobs.JobUnlockSource;
+import com.alfgoto.rune.gameplay.jobs.JobUnlocksModule;
 import com.alfgoto.rune.gameplay.jobs.JobsModule;
 import com.alfgoto.rune.gameplay.quests.QuestBook;
 import com.alfgoto.rune.gameplay.quests.QuestsModule;
@@ -16,8 +18,6 @@ import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.visuals.menu.MenuModule;
-import com.alfgoto.rune.visuals.unlocktree.JobUnlockSource;
-import com.alfgoto.rune.visuals.unlocktree.UnlockTreeModule;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 
@@ -51,6 +51,6 @@ public final class CodexModule implements RuneModule {
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(ItemsModule.class, JobsModule.class, QuestsModule.class, RunesModule.class, MenuModule.class,
-                UnlockTreeModule.class);
+                JobUnlocksModule.class);
     }
 }

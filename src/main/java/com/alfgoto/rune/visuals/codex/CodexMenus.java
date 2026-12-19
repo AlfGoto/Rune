@@ -77,19 +77,6 @@ public final class CodexMenus {
     private final ItemRegistry items;
     private final Function<Job, List<UnlockNode>> unlocks;
 
-    /** Menus whose Job pages list no unlocks (tests). */
-    public CodexMenus(
-            Registry<Job> jobs,
-            JobProgress progress,
-            PlayerCapacity capacity,
-            QuestBook quests,
-            RuneConfig config,
-            PlayerLoadout loadout,
-            RuneRegistry runes,
-            ItemRegistry items) {
-        this(jobs, progress, capacity, quests, config, loadout, runes, items, job -> List.of());
-    }
-
     /** {@code unlocks} gives the nodes of a Job's page (built with {@code JobUnlocks}, read when the page opens). */
     public CodexMenus(
             Registry<Job> jobs,

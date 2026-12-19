@@ -141,7 +141,8 @@ class CodexTest {
                 plugin.runeConfig(),
                 plugin.context().get(com.alfgoto.rune.gameplay.runes.PlayerLoadout.class),
                 plugin.context().get(com.alfgoto.rune.gameplay.runes.RuneRegistry.class),
-                plugin.context().get(com.alfgoto.rune.gameplay.items.ItemRegistry.class));
+                plugin.context().get(com.alfgoto.rune.gameplay.items.ItemRegistry.class),
+                j -> List.of());
 
         Menu page = menus.jobsPage(player, menus.main(player));
 
@@ -308,7 +309,8 @@ class CodexTest {
                 plugin.runeConfig(),
                 ctx.get(com.alfgoto.rune.gameplay.runes.PlayerLoadout.class),
                 ctx.get(com.alfgoto.rune.gameplay.runes.RuneRegistry.class),
-                ctx.get(com.alfgoto.rune.gameplay.items.ItemRegistry.class));
+                ctx.get(com.alfgoto.rune.gameplay.items.ItemRegistry.class),
+                job -> List.of());
         return menus.questsPage(player, menus.main(player));
     }
 
