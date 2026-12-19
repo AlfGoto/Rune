@@ -1,0 +1,56 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 165,
+  "id": "gale_uncommon_helmet",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Gale Bamboo Hood",
+  "protection": 2,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gale_common_helmet",
+        "name": "Gale Hood",
+        "type": "item"
+      },
+      {
+        "count": 5,
+        "id": "bamboo_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "MPM"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "helmet",
+  "toughness": 0,
+  "trait": {
+    "description": "Walk 4% faster",
+    "id": "gale_helmet",
+    "name": "Gale helmet"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 4,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "gale_common_helmet",
+      "name": "Gale Hood"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "gale_rare_helmet",
+      "name": "Gale Cherry Hood"
+    }
+  ]
+}
