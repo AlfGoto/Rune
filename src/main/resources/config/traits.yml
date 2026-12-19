@@ -253,3 +253,22 @@ traits:
     rare: 3
     epic: 4
     legendary: 5
+  # Verdant armor line (survival, D8): one value per Rarity for each piece Trait. Key = <line>_<piece>.
+  # helmet = HP healed when you finish eating; chestplate = HP regenerated every 10 s (any hunger);
+  # leggings = % chance a hunger loss is cancelled; boots = extra saturation when you finish eating.
+  verdant_helmet:
+    common: 1
+    uncommon: 2
+    rare: 3
+  verdant_chestplate:
+    common: 1
+    uncommon: 2
+    rare: 3
+  verdant_leggings:
+    common: 10
+    uncommon: 20
+    rare: 30
+  verdant_boots:
+    common: 1
+    uncommon: 2
+    rare: 3

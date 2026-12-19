@@ -18,7 +18,7 @@ import java.util.function.BiFunction;
 
 /**
  * One armor line (D7): 4 pieces (helmet, chestplate, leggings, boots) x 5 Rarities = 20 pieces, declared from one
- * table. Build it with {@link #named}, then {@link #register} once.
+ * table (fewer with {@link #upTo}). Build it with {@link #named}, then {@link #register} once.
  *
  * <p>The table:
  * <ul>
@@ -59,6 +59,7 @@ public final class ArmorLine {
     private final Map<ArmorKind, int[]> defenses = new EnumMap<>(ArmorKind.class);
     private final Map<Rarity, Ingredient> materials = new EnumMap<>(Rarity.class);
     private final Map<Rarity, Integer> levels = new EnumMap<>(Rarity.class);
+    private Rarity top = Rarity.LEGENDARY;
     private BiFunction<ArmorKind, Rarity, String> model = (kind, rarity) -> {
         throw new IllegalStateException("ArmorLine needs a model");
     };
@@ -126,6 +127,19 @@ public final class ArmorLine {
         return this;
     }
 
+    /**
+     * The highest Rarity this line has so far (default Legendary). A line built in several tickets stops here: no
+     * piece, recipe, material, level or config value is needed above it.
+     */
+    public ArmorLine upTo(Rarity top) {
+        this.top = Objects.requireNonNull(top, "top");
+        return this;
+    }
+
+    private List<Rarity> rarities() {
+        return List.of(RARITIES).subList(0, top.ordinal() + 1);
+    }
+
     /** What {@link #register} made. */
     public record Built(List<RuneItem> pieces, List<CraftingRecipe> recipes) {}
 
@@ -136,7 +150,7 @@ public final class ArmorLine {
     public Built register(ItemRegistry items, RecipeBook book, RuneConfig config) {
         validate();
         Map<String, RuneItem> pieces = new LinkedHashMap<>();
-        for (Rarity rarity : RARITIES) {
+        for (Rarity rarity : rarities()) {
             for (ArmorKind kind : ArmorKind.values()) {
                 pieces.put(pieceId(line, rarity, kind), piece(rarity, kind, config));
             }
@@ -144,7 +158,7 @@ public final class ArmorLine {
         List<RuneItem> registered = new ArrayList<>();
         pieces.values().forEach(piece -> registered.add(items.register(piece)));
         List<CraftingRecipe> recipes = new ArrayList<>();
-        for (Rarity rarity : RARITIES) {
+        for (Rarity rarity : rarities()) {
             for (ArmorKind kind : ArmorKind.values()) {
                 recipes.add(book.register(recipe(rarity, kind)));
             }
@@ -158,7 +172,7 @@ public final class ArmorLine {
                 throw new IllegalStateException("Armor line '" + line + "' has no Trait for " + kind.id());
             }
         }
-        for (Rarity rarity : RARITIES) {
+        for (Rarity rarity : rarities()) {
             if (!materials.containsKey(rarity)) {
                 throw new IllegalStateException("Armor line '" + line + "' has no materials for " + rarity.id());
             }

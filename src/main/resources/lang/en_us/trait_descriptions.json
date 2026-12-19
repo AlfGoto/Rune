@@ -62,5 +62,9 @@
   "rune.trait.test_helmet": "{value} test points",
   "rune.trait.test_chestplate": "{value} test points",
   "rune.trait.test_leggings": "{value} test points",
-  "rune.trait.test_boots": "{value} test points"
+  "rune.trait.test_boots": "{value} test points",
+  "rune.trait.verdant_helmet": "Eating heals {value} HP",
+  "rune.trait.verdant_chestplate": "Regenerates {value} HP every 10 s",
+  "rune.trait.verdant_leggings": "{value}% chance to lose no hunger",
+  "rune.trait.verdant_boots": "Eating gives {value} extra saturation"
 }

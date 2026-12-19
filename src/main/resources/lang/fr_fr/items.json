@@ -110,5 +110,17 @@
   "rune.item.test_legendary_helmet": "Casque légendaire de test",
   "rune.item.test_legendary_chestplate": "Plastron légendaire de test",
   "rune.item.test_legendary_leggings": "Jambières légendaire de test",
-  "rune.item.test_legendary_boots": "Bottes légendaires de test"
+  "rune.item.test_legendary_boots": "Bottes légendaires de test",
+  "rune.item.verdant_common_helmet": "Casque verdoyant commun",
+  "rune.item.verdant_common_chestplate": "Plastron verdoyant commun",
+  "rune.item.verdant_common_leggings": "Jambières verdoyantes communes",
+  "rune.item.verdant_common_boots": "Bottes verdoyantes communes",
+  "rune.item.verdant_uncommon_helmet": "Casque verdoyant peu commun",
+  "rune.item.verdant_uncommon_chestplate": "Plastron verdoyant peu commun",
+  "rune.item.verdant_uncommon_leggings": "Jambières verdoyantes peu communes",
+  "rune.item.verdant_uncommon_boots": "Bottes verdoyantes peu communes",
+  "rune.item.verdant_rare_helmet": "Casque verdoyant rare",
+  "rune.item.verdant_rare_chestplate": "Plastron verdoyant rare",
+  "rune.item.verdant_rare_leggings": "Jambières verdoyantes rares",
+  "rune.item.verdant_rare_boots": "Bottes verdoyantes rares"
 }
