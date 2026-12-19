@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "rune:bulwark_uncommon"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "rune:bulwark_uncommon"
+      }
+    ]
+  }
+}

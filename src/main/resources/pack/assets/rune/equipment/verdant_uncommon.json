@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "rune:verdant_uncommon"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "rune:verdant_uncommon"
+      }
+    ]
+  }
+}

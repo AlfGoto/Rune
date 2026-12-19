@@ -11,6 +11,7 @@ and appends any missing line to src/main/resources/pack/files.txt.
 
     python3 tools/texture-gen/export_all.py blueprints   # only the Blueprints (v3/blueprints.py)
     python3 tools/texture-gen/export_all.py blocks       # only the Custom Blocks (v3/blocks.py)
+    python3 tools/texture-gen/export_all.py armor        # only the armor lines (v3/bulwark.py, gale.py, storm.py, verdant.py)
 """
 import json, os, sys
 
@@ -18,7 +19,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'v3'))
 import blueprints  # noqa: E402  (v3, needs no vanilla assets)
-if sys.argv[1:] not in (['blueprints'], ['blocks']):
+import bulwark, gale, storm, verdant  # noqa: E402  (v3 armor lines, need no vanilla assets)
+if sys.argv[1:] not in (['blueprints'], ['blocks'], ['armor']):
     import gui  # noqa: E402  (v2 kit/pix: menus)
     import tools, components, finds, items, runes, caches, icons, menus, relic_animations, god_emperor  # noqa: E402  (v3)
 
@@ -217,6 +219,29 @@ def block_files():
     return out
 
 
+ARMOR_LINES = {'bulwark': bulwark, 'gale': gale, 'storm': storm, 'verdant': verdant}
+
+
+def armor_files():
+    """The four armor lines: per Rarity, one equipment asset rune:<line>_<rarity> (worn layers
+    humanoid + humanoid_leggings) and one 16x16 item per piece <line>_<rarity>_<piece>."""
+    lines = []
+    for line, gen in ARMOR_LINES.items():
+        for rarity in bulwark.RARITY_ORDER:
+            key = '%s_%s' % (line, rarity)
+            layers = gen.build(rarity)
+            for layer, img in (('humanoid', layers['outer']), ('humanoid_leggings', layers['inner'])):
+                img.save(os.path.join(PACK, 'textures', 'entity', 'equipment', layer, key + '.png'))
+                lines.append('assets/rune/textures/entity/equipment/%s/%s.png' % (layer, key))
+            write_json(os.path.join(PACK, 'equipment', key + '.json'),
+                       {"layers": {"humanoid": [{"texture": "rune:" + key}],
+                                   "humanoid_leggings": [{"texture": "rune:" + key}]}})
+            lines.append('assets/rune/equipment/%s.json' % key)
+            for piece in bulwark.PIECES:
+                lines += item_files('%s_%s' % (key, piece), gen.icon(rarity, piece), 'minecraft:item/generated')
+    return lines
+
+
 def append_listed(lines):
     listed = os.path.join(ROOT, 'files.txt')
     have = set(open(listed).read().split())
@@ -230,6 +255,13 @@ def append_listed(lines):
 def main():
     if sys.argv[1:] == ['blueprints']:   # only the Blueprints (no vanilla assets needed)
         lines = blueprint_files()
+        print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
+        return
+    if sys.argv[1:] == ['armor']:   # only the armor lines (no vanilla assets needed)
+        for d in ('textures/item', 'items', 'models/item', 'equipment',
+                  'textures/entity/equipment/humanoid', 'textures/entity/equipment/humanoid_leggings'):
+            os.makedirs(os.path.join(PACK, d), exist_ok=True)
+        lines = armor_files()
         print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
         return
     if sys.argv[1:] == ['blocks']:   # only the Custom Blocks
@@ -273,6 +305,7 @@ def main():
             lines.append('assets/rune/textures/gui/%s.png' % name)
     else:
         print('MC_ASSETS not set or generic_54.png missing: menu backgrounds skipped')
+    lines += armor_files()
     lines += block_files()
     lines += blueprint_files()  # last: reads the item textures written above
     print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
