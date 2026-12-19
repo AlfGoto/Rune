@@ -1,0 +1,34 @@
+{
+  "fits": [
+    "boots"
+  ],
+  "id": "depth_strider",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Depth Strider",
+  "ranks": [
+    {
+      "capacityCost": 3,
+      "description": "Moves 20% faster in water",
+      "rank": 1,
+      "value": 20
+    },
+    {
+      "capacityCost": 4,
+      "description": "Moves 40% faster in water",
+      "rank": 2,
+      "value": 40
+    },
+    {
+      "capacityCost": 5,
+      "description": "Moves 60% faster in water",
+      "rank": 3,
+      "value": 60
+    }
+  ],
+  "rarity": "rare",
+  "sources": {
+    "cacheRarity": "rare"
+  }
+}

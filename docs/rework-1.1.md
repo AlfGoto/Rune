@@ -198,11 +198,11 @@ Numbers are the line numbers of Alfred's list.
 | Unbreaking ***(built: tools + every armor piece, same numbers, Uncommon; `UnbreakingListener` also handles armor wear)*** | + every armor piece | Uncommon |
 | Respiration | helmet | Uncommon |
 | Aqua Affinity | helmet | Uncommon (on/off, 1 Rank) |
-| Soul Speed | boots | Uncommon |
+| Soul Speed | boots | Uncommon ***(built: Max Rank 3, +30% movement efficiency per Rank on soul sand / soul soil, attribute layer, D46)*** |
 | Feather Falling *(built)* | boots | Rare |
 | Thorns | any armor piece | Rare ***(built: Max Rank 3, Rank = Thorns level, plain listener, D46)*** |
-| Depth Strider | boots | Rare |
-| Swift Sneak | leggings | Rare |
+| Depth Strider | boots | Rare ***(built: Max Rank 3, +20% water movement efficiency per Rank, attribute layer, D46)*** |
+| Swift Sneak | leggings | Rare ***(built: Max Rank 3, +0.1 sneaking speed per Rank, attribute layer, D46)*** |
 | Frost Walker | boots | Epic ***(built: Max Rank 2, radius = 2 + Rank, plain listener, D46)*** |
 - Every one **scales with Rank**.
 - **Rule (Alfred):** a Rune that fits **only one piece** is **less common and scales less**; a Rune that fits many places (Unbreaking, Protection) is more common. Exact numbers and Max Ranks = small decisions.

@@ -246,6 +246,22 @@ runes:
     chance-per-level: 0.15
     min-damage: 1
     max-damage: 4
+  # Movement armor Runes (D18). Value = percent, the attribute gets value / 100. One piece only = scales less.
+  # Soul Speed: movement efficiency on soul sand / soul soil (100 = no slowdown there).
+  soul_speed:
+    base: 30
+    per-rank: 30
+    max-rank: 3
+  # Depth Strider: water movement efficiency (100 = full speed in water).
+  depth_strider:
+    base: 20
+    per-rank: 20
+    max-rank: 3
+  # Swift Sneak: added to the sneaking speed (vanilla base 0.3, so +10 per Rank = a third faster per Rank).
+  swift_sneak:
+    base: 10
+    per-rank: 10
+    max-rank: 3
   # Frost Walker (D46): Rank = level. Radius in blocks = base-radius + level (2 + level, like vanilla).
   frost_walker:
     base: 1
