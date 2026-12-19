@@ -140,8 +140,8 @@ public final class ArmorLine {
     public record Built(List<RuneItem> pieces, List<CraftingRecipe> recipes) {}
 
     /**
-     * Registers the pieces and their recipes (20 and 20 up to Legendary: 4 from materials, 16 Upgrades). Fails at once, and registers
-     * nothing, when the table is incomplete.
+     * Registers the pieces and their recipes (20 and 20 up to Legendary: 4 from materials, 16 Upgrades).
+     * Fails at once, and registers nothing, when the table is incomplete.
      */
     public Built register(ItemRegistry items, RecipeBook book, RuneConfig config) {
         validate();

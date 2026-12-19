@@ -30,4 +30,6 @@ Recipes (Job = Woodcutting):
 | Uncommon | Woodcutting 4 (like the Copper Axe) | Dark oak log (Woodcutting) | the Common piece |
 | Rare | Woodcutting 11 (like the Breeze Axe) | Diamond (Mining) | the Uncommon piece |
 
+The Rare recipe (plain diamond) may change when D9 (rare Job materials for the top tiers) is decided.
+
 Names: "Common Storm Helmet" / "Casque de tempête commun" (and so on). Protection follows `armor.*` by Rarity.
