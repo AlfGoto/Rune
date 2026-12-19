@@ -930,3 +930,8 @@ assets/rune/items/god_emperor_of_sand.json
 assets/rune/models/item/god_emperor_of_sand.json
 assets/rune/textures/item/god_emperor_of_sand.png
 assets/rune/textures/item/god_emperor_of_sand.png.mcmeta
+assets/rune/textures/gui/menu/codex_job.png
+assets/rune/textures/gui/menu/codex_job_ribbon_mining.png
+assets/rune/textures/gui/menu/codex_job_ribbon_woodcutting.png
+assets/rune/textures/gui/menu/codex_job_ribbon_excavation.png
+assets/rune/textures/gui/menu/codex_job_ribbon_farming.png

@@ -152,7 +152,76 @@ def codex():
         d.rectangle((x0 + 3, y0 + 8, x0 + 22, y0 + 27), fill=r_[0])
         b.icon(icon, x0 + 5, y0 + 10)
     b.hole(CODEX_PORTRAIT)
-    return b.done()
+    return help_bookmark(b.done())
+
+
+CODEX_HELP = 4                                             # the "?" bookmark: click = wiki link (live: invisible item)
+
+
+def help_bookmark(im):
+    """The "?" bookmark of the Codex main page: a red ribbon hanging from the spine, a wax seal, a gold "?" (slot 4)."""
+    d = ImageDraw.Draw(im)
+    red, rdk, rl = (170, 40, 40, 255), (90, 18, 18, 255), (215, 80, 70, 255)
+    d.rectangle((84, 3, 92, 22), fill=red, outline=rdk); d.line((85, 3, 85, 21), fill=rl)   # ribbon
+    d.ellipse((80, 19, 96, 34), fill=rdk); d.ellipse((81, 20, 95, 33), fill=red)            # wax seal
+    d.ellipse((83, 22, 93, 31), outline=rdk)
+    q = ['.###.', '#...#', '....#', '..##.', '..#..', '.....', '..#..']                      # "?" in gold
+    gold = ramp('gold')
+    for qy, row in enumerate(q):
+        for qx, c in enumerate(row):
+            if c == '#':
+                d.point((86 + qx, 23 + qy), fill=gold[3] if qy < 3 else gold[2])
+    return im
+
+
+# ================================================================= Codex Job page: an open Codex page
+# Live: Job name (28, 8), level small (28, 19), XP bar fill (29, 28) w 117; per row r (0..3): level tag text
+# centred in the plaque (x 16, y row+5), item = real item in the cut-out slot, name (46, row+5) width 118.
+# Ribbon = live image per Job (x 155, y 3). Slots: Job icon 0, rows 9 / 18 / 27 / 36 (plaque, col 0) with the
+# item in the next slot (10 / 19 / 28 / 37), Back 45, Previous 52, Next 53.
+JOB_ICON = 0
+JOB_ROWS = [9, 18, 27, 36]
+JOB_BACK, JOB_PREV, JOB_NEXT = 45, 52, 53
+RIBBON_X, RIBBON_Y = 155, 3
+JOB_COLOURS = {'mining': ('5a6b7a', '8fa4b8', 'c8d6e2'), 'woodcutting': ('3f6b2a', '6aa03f', 'a6d672'),
+               'excavation': ('7a5230', 'b07a48', 'dcae78'), 'farming': ('8a6a1f', 'c9a23a', 'f2d36b')}
+
+
+def codex_job():
+    b = Board(); d = b.d
+    cov, par, gold = ramp('codex'), ramp('parchment'), ramp('gold')
+    d.rectangle((4, 3, 171, 127), fill=cov[1], outline=cov[0]); d.line((5, 4, 170, 4), fill=cov[3])
+    for cx, cy in [(5, 4), (166, 4), (5, 122), (166, 122)]:
+        d.rectangle((cx, cy, cx + 4, cy + 4), fill=gold[1]); d.point((cx + 1, cy + 1), fill=gold[3])
+    d.rectangle((9, 7, 166, 123), fill=par[2]); d.line((9, 123, 166, 123), fill=par[0]); d.line((9, 122, 166, 122), fill=par[1])
+    x, y = slot_xy(JOB_ICON)                                   # Job icon in a gold frame
+    d.rectangle((x - 2, y - 2, x + 19, y + 19), fill=gold[1], outline=gold[0]); d.line((x - 1, y - 1, x + 18, y - 1), fill=gold[3])
+    d.line((28, 17, 150, 17), fill=par[0])                     # under the name
+    track(d, 28, 27, 117, par[0])                              # Job XP
+    for r, s in enumerate(JOB_ROWS):                           # unlock rows: level plaque + item slot + name line
+        x, y = slot_xy(s)
+        d.rectangle((x + 1, y + 1, 164, y + 16), fill=par[1] if r % 2 == 0 else par[2], outline=par[0])  # row card
+        d.rectangle((x + 2, y + 3, x + 15, y + 14), fill=par[0]); d.line((x + 3, y + 4, x + 14, y + 4), fill=gold[1])  # level plaque
+        b.hole(s + 1)
+    for gx in range(30, 150, 12):                              # rune glyph line between header and rows
+        d.point((gx, 37), fill=par[1]); d.point((gx + 1, 36), fill=par[1]); d.point((gx + 2, 37), fill=par[1])
+    button(b, JOB_BACK, arrow('back'), 'stone')
+    b.hole(JOB_ICON, None)
+    im = b.done(); d = ImageDraw.Draw(im)
+    for s in [JOB_ICON] + [r + 1 for r in JOB_ROWS]:          # vanilla slot bevel on the free edge pixels
+        x, y = slot_xy(s)
+        d.line((x, y, x + 17, y), fill=(55, 55, 55, 255)); d.line((x, y, x, y + 17), fill=(55, 55, 55, 255))
+        d.line((x, y + 17, x + 17, y + 17), fill=(255, 255, 255, 255)); d.line((x + 17, y, x + 17, y + 17), fill=(255, 255, 255, 255))
+    return im                                                  # Previous / Next: live arrows (52, 53)
+
+
+def ribbon(job):
+    """Live per-Job accent: a bookmark ribbon hanging from the top edge (12 x 30)."""
+    dk, m, l = [hx(c) for c in JOB_COLOURS[job]]
+    im = Image.new('RGBA', (12, 30), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rectangle((1, 0, 10, 25), fill=m, outline=dk); d.line((2, 0, 2, 24), fill=l)
+    d.polygon([(1, 25), (10, 25), (10, 29), (5, 25), (1, 29)], fill=m, outline=dk)
+    return im
 
 
 # ================================================================= Runes: the altar
@@ -484,11 +553,12 @@ def reroll_icon():
 
 
 # ================================================================= font
-BACKGROUNDS = ['codex', 'runes', 'quests', 'jobs', 'reel'] + ['gear_%d' % n for n in range(1, GEAR_MAX_SLOTS + 1)]
-BACKGROUND_DRAW = {'codex': codex, 'runes': runes, 'quests': quests, 'jobs': jobs, 'reel': reel,
+BACKGROUNDS = ['codex', 'runes', 'quests', 'jobs', 'reel'] + ['gear_%d' % n for n in range(1, GEAR_MAX_SLOTS + 1)] + ['codex_job']
+BACKGROUND_DRAW = {'codex': codex, 'runes': runes, 'quests': quests, 'jobs': jobs, 'reel': reel, 'codex_job': codex_job,
                    **{'gear_%d' % n: gear(n) for n in range(1, GEAR_MAX_SLOTS + 1)}}
 BG_FIRST, NOTE_FIRST, ORB_FIRST, NAV_FIRST, CARD_FIRST, REROLL_CHAR = 0xE100, 0xE110, 0xE120, 0xE130, 0xE140, 0xE150
 GLOW_FIRST = 0xE160
+RIBBON_FIRST = 0xE180                                # Job ribbons \ue180..
 GEAR_FIRST = 0xE170                                  # title gems \ue170..
 NAV = [('runes_prev', RUNES_PREV, 'left'), ('runes_next', RUNES_NEXT, 'right'),
        ('jobs_prev', JOBS_PREV, 'left'), ('jobs_next', JOBS_NEXT, 'right')]
@@ -547,6 +617,8 @@ def images():
         out.append(('reel_cache_' + t, big, CACHE_Y, chr(GLOW_FIRST + 8 + k)))
     for k, t in enumerate(TIERS):
         out.append(('gear_gem_' + t, title_gem(t), 6, chr(GEAR_FIRST + k)))
+    for k, job in enumerate(JOB_COLOURS):
+        out.append(('codex_job_ribbon_' + job, ribbon(job), RIBBON_Y, chr(RIBBON_FIRST + k)))
     return out
 
 

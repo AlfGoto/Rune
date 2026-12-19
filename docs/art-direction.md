@@ -140,6 +140,15 @@ Six logos from the validated Design canvas: https://claude.ai/artifact/6E1ADY86V
 - **Rune Cache** `rune_cache_<rarity>`: a sealed coffer (`caches.py`). Body wood + metal bands + a seal in the **Rarity's name colour** (white, green, aqua, magenta, gold): Common oak + cobblestone · Uncommon spruce + copper · Rare dark oak + gold · Epic obsidian + crying obsidian · Legendary netherite + gold, same animated sparkles as the Legendary stone.
 - **Rune Codex** `rune_codex`: the vanilla 26.1 book, indigo leather, gold corners, a glowing cyan rune on the cover.
 
+## Codex Job page and the "?" button (2026-12-19, design ticket #689)
+Validated canvas (the reference, match it pixel for pixel): https://claude.ai/artifact/BcnyYYX9yF5bjXQhm1MfaB. Generator: `codex_job()`, `ribbon()` and `help_bookmark()` in `tools/texture-gen/v3/menus.py`.
+- **Job page** `gui/menu/codex_job.png` (background glyph `` of `rune:menus`): an open Codex page, parchment on indigo cover with gold corners. Header = Job icon in a gold frame, name line, Job XP groove. Then 4 unlock rows (card + gold-topped level plaque + cut-out item slot + name line) and Back.
+- **Ribbon** `gui/menu/codex_job_ribbon_<job>.png` (mining, woodcutting, excavation, farming): live 12×30 bookmark per Job (``..``), at x 155, y 3. Colours in `JOB_COLOURS`. A new Job = one line there.
+- **"?" button**: the `codex` background now has a red ribbon, wax seal and gold "?" at slot 4 (x 79..96, y 17..34). Click = wiki link (invisible item, no code yet). No other pixel of `codex.png` changed: today's slots work as before.
+- **Slots of the Job page:** Job icon **0** · row plaques **9, 18, 27, 36** · row items **10, 19, 28, 37** (cut out) · Back **45** · Previous **52** · Next **53** (live arrows).
+- **Live text:** Job name (28, 8) · level small (28, 19) · XP bar fill (29, 28) width 117 · level tag centred in the plaque (x 16, y row+5) · row name (46, row+5) width 118.
+- **Recipe on hover** (Alfred, 2026-12-19, #690): the tooltip shows a 3×3 grid of ingredient glyphs → result. Needs a grid frame, an arrow and one `bitmap` glyph per ingredient item: **not built yet**, see its own ticket.
+
 ## Rarity icons (2026-11-23)
 One 7×7 gem per Rarity, in the Rarity's name colour, in the `rune:glyphs` font (`\ue000` Common … `\ue004` Legendary; bitmap height 8, ascent 7 like vanilla text). The shape grows with Rarity: Common pebble · Uncommon rhombus · Rare cut gem · Epic crystal cluster · Legendary crown. Generator: `tools/texture-gen/v3/icons.py`. In code: `Glyphs.rarity(rarity)` (always white, or the text colour tints it) and `Text.rarityLine(rarity)` = icon + space + name, used for the Rarity line of every item and the Quest Tier.
 
