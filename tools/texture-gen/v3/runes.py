@@ -231,6 +231,12 @@ RUNES = {
     # Frost Walker (D18): an ice snowflake
     'frost_walker': ('Frost Walker', 'epic', 2, 'diamond', 'iron', [
         '...HX...', '.D.HX.D.', '..DHXD..', 'HHHXXXXD', 'DDDXXXHH', '..DXHD..', '.D.XD.D.', '...XD...']),
+    # Respiration (D18): air bubbles
+    'respiration': ('Respiration', 'uncommon', 3, 'diamond', 'iron', [
+        '...HX...', '..HXXD..', '..XDDX..', '...DD...', '.HX..HX.', 'HXXD.XXD', 'HXXD.XXD', '.DD...DD']),
+    # Aqua Affinity (D18): a water drop
+    'aqua_affinity': ('Aqua Affinity', 'uncommon', 1, 'diamond', 'iron', [
+        '...HX...', '...HX...', '..HXXD..', '..HXXD..', '.HXXXXD.', 'HXXXXXXD', '.XXXXXD.', '..DDDD..']),
     # Soul Speed (D18): a soul flame
     'soul_speed': ('Soul Speed', 'uncommon', 3, 'diamond', 'iron', [
         '...HX...', '..HXX...', '..HXXD..', '.HXXXXD.', '.HXXXXD.', '.HXXXXD.', '..DXXD..', '...DD...']),
@@ -272,7 +278,7 @@ WOODCUTTING = ['leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
 EXCAVATION = ['prospector', 'dig_dash', 'tunnel', 'great_dig', 'worm_form']
 FARMING = ['replant', 'sweep', 'bloom', 'plow', 'harvest_wave']
 PLAYER = ['vitality', 'aegis', 'protection', 'swiftness', 'double_jump', 'growth', 'shrink', 'ender_pocket', 'life_sight']
-ARMOR = ['thorns', 'frost_walker', 'light_step', 'zap', 'soul_speed', 'depth_strider', 'swift_sneak']
+ARMOR = ['thorns', 'frost_walker', 'light_step', 'zap', 'respiration', 'aqua_affinity', 'soul_speed', 'depth_strider', 'swift_sneak']
 
 
 def _ramp_key(prim, sec):

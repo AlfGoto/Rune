@@ -1,0 +1,22 @@
+{
+  "fits": [
+    "helmet"
+  ],
+  "id": "aqua_affinity",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 1,
+  "name": "Aqua Affinity",
+  "ranks": [
+    {
+      "capacityCost": 1,
+      "description": "Mine underwater at normal speed",
+      "rank": 1,
+      "value": 1
+    }
+  ],
+  "rarity": "uncommon",
+  "sources": {
+    "cacheRarity": "uncommon"
+  }
+}

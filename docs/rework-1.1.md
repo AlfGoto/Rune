@@ -195,9 +195,9 @@ Numbers are the line numbers of Alfred's list.
 |---|---|---|
 | Protection *(built: Max Rank 5, 4% per Rank, adds to the typed ones, one 80% cap per damage type)* | any armor piece | Common |
 | Fire / Blast / Projectile Protection *(built)* | any armor piece | Uncommon |
+| Respiration ***(built: Max Rank 3, oxygen bonus attribute +1 per Rank, D46)*** | helmet | Uncommon |
+| Aqua Affinity ***(built: on/off, submerged mining speed attribute +0.8 = normal speed, D46)*** | helmet | Uncommon (on/off, 1 Rank) |
 | Unbreaking ***(built: tools + every armor piece, same numbers, Uncommon; `UnbreakingListener` also handles armor wear)*** | + every armor piece | Uncommon |
-| Respiration | helmet | Uncommon |
-| Aqua Affinity | helmet | Uncommon (on/off, 1 Rank) |
 | Soul Speed | boots | Uncommon ***(built: Max Rank 3, +30% movement efficiency per Rank on soul sand / soul soil, attribute layer, D46)*** |
 | Feather Falling *(built)* | boots | Rare |
 | Thorns | any armor piece | Rare ***(built: Max Rank 3, Rank = Thorns level, plain listener, D46)*** |

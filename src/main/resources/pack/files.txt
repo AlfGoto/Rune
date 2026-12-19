@@ -919,6 +919,14 @@ assets/rune/items/protection.json
 assets/rune/textures/item/rune/logo/light_step.png
 assets/rune/models/item/rune/light_step.json
 assets/rune/items/light_step.json
+assets/rune/textures/item/rune/logo/respiration.png
+assets/rune/textures/item/rune/logo/aqua_affinity.png
+assets/rune/models/item/rune/respiration_1.json
+assets/rune/models/item/rune/respiration_2.json
+assets/rune/models/item/rune/respiration_3.json
+assets/rune/items/respiration.json
+assets/rune/models/item/rune/aqua_affinity.json
+assets/rune/items/aqua_affinity.json
 assets/rune/textures/item/rune/logo/soul_speed.png
 assets/rune/textures/item/rune/logo/depth_strider.png
 assets/rune/textures/item/rune/logo/swift_sneak.png

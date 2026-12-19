@@ -268,6 +268,18 @@ runes:
     per-rank: 1
     max-rank: 2
     base-radius: 2
+  # Respiration (D18, D46): Rank = level. Oxygen bonus attribute = oxygen-per-rank x Rank (vanilla: +1 per level).
+  respiration:
+    base: 1
+    per-rank: 1
+    max-rank: 3
+    oxygen-per-rank: 1
+  # Aqua Affinity (D18, D46): on/off. Adds to the submerged mining speed (0.2 base + 0.8 = normal speed, like vanilla).
+  aqua_affinity:
+    base: 1
+    per-rank: 0
+    max-rank: 1
+    submerged-mining-bonus: 0.8
   # Zap (D19): Rank = Zap level. Each armor piece zaps one hostile mob in range every second, 5 ticks apart.
   # Damage = Rank x damage-per-rank (2 = one heart per Rank).
   zap:
