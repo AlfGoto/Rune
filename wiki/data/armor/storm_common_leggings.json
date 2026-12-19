@@ -1,0 +1,46 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 75,
+  "id": "storm_common_leggings",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Common Storm Leggings",
+  "protection": 2,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 7,
+        "id": "copper_ingot",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "M M",
+      "M M"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "leggings",
+  "toughness": 0,
+  "trait": {
+    "description": "+4% melee damage",
+    "id": "storm_leggings",
+    "name": "Storm leggings"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 1,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "storm_uncommon_leggings",
+      "name": "Uncommon Storm Leggings"
+    }
+  ]
+}

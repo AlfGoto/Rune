@@ -1,0 +1,45 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 65,
+  "id": "storm_common_boots",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Common Storm Boots",
+  "protection": 1,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 4,
+        "id": "copper_ingot",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "M M",
+      "M M"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "boots",
+  "toughness": 0,
+  "trait": {
+    "description": "3% chance of lightning on hit",
+    "id": "storm_boots",
+    "name": "Storm boots"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 1,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "storm_uncommon_boots",
+      "name": "Uncommon Storm Boots"
+    }
+  ]
+}

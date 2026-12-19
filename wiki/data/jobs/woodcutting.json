@@ -1018,6 +1018,26 @@
           "id": "copper_axe",
           "kind": "recipe",
           "name": "Copper Axe"
+        },
+        {
+          "id": "storm_uncommon_helmet",
+          "kind": "recipe",
+          "name": "Uncommon Storm Helmet"
+        },
+        {
+          "id": "storm_uncommon_chestplate",
+          "kind": "recipe",
+          "name": "Uncommon Storm Chestplate"
+        },
+        {
+          "id": "storm_uncommon_leggings",
+          "kind": "recipe",
+          "name": "Uncommon Storm Leggings"
+        },
+        {
+          "id": "storm_uncommon_boots",
+          "kind": "recipe",
+          "name": "Uncommon Storm Boots"
         }
       ]
     },
@@ -1048,6 +1068,26 @@
           "id": "breeze_axe",
           "kind": "recipe",
           "name": "Breeze Axe"
+        },
+        {
+          "id": "storm_rare_helmet",
+          "kind": "recipe",
+          "name": "Rare Storm Helmet"
+        },
+        {
+          "id": "storm_rare_chestplate",
+          "kind": "recipe",
+          "name": "Rare Storm Chestplate"
+        },
+        {
+          "id": "storm_rare_leggings",
+          "kind": "recipe",
+          "name": "Rare Storm Leggings"
+        },
+        {
+          "id": "storm_rare_boots",
+          "kind": "recipe",
+          "name": "Rare Storm Boots"
         }
       ]
     },
