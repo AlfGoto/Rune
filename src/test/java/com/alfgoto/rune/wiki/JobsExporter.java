@@ -112,19 +112,22 @@ public final class JobsExporter implements WikiExporter {
         json.add("unlocks", unlocks(context, job));
     }
 
-    /** The Unlock Tree data of {@code job}: for each Job Level that unlocks something, what it unlocks. */
+    /**
+     * The unlocks of {@code job}: for each Job Level that unlocks something, what it unlocks. No Caches: every Job
+     * gives them (they have their own page), so they are not a Job unlock.
+     */
     private static JsonArray unlocks(WikiContext context, Job job) {
         RuneContext rune = context.rune();
         CacheDrops caches = new CacheDrops(rune.config().caches());
         Blueprints blueprints = rune.get(Blueprints.class);
-        List<UnlockNode> nodes = JobUnlocks.build(
+        List<UnlockNode> nodes = JobUnlocks.withoutCaches(JobUnlocks.build(
                 job,
                 rune.get(RecipeBook.class).all(),
                 rune.config().blueprints().milestones(),
                 blueprints::find,
                 caches::milestone,
                 rune.get(ItemRegistry.class)::get,
-                MAX_LEVEL);
+                MAX_LEVEL));
         JsonArray levels = new JsonArray();
         for (UnlockNode node : nodes) {
             JsonArray list = new JsonArray();

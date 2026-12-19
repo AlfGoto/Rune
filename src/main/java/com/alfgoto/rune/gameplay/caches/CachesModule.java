@@ -45,9 +45,10 @@ public final class CachesModule implements RuneModule {
         ctx.get(IndestructibleItems.class).protect(stack -> caches.rarityOf(stack).isPresent());
         ctx.get(Triggers.class).addOffHandItem(stack -> caches.rarityOf(stack).isPresent());
         ctx.listen(new CacheListener(caches));
+        CacheDrops cacheDrops = ctx.provide(CacheDrops.class, new CacheDrops(ctx.config().caches()));
         CacheDropListener drops = new CacheDropListener(
                 caches,
-                new CacheDrops(ctx.config().caches()),
+                cacheDrops,
                 () -> ThreadLocalRandom.current().nextDouble(),
                 items,
                 ctx.get(ActiveEffects.class));

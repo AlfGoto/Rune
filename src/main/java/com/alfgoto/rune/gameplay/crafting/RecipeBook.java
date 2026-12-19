@@ -125,6 +125,23 @@ public final class RecipeBook {
         return recipes.find(id);
     }
 
+    /**
+     * The recipe that makes Rune item {@code itemId}, whatever the Job Level (the Codex shows what you will
+     * unlock). A normal recipe wins over a Blueprint one; test content is skipped.
+     */
+    public Optional<CraftingRecipe> forResult(String itemId) {
+        CraftingRecipe blueprint = null;
+        for (CraftingRecipe recipe : recipes.all()) {
+            if (recipe.result().equals(itemId) && !TestContent.isTest(recipe.id())) {
+                if (!recipe.blueprint()) {
+                    return Optional.of(recipe);
+                }
+                blueprint = recipe;
+            }
+        }
+        return Optional.ofNullable(blueprint);
+    }
+
     /** The Rune recipe this server recipe is, or empty for a vanilla recipe. */
     public Optional<CraftingRecipe> of(Recipe recipe) {
         if (recipe instanceof Keyed keyed

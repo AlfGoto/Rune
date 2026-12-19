@@ -16,12 +16,19 @@ import java.util.Map;
 import java.util.Set;
 import org.bukkit.Material;
 
-/** Registers the core recipes. For now only a test recipe: 4 cobblestone → Test Item, at Mining level 2. */
+/** Registers the core recipes: Mining pickaxes and Components, and the other Jobs' starter and upgrade gear. */
 @AutoService(RuneModule.class)
 public final class CoreCraftingModule implements RuneModule {
 
-    /** Mining level that unlocks the Components. Not decided in docs: 1 means no lock. */
-    private static final int COMPONENT_LEVEL = 1;
+    /**
+     * Mining level of each Component (decided by Alfred, 2026-12-19; docs/design-decisions.md). The four common ones
+     * are Level 2, the first level a Job page shows. A rarer one comes later, never above the lowest recipe that
+     * uses it: Abyssal Plate (first used at 18), Deep Core (Tunneler, 20), Legendary Core (Blueprints, 22).
+     */
+    private static final int COMPONENT_LEVEL = 2;
+    private static final int ABYSSAL_PLATE_LEVEL = 12;
+    private static final int DEEP_CORE_LEVEL = 16;
+    private static final int LEGENDARY_CORE_LEVEL = 20;
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
@@ -32,15 +39,6 @@ public final class CoreCraftingModule implements RuneModule {
     public void enable(RuneContext ctx) {
         RecipeBook book = ctx.get(RecipeBook.class);
         Job mining = ctx.get(JobRegistry.class).registry().get("mining");
-        book.register(new CraftingRecipe(
-                "test_item",
-                mining,
-                2,
-                "test_item",
-                1,
-                List.of("CC", "CC"),
-                Map.of('C', Ingredient.vanilla(Material.COBBLESTONE))));
-
         // Flint and Coal pickaxes: first Rune pickaxes, unlocked at Mining 2 (docs/jobs/mining.md).
         // Ingredients are the documented ones; the grid layout is proposed (not in docs).
         book.register(new CraftingRecipe("flint_pickaxe", mining, 2, "flint_pickaxe", 1,
@@ -89,31 +87,31 @@ public final class CoreCraftingModule implements RuneModule {
                         'H', Ingredient.rune("reinforced_handle"))));
 
         // The 7 Components (docs/jobs/mining.md). The ingredients are the documented ones;
-        // the grid layout and the unlock level (COMPONENT_LEVEL) are not in docs yet.
-        component(book, mining, "reinforced_handle", List.of("IL", "SS"), Map.of(
+        // the grid layouts are proposed; the unlock levels are decided (constants above).
+        component(book, mining, COMPONENT_LEVEL, "reinforced_handle", List.of("IL", "SS"), Map.of(
                 'S', Ingredient.vanilla(Material.STICK),
                 'I', Ingredient.vanilla(Material.IRON_INGOT),
                 'L', Ingredient.vanilla(Material.LEATHER)));
-        component(book, mining, "reinforced_lining", List.of("LW", "LI"), Map.of(
+        component(book, mining, COMPONENT_LEVEL, "reinforced_lining", List.of("LW", "LI"), Map.of(
                 'L', Ingredient.vanilla(Material.LEATHER),
                 'W', Ingredient.vanilla(Material.WHITE_WOOL),
                 'I', Ingredient.vanilla(Material.IRON_INGOT)));
-        component(book, mining, "gem_setting", List.of(" N ", "NGN", " N "), Map.of(
+        component(book, mining, COMPONENT_LEVEL, "gem_setting", List.of(" N ", "NGN", " N "), Map.of(
                 'G', Ingredient.vanilla(Material.GOLD_INGOT),
                 'N', Ingredient.vanilla(Material.GOLD_NUGGET)));
-        component(book, mining, "echo_lens", List.of("EAE", "ETE"), Map.of(
+        component(book, mining, COMPONENT_LEVEL, "echo_lens", List.of("EAE", "ETE"), Map.of(
                 'E', Ingredient.vanilla(Material.ECHO_SHARD),
                 'A', Ingredient.vanilla(Material.AMETHYST_SHARD),
                 'T', Ingredient.vanilla(Material.TINTED_GLASS)));
-        component(book, mining, "deep_core", List.of("DAD", "AXA", "DAD"), Map.of(
+        component(book, mining, DEEP_CORE_LEVEL, "deep_core", List.of("DAD", "AXA", "DAD"), Map.of(
                 'D', Ingredient.vanilla(Material.DEEPSLATE),
                 'A', Ingredient.vanilla(Material.AMETHYST_SHARD),
                 'X', Ingredient.vanilla(Material.DIAMOND)));
-        component(book, mining, "abyssal_plate", List.of("OCO", "CSC", "OCO"), Map.of(
+        component(book, mining, ABYSSAL_PLATE_LEVEL, "abyssal_plate", List.of("OCO", "CSC", "OCO"), Map.of(
                 'O', Ingredient.vanilla(Material.OBSIDIAN),
                 'C', Ingredient.vanilla(Material.CRYING_OBSIDIAN),
                 'S', Ingredient.vanilla(Material.NETHERITE_SCRAP)));
-        component(book, mining, "legendary_core", List.of("DND", "EHE", "DID"), Map.of(
+        component(book, mining, LEGENDARY_CORE_LEVEL, "legendary_core", List.of("DND", "EHE", "DID"), Map.of(
                 'N', Ingredient.vanilla(Material.NETHER_STAR),
                 'H', Ingredient.vanilla(Material.DRAGON_HEAD),
                 'I', Ingredient.vanilla(Material.NETHERITE_INGOT),
@@ -368,7 +366,8 @@ public final class CoreCraftingModule implements RuneModule {
 
     /** Components are shared by every Job; the recipe is attached to Mining, whose doc defines it. */
     private static void component(
-            RecipeBook book, Job mining, String id, List<String> shape, Map<Character, Ingredient> ingredients) {
-        book.register(new CraftingRecipe(id, mining, COMPONENT_LEVEL, id, 1, shape, ingredients));
+            RecipeBook book, Job mining, int level, String id, List<String> shape,
+            Map<Character, Ingredient> ingredients) {
+        book.register(new CraftingRecipe(id, mining, level, id, 1, shape, ingredients));
     }
 }

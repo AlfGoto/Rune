@@ -9,6 +9,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 
@@ -38,6 +39,15 @@ public class Menu implements InventoryHolder {
         if (parent != null) {
             set(backSlot(), backButton());
         }
+    }
+
+    /**
+     * A menu shown as a vanilla window of {@code type} (a crafting table: slot 0 = result, 1 to 9 = grid), for
+     * showing a recipe. It has no back button; the parent is only where its owner sends the player on close.
+     */
+    protected Menu(Component title, InventoryType type, Menu parent) {
+        this.parent = Objects.requireNonNull(parent, "parent");
+        this.inventory = Bukkit.createInventory(this, type, title);
     }
 
     public Menu parent() {
