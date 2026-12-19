@@ -30,7 +30,7 @@ import java.util.function.BiFunction;
  *   <li><b>protection</b>: from the Rarity table of {@code armor.*} in config, unless {@link #defense} overrides a piece.
  *   <li><b>Upgrade chain</b>: the Common piece is crafted from {@link #materials} (the vanilla armor shape); every
  *       higher Rarity is an Upgrade of the same piece one Rarity below plus that Rarity's materials. The old piece is
- *       an ingredient, so its Runes carry over (extra Runes go back to the inventory). That is 4 + 16 recipes.
+ *       an ingredient, so its Runes carry over (extra Runes go back to the inventory). That is 4 + 16 recipes (fewer with {@link #upTo}).
  * </ul>
  * <b>No set bonus</b> (D7): each piece only has its own Trait.
  */
@@ -144,7 +144,8 @@ public final class ArmorLine {
     public record Built(List<RuneItem> pieces, List<CraftingRecipe> recipes) {}
 
     /**
-     * Registers the 20 pieces and their 20 recipes (4 from materials, 16 Upgrades). Fails at once, and registers
+     * Registers the pieces and their recipes: 20 and 20 for a full line (4 from materials, 16 Upgrades), fewer when
+     * {@link #upTo} stops early (Gale: 12 and 12). Fails at once, and registers
      * nothing, when the table is incomplete.
      */
     public Built register(ItemRegistry items, RecipeBook book, RuneConfig config) {

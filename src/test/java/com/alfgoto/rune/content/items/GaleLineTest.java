@@ -1,7 +1,6 @@
 package com.alfgoto.rune.content.items;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.crafting.ArmorLine;
@@ -73,6 +72,6 @@ class GaleLineTest {
         assertEquals(35.0, effects.total(player, GaleEffects.BOOTS_JUMP));
         assertEquals(100.0, effects.total(player, GaleEffects.CHESTPLATE_FALL));
         assertEquals(0.0, effects.total(player, GaleEffects.HELMET_SPEED));
-        assertTrue(effects.total(player, GaleEffects.LEGGINGS_SPEED) == 0.0);
+        assertEquals(0.0, effects.total(player, GaleEffects.LEGGINGS_SPEED));
     }
 }

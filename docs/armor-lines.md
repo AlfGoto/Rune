@@ -15,8 +15,8 @@ Numbers live in `config/<line>.yml` (`traits.<line>_<piece>.<rarity>`). All numb
 | Piece | Rarity | Trait | Numbers | Recipe |
 |---|---|---|---|---|
 | Gale Hood (helmet) | Common / Uncommon / Rare | Walk faster | 2% / 4% / 6% | 5 Wheat / Upgrade + 5 Bamboo Block / Upgrade + 5 Cherry Log |
-| Gale Tunic (chestplate) | Common / Uncommon / Rare | Less fall damage | 25% / 60% / **100% (none)** | 8 Wheat / Upgrade + 7 Bamboo Block / Upgrade + 7 Cherry Log |
-| Gale Trousers (leggings) | Common / Uncommon / Rare | Walk faster | 4% / 8% / 12% | 7 Wheat / Upgrade + 6 Bamboo Block / Upgrade + 6 Cherry Log |
-| Gale Shoes (boots) | Common / Uncommon / Rare | Jump higher | 10% / 20% / 35% | 4 Wheat / Upgrade + 3 Bamboo Block / Upgrade + 3 Cherry Log |
+| Gale Tunic (chestplate) | Common / Uncommon / Rare | Less fall damage | 25% / 60% / **100% (none)** | 8 Wheat / Upgrade + 8 Bamboo Block / Upgrade + 8 Cherry Log |
+| Gale Trousers (leggings) | Common / Uncommon / Rare | Walk faster | 4% / 8% / 12% | 7 Wheat / Upgrade + 7 Bamboo Block / Upgrade + 7 Cherry Log |
+| Gale Shoes (boots) | Common / Uncommon / Rare | Jump higher | 10% / 20% / 35% | 4 Wheat / Upgrade + 4 Bamboo Block / Upgrade + 4 Cherry Log |
 
 Ids: `gale_<rarity>_<piece>` (e.g. `gale_rare_boots`).
