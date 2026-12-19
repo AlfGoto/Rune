@@ -141,5 +141,13 @@
   "rune.item.storm_rare_helmet": "Casque de tempête rare",
   "rune.item.storm_rare_chestplate": "Plastron de tempête rare",
   "rune.item.storm_rare_leggings": "Jambières de tempête rares",
-  "rune.item.storm_rare_boots": "Bottes de tempête rares"
+  "rune.item.storm_rare_boots": "Bottes de tempête rares",
+  "rune.item.storm_epic_helmet": "Casque de tempête épique",
+  "rune.item.storm_epic_chestplate": "Plastron de tempête épique",
+  "rune.item.storm_epic_leggings": "Jambières de tempête épiques",
+  "rune.item.storm_epic_boots": "Bottes de tempête épiques",
+  "rune.item.storm_legendary_helmet": "Casque de tempête légendaire",
+  "rune.item.storm_legendary_chestplate": "Plastron de tempête légendaire",
+  "rune.item.storm_legendary_leggings": "Jambières de tempête légendaires",
+  "rune.item.storm_legendary_boots": "Bottes de tempête légendaires"
 }

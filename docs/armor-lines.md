@@ -78,7 +78,7 @@ Upgrade grids: helmet `MMM`/`MPM`, chestplate `MPM`/`MMM`/`MMM`, leggings `MMM`/
 
 ## Storm (Damage, unlocked by Woodcutting)
 
-**Built: Common, Uncommon, Rare (12 pieces).** Epic and Legendary come in later tickets.
+**Built: all 5 Rarities (20 pieces).**
 Code: `content.items.StormArmorLineModule` + `StormListener`.
 
 Effects (melee hits by the wearer only):
@@ -89,10 +89,10 @@ Effects (melee hits by the wearer only):
 
 | Piece | Rarity | Trait | Numbers | Recipe |
 |---|---|---|---|---|
-| Helmet | Common / Uncommon / Rare | Strike | 4% / 7% / 10% | shape of vanilla armor |
-| Chestplate | Common / Uncommon / Rare | Might | +6% / +10% / +15% | same |
-| Leggings | Common / Uncommon / Rare | Might | +4% / +7% / +11% | same |
-| Boots | Common / Uncommon / Rare | Strike | 3% / 5% / 8% | same |
+| Helmet | Common to Legendary | Strike | 4% / 7% / 10% / 14% / 20% | shape of vanilla armor |
+| Chestplate | Common to Legendary | Might | +6% / +10% / +15% / +22% / +32% | same |
+| Leggings | Common to Legendary | Might | +4% / +7% / +11% / +16% / +24% | same |
+| Boots | Common to Legendary | Strike | 3% / 5% / 8% / 11% / 16% | same |
 
 Recipes (Job = Woodcutting):
 
@@ -101,7 +101,9 @@ Recipes (Job = Woodcutting):
 | Common | Starter Recipe (Woodcutting 1) | Copper ingot (Mining) | the materials only |
 | Uncommon | Woodcutting 4 (like the Copper Axe) | Dark oak log (Woodcutting) | the Common piece |
 | Rare | Woodcutting 11 (like the Breeze Axe) | Diamond (Mining) | the Uncommon piece |
+| Epic | Woodcutting 18 | **Tungsten ingot** (Mining, rare) | the Rare piece |
+| Legendary | Woodcutting 25 (no Blueprint) | **Golden Log** (Woodcutting, rare) | the Epic piece |
 
-The Rare recipe (plain diamond) may change when D9 (rare Job materials for the top tiers) is decided.
+Epic and Legendary use the rare materials (D9): same Upgrade grid as the Rare recipe (8 / 5 / 7 / 4 cells of material for chestplate / helmet / leggings / boots). A Legendary chestplate needs 8 Golden Logs (about 1/1000 per tree): it is **broken on purpose** at the top (D7).
 
 Names: "Common Storm Helmet" / "Casque de tempête commun" (and so on). Protection follows `armor.*` by Rarity.

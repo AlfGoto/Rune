@@ -1,0 +1,58 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 495,
+  "id": "storm_epic_leggings",
+  "job": "woodcutting",
+  "kind": "armor",
+  "name": "Epic Storm Leggings",
+  "protection": 6,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "storm_rare_leggings",
+        "name": "Rare Storm Leggings",
+        "type": "item"
+      },
+      {
+        "count": 7,
+        "id": "tungsten_ingot",
+        "name": "Tungsten Ingot",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "MPM",
+      "M M"
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "leggings",
+  "toughness": 2,
+  "trait": {
+    "description": "+16% melee damage",
+    "id": "storm_leggings",
+    "name": "Storm leggings"
+  },
+  "unlock": {
+    "job": "woodcutting",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "storm_rare_leggings",
+      "name": "Rare Storm Leggings"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "storm_legendary_leggings",
+      "name": "Legendary Storm Leggings"
+    }
+  ]
+}

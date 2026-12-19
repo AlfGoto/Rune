@@ -47,5 +47,10 @@
       "name": "Uncommon Storm Boots"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "storm_epic_boots",
+      "name": "Epic Storm Boots"
+    }
+  ]
 }
