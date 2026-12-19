@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "rune:gale_epic"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "rune:gale_epic"
+      }
+    ]
+  }
+}

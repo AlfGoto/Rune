@@ -31,6 +31,19 @@ Validated on texture batch v2: pickaxes, axes, components, menu icons, first two
 ## Job armor: removed in 1.1 (D6)
 The Mining, Woodcutting, Excavation and Farming armor icons, worn layers and `v3/armor.py` are deleted. The 1.1 armor lines (D7, D8) get their own textures through a design ticket.
 
+## Armor lines (2026-12-19, design tickets #616, #620, #624, #628)
+One generator per line in `tools/texture-gen/v3/` (`bulwark.py` holds the shared engine: `Face`, `paint`, ramps). Every UV island is two ASCII maps, MATERIAL | SHADE; a Rarity is a table "material -> ramp". Each Rarity = one equipment asset `rune:<line>_<rarity>` (64×32 layers `humanoid` + `humanoid_leggings`) + four 16×16 icons `<line>_<rarity>_<piece>`. `export_all.py armor` rebuilds only them.
+
+| Line | Look | Material ladder (Common → Legendary) |
+|---|---|---|
+| Bulwark (tank) | heavy knight plate: great helm with open eye slits and a comb, diagonal pauldron rims, mail between plates, war belt, tassets, knee cops, pointed greaves | leather + iron kettle hat → iron → iron/gold (cross on the visor) → iron/diamond → netherite/iron with a coronet |
+| Gale (movement) | cloth and leather, open hood, bare arms, baldric, torn hem, wrapped legs; wings on hood and boots from Rare | linen → ranger green + one feather → sky blue/gold, white wings → phantom/breeze → white/breeze, gold wings |
+| Storm (damage) | open barbute with a spike, a lightning bolt across the cuirass, small serrated pauldrons, bare upper arms, jagged hems; horns from Rare | leather/copper → copper/iron → weathered copper → dark steel/lightning → black steel, white-hot lightning, gold studs |
+| Verdant (survival) | bark helm under a leaf crown, bark breastplate with a vine, leaf pauldrons and skirt, a vine around the bare arm; antlers from Rare | bark + dull moss → leaves + red berries → dark bark, pink flowers → birch/gold flowers → birch in blossom, gold antlers |
+
+- Helmets also paint the hat part of the texture (comb, visor, brim, coronet, wings, horns, leaf crown, antlers). Not checked in game yet.
+- Open points: Storm legs read as horizontal stripes; Verdant Common, Uncommon and Rare look too alike; Storm reuses the Bulwark icon shapes (chestplate, leggings, boots), Verdant reuses the Gale ones.
+
 ## Fanciness ladder (same for every Job)
 | Rarity | What it adds |
 |---|---|

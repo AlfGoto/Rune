@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "rune:storm_rare"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "rune:storm_rare"
+      }
+    ]
+  }
+}
