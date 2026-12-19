@@ -13,6 +13,7 @@ Common pieces are **Starter Recipes**. Every higher piece is an **Upgrade** of t
 - **Rare materials (D9, `ArmorLine.rareMaterials`)**: one cell of the grid each, one item per piece.
   Epic = 1 **Golden Sapling**. Legendary = 1 **Golden Log** + 1 **Golden Wheat Seeds** (both replace a material cell, counted from the last cell).
 - Upgrade grid: the vanilla armor shape with the old piece in place of one material. Tunic and Shoes: old piece in the middle of the top row. Hood and Trousers: old piece in the middle of the second row.
+- Gale uses its worn textures (`.equipment`) at every Rarity, so Common to Rare changed look too (like Bulwark).
 - Unlock Levels are in `config/gale.yml` (`gale.unlock-level.<rarity>`).
 - Effects use `ActiveEffects` and `AttributeLayers` (walk speed, jump strength); fall damage is cut in a listener.
 

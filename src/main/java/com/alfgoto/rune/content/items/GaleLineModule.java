@@ -25,7 +25,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
 /**
- * The Gale armor line (D7, D8): Movement. all 5 Rarities (20 pieces). Unlocked by Farming, recipes use Farming + Woodcutting materials. One Trait per piece
+ * The Gale armor line (D7, D8): Movement. All 5 Rarities (20 pieces). Unlocked by Farming, recipes use
+ * Farming + Woodcutting materials. One Trait per piece
  * (numbers: config {@code traits.gale_<piece>.<rarity>}, docs/armor-lines.md).
  */
 @AutoService(RuneModule.class)

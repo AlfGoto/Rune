@@ -76,7 +76,7 @@ class GaleLineTest {
     }
 
     @Test
-    void epicAndLegendaryUseRareMaterialsAndKeepRunes() {
+    void epicAndLegendaryUseRareMaterials() {
         RecipeBook book = plugin.context().get(RecipeBook.class);
         for (ArmorKind kind : ArmorKind.values()) {
             CraftingRecipe epic = book.find(id(Rarity.EPIC, kind)).orElseThrow();
