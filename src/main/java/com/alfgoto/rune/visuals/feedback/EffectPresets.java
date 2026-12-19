@@ -29,6 +29,7 @@ final class EffectPresets {
         presets.put("worm_form_trail", EffectPresets::wormTrail);
         presets.put("zap", EffectPresets::zap);
         presets.put("storm_strike", EffectPresets::stormStrike);
+        presets.put("thorns", EffectPresets::thorns);
         presets.put("veinminer", EffectPresets::veinminer);
         presets.put("treefeller", EffectPresets::treefeller);
         presets.put("tunnel", EffectPresets::tunnel);
@@ -63,6 +64,11 @@ final class EffectPresets {
         if (preset != null) {
             preset.accept(event);
         }
+    }
+
+    /** Thorns: a small spray of sparks on the attacker. The hit sound is played by the Rune code. */
+    private static void thorns(EffectUsedEvent event) {
+        event.center().getWorld().spawnParticle(Particle.CRIT, event.center(), 12, 0.3, 0.4, 0.3, 0.2);
     }
 
     private static void greatDig(EffectUsedEvent event) {

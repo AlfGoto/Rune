@@ -1,0 +1,57 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 240,
+  "id": "bulwark_uncommon_chestplate",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Reinforced Bulwark Chestplate",
+  "protection": 5,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "bulwark_common_chestplate",
+        "name": "Bulwark Chestplate",
+        "type": "item"
+      },
+      {
+        "count": 8,
+        "id": "brick",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "MMM",
+      "MMM"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "chestplate",
+  "toughness": 0,
+  "trait": {
+    "description": "8% less damage",
+    "id": "bulwark_chestplate",
+    "name": "Bulwark chestplate"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 5,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "bulwark_common_chestplate",
+      "name": "Bulwark Chestplate"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "bulwark_rare_chestplate",
+      "name": "Tempered Bulwark Chestplate"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 195,
+  "id": "bulwark_uncommon_boots",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Reinforced Bulwark Boots",
+  "protection": 1,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "bulwark_common_boots",
+        "name": "Bulwark Boots",
+        "type": "item"
+      },
+      {
+        "count": 4,
+        "id": "brick",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "M M"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "boots",
+  "toughness": 0,
+  "trait": {
+    "description": "20% knockback resistance",
+    "id": "bulwark_boots",
+    "name": "Bulwark boots"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 5,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "bulwark_common_boots",
+      "name": "Bulwark Boots"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "bulwark_rare_boots",
+      "name": "Tempered Bulwark Boots"
+    }
+  ]
+}

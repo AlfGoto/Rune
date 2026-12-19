@@ -1,0 +1,46 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 80,
+  "id": "bulwark_common_chestplate",
+  "job": "mining",
+  "kind": "armor",
+  "name": "Bulwark Chestplate",
+  "protection": 3,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 8,
+        "id": "cobblestone",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "M M",
+      "MMM",
+      "MMM"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "chestplate",
+  "toughness": 0,
+  "trait": {
+    "description": "4% less damage",
+    "id": "bulwark_chestplate",
+    "name": "Bulwark chestplate"
+  },
+  "unlock": {
+    "job": "mining",
+    "level": 1,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "bulwark_uncommon_chestplate",
+      "name": "Reinforced Bulwark Chestplate"
+    }
+  ]
+}

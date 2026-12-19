@@ -1,6 +1,8 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.Sound;
 import org.bukkit.damage.DamageSource;
@@ -48,5 +50,6 @@ final class ThornsListener implements Listener {
         int damage = ThreadLocalRandom.current().nextInt(minDamage, maxDamage + 1);
         attacker.damage(damage, DamageSource.builder(DamageType.THORNS).withCausingEntity(player).build());
         attacker.getWorld().playSound(attacker.getLocation(), Sound.ENCHANT_THORNS_HIT, 1f, 1f);
+        EffectUsedEvent.fire(player, ThornsModule.ID, attacker.getLocation().add(0, 1, 0), List.of(), 0);
     }
 }
