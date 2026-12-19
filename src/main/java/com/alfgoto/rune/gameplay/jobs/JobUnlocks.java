@@ -23,8 +23,9 @@ import net.kyori.adventure.text.Component;
  * Builds the nodes of one Job's line from its unlock data: recipes (by Job Level), Blueprint milestones
  * (config) and Milestone Caches. Plain data in, plain data out: no server needed.
  *
- * <p>The wiki shows every node. The Unlock Tree shows {@link #forTree}; the Codex Job page shows
- * {@link #withoutCaches} (one row per item). Neither shows Milestone Caches (D41-23).
+ * <p>Every Job gives Milestone Caches, so they are not a Job unlock: the Unlock Tree ({@link #forTree}), the
+ * Codex Job page and the wiki Job pages ({@link #withoutCaches}) all drop them (D41-23). The wiki links to its
+ * Rune Caches page instead.
  */
 public final class JobUnlocks {
 
