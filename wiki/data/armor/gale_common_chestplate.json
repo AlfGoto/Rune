@@ -1,0 +1,46 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 80,
+  "id": "gale_common_chestplate",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Gale Tunic",
+  "protection": 3,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 8,
+        "id": "wheat",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "M M",
+      "MMM",
+      "MMM"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "chestplate",
+  "toughness": 0,
+  "trait": {
+    "description": "Take 25% less fall damage",
+    "id": "gale_chestplate",
+    "name": "Gale chestplate"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 1,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "gale_uncommon_chestplate",
+      "name": "Gale Bamboo Tunic"
+    }
+  ]
+}

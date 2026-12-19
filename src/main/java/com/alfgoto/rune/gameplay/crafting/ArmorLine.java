@@ -30,7 +30,7 @@ import java.util.function.BiFunction;
  *   <li><b>protection</b>: from the Rarity table of {@code armor.*} in config, unless {@link #defense} overrides a piece.
  *   <li><b>Upgrade chain</b>: the Common piece is crafted from {@link #materials} (the vanilla armor shape); every
  *       higher Rarity is an Upgrade of the same piece one Rarity below plus that Rarity's materials. The old piece is
- *       an ingredient, so its Runes carry over (extra Runes go back to the inventory). That is 4 + 16 recipes.
+ *       an ingredient, so its Runes carry over (extra Runes go back to the inventory). That is 4 + 16 recipes (fewer with {@link #upTo}).
  * </ul>
  * <b>No set bonus</b> (D7): each piece only has its own Trait.
  */
@@ -59,6 +59,7 @@ public final class ArmorLine {
     private final Map<ArmorKind, int[]> defenses = new EnumMap<>(ArmorKind.class);
     private final Map<Rarity, Ingredient> materials = new EnumMap<>(Rarity.class);
     private final Map<Rarity, Integer> levels = new EnumMap<>(Rarity.class);
+    private Rarity highest = Rarity.LEGENDARY;
     private BiFunction<ArmorKind, Rarity, String> model = (kind, rarity) -> {
         throw new IllegalStateException("ArmorLine needs a model");
     };
@@ -126,17 +127,31 @@ public final class ArmorLine {
         return this;
     }
 
+    /**
+     * The highest Rarity this line has for now (default Legendary). A line built in steps (Common to Rare first)
+     * only declares materials, levels and Traits up to it; the later ticket just removes the call.
+     */
+    public ArmorLine upTo(Rarity highest) {
+        this.highest = Objects.requireNonNull(highest, "highest");
+        return this;
+    }
+
+    private List<Rarity> rarities() {
+        return List.of(RARITIES).subList(0, highest.ordinal() + 1);
+    }
+
     /** What {@link #register} made. */
     public record Built(List<RuneItem> pieces, List<CraftingRecipe> recipes) {}
 
     /**
-     * Registers the 20 pieces and their 20 recipes (4 from materials, 16 Upgrades). Fails at once, and registers
+     * Registers the pieces and their recipes: 20 and 20 for a full line (4 from materials, 16 Upgrades), fewer when
+     * {@link #upTo} stops early (Gale: 12 and 12). Fails at once, and registers
      * nothing, when the table is incomplete.
      */
     public Built register(ItemRegistry items, RecipeBook book, RuneConfig config) {
         validate();
         Map<String, RuneItem> pieces = new LinkedHashMap<>();
-        for (Rarity rarity : RARITIES) {
+        for (Rarity rarity : rarities()) {
             for (ArmorKind kind : ArmorKind.values()) {
                 pieces.put(pieceId(line, rarity, kind), piece(rarity, kind, config));
             }
@@ -144,7 +159,7 @@ public final class ArmorLine {
         List<RuneItem> registered = new ArrayList<>();
         pieces.values().forEach(piece -> registered.add(items.register(piece)));
         List<CraftingRecipe> recipes = new ArrayList<>();
-        for (Rarity rarity : RARITIES) {
+        for (Rarity rarity : rarities()) {
             for (ArmorKind kind : ArmorKind.values()) {
                 recipes.add(book.register(recipe(rarity, kind)));
             }
@@ -158,7 +173,7 @@ public final class ArmorLine {
                 throw new IllegalStateException("Armor line '" + line + "' has no Trait for " + kind.id());
             }
         }
-        for (Rarity rarity : RARITIES) {
+        for (Rarity rarity : rarities()) {
             if (!materials.containsKey(rarity)) {
                 throw new IllegalStateException("Armor line '" + line + "' has no materials for " + rarity.id());
             }
