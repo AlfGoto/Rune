@@ -40,7 +40,7 @@ import org.bukkit.inventory.RecipeChoice;
 public final class TungstenItemsModule implements RuneModule {
 
     static final String RAW = "raw_tungsten";
-    public static final String INGOT ="tungsten_ingot";
+    public static final String INGOT = "tungsten_ingot";
     static final String BLOCK = "tungsten_block";
     private static final String FURNACE_KEY = "smelt_raw_tungsten";
     private static final String BLAST_KEY = "blast_raw_tungsten";
