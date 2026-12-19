@@ -12,6 +12,7 @@
   "rune.trait.ender_pickaxe": "Les butins vont dans ton coffre de l'Ender",
   "rune.trait.rift": "Sphère {radius}, tunnel {length}, recharge {cooldown} s",
   "rune.trait.sandworm": "Tunnel de {length} blocs, recharge de {cooldown} s",
+  "rune.trait.god_emperor_of_sand": "Clic droit : active la Forme de ver",
   "rune.trait.warden_pickaxe": "Sonar automatique, {radius} blocs",
   "rune.trait.starbreaker": "Mine un grand tunnel sans perte de vitesse",
   "rune.trait.tidecarver": "Sphère de {radius} blocs, sans lenteur sous l'eau",

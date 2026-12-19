@@ -1,0 +1,46 @@
+{
+  "capacity": 18,
+  "category": "relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "god_emperor_of_sand",
+  "job": "excavation",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 5000,
+    "counts": "natural blocks dug",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "God Emperor of Sand",
+  "rarity": "legendary",
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "shovel",
+  "trait": {
+    "description": "Right-click: toggles Worm Form",
+    "id": "god_emperor_of_sand",
+    "name": "God emperor of sand"
+  },
+  "unlock": {
+    "sources": [
+      {
+        "chancePercent": 0.5,
+        "job": "excavation",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/desert_pyramid",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 0.5,
+        "job": "excavation",
+        "minJobLevel": 25,
+        "table": "rune:quests/excavation",
+        "via": "quest"
+      }
+    ],
+    "type": "found"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}
