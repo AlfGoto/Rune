@@ -150,15 +150,17 @@ FUSED       Warden Pickaxe + Starbreaker ─► Worldheart (L)
   - Names: Worldheart / Cœur du Monde. Test: `/rune give worldheart`.
 
 ## Components (shared with every Job)
-| Component | Recipe | Used by |
-|---|---|---|
-| Reinforced Handle | 2 sticks + 1 iron ingot + 1 leather | Every Uncommon+ tool and weapon |
-| Reinforced Lining | 2 leather + 1 wool + 1 iron ingot | Every Uncommon+ armor piece |
-| Gem Setting | 1 gold ingot + 4 gold nuggets | Rare tools and armor |
-| Echo Lens | 4 echo shards + 1 amethyst shard + 1 tinted glass | Detection effects (scoped bow…) |
-| Deep Core | 4 deepslate + 4 amethyst shards + 1 diamond | Epic Mining gear and armor, Alchemy |
-| Abyssal Plate | 4 obsidian + 4 crying obsidian + 1 netherite scrap | Epic tools and armor of every Job |
-| Legendary Core | 1 nether star + 1 dragon head + 1 netherite ingot + 4 diamond blocks + 2 echo shards | Every craftable Legendary, every Job |
+Every Component is a Mining recipe. **Unlock Mining Level (decided by Alfred, 2026-12-19):** the four common ones at Level 2 (the first level a Job page shows), the rarer ones later but never above the lowest recipe that uses them, so the Job page shows how to craft each one before it is needed.
+
+| Component | Mining Level | Recipe | Used by |
+|---|---|---|---|
+| Reinforced Handle | 2 | 2 sticks + 1 iron ingot + 1 leather | Every Uncommon+ tool and weapon |
+| Reinforced Lining | 2 | 2 leather + 1 wool + 1 iron ingot | Every Uncommon+ armor piece |
+| Gem Setting | 2 | 1 gold ingot + 4 gold nuggets | Rare tools and armor |
+| Echo Lens | 2 | 4 echo shards + 1 amethyst shard + 1 tinted glass | Detection effects (scoped bow…) |
+| Deep Core | 16 (first use: Tunneler, 20) | 4 deepslate + 4 amethyst shards + 1 diamond | Epic Mining gear and armor, Alchemy |
+| Abyssal Plate | 12 (first use: Obsidian Pickaxe, 18) | 4 obsidian + 4 crying obsidian + 1 netherite scrap | Epic tools and armor of every Job |
+| Legendary Core | 20 (first use: the Lv 22 Blueprints) | 1 nether star + 1 dragon head + 1 netherite ingot + 4 diamond blocks + 2 echo shards | Every craftable Legendary, every Job |
 
 ## Pickaxe recipes
 | Pickaxe | Recipe |

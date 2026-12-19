@@ -1020,11 +1020,6 @@
       "level": 2,
       "unlocks": [
         {
-          "id": "test_item",
-          "kind": "recipe",
-          "name": "Test Item"
-        },
-        {
           "id": "flint_pickaxe",
           "kind": "recipe",
           "name": "Flint Pickaxe"
@@ -1033,6 +1028,26 @@
           "id": "coal_pickaxe",
           "kind": "recipe",
           "name": "Coal Pickaxe"
+        },
+        {
+          "id": "reinforced_handle",
+          "kind": "recipe",
+          "name": "Reinforced Handle"
+        },
+        {
+          "id": "reinforced_lining",
+          "kind": "recipe",
+          "name": "Reinforced Lining"
+        },
+        {
+          "id": "gem_setting",
+          "kind": "recipe",
+          "name": "Gem Setting"
+        },
+        {
+          "id": "echo_lens",
+          "kind": "recipe",
+          "name": "Echo Lens"
         },
         {
           "id": "repair_kit",
@@ -1143,6 +1158,11 @@
           "id": "geode_pickaxe",
           "kind": "recipe",
           "name": "Geode Pickaxe"
+        },
+        {
+          "id": "abyssal_plate",
+          "kind": "recipe",
+          "name": "Abyssal Plate"
         }
       ]
     },
@@ -1172,6 +1192,16 @@
       ]
     },
     {
+      "level": 16,
+      "unlocks": [
+        {
+          "id": "deep_core",
+          "kind": "recipe",
+          "name": "Deep Core"
+        }
+      ]
+    },
+    {
       "level": 18,
       "unlocks": [
         {
@@ -1188,6 +1218,11 @@
           "id": "tunneler",
           "kind": "recipe",
           "name": "Tunneler"
+        },
+        {
+          "id": "legendary_core",
+          "kind": "recipe",
+          "name": "Legendary Core"
         },
         {
           "id": "test_legendary_helmet",

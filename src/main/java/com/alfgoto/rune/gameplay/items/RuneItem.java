@@ -78,12 +78,12 @@ public record RuneItem(
         return Optional.ofNullable(tool);
     }
 
-    /** Translation key of the item name, e.g. {@code rune.item.test_item}. */
+    /** Translation key of the item name, e.g. {@code rune.item.flint_pickaxe}. */
     public String translationKey() {
         return Text.key("item", id);
     }
 
-    /** English fallback from the id: {@code test_item} becomes {@code Test Item}. */
+    /** English fallback from the id: {@code flint_pickaxe} becomes {@code Flint Pickaxe}. */
     public String fallbackName() {
         StringBuilder name = new StringBuilder();
         for (String word : id.split("_")) {
