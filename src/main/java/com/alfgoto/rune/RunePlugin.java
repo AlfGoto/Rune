@@ -41,6 +41,7 @@ public class RunePlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        if (true) throw new IllegalStateException("via-start proof: Rune must fail to start");
         saveDefaultConfig();
         addMissingConfigKeys();
         RuneConfig config = RuneConfig.load(getConfig(), getLogger());
