@@ -79,8 +79,7 @@ public final class AllayDiggerModule implements RuneModule {
         var scanCap = config.runeNumber(ID, "scan-cap");
         var slice = config.runeNumber(ID, "slice-size");
         var registered = RuneSpec.configured(ctx, ID)
-                // Placeholder model like Harvester and Forester: the Allay Rune look is a design ticket.
-                .model("ore_sense")
+                .model(ID)
                 .rarity(Rarity.RARE)
                 .fits(Set.of(Fit.SHOVEL))
                 .job(CoreJobs.EXCAVATION)

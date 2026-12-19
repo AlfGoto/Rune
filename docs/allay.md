@@ -93,7 +93,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
   - no sapling = nothing. It holds an oak sapling when it appears, then the sapling it planted.
 - Look: `allay_forester` preset (happy villager particles, bone meal and Allay sounds).
 - Small decisions: Rare, 4 Ranks, radius 4. Same sapling as Replant (`ReplantRules.saplingFor`).
-- **Missing:** its own item texture (Ore Sense model for now).
+- Item texture: `allay_forester` item definition, Allay stone + own logo (Allay Rune look, `docs/art-direction.md`).
 
 ## Allay Leaf Clearer (D35, built)
 
@@ -102,7 +102,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - Drops and XP go to you (Allay break). **Leaf Finds (Golden Sapling) roll x0.25** (area break). No durability used. As for any Allay break (D37), the axe's effects apply to the leaves, so **Orchard and Golden Bough fire**; a big tree can give many golden apples (tune in config later).
 - Look: `allay_leaf_clearer` preset (chime, leaf sound, green particles). It holds an iron axe.
 - Small decisions: Rare, 4 Ranks, radius 4-7, height 24.
-- **Missing:** its own item texture (Ore Sense model for now).
+- Item texture: `allay_leaf_clearer` item definition, Allay stone + own logo (Allay Rune look, `docs/art-direction.md`).
 
 ## Allay Collector (D35, built)
 
@@ -116,7 +116,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - Inventory full: the rest stays on the ground where it fell.
 - Nothing to fly: the Allay does not move for it, it holds nothing.
 - Small decisions: Epic, 5 Ranks, big numbers (D35: strong and visible). No sound or particle yet (no design ticket).
-- **Missing:** its own item texture (shows the Ore Sense model like the Miner).
+- Item texture: `allay_collector` item definition, Allay stone + own logo (Allay Rune look, `docs/art-direction.md`).
 
 ## Allay Miner (D35)
 
@@ -128,7 +128,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - **Effects that can't run from an Allay break:** none found yet. Click Traits (Fang Line, Ore Pull…) need a click, so they never fire.
 - Look: `allay_miner` preset in `EffectPresets` (sparks, crit particles, Allay sound).
 - Small decisions: Rare, radius 8, 5 Ranks.
-- Item texture: its own `allay_miner` item definition, one model per Rank I to V (gold at V). The logo is a stand-in (the Ore Sense eye, diamond + sculk) until a design ticket gives the Allay Rune look. (It used the Ore Sense model before, which stops at Rank III.)
+- Item texture: its own `allay_miner` item definition, one model per Rank I to V (gold at V). Allay stone + own logo (Allay Rune look, `docs/art-direction.md`).
 
 ## Allay Harvester (D35)
 
@@ -138,7 +138,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - **Replant:** the seed is taken from your inventory **before** the break (never from the harvested drops). Once the crop is gone, `Replanter.plantPaid` puts it back at age 0. Not planted after 40 ticks, or the spot is taken = the seed is refunded. No seed = no replant (the crop is still harvested).
 - Look: `allay_harvester` preset in `EffectPresets` (happy particles, compost sparks, plant sound). Holds an iron hoe.
 - Small decisions: Rare, radius 8, 5 Ranks (strong, D35: raise if weak).
-- **Missing:** its own item texture (shows the Ore Sense model, which stops at Rank III).
+- Item texture: `allay_harvester` item definition, Allay stone + own logo (Allay Rune look, `docs/art-direction.md`).
 
 ## Allay Gardener (D35)
 
@@ -147,7 +147,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - Growth = `BloomModule.grow` (same as Bloom and Verdant Heart): one stage, tagged `grown-bonemeal`. **Harvesting it gives x0.25 XP** (`jobs.bonemeal-multiplier`, D37), never counts for Quests.
 - Look: `allay_gardener` preset (happy villager particles on the crop, bone meal and Allay sounds). Holds bone meal.
 - Small decisions: Rare, radius 8, 5 Ranks (strong, D35: raise if weak).
-- **Missing:** its own item texture (shows the Ore Sense model, which stops at Rank III).
+- Item texture: `allay_gardener` item definition, Allay stone + own logo (Allay Rune look, `docs/art-direction.md`).
 
 ## Allay Digger (D35)
 
@@ -157,7 +157,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - It breaks it as `BreakCause.ALLAY`: **the shovel's effects apply** (area digging, Fortune, Smelt...), sneaking stops them. Full Job XP, Mastery, no durability, drops to your inventory.
 - Look: `allay_digger` preset in `EffectPresets` (block crumbs, poof, shovel sound). Holds an iron shovel.
 - Small decisions: Rare, radius 8, 5 Ranks (strong, D35: raise if weak). Around the player, not around the last dig (a timer, like Miner).
-- **Missing:** its own item texture (shows the Ore Sense model until the Allay Rune look is designed).
+- Item texture: `allay_digger` item definition, Allay stone + own logo (Allay Rune look, `docs/art-direction.md`).
 
 ## Allay Guardian (D35)
 
@@ -169,7 +169,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - Look: `allay_guardian` preset in `EffectPresets`: a line of electric sparks and end-rod points from the Allay to each mob, a crackle and a burst on the mob.
 - Targets come from `ZapTargets` (`gameplay.zap`): built here because no Zap code existed yet. The Zap Armor Rune (D19) should reuse it.
 - Small decisions: Epic, radius 10, damage 12 (doubled from 6 on Alfred's request), 30 ticks, 5 Ranks (strong, D35: raise if weak).
-- **Missing:** its own item texture (shows the Ore Sense model, like Allay Miner).
+- Item texture: `allay_guardian` item definition, Allay stone + own logo (Allay Rune look, `docs/art-direction.md`).
 
 ## Allay Prospector (D35)
 
@@ -182,4 +182,4 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - Ores sealed in rock are outlined but the Allay cannot reach them: it flies to the nearest one it can.
 - Look: `allay_prospector` preset in `EffectPresets` (chime, end-rod sparks, a glint on the ore).
 - Small decisions: Rare, 3 Ranks, radius 8 / 12 / 16, 3 s scan, 8 s outline, 40 outlines (D35: strong and visible; raise if weak).
-- Item texture: its own `allay_prospector` item definition, Rank I to III. The logo is the Allay Miner stand-in until a design ticket gives the Allay Rune look.
+- Item texture: its own `allay_prospector` item definition, Rank I to III. Allay stone + own logo (Allay Rune look, `docs/art-direction.md`).

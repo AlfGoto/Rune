@@ -53,8 +53,7 @@ public final class AllayForesterModule implements RuneModule {
     public void enable(RuneContext ctx) {
         var radius = ctx.config().runeNumber(ID, "spot-radius");
         var registered = RuneSpec.configured(ctx, ID)
-                // Placeholder model: the Allay Rune look is a design ticket (docs/allay.md).
-                .model("ore_sense")
+                .model(ID)
                 .rarity(Rarity.RARE)
                 .fits(Set.of(Fit.AXE))
                 .job(CoreJobs.WOODCUTTING)

@@ -70,8 +70,7 @@ public final class AllayGardenerModule implements RuneModule {
         var scanCap = config.runeNumber(ID, "scan-cap");
         var slice = config.runeNumber(ID, "slice-size");
         var registered = RuneSpec.configured(ctx, ID)
-                // Placeholder model: the Allay Rune look is a design ticket (docs/allay.md).
-                .model("ore_sense")
+                .model(ID)
                 .rarity(Rarity.RARE)
                 .fits(Set.of(Fit.HOE))
                 .job(CoreJobs.FARMING)

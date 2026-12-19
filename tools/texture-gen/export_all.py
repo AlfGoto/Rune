@@ -68,6 +68,7 @@ def rune_files():
     lines = []
     for r in runes.RARITIES:
         lines += save_frames(runes.legendary_frames() if r == 'legendary' else [runes.base(r)], 'item/rune/base/' + r)
+        lines += save_frames(runes.allay_frames() if r == 'legendary' else [runes.allay_base(r)], 'item/rune/base/allay_' + r)
     for rid in runes.RUNES:
         lines += save_frames([runes.logo(rid)], 'item/rune/logo/' + rid)
     for rid, vs in runes.VARIANTS.items():
@@ -80,7 +81,7 @@ def rune_files():
 
     def one(item_id, rid, variant):
         rarity, max_rank = runes.variant_rarity(rid, variant), runes.RUNES[rid][2]
-        layers = ['rune:item/rune/base/' + rarity, 'rune:item/rune/logo/' + rid]
+        layers = ['rune:item/rune/base/' + runes.base_name(rid, rarity), 'rune:item/rune/logo/' + rid]
         if variant and runes.VARIANTS[rid][variant]:
             layers.append('rune:item/rune/socket/' + variant)
         out = []

@@ -75,8 +75,7 @@ public final class AllayMinerModule implements RuneModule {
         var radius = config.runeNumber(ID, "radius");
         var scanCap = config.runeNumber(ID, "scan-cap");
         var registered = RuneSpec.configured(ctx, ID)
-                // Placeholder model: the Allay Rune look is a design ticket (docs/allay.md).
-                .model("allay_miner")
+                .model(ID)
                 .rarity(Rarity.RARE)
                 .fits(Set.of(Fit.PICKAXE))
                 .job(CoreJobs.MINING)

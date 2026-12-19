@@ -72,8 +72,7 @@ public final class AllayProspectorModule implements RuneModule {
         var slice = config.runeNumber(ID, "slice-size");
         var sliceInterval = config.runeNumber(ID, "slice-ticks");
         var registered = RuneSpec.configured(ctx, ID)
-                // Placeholder logo: the Allay Rune look is a design ticket (docs/allay.md).
-                .model("allay_prospector")
+                .model(ID)
                 .rarity(Rarity.RARE)
                 .fits(Set.of(Fit.PICKAXE))
                 .job(CoreJobs.MINING)

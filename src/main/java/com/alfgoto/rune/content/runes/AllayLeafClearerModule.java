@@ -61,8 +61,7 @@ public final class AllayLeafClearerModule implements RuneModule {
         var slice = ctx.config().runeNumber(ID, "slice");
         var scanCap = ctx.config().runeNumber(ID, "scan-cap");
         var registered = RuneSpec.configured(ctx, ID)
-                // Placeholder model: the Allay Rune look is a design ticket (docs/allay.md).
-                .model("ore_sense")
+                .model(ID)
                 .rarity(Rarity.RARE)
                 .fits(Set.of(Fit.AXE))
                 .job(CoreJobs.WOODCUTTING)
