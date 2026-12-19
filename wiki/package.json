@@ -8,6 +8,7 @@
     "prelint": "node scripts/generate-data-index.mjs",
     "sprites": "node scripts/sprites.mjs",
     "build": "next build",
+    "postbuild": "node scripts/check-job-tabs.mjs",
     "dev": "next dev",
     "lint": "tsc --noEmit",
     "preview": "node scripts/generate-data-index.mjs && opennextjs-cloudflare build && opennextjs-cloudflare preview",
