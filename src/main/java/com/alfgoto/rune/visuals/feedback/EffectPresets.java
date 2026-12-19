@@ -448,7 +448,6 @@ final class EffectPresets {
         }
     }
 
-    /** Harvest Wave / Harvest Moon / Eden: a wide ring that sweeps out from the player, slashes and gold sparkles. */
     /** Verdant armor: a few particles around the player, with an optional sound. Small: these fire often. */
     private static void verdant(EffectUsedEvent event, Particle particle, int count, Sound sound) {
         Location at = event.player().getLocation().add(0, 1.2, 0);
@@ -459,6 +458,7 @@ final class EffectPresets {
         }
     }
 
+    /** Harvest Wave / Harvest Moon / Eden: a wide ring that sweeps out from the player, slashes and gold sparkles. */
     private static void harvest(EffectUsedEvent event, float pitch, float volume) {
         Location at = event.center();
         World world = at.getWorld();

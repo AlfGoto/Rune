@@ -3,6 +3,7 @@ package com.alfgoto.rune.content.items;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.crafting.ArmorLine;
@@ -62,7 +63,7 @@ class VerdantArmorTest {
             player.getInventory()
                     .setChestplate(items.create(items.get(id(rarity, ArmorKind.CHESTPLATE)), 1));
             double value = effects.total(player, VerdantListener.REGEN);
-            assertEquals(true, value > previous, "Regeneration grows with Rarity");
+            assertTrue(value > previous, "Regeneration grows with Rarity");
             previous = value;
         }
     }
