@@ -10,11 +10,20 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.items.Codex;
+import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.jobs.LevelCurve;
+import com.alfgoto.rune.gameplay.jobs.Unlock;
+import com.alfgoto.rune.gameplay.jobs.UnlockNode;
+import com.alfgoto.rune.gameplay.quests.QuestBook;
+import com.alfgoto.rune.gameplay.runes.PlayerCapacity;
+import com.alfgoto.rune.gameplay.runes.PlayerLoadout;
+import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.visuals.menu.Menu;
+import java.util.ArrayList;
+import java.util.List;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Material;
@@ -153,24 +162,23 @@ class CodexTest {
     void aJobCardOpensItsPageWithFourLevelsPerPageAndBackReturnsToJobs() {
         JobRegistry jobs = plugin.context().get(JobRegistry.class);
         Job job = jobs.registry().all().iterator().next();
-        var items = plugin.context().get(com.alfgoto.rune.gameplay.items.ItemRegistry.class);
+        var items = plugin.context().get(ItemRegistry.class);
         var icon = items.all().iterator().next();
-        java.util.List<com.alfgoto.rune.gameplay.jobs.UnlockNode> nodes = new java.util.ArrayList<>();
+        List<UnlockNode> nodes = new ArrayList<>();
         for (int level = 2; level <= 6; level++) {
-            nodes.add(new com.alfgoto.rune.gameplay.jobs.UnlockNode(
+            nodes.add(new UnlockNode(
                     job,
                     level,
-                    java.util.List.of(new com.alfgoto.rune.gameplay.jobs.Unlock(
-                            com.alfgoto.rune.gameplay.jobs.Unlock.Kind.RECIPE, Component.text("Thing " + level), icon))));
+                    List.of(new Unlock(Unlock.Kind.RECIPE, Component.text("Thing " + level), icon))));
         }
         CodexMenus menus = new CodexMenus(
                 jobs.registry(),
                 plugin.context().get(JobProgress.class),
-                plugin.context().get(com.alfgoto.rune.gameplay.runes.PlayerCapacity.class),
-                plugin.context().get(com.alfgoto.rune.gameplay.quests.QuestBook.class),
+                plugin.context().get(PlayerCapacity.class),
+                plugin.context().get(QuestBook.class),
                 plugin.runeConfig(),
-                plugin.context().get(com.alfgoto.rune.gameplay.runes.PlayerLoadout.class),
-                plugin.context().get(com.alfgoto.rune.gameplay.runes.RuneRegistry.class),
+                plugin.context().get(PlayerLoadout.class),
+                plugin.context().get(RuneRegistry.class),
                 items,
                 j -> nodes);
         JobsMenu jobsPage = (JobsMenu) menus.jobsPage(player, menus.main(player));

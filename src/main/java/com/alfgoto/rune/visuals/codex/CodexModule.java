@@ -2,18 +2,11 @@ package com.alfgoto.rune.visuals.codex;
 
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
-import com.alfgoto.rune.gameplay.blueprints.Blueprints;
-import com.alfgoto.rune.gameplay.blueprints.BlueprintsModule;
-import com.alfgoto.rune.gameplay.caches.CacheDrops;
-import com.alfgoto.rune.gameplay.caches.CachesModule;
-import com.alfgoto.rune.gameplay.crafting.CraftingModule;
-import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.items.Codex;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
-import com.alfgoto.rune.gameplay.jobs.JobUnlocks;
 import com.alfgoto.rune.gameplay.jobs.JobsModule;
 import com.alfgoto.rune.gameplay.quests.QuestBook;
 import com.alfgoto.rune.gameplay.quests.QuestsModule;
@@ -23,6 +16,8 @@ import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.visuals.menu.MenuModule;
+import com.alfgoto.rune.visuals.unlocktree.JobUnlockSource;
+import com.alfgoto.rune.visuals.unlocktree.UnlockTreeModule;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 
@@ -30,16 +25,10 @@ import java.util.Set;
 @AutoService(RuneModule.class)
 public final class CodexModule implements RuneModule {
 
-    /** Same default as the Unlock Tree: the last Job Level checked for Milestone Caches. */
-    static final int DEFAULT_MAX_LEVEL = 50;
-
     @Override
     public void enable(RuneContext ctx) {
-        RecipeBook recipes = ctx.get(RecipeBook.class);
-        Blueprints blueprints = ctx.get(Blueprints.class);
         ItemRegistry itemRegistry = ctx.get(ItemRegistry.class);
-        CacheDrops cacheDrops = new CacheDrops(ctx.config().caches());
-        int maxLevel = Math.max(1, ctx.plugin().getConfig().getInt("unlock-tree.max-level", DEFAULT_MAX_LEVEL));
+        JobUnlockSource unlocks = ctx.get(JobUnlockSource.class);
         CodexMenus menus = new CodexMenus(
                 ctx.get(JobRegistry.class).registry(),
                 ctx.get(JobProgress.class),
@@ -49,14 +38,7 @@ public final class CodexModule implements RuneModule {
                 ctx.get(PlayerLoadout.class),
                 ctx.get(RuneRegistry.class),
                 itemRegistry,
-                job -> JobUnlocks.build(
-                        job,
-                        recipes.all(),
-                        ctx.config().blueprints().milestones(),
-                        blueprints::find,
-                        cacheDrops::milestone,
-                        itemRegistry::get,
-                        maxLevel));
+                unlocks::of);
         ctx.listen(new CodexClickListener(ctx.plugin(), ctx.get(Codex.class), menus));
         ctx.listen(new GearLoadoutListener(
                 ctx.plugin(),
@@ -69,6 +51,6 @@ public final class CodexModule implements RuneModule {
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(ItemsModule.class, JobsModule.class, QuestsModule.class, RunesModule.class, MenuModule.class,
-                CraftingModule.class, BlueprintsModule.class, CachesModule.class);
+                UnlockTreeModule.class);
     }
 }

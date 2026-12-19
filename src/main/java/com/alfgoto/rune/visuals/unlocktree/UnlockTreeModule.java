@@ -33,9 +33,6 @@ import org.bukkit.event.player.PlayerJoinEvent;
 @AutoService(RuneModule.class)
 public final class UnlockTreeModule implements RuneModule {
 
-    /** Milestone Caches never end: the tree shows them up to this Job Level (config unlock-tree.max-level). */
-    static final int DEFAULT_MAX_LEVEL = 50;
-
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(
@@ -54,23 +51,24 @@ public final class UnlockTreeModule implements RuneModule {
         ItemRegistry items = ctx.get(ItemRegistry.class);
         JobProgress progress = ctx.get(JobProgress.class);
         CacheDrops cacheDrops = new CacheDrops(ctx.config().caches());
-        int maxLevel = Math.max(1, ctx.plugin().getConfig().getInt("unlock-tree.max-level", DEFAULT_MAX_LEVEL));
+        int maxLevel = Math.max(1, ctx.plugin().getConfig().getInt("unlock-tree.max-level"));
+        JobUnlockSource source = ctx.provide(
+                JobUnlockSource.class,
+                new JobUnlockSource(job -> JobUnlocks.build(
+                        job,
+                        recipes.all(),
+                        ctx.config().blueprints().milestones(),
+                        blueprints::find,
+                        cacheDrops::milestone,
+                        items::get,
+                        maxLevel)));
 
         UnlockTree tree = new UnlockTree(
                 new PaperAdvancementBackend(),
                 () -> {
                     Map<Job, List<UnlockNode>> lines = new LinkedHashMap<>();
                     for (Job job : jobs.registry().all()) {
-                        lines.put(
-                                job,
-                                JobUnlocks.forTree(JobUnlocks.build(
-                                        job,
-                                        recipes.all(),
-                                        ctx.config().blueprints().milestones(),
-                                        blueprints::find,
-                                        cacheDrops::milestone,
-                                        items::get,
-                                        maxLevel)));
+                        lines.put(job, JobUnlocks.forTree(source.of(job)));
                     }
                     return lines;
                 },
