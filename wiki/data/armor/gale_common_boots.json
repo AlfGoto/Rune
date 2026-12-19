@@ -1,0 +1,45 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 65,
+  "id": "gale_common_boots",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Gale Shoes",
+  "protection": 1,
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 4,
+        "id": "wheat",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "M M",
+      "M M"
+    ]
+  },
+  "runeSlots": 1,
+  "slot": "boots",
+  "toughness": 0,
+  "trait": {
+    "description": "Jump 10% higher",
+    "id": "gale_boots",
+    "name": "Gale boots"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 1,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "gale_uncommon_boots",
+      "name": "Gale Bamboo Shoes"
+    }
+  ]
+}

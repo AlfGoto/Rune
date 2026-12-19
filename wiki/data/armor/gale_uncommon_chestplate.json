@@ -1,0 +1,57 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 240,
+  "id": "gale_uncommon_chestplate",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Gale Bamboo Tunic",
+  "protection": 5,
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gale_common_chestplate",
+        "name": "Gale Tunic",
+        "type": "item"
+      },
+      {
+        "count": 8,
+        "id": "bamboo_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "MMM",
+      "MMM"
+    ]
+  },
+  "runeSlots": 2,
+  "slot": "chestplate",
+  "toughness": 0,
+  "trait": {
+    "description": "Take 60% less fall damage",
+    "id": "gale_chestplate",
+    "name": "Gale chestplate"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 4,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "gale_common_chestplate",
+      "name": "Gale Tunic"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "gale_rare_chestplate",
+      "name": "Gale Cherry Tunic"
+    }
+  ]
+}
