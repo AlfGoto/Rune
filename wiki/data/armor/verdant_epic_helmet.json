@@ -1,0 +1,57 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 363,
+  "id": "verdant_epic_helmet",
+  "job": "excavation",
+  "kind": "armor",
+  "name": "Verdant Epic Helmet",
+  "protection": 3,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 5,
+        "id": "golden_wheat_seeds",
+        "name": "Golden Wheat Seeds",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "verdant_rare_helmet",
+        "name": "Verdant Rare Helmet",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "MPM"
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "helmet",
+  "toughness": 2,
+  "trait": {
+    "description": "Eating heals 4 HP",
+    "id": "verdant_helmet",
+    "name": "Verdant helmet"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 17,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "verdant_rare_helmet",
+      "name": "Verdant Rare Helmet"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "verdant_legendary_helmet",
+      "name": "Verdant Legendary Helmet"
+    }
+  ]
+}

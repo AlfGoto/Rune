@@ -1,0 +1,53 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 555,
+  "id": "verdant_legendary_leggings",
+  "job": "excavation",
+  "kind": "armor",
+  "name": "Verdant Legendary Leggings",
+  "protection": 6,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 7,
+        "id": "crystallized_soul",
+        "name": "Crystallized Soul",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "verdant_epic_leggings",
+        "name": "Verdant Epic Leggings",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "MPM",
+      "M M"
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "leggings",
+  "toughness": 3,
+  "trait": {
+    "description": "65% chance to lose no hunger",
+    "id": "verdant_leggings",
+    "name": "Verdant leggings"
+  },
+  "unlock": {
+    "job": "excavation",
+    "level": 23,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "verdant_epic_leggings",
+      "name": "Verdant Epic Leggings"
+    }
+  ],
+  "upgradesInto": []
+}

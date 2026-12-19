@@ -1029,6 +1029,31 @@
       ]
     },
     {
+      "level": 17,
+      "unlocks": [
+        {
+          "id": "verdant_epic_helmet",
+          "kind": "recipe",
+          "name": "Verdant Epic Helmet"
+        },
+        {
+          "id": "verdant_epic_chestplate",
+          "kind": "recipe",
+          "name": "Verdant Epic Chestplate"
+        },
+        {
+          "id": "verdant_epic_leggings",
+          "kind": "recipe",
+          "name": "Verdant Epic Leggings"
+        },
+        {
+          "id": "verdant_epic_boots",
+          "kind": "recipe",
+          "name": "Verdant Epic Boots"
+        }
+      ]
+    },
+    {
       "level": 18,
       "unlocks": [
         {
@@ -1060,6 +1085,31 @@
           "id": "telluric_spade",
           "kind": "blueprint",
           "name": "Telluric Spade"
+        }
+      ]
+    },
+    {
+      "level": 23,
+      "unlocks": [
+        {
+          "id": "verdant_legendary_helmet",
+          "kind": "recipe",
+          "name": "Verdant Legendary Helmet"
+        },
+        {
+          "id": "verdant_legendary_chestplate",
+          "kind": "recipe",
+          "name": "Verdant Legendary Chestplate"
+        },
+        {
+          "id": "verdant_legendary_leggings",
+          "kind": "recipe",
+          "name": "Verdant Legendary Leggings"
+        },
+        {
+          "id": "verdant_legendary_boots",
+          "kind": "recipe",
+          "name": "Verdant Legendary Boots"
         }
       ]
     },

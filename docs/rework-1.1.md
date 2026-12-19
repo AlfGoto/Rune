@@ -128,7 +128,7 @@ Numbers are the line numbers of Alfred's list.
 | **Storm** | Damage | Harder hits, lightning on hit *(built: all 5 Rarities)* | Mining + Woodcutting |
 | **Verdant** | Survival | Regeneration, less hunger, healing from food, extra saturation from eating (boots) | Farming + Excavation |
 - Names and exact effects can be tuned. Numbers per piece = small decisions.
-- ***(built, partly)***: **Gale** and **Storm** (all 5 Rarities, 20 pieces each; D7 to D9 wait for the other 3 lines), **Verdant** (Common to Rare, 12 pieces), see `docs/armor-lines.md`. Epic and Legendary for the other lines come in their own tickets.
+- ***(built, partly)***: **Gale**, **Storm** and **Verdant** (all 5 Rarities, 20 pieces each; D7 to D9 wait for the other lines), see `docs/armor-lines.md`. Epic and Legendary for the other lines come in their own tickets.
 
 ### D9. Rare Job materials gate the top armor tiers (Alfred's idea after Q7, being designed)
 - Idea: every Job has **rare materials** you only get by investing time in it; the high Rarities of the armor lines (and maybe some existing tools) need them.
@@ -345,7 +345,8 @@ Numbers are the line numbers of Alfred's list.
 ### D38. Many client versions through ViaVersion (Q34, 2026-12-12)
 - The server stays on the latest Minecraft version (ADR 0001 unchanged). **Players on other game versions join through ViaVersion + ViaBackwards** (free plugins the server owner installs).
 - **README section "use ViaVersion + ViaBackwards": built** (`README.md`, "Other game versions").
-- To do: CI check that Rune starts with them installed; check what the resource pack shows on older clients (the audit decides how far to go).
+- **No CI check** (Alfred, 2026-12-20: not worth Actions minutes on every PR). When a new Minecraft or ViaVersion version is out, Alfred asks Claude to update the server; Claude checks then that Rune starts with ViaVersion + ViaBackwards.
+- To do: check what the resource pack shows on older clients (the audit decides how far to go).
 - The new-version alert already exists: **Renovate opens a PR when Paper releases a new Minecraft version** (`gradle.properties`, `renovate.json`).
 - Rune does not run on older **server** versions (not chosen: it would slow every feature).
 
