@@ -17,4 +17,8 @@ if (missing.length) {
   console.error(`Job tab links with no built page:\n${missing.join("\n")}`);
   process.exit(1);
 }
+if (links === 0) {
+  console.error("No /jobs/<id>/<tab> links found in the build output: the check checked nothing.");
+  process.exit(1);
+}
 console.log(`job tabs: ${links} links, all have a page`);
