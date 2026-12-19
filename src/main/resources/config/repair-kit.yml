@@ -1,4 +1,6 @@
 repair-kit:
+  # Mining Level that unlocks the recipe (Level 2 so it shows as a level-up unlock; Level 1 is known from the start)
+  unlock-level: 2
   # Share of max durability one Repair Kit restores at the anvil (0.25 = 25%)
   restore-fraction: 0.25
   # Vanilla XP levels one Repair Kit costs. No prior-work penalty: the cost never grows.

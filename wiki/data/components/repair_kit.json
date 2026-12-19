@@ -36,7 +36,7 @@
   },
   "unlock": {
     "job": "mining",
-    "level": 1,
+    "level": 2,
     "type": "job_level"
   },
   "usedBy": []
