@@ -49,6 +49,8 @@
   "rune.menu.jobs.soon": "Bientôt",
   "rune.menu.job_page.row": "Niv. %s · %s",
   "rune.menu.job_page.empty": "Rien à débloquer pour l'instant.",
+  "rune.menu.job_page.result": "→ %s",
+  "rune.menu.job_page.amount": " x%s",
   "rune.menu.quests.reroll_button": "Relancer cette Quête",
   "rune.menu.quests.reroll_cost": "Coûte 1 jeton de relance",
   "rune.menu.jobs.locked": "Pas encore jouable",

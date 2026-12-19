@@ -49,6 +49,8 @@
   "rune.menu.jobs.soon": "Coming soon",
   "rune.menu.job_page.row": "Lv %s · %s",
   "rune.menu.job_page.empty": "Nothing to unlock yet.",
+  "rune.menu.job_page.result": "→ %s",
+  "rune.menu.job_page.amount": " x%s",
   "rune.menu.quests.reroll_button": "Reroll this Quest",
   "rune.menu.quests.reroll_cost": "Costs 1 Reroll Token",
   "rune.menu.jobs.locked": "Not playable yet",

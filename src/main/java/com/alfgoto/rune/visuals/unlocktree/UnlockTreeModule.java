@@ -43,7 +43,7 @@ public final class UnlockTreeModule implements RuneModule {
                 () -> {
                     Map<Job, List<UnlockNode>> lines = new LinkedHashMap<>();
                     for (Job job : jobs.registry().all()) {
-                        lines.put(job, JobUnlocks.forTree(source.of(job)));
+                        lines.put(job, JobUnlocks.withoutCaches(source.of(job)));
                     }
                     return lines;
                 },

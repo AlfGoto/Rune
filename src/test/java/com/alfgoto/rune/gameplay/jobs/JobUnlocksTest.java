@@ -116,7 +116,7 @@ class JobUnlocksTest {
                 node(5, Unlock.Kind.CACHE, Rarity.LEGENDARY),
                 node(6, Unlock.Kind.RECIPE, Rarity.COMMON),
                 node(7, Unlock.Kind.BLUEPRINT, Rarity.COMMON));
-        assertEquals(List.of(6, 7), JobUnlocks.forTree(nodes).stream().map(UnlockNode::level).toList());
+        assertEquals(List.of(6, 7), JobUnlocks.withoutCaches(nodes).stream().map(UnlockNode::level).toList());
     }
 
     @Test
@@ -125,7 +125,7 @@ class JobUnlocksTest {
         Unlock recipe = new Unlock(Unlock.Kind.RECIPE, Component.text("r"), icon);
         UnlockNode both = new UnlockNode(mining, 3, List.of(
                 new Unlock(Unlock.Kind.CACHE, Component.text("c"), icon), recipe));
-        List<UnlockNode> tree = JobUnlocks.forTree(List.of(both));
+        List<UnlockNode> tree = JobUnlocks.withoutCaches(List.of(both));
         assertEquals(1, tree.size());
         assertEquals(List.of(recipe), tree.get(0).unlocks());
         assertEquals(3, tree.get(0).level());
@@ -140,7 +140,7 @@ class JobUnlocksTest {
                 id -> new RuneItem(id, Rarity.fromId(id.substring("rune_cache_".length())), Material.PAPER, id),
                 30);
         assertEquals(29, all.size());
-        assertTrue(JobUnlocks.forTree(all).isEmpty());
+        assertTrue(JobUnlocks.withoutCaches(all).isEmpty());
         assertEquals(29, all.size(), "the wiki still gets every Cache node");
     }
 

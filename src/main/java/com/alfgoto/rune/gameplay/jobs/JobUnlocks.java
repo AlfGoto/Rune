@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.jobs;
 
 import com.alfgoto.rune.foundations.config.BlueprintConfig;
+import com.alfgoto.rune.foundations.registry.TestContent;
 import com.alfgoto.rune.gameplay.blueprints.Blueprint;
 import com.alfgoto.rune.gameplay.blueprints.Blueprints;
 import com.alfgoto.rune.gameplay.caches.Caches;
@@ -23,7 +24,7 @@ import net.kyori.adventure.text.Component;
  * Builds the nodes of one Job's line from its unlock data: recipes (by Job Level), Blueprint milestones
  * (config) and Milestone Caches. Plain data in, plain data out: no server needed.
  *
- * <p>Every Job gives Milestone Caches, so they are not a Job unlock: the Unlock Tree ({@link #forTree}), the
+ * <p>Every Job gives Milestone Caches, so they are not a Job unlock: the Unlock Tree, the
  * Codex Job page and the wiki Job pages ({@link #withoutCaches}) all drop them (D41-23). The wiki links to its
  * Rune Caches page instead.
  */
@@ -35,14 +36,9 @@ public final class JobUnlocks {
     private JobUnlocks() {}
 
     /**
-     * The nodes the Unlock Tree shows: {@link #withoutCaches}. A level with only Caches has no node, whatever
-     * their Rarity.
+     * {@code nodes} with every Cache unlock dropped (any Rarity); a level left with nothing is dropped too. The
+     * Unlock Tree, the Codex Job page and the wiki all use it.
      */
-    public static List<UnlockNode> forTree(List<UnlockNode> nodes) {
-        return withoutCaches(nodes);
-    }
-
-    /** {@code nodes} with every Cache unlock dropped (any Rarity); a level left with nothing is dropped too. */
     public static List<UnlockNode> withoutCaches(List<UnlockNode> nodes) {
         List<UnlockNode> kept = new ArrayList<>();
         for (UnlockNode node : nodes) {
@@ -81,7 +77,10 @@ public final class JobUnlocks {
         }
         Map<Integer, List<Unlock>> byLevel = new TreeMap<>();
         for (CraftingRecipe recipe : recipes) {
-            if (recipe.job().equals(job) && !recipe.blueprint() && recipe.level() >= FIRST_UNLOCK_LEVEL) {
+            if (recipe.job().equals(job)
+                    && !recipe.blueprint()
+                    && recipe.level() >= FIRST_UNLOCK_LEVEL
+                    && !TestContent.isTest(recipe.id())) {
                 RuneItem result = items.apply(recipe.result());
                 byLevel.computeIfAbsent(recipe.level(), l -> new ArrayList<>())
                         .add(new Unlock(
@@ -95,7 +94,9 @@ public final class JobUnlocks {
             Blueprint blueprint = milestone.job().equals(job.id())
                     ? blueprints.apply(milestone.blueprint()).orElse(null)
                     : null;
-            if (blueprint != null && milestone.level() >= FIRST_UNLOCK_LEVEL) {
+            if (blueprint != null
+                    && milestone.level() >= FIRST_UNLOCK_LEVEL
+                    && !TestContent.isTest(blueprint.id())) {
                 byLevel.computeIfAbsent(milestone.level(), l -> new ArrayList<>())
                         .add(new Unlock(
                                 Unlock.Kind.BLUEPRINT,

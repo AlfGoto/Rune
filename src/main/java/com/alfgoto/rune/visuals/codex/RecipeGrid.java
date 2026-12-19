@@ -5,6 +5,7 @@ import com.alfgoto.rune.gameplay.crafting.Ingredient;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.text.Glyphs;
+import com.alfgoto.rune.text.Text;
 import java.util.ArrayList;
 import java.util.List;
 import net.kyori.adventure.text.Component;
@@ -35,9 +36,12 @@ final class RecipeGrid {
         Component name = result == null
                 ? Component.text(recipe.result())
                 : Component.translatable(result.translationKey(), result.fallbackName());
-        Component out = Component.text("→ ", NamedTextColor.DARK_GRAY).append(name.color(NamedTextColor.GRAY));
+        Component out = Text.translatable("rune.menu.job_page.result", "→ %s", name.color(NamedTextColor.GRAY))
+                .color(NamedTextColor.DARK_GRAY);
         if (recipe.amount() > 1) {
-            out = out.append(Component.text(" x" + recipe.amount(), NamedTextColor.GRAY));
+            out = out.append(Text.translatable(
+                            "rune.menu.job_page.amount", " x%s", Component.text(recipe.amount()))
+                    .color(NamedTextColor.GRAY));
         }
         lines.add(CodexMenus.plain(out));
         return lines;
