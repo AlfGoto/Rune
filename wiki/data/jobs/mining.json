@@ -1035,6 +1035,11 @@
           "name": "Coal Pickaxe"
         },
         {
+          "id": "repair_kit",
+          "kind": "recipe",
+          "name": "Repair Kit"
+        },
+        {
           "id": "common",
           "kind": "milestone_cache",
           "name": "Common"
