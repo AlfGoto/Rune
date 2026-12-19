@@ -115,6 +115,15 @@
     },
     {
       "type": "bitmap",
+      "file": "rune:gui/menu/codex_job.png",
+      "height": 222,
+      "ascent": 13,
+      "chars": [
+        "\ue10a"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "rune:gui/menu/note_common.png",
       "height": 93,
       "ascent": 0,
@@ -471,6 +480,42 @@
       "ascent": 7,
       "chars": [
         "\ue174"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/codex_job_ribbon_mining.png",
+      "height": 30,
+      "ascent": 10,
+      "chars": [
+        "\ue180"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/codex_job_ribbon_woodcutting.png",
+      "height": 30,
+      "ascent": 10,
+      "chars": [
+        "\ue181"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/codex_job_ribbon_excavation.png",
+      "height": 30,
+      "ascent": 10,
+      "chars": [
+        "\ue182"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/codex_job_ribbon_farming.png",
+      "height": 30,
+      "ascent": 10,
+      "chars": [
+        "\ue183"
       ]
     }
   ]

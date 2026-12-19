@@ -237,6 +237,15 @@ RUNES = {
     # Aqua Affinity (D18): a water drop
     'aqua_affinity': ('Aqua Affinity', 'uncommon', 1, 'diamond', 'iron', [
         '...HX...', '...HX...', '..HXXD..', '..HXXD..', '.HXXXXD.', 'HXXXXXXD', '.XXXXXD.', '..DDDD..']),
+    # Soul Speed (D18): a soul flame
+    'soul_speed': ('Soul Speed', 'uncommon', 3, 'diamond', 'iron', [
+        '...HX...', '..HXX...', '..HXXD..', '.HXXXXD.', '.HXXXXD.', '.HXXXXD.', '..DXXD..', '...DD...']),
+    # Depth Strider (D18): waves
+    'depth_strider': ('Depth Strider', 'rare', 3, 'lapis', 'diamond', [
+        '........', '.HX..HX.', 'HX.DHX.D', 'D..HX..D', '.HX..HX.', 'HX.DHX.D', 'D..HX..D', '........']),
+    # Swift Sneak (D18): a crouching boot print
+    'swift_sneak': ('Swift Sneak', 'rare', 3, 'iron', 'diamond', [
+        '........', '.HXXD...', '.HXXXD..', '.HXXXXD.', '.DXXXXXD', '..DDDDDD', '........', '........']),
     # Light Step (D27, #644): a feather over tilled farmland
     'light_step': ('Light Step', 'epic', 1, {'W': 'ffffff', 'w': 'd8d8d8', 'g': 'a0a0a0', 'F': '9a6a43',
                                              'f': '6e4a2c', 'd': '4a2e1a', '_shadow': '120b06'}, None, [
@@ -269,7 +278,7 @@ WOODCUTTING = ['leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
 EXCAVATION = ['prospector', 'dig_dash', 'tunnel', 'great_dig', 'worm_form']
 FARMING = ['replant', 'sweep', 'bloom', 'plow', 'harvest_wave']
 PLAYER = ['vitality', 'aegis', 'protection', 'swiftness', 'double_jump', 'growth', 'shrink', 'ender_pocket', 'life_sight']
-ARMOR = ['thorns', 'frost_walker', 'light_step', 'zap', 'respiration', 'aqua_affinity']
+ARMOR = ['thorns', 'frost_walker', 'light_step', 'zap', 'respiration', 'aqua_affinity', 'soul_speed', 'depth_strider', 'swift_sneak']
 
 
 def _ramp_key(prim, sec):

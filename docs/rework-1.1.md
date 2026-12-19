@@ -198,11 +198,11 @@ Numbers are the line numbers of Alfred's list.
 | Respiration ***(built: Max Rank 3, oxygen bonus attribute +1 per Rank, D46)*** | helmet | Uncommon |
 | Aqua Affinity ***(built: on/off, submerged mining speed attribute +0.8 = normal speed, D46)*** | helmet | Uncommon (on/off, 1 Rank) |
 | Unbreaking ***(built: tools + every armor piece, same numbers, Uncommon; `UnbreakingListener` also handles armor wear)*** | + every armor piece | Uncommon |
-| Soul Speed | boots | Uncommon |
+| Soul Speed | boots | Uncommon ***(built: Max Rank 3, +30% movement efficiency per Rank on soul sand / soul soil, attribute layer, D46)*** |
 | Feather Falling *(built)* | boots | Rare |
 | Thorns | any armor piece | Rare ***(built: Max Rank 3, Rank = Thorns level, plain listener, D46)*** |
-| Depth Strider | boots | Rare |
-| Swift Sneak | leggings | Rare |
+| Depth Strider | boots | Rare ***(built: Max Rank 3, +20% water movement efficiency per Rank, attribute layer, D46)*** |
+| Swift Sneak | leggings | Rare ***(built: Max Rank 3, +0.1 sneaking speed per Rank, attribute layer, D46)*** |
 | Frost Walker | boots | Epic ***(built: Max Rank 2, radius = 2 + Rank, plain listener, D46)*** |
 - Every one **scales with Rank**.
 - **Rule (Alfred):** a Rune that fits **only one piece** is **less common and scales less**; a Rune that fits many places (Unbreaking, Protection) is more common. Exact numbers and Max Ranks = small decisions.
@@ -314,11 +314,11 @@ Numbers are the line numbers of Alfred's list.
 | Allay Guardian | general | Zaps hostile mobs near it, several per volley at higher Ranks ***(built)*** |
 | Allay Prospector ***(built)*** | Mining | Flies to nearby ores and outlines them through walls |
 | Allay Miner ***(reworked, 2026-12-13)*** | Mining | **One exposed ore per trip** (nearest, touching air). **Rank = cooldown: 5 / 4 / 3 / 2 / 1 s.** The pickaxe's effects apply (D37) |
-| Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds (drops collected) |
+| Allay Leaf Clearer ***(built)*** | Woodcutting | When you fell a tree, clears its leaves in seconds (drops collected) |
 | Allay Forester | Woodcutting | Replants saplings from your inventory where you felled trees |
 | Allay Digger | Excavation | **One natural shovel block per trip** near where you dig. Rank = cooldown 5 → 1 s. The shovel's effects apply (D37) ***(built)*** |
 | Allay Harvester | Farming | **One mature crop per trip** (replants with your seeds). Rank = cooldown 5 → 1 s. The hoe's effects apply (D37) ***(built)*** |
-| Allay Gardener | Farming | **One crop grown one stage per trip** (bone meal rule: ×0.25 XP). Rank = cooldown 5 → 1 s |
+| Allay Gardener | Farming | **One crop grown one stage per trip** (bone meal rule: ×0.25 XP). Rank = cooldown 5 → 1 s ***(built)*** |
 
 - **Names (Alfred, 2026-12-13): every Allay Rune is called "Allay …"** so players see at once what it is (ids `allay_<name>`). Pickaxe Bird became **Allay Miner**; Allay Prospector no longer clashes with the Excavation Prospector Rune.
 - ❌ **Treasure Nose** (more Find chance) is dropped: not fun, too passive.

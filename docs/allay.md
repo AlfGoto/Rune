@@ -22,7 +22,7 @@
 
 Code: `gameplay.allay.AllayService` (see `docs/architecture.md`). Numbers: `config/allay.yml`.
 
-## The 9 Runes (D35, Miner, Harvester, Guardian and Prospector built)
+## The 9 Runes (D35, Miner, Harvester, Gardener, Guardian and Prospector built)
 
 | Rune | Job | What the Allay does |
 |---|---|---|
@@ -30,11 +30,11 @@ Code: `gameplay.allay.AllayService` (see `docs/architecture.md`). Numbers: `conf
 | Allay Guardian ***(built)*** | general | Zaps hostile mobs near it, several per volley at higher Ranks |
 | Allay Prospector ***(built)*** | Mining | Flies to nearby ores and outlines them through walls |
 | Allay Miner ***(built)*** | Mining | One exposed ore per trip; Rank = cooldown 5 / 4 / 3 / 2 / 1 s; the pickaxe's effects apply |
-| Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds |
+| Allay Leaf Clearer ***(built)*** | Woodcutting | When you fell a tree, clears its leaves in seconds |
 | Allay Forester ***(built)*** | Woodcutting | Replants saplings from your inventory where you felled trees |
 | Allay Digger ***(built)*** | Excavation | One natural shovel block per trip near where you dig; Rank = cooldown 5 → 1 s; the shovel's effects apply |
 | Allay Harvester ***(built)*** | Farming | One mature crop per trip (replants with seeds from your inventory; none = no replant); Rank = cooldown 5 → 1 s; the hoe's effects apply |
-| Allay Gardener | Farming | One crop grown one stage per trip (×0.25 XP); Rank = cooldown 5 → 1 s |
+| Allay Gardener ***(built)*** | Farming | One crop grown one stage per trip (×0.25 XP); Rank = cooldown 5 → 1 s |
 
 Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → axe; Digger → shovel; Harvester and Gardener → hoe; Collector and Guardian → player or armor.
 
@@ -80,7 +80,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 | Allay Forester | the sapling it plants |
 | Allay Digger | iron shovel |
 | Allay Harvester | iron hoe |
-| Allay Gardener | bone meal |
+| Allay Gardener ***(built)*** | bone meal |
 | Allay Guardian | iron sword |
 | Allay Collector | nothing |
 
@@ -93,6 +93,15 @@ Shown when it appears and kept after each trip. It switches only when another Ru
   - no sapling = nothing. It holds an oak sapling when it appears, then the sapling it planted.
 - Look: `allay_forester` preset (happy villager particles, bone meal and Allay sounds).
 - Small decisions: Rare, 4 Ranks, radius 4. Same sapling as Replant (`ReplantRules.saplingFor`).
+- **Missing:** its own item texture (Ore Sense model for now).
+
+## Allay Leaf Clearer (D35, built)
+
+- Rare, axe, Woodcutting. **Rank 1-4 = radius 4 / 5 / 6 / 7 blocks** around the stump, up to `height` (24) blocks up, at most `scan-cap` (1500) leaves (the whole area is scanned, sorted by distance, then cut: the nearest are kept). The scan is spread over ticks (`slice` = 500 blocks per tick, never loads a chunk, D43). Config `runes.allay_leaf_clearer`.
+- On `TreeFelled`, if the axe has the Rune and the Allay is free: it flies to the stump, then breaks every **natural** leaf (never player-placed ones), nearest first, with `BlockBreaker.breakAll(..., Options.ALLAY)`. `BlockBreaker` spreads big breaks over ticks, so it clears in a few seconds.
+- Drops and XP go to you (Allay break). **Leaf Finds (Golden Sapling) roll x0.25** (area break). No durability used. As for any Allay break (D37), the axe's effects apply to the leaves, so **Orchard and Golden Bough fire**; a big tree can give many golden apples (tune in config later).
+- Look: `allay_leaf_clearer` preset (chime, leaf sound, green particles). It holds an iron axe.
+- Small decisions: Rare, 4 Ranks, radius 4-7, height 24.
 - **Missing:** its own item texture (Ore Sense model for now).
 
 ## Allay Collector (D35, built)
@@ -128,6 +137,15 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - It breaks the crop as `BreakCause.ALLAY`: **the hoe's effects apply** (area harvest, Fortune, Double Harvest...), sneaking stops them. Full Job XP, Mastery, no durability, drops to your inventory.
 - **Replant:** the seed is taken from your inventory **before** the break (never from the harvested drops). Once the crop is gone, `Replanter.plantPaid` puts it back at age 0. Not planted after 40 ticks, or the spot is taken = the seed is refunded. No seed = no replant (the crop is still harvested).
 - Look: `allay_harvester` preset in `EffectPresets` (happy particles, compost sparks, plant sound). Holds an iron hoe.
+- Small decisions: Rare, radius 8, 5 Ranks (strong, D35: raise if weak).
+- **Missing:** its own item texture (shows the Ore Sense model, which stops at Rank III).
+
+## Allay Gardener (D35)
+
+- Rare, hoe, Farming. **One young crop grown one stage per trip. Rank = cooldown: 5 / 4 / 3 / 2 / 1 s** (same numbers and beat as Allay Harvester). Config `runes.allay_gardener` (`radius` 8, `scan-cap` 3000, `slice-size` 400: the scan is spread over beats, D43). Works from anywhere in the hotbar (D35). **Fits: hoe.**
+- Target: the nearest crop below its last stage within `radius` of the player (wheat, carrots, potatoes, beetroots, nether wart, cocoa). Berry bushes and Custom Block crops are never touched. Needs a hoe with the Rune in the hotbar and an Allay.
+- Growth = `BloomModule.grow` (same as Bloom and Verdant Heart): one stage, tagged `grown-bonemeal`. **Harvesting it gives x0.25 XP** (`jobs.bonemeal-multiplier`, D37), never counts for Quests.
+- Look: `allay_gardener` preset (happy villager particles on the crop, bone meal and Allay sounds). Holds bone meal.
 - Small decisions: Rare, radius 8, 5 Ranks (strong, D35: raise if weak).
 - **Missing:** its own item texture (shows the Ore Sense model, which stops at Rank III).
 
