@@ -273,21 +273,29 @@ traits:
     rare: 3
     epic: 4
     legendary: 5
-  # Bulwark armor line (docs/armor-lines.md), Common to Rare. One value per Rarity for each piece's Trait.
+  # Bulwark armor line (docs/armor-lines.md). One value per Rarity for each piece's Trait.
   # helmet = Projectile Protection %, chestplate = Protection %, leggings = Thorns level, boots = knockback resistance %.
   bulwark_helmet:
     common: 4
     uncommon: 8
     rare: 12
+    epic: 16
+    legendary: 20
   bulwark_chestplate:
     common: 4
     uncommon: 8
     rare: 12
+    epic: 16
+    legendary: 20
   bulwark_leggings:
     common: 1
     uncommon: 2
     rare: 3
+    epic: 4
+    legendary: 5
   bulwark_boots:
     common: 10
     uncommon: 20
     rare: 30
+    epic: 40
+    legendary: 50
