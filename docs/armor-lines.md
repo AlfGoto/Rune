@@ -9,7 +9,8 @@ Numbers live in `config/<line>.yml` (`traits.<line>_<piece>.<rarity>`). All numb
 - **Built so far: Common, Uncommon, Rare (12 pieces).** Epic and Legendary come in their own ticket.
 - Each piece is an Upgrade of the one below: Runes carry over.
 - Materials (Farming + Woodcutting): Common = Wheat, Uncommon = Block of Bamboo, Rare = Cherry Log.
-- Upgrade grid: the vanilla armor shape with the old piece in the middle of the top row (builder rule).
+- Upgrade grid: the vanilla armor shape with the old piece in place of one material. Tunic and Shoes: old piece in the middle of the top row. Hood and Trousers: old piece in the middle of the second row.
+- Unlock Levels are in `config/gale.yml` (`gale.unlock-level.<rarity>`).
 - Effects use `ActiveEffects` and `AttributeLayers` (walk speed, jump strength); fall damage is cut in a listener.
 
 | Piece | Rarity | Trait | Numbers | Recipe |

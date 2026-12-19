@@ -20,6 +20,7 @@ import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 import org.bukkit.Material;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
@@ -48,6 +49,7 @@ public final class GaleLineModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
+        FileConfiguration levels = ctx.plugin().getConfig();
         ArmorLine.named(LINE, ctx.get(JobRegistry.class).registry().get("farming"))
                 .model((kind, rarity) -> ArmorLine.pieceId(LINE, rarity, kind))
                 .trait(ArmorKind.HELMET, GaleEffects.HELMET_SPEED)
@@ -58,8 +60,8 @@ public final class GaleLineModule implements RuneModule {
                 .materials(Rarity.COMMON, Ingredient.vanilla(Material.WHEAT))
                 .materials(Rarity.UNCOMMON, Ingredient.vanilla(Material.BAMBOO_BLOCK))
                 .materials(Rarity.RARE, Ingredient.vanilla(Material.CHERRY_LOG))
-                .level(Rarity.UNCOMMON, 4)
-                .level(Rarity.RARE, 11)
+                .level(Rarity.UNCOMMON, levels.getInt("gale.unlock-level.uncommon"))
+                .level(Rarity.RARE, levels.getInt("gale.unlock-level.rare"))
                 .register(ctx.get(ItemRegistry.class), ctx.get(RecipeBook.class), ctx.config());
         plugin = ctx.plugin();
         gale = new GaleEffects(ctx.get(ActiveEffects.class), new AttributeLayers(plugin));

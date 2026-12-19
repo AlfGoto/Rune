@@ -1,3 +1,9 @@
+gale:
+  # Farming Level that unlocks the recipes of each Rarity (Common = Starter Recipes).
+  unlock-level:
+    uncommon: 4
+    rare: 11
+
 traits:
   # Gale armor line (docs/armor-lines.md): value per Rarity, in percent.
   # helmet / leggings = % faster walking, chestplate = % less fall damage (100 = none), boots = % higher jump.
