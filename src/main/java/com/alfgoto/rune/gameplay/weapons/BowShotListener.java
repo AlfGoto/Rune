@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.weapons;
 
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolStats;
 import java.util.Optional;
 import org.bukkit.entity.AbstractArrow;
@@ -36,7 +37,7 @@ public final class BowShotListener implements Listener {
             return;
         }
         // A partial draw hits for a share of the full damage; a crossbow always shoots at full force.
-        double force = Math.max(0, Math.min(1, event.getForce()));
+        double force = stats.get().kind() == ToolKind.CROSSBOW ? 1.0 : Math.max(0, Math.min(1, event.getForce()));
         shots.remember(arrow, weapon, stats.get().damage() * force);
     }
 
