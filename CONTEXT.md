@@ -89,6 +89,8 @@ _Avoid_: planted weapon
 **Homing** — A Legendary Rune for bow-like weapons: every projectile (arrows, Multishot extras, sword arrows) bends to hit a hostile mob. A laser beam bends too.
 _Avoid_: auto target, aimbot
 
+**Flying Sword** — A Legendary Active Rune on a sword-like weapon: the player flies standing on a big copy of the sword. When the flight ends the sword stays parked in the air (solid, players can stand on it) until its owner clicks it to take it back.
+
 **Weapon copy** — Anything that acts with a weapon in place of the player: a Turret, the Allay of Allay Squire or Allay Marksman, a Boomerang throw, an Arrow Rain, Blade Orbit swords. It carries every effect of its weapon (Runes and Trait), as if the player used it: Multishot on a bow turret shoots several different mobs; Blade Orbit also circles a sword turret and the Allay Squire.
 
 **Wither** (Rune) — A Legendary Rune for both weapon families: each hit makes the mob take 50% of that hit's damage again over 10 s. Each hit adds its own, so they stack. Not the vanilla Wither status effect, not the Wither boss.
