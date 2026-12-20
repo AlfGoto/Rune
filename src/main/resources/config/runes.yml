@@ -184,6 +184,8 @@ runes:
   laser:
     max-rank: 4
     cooldown-seconds: 1
+    # With Multishot: one beam per extra projectile, this many degrees apart per pair (very small = nearly parallel).
+    multishot-spread-degrees: 0.8
     range-1: 15
     range-2: 30
     range-3: 60

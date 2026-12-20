@@ -17,6 +17,7 @@ import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
 import com.alfgoto.rune.gameplay.weapons.LaserShot;
+import com.alfgoto.rune.gameplay.weapons.Multishot;
 import com.alfgoto.rune.gameplay.weapons.WeaponDamage;
 import com.alfgoto.rune.gameplay.weapons.WeaponsModule;
 import com.alfgoto.rune.text.Rarity;
@@ -142,7 +143,14 @@ public final class LaserRuneModule implements RuneModule {
                     ID,
                     LaserShot.cooldownSeconds(config.runeNumber(ID, "cooldown-seconds").orElse(1), speed));
             double damage = WeaponDamage.apply(stats.get().damage(), effects.tool(player));
-            laser.fire(player, ID, range(config, (int) rank), damage);
+            double range = range(config, (int) rank);
+            double step = config.runeNumber(ID, "multishot-spread-degrees").orElse(0.8);
+            // Laser + Multishot (Q13): one nearly parallel beam per extra projectile, the base beam in the middle.
+            int extra = Multishot.extra(effects.tool(player));
+            laser.fire(player, ID, range, damage);
+            for (int i = 0; i < extra; i++) {
+                laser.fire(player, ID, range, damage, Multishot.yawOffset(i, step));
+            }
         }
     }
 }
