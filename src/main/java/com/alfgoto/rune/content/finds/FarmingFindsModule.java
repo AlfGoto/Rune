@@ -13,7 +13,7 @@ import java.util.Set;
 import org.bukkit.configuration.ConfigurationSection;
 
 /**
- * The Farming Finds (docs/rework-1.1.md D12, docs/jobs/farming.md): six golden seeds, one per seed crop. They are
+ * The Farming Finds (docs/history/rework-1.1.md D12, docs/jobs/farming.md): six golden seeds, one per seed crop. They are
  * crafting ingredients only. Their item is a Paper base, so a golden seed can never be planted. The chance, the
  * crop block and {@code source: harvest} come from {@code finds.<id>} in the config.
  */

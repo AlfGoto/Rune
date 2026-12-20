@@ -1,3 +1,5 @@
+> **Archived 2026-12-20: the 1.1 audit is done** (map "1.1 – Foundations" closed). Agents: do not read this file unless a doc points to an F-number. The services it asked for are in `docs/architecture.md`.
+
 # Rune 1.1 audit (D42 step 2)
 
 **Status: report only. No code was changed.** Written 2026-12-12 on `main` at `59dc0ea`.

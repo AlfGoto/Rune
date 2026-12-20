@@ -231,7 +231,7 @@ Generic effects fit pickaxe, axe and shovel; cave/ore effects are pickaxe-only.
 - Silk-touched ore gives normal XP when first broken; once placed it gives 0.
 
 ## Mining armor: removed in 1.1 (D6)
-The 20 pieces (Miner's, Caver's, Driller's, Abyssal, and the 4 Legendary pieces with their Blueprints) and depth scaling are deleted. New armor comes as the rarity lines of D7 and D8 (`docs/rework-1.1.md`). The generic Rune Armor framework stays.
+The 20 pieces (Miner's, Caver's, Driller's, Abyssal, and the 4 Legendary pieces with their Blueprints) and depth scaling are deleted. New armor comes as the rarity lines of D7 and D8 (`docs/history/rework-1.1.md`). The generic Rune Armor framework stays.
 
 ## Mining Quests
 Quest Types at launch: Collect ("mine 20 iron"), Place ("mine 50 blocks in a Mineshaft"), Depth ("mine 10 ores below Y −32"), Tool ("mine 100 blocks with a Coal Pickaxe"). Each is drawn at a Quest Tier (see `design-decisions.md`). Later: Challenge ("without placing torches", timed). Legendary-tier Mining Quests can, ultra-rarely, reward pickaxe Relics; Legendary-tier Quests can reward the Roots of the World Blueprint.

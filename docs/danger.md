@@ -1,6 +1,6 @@
 # Danger Level
 
-**One number for a spot.** Decided in D30–D33 (`docs/rework-1.1.md`). Code: `gameplay.danger.DangerLevel`.
+**One number for a spot.** Decided in D30–D33 (`docs/history/rework-1.1.md`). Code: `gameplay.danger.DangerLevel`.
 
 ## Rule
 

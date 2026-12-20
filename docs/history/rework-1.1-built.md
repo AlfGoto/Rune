@@ -1,6 +1,6 @@
 # Rune 1.1 rework: built decisions (archive)
 
-Moved out of `docs/rework-1.1.md` once built. **Agents: do not read this file** unless a doc points to one of these D-numbers.
+Moved out of the 1.1 rework file (now `docs/history/rework-1.1.md`) once built. **Agents: do not read this file** unless a doc points to one of these D-numbers.
 
 ### D3. Places stay, biome Runes go (Q3, 2026-12-12) ***(built)***
 - **Deleted:** Affinity Runes (every variant, on every tool, hoe Affinity included) and Sanctuary Runes.

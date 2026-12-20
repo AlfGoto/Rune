@@ -15,7 +15,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.LeavesDecayEvent;
 
 /**
- * Feeds the {@link FindEngine} from the four sources (docs/jobs/excavation.md, docs/rework-1.1.md D10 to D13): a
+ * Feeds the {@link FindEngine} from the four sources (docs/jobs/excavation.md, docs/history/rework-1.1.md D10 to D13): a
  * player's block break (a {@link FindSource#BLOCK} Find, a {@link FindSource#HARVEST} Find for a crop, a
  * {@link FindSource#LEAVES} Find for a leaf), a {@link TreeFelled} (once per tree) and a {@link LeavesDecayEvent}.
  * A Find gives no Cache roll.

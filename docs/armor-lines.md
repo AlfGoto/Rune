@@ -1,6 +1,6 @@
 # Armor lines (1.1, D7, D8)
 
-Rules of every line: `docs/rework-1.1.md` D7, D8. Built with `ArmorLine` (see `docs/architecture.md`).
+Rules of every line: `docs/history/rework-1.1.md` D7, D8. Built with `ArmorLine` (see `docs/architecture.md`).
 Numbers live in `config/<line>.yml` or `config/traits.yml` (`traits.<line>_<piece>.<rarity>`). All numbers are small decisions.
 Common pieces are **Starter Recipes**. Every higher piece is an **Upgrade** of the piece below (Runes carry over). No set bonus.
 
