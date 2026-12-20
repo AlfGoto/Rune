@@ -144,7 +144,7 @@ public final class LaserRuneModule implements RuneModule {
                     LaserShot.cooldownSeconds(config.runeNumber(ID, "cooldown-seconds").orElse(1), speed));
             double damage = WeaponDamage.apply(stats.get().damage(), effects.tool(player));
             double range = range(config, (int) rank);
-            double step = config.runeNumber(ID, "multishot-spread-degrees").orElse(0.8);
+            double step = config.runeNumber(ID, "multishot-spread-degrees").getAsDouble();
             // Laser + Multishot (Q13): one nearly parallel beam per extra projectile, the base beam in the middle.
             int extra = Multishot.extra(effects.tool(player));
             laser.fire(player, ID, range, damage);
