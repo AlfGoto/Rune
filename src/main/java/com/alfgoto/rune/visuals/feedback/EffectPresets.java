@@ -28,6 +28,7 @@ final class EffectPresets {
         presets.put("tree_dash", event -> dash(event, Sound.ENTITY_PLAYER_ATTACK_SWEEP, Particle.HAPPY_VILLAGER));
         presets.put("worm_form_trail", EffectPresets::wormTrail);
         presets.put("zap", EffectPresets::zap);
+        presets.put("turret", EffectPresets::turret);
         presets.put("storm_strike", EffectPresets::stormStrike);
         presets.put("thorns", EffectPresets::thorns);
         presets.put("veinminer", EffectPresets::veinminer);
@@ -330,6 +331,19 @@ final class EffectPresets {
         world.playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 0.4f, 1.6f);
         world.spawnParticle(Particle.CLOUD, at, 15, 0.5, 0.5, 0.5, 0.04);
         world.spawnParticle(Particle.BLOCK, at, 30, 0.6, 0.6, 0.6, 0, at.getBlock().getBlockData());
+    }
+
+    /** Turret: a slash around the placed sword (one per swing), a small puff when it is placed or removed. */
+    private static void turret(EffectUsedEvent event) {
+        Location at = event.center().add(0, 0.5, 0);
+        World world = at.getWorld();
+        if (event.blocks().isEmpty()) {
+            world.spawnParticle(Particle.CLOUD, at, 8, 0.2, 0.2, 0.2, 0.02);
+            return;
+        }
+        world.playSound(at, Sound.ENTITY_PLAYER_ATTACK_SWEEP, 0.8f, 1.0f);
+        double spread = Math.max(0.5, event.radius() / 2.0);
+        world.spawnParticle(Particle.SWEEP_ATTACK, at, 3, spread, 0.2, spread, 0);
     }
 
     /** Sweep (and Scythe): one sweeping slash over the crops, one sound. */

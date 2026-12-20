@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.items;
 
+import java.util.function.BooleanSupplier;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
@@ -23,6 +24,12 @@ import org.bukkit.inventory.meta.ItemMeta;
 public final class BrokenToolListener implements Listener {
 
     private final ItemRegistry items;
+    private BooleanSupplier ignoreAttack = () -> false;
+
+    /** A hit that must not look at the held item (a weapon copy hit): the attack is not cancelled for it. */
+    public void ignoreAttackWhen(BooleanSupplier ignore) {
+        this.ignoreAttack = ignore;
+    }
 
     public BrokenToolListener(ItemRegistry items) {
         this.items = items;
@@ -114,7 +121,9 @@ public final class BrokenToolListener implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onAttack(EntityDamageByEntityEvent event) {
-        if (event.getDamager() instanceof Player player && isBrokenTool(player.getInventory().getItemInMainHand())) {
+        if (!ignoreAttack.getAsBoolean()
+                && event.getDamager() instanceof Player player
+                && isBrokenTool(player.getInventory().getItemInMainHand())) {
             event.setCancelled(true);
         }
     }

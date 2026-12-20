@@ -8,7 +8,7 @@ import org.bukkit.plugin.Plugin;
 
 /**
  * What a shot arrow remembers: the damage it deals (docs/jobs/combat-archery.md, "Base stats"). The data lives on the
- * arrow itself, so it survives a chunk unload. The weapon copy comes later, with the first Rune that needs it (Turret).
+ * arrow itself, so it survives a chunk unload. The weapon copy is {@link WeaponCopy}.
  */
 public final class ShotWeapon {
 
