@@ -219,7 +219,6 @@ final class EffectPresets {
         }
     }
 
-    /** Allay Guardian: a bright arc of sparks from the center (the Allay) to the hit mob, a crackle and a burst on it. */
     /**
      * A laser beam (Laser Rune, wands): dust in {@code colour} (the Rarity colour of the tooltip) from the player's
      * eyes to the center. About 2 points per block, at most 400 points, so a 200-block beam stays cheap.
@@ -240,6 +239,7 @@ final class EffectPresets {
         world.playSound(from, Sound.ENTITY_BLAZE_SHOOT, 0.6f, 2f);
     }
 
+    /** Allay Guardian: a bright arc of sparks from the center (the Allay) to the hit mob, a crackle and a burst on it. */
     private static void allayGuardian(EffectUsedEvent event) {
         if (event.blocks().isEmpty()) {
             return;
