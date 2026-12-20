@@ -2,5 +2,7 @@
   "rune.item.attack_speed": "Rune de Vitesse d'attaque",
   "rune.item.attack_speed.desc": "+{value} % de vitesse d'attaque",
   "rune.item.multishot": "Rune de Tir multiple",
-  "rune.item.multishot.desc": "+{value} projectile(s) en plus par tir"
+  "rune.item.multishot.desc": "+{value} projectile(s) en plus par tir",
+  "rune.item.turret": "Tourelle",
+  "rune.item.turret.desc": "Copie de l'arme, {duration} s. Recharge {recharge} s"
 }

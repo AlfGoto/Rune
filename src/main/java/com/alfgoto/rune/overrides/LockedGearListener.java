@@ -2,6 +2,7 @@ package com.alfgoto.rune.overrides;
 
 import com.destroystokyo.paper.event.player.PlayerArmorChangeEvent;
 import java.util.Map;
+import java.util.function.BooleanSupplier;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
@@ -21,6 +22,13 @@ import org.bukkit.inventory.PlayerInventory;
 
 /** Locked Gear can't be crafted, used (mine, attack, right-click) or worn. */
 public class LockedGearListener implements Listener {
+
+    private final BooleanSupplier copyHit;
+
+    /** @param copyHit true during a weapon copy hit: it ignores the held item, so it is never cancelled here */
+    public LockedGearListener(BooleanSupplier copyHit) {
+        this.copyHit = copyHit;
+    }
 
     private static final EquipmentSlot[] ARMOR_SLOTS = {
         EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
@@ -63,7 +71,8 @@ public class LockedGearListener implements Listener {
 
     @EventHandler
     public void onAttack(EntityDamageByEntityEvent event) {
-        if (event.getDamager() instanceof Player player
+        if (!copyHit.getAsBoolean()
+                && event.getDamager() instanceof Player player
                 && LockedGear.isLocked(player.getInventory().getItemInMainHand())) {
             event.setCancelled(true);
         }
