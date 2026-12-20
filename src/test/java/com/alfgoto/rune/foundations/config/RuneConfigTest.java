@@ -335,7 +335,7 @@ class RuneConfigTest {
     @Test
     void missingValuesLogAndFallBack() throws Exception {
         RuneConfig c = load("");
-        assertEquals(71, errors.size()); // 69 values + blueprints + structure-loot
+        assertEquals(70, errors.size()); // 69 values + structure-loot
         assertTrue(errors.stream().anyMatch(e -> e.contains("vanilla-overrides.book-cache-rarity")));
         assertEquals(TraitConfig.defaults(), c.traits());
         assertEquals(5, c.playerCapacityBase());

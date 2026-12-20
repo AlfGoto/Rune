@@ -61,13 +61,22 @@
   },
   "unlock": {
     "blueprint": "elder_axe",
-    "milestones": [
+    "sources": [
       {
+        "chancePercent": 2,
         "job": "woodcutting",
-        "level": 22
+        "minJobLevel": 20,
+        "table": "minecraft:chests/woodland_mansion",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 3,
+        "job": "woodcutting",
+        "minJobLevel": 20,
+        "table": "rune:quests/woodcutting",
+        "via": "quest"
       }
     ],
-    "sources": [],
     "type": "blueprint"
   },
   "upgradesFrom": [

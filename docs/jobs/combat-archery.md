@@ -26,6 +26,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
 - **Q10/Q32. Allay Squire** (sword-like weapons): the Allay attacks with that weapon and its effects. **Its own copy of the attack cooldown**: it hits whenever its bar is full, whatever the player does.
 - **Q19/Q32. Allay Marksman** (bow-like weapons): the Allay shoots with that weapon and its effects, whenever its own copy of the bow is fully drawn (or its laser cooldown is ready).
 - **Q45. Combat Allay target:** Allay Squire and Allay Marksman go for the **hostile mob nearest to the player**.
+- **Allay Squire and Allay Marksman: Epic, no Rank** (chosen with the textures, validated by Alfred 2026-12-20).
 - **Q18/Q32. Allay Medic** (player, Epic): throws **Instant Health I** at its player when not at full health. Cooldown **5 / 4 / 3 / 2 s** by Rank, Max Rank 4.
 - Allay Rune names start with "Allay" (existing rule, `CONTEXT.md`): Squire, Marksman, Medic are **Allay Squire, Allay Marksman, Allay Medic**.
 - **Q11/Q12/Q29. Blade Orbit** (sword-like, Uncommon, passive). Copies of the sword (with its effects) orbit the player while it is in the main hand and hit hostile mobs they touch, **once per 0.5 s per sword per mob**. Rank = number of swords, evenly spaced, **Max Rank 8**. Each sword lies flat, blade pointing outward.
@@ -116,6 +117,19 @@ Exact recipe grids are small decisions at build time.
 ## Blueprint and Relic sources
 - **No Blueprint from Job Levels** (issue #797). Chosen by Claude (small, can be tuned): **Kingsblade** = Trial Chambers ominous vault (1.5%, Combat 20); **Skypiercer** = Pillager Outpost chests (3%, Archery 20); **Starfall Wand** = Legendary-tier Archery Quest (2%, Archery 20).
 - **Relics** (Job Level 25 gate, like every Relic): Wither Blade = Nether Fortress chests (1%); Warden's Fang = Ancient City chests (1%); Phoenix Bow = Bastion chests (1%); Ghast Wand = Nether Fortress chests (1%); each also from Legendary-tier Quests of its Job (2%).
+
+## Textures (art direction: `../art-direction.md`, "Combat & Archery")
+Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos); export with `python3 tools/texture-gen/export_all.py weapons`. Validated by Alfred on the Design canvas "Rune textures — Combat & Archery" (https://claude.ai/artifact/GGPMHV82CUBN26T9q8WW5S), 2026-12-20.
+
+**Done (batch 1)**
+- Swords (`minecraft:item/handheld`): `flint_sword`, `bone_sword`, `ironbound_sword`, `tempered_blade`, `blaze_sword`, `obsidian_blade`, `kingsblade`.
+- Bows: `hunters_bow`, `recurve_bow`, `longbow`, `scoped_bow`, `storm_bow`, `skypiercer`, each with `_pulling_0` / `_1` / `_2`. The item definition follows the draw like the vanilla bow (`using_item` + `use_duration`).
+- Rune logos: Damage, Attack Speed, Smite, Bane of Arthropods, Blade Orbit, Turret, Multishot, Laser, Arrow Rain, Wither, Allay Squire, Allay Marksman, Allay Medic (Boomerang keeps its logo).
+
+**Still to draw (batch 2, same canvas)**
+- Daggers (Flint Knife → Phantom Dagger), crossbows (Iron Crossbow → Siege Crossbow, with pulling / loaded frames), wands (Apprentice → Starfall Wand).
+- Relics (Wither Blade, Warden's Fang, Phoenix Bow, Ghast Wand), Fused (Oblivion, Sunfire).
+- Job icons (sword, bow) and the Blueprints of Kingsblade, Skypiercer, Starfall Wand.
 
 ## XP (Claude's starting values, tuned with time)
 - Account Rate: Combat 1.0, Archery 1.0.

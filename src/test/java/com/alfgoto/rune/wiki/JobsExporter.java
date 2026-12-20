@@ -2,7 +2,6 @@ package com.alfgoto.rune.wiki;
 
 import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
-import com.alfgoto.rune.gameplay.blueprints.Blueprints;
 import com.alfgoto.rune.gameplay.caches.CacheDrops;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -119,12 +118,9 @@ public final class JobsExporter implements WikiExporter {
     private static JsonArray unlocks(WikiContext context, Job job) {
         RuneContext rune = context.rune();
         CacheDrops caches = new CacheDrops(rune.config().caches());
-        Blueprints blueprints = rune.get(Blueprints.class);
         List<UnlockNode> nodes = JobUnlocks.withoutCaches(JobUnlocks.build(
                 job,
                 rune.get(RecipeBook.class).all(),
-                rune.config().blueprints().milestones(),
-                blueprints::find,
                 caches::milestone,
                 rune.get(ItemRegistry.class)::get,
                 MAX_LEVEL));
@@ -148,7 +144,6 @@ public final class JobsExporter implements WikiExporter {
         JsonObject json = new JsonObject();
         json.addProperty("kind", switch (unlock.kind()) {
             case RECIPE -> "recipe";
-            case BLUEPRINT -> "blueprint";
             case CACHE -> "milestone_cache";
         });
         // The translation key ends with the id: rune.item.<id>, rune.blueprint.<id>, rune.rarity.<id>.

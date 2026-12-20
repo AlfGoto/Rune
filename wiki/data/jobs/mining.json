@@ -1248,11 +1248,6 @@
           "id": "bulwark_legendary_boots",
           "kind": "recipe",
           "name": "Titan Bulwark Boots"
-        },
-        {
-          "id": "briseroc",
-          "kind": "blueprint",
-          "name": "Briseroc"
         }
       ]
     },

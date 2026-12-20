@@ -1,11 +1,8 @@
 package com.alfgoto.rune.gameplay.jobs;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.alfgoto.rune.foundations.config.BlueprintConfig;
-import com.alfgoto.rune.gameplay.blueprints.Blueprint;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.Ingredient;
 import com.alfgoto.rune.gameplay.items.RuneItem;
@@ -14,7 +11,6 @@ import java.util.List;
 import net.kyori.adventure.text.Component;
 import java.util.Map;
 import java.util.Optional;
-import java.util.Set;
 import org.bukkit.Material;
 import org.junit.jupiter.api.Test;
 
@@ -36,11 +32,6 @@ class JobUnlocksTest {
         return JobUnlocks.build(
                 job,
                 recipes,
-                List.of(
-                        new BlueprintConfig.Milestone("mining", 22, "briseroc"),
-                        new BlueprintConfig.Milestone("mining", 30, "not_registered"),
-                        new BlueprintConfig.Milestone("woodcutting", 22, "elder_axe")),
-                id -> Set.of("briseroc", "elder_axe").contains(id) ? Optional.of(new Blueprint(id)) : Optional.empty(),
                 level -> switch (level) {
                     case 5 -> Optional.of(Rarity.COMMON);
                     case 10 -> Optional.of(Rarity.UNCOMMON);
@@ -54,7 +45,7 @@ class JobUnlocksTest {
     @Test
     void nodesAreSortedByLevelAndLevelsWithNoUnlockGetNoNode() {
         List<UnlockNode> nodes = build(mining, List.of(recipe("bone_pickaxe", mining, 7), recipe("flint", mining, 2)), 50);
-        assertEquals(List.of(2, 5, 7, 10, 22, 25), nodes.stream().map(UnlockNode::level).toList());
+        assertEquals(List.of(2, 5, 7, 10, 25), nodes.stream().map(UnlockNode::level).toList());
     }
 
     @Test
@@ -64,9 +55,6 @@ class JobUnlocksTest {
         assertEquals(2, five.unlocks().size());
         assertEquals(Unlock.Kind.CACHE, five.main().kind());
         assertEquals("goal", five.main().kind().frame());
-        UnlockNode tw = nodes.stream().filter(n -> n.level() == 22).findFirst().orElseThrow();
-        assertEquals(Unlock.Kind.BLUEPRINT, tw.main().kind());
-        assertEquals("challenge", tw.main().kind().frame());
     }
 
     @Test
@@ -83,24 +71,23 @@ class JobUnlocksTest {
     }
 
     @Test
-    void onlyThisJobsRecipesAndBlueprintsCount() {
+    void onlyThisJobsRecipesCount() {
         List<UnlockNode> nodes = build(woodcutting, List.of(recipe("flint", mining, 2)), 1);
-        assertEquals(List.of(22), nodes.stream().map(UnlockNode::level).toList());
+        assertTrue(nodes.isEmpty());
     }
 
     @Test
-    void aBlueprintRecipeIsNotAnUnlockOfItsLevelAndAnUnregisteredBlueprintIsSkipped() {
+    void aBlueprintRecipeIsNotAnUnlockOfItsLevel() {
         CraftingRecipe blueprintRecipe =
                 CraftingRecipe.blueprint("briseroc", mining, "briseroc", 1, List.of("S"), Map.of('S', Ingredient.vanilla(Material.STONE)));
         List<UnlockNode> nodes = build(mining, List.of(blueprintRecipe), 1);
-        assertEquals(List.of(22), nodes.stream().map(UnlockNode::level).toList());
-        assertFalse(nodes.stream().anyMatch(n -> n.level() == 30));
+        assertTrue(nodes.isEmpty());
     }
 
     @Test
     void milestoneCachesStopAtTheMaxLevel() {
         List<UnlockNode> nodes = build(mining, List.of(), 9);
-        assertEquals(List.of(5, 22), nodes.stream().map(UnlockNode::level).toList());
+        assertEquals(List.of(5), nodes.stream().map(UnlockNode::level).toList());
     }
 
     private UnlockNode node(int level, Unlock.Kind kind, Rarity rarity) {
@@ -114,9 +101,8 @@ class JobUnlocksTest {
                 node(3, Unlock.Kind.CACHE, Rarity.COMMON),
                 node(4, Unlock.Kind.CACHE, Rarity.UNCOMMON),
                 node(5, Unlock.Kind.CACHE, Rarity.LEGENDARY),
-                node(6, Unlock.Kind.RECIPE, Rarity.COMMON),
-                node(7, Unlock.Kind.BLUEPRINT, Rarity.COMMON));
-        assertEquals(List.of(6, 7), JobUnlocks.withoutCaches(nodes).stream().map(UnlockNode::level).toList());
+                node(6, Unlock.Kind.RECIPE, Rarity.COMMON));
+        assertEquals(List.of(6), JobUnlocks.withoutCaches(nodes).stream().map(UnlockNode::level).toList());
     }
 
     @Test
@@ -136,7 +122,7 @@ class JobUnlocksTest {
         var drops = new com.alfgoto.rune.gameplay.caches.CacheDrops(
                 com.alfgoto.rune.foundations.config.CacheConfig.defaults());
         List<UnlockNode> all = JobUnlocks.build(
-                mining, List.of(), List.of(), id -> Optional.empty(), drops::milestone,
+                mining, List.of(), drops::milestone,
                 id -> new RuneItem(id, Rarity.fromId(id.substring("rune_cache_".length())), Material.PAPER, id),
                 30);
         assertEquals(29, all.size());
@@ -145,19 +131,13 @@ class JobUnlocksTest {
     }
 
     @Test
-    void aRecipeUnlockCarriesItsRecipeAndABlueprintUnlockCarriesTheBlueprintRecipe() {
+    void aRecipeUnlockCarriesItsRecipeAndABlueprintRecipeIsNotAJobUnlock() {
         CraftingRecipe plain = recipe("flint", mining, 2);
         CraftingRecipe legendary = CraftingRecipe.blueprint(
                 "briseroc", mining, "briseroc", 1, List.of("X"), Map.of('X', Ingredient.vanilla(Material.DIAMOND)));
         List<UnlockNode> nodes = JobUnlocks.build(
-                mining,
-                List.of(plain, legendary),
-                List.of(new BlueprintConfig.Milestone("mining", 10, "briseroc")),
-                id -> Optional.of(new Blueprint(id)),
-                level -> Optional.empty(),
-                JobUnlocksTest::item,
-                1);
+                mining, List.of(plain, legendary), level -> Optional.empty(), JobUnlocksTest::item, 1);
+        assertEquals(1, nodes.size());
         assertEquals(plain, nodes.get(0).unlocks().get(0).recipe());
-        assertEquals(legendary, nodes.get(1).unlocks().get(0).recipe());
     }
 }

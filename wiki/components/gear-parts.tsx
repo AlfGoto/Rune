@@ -136,11 +136,7 @@ export function HowToGet({ unlock, category }: { unlock: Unlock; category?: stri
           Needs the <span className="font-medium">Blueprint</span> (its recipe stays unlocked once used). Sources:
         </p>
         <ul className="mt-2 list-disc space-y-1 pl-5">
-          {unlock.milestones.map((m) => (
-            <li key={m.job + m.level}>
-              Guaranteed at {jobName(m.job)} Level {m.level}
-            </li>
-          ))}
+          {unlock.sources.length === 0 && <li>No source for now</li>}
           {unlock.sources.map((s) => (
             <li key={s.table + s.via}>{sourceText(s)}</li>
           ))}

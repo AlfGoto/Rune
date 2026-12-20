@@ -13,7 +13,7 @@ public record UnlockNode(Job job, int level, List<Unlock> unlocks) {
         unlocks = List.copyOf(unlocks);
     }
 
-    /** The strongest unlock of the node: Blueprint, then Milestone Cache, then recipe. It gives the frame and icon. */
+    /** The strongest unlock of the node: Milestone Cache, then recipe. It gives the frame and icon. */
     public Unlock main() {
         return unlocks.stream().max(Comparator.comparingInt(u -> u.kind().ordinal())).orElseThrow();
     }

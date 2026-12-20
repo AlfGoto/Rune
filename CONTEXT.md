@@ -45,7 +45,7 @@ _Avoid_: Foraging, Lumberjack
 
 **Job XP** — Points earned in a single Job. Not to be confused with vanilla XP.
 
-**Job Level** — A Job's level, derived from its Job XP. No design cap (technical cap: 10 000); unlocks get rarer at high levels. Job Levels give recipes, Blueprints and Rune Caches, never passive stats.
+**Job Level** — A Job's level, derived from its Job XP. No design cap (technical cap: 10 000); unlocks get rarer at high levels. Job Levels give recipes and Rune Caches, never passive stats. Job Levels never give a Blueprint (removed, issue #797).
 
 **Account XP** — A separate pool fed by every Job XP gain, multiplied by that Job's **Account Rate** (harder Jobs feed it faster).
 
@@ -184,7 +184,7 @@ _Avoid_: Job armor, armor set (for a line)
 
 **Starter Recipe** — A cheap Common Rune Tool or Rune Armor recipe that every player knows from the start, made only from early-game materials.
 
-**Blueprint** — An item that unlocks the recipe for a craftable Legendary Rune Tool or Rune Armor piece (not a Relic). Each Blueprint has its own source: a guaranteed Job Level milestone, structure chests, a vault, or a Quest reward. The player right-clicks it to use it: the recipe is unlocked for good and the Blueprint is consumed. Its id is its recipe's id. It looks like a parchment sheet with an ink drawing of the item it unlocks.
+**Blueprint** — An item that unlocks the recipe for a craftable Legendary Rune Tool or Rune Armor piece (not a Relic). Each Blueprint has its own source: structure chests, a vault, or a Quest reward (never a Job Level). Briseroc, Telluric Spade, Elder Axe and Horn of Plenty drop from structure chests and Legendary Quests of their Job. The player right-clicks it to use it: the recipe is unlocked for good and the Blueprint is consumed. Its id is its recipe's id. It looks like a parchment sheet with an ink drawing of the item it unlocks.
 
 **Broken** — State of a Rune Tool or Rune Armor piece at 0 durability: unusable but keeps its Runes. Repaired at an anvil. Repair Runes (Mending, Renewal) never repair a Broken item.
 

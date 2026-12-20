@@ -123,7 +123,7 @@ export type Source = {
 
 export type Unlock =
   | { type: "job_level"; job: string; level: number }
-  | { type: "blueprint"; blueprint: string; milestones: { job: string; level: number }[]; sources: Source[] }
+  | { type: "blueprint"; blueprint: string; sources: Source[] }
   | { type: "found"; sources: Source[] };
 
 export type Gear = {
@@ -274,7 +274,7 @@ export function getCaches(): CachesData {
 
 // ---- Job page: Quests, XP per block, Level unlocks ----
 
-export type JobUnlock = { id: string; kind: "recipe" | "blueprint" | "milestone_cache"; name: string };
+export type JobUnlock = { id: string; kind: "recipe" | "milestone_cache"; name: string };
 
 export type JobLevel = { level: number; totalXp: number; xpToNext: number };
 
@@ -321,7 +321,7 @@ export function getJobUnlockRows(jobId: string): { level: number; items: { text:
   for (const row of job?.unlocks ?? []) {
     for (const u of row.unlocks) {
       if (u.id.startsWith("test_")) continue; // test content never shows publicly
-      add(row.level, u.kind === "blueprint" ? `${u.name} Blueprint` : u.name, pageOf(u.id));
+      add(row.level, u.name, pageOf(u.id));
     }
   }
   for (const t of getJobQuests(jobId)?.tiers ?? []) {
