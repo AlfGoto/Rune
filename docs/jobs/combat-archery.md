@@ -1,0 +1,146 @@
+# Combat and Archery — design (grilling with Alfred, 2026-12-20)
+
+Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done, nothing built yet.** Build map: "Map: Combat & Archery".
+
+## Weapon families
+
+| Family | Weapons | Job |
+|---|---|---|
+| Sword-like | sword, dagger (×2 Attack Speed, 45% damage, faster move speed while held), axe (the Woodcutting axes: slower, more damage) | Combat |
+| Bow-like | bow, crossbow, wand (laser by default) | Archery |
+
+- **A Rune that fits one weapon of a family fits all of them.** Damage, Attack Speed, Wither, Turret and Multishot fit both families. Smite and Bane of Arthropods are sword-like only (for now).
+- Kill rule (unchanged): the weapon decides the Job. Sword-like kill → Combat, bow-like kill → Archery.
+- The vanilla bow and crossbow stay usable (the starting weapons, like the wooden pickaxe: no Capacity). The wooden sword too. The **shield stays vanilla**.
+
+## Decisions
+
+- **Q1. Names.** "Sword" and "Bow" are the existing **Combat** and **Archery** Jobs.
+- **Q2. Damage % multiplies.** Every effect adds up as usual (Stacking), **except damage %**: every damage source multiplies (+100% and +100% on 10 damage = 40). May be revisited later.
+- **Q3/Q4. Damage Rune.** Name **Damage**. **One Rune for both families** (the player chooses full damage on one weapon or a bit less on both). Common, **+20% damage per Rank**, normal Common Capacity Cost, **no Max Rank**.
+- **Q5/Q26. Attack Speed Rune.** One Rune for both families. Common, **+10% per Rank, no Max Rank**.
+- **Q6. Active Runes on a bow-like weapon fire with sneak + right-click** (right-click alone draws the bow). The one exception to "sneaking = plain tool".
+- **Q7/Q8/Q30. Turret** (Active, both families, Rare). Placed on the block the player looks at; not ground → at the player's feet. **The weapon stays in the hand.** Firing the Rune again removes the turret. Duration by Rank **10 / 20 / 30 / 45 / 60 s, Max Rank 5**. **Cooldown 20 s, starting when the turret ends** (time out or removed).
+- **Q44. Turret attacks.** Bow turret: shoots a **random** hostile mob within 16 blocks, at the bow's Attack Speed. Sword turret: hits **every** hostile mob within 3 blocks, at the sword's Attack Speed.
+- **Q9/Q40. Wither Rune** (was "Bleed"). Legendary, no Rank, both families. Each hit makes the mob take **50% of that hit's damage again over 10 s** (5% per second). **Each hit adds its own wither**: they stack. Build: cheap for the server (one loop over withering mobs, no task per hit). Not the vanilla Wither status effect.
+- **Q10/Q32. Allay Squire** (sword-like weapons): the Allay attacks with that weapon and its effects. **Its own copy of the attack cooldown**: it hits whenever its bar is full, whatever the player does.
+- **Q19/Q32. Allay Marksman** (bow-like weapons): the Allay shoots with that weapon and its effects, whenever its own copy of the bow is fully drawn (or its laser cooldown is ready).
+- **Q45. Combat Allay target:** Allay Squire and Allay Marksman go for the **hostile mob nearest to the player**.
+- **Q18/Q32. Allay Medic** (player, Epic): throws **Instant Health I** at its player when not at full health. Cooldown **5 / 4 / 3 / 2 s** by Rank, Max Rank 4.
+- Allay Rune names start with "Allay" (existing rule, `CONTEXT.md`): Squire, Marksman, Medic are **Allay Squire, Allay Marksman, Allay Medic**.
+- **Q11/Q12/Q29. Blade Orbit** (sword-like, Uncommon, passive). Copies of the sword (with its effects) orbit the player while it is in the main hand and hit hostile mobs they touch, **once per 0.5 s per sword per mob**. Rank = number of swords, evenly spaced, **Max Rank 8**. Each sword lies flat, blade pointing outward.
+- **Laser Rune** (bow-like, Epic, Alfred's notes). The bow shoots a straight particle beam instead of an arrow: **no draw**, one click, then a cooldown. The beam goes through mobs. Range by Rank **15 / 30 / 60 / 200**, Max Rank 4.
+- **Q14. Laser numbers.** **100% damage** of a fully drawn arrow to every mob on the beam. Cooldown **1 s**, shortened by Attack Speed.
+- **Laser colour:** the Rarity colour of the tooltip. The Laser Rune is Epic → **light purple**. Wands use the colour of their own Rarity.
+- **Q22. The Laser Rune does nothing on a wand** (allowed, useless).
+- **Multishot** (bow-like, Rare, Alfred's notes). Rank = extra projectiles **+1 / +2 / +3…, no Max Rank**. The shots go roughly the same way as the base one. It also works with **Boomerang** on a tool or sword-like weapon (extra throws); without Boomerang it does nothing there.
+- **Q13. Laser + Multishot = several lasers**, one per extra projectile, almost parallel.
+- **Q15/Q16. Arrow Rain** (bow-like, Active, Epic). **One volley**, centred where the player looks, up to **64 blocks** (beyond or at the sky: nothing, no cooldown). Radius **3 / 5 / 7 / 9** by Rank, Max Rank 4. Arrows = radius × 4 (12 / 20 / 28 / 36) + Multishot's extra ones. Cooldown **20 s**. The arrows use the bow's Runes (Damage, Multishot; Laser = beams from the sky). The edge of the area shows with particles.
+- **Q17. Boomerang fits sword-like weapons.** The thrown weapon's trip out ends at the **first mob it hits** (with the weapon's effects). On the way back, every mob it passes through is hit too. Range as D20.
+- **Q28. Smite, Bane of Arthropods**: sword-like only. Common, +20% per Rank against their mob type, no Max Rank. Vanilla names.
+- **Q27. Attack Speed = full-power actions per second.** Every weapon has a base: fully drawn shots (bow, crossbow), shots (wand, laser), fully charged hits (sword, dagger, axe). It can be below or above 1. The Rune's % multiplies the base (1 × +40% = 1.4 per second).
+- **Q45. Weapon copies carry every effect.** Anything that acts with a weapon (Turret, Allay Squire / Marksman, Boomerang throw, Arrow Rain, Blade Orbit) carries **all** its effects, as if the player used it. **Multishot on a bow turret shoots several different mobs**, not the same mob several times. **Blade Orbit also orbits a sword turret and the Allay Squire.**
+- **Q25/Q42. Kill XP grows with the Danger Level**, no cap (section XP).
+- **Q34. Weapon Mastery = kills**: +1 Capacity every **300 kills**, same for every weapon. A kill counts as much as its XP allows (farm and spawner kills count less).
+- **Q35. Weapons are organised like tools**: named weapons with Traits, Upgrade chains, Relics and Fused Relics.
+- **Q41. Quest Types** (base size = Common, only kills that give full XP count): **Hunt** (Combat: kill 20 zombies; Archery: kill 20 skeletons), **Weapon** (30 kills with a given weapon: Flint Sword / Hunter's Bow), **Variety** (kill 6 different mob types), **Distance** (Archery only: 10 kills from 30+ blocks away). No Danger Level Quest (players never see the Danger Level).
+
+## Build note (Alfred)
+Shared code first, then features. The weapon foundations (families, base stats, Attack Speed, damage pipeline, kill XP) come before any weapon or Rune. "Weapon copy" (act with a weapon and carry all its effects) is built once, by the first Rune that needs it (Turret), and reused by Arrow Rain, Blade Orbit, Boomerang and the Allay. Wither's damage over time is one cheap loop.
+
+## Base stats
+- Sword damage follows vanilla by tier: Common = stone 5, Uncommon = iron 6, Rare = diamond 7, Epic and Legendary = netherite 8. Durability like tools (`tools.durability-by-tier`, Epic/Legendary 2,031).
+- Dagger damage = sword damage × 0.45. A dagger in the main hand: **+10% move speed**.
+- Base Attack Speed: sword 1.6, dagger 3.2, axe 0.9, bow 1.0, crossbow 0.8, wand by Rarity 1.0 / 1.25 / 1.5 / 1.75 / 2.0.
+- Arrow damage (full draw) by Rarity 6 / 7 / 8 / 9 / 10. Crossbow bolts 10 / 11 / 12 (Uncommon / Rare / Epic). Wand laser 4 / 5 / 6 / 7 / 8, range 15 / 30 / 60 / 100 / 200.
+
+## Upgrade lines
+```
+SWORD    Flint Sword (C) ─► Ironbound Sword (U) ─► Tempered Blade (R) ─► Obsidian Blade (E) ─► Kingsblade (L, Blueprint)
+SWORD    Bone Sword (C) ─► Blaze Sword (R)
+DAGGER   Flint Knife (C) ─► Fang Dagger (U) ─► Shadow Dagger (R) ─► Phantom Dagger (E)
+BOW      Hunter's Bow (C) ─► Recurve Bow (U) ─► Longbow (R) ─► Storm Bow (E) ─► Skypiercer (L, Blueprint)
+BOW      Scoped Bow (R)
+CROSSBOW Iron Crossbow (U) ─► Repeater (R) ─► Siege Crossbow (E)
+WAND     Apprentice (C) ─► Adept (U) ─► Arcane (R) ─► Archmage (E) ─► Starfall Wand (L, Blueprint)
+RELICS   Combat: Wither Blade, Warden's Fang · Archery: Phoenix Bow, Ghast Wand
+FUSED    Wither Blade + Warden's Fang ─► Oblivion · Phoenix Bow + Ghast Wand ─► Sunfire
+```
+No Combat axes (the Woodcutting axes are the axes).
+
+## Combat weapons
+| Lvl | Weapon | Rarity | Damage · Attack Speed | Effect | Recipe idea |
+|---|---|---|---|---|---|
+| 2 | Flint Sword | Common | 5.5 · 1.6 | +10% damage · 100 durability | 2 flint + 1 stick |
+| 3 | Bone Sword | Common | 5 · 1.6 | +20% damage against undead (built-in Smite Rank 1) | 2 bone blocks + 1 stick |
+| 2 | Flint Knife | Common | 2.25 · 3.2 | (dagger only) | 1 flint + 1 stick |
+| 5 | Ironbound Sword | Uncommon | 6 · 1.6 | 500 durability, Capacity +2 | Flint Sword + 2 iron ingots + Reinforced Handle |
+| 7 | Fang Dagger | Uncommon | 2.7 · 3.2 | 15% of hits wither: 25% of the hit over 10 s | Flint Knife + 2 spider eyes + Reinforced Handle |
+| 11 | Tempered Blade | Rare | 7 · 1.84 | +15% Attack Speed | Ironbound Sword + 2 diamonds + Gem Setting |
+| 12 | Blaze Sword | Rare | 7 · 1.6 | Target on fire 4 s (Fire Aspect I) | Bone Sword + 2 blaze rods + 1 diamond + Gem Setting |
+| 13 | Shadow Dagger | Rare | 3.15 · 3.2 | ×2 damage from behind | Fang Dagger + 2 ink sacs + 1 diamond + Gem Setting |
+| 18 | Obsidian Blade | Epic | 8 · 1.28 | Unbreaking 95% · −20% Attack Speed | Tempered Blade + 2 Abyssal Plates + 2 diamond blocks |
+| 20 | Phantom Dagger | Epic | 3.6 · 3.2 | Invisible 3 s after a kill (mobs lose track) | Shadow Dagger + 2 phantom membranes + Abyssal Plate + 2 diamond blocks |
+| Blueprint | Kingsblade | Legendary | 8 · 1.84 | Unbreaking 95% (no slowness) + 15% Attack Speed · ×1.5 damage against mobs under 30% health | Obsidian Blade + Legendary Core + 2 beacons + 2 netherite blocks |
+| Relic | Wither Blade | Legendary | 8 · 1.6 | Wither II 3 s on hit (the vanilla effect) | — |
+| Relic | Warden's Fang (dagger) | Legendary | 3.6 · 3.2 | +5% of the mob's max health per hit | — |
+| Fused | Oblivion | Legendary | 8 · 1.6 | Wither II on hit + 5% of max health per hit | Wither Blade + Warden's Fang + 2 Legendary Cores + netherite blocks + beacons |
+
+## Archery weapons
+| Lvl | Weapon | Rarity | Damage · Attack Speed | Effect | Recipe idea |
+|---|---|---|---|---|---|
+| 2 | Hunter's Bow | Common | 6.6 · 1.0 | +10% damage | 3 string + 3 sticks + 1 flint |
+| 4 | Apprentice Wand | Common | 4 · 1.0 | Laser, white, range 15 | 1 blaze rod + 1 amethyst shard + 1 stick |
+| 5 | Recurve Bow | Uncommon | 7 · 1.15 | +15% Attack Speed | Hunter's Bow + 2 iron ingots + Reinforced Handle |
+| 6 | Iron Crossbow | Uncommon | 10 · 0.8 | 500 durability, Capacity +2 | vanilla crossbow + 3 iron ingots + Reinforced Handle |
+| 8 | Adept Wand | Uncommon | 5 · 1.25 | Laser, green, range 30 | Apprentice Wand + 2 amethyst shards + Reinforced Handle |
+| 11 | Longbow | Rare | 10 · 0.85 | +25% damage, arrows ×1.5 faster · −15% Attack Speed | Recurve Bow + 2 diamonds + Gem Setting |
+| 12 | Arcane Wand | Rare | 6 · 1.5 | Laser, aqua, range 60 | Adept Wand + 2 diamonds + Gem Setting |
+| 13 | Repeater | Rare | 11 · 0.8 | One reload loads 3 bolts, one per click | Iron Crossbow + 2 redstone blocks + 1 diamond + Gem Setting |
+| 14 | Scoped Bow | Rare | 8 · 1.0 | Zoom while drawing; aimed mob glows (64 blocks) | 3 string + Echo Lens + 1 spyglass + Gem Setting |
+| 18 | Archmage Wand | Epic | 7 · 1.75 | Laser, purple, range 100 | Arcane Wand + 2 Abyssal Plates + 2 diamond blocks |
+| 19 | Siege Crossbow | Epic | 12 · 0.8 | Bolts pierce every mob in line | Repeater + 2 Abyssal Plates + 2 diamond blocks |
+| 20 | Storm Bow | Epic | 9 · 1.0 | 15% chance of lightning where an arrow lands | Longbow + 2 Abyssal Plates + 1 lightning rod + 2 diamond blocks |
+| Blueprint | Skypiercer | Legendary | 12.5 · 1.15 | Longbow +25% and fast arrows (no slowness) + Recurve +15% + Storm 15% lightning · arrows never fall | Storm Bow + Legendary Core + 2 beacons + 2 netherite blocks |
+| Blueprint | Starfall Wand | Legendary | 8 · 2.0 | Laser, gold, range 200 | Archmage Wand + Legendary Core + 2 beacons + 2 netherite blocks |
+| Relic | Phoenix Bow | Legendary | 10 · 1.0 | Fire burst on landing: mobs within 3 blocks burn 4 s, no block damage | — |
+| Relic | Ghast Wand | Legendary | 8 · 1.5 | Laser, range 100; every 3rd shot also a ghast fireball, no block damage | — |
+| Fused | Sunfire | Legendary | 10 · 1.5 | Phoenix burst + Ghast fireball every 3rd shot | Phoenix Bow + Ghast Wand + 2 Legendary Cores + netherite blocks + beacons |
+
+Exact recipe grids are small decisions at build time.
+
+## Blueprint and Relic sources
+- **No Blueprint from Job Levels** (issue #797). Chosen by Claude (small, can be tuned): **Kingsblade** = Trial Chambers ominous vault (1.5%, Combat 20); **Skypiercer** = Pillager Outpost chests (3%, Archery 20); **Starfall Wand** = Legendary-tier Archery Quest (2%, Archery 20).
+- **Relics** (Job Level 25 gate, like every Relic): Wither Blade = Nether Fortress chests (1%); Warden's Fang = Ancient City chests (1%); Phoenix Bow = Bastion chests (1%); Ghast Wand = Nether Fortress chests (1%); each also from Legendary-tier Quests of its Job (2%).
+
+## XP (Claude's starting values, tuned with time)
+- Account Rate: Combat 1.0, Archery 1.0.
+- Base XP per kill: passive animals 0.5 · zombie, skeleton, spider, drowned, husk, stray 4 · creeper, big slime 5 · witch, blaze, pillager 6–8 · enderman, guardian, vindicator 10–12 · evoker 20 · ravager 30 · elder guardian 60 · warden 100 · wither 200 · ender dragon 300.
+- **Danger Level bonus: XP × (1 + 5% per Danger Level), no cap.**
+- Anti-farm: mobs from spawners and repeated kills in a small area give less. Mastery, Quests and Rune Caches follow the XP (Cache chance = XP × 0.05%).
+
+## Alfred's notes (source, 2026-12-20)
+
+Sword
+- Attack speed Rune (same as bows).
+- Damage Rune (like the bow: Rank 1 +20% damage, Capacity 1; Rank 2 +40%, Capacity 2…).
+- Smite, Bane of Arthropods and the like. Same scaling as the Damage Rune.
+- For bow and sword, damage is multiplicative: every source multiplies (+100% and +100% on 10 damage = 40). E.g. if damage buffs near the Allay and/or on the player are added.
+- Allay Rune: the Allay hits enemies around the player, using the weapon the Rune is installed on, so its effects too, and the weapon's cooldown applies. As if the player hit too.
+- Boomerang works on the sword!
+- Allay Rune that throws healing potions at its player when not at full health (cooldown 5 s - 4 - 3 - 2 max).
+- Bleed Rune (renamed Wither), Legendary: 50% of the damage the mob takes, over 10 s (5% per second). Also for bows. No Rank.
+- Rune that plants the bow or sword on the ground: bow = turret, sword = damage in the area. Both with the weapon's effects.
+- Maybe a line of daggers: hit ×2 faster but −50% damage?
+- Rune that makes a copy of the sword (with its effects) that orbits the player and hits hostile mobs it touches (once per 0.5 s per orbiting sword per mob). Rank = number of swords, evenly spaced. Maybe Uncommon.
+
+Bow
+- Attack speed Rune (same as swords).
+- Laser Rune: the projectile becomes a laser. No charge time: a cooldown, one click to shoot. A particle laser straight ahead. Epic. Rank = range 15 - 30 - 60 - 200 max. Goes through mobs.
+- Multishot: Rank = extra projectiles 1 - 2 - 3 - 4… no limit if possible. Rare probably. Shots go roughly in the same direction as the base projectile.
+- Damage Rune (same as sword). Damage is multiplicative.
+- Bow Multishot also works when Boomerang is on a tool or sword (otherwise Multishot can be installed but does nothing).
+- Allay Rune that shoots hostile mobs around it with the player's bow (same effects).
+- Maybe some magic bows that are lasers by default, looking like mage staffs?
+- Active Rune: arrow rain on an area; Rank = area size. Arrows use the weapon's Runes (Multishot more arrows, Damage more damage, laser = particles instead of arrows). The edge of the area is visible with particles.
+- Rune that plants the bow or sword on the ground (turret / area damage), with the weapon's effects.

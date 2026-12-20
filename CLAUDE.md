@@ -19,6 +19,7 @@ Then read **only what the task touches** (use `grep -n '^## ' <file>` to find th
 | Task touches | Read |
 |---|---|
 | Mining or Woodcutting content | `docs/jobs/<job>.md` |
+| Combat or Archery content (weapons, weapon Runes, kill XP) | `docs/jobs/combat-archery.md` |
 | Runes, Effects, Stacking, Loadouts, Capacity | `docs/design-decisions.md`: "Runes", "Capacity", "Items" |
 | Crafting, Components, Blueprints, Upgrades | `docs/design-decisions.md`: "Crafting", "Tools & armor" |
 | Quests, Caches, loot | `docs/design-decisions.md`: "Quests", "Rune Caches"; `docs/rewards.md` |
