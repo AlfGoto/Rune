@@ -5,11 +5,15 @@ Alfred (the owner) has ADHD: **answer first, then details. Simple English, short
 
 ## What to read (do not read everything)
 
-Always read, in this order:
-0. `docs/rework-1.1.md` (**the 1.1 rework in progress: when it disagrees with an older doc, it wins**).
-1. `CONTEXT.md` (glossary). Use its terms, never its _Avoid_ words.
-2. `docs/adr/` (short, 6 files). Dependency rule in ADR 0003: **Content → Gameplay → Foundations, nothing depends on Visuals.**
+**`@claude fix conflicts` (or any pure merge of `main`): read no docs.** Merge `main`, fix the conflicts, run `./gradlew test`, push.
+
+Otherwise, always read, in this order:
+0. `docs/rework-1.1.md` (**the 1.1 rework in progress: when it disagrees with an older doc, it wins**). Skip its "Facts found" section.
+1. `CONTEXT.md` (glossary): read its "_Avoid_" lines (`grep -n '_Avoid_' CONTEXT.md`), then only the sections for the terms your task uses. Use its terms, never its _Avoid_ words.
+2. `docs/adr/0003-code-architecture.md` and `docs/adr/0004-self-registering-modules.md`. Dependency rule: **Content → Gameplay → Foundations, nothing depends on Visuals.** The other ADRs are in the table below.
 3. **Before writing code:** `docs/architecture.md` (one table: what to use for each job). **Use those services, never write your own copy.**
+
+Never read `docs/history/` (archive) unless a doc points you to a D-number there.
 
 Then read **only what the task touches** (use `grep -n '^## ' <file>` to find the section, then read that section):
 
@@ -25,6 +29,8 @@ Then read **only what the task touches** (use `grep -n '^## ' <file>` to find th
 | Unlock Tree | `docs/design-decisions.md`: "Unlock Tree" |
 | Places | `docs/design-decisions.md`: "Places"; `docs/research/places.md` |
 | Wiki (`wiki/`) | `docs/adr/0005-generated-wiki.md`, `docs/wiki-design.md` |
+| Custom blocks | `docs/adr/0006-custom-blocks.md` |
+| Core systems overview, why a Paper plugin | `docs/adr/0002-core-systems.md`, `docs/adr/0001-paper-plugin-not-mod.md` |
 | Resource pack | `docs/research/resource-pack.md` |
 
 Real textures exist: check `src/main/resources/pack/assets/rune/items/` and use them. Never draw PNGs by hand (`tools/texture-gen/`).
