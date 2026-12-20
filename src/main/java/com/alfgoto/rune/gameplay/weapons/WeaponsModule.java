@@ -32,7 +32,8 @@ public final class WeaponsModule implements RuneModule {
         ShotWeapon shots = ctx.provide(ShotWeapon.class, new ShotWeapon(ctx.plugin()));
         ActiveEffects effects = ctx.get(ActiveEffects.class);
         ctx.listen(new BowShotListener(items, shots, effects));
-        ctx.listen(new WeaponDamageListener(effects));
+        WeaponCopies copies = ctx.provide(WeaponCopies.class, new WeaponCopies(items, effects));
+        ctx.listen(new WeaponDamageListener(effects, copies));
         dagger = new DaggerSpeed(ctx.plugin(), items, ctx.config().tools());
         Heartbeat heartbeat = ctx.get(Heartbeat.class);
         heartbeat.every(PERIOD_TICKS, (player, active) -> dagger.tick(player));

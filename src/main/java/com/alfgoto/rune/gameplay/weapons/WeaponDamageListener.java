@@ -16,12 +16,19 @@ public final class WeaponDamageListener implements Listener {
 
     private final ActiveEffects effects;
 
-    public WeaponDamageListener(ActiveEffects effects) {
+    private final WeaponCopies copies;
+
+    public WeaponDamageListener(ActiveEffects effects, WeaponCopies copies) {
         this.effects = effects;
+        this.copies = copies;
     }
 
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void onHit(EntityDamageByEntityEvent event) {
+        // A weapon copy hit already carries its own damage % (WeaponCopy.hitDamage): never multiply it twice.
+        if (copies.isCopyHit()) {
+            return;
+        }
         if (event.getDamager() instanceof Player player && event.getCause() == DamageCause.ENTITY_ATTACK) {
             event.setDamage(WeaponDamage.apply(event.getDamage(), effects.tool(player)));
         }
