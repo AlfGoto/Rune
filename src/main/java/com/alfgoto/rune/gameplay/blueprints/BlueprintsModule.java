@@ -9,8 +9,6 @@ import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.items.GiveSubcommand;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
-import com.alfgoto.rune.gameplay.jobs.JobProgress;
-import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.jobs.JobsModule;
 import com.alfgoto.rune.gameplay.runes.IndestructibleItems;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
@@ -19,18 +17,11 @@ import com.google.auto.service.AutoService;
 import java.util.Set;
 
 /**
- * Blueprints: using a Blueprint unlocks its Legendary recipe, and Milestone Blueprints are given on level-up.
+ * Blueprints: using a Blueprint unlocks its Legendary recipe,.
  * The item and the Blueprints themselves are registered by content ({@code CoreBlueprintsModule}).
  */
 @AutoService(RuneModule.class)
 public final class BlueprintsModule implements RuneModule {
-
-    /**
-     * Milestone Blueprints also given on join to players already past the level (docs/design-decisions.md). Empty
-     * since 1.1: the armor Blueprints that used it are removed (D6). Briseroc, Elder Axe and Horn of Plenty are never
-     * backfilled.
-     */
-    static final Set<String> BACKFILL_IDS = Set.of();
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
@@ -48,9 +39,5 @@ public final class BlueprintsModule implements RuneModule {
         ctx.get(IndestructibleItems.class).protect(stack -> blueprints.idOf(stack).isPresent());
         ctx.get(Triggers.class).addOffHandItem(stack -> blueprints.idOf(stack).isPresent());
         ctx.listen(new BlueprintListener(blueprints));
-        BlueprintMilestones milestones = new BlueprintMilestones(
-                blueprints, ctx.config().blueprints(), ctx.get(JobProgress.class), ctx.get(JobRegistry.class), BACKFILL_IDS);
-        ctx.get(JobProgress.class).addLevelListener(milestones);
-        ctx.listen(milestones);
     }
 }

@@ -61,12 +61,6 @@
   },
   "unlock": {
     "blueprint": "briseroc",
-    "milestones": [
-      {
-        "job": "mining",
-        "level": 22
-      }
-    ],
     "sources": [],
     "type": "blueprint"
   },

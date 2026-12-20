@@ -1,15 +1,3 @@
-blueprints:
-  # Blueprint given on Job Level up: Job id, then Job Level, then Blueprint id (= the id of the recipe it unlocks).
-  # A Blueprint that is not registered yet is skipped. Using the Blueprint unlocks the recipe for good.
-  milestones:
-    mining:
-      22: briseroc
-    excavation:
-      22: telluric_spade
-    woodcutting:
-      22: elder_axe
-    farming:
-      22: horn_of_plenty
 structure-loot:
   # Relics and Blueprints added to structure chests (docs/design-decisions.md, Relics). One entry per item:
   #   table: loot table key of the chest; item: Rune item id (a Relic) or blueprint: Blueprint id (not both)

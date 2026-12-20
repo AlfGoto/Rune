@@ -61,12 +61,6 @@
   },
   "unlock": {
     "blueprint": "horn_of_plenty",
-    "milestones": [
-      {
-        "job": "farming",
-        "level": 22
-      }
-    ],
     "sources": [],
     "type": "blueprint"
   },

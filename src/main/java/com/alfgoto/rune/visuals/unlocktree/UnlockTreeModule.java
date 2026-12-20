@@ -21,7 +21,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 
 /**
  * The Unlock Tree: Rune's tab in the advancement screen, one line per Job. Visuals only: it reads the Job,
- * recipe, Blueprint and Cache data, and nothing depends on it (ADR 0003). The registries are read one tick
+ * recipe and Cache data, and nothing depends on it (ADR 0003). The registries are read one tick
  * after enable, when every content module has filled them (ADR 0004).
  */
 @AutoService(RuneModule.class)

@@ -54,7 +54,7 @@ XP from level L to L+1 = `50 × L^1.3`.
 | 20 | ~20,000 | 8 h |
 | 25 | ~34,000 | 14 h |
 
-Job Levels give recipes, Blueprints and milestone Rune Caches — never passive stats.
+Job Levels give recipes and milestone Rune Caches — never passive stats.
 
 **Milestone Caches** (may be raised later): one at every level (D40). Levels that are not on the table give a Common Cache. Table levels (every 5th): Lvl 5 Common, 10 Uncommon, 15 Rare, 20 Rare, 25 Epic, 30 Epic, then Epic every 5 levels with a Legendary Cache every 25 levels (50, 75, 100…).
 
@@ -121,7 +121,7 @@ FUSED       Warden Pickaxe + Starbreaker ─► Worldheart (L)
 | 18 | Obsidian | Epic | diamond | 14 +3 | Nearly unbreakable · slow |
 | 20 | Tunneler | Epic | diamond | 14 −3 | Mines 3×3 · slower, more durability use |
 | 22 | Ender | Epic | diamond | 14 | Drops go to Ender Chest |
-| 22 (Blueprint) | Briseroc | Legendary | diamond | 18 | Keeps Unbreaking 95% (no slowness); 40% chance to triple ores; mines 20% faster; self-repairs in total darkness |
+| Blueprint (no source for now) | Briseroc | Legendary | diamond | 18 | Keeps Unbreaking 95% (no slowness); 40% chance to triple ores; mines 20% faster; self-repairs in total darkness |
 | Relic | Warden Pickaxe | Legendary | diamond | 18 | Pings a sonar by itself (no block to break) revealing all ores within 16 blocks |
 | Relic | Starbreaker (FR: Fendeur d'étoiles) | Legendary | diamond | 18 | Mines 5×5 with no speed loss |
 | Fused Relic | Worldheart (FR: Cœur du Monde) | Legendary | diamond | 18 | Mines 5×5 with no speed loss; every ore broken pings a 24-block sonar; right-click: pulls every revealed ore within 16 blocks straight into the inventory |
@@ -134,7 +134,7 @@ FUSED       Warden Pickaxe + Starbreaker ─► Worldheart (L)
 - Obsidian and Tunneler built (#77, 2026-11-28). Small decisions by Claude, starting values in config `traits.obsidian_pickaxe`, `traits.tunneler`: **Obsidian** = Unbreaking 95% (`unbreaking` Trait binding: 95% of durability use is spared; installed Unbreaking Runes stack, Rank 1 already reaches 100%) + 20% slower, Capacity +3, Harvest Tier diamond (speed and durability come from Epic: `tools.epic-speed`, `tools.epic-durability`). **Tunneler** = `tunneler` Trait flag + 20% slower, Capacity -3. Tunneler breaks the 3×3 square around the block, facing the side the player mined (`gameplay.veins.TunnelScan`; the side comes from the click, or the look direction if unseen), only pickaxe-mineable blocks, never bedrock, through `BlockBreaker`: every block gives full XP and a Cache roll and **wears the tool** (that is the "more durability use": up to 9 blocks per swing; Unbreaking applies per block). Names: Obsidian Pickaxe / Pioche d'obsidienne, Tunneler / Tunnelier. Recipes: Obsidian (Mining 18) grid `DPD` / `GIP` (D diamond block, P Abyssal Plate, G ghast tear, I Ironbound Pickaxe); Tunneler (Mining 20) grid `DKD` / `SRK` (D diamond block, K Deep Core, S sticky piston, R Redstone Pickaxe). Both consume the previous pickaxe, so Runes carry over.
 - Briseroc built (#78, 2026-11-28). Small decisions by Claude, starting values, can be tuned later (the Worldpick of the same ticket was removed in 1.1, D1):
   - **Briseroc** (Alfred's decision, it must not be weaker than the Obsidian Pickaxe it consumes) = four Traits (config `traits.briseroc`): `unbreaking` **95%** (same binding and value as Obsidian, `traits.obsidian_pickaxe.unbreaking_percent`, but **not** its 20% slowness); `triple_ores` **40% chance that all drops of an ore are tripled** (`gameplay.drops.TripleOresListener`; one roll per block, ores a player placed are left alone, stacks with Fortune, runs before Magnet; above 100% always triples, never more than x3); `efficiency` **+20% mining speed**, always on (`traits.briseroc.speed`); and `darkness_repair` (`gameplay.durability.DarknessRepair`): **2 durability points per second** while held in the main hand in total darkness (light level 0 at the eyes, sky light included, so deep caves or sealed rooms, not the surface at night). A Broken Briseroc is repaired too. Capacity 18. Recipe is the Blueprint one (Obsidian Pickaxe consumed); grid `NHN / BCB / _O_` (N netherite block, H heart of the sea, B beacon, C Legendary Core, O Obsidian Pickaxe).
-- Briseroc Blueprint: guaranteed at Mining Level 22 (config `blueprints.milestones`; the Blueprint is registered in `CoreBlueprintsModule`).
+- Briseroc Blueprint: **no source for now** (it was guaranteed at Mining Level 22 until #797). Only `/rune give blueprint briseroc`. Registered in `CoreBlueprintsModule`.
 - Mining Relics built (#79, 2026-11-28). Small decisions by Claude, starting values in config `traits.warden_pickaxe` and `structure-loot`, can be tuned later. Both are Legendary, diamond tier, Capacity 18, no recipe. Names: Warden Pickaxe / Pioche du Gardien, Starbreaker / Fendeur d'étoiles.
   - The Warden Pickaxe Trait text says "16 blocks" in the lang files (hardcoded). If `traits.warden_pickaxe.radius` changes, change the text too.
   - **Warden Pickaxe** = Trait `warden_sonar` (value = radius, 16, the most the sonar allows; `gameplay.detection.SonarPing`). Changed 2026-11-28 at Alfred's request: no block to break any more. It **pings by itself** every `interval-seconds` (10) while held in the main hand, and outlines every ore within the radius around the player (Block Reveal, aqua) for `seconds` (8). It stacks with Ore Sense (they only add outlines). Config: `traits.warden_pickaxe.radius`, `.interval-seconds`, `.seconds`. The "16 blocks" in the lang text is hardcoded: change it with the radius.
@@ -160,7 +160,7 @@ Every Component is a Mining recipe. **Unlock Mining Level (decided by Alfred, 20
 | Echo Lens | 2 | 4 echo shards + 1 amethyst shard + 1 tinted glass | Detection effects (scoped bow…) |
 | Deep Core | 16 (first use: Tunneler, 20) | 4 deepslate + 4 amethyst shards + 1 diamond | Epic Mining gear and armor, Alchemy |
 | Abyssal Plate | 12 (first use: Obsidian Pickaxe, 18) | 4 obsidian + 4 crying obsidian + 1 netherite scrap | Epic tools and armor of every Job |
-| Legendary Core | 20 (first use: the Lv 22 Blueprints) | 1 nether star + 1 dragon head + 1 netherite ingot + 4 diamond blocks + 2 echo shards | Every craftable Legendary, every Job |
+| Legendary Core | 20 (first use: the craftable Legendaries) | 1 nether star + 1 dragon head + 1 netherite ingot + 4 diamond blocks + 2 echo shards | Every craftable Legendary, every Job |
 
 ## Pickaxe recipes
 | Pickaxe | Recipe |

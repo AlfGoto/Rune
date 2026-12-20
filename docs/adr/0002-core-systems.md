@@ -18,7 +18,7 @@ Build four core systems. Content is defined with small Java builders and registe
    - Active Rune = Effect triggered by a right-click (air or block) from any Rune slot of the tool (no Active Slots), each Rune with its own cooldown.
    Effect parameters can vary per Rank: a base value plus a fixed step per Rank (amended 2026-11-14, was one value per Rank). Max Rank is optional; with none, the value grows with no limit. Max Rank is checked when ranking up, not at run time. There is no separate "skills" system: Runes are the skills.
 
-4. **Rewards** — One loot/reward system shared by Quest rewards, Rune Caches, Job Level milestones, and the loot that replaces enchanted books. It rolls tables of Runes, ingredients, Reroll Tokens, Blueprints, Job XP and Account XP.
+4. **Rewards** — One loot/reward system shared by Quest rewards, Rune Caches, Milestone Caches, and the loot that replaces enchanted books. It rolls tables of Runes, ingredients, Reroll Tokens, Blueprints, Job XP and Account XP.
 
 Example: adding a Rune.
 ```java

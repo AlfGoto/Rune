@@ -1080,11 +1080,6 @@
           "id": "dowsers_shovel",
           "kind": "recipe",
           "name": "Dowser's Shovel"
-        },
-        {
-          "id": "telluric_spade",
-          "kind": "blueprint",
-          "name": "Telluric Spade"
         }
       ]
     },

@@ -61,12 +61,6 @@
   },
   "unlock": {
     "blueprint": "elder_axe",
-    "milestones": [
-      {
-        "job": "woodcutting",
-        "level": 22
-      }
-    ],
     "sources": [],
     "type": "blueprint"
   },

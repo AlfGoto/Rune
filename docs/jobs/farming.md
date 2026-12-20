@@ -96,9 +96,9 @@ Like every craftable Legendary, Horn of Plenty keeps the bonuses of the Traits i
 | 12 | Cornucopia Hoe / Houe d'abondance | Rare | diamond | 10 | Pumpkins and melons drop extra |
 | 15 | Gourd Cleaver / Fendoir à courges *(an axe, see below)* | Rare | diamond | 10 | Gourd Vein: breaking a grown pumpkin or melon breaks the connected ones too |
 | 20 | Scythe / Faux | Epic | diamond | 14 −3 | Built-in Sweep 3×3 · slower, more durability use; sneaking harvests one block |
-| 22 (Blueprint) | Horn of Plenty / Corne d'abondance | Legendary | diamond | 18 | Keeps Cornucopia's extra drops + Unbreaking 95% (no slowness); 20% chance to double a harvest; +20% speed on hoe blocks and slow crops |
+| Blueprint (no source for now) | Horn of Plenty / Corne d'abondance | Legendary | diamond | 18 | Keeps Cornucopia's extra drops + Unbreaking 95% (no slowness); 20% chance to double a harvest; +20% speed on hoe blocks and slow crops |
 
-- Horn of Plenty Blueprint: guaranteed at Farming Level 22 (mirrors Briseroc and Elder Axe).
+- Horn of Plenty Blueprint: **no source for now** (it was guaranteed at Farming Level 22 until #797).
 - Horn of Plenty (built; config `traits.horn_of_plenty`: `unbreaking_percent` 95, `double_percent` 20, `speed` 20): keeps Cornucopia's `bountiful_gourds` (same `extra_percent`). `double_harvest` (stacks, above 100 gives several) doubles every drop of a Harvest: a crop at its last stage, or a grown fruit or stack plant the player did not place. Grid (Claude's, tunable): `NBN` / `LHB` / `G  ` (N = netherite block, B = beacon, L = Legendary Core, H = Cornucopia Hoe, G = enchanted golden apple).
 
 ### Gourd Cleaver (decided by Alfred, 2026-11-29; details proposed by Claude)

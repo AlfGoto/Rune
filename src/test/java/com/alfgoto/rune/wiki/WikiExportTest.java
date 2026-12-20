@@ -57,24 +57,14 @@ class WikiExportTest {
     }
 
     @Test
-    void miningLevel22UnlocksTheBriserocBlueprint() throws IOException {
+    void noJobUnlockIsABlueprint() throws IOException {
         JsonArray levels = json(WikiExport.render(WikiExport.defaultConfig()), "jobs/mining.json")
                 .getAsJsonArray("unlocks");
-
-        JsonObject level22 = null;
         for (var row : levels) {
-            if (row.getAsJsonObject().get("level").getAsInt() == 22) {
-                level22 = row.getAsJsonObject();
+            for (var unlock : row.getAsJsonObject().getAsJsonArray("unlocks")) {
+                assertFalse(unlock.getAsJsonObject().get("kind").getAsString().equals("blueprint"));
             }
         }
-        assertTrue(level22 != null, "no unlocks at level 22");
-        boolean found = false;
-        for (var unlock : level22.getAsJsonArray("unlocks")) {
-            JsonObject u = unlock.getAsJsonObject();
-            found |= u.get("kind").getAsString().equals("blueprint")
-                    && u.get("id").getAsString().equals("briseroc");
-        }
-        assertTrue(found, "Briseroc Blueprint missing at level 22");
     }
 
     @Test

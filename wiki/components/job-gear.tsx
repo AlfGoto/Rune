@@ -23,8 +23,7 @@ function unlockText(g: Gear) {
     return `${g.category === "fused_relic" ? "Fuse, " : ""}${jobName(u.job)} ${u.level}`;
   }
   if (u.type === "blueprint") {
-    const m = u.milestones[0];
-    return m ? `Blueprint (${jobName(m.job)} ${m.level})` : "Blueprint";
+    return "Blueprint";
   }
   return "Relic";
 }

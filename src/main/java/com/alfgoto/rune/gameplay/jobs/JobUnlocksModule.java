@@ -2,7 +2,6 @@ package com.alfgoto.rune.gameplay.jobs;
 
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
-import com.alfgoto.rune.gameplay.blueprints.Blueprints;
 import com.alfgoto.rune.gameplay.blueprints.BlueprintsModule;
 import com.alfgoto.rune.gameplay.caches.CacheDrops;
 import com.alfgoto.rune.gameplay.caches.CachesModule;
@@ -33,7 +32,6 @@ public final class JobUnlocksModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         RecipeBook recipes = ctx.get(RecipeBook.class);
-        Blueprints blueprints = ctx.get(Blueprints.class);
         ItemRegistry items = ctx.get(ItemRegistry.class);
         CacheDrops cacheDrops = ctx.get(CacheDrops.class);
         int maxLevel = ctx.config().unlockTreeMaxLevel();
@@ -42,8 +40,6 @@ public final class JobUnlocksModule implements RuneModule {
                 new JobUnlockSource(job -> JobUnlocks.build(
                         job,
                         recipes.all(),
-                        ctx.config().blueprints().milestones(),
-                        blueprints::find,
                         cacheDrops::milestone,
                         items::get,
                         maxLevel)));
