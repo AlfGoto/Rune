@@ -191,10 +191,23 @@ runes:
   laser:
     max-rank: 4
     cooldown-seconds: 1
+    # With Multishot: one beam per extra projectile, this many degrees apart per pair (very small = nearly parallel).
+    multishot-spread-degrees: 0.8
     range-1: 15
     range-2: 30
     range-3: 60
     range-4: 200
+  # Blade Orbit (sword-like weapons, Uncommon, passive): Rank = number of swords (Max Rank 8), evenly spaced on a
+  # circle of radius blocks, height blocks above the feet, turning degrees-per-tick. A sword hits a mob within
+  # hit-radius blocks, once per hit-interval-seconds per sword per mob. scale = size of the sword display.
+  blade_orbit:
+    max-rank: 8
+    radius: 2.0
+    height: 1.0
+    degrees-per-tick: 12
+    hit-radius: 1.0
+    hit-interval-seconds: 0.5
+    scale: 1.2
   # Turret (sword-like weapons, Rare, Active): the value is the Rank. It places a copy of the sword; it hits every
   # hostile mob within radius blocks at the sword's Attack Speed, for seconds-<rank> seconds (10 / 20 / 30 / 45 / 60).
   # The cooldown (recharge) starts when the turret ends. place-range = how far the player can look to place it.

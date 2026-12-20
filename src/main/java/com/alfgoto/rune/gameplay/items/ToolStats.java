@@ -62,6 +62,10 @@ public record ToolStats(
             List<Double> bolts = config.crossbowDamageByRarity();
             damage = bolts.get(Math.max(0, Math.min(bolts.size() - 1, item.rarity().ordinal() - 1)));
             attackSpeed = config.crossbowAttackSpeed();
+        } else if (kind == ToolKind.WAND) {
+            // A wand's laser hits for its damage (4 / 5 / 6 / 7 / 8 by Rarity); Attack Speed = shots per second.
+            damage = config.wandDamageByRarity().get(item.rarity().ordinal());
+            attackSpeed = config.wandAttackSpeedByRarity().get(item.rarity().ordinal());
         } else if (kind == ToolKind.AXE) {
             damage = config.axeDamage();
             attackSpeed = config.axeAttackSpeed();

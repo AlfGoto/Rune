@@ -905,5 +905,46 @@
   ],
   "name": "Archery",
   "status": "playable",
-  "unlocks": []
+  "unlocks": [
+    {
+      "level": 4,
+      "unlocks": [
+        {
+          "id": "apprentice_wand",
+          "kind": "recipe",
+          "name": "Apprentice Wand"
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "unlocks": [
+        {
+          "id": "adept_wand",
+          "kind": "recipe",
+          "name": "Adept Wand"
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "unlocks": [
+        {
+          "id": "arcane_wand",
+          "kind": "recipe",
+          "name": "Arcane Wand"
+        }
+      ]
+    },
+    {
+      "level": 18,
+      "unlocks": [
+        {
+          "id": "archmage_wand",
+          "kind": "recipe",
+          "name": "Archmage Wand"
+        }
+      ]
+    }
+  ]
 }

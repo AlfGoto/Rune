@@ -34,6 +34,10 @@
   },
   "usedBy": [
     {
+      "id": "adept_wand",
+      "name": "Adept Wand"
+    },
+    {
       "id": "bone_pickaxe",
       "name": "Bone Pickaxe"
     },

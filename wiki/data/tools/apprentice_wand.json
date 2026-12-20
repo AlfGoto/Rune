@@ -1,0 +1,59 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 131,
+  "harvestTier": "stone",
+  "id": "apprentice_wand",
+  "job": "archery",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Apprentice Wand",
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "amethyst_shard",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "blaze_rod",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "stick",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "  A",
+      " S ",
+      "B  "
+    ]
+  },
+  "runeSlots": 1,
+  "speed": 4,
+  "toolType": "wand",
+  "trait": {
+    "description": "Right-click fires a laser, range 15 blocks",
+    "id": "apprentice_wand",
+    "name": "Apprentice wand"
+  },
+  "unlock": {
+    "job": "archery",
+    "level": 4,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "adept_wand",
+      "name": "Adept Wand"
+    }
+  ]
+}
