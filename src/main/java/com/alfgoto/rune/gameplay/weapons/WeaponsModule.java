@@ -31,6 +31,7 @@ public final class WeaponsModule implements RuneModule {
         ItemRegistry items = ctx.get(ItemRegistry.class);
         ShotWeapon shots = ctx.provide(ShotWeapon.class, new ShotWeapon(ctx.plugin()));
         ActiveEffects effects = ctx.get(ActiveEffects.class);
+        ctx.provide(LaserShot.class, new LaserShot());
         ctx.listen(new BowShotListener(items, shots, effects));
         ctx.listen(new WeaponDamageListener(effects));
         dagger = new DaggerSpeed(ctx.plugin(), items, ctx.config().tools());

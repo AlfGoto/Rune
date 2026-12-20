@@ -172,6 +172,15 @@ runes:
   damage:
     base: 20
     per-rank: 20
+  # Laser (bow-like, Epic): the bow fires a beam instead of an arrow. Rank = range in blocks (range-<rank>).
+  # Damage = a full-draw arrow. Cooldown = cooldown-seconds divided by the Attack Speed multiplier.
+  laser:
+    max-rank: 4
+    cooldown-seconds: 1
+    range-1: 15
+    range-2: 30
+    range-3: 60
+    range-4: 200
   # Allay Medic (Allay Rune, player): when you are hurt, the Allay throws Instant Health I (2 hearts) at you.
   # Rank = cooldown: once every interval-seconds at Rank 1, then interval-step-seconds less each Rank (5 / 4 / 3 / 2 s).
   allay_medic:

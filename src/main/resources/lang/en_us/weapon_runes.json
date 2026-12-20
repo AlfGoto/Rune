@@ -1,4 +1,6 @@
 {
   "rune.item.attack_speed": "Rune of Attack Speed",
-  "rune.item.attack_speed.desc": "+{value}% weapon Attack Speed"
+  "rune.item.attack_speed.desc": "+{value}% weapon Attack Speed",
+  "rune.item.laser": "Laser",
+  "rune.item.laser.desc": "Beam through mobs, {range} blocks. {delay} s delay"
 }
