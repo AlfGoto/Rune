@@ -1,6 +1,6 @@
 # Combat and Archery — design (grilling with Alfred, 2026-12-20)
 
-Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits and the base stats (see "Base stats").** Build map: "Map: Combat & Archery".
+Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP").** Build map: "Map: Combat & Archery".
 
 ## Weapon families
 
@@ -151,6 +151,13 @@ Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos)
 - Base XP per kill: passive animals 0.5 · zombie, skeleton, spider, drowned, husk, stray 4 · creeper, big slime 5 · witch, blaze, pillager 6–8 · enderman, guardian, vindicator 10–12 · evoker 20 · ravager 30 · elder guardian 60 · warden 100 · wither 200 · ender dragon 300.
 - **Danger Level bonus: XP × (1 + 5% per Danger Level), no cap.**
 - Anti-farm: mobs from spawners and repeated kills in a small area give less. Mastery, Quests and Rune Caches follow the XP (Cache chance = XP × 0.05%).
+- **Built (kill XP):** Combat and Archery are registered (`content.jobs.CombatJobsModule`, Account Rate 1.0), so the Codex Jobs page shows them as playable. `gameplay.combat.KillXpListener` gives the XP on `EntityDeathEvent`. All numbers: `config/combat.yml` (`combat.kill-xp`).
+  - **Job:** the last hit decides. Hit by the player with a sword-like item (Rune sword, dagger, axe, or the vanilla wooden sword) → Combat. Hit by an arrow the player shot → Archery. Fists, tridents and other hits give nothing. Creative gives nothing.
+  - **XP:** base XP of the mob type × (1 + 0.05 × Danger Level at the mob) × spawner × repeat. A mob type not in the config gives 0. Small slimes and magma cubes (size under 3) give 0 (their splits would be a farm).
+  - **Spawner (small decision):** a mob from a spawner or a Trial Spawner gives **25%**. It is tagged on the mob when it spawns.
+  - **Repeat (small decision):** per player, kills within **8 blocks** in the last **60 s**. The first **4** are full, then each kill loses **15%**, down to **10%** (`KillFarmGuard`, memory only).
+  - **Extra mob types (small decision):** zombified piglin 4, magma cube 5, wither skeleton 8, ghast 8, plus passive animals cow, pig, sheep, chicken, rabbit at 0.5. Witch, blaze, pillager = 7; enderman, guardian, vindicator = 11.
+  - **Events:** a kill that gives XP fires `JobActionEvent.kill(…)` (with the kill spot and the weapon), so Rune Caches follow. Quests do not use kills yet. `QuestTracker.onJobAction` counts every `JobActionEvent` as a block action, so kill Quests (Hunt, Weapon, Variety, Distance) need their own `QuestAction` first.
 
 ## Alfred's notes (source, 2026-12-20)
 

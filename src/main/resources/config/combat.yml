@@ -1,0 +1,52 @@
+combat:
+  # Job XP for kills (docs/jobs/combat-archery.md, "XP"). The weapon decides the Job:
+  # sword-like -> Combat, arrow -> Archery. A mob type not listed gives no XP.
+  kill-xp:
+    # XP x (1 + danger-bonus x Danger Level), no cap
+    danger-bonus: 0.05
+    # A mob that came from a spawner (or a Trial Spawner) gives this share of its XP
+    spawner-multiplier: 0.25
+    # Repeated kills in a small area: the first free-kills kills in radius blocks within window-seconds
+    # give full XP, then each kill loses step of its XP, down to min-multiplier
+    repeat:
+      radius: 8
+      window-seconds: 60
+      free-kills: 4
+      step: 0.15
+      min-multiplier: 0.1
+    # Slimes and magma cubes smaller than this give nothing (the splits would be a farm)
+    slime-min-size: 3
+    mobs:
+      # Passive animals
+      COW: 0.5
+      PIG: 0.5
+      SHEEP: 0.5
+      CHICKEN: 0.5
+      RABBIT: 0.5
+      # Common hostile mobs
+      ZOMBIE: 4
+      SKELETON: 4
+      SPIDER: 4
+      CAVE_SPIDER: 4
+      DROWNED: 4
+      HUSK: 4
+      STRAY: 4
+      ZOMBIE_VILLAGER: 4
+      ZOMBIFIED_PIGLIN: 4
+      CREEPER: 5
+      SLIME: 5
+      MAGMA_CUBE: 5
+      WITCH: 7
+      BLAZE: 7
+      PILLAGER: 7
+      WITHER_SKELETON: 8
+      GHAST: 8
+      ENDERMAN: 11
+      GUARDIAN: 11
+      VINDICATOR: 11
+      EVOKER: 20
+      RAVAGER: 30
+      ELDER_GUARDIAN: 60
+      WARDEN: 100
+      WITHER: 200
+      ENDER_DRAGON: 300
