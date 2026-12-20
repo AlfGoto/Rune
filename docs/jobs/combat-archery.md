@@ -145,7 +145,7 @@ No Combat axes (the Woodcutting axes are the axes).
 | 20 | Phantom Dagger | Epic | 3.6 · 3.2 | Invisible 3 s after a kill (mobs lose track) | Shadow Dagger + 2 phantom membranes + Abyssal Plate + 2 diamond blocks |
 | Blueprint | Kingsblade | Legendary | 8 · 1.84 | Unbreaking 95% (no slowness) + 15% Attack Speed · ×1.5 damage against mobs under 30% health | Obsidian Blade + Legendary Core + 2 beacons + 2 netherite blocks |
 | Relic | Wither Blade | Legendary | 8 · 1.6 | Wither II 3 s on hit (the vanilla effect) | — |
-| Relic | Warden's Fang (dagger) | Legendary | 3.6 · 3.2 | +5% of the mob's max health per hit | — |
+| Relic | Warden's Fang (dagger) | Legendary | 3.6 · 3.2 | +5% of the mob's max health per full hit | — |
 | Fused | Oblivion | Legendary | 8 · 1.6 | Wither II on hit + 5% of max health per hit | Wither Blade + Warden's Fang + 2 Legendary Cores + netherite blocks + beacons |
 
 ## Archery weapons
