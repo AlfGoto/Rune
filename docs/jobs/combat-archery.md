@@ -9,7 +9,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
 | Sword-like | sword, dagger (×2 Attack Speed, 45% damage, faster move speed while held), axe (the Woodcutting axes: slower, more damage) | Combat |
 | Bow-like | bow, crossbow, wand (laser by default) | Archery |
 
-- **A Rune that fits one weapon of a family fits all of them.** Damage, Attack Speed, Wither, Turret and Multishot fit both families. Smite and Bane of Arthropods are sword-like only (for now).
+- **A Rune that fits one weapon of a family fits all of them.** Damage, Attack Speed, Wither and Turret fit both families. Smite and Bane of Arthropods are sword-like only (for now). Multishot is bow-like only.
 - Kill rule (unchanged): the weapon decides the Job. Sword-like kill → Combat, bow-like kill → Archery.
 - The vanilla bow and crossbow stay usable (the starting weapons, like the wooden pickaxe: no Capacity). The wooden sword too. The **shield stays vanilla**.
 
