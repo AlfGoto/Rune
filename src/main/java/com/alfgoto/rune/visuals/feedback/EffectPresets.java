@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
+import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Particle;
@@ -57,6 +58,7 @@ final class EffectPresets {
         presets.put("allay_guardian", EffectPresets::allayGuardian);
         presets.put("allay_medic", EffectPresets::allayMedic);
         presets.put("wither", EffectPresets::wither);
+        presets.put("laser", event -> laser(event, Color.fromRGB(0xFF, 0x55, 0xFF)));
         presets.put("ore_bloom", EffectPresets::oreBloom);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 1.0f));
         presets.put("harvest_moon", event -> harvest(event, 0.6f, 1.4f));
@@ -217,6 +219,26 @@ final class EffectPresets {
         for (var block : event.blocks()) {
             world.spawnParticle(Particle.WAX_OFF, block.getLocation().add(0.5, 0.5, 0.5), 10, 0.4, 0.4, 0.4, 0);
         }
+    }
+
+    /**
+     * A laser beam (Laser Rune, wands): dust in {@code colour} (the Rarity colour of the tooltip) from the player's
+     * eyes to the center. About 2 points per block, at most 400 points, so a 200-block beam stays cheap.
+     */
+    private static void laser(EffectUsedEvent event, Color colour) {
+        Location to = event.center();
+        World world = to.getWorld();
+        Location from = event.player().getEyeLocation().add(0, -0.15, 0);
+        var step = to.toVector().subtract(from.toVector());
+        int points = (int) Math.max(2, Math.min(400, step.length() * 2));
+        step.multiply(1.0 / points);
+        Particle.DustOptions dust = new Particle.DustOptions(colour, 1.0f);
+        Location at = from.clone();
+        for (int i = 0; i <= points; i++) {
+            world.spawnParticle(Particle.DUST, at, 1, 0, 0, 0, 0, dust);
+            at.add(step);
+        }
+        world.playSound(from, Sound.ENTITY_BLAZE_SHOOT, 0.6f, 2f);
     }
 
     /** Allay Guardian: a bright arc of sparks from the center (the Allay) to the hit mob, a crackle and a burst on it. */

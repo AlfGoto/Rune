@@ -22,7 +22,7 @@
   "rune.item.replant.desc": "Replants trees and crops using a sapling or seed you carry",
   "rune.item.tree_dash.desc": "Dash to the log you look at, {value} blocks. Cooldown {cooldown} s",
   "rune.item.treefeller.desc": "Fells a tree, up to {value} blocks",
-  "rune.item.boomerang.desc": "Throws your tool {value} blocks to break the first block it hits",
+  "rune.item.boomerang.desc": "Throws your tool {value} blocks: hits the first block or mob",
   "rune.item.harvest_wave.desc": "Harvests mature crops within {value} blocks. Cooldown {cooldown} s",
   "rune.item.bloom.desc": "Crops within {value} blocks grow +1 stage. Cooldown {cooldown} s",
   "rune.item.great_fell.desc": "Fells every tree within {value} blocks. Cooldown {cooldown} s",
