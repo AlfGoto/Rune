@@ -553,8 +553,9 @@ def reroll_icon():
 
 
 # ================================================================= font
-BACKGROUNDS = ['codex', 'runes', 'quests', 'jobs', 'reel'] + ['gear_%d' % n for n in range(1, GEAR_MAX_SLOTS + 1)] + ['codex_job']
+BACKGROUNDS = ['codex', 'runes', 'quests', 'jobs', 'reel'] + ['gear_%d' % n for n in range(1, GEAR_MAX_SLOTS + 1)] + ['codex_job', 'transmutation']
 BACKGROUND_DRAW = {'codex': codex, 'runes': runes, 'quests': quests, 'jobs': jobs, 'reel': reel, 'codex_job': codex_job,
+                   'transmutation': lambda: __import__('transmutation').background(),
                    **{'gear_%d' % n: gear(n) for n in range(1, GEAR_MAX_SLOTS + 1)}}
 BG_FIRST, NOTE_FIRST, ORB_FIRST, NAV_FIRST, CARD_FIRST, REROLL_CHAR = 0xE100, 0xE110, 0xE120, 0xE130, 0xE140, 0xE150
 GLOW_FIRST = 0xE160
@@ -617,6 +618,8 @@ def images():
         out.append(('reel_cache_' + t, big, CACHE_Y, chr(GLOW_FIRST + 8 + k)))
     for k, t in enumerate(TIERS):
         out.append(('gear_gem_' + t, title_gem(t), 6, chr(GEAR_FIRST + k)))
+    import transmutation
+    out.append(('transmutation_glow', transmutation.glow(), transmutation.GLOW_Y, chr(GLOW_FIRST + 13)))
     for k, job in enumerate(JOB_COLOURS):
         out.append(('codex_job_ribbon_' + job, ribbon(job), RIBBON_Y, chr(RIBBON_FIRST + k)))
     return out

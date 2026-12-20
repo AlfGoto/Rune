@@ -172,6 +172,15 @@ Validated canvas (the reference, match it pixel for pixel): https://claude.ai/ar
 - **Live text:** Job name (28, 8) · level small (28, 19) · XP bar fill (29, 28) width 117 · level tag centred in the plaque (x 16, y row+5) · row name (46, row+5) width 118.
 - **Recipe** (Alfred, 2026-12-19, #690): no drawn grid and no glyphs. Hover a row = the item's real tooltip + "Lv N · Click to see the recipe". Click = `RecipeView`, a vanilla crafting table window (`InventoryType.WORKBENCH`, a `Menu`, so every click is cancelled) with the real items; closing it reopens the Job page (`RecipeViewListener`). Clicking an ingredient that has a Rune recipe (`RecipeBook.forResult`, any Job Level) opens that recipe in a new `RecipeView` whose parent is the current one: the parents are the back stack, so Esc goes back one step. Such ingredients get the tooltip line "Click to see the recipe"; vanilla ingredients do nothing.
 
+## Transmutation menu (2026-12-20, design ticket #662)
+Validated canvas (the reference, match it pixel for pixel): https://claude.ai/artifact/NuVBK4jF9XAGCjMMYWFf95. Generator: `tools/texture-gen/v3/transmutation.py` (imports `menus.py`; registered in `BACKGROUNDS` and `images()`).
+- **Look:** an enchanting table room. Obsidian floor, red cloth with cyan corner diamonds, a floating open book, purple glyph streams from the 3 inputs into the book and from the book to the output.
+- **Background** `gui/menu/transmutation.png` (glyph `` of `rune:menus`), 176×222. **Live image** `gui/menu/transmutation_glow.png` (58×22, glyph ``) at (59, 87) when the 3 inputs are valid.
+- **Slots:** inputs **10, 20, 28** (cut out, amethyst sockets) · output **25** (cut out, gold ring) · Transmute button **39, 40, 41** (drawn plaque, 3 invisible items carry the click) · row 5 = hint plaque, live text only, no slot.
+- **Live text:** title centred at y 6 · button label centred in the plaque (y 95) · hint small text centred at y 114.
+- **Input:** click a Rune in the inventory → first empty input; click an input → the Rune goes back.
+- No baked words: text is live, in the player's language.
+
 ## Rarity icons (2026-11-23)
 One 7×7 gem per Rarity, in the Rarity's name colour, in the `rune:glyphs` font (`\ue000` Common … `\ue004` Legendary; bitmap height 8, ascent 7 like vanilla text). The shape grows with Rarity: Common pebble · Uncommon rhombus · Rare cut gem · Epic crystal cluster · Legendary crown. Generator: `tools/texture-gen/v3/icons.py`. In code: `Glyphs.rarity(rarity)` (always white, or the text colour tints it) and `Text.rarityLine(rarity)` = icon + space + name, used for the Rarity line of every item and the Quest Tier.
 
