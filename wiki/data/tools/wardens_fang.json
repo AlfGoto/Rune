@@ -15,7 +15,7 @@
   "speed": 12,
   "toolType": "dagger",
   "trait": {
-    "description": "Each hit deals 5% of the mob's max health",
+    "description": "Each full hit deals 5% of the mob's max health",
     "id": "wardens_fang",
     "name": "Wardens fang"
   },

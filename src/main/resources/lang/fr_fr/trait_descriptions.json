@@ -15,7 +15,7 @@
   "rune.trait.god_emperor_of_sand": "Clic droit : active la Forme de ver",
   "rune.trait.warden_pickaxe": "Sonar automatique, {radius} blocs",
   "rune.trait.wither_blade": "Wither II pendant {seconds} s à chaque coup",
-  "rune.trait.wardens_fang": "Chaque coup inflige {percent} % de la vie max du mob",
+  "rune.trait.wardens_fang": "Chaque coup plein inflige {percent} % de la vie max du mob",
   "rune.trait.starbreaker": "Mine un grand tunnel sans perte de vitesse",
   "rune.trait.tidecarver": "Sphère de {radius} blocs, sans lenteur sous l'eau",
   "rune.trait.flint_hatchet": "{fortune} % de bûche en plus, {slower} % plus lent",
