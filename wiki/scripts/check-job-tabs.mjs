@@ -1,4 +1,4 @@
-// After `next build`: every /jobs/<id>/<tab> link on a Job page must have a built page.
+// After `next build`: every /jobs/<id>/<tab> link and item link (gear, components, runes) on a Job page must have a built page.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 const dir = ".next/server/app/jobs";
@@ -7,6 +7,11 @@ let links = 0;
 for (const f of readdirSync(dir).filter((f) => f.endsWith(".html"))) {
   const id = f.slice(0, -5);
   const html = readFileSync(`${dir}/${f}`, "utf8");
+  // Unlock links to item pages (/gear, /components, /runes) must exist too.
+  for (const m of new Set([...html.matchAll(/href="\/((?:gear|components|runes)\/[a-z0-9_-]+)"/g)].map((m) => m[1]))) {
+    links++;
+    if (!existsSync(`.next/server/app/${m}.html`)) missing.push(`/${m} (from /jobs/${id})`);
+  }
   const tabs = new Set([...html.matchAll(new RegExp(`href="/jobs/${id}/([a-z_-]+)"`, "g"))].map((m) => m[1]));
   for (const tab of tabs) {
     links++;
