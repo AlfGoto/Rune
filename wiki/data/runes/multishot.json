@@ -1,0 +1,75 @@
+{
+  "fits": [
+    "bow_like"
+  ],
+  "id": "multishot",
+  "jobs": [],
+  "kind": "passive",
+  "name": "Rune of Multishot",
+  "ranks": [
+    {
+      "capacityCost": 3,
+      "description": "+1 extra projectile(s) per shot",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 4,
+      "description": "+2 extra projectile(s) per shot",
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 5,
+      "description": "+3 extra projectile(s) per shot",
+      "rank": 3,
+      "value": 3
+    },
+    {
+      "capacityCost": 6,
+      "description": "+4 extra projectile(s) per shot",
+      "rank": 4,
+      "value": 4
+    },
+    {
+      "capacityCost": 7,
+      "description": "+5 extra projectile(s) per shot",
+      "rank": 5,
+      "value": 5
+    },
+    {
+      "capacityCost": 8,
+      "description": "+6 extra projectile(s) per shot",
+      "rank": 6,
+      "value": 6
+    },
+    {
+      "capacityCost": 9,
+      "description": "+7 extra projectile(s) per shot",
+      "rank": 7,
+      "value": 7
+    },
+    {
+      "capacityCost": 10,
+      "description": "+8 extra projectile(s) per shot",
+      "rank": 8,
+      "value": 8
+    },
+    {
+      "capacityCost": 11,
+      "description": "+9 extra projectile(s) per shot",
+      "rank": 9,
+      "value": 9
+    },
+    {
+      "capacityCost": 12,
+      "description": "+10 extra projectile(s) per shot",
+      "rank": 10,
+      "value": 10
+    }
+  ],
+  "rarity": "rare",
+  "sources": {
+    "cacheRarity": "rare"
+  }
+}
