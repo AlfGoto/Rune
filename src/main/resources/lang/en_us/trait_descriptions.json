@@ -14,7 +14,7 @@
   "rune.trait.sandworm": "Tunnel of {length} blocks, {cooldown} s cooldown",
   "rune.trait.god_emperor_of_sand": "Right-click: toggles Worm Form",
   "rune.trait.warden_pickaxe": "Sonar by itself, {radius} blocks",
-  "rune.trait.wither_blade": "Wither II for {seconds} s on hit",
+  "rune.trait.wither_blade": "Each hit withers: {percent}% again over {seconds} s",
   "rune.trait.wardens_fang": "Each full hit deals {percent}% of the mob's max health",
   "rune.trait.starbreaker": "Mines a wide tunnel with no speed loss",
   "rune.trait.tidecarver": "Digs a {radius}-block sphere, no water slowdown",

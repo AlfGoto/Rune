@@ -1,21 +1,22 @@
 package com.alfgoto.rune.content.items;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ToolKind;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.weapons.Withering;
 import com.alfgoto.rune.text.Rarity;
 import java.util.List;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Zombie;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
-import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -67,12 +68,15 @@ class CombatRelicsTest {
     }
 
     @Test
-    void witherBladeWithersTheMobForThreeSecondsAtLevelTwo() {
+    void witherBladeWithersLikeTheWitherRuneAndNotWithTheVanillaEffect() {
         Zombie zombie = zombieHitBy("wither_blade");
-        PotionEffect wither = zombie.getPotionEffect(PotionEffectType.WITHER);
-        assertNotNull(wither);
-        assertEquals(60, wither.getDuration());
-        assertEquals(1, wither.getAmplifier());
+        assertEquals(null, zombie.getPotionEffect(PotionEffectType.WITHER));
+        double percent = Stacking.total(
+                Withering.WITHER, plugin.context().get(ActiveEffects.class).tool(player));
+        assertEquals(50.0, percent, 1.0E-9);
+        double before = zombie.getHealth();
+        server.getScheduler().performTicks(20);
+        assertTrue(zombie.getHealth() < before);
     }
 
     @Test

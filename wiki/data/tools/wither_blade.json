@@ -15,7 +15,7 @@
   "speed": 12,
   "toolType": "sword",
   "trait": {
-    "description": "Wither II for 3 s on hit",
+    "description": "Each hit withers: 50% again over 10 s",
     "id": "wither_blade",
     "name": "Wither blade"
   },
