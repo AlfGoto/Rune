@@ -137,12 +137,9 @@ class BowLikeWeaponsTest {
     }
 
     @Test
-    void aShotArrowKnowsItsWeapon() {
+    void aShotArrowKnowsItsDamage() {
         Skeleton player = shooter();
-        ItemStack weapon = items.create(items.get("test_bow"), 1);
-        Arrow arrow = shoot(player, weapon, 1.0f);
-        ItemStack remembered = shots.weaponOf(arrow).orElseThrow();
-        assertEquals("test_bow", items.of(remembered).orElseThrow().id());
+        Arrow arrow = shoot(player, items.create(items.get("test_bow"), 1), 1.0f);
         assertEquals(6.0, shots.damageOf(arrow).orElseThrow());
     }
 
@@ -150,7 +147,6 @@ class BowLikeWeaponsTest {
     void aVanillaBowIsLeftAlone() {
         Skeleton player = shooter();
         Arrow arrow = shoot(player, new ItemStack(Material.BOW), 1.0f);
-        assertTrue(shots.weaponOf(arrow).isEmpty());
         assertTrue(shots.damageOf(arrow).isEmpty());
         assertEquals(9.0, hit(arrow, player, 9.0));
     }

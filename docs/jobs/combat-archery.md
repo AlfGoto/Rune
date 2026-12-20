@@ -63,9 +63,9 @@ Shared code first, then features. The weapon foundations (families, base stats, 
 - **Built (bow-like weapons):** `ToolKind.BOW` and `ToolKind.CROSSBOW` (vanilla bow and crossbow bases). The **`BOW_LIKE` Fit** fits both (wand later). Damage (full draw) and Attack Speed are in `config/tools.yml` (`bow-damage-by-rarity` 6 / 7 / 8 / 9 / 10, `crossbow-damage-by-rarity` 10 / 11 / 12 for Uncommon / Rare / Epic, `bow-attack-speed` 1.0, `crossbow-attack-speed` 0.8). They match the vanilla draw and reload times, so no timing is changed. Attack Speed is stored but not applied until a Rune uses it. A crossbow always shoots at full force (its arrow damage is the full bolt damage).
   - A Rune bow keeps vanilla shooting. Only the item durability is set (no melee attributes, no mining rules).
   - **Arrow damage (small decision):** flat, not vanilla's random crit roll. A shot hits for weapon damage × draw (half draw = half damage). A crossbow always shoots at full force. It is set at `EntityDamageByEntityEvent` LOW priority, so later damage Runes multiply it.
-  - **The arrow remembers its weapon:** `gameplay.weapons.ShotWeapon` stores a copy of the weapon (so its Runes) and the damage on the arrow itself. Turret, Arrow Rain and the Allay Marksman call `remember(…)` for their own arrows.
+  - **The arrow remembers its damage:** `gameplay.weapons.ShotWeapon` stores the damage on the arrow itself. The weapon copy (so its Runes) is added by Turret, the first Rune that needs it (see the build note).
   - A crossbow below Uncommon uses the Uncommon bolt damage, above Epic the Epic one (no such crossbow is planned).
-  - Hidden test items: `test_bow` (Common), `test_crossbow` (Uncommon), vanilla models until the textures are in the pack.
+  - Hidden test items: `test_bow` (Common), `test_crossbow` (Uncommon), `test_bow` uses the `hunters_bow` model; `test_crossbow` keeps the vanilla model until its texture is in the pack.
   - The vanilla bow and crossbow are not touched (no Rune data on the arrow, vanilla damage).
 - Arrow damage (full draw) by Rarity 6 / 7 / 8 / 9 / 10. Crossbow bolts 10 / 11 / 12 (Uncommon / Rare / Epic). Wand laser 4 / 5 / 6 / 7 / 8, range 15 / 30 / 60 / 100 / 200.
 

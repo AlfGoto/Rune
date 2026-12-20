@@ -13,7 +13,7 @@ import org.bukkit.event.entity.EntityShootBowEvent;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Rune bows and crossbows (docs/jobs/combat-archery.md, "Base stats"): an arrow they shoot remembers its weapon and
+ * Rune bows and crossbows (docs/jobs/combat-archery.md, "Base stats"): an arrow they shoot remembers its damage and
  * hits for the weapon's damage times the draw (a full draw = the full damage). A vanilla bow or crossbow is left alone.
  */
 public final class BowShotListener implements Listener {
@@ -38,7 +38,7 @@ public final class BowShotListener implements Listener {
         }
         // A partial draw hits for a share of the full damage; a crossbow always shoots at full force.
         double force = stats.get().kind() == ToolKind.CROSSBOW ? 1.0 : Math.max(0, Math.min(1, event.getForce()));
-        shots.remember(arrow, weapon, stats.get().damage() * force);
+        shots.remember(arrow, stats.get().damage() * force);
     }
 
     /** LOW: later damage changes (Runes) multiply this base. */
