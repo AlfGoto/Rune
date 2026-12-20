@@ -177,8 +177,8 @@ runes:
   multishot:
     base: 1
     per-rank: 1
-    spread-degrees: 4
-    pitch-jitter-degrees: 1.5
+    spread-degrees: 2.4
+    pitch-jitter-degrees: 0.9
   # Turret (sword-like weapons, Rare, Active): the value is the Rank. It places a copy of the sword; it hits every
   # hostile mob within radius blocks at the sword's Attack Speed, for seconds-<rank> seconds (10 / 20 / 30 / 45 / 60).
   # The cooldown (recharge) starts when the turret ends. place-range = how far the player can look to place it.

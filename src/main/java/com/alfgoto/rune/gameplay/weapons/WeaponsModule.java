@@ -36,8 +36,8 @@ public final class WeaponsModule implements RuneModule {
         WeaponCopies copies = ctx.provide(WeaponCopies.class, new WeaponCopies(items, effects));
         ctx.get(BrokenToolListener.class).ignoreAttackWhen(copies::isCopyHit);
         ctx.listen(new WeaponDamageListener(effects, copies));
-        double spread = ctx.config().runeNumber(Multishot.EFFECT, "spread-degrees").orElse(4);
-        double jitter = ctx.config().runeNumber(Multishot.EFFECT, "pitch-jitter-degrees").orElse(1.5);
+        double spread = ctx.config().runeNumber(Multishot.EFFECT, "spread-degrees").orElse(2.4);
+        double jitter = ctx.config().runeNumber(Multishot.EFFECT, "pitch-jitter-degrees").orElse(0.9);
         ctx.listen(new MultishotListener(items, effects, spread, jitter));
         dagger = new DaggerSpeed(ctx.plugin(), items, ctx.config().tools());
         Heartbeat heartbeat = ctx.get(Heartbeat.class);
