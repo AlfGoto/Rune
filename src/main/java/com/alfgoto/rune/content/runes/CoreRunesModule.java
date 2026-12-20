@@ -41,7 +41,7 @@ public final class CoreRunesModule implements RuneModule {
                 .values(RankValues.of(1, 1, 3))
                 .cooldown(RankValues.of(10, -2, 3))
                 .rarity(Rarity.RARE)
-                .fits(Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL))
+                .fits(Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL, Fit.BOW_LIKE))
                 .active(() -> Effect.builder("test_active_rune", EffectTriggers.CLICK).does(EffectAction.nothing()))
                 .register();
 
