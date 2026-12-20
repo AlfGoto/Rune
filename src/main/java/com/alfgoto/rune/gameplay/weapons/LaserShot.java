@@ -8,6 +8,7 @@ import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
+import org.bukkit.entity.Allay;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.util.BoundingBox;
@@ -42,7 +43,7 @@ public final class LaserShot {
         Vector end = start.clone().add(direction.clone().multiply(length));
 
         List<Mob> mobs = new ArrayList<>(world.getNearbyEntities(
-                        BoundingBox.of(start, end).expand(SEARCH_MARGIN), entity -> entity instanceof Mob)
+                        BoundingBox.of(start, end).expand(SEARCH_MARGIN), entity -> entity instanceof Mob && !(entity instanceof Allay))
                 .stream()
                 .map(entity -> (Mob) entity)
                 .toList());
