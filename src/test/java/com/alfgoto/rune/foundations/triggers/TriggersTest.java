@@ -155,6 +155,32 @@ class TriggersTest {
     }
 
     @Test
+    void bowFiresOnlyOnSneakRightClick() {
+        for (Material bow : List.of(Material.BOW, Material.CROSSBOW)) {
+            clicks.clear();
+            player.getInventory().setItemInMainHand(new ItemStack(bow));
+            player.setSneaking(false);
+            interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.HAND, null);
+            assertTrue(clicks.isEmpty(), "plain right-click draws the " + bow);
+            server.getScheduler().performOneTick();
+            player.setSneaking(true);
+            interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.HAND, null);
+            assertEquals(1, clicks.size(), "sneak + right-click fires on the " + bow);
+            server.getScheduler().performOneTick();
+        }
+    }
+
+    @Test
+    void bowClickOnABlockIsNeverCancelled() {
+        player.getInventory().setItemInMainHand(new ItemStack(Material.BOW));
+        triggers.addClickUse((p, tool) -> true);
+        player.setSneaking(true);
+        PlayerInteractEvent event = interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
+        assertEquals(Event.Result.DEFAULT, event.useItemInHand());
+        assertEquals(1, clicks.size());
+    }
+
+    @Test
     void blockClickIsCancelledOnlyWhenTheToolHasSomethingToFire() {
         player.getInventory().setItemInMainHand(new ItemStack(Material.WOODEN_AXE));
         PlayerInteractEvent plain = interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
