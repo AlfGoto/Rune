@@ -163,6 +163,15 @@ runes:
     interval-ticks: 30
     radius: 10
     damage: 12
+  # Allay Medic (Allay Rune, player): when you are hurt, the Allay throws Instant Health I (2 hearts) at you.
+  # Rank = cooldown: once every interval-seconds at Rank 1, then interval-step-seconds less each Rank (5 / 4 / 3 / 2 s).
+  allay_medic:
+    base: 1
+    per-rank: 1
+    max-rank: 4
+    interval-seconds: 5
+    interval-step-seconds: 1
+    min-interval-seconds: 2
   # Veinminer: the most blocks one mining breaks (the first included). Rank 1 = base, then times ratio each
   # Rank: 8 / 16 / 32.
   veinminer:

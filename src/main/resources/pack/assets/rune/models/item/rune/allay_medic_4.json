@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "rune:item/rune/base/allay_epic",
+    "layer0": "rune:item/rune/base/allay_rare",
     "layer1": "rune:item/rune/logo/allay_medic",
     "layer2": "rune:item/rune/rank/4_max"
   }
