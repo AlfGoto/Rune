@@ -1,5 +1,7 @@
 {
   "rune.item.damage.desc": "L'arme inflige {value} % de dégâts en plus",
+  "rune.item.smite.desc": "L'arme inflige {value} % de dégâts en plus aux morts-vivants",
+  "rune.item.bane_of_arthropods.desc": "L'arme inflige {value} % de dégâts en plus aux arthropodes",
   "rune.item.unbreaking.desc": "Use {value} % de durabilité en moins",
   "rune.item.mending.desc": "L'XP ramassée répare cet objet : {value} durabilité par XP",
   "rune.item.renewal.desc": "Répare {value} durabilité toutes les {seconds} s",
