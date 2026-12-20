@@ -13,6 +13,7 @@ and appends any missing line to src/main/resources/pack/files.txt.
     python3 tools/texture-gen/export_all.py blocks       # only the Custom Blocks (v3/blocks.py)
     python3 tools/texture-gen/export_all.py armor        # only the armor lines (v3/bulwark.py, gale.py, storm.py, verdant.py)
     python3 tools/texture-gen/export_all.py weapons      # only the swords and bows (v3/weapons.py) and the Runes (v3/runes.py)
+    python3 tools/texture-gen/export_all.py wands        # only the wands (v3/wands.py, no vanilla assets needed)
 """
 import json, os, sys
 
@@ -21,9 +22,10 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'v3'))
 import blueprints  # noqa: E402  (v3, needs no vanilla assets)
 import bulwark, gale, storm, verdant  # noqa: E402  (v3 armor lines, need no vanilla assets)
+import wands  # noqa: E402  (v3 wands, need no vanilla assets)
 if sys.argv[1:] == ['weapons']:
     import weapons, runes, caches  # noqa: E402  (v3, vanilla 26.1 item textures as templates)
-elif sys.argv[1:] not in (['blueprints'], ['blocks'], ['armor']):
+elif sys.argv[1:] not in (['blueprints'], ['blocks'], ['armor'], ['wands']):
     import weapons  # noqa: E402  (v3 swords and bows)
     import gui  # noqa: E402  (v2 kit/pix: menus)
     import tools, components, finds, items, runes, caches, icons, menus, relic_animations, god_emperor  # noqa: E402  (v3)
@@ -251,6 +253,14 @@ def weapon_files():
     return out
 
 
+def wand_files():
+    """Combat & Archery wands (v3 wands.py): one handheld frame each (a wand fires a laser, no pull frames)."""
+    out = []
+    for key, _name, _rarity, _colour, draw, _desc in wands.WANDS:
+        out += item_files(key, draw().image(), 'minecraft:item/handheld')
+    return out
+
+
 ARMOR_LINES = {'bulwark': bulwark, 'gale': gale, 'storm': storm, 'verdant': verdant}
 
 
@@ -302,6 +312,12 @@ def main():
         lines = weapon_files() + rune_files()
         print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
         return
+    if sys.argv[1:] == ['wands']:   # only the wands (no vanilla assets needed)
+        for d in ('textures/item', 'items', 'models/item'):
+            os.makedirs(os.path.join(PACK, d), exist_ok=True)
+        lines = wand_files()
+        print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
+        return
     if sys.argv[1:] == ['blocks']:   # only the Custom Blocks
         lines = block_files()
         print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
@@ -323,6 +339,7 @@ def main():
     lines += save_frames(god_emperor.frames(), 'item/' + god_emperor.FILE, god_emperor.FRAMETIME, interpolate=False)
     # Combat & Archery swords and bows (v3 weapons.py)
     lines += weapon_files()
+    lines += wand_files()
     # components (generated)
     for key, (disp, rows, k) in components.COMPONENTS.items():
         lines += item_files(key, components.Pix().grid(rows, k).im, 'minecraft:item/generated')
