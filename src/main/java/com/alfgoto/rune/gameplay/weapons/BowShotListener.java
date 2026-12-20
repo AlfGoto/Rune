@@ -43,6 +43,7 @@ public final class BowShotListener implements Listener {
         // A partial draw hits for a share of the full damage; a crossbow always shoots at full force.
         double force = stats.get().kind() == ToolKind.CROSSBOW ? 1.0 : Math.max(0, Math.min(1, event.getForce()));
         double damage = stats.get().damage() * force;
+        // Main-hand weapon only, same as melee (a bow shot from the offhand gets no Damage bonus).
         // The arrow carries the damage % of the weapon that shot it, so swapping weapons mid-flight changes nothing.
         if (event.getEntity() instanceof Player shooter) {
             damage = WeaponDamage.apply(damage, effects.tool(shooter));
