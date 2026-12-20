@@ -21,7 +21,7 @@ public final class WeaponCopies {
 
     private final ItemRegistry items;
     private final ActiveEffects effects;
-    private boolean hitting;
+    private WeaponCopy hitting;
 
     public WeaponCopies(ItemRegistry items, ActiveEffects effects) {
         this.items = items;
@@ -39,17 +39,23 @@ public final class WeaponCopies {
 
     /** Makes the copy hit {@code target} as {@code owner}, with the damage of the weapon and its effects. */
     public void hit(WeaponCopy copy, Player owner, LivingEntity target) {
-        hitting = true;
+        WeaponCopy before = hitting;
+        hitting = copy;
         try {
             target.damage(copy.hitDamage(), owner);
         } finally {
-            hitting = false;
+            hitting = before;
         }
     }
 
     /** True while {@link #hit} runs: that damage already has its damage %. */
     public boolean isCopyHit() {
-        return hitting;
+        return hitting != null;
+    }
+
+    /** The weapon of the copy hitting right now (a kill inside {@link #hit} is a kill by this weapon), or null. */
+    public ItemStack hittingWeapon() {
+        return hitting == null ? null : hitting.weapon();
     }
 
     private static boolean isSwordLike(ToolStats stats) {

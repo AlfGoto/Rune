@@ -9,6 +9,8 @@ import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.jobs.JobsModule;
+import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
+import com.alfgoto.rune.gameplay.weapons.WeaponsModule;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 
@@ -18,19 +20,21 @@ public final class CombatXpModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(JobsModule.class, DangerModule.class, ItemsModule.class);
+        return Set.of(JobsModule.class, DangerModule.class, ItemsModule.class, WeaponsModule.class);
     }
 
     @Override
     public void enable(RuneContext ctx) {
         KillXpSettings settings = KillXpSettings.read(ctx.plugin().getConfig());
         DangerLevel danger = ctx.get(DangerLevel.class);
+        WeaponCopies copies = ctx.get(WeaponCopies.class);
         ctx.listen(new KillXpListener(
                 ctx.plugin(),
                 settings,
                 location -> danger.at(location).total(),
                 KillXpListener.swordLike(ctx.get(ItemRegistry.class)),
                 ctx.get(JobRegistry.class),
-                ctx.get(JobProgress.class)));
+                ctx.get(JobProgress.class),
+                copies::hittingWeapon));
     }
 }
