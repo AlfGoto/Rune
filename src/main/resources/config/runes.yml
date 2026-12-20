@@ -172,6 +172,13 @@ runes:
   damage:
     base: 20
     per-rank: 20
+  # Multishot (bow-like weapons): +1 extra projectile per Rank, no Max Rank. The extra shots fan out around the base
+  # shot: spread-degrees = sideways step per pair of shots, pitch-jitter-degrees = random up / down wobble.
+  multishot:
+    base: 1
+    per-rank: 1
+    spread-degrees: 4
+    pitch-jitter-degrees: 1.5
   # Allay Medic (Allay Rune, player): when you are hurt, the Allay throws Instant Health I (2 hearts) at you.
   # Rank = cooldown: once every interval-seconds at Rank 1, then interval-step-seconds less each Rank (5 / 4 / 3 / 2 s).
   allay_medic:

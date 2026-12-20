@@ -1,4 +1,6 @@
 {
   "rune.item.attack_speed": "Rune of Attack Speed",
-  "rune.item.attack_speed.desc": "+{value}% weapon Attack Speed"
+  "rune.item.attack_speed.desc": "+{value}% weapon Attack Speed",
+  "rune.item.multishot": "Rune of Multishot",
+  "rune.item.multishot.desc": "+{value} extra projectile(s) per shot"
 }
