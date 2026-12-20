@@ -25,7 +25,7 @@ import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 
 /**
- * Allay Medic (docs/jobs/combat-archery.md, Q18/Q32), Epic, player. When the player is not at full health and the
+ * Allay Medic (docs/jobs/combat-archery.md, Q18/Q32), Rare, player. When the player is not at full health and the
  * Rank's cooldown is over, the Allay throws Instant Health I at them (2 hearts). Rank = cooldown (5 / 4 / 3 / 2 s).
  * The throw is shown by the {@code allay_medic} preset; the heal is the vanilla Instant Health I effect on the
  * player only (never other mobs or players). Numbers: config {@code runes.allay_medic}.
@@ -51,7 +51,7 @@ public final class AllayMedicModule implements RuneModule {
         var min = config.runeNumber(ID, "min-interval-seconds");
         var registered = RuneSpec.configured(ctx, ID)
                 .model(ID)
-                .rarity(Rarity.EPIC)
+                .rarity(Rarity.RARE)
                 .fits(Set.of(Fit.PLAYER))
                 .look(RuneLook.ALLAY)
                 .require("interval-seconds", "interval-step-seconds", "min-interval-seconds")

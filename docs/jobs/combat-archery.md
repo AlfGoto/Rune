@@ -27,7 +27,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
 - **Q19/Q32. Allay Marksman** (bow-like weapons): the Allay shoots with that weapon and its effects, whenever its own copy of the bow is fully drawn (or its laser cooldown is ready).
 - **Q45. Combat Allay target:** Allay Squire and Allay Marksman go for the **hostile mob nearest to the player**.
 - **Allay Squire and Allay Marksman: Epic, no Rank** (chosen with the textures, validated by Alfred 2026-12-20).
-- **Q18/Q32. Allay Medic** ***(built)*** (player, Epic): throws **Instant Health I** at its player when not at full health. Cooldown **5 / 4 / 3 / 2 s** by Rank, Max Rank 4.
+- **Q18/Q32. Allay Medic** ***(built)*** (player, Rare): throws **Instant Health I** at its player when not at full health. Cooldown **5 / 4 / 3 / 2 s** by Rank, Max Rank 4.
   - Built: a 4-tick `Heartbeat` beat checks health and the `CooldownService` key `allay_medic`. It needs the Allay present.
   - The heal is the vanilla Instant Health I effect on the player only (2 hearts). The "throw" is a particle arc (`allay_medic` preset), not a real potion entity, so it never heals mobs or other players.
   - The Allay holds a splash potion. Config `runes.allay_medic`.
