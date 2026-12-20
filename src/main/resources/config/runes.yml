@@ -172,6 +172,13 @@ runes:
   damage:
     base: 20
     per-rank: 20
+  # Multishot (bow-like weapons): +1 extra projectile per Rank, no Max Rank. The extra shots fan out around the base
+  # shot: spread-degrees = sideways step per pair of shots, pitch-jitter-degrees = random up / down wobble.
+  multishot:
+    base: 1
+    per-rank: 1
+    spread-degrees: 2.4
+    pitch-jitter-degrees: 0.9
   # Laser (bow-like, Epic): the bow fires a beam instead of an arrow. Rank = range in blocks (range-<rank>).
   # Damage = a full-draw arrow. Cooldown = cooldown-seconds divided by the Attack Speed multiplier.
   laser:
