@@ -41,7 +41,6 @@ public final class CombatRelicsModule implements RuneModule {
         items.register(RuneItem.tool("wither_blade", Rarity.LEGENDARY, ToolKind.SWORD, "wither_blade",
                 ToolSpec.DEFAULT.withTrait("wither_blade", 0,
                                 TraitBinding.always(CombatRelicsListener.WITHER_SECONDS, seconds))
-                        .described("level", level)
                         .described("seconds", seconds)));
         items.register(RuneItem.tool("wardens_fang", Rarity.LEGENDARY, ToolKind.DAGGER, "wardens_fang",
                 ToolSpec.DEFAULT.withTrait("wardens_fang", 0,

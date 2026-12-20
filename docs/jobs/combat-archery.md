@@ -173,7 +173,7 @@ Exact recipe grids are small decisions at build time.
 
 **Built (Combat Relics: Wither Blade, Warden's Fang):** `content.items.CombatRelicsModule` + `CombatRelicsListener`. Legendary, no recipe, base stats from the Legendary sword (8 · 1.6) and dagger (3.6 · 3.2). Numbers in `config/traits.yml` (`wither_blade`, `wardens_fang`).
 - **Wither Blade:** a melee hit on a mob gives the vanilla Wither effect, level 2, 3 s (`seconds`, `level`).
-- **Warden's Fang:** a melee hit on a mob deals extra damage of 5% of its max health (`max_health_percent`). Small decisions: added after the damage % Runes (never multiplied), scaled by the attack cooldown (spam clicks give nothing), mobs only (never players).
+- **Warden's Fang:** a melee hit on a mob deals extra damage of 5% of its max health (`max_health_percent`). Small decisions: added after the damage % Runes at HIGHEST priority, so Storm and Gale never multiply it, scaled by the attack cooldown (spam clicks give nothing), mobs only (never players).
 - Item definitions use a vanilla netherite sword model until the Relic textures are drawn (batch 2).
 - Not built yet: the fused Oblivion (needs the recipe), Phoenix Bow and Ghast Wand.
 

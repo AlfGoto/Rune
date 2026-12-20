@@ -87,7 +87,7 @@ traits:
     speed: 20
     repair_per_second: 2
   # Combat Relics (docs/jobs/combat-archery.md). Wither Blade: vanilla Wither at level (2 = Wither II) for seconds
-  # on every hit. Warden's Fang: each hit deals max_health_percent % of the mob's max health as extra damage.
+  # on every hit (the lang text says "Wither II": keep it in sync with level). Warden's Fang: each hit deals max_health_percent % of the mob's max health as extra damage.
   wither_blade:
     seconds: 3
     level: 2
