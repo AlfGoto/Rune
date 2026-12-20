@@ -1,6 +1,6 @@
 # Combat and Archery — design (grilling with Alfred, 2026-12-20)
 
-Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done, nothing built yet.** Build map: "Map: Combat & Archery".
+Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the sword-like Fit and the base stats (see "Base stats").** Build map: "Map: Combat & Archery".
 
 ## Weapon families
 
@@ -53,6 +53,10 @@ Shared code first, then features. The weapon foundations (families, base stats, 
 - Sword damage follows vanilla by tier: Common = stone 5, Uncommon = iron 6, Rare = diamond 7, Epic and Legendary = netherite 8. Durability like tools (`tools.durability-by-tier`, Epic/Legendary 2,031).
 - Dagger damage = sword damage × 0.45. A dagger in the main hand: **+10% move speed**.
 - Base Attack Speed: sword 1.6, dagger 3.2, axe 0.9, bow 1.0, crossbow 0.8, wand by Rarity 1.0 / 1.25 / 1.5 / 1.75 / 2.0.
+- **Built (sword-like weapons):** `ToolKind.SWORD` and `ToolKind.DAGGER` (a dagger shares the wooden sword base, told apart by `ToolSpec.kind()`). Damage, Attack Speed and the dagger's move speed are in `config/tools.yml` (`sword-damage-by-tier`, `epic-sword-damage`, `dagger-damage-factor`, `*-attack-speed`, `dagger-move-speed`). They are vanilla attributes on the item; the dagger's +10% move speed is an `AttributeLayers` layer set by `gameplay.weapons.DaggerSpeed` while it is in the main hand. Hidden test items: `test_sword`, `test_dagger` (Common, vanilla sword models until the textures are in the pack).
+- **Built (families):** the **`SWORD_LIKE` Fit** fits sword, dagger **and axe** (`ToolLoadout.fitsOf`). The axe keeps its own `AXE` Fit too, so Woodcutting Runes still do not fit swords.
+- **Axe stats (small decision):** every Rune axe now has Attack Speed 0.9; its damage stays 7 (the vanilla wooden value it already had), `tools.axe-damage`.
+- Weapon Mastery (kills) is not built yet: swords and daggers have no Mastery for now.
 - Arrow damage (full draw) by Rarity 6 / 7 / 8 / 9 / 10. Crossbow bolts 10 / 11 / 12 (Uncommon / Rare / Epic). Wand laser 4 / 5 / 6 / 7 / 8, range 15 / 30 / 60 / 100 / 200.
 
 ## Upgrade lines

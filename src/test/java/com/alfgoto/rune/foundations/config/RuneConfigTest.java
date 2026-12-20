@@ -87,6 +87,14 @@ class RuneConfigTest {
                   shovel-attack-speed: 1.0
                   hoe-damage: 1.0
                   hoe-attack-speed-by-tier: [2.0, 3.0, 4.0]
+                  sword-damage-by-tier: [5, 6, 7]
+                  epic-sword-damage: 8
+                  dagger-damage-factor: 0.45
+                  sword-attack-speed: 1.6
+                  dagger-attack-speed: 3.2
+                  dagger-move-speed: 10
+                  axe-damage: 7
+                  axe-attack-speed: 0.9
                   durability-by-tier: [10, 20, 30]
                   epic-durability: 40
                   slots-by-rarity: [2, 3, 4, 5, 6]
@@ -254,6 +262,14 @@ class RuneConfigTest {
                   shovel-attack-speed: 1.0
                   hoe-damage: 1.0
                   hoe-attack-speed-by-tier: [2.0, 3.0, 4.0]
+                  sword-damage-by-tier: [5, 6, 7]
+                  epic-sword-damage: 8
+                  dagger-damage-factor: 0.45
+                  sword-attack-speed: 1.6
+                  dagger-attack-speed: 3.2
+                  dagger-move-speed: 10
+                  axe-damage: 7
+                  axe-attack-speed: 0.9
                   durability-by-tier: [131, 250, 1561]
                   epic-durability: 2031
                   slots-by-rarity: [1, 2, 3, 4, 5]
@@ -319,7 +335,7 @@ class RuneConfigTest {
     @Test
     void missingValuesLogAndFallBack() throws Exception {
         RuneConfig c = load("");
-        assertEquals(62, errors.size()); // 61 values + structure-loot
+        assertEquals(70, errors.size()); // 69 values + structure-loot
         assertTrue(errors.stream().anyMatch(e -> e.contains("vanilla-overrides.book-cache-rarity")));
         assertEquals(TraitConfig.defaults(), c.traits());
         assertEquals(5, c.playerCapacityBase());
@@ -421,6 +437,14 @@ class RuneConfigTest {
                   shovel-attack-speed: 1.0
                   hoe-damage: 1.0
                   hoe-attack-speed-by-tier: [2.0, 3.0, 4.0]
+                  sword-damage-by-tier: [5, 6, 7]
+                  epic-sword-damage: 8
+                  dagger-damage-factor: 0.45
+                  sword-attack-speed: 1.6
+                  dagger-attack-speed: 3.2
+                  dagger-move-speed: 10
+                  axe-damage: 7
+                  axe-attack-speed: 0.9
                   durability-by-tier: [131, 250, 1561]
                   epic-durability: 2031
                   slots-by-rarity: [1, 2, 3, 4, 5]

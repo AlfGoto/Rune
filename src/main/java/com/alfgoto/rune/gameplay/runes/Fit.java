@@ -2,14 +2,15 @@ package com.alfgoto.rune.gameplay.runes;
 
 import java.util.Locale;
 
-/** A place a Rune can be installed: the player, a tool type or an armor piece. */
+/** A place a Rune can be installed: the player, a tool type, a weapon family or an armor piece. */
 public enum Fit {
     PLAYER,
     PICKAXE,
     AXE,
     SHOVEL,
     HOE,
-    SWORD,
+    /** Sword-like weapons: sword, dagger and axe (a Rune that fits one fits all, docs/jobs/combat-archery.md). */
+    SWORD_LIKE,
     BOW,
     CROSSBOW,
     TRIDENT,

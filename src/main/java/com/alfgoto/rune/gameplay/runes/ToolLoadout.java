@@ -13,8 +13,10 @@ import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Predicate;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
@@ -89,13 +91,17 @@ public final class ToolLoadout {
         this.loadoutKey = new NamespacedKey(plugin, "loadout");
     }
 
-    /** The {@link Fit} of a kind of tool. */
-    public static Fit fitOf(ToolKind kind) {
+    /**
+     * The {@link Fit}s a kind of tool accepts. A sword and a dagger take the sword-like Fit; an axe takes its own
+     * Fit and the sword-like one (a Rune that fits one weapon of a family fits all of them).
+     */
+    public static Set<Fit> fitsOf(ToolKind kind) {
         return switch (kind) {
-            case PICKAXE -> Fit.PICKAXE;
-            case AXE -> Fit.AXE;
-            case SHOVEL -> Fit.SHOVEL;
-            case HOE -> Fit.HOE;
+            case PICKAXE -> Set.of(Fit.PICKAXE);
+            case AXE -> Set.of(Fit.AXE, Fit.SWORD_LIKE);
+            case SHOVEL -> Set.of(Fit.SHOVEL);
+            case HOE -> Set.of(Fit.HOE);
+            case SWORD, DAGGER -> Set.of(Fit.SWORD_LIKE);
         };
     }
 
@@ -126,11 +132,11 @@ public final class ToolLoadout {
         Optional<ToolStats> tool = stats(stack);
         if (tool.isPresent()) {
             ToolStats s = tool.get();
-            Fit fit = fitOf(s.kind());
+            Set<Fit> toolFits = fitsOf(s.kind());
             int capacity = mastery == null
                     ? s.capacity()
                     : mastery.status(stack).map(MasteryStatus::capacity).orElse(s.capacity());
-            return Optional.of(new Limits(s.slots(), capacity, rune -> rune.fits().contains(fit)));
+            return Optional.of(new Limits(s.slots(), capacity, rune -> !Collections.disjoint(rune.fits(), toolFits)));
         }
         return armorStats(stack).map(s -> {
             Fit fit = fitOf(s.kind());

@@ -20,6 +20,7 @@ import org.jspecify.annotations.Nullable;
  * @param capacityModifier added to the Capacity (negative = drawback)
  * @param traitValues the named values the Trait description can use (see {@link #described}), by name
  * @param particles what a Relic shows around the player while held in the main hand (empty for none)
+ * @param kind the kind of tool when the base material is not enough to tell (a dagger), or {@code null}
  */
 public record ToolSpec(
         int tierOffset,
@@ -31,7 +32,8 @@ public record ToolSpec(
         List<TraitBinding> traitBindings,
         int capacityModifier,
         Map<String, Double> traitValues,
-        List<RelicParticle> particles) {
+        List<RelicParticle> particles,
+        @Nullable ToolKind kind) {
 
     /** A plain tool: every stat from its Rarity. */
     public static final ToolSpec DEFAULT = new ToolSpec(0, null, null, null, null, null);
@@ -44,7 +46,7 @@ public record ToolSpec(
             @Nullable Integer slots,
             @Nullable Integer capacity,
             @Nullable String trait) {
-        this(tierOffset, speed, durability, slots, capacity, trait, List.of(), 0, Map.of(), List.of());
+        this(tierOffset, speed, durability, slots, capacity, trait, List.of(), 0, Map.of(), List.of(), null);
     }
 
     public ToolSpec {
@@ -68,6 +70,22 @@ public record ToolSpec(
         }
     }
 
+    /** The same tool as a {@code newKind} (a dagger shares the sword's base material). */
+    public ToolSpec withKind(ToolKind newKind) {
+        return new ToolSpec(
+                tierOffset,
+                speed,
+                durability,
+                slots,
+                capacity,
+                trait,
+                traitBindings,
+                capacityModifier,
+                traitValues,
+                particles,
+                newKind);
+    }
+
     public Optional<String> traitId() {
         return Optional.ofNullable(trait);
     }
@@ -83,7 +101,8 @@ public record ToolSpec(
                 traitBindings,
                 capacityModifier,
                 traitValues,
-                particles);
+                particles,
+                kind);
     }
 
     /** The same tool with a Trait: its id, its Capacity modifier and its bindings. */
@@ -98,7 +117,8 @@ public record ToolSpec(
                 List.of(bindings),
                 capacityModifier,
                 traitValues,
-                particles);
+                particles,
+                kind);
     }
 
     /** The same tool with another durability. */
@@ -113,7 +133,8 @@ public record ToolSpec(
                 traitBindings,
                 capacityModifier,
                 traitValues,
-                particles);
+                particles,
+                kind);
     }
 
     /**
@@ -125,7 +146,7 @@ public record ToolSpec(
         Map<String, Double> values = new LinkedHashMap<>(traitValues);
         values.put(name, value);
         return new ToolSpec(
-                tierOffset, speed, durability, slots, capacity, trait, traitBindings, capacityModifier, values, particles);
+                tierOffset, speed, durability, slots, capacity, trait, traitBindings, capacityModifier, values, particles, kind);
     }
 
     /** The same tool with Relic particles: what it shows around the player while held in the main hand. */
@@ -140,6 +161,7 @@ public record ToolSpec(
                 traitBindings,
                 capacityModifier,
                 traitValues,
-                List.of(shown));
+                List.of(shown),
+                kind);
     }
 }

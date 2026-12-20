@@ -59,7 +59,7 @@ public record RuneItem(
 
     /** A Rune Tool of {@code kind}. */
     public static RuneItem tool(String id, Rarity rarity, ToolKind kind, String model, ToolSpec spec) {
-        return new RuneItem(id, rarity, kind.material(), model, Objects.requireNonNull(spec, "spec"));
+        return new RuneItem(id, rarity, kind.material(), model, Objects.requireNonNull(spec, "spec").withKind(kind));
     }
 
     /** A Rune Armor piece (its kind is in {@code spec}). */
