@@ -9,6 +9,7 @@ import java.util.function.Predicate;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.Tag;
+import org.bukkit.attribute.Attribute;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.EntityType;
@@ -78,13 +79,7 @@ public final class Boomerang {
      */
     public static void flyAtMobs(Plugin plugin, Player player, ItemStack weapon, double range, Runnable onDone) {
         Location start = player.getEyeLocation().subtract(0, 0.3, 0);
-        ItemStack shown = weapon.clone();
-        shown.setAmount(1);
-        ItemDisplay display = (ItemDisplay) player.getWorld().spawnEntity(start, EntityType.ITEM_DISPLAY);
-        display.setItemStack(shown);
-        display.setBillboard(Display.Billboard.FIXED);
-        display.setTeleportDuration(1);
-        player.getWorld().playSound(start, Sound.ITEM_TRIDENT_THROW, 1f, 1f);
+        ItemDisplay display = spawnDisplay(player, weapon, start);
         BoomerangFlight<LivingEntity> flight = new BoomerangFlight<>(
                 start.toVector(), player.getEyeLocation().getDirection(), range, SPEED, CATCH_DISTANCE);
         new BukkitRunnable() {
@@ -106,7 +101,10 @@ public final class Boomerang {
                 display.teleport(next);
                 for (LivingEntity mob : step.hits()) {
                     if (mob.isValid()) {
-                        player.attack(mob);
+                        // Not player.attack: it scales by the melee charge, so the 2nd mob of a tick would be weak.
+                        // damage(amount, player) still fires the ENTITY_ATTACK event the damage pipeline listens to.
+                        var attack = player.getAttribute(Attribute.ATTACK_DAMAGE);
+                        mob.damage(attack == null ? 1.0 : attack.getValue(), player);
                     }
                 }
                 if (step.done()) {
@@ -121,6 +119,18 @@ public final class Boomerang {
                 onDone.run();
             }
         }.runTaskTimer(plugin, 1L, 1L);
+    }
+
+    /** Spawns the flying item and plays the throw sound. */
+    private static ItemDisplay spawnDisplay(Player player, ItemStack tool, Location start) {
+        ItemStack shown = tool.clone();
+        shown.setAmount(1);
+        ItemDisplay display = (ItemDisplay) player.getWorld().spawnEntity(start, EntityType.ITEM_DISPLAY);
+        display.setItemStack(shown);
+        display.setBillboard(Display.Billboard.FIXED);
+        display.setTeleportDuration(1);
+        player.getWorld().playSound(start, Sound.ITEM_TRIDENT_THROW, 1f, 1f);
+        return display;
     }
 
     private static Set<LivingEntity> mobsNear(Location point) {
@@ -139,14 +149,8 @@ public final class Boomerang {
      */
     public static void fly(Plugin plugin, Player player, ItemStack axe, Block target, Runnable onDone) {
         Location start = player.getEyeLocation().subtract(0, 0.3, 0);
-        ItemStack shown = axe.clone();
-        shown.setAmount(1);
-        ItemDisplay display = (ItemDisplay) player.getWorld().spawnEntity(start, EntityType.ITEM_DISPLAY);
-        display.setItemStack(shown);
-        display.setBillboard(Display.Billboard.FIXED);
-        display.setTeleportDuration(1);
+        ItemDisplay display = spawnDisplay(player, axe, start);
         Location goal = target.getLocation().add(0.5, 0.5, 0.5);
-        player.getWorld().playSound(start, Sound.ITEM_TRIDENT_THROW, 1f, 1f);
         new BukkitRunnable() {
             private boolean returning;
             private int ticks;
