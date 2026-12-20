@@ -2,6 +2,7 @@ package com.alfgoto.rune.content.items;
 
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Mob;
@@ -17,7 +18,8 @@ import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
  * <ul>
  *   <li>Warden's Fang: the hit deals extra damage of the Trait's % of the mob's max health. It is added at HIGHEST
  *       priority, after the damage % Runes and every HIGH listener (Storm, Gale), so Runes never multiply it. It is scaled by the attack cooldown
- *       (small decision), so spamming clicks gives nothing.</li>
+ *       (small decision), so spamming clicks gives nothing. A weapon copy hit (Turret, Blade Orbit) always gets full strength: it
+ *       hits on its own clock, not the owner's swing.</li>
  * </ul>
  */
 final class CombatRelicsListener implements Listener {
@@ -25,9 +27,11 @@ final class CombatRelicsListener implements Listener {
     static final String MAX_HEALTH_PERCENT = "max_health_percent";
 
     private final ActiveEffects effects;
+    private final WeaponCopies copies;
 
-    CombatRelicsListener(ActiveEffects effects) {
+    CombatRelicsListener(ActiveEffects effects, WeaponCopies copies) {
         this.effects = effects;
+        this.copies = copies;
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -42,7 +46,7 @@ final class CombatRelicsListener implements Listener {
         if (percent <= 0 || maxHealth == null) {
             return;
         }
-        double strength = Math.max(0, Math.min(1, player.getAttackCooldown()));
+        double strength = copies.isCopyHit() ? 1 : player.getAttackCooldown();
         event.setDamage(event.getDamage() + maxHealth.getValue() * percent / 100.0 * strength);
     }
 }

@@ -12,6 +12,8 @@ import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
+import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
+import com.alfgoto.rune.gameplay.weapons.WeaponsModule;
 import com.alfgoto.rune.gameplay.weapons.WitherModule;
 import com.alfgoto.rune.gameplay.weapons.Withering;
 import com.alfgoto.rune.text.Rarity;
@@ -30,7 +32,7 @@ public final class CombatRelicsModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class, ActiveEffectsModule.class, WitherModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, ActiveEffectsModule.class, WitherModule.class, WeaponsModule.class);
     }
 
     @Override
@@ -51,6 +53,6 @@ public final class CombatRelicsModule implements RuneModule {
                                 TraitBinding.always(CombatRelicsListener.MAX_HEALTH_PERCENT, percent))
                         .described("percent", percent)
                         .withParticles(RelicLooks.WARDENS_FANG)));
-        ctx.listen(new CombatRelicsListener(ctx.get(ActiveEffects.class)));
+        ctx.listen(new CombatRelicsListener(ctx.get(ActiveEffects.class), ctx.get(WeaponCopies.class)));
     }
 }
