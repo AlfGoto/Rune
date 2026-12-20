@@ -1,5 +1,7 @@
 {
   "rune.item.damage.desc": "Weapon deals {value}% more damage",
+  "rune.item.smite.desc": "Weapon deals {value}% more damage to undead",
+  "rune.item.bane_of_arthropods.desc": "Weapon deals {value}% more damage to arthropods",
   "rune.item.unbreaking.desc": "Uses {value}% less durability",
   "rune.item.recharge.desc": "Active Runes recharge {value}% faster",
   "rune.item.mending.desc": "Picked-up XP repairs this item: {value} durability per XP",

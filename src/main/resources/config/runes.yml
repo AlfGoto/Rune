@@ -172,6 +172,14 @@ runes:
   damage:
     base: 20
     per-rank: 20
+  # Smite (sword-like only): +20% damage per Rank against undead, no Max Rank. Multiplies with Damage.
+  smite:
+    base: 20
+    per-rank: 20
+  # Bane of Arthropods (sword-like only): +20% damage per Rank against arthropods, no Max Rank. Multiplies with Damage.
+  bane_of_arthropods:
+    base: 20
+    per-rank: 20
   # Allay Medic (Allay Rune, player): when you are hurt, the Allay throws Instant Health I (2 hearts) at you.
   # Rank = cooldown: once every interval-seconds at Rank 1, then interval-step-seconds less each Rank (5 / 4 / 3 / 2 s).
   allay_medic:
