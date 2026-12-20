@@ -172,6 +172,13 @@ runes:
   damage:
     base: 20
     per-rank: 20
+  # Wither (sword-like and bow-like weapons, Legendary, no Rank): each hit makes the mob take base % of that hit
+  # again over seconds (50% over 10 s = 5% per second). Each hit adds its own wound, they stack.
+  wither:
+    base: 50
+    per-rank: 0
+    max-rank: 1
+    seconds: 10
   # Multishot (bow-like weapons): +1 extra projectile per Rank, no Max Rank. The extra shots fan out around the base
   # shot: spread-degrees = sideways step per pair of shots, pitch-jitter-degrees = random up / down wobble.
   multishot:
