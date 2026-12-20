@@ -172,6 +172,15 @@ runes:
   damage:
     base: 20
     per-rank: 20
+  # Laser (bow-like, Epic): the bow fires a beam instead of an arrow. Rank = range in blocks (range-<rank>).
+  # Damage = a full-draw arrow. Cooldown = cooldown-seconds divided by the Attack Speed multiplier.
+  laser:
+    max-rank: 4
+    cooldown-seconds: 1
+    range-1: 15
+    range-2: 30
+    range-3: 60
+    range-4: 200
   # Turret (sword-like weapons, Rare, Active): the value is the Rank. It places a copy of the sword; it hits every
   # hostile mob within radius blocks at the sword's Attack Speed, for seconds-<rank> seconds (10 / 20 / 30 / 45 / 60).
   # The cooldown (recharge) starts when the turret ends. place-range = how far the player can look to place it.
