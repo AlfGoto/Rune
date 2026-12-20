@@ -78,6 +78,16 @@ Build only what `docs/` decided or what Alfred asked for in the issue. Never add
 - Find real commands, item ids and messages in the code and the `en_us` lang files. Never guess.
 - Before writing a step, check it works on this branch: the item id exists, the Rune fits the tool, its Capacity Cost fits the tool's Capacity and free slots, the Harvest Tier can mine the block.
 - Never list `./gradlew test` as a step (CI runs it).
+- **Don't test what is already on `main`.** Code already on `main` was tested and works. If the PR **uses** it without **changing** it, write no step for it (and don't spend time checking it): only test what the PR adds or changes. **Skip the steps to get there: give the item directly** with `/rune give …` (no crafting, no Upgrading, no farming materials), then test the new part. Examples:
+  - **Crafting**: a recipe made with `CraftingRecipe` or `ArmorLine` crafts, locks by Job Level and shows in the recipe book. No "craft X" step: `/rune give` the result.
+  - **Upgrades**: an `ArmorLine` Upgrade keeps the Runes.
+  - **Texture animations** (`.png.mcmeta`) and an existing texture showing on its item.
+  - **Rune install / uninstall**: satchel, sockets, Capacity and slot checks. Install the Rune, then test its effect only.
+  - **Tooltips and lore** (`ItemRenderer`, `${value}` templates per Rank) and the **French** translation.
+  - **Cooldowns** (`CooldownService`) and effect particles / sounds from an existing `EffectPresets` preset.
+  - **Unlocks shown** in the Unlock Tree, Codex and wiki (`JobUnlocks`).
+  - **Config values** being read.
+  - If the PR **changes** any of this code, test that part as usual.
 - What can't be tested in game goes under **Can't test in game**, with the reason and the test that covers it.
 - If a BIG question is open, add one **Needs your answer** line above Details, with your recommended answer.
 
