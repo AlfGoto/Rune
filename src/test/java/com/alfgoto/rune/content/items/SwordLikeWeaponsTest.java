@@ -109,8 +109,7 @@ class SwordLikeWeaponsTest {
             assertTrue(loadout.fits(tool, rune), id);
             assertEquals(ToolLoadout.Result.INSTALLED, loadout.install(tool, rune, 1), id);
         }
-        assertEquals(
-                false, loadout.fits(items.create(items.get("test_pickaxe"), 1), rune));
+        assertFalse(loadout.fits(items.create(items.get("test_pickaxe"), 1), rune));
     }
 
     @Test
