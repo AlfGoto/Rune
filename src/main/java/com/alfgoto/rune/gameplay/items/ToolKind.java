@@ -46,11 +46,6 @@ public enum ToolKind {
         this.mineable = Set.copyOf(blocks);
     }
 
-    /** Whether this kind is a sword-like weapon (Combat) rather than a digging tool. */
-    public boolean isWeapon() {
-        return this == SWORD || this == DAGGER;
-    }
-
     /** The vanilla material a Rune Tool of this kind is made on. */
     public Material material() {
         return material;

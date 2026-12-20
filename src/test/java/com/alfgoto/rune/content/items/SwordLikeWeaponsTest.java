@@ -1,6 +1,7 @@
 package com.alfgoto.rune.content.items;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
@@ -8,6 +9,7 @@ import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
+import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
@@ -84,11 +86,11 @@ class SwordLikeWeaponsTest {
     @Test
     void damageFollowsTheHarvestTierAndAxeKeepsItsOwnStats() {
         RuneItem diamond = RuneItem.tool("tmp_rare_sword", Rarity.RARE, ToolKind.SWORD, "test_sword",
-                com.alfgoto.rune.gameplay.items.ToolSpec.DEFAULT);
+                ToolSpec.DEFAULT);
         RuneItem netherite = RuneItem.tool("tmp_epic_sword", Rarity.EPIC, ToolKind.SWORD, "test_sword",
-                com.alfgoto.rune.gameplay.items.ToolSpec.DEFAULT);
+                ToolSpec.DEFAULT);
         RuneItem iron = RuneItem.tool("tmp_uncommon_sword", Rarity.UNCOMMON, ToolKind.SWORD, "test_sword",
-                com.alfgoto.rune.gameplay.items.ToolSpec.DEFAULT);
+                ToolSpec.DEFAULT);
         assertEquals(6.0, items.toolStats(iron).orElseThrow().damage());
         assertEquals(7.0, items.toolStats(diamond).orElseThrow().damage());
         assertEquals(8.0, items.toolStats(netherite).orElseThrow().damage());
@@ -119,7 +121,7 @@ class SwordLikeWeaponsTest {
                 Effect.named("test_axe_only_rune").with(5, 5, 4),
                 Set.of(Fit.AXE)));
         assertTrue(loadout.fits(items.create(items.get("test_axe"), 1), rune));
-        assertEquals(false, loadout.fits(items.create(items.get("test_sword"), 1), rune));
+        assertFalse(loadout.fits(items.create(items.get("test_sword"), 1), rune));
     }
 
     @Test
