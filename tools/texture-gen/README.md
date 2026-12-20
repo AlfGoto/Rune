@@ -18,6 +18,7 @@ MC_ASSETS=/path/to/26.x/assets/minecraft/textures python3 tools/texture-gen/expo
 - `caches.py`: Rune Caches (one per Rarity, sealed coffer) and the Rune Codex (vanilla book).
 - `blueprints.py`: Blueprints as layers (paper + ink drawing generated from the exported item texture). List `BLUEPRINTS`; `export_all.py blueprints` exports only them. Rules: `docs/art-direction.md`, "Blueprint".
 - `bulwark.py`, `gale.py`, `storm.py`, `verdant.py`: the four 1.1 armor lines (worn layers 64×32 + 16×16 icons). `bulwark.py` holds the shared engine (`Face`, `paint`, ramps); the others import it. `export_all.py armor` exports only them. Rules: `docs/art-direction.md`, "Armor lines".
+- `weapons.py`: Combat & Archery swords (vanilla `iron_sword` template) and bows (`bow` + 3 pulling frames). `export_all.py weapons` exports only them and the Runes.
 - `runes_boards.py`: Design-canvas artboards for the Runes.
 - `boards.py`, `preview.py`: contact sheets for the Design canvas / quick PNG previews (not used by the export).
 
