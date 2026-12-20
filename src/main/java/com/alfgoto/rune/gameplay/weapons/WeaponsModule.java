@@ -4,6 +4,8 @@ import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.google.auto.service.AutoService;
@@ -21,14 +23,16 @@ public final class WeaponsModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, HeartbeatModule.class);
+        return Set.of(ItemsModule.class, HeartbeatModule.class, ActiveEffectsModule.class);
     }
 
     @Override
     public void enable(RuneContext ctx) {
         ItemRegistry items = ctx.get(ItemRegistry.class);
         ShotWeapon shots = ctx.provide(ShotWeapon.class, new ShotWeapon(ctx.plugin()));
-        ctx.listen(new BowShotListener(items, shots));
+        ActiveEffects effects = ctx.get(ActiveEffects.class);
+        ctx.listen(new BowShotListener(items, shots, effects));
+        ctx.listen(new WeaponDamageListener(effects));
         dagger = new DaggerSpeed(ctx.plugin(), items, ctx.config().tools());
         Heartbeat heartbeat = ctx.get(Heartbeat.class);
         heartbeat.every(PERIOD_TICKS, (player, active) -> dagger.tick(player));

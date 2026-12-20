@@ -16,8 +16,10 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
 ## Decisions
 
 - **Q1. Names.** "Sword" and "Bow" are the existing **Combat** and **Archery** Jobs.
-- **Q2. Damage % multiplies.** Every effect adds up as usual (Stacking), **except damage %**: every damage source multiplies (+100% and +100% on 10 damage = 40). May be revisited later.
-- **Q3/Q4. Damage Rune.** Name **Damage**. **One Rune for both families** (the player chooses full damage on one weapon or a bit less on both). Common, **+20% damage per Rank**, normal Common Capacity Cost, **no Max Rank**.
+- **Q2. Damage % multiplies** ***(built)***. Every effect adds up as usual (Stacking), **except damage %**: every damage source multiplies (+100% and +100% on 10 damage = 40). May be revisited later.
+  - Built: `gameplay.weapons.WeaponDamage` (pure). Melee: `WeaponDamageListener` multiplies the hit by the % of the weapon in the main hand. Shots: `BowShotListener` multiplies the arrow's damage by the % of the weapon that shot it, when it is shot.
+  - A new damage % Rune adds its effect id to `WeaponDamage.EFFECT_IDS`.
+- **Q3/Q4. Damage Rune** ***(built)***. Name **Damage**. **One Rune for both families** (the player chooses full damage on one weapon or a bit less on both). Common, **+20% damage per Rank**, normal Common Capacity Cost, **no Max Rank**. Fits sword-like (sword, dagger, axe) and bow-like (bow, crossbow). Config `runes.damage`.
 - **Q5/Q26. Attack Speed Rune** ***(built)***. One Rune for both families. Common, **+10% per Rank, no Max Rank**. Config `runes.attack_speed` (base 10, per-rank 10), lang `weapon_runes.json`. Fits `SWORD_LIKE` and `BOW_LIKE`. Uses the model in Q27 below.
 - **Q6. Active Runes on a bow-like weapon fire with sneak + right-click** (right-click alone draws the bow). The one exception to "sneaking = plain tool". ***(built)*** `Triggers.onInteract`: a bow or crossbow in the main hand fires `RuneClickEvent` only while sneaking; plain right-click fires nothing and draws. It never cancels the vanilla use (no `addClickUse` for bows). `test_active_rune` fits `BOW_LIKE` so it can be tried. Wand later.
 - **Q7/Q8/Q30. Turret** (Active, both families, Rare). Placed on the block the player looks at; not ground → at the player's feet. **The weapon stays in the hand.** Firing the Rune again removes the turret. Duration by Rank **10 / 20 / 30 / 45 / 60 s, Max Rank 5**. **Cooldown 20 s, starting when the turret ends** (time out or removed).
