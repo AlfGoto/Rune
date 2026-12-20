@@ -1,0 +1,40 @@
+{
+  "fits": [
+    "bow_like"
+  ],
+  "id": "laser",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 4,
+  "name": "Laser",
+  "ranks": [
+    {
+      "capacityCost": 5,
+      "description": "Beam through mobs, 15 blocks. 1 s delay",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 6,
+      "description": "Beam through mobs, 30 blocks. 1 s delay",
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 7,
+      "description": "Beam through mobs, 60 blocks. 1 s delay",
+      "rank": 3,
+      "value": 3
+    },
+    {
+      "capacityCost": 8,
+      "description": "Beam through mobs, 200 blocks. 1 s delay",
+      "rank": 4,
+      "value": 4
+    }
+  ],
+  "rarity": "epic",
+  "sources": {
+    "cacheRarity": "epic"
+  }
+}
