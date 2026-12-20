@@ -25,8 +25,8 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
 /**
- * The Gale armor line (D7, D8): Movement. Common, Uncommon and Rare for now (12 pieces); Epic and Legendary come in
- * their own ticket. Unlocked by Farming, recipes use Farming + Woodcutting materials. One Trait per piece
+ * The Gale armor line (D7, D8): Movement. All 5 Rarities (20 pieces). Unlocked by Farming, recipes use
+ * Farming + Woodcutting materials. One Trait per piece
  * (numbers: config {@code traits.gale_<piece>.<rarity>}, docs/armor-lines.md).
  */
 @AutoService(RuneModule.class)
@@ -56,12 +56,18 @@ public final class GaleLineModule implements RuneModule {
                 .trait(ArmorKind.CHESTPLATE, GaleEffects.CHESTPLATE_FALL)
                 .trait(ArmorKind.LEGGINGS, GaleEffects.LEGGINGS_SPEED)
                 .trait(ArmorKind.BOOTS, GaleEffects.BOOTS_JUMP)
-                .upTo(Rarity.RARE)
                 .materials(Rarity.COMMON, Ingredient.vanilla(Material.WHEAT))
                 .materials(Rarity.UNCOMMON, Ingredient.vanilla(Material.BAMBOO_BLOCK))
                 .materials(Rarity.RARE, Ingredient.vanilla(Material.CHERRY_LOG))
+                .materials(Rarity.EPIC, Ingredient.vanilla(Material.PALE_OAK_LOG))
+                .rareMaterials(Rarity.EPIC, Ingredient.rune("golden_sapling"))
+                .materials(Rarity.LEGENDARY, Ingredient.vanilla(Material.MELON))
+                .rareMaterials(Rarity.LEGENDARY, Ingredient.rune("golden_log"), Ingredient.rune("golden_wheat_seeds"))
+                .equipment(rarity -> "rune:" + LINE + "_" + rarity.id())
                 .level(Rarity.UNCOMMON, levels.getInt("gale.unlock-level.uncommon"))
                 .level(Rarity.RARE, levels.getInt("gale.unlock-level.rare"))
+                .level(Rarity.EPIC, levels.getInt("gale.unlock-level.epic"))
+                .level(Rarity.LEGENDARY, levels.getInt("gale.unlock-level.legendary"))
                 .register(ctx.get(ItemRegistry.class), ctx.get(RecipeBook.class), ctx.config());
         plugin = ctx.plugin();
         gale = new GaleEffects(ctx.get(ActiveEffects.class), new AttributeLayers(plugin));

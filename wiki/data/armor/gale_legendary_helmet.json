@@ -1,0 +1,63 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 407,
+  "id": "gale_legendary_helmet",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Gale Golden Hood",
+  "protection": 3,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gale_epic_helmet",
+        "name": "Gale Gilded Hood",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "golden_log",
+        "name": "Golden Log",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "golden_wheat_seeds",
+        "name": "Golden Wheat Seeds",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "melon",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MMM",
+      "SPR"
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "helmet",
+  "toughness": 3,
+  "trait": {
+    "description": "Walk 10% faster",
+    "id": "gale_helmet",
+    "name": "Gale helmet"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 23,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "gale_epic_helmet",
+      "name": "Gale Gilded Hood"
+    }
+  ],
+  "upgradesInto": []
+}

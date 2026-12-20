@@ -1,0 +1,64 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 592,
+  "id": "gale_legendary_chestplate",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Gale Golden Tunic",
+  "protection": 8,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gale_epic_chestplate",
+        "name": "Gale Gilded Tunic",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "golden_log",
+        "name": "Golden Log",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "golden_wheat_seeds",
+        "name": "Golden Wheat Seeds",
+        "type": "item"
+      },
+      {
+        "count": 6,
+        "id": "melon",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "MMM",
+      "MSR"
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "chestplate",
+  "toughness": 3,
+  "trait": {
+    "description": "Take 100% less fall damage",
+    "id": "gale_chestplate",
+    "name": "Gale chestplate"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 23,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "gale_epic_chestplate",
+      "name": "Gale Gilded Tunic"
+    }
+  ],
+  "upgradesInto": []
+}

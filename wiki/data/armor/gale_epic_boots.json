@@ -1,0 +1,62 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 429,
+  "id": "gale_epic_boots",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Gale Gilded Shoes",
+  "protection": 3,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gale_rare_boots",
+        "name": "Gale Cherry Shoes",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "golden_sapling",
+        "name": "Golden Sapling",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "pale_oak_log",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "M R"
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "boots",
+  "toughness": 2,
+  "trait": {
+    "description": "Jump 50% higher",
+    "id": "gale_boots",
+    "name": "Gale boots"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 17,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "gale_rare_boots",
+      "name": "Gale Cherry Shoes"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "gale_legendary_boots",
+      "name": "Gale Golden Shoes"
+    }
+  ]
+}

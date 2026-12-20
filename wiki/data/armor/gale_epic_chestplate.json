@@ -1,0 +1,63 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 528,
+  "id": "gale_epic_chestplate",
+  "job": "farming",
+  "kind": "armor",
+  "name": "Gale Gilded Tunic",
+  "protection": 8,
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gale_rare_chestplate",
+        "name": "Gale Cherry Tunic",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "golden_sapling",
+        "name": "Golden Sapling",
+        "type": "item"
+      },
+      {
+        "count": 7,
+        "id": "pale_oak_log",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "MPM",
+      "MMM",
+      "MMR"
+    ]
+  },
+  "runeSlots": 4,
+  "slot": "chestplate",
+  "toughness": 2,
+  "trait": {
+    "description": "Take 100% less fall damage",
+    "id": "gale_chestplate",
+    "name": "Gale chestplate"
+  },
+  "unlock": {
+    "job": "farming",
+    "level": 17,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "gale_rare_chestplate",
+      "name": "Gale Cherry Tunic"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "gale_legendary_chestplate",
+      "name": "Gale Golden Tunic"
+    }
+  ]
+}

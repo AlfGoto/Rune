@@ -31,7 +31,7 @@ import java.util.function.Function;
  *   <li><b>protection</b>: from the Rarity table of {@code armor.*} in config, unless {@link #defense} overrides a piece.
  *   <li><b>Upgrade chain</b>: the Common piece is crafted from {@link #materials} (the vanilla armor shape); every
  *       higher Rarity is an Upgrade of the same piece one Rarity below plus that Rarity's materials. The old piece is
- *       an ingredient, so its Runes carry over (extra Runes go back to the inventory). That is 4 + 16 recipes (fewer with {@link #upTo}).
+ *       an ingredient, so its Runes carry over (extra Runes go back to the inventory). That is 4 + 16 recipes.
  * </ul>
  * <b>No set bonus</b> (D7): each piece only has its own Trait.
  */
@@ -59,8 +59,8 @@ public final class ArmorLine {
     private final Map<ArmorKind, String> traitEffects = new EnumMap<>(ArmorKind.class);
     private final Map<ArmorKind, int[]> defenses = new EnumMap<>(ArmorKind.class);
     private final Map<Rarity, Ingredient> materials = new EnumMap<>(Rarity.class);
+    private final Map<Rarity, List<Ingredient>> rareMaterials = new EnumMap<>(Rarity.class);
     private final Map<Rarity, Integer> levels = new EnumMap<>(Rarity.class);
-    private Rarity highest = Rarity.LEGENDARY;
     private Function<Rarity, String> equipment = rarity -> null;
     private BiFunction<ArmorKind, Rarity, String> model = (kind, rarity) -> {
         throw new IllegalStateException("ArmorLine needs a model");
@@ -120,6 +120,18 @@ public final class ArmorLine {
         return this;
     }
 
+    /**
+     * Rare materials (Finds, D9) of a Rarity: each one replaces one material cell of every recipe of that Rarity
+     * (counted from the last cell), one item each. Never more than 3.
+     */
+    public ArmorLine rareMaterials(Rarity rarity, Ingredient... rare) {
+        if (rare.length == 0 || rare.length > 3) {
+            throw new IllegalArgumentException("1 to 3 rare materials, got " + rare.length);
+        }
+        rareMaterials.put(Objects.requireNonNull(rarity, "rarity"), List.of(rare));
+        return this;
+    }
+
     /** The Job Level that unlocks a Rarity. Common is always 1 (Starter Recipe). */
     public ArmorLine level(Rarity rarity, int level) {
         if (rarity == Rarity.COMMON) {
@@ -129,31 +141,21 @@ public final class ArmorLine {
         return this;
     }
 
-    /**
-     * The highest Rarity this line has for now (default Legendary). A line built in steps (Common to Rare first)
-     * only declares materials, levels and Traits up to it; the later ticket just removes the call.
-     */
     /** The worn-layer equipment asset of each Rarity (e.g. {@code rune:bulwark_common}); the default is the vanilla look. */
     public ArmorLine equipment(Function<Rarity, String> equipment) {
         this.equipment = Objects.requireNonNull(equipment, "equipment");
         return this;
     }
 
-    public ArmorLine upTo(Rarity highest) {
-        this.highest = Objects.requireNonNull(highest, "highest");
-        return this;
-    }
-
     private List<Rarity> rarities() {
-        return List.of(RARITIES).subList(0, highest.ordinal() + 1);
+        return List.of(RARITIES);
     }
 
     /** What {@link #register} made. */
     public record Built(List<RuneItem> pieces, List<CraftingRecipe> recipes) {}
 
     /**
-     * Registers the pieces and their recipes: 20 and 20 for a full line (4 from materials, 16 Upgrades), fewer when
-     * {@link #upTo} stops early (Gale: 12 and 12). Fails at once, and registers
+     * Registers the pieces and their recipes: 20 and 20 (4 from materials, 16 Upgrades). Fails at once, and registers
      * nothing, when the table is incomplete.
      */
     public Built register(ItemRegistry items, RecipeBook book, RuneConfig config) {
@@ -225,6 +227,29 @@ public final class ArmorLine {
             shape = UPGRADE_SHAPES.get(kind);
             ingredients.put('P', Ingredient.rune(pieceId(line, RARITIES[rarity.ordinal() - 1], kind)));
         }
+        List<Ingredient> rare = rareMaterials.getOrDefault(rarity, List.of());
+        if (!rare.isEmpty()) {
+            shape = new ArrayList<>(shape);
+            for (int i = 0; i < rare.size(); i++) {
+                char symbol = (char) ('R' + i); // R, S, T
+                replaceLastMaterial(shape, symbol);
+                ingredients.put(symbol, rare.get(i));
+            }
+        }
         return new CraftingRecipe(id, job, levels.get(rarity), id, 1, shape, ingredients);
+    }
+
+    /** Puts {@code symbol} in the last {@code M} cell of the shape (rows are replaced in the list). */
+    private static void replaceLastMaterial(List<String> shape, char symbol) {
+        for (int row = shape.size() - 1; row >= 0; row--) {
+            int col = shape.get(row).lastIndexOf('M');
+            if (col >= 0) {
+                char[] cells = shape.get(row).toCharArray();
+                cells[col] = symbol;
+                shape.set(row, new String(cells));
+                return;
+            }
+        }
+        throw new IllegalStateException("No material cell left in " + shape);
     }
 }

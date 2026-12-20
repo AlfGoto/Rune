@@ -3,24 +3,34 @@ gale:
   unlock-level:
     uncommon: 4
     rare: 11
+    epic: 17
+    legendary: 23
 
 traits:
   # Gale armor line (docs/armor-lines.md): value per Rarity, in percent.
   # helmet / leggings = % faster walking, chestplate = % less fall damage (100 = none), boots = % higher jump.
-  # Epic and Legendary come with their own ticket.
+  # The chestplate is already at 100% (none) at Rare: Epic and Legendary keep it.
   gale_helmet:
     common: 2
     uncommon: 4
     rare: 6
+    epic: 8
+    legendary: 10
   gale_chestplate:
     common: 25
     uncommon: 60
     rare: 100
+    epic: 100
+    legendary: 100
   gale_leggings:
     common: 4
     uncommon: 8
     rare: 12
+    epic: 16
+    legendary: 20
   gale_boots:
     common: 10
     uncommon: 20
     rare: 35
+    epic: 50
+    legendary: 70
