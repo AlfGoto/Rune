@@ -139,7 +139,7 @@ class TransmutationMenuTest {
     }
 
     @Test
-    void fullInventoryDropsTheResultInsteadOfLosingIt() {
+    void resultFitsInTheSlotsTheInputsLeft() {
         giveCommons();
         for (int i = 3; i < 36; i++) {
             player.getInventory().setItem(i, new ItemStack(Material.DIRT, 64));
