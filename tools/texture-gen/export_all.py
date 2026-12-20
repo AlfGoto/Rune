@@ -12,6 +12,7 @@ and appends any missing line to src/main/resources/pack/files.txt.
     python3 tools/texture-gen/export_all.py blueprints   # only the Blueprints (v3/blueprints.py)
     python3 tools/texture-gen/export_all.py blocks       # only the Custom Blocks (v3/blocks.py)
     python3 tools/texture-gen/export_all.py armor        # only the armor lines (v3/bulwark.py, gale.py, storm.py, verdant.py)
+    python3 tools/texture-gen/export_all.py weapons      # only the swords and bows (v3/weapons.py) and the Runes (v3/runes.py)
 """
 import json, os, sys
 
@@ -20,7 +21,10 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'v3'))
 import blueprints  # noqa: E402  (v3, needs no vanilla assets)
 import bulwark, gale, storm, verdant  # noqa: E402  (v3 armor lines, need no vanilla assets)
-if sys.argv[1:] not in (['blueprints'], ['blocks'], ['armor']):
+if sys.argv[1:] == ['weapons']:
+    import weapons, runes, caches  # noqa: E402  (v3, vanilla 26.1 item textures as templates)
+elif sys.argv[1:] not in (['blueprints'], ['blocks'], ['armor']):
+    import weapons  # noqa: E402  (v3 swords and bows)
     import gui  # noqa: E402  (v2 kit/pix: menus)
     import tools, components, finds, items, runes, caches, icons, menus, relic_animations, god_emperor  # noqa: E402  (v3)
 
@@ -219,6 +223,34 @@ def block_files():
     return out
 
 
+def weapon_files():
+    """Combat & Archery weapons (v3 weapons.py, docs/jobs/combat-archery.md). Swords: one handheld item.
+    Bows: 4 textures (idle + pulling_0..2) and an item definition that follows the draw like the vanilla bow."""
+    out = []
+    tex = weapons.build_all()
+    for spec in weapons.SWORDS:
+        out += item_files(spec[0], tex[spec[0]].im, 'minecraft:item/handheld')
+    for spec in weapons.BOWS:
+        key = spec[0]
+        for f in weapons.BOW_FRAMES:
+            name = key + f[3:]
+            tex[name].im.save(os.path.join(PACK, 'textures', 'item', name + '.png'))
+            write_json(os.path.join(PACK, 'models', 'item', name + '.json'),
+                       {"parent": "minecraft:item/bow", "textures": {"layer0": "rune:item/" + name}})
+            out += ['assets/rune/models/item/%s.json' % name, 'assets/rune/textures/item/%s.png' % name]
+
+        def m(suffix):
+            return {"type": "minecraft:model", "model": "rune:item/" + key + suffix}
+        write_json(os.path.join(PACK, 'items', key + '.json'), {"model": {
+            "type": "minecraft:condition", "property": "minecraft:using_item", "on_false": m(''),
+            "on_true": {"type": "minecraft:range_dispatch", "property": "minecraft:use_duration", "scale": 0.05,
+                        "fallback": m('_pulling_0'),
+                        "entries": [{"threshold": 0.65, "model": m('_pulling_1')},
+                                    {"threshold": 0.9, "model": m('_pulling_2')}]}}})
+        out.append('assets/rune/items/%s.json' % key)
+    return out
+
+
 ARMOR_LINES = {'bulwark': bulwark, 'gale': gale, 'storm': storm, 'verdant': verdant}
 
 
@@ -264,6 +296,12 @@ def main():
         lines = armor_files()
         print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
         return
+    if sys.argv[1:] == ['weapons']:   # only the swords, bows and Runes
+        for d in ('textures/item', 'items', 'models/item'):
+            os.makedirs(os.path.join(PACK, d), exist_ok=True)
+        lines = weapon_files() + rune_files()
+        print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
+        return
     if sys.argv[1:] == ['blocks']:   # only the Custom Blocks
         lines = block_files()
         print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
@@ -283,6 +321,8 @@ def main():
     # God Emperor of Sand (v3 god_emperor.py): the still item files + the 6-frame glint strip (own animation, not in RELICS)
     lines += item_files(god_emperor.FILE, god_emperor.build().im, 'minecraft:item/handheld')
     lines += save_frames(god_emperor.frames(), 'item/' + god_emperor.FILE, god_emperor.FRAMETIME, interpolate=False)
+    # Combat & Archery swords and bows (v3 weapons.py)
+    lines += weapon_files()
     # components (generated)
     for key, (disp, rows, k) in components.COMPONENTS.items():
         lines += item_files(key, components.Pix().grid(rows, k).im, 'minecraft:item/generated')
