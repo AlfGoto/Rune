@@ -4,8 +4,6 @@ import { JobArmor, JobTools } from "@/components/job-gear";
 import { JobShell } from "@/components/job-shell";
 import { getJob, getJobArmor, getJobTools, getJobs, jobGearTabs } from "@/lib/data";
 
-export const dynamicParams = false;
-
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function generateStaticParams() {
