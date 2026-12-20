@@ -49,12 +49,6 @@ export function getJobRunes(jobId: string): Rune[] {
     );
 }
 
-/** How many tools and armor pieces belong to the Job. */
-export function getJobGearCounts(jobId: string): { tools: number; armor: number } {
-  const count = (dir: string) => readDir<{ job?: string }>(dir).filter((g) => g.job === jobId).length;
-  return { tools: count("tools"), armor: count("armor") };
-}
-
 /** All Jobs, sorted by name. */
 export function getJobs(): Job[] {
   return readDir<Job>("jobs").sort((a, b) => a.name.localeCompare(b.name));
@@ -186,6 +180,34 @@ function jobGear(jobId: string, kind: "tool" | "armor"): Gear[] {
 
 export const getJobTools = (jobId: string) => jobGear(jobId, "tool");
 export const getJobArmor = (jobId: string) => jobGear(jobId, "armor");
+
+export type JobTabInfo = { id: string; label: string; href: string };
+
+/**
+ * Every tab of a Job page, in order. The ONE source: the Job shell links to these
+ * and `/jobs/<id>/[tab]` builds its static pages from the same list, so a link cannot 404.
+ */
+export function jobTabs(jobId: string): JobTabInfo[] {
+  const job = getJob(jobId);
+  if (!job) return [];
+  const tabs: JobTabInfo[] = [{ id: "runes", label: "Runes", href: `/jobs/${jobId}` }];
+  const tool = JOB_TOOL[jobId];
+  if (tool && getJobTools(jobId).length > 0) {
+    const label = tool.plural.charAt(0).toUpperCase() + tool.plural.slice(1);
+    tabs.push({ id: tool.plural, label, href: `/jobs/${jobId}/${tool.plural}` });
+  }
+  if (getJobArmor(jobId).length > 0) tabs.push({ id: "armor", label: "Armor", href: `/jobs/${jobId}/armor` });
+  if (getJobQuests(jobId)) tabs.push({ id: "quests", label: "Quests", href: `/jobs/${jobId}/quests` });
+  if (job.blockXp) tabs.push({ id: "xp", label: "XP per block", href: `/jobs/${jobId}/xp` });
+  return tabs;
+}
+
+/** The tabs served by `/jobs/<id>/[tab]`: tool and armor. Runes, Quests and XP have their own routes. */
+export function jobGearTabs(jobId: string): string[] {
+  return jobTabs(jobId)
+    .map((t) => t.id)
+    .filter((id) => id !== "runes" && id !== "quests" && id !== "xp");
+}
 
 /** Every Component, sorted by name. */
 export function getComponents(): Component[] {
