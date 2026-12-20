@@ -2,7 +2,9 @@ package com.alfgoto.rune.gameplay.woodcutting;
 
 import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
+import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Predicate;
 import org.bukkit.Location;
 import org.bukkit.Sound;
@@ -10,7 +12,9 @@ import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Display;
 import org.bukkit.entity.EntityType;
+import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.ItemDisplay;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
@@ -29,6 +33,8 @@ public final class Boomerang {
     /** The axe is caught when it is this close to the player. */
     private static final double CATCH_DISTANCE = 1.5;
     private static final float SPIN_DEGREES = 50f;
+    /** A mob this close to the flying weapon is hit. */
+    private static final double HIT_RADIUS = 1.2;
 
     private Boomerang() {}
 
@@ -56,6 +62,75 @@ public final class Boomerang {
             return Optional.empty();
         }
         return Optional.empty();
+    }
+
+    /** True for a tool thrown at blocks (axe, pickaxe, shovel); any other weapon is thrown at mobs. */
+    public static boolean isBlockTool(ItemStack tool) {
+        return Tag.ITEMS_AXES.isTagged(tool.getType())
+                || Tag.ITEMS_PICKAXES.isTagged(tool.getType())
+                || Tag.ITEMS_SHOVELS.isTagged(tool.getType());
+    }
+
+    /**
+     * Throws a sword-like weapon along the look (Q17). The trip out ends at the first mob (hit as the player would
+     * hit it, so the weapon's effects and the damage pipeline apply); on the way back every mob it passes is hit.
+     * {@code onDone} runs once, when the weapon is back (or the flight is cut short).
+     */
+    public static void flyAtMobs(Plugin plugin, Player player, ItemStack weapon, double range, Runnable onDone) {
+        Location start = player.getEyeLocation().subtract(0, 0.3, 0);
+        ItemStack shown = weapon.clone();
+        shown.setAmount(1);
+        ItemDisplay display = (ItemDisplay) player.getWorld().spawnEntity(start, EntityType.ITEM_DISPLAY);
+        display.setItemStack(shown);
+        display.setBillboard(Display.Billboard.FIXED);
+        display.setTeleportDuration(1);
+        player.getWorld().playSound(start, Sound.ITEM_TRIDENT_THROW, 1f, 1f);
+        BoomerangFlight<LivingEntity> flight = new BoomerangFlight<>(
+                start.toVector(), player.getEyeLocation().getDirection(), range, SPEED, CATCH_DISTANCE);
+        new BukkitRunnable() {
+            private int ticks;
+
+            @Override
+            public void run() {
+                ticks++;
+                if (!display.isValid() || !player.isOnline() || ticks > 200) {
+                    finish();
+                    return;
+                }
+                var step = flight.step(
+                        player.getEyeLocation().subtract(0, 0.3, 0).toVector(),
+                        point -> mobsNear(point.toLocation(player.getWorld())),
+                        point -> !point.toLocation(player.getWorld()).getBlock().isPassable());
+                Location next = step.position().toLocation(player.getWorld());
+                next.setYaw(display.getLocation().getYaw() + SPIN_DEGREES);
+                display.teleport(next);
+                for (LivingEntity mob : step.hits()) {
+                    if (mob.isValid()) {
+                        player.attack(mob);
+                    }
+                }
+                if (step.done()) {
+                    player.getWorld().playSound(player.getLocation(), Sound.ENTITY_ITEM_PICKUP, 1f, 1f);
+                    finish();
+                }
+            }
+
+            private void finish() {
+                display.remove();
+                cancel();
+                onDone.run();
+            }
+        }.runTaskTimer(plugin, 1L, 1L);
+    }
+
+    private static Set<LivingEntity> mobsNear(Location point) {
+        Set<LivingEntity> mobs = new HashSet<>();
+        for (LivingEntity entity : point.getNearbyLivingEntities(HIT_RADIUS)) {
+            if (!(entity instanceof Player) && !(entity instanceof ArmorStand) && !entity.isDead()) {
+                mobs.add(entity);
+            }
+        }
+        return mobs;
     }
 
     /**

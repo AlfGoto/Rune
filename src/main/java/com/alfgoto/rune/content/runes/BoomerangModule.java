@@ -29,7 +29,8 @@ import org.bukkit.block.Block;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Boomerang (D20), an Active Rune, Epic, axe, pickaxe and shovel. The value is the range in blocks (config
+ * Boomerang (D20, Q17), an Active Rune, Epic, axe, pickaxe, shovel and sword-like weapon. A sword-like weapon is
+ * thrown at mobs instead of blocks (see {@link Boomerang#flyAtMobs}). The value is the range in blocks (config
  * {@code runes.boomerang}, no Max Rank). The click breaks the first block on the look line (natural, and the tool can
  * harvest it) as a normal tool break, so Treefeller on the same axe fells the tree; the tool is shown flying out and
  * back. A placed or unharvestable block stops it. No block to break: nothing happens and no
@@ -53,7 +54,7 @@ public final class BoomerangModule implements RuneModule {
                         ctx.config().runeNumber(id, "base").getAsDouble(),
                         ctx.config().runeNumber(id, "second").getAsDouble(),
                         ctx.config().runeNumber(id, "per-rank").getAsDouble()))
-                .fits(Set.of(Fit.AXE, Fit.PICKAXE, Fit.SHOVEL))
+                .fits(Set.of(Fit.AXE, Fit.PICKAXE, Fit.SHOVEL, Fit.SWORD_LIKE))
                 .cooldown(RankValues.of(0, 0))
                 .active(() -> effect(ctx, id))
                 .register();
@@ -66,13 +67,20 @@ public final class BoomerangModule implements RuneModule {
         Map<UUID, Block> found = new HashMap<>();
         // One flight per player at a time.
         Set<UUID> flying = new HashSet<>();
+        // Players whose click throws a weapon at mobs, not a tool at a block.
+        Set<UUID> atMobs = new HashSet<>();
         return Effect.builder(id, EffectTriggers.CLICK)
                 .when(context -> {
                     found.remove(context.player().getUniqueId());
+                    atMobs.remove(context.player().getUniqueId());
                     if (flying.contains(context.player().getUniqueId())) {
                         return false;
                     }
                     ItemStack tool = context.event().item();
+                    if (!Boomerang.isBlockTool(tool)) {
+                        atMobs.add(context.player().getUniqueId());
+                        return true;
+                    }
                     // The axe flies through leaves; a placed or unharvestable block stops any tool.
                     var log = Boomerang.firstBlock(
                             context.player(),
@@ -84,6 +92,17 @@ public final class BoomerangModule implements RuneModule {
                     return log.isPresent();
                 })
                 .does(context -> {
+                    UUID thrower = context.player().getUniqueId();
+                    if (atMobs.remove(thrower)) {
+                        flying.add(thrower);
+                        Boomerang.flyAtMobs(
+                                ctx.plugin(),
+                                context.player(),
+                                context.event().item(),
+                                context.value(),
+                                () -> flying.remove(thrower));
+                        return;
+                    }
                     Block log = found.remove(context.player().getUniqueId());
                     if (log != null) {
                         UUID player = context.player().getUniqueId();
