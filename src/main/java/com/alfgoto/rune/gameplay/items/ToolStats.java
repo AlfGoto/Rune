@@ -2,6 +2,7 @@ package com.alfgoto.rune.gameplay.items;
 
 import com.alfgoto.rune.foundations.config.ToolConfig;
 import com.alfgoto.rune.text.Rarity;
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -52,6 +53,15 @@ public record ToolStats(
             double sword = epicPlus ? config.epicSwordDamage() : config.swordDamageByTier().get(tier.ordinal());
             damage = kind == ToolKind.DAGGER ? sword * config.daggerDamageFactor() : sword;
             attackSpeed = kind == ToolKind.DAGGER ? config.daggerAttackSpeed() : config.swordAttackSpeed();
+        } else if (kind == ToolKind.BOW) {
+            // Bow-like: damage = a fully drawn arrow, Attack Speed = full draws per second.
+            damage = config.bowDamageByRarity().get(item.rarity().ordinal());
+            attackSpeed = config.bowAttackSpeed();
+        } else if (kind == ToolKind.CROSSBOW) {
+            // Bolts are configured from Uncommon to Epic; Common and Legendary use the nearest value.
+            List<Double> bolts = config.crossbowDamageByRarity();
+            damage = bolts.get(Math.max(0, Math.min(bolts.size() - 1, item.rarity().ordinal() - 1)));
+            attackSpeed = config.crossbowAttackSpeed();
         } else if (kind == ToolKind.AXE) {
             damage = config.axeDamage();
             attackSpeed = config.axeAttackSpeed();

@@ -95,6 +95,10 @@ class RuneConfigTest {
                   dagger-move-speed: 10
                   axe-damage: 7
                   axe-attack-speed: 0.9
+                  bow-damage-by-rarity: [6, 7, 8, 9, 10]
+                  crossbow-damage-by-rarity: [10, 11, 12]
+                  bow-attack-speed: 1.0
+                  crossbow-attack-speed: 0.8
                   durability-by-tier: [10, 20, 30]
                   epic-durability: 40
                   slots-by-rarity: [2, 3, 4, 5, 6]
@@ -270,6 +274,10 @@ class RuneConfigTest {
                   dagger-move-speed: 10
                   axe-damage: 7
                   axe-attack-speed: 0.9
+                  bow-damage-by-rarity: [6, 7, 8, 9, 10]
+                  crossbow-damage-by-rarity: [10, 11, 12]
+                  bow-attack-speed: 1.0
+                  crossbow-attack-speed: 0.8
                   durability-by-tier: [131, 250, 1561]
                   epic-durability: 2031
                   slots-by-rarity: [1, 2, 3, 4, 5]
@@ -335,7 +343,7 @@ class RuneConfigTest {
     @Test
     void missingValuesLogAndFallBack() throws Exception {
         RuneConfig c = load("");
-        assertEquals(70, errors.size()); // 69 values + structure-loot
+        assertEquals(74, errors.size()); // 73 values + structure-loot
         assertTrue(errors.stream().anyMatch(e -> e.contains("vanilla-overrides.book-cache-rarity")));
         assertEquals(TraitConfig.defaults(), c.traits());
         assertEquals(5, c.playerCapacityBase());
@@ -445,6 +453,10 @@ class RuneConfigTest {
                   dagger-move-speed: 10
                   axe-damage: 7
                   axe-attack-speed: 0.9
+                  bow-damage-by-rarity: [6, 7, 8, 9, 10]
+                  crossbow-damage-by-rarity: [10, 11, 12]
+                  bow-attack-speed: 1.0
+                  crossbow-attack-speed: 0.8
                   durability-by-tier: [131, 250, 1561]
                   epic-durability: 2031
                   slots-by-rarity: [1, 2, 3, 4, 5]

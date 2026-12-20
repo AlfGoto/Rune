@@ -70,7 +70,7 @@ public final class ToolMastery {
             case HOE -> config.hoeMasteryActions();
             case SHOVEL -> config.shovelMasteryActions();
             // Weapon Mastery counts kills, not blocks: built with the kill rules (docs/jobs/combat-archery.md).
-            case SWORD, DAGGER -> 0;
+            case SWORD, DAGGER, BOW, CROSSBOW -> 0;
         };
     }
 
@@ -84,7 +84,7 @@ public final class ToolMastery {
             case SHOVEL -> Tag.MINEABLE_SHOVEL.isTagged(block)
                     && block != Material.SUSPICIOUS_SAND
                     && block != Material.SUSPICIOUS_GRAVEL;
-            case SWORD, DAGGER -> false;
+            case SWORD, DAGGER, BOW, CROSSBOW -> false;
         };
     }
 

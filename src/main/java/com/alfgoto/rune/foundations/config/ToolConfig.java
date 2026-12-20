@@ -34,7 +34,11 @@ public record ToolConfig(
         double daggerAttackSpeed,
         double daggerMoveSpeedPercent,
         double axeDamage,
-        double axeAttackSpeed) {
+        double axeAttackSpeed,
+        List<Double> bowDamageByRarity,
+        List<Double> crossbowDamageByRarity,
+        double bowAttackSpeed,
+        double crossbowAttackSpeed) {
 
     public static final String SPEED_BY_TIER = "tools.speed-by-tier";
     public static final String EPIC_SPEED = "tools.epic-speed";
@@ -61,6 +65,13 @@ public record ToolConfig(
     public static final String DAGGER_MOVE_SPEED = "tools.dagger-move-speed";
     public static final String AXE_DAMAGE = "tools.axe-damage";
     public static final String AXE_ATTACK_SPEED = "tools.axe-attack-speed";
+    public static final String BOW_DAMAGE_BY_RARITY = "tools.bow-damage-by-rarity";
+    public static final String CROSSBOW_DAMAGE_BY_RARITY = "tools.crossbow-damage-by-rarity";
+    public static final String BOW_ATTACK_SPEED = "tools.bow-attack-speed";
+    public static final String CROSSBOW_ATTACK_SPEED = "tools.crossbow-attack-speed";
+
+    /** One crossbow value per Rarity from Uncommon to Epic. */
+    static final int CROSSBOW_RARITY_COUNT = 3;
 
     /** One value per Harvest Tier: stone, iron, diamond. */
     static final int TIER_COUNT = 3;
@@ -75,6 +86,8 @@ public record ToolConfig(
         shovelDamageByTier = List.copyOf(shovelDamageByTier);
         hoeAttackSpeedByTier = List.copyOf(hoeAttackSpeedByTier);
         swordDamageByTier = List.copyOf(swordDamageByTier);
+        bowDamageByRarity = List.copyOf(bowDamageByRarity);
+        crossbowDamageByRarity = List.copyOf(crossbowDamageByRarity);
     }
 
     /** The bundled values. */
@@ -108,7 +121,11 @@ public record ToolConfig(
                 readNumber(section, logger, DAGGER_ATTACK_SPEED),
                 readNumber(section, logger, DAGGER_MOVE_SPEED),
                 readNumber(section, logger, AXE_DAMAGE),
-                readNumber(section, logger, AXE_ATTACK_SPEED));
+                readNumber(section, logger, AXE_ATTACK_SPEED),
+                readNumbers(section, logger, BOW_DAMAGE_BY_RARITY, RARITY_COUNT, false),
+                readNumbers(section, logger, CROSSBOW_DAMAGE_BY_RARITY, CROSSBOW_RARITY_COUNT, false),
+                readNumber(section, logger, BOW_ATTACK_SPEED),
+                readNumber(section, logger, CROSSBOW_ATTACK_SPEED));
     }
 
     private static double readNumber(ConfigurationSection s, Logger log, String path) {

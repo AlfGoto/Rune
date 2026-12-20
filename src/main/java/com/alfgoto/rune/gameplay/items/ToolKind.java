@@ -29,7 +29,10 @@ public enum ToolKind {
     /** Sword-like weapons mine nothing at speed (docs/jobs/combat-archery.md); they only hit. */
     SWORD(Material.WOODEN_SWORD),
     /** Same vanilla base as the sword: a dagger is told apart by {@link ToolSpec#kind()}. */
-    DAGGER(Material.WOODEN_SWORD);
+    DAGGER(Material.WOODEN_SWORD),
+    /** Bow-like weapons shoot arrows (docs/jobs/combat-archery.md); they mine nothing at speed. */
+    BOW(Material.BOW),
+    CROSSBOW(Material.CROSSBOW);
 
     private final Material material;
     private final Set<Material> mineable;
@@ -54,6 +57,11 @@ public enum ToolKind {
     /** The blocks this kind of tool mines at its speed: the vanilla tag plus the kind's own additions. */
     public Set<Material> mineable() {
         return mineable;
+    }
+
+    /** True for a bow-like weapon: its damage and Attack Speed are about shots, not melee hits. */
+    public boolean isBowLike() {
+        return this == BOW || this == CROSSBOW;
     }
 
     /** The first kind whose base material is {@code material} (a sword for a wooden sword), if any. */

@@ -12,7 +12,7 @@ import com.google.auto.service.AutoService;
 import java.util.Set;
 
 /**
- * Hidden test weapons: a Common sword and a Common dagger (stone tier). They use vanilla sword models until the
+ * Hidden test weapons: a Common sword, dagger and bow, and an Uncommon crossbow. They use vanilla models until the
  * weapon textures are in the pack.
  */
 @AutoService(RuneModule.class)
@@ -28,5 +28,9 @@ public final class TestWeaponsModule implements RuneModule {
         ItemRegistry items = ctx.get(ItemRegistry.class);
         items.register(RuneItem.tool("test_sword", Rarity.COMMON, ToolKind.SWORD, "test_sword", ToolSpec.DEFAULT));
         items.register(RuneItem.tool("test_dagger", Rarity.COMMON, ToolKind.DAGGER, "test_dagger", ToolSpec.DEFAULT));
+        items.register(RuneItem.tool("test_bow", Rarity.COMMON, ToolKind.BOW, "test_bow", ToolSpec.DEFAULT));
+        // Crossbows start at Uncommon (docs/jobs/combat-archery.md): bolts of 10.
+        items.register(
+                RuneItem.tool("test_crossbow", Rarity.UNCOMMON, ToolKind.CROSSBOW, "test_crossbow", ToolSpec.DEFAULT));
     }
 }
