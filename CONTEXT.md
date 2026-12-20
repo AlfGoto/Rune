@@ -84,6 +84,13 @@ _Avoid_: magic bow, staff
 **Turret** (FR: Tourelle) — An Active Rune for both weapon families: it places a copy of the weapon on the ground where the player looks (or at their feet). A bow turret shoots, a sword turret damages the area around it. The player keeps the weapon in hand; firing the Rune again removes the turret. Rank = how long it stays.
 _Avoid_: planted weapon
 
+**Sword Arrow** — A Legendary Rune on a sword-like weapon: the player's bow or crossbow shoots that sword instead of the arrow. It hits with the sword's effects and drops where it lands (the bow's Infinity chance keeps it in the inventory). Never with a laser.
+
+**Homing** — A Legendary Rune for bow-like weapons: every projectile (arrows, Multishot extras, sword arrows) bends to hit a hostile mob. A laser beam bends too.
+_Avoid_: auto target, aimbot
+
+**Flying Sword** — A Legendary Active Rune on a sword-like weapon: the player flies standing on a big copy of the sword. When the flight ends the sword stays parked in the air (solid, players can stand on it) until its owner clicks it to take it back.
+
 **Weapon copy** — Anything that acts with a weapon in place of the player: a Turret, the Allay of Allay Squire or Allay Marksman, a Boomerang throw, an Arrow Rain, Blade Orbit swords. It carries every effect of its weapon (Runes and Trait), as if the player used it: Multishot on a bow turret shoots several different mobs; Blade Orbit also circles a sword turret and the Allay Squire.
 
 **Wither** (Rune) — A Legendary Rune for both weapon families: each hit makes the mob take 50% of that hit's damage again over 10 s. Each hit adds its own, so they stack. Not the vanilla Wither status effect, not the Wither boss.

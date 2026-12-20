@@ -50,6 +50,32 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
   - **Bow, crossbow (small decision):** the vanilla draw and reload are timed on the server by the use timer. While the player draws or reloads, the timer is moved forward by (multiplier − 1) ticks every tick (the fraction is kept). Full draw and reload come sooner. The client animation still plays at vanilla speed. **Only the main-hand weapon is sped up:** a bow or crossbow in the offhand works at vanilla speed.
   - Wand, Laser, Turret and Allay will read the same total (`AttackSpeed.perSecond`) when they are built.
 - **Q45. Weapon copies carry every effect.** Anything that acts with a weapon (Turret, Allay Squire / Marksman, Boomerang throw, Arrow Rain, Blade Orbit) carries **all** its effects, as if the player used it. **Multishot on a bow turret shoots several different mobs**, not the same mob several times. **Blade Orbit also orbits a sword turret and the Allay Squire.**
+- **Sword Arrow** (Alfred, 2026-12-20). Legendary, no Rank, **sword-like** (it is installed on the sword).
+  - A shot from a bow-like weapon that uses arrows (bow, crossbow) **shoots the sword instead of the arrow**. The flying sword hits like the sword, **with all its effects** (weapon copy). The bow's damage % multiplies too (Q2).
+  - **Never with a laser** (Laser Rune bow, wands): a beam shoots no arrow, so no sword.
+  - **The sword drops where it lands** (block or mob). **The bow's Infinity chance = chance the sword stays in the inventory** and does not drop.
+  - **Works with the sword and bow Runes.** Multishot = extra flying swords. **Turret on the sword** = the sword turret is placed where the sword arrow hits. **Blade Orbit on the sword** = the orbit swords circle the flying sword.
+  - If easy: the sword shows in the bow while drawing.
+  - Claude's small decisions (can be tuned): name **Sword Arrow**; the sword used is the first one with the Rune in the hotbar (left to right), then the rest of the inventory; the player still needs one arrow to draw (vanilla client), but the shot does not use it; Multishot's extra swords are copies: they hit like the sword but never drop, and only the real sword rolls Infinity; the Turret only places when its cooldown is ready (one turret, from the real sword); the orbit circles the sword during its flight only; the dropped sword glows, never despawns, can't burn, and comes back to the inventory if it falls into the void. Only the player's own shots shoot the sword (not a bow turret, Arrow Rain or Allay Marksman).
+- **Homing** (Alfred, 2026-12-20). Legendary, no Rank, **bow-like**.
+  - **Every projectile of the bow bends to hit an enemy:** arrows, Multishot's extra ones, sword arrows (Sword Arrow). **A laser beam bends too.**
+  - Weapon copies carry it (Q45): a bow turret, Arrow Rain and the Allay Marksman shoot homing arrows too.
+  - Claude's small decisions (can be tuned): each projectile picks the **hostile mob closest to its own flight line**, in a 30° cone ahead, up to 32 blocks, in line of sight; Multishot's projectiles pick different mobs when there are enough; no target = flies straight as usual. Turn speed is limited, so it curves (no instant turn). A laser beam curves through its target, then goes on to its full range.
+- **Flying Sword** (Alfred, 2026-12-20; murim / cultivation novels: people fly standing on their sword). Legendary, **Active**, **sword-like**.
+  - **Fire = creative flight**, the player **standing on a big copy of the sword**.
+  - **The player is flying right away** (Alfred): no double jump needed. Claude's small decision: a small push up (about 1 block) so they lift off the ground.
+  - **Flight time by Rank: 5 / 10 / 20 / 60 s / unlimited, Max Rank 5.**
+  - **Cooldown 120 s.**
+  - **When the flight ends, the sword stays where it is, in the air** (parked). The player **takes it back with a left or right click on it**.
+  - **While the sword is parked, the player switches tools freely** (it is not in the inventory). A utility too: "let the player aura farm a bit" (Alfred).
+  - Claude's small decisions (can be tuned):
+    - **The parked sword is solid**: players can stand on it (that is what the lily pad idea was for). Built as a big `ItemDisplay` of the sword's own item model (no new texture), flat, blade forward, plus an **invisible solid entity** under it for the collision and the click (the agent picks one that can sit at any height: a Shulker snaps to the block grid, so likely not a Shulker). No block is placed in the world.
+    - During the flight the sword stays in the main hand (the big one under the feet is a copy). The flight ends when time is up, when the player fires the Rune again (the way to stop an unlimited flight), or when they switch away from the sword. It then parks under the player's feet, so they land on it. **Parked height = 0.1 below the feet** (Alfred): feet at y 4.56 → the sword's top surface at y 4.46, so it does not glitch into the player. Not snapped to blocks.
+    - Cooldown starts when the player takes the sword back.
+    - Only its owner can take it back. On logout, death or world change the sword goes back to the inventory (dropped at the feet if full).
+    - The helper entity is tagged and ignored by every mob system (kill XP, Danger Level, Turret, Homing, Blade Orbit, Allay targets).
+    - Double Jump leaves the player alone during the flight (both use `allowFlight`).
+    - Feel: a soft wind trail under the sword in flight, a sword hum when it parks and when it is taken back.
 - **Q25/Q42. Kill XP grows with the Danger Level**, no cap (section XP).
 - **Q34. Weapon Mastery = kills**: +1 Capacity every **300 kills**, same for every weapon. A kill counts as much as its XP allows (farm and spawner kills count less).
 - **Q35. Weapons are organised like tools**: named weapons with Traits, Upgrade chains, Relics and Fused Relics.
