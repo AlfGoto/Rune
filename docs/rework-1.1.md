@@ -231,13 +231,13 @@ Numbers are the line numbers of Alfred's list.
 - Change: **trees too** now use one matching sapling (propagule, fungus) **from the inventory**; none in the inventory = no replant. Always the right one for the wood type.
 - Motherroot (`regrow`) is a Relic Trait, unchanged.
 
-### D22. Transmutation at the enchanting table (Q18, 2026-12-12)
+### D22. Transmutation at the enchanting table (Q18, 2026-12-12) ***(built)***
 - **Transmutation**: 3 **different** Runes of the **same Rarity** → 1 random Rune of that Rarity.
 - Done at the vanilla **enchanting table** (disabled until now): right-click opens a Drawn menu with 3 inputs + 1 output. No Custom Block slot used.
 - Needs a **design ticket** (menu) before the implementation ticket.
 - Replaces "Transmuting postponed (future Rune Altar)" in `docs/design-decisions.md`.
 
-### D23. Transmutation and Ranks (Q19, 2026-12-12)
+### D23. Transmutation and Ranks (Q19, 2026-12-12) ***(built)***
 - Inputs can be **any Rank**. The output gets the **lowest Rank of the 3 inputs** (capped at the result's Max Rank).
 - The result is **never one of the 3 input Runes**. Test Runes and Runes with no drop source are never a result.
 

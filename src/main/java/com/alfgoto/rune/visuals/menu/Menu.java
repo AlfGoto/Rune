@@ -12,6 +12,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
+import org.bukkit.inventory.ItemStack;
 
 /**
  * A chest menu. Items in it can never be taken out ({@link MenuListener} cancels every click).
@@ -121,6 +122,12 @@ public class Menu implements InventoryHolder {
             button.onClick().accept(player);
         }
     }
+
+    /**
+     * A click on the player's own inventory under this menu ({@code clicked} may be empty). The click is already
+     * cancelled; a menu that reads the player's items (Transmutation) overrides this. Called by {@link MenuListener}.
+     */
+    protected void clickPlayerInventory(Player player, ItemStack clicked) {}
 
     @Override
     public Inventory getInventory() {

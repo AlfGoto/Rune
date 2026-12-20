@@ -45,7 +45,7 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content â†
 | World-gen ore | `OreVeins.add(new OreVein(â€¦))` | Your own populator |
 | A config number | `config/<module>.yml` + `ctx.config()`. The bundled file is the only default | A default value in code |
 | Player-facing text | Lang files EN + FR (`lang/en_us`, `lang/fr_fr`), `Text` helpers | A hardcoded string |
-| A menu | `Menu` + `MenuCanvas` (Drawn menus, `docs/art-direction.md`) | A raw `Inventory` |
+| A menu | `Menu` + `MenuCanvas` (Drawn menus, `docs/art-direction.md`). A menu that reads the player's own items overrides `Menu.clickPlayerInventory` (Transmutation does) | A raw `Inventory` |
 | Item name / lore | `ItemRenderer` (Visuals, via `ItemRedrawer`) | Setting lore in gameplay |
 
 ## Rules that go with them
