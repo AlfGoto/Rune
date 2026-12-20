@@ -102,7 +102,7 @@ public final class KillXpListener implements Listener {
         }
         boolean fromSpawner = mob.getPersistentDataContainer().has(spawnerKey, PersistentDataType.BYTE);
         double level = dangerAt.applyAsDouble(mob.getLocation());
-        if (KillXp.xp(settings, mob.getType(), level, fromSpawner, 1) <= 0) {
+        if (settings.mobXp().getOrDefault(mob.getType(), 0.0) <= 0) {
             return;
         }
         double repeat = guard.record(killer.getUniqueId(), mob.getLocation(), System.currentTimeMillis());
