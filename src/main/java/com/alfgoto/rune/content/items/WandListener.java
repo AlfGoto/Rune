@@ -78,11 +78,11 @@ final class WandListener implements Listener {
         cooldowns.start(player, key, LaserShot.cooldownSeconds(base, Stacking.total(AttackSpeed.EFFECT, sources)));
         double damage = WeaponDamage.apply(stats.get().damage(), sources);
         laser.fire(player, WandsModule.lookId(item.get().rarity()), range, damage);
-        useDurability(weapon, item.get());
+        useDurability(weapon);
     }
 
     /** Each shot costs 1 durability. The last shot leaves the wand Broken (0 durability), it never disappears. */
-    private void useDurability(ItemStack weapon, RuneItem item) {
+    private void useDurability(ItemStack weapon) {
         if (!(weapon.getItemMeta() instanceof Damageable meta) || !meta.hasMaxDamage()) {
             return;
         }
