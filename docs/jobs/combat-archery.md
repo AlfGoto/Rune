@@ -119,7 +119,8 @@ Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos)
 
 **Done (batch 1)**
 - Swords (`minecraft:item/handheld`): `flint_sword`, `bone_sword`, `ironbound_sword`, `tempered_blade`, `blaze_sword`, `obsidian_blade`, `kingsblade`.
-- Bows: `hunters_bow`, `recurve_bow`, `longbow`, `scoped_bow`, `storm_bow`, `skypiercer`, each with `_pulling_0` / `_1` / `_2`. The item definition follows the draw like the vanilla bow (`using_item` + `use_duration`).
+- Bows: `hunters_bow`, `recurve_bow`, `longbow`, `scoped_bow`, `storm_bow`, `skypiercer`, each with `_pulling_0` / `_1` / `_2`. The bow ticket adds the item definition: it follows the draw like the vanilla bow (`using_item` + `use_duration`, scale 0.05, thresholds 0.65 / 0.9).
+- No `items/<id>.json` for these weapons or Runes: each item definition comes with its own ticket. The pack only has models, textures and logos.
 - Rune logos: Damage, Attack Speed, Smite, Bane of Arthropods, Blade Orbit, Turret, Multishot, Laser, Arrow Rain, Wither, Allay Squire, Allay Marksman, Allay Medic (Boomerang keeps its logo).
 
 **Still to draw (batch 2, same canvas)**

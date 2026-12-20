@@ -110,6 +110,8 @@ def rune_files():
             definition = {"type": "minecraft:range_dispatch", "property": "minecraft:custom_model_data", "index": 0,
                           "entries": [{"threshold": n, "model": m} for n, m in ranks.items() if n > 1],
                           "fallback": ranks[1]}
+        if item_id in UNBUILT_RUNES:   # the Rune ticket adds its item definition; only logos and rank models now
+            return out
         write_json(os.path.join(PACK, 'items', item_id + '.json'), {"model": definition})
         out.append('assets/rune/items/%s.json' % item_id)
         return out
@@ -223,13 +225,23 @@ def block_files():
     return out
 
 
+# Combat & Archery Runes not built yet: no items/<id>.json until their ticket lands (issue #825)
+UNBUILT_RUNES = {'damage', 'attack_speed', 'smite', 'bane_of_arthropods', 'blade_orbit', 'turret', 'multishot',
+                 'laser', 'arrow_rain', 'wither', 'allay_squire', 'allay_marksman', 'allay_medic'}
+
+
 def weapon_files():
     """Combat & Archery weapons (v3 weapons.py, docs/jobs/combat-archery.md). Swords: one handheld item.
-    Bows: 4 textures (idle + pulling_0..2) and an item definition that follows the draw like the vanilla bow."""
+    Bows: 4 models + textures (idle + pulling_0..2). No item definitions: each weapon's own ticket adds them
+    (bows: using_item + use_duration, scale 0.05, thresholds 0.65 / 0.9, like the vanilla bow)."""
     out = []
     tex = weapons.build_all()
     for spec in weapons.SWORDS:
-        out += item_files(spec[0], tex[spec[0]].im, 'minecraft:item/handheld')
+        key = spec[0]
+        tex[key].im.save(os.path.join(PACK, 'textures', 'item', key + '.png'))
+        write_json(os.path.join(PACK, 'models', 'item', key + '.json'),
+                   {"parent": "minecraft:item/handheld", "textures": {"layer0": "rune:item/" + key}})
+        out += ['assets/rune/models/item/%s.json' % key, 'assets/rune/textures/item/%s.png' % key]
     for spec in weapons.BOWS:
         key = spec[0]
         for f in weapons.BOW_FRAMES:
@@ -238,16 +250,6 @@ def weapon_files():
             write_json(os.path.join(PACK, 'models', 'item', name + '.json'),
                        {"parent": "minecraft:item/bow", "textures": {"layer0": "rune:item/" + name}})
             out += ['assets/rune/models/item/%s.json' % name, 'assets/rune/textures/item/%s.png' % name]
-
-        def m(suffix):
-            return {"type": "minecraft:model", "model": "rune:item/" + key + suffix}
-        write_json(os.path.join(PACK, 'items', key + '.json'), {"model": {
-            "type": "minecraft:condition", "property": "minecraft:using_item", "on_false": m(''),
-            "on_true": {"type": "minecraft:range_dispatch", "property": "minecraft:use_duration", "scale": 0.05,
-                        "fallback": m('_pulling_0'),
-                        "entries": [{"threshold": 0.65, "model": m('_pulling_1')},
-                                    {"threshold": 0.9, "model": m('_pulling_2')}]}}})
-        out.append('assets/rune/items/%s.json' % key)
     return out
 
 
