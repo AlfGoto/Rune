@@ -12,6 +12,12 @@ An RPG layer for Minecraft: players level Jobs by playing, and customise themsel
 
 **Job** — A line of activity that earns Job XP from specific in-game actions. There are 13: Mining, Excavation, Woodcutting, Farming, Ranching, Fishing, Combat, Archery, Smithing, Alchemy, Adventuring, Agility, Runesmithing.
 
+**Combat** — The melee Job: kills with a sword-like weapon (sword, dagger, axe; the weapon decides). Kill XP grows with the Danger Level where the mob died. Details in `docs/jobs/combat-archery.md`.
+_Avoid_: Sword job, Swordsmanship
+
+**Archery** — The ranged Job: kills with a bow-like weapon (bow, crossbow, wand). Kill XP grows with the Danger Level where the mob died. Details in `docs/jobs/combat-archery.md`.
+_Avoid_: Bow job
+
 **Mining** — The Job for natural pickaxe blocks (stone-family blocks and ores), whatever tool breaks them.
 
 **Excavation** (FR: Excavation) — The Job for every natural block a shovel mines (dirt, sand, gravel, clay, snow, soul sand, mud…), plus archaeology (brushing) as a small bonus that nothing requires. Finds supply its crafting ingredients.
@@ -66,6 +72,23 @@ _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, H
 
 **Allay Rune** — A Rune whose effect is done by the Allay (e.g. Allay Collector, Allay Miner). Every Allay Rune name starts with "Allay". Fits the player, armor or a tool depending on the Rune. Must be strong and visible, never a small passive boost. Has its own Rune look.
 
+**Weapon family** — Sword-like weapons (sword, dagger, axe; Combat) and bow-like weapons (bow, crossbow, wand; Archery). A Rune that fits one weapon of a family fits all of them.
+
+**Attack Speed** (FR: Vitesse d'attaque) — How many full-power actions a weapon makes per second: fully drawn shots (bow, crossbow), shots (wand, laser), fully charged hits (sword, dagger, axe). Can be below or above 1. Also the name of the Rune that raises it by a %.
+
+**Dagger** (FR: Dague) — A sword-like weapon (Combat): twice the sword's Attack Speed for 45% of its damage, and faster move speed while held.
+
+**Wand** (FR: Baguette) — A bow-like weapon (Archery) that fires a laser by default, in the colour of its Rarity, and looks like a mage staff. The Laser Rune does nothing on it.
+_Avoid_: magic bow, staff
+
+**Turret** (FR: Tourelle) — An Active Rune for both weapon families: it places a copy of the weapon on the ground where the player looks (or at their feet). A bow turret shoots, a sword turret damages the area around it. The player keeps the weapon in hand; firing the Rune again removes the turret. Rank = how long it stays.
+_Avoid_: planted weapon
+
+**Weapon copy** — Anything that acts with a weapon in place of the player: a Turret, the Allay of Allay Squire or Allay Marksman, a Boomerang throw, an Arrow Rain, Blade Orbit swords. It carries every effect of its weapon (Runes and Trait), as if the player used it: Multishot on a bow turret shoots several different mobs; Blade Orbit also circles a sword turret and the Allay Squire.
+
+**Wither** (Rune) — A Legendary Rune for both weapon families: each hit makes the mob take 50% of that hit's damage again over 10 s. Each hit adds its own, so they stack. Not the vanilla Wither status effect, not the Wither boss.
+_Avoid_: Bleed
+
 **Player Rune** — A Rune installed on the player. Always passive (e.g. Swiftness, Growth, Shrink). Kept on death. Every Player Rune is player-only: it fits `PLAYER` and never goes in armor (see `docs/player-runes.md`).
 
 **Armor Rune** — A Rune installed in a piece of Rune Armor. Always passive. Only Runes whose Fits name that armor piece can go here; Player Runes (`PLAYER`) never do. Travels with the armor. Examples: Fire, Blast and Projectile Protection (every piece), Feather Falling (boots only).
@@ -74,7 +97,7 @@ _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, H
 
 **Active Rune** — A Tool Rune triggered by a right-click (air or block) with its tool, then goes on cooldown.
 
-**Active Rune right-click** — Every Active Rune on a Rune Tool fires on the same right-click, in air or on a block, in any Rune slot. There are no Active Slots. Each Rune has its own cooldown; one that is recharging is skipped, the others still fire. Left-click triggers nothing. Not fired on interactable blocks or with a usable off-hand item. Sneaking = plain tool: while sneaking, right-click fires no skill and vanilla comes back (Shift + right-click strips, paths, tills); without Shift a tool with an active skill never does those. Tools whose right-click is already their use (bow, crossbow, trident, fishing rod, shield) have no Active Runes for now.
+**Active Rune right-click** — Every Active Rune on a Rune Tool fires on the same right-click, in air or on a block, in any Rune slot. There are no Active Slots. Each Rune has its own cooldown; one that is recharging is skipped, the others still fire. Left-click triggers nothing. Not fired on interactable blocks or with a usable off-hand item. Sneaking = plain tool: while sneaking, right-click fires no skill and vanilla comes back (Shift + right-click strips, paths, tills); without Shift a tool with an active skill never does those. Tools whose right-click is already their use (trident, fishing rod, shield) have no Active Runes for now. **Bow-like weapons** (bow, crossbow, wand): their Active Runes fire with **sneak + right-click** (right-click alone shoots), the one exception to "sneaking = plain tool".
 
 **Rarity** — Tier shared by Runes, Rune Tools, Rune Armor, Rune Caches and Quests (as Quest Tier): Common, Uncommon, Rare, Epic, Legendary. Legendary is reserved for game-changing effects (e.g. Veinminer). On a Rune Cache, Rarity does not guarantee the Rarity of its contents (see Rune Cache).
 
@@ -88,7 +111,7 @@ _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, H
 
 **Volley** — One round of zaps from one copy of the Rune.
 
-**Stacking** — When the same effect comes from several sources (a Trait and a Rune, different Runes sharing an effect such as variants, or the same Rune in several Loadouts), their values add up. Every effect has a value, so everything stacks. Chance effects can go above 100%: each full 100% is a guaranteed trigger and the rest is the chance of one more (e.g. Smelt at 150% always smelts once and has a 50% chance to smelt the result again: cobblestone → stone → smooth stone). Exceptions: Silk Touch is on/off and turns off drop-changing effects (Fortune, Smelt, Ore Bloom) on its tool; Zap does not add up: each copy (player socket or armor piece) fires its own zap with its own Rank.
+**Stacking** — When the same effect comes from several sources (a Trait and a Rune, different Runes sharing an effect such as variants, or the same Rune in several Loadouts), their values add up. Every effect has a value, so everything stacks. Chance effects can go above 100%: each full 100% is a guaranteed trigger and the rest is the chance of one more (e.g. Smelt at 150% always smelts once and has a 50% chance to smelt the result again: cobblestone → stone → smooth stone). Exceptions: Silk Touch is on/off and turns off drop-changing effects (Fortune, Smelt, Ore Bloom) on its tool; Zap does not add up: each copy (player socket or armor piece) fires its own zap with its own Rank. **Damage %** does not add up either: every damage source multiplies (+100% and +100% on 10 damage = 40, not 30); everything else still adds up.
 
 **Transmutation** (FR: Transmutation) — At an enchanting table: 3 different Runes of the same Rarity become 1 random other Rune of that Rarity, at the lowest Rank of the three (1.1).
 
