@@ -1,0 +1,187 @@
+package com.alfgoto.rune.gameplay.combat;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.alfgoto.rune.gameplay.jobs.Job;
+import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
+import com.alfgoto.rune.gameplay.jobs.JobProgress;
+import com.alfgoto.rune.gameplay.jobs.JobRegistry;
+import com.alfgoto.rune.gameplay.jobs.LevelCurve;
+import com.alfgoto.rune.storage.PlayerStorage;
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.World;
+import org.bukkit.entity.Arrow;
+import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Zombie;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.CreatureSpawnEvent;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.Plugin;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockbukkit.mockbukkit.MockBukkit;
+import org.mockbukkit.mockbukkit.ServerMock;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
+
+class KillXpListenerTest {
+
+    private static final KillXpSettings SETTINGS = new KillXpSettings(
+            new EnumMap<>(Map.of(EntityType.ZOMBIE, 4.0, EntityType.SKELETON, 4.0)),
+            0.05, 0.25, 8, 60, 2, 0.25, 0.25, 3);
+
+    private final Job combat = Job.builder("combat").build();
+    private final Job archery = Job.builder("archery").build();
+
+    private ServerMock server;
+    private World world;
+    private PlayerMock player;
+    private JobProgress progress;
+    private double danger;
+    private final List<JobActionEvent> actions = new ArrayList<>();
+
+    @BeforeEach
+    void setUp() {
+        server = MockBukkit.mock();
+        world = server.addSimpleWorld("w");
+        player = server.addPlayer();
+        progress = new JobProgress(new MemoryStorage(), new LevelCurve(50, 1.3), new LevelCurve(200, 1.3));
+        JobRegistry jobs = new JobRegistry();
+        jobs.register(combat);
+        jobs.register(archery);
+        Plugin plugin = MockBukkit.createMockPlugin();
+        danger = 0;
+        server.getPluginManager()
+                .registerEvents(
+                        new KillXpListener(
+                                plugin,
+                                SETTINGS,
+                                location -> danger,
+                                stack -> stack.getType() == Material.WOODEN_SWORD,
+                                jobs,
+                                progress),
+                        plugin);
+        server.getPluginManager().registerEvents(new Recorder(), plugin);
+    }
+
+    @AfterEach
+    void tearDown() {
+        MockBukkit.unmock();
+    }
+
+    private final class Recorder implements Listener {
+        @EventHandler
+        public void onAction(JobActionEvent event) {
+            actions.add(event);
+        }
+    }
+
+    private Zombie zombie(double x) {
+        return (Zombie) world.spawnEntity(new Location(world, x, 64, 0), EntityType.ZOMBIE);
+    }
+
+    private void killWithSword(Zombie mob) {
+        player.getInventory().setItemInMainHand(new ItemStack(Material.WOODEN_SWORD));
+        kill(mob, player);
+    }
+
+    private void kill(Zombie mob, org.bukkit.entity.Entity damager) {
+        mob.setLastDamageCause(new EntityDamageByEntityEvent(
+                damager, mob, EntityDamageEvent.DamageCause.ENTITY_ATTACK, 5.0));
+        mob.setKiller(player);
+        server.getPluginManager().callEvent(new EntityDeathEvent(mob, org.bukkit.damage.DamageSource.builder(
+                org.bukkit.damage.DamageType.PLAYER_ATTACK).build(), new ArrayList<>()));
+    }
+
+    @Test
+    void swordKillGivesCombatXp() {
+        killWithSword(zombie(0));
+        assertEquals(4, progress.jobXp(player.getUniqueId(), combat), 1e-9);
+        assertEquals(0, progress.jobXp(player.getUniqueId(), archery), 1e-9);
+        assertEquals(1, actions.size());
+        assertEquals(4, actions.get(0).xp(), 1e-9);
+        assertTrue(actions.get(0).location() != null);
+    }
+
+    @Test
+    void arrowKillGivesArcheryXp() {
+        Zombie mob = zombie(0);
+        Arrow arrow = (Arrow) world.spawnEntity(new Location(world, 5, 64, 0), EntityType.ARROW);
+        arrow.setShooter(player);
+        kill(mob, arrow);
+        assertEquals(4, progress.jobXp(player.getUniqueId(), archery), 1e-9);
+        assertEquals(0, progress.jobXp(player.getUniqueId(), combat), 1e-9);
+    }
+
+    @Test
+    void fistsGiveNothing() {
+        kill(zombie(0), player);
+        assertEquals(0, progress.jobXp(player.getUniqueId(), combat), 1e-9);
+        assertTrue(actions.isEmpty());
+    }
+
+    @Test
+    void xpGrowsFivePercentPerDangerLevel() {
+        danger = 20;
+        killWithSword(zombie(0));
+        assertEquals(8, progress.jobXp(player.getUniqueId(), combat), 1e-9);
+    }
+
+    @Test
+    void spawnerMobGivesAQuarter() {
+        Zombie mob = (Zombie) world.spawnEntity(
+                new Location(world, 0, 64, 0), EntityType.ZOMBIE, CreatureSpawnEvent.SpawnReason.SPAWNER);
+        killWithSword(mob);
+        assertEquals(1, progress.jobXp(player.getUniqueId(), combat), 1e-9);
+    }
+
+    @Test
+    void repeatedKillsInOneSpotGiveLess() {
+        killWithSword(zombie(0));
+        killWithSword(zombie(1));
+        double before = progress.jobXp(player.getUniqueId(), combat);
+        assertEquals(8, before, 1e-9);
+        killWithSword(zombie(2)); // third kill: 2 free kills used
+        assertEquals(3, progress.jobXp(player.getUniqueId(), combat) - before, 1e-9); // 4 x 0.75
+    }
+
+    @Test
+    void killsFarApartStayFull() {
+        killWithSword(zombie(0));
+        killWithSword(zombie(100));
+        killWithSword(zombie(200));
+        assertEquals(12, progress.jobXp(player.getUniqueId(), combat), 1e-9);
+    }
+
+    private static final class MemoryStorage implements PlayerStorage {
+        private final Map<String, String> data = new HashMap<>();
+
+        @Override
+        public Optional<String> get(UUID player, String key) {
+            return Optional.ofNullable(data.get(player + key));
+        }
+
+        @Override
+        public void set(UUID player, String key, String value) {
+            data.put(player + key, value);
+        }
+
+        @Override
+        public void remove(UUID player, String key) {
+            data.remove(player + key);
+        }
+    }
+}

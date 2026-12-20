@@ -1,0 +1,36 @@
+package com.alfgoto.rune.gameplay.combat;
+
+import com.alfgoto.rune.foundations.module.RuneContext;
+import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.gameplay.danger.DangerLevel;
+import com.alfgoto.rune.gameplay.danger.DangerModule;
+import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.items.ItemsModule;
+import com.alfgoto.rune.gameplay.jobs.JobProgress;
+import com.alfgoto.rune.gameplay.jobs.JobRegistry;
+import com.alfgoto.rune.gameplay.jobs.JobsModule;
+import com.google.auto.service.AutoService;
+import java.util.Set;
+
+/** Job XP for kills: Combat for sword-like weapons, Archery for arrows. Config: {@code combat.kill-xp}. */
+@AutoService(RuneModule.class)
+public final class CombatXpModule implements RuneModule {
+
+    @Override
+    public Set<Class<? extends RuneModule>> dependsOn() {
+        return Set.of(JobsModule.class, DangerModule.class, ItemsModule.class);
+    }
+
+    @Override
+    public void enable(RuneContext ctx) {
+        KillXpSettings settings = KillXpSettings.read(ctx.plugin().getConfig());
+        DangerLevel danger = ctx.get(DangerLevel.class);
+        ctx.listen(new KillXpListener(
+                ctx.plugin(),
+                settings,
+                location -> danger.at(location).total(),
+                KillXpListener.swordLike(ctx.get(ItemRegistry.class)),
+                ctx.get(JobRegistry.class),
+                ctx.get(JobProgress.class)));
+    }
+}

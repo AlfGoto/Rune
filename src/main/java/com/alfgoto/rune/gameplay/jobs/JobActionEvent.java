@@ -21,9 +21,10 @@ public final class JobActionEvent extends Event {
     private final double xp;
     private final @Nullable Block block;
     private final @Nullable ItemStack tool;
+    private final @Nullable Location spot;
 
     public JobActionEvent(Player player, Job job) {
-        this(player, job, 0, null, null);
+        this(player, job, 0, (Block) null, null);
     }
 
     /** A block action with no XP info (xp = 0). */
@@ -41,6 +42,21 @@ public final class JobActionEvent extends Event {
         this.xp = xp;
         this.block = block;
         this.tool = tool;
+        this.spot = null;
+    }
+
+    private JobActionEvent(Player player, Job job, double xp, Location spot, @Nullable ItemStack tool) {
+        this.player = player;
+        this.job = job;
+        this.xp = xp;
+        this.block = null;
+        this.tool = tool;
+        this.spot = spot;
+    }
+
+    /** A kill: {@code xp} is the Job XP it gave, {@code spot} where the mob died, {@code weapon} the main-hand item. */
+    public static JobActionEvent kill(Player player, Job job, double xp, Location spot, @Nullable ItemStack weapon) {
+        return new JobActionEvent(player, job, xp, spot, weapon);
     }
 
     /** Job XP the action gave (0 when unknown). */
@@ -48,8 +64,11 @@ public final class JobActionEvent extends Event {
         return xp;
     }
 
-    /** Where the action happened (the block's center), or null when it is not a block break. */
+    /** Where the action happened (the block's center, or where a mob died), or null when unknown. */
     public @Nullable Location location() {
+        if (spot != null) {
+            return spot.clone();
+        }
         return block == null ? null : block.getLocation().add(0.5, 0.5, 0.5);
     }
 

@@ -3,6 +3,8 @@
   "rune.job.woodcutting": "Woodcutting",
   "rune.job.excavation.desc": "Dig dirt, sand, gravel, clay and other natural shovel blocks.",
   "rune.job.mining.desc": "Break stone, ores and other natural pickaxe blocks.",
+  "rune.job.combat.desc": "Kill mobs with a sword, dagger or axe.",
+  "rune.job.archery.desc": "Kill mobs with a bow or crossbow.",
   "rune.job.woodcutting.desc": "Cut logs, wood and leaves.",
   "rune.job.farming.desc": "Harvest crops at full growth.",
   "rune.command.xp.header": "Job XP of %s",
