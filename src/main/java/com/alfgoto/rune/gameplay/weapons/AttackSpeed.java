@@ -13,6 +13,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.Plugin;
 
 /**
@@ -32,7 +35,7 @@ import org.bukkit.plugin.Plugin;
  * Other features that act on their own clock (Turret, Allay, Laser cooldown) read {@link #multiplier(double)} on the
  * weapon's {@code attack_speed} total.
  */
-public final class AttackSpeed {
+public final class AttackSpeed implements Listener {
 
     /** The effect id of the Attack Speed Rune. */
     public static final String EFFECT = "attack_speed";
@@ -78,17 +81,26 @@ public final class AttackSpeed {
                 .map(ToolStats::kind);
         double percent = kind.isPresent() ? Stacking.total(EFFECT, effects.tool(player)) : 0;
         boolean melee = kind.filter(AttackSpeed::isMelee).isPresent();
-        layers.set(
-                player,
-                Attribute.ATTACK_SPEED,
-                LAYER,
-                melee ? percent / 100 : 0,
-                AttributeModifier.Operation.MULTIPLY_SCALAR_1);
+        if (melee) {
+            layers.set(
+                    player,
+                    Attribute.ATTACK_SPEED,
+                    LAYER,
+                    percent / 100,
+                    AttributeModifier.Operation.MULTIPLY_SCALAR_1);
+        } else {
+            layers.clear(player, Attribute.ATTACK_SPEED, LAYER);
+        }
         if (kind.filter(ToolKind::isBowLike).isPresent() && percent > 0 && player.isHandRaised()) {
             speedUpUse(player, multiplier(percent));
         } else {
             owed.remove(player.getUniqueId());
         }
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        owed.remove(event.getPlayer().getUniqueId());
     }
 
     private void speedUpUse(Player player, double multiplier) {
