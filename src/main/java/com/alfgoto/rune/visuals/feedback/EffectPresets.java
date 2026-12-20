@@ -57,6 +57,7 @@ final class EffectPresets {
         presets.put("allay_prospector", EffectPresets::allayProspector);
         presets.put("allay_guardian", EffectPresets::allayGuardian);
         presets.put("allay_medic", EffectPresets::allayMedic);
+        presets.put("wither", EffectPresets::wither);
         presets.put("laser", event -> laser(event, Color.fromRGB(0xFF, 0x55, 0xFF)));
         // A wand's laser has the colour of its Rarity: wand_laser_common, wand_laser_uncommon…
         for (com.alfgoto.rune.text.Rarity rarity : com.alfgoto.rune.text.Rarity.values()) {
@@ -268,6 +269,12 @@ final class EffectPresets {
         world.spawnParticle(Particle.CRIT, to, 10, 0.3, 0.5, 0.3, 0.3);
         world.playSound(from, Sound.ENTITY_ALLAY_ITEM_GIVEN, 1f, 1.8f);
         world.playSound(to, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.4f, 2f);
+    }
+
+    /** Wither: dark smoke on the mob each second it loses health. */
+    private static void wither(EffectUsedEvent event) {
+        event.center().getWorld().spawnParticle(Particle.SQUID_INK, event.center(), 6, 0.3, 0.4, 0.3, 0.02);
+        event.center().getWorld().spawnParticle(Particle.LARGE_SMOKE, event.center(), 4, 0.3, 0.4, 0.3, 0.01);
     }
 
     /** Allay Medic: a red potion arcs from the Allay to the player and bursts in hearts. {@code blocks} = the player's block. */
