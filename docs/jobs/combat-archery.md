@@ -63,6 +63,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
   - Claude's small decisions (can be tuned): each projectile picks the **hostile mob closest to its own flight line**, in a 30° cone ahead, up to 32 blocks, in line of sight; Multishot's projectiles pick different mobs when there are enough; no target = flies straight as usual. Turn speed is limited, so it curves (no instant turn). A laser beam curves through its target, then goes on to its full range.
 - **Flying Sword** (Alfred, 2026-12-20; murim / cultivation novels: people fly standing on their sword). Legendary, **Active**, **sword-like**.
   - **Fire = creative flight**, the player **standing on a big copy of the sword**.
+  - **The player is flying right away** (Alfred): no double jump needed. Claude's small decision: a small push up (about 1 block) so they lift off the ground.
   - **Flight time by Rank: 5 / 10 / 20 / 60 s / unlimited, Max Rank 5.**
   - **Cooldown 120 s.**
   - **When the flight ends, the sword stays where it is, in the air** (parked). The player **takes it back with a left or right click on it**.
