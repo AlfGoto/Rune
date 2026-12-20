@@ -38,7 +38,9 @@ public record ToolConfig(
         List<Double> bowDamageByRarity,
         List<Double> crossbowDamageByRarity,
         double bowAttackSpeed,
-        double crossbowAttackSpeed) {
+        double crossbowAttackSpeed,
+        List<Double> wandDamageByRarity,
+        List<Double> wandAttackSpeedByRarity) {
 
     public static final String SPEED_BY_TIER = "tools.speed-by-tier";
     public static final String EPIC_SPEED = "tools.epic-speed";
@@ -69,6 +71,8 @@ public record ToolConfig(
     public static final String CROSSBOW_DAMAGE_BY_RARITY = "tools.crossbow-damage-by-rarity";
     public static final String BOW_ATTACK_SPEED = "tools.bow-attack-speed";
     public static final String CROSSBOW_ATTACK_SPEED = "tools.crossbow-attack-speed";
+    public static final String WAND_DAMAGE_BY_RARITY = "tools.wand-damage-by-rarity";
+    public static final String WAND_ATTACK_SPEED_BY_RARITY = "tools.wand-attack-speed-by-rarity";
 
     /** One crossbow value per Rarity from Uncommon to Epic. */
     static final int CROSSBOW_RARITY_COUNT = 3;
@@ -88,6 +92,8 @@ public record ToolConfig(
         swordDamageByTier = List.copyOf(swordDamageByTier);
         bowDamageByRarity = List.copyOf(bowDamageByRarity);
         crossbowDamageByRarity = List.copyOf(crossbowDamageByRarity);
+        wandDamageByRarity = List.copyOf(wandDamageByRarity);
+        wandAttackSpeedByRarity = List.copyOf(wandAttackSpeedByRarity);
     }
 
     /** The bundled values. */
@@ -125,7 +131,9 @@ public record ToolConfig(
                 readNumbers(section, logger, BOW_DAMAGE_BY_RARITY, RARITY_COUNT, false),
                 readNumbers(section, logger, CROSSBOW_DAMAGE_BY_RARITY, CROSSBOW_RARITY_COUNT, false),
                 readNumber(section, logger, BOW_ATTACK_SPEED),
-                readNumber(section, logger, CROSSBOW_ATTACK_SPEED));
+                readNumber(section, logger, CROSSBOW_ATTACK_SPEED),
+                readNumbers(section, logger, WAND_DAMAGE_BY_RARITY, RARITY_COUNT, false),
+                readNumbers(section, logger, WAND_ATTACK_SPEED_BY_RARITY, RARITY_COUNT, false));
     }
 
     private static double readNumber(ConfigurationSection s, Logger log, String path) {

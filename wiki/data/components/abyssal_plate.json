@@ -35,6 +35,10 @@
   },
   "usedBy": [
     {
+      "id": "archmage_wand",
+      "name": "Archmage Wand"
+    },
+    {
       "id": "excavator",
       "name": "Excavator"
     },

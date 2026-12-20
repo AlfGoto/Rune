@@ -1,0 +1,65 @@
+{
+  "capacity": 10,
+  "category": "standard",
+  "durability": 1561,
+  "harvestTier": "diamond",
+  "id": "arcane_wand",
+  "job": "archery",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Arcane Wand",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "adept_wand",
+        "name": "Adept Wand",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "gem_setting",
+        "name": "Gem Setting",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "DWD",
+      " G "
+    ]
+  },
+  "runeSlots": 3,
+  "speed": 8,
+  "toolType": "wand",
+  "trait": {
+    "description": "Right-click fires a laser, range 60 blocks",
+    "id": "arcane_wand",
+    "name": "Arcane wand"
+  },
+  "unlock": {
+    "job": "archery",
+    "level": 12,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "adept_wand",
+      "name": "Adept Wand"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "archmage_wand",
+      "name": "Archmage Wand"
+    }
+  ]
+}

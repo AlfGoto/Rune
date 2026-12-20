@@ -58,6 +58,11 @@ final class EffectPresets {
         presets.put("allay_guardian", EffectPresets::allayGuardian);
         presets.put("allay_medic", EffectPresets::allayMedic);
         presets.put("laser", event -> laser(event, Color.fromRGB(0xFF, 0x55, 0xFF)));
+        // A wand's laser has the colour of its Rarity: wand_laser_common, wand_laser_uncommon…
+        for (com.alfgoto.rune.text.Rarity rarity : com.alfgoto.rune.text.Rarity.values()) {
+            Color colour = Color.fromRGB(rarity.color().value());
+            presets.put("wand_laser_" + rarity.id(), event -> laser(event, colour));
+        }
         presets.put("ore_bloom", EffectPresets::oreBloom);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 1.0f));
         presets.put("harvest_moon", event -> harvest(event, 0.6f, 1.4f));

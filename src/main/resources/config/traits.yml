@@ -1,4 +1,11 @@
 traits:
+  # Wands (Combat & Archery): laser range in blocks by Rarity (damage and Attack Speed: tools.yml).
+  wand:
+    range_common: 15
+    range_uncommon: 30
+    range_rare: 60
+    range_epic: 100
+    range_legendary: 200
   # Scythe (Epic hoe, harvests 3x3 through the Sweep effect): slower_percent = % slower, extra_durability_percent =
   # % more durability use (a negative Unbreaking), capacity_penalty = Capacity lost.
   scythe:

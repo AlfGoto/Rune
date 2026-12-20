@@ -32,7 +32,9 @@ public enum ToolKind {
     DAGGER(Material.WOODEN_SWORD),
     /** Bow-like weapons shoot arrows (docs/jobs/combat-archery.md); they mine nothing at speed. */
     BOW(Material.BOW),
-    CROSSBOW(Material.CROSSBOW);
+    CROSSBOW(Material.CROSSBOW),
+    /** A wand fires a laser on right-click (docs/jobs/combat-archery.md); blaze rod base: it has no vanilla use. */
+    WAND(Material.BLAZE_ROD);
 
     private final Material material;
     private final Set<Material> mineable;
@@ -61,7 +63,7 @@ public enum ToolKind {
 
     /** True for a bow-like weapon: its damage and Attack Speed are about shots, not melee hits. */
     public boolean isBowLike() {
-        return this == BOW || this == CROSSBOW;
+        return this == BOW || this == CROSSBOW || this == WAND;
     }
 
     /** The first kind whose base material is {@code material} (a sword for a wooden sword), if any. */

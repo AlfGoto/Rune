@@ -1,0 +1,10 @@
+{
+  "rune.item.apprentice_wand": "Baguette d'apprenti",
+  "rune.item.adept_wand": "Baguette d'adepte",
+  "rune.item.arcane_wand": "Baguette arcanique",
+  "rune.item.archmage_wand": "Baguette d'archimage",
+  "rune.trait.apprentice_wand": "Le clic droit tire un laser, portée {range} blocs",
+  "rune.trait.adept_wand": "Le clic droit tire un laser, portée {range} blocs",
+  "rune.trait.arcane_wand": "Le clic droit tire un laser, portée {range} blocs",
+  "rune.trait.archmage_wand": "Le clic droit tire un laser, portée {range} blocs"
+}

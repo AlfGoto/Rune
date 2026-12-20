@@ -17,6 +17,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.AbstractArrow;
+import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
@@ -106,11 +107,12 @@ public final class KillXpListener implements Listener {
             return;
         }
         ItemStack held = killer.getInventory().getItemInMainHand();
-        Optional<ItemStack> weapon = weaponOf(hit.getDamager(), killer, held);
+        Optional<ItemStack> weapon = weaponOf(hit, killer, held);
         if (weapon.isEmpty()) {
             return;
         }
-        boolean arrow = hit.getDamager() instanceof AbstractArrow;
+        // A laser shot (wand or Laser Rune) is an arrow-type hit caused by the player: it counts for Archery.
+        boolean arrow = hit.getDamager() instanceof AbstractArrow || isLaser(hit, killer);
         Optional<Job> job = jobs.registry().find(arrow ? ARCHERY : COMBAT);
         if (job.isEmpty()) {
             return;
@@ -132,14 +134,23 @@ public final class KillXpListener implements Listener {
         guard.forget(event.getPlayer().getUniqueId());
     }
 
+    /** A laser shot hits with the arrow damage type, caused and delivered by the player (`LaserShot`). */
+    private static boolean isLaser(EntityDamageByEntityEvent hit, Player killer) {
+        return hit.getDamager().equals(killer) && hit.getDamageSource().getDamageType() == DamageType.ARROW;
+    }
+
     /** The weapon of a kill, or empty when it is not a weapon kill (fists, a trident, a bare projectile). */
-    private Optional<ItemStack> weaponOf(Entity damager, Player killer, ItemStack held) {
+    private Optional<ItemStack> weaponOf(EntityDamageByEntityEvent hit, Player killer, ItemStack held) {
+        Entity damager = hit.getDamager();
         if (damager instanceof AbstractArrow arrow && !(arrow instanceof Trident)) {
             if (!killer.equals(arrow.getShooter())) {
                 return Optional.empty();
             }
             ItemStack bow = arrow.getWeapon();
             return Optional.of(bow != null ? bow : held);
+        }
+        if (damager.equals(killer) && isLaser(hit, killer) && !held.getType().isAir()) {
+            return Optional.of(held);
         }
         if (damager.equals(killer)) {
             ItemStack copy = copyWeapon.get();
