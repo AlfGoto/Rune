@@ -1,0 +1,43 @@
+{
+  "capacity": 18,
+  "category": "relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "wardens_fang",
+  "job": "combat",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Warden's Fang",
+  "rarity": "legendary",
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "dagger",
+  "trait": {
+    "description": "Each hit deals 5% of the mob's max health",
+    "id": "wardens_fang",
+    "name": "Wardens fang"
+  },
+  "unlock": {
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "combat",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/ancient_city",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "combat",
+        "minJobLevel": 25,
+        "table": "rune:quests/combat",
+        "via": "quest"
+      }
+    ],
+    "type": "found"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}
