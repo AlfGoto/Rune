@@ -227,3 +227,12 @@ Bow
 - Maybe some magic bows that are lasers by default, looking like mage staffs?
 - Active Rune: arrow rain on an area; Rank = area size. Arrows use the weapon's Runes (Multishot more arrows, Damage more damage, laser = particles instead of arrows). The edge of the area is visible with particles.
 - Rune that plants the bow or sword on the ground (turret / area damage), with the weapon's effects.
+
+## Built: first Combat weapons
+- **Built:** Flint Sword, Bone Sword, Flint Knife (`content.items.CombatWeaponsModule`). All Common; recipes in the same module, in the recipe book at their Combat level (2 / 3 / 2).
+- **Flint Sword:** durability 100, built-in Damage +10% (a Trait binding on the `damage` effect, so it multiplies with the Damage Rune). Damage 5 base, shown as 5.5 in the table.
+- **Bone Sword:** built-in Smite +20% (a Trait binding on the `smite` effect, so it multiplies with a Smite Rune; only against undead).
+- **Flint Knife:** no Trait. Dagger stats and the +10% move speed come from the dagger family.
+- **Numbers:** `config/traits.yml` (`flint_sword`, `bone_sword`).
+- **Grids (small decision):** Flint Sword `F/F/S` (vertical), Bone Sword `B/B/S` with bone blocks, Flint Knife `F/S`.
+- **Textures:** Flint Sword and Bone Sword use their pack textures. The Flint Knife uses the vanilla placeholder model of `test_dagger` until the dagger textures (batch 2) are drawn.

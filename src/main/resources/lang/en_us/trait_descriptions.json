@@ -70,5 +70,7 @@
   "rune.trait.storm_helmet": "{value}% chance of lightning on hit",
   "rune.trait.storm_chestplate": "+{value}% melee damage",
   "rune.trait.storm_leggings": "+{value}% melee damage",
-  "rune.trait.storm_boots": "{value}% chance of lightning on hit"
+  "rune.trait.storm_boots": "{value}% chance of lightning on hit",
+  "rune.trait.flint_sword": "+{damage}% damage",
+  "rune.trait.bone_sword": "+{smite}% damage against undead"
 }

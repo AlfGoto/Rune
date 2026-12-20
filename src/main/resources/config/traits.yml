@@ -307,3 +307,10 @@ traits:
     rare: 30
     epic: 40
     legendary: 50
+  # Combat weapons (docs/jobs/combat-archery.md): Flint Sword = built-in +damage_percent% damage (multiplies with the
+  # Damage Rune) and durability. Bone Sword = built-in Smite, +smite_percent% damage against undead.
+  flint_sword:
+    damage_percent: 10
+    durability: 100
+  bone_sword:
+    smite_percent: 20
