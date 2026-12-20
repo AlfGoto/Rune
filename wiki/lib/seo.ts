@@ -57,7 +57,7 @@ export function gearMeta(id: string): Metadata {
   if (!g) return {};
   const what = g.kind === "tool" ? "Rune Tool" : "Rune Armor piece";
   const job = getJob(g.job)?.name ?? label(g.job);
-  return meta(`/gear/${id}`, g.name, `${g.trait.description} ${cap(g.rarity)} ${what} for ${job}.`);
+  return meta(`/gear/${id}`, g.name, `${g.trait ? `${g.trait.description} ` : ""}${cap(g.rarity)} ${what} for ${job}.`);
 }
 
 export function componentMeta(id: string): Metadata {

@@ -97,7 +97,7 @@ export function JobTools({ tools }: { tools: Gear[] }) {
                 <td className="py-2 pr-4 text-muted-foreground">{unlockText(g)}</td>
                 <td className="py-2 pr-4">{g.harvestTier ? humanize(g.harvestTier) : "—"}</td>
                 <td className="py-2 pr-4 font-mono">{g.capacity}</td>
-                <td className="py-2 text-muted-foreground">{g.trait.description}</td>
+                <td className="py-2 text-muted-foreground">{g.trait?.description ?? "—"}</td>
               </tr>
             ))}
           </tbody>
