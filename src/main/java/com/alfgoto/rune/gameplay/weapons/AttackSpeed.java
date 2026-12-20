@@ -91,7 +91,10 @@ public final class AttackSpeed implements Listener {
         } else {
             layers.clear(player, Attribute.ATTACK_SPEED, LAYER);
         }
-        if (kind.filter(ToolKind::isBowLike).isPresent() && percent > 0 && player.isHandRaised()) {
+        if (kind.filter(ToolKind::isBowLike).isPresent()
+                && percent > 0
+                && player.isHandRaised()
+                && player.getActiveItemHand() == org.bukkit.inventory.EquipmentSlot.HAND) {
             speedUpUse(player, multiplier(percent));
         } else {
             owed.remove(player.getUniqueId());
