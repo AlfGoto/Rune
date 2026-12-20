@@ -1,6 +1,6 @@
 # Combat and Archery — design (grilling with Alfred, 2026-12-20)
 
-Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP"), the sword-like Turret and the shared weapon copy.** Build map: "Map: Combat & Archery".
+Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP"), the sword-like Turret and the shared weapon copy, the Combat Relics Wither Blade and Warden's Fang.** Build map: "Map: Combat & Archery".
 
 ## Weapon families
 
@@ -171,9 +171,15 @@ No Combat axes (the Woodcutting axes are the axes).
 
 Exact recipe grids are small decisions at build time.
 
+**Built (Combat Relics: Wither Blade, Warden's Fang):** `content.items.CombatRelicsModule` + `CombatRelicsListener`. Legendary, no recipe, base stats from the Legendary sword (8 · 1.6) and dagger (3.6 · 3.2). Numbers in `config/traits.yml` (`wither_blade`, `wardens_fang`).
+- **Wither Blade:** a melee hit on a mob gives the vanilla Wither effect, level 2, 3 s (`seconds`, `level`).
+- **Warden's Fang:** a melee hit on a mob deals extra damage of 5% of its max health (`max_health_percent`). Small decisions: added after the damage % Runes (never multiplied), scaled by the attack cooldown (spam clicks give nothing), mobs only (never players).
+- Item definitions use a vanilla netherite sword model until the Relic textures are drawn (batch 2).
+- Not built yet: the fused Oblivion (needs the recipe), Phoenix Bow and Ghast Wand.
+
 ## Blueprint and Relic sources
 - **No Blueprint from Job Levels** (issue #797). Chosen by Claude (small, can be tuned): **Kingsblade** = Trial Chambers ominous vault (1.5%, Combat 20); **Skypiercer** = Pillager Outpost chests (3%, Archery 20); **Starfall Wand** = Legendary-tier Archery Quest (2%, Archery 20).
-- **Relics** (Job Level 25 gate, like every Relic): Wither Blade = Nether Fortress chests (1%); Warden's Fang = Ancient City chests (1%); Phoenix Bow = Bastion chests (1%); Ghast Wand = Nether Fortress chests (1%); each also from Legendary-tier Quests of its Job (2%).
+- **Relics** (Job Level 25 gate, like every Relic; Wither Blade and Warden's Fang are **built** in `config/blueprints.yml`: chests `chests/nether_bridge` and `chests/ancient_city` at 1%, `rune:quests/combat` at 2%): Wither Blade = Nether Fortress chests (1%); Warden's Fang = Ancient City chests (1%); Phoenix Bow = Bastion chests (1%); Ghast Wand = Nether Fortress chests (1%); each also from Legendary-tier Quests of its Job (2%).
 
 ## Textures (art direction: `../art-direction.md`, "Combat & Archery")
 Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos); export with `python3 tools/texture-gen/export_all.py weapons`. Validated by Alfred on the Design canvas "Rune textures — Combat & Archery" (https://claude.ai/artifact/GGPMHV82CUBN26T9q8WW5S), 2026-12-20.

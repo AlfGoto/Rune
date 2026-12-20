@@ -87,6 +87,8 @@ assets/rune/items/briseroc.json
 assets/rune/models/item/briseroc.json
 assets/rune/textures/item/briseroc.png
 assets/rune/items/warden_pickaxe.json
+assets/rune/items/wardens_fang.json
+assets/rune/items/wither_blade.json
 assets/rune/models/item/warden_pickaxe.json
 assets/rune/textures/item/warden_pickaxe.png
 assets/rune/items/starbreaker.json
