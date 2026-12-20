@@ -271,13 +271,13 @@ final class EffectPresets {
         world.playSound(to, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.4f, 2f);
     }
 
-    /** Allay Medic: a red potion arcs from the Allay to the player and bursts in hearts. {@code blocks} = the player's block. */
     /** Wither: dark smoke on the mob each second it loses health. */
     private static void wither(EffectUsedEvent event) {
         event.center().getWorld().spawnParticle(Particle.SQUID_INK, event.center(), 6, 0.3, 0.4, 0.3, 0.02);
         event.center().getWorld().spawnParticle(Particle.LARGE_SMOKE, event.center(), 4, 0.3, 0.4, 0.3, 0.01);
     }
 
+    /** Allay Medic: a red potion arcs from the Allay to the player and bursts in hearts. {@code blocks} = the player's block. */
     private static void allayMedic(EffectUsedEvent event) {
         if (event.blocks().isEmpty()) {
             return;

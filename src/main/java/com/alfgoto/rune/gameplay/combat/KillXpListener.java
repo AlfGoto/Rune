@@ -55,6 +55,7 @@ public final class KillXpListener implements Listener {
     private final JobProgress progress;
     private final NamespacedKey spawnerKey;
     private final Supplier<ItemStack> copyWeapon;
+    private final Supplier<ItemStack> woundWeapon;
 
     public KillXpListener(
             Plugin plugin,
@@ -63,10 +64,13 @@ public final class KillXpListener implements Listener {
             Predicate<ItemStack> swordLike,
             JobRegistry jobs,
             JobProgress progress) {
-        this(plugin, settings, dangerAt, swordLike, jobs, progress, () -> null);
+        this(plugin, settings, dangerAt, swordLike, jobs, progress, () -> null, () -> null);
     }
 
-    /** {@code copyWeapon} gives the weapon of a weapon copy hitting right now (a Turret kill), or null. */
+    /**
+     * {@code copyWeapon} gives the weapon of a weapon copy hitting right now (a Turret kill), or null.
+     * {@code woundWeapon} gives the weapon whose Wither wound is hurting a mob right now, or null.
+     */
     public KillXpListener(
             Plugin plugin,
             KillXpSettings settings,
@@ -74,8 +78,10 @@ public final class KillXpListener implements Listener {
             Predicate<ItemStack> swordLike,
             JobRegistry jobs,
             JobProgress progress,
-            Supplier<ItemStack> copyWeapon) {
+            Supplier<ItemStack> copyWeapon,
+            Supplier<ItemStack> woundWeapon) {
         this.copyWeapon = copyWeapon;
+        this.woundWeapon = woundWeapon;
         this.settings = settings;
         this.guard = new KillFarmGuard(settings);
         this.dangerAt = dangerAt;
@@ -107,12 +113,17 @@ public final class KillXpListener implements Listener {
             return;
         }
         ItemStack held = killer.getInventory().getItemInMainHand();
-        Optional<ItemStack> weapon = weaponOf(hit, killer, held);
+        ItemStack wound = woundWeapon.get();
+        boolean byWound = wound != null && !wound.getType().isAir() && hit.getDamager().equals(killer);
+        Optional<ItemStack> weapon = byWound ? Optional.of(wound) : weaponOf(hit, killer, held);
         if (weapon.isEmpty()) {
             return;
         }
         // A laser shot (wand or Laser Rune) is an arrow-type hit caused by the player: it counts for Archery.
-        boolean arrow = hit.getDamager() instanceof AbstractArrow || isLaser(hit, killer);
+        // A Wither wound counts for the family of the weapon that made it, not the item in hand.
+        boolean arrow = byWound
+                ? !swordLike.test(wound)
+                : hit.getDamager() instanceof AbstractArrow || isLaser(hit, killer);
         Optional<Job> job = jobs.registry().find(arrow ? ARCHERY : COMBAT);
         if (job.isEmpty()) {
             return;

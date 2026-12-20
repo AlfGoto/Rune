@@ -10,6 +10,7 @@ import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
@@ -32,6 +33,8 @@ public final class Withering {
     private final WitherWounds<UUID> wounds = new WitherWounds<>();
     private final Map<UUID, LivingEntity> mobs = new HashMap<>();
     private final Map<UUID, UUID> sources = new HashMap<>();
+    private final Map<UUID, ItemStack> weapons = new HashMap<>();
+    private ItemStack hurting;
     private BukkitTask loop;
 
     public Withering(JavaPlugin plugin) {
@@ -40,20 +43,24 @@ public final class Withering {
 
     /** The mob takes {@code total} damage again over {@code seconds}; stacks with the wounds it already has. */
     public void wither(LivingEntity mob, Player source, double total, int seconds) {
-        if (total <= 0 || seconds <= 0 || mob.isDead() || mob instanceof Player) {
+        if (total <= 0 || seconds <= 0 || mob.isDead() || mob.getHealth() <= 0 || mob instanceof Player) {
             return;
         }
         wounds.add(mob.getUniqueId(), total, seconds);
         mobs.put(mob.getUniqueId(), mob);
         sources.put(mob.getUniqueId(), source.getUniqueId());
+        weapons.put(mob.getUniqueId(), source.getInventory().getItemInMainHand().clone());
         if (loop == null) {
             loop = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, PERIOD_TICKS, PERIOD_TICKS);
         }
     }
 
-    /** True while the mob has a wound. */
-    public boolean isWithering(LivingEntity mob) {
-        return wounds.perSecond(mob.getUniqueId()) > 0;
+    /**
+     * The weapon whose wound is hurting a mob right now (only while {@link #tick} deals the damage), or null. The kill
+     * XP reads it: the wound's weapon decides the Job, not the item in the player's hand.
+     */
+    public ItemStack hurtingWeapon() {
+        return hurting;
     }
 
     private void tick() {
@@ -73,7 +80,12 @@ public final class Withering {
             if (source != null) {
                 builder.withCausingEntity(source).withDirectEntity(source);
             }
-            mob.damage(damage, builder.build());
+            hurting = weapons.get(id);
+            try {
+                mob.damage(damage, builder.build());
+            } finally {
+                hurting = null;
+            }
             if (source != null) {
                 EffectUsedEvent.fire(source, WITHER, mob.getLocation().add(0, mob.getHeight() / 2, 0), List.of(), 0);
             }
@@ -90,6 +102,7 @@ public final class Withering {
         wounds.remove(id);
         mobs.remove(id);
         sources.remove(id);
+        weapons.remove(id);
     }
 
     private void stop() {
@@ -105,5 +118,6 @@ public final class Withering {
         wounds.clear();
         mobs.clear();
         sources.clear();
+        weapons.clear();
     }
 }

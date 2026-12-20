@@ -2,6 +2,7 @@ package com.alfgoto.rune.gameplay.weapons;
 
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import org.bukkit.damage.DamageType;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -36,6 +37,10 @@ public final class WitherListener implements Listener {
         Player player = null;
         if (event.getCause() == DamageCause.ENTITY_ATTACK && event.getDamager() instanceof Player p) {
             player = p;
+        } else if (event.getCause() == DamageCause.PROJECTILE
+                && event.getDamager() instanceof Player p
+                && event.getDamageSource().getDamageType() == DamageType.ARROW) {
+            player = p; // a laser shot (wand, Laser Rune): arrow type, caused and delivered by the player
         } else if (event.getCause() == DamageCause.PROJECTILE
                 && event.getDamager() instanceof AbstractArrow arrow
                 && arrow.getShooter() instanceof Player p) {

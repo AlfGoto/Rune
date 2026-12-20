@@ -11,6 +11,8 @@ import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.jobs.JobsModule;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponsModule;
+import com.alfgoto.rune.gameplay.weapons.WitherModule;
+import com.alfgoto.rune.gameplay.weapons.Withering;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 
@@ -20,7 +22,7 @@ public final class CombatXpModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(JobsModule.class, DangerModule.class, ItemsModule.class, WeaponsModule.class);
+        return Set.of(JobsModule.class, DangerModule.class, ItemsModule.class, WeaponsModule.class, WitherModule.class);
     }
 
     @Override
@@ -35,6 +37,7 @@ public final class CombatXpModule implements RuneModule {
                 KillXpListener.swordLike(ctx.get(ItemRegistry.class)),
                 ctx.get(JobRegistry.class),
                 ctx.get(JobProgress.class),
-                copies::hittingWeapon));
+                copies::hittingWeapon,
+                ctx.get(Withering.class)::hurtingWeapon));
     }
 }

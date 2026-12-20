@@ -10,7 +10,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
 | Bow-like | bow, crossbow, wand (laser by default) | Archery |
 
 - **A Rune that fits one weapon of a family fits all of them.** Damage, Attack Speed, Wither and Turret fit both families. Smite and Bane of Arthropods are sword-like only (for now). Multishot is bow-like only.
-- Kill rule (unchanged): the weapon decides the Job. Sword-like kill → Combat, bow-like kill → Archery.
+- Kill rule (unchanged): the weapon decides the Job. Sword-like kill → Combat, bow-like kill → Archery. A Wither wound kill counts for the family of the weapon that made the wound (not the item in hand).
 - The vanilla bow and crossbow stay usable (the starting weapons, like the wooden pickaxe: no Capacity). The wooden sword too. The **shield stays vanilla**.
 
 ## Decisions
@@ -31,7 +31,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
 - **Q44. Turret attacks.** Bow turret: shoots a **random** hostile mob within 16 blocks, at the bow's Attack Speed. Sword turret: hits **every** hostile mob within 3 blocks, at the sword's Attack Speed.
 - **Q9/Q40. Wither Rune** (was "Bleed"). Legendary, no Rank, both families. Each hit makes the mob take **50% of that hit's damage again over 10 s** (5% per second). **Each hit adds its own wither**: they stack. Build: cheap for the server (one loop over withering mobs, no task per hit). Not the vanilla Wither status effect.
   - ***(built)*** `gameplay.weapons.Withering` (service, `wither(mob, player, total, seconds)`; the Fang Dagger reuses it) + `WitherWounds` (pure bookkeeping, tested) + `WitherListener`. One 1-second loop for all mobs, started with the first wound and stopped with the last.
-  - Small decisions: the wound is 50% of the hit's **final** damage (after armor). Damage is `MAGIC` caused by the player (kill XP still counts, the Damage Rune never multiplies it, it never makes a new wither). An arrow reads the shooter's main-hand weapon when it lands. Look: `wither` preset (dark smoke on the mob each second). Config `runes.wither` (base 50, seconds 10).
+  - Small decisions: the wound is 50% of the hit's **final** damage (after armor). Damage is `MAGIC` caused by the player (kill XP still counts, the Damage Rune never multiplies it, it never makes a new wither). An arrow reads the shooter's main-hand weapon when it lands; a wand laser shot withers too. Look: `wither` preset (dark smoke on the mob each second). Config `runes.wither` (base 50, seconds 10).
 - **Q10/Q32. Allay Squire** (sword-like weapons): the Allay attacks with that weapon and its effects. **Its own copy of the attack cooldown**: it hits whenever its bar is full, whatever the player does.
 - **Q19/Q32. Allay Marksman** (bow-like weapons): the Allay shoots with that weapon and its effects, whenever its own copy of the bow is fully drawn (or its laser cooldown is ready).
 - **Q45. Combat Allay target:** Allay Squire and Allay Marksman go for the **hostile mob nearest to the player**.
