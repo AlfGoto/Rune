@@ -17,7 +17,7 @@ The player puts a Rune in by clicking it in their inventory (first empty input);
 import math
 import os
 from PIL import Image, ImageDraw
-from menus import Board, ramp, rgba, slot_xy, MC, W, H
+from menus import Board, ramp, slot_xy
 
 INPUTS = [10, 20, 28]
 OUTPUT = 25
