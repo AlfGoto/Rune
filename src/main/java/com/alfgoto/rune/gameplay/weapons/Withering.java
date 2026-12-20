@@ -82,6 +82,8 @@ public final class Withering {
             }
             hurting = weapons.get(id);
             try {
+                // Vanilla i-frames would swallow the tick; same as LaserShot.
+                mob.setNoDamageTicks(0);
                 mob.damage(damage, builder.build());
             } finally {
                 hurting = null;
