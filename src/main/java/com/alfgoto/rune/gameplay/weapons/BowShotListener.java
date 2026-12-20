@@ -3,8 +3,10 @@ package com.alfgoto.rune.gameplay.weapons;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolStats;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.Optional;
 import org.bukkit.entity.AbstractArrow;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -20,9 +22,11 @@ public final class BowShotListener implements Listener {
 
     private final ItemRegistry items;
     private final ShotWeapon shots;
+    private final ActiveEffects effects;
 
-    public BowShotListener(ItemRegistry items, ShotWeapon shots) {
+    public BowShotListener(ItemRegistry items, ShotWeapon shots, ActiveEffects effects) {
         this.items = items;
+        this.effects = effects;
         this.shots = shots;
     }
 
@@ -38,7 +42,12 @@ public final class BowShotListener implements Listener {
         }
         // A partial draw hits for a share of the full damage; a crossbow always shoots at full force.
         double force = stats.get().kind() == ToolKind.CROSSBOW ? 1.0 : Math.max(0, Math.min(1, event.getForce()));
-        shots.remember(arrow, stats.get().damage() * force);
+        double damage = stats.get().damage() * force;
+        // The arrow carries the damage % of the weapon that shot it, so swapping weapons mid-flight changes nothing.
+        if (event.getEntity() instanceof Player shooter) {
+            damage = WeaponDamage.apply(damage, effects.tool(shooter));
+        }
+        shots.remember(arrow, damage);
     }
 
     /** LOW: later damage changes (Runes) multiply this base. */
