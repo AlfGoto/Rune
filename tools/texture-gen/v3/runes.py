@@ -207,6 +207,32 @@ RUNES = {
         '.kIIIIi.', '.Ii...W.', '......W.', '.....W..', 'FFfFFfFF', 'ffdffdff', 'FFfFFfFF', 'ffdffdff']),
     'harvest_wave': ('Harvest Wave', 'legendary', 3, 'wheat', 'diamond', [
         '..hxxd..', '.h....d.', 'h..HX..d', 'x.HXXD.d', 'x..XDxxd', 'x...D..d', '.d....d.', '..dddd..']),
+    # ---- Combat & Archery (docs/jobs/combat-archery.md)
+    'damage': ('Damage', 'common', None, 'iron', 'redstone', [
+        '......HX', '.....HXD', '....HXD.', '.h.HXD..', '..hXD...', '..dhx...', '.d..dx..', 'd.......']),
+    'attack_speed': ('Attack Speed', 'common', None, 'iron', 'breeze', [
+        '......HX', 'hx...HXD', '....HXD.', 'hx.HXD..', '..DXD...', 'hxDD....', '..D.D...', '.D......']),
+    'smite': ('Smite', 'common', None, {'G': '7fbf5a', 'g': '5a9a40', 'q': '35652a', 'k': '141a10', 'Y': 'ffe27a',
+                                       '_shadow': '0c140a'}, None, [
+        '...YY...', '.GGGGGG.', 'GGgGGgGG', 'GkkGGkkg', 'GGGqqGGg', 'gGqqqqGg', '.ggggggq', '........']),
+    'bane_of_arthropods': ('Bane of Arthropods', 'common', None, {'k': '2a2422', 'K': '3a302c', 'r': 'ff2a2a',
+                                                                  '_shadow': '0a0808'}, None, [
+        'k......k', '.k.KK.k.', '..KKKK..', 'kKKrrKKk', '..KKKK..', '.kKKKKk.', 'k..KK..k', '........']),
+    'blade_orbit': ('Blade Orbit', 'uncommon', 8, 'iron', 'breeze', [
+        '..xxx.HX', '.x...HXD', 'x...HXD.', 'x..hh..x', 'x..hh..x', '.HX...x.', 'HXD..x..', 'XD.xx...']),
+    'turret': ('Turret', 'rare', 5, 'oak', 'iron', [
+        '..HXXD..', '.HX..XD.', 'HX.hx.XD', '...hx...', '...hx...', '..dhxd..', '.d.hx.d.', 'd..dd..d']),
+    'multishot': ('Multishot', 'rare', None, {'H': 'ffffff', 'X': 'c1c1c1', 'D': '6b6b6b', 's': '896727',
+                                              'f': 'f2f2f2', 'F': 'b8b8b8', '_shadow': '0c0c0c'}, None, [
+        'HX.HX.HX', 'XD.XD.XD', 's..s..s.', 's..s..s.', 's..s..s.', 's..s..s.', 'fF.fF.fF', 'F..F..F.']),
+    'laser': ('Laser', 'epic', 4, {'W': 'ffffff', 'P': 'ffb0ff', 'p': 'ff55ff', 'q': 'a030a0', '_shadow': '1a0420'}, None, [
+        '.....p.p', '......W.', '.....pWp', '....pWP.', '...pWP..', '..pWP...', '.pWP....', 'pWP.....']),
+    'arrow_rain': ('Arrow Rain', 'epic', 4, {'H': 'ffffff', 'X': 'c1c1c1', 's': '896727', 'f': 'f2f2f2',
+                                             'p': 'ff55ff', '_shadow': '0c0c0c'}, None, [
+        'f..f..f.', 's..s..s.', 's..s..s.', 's..s..s.', 'X..X..X.', 'H..H..H.', '........', 'p.p.p.p.']),
+    'wither': ('Wither', 'legendary', 1, {'W': 'e6e2d2', 'w': '9c988c', 'k': '1a1414', 'p': '7a3a9a',
+                                          '_shadow': '0a0606'}, None, [
+        '.WWWWWW.', 'WWWWWWWw', 'WkkWWkkw', 'WkkWWkkw', 'WWWkkWWw', '.wWWWWw.', '.w.w.w..', '..p..p..']),
     # ---- General Player Runes (docs/player-runes.md); Swiftness and Double Jump move to Agility later
     'vitality': ('Vitality', 'rare', 5, 'apple', None, [
         '.HX..HX.', 'HHXXHXXD', 'HXXXXXXD', 'HXXXXXXD', '.XXXXXD.', '..XXXD..', '...XD...', '........']),
@@ -273,7 +299,7 @@ RUNES = {
 AL = {'a': 'c2f3ff', 'A': '5fd0f2', 'Z': '2b8ec7'}
 _ALC = dict(Y='fff3a0', y='f2c94c', n='c08a52', N='8f5e32', M='5e3a1c', I='e8e8e8', i='a8a8a8', k='6b6b6b',
             G='7ccf4a', g='4a9a2a', q='2f6a1a', D='9a6a43', d='6e4a2c', e='4a2e1a', W='f2d36b', w='c9a23a',
-            v='8a6a1f', O='ffd75e', o='c99a2e')
+            v='8a6a1f', O='ffd75e', o='c99a2e', R='ff5a5a', r='c22a2a', B='e8f4ff', b='8fb0c8')
 _ALKEY = {**AL, **_ALC, '_shadow': '0a1420'}
 # id: (name, rarity, max rank, grid): Rarity and Ranks match the Rune modules
 ALLAY_RUNES = {
@@ -286,6 +312,10 @@ ALLAY_RUNES = {
     'allay_digger': ('Allay Digger', 'rare', 5, [".....aA.", "....aAAZ", "....AAZ.", "...Z....", "..Z.....", ".Z..Dd..", "aZ.DDdd.", "...dee.."]),
     'allay_harvester': ('Allay Harvester', 'rare', 5, ["..aAAa..", ".a....A.", "a.W.W..Z", ".WwWwW..", "..w.w.w.", "..v.v.v.", "..v.v.v.", "........"]),
     'allay_gardener': ('Allay Gardener', 'rare', 5, [".a....a.", "aAa..aAa", ".a....a.", "...G....", "..GgGg..", "...qg...", "...q....", "..qqqq.."]),
+    # Combat & Archery (docs/jobs/combat-archery.md)
+    'allay_squire': ('Allay Squire', 'epic', 1, [".aA.....", "aAAa..II", ".AZ..IIi", "..Z.IIi.", "...IIi..", "..nIi...", "..Nn....", ".N.n...."]),
+    'allay_marksman': ('Allay Marksman', 'epic', 1, [".aA.....", "aAAa....", ".AZ.nnnN", "..Zn...I", "...n..I.", "...n.I..", "...nI...", "....N..."]),
+    'allay_medic': ('Allay Medic', 'epic', 4, [".aA.....", "aAAa..B.", ".AZ..bBb", "..Z...b.", "....bRRb", "...bRRRr", "...bRrrr", "....brr."]),
 }
 for _id, (_n, _r, _m, _g) in ALLAY_RUNES.items():
     RUNES[_id] = (_n, _r, _m, _ALKEY, None, _g)
@@ -334,6 +364,8 @@ WOODCUTTING = ['leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
 EXCAVATION = ['prospector', 'dig_dash', 'tunnel', 'great_dig', 'worm_form']
 FARMING = ['replant', 'sweep', 'bloom', 'plow', 'harvest_wave']
 PLAYER = ['vitality', 'aegis', 'protection', 'swiftness', 'double_jump', 'growth', 'shrink', 'ender_pocket', 'life_sight']
+COMBAT = ['damage', 'attack_speed', 'smite', 'bane_of_arthropods', 'blade_orbit', 'turret', 'multishot', 'laser',
+          'arrow_rain', 'wither', 'boomerang', 'allay_squire', 'allay_marksman', 'allay_medic']
 ARMOR = ['thorns', 'frost_walker', 'light_step', 'zap', 'respiration', 'aqua_affinity', 'soul_speed', 'depth_strider', 'swift_sneak']
 
 

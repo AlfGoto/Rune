@@ -160,6 +160,12 @@ Validated Design canvas: https://claude.ai/artifact/MQRUQjqCHUrt6NUnpuQdjD (Alfr
 - The canvas shows every logo on `allay_rare`; the pack uses each Rune's real Rarity (Collector and Guardian are Epic).
 - Nothing on the canvas needed hand drawing: everything is generated.
 
+## Combat & Archery (2026-12-20, batch 1)
+Generator `tools/texture-gen/v3/weapons.py`; list in `docs/jobs/combat-archery.md`, "Textures". Canvas: https://claude.ai/artifact/GGPMHV82CUBN26T9q8WW5S
+- **Swords**: the vanilla 26.x `iron_sword`, recoloured by part: blade (x − y ≥ −2), guard (vanilla `6b6b6b` / `969696`), grip (stick shades), pommel (bottom-left 3×3). Ladder: Common = oak guard + string lashing · Uncommon = iron guard and pommel, leather grip · Rare = gold guard + gem, sharp tip · Epic = blade one pixel wider, a fuller line, dark grip, netherite pommel · Legendary = gold pommel with a gem, flared guard tips.
+- **Bows**: 4 textures each (`bow`, `bow_pulling_0..2`). Limbs (stick shades), grip (`6b6b6b` / `969696`), string (`444444`), tips (the limb ends). The nocked arrow stays vanilla. Ladder: Common = flint tips, string grip · Uncommon = iron tips, leather grip · Rare = gold tips and grip + gem · Epic = dark limbs + a band of a second material, netherite tips · Legendary = gold tips and filigree. Options: `curl` (recurve tips), `long` (longer tips), `scope` (brass scope + Echo Lens), `string` colour.
+- **Rune logos**: Damage (red-guard sword), Attack Speed (sword + speed lines), Smite (zombie head), Bane of Arthropods (spider), Blade Orbit (sword on a ring), Turret (bow on a tripod), Multishot (three arrows), Laser (pink-white beam), Arrow Rain (falling arrows over the area edge), Wither (bone skull, purple drips), Allay Squire / Marksman / Medic (Allay + sword / bow / Instant Health potion).
+
 ## Rune Cache and Rune Codex (2026-11-22)
 - **Rune Cache** `rune_cache_<rarity>`: a sealed coffer (`caches.py`). Body wood + metal bands + a seal in the **Rarity's name colour** (white, green, aqua, magenta, gold): Common oak + cobblestone · Uncommon spruce + copper · Rare dark oak + gold · Epic obsidian + crying obsidian · Legendary netherite + gold, same animated sparkles as the Legendary stone.
 - **Rune Codex** `rune_codex`: the vanilla 26.1 book, indigo leather, gold corners, a glowing cyan rune on the cover.
