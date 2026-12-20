@@ -1,6 +1,7 @@
 package com.alfgoto.rune.content.items;
 
 import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
@@ -20,6 +21,7 @@ import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.Damageable;
 
 /**
  * A plain right-click with a wand fires its {@link LaserShot}: the wand's damage (with the damage % of its Runes),
@@ -63,6 +65,9 @@ final class WandListener implements Listener {
                 && event.getClickedBlock().getType().isInteractable()) {
             return;
         }
+        if (BrokenToolListener.isBroken(weapon.getItemMeta(), item.get())) {
+            return;
+        }
         var sources = effects.tool(player);
         double range = Stacking.total(WandsModule.RANGE_EFFECT, sources);
         String key = WandsModule.RANGE_EFFECT;
@@ -73,5 +78,18 @@ final class WandListener implements Listener {
         cooldowns.start(player, key, LaserShot.cooldownSeconds(base, Stacking.total(AttackSpeed.EFFECT, sources)));
         double damage = WeaponDamage.apply(stats.get().damage(), sources);
         laser.fire(player, WandsModule.lookId(item.get().rarity()), range, damage);
+        useDurability(weapon, item.get());
+    }
+
+    /** Each shot costs 1 durability. The last shot leaves the wand Broken (0 durability), it never disappears. */
+    private void useDurability(ItemStack weapon, RuneItem item) {
+        if (!(weapon.getItemMeta() instanceof Damageable meta) || !meta.hasMaxDamage()) {
+            return;
+        }
+        meta.setDamage(Math.min(meta.getMaxDamage(), meta.getDamage() + 1));
+        weapon.setItemMeta(meta);
+        if (meta.getDamage() >= meta.getMaxDamage()) {
+            items.redraw(weapon);
+        }
     }
 }

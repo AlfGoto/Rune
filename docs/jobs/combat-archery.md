@@ -50,8 +50,11 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
   - **Right-click fires `LaserShot`** (no draw; sneak + right-click stays for Active Runes). Damage = the wand's damage with the damage % of its Runes (`WeaponDamage.apply`). Wait between shots = 1 / base Attack Speed, shortened by the Attack Speed Rune (`LaserShot.cooldownSeconds`, `CooldownService` key `wand_laser`).
   - **Numbers:** damage 4 / 5 / 6 / 7 and Attack Speed 1.0 / 1.25 / 1.5 / 1.75 in `config/tools.yml` (`wand-damage-by-rarity`, `wand-attack-speed-by-rarity`, 5 values: Legendary 8 / 2.0 is for the Starfall Wand later). Range 15 / 30 / 60 / 100 (Legendary 200) in `config/traits.yml` (`traits.wand.range_<rarity>`): it is the value of the wand's Trait effect `wand_laser`.
   - **Colour:** each Rarity has a preset `wand_laser_<rarity>` in `EffectPresets` (white, green, aqua, light purple, gold), same beam as the `laser` preset.
-  - **Recipe grids (small decisions):** Apprentice = amethyst shard, stick, blaze rod on a diagonal. Adept = 2 amethyst shards + Apprentice + Reinforced Handle. Arcane = 2 diamonds + Adept + Gem Setting. Archmage = 2 diamond blocks + 2 Abyssal Plates + Arcane.
-  - Not built yet: Starfall Wand (Blueprint), Ghast Wand (Relic), Multishot / Q13 on a wand. **A laser kill gives no kill XP yet** (the laser is not an arrow, so `KillXpListener` finds no weapon); same gap as the Laser Rune.
+  - **Recipe grids (small decisions):** Apprentice = amethyst shard, stick, blaze rod on a diagonal. Adept = 2 amethyst shards + Apprentice + Reinforced Handle. Arcane = 2 diamonds + Adept + Gem Setting. Archmage = 4 diamond blocks + 2 Abyssal Plates + Arcane.
+  - **Durability (small decision):** each shot costs 1 durability; the last shot leaves the wand Broken (0), and a Broken wand does not fire.
+  - **Laser kills give Archery XP:** `KillXpListener` sees a laser hit (arrow damage type, caused by the player) and credits the held weapon (wand or bow), same for the Laser Rune.
+  - Bow-like Runes that only act on arrows (e.g. Multishot) fit a wand and do nothing there.
+  - Not built yet: Starfall Wand (Blueprint), Ghast Wand (Relic), Multishot / Q13 on a wand.
 - **Laser colour:** the Rarity colour of the tooltip. The Laser Rune is Epic → **light purple**. Wands use the colour of their own Rarity.
 - **Q22. The Laser Rune does nothing on a wand** (allowed, useless).
 - **Multishot** ***(built)*** (bow-like, Rare, Alfred's notes). Rank = extra projectiles **+1 / +2 / +3…, no Max Rank**. The shots go roughly the same way as the base one.
