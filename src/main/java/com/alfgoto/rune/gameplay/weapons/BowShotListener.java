@@ -12,6 +12,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityShootBowEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 
 /**
@@ -45,7 +46,7 @@ public final class BowShotListener implements Listener {
         double damage = stats.get().damage() * force;
         // Main-hand weapon only, same as melee (a bow shot from the offhand gets no Damage bonus).
         // The arrow carries the damage % of the weapon that shot it, so swapping weapons mid-flight changes nothing.
-        if (event.getEntity() instanceof Player shooter) {
+        if (event.getEntity() instanceof Player shooter && event.getHand() == EquipmentSlot.HAND) {
             damage = WeaponDamage.apply(damage, effects.tool(shooter));
         }
         shots.remember(arrow, damage);
