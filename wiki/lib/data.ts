@@ -136,7 +136,8 @@ export type Gear = {
   capacity: number;
   runeSlots: number;
   durability: number;
-  trait: { id: string; name: string; description: string };
+  /** Absent for gear with no Trait (e.g. Flint Knife). */
+  trait?: { id: string; name: string; description: string };
   recipe?: Recipe;
   unlock: Unlock;
   upgradesFrom: Ref[];

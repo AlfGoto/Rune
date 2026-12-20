@@ -66,8 +66,8 @@ export function buildSearchIndex(): SearchEntry[] {
       name: g.name,
       href: `/gear/${g.id}`,
       rarity: g.rarity,
-      hint: g.trait.name,
-      text: clean(`${g.trait.name} ${g.trait.description}`),
+      hint: g.trait?.name,
+      text: g.trait ? clean(`${g.trait.name} ${g.trait.description}`) : "",
     });
   }
 
