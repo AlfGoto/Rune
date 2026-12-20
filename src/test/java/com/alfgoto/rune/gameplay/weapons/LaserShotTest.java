@@ -69,7 +69,7 @@ class LaserShotTest {
     }
 
     @Test
-    void multishotRankNGivesNPlusOneNearlyParallelBeams() {
+    void multishotYawOffsetsGiveNPlusOneDistinctNearlyParallelAngles() {
         double step = plugin.context().config().runeNumber("laser", "multishot-spread-degrees").getAsDouble();
         for (int rank = 1; rank <= 4; rank++) {
             List<Double> yaws = new java.util.ArrayList<>(List.of(0.0));
