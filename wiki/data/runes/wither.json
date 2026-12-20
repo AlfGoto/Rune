@@ -1,0 +1,23 @@
+{
+  "fits": [
+    "sword_like",
+    "bow_like"
+  ],
+  "id": "wither",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 1,
+  "name": "Wither",
+  "ranks": [
+    {
+      "capacityCost": 8,
+      "description": "Hits deal 50% again over 10 s. They stack",
+      "rank": 1,
+      "value": 50
+    }
+  ],
+  "rarity": "legendary",
+  "sources": {
+    "cacheRarity": "legendary"
+  }
+}
