@@ -27,6 +27,9 @@ public final class LaserShot {
     /** How far around the beam a mob can be and still be checked (a big mob's box). */
     private static final double SEARCH_MARGIN = 3;
 
+    /** The beam is forgiving: every mob's box is this many blocks bigger on each side (a fatter beam). */
+    static final double HIT_MARGIN = 0.4;
+
     /**
      * Fires a beam of {@code range} blocks and hurts every mob on it for {@code damage} (already with the damage %).
      * The damage is an arrow's ({@code DamageType.ARROW}, caused by the player), so the melee % is not applied twice.
@@ -68,7 +71,7 @@ public final class LaserShot {
         List<Integer> hit = new ArrayList<>();
         for (int i = 0; i < boxes.size(); i++) {
             // A beam that starts inside a box also hits it (rayTrace returns the start then).
-            if (boxes.get(i).rayTrace(start, direction, length) != null) {
+            if (boxes.get(i).clone().expand(HIT_MARGIN).rayTrace(start, direction, length) != null) {
                 hit.add(i);
             }
         }
