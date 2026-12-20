@@ -30,7 +30,9 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
   - **Weapon copy** (built): `gameplay.weapons.WeaponCopy` + `WeaponCopies` (row in `architecture.md`). It snapshots the weapon with every effect source when the turret is placed. A hit is a normal damage by the player, with the damage % already applied once.
 - **Q44. Turret attacks.** Bow turret: shoots a **random** hostile mob within 16 blocks, at the bow's Attack Speed. Sword turret: hits **every** hostile mob within 3 blocks, at the sword's Attack Speed.
 - **Q9/Q40. Wither Rune** (was "Bleed"). Legendary, no Rank, both families. Each hit makes the mob take **50% of that hit's damage again over 10 s** (5% per second). **Each hit adds its own wither**: they stack. Build: cheap for the server (one loop over withering mobs, no task per hit). Not the vanilla Wither status effect.
-- **Q10/Q32. Allay Squire** (sword-like weapons): the Allay attacks with that weapon and its effects. **Its own copy of the attack cooldown**: it hits whenever its bar is full, whatever the player does.
+- **Q10/Q32. Allay Squire** ***(built)*** (sword-like weapons): the Allay attacks with that weapon and its effects. **Its own copy of the attack cooldown**: it hits whenever its bar is full, whatever the player does.
+  - Built: a 1-tick `Heartbeat` beat on the held weapon. `WeaponCopy.advance` is its own attack bar. At a full bar it picks the nearest hostile mob to the player (`ZapTargets`, `runes.allay_squire.range` = 16 blocks), sends the Allay (`AllayService.send`) and hits with `WeaponCopies.hit` when it arrives. No mob, or Allay still away: the bar waits full.
+  - Works from the **main-hand** weapon only (a hotbar weapon not in hand does not send it).
 - **Q19/Q32. Allay Marksman** (bow-like weapons): the Allay shoots with that weapon and its effects, whenever its own copy of the bow is fully drawn (or its laser cooldown is ready).
 - **Q45. Combat Allay target:** Allay Squire and Allay Marksman go for the **hostile mob nearest to the player**.
 - **Allay Squire and Allay Marksman: Epic, no Rank** (chosen with the textures, validated by Alfred 2026-12-20).

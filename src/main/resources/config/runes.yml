@@ -218,6 +218,13 @@ runes:
     interval-seconds: 5
     interval-step-seconds: 1
     min-interval-seconds: 2
+  # Allay Squire (Allay Rune, sword-like, Epic, no Rank): the Allay hits the hostile mob nearest to you with the
+  # weapon. range = how far from you it looks for a mob (blocks). Its Attack Speed comes from the weapon.
+  allay_squire:
+    base: 1
+    per-rank: 0
+    max-rank: 1
+    range: 16
   # Veinminer: the most blocks one mining breaks (the first included). Rank 1 = base, then times ratio each
   # Rank: 8 / 16 / 32.
   veinminer:

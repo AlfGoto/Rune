@@ -35,5 +35,6 @@
   "rune.item.allay_collector.desc": "Les butins à {value} blocs de l'Allay viennent à toi",
   "rune.item.allay_guardian.desc": "L'Allay foudroie {value} monstre(s) proches à la fois",
   "rune.item.allay_medic.desc": "L'Allay vous soigne si blessé, toutes les {seconds} s",
+  "rune.item.allay_squire.desc": "L'Allay frappe l'hostile le plus proche avec cette arme",
   "rune.item.allay_prospector.desc": "L'Allay montre les minerais à {radius} blocs"
 }
