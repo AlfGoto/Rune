@@ -1,0 +1,76 @@
+{
+  "fits": [
+    "sword_like",
+    "bow_like"
+  ],
+  "id": "attack_speed",
+  "jobs": [],
+  "kind": "passive",
+  "name": "Rune of Attack Speed",
+  "ranks": [
+    {
+      "capacityCost": 1,
+      "description": "+10% weapon Attack Speed",
+      "rank": 1,
+      "value": 10
+    },
+    {
+      "capacityCost": 2,
+      "description": "+20% weapon Attack Speed",
+      "rank": 2,
+      "value": 20
+    },
+    {
+      "capacityCost": 3,
+      "description": "+30% weapon Attack Speed",
+      "rank": 3,
+      "value": 30
+    },
+    {
+      "capacityCost": 4,
+      "description": "+40% weapon Attack Speed",
+      "rank": 4,
+      "value": 40
+    },
+    {
+      "capacityCost": 5,
+      "description": "+50% weapon Attack Speed",
+      "rank": 5,
+      "value": 50
+    },
+    {
+      "capacityCost": 6,
+      "description": "+60% weapon Attack Speed",
+      "rank": 6,
+      "value": 60
+    },
+    {
+      "capacityCost": 7,
+      "description": "+70% weapon Attack Speed",
+      "rank": 7,
+      "value": 70
+    },
+    {
+      "capacityCost": 8,
+      "description": "+80% weapon Attack Speed",
+      "rank": 8,
+      "value": 80
+    },
+    {
+      "capacityCost": 9,
+      "description": "+90% weapon Attack Speed",
+      "rank": 9,
+      "value": 90
+    },
+    {
+      "capacityCost": 10,
+      "description": "+100% weapon Attack Speed",
+      "rank": 10,
+      "value": 100
+    }
+  ],
+  "rarity": "common",
+  "sources": {
+    "cacheRarity": "common"
+  }
+}
