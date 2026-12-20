@@ -1,0 +1,64 @@
+{
+  "fits": [
+    "sword_like"
+  ],
+  "id": "blade_orbit",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 8,
+  "name": "Blade Orbit",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "description": "1 sword(s) circle you and hit nearby mobs",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 3,
+      "description": "2 sword(s) circle you and hit nearby mobs",
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 4,
+      "description": "3 sword(s) circle you and hit nearby mobs",
+      "rank": 3,
+      "value": 3
+    },
+    {
+      "capacityCost": 5,
+      "description": "4 sword(s) circle you and hit nearby mobs",
+      "rank": 4,
+      "value": 4
+    },
+    {
+      "capacityCost": 6,
+      "description": "5 sword(s) circle you and hit nearby mobs",
+      "rank": 5,
+      "value": 5
+    },
+    {
+      "capacityCost": 7,
+      "description": "6 sword(s) circle you and hit nearby mobs",
+      "rank": 6,
+      "value": 6
+    },
+    {
+      "capacityCost": 8,
+      "description": "7 sword(s) circle you and hit nearby mobs",
+      "rank": 7,
+      "value": 7
+    },
+    {
+      "capacityCost": 9,
+      "description": "8 sword(s) circle you and hit nearby mobs",
+      "rank": 8,
+      "value": 8
+    }
+  ],
+  "rarity": "uncommon",
+  "sources": {
+    "cacheRarity": "uncommon"
+  }
+}

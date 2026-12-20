@@ -37,7 +37,17 @@ public final class LaserShot {
      * @return the mobs that were hit
      */
     public List<Mob> fire(Player player, String effectId, double range, double damage) {
+        return fire(player, effectId, range, damage, 0);
+    }
+
+    /**
+     * Same as {@link #fire(Player, String, double, double)} but the beam is turned {@code yawOffsetDegrees} to the side
+     * of where the player looks (Laser + Multishot: one nearly parallel beam per projectile). A turned beam resets the
+     * mob's hit delay first, so the beams of one click all hurt the same mob.
+     */
+    public List<Mob> fire(Player player, String effectId, double range, double damage, double yawOffsetDegrees) {
         Location eye = player.getEyeLocation();
+        eye.setYaw(eye.getYaw() + (float) yawOffsetDegrees);
         World world = eye.getWorld();
         Vector start = eye.toVector();
         Vector direction = eye.getDirection().normalize();
@@ -61,6 +71,9 @@ public final class LaserShot {
                 .withDirectEntity(player)
                 .build();
         for (Mob mob : hit) {
+            if (yawOffsetDegrees != 0) {
+                mob.setNoDamageTicks(0);
+            }
             mob.damage(damage, source);
         }
         return hit;
