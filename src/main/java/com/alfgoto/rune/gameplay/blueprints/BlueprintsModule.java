@@ -17,7 +17,7 @@ import com.google.auto.service.AutoService;
 import java.util.Set;
 
 /**
- * Blueprints: using a Blueprint unlocks its Legendary recipe,.
+ * Blueprints: using a Blueprint unlocks its Legendary recipe.
  * The item and the Blueprints themselves are registered by content ({@code CoreBlueprintsModule}).
  */
 @AutoService(RuneModule.class)
