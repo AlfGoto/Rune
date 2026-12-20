@@ -19,6 +19,7 @@ public final class WeaponsModule implements RuneModule {
     private static final int PERIOD_TICKS = 2;
 
     private DaggerSpeed dagger;
+    private AttackSpeed attackSpeed;
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
@@ -33,11 +34,18 @@ public final class WeaponsModule implements RuneModule {
         ctx.listen(new BowShotListener(items, shots, effects));
         ctx.listen(new WeaponDamageListener(effects));
         dagger = new DaggerSpeed(ctx.plugin(), items, ctx.config().tools());
-        ctx.get(Heartbeat.class).every(PERIOD_TICKS, (player, active) -> dagger.tick(player));
+        Heartbeat heartbeat = ctx.get(Heartbeat.class);
+        heartbeat.every(PERIOD_TICKS, (player, active) -> dagger.tick(player));
+        attackSpeed = ctx.provide(AttackSpeed.class, new AttackSpeed(ctx.plugin(), items));
+        ctx.listen(attackSpeed);
+        heartbeat.every(1, attackSpeed::tick);
     }
 
     @Override
     public void disable() {
+        if (attackSpeed != null) {
+            attackSpeed.clear();
+        }
         if (dagger != null) {
             dagger.clear();
         }

@@ -11,6 +11,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.BiPredicate;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import org.bukkit.Material;
 import org.bukkit.Server;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.Bisected;
@@ -136,7 +137,8 @@ public final class Triggers implements Listener {
     /**
      * Right-click, in air or on a block, fires one {@link RuneClickEvent}. Nothing fires when the off-hand item has
      * its own use, or when the block is interactable (chest, door...). Sneaking = plain tool: nothing fires and
-     * vanilla comes back (Shift + right-click strips, paths, tills). Paper can send a block and an air interact for
+     * vanilla comes back (Shift + right-click strips, paths, tills). A bow-like weapon is the exception: it fires
+     * on sneak + right-click only, and plain right-click draws. Paper can send a block and an air interact for
      * one click, so one tick fires at most one event.
      */
     @EventHandler(priority = EventPriority.HIGH)
@@ -150,11 +152,13 @@ public final class Triggers implements Listener {
             return;
         }
         Player player = event.getPlayer();
-        if (player.isSneaking()) {
+        ItemStack item = player.getInventory().getItemInMainHand();
+        // A bow-like weapon is the one exception: right-click shoots, so its skills fire on sneak + right-click.
+        if (player.isSneaking() != isBowLike(item)) {
             return;
         }
         ItemStack offHand = player.getInventory().getItemInOffHand();
-        if (OffHandPriority.hasOwnUse(offHand) || offHandItems.stream().anyMatch(item -> item.test(offHand))) {
+        if (OffHandPriority.hasOwnUse(offHand) || offHandItems.stream().anyMatch(own -> own.test(offHand))) {
             return;
         }
         if (block) {
@@ -163,8 +167,7 @@ public final class Triggers implements Listener {
                 return;
             }
         }
-        ItemStack item = player.getInventory().getItemInMainHand();
-        if (block && clickUses.stream().anyMatch(use -> use.test(player, item))) {
+        if (block && !isBowLike(item) && clickUses.stream().anyMatch(use -> use.test(player, item))) {
             event.setUseInteractedBlock(Event.Result.DENY);
             event.setUseItemInHand(Event.Result.DENY);
         }
@@ -174,6 +177,11 @@ public final class Triggers implements Listener {
             return;
         }
         call(new RuneClickEvent(player, ClickType.RIGHT, item));
+    }
+
+    /** Bow-like weapons (bow, crossbow; wand later): right-click is already their use. */
+    public static boolean isBowLike(ItemStack item) {
+        return item.getType() == Material.BOW || item.getType() == Material.CROSSBOW;
     }
 
     @EventHandler

@@ -46,6 +46,11 @@ runes:
     per-rank: 1
     max-rank: 5
     seconds: 10
+  # Attack Speed (docs/jobs/combat-archery.md): no Max Rank. The value is the % added to the weapon's base
+  # (+10% per Rank: 1.6 x 1.4 at Rank 4).
+  attack_speed:
+    base: 10
+    per-rank: 10
   # Deepstride: no Max Rank. The value is the depth line (Y): Rank 1 = below Y 0, each Rank moves it up by
   # per-rank. speed = % mining speed below the line.
   deepstride:
