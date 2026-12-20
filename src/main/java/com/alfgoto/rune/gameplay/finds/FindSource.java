@@ -1,6 +1,6 @@
 package com.alfgoto.rune.gameplay.finds;
 
-/** Where a Find rolls (docs/rework-1.1.md, D10 to D13). One source = one kind of event the engine listens to. */
+/** Where a Find rolls (docs/history/rework-1.1.md, D10 to D13). One source = one kind of event the engine listens to. */
 public enum FindSource {
     /** A natural block a player broke (every Excavation Find). */
     BLOCK,

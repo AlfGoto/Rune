@@ -181,7 +181,7 @@ Generic Runes that already fit tools get the hoe as a new Fit: Efficiency, Unbre
 Sweep and Harvest Wave combo with Replant. Harvest Wave is stronger than Sweep and reloads faster than Bloom.
 
 ## Farming armor: removed in 1.1 (D6)
-The 20 pieces (Gardener's, Orchardist's, Agronomist's, Verdant, and the 4 Legendary pieces with their Blueprints) and **Bounty** (charges, Scale, action-bar feedback) are deleted. New armor comes as the rarity lines of D7 and D8 (`docs/rework-1.1.md`).
+The 20 pieces (Gardener's, Orchardist's, Agronomist's, Verdant, and the 4 Legendary pieces with their Blueprints) and **Bounty** (charges, Scale, action-bar feedback) are deleted. New armor comes as the rarity lines of D7 and D8 (`docs/history/rework-1.1.md`).
 
 ## Farming Quests (decided in #409)
 Quest Types at launch (the Tier multiplies the objective); all count only harvests that gave full XP (bone-meal ones never count):

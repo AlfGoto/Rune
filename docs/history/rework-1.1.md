@@ -1,3 +1,5 @@
+> **Archived 2026-12-20: the 1.1 rework is done** (every map closed). Agents: do not read this file unless a doc points to a D-number. The current rules live in the topic docs; what is still open is in `docs/design-decisions.md`, "Later".
+
 # Rune 1.1 rework
 
 **Status: design done (grilling with Alfred, 2026-12-12, D1–D42; D43–D47 from the audit, `docs/audit-1.1.md`). D4 (Specialist Runes removal) is built. Next: the other "1.1 – Removals".**

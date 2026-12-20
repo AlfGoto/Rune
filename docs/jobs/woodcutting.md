@@ -94,7 +94,7 @@ FUSED      Timberfall + Evoker's Hatchet ─► Worldfeller
 | 22 (Blueprint) | Elder Axe / Hache de l'Ancien | Legendary | diamond | 18 | Unbreaking 95% (no slowness); 40% chance to triple logs; +20% mining speed; self-repairs under leaves |
 
 - Elder Axe Blueprint: guaranteed at Woodcutting Level 22.
-- **Removed in 1.1 (D1, `docs/rework-1.1.md`):** the biome axes (Birch, Spruce, Poplar, Jungle, Crimson, Warped, Acacia, Cherry, Mangrove, Pale Oak, Chorus) and Yggdrasil, with their Traits. No migration (D2). The Place Quest "fell trees with a tool" now names the Orchard Axe.
+- **Removed in 1.1 (D1, `docs/history/rework-1.1.md`):** the biome axes (Birch, Spruce, Poplar, Jungle, Crimson, Warped, Acacia, Cherry, Mangrove, Pale Oak, Chorus) and Yggdrasil, with their Traits. No migration (D2). The Place Quest "fell trees with a tool" now names the Orchard Axe.
 
 ### Relics
 Only for players at Woodcutting Level 25+. Each also drops, ultra-rarely, from Legendary-tier Woodcutting Quests. Abandoned Camps are common, so their Relic odds per chest are tiny.
@@ -182,7 +182,7 @@ Textures: gold tint of the oak log and oak sapling (`tools/texture-gen/v3/finds.
 **D15 (rare materials in axes):** Heartwood swaps 1 diamond block for a Golden Log; Verdant swaps 1 diamond block for a Golden Sapling. Both Finds are Epic, so they replace an equal-or-less-rare ingredient. Components unchanged. Other axes unchanged.
 
 ## Woodcutting armor: removed in 1.1 (D6)
-The 20 pieces (Lumberjack's, Feller's, Sylvan, Heartwood, and the 4 Legendary pieces with their Blueprints) and **Rhythm** (charges, Scale, action-bar feedback) are deleted. New armor comes as the rarity lines of D7 and D8 (`docs/rework-1.1.md`).
+The 20 pieces (Lumberjack's, Feller's, Sylvan, Heartwood, and the 4 Legendary pieces with their Blueprints) and **Rhythm** (charges, Scale, action-bar feedback) are deleted. New armor comes as the rarity lines of D7 and D8 (`docs/history/rework-1.1.md`).
 
 ## Woodcutting Quests
 Quest Types at launch:

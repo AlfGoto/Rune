@@ -17,7 +17,7 @@ import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 
-/** The one Find engine (docs/jobs/excavation.md, docs/rework-1.1.md D10 to D13). Content modules add the Finds to the {@link FindRegistry}. */
+/** The one Find engine (docs/jobs/excavation.md, docs/history/rework-1.1.md D10 to D13). Content modules add the Finds to the {@link FindRegistry}. */
 @AutoService(RuneModule.class)
 public final class FindsModule implements RuneModule {
 

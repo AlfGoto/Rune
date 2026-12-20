@@ -18,7 +18,7 @@ import org.bukkit.plugin.PluginManager;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * The one Find engine (docs/rework-1.1.md, D10 to D13). Every source (a block, a Felled Tree, leaves, a Harvest)
+ * The one Find engine (docs/history/rework-1.1.md, D10 to D13). Every source (a block, a Felled Tree, leaves, a Harvest)
  * rolls through {@link #roll}; nothing else rolls a Find. Rules, in one place:
  * <ul>
  *   <li>the chance is a stable hash of the position and the Find id ({@link FindRoll}), never a random number;</li>

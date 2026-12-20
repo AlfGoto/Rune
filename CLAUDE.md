@@ -8,12 +8,11 @@ Alfred (the owner) has ADHD: **answer first, then details. Simple English, short
 **`@claude fix conflicts` (or any pure merge of `main`): read no docs.** Merge `main`, fix the conflicts, run `./gradlew test`, push.
 
 Otherwise, always read, in this order:
-0. `docs/rework-1.1.md` (**the 1.1 rework in progress: when it disagrees with an older doc, it wins**). Skip its "Facts found" section.
 1. `CONTEXT.md` (glossary): read its "_Avoid_" lines (`grep -n '_Avoid_' CONTEXT.md`), then only the sections for the terms your task uses. Use its terms, never its _Avoid_ words.
 2. `docs/adr/0003-code-architecture.md` and `docs/adr/0004-self-registering-modules.md`. Dependency rule: **Content → Gameplay → Foundations, nothing depends on Visuals.** The other ADRs are in the table below.
 3. **Before writing code:** `docs/architecture.md` (one table: what to use for each job). **Use those services, never write your own copy.**
 
-Never read `docs/history/` (archive) unless a doc points you to a D-number there.
+Never read `docs/history/` (archive, including the finished 1.1 rework and audit) unless a doc points you to a D-number or F-number there.
 
 Then read **only what the task touches** (use `grep -n '^## ' <file>` to find the section, then read that section):
 
@@ -25,6 +24,9 @@ Then read **only what the task touches** (use `grep -n '^## ' <file>` to find th
 | Quests, Caches, loot | `docs/design-decisions.md`: "Quests", "Rune Caches"; `docs/rewards.md` |
 | Job XP, anti-exploit, Block Tracking | `docs/design-decisions.md`: "Jobs", "Anti-exploit", "Platform & workflow" |
 | Player Runes | `docs/player-runes.md` |
+| Armor Lines (Bulwark, Gale, Storm, Verdant) | `docs/armor-lines.md` |
+| Allay and Allay Runes | `docs/allay.md` |
+| Danger Level, mob strength | `docs/danger.md` |
 | Menus, textures, items shown to players | `docs/art-direction.md`; `docs/feedback.md` (and the Textures rule in "Items") |
 | Unlock Tree | `docs/design-decisions.md`: "Unlock Tree" |
 | Places | `docs/design-decisions.md`: "Places"; `docs/research/places.md` |
