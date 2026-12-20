@@ -26,7 +26,7 @@ public record ToolStats(
     }
 
     private static ToolStats resolve(RuneItem item, ToolSpec spec, ToolConfig config) {
-        ToolKind kind = ToolKind.of(item.material()).orElseThrow();
+        ToolKind kind = spec.kind() != null ? spec.kind() : ToolKind.of(item.material()).orElseThrow();
         HarvestTier tier = HarvestTier.defaultFor(item.rarity()).shifted(spec.tierOffset());
         boolean epicPlus = item.rarity().ordinal() >= Rarity.EPIC.ordinal();
         float speed = spec.speed() != null
@@ -40,13 +40,21 @@ public record ToolStats(
         int capacity = TraitBinding.adjustedCapacity(
                 spec.capacity() != null ? spec.capacity() : config.capacityByRarity().get(item.rarity().ordinal()),
                 spec.capacityModifier());
-        // Shovels and hoes set their attack stats (docs/jobs/excavation.md, farming.md); other kinds keep the
-        // vanilla wooden values. Epic and Legendary hoes use the diamond attack speed.
+        // Shovels, hoes, axes and swords set their attack stats (docs/jobs/excavation.md, farming.md,
+        // combat-archery.md); the pickaxe keeps the vanilla wooden values. Epic and Legendary hoes use the diamond attack speed.
         double damage = 0;
         double attackSpeed = 0;
         if (kind == ToolKind.SHOVEL) {
             damage = epicPlus ? config.epicShovelDamage() : config.shovelDamageByTier().get(tier.ordinal());
             attackSpeed = config.shovelAttackSpeed();
+        } else if (kind == ToolKind.SWORD || kind == ToolKind.DAGGER) {
+            // Sword damage follows the vanilla tiers; a dagger hits for a share of it (docs/jobs/combat-archery.md).
+            double sword = epicPlus ? config.epicSwordDamage() : config.swordDamageByTier().get(tier.ordinal());
+            damage = kind == ToolKind.DAGGER ? sword * config.daggerDamageFactor() : sword;
+            attackSpeed = kind == ToolKind.DAGGER ? config.daggerAttackSpeed() : config.swordAttackSpeed();
+        } else if (kind == ToolKind.AXE) {
+            damage = config.axeDamage();
+            attackSpeed = config.axeAttackSpeed();
         } else if (kind == ToolKind.HOE) {
             damage = config.hoeDamage();
             attackSpeed = config.hoeAttackSpeedByTier().get(epicPlus ? 2 : tier.ordinal());

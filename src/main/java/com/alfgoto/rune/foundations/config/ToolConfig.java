@@ -26,7 +26,15 @@ public record ToolConfig(
         double epicShovelDamage,
         double shovelAttackSpeed,
         double hoeDamage,
-        List<Double> hoeAttackSpeedByTier) {
+        List<Double> hoeAttackSpeedByTier,
+        List<Double> swordDamageByTier,
+        double epicSwordDamage,
+        double daggerDamageFactor,
+        double swordAttackSpeed,
+        double daggerAttackSpeed,
+        double daggerMoveSpeedPercent,
+        double axeDamage,
+        double axeAttackSpeed) {
 
     public static final String SPEED_BY_TIER = "tools.speed-by-tier";
     public static final String EPIC_SPEED = "tools.epic-speed";
@@ -45,6 +53,15 @@ public record ToolConfig(
     public static final String HOE_DAMAGE = "tools.hoe-damage";
     public static final String HOE_ATTACK_SPEED_BY_TIER = "tools.hoe-attack-speed-by-tier";
 
+    public static final String SWORD_DAMAGE_BY_TIER = "tools.sword-damage-by-tier";
+    public static final String EPIC_SWORD_DAMAGE = "tools.epic-sword-damage";
+    public static final String DAGGER_DAMAGE_FACTOR = "tools.dagger-damage-factor";
+    public static final String SWORD_ATTACK_SPEED = "tools.sword-attack-speed";
+    public static final String DAGGER_ATTACK_SPEED = "tools.dagger-attack-speed";
+    public static final String DAGGER_MOVE_SPEED = "tools.dagger-move-speed";
+    public static final String AXE_DAMAGE = "tools.axe-damage";
+    public static final String AXE_ATTACK_SPEED = "tools.axe-attack-speed";
+
     /** One value per Harvest Tier: stone, iron, diamond. */
     static final int TIER_COUNT = 3;
     /** One value per Rarity. */
@@ -57,6 +74,7 @@ public record ToolConfig(
         capacityByRarity = List.copyOf(capacityByRarity);
         shovelDamageByTier = List.copyOf(shovelDamageByTier);
         hoeAttackSpeedByTier = List.copyOf(hoeAttackSpeedByTier);
+        swordDamageByTier = List.copyOf(swordDamageByTier);
     }
 
     /** The bundled values. */
@@ -82,7 +100,15 @@ public record ToolConfig(
                 readNumber(section, logger, EPIC_SHOVEL_DAMAGE),
                 readNumber(section, logger, SHOVEL_ATTACK_SPEED),
                 readNumber(section, logger, HOE_DAMAGE),
-                readNumbers(section, logger, HOE_ATTACK_SPEED_BY_TIER, TIER_COUNT, false));
+                readNumbers(section, logger, HOE_ATTACK_SPEED_BY_TIER, TIER_COUNT, false),
+                readNumbers(section, logger, SWORD_DAMAGE_BY_TIER, TIER_COUNT, false),
+                readNumber(section, logger, EPIC_SWORD_DAMAGE),
+                readNumber(section, logger, DAGGER_DAMAGE_FACTOR),
+                readNumber(section, logger, SWORD_ATTACK_SPEED),
+                readNumber(section, logger, DAGGER_ATTACK_SPEED),
+                readNumber(section, logger, DAGGER_MOVE_SPEED),
+                readNumber(section, logger, AXE_DAMAGE),
+                readNumber(section, logger, AXE_ATTACK_SPEED));
     }
 
     private static double readNumber(ConfigurationSection s, Logger log, String path) {

@@ -25,16 +25,30 @@ public enum ToolKind {
             Material.MELON,
             Material.COCOA,
             Material.CACTUS,
-            Material.BAMBOO);
+            Material.BAMBOO),
+    /** Sword-like weapons mine nothing at speed (docs/jobs/combat-archery.md); they only hit. */
+    SWORD(Material.WOODEN_SWORD),
+    /** Same vanilla base as the sword: a dagger is told apart by {@link ToolSpec#kind()}. */
+    DAGGER(Material.WOODEN_SWORD);
 
     private final Material material;
     private final Set<Material> mineable;
+
+    ToolKind(Material material) {
+        this.material = material;
+        this.mineable = Set.of();
+    }
 
     ToolKind(Material material, Tag<Material> mineable, Material... extra) {
         this.material = material;
         Set<Material> blocks = new HashSet<>(mineable.getValues());
         blocks.addAll(Set.of(extra));
         this.mineable = Set.copyOf(blocks);
+    }
+
+    /** Whether this kind is a sword-like weapon (Combat) rather than a digging tool. */
+    public boolean isWeapon() {
+        return this == SWORD || this == DAGGER;
     }
 
     /** The vanilla material a Rune Tool of this kind is made on. */
@@ -47,7 +61,7 @@ public enum ToolKind {
         return mineable;
     }
 
-    /** The kind whose base material is {@code material}, if any. */
+    /** The first kind whose base material is {@code material} (a sword for a wooden sword), if any. */
     public static Optional<ToolKind> of(Material material) {
         for (ToolKind kind : values()) {
             if (kind.material == material) {

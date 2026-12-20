@@ -16,6 +16,19 @@ tools:
   # docs/jobs/farming.md); Epic and Legendary hoes use the diamond attack speed.
   hoe-damage: 1.0
   hoe-attack-speed-by-tier: [2.0, 3.0, 4.0]
+  # Sword damage by Harvest Tier: stone, iron, diamond (docs/jobs/combat-archery.md, "Base stats"); Epic and Legendary
+  # swords use epic-sword-damage. A dagger hits for sword damage x dagger-damage-factor.
+  sword-damage-by-tier: [5, 6, 7]
+  epic-sword-damage: 8
+  dagger-damage-factor: 0.45
+  # Base Attack Speed (full-power hits per second) of a sword, a dagger and an axe
+  sword-attack-speed: 1.6
+  dagger-attack-speed: 3.2
+  axe-attack-speed: 0.9
+  # Axe attack damage (every axe; the vanilla wooden axe value the Woodcutting axes already had)
+  axe-damage: 7
+  # Move speed in % while a dagger is in the main hand
+  dagger-move-speed: 10
   # Rune slots by Rarity, lowest first
   slots-by-rarity: [1, 2, 3, 4, 5]
   # Capacity by Rarity, lowest first
