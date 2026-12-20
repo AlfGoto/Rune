@@ -357,7 +357,7 @@ runes:
     lift: 0.4
     # How far (blocks) the click looks for a log, to tell "out of range" from "not looking at a log".
     look-reach: 64
-  # Boomerang (Active, axe / pickaxe / shovel): range in blocks (5 / 6 / 8 / 10, then +2 per Rank). No Max Rank.
+  # Boomerang (Active, axe / pickaxe / shovel / sword-like): range in blocks (5 / 6 / 8 / 10, then +2 per Rank). No Max Rank.
   # No cooldown: it is thrown again once the tool is back. Rank 1 = base, Rank 2 = second, then + per-rank each Rank.
   boomerang:
     base: 5

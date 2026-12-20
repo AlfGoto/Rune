@@ -94,7 +94,7 @@ public final class Boomerang {
                 }
                 var step = flight.step(
                         player.getEyeLocation().subtract(0, 0.3, 0).toVector(),
-                        point -> mobsNear(point.toLocation(player.getWorld())),
+                        point -> mobsNear(player, point.toLocation(player.getWorld())),
                         point -> !point.toLocation(player.getWorld()).getBlock().isPassable());
                 Location next = step.position().toLocation(player.getWorld());
                 next.setYaw(display.getLocation().getYaw() + SPIN_DEGREES);
@@ -133,10 +133,12 @@ public final class Boomerang {
         return display;
     }
 
-    private static Set<LivingEntity> mobsNear(Location point) {
+    /** Mobs around a point; the thrower's own tamed animals are skipped. */
+    private static Set<LivingEntity> mobsNear(Player player, Location point) {
         Set<LivingEntity> mobs = new HashSet<>();
         for (LivingEntity entity : point.getNearbyLivingEntities(HIT_RADIUS)) {
-            if (!(entity instanceof Player) && !(entity instanceof ArmorStand) && !entity.isDead()) {
+            if (!(entity instanceof Player) && !(entity instanceof ArmorStand) && !entity.isDead()
+                    && !(entity instanceof org.bukkit.entity.Tameable pet && player.equals(pet.getOwner()))) {
                 mobs.add(entity);
             }
         }

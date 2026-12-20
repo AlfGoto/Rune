@@ -10,6 +10,14 @@ import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.effects.RankValues;
+import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.items.ItemsModule;
+import com.alfgoto.rune.gameplay.items.ToolStats;
+import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
+import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
@@ -39,9 +47,13 @@ import org.bukkit.inventory.ItemStack;
 @AutoService(RuneModule.class)
 public final class BoomerangModule implements RuneModule {
 
+    /** Cooldown key of a sword throw: one per full-power action. */
+    private static final String THROW_KEY = "boomerang_throw";
+
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class, EffectsModule.class, TriggersModule.class, BlockTrackingModule.class, BlockBreakerModule.class);
+        return Set.of(RunesModule.class, EffectsModule.class, TriggersModule.class, BlockTrackingModule.class, BlockBreakerModule.class,
+                ActiveEffectsModule.class, ItemsModule.class);
     }
 
     @Override
@@ -64,6 +76,9 @@ public final class BoomerangModule implements RuneModule {
         // `when` finds the log (same click), `does` breaks it.
         BlockTracker tracker = ctx.get(BlockTracker.class);
         BlockBreaker breaker = ctx.get(BlockBreaker.class);
+        CooldownService cooldowns = ctx.get(CooldownService.class);
+        ItemRegistry items = ctx.get(ItemRegistry.class);
+        ActiveEffects effects = ctx.get(ActiveEffects.class);
         Map<UUID, Block> found = new HashMap<>();
         // One flight per player at a time.
         Set<UUID> flying = new HashSet<>();
@@ -78,6 +93,10 @@ public final class BoomerangModule implements RuneModule {
                     }
                     ItemStack tool = context.event().item();
                     if (!Boomerang.isBlockTool(tool)) {
+                        // One throw per full-power action of the weapon (Attack Speed, like melee).
+                        if (cooldowns.remaining(context.player().getUniqueId(), THROW_KEY) > 0) {
+                            return false;
+                        }
                         atMobs.add(context.player().getUniqueId());
                         return true;
                     }
@@ -95,6 +114,15 @@ public final class BoomerangModule implements RuneModule {
                     UUID thrower = context.player().getUniqueId();
                     if (atMobs.remove(thrower)) {
                         flying.add(thrower);
+                        double base = items.of(context.event().item())
+                                .flatMap(items::toolStats)
+                                .map(ToolStats::attackSpeed)
+                                .orElse(1.0);
+                        double perSecond = AttackSpeed.perSecond(
+                                base, Stacking.total(AttackSpeed.EFFECT, effects.tool(context.player())));
+                        if (perSecond > 0) {
+                            cooldowns.start(context.player(), THROW_KEY, 1 / perSecond);
+                        }
                         Boomerang.flyAtMobs(
                                 ctx.plugin(),
                                 context.player(),
