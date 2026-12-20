@@ -1,0 +1,77 @@
+package com.alfgoto.rune.content.items;
+
+import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.items.RuneItem;
+import com.alfgoto.rune.gameplay.items.ToolKind;
+import com.alfgoto.rune.gameplay.items.ToolStats;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
+import com.alfgoto.rune.gameplay.weapons.LaserShot;
+import com.alfgoto.rune.gameplay.weapons.WeaponDamage;
+import java.util.Optional;
+import org.bukkit.entity.Player;
+import org.bukkit.event.Event;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+
+/**
+ * A plain right-click with a wand fires its {@link LaserShot}: the wand's damage (with the damage % of its Runes),
+ * its Trait range, in the colour of its Rarity. The wait between shots is 1 / its Attack Speed, shortened by the
+ * Attack Speed Rune. Sneak + right-click stays for Active Runes. The Laser Rune does nothing on a wand (Q22).
+ */
+final class WandListener implements Listener {
+
+    private final ItemRegistry items;
+    private final ActiveEffects effects;
+    private final CooldownService cooldowns;
+    private final LaserShot laser;
+
+    WandListener(ItemRegistry items, ActiveEffects effects, CooldownService cooldowns, LaserShot laser) {
+        this.items = items;
+        this.effects = effects;
+        this.cooldowns = cooldowns;
+        this.laser = laser;
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    public void onClick(PlayerInteractEvent event) {
+        Action action = event.getAction();
+        if (event.getHand() != EquipmentSlot.HAND
+                || (action != Action.RIGHT_CLICK_AIR && action != Action.RIGHT_CLICK_BLOCK)) {
+            return;
+        }
+        Player player = event.getPlayer();
+        if (player.isSneaking()) {
+            return;
+        }
+        ItemStack weapon = player.getInventory().getItemInMainHand();
+        Optional<RuneItem> item = items.of(weapon);
+        Optional<ToolStats> stats = item.flatMap(items::toolStats);
+        if (stats.isEmpty() || stats.get().kind() != ToolKind.WAND) {
+            return;
+        }
+        event.setUseItemInHand(Event.Result.DENY);
+        if (action == Action.RIGHT_CLICK_BLOCK
+                && event.getClickedBlock() != null
+                && event.getClickedBlock().getType().isInteractable()) {
+            return;
+        }
+        var sources = effects.tool(player);
+        double range = Stacking.total(WandsModule.RANGE_EFFECT, sources);
+        String key = WandsModule.RANGE_EFFECT;
+        if (range <= 0 || cooldowns.blocked(player, key, weapon)) {
+            return;
+        }
+        double base = 1 / Math.max(0.01, stats.get().attackSpeed());
+        cooldowns.start(player, key, LaserShot.cooldownSeconds(base, Stacking.total(AttackSpeed.EFFECT, sources)));
+        double damage = WeaponDamage.apply(stats.get().damage(), sources);
+        laser.fire(player, WandsModule.lookId(item.get().rarity()), range, damage);
+    }
+}

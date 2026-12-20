@@ -179,9 +179,11 @@ public final class Triggers implements Listener {
         call(new RuneClickEvent(player, ClickType.RIGHT, item));
     }
 
-    /** Bow-like weapons (bow, crossbow; wand later): right-click is already their use. */
+    /** Bow-like weapons (bow, crossbow, wand: a blaze rod base): right-click is already their use. */
     public static boolean isBowLike(ItemStack item) {
-        return item.getType() == Material.BOW || item.getType() == Material.CROSSBOW;
+        return item.getType() == Material.BOW
+                || item.getType() == Material.CROSSBOW
+                || item.getType() == Material.BLAZE_ROD;
     }
 
     @EventHandler
