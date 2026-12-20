@@ -4,7 +4,7 @@
      - One command per line, alone, ready to copy. Then → what he should see.
      - Runes: /rune give rune <id> <rank>, then install them from the Loadout menu. Never /rune debug install.
      - The action, not the setup ("Mine an iron ore", not "/setblock ... then mine it").
-     - Only test what the PR adds or changes. Code already on main that the PR uses unchanged needs no step (crafting, texture animations, Rune install, tooltips...).
+     - Only test what the PR adds or changes. Code already on main that the PR uses unchanged needs no step (crafting, texture animations, Rune install, tooltips...). Give the item directly with /rune give.
      Check each step works on this branch (item exists, Rune fits, Capacity, slots, Harvest Tier). -->
 
 **Get the gear**
