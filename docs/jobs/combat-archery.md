@@ -43,7 +43,10 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
 - **Q13. Laser + Multishot = several lasers**, one per extra projectile, almost parallel.
 - **Q15/Q16. Arrow Rain** (bow-like, Active, Epic). **One volley**, centred where the player looks, up to **64 blocks** (beyond or at the sky: nothing, no cooldown). Radius **3 / 5 / 7 / 9** by Rank, Max Rank 4. Arrows = radius × 4 (12 / 20 / 28 / 36) + Multishot's extra ones. Cooldown **20 s**. The arrows use the bow's Runes (Damage, Multishot; Laser = beams from the sky). The edge of the area shows with particles.
 - **Q17. Boomerang fits sword-like weapons.** The thrown weapon's trip out ends at the **first mob it hits** (with the weapon's effects). On the way back, every mob it passes through is hit too. Range as D20.
-- **Q28. Smite, Bane of Arthropods**: sword-like only. Common, +20% per Rank against their mob type, no Max Rank. Vanilla names.
+- **Q28. Smite, Bane of Arthropods** ***(built)***: sword-like only. Common, +20% per Rank against their mob type, no Max Rank. Vanilla names (FR: Châtiment, Fléau des arthropodes).
+  - Smite = vanilla's undead list, Bane = arthropods (`Tag.ENTITY_TYPES_SENSITIVE_TO_*`).
+  - They multiply with Damage (and each other), on melee hits only. No bonus on other mobs.
+  - Built: `WeaponDamage.AGAINST`, `WeaponDamageListener`. Config `runes.smite`, `runes.bane_of_arthropods`.
 - **Q27. Attack Speed = full-power actions per second.** Every weapon has a base: fully drawn shots (bow, crossbow), shots (wand, laser), fully charged hits (sword, dagger, axe). It can be below or above 1. The Rune's % multiplies the base (1 × +40% = 1.4 per second).
   - **Built:** `gameplay.weapons.AttackSpeed`, one `Heartbeat` beat every tick on the **main-hand** weapon. The total of the `attack_speed` effect (Runes on that weapon) is a %.
   - **Sword, dagger, axe:** one `AttributeLayers` layer (`MULTIPLY_SCALAR_1`) on the vanilla attack speed, so the attack cooldown refills faster. Removed when the weapon is put away.
