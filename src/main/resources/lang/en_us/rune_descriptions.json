@@ -33,5 +33,6 @@
   "rune.item.allay_collector.desc": "Drops within {value} blocks of the Allay come to you",
   "rune.item.allay_guardian.desc": "The Allay zaps {value} nearby hostile mob(s) at once",
   "rune.item.allay_medic.desc": "The Allay heals you when hurt, every {seconds} s",
-  "rune.item.allay_prospector.desc": "The Allay outlines ores within {radius} blocks, even in walls"
+  "rune.item.allay_prospector.desc": "The Allay outlines ores within {radius} blocks, even in walls",
+  "rune.item.wither.desc": "Hits deal {value}% again over {seconds} s. They stack"
 }

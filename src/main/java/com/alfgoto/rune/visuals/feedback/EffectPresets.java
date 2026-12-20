@@ -55,6 +55,7 @@ final class EffectPresets {
         presets.put("allay_prospector", EffectPresets::allayProspector);
         presets.put("allay_guardian", EffectPresets::allayGuardian);
         presets.put("allay_medic", EffectPresets::allayMedic);
+        presets.put("wither", EffectPresets::wither);
         presets.put("ore_bloom", EffectPresets::oreBloom);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 1.0f));
         presets.put("harvest_moon", event -> harvest(event, 0.6f, 1.4f));
@@ -243,6 +244,12 @@ final class EffectPresets {
     }
 
     /** Allay Medic: a red potion arcs from the Allay to the player and bursts in hearts. {@code blocks} = the player's block. */
+    /** Wither: dark smoke on the mob each second it loses health. */
+    private static void wither(EffectUsedEvent event) {
+        event.center().getWorld().spawnParticle(Particle.SQUID_INK, event.center(), 6, 0.3, 0.4, 0.3, 0.02);
+        event.center().getWorld().spawnParticle(Particle.LARGE_SMOKE, event.center(), 4, 0.3, 0.4, 0.3, 0.01);
+    }
+
     private static void allayMedic(EffectUsedEvent event) {
         if (event.blocks().isEmpty()) {
             return;

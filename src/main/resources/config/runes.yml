@@ -172,6 +172,13 @@ runes:
   damage:
     base: 20
     per-rank: 20
+  # Wither (sword-like and bow-like weapons, Legendary, no Rank): each hit makes the mob take base % of that hit
+  # again over seconds (50% over 10 s = 5% per second). Each hit adds its own wound, they stack.
+  wither:
+    base: 50
+    per-rank: 0
+    max-rank: 1
+    seconds: 10
   # Allay Medic (Allay Rune, player): when you are hurt, the Allay throws Instant Health I (2 hearts) at you.
   # Rank = cooldown: once every interval-seconds at Rank 1, then interval-step-seconds less each Rank (5 / 4 / 3 / 2 s).
   allay_medic:
