@@ -1314,25 +1314,18 @@ assets/rune/models/item/verdant_legendary_boots.json
 assets/rune/textures/item/verdant_legendary_boots.png
 assets/rune/textures/gui/menu/transmutation.png
 assets/rune/textures/gui/menu/transmutation_glow.png
-assets/rune/items/flint_sword.json
 assets/rune/models/item/flint_sword.json
 assets/rune/textures/item/flint_sword.png
-assets/rune/items/bone_sword.json
 assets/rune/models/item/bone_sword.json
 assets/rune/textures/item/bone_sword.png
-assets/rune/items/ironbound_sword.json
 assets/rune/models/item/ironbound_sword.json
 assets/rune/textures/item/ironbound_sword.png
-assets/rune/items/tempered_blade.json
 assets/rune/models/item/tempered_blade.json
 assets/rune/textures/item/tempered_blade.png
-assets/rune/items/blaze_sword.json
 assets/rune/models/item/blaze_sword.json
 assets/rune/textures/item/blaze_sword.png
-assets/rune/items/obsidian_blade.json
 assets/rune/models/item/obsidian_blade.json
 assets/rune/textures/item/obsidian_blade.png
-assets/rune/items/kingsblade.json
 assets/rune/models/item/kingsblade.json
 assets/rune/textures/item/kingsblade.png
 assets/rune/models/item/hunters_bow.json
@@ -1343,7 +1336,6 @@ assets/rune/models/item/hunters_bow_pulling_1.json
 assets/rune/textures/item/hunters_bow_pulling_1.png
 assets/rune/models/item/hunters_bow_pulling_2.json
 assets/rune/textures/item/hunters_bow_pulling_2.png
-assets/rune/items/hunters_bow.json
 assets/rune/models/item/recurve_bow.json
 assets/rune/textures/item/recurve_bow.png
 assets/rune/models/item/recurve_bow_pulling_0.json
@@ -1352,7 +1344,6 @@ assets/rune/models/item/recurve_bow_pulling_1.json
 assets/rune/textures/item/recurve_bow_pulling_1.png
 assets/rune/models/item/recurve_bow_pulling_2.json
 assets/rune/textures/item/recurve_bow_pulling_2.png
-assets/rune/items/recurve_bow.json
 assets/rune/models/item/longbow.json
 assets/rune/textures/item/longbow.png
 assets/rune/models/item/longbow_pulling_0.json
@@ -1361,7 +1352,6 @@ assets/rune/models/item/longbow_pulling_1.json
 assets/rune/textures/item/longbow_pulling_1.png
 assets/rune/models/item/longbow_pulling_2.json
 assets/rune/textures/item/longbow_pulling_2.png
-assets/rune/items/longbow.json
 assets/rune/models/item/scoped_bow.json
 assets/rune/textures/item/scoped_bow.png
 assets/rune/models/item/scoped_bow_pulling_0.json
@@ -1370,7 +1360,6 @@ assets/rune/models/item/scoped_bow_pulling_1.json
 assets/rune/textures/item/scoped_bow_pulling_1.png
 assets/rune/models/item/scoped_bow_pulling_2.json
 assets/rune/textures/item/scoped_bow_pulling_2.png
-assets/rune/items/scoped_bow.json
 assets/rune/models/item/storm_bow.json
 assets/rune/textures/item/storm_bow.png
 assets/rune/models/item/storm_bow_pulling_0.json
@@ -1379,7 +1368,6 @@ assets/rune/models/item/storm_bow_pulling_1.json
 assets/rune/textures/item/storm_bow_pulling_1.png
 assets/rune/models/item/storm_bow_pulling_2.json
 assets/rune/textures/item/storm_bow_pulling_2.png
-assets/rune/items/storm_bow.json
 assets/rune/models/item/skypiercer.json
 assets/rune/textures/item/skypiercer.png
 assets/rune/models/item/skypiercer_pulling_0.json
@@ -1388,7 +1376,6 @@ assets/rune/models/item/skypiercer_pulling_1.json
 assets/rune/textures/item/skypiercer_pulling_1.png
 assets/rune/models/item/skypiercer_pulling_2.json
 assets/rune/textures/item/skypiercer_pulling_2.png
-assets/rune/items/skypiercer.json
 assets/rune/textures/item/rune/logo/damage.png
 assets/rune/textures/item/rune/logo/attack_speed.png
 assets/rune/textures/item/rune/logo/smite.png

@@ -225,11 +225,16 @@ def block_files():
 
 def weapon_files():
     """Combat & Archery weapons (v3 weapons.py, docs/jobs/combat-archery.md). Swords: one handheld item.
-    Bows: 4 textures (idle + pulling_0..2) and an item definition that follows the draw like the vanilla bow."""
+    Bows: 4 textures and 4 models (idle + pulling_0..2). No item definitions: each weapon's own ticket adds
+    its `items/<weapon>.json` when the item is built (bows follow the draw like the vanilla bow)."""
     out = []
     tex = weapons.build_all()
     for spec in weapons.SWORDS:
-        out += item_files(spec[0], tex[spec[0]].im, 'minecraft:item/handheld')
+        key = spec[0]
+        tex[key].im.save(os.path.join(PACK, 'textures', 'item', key + '.png'))
+        write_json(os.path.join(PACK, 'models', 'item', key + '.json'),
+                   {"parent": "minecraft:item/handheld", "textures": {"layer0": "rune:item/" + key}})
+        out += ['assets/rune/models/item/%s.json' % key, 'assets/rune/textures/item/%s.png' % key]
     for spec in weapons.BOWS:
         key = spec[0]
         for f in weapons.BOW_FRAMES:
@@ -237,18 +242,7 @@ def weapon_files():
             tex[name].im.save(os.path.join(PACK, 'textures', 'item', name + '.png'))
             write_json(os.path.join(PACK, 'models', 'item', name + '.json'),
                        {"parent": "minecraft:item/bow", "textures": {"layer0": "rune:item/" + name}})
-            out += ['assets/rune/models/item/%s.json' % name, 'assets/rune/textures/item/%s.png' % name]
-
-        def m(suffix):
-            return {"type": "minecraft:model", "model": "rune:item/" + key + suffix}
-        write_json(os.path.join(PACK, 'items', key + '.json'), {"model": {
-            "type": "minecraft:condition", "property": "minecraft:using_item", "on_false": m(''),
-            "on_true": {"type": "minecraft:range_dispatch", "property": "minecraft:use_duration", "scale": 0.05,
-                        "fallback": m('_pulling_0'),
-                        "entries": [{"threshold": 0.65, "model": m('_pulling_1')},
-                                    {"threshold": 0.9, "model": m('_pulling_2')}]}}})
-        out.append('assets/rune/items/%s.json' % key)
-    return out
+            out += ['assets/rune/models/item/%s.json' % name, 'assets/rune/textures/item/%s.png' % name]    return out
 
 
 ARMOR_LINES = {'bulwark': bulwark, 'gale': gale, 'storm': storm, 'verdant': verdant}
