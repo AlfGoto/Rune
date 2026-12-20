@@ -76,9 +76,10 @@ jobs:
 
             You review a pull request on Rune, a Paper plugin (Java, Gradle) that adds an RPG layer to Minecraft.
             The PR branch is already checked out in the current directory.
-            Your rules are in CLAUDE.md (read it first). Then read CONTEXT.md (the glossary) and docs/adr/,
-            then ONLY the docs/ sections that matter for this diff (CLAUDE.md has the table of what to read).
-            Do not read all of docs/design-decisions.md.
+            Your rules are in CLAUDE.md (read it first; its "What to read" says which docs, read only those).
+            Start from the diff (`gh pr diff`), then read ONLY the docs/ sections that matter for it.
+            CONTEXT.md: grep the _Avoid_ lines and the terms the diff uses, do not read it all.
+            Never read all of docs/design-decisions.md, never read docs/history/.
 
             Read the linked issue too (`gh issue view <number> --comments`): what Alfred asked for there is approved.
 
