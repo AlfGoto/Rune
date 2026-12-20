@@ -27,6 +27,11 @@ final class ToolComponents {
     private ToolComponents() {}
 
     static void apply(ItemStack stack, ToolStats stats) {
+        if (stats.kind().isBowLike()) {
+            // A bow shoots, it does not mine or hit: only the durability. Its damage is applied to the arrow.
+            stack.setData(DataComponentTypes.MAX_DAMAGE, stats.durability());
+            return;
+        }
         // Same order as vanilla: blocks above the tier give no drops, then the kind's blocks mine at speed.
         Tool tool = Tool.tool()
                 .defaultMiningSpeed(1.0f)

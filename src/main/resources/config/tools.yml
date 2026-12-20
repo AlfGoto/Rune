@@ -29,6 +29,13 @@ tools:
   axe-damage: 7
   # Move speed in % while a dagger is in the main hand
   dagger-move-speed: 10
+  # Damage of a fully drawn arrow (bow) or bolt (crossbow), docs/jobs/combat-archery.md "Base stats".
+  # Bow: by Rarity, lowest first. Crossbow: Uncommon, Rare, Epic (Common uses the first value, Legendary the last).
+  bow-damage-by-rarity: [6, 7, 8, 9, 10]
+  crossbow-damage-by-rarity: [10, 11, 12]
+  # Base Attack Speed: full draws per second (bow), reloads per second (crossbow)
+  bow-attack-speed: 1.0
+  crossbow-attack-speed: 0.8
   # Rune slots by Rarity, lowest first
   slots-by-rarity: [1, 2, 3, 4, 5]
   # Capacity by Rarity, lowest first

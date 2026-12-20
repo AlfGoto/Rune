@@ -1,6 +1,6 @@
 # Combat and Archery — design (grilling with Alfred, 2026-12-20)
 
-Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the sword-like Fit and the base stats (see "Base stats").** Build map: "Map: Combat & Archery".
+Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits and the base stats (see "Base stats").** Build map: "Map: Combat & Archery".
 
 ## Weapon families
 
@@ -59,7 +59,14 @@ Shared code first, then features. The weapon foundations (families, base stats, 
 - **Built (sword-like weapons):** `ToolKind.SWORD` and `ToolKind.DAGGER` (a dagger shares the wooden sword base, told apart by `ToolSpec.kind()`). Damage, Attack Speed and the dagger's move speed are in `config/tools.yml` (`sword-damage-by-tier`, `epic-sword-damage`, `dagger-damage-factor`, `*-attack-speed`, `dagger-move-speed`). They are vanilla attributes on the item; the dagger's +10% move speed is an `AttributeLayers` layer set by `gameplay.weapons.DaggerSpeed` while it is in the main hand. Hidden test items: `test_sword`, `test_dagger` (Common, vanilla sword models until the textures are in the pack).
 - **Built (families):** the **`SWORD_LIKE` Fit** fits sword, dagger **and axe** (`ToolLoadout.fitsOf`). The axe keeps its own `AXE` Fit too, so Woodcutting Runes still do not fit swords.
 - **Axe stats (small decision):** every Rune axe now has Attack Speed 0.9; its damage stays 7 (the vanilla wooden value it already had), `tools.axe-damage`.
-- Weapon Mastery (kills) is not built yet: swords and daggers have no Mastery for now.
+- Weapon Mastery (kills) is not built yet: swords, daggers, bows and crossbows have no Mastery for now.
+- **Built (bow-like weapons):** `ToolKind.BOW` and `ToolKind.CROSSBOW` (vanilla bow and crossbow bases). The **`BOW_LIKE` Fit** fits both (wand later). Damage (full draw) and Attack Speed are in `config/tools.yml` (`bow-damage-by-rarity` 6 / 7 / 8 / 9 / 10, `crossbow-damage-by-rarity` 10 / 11 / 12 for Uncommon / Rare / Epic, `bow-attack-speed` 1.0, `crossbow-attack-speed` 0.8). They match the vanilla draw and reload times, so no timing is changed.
+  - A Rune bow keeps vanilla shooting. Only the item durability is set (no melee attributes, no mining rules).
+  - **Arrow damage (small decision):** flat, not vanilla's random crit roll. A shot hits for weapon damage × draw (half draw = half damage). A crossbow always shoots at full force. It is set at `EntityDamageByEntityEvent` LOW priority, so later damage Runes multiply it.
+  - **The arrow remembers its weapon:** `gameplay.weapons.ShotWeapon` stores a copy of the weapon (so its Runes) and the damage on the arrow itself. Turret, Arrow Rain and the Allay Marksman call `remember(…)` for their own arrows.
+  - A crossbow below Uncommon uses the Uncommon bolt damage, above Epic the Epic one (no such crossbow is planned).
+  - Hidden test items: `test_bow` (Common), `test_crossbow` (Uncommon), vanilla models until the textures are in the pack.
+  - The vanilla bow and crossbow are not touched (no Rune data on the arrow, vanilla damage).
 - Arrow damage (full draw) by Rarity 6 / 7 / 8 / 9 / 10. Crossbow bolts 10 / 11 / 12 (Uncommon / Rare / Epic). Wand laser 4 / 5 / 6 / 7 / 8, range 15 / 30 / 60 / 100 / 200.
 
 ## Upgrade lines

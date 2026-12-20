@@ -11,8 +11,8 @@ public enum Fit {
     HOE,
     /** Sword-like weapons: sword, dagger and axe (a Rune that fits one fits all, docs/jobs/combat-archery.md). */
     SWORD_LIKE,
-    BOW,
-    CROSSBOW,
+    /** Bow-like weapons: bow and crossbow, later the wand (a Rune that fits one fits all, docs/jobs/combat-archery.md). */
+    BOW_LIKE,
     TRIDENT,
     FISHING_ROD,
     SHIELD,

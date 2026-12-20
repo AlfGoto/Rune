@@ -225,7 +225,7 @@ class LoreLinesTest {
     void fitsAreWrappedInLinesNoWiderThanTheLimit() {
         List<String> all = List.of(
                 "rune.fit.player", "rune.fit.pickaxe", "rune.fit.axe", "rune.fit.shovel", "rune.fit.sword_like",
-                "rune.fit.crossbow", "rune.fit.fishing_rod", "rune.fit.chestplate", "rune.fit.leggings");
+                "rune.fit.bow_like", "rune.fit.fishing_rod", "rune.fit.chestplate", "rune.fit.leggings");
         List<List<String>> lines = LoreLines.wrapList("rune.item.lore.fits", all);
         assertTrue(lines.size() >= 2);
         assertEquals(all, lines.stream().flatMap(List::stream).toList());

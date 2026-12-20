@@ -9,7 +9,7 @@ import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 
-/** Sword-like weapon rules: the dagger's move speed. Base stats are in {@code ToolStats}. */
+/** Weapon rules: the dagger's move speed and the bow-like shots. Base stats are in {@code ToolStats}. */
 @AutoService(RuneModule.class)
 public final class WeaponsModule implements RuneModule {
 
@@ -25,7 +25,10 @@ public final class WeaponsModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        dagger = new DaggerSpeed(ctx.plugin(), ctx.get(ItemRegistry.class), ctx.config().tools());
+        ItemRegistry items = ctx.get(ItemRegistry.class);
+        ShotWeapon shots = ctx.provide(ShotWeapon.class, new ShotWeapon(ctx.plugin()));
+        ctx.listen(new BowShotListener(items, shots));
+        dagger = new DaggerSpeed(ctx.plugin(), items, ctx.config().tools());
         ctx.get(Heartbeat.class).every(PERIOD_TICKS, (player, active) -> dagger.tick(player));
     }
 
