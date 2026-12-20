@@ -2,6 +2,7 @@ package com.alfgoto.rune.gameplay.weapons;
 
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
@@ -33,7 +34,9 @@ public final class WeaponsModule implements RuneModule {
         ActiveEffects effects = ctx.get(ActiveEffects.class);
         ctx.provide(LaserShot.class, new LaserShot());
         ctx.listen(new BowShotListener(items, shots, effects));
-        ctx.listen(new WeaponDamageListener(effects));
+        WeaponCopies copies = ctx.provide(WeaponCopies.class, new WeaponCopies(items, effects));
+        ctx.get(BrokenToolListener.class).ignoreAttackWhen(copies::isCopyHit);
+        ctx.listen(new WeaponDamageListener(effects, copies));
         dagger = new DaggerSpeed(ctx.plugin(), items, ctx.config().tools());
         Heartbeat heartbeat = ctx.get(Heartbeat.class);
         heartbeat.every(PERIOD_TICKS, (player, active) -> dagger.tick(player));

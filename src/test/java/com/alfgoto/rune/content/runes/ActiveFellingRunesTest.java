@@ -51,7 +51,7 @@ class ActiveFellingRunesTest {
     void boomerangIsEpicActiveRuneForThreeToolsWithNoMaxRankAndNoCooldown() {
         var rune = runes.get("boomerang");
         assertEquals(Rarity.EPIC, rune.rarity());
-        assertEquals(Set.of(Fit.AXE, Fit.PICKAXE, Fit.SHOVEL), rune.fits());
+        assertEquals(Set.of(Fit.AXE, Fit.PICKAXE, Fit.SHOVEL, Fit.SWORD_LIKE), rune.fits());
         assertTrue(rune.isActive());
         assertTrue(rune.maxRank().isEmpty());
         assertEquals(5, rune.effect().valueAt(1));

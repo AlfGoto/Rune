@@ -181,6 +181,19 @@ runes:
     range-2: 30
     range-3: 60
     range-4: 200
+  # Turret (sword-like weapons, Rare, Active): the value is the Rank. It places a copy of the sword; it hits every
+  # hostile mob within radius blocks at the sword's Attack Speed, for seconds-<rank> seconds (10 / 20 / 30 / 45 / 60).
+  # The cooldown (recharge) starts when the turret ends. place-range = how far the player can look to place it.
+  turret:
+    max-rank: 5
+    seconds-1: 10
+    seconds-2: 20
+    seconds-3: 30
+    seconds-4: 45
+    seconds-5: 60
+    radius: 3
+    recharge: 20
+    place-range: 6
   # Smite (sword-like only): +20% damage per Rank against undead, no Max Rank. Multiplies with Damage.
   smite:
     base: 20
@@ -374,7 +387,7 @@ runes:
     lift: 0.4
     # How far (blocks) the click looks for a log, to tell "out of range" from "not looking at a log".
     look-reach: 64
-  # Boomerang (Active, axe / pickaxe / shovel): range in blocks (5 / 6 / 8 / 10, then +2 per Rank). No Max Rank.
+  # Boomerang (Active, axe / pickaxe / shovel / sword-like): range in blocks (5 / 6 / 8 / 10, then +2 per Rank). No Max Rank.
   # No cooldown: it is thrown again once the tool is back. Rank 1 = base, Rank 2 = second, then + per-rank each Rank.
   boomerang:
     base: 5

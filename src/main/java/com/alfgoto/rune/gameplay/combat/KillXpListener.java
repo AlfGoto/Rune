@@ -9,6 +9,7 @@ import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import java.util.Optional;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 import java.util.function.ToDoubleFunction;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
@@ -52,6 +53,7 @@ public final class KillXpListener implements Listener {
     private final JobRegistry jobs;
     private final JobProgress progress;
     private final NamespacedKey spawnerKey;
+    private final Supplier<ItemStack> copyWeapon;
 
     public KillXpListener(
             Plugin plugin,
@@ -60,6 +62,19 @@ public final class KillXpListener implements Listener {
             Predicate<ItemStack> swordLike,
             JobRegistry jobs,
             JobProgress progress) {
+        this(plugin, settings, dangerAt, swordLike, jobs, progress, () -> null);
+    }
+
+    /** {@code copyWeapon} gives the weapon of a weapon copy hitting right now (a Turret kill), or null. */
+    public KillXpListener(
+            Plugin plugin,
+            KillXpSettings settings,
+            ToDoubleFunction<Location> dangerAt,
+            Predicate<ItemStack> swordLike,
+            JobRegistry jobs,
+            JobProgress progress,
+            Supplier<ItemStack> copyWeapon) {
+        this.copyWeapon = copyWeapon;
         this.settings = settings;
         this.guard = new KillFarmGuard(settings);
         this.dangerAt = dangerAt;
@@ -125,6 +140,12 @@ public final class KillXpListener implements Listener {
             }
             ItemStack bow = arrow.getWeapon();
             return Optional.of(bow != null ? bow : held);
+        }
+        if (damager.equals(killer)) {
+            ItemStack copy = copyWeapon.get();
+            if (copy != null) {
+                return swordLike.test(copy) ? Optional.of(copy) : Optional.empty();
+            }
         }
         if (damager.equals(killer) && swordLike.test(held)) {
             return Optional.of(held);
