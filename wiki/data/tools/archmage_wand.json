@@ -1,0 +1,61 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "archmage_wand",
+  "job": "archery",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Archmage Wand",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "arcane_wand",
+        "name": "Arcane Wand",
+        "type": "item"
+      },
+      {
+        "count": 4,
+        "id": "diamond_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "BPB",
+      " W ",
+      "BPB"
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "wand",
+  "trait": {
+    "description": "Right-click fires a laser, range 100 blocks",
+    "id": "archmage_wand",
+    "name": "Archmage wand"
+  },
+  "unlock": {
+    "job": "archery",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "arcane_wand",
+      "name": "Arcane Wand"
+    }
+  ],
+  "upgradesInto": []
+}

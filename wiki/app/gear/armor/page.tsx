@@ -15,7 +15,7 @@ export default function ArmorPage() {
     rarity: g.rarity,
     sprite: { kind: "item" },
     jobs: [g.job],
-    cells: [g.slot ? g.slot.charAt(0).toUpperCase() + g.slot.slice(1) : "—", String(g.capacity), g.trait.name],
+    cells: [g.slot ? g.slot.charAt(0).toUpperCase() + g.slot.slice(1) : "—", String(g.capacity), g.trait?.name ?? "—"],
   }));
   const jobs = getJobs().filter((j) => armor.some((g) => g.job === j.id));
 

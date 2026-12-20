@@ -1,0 +1,43 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 131,
+  "harvestTier": "stone",
+  "id": "flint_knife",
+  "job": "combat",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Flint Knife",
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "flint",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "stick",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "F",
+      "S"
+    ]
+  },
+  "runeSlots": 1,
+  "speed": 4,
+  "toolType": "dagger",
+  "unlock": {
+    "job": "combat",
+    "level": 2,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}

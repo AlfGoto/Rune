@@ -1,0 +1,10 @@
+{
+  "rune.item.apprentice_wand": "Apprentice Wand",
+  "rune.item.adept_wand": "Adept Wand",
+  "rune.item.arcane_wand": "Arcane Wand",
+  "rune.item.archmage_wand": "Archmage Wand",
+  "rune.trait.apprentice_wand": "Right-click fires a laser, range {range} blocks",
+  "rune.trait.adept_wand": "Right-click fires a laser, range {range} blocks",
+  "rune.trait.arcane_wand": "Right-click fires a laser, range {range} blocks",
+  "rune.trait.archmage_wand": "Right-click fires a laser, range {range} blocks"
+}

@@ -30,6 +30,10 @@
   },
   "usedBy": [
     {
+      "id": "arcane_wand",
+      "name": "Arcane Wand"
+    },
+    {
       "id": "breeze_axe",
       "name": "Breeze Axe"
     },

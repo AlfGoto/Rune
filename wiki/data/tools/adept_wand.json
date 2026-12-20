@@ -1,0 +1,65 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 250,
+  "harvestTier": "iron",
+  "id": "adept_wand",
+  "job": "archery",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Adept Wand",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "apprentice_wand",
+        "name": "Apprentice Wand",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "amethyst_shard",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "AWA",
+      " H "
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 6,
+  "toolType": "wand",
+  "trait": {
+    "description": "Right-click fires a laser, range 30 blocks",
+    "id": "adept_wand",
+    "name": "Adept wand"
+  },
+  "unlock": {
+    "job": "archery",
+    "level": 8,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "apprentice_wand",
+      "name": "Apprentice Wand"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "arcane_wand",
+      "name": "Arcane Wand"
+    }
+  ]
+}

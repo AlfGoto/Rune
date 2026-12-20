@@ -15,7 +15,7 @@ export default function ToolsPage() {
     rarity: g.rarity,
     sprite: { kind: "item" },
     jobs: [g.job],
-    cells: [g.toolType ? g.toolType.charAt(0).toUpperCase() + g.toolType.slice(1) : "—", String(g.capacity), g.trait.name],
+    cells: [g.toolType ? g.toolType.charAt(0).toUpperCase() + g.toolType.slice(1) : "—", String(g.capacity), g.trait?.name ?? "—"],
   }));
   const jobs = getJobs().filter((j) => tools.some((g) => g.job === j.id));
 

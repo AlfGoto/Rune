@@ -17,6 +17,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.AbstractArrow;
+import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
@@ -54,6 +55,7 @@ public final class KillXpListener implements Listener {
     private final JobProgress progress;
     private final NamespacedKey spawnerKey;
     private final Supplier<ItemStack> copyWeapon;
+    private final Supplier<ItemStack> woundWeapon;
 
     public KillXpListener(
             Plugin plugin,
@@ -62,10 +64,13 @@ public final class KillXpListener implements Listener {
             Predicate<ItemStack> swordLike,
             JobRegistry jobs,
             JobProgress progress) {
-        this(plugin, settings, dangerAt, swordLike, jobs, progress, () -> null);
+        this(plugin, settings, dangerAt, swordLike, jobs, progress, () -> null, () -> null);
     }
 
-    /** {@code copyWeapon} gives the weapon of a weapon copy hitting right now (a Turret kill), or null. */
+    /**
+     * {@code copyWeapon} gives the weapon of a weapon copy hitting right now (a Turret kill), or null.
+     * {@code woundWeapon} gives the weapon whose Wither wound is hurting a mob right now, or null.
+     */
     public KillXpListener(
             Plugin plugin,
             KillXpSettings settings,
@@ -73,8 +78,10 @@ public final class KillXpListener implements Listener {
             Predicate<ItemStack> swordLike,
             JobRegistry jobs,
             JobProgress progress,
-            Supplier<ItemStack> copyWeapon) {
+            Supplier<ItemStack> copyWeapon,
+            Supplier<ItemStack> woundWeapon) {
         this.copyWeapon = copyWeapon;
+        this.woundWeapon = woundWeapon;
         this.settings = settings;
         this.guard = new KillFarmGuard(settings);
         this.dangerAt = dangerAt;
@@ -106,11 +113,17 @@ public final class KillXpListener implements Listener {
             return;
         }
         ItemStack held = killer.getInventory().getItemInMainHand();
-        Optional<ItemStack> weapon = weaponOf(hit.getDamager(), killer, held);
+        ItemStack wound = woundWeapon.get();
+        boolean byWound = wound != null && !wound.getType().isAir() && hit.getDamager().equals(killer);
+        Optional<ItemStack> weapon = byWound ? Optional.of(wound) : weaponOf(hit, killer, held);
         if (weapon.isEmpty()) {
             return;
         }
-        boolean arrow = hit.getDamager() instanceof AbstractArrow;
+        // A laser shot (wand or Laser Rune) is an arrow-type hit caused by the player: it counts for Archery.
+        // A Wither wound counts for the family of the weapon that made it, not the item in hand.
+        boolean arrow = byWound
+                ? !swordLike.test(wound)
+                : hit.getDamager() instanceof AbstractArrow || isLaser(hit, killer);
         Optional<Job> job = jobs.registry().find(arrow ? ARCHERY : COMBAT);
         if (job.isEmpty()) {
             return;
@@ -132,14 +145,23 @@ public final class KillXpListener implements Listener {
         guard.forget(event.getPlayer().getUniqueId());
     }
 
+    /** A laser shot hits with the arrow damage type, caused and delivered by the player (`LaserShot`). */
+    private static boolean isLaser(EntityDamageByEntityEvent hit, Player killer) {
+        return hit.getDamager().equals(killer) && hit.getDamageSource().getDamageType() == DamageType.ARROW;
+    }
+
     /** The weapon of a kill, or empty when it is not a weapon kill (fists, a trident, a bare projectile). */
-    private Optional<ItemStack> weaponOf(Entity damager, Player killer, ItemStack held) {
+    private Optional<ItemStack> weaponOf(EntityDamageByEntityEvent hit, Player killer, ItemStack held) {
+        Entity damager = hit.getDamager();
         if (damager instanceof AbstractArrow arrow && !(arrow instanceof Trident)) {
             if (!killer.equals(arrow.getShooter())) {
                 return Optional.empty();
             }
             ItemStack bow = arrow.getWeapon();
             return Optional.of(bow != null ? bow : held);
+        }
+        if (damager.equals(killer) && isLaser(hit, killer) && !held.getType().isAir()) {
+            return Optional.of(held);
         }
         if (damager.equals(killer)) {
             ItemStack copy = copyWeapon.get();

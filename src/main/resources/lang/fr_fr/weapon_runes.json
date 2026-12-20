@@ -6,5 +6,7 @@
   "rune.item.laser": "Rune de Laser",
   "rune.item.laser.desc": "Rayon qui traverse, {range} blocs. {delay} s d'attente",
   "rune.item.turret": "Tourelle",
-  "rune.item.turret.desc": "Copie de l'arme, {duration} s. Recharge {recharge} s"
+  "rune.item.turret.desc": "Copie de l'arme, {duration} s. Recharge {recharge} s",
+  "rune.item.blade_orbit": "Lames en orbite",
+  "rune.item.blade_orbit.desc": "{value} épée(s) tournent autour de vous et frappent"
 }

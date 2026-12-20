@@ -70,5 +70,7 @@
   "rune.trait.storm_helmet": "{value}% de chance de foudre à chaque coup",
   "rune.trait.storm_chestplate": "+{value}% de dégâts au corps à corps",
   "rune.trait.storm_leggings": "+{value}% de dégâts au corps à corps",
-  "rune.trait.storm_boots": "{value}% de chance de foudre à chaque coup"
+  "rune.trait.storm_boots": "{value}% de chance de foudre à chaque coup",
+  "rune.trait.flint_sword": "+{damage}% de dégâts",
+  "rune.trait.bone_sword": "+{smite}% de dégâts contre les morts-vivants"
 }

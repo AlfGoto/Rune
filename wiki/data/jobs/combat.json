@@ -905,5 +905,31 @@
   ],
   "name": "Combat",
   "status": "playable",
-  "unlocks": []
+  "unlocks": [
+    {
+      "level": 2,
+      "unlocks": [
+        {
+          "id": "flint_sword",
+          "kind": "recipe",
+          "name": "Flint Sword"
+        },
+        {
+          "id": "flint_knife",
+          "kind": "recipe",
+          "name": "Flint Knife"
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "unlocks": [
+        {
+          "id": "bone_sword",
+          "kind": "recipe",
+          "name": "Bone Sword"
+        }
+      ]
+    }
+  ]
 }
