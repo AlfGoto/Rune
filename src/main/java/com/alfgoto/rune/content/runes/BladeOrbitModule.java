@@ -176,7 +176,11 @@ public final class BladeOrbitModule implements RuneModule {
 
     /** Hits every hostile mob this sword touches, once per interval per sword per mob. */
     private void hitAround(Player owner, WeaponCopy copy, int swordIndex, Location at) {
-        for (LivingEntity target : ZapTargets.hostilesNear(at, hitRadius, Integer.MAX_VALUE)) {
+        // hostilesNear measures to the mob's feet: the sword floats {height} up, so measure to the body box instead.
+        for (LivingEntity target : ZapTargets.hostilesNear(at, hitRadius + 2.5, Integer.MAX_VALUE)) {
+            if (touchDistanceSquared(at, target) > hitRadius * hitRadius) {
+                continue;
+            }
             if (!gate.tryHit(swordIndex, owner.getUniqueId(), target.getUniqueId(), tick, hitIntervalTicks)) {
                 continue;
             }
@@ -184,6 +188,15 @@ public final class BladeOrbitModule implements RuneModule {
             target.setNoDamageTicks(0);
             copies.hit(copy, owner, target);
         }
+    }
+
+    /** Squared distance from the sword to the nearest point of the mob's body box (0 when inside it). */
+    private static double touchDistanceSquared(Location at, LivingEntity target) {
+        var box = target.getBoundingBox();
+        double dx = Math.max(Math.max(box.getMinX() - at.getX(), 0), at.getX() - box.getMaxX());
+        double dy = Math.max(Math.max(box.getMinY() - at.getY(), 0), at.getY() - box.getMaxY());
+        double dz = Math.max(Math.max(box.getMinZ() - at.getZ(), 0), at.getZ() - box.getMaxZ());
+        return dx * dx + dy * dy + dz * dz;
     }
 
     private void remove(UUID id) {
