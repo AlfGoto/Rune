@@ -54,6 +54,7 @@ final class EffectPresets {
         presets.put("allay_leaf_clearer", EffectPresets::allayLeafClearer);
         presets.put("allay_prospector", EffectPresets::allayProspector);
         presets.put("allay_guardian", EffectPresets::allayGuardian);
+        presets.put("allay_medic", EffectPresets::allayMedic);
         presets.put("ore_bloom", EffectPresets::oreBloom);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 1.0f));
         presets.put("harvest_moon", event -> harvest(event, 0.6f, 1.4f));
@@ -239,6 +240,28 @@ final class EffectPresets {
         world.spawnParticle(Particle.CRIT, to, 10, 0.3, 0.5, 0.3, 0.3);
         world.playSound(from, Sound.ENTITY_ALLAY_ITEM_GIVEN, 1f, 1.8f);
         world.playSound(to, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.4f, 2f);
+    }
+
+    /** Allay Medic: a red potion arcs from the Allay to the player and bursts in hearts. {@code blocks} = the player's block. */
+    private static void allayMedic(EffectUsedEvent event) {
+        if (event.blocks().isEmpty()) {
+            return;
+        }
+        Location from = event.center();
+        World world = from.getWorld();
+        Location to = event.blocks().get(0).getLocation().add(0.5, 1.0, 0.5);
+        var step = to.toVector().subtract(from.toVector());
+        int points = (int) Math.max(4, step.length() * 3);
+        step.multiply(1.0 / points);
+        Location at = from.clone();
+        for (int i = 0; i <= points; i++) {
+            world.spawnParticle(Particle.INSTANT_EFFECT, at, 1, 0.05, 0.05, 0.05, 0);
+            at.add(step);
+        }
+        world.spawnParticle(Particle.HEART, to, 4, 0.3, 0.4, 0.3, 0);
+        world.spawnParticle(Particle.INSTANT_EFFECT, to, 15, 0.3, 0.5, 0.3, 0.1);
+        world.playSound(from, Sound.ENTITY_SPLASH_POTION_THROW, 0.8f, 1.4f);
+        world.playSound(to, Sound.ENTITY_SPLASH_POTION_BREAK, 0.8f, 1.2f);
     }
 
     /** Blast Mine / Great Blast: one explosion puff at the mined block. */

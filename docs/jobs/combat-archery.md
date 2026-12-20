@@ -26,7 +26,11 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
 - **Q10/Q32. Allay Squire** (sword-like weapons): the Allay attacks with that weapon and its effects. **Its own copy of the attack cooldown**: it hits whenever its bar is full, whatever the player does.
 - **Q19/Q32. Allay Marksman** (bow-like weapons): the Allay shoots with that weapon and its effects, whenever its own copy of the bow is fully drawn (or its laser cooldown is ready).
 - **Q45. Combat Allay target:** Allay Squire and Allay Marksman go for the **hostile mob nearest to the player**.
-- **Q18/Q32. Allay Medic** (player, Epic): throws **Instant Health I** at its player when not at full health. Cooldown **5 / 4 / 3 / 2 s** by Rank, Max Rank 4.
+- **Q18/Q32. Allay Medic** ***(built)*** (player, Epic): throws **Instant Health I** at its player when not at full health. Cooldown **5 / 4 / 3 / 2 s** by Rank, Max Rank 4.
+  - Built: a 4-tick `Heartbeat` beat checks health and the `CooldownService` key `allay_medic`. It needs the Allay present.
+  - The heal is the vanilla Instant Health I effect on the player only (2 hearts). The "throw" is a particle arc (`allay_medic` preset), not a real potion entity, so it never heals mobs or other players.
+  - The Allay holds a splash potion. Config `runes.allay_medic`.
+  - Logo: placeholder (the Allay Guardian logo) until its own texture is pushed.
 - Allay Rune names start with "Allay" (existing rule, `CONTEXT.md`): Squire, Marksman, Medic are **Allay Squire, Allay Marksman, Allay Medic**.
 - **Q11/Q12/Q29. Blade Orbit** (sword-like, Uncommon, passive). Copies of the sword (with its effects) orbit the player while it is in the main hand and hit hostile mobs they touch, **once per 0.5 s per sword per mob**. Rank = number of swords, evenly spaced, **Max Rank 8**. Each sword lies flat, blade pointing outward.
 - **Laser Rune** (bow-like, Epic, Alfred's notes). The bow shoots a straight particle beam instead of an arrow: **no draw**, one click, then a cooldown. The beam goes through mobs. Range by Rank **15 / 30 / 60 / 200**, Max Rank 4.

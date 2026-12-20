@@ -984,6 +984,11 @@ assets/rune/models/item/rune/allay_guardian_3.json
 assets/rune/models/item/rune/allay_guardian_4.json
 assets/rune/models/item/rune/allay_guardian_5.json
 assets/rune/items/allay_guardian.json
+assets/rune/models/item/rune/allay_medic_1.json
+assets/rune/models/item/rune/allay_medic_2.json
+assets/rune/models/item/rune/allay_medic_3.json
+assets/rune/models/item/rune/allay_medic_4.json
+assets/rune/items/allay_medic.json
 assets/rune/models/item/rune/allay_leaf_clearer_1.json
 assets/rune/models/item/rune/allay_leaf_clearer_2.json
 assets/rune/models/item/rune/allay_leaf_clearer_3.json
