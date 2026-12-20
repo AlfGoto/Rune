@@ -141,7 +141,7 @@ final class TransmutationMenu extends Menu {
 
     /** The inventory slot holding one of this pick (same Rune and Rank), or -1. */
     private int find(Pick pick) {
-        ItemStack[] contents = player.getInventory().getStorageContents();
+        ItemStack[] contents = player.getInventory().getContents();
         for (int i = 0; i < contents.length; i++) {
             ItemStack stack = contents[i];
             if (stack != null
