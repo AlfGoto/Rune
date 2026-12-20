@@ -61,7 +61,50 @@
   },
   "unlock": {
     "blueprint": "horn_of_plenty",
-    "sources": [],
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_desert_house",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_plains_house",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_savanna_house",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_snowy_house",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/village/village_taiga_house",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 3,
+        "job": "farming",
+        "minJobLevel": 20,
+        "table": "rune:quests/farming",
+        "via": "quest"
+      }
+    ],
     "type": "blueprint"
   },
   "upgradesFrom": [

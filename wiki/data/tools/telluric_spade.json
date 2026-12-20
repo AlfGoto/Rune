@@ -61,7 +61,22 @@
   },
   "unlock": {
     "blueprint": "telluric_spade",
-    "sources": [],
+    "sources": [
+      {
+        "chancePercent": 5,
+        "job": "excavation",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/buried_treasure",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 3,
+        "job": "excavation",
+        "minJobLevel": 20,
+        "table": "rune:quests/excavation",
+        "via": "quest"
+      }
+    ],
     "type": "blueprint"
   },
   "upgradesFrom": [

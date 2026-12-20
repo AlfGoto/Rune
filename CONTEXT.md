@@ -161,7 +161,7 @@ _Avoid_: Job armor, armor set (for a line)
 
 **Starter Recipe** — A cheap Common Rune Tool or Rune Armor recipe that every player knows from the start, made only from early-game materials.
 
-**Blueprint** — An item that unlocks the recipe for a craftable Legendary Rune Tool or Rune Armor piece (not a Relic). Each Blueprint has its own source: structure chests, a vault, or a Quest reward (never a Job Level). Briseroc, Telluric Spade, Elder Axe and Horn of Plenty have no source for now (only `/rune give blueprint <id>`). The player right-clicks it to use it: the recipe is unlocked for good and the Blueprint is consumed. Its id is its recipe's id. It looks like a parchment sheet with an ink drawing of the item it unlocks.
+**Blueprint** — An item that unlocks the recipe for a craftable Legendary Rune Tool or Rune Armor piece (not a Relic). Each Blueprint has its own source: structure chests, a vault, or a Quest reward (never a Job Level). Briseroc, Telluric Spade, Elder Axe and Horn of Plenty drop from structure chests and Legendary Quests of their Job. The player right-clicks it to use it: the recipe is unlocked for good and the Blueprint is consumed. Its id is its recipe's id. It looks like a parchment sheet with an ink drawing of the item it unlocks.
 
 **Broken** — State of a Rune Tool or Rune Armor piece at 0 durability: unusable but keeps its Runes. Repaired at an anvil. Repair Runes (Mending, Renewal) never repair a Broken item.
 

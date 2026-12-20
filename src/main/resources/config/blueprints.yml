@@ -19,6 +19,19 @@ structure-loot:
   - {table: "rune:quests/excavation", item: tidecarver, chance: 0.02, job: excavation, min-level: 25}
   # Eldorado Shovel Blueprint (Excavation Legendary): desert pyramid chests.
   - {table: "minecraft:chests/desert_pyramid", blueprint: eldorado_shovel, chance: 0.03, job: excavation, min-level: 20}
+  # Job Blueprints (#797: no Job Level source): one structure chest and the Legendary Quests of the Job.
+  - {table: "minecraft:chests/abandoned_mineshaft", blueprint: briseroc, chance: 0.02, job: mining, min-level: 20}
+  - {table: "rune:quests/mining", blueprint: briseroc, chance: 0.03, job: mining, min-level: 20}
+  - {table: "minecraft:chests/buried_treasure", blueprint: telluric_spade, chance: 0.05, job: excavation, min-level: 20}
+  - {table: "rune:quests/excavation", blueprint: telluric_spade, chance: 0.03, job: excavation, min-level: 20}
+  - {table: "minecraft:chests/woodland_mansion", blueprint: elder_axe, chance: 0.02, job: woodcutting, min-level: 20}
+  - {table: "rune:quests/woodcutting", blueprint: elder_axe, chance: 0.03, job: woodcutting, min-level: 20}
+  - {table: "minecraft:chests/village/village_plains_house", blueprint: horn_of_plenty, chance: 0.01, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_taiga_house", blueprint: horn_of_plenty, chance: 0.01, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_savanna_house", blueprint: horn_of_plenty, chance: 0.01, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_snowy_house", blueprint: horn_of_plenty, chance: 0.01, job: farming, min-level: 20}
+  - {table: "minecraft:chests/village/village_desert_house", blueprint: horn_of_plenty, chance: 0.01, job: farming, min-level: 20}
+  - {table: "rune:quests/farming", blueprint: horn_of_plenty, chance: 0.03, job: farming, min-level: 20}
   # Legendary Farming Quests (rune:quests/farming): Harvest Moon and Verdant Heart (ultra-rare).
   - {table: "rune:quests/farming", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
   - {table: "rune:quests/farming", item: verdant_heart, chance: 0.01, job: farming, min-level: 25}
