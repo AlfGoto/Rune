@@ -1,0 +1,17 @@
+{
+  "rune.menu.transmutation.title": "Transmutation",
+  "rune.menu.transmutation.button": "Transmuter",
+  "rune.menu.transmutation.input": "Entrée",
+  "rune.menu.transmutation.output": "Résultat",
+  "rune.menu.transmutation.click_remove": "Clique pour la reprendre",
+  "rune.menu.transmutation.hint": "Clique 3 Runes différentes de même Rareté dans ton inventaire.",
+  "rune.menu.transmutation.hint_ready": "Prêt : clique sur Transmuter.",
+  "rune.menu.transmutation.hint_done": "Fait ! La Rune est dans ton inventaire.",
+  "rune.menu.transmutation.not_allowed": "Cette Rune ne peut pas être transmutée.",
+  "rune.menu.transmutation.full": "Les 3 entrées sont pleines. Clique une entrée pour reprendre sa Rune.",
+  "rune.menu.transmutation.duplicate": "Les 3 Runes doivent être différentes.",
+  "rune.menu.transmutation.rarity": "Les 3 Runes doivent avoir la même Rareté.",
+  "rune.menu.transmutation.invalid": "Mets 3 Runes différentes de même Rareté.",
+  "rune.menu.transmutation.missing": "Une Rune n'est plus dans ton inventaire.",
+  "rune.menu.transmutation.no_result": "Aucune autre Rune de cette Rareté ne peut sortir."
+}

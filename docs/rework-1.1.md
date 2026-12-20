@@ -152,13 +152,13 @@ _Fully built decisions (D3, D4, D5, D6, D11, D12, D13, D14, D16, D17, D19, D20, 
 - **Rule (Alfred):** a Rune that fits **only one piece** is **less common and scales less**; a Rune that fits many places (Unbreaking, Protection) is more common. Exact numbers and Max Ranks = small decisions.
 - Mending already fits armor.
 
-### D22. Transmutation at the enchanting table (Q18, 2026-12-12)
+### D22. Transmutation at the enchanting table (Q18, 2026-12-12) ***(built)***
 - **Transmutation**: 3 **different** Runes of the **same Rarity** → 1 random Rune of that Rarity.
 - Done at the vanilla **enchanting table** (disabled until now): right-click opens a Drawn menu with 3 inputs + 1 output. No Custom Block slot used.
 - Needs a **design ticket** (menu) before the implementation ticket.
 - Replaces "Transmuting postponed (future Rune Altar)" in `docs/design-decisions.md`.
 
-### D23. Transmutation and Ranks (Q19, 2026-12-12)
+### D23. Transmutation and Ranks (Q19, 2026-12-12) ***(built)***
 - Inputs can be **any Rank**. The output gets the **lowest Rank of the 3 inputs** (capped at the result's Max Rank).
 - The result is **never one of the 3 input Runes**. Test Runes and Runes with no drop source are never a result.
 

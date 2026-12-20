@@ -18,7 +18,9 @@ public enum MenuBackground {
     GEAR_4('\ue108'),
     GEAR_5('\ue109'),
     /** The Codex Job page: an open Codex page with the Job header and 4 unlock rows. */
-    CODEX_JOB('\ue10a');
+    CODEX_JOB('\ue10a'),
+    /** The Transmutation menu: an enchanting table room with 3 inputs, a book and 1 output. */
+    TRANSMUTATION('\ue10b');
 
     /** Every background is a full 6-row chest window. */
     public static final int ROWS = 6;

@@ -47,6 +47,8 @@ public enum MenuImage {
     GEAR_GEM_RARE('\ue172', 7),
     GEAR_GEM_EPIC('\ue173', 7),
     GEAR_GEM_LEGENDARY('\ue174', 7),
+    /** The glow between the 3 inputs and the book, lit when the inputs are valid (x 59). */
+    TRANSMUTATION_GLOW('\ue16d', 58),
     JOB_RIBBON_MINING('\ue180', 11),
     JOB_RIBBON_WOODCUTTING('\ue181', 11),
     JOB_RIBBON_EXCAVATION('\ue182', 11),

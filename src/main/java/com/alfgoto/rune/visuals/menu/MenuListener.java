@@ -19,9 +19,14 @@ final class MenuListener implements Listener {
             return;
         }
         event.setCancelled(true);
-        if (event.getClickedInventory() == event.getView().getTopInventory()
-                && event.getWhoClicked() instanceof Player player) {
+        if (!(event.getWhoClicked() instanceof Player player)) {
+            return;
+        }
+        if (event.getClickedInventory() == event.getView().getTopInventory()) {
             menu.click(player, event.getSlot());
+        } else if (event.getClickedInventory() == event.getView().getBottomInventory()
+                && (event.getClick().isLeftClick() || event.getClick().isRightClick())) {
+            menu.clickPlayerInventory(player, event.getCurrentItem());
         }
     }
 
