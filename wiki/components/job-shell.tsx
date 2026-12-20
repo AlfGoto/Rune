@@ -70,7 +70,20 @@ export function JobShell({
                 {unlocks.map((u) => (
                   <li key={u.level} className="flex gap-3 py-2">
                     <span className="w-8 shrink-0 font-mono text-muted-foreground">{u.level}</span>
-                    <span>{u.items.join(", ")}</span>
+                    <span>
+                      {u.items.map((it, i) => (
+                        <span key={it.text}>
+                          {i > 0 && ", "}
+                          {it.href ? (
+                            <Link href={it.href} className="underline hover:text-foreground">
+                              {it.text}
+                            </Link>
+                          ) : (
+                            it.text
+                          )}
+                        </span>
+                      ))}
+                    </span>
                   </li>
                 ))}
               </ul>

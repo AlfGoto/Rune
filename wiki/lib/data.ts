@@ -313,14 +313,15 @@ export function blockName(key: string): string {
 }
 
 /** Level to what it unlocks, one text each. Quest Tiers that need a level are added. */
-export function getJobUnlockRows(jobId: string): { level: number; items: string[] }[] {
+export function getJobUnlockRows(jobId: string): { level: number; items: { text: string; href?: string }[] }[] {
   const job = getJob(jobId) as JobFull | undefined;
-  const byLevel = new Map<number, string[]>();
-  const add = (level: number, text: string) => byLevel.set(level, [...(byLevel.get(level) ?? []), text]);
+  const byLevel = new Map<number, { text: string; href?: string }[]>();
+  const add = (level: number, text: string, href?: string) =>
+    byLevel.set(level, [...(byLevel.get(level) ?? []), { text, href }]);
   for (const row of job?.unlocks ?? []) {
     for (const u of row.unlocks) {
       if (u.id.startsWith("test_")) continue; // test content never shows publicly
-      add(row.level, u.kind === "blueprint" ? `${u.name} Blueprint` : u.name);
+      add(row.level, u.kind === "blueprint" ? `${u.name} Blueprint` : u.name, pageOf(u.id));
     }
   }
   for (const t of getJobQuests(jobId)?.tiers ?? []) {

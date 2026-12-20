@@ -60,7 +60,7 @@ Numbers are the line numbers of Alfred's list.
 - ✅ **20. Multiplying effects (Fortune, Cornucopia Hoe) never on player-placed blocks.** → D39
 - ✅ **22. Missing textures**: Repair Kit, Mending Rune, Renewal Rune.
 - ✅ **23. Codex Job tab**: click a Job in the Codex → a page with its unlocks (the advancement Unlock Tree is not enough). Crafting recipe on hover, only if easy. ***(built, D41-23; one row per item, hover = the item's own tooltip, click = the recipe in a read-only crafting table window; no Caches in the Codex, the Unlock Tree or the wiki Job pages: every Job gives them, the wiki links to Rune Caches)***
-- ✅ **24. Wiki**: 404 on the pickaxe and armor tabs of Jobs; make unlocks clickable (link to the tool page).
+- ✅ **24. Wiki**: 404 on the pickaxe and armor tabs of Jobs; make unlocks clickable (link to the tool page). ***(built, D41-24: each unlock row links to its gear or Component page; the build check fails on a dead link)***
 - ✅ **25. Test items still show in the recipe book.**
 - ✅ **26. Every Quest gives a Cache; Job advancements (Milestone Caches) more often.** *(The Unlock Tree part is dropped: no Caches there, see item 23.)*
 - ✅ **27. How does Quest refresh work?** (question, answer below)
