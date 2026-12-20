@@ -1,0 +1,75 @@
+{
+  "fits": [
+    "sword_like"
+  ],
+  "id": "smite",
+  "jobs": [],
+  "kind": "passive",
+  "name": "Smite",
+  "ranks": [
+    {
+      "capacityCost": 1,
+      "description": "Weapon deals 20% more damage to undead",
+      "rank": 1,
+      "value": 20
+    },
+    {
+      "capacityCost": 2,
+      "description": "Weapon deals 40% more damage to undead",
+      "rank": 2,
+      "value": 40
+    },
+    {
+      "capacityCost": 3,
+      "description": "Weapon deals 60% more damage to undead",
+      "rank": 3,
+      "value": 60
+    },
+    {
+      "capacityCost": 4,
+      "description": "Weapon deals 80% more damage to undead",
+      "rank": 4,
+      "value": 80
+    },
+    {
+      "capacityCost": 5,
+      "description": "Weapon deals 100% more damage to undead",
+      "rank": 5,
+      "value": 100
+    },
+    {
+      "capacityCost": 6,
+      "description": "Weapon deals 120% more damage to undead",
+      "rank": 6,
+      "value": 120
+    },
+    {
+      "capacityCost": 7,
+      "description": "Weapon deals 140% more damage to undead",
+      "rank": 7,
+      "value": 140
+    },
+    {
+      "capacityCost": 8,
+      "description": "Weapon deals 160% more damage to undead",
+      "rank": 8,
+      "value": 160
+    },
+    {
+      "capacityCost": 9,
+      "description": "Weapon deals 180% more damage to undead",
+      "rank": 9,
+      "value": 180
+    },
+    {
+      "capacityCost": 10,
+      "description": "Weapon deals 200% more damage to undead",
+      "rank": 10,
+      "value": 200
+    }
+  ],
+  "rarity": "common",
+  "sources": {
+    "cacheRarity": "common"
+  }
+}
