@@ -8,10 +8,10 @@ import net.kyori.adventure.text.Component;
 /**
  * One thing a Job Level unlocks, as the Unlock Tree shows it.
  *
- * @param kind recipe, Milestone Cache or Blueprint
+ * @param kind recipe or Milestone Cache
  * @param name its name, translatable
  * @param icon the item the node icon shows
- * @param recipe the crafting recipe it gives (a recipe, or a Blueprint's recipe), or {@code null} (a Cache has none)
+ * @param recipe the crafting recipe it gives (a recipe), or {@code null} (a Cache has none)
  */
 public record Unlock(Kind kind, Component name, RuneItem icon, CraftingRecipe recipe) {
 
@@ -20,11 +20,10 @@ public record Unlock(Kind kind, Component name, RuneItem icon, CraftingRecipe re
         this(kind, name, icon, null);
     }
 
-    /** The kinds of unlock, from the weakest to the strongest frame (task, goal, challenge). */
+    /** The kinds of unlock, from the weakest to the strongest frame (task, goal). */
     public enum Kind {
         RECIPE("task", "rune.unlock_tree.recipe", "Recipe: %s"),
-        CACHE("goal", "rune.unlock_tree.cache", "Milestone Cache: %s"),
-        BLUEPRINT("challenge", "rune.unlock_tree.blueprint", "Blueprint: %s");
+        CACHE("goal", "rune.unlock_tree.cache", "Milestone Cache: %s");
 
         private final String frame;
         private final String lineKey;
@@ -36,7 +35,7 @@ public record Unlock(Kind kind, Component name, RuneItem icon, CraftingRecipe re
             this.lineFallback = lineFallback;
         }
 
-        /** The vanilla advancement frame: task = recipe, goal = Milestone Cache, challenge = Blueprint. */
+        /** The vanilla advancement frame: task = recipe, goal = Milestone Cache. */
         public String frame() {
             return frame;
         }

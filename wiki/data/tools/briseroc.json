@@ -61,13 +61,22 @@
   },
   "unlock": {
     "blueprint": "briseroc",
-    "milestones": [
+    "sources": [
       {
+        "chancePercent": 2,
         "job": "mining",
-        "level": 22
+        "minJobLevel": 20,
+        "table": "minecraft:chests/abandoned_mineshaft",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 3,
+        "job": "mining",
+        "minJobLevel": 20,
+        "table": "rune:quests/mining",
+        "via": "quest"
       }
     ],
-    "sources": [],
     "type": "blueprint"
   },
   "upgradesFrom": [

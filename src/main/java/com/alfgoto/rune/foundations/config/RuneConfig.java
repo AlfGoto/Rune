@@ -71,7 +71,6 @@ public final class RuneConfig {
     private final SpeedRuneConfig speedRunes;
     private int unlockTreeMaxLevel;
     private CacheConfig caches;
-    private BlueprintConfig blueprints;
     private StructureLootConfig structureLoot;
     private ConfigurationSection runes; // the 'runes' section, null when there is none
     private ConfigurationSection traitSection; // the 'traits' section, null when there is none
@@ -208,7 +207,6 @@ public final class RuneConfig {
         loaded.traitSection = section.getConfigurationSection("traits");
         loaded.unlockTreeMaxLevel = readCount(section, logger, UNLOCK_TREE_MAX_LEVEL);
         loaded.caches = CacheConfig.load(section, logger);
-        loaded.blueprints = BlueprintConfig.load(section, logger);
         loaded.structureLoot = StructureLootConfig.load(section, logger);
         loaded.traits = TraitConfig.load(section, logger);
         loaded.bookCacheRarity = Rarity.fromId(BundledConfig.string(BOOK_CACHE_RARITY));
@@ -242,11 +240,6 @@ public final class RuneConfig {
     /** Rune Cache drop chance and Milestone Cache table. */
     public CacheConfig caches() {
         return caches;
-    }
-
-    /** The Blueprints given at a Job Level. */
-    public BlueprintConfig blueprints() {
-        return blueprints;
     }
 
     /** The Relics and Blueprints injected into structure chests. */

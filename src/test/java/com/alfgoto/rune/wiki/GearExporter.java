@@ -1,6 +1,5 @@
 package com.alfgoto.rune.wiki;
 
-import com.alfgoto.rune.foundations.config.BlueprintConfig;
 import com.alfgoto.rune.foundations.config.StructureLootConfig;
 import com.alfgoto.rune.foundations.registry.TestContent;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
@@ -333,16 +332,6 @@ public final class GearExporter implements WikiExporter {
             } else if (recipe.blueprint()) {
                 json.addProperty("type", "blueprint");
                 json.addProperty("blueprint", recipe.id());
-                JsonArray milestones = new JsonArray();
-                for (BlueprintConfig.Milestone m : context.rune().config().blueprints().milestones()) {
-                    if (m.blueprint().equals(recipe.id())) {
-                        JsonObject row = new JsonObject();
-                        row.addProperty("job", m.job());
-                        row.addProperty("level", m.level());
-                        milestones.add(row);
-                    }
-                }
-                json.add("milestones", milestones);
                 json.add("sources", sources(structureSources(recipe.id(), true)));
             } else {
                 json.addProperty("type", "job_level");

@@ -42,7 +42,7 @@ public final class CoreBlueprintsModule implements RuneModule {
                 .register(new RuneItem(Blueprints.ITEM_ID, Rarity.LEGENDARY, Material.NAME_TAG, "blueprint"));
 
         // Elder Axe: Heartwood Axe + Legendary Core + 2 beacons + 2 netherite blocks + creaking heart. Its Blueprint is
-        // given at Woodcutting Level 22 (config blueprints.milestones).
+        // found in structure chests and Quests (config blueprints.structure-loot).
         ctx.get(RecipeBook.class)
                 .register(CraftingRecipe.blueprint(
                         "elder_axe",
@@ -59,7 +59,7 @@ public final class CoreBlueprintsModule implements RuneModule {
         ctx.get(Blueprints.class).register(new Blueprint("elder_axe"));
 
         // Horn of Plenty: Cornucopia Hoe + Legendary Core + 2 beacons + 2 netherite blocks + enchanted golden apple.
-        // Its Blueprint is given at Farming Level 22 (config blueprints.milestones).
+        // Its Blueprint is found in structure chests and Quests (config blueprints.structure-loot).
         ctx.get(RecipeBook.class)
                 .register(CraftingRecipe.blueprint(
                         "horn_of_plenty",
@@ -75,7 +75,7 @@ public final class CoreBlueprintsModule implements RuneModule {
                                 'H', Ingredient.rune("cornucopia_hoe"))));
         ctx.get(Blueprints.class).register(new Blueprint("horn_of_plenty"));
 
-        // Given at Mining 22 (config blueprints.milestones).
+        // Found in structure chests and Quests (config blueprints.structure-loot).
         ctx.get(Blueprints.class).register(new Blueprint("briseroc"));
     }
 }

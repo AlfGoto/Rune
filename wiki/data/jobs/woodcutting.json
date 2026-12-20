@@ -1148,11 +1148,6 @@
           "id": "verdant_axe",
           "kind": "recipe",
           "name": "Verdant Axe"
-        },
-        {
-          "id": "elder_axe",
-          "kind": "blueprint",
-          "name": "Elder Axe"
         }
       ]
     },

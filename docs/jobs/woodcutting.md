@@ -91,9 +91,9 @@ FUSED      Timberfall + Evoker's Hatchet ─► Worldfeller
 | 18 | Heartwood Axe / Hache de cœur-de-bois | Epic | diamond | 14 +3 | Nearly unbreakable · slow |
 | 20 | Tempest Axe / Hache-tempête | Epic | diamond | 14 −3 | Built-in Treefeller (16 blocks) · more durability use |
 | 22 | Verdant Axe / Hache verdoyante | Epic | diamond | 14 | Replants a sapling where a Felled Tree stood (one sapling from your inventory) |
-| 22 (Blueprint) | Elder Axe / Hache de l'Ancien | Legendary | diamond | 18 | Unbreaking 95% (no slowness); 40% chance to triple logs; +20% mining speed; self-repairs under leaves |
+| Blueprint (chests and Quests) | Elder Axe / Hache de l'Ancien | Legendary | diamond | 18 | Unbreaking 95% (no slowness); 40% chance to triple logs; +20% mining speed; self-repairs under leaves |
 
-- Elder Axe Blueprint: guaranteed at Woodcutting Level 22.
+- Elder Axe Blueprint: **woodland mansion chests 2%, Legendary Woodcutting Quests 3%** (Job Level 20+, `structure-loot`).
 - **Removed in 1.1 (D1, `docs/history/rework-1.1.md`):** the biome axes (Birch, Spruce, Poplar, Jungle, Crimson, Warped, Acacia, Cherry, Mangrove, Pale Oak, Chorus) and Yggdrasil, with their Traits. No migration (D2). The Place Quest "fell trees with a tool" now names the Orchard Axe.
 
 ### Relics

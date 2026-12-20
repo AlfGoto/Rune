@@ -28,7 +28,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * The Job page of the Rune Codex: one row per unlocked item (recipe or Blueprint, never a Milestone Cache), 4
+ * The Job page of the Rune Codex: one row per unlocked item (a recipe, never a Milestone Cache), 4
  * rows per page, sorted by Job Level. Hovering a row shows the item's own tooltip plus its Job Level;
  * clicking it opens the recipe ({@link RecipeView}). The rows come from
  * {@code JobUnlocks}, the same list as the Unlock Tree and the wiki.
@@ -179,13 +179,11 @@ final class JobPageMenu extends Menu {
         set(first + 1, new Button(item, click));
     }
 
-    /** The unlocked item's name in the player's language, as plain text for the drawn row ("Blueprint: X" for a Blueprint). */
+    /** The unlocked item's name in the player's language, as plain text for the drawn row. */
     private static String label(MenuStrings text, Unlock unlock) {
         String name = unlock.name() instanceof TranslatableComponent t
                 ? text.get(t.key(), t.fallback() == null ? t.key() : t.fallback())
                 : PlainTextComponentSerializer.plainText().serialize(unlock.name());
-        return unlock.kind() == Unlock.Kind.BLUEPRINT
-                ? text.get(unlock.kind().lineKey(), unlock.kind().lineFallback(), name)
-                : name;
+        return name;
     }
 }

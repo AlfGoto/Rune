@@ -32,7 +32,7 @@ import org.bukkit.Material;
  * The Telluric Spade (docs/jobs/excavation.md): the Legendary of the Unbreaking shovel line (mirrors Briseroc and the
  * Elder Axe). Legendary, diamond tier, Capacity 18. It keeps the Sapper's Unbreaking without its slowness, has a chance to
  * triple a Find, digs faster (always on) and repairs itself under open sky in daylight. Numbers: config
- * {@code traits.telluric_spade}. Needs a Blueprint, given at Excavation Level 22 (config {@code blueprints.milestones}).
+ * {@code traits.telluric_spade}. Needs a Blueprint, found in structure chests and Quests (config {@code blueprints.structure-loot}).
  * Recipe: Sapper's Shovel + Legendary Core + 2 beacons + 2 netherite blocks + 1 heart of the sea (the grid is proposed).
  */
 @AutoService(RuneModule.class)

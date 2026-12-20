@@ -62,7 +62,6 @@
   },
   "unlock": {
     "blueprint": "eldorado_shovel",
-    "milestones": [],
     "sources": [
       {
         "chancePercent": 3,
