@@ -8,6 +8,7 @@ import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
+import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
@@ -120,7 +121,8 @@ public final class LaserRuneModule implements RuneModule {
             }
             ItemStack weapon = player.getInventory().getItemInMainHand();
             Optional<ToolStats> stats = items.of(weapon).flatMap(items::toolStats);
-            if (stats.isEmpty() || !stats.get().kind().isBowLike()) {
+            // A wand has its own laser: the Laser Rune does nothing on it (Q22).
+            if (stats.isEmpty() || !stats.get().kind().isBowLike() || stats.get().kind() == ToolKind.WAND) {
                 return;
             }
             double rank = Stacking.total(ID, effects.tool(player));
