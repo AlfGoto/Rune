@@ -172,6 +172,19 @@ runes:
   damage:
     base: 20
     per-rank: 20
+  # Turret (sword-like weapons, Rare, Active): the value is the Rank. It places a copy of the sword; it hits every
+  # hostile mob within radius blocks at the sword's Attack Speed, for seconds-<rank> seconds (10 / 20 / 30 / 45 / 60).
+  # The cooldown (recharge) starts when the turret ends. place-range = how far the player can look to place it.
+  turret:
+    max-rank: 5
+    seconds-1: 10
+    seconds-2: 20
+    seconds-3: 30
+    seconds-4: 45
+    seconds-5: 60
+    radius: 3
+    recharge: 20
+    place-range: 6
   # Smite (sword-like only): +20% damage per Rank against undead, no Max Rank. Multiplies with Damage.
   smite:
     base: 20

@@ -1,4 +1,6 @@
 {
   "rune.item.attack_speed": "Rune of Attack Speed",
-  "rune.item.attack_speed.desc": "+{value}% weapon Attack Speed"
+  "rune.item.attack_speed.desc": "+{value}% weapon Attack Speed",
+  "rune.item.turret": "Turret",
+  "rune.item.turret.desc": "Weapon copy hits nearby, {duration} s. Recharge {recharge} s"
 }
