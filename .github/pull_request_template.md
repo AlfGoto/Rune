@@ -4,6 +4,7 @@
      - One command per line, alone, ready to copy. Then → what he should see.
      - Runes: /rune give rune <id> <rank>, then install them from the Loadout menu. Never /rune debug install.
      - The action, not the setup ("Mine an iron ore", not "/setblock ... then mine it").
+     - Don't test what is already proven (crafting, texture animations, Rune install, tooltips, FR text...): CLAUDE.md list.
      Check each step works on this branch (item exists, Rune fits, Capacity, slots, Harvest Tier). -->
 
 **Get the gear**
