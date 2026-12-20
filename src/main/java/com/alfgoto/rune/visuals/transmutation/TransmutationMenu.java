@@ -65,7 +65,7 @@ final class TransmutationMenu extends Menu {
             return;
         }
         Rune rune = found.get();
-        if (rune.isTest() || !runes.obtainable().contains(rune)) {
+        if (!runes.obtainable().contains(rune)) {
             say("rune.menu.transmutation.not_allowed", "This Rune cannot be transmuted.");
         } else if (picks.size() >= Transmutation.INPUTS) {
             say("rune.menu.transmutation.full", "The 3 inputs are full. Click an input to take its Rune back.");
