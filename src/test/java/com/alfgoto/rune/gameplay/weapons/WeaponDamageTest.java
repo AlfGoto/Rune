@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import java.util.List;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 class WeaponDamageTest {
@@ -18,6 +19,21 @@ class WeaponDamageTest {
     void otherEffectsDoNotChangeDamage() {
         var sources = List.of(new Stacking.Source("fortune", 100), new Stacking.Source("damage", 60));
         assertEquals(16, WeaponDamage.apply(10, sources), 1e-9);
+    }
+
+    @Test
+    void smiteOnlyCountsAgainstItsMobType() {
+        var sources = List.of(new Stacking.Source("smite", 40));
+        assertEquals(14, WeaponDamage.apply(10, sources, Set.of("smite")), 1e-9);
+        assertEquals(10, WeaponDamage.apply(10, sources, Set.of("bane_of_arthropods")), 1e-9);
+        assertEquals(10, WeaponDamage.apply(10, sources), 1e-9);
+    }
+
+    @Test
+    void smiteMultipliesWithDamage() {
+        var sources = List.of(new Stacking.Source("damage", 100), new Stacking.Source("smite", 100));
+        assertEquals(40, WeaponDamage.apply(10, sources, Set.of("smite")), 1e-9);
+        assertEquals(20, WeaponDamage.apply(10, sources, Set.of()), 1e-9);
     }
 
     @Test
