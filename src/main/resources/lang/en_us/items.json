@@ -11,6 +11,7 @@
   "rune.item.test_pickaxe": "Test Pickaxe",
   "rune.item.test_axe": "Test Axe",
   "rune.item.test_sword": "Test Sword",
+  "rune.item.test_sword_big": "Big Test Sword",
   "rune.item.test_dagger": "Test Dagger",
   "rune.item.test_bow": "Test Bow",
   "rune.item.test_crossbow": "Test Crossbow",
@@ -163,5 +164,8 @@
   "rune.item.fang_dagger": "Fang Dagger",
   "rune.item.tempered_blade": "Tempered Blade",
   "rune.item.blaze_sword": "Blaze Sword",
-  "rune.item.shadow_dagger": "Shadow Dagger"
+  "rune.item.shadow_dagger": "Shadow Dagger",
+  "rune.item.hunters_bow": "Hunter's Bow",
+  "rune.item.recurve_bow": "Recurve Bow",
+  "rune.item.iron_crossbow": "Iron Crossbow"
 }

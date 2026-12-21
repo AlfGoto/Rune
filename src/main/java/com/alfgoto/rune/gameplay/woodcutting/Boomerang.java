@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.woodcutting;
 
+import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import java.util.HashSet;
@@ -138,6 +139,7 @@ public final class Boomerang {
         Set<LivingEntity> mobs = new HashSet<>();
         for (LivingEntity entity : point.getNearbyLivingEntities(HIT_RADIUS)) {
             if (!(entity instanceof Player) && !(entity instanceof ArmorStand) && !entity.isDead()
+                    && !IgnoredMobs.isIgnored(entity)
                     && !(entity instanceof org.bukkit.entity.Tameable pet && player.equals(pet.getOwner()))) {
                 mobs.add(entity);
             }

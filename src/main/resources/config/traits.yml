@@ -360,3 +360,15 @@ traits:
   shadow_dagger:
     backstab_percent: 100
     behind_angle: 60
+  # Archery weapons (docs/jobs/combat-archery.md). Built-in Infinity (infinity_percent) adds to the Infinity Rune.
+  # Hunter's Bow: damage_percent = built-in +% damage
+  hunters_bow:
+    damage_percent: 10
+    infinity_percent: 25
+  # Recurve Bow: attack_speed_percent = built-in +% Attack Speed (faster draw)
+  recurve_bow:
+    attack_speed_percent: 15
+    infinity_percent: 40
+  # Iron Crossbow: durability = max durability (Capacity +2 is in the code)
+  iron_crossbow:
+    durability: 500

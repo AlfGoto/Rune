@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.Optional;
@@ -26,7 +27,7 @@ final class ZapTargets {
 
     /** True for a living, non-player mob that is hostile or currently targets {@code player}. */
     static boolean eligible(LivingEntity entity, Player player) {
-        if (entity instanceof Player || entity.isDead() || !entity.isValid() || entity.isInvulnerable()) {
+        if (entity instanceof Player || IgnoredMobs.isIgnored(entity) || entity.isDead() || !entity.isValid() || entity.isInvulnerable()) {
             return false;
         }
         return isTargetEligible(entity instanceof Enemy, entity instanceof Mob mob && player.equals(mob.getTarget()));

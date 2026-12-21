@@ -907,12 +907,42 @@
   "status": "playable",
   "unlocks": [
     {
+      "level": 2,
+      "unlocks": [
+        {
+          "id": "hunters_bow",
+          "kind": "recipe",
+          "name": "Hunter's Bow"
+        }
+      ]
+    },
+    {
       "level": 4,
       "unlocks": [
         {
           "id": "apprentice_wand",
           "kind": "recipe",
           "name": "Apprentice Wand"
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "unlocks": [
+        {
+          "id": "recurve_bow",
+          "kind": "recipe",
+          "name": "Recurve Bow"
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "unlocks": [
+        {
+          "id": "iron_crossbow",
+          "kind": "recipe",
+          "name": "Iron Crossbow"
         }
       ]
     },

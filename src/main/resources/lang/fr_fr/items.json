@@ -11,6 +11,7 @@
   "rune.item.test_pickaxe": "Pioche de test",
   "rune.item.test_axe": "Hache de test",
   "rune.item.test_sword": "Épée de test",
+  "rune.item.test_sword_big": "Grande épée de test",
   "rune.item.test_dagger": "Dague de test",
   "rune.item.test_bow": "Arc de test",
   "rune.item.test_crossbow": "Arbalète de test",
@@ -163,5 +164,8 @@
   "rune.item.fang_dagger": "Dague de croc",
   "rune.item.tempered_blade": "Lame trempée",
   "rune.item.blaze_sword": "Épée de blaze",
-  "rune.item.shadow_dagger": "Dague d'ombre"
+  "rune.item.shadow_dagger": "Dague d'ombre",
+  "rune.item.hunters_bow": "Arc du chasseur",
+  "rune.item.recurve_bow": "Arc recourbé",
+  "rune.item.iron_crossbow": "Arbalète en fer"
 }

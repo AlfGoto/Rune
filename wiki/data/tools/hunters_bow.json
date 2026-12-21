@@ -1,0 +1,59 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 131,
+  "harvestTier": "stone",
+  "id": "hunters_bow",
+  "job": "archery",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Hunter's Bow",
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "flint",
+        "type": "vanilla"
+      },
+      {
+        "count": 3,
+        "id": "stick",
+        "type": "vanilla"
+      },
+      {
+        "count": 3,
+        "id": "string",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      " SX",
+      "SFX",
+      " SX"
+    ]
+  },
+  "runeSlots": 1,
+  "speed": 4,
+  "toolType": "bow",
+  "trait": {
+    "description": "+10% damage · 25% Infinity",
+    "id": "hunters_bow",
+    "name": "Hunters bow"
+  },
+  "unlock": {
+    "job": "archery",
+    "level": 2,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "recurve_bow",
+      "name": "Recurve Bow"
+    }
+  ]
+}

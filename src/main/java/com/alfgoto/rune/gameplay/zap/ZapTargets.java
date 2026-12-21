@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.zap;
 
+import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.ToDoubleFunction;
@@ -18,7 +19,10 @@ public final class ZapTargets {
 
     /** Whether a zap may hit {@code entity}: a living, hostile mob. */
     public static boolean isTarget(Entity entity) {
-        return entity instanceof LivingEntity living && living instanceof Enemy && !living.isDead();
+        return entity instanceof LivingEntity living
+                && living instanceof Enemy
+                && !living.isDead()
+                && !IgnoredMobs.isIgnored(living);
     }
 
     /** The {@code count} hostile mobs nearest to {@code from} within {@code radius} blocks, nearest first. */

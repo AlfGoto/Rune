@@ -1,0 +1,60 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 250,
+  "harvestTier": "iron",
+  "id": "recurve_bow",
+  "job": "archery",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Recurve Bow",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "hunters_bow",
+        "name": "Hunter's Bow",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "iron_ingot",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "II",
+      "BH"
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 6,
+  "toolType": "bow",
+  "trait": {
+    "description": "+15% Attack Speed · 40% Infinity",
+    "id": "recurve_bow",
+    "name": "Recurve bow"
+  },
+  "unlock": {
+    "job": "archery",
+    "level": 5,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "hunters_bow",
+      "name": "Hunter's Bow"
+    }
+  ],
+  "upgradesInto": []
+}
