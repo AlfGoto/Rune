@@ -12,8 +12,10 @@ import com.google.auto.service.AutoService;
 import java.util.Set;
 
 /**
- * Multishot (docs/jobs/combat-archery.md): Rare, bow-like, +1 extra projectile per Rank, no Max Rank. It only gives
- * the value; {@code gameplay.weapons.MultishotListener} spawns the extra arrows. Numbers: config {@code runes.multishot}.
+ * Multishot (docs/jobs/combat-archery.md): Rare, +1 extra projectile per Rank, no Max Rank. It only gives the value;
+ * {@code gameplay.weapons.MultishotListener} spawns the extra arrows of a bow. It also fits what Boomerang fits (tools
+ * and sword-like weapons): {@code BoomerangModule} throws the extra copies, and without Boomerang it does nothing
+ * there. Numbers: config {@code runes.multishot}.
  */
 @AutoService(RuneModule.class)
 public final class MultishotRuneModule implements RuneModule {
@@ -28,7 +30,7 @@ public final class MultishotRuneModule implements RuneModule {
         RuneSpec.configured(ctx, Multishot.EFFECT)
                 .maxRankOptional()
                 .rarity(Rarity.RARE)
-                .fits(Set.of(Fit.BOW_LIKE))
+                .fits(Set.of(Fit.BOW_LIKE, Fit.SWORD_LIKE, Fit.PICKAXE, Fit.AXE, Fit.SHOVEL))
                 .register();
     }
 }
