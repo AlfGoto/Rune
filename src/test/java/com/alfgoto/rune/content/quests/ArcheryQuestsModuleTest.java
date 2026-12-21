@@ -140,7 +140,7 @@ class ArcheryQuestsModuleTest {
     @Test
     void distanceGrowsWithTheQuestTier() {
         QuestType distance = type("archery_distance");
-        int[] blocks = {20, 25, 30, 35, 40};
+        int[] blocks = {15, 20, 25, 30, 35};
         for (Rarity tier : Rarity.values()) {
             int needed = blocks[tier.ordinal()];
             assertTrue(distance.objective().counts(kill(EntityType.ZOMBIE, needed, null, true), tier), tier.id());
@@ -154,10 +154,10 @@ class ArcheryQuestsModuleTest {
     void theQuestNameShowsItsDistance() {
         QuestBook book = plugin.context().get(QuestBook.class);
         Quest quest = book.set(player.getUniqueId(), 1, type("archery_distance"), Rarity.EPIC);
-        assertEquals(List.of("35"), quest.nameArgs());
-        assertEquals("Kill from 35+ blocks", MenuStrings.forLocale(Locale.US)
+        assertEquals(List.of("30"), quest.nameArgs());
+        assertEquals("Kill from 30+ blocks", MenuStrings.forLocale(Locale.US)
                 .get(quest.type().translationKey(), quest.type().fallbackName(), quest.nameArgs().toArray()));
-        assertEquals("Tuer à 35+ blocs", MenuStrings.forLocale(Locale.FRANCE)
+        assertEquals("Tuer à 30+ blocs", MenuStrings.forLocale(Locale.FRANCE)
                 .get(quest.type().translationKey(), quest.type().fallbackName(), quest.nameArgs().toArray()));
     }
 
