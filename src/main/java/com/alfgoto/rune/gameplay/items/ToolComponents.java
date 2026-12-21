@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.items;
 
+import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.ItemAttributeModifiers;
 import io.papermc.paper.datacomponent.item.Tool;
@@ -26,7 +27,7 @@ final class ToolComponents {
 
     private ToolComponents() {}
 
-    static void apply(ItemStack stack, ToolStats stats) {
+    static void apply(ItemStack stack, ToolStats stats, RuneItem item) {
         if (stats.kind().isBowLike()) {
             // A bow shoots, it does not mine or hit: only the durability. Its damage is applied to the arrow.
             stack.setData(DataComponentTypes.MAX_DAMAGE, stats.durability());
@@ -42,12 +43,19 @@ final class ToolComponents {
         stack.setData(DataComponentTypes.TOOL, tool);
         stack.setData(DataComponentTypes.MAX_DAMAGE, stats.durability());
         if (stats.attackSpeed() > 0) {
-            // Player base: damage 1, attack speed 4. The modifiers are added to those.
+            // Show the weapon's built-in Attack Speed Trait in vanilla's "When in Main Hand" tooltip too.
+            // The player base is 4; the modifier is the effective speed minus that base.
+            double attackSpeedPercent = item.toolSpec().stream()
+                    .flatMap(spec -> spec.traitBindings().stream())
+                    .filter(binding -> binding.effectId().equals(AttackSpeed.EFFECT))
+                    .mapToDouble(binding -> binding.source(null, stack).value())
+                    .sum();
+            double displayedAttackSpeed = AttackSpeed.perSecond(stats.attackSpeed(), attackSpeedPercent);
             stack.setData(
                     DataComponentTypes.ATTRIBUTE_MODIFIERS,
                     ItemAttributeModifiers.itemAttributes()
                             .addModifier(Attribute.ATTACK_DAMAGE, modifier("attack_damage", stats.damage() - 1))
-                            .addModifier(Attribute.ATTACK_SPEED, modifier("attack_speed", stats.attackSpeed() - 4))
+                            .addModifier(Attribute.ATTACK_SPEED, modifier("attack_speed", displayedAttackSpeed - 4))
                             .build());
         }
     }
