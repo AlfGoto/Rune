@@ -21,7 +21,7 @@ final class ToolComponents {
 
     private ToolComponents() {}
 
-    static void apply(ItemStack stack, ToolStats stats, RuneItem item) {
+    static void apply(ItemStack stack, ToolStats stats) {
         if (stats.kind().isBowLike()) {
             // A bow shoots, it does not mine or hit: only the durability. Its damage is applied to the arrow.
             stack.setData(DataComponentTypes.MAX_DAMAGE, stats.durability());

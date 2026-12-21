@@ -48,7 +48,7 @@ public final class RareCombatWeaponsModule implements RuneModule {
         var cfg = ctx.config();
         ActiveEffects effects = ctx.get(ActiveEffects.class);
 
-        // Tempered Blade: the Attack Speed service applies the % to the main-hand weapon.
+        // Tempered Blade: only the binding. WeaponStats counts it, on the item and in its tooltip.
         double speed = cfg.traitNumber("tempered_blade", "attack_speed_percent");
         items.register(RuneItem.tool("tempered_blade", Rarity.RARE, ToolKind.SWORD, "tempered_blade",
                 ToolSpec.DEFAULT
@@ -63,13 +63,12 @@ public final class RareCombatWeaponsModule implements RuneModule {
                         .described("seconds", seconds)));
         ctx.listen(new BlazeListener(effects, ctx.get(WeaponCopies.class)));
 
-        // Shadow Dagger: BackstabListener multiplies the hit from behind.
+        // Shadow Dagger: WeaponDamageListener multiplies the hit from behind (copy hits are skipped).
         double extra = cfg.traitNumber("shadow_dagger", "backstab_percent");
         items.register(RuneItem.tool("shadow_dagger", Rarity.RARE, ToolKind.DAGGER, "shadow_dagger",
                 ToolSpec.DEFAULT
                         .withTrait("shadow_dagger", 0, TraitBinding.always(WeaponDamage.BACKSTAB, extra))
                         .described("multiplier", 1 + extra / 100.0)));
-        // WeaponDamageListener applies backstab as a type-specific damage % (copy hits are skipped).
 
         recipes(ctx);
     }

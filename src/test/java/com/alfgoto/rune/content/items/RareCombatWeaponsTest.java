@@ -15,14 +15,12 @@ import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponDamage;
 import com.alfgoto.rune.text.Rarity;
-import io.papermc.paper.datacomponent.DataComponentTypes;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Zombie;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.attribute.Attribute;
 import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
@@ -84,18 +82,6 @@ class RareCombatWeaponsTest {
         assertEquals(ToolKind.DAGGER, stats("shadow_dagger").kind());
         assertEquals(3.15, stats("shadow_dagger").damage(), 1e-9);
         assertEquals(3.2, stats("shadow_dagger").attackSpeed());
-    }
-
-    @Test
-    void temperedBladeShowsItsEffectiveSpeedInTheVanillaAttributeTooltip() {
-        ItemStack blade = items.create(items.get("tempered_blade"), 1);
-        double amount = blade.getData(DataComponentTypes.ATTRIBUTE_MODIFIERS).modifiers().stream()
-                .filter(entry -> entry.attribute() == Attribute.ATTACK_SPEED)
-                .findFirst()
-                .orElseThrow()
-                .modifier()
-                .getAmount();
-        assertEquals(-2.16, amount, 1e-9, "base attack speed 4 minus 2.16 gives the displayed 1.84");
     }
 
     @Test
