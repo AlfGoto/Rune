@@ -353,6 +353,17 @@ traits:
     chance_percent: 15
     wither_percent: 25
     seconds: 10
+  # Tempered Blade: attack_speed_percent = % Attack Speed (same unit as the Attack Speed Rune)
+  tempered_blade:
+    attack_speed_percent: 15
+  # Blaze Sword: seconds = how long the target burns after a hit
+  blaze_sword:
+    seconds: 4
+  # Shadow Dagger: backstab_percent = % more damage from behind (100 = x2), behind_angle = max degrees between the
+  # player's look and the mob's facing (horizontal) to count as "from behind"
+  shadow_dagger:
+    backstab_percent: 100
+    behind_angle: 60
   # Archery weapons (docs/jobs/combat-archery.md). Built-in Infinity (infinity_percent) adds to the Infinity Rune.
   # Hunter's Bow: damage_percent = built-in +% damage
   hunters_bow:

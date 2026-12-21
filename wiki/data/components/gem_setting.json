@@ -34,6 +34,10 @@
       "name": "Arcane Wand"
     },
     {
+      "id": "blaze_sword",
+      "name": "Blaze Sword"
+    },
+    {
       "id": "breeze_axe",
       "name": "Breeze Axe"
     },
@@ -66,8 +70,16 @@
       "name": "Redstone Pickaxe"
     },
     {
+      "id": "shadow_dagger",
+      "name": "Shadow Dagger"
+    },
+    {
       "id": "sirocco_shovel",
       "name": "Sirocco Shovel"
+    },
+    {
+      "id": "tempered_blade",
+      "name": "Tempered Blade"
     }
   ]
 }

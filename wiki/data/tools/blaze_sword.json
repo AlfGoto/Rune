@@ -1,0 +1,66 @@
+{
+  "capacity": 10,
+  "category": "standard",
+  "durability": 1561,
+  "harvestTier": "diamond",
+  "id": "blaze_sword",
+  "job": "combat",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Blaze Sword",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "bone_sword",
+        "name": "Bone Sword",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "gem_setting",
+        "name": "Gem Setting",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "blaze_rod",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "diamond",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "RR",
+      "WD",
+      "G "
+    ]
+  },
+  "runeSlots": 3,
+  "speed": 8,
+  "toolType": "sword",
+  "trait": {
+    "description": "Sets the target on fire for 4 s",
+    "id": "blaze_sword",
+    "name": "Blaze sword"
+  },
+  "unlock": {
+    "job": "combat",
+    "level": 12,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "bone_sword",
+      "name": "Bone Sword"
+    }
+  ],
+  "upgradesInto": []
+}

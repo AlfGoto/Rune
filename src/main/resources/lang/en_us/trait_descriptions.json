@@ -77,6 +77,9 @@
   "rune.trait.bone_sword": "+{smite}% damage against undead",
   "rune.trait.ironbound_sword": "{durability} durability",
   "rune.trait.fang_dagger": "{chance}% of hits wither: {percent}% of the hit over {seconds} s",
+  "rune.trait.tempered_blade": "+{speed}% Attack Speed",
+  "rune.trait.blaze_sword": "Sets the target on fire for {seconds} s",
+  "rune.trait.shadow_dagger": "x{multiplier} damage from behind",
   "rune.trait.hunters_bow": "+{damage}% damage · {infinity}% Infinity",
   "rune.trait.recurve_bow": "+{speed}% Attack Speed · {infinity}% Infinity",
   "rune.trait.iron_crossbow": "{durability} durability"
