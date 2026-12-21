@@ -193,7 +193,7 @@ runes:
     per-rank: 0
     max-rank: 1
     cone-degrees: 30
-    range: 128
+    range: 80
     turn-degrees-per-tick: 6
   # Laser (bow-like, Epic): the bow fires a beam instead of an arrow. Rank = range in blocks (range-<rank>).
   # Damage = a full-draw arrow. Cooldown = cooldown-seconds divided by the Attack Speed multiplier.
