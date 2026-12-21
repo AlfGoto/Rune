@@ -4,6 +4,7 @@ import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.HashSet;
 import java.util.Set;
 import org.bukkit.Tag;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -52,8 +53,9 @@ public final class WeaponDamageListener implements Listener {
         if (Tag.ENTITY_TYPES_SENSITIVE_TO_BANE_OF_ARTHROPODS.isTagged(event.getEntityType())) {
             typed.add(WeaponDamage.BANE_OF_ARTHROPODS);
         }
-        if (WeaponDamage.isBehind(player.getLocation().getDirection(), event.getEntity().getLocation().getDirection(),
-                backstabAngleDegrees)) {
+        if (event.getEntity() instanceof LivingEntity mob
+                && WeaponDamage.isBehind(player.getLocation().getDirection(), mob.getLocation().getDirection(),
+                        backstabAngleDegrees)) {
             typed.add(WeaponDamage.BACKSTAB);
         }
         return typed;
