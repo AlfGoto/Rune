@@ -37,7 +37,7 @@ public final class WeaponsModule implements RuneModule {
         WeaponCopies copies = ctx.provide(WeaponCopies.class, new WeaponCopies(items, effects));
         ctx.get(BrokenToolListener.class).ignoreAttackWhen(copies::isCopyHit);
         ctx.listen(new WeaponDamageListener(effects, copies));
-        ctx.listen(new InfinityListener(items, effects));
+        ctx.listen(new InfinityListener(ctx.plugin(), items, effects));
         double spread = ctx.config().runeNumber(Multishot.EFFECT, "spread-degrees").orElse(2.4);
         double jitter = ctx.config().runeNumber(Multishot.EFFECT, "pitch-jitter-degrees").orElse(0.9);
         ctx.listen(new MultishotListener(items, effects, spread, jitter));
