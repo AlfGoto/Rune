@@ -346,7 +346,7 @@ Bow
 ## Built: Legendary Archery weapons (Skypiercer, Starfall Wand)
 - **Built:** `content.items.LegendaryArcheryWeaponsModule`. Both unlocked by their Blueprint. Recipes are Upgrades (the Runes carry over), grid (small decision) `NBN/LWB`: 2 netherite blocks, beacon x2, Legendary Core, previous weapon.
 - **Skypiercer** (Upgrade of Storm Bow): +25% damage, +15% Attack Speed, arrows +50% speed, 15% lightning, built-in Infinity 100%, arrows never fall. Numbers: `config/traits.yml` (`skypiercer`). The lightning radius and damage are the Storm Bow's.
-  - **Arrows never fall** (effect `arrow_no_gravity`, `gameplay.weapons.FlatArrows`): Multishot's arrows and a bow turret's too. Small decisions: an arrow still flying after **10 s** (`flight_seconds`) is removed; gravity comes back when it lands.
+  - **Arrows never fall** (effect `arrow_no_gravity`, `gameplay.weapons.FlatArrows`): Multishot's arrows and a bow turret's too. Small decisions: an arrow still flying after **10 s** (`traits.arrow_no_gravity.flight_seconds`) is removed; gravity comes back when it lands.
   - The Trait text only lists the lightning and the arrows (two-line limit).
 - **Starfall Wand** (Upgrade of Archmage Wand): a normal wand, gold laser, 8 damage, 2.0 shots per second, range 200.
 - **Blueprints** (`config/blueprints.yml`): Skypiercer = `chests/pillager_outpost` 3%; Starfall Wand = `rune:quests/archery` 2% (Legendary Archery Quests, so in practice Archery 25). Both need Archery 20.

@@ -45,7 +45,7 @@ public final class WeaponsModule implements RuneModule {
         ctx.provide(LaserShot.class, new LaserShot(effects, homing));
         ctx.listen(new BowShotListener(items, shots, effects));
         FlatArrows flat = new FlatArrows(
-                ctx.plugin(), effects, Math.round(ctx.config().traitNumber("skypiercer", "flight_seconds") * 20));
+                ctx.plugin(), effects, Math.round(ctx.config().traitNumber(FlatArrows.EFFECT, "flight_seconds") * 20));
         ctx.listen(flat);
         WeaponCopies copies = ctx.provide(WeaponCopies.class, new WeaponCopies(items, effects, flat));
         ctx.get(BrokenToolListener.class).ignoreAttackWhen(copies::isCopyHit);

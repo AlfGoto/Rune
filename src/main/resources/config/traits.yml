@@ -415,11 +415,12 @@ traits:
     infinity_percent: 70
   # Skypiercer: the bonuses of its bow line without the slowness. damage_percent / arrow_speed_percent = Longbow,
   # attack_speed_percent = +% Attack Speed (Recurve), chance_percent = lightning (Storm Bow radius and damage).
-  # Its arrows never fall: one still flying after flight_seconds is removed.
   skypiercer:
     damage_percent: 25
     arrow_speed_percent: 50
     attack_speed_percent: 15
     chance_percent: 15
     infinity_percent: 100
+  # Arrows that never fall (Skypiercer): one still flying after flight_seconds is removed.
+  arrow_no_gravity:
     flight_seconds: 10
