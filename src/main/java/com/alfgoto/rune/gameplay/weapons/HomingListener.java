@@ -17,6 +17,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityShootBowEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
@@ -160,6 +161,11 @@ public final class HomingListener implements Listener {
         Vector goal = flight.target.getBoundingBox().getCenter();
         arrow.setVelocity(Homing.steer(arrow.getVelocity(), arrow.getLocation().toVector(), goal, turnDegreesPerTick));
         return false;
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        flights.remove(event.getPlayer().getUniqueId());
     }
 
     public void clear() {
