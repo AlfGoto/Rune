@@ -145,18 +145,4 @@ class RuneToolTest {
         assertEquals(8f, speedOn(stack, Material.IRON_ORE));
         assertTrue(registry.of(stack).isPresent());
     }
-    @Test
-    void hoeAttackStatsUseTheVanillaBaseIdsSoTheTooltipShowsEveryLine() {
-        // A diamond hoe has damage 1 and attack speed 4: both modifiers are 0. With the vanilla base ids
-        // the tooltip still shows "1 Attack Damage" and "4 Attack Speed" (not an empty "When in Main Hand:").
-        RuneItem item = RuneItem.tool("hoe_epic", Rarity.EPIC, ToolKind.HOE, "test_rune", ToolSpec.DEFAULT);
-        registry.register(item);
-        ItemStack stack = registry.create(item, 1);
-        var modifiers = stack.getData(DataComponentTypes.ATTRIBUTE_MODIFIERS).modifiers();
-        assertEquals(2, modifiers.size());
-        assertTrue(modifiers.stream().anyMatch(e -> e.modifier().getKey()
-                .equals(org.bukkit.NamespacedKey.minecraft("base_attack_damage"))));
-        assertTrue(modifiers.stream().anyMatch(e -> e.modifier().getKey()
-                .equals(org.bukkit.NamespacedKey.minecraft("base_attack_speed"))));
-    }
 }

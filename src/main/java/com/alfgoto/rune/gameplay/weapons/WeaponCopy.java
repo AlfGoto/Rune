@@ -21,14 +21,19 @@ import org.bukkit.inventory.ItemStack;
 public record WeaponCopy(
         ItemStack weapon, boolean swordLike, double damage, double baseAttackSpeed, List<Stacking.Source> sources) {
 
+    /** The total stats of the copied weapon. */
+    public WeaponStats stats() {
+        return WeaponStats.of(damage, baseAttackSpeed, sources);
+    }
+
     /** The damage of one action: the base damage after every damage % source (they multiply, Q2). */
     public double hitDamage() {
-        return WeaponDamage.apply(damage, sources);
+        return stats().damage();
     }
 
     /** Full-power actions per second, with the Attack Speed % of the weapon. */
     public double perSecond() {
-        return AttackSpeed.perSecond(baseAttackSpeed, Stacking.total(AttackSpeed.EFFECT, sources));
+        return stats().attackSpeed();
     }
 
     /** {@link #perSecond()} times a multiplier (the Turret's slower clock); never below 0. */
