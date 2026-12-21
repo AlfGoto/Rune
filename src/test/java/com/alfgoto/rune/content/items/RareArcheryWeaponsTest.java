@@ -14,7 +14,6 @@ import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
 import com.alfgoto.rune.gameplay.weapons.Infinity;
 import com.alfgoto.rune.gameplay.weapons.WeaponDamage;
 import com.alfgoto.rune.text.Rarity;
-import java.util.Set;
 import org.bukkit.entity.Player;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -71,7 +70,7 @@ class RareArcheryWeaponsTest {
     @Test
     void longbowTraits() {
         Player player = holding("longbow");
-        assertEquals(10.0, WeaponDamage.apply(8, effects.tool(player), Set.of()), 1e-9);
+        assertEquals(10.0, WeaponDamage.apply(8, effects.tool(player)), 1e-9);
         assertEquals(50.0, Stacking.total(ArrowSpeedListener.EFFECT, effects.tool(player)), 1e-9);
         assertEquals(1.5, ArrowSpeedListener.multiplier(50), 1e-9);
         assertEquals(-15.0, Stacking.total(AttackSpeed.EFFECT, effects.tool(player)), 1e-9);

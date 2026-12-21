@@ -17,7 +17,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
 
 - **Q1. Names.** "Sword" and "Bow" are the existing **Combat** and **Archery** Jobs.
 - **Q2. Damage % multiplies** ***(built)***. Every effect adds up as usual (Stacking), **except damage %**: every damage source multiplies (+100% and +100% on 10 damage = 40). May be revisited later.
-  - Built: `gameplay.weapons.WeaponDamage` (pure). Melee: `WeaponDamageListener` multiplies the hit by the % of the weapon in the main hand. Shots: `BowShotListener` multiplies the arrow's damage by the % of the weapon that shot it, when it is shot.
+  - Built: `gameplay.weapons.WeaponDamage` (pure). Melee: the total is on the item (`WeaponStats`, `WeaponAttributes`), so the vanilla tooltip shows it and the game applies it; `WeaponDamageListener` only multiplies by the % that depends on the target (Smite, Bane of Arthropods). A flat vanilla bonus (Strength potion) is added after the %, like in vanilla. Shots: `BowShotListener` multiplies the arrow's damage by the % of the weapon that shot it, when it is shot.
   - A new damage % Rune adds its effect id to `WeaponDamage.EFFECT_IDS`.
 - **Q3/Q4. Damage Rune** ***(built)***. Name **Damage**. **One Rune for both families** (the player chooses full damage on one weapon or a bit less on both). Common, **+20% damage per Rank**, normal Common Capacity Cost, **no Max Rank**. Fits sword-like (sword, dagger, axe) and bow-like (bow, crossbow). Config `runes.damage`.
 - **Q5/Q26. Attack Speed Rune** ***(built)***. One Rune for both families. Common, **+10% per Rank, no Max Rank**. Config `runes.attack_speed` (base 10, per-rank 10), lang `weapon_runes.json`. Fits `SWORD_LIKE` and `BOW_LIKE`. Uses the model in Q27 below.
@@ -80,8 +80,8 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
   - They multiply with Damage (and each other), on melee hits only. No bonus on other mobs.
   - Built: `WeaponDamage.AGAINST`, `WeaponDamageListener`. Config `runes.smite`, `runes.bane_of_arthropods`.
 - **Q27. Attack Speed = full-power actions per second.** Every weapon has a base: fully drawn shots (bow, crossbow), shots (wand, laser), fully charged hits (sword, dagger, axe). It can be below or above 1. The Rune's % multiplies the base (1 × +40% = 1.4 per second).
-  - **Built:** `gameplay.weapons.AttackSpeed`, one `Heartbeat` beat every tick on the **main-hand** weapon. The total of the `attack_speed` effect (Runes on that weapon) is a %.
-  - **Sword, dagger, axe:** one `AttributeLayers` layer (`MULTIPLY_SCALAR_1`) on the vanilla attack speed, so the attack cooldown refills faster. Removed when the weapon is put away.
+  - **Built:** `gameplay.weapons.AttackSpeed`, `WeaponStats.attackSpeed()` is the total of a weapon. The total of the `attack_speed` effect (Runes on that weapon) is a %.
+  - **Sword, dagger, axe:** the total (base × %) is the vanilla attack speed attribute of the item (`WeaponAttributes`), so the attack cooldown refills faster and the vanilla tooltip shows it. Never a layer on the player too: it would count twice.
   - **Bow, crossbow (small decision):** the vanilla draw and reload are timed on the server by the use timer. While the player draws or reloads, the timer is moved forward by (multiplier − 1) ticks every tick (the fraction is kept). Full draw and reload come sooner. The client animation still plays at vanilla speed. **Only the main-hand weapon is sped up:** a bow or crossbow in the offhand works at vanilla speed.
   - Wand, Laser, Turret and Allay will read the same total (`AttackSpeed.perSecond`) when they are built.
 - **Q45. Weapon copies carry every effect.** Anything that acts with a weapon (Turret, Allay Squire / Marksman, Boomerang throw, Arrow Rain, Blade Orbit) carries **all** its effects, as if the player used it. **Multishot on a bow turret shoots several different mobs**, not the same mob several times. **Blade Orbit also orbits a sword turret and the Allay Squire.**
@@ -144,7 +144,7 @@ Shared code first, then features. The weapon foundations (families, base stats, 
 - Sword damage follows vanilla by tier: Common = stone 5, Uncommon = iron 6, Rare = diamond 7, Epic and Legendary = netherite 8. Durability like tools (`tools.durability-by-tier`, Epic/Legendary 2,031).
 - Dagger damage = sword damage × 0.45. A dagger in the main hand: **+10% move speed**.
 - Base Attack Speed: sword 1.6, dagger 3.2, axe 0.9, bow 1.0, crossbow 0.8, wand by Rarity 1.0 / 1.25 / 1.5 / 1.75 / 2.0.
-- **Built (sword-like weapons):** `ToolKind.SWORD` and `ToolKind.DAGGER` (a dagger shares the wooden sword base, told apart by `ToolSpec.kind()`). Damage, Attack Speed and the dagger's move speed are in `config/tools.yml` (`sword-damage-by-tier`, `epic-sword-damage`, `dagger-damage-factor`, `*-attack-speed`, `dagger-move-speed`). They are vanilla attributes on the item; the dagger's +10% move speed is an `AttributeLayers` layer set by `gameplay.weapons.DaggerSpeed` while it is in the main hand. Hidden test items: `test_sword`, `test_dagger` (Common, vanilla sword models until the textures are in the pack).
+- **Built (sword-like weapons):** `ToolKind.SWORD` and `ToolKind.DAGGER` (a dagger shares the wooden sword base, told apart by `ToolSpec.kind()`). Damage, Attack Speed and the dagger's move speed are in `config/tools.yml` (`sword-damage-by-tier`, `epic-sword-damage`, `dagger-damage-factor`, `*-attack-speed`, `dagger-move-speed`). Their totals (with the Trait and the Runes) are vanilla attributes on the item (`WeaponAttributes`); the dagger's +10% move speed is an `AttributeLayers` layer set by `gameplay.weapons.DaggerSpeed` while it is in the main hand. Hidden test items: `test_sword`, `test_dagger` (Common, vanilla sword models until the textures are in the pack).
 - **Built (families):** the **`SWORD_LIKE` Fit** fits sword, dagger **and axe** (`ToolLoadout.fitsOf`). The axe keeps its own `AXE` Fit too, so Woodcutting Runes still do not fit swords.
 - **Axe stats (small decision):** every Rune axe now has Attack Speed 0.9; its damage stays 7 (the vanilla wooden value it already had), `tools.axe-damage`.
 - Weapon Mastery (kills) is not built yet: swords, daggers, bows and crossbows have no Mastery for now.
@@ -326,3 +326,11 @@ Bow
 - **Textures:** Phoenix Bow and Ghast Wand use their pack textures, both animated like every Relic (6 frames, frametime 5). The Phoenix Bow idle texture and its 3 pulling frames are each animated (flames run along the bow); the Ghast Wand's tear glows and its tentacles sway. Validated by Alfred on the canvas board "Archery Relics", 2026-12-21. The PNGs are copied as validated; their generator is not in `tools/texture-gen/` yet.
 - **Stats:** from the Rarity tables (`tools.yml`), so the Ghast Wand shoots 2.0 per second (Legendary wand).
 - **Sunfire** (Fused) is not built.
+
+## Built: Rare Combat weapons (Tempered Blade, Blaze Sword, Shadow Dagger)
+- **Built:** all three Rare, in `content.items.RareCombatWeaponsModule`. Recipes are Upgrades (the Runes carry over), in the recipe book at Combat 11 / 12 / 13. Numbers: `config/traits.yml` (`tempered_blade`, `blaze_sword`, `shadow_dagger`).
+- **Tempered Blade:** +15% Attack Speed, a Trait binding on the `attack_speed` effect (adds to the Attack Speed Rune). Grid `DD/WG`: 2 diamonds, Ironbound Sword, Gem Setting.
+- **Blaze Sword:** a melee hit sets the mob on fire for **4 s** (`BlazeListener`, never shortens a longer fire). Grid `RR/WD/G `: 2 blaze rods, Bone Sword, 1 diamond, Gem Setting.
+- **Shadow Dagger:** **×2 damage from behind** through `WeaponDamage`'s type-specific damage % pipeline, so it multiplies with other damage % sources. "Behind" (small decision) = the player looks the way the mob faces, within **60°** (`behind_angle`), horizontal only. Turret and Allay Squire copy hits do not get the bonus: the damage pipeline skips copy hits. Grid `II/KD/G `: 2 ink sacs, Fang Dagger, 1 diamond, Gem Setting.
+- **Textures:** pack textures (`tempered_blade`, `blaze_sword`, `shadow_dagger`).
+- **Not built:** Obsidian Blade, Phantom Dagger.

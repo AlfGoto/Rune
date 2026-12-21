@@ -50,7 +50,8 @@ class CombatWeaponsTest {
         Player player = server.addPlayer();
         player.getInventory().setItemInMainHand(items.create(items.get(weapon), 1));
         effects.refresh(player);
-        return WeaponDamage.apply(10, effects.tool(player), typed);
+        var sources = effects.tool(player);
+        return WeaponDamage.applyAgainst(WeaponDamage.apply(10, sources), sources, typed);
     }
 
     @Test
