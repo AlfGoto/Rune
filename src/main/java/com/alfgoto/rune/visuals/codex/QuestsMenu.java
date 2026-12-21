@@ -108,7 +108,10 @@ public final class QuestsMenu extends Menu {
         int done = Math.min(book.progress(owner, slot), quest.target());
         boolean complete = done >= quest.target();
         canvas.image(MenuImage.note(quest.tier()), x0)
-                .lines(x0 + 25, 56, 10, 2, text.get(quest.type().translationKey(), quest.type().fallbackName()),
+                .lines(x0 + 25, 56, 10, 2, text.get(
+                                quest.type().translationKey(),
+                                quest.type().fallbackName(),
+                                quest.nameArgs().toArray()),
                         INK, MenuFont.NORMAL, Align.CENTER, 46)
                 .bar(x0 + 5, 79, 41, quest.target() <= 0 ? 0 : (double) done / quest.target(),
                         complete ? Bar.GOLD : Bar.GREEN)
@@ -116,9 +119,7 @@ public final class QuestsMenu extends Menu {
                 .text(x0 + 25, 95, text.get(quest.tier().translationKey(), quest.tier().englishName()), INK_LIGHT,
                         MenuFont.SMALL, Align.CENTER, 46);
 
-        Component name = CodexMenus.plain(
-                Component.translatable(quest.type().translationKey(), quest.type().fallbackName())
-                        .color(quest.tier().color()));
+        Component name = CodexMenus.plain(quest.name().color(quest.tier().color()));
         List<Component> lore = List.of(
                 CodexMenus.plain(Component.translatable(
                                 quest.type().job().translationKey(), quest.type().job().fallbackName())

@@ -25,3 +25,11 @@ quests:
     combat_weapon: 30
     combat_variety: 6
     combat_variety_max: 12
+  # Archery Quest base sizes (before the Tier multiplier)
+  archery-sizes:
+    archery_hunt: 20
+    archery_weapon: 30
+    archery_variety: 6
+    archery_distance: 10
+  # Distance Quest: a kill counts from this many blocks away, one per Quest Tier, lowest first
+  archery-distances: [20, 25, 30, 35, 40]

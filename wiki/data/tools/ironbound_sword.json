@@ -56,5 +56,10 @@
       "name": "Flint Sword"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "tempered_blade",
+      "name": "Tempered Blade"
+    }
+  ]
 }

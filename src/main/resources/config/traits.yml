@@ -20,6 +20,14 @@ traits:
     range: 100
     shots_per_fireball: 3
     fireball_power: 1
+  # Sunfire (Fused Archery Relic, a wand): a laser of range blocks with the Phoenix Bow burst (phoenix_bow numbers) where
+  # it lands; every shots_per_fireball-th shot also throws a ghast fireball (ghast_wand fireball_power).
+  # damage_percent / attack_speed_penalty are applied to the Legendary wand (8 and 2.0), giving 10 and 1.5.
+  sunfire:
+    range: 100
+    shots_per_fireball: 3
+    damage_percent: 25
+    attack_speed_penalty: 25
   # Scythe (Epic hoe, harvests 3x3 through the Sweep effect): slower_percent = % slower, extra_durability_percent =
   # % more durability use (a negative Unbreaking), capacity_penalty = Capacity lost.
   scythe:
@@ -113,6 +121,8 @@ traits:
     percent: 50
   wardens_fang:
     max_health_percent: 5
+  # Oblivion (Fused Relic): has no numbers of its own, it keeps wither_blade.percent (and runes.wither.seconds) and
+  # wardens_fang.max_health_percent.
   # Warden Pickaxe (Relic): the sonar pings by itself while the tool is in hand. radius = sonar radius in blocks
   # (16 is the most), interval-seconds = time between pings, seconds = how long the outline stays
   warden_pickaxe:
@@ -349,6 +359,17 @@ traits:
     chance_percent: 15
     wither_percent: 25
     seconds: 10
+  # Tempered Blade: attack_speed_percent = % Attack Speed (same unit as the Attack Speed Rune)
+  tempered_blade:
+    attack_speed_percent: 15
+  # Blaze Sword: seconds = how long the target burns after a hit
+  blaze_sword:
+    seconds: 4
+  # Shadow Dagger: backstab_percent = % more damage from behind (100 = x2), behind_angle = max degrees between the
+  # player's look and the mob's facing (horizontal) to count as "from behind"
+  shadow_dagger:
+    backstab_percent: 100
+    behind_angle: 60
   # Archery weapons (docs/jobs/combat-archery.md). Built-in Infinity (infinity_percent) adds to the Infinity Rune.
   # Hunter's Bow: damage_percent = built-in +% damage
   hunters_bow:

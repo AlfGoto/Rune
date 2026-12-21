@@ -9,7 +9,6 @@ import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.content.jobs.CombatJobsModule;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
-import com.alfgoto.rune.gameplay.quests.QuestAction;
 import com.alfgoto.rune.gameplay.quests.QuestType;
 import com.alfgoto.rune.gameplay.quests.QuestTypeRegistry;
 import org.bukkit.Location;
@@ -52,13 +51,12 @@ class CombatQuestsModuleTest {
     }
 
     @Test
-    void theThreeTypesBelongToCombatAndCountKills() {
+    void theThreeTypesBelongToCombat() {
         int[] sizes = {20, 30, 6};
         String[] ids = {"combat_hunt", "combat_weapon", "combat_variety"};
         for (int i = 0; i < ids.length; i++) {
             assertEquals(CombatJobsModule.COMBAT, type(ids[i]).job());
             assertEquals(sizes[i], type(ids[i]).baseSize());
-            assertEquals(QuestAction.KILL, type(ids[i]).action());
         }
         assertEquals(12, type("combat_variety").maxSize());
     }

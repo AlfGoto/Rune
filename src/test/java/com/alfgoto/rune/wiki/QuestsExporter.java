@@ -9,6 +9,7 @@ import com.google.auto.service.AutoService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -54,7 +55,7 @@ public final class QuestsExporter implements WikiExporter {
         for (QuestType type : types) {
             JsonObject row = new JsonObject();
             row.addProperty("id", type.id());
-            row.addProperty("name", context.text(type.translationKey(), type.fallbackName()));
+            row.addProperty("name", name(context, type));
             row.addProperty("baseSize", type.baseSize());
             if (type.maxSize() != Integer.MAX_VALUE) {
                 row.addProperty("maxSize", type.maxSize());
@@ -92,6 +93,16 @@ public final class QuestsExporter implements WikiExporter {
         reroll.addProperty("earnedPerWorldDay", TOKENS_PER_WORLD_DAY);
         json.add("rerollTokens", reroll);
         return json;
+    }
+
+    /** A name that changes with the Tier lists every value: "Kill from 20/25/30/35/40+ blocks". */
+    private static String name(WikiContext context, QuestType type) {
+        String text = context.text(type.translationKey(), type.fallbackName());
+        if (type.nameValue(Rarity.COMMON) == null) {
+            return text;
+        }
+        return text.formatted(String.join(
+                "/", Arrays.stream(Rarity.values()).map(type::nameValue).toList()));
     }
 
     /** Same rule as {@code QuestBook.target}: base size x Tier multiplier, rounded up, capped. */

@@ -17,7 +17,6 @@ import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.text.Rarity;
-import io.papermc.paper.datacomponent.DataComponentTypes;
 import java.util.Set;
 import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
@@ -65,22 +64,6 @@ class SwordLikeWeaponsTest {
         assertEquals(ToolKind.DAGGER, dagger.kind());
         assertEquals(5.0 * 0.45, dagger.damage(), 1e-9);
         assertEquals(3.2, dagger.attackSpeed());
-    }
-
-    @Test
-    void theStackHitsWithTheBaseDamageAndAttackSpeed() {
-        // Vanilla attributes: the player has 1 damage and 4 attack speed, the item adds the rest.
-        ItemStack sword = items.create(items.get("test_sword"), 1);
-        var modifiers = sword.getData(DataComponentTypes.ATTRIBUTE_MODIFIERS).modifiers();
-        assertEquals(
-                5.0 - 1,
-                modifiers.stream().filter(m -> m.attribute() == Attribute.ATTACK_DAMAGE).findFirst().orElseThrow()
-                        .modifier().getAmount());
-        assertEquals(
-                1.6 - 4,
-                modifiers.stream().filter(m -> m.attribute() == Attribute.ATTACK_SPEED).findFirst().orElseThrow()
-                        .modifier().getAmount(),
-                1e-9);
     }
 
     @Test

@@ -7,7 +7,6 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
 import com.alfgoto.rune.gameplay.jobs.JobsModule;
-import com.alfgoto.rune.gameplay.quests.QuestAction;
 import com.alfgoto.rune.gameplay.quests.QuestType;
 import com.alfgoto.rune.gameplay.quests.QuestTypeRegistry;
 import com.alfgoto.rune.gameplay.quests.QuestsModule;
@@ -19,7 +18,6 @@ import org.bukkit.entity.EntityType;
 /**
  * The Combat Quest Types of {@code docs/jobs/combat-archery.md} (Q41): Hunt, Weapon, Variety.
  * They only count kills that gave full XP ({@link JobActionEvent#fullXp()}: no spawner, no repeated kills).
- * The Archery Quest Types (Hunt, Weapon, Distance) are separate tickets.
  */
 @AutoService(RuneModule.class)
 public final class CombatQuestsModule implements RuneModule {
@@ -39,7 +37,6 @@ public final class CombatQuestsModule implements RuneModule {
                         CombatJobsModule.COMBAT,
                         size(ctx, "combat_hunt"),
                         event -> isFullKill(event) && event.mob() == HUNT_MOB)
-                .counting(QuestAction.KILL)
                 .shownAs(Material.ROTTEN_FLESH));
         types.register(new QuestType(
                         "combat_weapon",
@@ -47,7 +44,6 @@ public final class CombatQuestsModule implements RuneModule {
                         size(ctx, "combat_weapon"),
                         event -> isFullKill(event)
                                 && CoreQuestsModule.isHeldItem(items, event.tool(), WEAPON_ITEM_ID))
-                .counting(QuestAction.KILL)
                 .shownAsRuneItem(WEAPON_ITEM_ID));
         // Variety: "kill N different mob types"; each mob type counts once per Quest, capped.
         types.register(new QuestType(
@@ -57,7 +53,6 @@ public final class CombatQuestsModule implements RuneModule {
                         CombatQuestsModule::isFullKill)
                 .distinctBy(event -> event.mob().name())
                 .cappedAt(size(ctx, "combat_variety_max"))
-                .counting(QuestAction.KILL)
                 .shownAs(Material.SKELETON_SKULL));
     }
 

@@ -1,0 +1,76 @@
+{
+  "capacity": 18,
+  "category": "fused_relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "oblivion",
+  "job": "combat",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Oblivion",
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "wardens_fang",
+        "name": "Warden's Fang",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "wither_blade",
+        "name": "Wither Blade",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 3,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "BCB",
+      "WNF",
+      "NCN"
+    ]
+  },
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "sword",
+  "trait": {
+    "description": "Withers. Each full hit deals 5% of the mob's max health",
+    "id": "oblivion",
+    "name": "Oblivion"
+  },
+  "unlock": {
+    "job": "combat",
+    "level": 25,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "wardens_fang",
+      "name": "Warden's Fang"
+    },
+    {
+      "id": "wither_blade",
+      "name": "Wither Blade"
+    }
+  ],
+  "upgradesInto": []
+}
