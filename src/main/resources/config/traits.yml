@@ -93,6 +93,12 @@ traits:
     triple-ores: 40
     speed: 20
     repair_per_second: 2
+  # Combat Relics (docs/jobs/combat-archery.md). Wither Blade: every hit withers like the Wither Rune (percent % of the hit
+  # again, stacks; the seconds are runes.wither.seconds). Warden's Fang: each hit deals max_health_percent % of the mob's max health as extra damage.
+  wither_blade:
+    percent: 50
+  wardens_fang:
+    max_health_percent: 5
   # Warden Pickaxe (Relic): the sonar pings by itself while the tool is in hand. radius = sonar radius in blocks
   # (16 is the most), interval-seconds = time between pings, seconds = how long the outline stays
   warden_pickaxe:
