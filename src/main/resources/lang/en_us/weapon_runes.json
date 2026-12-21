@@ -10,7 +10,7 @@
   "rune.item.laser": "Rune of Laser",
   "rune.item.laser.desc": "Beam through mobs, {range} blocks. {delay} s delay",
   "rune.item.turret": "Turret",
-  "rune.item.turret.desc": "Weapon copy hits nearby, {duration} s. Recharge {recharge} s",
+  "rune.item.turret.desc": "Weapon copy attacks nearby, {duration} s. Recharge {recharge} s",
   "rune.item.flying_sword": "Flying Sword",
   "rune.item.flying_sword.desc": "Fly standing on a big sword, {duration} s. Recharge {recharge} s",
   "rune.item.flying_sword_toggle.desc": "Fly on a big sword, no limit. Recharge {recharge} s",

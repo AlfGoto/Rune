@@ -5,8 +5,16 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
+import org.bukkit.entity.AbstractArrow;
+import org.bukkit.entity.Arrow;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -25,6 +33,8 @@ public final class WeaponCopies {
     private final ItemRegistry items;
     private final ActiveEffects effects;
     private WeaponCopy hitting;
+    /** Arrows a copy shot, by id: the copy they carry (its effects), forgotten when the arrow is gone. */
+    private final Map<UUID, WeaponCopy> shotArrows = new HashMap<>();
 
     public WeaponCopies(ItemRegistry items, ActiveEffects effects) {
         this.items = items;
@@ -67,6 +77,30 @@ public final class WeaponCopies {
         } finally {
             hitting = before;
         }
+    }
+
+    /**
+     * Makes a bow-like copy shoot one arrow from {@code muzzle} at {@code target}, as {@code owner}: the arrow
+     * remembers the copy's damage (damage % included, so nothing is multiplied twice), cannot be picked up and never
+     * pushes the mob. It carries the copy for later effects ({@link #copyOfArrow}). Returns the arrow.
+     */
+    public Arrow shoot(WeaponCopy copy, Player owner, Location muzzle, LivingEntity target, ShotWeapon shots, double speed) {
+        shotArrows.keySet().removeIf(id -> Bukkit.getEntity(id) == null);
+        Vector direction = target.getEyeLocation().toVector().subtract(muzzle.toVector());
+        if (direction.lengthSquared() < 1e-6) {
+            direction = new Vector(0, 0, 1);
+        }
+        Arrow arrow = muzzle.getWorld().spawnArrow(muzzle, direction.normalize(), (float) speed, 0f);
+        arrow.setShooter(owner);
+        arrow.setPickupStatus(AbstractArrow.PickupStatus.DISALLOWED);
+        shots.remember(arrow, copy.hitDamage());
+        shotArrows.put(arrow.getUniqueId(), copy);
+        return arrow;
+    }
+
+    /** The copy that shot {@code projectile} (its effect sources, not the owner's held item), or null. */
+    public WeaponCopy copyOfArrow(Entity projectile) {
+        return shotArrows.get(projectile.getUniqueId());
     }
 
     /** True while {@link #hit} runs: that damage already has its damage %. */
