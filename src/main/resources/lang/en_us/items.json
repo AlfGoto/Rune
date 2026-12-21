@@ -51,6 +51,8 @@
   "rune.item.sandworm": "Sandworm",
   "rune.item.god_emperor_of_sand": "God Emperor of Sand",
   "rune.item.warden_pickaxe": "Warden Pickaxe",
+  "rune.item.wither_blade": "Wither Blade",
+  "rune.item.wardens_fang": "Warden's Fang",
   "rune.item.starbreaker": "Starbreaker",
   "rune.item.worldheart": "Worldheart",
   "rune.item.rift": "Rift",
@@ -156,5 +158,7 @@
   "rune.item.storm_legendary_boots": "Legendary Storm Boots",
   "rune.item.flint_sword": "Flint Sword",
   "rune.item.bone_sword": "Bone Sword",
-  "rune.item.flint_knife": "Flint Knife"
+  "rune.item.flint_knife": "Flint Knife",
+  "rune.item.ironbound_sword": "Ironbound Sword",
+  "rune.item.fang_dagger": "Fang Dagger"
 }
