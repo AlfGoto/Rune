@@ -121,6 +121,8 @@ traits:
     percent: 50
   wardens_fang:
     max_health_percent: 5
+  # Oblivion (Fused Relic): has no numbers of its own, it keeps wither_blade.percent (and runes.wither.seconds) and
+  # wardens_fang.max_health_percent.
   # Warden Pickaxe (Relic): the sonar pings by itself while the tool is in hand. radius = sonar radius in blocks
   # (16 is the most), interval-seconds = time between pings, seconds = how long the outline stays
   warden_pickaxe:

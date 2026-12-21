@@ -980,6 +980,16 @@
           "name": "Shadow Dagger"
         }
       ]
+    },
+    {
+      "level": 25,
+      "unlocks": [
+        {
+          "id": "oblivion",
+          "kind": "recipe",
+          "name": "Oblivion"
+        }
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Combat and Archery — design (grilling with Alfred, 2026-12-20)
 
-Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP"), the sword-like Turret and the shared weapon copy, the 4 craftable wands, the Combat Relics Wither Blade and Warden's Fang.** Build map: "Map: Combat & Archery".
+Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP"), the sword-like Turret and the shared weapon copy, the 4 craftable wands, the Combat Relics Wither Blade and Warden's Fang, the Fused Oblivion.** Build map: "Map: Combat & Archery".
 
 ## Weapon families
 
@@ -189,7 +189,7 @@ No Combat axes (the Woodcutting axes are the axes).
 | Blueprint | Kingsblade | Legendary | 8 · 1.84 | Unbreaking 95% (no slowness) + 15% Attack Speed · ×1.5 damage against mobs under 30% health | Obsidian Blade + Legendary Core + 2 beacons + 2 netherite blocks |
 | Relic | Wither Blade | Legendary | 8 · 1.6 | Each hit withers like the Wither Rune: 50% of its damage again over 10 s (stacks) | — |
 | Relic | Warden's Fang (dagger) | Legendary | 3.6 · 3.2 | +5% of the mob's max health per full hit | — |
-| Fused | Oblivion | Legendary | 8 · 1.6 | Wither Rune's wither on hit + 5% of max health per full hit | Wither Blade + Warden's Fang + 2 Legendary Cores + netherite blocks + beacons |
+| Fused | Oblivion | Legendary | 8 · 1.6 | Wither Rune's wither on hit + 5% of max health per full hit | Wither Blade + Warden's Fang + 2 Legendary Cores + 3 netherite blocks + 2 beacons (built) |
 
 ## Archery weapons
 | Lvl | Weapon | Rarity | Damage · Attack Speed | Effect | Recipe idea |
@@ -218,7 +218,7 @@ Exact recipe grids are small decisions at build time.
 - **Wither Blade:** the Trait is the effect `wither` (`percent` 50, seconds from `runes.wither.seconds`): `WitherListener` and `Withering` do the rest, so it is the Wither Rune's wither (not the vanilla effect), on melee and arrows, and stacks with an installed Wither Rune. Particles: dark smoke + rare soul (`RelicLooks.WITHER_BLADE`).
 - **Warden's Fang:** a melee hit on a mob deals extra damage of 5% of its max health (`max_health_percent`). Small decisions: added after the damage % Runes at HIGHEST priority, so Storm and Gale never multiply it, scaled by the attack cooldown (spam clicks give nothing), except weapon copy hits (Turret, Blade Orbit) which always get full strength (`WeaponCopies.isCopyHit()`, the copy's own Attack Speed limits it), mobs only (never players). Particles: the Warden Pickaxe's sculk soul + rare sculk pop (`RelicLooks.WARDENS_FANG`). The Trait text says "Each full hit deals…" (EN, FR "Chaque coup plein inflige…", wiki) because of the cooldown scaling.
 - Item definitions use a vanilla netherite sword model until the Relic textures are drawn (batch 2).
-- Not built yet: the fused Oblivion (needs the recipe).
+- **Oblivion (Fused, built):** `content.items.OblivionModule`. Legendary sword (8 · 1.6), both Traits: the Wither Rune's wither (not the vanilla effect, same as the Wither Blade) and Warden's Fang's 5% of max health. No numbers of its own (it reads `wither_blade` and `wardens_fang`). Recipe (Combat 25, no Blueprint, both Relics consumed): `BCB / WNF / NCN` = 2 beacons, 2 Legendary Cores, Wither Blade, Warden's Fang, 3 netherite blocks. Particles: dark smoke, sculk soul, rare soul (`RelicLooks.OBLIVION`).
 
 ## Blueprint and Relic sources
 - **No Blueprint from Job Levels** (issue #797). Chosen by Claude (small, can be tuned): **Kingsblade** = Trial Chambers ominous vault (1.5%, Combat 20); **Skypiercer** = Pillager Outpost chests (3%, Archery 20); **Starfall Wand** = Legendary-tier Archery Quest (2%, Archery 20).

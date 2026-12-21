@@ -21,6 +21,11 @@ final class RelicLooks {
     static final RelicParticle[] WITHER_BLADE = {
         RelicParticle.of(Particle.LARGE_SMOKE, 3), RelicParticle.rare(Particle.SOUL, 3, 0.3)
     };
+    /** Both of its parents: dark smoke, a rare soul, and the sculk soul. */
+    static final RelicParticle[] OBLIVION = {
+        RelicParticle.of(Particle.LARGE_SMOKE, 2), RelicParticle.of(Particle.SCULK_SOUL, 2),
+        RelicParticle.rare(Particle.SOUL, 3, 0.3)
+    };
     /** The Warden Pickaxe's sculk soul and sculk pop. */
     static final RelicParticle[] WARDENS_FANG = WARDEN_PICKAXE;
     static final RelicParticle[] VERDANT_HEART = {RelicParticle.of(Particle.HAPPY_VILLAGER, 2)};
