@@ -17,7 +17,7 @@ public final class QuestFeedback implements Listener {
                 .sendActionBar(Component.translatable(
                                 "rune.quest.progress",
                                 "%s: %s/%s",
-                                Component.translatable(quest.type().translationKey(), quest.type().fallbackName()),
+                                quest.name(),
                                 Component.text(event.done()),
                                 Component.text(quest.target()))
                         .color(NamedTextColor.YELLOW));
