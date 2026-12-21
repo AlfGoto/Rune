@@ -156,7 +156,8 @@ public final class KillXpListener implements Listener {
         Bukkit.getPluginManager()
                 .callEvent(JobActionEvent.kill(
                         killer, job.get(), xp, mob.getLocation(), weapon.get(), mob.getType(),
-                        !fromSpawner && repeat >= 1.0));
+                        !fromSpawner && repeat >= 1.0,
+                        KillXp.share(settings, fromSpawner, repeat)));
     }
 
     @EventHandler

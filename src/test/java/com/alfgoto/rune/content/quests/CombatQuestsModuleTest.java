@@ -47,7 +47,7 @@ class CombatQuestsModuleTest {
     }
 
     private JobActionEvent kill(EntityType mob, ItemStack weapon, boolean fullXp) {
-        return JobActionEvent.kill(player, CombatJobsModule.COMBAT, 4, new Location(world, 0, 60, 0), weapon, mob, fullXp);
+        return JobActionEvent.kill(player, CombatJobsModule.COMBAT, 4, new Location(world, 0, 60, 0), weapon, mob, fullXp, 1);
     }
 
     @Test

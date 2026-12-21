@@ -199,6 +199,7 @@ class KillXpListenerTest {
                 new Location(world, 0, 64, 0), EntityType.ZOMBIE, CreatureSpawnEvent.SpawnReason.SPAWNER);
         killWithSword(mob);
         assertEquals(1, progress.jobXp(player.getUniqueId(), combat), 1e-9);
+        assertEquals(0.25, actions.get(0).killShare(), 1e-9);
     }
 
     @Test
@@ -209,6 +210,8 @@ class KillXpListenerTest {
         assertEquals(8, before, 1e-9);
         killWithSword(zombie(2)); // third kill: 2 free kills used
         assertEquals(3, progress.jobXp(player.getUniqueId(), combat) - before, 1e-9); // 4 x 0.75
+        assertEquals(1, actions.get(0).killShare(), 1e-9);
+        assertEquals(0.75, actions.get(2).killShare(), 1e-9);
     }
 
     @Test

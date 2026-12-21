@@ -50,6 +50,9 @@ tools:
     axe-actions: 1000
     hoe-actions: 2000
     shovel-actions: 5000
+    # Weapons (sword, dagger, bow, crossbow, wand) count kills. A full kill is 1; a spawner or farm kill counts less,
+    # like its XP (combat.kill-xp). Axes are tools: they count logs.
+    weapon-kills: 300
     # Mastery stops at this share of the tool's base Capacity (0.75 = +75%, rounded down)
     max-bonus: 0.75
   # Copper Pickaxe and Copper Axe (docs/jobs/mining.md): the tool oxidizes as blocks are broken.

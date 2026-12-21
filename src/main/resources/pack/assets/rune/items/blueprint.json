@@ -38,6 +38,13 @@
           "type": "minecraft:model",
           "model": "rune:item/blueprint/horn_of_plenty"
         }
+      },
+      {
+        "when": "kingsblade",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/kingsblade"
+        }
       }
     ],
     "fallback": {
