@@ -6,6 +6,7 @@ import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.zap.ZapTargets;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -118,20 +119,24 @@ public final class WeaponCopies {
             String effectId,
             double range,
             double yawOffsetDegrees) {
-        Location turned = muzzle.clone();
-        turned.setYaw(turned.getYaw() + (float) yawOffsetDegrees);
-        Location end = laser.end(turned, range);
         WeaponCopy before = hitting;
         hitting = copy;
-        List<Mob> hits;
+        LaserShot.Beam beam;
         try {
-            hits = laser.fire(
-                    owner, muzzle, effectId, range, copy.hitDamage(), yawOffsetDegrees, ZapTargets::isTarget);
+            beam = laser.fire(
+                    owner,
+                    muzzle,
+                    effectId,
+                    range,
+                    copy.hitDamage(),
+                    yawOffsetDegrees,
+                    new ArrayList<>(),
+                    ZapTargets::isTarget);
         } finally {
             hitting = before;
         }
-        Bukkit.getPluginManager().callEvent(new CopyShotEvent(owner, copy, muzzle, null, end, hits));
-        return hits;
+        Bukkit.getPluginManager().callEvent(new CopyShotEvent(owner, copy, muzzle, null, beam.end(), beam.hits()));
+        return beam.hits();
     }
 
     /** The copy that shot {@code projectile} (its effect sources, not the owner's held item), or null. */

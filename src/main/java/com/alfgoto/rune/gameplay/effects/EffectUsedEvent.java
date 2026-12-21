@@ -25,21 +25,35 @@ public final class EffectUsedEvent extends Event {
     private final Location center;
     private final List<Block> blocks;
     private final double radius;
-    private final Location origin;
+    private final List<Location> path;
 
     public EffectUsedEvent(Player player, String effectId, Location center, List<Block> blocks, double radius) {
-        this(player, effectId, center, blocks, radius, null);
+        this(player, effectId, center, blocks, radius, List.of());
     }
 
-    /** Same, for an effect that does not start at the player ({@link #from()}): a beam shot by the Allay. */
-    public EffectUsedEvent(
-            Player player, String effectId, Location center, List<Block> blocks, double radius, Location origin) {
-        this.origin = origin == null ? null : origin.clone();
+    private EffectUsedEvent(
+            Player player,
+            String effectId,
+            Location center,
+            List<Block> blocks,
+            double radius,
+            List<Location> path) {
         this.player = player;
         this.effectId = effectId;
         this.center = center.clone();
         this.blocks = List.copyOf(blocks);
         this.radius = radius;
+        this.path = path.stream().map(Location::clone).toList();
+    }
+
+    /**
+     * An effect that follows a line (a laser beam): {@link #path()} is its points, the last one is also the
+     * {@link #center()}, and {@code length} is its {@link #radius()}.
+     */
+    public static void fireAlong(Player player, String effectId, List<Location> path, double length) {
+        Location end = path.get(path.size() - 1);
+        Bukkit.getPluginManager()
+                .callEvent(new EffectUsedEvent(player, effectId, end, List.of(), length, path));
     }
 
     /** Builds the event and calls it. */
@@ -59,17 +73,17 @@ public final class EffectUsedEvent extends Event {
         return center.clone();
     }
 
-    /** Where the effect starts (a beam): the player's eyes, unless something else fired it. */
-    public Location from() {
-        return origin == null ? player.getEyeLocation() : origin.clone();
-    }
-
     public List<Block> blocks() {
         return blocks;
     }
 
     public double radius() {
         return radius;
+    }
+
+    /** The points of a line effect, in order; empty for the other effects. */
+    public List<Location> path() {
+        return path.stream().map(Location::clone).toList();
     }
 
     public static HandlerList getHandlerList() {

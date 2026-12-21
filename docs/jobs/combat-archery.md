@@ -1,6 +1,6 @@
 # Combat and Archery — design (grilling with Alfred, 2026-12-20)
 
-Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP"), the sword-like Turret and the shared weapon copy, the 4 craftable wands, the Combat Relics Wither Blade and Warden's Fang, the Fused Oblivion, the Allay Squire and Allay Marksman.** Build map: "Map: Combat & Archery".
+Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP"), the sword-like Turret and the shared weapon copy, the 4 craftable wands, the Combat Relics Wither Blade and Warden's Fang, the Fused Oblivion, the Allay Squire and Allay Marksman, the Epic Obsidian Blade and Phantom Dagger.** Build map: "Map: Combat & Archery".
 
 ## Weapon families
 
@@ -47,7 +47,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
   - Small decisions: **Multishot = a fan** like the player's own shot (the "different mobs" rule is the bow turret's). Repeater bolts leave **10 ticks** apart (`bolt-gap-ticks`), so all three hit; the reload starts after the last. A laser uses the laser cooldown (Laser Rune) or the wand's Attack Speed; the player's Recharge does not apply.
   - Small decisions: **an Allay shot only hurts hostile mobs.** Arrows fly through everything else (player, pets, villagers, Allays); beams, fire burst and fireball skip them.
   - `CopyShotEvent` also reaches the bow turret: it now gets the Longbow's fast arrows and the Phoenix burst.
-  - Not built: Scoped Bow's zoom and glow (they are for the player's own eyes); homing beams (not built for players either).
+  - Not built: Scoped Bow's zoom and glow (they are for the player's own eyes); homing beams (the Allay already aims them at the mob).
 - **Q45. Combat Allay target:** Allay Squire and Allay Marksman go for the **hostile mob nearest to the player**.
 - **Allay Squire and Allay Marksman: Epic, no Rank** (chosen with the textures, validated by Alfred 2026-12-20).
 - **Q18/Q32. Allay Medic** ***(built)*** (player, Rare): throws **Instant Health I** at its player when not at full health. Cooldown **5 / 4 / 3 / 2 s** by Rank, Max Rank 4.
@@ -293,12 +293,18 @@ Bow
 - Active Rune: arrow rain on an area; Rank = area size. Arrows use the weapon's Runes (Multishot more arrows, Damage more damage, laser = particles instead of arrows). The edge of the area is visible with particles.
 - Rune that plants the bow or sword on the ground (turret / area damage), with the weapon's effects.
 
-## Built: Homing (arrows)
-- **Built:** the Homing Rune for **arrows** (`gameplay.weapons.Homing`, `HomingListener`; Rune in `content.runes.HomingRuneModule`). Legendary, bow-like, no Rank.
-- The Allay Marksman's arrows home too (`HomingListener.track`).
-- **Not built yet:** laser beams, sword arrows and the other weapon copies (Turret, Arrow Rain) do not bend yet.
-- **Numbers** (`config/runes.yml`, `homing`): cone 30° (full angle, 15° each side), range 80, turn **6° per tick**.
-- **How:** one tick after a shot, each arrow of the shot (Multishot copies included) picks a target; then one `Heartbeat` beat steers every flying arrow. No target = straight. If the target dies, the arrow picks a new one.
+## Built: Homing (arrows, lasers)
+- **Built:** the Homing Rune for **arrows** (`gameplay.weapons.Homing`, `HomingListener`) and **lasers** (`LaserShot`, `LaserPath`); Rune in `content.runes.HomingRuneModule`. Legendary, bow-like, no Rank.
+- The Allay Marksman's arrows home too (`HomingListener.track`). Its beams stay straight: it aims them at the mob.
+- **Not built yet:** sword arrows and the other weapon copies (Turret, Arrow Rain) do not bend yet. The ghast fireball of the Ghast Wand and Sunfire flies straight.
+- **Numbers** (`config/runes.yml`, `homing`): cone 30° (full angle, 15° each side), range 80, turn **6° per tick** (arrows).
+- **Arrows:** one tick after a shot, each arrow of the shot (Multishot copies included) picks a target; then one `Heartbeat` beat steers every flying arrow. No target = straight. If the target dies, the arrow picks a new one.
+- **Lasers** (Laser Rune bows and wands): the same target pick (`HomingTargets`), from the eyes, never further than the laser's own range.
+  - The beam **curves** from the eyes through the middle of the mob, then goes on straight. Total length = the laser's range.
+  - It hurts every mob on the curved path. A solid block still stops it.
+  - Sunfire's burst and the wand's beam end follow the curved path.
+  - Each Multishot beam (Laser Rune) picks its own mob. Multishot on a wand is not built yet.
+  - Small decision: the curve is a Bézier curve that leaves along the aim (control point at half the distance to the mob), cut in 1-block segments.
 - **Texture:** logo `logo/homing` (an arrow curving into a red target, `tools/texture-gen/v3/runes.py`).
 
 ## Built: first Combat weapons
@@ -346,4 +352,12 @@ Bow
 - **Blaze Sword:** a melee hit sets the mob on fire for **4 s** (`BlazeListener`, never shortens a longer fire). Grid `RR/WD/G `: 2 blaze rods, Bone Sword, 1 diamond, Gem Setting.
 - **Shadow Dagger:** **×2 damage from behind** through `WeaponDamage`'s type-specific damage % pipeline, so it multiplies with other damage % sources. "Behind" (small decision) = the player looks the way the mob faces, within **60°** (`behind_angle`), horizontal only. Turret and Allay Squire copy hits do not get the bonus: the damage pipeline skips copy hits. Grid `II/KD/G `: 2 ink sacs, Fang Dagger, 1 diamond, Gem Setting.
 - **Textures:** pack textures (`tempered_blade`, `blaze_sword`, `shadow_dagger`).
-- **Not built:** Obsidian Blade, Phantom Dagger.
+
+## Built: Epic Combat weapons (Obsidian Blade, Phantom Dagger)
+- **Built:** both Epic, in `content.items.EpicCombatWeaponsModule`. Recipes are Upgrades (the Runes carry over), Combat 18 / 20. Numbers: `config/traits.yml` (`obsidian_blade`, `phantom_dagger`).
+- **Obsidian Blade:** Unbreaking 95% (adds to the Unbreaking effect) and −20% Attack Speed (a negative `attack_speed` binding, 1.6 → 1.28). Grid `AWA/D D`: 2 Abyssal Plates, Tempered Blade, 2 diamond blocks.
+- **Phantom Dagger:** a kill makes the player **invisible 3 s** (`PhantomListener`). Grid `MAM/DKD`: 2 phantom membranes, Abyssal Plate, Shadow Dagger, 2 diamond blocks.
+  - Small decisions: any mob counts (also one that gives no XP). A weapon copy kill (Turret, Allay Squire, Blade Orbit) and a kill by its Wither wound count too (Q45).
+  - Invisibility is the vanilla effect: armor and the held item still show to players.
+  - "Mobs lose track": mobs within **32 blocks** (`radius`) drop the player as a target, and no mob can target them until the 3 s end. Attacking does not end it. A new kill restarts the 3 s.
+  - Look: `phantom_cloak` preset (a smoke puff and a soft sound).

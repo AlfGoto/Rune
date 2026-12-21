@@ -2,16 +2,20 @@ package com.alfgoto.rune.gameplay.weapons;
 
 import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.function.Predicate;
-import org.bukkit.Bukkit;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Allay;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.util.BoundingBox;
@@ -19,13 +23,17 @@ import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 
 /**
- * The shared laser shot (docs/jobs/combat-archery.md, Laser Rune): a straight beam from the player's eyes. It stops at
- * the first solid block or at the range, and goes through every mob on its line. The Laser Rune uses it; wands will too.
+ * The shared laser shot (docs/jobs/combat-archery.md, Laser Rune): a beam from the player's eyes. It stops at the first
+ * solid block or at the range, and goes through every mob on its line. It is straight, unless the weapon has Homing:
+ * then it bends through the hostile mob closest to its line ({@link LaserPath}). The Laser Rune and the wands use it.
  *
- * <p>The beam is drawn by the preset of {@code effectId} (Visuals): the {@link EffectUsedEvent} has the beam's end as
- * its center, the beam length as its radius, and the player's eyes are the start.
+ * <p>The beam is drawn by the preset of {@code effectId} (Visuals): the {@link EffectUsedEvent} has the beam's path,
+ * its end as its center and its length as its radius.
  */
 public final class LaserShot {
+
+    /** What one beam did: where it stopped and the mobs it hurt. */
+    public record Beam(Location end, List<Mob> hits) {}
 
     /** How far around the beam a mob can be and still be checked (a big mob's box). */
     private static final double SEARCH_MARGIN = 3;
@@ -33,47 +41,73 @@ public final class LaserShot {
     /** The beam is forgiving: every mob's box is this many blocks bigger on each side (a fatter beam). */
     static final double HIT_MARGIN = 0.4;
 
+    private final ActiveEffects effects;
+    private final HomingTargets homing;
+
+    public LaserShot(ActiveEffects effects, HomingTargets homing) {
+        this.effects = effects;
+        this.homing = homing;
+    }
+
     /**
      * Fires a beam of {@code range} blocks and hurts every mob on it for {@code damage} (already with the damage %).
      * The damage is an arrow's ({@code DamageType.ARROW}, caused by the player), so the melee % is not applied twice.
-     *
-     * @return the mobs that were hit
      */
-    public List<Mob> fire(Player player, String effectId, double range, double damage) {
-        return fire(player, effectId, range, damage, 0);
+    public Beam fire(Player player, String effectId, double range, double damage) {
+        return fire(player, effectId, range, damage, 0, new ArrayList<>());
     }
 
     /**
      * Same as {@link #fire(Player, String, double, double)} but the beam is turned {@code yawOffsetDegrees} to the side
      * of where the player looks (Laser + Multishot: one nearly parallel beam per projectile). A turned beam resets the
      * mob's hit delay first, so the beams of one click all hurt the same mob.
+     *
+     * @param claimed the Homing targets of the other beams of the click (this beam adds its own): each beam takes a
+     *     different mob when there are enough
      */
-    public List<Mob> fire(Player player, String effectId, double range, double damage, double yawOffsetDegrees) {
-        return fire(player, null, effectId, range, damage, yawOffsetDegrees, mob -> true);
+    public Beam fire(
+            Player player,
+            String effectId,
+            double range,
+            double damage,
+            double yawOffsetDegrees,
+            Collection<LivingEntity> claimed) {
+        return fire(player, null, effectId, range, damage, yawOffsetDegrees, claimed, mob -> true);
     }
 
     /**
      * The same beam from {@code from} (its direction is the aim; null = the player's eyes), still shot by the player,
-     * hurting only the mobs {@code canHit} accepts (a weapon copy: the Allay Marksman).
+     * hurting only the mobs {@code canHit} accepts (a weapon copy: the Allay Marksman). A beam with its own start is
+     * already aimed: the Homing of the held weapon never bends it.
      */
-    public List<Mob> fire(
+    public Beam fire(
             Player player,
             Location from,
             String effectId,
             double range,
             double damage,
             double yawOffsetDegrees,
+            Collection<LivingEntity> claimed,
             Predicate<? super Mob> canHit) {
         Location eye = from == null ? player.getEyeLocation() : from.clone();
         eye.setYaw(eye.getYaw() + (float) yawOffsetDegrees);
         World world = eye.getWorld();
-        Vector start = eye.toVector();
         Vector direction = eye.getDirection().normalize();
-        Vector end = end(eye, range).toVector();
-        double length = end.distance(start);
+        Vector goal = null;
+        if (from == null && Homing.active(effects.tool(player))) {
+            LivingEntity target = homing.pick(eye, direction, range, claimed);
+            if (target != null) {
+                claimed.add(target);
+                goal = target.getBoundingBox().getCenter();
+            }
+        }
+        List<Vector> path = LaserPath.stopAtBlock(
+                LaserPath.of(eye.toVector(), direction, goal, range), (start, end) -> blockHit(world, start, end));
 
+        BoundingBox area = BoundingBox.of(path.get(0), path.get(0));
+        path.forEach(area::union);
         List<Mob> mobs = new ArrayList<>(world.getNearbyEntities(
-                        BoundingBox.of(start, end).expand(SEARCH_MARGIN), entity -> entity instanceof Mob
+                        area.expand(SEARCH_MARGIN), entity -> entity instanceof Mob
                                 && !(entity instanceof Allay)
                                 && !IgnoredMobs.isIgnored(entity))
                 .stream()
@@ -82,11 +116,11 @@ public final class LaserShot {
                 .toList());
         List<BoundingBox> boxes = mobs.stream().map(Mob::getBoundingBox).toList();
         List<Mob> hit = new ArrayList<>();
-        for (int index : hitIndexes(start, direction, length, boxes)) {
+        for (int index : hitIndexes(path, boxes)) {
             hit.add(mobs.get(index));
         }
-        Bukkit.getPluginManager()
-                .callEvent(new EffectUsedEvent(player, effectId, end.toLocation(world), List.of(), length, from));
+        List<Location> points = path.stream().map(point -> point.toLocation(world)).toList();
+        EffectUsedEvent.fireAlong(player, effectId, points, LaserPath.length(path));
         DamageSource source = DamageSource.builder(DamageType.ARROW)
                 .withCausingEntity(player)
                 .withDirectEntity(player)
@@ -97,20 +131,35 @@ public final class LaserShot {
             }
             mob.damage(damage, source);
         }
-        return hit;
+        return new Beam(points.get(points.size() - 1), hit);
     }
 
-    /** Where a beam from {@code eye} stops: the first solid block it meets, else the end of the range. */
-    public Location end(Location eye, double range) {
-        World world = eye.getWorld();
-        Vector start = eye.toVector();
-        Vector direction = eye.getDirection().normalize();
-        RayTraceResult block = world.rayTraceBlocks(eye, direction, range, FluidCollisionMode.NEVER, true);
-        double length = block == null ? range : Math.min(range, block.getHitPosition().distance(start));
-        return start.add(direction.multiply(length)).toLocation(world);
+    /** Where the segment meets its first solid block, or {@code null}. */
+    private static Vector blockHit(World world, Vector from, Vector to) {
+        Vector segment = to.clone().subtract(from);
+        double length = segment.length();
+        if (length < 1e-9) {
+            return null;
+        }
+        RayTraceResult block = world.rayTraceBlocks(
+                from.toLocation(world), segment.normalize(), length, FluidCollisionMode.NEVER, true);
+        return block == null ? null : block.getHitPosition();
     }
 
-    /** The indexes of the boxes the beam crosses within {@code length} blocks (pure: used by tests). */
+    /** The indexes of the boxes the beam's path crosses, each one once (pure: used by tests). */
+    public static List<Integer> hitIndexes(List<Vector> path, List<BoundingBox> boxes) {
+        Set<Integer> hit = new TreeSet<>();
+        for (int i = 1; i < path.size(); i++) {
+            Vector segment = path.get(i).clone().subtract(path.get(i - 1));
+            double length = segment.length();
+            if (length >= 1e-9) {
+                hit.addAll(hitIndexes(path.get(i - 1), segment.normalize(), length, boxes));
+            }
+        }
+        return List.copyOf(hit);
+    }
+
+    /** The indexes of the boxes one straight segment crosses within {@code length} blocks (pure: used by tests). */
     public static List<Integer> hitIndexes(Vector start, Vector direction, double length, List<BoundingBox> boxes) {
         List<Integer> hit = new ArrayList<>();
         for (int i = 0; i < boxes.size(); i++) {
