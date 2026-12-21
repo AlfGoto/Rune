@@ -15,6 +15,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityShootBowEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
@@ -24,7 +25,9 @@ import org.bukkit.plugin.Plugin;
  * vanilla takes the arrow). A saved arrow (bow or crossbow) cannot be picked up (no free arrows). A laser shot fires no
  * arrow, so it never reaches this listener. Main hand only, like the other bow Runes.
  *
- * <p>Paper naming: on a shot, {@code setConsumeArrow} is the arrow; {@code setConsumeItem} is the bow's durability.
+ * <p>A bow's arrow is <b>given back</b>, not spared: the server takes it from the inventory before
+ * {@link EntityShootBowEvent}, and {@code setConsumeItem} / {@code setConsumeArrow} do nothing there (Paper marks both
+ * "not currently functional"). A crossbow is different: {@link EntityLoadCrossbowEvent#setConsumeItem} works.
  */
 public final class InfinityListener implements Listener {
 
@@ -59,12 +62,17 @@ public final class InfinityListener implements Listener {
         }
         if (event.getHand() != EquipmentSlot.HAND
                 || !isRuneBowLike(weapon)
-                || !event.getConsumeArrow()
-                || shooter.getGameMode() == GameMode.CREATIVE) {
+                || shooter.getGameMode() == GameMode.CREATIVE
+                // The shot used no arrow (vanilla Infinity, extra Multishot arrows): nothing to give back.
+                || arrow.getPickupStatus() == AbstractArrow.PickupStatus.CREATIVE_ONLY) {
+            return;
+        }
+        ItemStack used = event.getConsumable();
+        if (used == null || used.getType().isAir()) {
             return;
         }
         if (Infinity.saved(effects.tool(shooter), ThreadLocalRandom.current())) {
-            event.setConsumeArrow(false);
+            giveBack(shooter, used);
             arrow.setPickupStatus(AbstractArrow.PickupStatus.DISALLOWED);
         }
     }
@@ -84,6 +92,27 @@ public final class InfinityListener implements Listener {
             ItemMeta meta = crossbow.getItemMeta();
             meta.getPersistentDataContainer().set(savedKey, PersistentDataType.BYTE, (byte) 1);
             crossbow.setItemMeta(meta);
+        }
+    }
+
+    /**
+     * Puts one {@code used} arrow back: on the offhand stack if it is the same arrow (vanilla shoots that one first),
+     * else in the inventory. When the last offhand arrow was shot and the inventory is full, it goes back to the offhand.
+     */
+    static void giveBack(Player player, ItemStack used) {
+        PlayerInventory inventory = player.getInventory();
+        ItemStack arrow = used.asOne();
+        ItemStack offhand = inventory.getItemInOffHand();
+        if (offhand.isSimilar(arrow) && offhand.getAmount() < offhand.getMaxStackSize()) {
+            inventory.setItemInOffHand(offhand.asQuantity(offhand.getAmount() + 1));
+            return;
+        }
+        for (ItemStack left : inventory.addItem(arrow).values()) {
+            if (inventory.getItemInOffHand().isEmpty()) {
+                inventory.setItemInOffHand(left);
+            } else {
+                player.getWorld().dropItem(player.getLocation(), left);
+            }
         }
     }
 
