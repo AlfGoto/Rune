@@ -78,5 +78,10 @@ final class RelicLooks {
         RelicParticle.of(Particle.SOUL_FIRE_FLAME, 3), RelicParticle.rare(Particle.LARGE_SMOKE, 2, 0.3)
     };
 
+    /** Flames and a rare soul fire spark: the Phoenix Bow and the Ghast Wand together. */
+    static final RelicParticle[] SUNFIRE = {
+        RelicParticle.of(Particle.FLAME, 3), RelicParticle.rare(Particle.SOUL_FIRE_FLAME, 2, 0.3)
+    };
+
     private RelicLooks() {}
 }

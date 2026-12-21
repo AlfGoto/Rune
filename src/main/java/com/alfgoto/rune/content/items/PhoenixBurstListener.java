@@ -4,6 +4,7 @@ import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import java.util.Comparator;
 import java.util.List;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
@@ -23,7 +24,7 @@ import org.bukkit.plugin.Plugin;
 /**
  * Phoenix Bow: an arrow it shoots remembers it is a Phoenix arrow. Where it lands, every mob within the radius burns
  * (docs/jobs/combat-archery.md). Only mobs are lit: no fire block is placed, so the world never burns. Multishot
- * arrows are copies of the arrow, so they carry the mark and burst too.
+ * arrows are copies of the arrow, so they carry the mark and burst too. Sunfire is a wand: see {@code onWandShot}.
  */
 final class PhoenixBurstListener implements Listener {
 
@@ -75,6 +76,22 @@ final class PhoenixBurstListener implements Listener {
         // One burst per arrow, even if it is hit twice (a pierce).
         arrow.getPersistentDataContainer().remove(markKey);
         burst(player, event.getHitEntity() != null ? event.getHitEntity().getLocation() : arrow.getLocation());
+    }
+
+    /** A wand (Sunfire): the laser shoots no arrow, so the burst is where the beam lands. */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onWandShot(WandShotEvent event) {
+        Player player = event.player();
+        if (Stacking.total(EFFECT_ID, effects.tool(player)) <= 0) {
+            return;
+        }
+        List<Location> hits = event.hits().stream().map(Mob::getLocation).toList();
+        burst(player, landing(player.getEyeLocation(), hits, event.end()));
+    }
+
+    /** The first mob on the beam (the closest one to the eyes), else where the beam stops. Pure. */
+    static Location landing(Location eye, List<Location> hits, Location end) {
+        return hits.stream().min(Comparator.comparingDouble(eye::distanceSquared)).orElse(end);
     }
 
     /** Sets every mob within the radius of {@code at} on fire. */

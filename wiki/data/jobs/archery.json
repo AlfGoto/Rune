@@ -975,6 +975,16 @@
           "name": "Archmage Wand"
         }
       ]
+    },
+    {
+      "level": 25,
+      "unlocks": [
+        {
+          "id": "sunfire",
+          "kind": "recipe",
+          "name": "Sunfire"
+        }
+      ]
     }
   ]
 }

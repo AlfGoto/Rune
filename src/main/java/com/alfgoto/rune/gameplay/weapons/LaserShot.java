@@ -52,9 +52,8 @@ public final class LaserShot {
         World world = eye.getWorld();
         Vector start = eye.toVector();
         Vector direction = eye.getDirection().normalize();
-        RayTraceResult block = world.rayTraceBlocks(eye, direction, range, FluidCollisionMode.NEVER, true);
-        double length = block == null ? range : Math.min(range, block.getHitPosition().distance(start));
-        Vector end = start.clone().add(direction.clone().multiply(length));
+        Vector end = end(eye, range).toVector();
+        double length = end.distance(start);
 
         List<Mob> mobs = new ArrayList<>(world.getNearbyEntities(
                         BoundingBox.of(start, end).expand(SEARCH_MARGIN), entity -> entity instanceof Mob
@@ -80,6 +79,16 @@ public final class LaserShot {
             mob.damage(damage, source);
         }
         return hit;
+    }
+
+    /** Where a beam from {@code eye} stops: the first solid block it meets, else the end of the range. */
+    public Location end(Location eye, double range) {
+        World world = eye.getWorld();
+        Vector start = eye.toVector();
+        Vector direction = eye.getDirection().normalize();
+        RayTraceResult block = world.rayTraceBlocks(eye, direction, range, FluidCollisionMode.NEVER, true);
+        double length = block == null ? range : Math.min(range, block.getHitPosition().distance(start));
+        return start.add(direction.multiply(length)).toLocation(world);
     }
 
     /** The indexes of the boxes the beam crosses within {@code length} blocks (pure: used by tests). */
