@@ -37,6 +37,13 @@ class WeaponDamageTest {
     }
 
     @Test
+    void backstabIsATypeSpecificDamageSource() {
+        var sources = List.of(new Stacking.Source(WeaponDamage.BACKSTAB, 100));
+        assertEquals(20, WeaponDamage.apply(10, sources, Set.of(WeaponDamage.BACKSTAB)), 1e-9);
+        assertEquals(10, WeaponDamage.apply(10, sources, Set.of()), 1e-9);
+    }
+
+    @Test
     void noSourceKeepsTheBaseDamage() {
         assertEquals(7, WeaponDamage.apply(7, List.of()), 1e-9);
     }
