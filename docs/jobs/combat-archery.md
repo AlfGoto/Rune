@@ -92,7 +92,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
 - **Homing** (Alfred, 2026-12-20). Legendary, no Rank, **bow-like**.
   - **Every projectile of the bow bends to hit an enemy:** arrows, Multishot's extra ones, sword arrows (Sword Arrow). **A laser beam bends too.**
   - Weapon copies carry it (Q45): a bow turret, Arrow Rain and the Allay Marksman shoot homing arrows too.
-  - Claude's small decisions (can be tuned): each projectile picks the **hostile mob closest to its own flight line**, in a 30° cone ahead, up to 32 blocks, in line of sight; Multishot's projectiles pick different mobs when there are enough; no target = flies straight as usual. Turn speed is limited, so it curves (no instant turn). A laser beam curves through its target, then goes on to its full range.
+  - Claude's small decisions (can be tuned): each projectile picks the **hostile mob closest to its own flight line**, in a 30° cone ahead, up to 80 blocks (Alfred: Legendary, it can be very strong; capped at 80 for performance), in line of sight; Multishot's projectiles pick different mobs when there are enough; no target = flies straight as usual. Turn speed is limited, so it curves (no instant turn). A laser beam curves through its target, then goes on to its full range.
 - **Flying Sword** (Alfred, 2026-12-20; murim / cultivation novels: people fly standing on their sword). Legendary, **Active**, **sword-like**.
   - **Fire = creative flight**, the player **standing on a big copy of the sword**.
   - **The player is flying right away** (Alfred): no double jump needed. Claude's small decision: a small push up (about 1 block) so they lift off the ground.
@@ -129,7 +129,7 @@ Shared code first, then features. The weapon foundations (families, base stats, 
   - **Arrow damage (small decision):** flat, not vanilla's random crit roll. A shot hits for weapon damage × draw (half draw = half damage). A crossbow always shoots at full force. It is set at `EntityDamageByEntityEvent` LOW priority, so later damage Runes multiply it.
   - **The arrow remembers its damage:** `gameplay.weapons.ShotWeapon` stores the damage on the arrow itself. The weapon copy (so its Runes) is added by Turret, the first Rune that needs it (see the build note).
   - A crossbow below Uncommon uses the Uncommon bolt damage, above Epic the Epic one (no such crossbow is planned).
-  - Hidden test items: `test_bow` (Common, 2 slots, Capacity 9 so Laser + Multishot fit together), `test_crossbow` (Uncommon), `test_bow` uses the `hunters_bow` model; `test_crossbow` keeps the vanilla model until its texture is in the pack.
+  - Hidden test items: `test_bow` (Common, 2 slots, Capacity 12 so Laser + Multishot, or Homing + Multishot rank 2, fit together), `test_crossbow` (Uncommon), `test_bow` uses the `hunters_bow` model; `test_crossbow` keeps the vanilla model until its texture is in the pack.
   - The vanilla bow and crossbow are not touched (no Rune data on the arrow, vanilla damage).
 - Arrow damage (full draw) by Rarity 6 / 7 / 8 / 9 / 10. Crossbow bolts 10 / 11 / 12 (Uncommon / Rare / Epic). Wand laser 4 / 5 / 6 / 7 / 8, range 15 / 30 / 60 / 100 / 200.
 
@@ -256,6 +256,13 @@ Bow
 - Maybe some magic bows that are lasers by default, looking like mage staffs?
 - Active Rune: arrow rain on an area; Rank = area size. Arrows use the weapon's Runes (Multishot more arrows, Damage more damage, laser = particles instead of arrows). The edge of the area is visible with particles.
 - Rune that plants the bow or sword on the ground (turret / area damage), with the weapon's effects.
+
+## Built: Homing (arrows)
+- **Built:** the Homing Rune for **arrows** (`gameplay.weapons.Homing`, `HomingListener`; Rune in `content.runes.HomingRuneModule`). Legendary, bow-like, no Rank.
+- **Not built yet:** laser beams, sword arrows and weapon copies (Turret, Arrow Rain, Allay Marksman) do not bend yet.
+- **Numbers** (`config/runes.yml`, `homing`): cone 30° (full angle, 15° each side), range 80, turn **6° per tick**.
+- **How:** one tick after a shot, each arrow of the shot (Multishot copies included) picks a target; then one `Heartbeat` beat steers every flying arrow. No target = straight. If the target dies, the arrow picks a new one.
+- **Texture:** logo `logo/homing` (an arrow curving into a red target, `tools/texture-gen/v3/runes.py`).
 
 ## Built: first Combat weapons
 - **Built:** Flint Sword, Bone Sword, Flint Knife (`content.items.CombatWeaponsModule`). All Common; recipes in the same module, in the recipe book at their Combat level (2 / 3 / 2).

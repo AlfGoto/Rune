@@ -1,6 +1,8 @@
 {
   "rune.item.attack_speed": "Rune of Attack Speed",
   "rune.item.attack_speed.desc": "+{value}% weapon Attack Speed",
+  "rune.item.homing": "Homing",
+  "rune.item.homing.desc": "Arrows bend to hit an enemy",
   "rune.item.multishot": "Rune of Multishot",
   "rune.item.multishot.desc": "+{value} extra projectile(s) per shot",
   "rune.item.laser": "Rune of Laser",
