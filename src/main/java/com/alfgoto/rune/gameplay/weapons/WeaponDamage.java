@@ -11,7 +11,8 @@ import org.bukkit.util.Vector;
  * that use it are in {@link WeaponDamageListener} and {@link BowShotListener}.
  *
  * <p>A new damage % Rune adds its effect id to {@link #EFFECT_IDS}. Smite and Bane of Arthropods are in
- * {@link #AGAINST}: they multiply too, but only against their mob type (picked in {@link WeaponDamageListener}).
+ * {@link #AGAINST}: they multiply only against their mob type. Backstab is there too, but only when the attacker
+ * and target face the same way (picked in {@link WeaponDamageListener}).
  */
 public final class WeaponDamage {
 
