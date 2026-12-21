@@ -95,7 +95,7 @@ public final class QuestsExporter implements WikiExporter {
         return json;
     }
 
-    /** A name that changes with the Tier lists every value: "Kill from 20/25/30/35/40+ blocks". */
+    /** A name that changes with the Tier lists every value: "Kill from 15/20/25/30/35+ blocks". */
     private static String name(WikiContext context, QuestType type) {
         String text = context.text(type.translationKey(), type.fallbackName());
         if (type.nameValue(Rarity.COMMON) == null) {

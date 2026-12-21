@@ -100,7 +100,7 @@ public final class QuestType implements Identified {
 
     /**
      * The same Quest Type, whose translated name has one {@code %s}, filled with {@code value} of the Quest Tier
-     * (Distance: "Kill from 20+ blocks"). Show the name with {@link Quest#name()}.
+     * (Distance: "Kill from 15+ blocks"). Show the name with {@link Quest#name()}.
      */
     public QuestType namedWith(Function<Rarity, String> value) {
         return new QuestType(
