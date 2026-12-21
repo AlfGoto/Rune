@@ -68,13 +68,9 @@ public final class JobActionEvent extends Event {
         this.fullXp = fullXp;
     }
 
-    /** A kill: {@code xp} is the Job XP it gave, {@code spot} where the mob died, {@code weapon} the main-hand item. */
-    public static JobActionEvent kill(Player player, Job job, double xp, Location spot, @Nullable ItemStack weapon) {
-        return new JobActionEvent(player, job, xp, spot, weapon, null, true);
-    }
-
     /**
-     * A kill with its mob type. {@code fullXp} is false when the kill gave reduced XP (spawner mob or repeated
+     * A kill: {@code xp} is the Job XP it gave, {@code spot} where the mob died, {@code weapon} the main-hand item,
+     * {@code mob} its type. {@code fullXp} is false when the kill gave reduced XP (spawner mob or repeated
      * kills in one spot): Quests ignore those.
      */
     public static JobActionEvent kill(
