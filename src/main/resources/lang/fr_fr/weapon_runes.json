@@ -5,6 +5,8 @@
   "rune.item.homing.desc": "Les flèches se courbent pour toucher un ennemi",
   "rune.item.multishot": "Rune de Tir multiple",
   "rune.item.multishot.desc": "+{value} projectile(s) en plus par tir",
+  "rune.item.infinity": "Infinité",
+  "rune.item.infinity.desc": "{value} % de chance de garder la flèche après un tir",
   "rune.item.laser": "Rune de Laser",
   "rune.item.laser.desc": "Rayon qui traverse, {range} blocs. {delay} s d'attente",
   "rune.item.turret": "Tourelle",

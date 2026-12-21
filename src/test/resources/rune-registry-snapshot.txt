@@ -12,6 +12,7 @@ allay_leaf_clearer | RARE | fits=[AXE] | effect=allay_leaf_clearer | trigger=Tri
 allay_medic | RARE | fits=[PLAYER] | effect=allay_medic | trigger=Trigger | max=4 | active=false | r1=1.0 cost=3 seconds:5.0 value:1.0 | r2=2.0 cost=4 seconds:4.0 value:2.0 | r3=3.0 cost=5 seconds:3.0 value:3.0 | r4=4.0 cost=6 seconds:2.0 value:4.0
 allay_miner | RARE | fits=[PICKAXE] | effect=allay_miner | trigger=Trigger | max=5 | active=false | r1=1.0 cost=3 seconds:5.0 value:1.0 | r2=2.0 cost=4 seconds:4.0 value:2.0 | r3=3.0 cost=5 seconds:3.0 value:3.0 | r4=4.0 cost=6 seconds:2.0 value:4.0
 allay_prospector | RARE | fits=[PICKAXE] | effect=allay_prospector | trigger=Trigger | max=3 | active=false | r1=1.0 cost=3 radius:8.0 value:1.0 | r2=2.0 cost=4 radius:12.0 value:2.0 | r3=3.0 cost=5 radius:16.0 value:3.0
+allay_squire | EPIC | fits=[SWORD_LIKE] | effect=allay_squire | trigger=Trigger | max=1 | active=false | r1=1.0 cost=5 range:16.0 value:1.0
 protection | COMMON | fits=[HELMET, CHESTPLATE, LEGGINGS, BOOTS] | effect=protection | trigger=Trigger | max=5 | active=false | r1=4.0 cost=1 value:4.0 | r2=8.0 cost=2 value:8.0 | r3=12.0 cost=3 value:12.0 | r4=16.0 cost=4 value:16.0
 fire_protection | UNCOMMON | fits=[HELMET, CHESTPLATE, LEGGINGS, BOOTS] | effect=fire_protection | trigger=Trigger | max=5 | active=false | r1=8.0 cost=2 value:8.0 | r2=16.0 cost=3 value:16.0 | r3=24.0 cost=4 value:24.0 | r4=32.0 cost=5 value:32.0
 blast_protection | UNCOMMON | fits=[HELMET, CHESTPLATE, LEGGINGS, BOOTS] | effect=blast_protection | trigger=Trigger | max=5 | active=false | r1=8.0 cost=2 value:8.0 | r2=16.0 cost=3 value:16.0 | r3=24.0 cost=4 value:24.0 | r4=32.0 cost=5 value:32.0
@@ -50,6 +51,7 @@ great_fell | LEGENDARY | fits=[AXE] | effect=great_fell | trigger=Trigger | max=
 harvest_wave | LEGENDARY | fits=[HOE] | effect=harvest_wave | trigger=Trigger | max=3 | active=true | r1=5.0 cost=8 cd=25.0 cooldown:25.0 value:5.0 | r2=7.0 cost=9 cd=18.75 cooldown:18.75 value:7.0 | r3=9.0 cost=10 cd=12.5 cooldown:12.5 value:9.0
 respiration | UNCOMMON | fits=[HELMET] | effect=respiration | trigger=Trigger | max=3 | active=false | r1=1.0 cost=2 value:1.0 | r2=2.0 cost=3 value:2.0 | r3=3.0 cost=4 value:3.0
 aqua_affinity | UNCOMMON | fits=[HELMET] | effect=aqua_affinity | trigger=Trigger | max=1 | active=false | r1=1.0 cost=1 value:1.0
+infinity | RARE | fits=[BOW_LIKE] | effect=infinity | trigger=Trigger | max=4 | active=false | r1=25.0 cost=3 value:25.0 | r2=50.0 cost=4 value:50.0 | r3=75.0 cost=5 value:75.0 | r4=100.0 cost=6 value:100.0
 homing | LEGENDARY | fits=[BOW_LIKE] | effect=homing | trigger=Trigger | max=1 | active=false | r1=1.0 cost=8 value:1.0
 laser | EPIC | fits=[BOW_LIKE] | effect=laser | trigger=Trigger | max=4 | active=false | r1=1.0 cost=5 delay:1.0 range:15.0 value:1.0 | r2=2.0 cost=6 delay:1.0 range:30.0 value:2.0 | r3=3.0 cost=7 delay:1.0 range:60.0 value:3.0 | r4=4.0 cost=8 delay:1.0 range:200.0 value:4.0
 life_sight | UNCOMMON | fits=[PLAYER] | effect=life_sight | trigger=Trigger | max=4 | active=false | r1=8.0 cost=2 value:8.0 | r2=16.0 cost=3 value:16.0 | r3=24.0 cost=4 value:24.0 | r4=32.0 cost=5 value:32.0

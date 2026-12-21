@@ -179,6 +179,11 @@ runes:
     per-rank: 0
     max-rank: 1
     seconds: 10
+  # Infinity (bow-like weapons, Rare, passive): +per-rank % chance that a shot keeps its arrow (total clamped to 100%).
+  infinity:
+    base: 25
+    per-rank: 25
+    max-rank: 4
   # Multishot (bow-like weapons): +1 extra projectile per Rank, no Max Rank. The extra shots fan out around the base
   # shot: spread-degrees = sideways step per pair of shots, pitch-jitter-degrees = random up / down wobble.
   multishot:
@@ -250,6 +255,8 @@ runes:
     radius: 3
     recharge: 20
     place-range: 6
+    # The sword turret's clock = the sword's Attack Speed x this (0.5 = half as fast). Hits never knock back.
+    attack-speed-multiplier: 0.5
     # The ring that shows the reach: ring-particles dust particles at radius, drawn every ring-interval-ticks.
     # Colour (0-255): a warm steel red, like the sword / Combat palette.
     ring-particles: 12
@@ -274,6 +281,13 @@ runes:
     interval-seconds: 5
     interval-step-seconds: 1
     min-interval-seconds: 2
+  # Allay Squire (Allay Rune, sword-like, Epic, no Rank): the Allay hits the hostile mob nearest to you with the
+  # weapon. range = how far from you it looks for a mob (blocks). Its Attack Speed comes from the weapon.
+  allay_squire:
+    base: 1
+    per-rank: 0
+    max-rank: 1
+    range: 16
   # Veinminer: the most blocks one mining breaks (the first included). Rank 1 = base, then times ratio each
   # Rank: 8 / 16 / 32.
   veinminer:

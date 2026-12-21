@@ -31,6 +31,11 @@ public record WeaponCopy(
         return AttackSpeed.perSecond(baseAttackSpeed, Stacking.total(AttackSpeed.EFFECT, sources));
     }
 
+    /** {@link #perSecond()} times a multiplier (the Turret's slower clock); never below 0. */
+    public double perSecond(double multiplier) {
+        return perSecond() * Math.max(0, multiplier);
+    }
+
     /** The result of one tick of a copy's own attack clock: whole actions to do now, and the charge left. */
     public record Step(int actions, double charge) {}
 
