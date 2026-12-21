@@ -301,6 +301,15 @@ Bow
 - **Fang Dagger:** 15% of melee hits wither: 25% of the hit over 10 s. `FangListener` calls the Wither service (`Withering`) with its own %, so it looks and stacks like the Wither Rune. Grid `EE/KH`: 2 spider eyes, Flint Knife, Reinforced Handle.
 - **Numbers:** `config/traits.yml` (`ironbound_sword`, `fang_dagger`).
 
+## Built: first Archery weapons (Hunter's Bow, Recurve Bow, Iron Crossbow)
+- **Built:** `content.items.ArcheryWeaponsModule`. Numbers: `config/traits.yml` (`hunters_bow`, `recurve_bow`, `iron_crossbow`).
+- **Hunter's Bow** (Common, Archery 2): +10% damage (Trait binding on `damage`, multiplies with the Damage Rune) and built-in **Infinity 25%** (Trait binding on `infinity`, adds to the Infinity Rune, clamped to 100%).
+- **Recurve Bow** (Uncommon, Archery 5): +15% Attack Speed (binding on `attack_speed`) and built-in Infinity 40%.
+- **Iron Crossbow** (Uncommon, Archery 6): 500 durability, Capacity +2. No other Trait.
+- **Grids (small decision):** Hunter's Bow `.SX/SFX/.SX` (3 sticks, 3 string, 1 flint); Recurve Bow `II/BH` (2 iron ingots, Hunter's Bow, Reinforced Handle); Iron Crossbow `III/CH.` (3 iron ingots, vanilla crossbow, Reinforced Handle). The two Upgrades keep the Runes.
+- **Textures:** Hunter's Bow and Recurve Bow use their pack textures. The Iron Crossbow uses the vanilla crossbow model (placeholder) until its texture is drawn.
+- **Not built yet:** Longbow, Storm Bow, Skypiercer (their built-in Infinity 55 / 70 / 100% comes with them).
+
 ## Built: Archery Relics (Phoenix Bow, Ghast Wand)
 - **Built:** both Legendary, no recipe (`content.items.ArcheryRelicsModule`). Numbers: `config/traits.yml` (`phoenix_bow`, `ghast_wand`).
 - **Phoenix Bow:** an arrow shot from the main hand carries a mark. Where it lands (block or mob), every mob within **3 blocks** burns **4 s** (`PhoenixBurstListener`). No fire block is placed, so blocks never burn. Multishot copies carry the mark. Look (fire zone): a flame puff + sound (`phoenix_burst`), then **4 rings** (`ring_count`) grow to the full radius, **3 ticks** apart (`ring_interval_ticks`, about 0.5 s, `phoenix_ring`); while the mobs burn, a few embers rise **every 10 ticks** (`ember_interval_ticks`, `phoenix_embers`). Numbers in `traits.phoenix_bow`. Delayed steps use `runTaskLater` (a few per arrow, no repeating task).

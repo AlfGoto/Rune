@@ -1,0 +1,54 @@
+{
+  "capacity": 8,
+  "category": "standard",
+  "durability": 500,
+  "harvestTier": "iron",
+  "id": "iron_crossbow",
+  "job": "archery",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Iron Crossbow",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "crossbow",
+        "type": "vanilla"
+      },
+      {
+        "count": 3,
+        "id": "iron_ingot",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "III",
+      "CH "
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 6,
+  "toolType": "crossbow",
+  "trait": {
+    "description": "500 durability",
+    "id": "iron_crossbow",
+    "name": "Iron crossbow"
+  },
+  "unlock": {
+    "job": "archery",
+    "level": 6,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}

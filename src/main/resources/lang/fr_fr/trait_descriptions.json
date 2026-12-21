@@ -76,5 +76,8 @@
   "rune.trait.flint_sword": "+{damage}% de dégâts",
   "rune.trait.bone_sword": "+{smite}% de dégâts contre les morts-vivants",
   "rune.trait.ironbound_sword": "{durability} de durabilité",
-  "rune.trait.fang_dagger": "{chance}% des coups flétrissent : {percent}% du coup en {seconds} s"
+  "rune.trait.fang_dagger": "{chance}% des coups flétrissent : {percent}% du coup en {seconds} s",
+  "rune.trait.hunters_bow": "+{damage}% de dégâts · {infinity}% d'Infinité",
+  "rune.trait.recurve_bow": "+{speed}% de vitesse d'attaque · {infinity}% d'Infinité",
+  "rune.trait.iron_crossbow": "{durability} de durabilité"
 }
