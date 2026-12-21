@@ -202,11 +202,12 @@ Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos)
 **Done (batch 2, design ticket #822, validated on the canvas board "Daggers and Relics", 2026-12-21)**
 - Daggers (`minecraft:item/handheld`): `flint_knife`, `fang_dagger`, `shadow_dagger`, `phantom_dagger`. The Flint Knife item uses its texture (it used the `test_dagger` placeholder).
 - Combat Relics: `wither_blade`, `wardens_fang`, Fused `oblivion`. Each is animated (6-frame strip + `.png.mcmeta`, frametime 5), like every Relic.
-- The PNGs are copied from the canvas as validated. Their generator is not in `tools/texture-gen/` yet: redraw them there before changing them.
+- Archery Relics: `phoenix_bow` (+ `_pulling_0..2`, red-orange feather limbs, flame edge and string) and the `ghast_wand` animation, added with #838.
+- The dagger and Combat Relic PNGs are copied from the canvas as validated. Their generator is not in `tools/texture-gen/` yet: redraw them there before changing them.
 
 **Still to draw (same canvas)**
 - Crossbows (Iron Crossbow → Siege Crossbow, with pulling / loaded frames).
-- Archery Relics: Phoenix Bow (Ghast Wand and Sunfire are done with the wands).
+- Sunfire's animation (its still is done with the wands).
 - Job icons (sword, bow) and the Blueprints of Kingsblade, Skypiercer, Starfall Wand.
 
 ## XP (Claude's starting values, tuned with time)
@@ -267,6 +268,6 @@ Bow
 - **Ghast Wand:** a normal wand (`WandListener` fires the laser, range **100**). `GhastFireballListener` counts the laser shots per player; **every 3rd** also throws a ghast fireball (power 1, not incendiary). The explosion never breaks a block and never hurts the thrower.
 - **Loot (`config/blueprints.yml`):** Phoenix Bow = the 4 Bastion chests (1% each, Archery 25); Ghast Wand = Nether Fortress chests (`chests/nether_bridge`, 1%, Archery 25); both 2% from Legendary Archery Quests (`rune:quests/archery`).
 - **Relic particles:** `RelicLooks.PHOENIX_BOW` (embers, rare lava) and `GHAST_WAND` (soul fire, rare smoke).
-- **Textures:** Ghast Wand uses its pack texture. **Phoenix Bow is not drawn yet**: it uses the Hunter's Bow model as a placeholder.
+- **Textures:** Phoenix Bow and Ghast Wand use their pack textures, both animated like every Relic (6 frames, frametime 5). The Phoenix Bow idle texture and its 3 pulling frames are each animated (flames run along the bow); the Ghast Wand's tear glows and its tentacles sway. Validated by Alfred on the canvas board "Archery Relics", 2026-12-21. The PNGs are copied as validated; their generator is not in `tools/texture-gen/` yet.
 - **Stats:** from the Rarity tables (`tools.yml`), so the Ghast Wand shoots 2.0 per second (Legendary wand).
 - **Sunfire** (Fused) is not built.

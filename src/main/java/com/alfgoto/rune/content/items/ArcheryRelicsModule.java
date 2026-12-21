@@ -45,8 +45,7 @@ public final class ArcheryRelicsModule implements RuneModule {
 
         double radius = config.traitNumber("phoenix_bow", "radius");
         double seconds = config.traitNumber("phoenix_bow", "burn_seconds");
-        // The Phoenix Bow texture is not drawn yet: it uses the Hunter's Bow model as a placeholder.
-        items.register(RuneItem.tool("phoenix_bow", Rarity.LEGENDARY, ToolKind.BOW, "hunters_bow",
+        items.register(RuneItem.tool("phoenix_bow", Rarity.LEGENDARY, ToolKind.BOW, "phoenix_bow",
                 ToolSpec.DEFAULT.withTrait("phoenix_bow", 0, TraitBinding.always(PhoenixBurstListener.EFFECT_ID, 1))
                         .described("radius", radius)
                         .described("seconds", seconds)

@@ -248,6 +248,8 @@ Every Relic and Fused Relic has an **animated texture** and **particles while he
 | Wither Blade | A purple pulse climbs the wither line, the skull's eyes glow |
 | Warden's Fang | The soul ridge beats like the Warden's heart, the antennae answer |
 | Oblivion | Both: the pulse climbs, the eyes glow, the antennae beat |
+| Phoenix Bow | Flames run along the bow in a wave (idle and each pulling frame) |
+| Ghast Wand | The ghast tear glows and fades, the tentacles sway |
 
 **Particles.** While a Relic is in the **main hand** (not the off hand, not the inventory), a few vanilla particles spawn in front of the player, seen by nearby players.
 - One repeating task for the server (`visuals/relicparticles`), every `visuals.relic-particles.interval-ticks` (default 10). `visuals.relic-particles.enabled: false` starts no task (after `/reload` or restart).
