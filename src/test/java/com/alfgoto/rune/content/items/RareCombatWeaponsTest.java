@@ -13,8 +13,11 @@ import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
 import com.alfgoto.rune.gameplay.weapons.WeaponDamage;
+import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.text.Rarity;
 import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Zombie;
@@ -103,6 +106,30 @@ class RareCombatWeaponsTest {
         zombie.setFireTicks(0);
         hit(player, zombie, 7);
         assertTrue(zombie.getFireTicks() <= 0);
+    }
+
+    @Test
+    void weaponCopyUsesItsOwnBlazeEffectInsteadOfTheHeldItem() {
+        Player player = holding("blaze_sword");
+        WeaponCopies copies = plugin.context().get(WeaponCopies.class);
+
+        var blazeCopy = copies.copyOf(player.getInventory().getItemInMainHand(), effects.tool(player)).orElseThrow();
+        player.getInventory().setItemInMainHand(new ItemStack(Material.STICK));
+        effects.refresh(player);
+        Zombie first = (Zombie) player.getWorld().spawnEntity(player.getLocation(), EntityType.ZOMBIE);
+        first.setFireTicks(0);
+        copies.hit(blazeCopy, player, first);
+        assertEquals(80, first.getFireTicks(), "the copy keeps the Blaze Sword effect while the player holds a stick");
+
+        player.getInventory().setItemInMainHand(items.create(items.get("tempered_blade"), 1));
+        effects.refresh(player);
+        var plainCopy = copies.copyOf(player.getInventory().getItemInMainHand(), effects.tool(player)).orElseThrow();
+        player.getInventory().setItemInMainHand(items.create(items.get("blaze_sword"), 1));
+        effects.refresh(player);
+        Zombie second = (Zombie) player.getWorld().spawnEntity(player.getLocation(), EntityType.ZOMBIE);
+        second.setFireTicks(0);
+        copies.hit(plainCopy, player, second);
+        assertTrue(second.getFireTicks() <= 0, "holding the Blaze Sword does not give its effect to another copy");
     }
 
     @Test
