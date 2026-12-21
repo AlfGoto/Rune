@@ -144,6 +144,10 @@ public final class FlyingSwordModule implements RuneModule {
         this.trailInterval = Math.max(1, (int) trailConfig.getAsDouble());
         ctx.listen(new Ender());
         ctx.get(Heartbeat.class).every(1, (player, effects) -> {
+            // Common case first: nobody flying, nothing to do (one map lookup).
+            if (!flights.containsKey(player.getUniqueId()) && !noFall.contains(player.getUniqueId())) {
+                return;
+            }
             boolean holdsRune = Stacking.total(ID, effects.tool(player)) > 0;
             tick(player, holdsRune);
         });
