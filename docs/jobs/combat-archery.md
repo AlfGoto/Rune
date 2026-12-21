@@ -248,6 +248,13 @@ Bow
 - Active Rune: arrow rain on an area; Rank = area size. Arrows use the weapon's Runes (Multishot more arrows, Damage more damage, laser = particles instead of arrows). The edge of the area is visible with particles.
 - Rune that plants the bow or sword on the ground (turret / area damage), with the weapon's effects.
 
+## Built: Homing (arrows)
+- **Built:** the Homing Rune for **arrows** (`gameplay.weapons.Homing`, `HomingListener`; Rune in `content.runes.HomingRuneModule`). Legendary, bow-like, no Rank.
+- **Not built yet:** laser beams, sword arrows and weapon copies (Turret, Arrow Rain, Allay Marksman) do not bend yet.
+- **Numbers** (`config/runes.yml`, `homing`): cone 30° (full angle, 15° each side), range 32, turn **6° per tick**.
+- **How:** one tick after a shot, each arrow of the shot (Multishot copies included) picks a target; then one `Heartbeat` beat steers every flying arrow. No target = straight. If the target dies, the arrow picks a new one.
+- **Texture:** vanilla arrow placeholder logo until the design ticket #824.
+
 ## Built: first Combat weapons
 - **Built:** Flint Sword, Bone Sword, Flint Knife (`content.items.CombatWeaponsModule`). All Common; recipes in the same module, in the recipe book at their Combat level (2 / 3 / 2).
 - **Flint Sword:** durability 100, built-in Damage +10% (a Trait binding on the `damage` effect, so it multiplies with the Damage Rune). Damage 5 base, shown as 5.5 in the table.

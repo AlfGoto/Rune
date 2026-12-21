@@ -1538,6 +1538,8 @@ assets/rune/models/item/rune/arrow_rain_4.json
 assets/rune/items/arrow_rain.json
 assets/rune/models/item/rune/wither.json
 assets/rune/items/wither.json
+assets/rune/models/item/rune/homing.json
+assets/rune/items/homing.json
 assets/rune/models/item/rune/allay_squire.json
 assets/rune/items/allay_squire.json
 assets/rune/models/item/rune/allay_marksman.json
