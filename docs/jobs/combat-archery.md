@@ -256,6 +256,10 @@ Bow
 - **Numbers:** `config/traits.yml` (`flint_sword`, `bone_sword`).
 - **Grids (small decision):** Flint Sword `F/F/S` (vertical), Bone Sword `B/B/S` with bone blocks, Flint Knife `F/S`.
 - **Textures:** Flint Sword and Bone Sword use their pack textures. The Flint Knife uses the vanilla placeholder model of `test_dagger` until the dagger textures (batch 2) are drawn.
+- **Built (2):** Ironbound Sword (Combat 5) and Fang Dagger (Combat 7), both Uncommon, in `CombatWeaponsModule`. Recipes are Upgrades (the Runes carry over).
+- **Ironbound Sword:** 500 durability, Capacity +2, no other Trait. Grid `II/WH`: 2 iron ingots, Flint Sword, Reinforced Handle.
+- **Fang Dagger:** 15% of melee hits wither: 25% of the hit over 10 s. `FangListener` calls the Wither service (`Withering`) with its own %, so it looks and stacks like the Wither Rune. Grid `EE/KH`: 2 spider eyes, Flint Knife, Reinforced Handle.
+- **Numbers:** `config/traits.yml` (`ironbound_sword`, `fang_dagger`).
 
 ## Built: Archery Relics (Phoenix Bow, Ghast Wand)
 - **Built:** both Legendary, no recipe (`content.items.ArcheryRelicsModule`). Numbers: `config/traits.yml` (`phoenix_bow`, `ghast_wand`).

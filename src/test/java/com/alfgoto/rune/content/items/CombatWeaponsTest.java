@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
+import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolStats;
@@ -86,11 +87,31 @@ class CombatWeaponsTest {
     }
 
     @Test
+    void ironboundSwordAndFangDaggerAreUncommonWithTheDocumentedStats() {
+        assertEquals(Rarity.UNCOMMON, items.get("ironbound_sword").rarity());
+        assertEquals(ToolKind.SWORD, stats("ironbound_sword").kind());
+        assertEquals(500, stats("ironbound_sword").durability());
+        assertEquals(Rarity.UNCOMMON, items.get("fang_dagger").rarity());
+        assertEquals(ToolKind.DAGGER, stats("fang_dagger").kind());
+        assertEquals(10.0, damageAgainst("ironbound_sword", Set.of()), 1e-9);
+    }
+
+    @Test
+    void fangDaggerGivesItsWitherChance() {
+        Player player = server.addPlayer();
+        player.getInventory().setItemInMainHand(items.create(items.get("fang_dagger"), 1));
+        effects.refresh(player);
+        assertEquals(15.0, Stacking.total(FangListener.FANG_CHANCE, effects.tool(player)), 1e-9);
+    }
+
+    @Test
     void recipesUnlockAtTheirCombatLevels() {
         RecipeBook book = plugin.context().get(RecipeBook.class);
         assertLevel(book, "flint_sword", 2);
         assertLevel(book, "bone_sword", 3);
         assertLevel(book, "flint_knife", 2);
+        assertLevel(book, "ironbound_sword", 5);
+        assertLevel(book, "fang_dagger", 7);
     }
 
     private static void assertLevel(RecipeBook book, String id, int level) {
