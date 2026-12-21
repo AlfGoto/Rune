@@ -98,9 +98,11 @@ export default async function GearPage({ params }: Props) {
         </p>
       )}
 
-      <Section title={`Trait: ${gear.trait.name}`}>
-        <p className="mt-3 text-sm">{gear.trait.description}</p>
-      </Section>
+      {gear.trait && (
+        <Section title={`Trait: ${gear.trait.name}`}>
+          <p className="mt-3 text-sm">{gear.trait.description}</p>
+        </Section>
+      )}
 
       <Section title="How to get it">
         <HowToGet unlock={gear.unlock} category={gear.category} />

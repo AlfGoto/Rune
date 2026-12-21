@@ -155,5 +155,8 @@
   "rune.item.storm_legendary_helmet": "Casque de tempête légendaire",
   "rune.item.storm_legendary_chestplate": "Plastron de tempête légendaire",
   "rune.item.storm_legendary_leggings": "Jambières de tempête légendaires",
-  "rune.item.storm_legendary_boots": "Bottes de tempête légendaires"
+  "rune.item.storm_legendary_boots": "Bottes de tempête légendaires",
+  "rune.item.flint_sword": "Épée en silex",
+  "rune.item.bone_sword": "Épée en os",
+  "rune.item.flint_knife": "Couteau en silex"
 }

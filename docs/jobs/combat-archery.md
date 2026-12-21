@@ -205,9 +205,14 @@ Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos)
 - Rune logos: Damage, Attack Speed, Smite, Bane of Arthropods, Blade Orbit, Turret, Multishot, Laser, Arrow Rain, Wither, Allay Squire, Allay Marksman, Allay Medic (Boomerang keeps its logo).
 - Item definitions (`items/<id>.json`) for all of the above are in the pack already, even though the weapons and Runes are not built yet. Decided (Alfred, 2026-12-20): keep them. They do nothing until the item exists, and each item's ticket uses them as they are (no new item definition, no change to the exporter). Don't remove them in a review.
 
-**Still to draw (batch 2, same canvas)**
-- Daggers (Flint Knife → Phantom Dagger), crossbows (Iron Crossbow → Siege Crossbow, with pulling / loaded frames), wands (Apprentice → Starfall Wand).
-- Relics (Wither Blade, Warden's Fang, Phoenix Bow, Ghast Wand), Fused (Oblivion, Sunfire).
+**Done (batch 2, design ticket #822, validated on the canvas board "Daggers and Relics", 2026-12-21)**
+- Daggers (`minecraft:item/handheld`): `flint_knife`, `fang_dagger`, `shadow_dagger`, `phantom_dagger`. The Flint Knife item uses its texture (it used the `test_dagger` placeholder).
+- Combat Relics: `wither_blade`, `wardens_fang`, Fused `oblivion`. Each is animated (6-frame strip + `.png.mcmeta`, frametime 5), like every Relic.
+- The PNGs are copied from the canvas as validated. Their generator is not in `tools/texture-gen/` yet: redraw them there before changing them.
+
+**Still to draw (same canvas)**
+- Crossbows (Iron Crossbow → Siege Crossbow, with pulling / loaded frames).
+- Archery Relics: Phoenix Bow (Ghast Wand and Sunfire are done with the wands).
 - Job icons (sword, bow) and the Blueprints of Kingsblade, Skypiercer, Starfall Wand.
 
 ## XP (Claude's starting values, tuned with time)
@@ -248,3 +253,12 @@ Bow
 - Maybe some magic bows that are lasers by default, looking like mage staffs?
 - Active Rune: arrow rain on an area; Rank = area size. Arrows use the weapon's Runes (Multishot more arrows, Damage more damage, laser = particles instead of arrows). The edge of the area is visible with particles.
 - Rune that plants the bow or sword on the ground (turret / area damage), with the weapon's effects.
+
+## Built: first Combat weapons
+- **Built:** Flint Sword, Bone Sword, Flint Knife (`content.items.CombatWeaponsModule`). All Common; recipes in the same module, in the recipe book at their Combat level (2 / 3 / 2).
+- **Flint Sword:** durability 100, built-in Damage +10% (a Trait binding on the `damage` effect, so it multiplies with the Damage Rune). Damage 5 base, shown as 5.5 in the table.
+- **Bone Sword:** built-in Smite +20% (a Trait binding on the `smite` effect, so it multiplies with a Smite Rune; only against undead).
+- **Flint Knife:** no Trait. Dagger stats and the +10% move speed come from the dagger family.
+- **Numbers:** `config/traits.yml` (`flint_sword`, `bone_sword`).
+- **Grids (small decision):** Flint Sword `F/F/S` (vertical), Bone Sword `B/B/S` with bone blocks, Flint Knife `F/S`.
+- **Textures:** Flint Sword and Bone Sword use their pack textures. The Flint Knife uses the vanilla placeholder model of `test_dagger` until the dagger textures (batch 2) are drawn.

@@ -1,0 +1,49 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 100,
+  "harvestTier": "stone",
+  "id": "flint_sword",
+  "job": "combat",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Flint Sword",
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "flint",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "stick",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "F",
+      "F",
+      "S"
+    ]
+  },
+  "runeSlots": 1,
+  "speed": 4,
+  "toolType": "sword",
+  "trait": {
+    "description": "+10% damage",
+    "id": "flint_sword",
+    "name": "Flint sword"
+  },
+  "unlock": {
+    "job": "combat",
+    "level": 2,
+    "type": "job_level"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}
