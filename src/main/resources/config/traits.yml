@@ -6,6 +6,20 @@ traits:
     range_rare: 60
     range_epic: 100
     range_legendary: 200
+  # Phoenix Bow (Archery Relic): an arrow that lands sets mobs within radius blocks on fire for burn_seconds. No block damage.
+  phoenix_bow:
+    radius: 3
+    burn_seconds: 4
+    # Fire zone look: ring_count rings grow to radius, ring_interval_ticks apart; embers rise every ember_interval_ticks while burning.
+    ring_count: 4
+    ring_interval_ticks: 3
+    ember_interval_ticks: 10
+  # Ghast Wand (Archery Relic): laser of range blocks; every shots_per_fireball-th shot also throws a ghast fireball
+  # (explosion power fireball_power, 1 = small). Never breaks or ignites a block, never hurts the shooter.
+  ghast_wand:
+    range: 100
+    shots_per_fireball: 3
+    fireball_power: 1
   # Scythe (Epic hoe, harvests 3x3 through the Sweep effect): slower_percent = % slower, extra_durability_percent =
   # % more durability use (a negative Unbreaking), capacity_penalty = Capacity lost.
   scythe:
