@@ -30,7 +30,8 @@ import org.joml.Vector3f;
 
 /**
  * Scoped Bow (docs/jobs/combat-archery.md): while the player draws it, the view zooms and the mob they aim at glows
- * (up to the Trait's range, through walls), for that player only. The Trait effect {@code scope} is the range.
+ * (up to the Trait's range; a wall blocks the aim, but the glow shows through walls), for that player only. The Trait
+ * effect {@code scope} is the range.
  *
  * <p>Zoom (small decision): the client narrows the field of view when the movement speed is lower, so drawing adds a
  * slow layer on the movement speed ({@link AttributeLayers}). The glow is a glowing block display the size of the mob
