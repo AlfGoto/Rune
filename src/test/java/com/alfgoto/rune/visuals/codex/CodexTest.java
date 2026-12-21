@@ -162,6 +162,31 @@ class CodexTest {
     }
 
     @Test
+    void theSpotsPastTheLastJobHaveNoItemSoNoTooltip() {
+        CodexMenus menus = new CodexMenus(
+                plugin.context().get(JobRegistry.class).registry(),
+                plugin.context().get(JobProgress.class),
+                plugin.context().get(PlayerCapacity.class),
+                plugin.context().get(QuestBook.class),
+                plugin.runeConfig(),
+                plugin.context().get(PlayerLoadout.class),
+                plugin.context().get(RuneRegistry.class),
+                plugin.context().get(ItemRegistry.class),
+                j -> List.of(),
+                id -> java.util.Optional.empty());
+        JobsMenu page = (JobsMenu) menus.jobsPage(player, menus.main(player));
+
+        page.setPage(page.pageCount() - 1);
+
+        // 10 Jobs, 6 per page: the last 2 spots of page 2 are blank.
+        for (int first : new int[] {JobsMenu.CARD_SLOTS[4], JobsMenu.CARD_SLOTS[5]}) {
+            for (int slot : new int[] {first, first + 1, first + 2, first + 9, first + 10, first + 11}) {
+                assertNull(page.getInventory().getItem(slot), "slot " + slot);
+            }
+        }
+    }
+
+    @Test
     void aJobCardOpensItsPageWithFourLevelsPerPageAndBackReturnsToJobs() {
         JobRegistry jobs = plugin.context().get(JobRegistry.class);
         Job job = jobs.registry().all().iterator().next();
