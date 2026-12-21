@@ -91,6 +91,28 @@ class CombatRelicsTest {
     }
 
     @Test
+    void oblivionKeepsBothTraitsAndIsCraftedFromBothRelics() {
+        RecipeBook book = plugin.context().get(RecipeBook.class);
+        assertEquals(Rarity.LEGENDARY, items.get("oblivion").rarity());
+        assertEquals(ToolKind.SWORD, items.get("oblivion").toolSpec().orElseThrow().kind());
+        var recipe = book.find("oblivion").orElseThrow();
+        assertEquals("combat", recipe.job().id());
+        assertEquals("wither_blade", recipe.ingredients().get('W').itemId());
+        assertEquals("wardens_fang", recipe.ingredients().get('F').itemId());
+        assertTrue(server.getRecipe(book.key("oblivion")) != null);
+
+        Zombie zombie = (Zombie) player.getWorld().spawnEntity(player.getLocation(), EntityType.ZOMBIE);
+        player.getInventory().setItemInMainHand(items.create(items.get("oblivion"), 1));
+        EntityDamageByEntityEvent event =
+                new EntityDamageByEntityEvent(player, zombie, DamageCause.ENTITY_ATTACK, 4.0);
+        server.getPluginManager().callEvent(event);
+        var tool = plugin.context().get(ActiveEffects.class).tool(player);
+        assertEquals(50.0, com.alfgoto.rune.gameplay.effects.Stacking.total(Withering.WITHER, tool), 1.0E-9);
+        double max = zombie.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getValue();
+        assertEquals(4.0 + max * 0.05 * player.getAttackCooldown(), event.getDamage(), 1.0E-6);
+    }
+
+    @Test
     void aPlainWeaponHasNeitherTrait() {
         Zombie zombie = zombieHitBy("test_sword");
         assertEquals(null, zombie.getPotionEffect(PotionEffectType.WITHER));

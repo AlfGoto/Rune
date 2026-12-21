@@ -950,6 +950,46 @@
           "name": "Fang Dagger"
         }
       ]
+    },
+    {
+      "level": 11,
+      "unlocks": [
+        {
+          "id": "tempered_blade",
+          "kind": "recipe",
+          "name": "Tempered Blade"
+        }
+      ]
+    },
+    {
+      "level": 12,
+      "unlocks": [
+        {
+          "id": "blaze_sword",
+          "kind": "recipe",
+          "name": "Blaze Sword"
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "unlocks": [
+        {
+          "id": "shadow_dagger",
+          "kind": "recipe",
+          "name": "Shadow Dagger"
+        }
+      ]
+    },
+    {
+      "level": 25,
+      "unlocks": [
+        {
+          "id": "oblivion",
+          "kind": "recipe",
+          "name": "Oblivion"
+        }
+      ]
     }
   ]
 }

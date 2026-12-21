@@ -44,6 +44,7 @@
   "rune.trait.reapers_hoe": "Jusqu'à {speed} % plus vite sur {blocks} cultures/blocs de houe",
   "rune.trait.harvest_moon": "Récolte à {radius} blocs, recharge {cooldown} s",
   "rune.trait.verdant_heart": "Cultures à {radius} blocs : +1 stade toutes les {seconds} s",
+  "rune.trait.oblivion": "Flétrit. Chaque coup plein inflige {health} % de la vie max",
   "rune.trait.eden": "Récolte à {radius} blocs ({cooldown} s), pousse à {aura} blocs",
   "rune.trait.sirocco_shovel": "Jusqu'à {speed} % plus vite sur {blocks} blocs d'affilée",
   "rune.trait.tempest_axe": "Abat jusqu'à {blocks} blocs, {extra} % d'usure en plus",
@@ -77,6 +78,9 @@
   "rune.trait.bone_sword": "+{smite}% de dégâts contre les morts-vivants",
   "rune.trait.ironbound_sword": "{durability} de durabilité",
   "rune.trait.fang_dagger": "{chance}% des coups flétrissent : {percent}% du coup en {seconds} s",
+  "rune.trait.tempered_blade": "+{speed} % de vitesse d'attaque",
+  "rune.trait.blaze_sword": "Enflamme la cible pendant {seconds} s",
+  "rune.trait.shadow_dagger": "Dégâts x{multiplier} dans le dos",
   "rune.trait.hunters_bow": "+{damage}% de dégâts · {infinity}% d'Infinité",
   "rune.trait.recurve_bow": "+{speed}% de vitesse d'attaque · {infinity}% d'Infinité",
   "rune.trait.iron_crossbow": "{durability} de durabilité"

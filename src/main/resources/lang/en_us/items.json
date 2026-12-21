@@ -85,6 +85,7 @@
   "rune.item.harvest_moon": "Harvest Moon",
   "rune.item.verdant_heart": "Verdant Heart",
   "rune.item.eden": "Eden",
+  "rune.item.oblivion": "Oblivion",
   "rune.item.sirocco_shovel": "Sirocco Shovel",
   "rune.item.tempest_axe": "Tempest Axe",
   "rune.item.heartwood_axe": "Heartwood Axe",
@@ -162,6 +163,9 @@
   "rune.item.flint_knife": "Flint Knife",
   "rune.item.ironbound_sword": "Ironbound Sword",
   "rune.item.fang_dagger": "Fang Dagger",
+  "rune.item.tempered_blade": "Tempered Blade",
+  "rune.item.blaze_sword": "Blaze Sword",
+  "rune.item.shadow_dagger": "Shadow Dagger",
   "rune.item.hunters_bow": "Hunter's Bow",
   "rune.item.recurve_bow": "Recurve Bow",
   "rune.item.iron_crossbow": "Iron Crossbow"

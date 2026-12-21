@@ -38,6 +38,10 @@ public final class CombatXpModule implements RuneModule {
                 ctx.get(JobRegistry.class),
                 ctx.get(JobProgress.class),
                 copies::hittingWeapon,
-                ctx.get(Withering.class)::hurtingWeapon));
+                ctx.get(Withering.class)::hurtingWeapon,
+                arrow -> {
+                    var copy = copies.copyOfArrow(arrow);
+                    return copy == null ? null : copy.weapon();
+                }));
     }
 }

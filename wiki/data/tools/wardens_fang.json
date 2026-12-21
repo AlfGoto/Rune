@@ -39,5 +39,10 @@
     "type": "found"
   },
   "upgradesFrom": [],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "oblivion",
+      "name": "Oblivion"
+    }
+  ]
 }

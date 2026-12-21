@@ -8,6 +8,7 @@ import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import java.util.Optional;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.function.ToDoubleFunction;
@@ -56,6 +57,7 @@ public final class KillXpListener implements Listener {
     private final NamespacedKey spawnerKey;
     private final Supplier<ItemStack> copyWeapon;
     private final Supplier<ItemStack> woundWeapon;
+    private final Function<Entity, ItemStack> arrowCopyWeapon;
 
     public KillXpListener(
             Plugin plugin,
@@ -80,6 +82,21 @@ public final class KillXpListener implements Listener {
             JobProgress progress,
             Supplier<ItemStack> copyWeapon,
             Supplier<ItemStack> woundWeapon) {
+        this(plugin, settings, dangerAt, swordLike, jobs, progress, copyWeapon, woundWeapon, arrow -> null);
+    }
+
+    /** {@code arrowCopyWeapon} gives the weapon of the copy that shot an arrow (a bow Turret), or null. */
+    public KillXpListener(
+            Plugin plugin,
+            KillXpSettings settings,
+            ToDoubleFunction<Location> dangerAt,
+            Predicate<ItemStack> swordLike,
+            JobRegistry jobs,
+            JobProgress progress,
+            Supplier<ItemStack> copyWeapon,
+            Supplier<ItemStack> woundWeapon,
+            Function<Entity, ItemStack> arrowCopyWeapon) {
+        this.arrowCopyWeapon = arrowCopyWeapon;
         this.copyWeapon = copyWeapon;
         this.woundWeapon = woundWeapon;
         this.settings = settings;
@@ -137,7 +154,9 @@ public final class KillXpListener implements Listener {
         double xp = KillXp.xp(settings, mob.getType(), level, fromSpawner, repeat);
         progress.addJobXp(killer.getUniqueId(), job.get(), xp);
         Bukkit.getPluginManager()
-                .callEvent(JobActionEvent.kill(killer, job.get(), xp, mob.getLocation(), weapon.get()));
+                .callEvent(JobActionEvent.kill(
+                        killer, job.get(), xp, mob.getLocation(), weapon.get(), mob.getType(),
+                        !fromSpawner && repeat >= 1.0));
     }
 
     @EventHandler
@@ -157,7 +176,10 @@ public final class KillXpListener implements Listener {
             if (!killer.equals(arrow.getShooter())) {
                 return Optional.empty();
             }
-            ItemStack bow = arrow.getWeapon();
+            ItemStack bow = arrowCopyWeapon.apply(arrow);
+            if (bow == null) {
+                bow = arrow.getWeapon();
+            }
             return Optional.of(bow != null ? bow : held);
         }
         if (damager.equals(killer) && isLaser(hit, killer) && !held.getType().isAir()) {

@@ -87,7 +87,7 @@ public final class QuestTracker implements Listener {
             int slot = entry.getKey();
             Quest quest = entry.getValue();
             QuestType type = quest.type();
-            if (!type.job().equals(event.job()) || type.action() != action || !type.objective().counts(event)) {
+            if (!type.job().equals(event.job()) || type.action() != action || !type.objective().counts(event, quest.tier())) {
                 continue;
             }
             if (type.distinct() != null) {
@@ -125,7 +125,7 @@ public final class QuestTracker implements Listener {
                         "rune.quest.complete",
                         "Quest complete: %s - %s (%s)",
                         Component.translatable(job.translationKey(), job.fallbackName()),
-                        Component.translatable(quest.type().translationKey(), quest.type().fallbackName()),
+                        quest.name(),
                         Text.rarityName(quest.tier()))
                 .color(NamedTextColor.GOLD));
         player.sendMessage(Component.translatable(

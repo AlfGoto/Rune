@@ -69,8 +69,16 @@
       "name": "Horn of Plenty"
     },
     {
+      "id": "oblivion",
+      "name": "Oblivion"
+    },
+    {
       "id": "rift",
       "name": "Rift"
+    },
+    {
+      "id": "sunfire",
+      "name": "Sunfire"
     },
     {
       "id": "telluric_spade",

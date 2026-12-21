@@ -109,7 +109,7 @@ public final class QuestSubcommand implements Subcommand {
                 fallback,
                 Component.text(slot),
                 Component.translatable(quest.type().job().translationKey(), quest.type().job().fallbackName()),
-                Component.translatable(quest.type().translationKey(), quest.type().fallbackName()),
+                quest.name(),
                 Text.rarityName(quest.tier()),
                 Component.text(quest.target()));
     }
