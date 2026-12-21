@@ -15,6 +15,7 @@ import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponDamage;
 import com.alfgoto.rune.text.Rarity;
+import io.papermc.paper.datacomponent.DataComponentTypes;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.EntityType;
@@ -88,10 +89,13 @@ class RareCombatWeaponsTest {
     @Test
     void temperedBladeShowsItsEffectiveSpeedInTheVanillaAttributeTooltip() {
         ItemStack blade = items.create(items.get("tempered_blade"), 1);
-        var modifiers = blade.getItemMeta().getAttributeModifiers(Attribute.ATTACK_SPEED);
-        assertTrue(modifiers != null && !modifiers.isEmpty());
-        assertEquals(-2.16, modifiers.iterator().next().getAmount(), 1e-9,
-                "base attack speed 4 minus 2.16 gives the displayed 1.84");
+        double amount = blade.getData(DataComponentTypes.ATTRIBUTE_MODIFIERS).modifiers().stream()
+                .filter(entry -> entry.attribute() == Attribute.ATTACK_SPEED)
+                .findFirst()
+                .orElseThrow()
+                .modifier()
+                .getAmount();
+        assertEquals(-2.16, amount, 1e-9, "base attack speed 4 minus 2.16 gives the displayed 1.84");
     }
 
     @Test

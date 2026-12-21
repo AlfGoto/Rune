@@ -1,6 +1,5 @@
 package com.alfgoto.rune.gameplay.weapons;
 
-import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ToolKind;
@@ -10,48 +9,40 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import org.bukkit.attribute.Attribute;
-import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.plugin.Plugin;
+import org.bukkit.inventory.EquipmentSlot;
 
 /**
  * The shared Attack Speed model (docs/jobs/combat-archery.md, Q5 / Q26 / Q27).
  *
  * <p>Every weapon has a base in full-power actions per second (see {@link ToolStats#attackSpeed()}). The
- * {@code attack_speed} effect is a %, and it multiplies that base: 1 x +40% = 1.4. Here it is applied to the weapon
- * in the main hand:
+ * {@code attack_speed} effect is a %, and it multiplies that base: 1 x +40% = 1.4. The total of a weapon is in
+ * {@link WeaponStats}. How it reaches the game:
  *
  * <ul>
- *   <li>sword-like (sword, dagger, axe): one {@link AttributeLayers} layer on the vanilla attack speed, so the attack
- *       cooldown refills faster;
- *   <li>bow and crossbow: while the player draws or reloads, the use timer runs {@code multiplier} times faster, so the
+ *   <li>sword-like (sword, dagger, axe): the vanilla attack speed attribute of the item itself
+ *       ({@link WeaponAttributes}). Nothing is added on the player, or it would count twice;
+ *   <li>bow and crossbow: (here) while the player draws or reloads, the use timer runs {@code multiplier} times faster, so the
  *       full draw and the reload come sooner.
  * </ul>
  *
- * Other features that act on their own clock (Turret, Allay, Laser cooldown) read {@link #multiplier(double)} on the
- * weapon's {@code attack_speed} total.
+ * Other features that act on their own clock (Turret, Allay, Laser cooldown) read
+ * {@link WeaponStats#attackSpeed()}.
  */
 public final class AttackSpeed implements Listener {
 
     /** The effect id of the Attack Speed Rune. */
     public static final String EFFECT = "attack_speed";
 
-    static final String LAYER = "attack_speed";
-
-    private final Plugin plugin;
     private final ItemRegistry items;
-    private final AttributeLayers layers;
     /** Extra use ticks owed to each player drawing a bow-like weapon (the fraction that did not fill a tick yet). */
     private final Map<UUID, Double> owed = new ConcurrentHashMap<>();
 
-    public AttackSpeed(Plugin plugin, ItemRegistry items) {
-        this.plugin = plugin;
+    public AttackSpeed(ItemRegistry items) {
         this.items = items;
-        this.layers = new AttributeLayers(plugin);
     }
 
     /** The multiplier of a base for a total of {@code percent} (40 gives 1.4). Never below 0. */
@@ -74,27 +65,14 @@ public final class AttackSpeed implements Listener {
         return new double[] {whole, total - whole};
     }
 
-    /** One beat (every tick): applies the Attack Speed of the weapon in the main hand. */
+    /** One beat (every tick): speeds up the draw or reload of the bow-like weapon in the main hand. */
     public void tick(Player player, ActiveEffects effects) {
         Optional<ToolKind> kind = items.of(player.getInventory().getItemInMainHand())
                 .flatMap(items::toolStats)
                 .map(ToolStats::kind);
-        double percent = kind.isPresent() ? Stacking.total(EFFECT, effects.tool(player)) : 0;
-        boolean melee = kind.filter(AttackSpeed::isMelee).isPresent();
-        if (melee) {
-            layers.set(
-                    player,
-                    Attribute.ATTACK_SPEED,
-                    LAYER,
-                    percent / 100,
-                    AttributeModifier.Operation.MULTIPLY_SCALAR_1);
-        } else {
-            layers.clear(player, Attribute.ATTACK_SPEED, LAYER);
-        }
-        if (kind.filter(ToolKind::isBowLike).isPresent()
-                && percent > 0
-                && player.isHandRaised()
-                && player.getActiveItemHand() == org.bukkit.inventory.EquipmentSlot.HAND) {
+        boolean bowLike = kind.filter(ToolKind::isBowLike).isPresent();
+        double percent = bowLike ? Stacking.total(EFFECT, effects.tool(player)) : 0;
+        if (percent > 0 && player.isHandRaised() && player.getActiveItemHand() == EquipmentSlot.HAND) {
             speedUpUse(player, multiplier(percent));
         } else {
             owed.remove(player.getUniqueId());
@@ -115,15 +93,8 @@ public final class AttackSpeed implements Listener {
         }
     }
 
-    private static boolean isMelee(ToolKind kind) {
-        return kind == ToolKind.SWORD || kind == ToolKind.DAGGER || kind == ToolKind.AXE;
-    }
-
-    /** Removes every layer (on shutdown). */
+    /** Forgets every draw in progress (on shutdown). */
     public void clear() {
-        for (Player player : plugin.getServer().getOnlinePlayers()) {
-            layers.clear(player, Attribute.ATTACK_SPEED, LAYER);
-        }
         owed.clear();
     }
 }

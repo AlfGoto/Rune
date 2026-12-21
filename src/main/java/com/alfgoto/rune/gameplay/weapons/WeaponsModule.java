@@ -9,6 +9,8 @@ import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
+import com.alfgoto.rune.gameplay.runes.RunesModule;
+import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 
@@ -24,12 +26,15 @@ public final class WeaponsModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, HeartbeatModule.class, ActiveEffectsModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, HeartbeatModule.class, ActiveEffectsModule.class);
     }
 
     @Override
     public void enable(RuneContext ctx) {
         ItemRegistry items = ctx.get(ItemRegistry.class);
+        WeaponAttributes attributes = new WeaponAttributes(items, ctx.get(ToolLoadout.class));
+        items.addRedrawer(attributes);
+        ctx.listen(attributes);
         ShotWeapon shots = ctx.provide(ShotWeapon.class, new ShotWeapon(ctx.plugin()));
         ActiveEffects effects = ctx.get(ActiveEffects.class);
         ctx.provide(LaserShot.class, new LaserShot());
@@ -45,7 +50,7 @@ public final class WeaponsModule implements RuneModule {
         dagger = new DaggerSpeed(ctx.plugin(), items, ctx.config().tools());
         Heartbeat heartbeat = ctx.get(Heartbeat.class);
         heartbeat.every(PERIOD_TICKS, (player, active) -> dagger.tick(player));
-        attackSpeed = ctx.provide(AttackSpeed.class, new AttackSpeed(ctx.plugin(), items));
+        attackSpeed = ctx.provide(AttackSpeed.class, new AttackSpeed(items));
         ctx.listen(attackSpeed);
         heartbeat.every(1, attackSpeed::tick);
     }

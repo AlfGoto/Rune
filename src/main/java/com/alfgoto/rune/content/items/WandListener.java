@@ -8,9 +8,8 @@ import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
-import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
 import com.alfgoto.rune.gameplay.weapons.LaserShot;
-import com.alfgoto.rune.gameplay.weapons.WeaponDamage;
+import com.alfgoto.rune.gameplay.weapons.WeaponStats;
 import java.util.Optional;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -74,10 +73,9 @@ final class WandListener implements Listener {
         if (range <= 0 || cooldowns.blocked(player, key, weapon)) {
             return;
         }
-        double base = 1 / Math.max(0.01, stats.get().attackSpeed());
-        cooldowns.start(player, key, LaserShot.cooldownSeconds(base, Stacking.total(AttackSpeed.EFFECT, sources)));
-        double damage = WeaponDamage.apply(stats.get().damage(), sources);
-        laser.fire(player, WandsModule.lookId(item.get().rarity()), range, damage);
+        WeaponStats total = WeaponStats.of(stats.get(), sources);
+        cooldowns.start(player, key, 1 / Math.max(0.01, total.attackSpeed()));
+        laser.fire(player, WandsModule.lookId(item.get().rarity()), range, total.damage());
         useDurability(weapon);
     }
 
