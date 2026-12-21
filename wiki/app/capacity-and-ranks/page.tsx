@@ -58,8 +58,8 @@ export default function CapacityPage() {
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
           A Rune Tool or Rune Armor piece gets its Capacity from its Rarity. Its Trait can raise or lower it. A Rune
           Tool also earns <span className="font-medium text-foreground">Mastery</span>: +1 Capacity for every{" "}
-          {cap.pickaxeMasteryActions} ores mined with a pickaxe, or {cap.axeMasteryActions} logs cut with an axe, up to the
-          maximum below. Rune Armor has no Mastery.
+          {cap.pickaxeMasteryActions} ores mined with a pickaxe, {cap.axeMasteryActions} logs cut with an axe, or{" "}
+          {cap.weaponMasteryKills} kills with a weapon, up to the maximum below. Rune Armor has no Mastery.
         </p>
         <table className="mt-4 text-sm">
           <thead>

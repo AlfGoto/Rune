@@ -250,6 +250,7 @@ export type CapacityData = {
   player: { base: number; max: number; perAccountLevel: number };
   rarities: { id: string; masteryMaxBonus: number; runeCostRank1: number; toolCapacity: number }[];
   runeCostPerRank: number;
+  weaponMasteryKills: number;
 };
 
 export function getCapacity(): CapacityData {

@@ -60,6 +60,7 @@ final class EffectPresets {
         presets.put("allay_medic", EffectPresets::allayMedic);
         presets.put("wither", EffectPresets::wither);
         presets.put("phantom_cloak", EffectPresets::phantomCloak);
+        presets.put("execute", EffectPresets::execute);
         presets.put("flying_sword", EffectPresets::flyingSword);
         presets.put("flying_sword_trail", EffectPresets::flyingSwordTrail);
         presets.put("flying_sword_hum", EffectPresets::flyingSwordHum);
@@ -100,6 +101,13 @@ final class EffectPresets {
         Location at = event.center();
         at.getWorld().playSound(at, Sound.ENTITY_ILLUSIONER_MIRROR_MOVE, 0.7f, 1.4f);
         at.getWorld().spawnParticle(Particle.LARGE_SMOKE, at, 14, 0.3, 0.6, 0.3, 0.02);
+    }
+
+    /** Kingsblade on a weak mob: a heavy blow, red dust and a low chime. */
+    private static void execute(EffectUsedEvent event) {
+        Location at = event.center();
+        at.getWorld().playSound(at, Sound.ENTITY_PLAYER_ATTACK_CRIT, 1.0f, 0.6f);
+        at.getWorld().spawnParticle(Particle.DUST, at, 16, 0.3, 0.5, 0.3, new Particle.DustOptions(Color.RED, 1.3f));
     }
 
     /** Thorns: a small spray of sparks on the attacker. The hit sound is played by the Rune code. */

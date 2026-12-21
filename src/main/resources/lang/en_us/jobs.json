@@ -23,8 +23,6 @@
   "rune.job.fishing": "Fishing",
   "rune.job.combat": "Combat",
   "rune.job.archery": "Archery",
-  "rune.job.smithing": "Smithing",
   "rune.job.alchemy": "Alchemy",
-  "rune.job.adventuring": "Adventuring",
-  "rune.job.runesmithing": "Runesmithing"
+  "rune.job.agility": "Agility"
 }

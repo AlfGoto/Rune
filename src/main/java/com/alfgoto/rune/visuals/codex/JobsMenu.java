@@ -28,7 +28,8 @@ import org.bukkit.inventory.ItemStack;
 
 /**
  * The Jobs page of the Rune Codex: the Account Level banner, then one card per Job (icon, level, XP bar,
- * name), 6 per page. Every planned Job has a card: the ones not playable yet are grey and locked. Layout
+ * name), 6 per page. Every planned Job has a card: the ones not playable yet are grey and locked, and the
+ * spots past the last Job are the same grey card with nothing on it. Layout
  * positions match {@code tools/texture-gen/v3/menus.py} ("Jobs: job cards").
  */
 final class JobsMenu extends Menu {
@@ -117,16 +118,14 @@ final class JobsMenu extends Menu {
         int from = page * CARD_SLOTS.length;
         for (int k = 0; k < CARD_SLOTS.length; k++) {
             int first = CARD_SLOTS[k];
-            if (from + k >= cards.size()) {
-                set(first, Button.withModel(Button.EMPTY,
-                        Text.translatable("rune.menu.jobs.soon", "Coming soon").color(NamedTextColor.GRAY),
-                        List.of(), p -> {}));
-                continue;
-            }
-            Card card = cards.get(from + k);
             int x0 = 7 + 18 * (first % 9);
             int y0 = 17 + 18 * (first / 9);
             boolean top = k < 3;
+            if (from + k >= cards.size()) {
+                canvas.image(lockedImage(top), x0); // a blank card: no name, no item, no tooltip
+                continue;
+            }
+            Card card = cards.get(from + k);
             if (card.job() == null) {
                 lockedCard(canvas, text, card.id(), first, x0, y0, top);
             } else {
@@ -173,13 +172,17 @@ final class JobsMenu extends Menu {
     private void lockedCard(MenuCanvas canvas, MenuStrings text, String jobId, int first, int x0, int y0, boolean top) {
         String key = Text.key("job", jobId);
         String fallback = Character.toUpperCase(jobId.charAt(0)) + jobId.substring(1);
-        canvas.image(top ? MenuImage.JOB_CARD_TOP_LOCKED : MenuImage.JOB_CARD_BOTTOM_LOCKED, x0)
+        canvas.image(lockedImage(top), x0)
                 .text(x0 + 3, y0 + 23, text.get(key, fallback), LOCKED, MenuFont.SHADOW, Align.LEFT, 49);
         Component name = CodexMenus.plain(Component.translatable(key, fallback).color(NamedTextColor.GRAY));
         List<Component> lore = List.of(CodexMenus.plain(
                 Text.translatable("rune.menu.jobs.locked", "Not playable yet").color(NamedTextColor.DARK_GRAY)));
         fill(first, Button.withModel(new NamespacedKey("rune", "menu_locked_" + jobId), name, lore, p -> {}),
                 Button.invisible(name, lore, p -> {}));
+    }
+
+    private static MenuImage lockedImage(boolean top) {
+        return top ? MenuImage.JOB_CARD_TOP_LOCKED : MenuImage.JOB_CARD_BOTTOM_LOCKED;
     }
 
     /** {@code icon} in the card's top-left slot, {@code rest} on its 5 other slots. */

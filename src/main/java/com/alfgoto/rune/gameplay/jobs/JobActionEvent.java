@@ -25,6 +25,7 @@ public final class JobActionEvent extends Event {
     private final @Nullable Location spot;
     private final @Nullable EntityType mob;
     private final boolean fullXp;
+    private final double killShare;
 
     public JobActionEvent(Player player, Job job) {
         this(player, job, 0, (Block) null, null);
@@ -48,6 +49,7 @@ public final class JobActionEvent extends Event {
         this.spot = null;
         this.mob = null;
         this.fullXp = true;
+        this.killShare = 0;
     }
 
     private JobActionEvent(
@@ -57,7 +59,8 @@ public final class JobActionEvent extends Event {
             Location spot,
             @Nullable ItemStack tool,
             @Nullable EntityType mob,
-            boolean fullXp) {
+            boolean fullXp,
+            double killShare) {
         this.player = player;
         this.job = job;
         this.xp = xp;
@@ -66,12 +69,14 @@ public final class JobActionEvent extends Event {
         this.spot = spot;
         this.mob = mob;
         this.fullXp = fullXp;
+        this.killShare = killShare;
     }
 
     /**
      * A kill: {@code xp} is the Job XP it gave, {@code spot} where the mob died, {@code weapon} the main-hand item,
      * {@code mob} its type. {@code fullXp} is false when the kill gave reduced XP (spawner mob or repeated
-     * kills in one spot): Quests ignore those.
+     * kills in one spot): Quests ignore those. {@code killShare} is how much of a full kill it is (1 = full, less for
+     * spawner and repeated kills, whatever the mob): weapon Mastery counts it.
      */
     public static JobActionEvent kill(
             Player player,
@@ -80,8 +85,9 @@ public final class JobActionEvent extends Event {
             Location spot,
             @Nullable ItemStack weapon,
             @Nullable EntityType mob,
-            boolean fullXp) {
-        return new JobActionEvent(player, job, xp, spot, weapon, mob, fullXp);
+            boolean fullXp,
+            double killShare) {
+        return new JobActionEvent(player, job, xp, spot, weapon, mob, fullXp, killShare);
     }
 
     /** The type of the mob that was killed, or null when the action is not a kill. */
@@ -92,6 +98,11 @@ public final class JobActionEvent extends Event {
     /** False when the kill gave reduced XP (spawner or repeat). Always true for other actions. */
     public boolean fullXp() {
         return fullXp;
+    }
+
+    /** The share of a full kill (see {@link #kill}); 0 when the action is not a kill. */
+    public double killShare() {
+        return killShare;
     }
 
     /** Job XP the action gave (0 when unknown). */
