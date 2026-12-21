@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.foundations.config.StructureLootConfig;
+import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ToolKind;
@@ -22,6 +23,7 @@ class ArcheryRelicsTest {
 
     private ItemRegistry items;
     private ToolLoadout loadout;
+    private RecipeBook book;
 
     @BeforeEach
     void setUp() {
@@ -29,6 +31,7 @@ class ArcheryRelicsTest {
         RunePlugin plugin = MockBukkit.load(RunePlugin.class);
         items = plugin.context().get(ItemRegistry.class);
         loadout = plugin.context().get(ToolLoadout.class);
+        book = plugin.context().get(RecipeBook.class);
     }
 
     @AfterEach
@@ -67,6 +70,27 @@ class ArcheryRelicsTest {
         assertTrue(GhastFireballListener.isFireballShot(3, 3));
         assertTrue(GhastFireballListener.isFireballShot(6, 3));
         assertFalse(GhastFireballListener.isFireballShot(3, 0));
+    }
+
+    @Test
+    void sunfireIsALegendaryBowWithBothTraits() {
+        assertEquals(Rarity.LEGENDARY, items.get("sunfire").rarity());
+        assertEquals(ToolKind.BOW, items.toolStats(items.get("sunfire")).orElseThrow().kind());
+        assertEquals(1, total("sunfire", PhoenixBurstListener.EFFECT_ID));
+        assertEquals(3, total("sunfire", GhastFireballListener.BOW_EFFECT_ID));
+    }
+
+    @Test
+    void sunfireRecipeFusesBothRelicsWithTwoCores() {
+        var recipe = book.find("sunfire").orElseThrow();
+        assertEquals("sunfire", recipe.result());
+        assertEquals(25, recipe.level());
+        assertEquals("archery", recipe.job().id());
+        String cells = String.join("", recipe.shape());
+        assertEquals(2, cells.chars().filter(c -> c == 'C').count());
+        assertEquals(2, cells.chars().filter(c -> c == 'N').count());
+        assertEquals(2, cells.chars().filter(c -> c == 'B').count());
+        assertEquals(5, recipe.ingredients().size());
     }
 
     @Test

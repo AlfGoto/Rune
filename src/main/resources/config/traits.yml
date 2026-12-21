@@ -20,6 +20,10 @@ traits:
     range: 100
     shots_per_fireball: 3
     fireball_power: 1
+  # Sunfire (Fused Archery Relic): keeps the Phoenix Bow burst (phoenix_bow numbers); every shots_per_fireball-th arrow
+  # also throws a ghast fireball (ghast_wand fireball_power).
+  sunfire:
+    shots_per_fireball: 3
   # Scythe (Epic hoe, harvests 3x3 through the Sweep effect): slower_percent = % slower, extra_durability_percent =
   # % more durability use (a negative Unbreaking), capacity_penalty = Capacity lost.
   scythe:
