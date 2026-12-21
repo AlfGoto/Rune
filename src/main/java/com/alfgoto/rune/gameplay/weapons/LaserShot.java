@@ -8,6 +8,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.function.Predicate;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -71,12 +72,29 @@ public final class LaserShot {
             double damage,
             double yawOffsetDegrees,
             Collection<LivingEntity> claimed) {
-        Location eye = player.getEyeLocation();
+        return fire(player, null, effectId, range, damage, yawOffsetDegrees, claimed, mob -> true);
+    }
+
+    /**
+     * The same beam from {@code from} (its direction is the aim; null = the player's eyes), still shot by the player,
+     * hurting only the mobs {@code canHit} accepts (a weapon copy: the Allay Marksman). A beam with its own start is
+     * already aimed: the Homing of the held weapon never bends it.
+     */
+    public Beam fire(
+            Player player,
+            Location from,
+            String effectId,
+            double range,
+            double damage,
+            double yawOffsetDegrees,
+            Collection<LivingEntity> claimed,
+            Predicate<? super Mob> canHit) {
+        Location eye = from == null ? player.getEyeLocation() : from.clone();
         eye.setYaw(eye.getYaw() + (float) yawOffsetDegrees);
         World world = eye.getWorld();
         Vector direction = eye.getDirection().normalize();
         Vector goal = null;
-        if (Homing.active(effects.tool(player))) {
+        if (from == null && Homing.active(effects.tool(player))) {
             LivingEntity target = homing.pick(eye, direction, range, claimed);
             if (target != null) {
                 claimed.add(target);
@@ -84,7 +102,7 @@ public final class LaserShot {
             }
         }
         List<Vector> path = LaserPath.stopAtBlock(
-                LaserPath.of(eye.toVector(), direction, goal, range), (from, to) -> blockHit(world, from, to));
+                LaserPath.of(eye.toVector(), direction, goal, range), (start, end) -> blockHit(world, start, end));
 
         BoundingBox area = BoundingBox.of(path.get(0), path.get(0));
         path.forEach(area::union);
@@ -94,6 +112,7 @@ public final class LaserShot {
                                 && !IgnoredMobs.isIgnored(entity))
                 .stream()
                 .map(entity -> (Mob) entity)
+                .filter(canHit)
                 .toList());
         List<BoundingBox> boxes = mobs.stream().map(Mob::getBoundingBox).toList();
         List<Mob> hit = new ArrayList<>();

@@ -57,6 +57,7 @@ final class EffectPresets {
         presets.put("allay_prospector", EffectPresets::allayProspector);
         presets.put("allay_guardian", EffectPresets::allayGuardian);
         presets.put("allay_medic", EffectPresets::allayMedic);
+        presets.put("allay_marksman", EffectPresets::allayMarksman);
         presets.put("wither", EffectPresets::wither);
         presets.put("phantom_cloak", EffectPresets::phantomCloak);
         presets.put("execute", EffectPresets::execute);
@@ -258,7 +259,7 @@ final class EffectPresets {
             return;
         }
         World world = event.center().getWorld();
-        // Drawn from a bit under the eyes, so the player sees the beam.
+        // Drawn from a bit under its start (the eyes, or the Allay), so the player sees the beam.
         Location from = path.get(0).add(0, -0.15, 0);
         double perBlock = Math.min(2, 400 / Math.max(1, event.radius()));
         Particle.DustOptions dust = new Particle.DustOptions(colour, 1.0f);
@@ -299,6 +300,14 @@ final class EffectPresets {
         world.spawnParticle(Particle.CRIT, to, 10, 0.3, 0.5, 0.3, 0.3);
         world.playSound(from, Sound.ENTITY_ALLAY_ITEM_GIVEN, 1f, 1.8f);
         world.playSound(to, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.4f, 2f);
+    }
+
+    /** Allay Marksman: a bow twang and a few sparks on the Allay as it looses its arrow. */
+    private static void allayMarksman(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.spawnParticle(Particle.CRIT, at, 6, 0.15, 0.15, 0.15, 0.1);
+        world.playSound(at, Sound.ENTITY_ARROW_SHOOT, 0.7f, 1.4f);
     }
 
     /** Phoenix Bow: a flame puff and sound where the arrow landed (the rings follow: phoenix_ring). */

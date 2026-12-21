@@ -12,6 +12,7 @@ import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.traits.TraitsModule;
+import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponsModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
@@ -50,7 +51,7 @@ public final class ArcheryRelicsModule implements RuneModule {
                         .described("radius", radius)
                         .described("seconds", seconds)
                         .withParticles(RelicLooks.PHOENIX_BOW)));
-        ctx.listen(new PhoenixBurstListener(ctx.plugin(), effects, radius, (int) Math.round(seconds * 20),
+        ctx.listen(new PhoenixBurstListener(ctx.plugin(), effects, items, radius, (int) Math.round(seconds * 20),
                 (int) config.traitNumber("phoenix_bow", "ring_count"),
                 (int) config.traitNumber("phoenix_bow", "ring_interval_ticks"),
                 (int) config.traitNumber("phoenix_bow", "ember_interval_ticks")));
@@ -65,6 +66,6 @@ public final class ArcheryRelicsModule implements RuneModule {
                         .described("range", range)
                         .described("shots", every)
                         .withParticles(RelicLooks.GHAST_WAND)));
-        ctx.listen(new GhastFireballListener(ctx.plugin(), effects, power));
+        ctx.listen(new GhastFireballListener(ctx.plugin(), effects, ctx.get(WeaponCopies.class), power));
     }
 }

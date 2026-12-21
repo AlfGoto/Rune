@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.weapons;
 
+import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.ArrayList;
@@ -47,6 +48,7 @@ public final class HomingListener implements Listener {
     private final Plugin plugin;
     private final ItemRegistry items;
     private final ActiveEffects effects;
+    private final WeaponCopies copies;
     private final HomingTargets targets;
     private final double turnDegreesPerTick;
     private final Map<UUID, List<Flight>> flights = new HashMap<>();
@@ -55,11 +57,13 @@ public final class HomingListener implements Listener {
             Plugin plugin,
             ItemRegistry items,
             ActiveEffects effects,
+            WeaponCopies copies,
             HomingTargets targets,
             double turnDegreesPerTick) {
         this.plugin = plugin;
         this.items = items;
         this.effects = effects;
+        this.copies = copies;
         this.targets = targets;
         this.turnDegreesPerTick = turnDegreesPerTick;
     }
@@ -93,9 +97,30 @@ public final class HomingListener implements Listener {
             if (!shooter.equals(arrow.getShooter())
                     || arrow.getTicksLived() > SHOT_MAX_AGE_TICKS
                     || arrow.isInBlock()
+                    // An arrow a weapon copy shot homes with the copy's effects (track), not the held bow's.
+                    || copies.copyOfArrow(arrow) != null
                     || list.stream().anyMatch(f -> f.arrow.equals(arrow))) {
                 continue;
             }
+            LivingEntity target = pick(arrow, claimed);
+            if (target != null) {
+                claimed.add(target);
+            }
+            list.add(new Flight(arrow, target));
+        }
+    }
+
+    /**
+     * Bends the arrows a weapon copy just shot for {@code owner}, when the copy's {@code sources} have Homing (a shot
+     * of a copy fires no bow event). Each arrow takes a different mob when there are enough.
+     */
+    public void track(Player owner, List<? extends AbstractArrow> arrows, List<Stacking.Source> sources) {
+        if (arrows.isEmpty() || !Homing.active(sources)) {
+            return;
+        }
+        List<Flight> list = flights.computeIfAbsent(owner.getUniqueId(), id -> new ArrayList<>());
+        List<LivingEntity> claimed = new ArrayList<>();
+        for (AbstractArrow arrow : arrows) {
             LivingEntity target = pick(arrow, claimed);
             if (target != null) {
                 claimed.add(target);

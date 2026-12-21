@@ -1,6 +1,6 @@
 # Combat and Archery — design (grilling with Alfred, 2026-12-20)
 
-Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP"), the sword-like Turret and the shared weapon copy, the 4 craftable wands, the Combat Relics Wither Blade and Warden's Fang, the Fused Oblivion, the Epic Obsidian Blade and Phantom Dagger, the Legendary Kingsblade (with its Blueprint).** Build map: "Map: Combat & Archery".
+Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP"), the sword-like Turret and the shared weapon copy, the 4 craftable wands, the Combat Relics Wither Blade and Warden's Fang, the Fused Oblivion, the Allay Squire and Allay Marksman, the Epic Obsidian Blade and Phantom Dagger, the Legendary Kingsblade (with its Blueprint).** Build map: "Map: Combat & Archery".
 
 ## Weapon families
 
@@ -40,7 +40,14 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
 - **Q10/Q32. Allay Squire** ***(built)*** (sword-like weapons): the Allay attacks with that weapon and its effects. **Its own copy of the attack cooldown**: it hits whenever its bar is full, whatever the player does.
   - Built: a 1-tick `Heartbeat` beat on the weapon in the hotbar or offhand (`ActiveEffects.allayTool`, D34): held or not. `WeaponCopy.advance` is its own attack bar. At a full bar it picks the nearest hostile mob to the player (`ZapTargets`, `runes.allay_squire.range` = 16 blocks), sends the Allay (`AllayService.send`) and hits with `WeaponCopies.hit` when it arrives. No mob, or Allay still away: the bar waits full.
   - Works from any weapon in the hotbar or offhand, held or not (D34: the best one wins).
-- **Q19/Q32. Allay Marksman** (bow-like weapons): the Allay shoots with that weapon and its effects, whenever its own copy of the bow is fully drawn (or its laser cooldown is ready).
+- **Q19/Q32. Allay Marksman** ***(built)*** (bow-like weapons): the Allay shoots with that weapon and its effects, whenever its own copy of the bow is fully drawn (or its laser cooldown is ready).
+  - Built: `content.runes.AllayMarksmanModule`, config `runes.allay_marksman`. A 1-tick `Heartbeat` beat on the weapon in the hotbar or offhand (`ActiveEffects.allayTool`, D34): held or not. The Allay shoots **from where it is** (no trip), with a `WeaponCopy`.
+  - **Effects carried:** Damage %, Attack Speed, Multishot, Wither, Laser, Homing (arrows), Longbow fast arrows, Repeater's 3 bolts, Phoenix burst, Ghast / Sunfire fireball (its own count), a wand's own laser. Kills give Archery XP and count for Quests with that weapon.
+  - Small decisions: range **16** blocks from the player; only a mob **the Allay can see**; the first shot is ready at once; a ready shot waits while there is no mob (it looks again every **5 ticks**). **No ammo, no durability** used. Arrows aim at the middle of the mob, raised for gravity.
+  - Small decisions: **Multishot = a fan** like the player's own shot (the "different mobs" rule is the bow turret's). Repeater bolts leave **10 ticks** apart (`bolt-gap-ticks`), so all three hit; the reload starts after the last. A laser uses the laser cooldown (Laser Rune) or the wand's Attack Speed; the player's Recharge does not apply.
+  - Small decisions: **an Allay shot only hurts hostile mobs.** Arrows fly through everything else (player, pets, villagers, Allays); beams, fire burst and fireball skip them.
+  - `CopyShotEvent` also reaches the bow turret: it now gets the Longbow's fast arrows and the Phoenix burst.
+  - Not built: Scoped Bow's zoom and glow (they are for the player's own eyes); homing beams (the Allay already aims them at the mob).
 - **Q45. Combat Allay target:** Allay Squire and Allay Marksman go for the **hostile mob nearest to the player**.
 - **Allay Squire and Allay Marksman: Epic, no Rank** (chosen with the textures, validated by Alfred 2026-12-20).
 - **Q18/Q32. Allay Medic** ***(built)*** (player, Rare): throws **Instant Health I** at its player when not at full health. Cooldown **5 / 4 / 3 / 2 s** by Rank, Max Rank 4.
@@ -59,7 +66,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
   - `gameplay.weapons.LaserShot` (shared, wands reuse it): ray from the eyes, stops at the first solid block, hits every `Mob` on the line (each mob's box is **0.4 block bigger on every side**, so the beam is forgiving), damage with the arrow damage type (caused by the player). Beam = dust particles (about 2 per block, at most 400), preset `laser`.
   - `content.runes.LaserRuneModule`: Epic, `BOW_LIKE`, Max Rank 4, config `runes.laser` (`range-1..4` = 15 / 30 / 60 / 200, `cooldown-seconds` 1). Cooldown = `cooldown-seconds` / Attack Speed multiplier (+100% = 0.5 s); `CooldownService` key `laser`.
   - **Trigger (small decision):** a plain right-click with a Rune bow or crossbow that has the Laser Rune fires the beam and cancels the vanilla use (no draw, no crossbow loading). Sneak + right-click stays for Active Runes (Q6). Damage = weapon damage with the damage % of the main-hand weapon (`WeaponDamage.apply`). Mobs only, never players.
-  - Not built yet: Arrow Rain / Turret / Allay Marksman beams wait for their Runes. A wand does nothing with the Laser Rune (built: `LaserRuneModule` skips `ToolKind.WAND`).
+  - Not built yet: Arrow Rain and bow Turret beams. (Allay Marksman beams are built.) A wand does nothing with the Laser Rune (built: `LaserRuneModule` skips `ToolKind.WAND`).
 - **Wands** ***(built: Apprentice, Adept, Arcane, Archmage)***: `ToolKind.WAND` (bow-like, `BOW_LIKE` Fit, base item = blaze rod, no vanilla use; `Triggers.isBowLike` knows it, so Active Runes fire on sneak + right-click). `content.items.WandsModule` registers the 4 wands, their Archery 4 / 8 / 12 / 18 recipes (each an Upgrade of the one before) and `WandListener`.
   - **Right-click fires `LaserShot`** (no draw; sneak + right-click stays for Active Runes). Damage = the wand's damage with the damage % of its Runes (`WeaponDamage.apply`). Wait between shots = 1 / base Attack Speed, shortened by the Attack Speed Rune (`LaserShot.cooldownSeconds`, `CooldownService` key `wand_laser`).
   - **Numbers:** damage 4 / 5 / 6 / 7 and Attack Speed 1.0 / 1.25 / 1.5 / 1.75 in `config/tools.yml` (`wand-damage-by-rarity`, `wand-attack-speed-by-rarity`, 5 values: Legendary 8 / 2.0 is for the Starfall Wand later). Range 15 / 30 / 60 / 100 (Legendary 200) in `config/traits.yml` (`traits.wand.range_<rarity>`): it is the value of the wand's Trait effect `wand_laser`.
@@ -302,7 +309,8 @@ Bow
 
 ## Built: Homing (arrows, lasers)
 - **Built:** the Homing Rune for **arrows** (`gameplay.weapons.Homing`, `HomingListener`) and **lasers** (`LaserShot`, `LaserPath`); Rune in `content.runes.HomingRuneModule`. Legendary, bow-like, no Rank.
-- **Not built yet:** sword arrows and weapon copies (Turret, Arrow Rain, Allay Marksman) do not bend yet. The ghast fireball of the Ghast Wand and Sunfire flies straight.
+- The Allay Marksman's arrows home too (`HomingListener.track`). Its beams stay straight: it aims them at the mob.
+- **Not built yet:** sword arrows and the other weapon copies (Turret, Arrow Rain) do not bend yet. The ghast fireball of the Ghast Wand and Sunfire flies straight.
 - **Numbers** (`config/runes.yml`, `homing`): cone 30° (full angle, 15° each side), range 80, turn **6° per tick** (arrows).
 - **Arrows:** one tick after a shot, each arrow of the shot (Multishot copies included) picks a target; then one `Heartbeat` beat steers every flying arrow. No target = straight. If the target dies, the arrow picks a new one.
 - **Lasers** (Laser Rune bows and wands): the same target pick (`HomingTargets`), from the eyes, never further than the laser's own range.
