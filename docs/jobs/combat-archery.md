@@ -181,7 +181,7 @@ No Combat axes (the Woodcutting axes are the axes).
 | Blueprint | Skypiercer | Legendary | 12.5 · 1.15 | Longbow +25% and fast arrows (no slowness) + Recurve +15% + Storm 15% lightning · arrows never fall | Storm Bow + Legendary Core + 2 beacons + 2 netherite blocks |
 | Blueprint | Starfall Wand | Legendary | 8 · 2.0 | Laser, gold, range 200 | Archmage Wand + Legendary Core + 2 beacons + 2 netherite blocks |
 | Relic | Phoenix Bow | Legendary | 10 · 1.0 | Fire burst on landing: mobs within 3 blocks burn 4 s, no block damage | — |
-| Relic | Ghast Wand | Legendary | 8 · 1.5 | Laser, range 100; every 3rd shot also a ghast fireball, no block damage | — |
+| Relic | Ghast Wand | Legendary | 8 · 2.0 | Laser, range 100; every 3rd shot also a ghast fireball, no block damage | — |
 | Fused | Sunfire | Legendary | 10 · 1.5 | Phoenix burst + Ghast fireball every 3rd shot | Phoenix Bow + Ghast Wand + 2 Legendary Cores + netherite blocks + beacons |
 
 Exact recipe grids are small decisions at build time.
@@ -264,5 +264,5 @@ Bow
 - **Loot (`config/blueprints.yml`):** Phoenix Bow = the 4 Bastion chests (1% each, Archery 25); Ghast Wand = Nether Fortress chests (`chests/nether_bridge`, 1%, Archery 25); both 2% from Legendary Archery Quests (`rune:quests/archery`).
 - **Relic particles:** `RelicLooks.PHOENIX_BOW` (embers, rare lava) and `GHAST_WAND` (soul fire, rare smoke).
 - **Textures:** Ghast Wand uses its pack texture. **Phoenix Bow is not drawn yet**: it uses the Hunter's Bow model as a placeholder.
-- **Stats:** from the Rarity tables (`tools.yml`), so the Ghast Wand shoots 2.0 per second (the table above says 1.5; to tune later).
+- **Stats:** from the Rarity tables (`tools.yml`), so the Ghast Wand shoots 2.0 per second (Legendary wand).
 - **Sunfire** (Fused) is not built.

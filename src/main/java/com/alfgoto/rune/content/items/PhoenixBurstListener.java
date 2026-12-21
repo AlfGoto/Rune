@@ -41,7 +41,7 @@ final class PhoenixBurstListener implements Listener {
         this.burnTicks = burnTicks;
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onShoot(EntityShootBowEvent event) {
         if (!(event.getEntity() instanceof Player player)
                 || event.getHand() != EquipmentSlot.HAND
@@ -64,8 +64,8 @@ final class PhoenixBurstListener implements Listener {
         burst(player, event.getHitEntity() != null ? event.getHitEntity().getLocation() : arrow.getLocation());
     }
 
-    /** Sets every mob within the radius of {@code at} on fire. Returns them. */
-    List<Mob> burst(Player player, Location at) {
+    /** Sets every mob within the radius of {@code at} on fire. */
+    void burst(Player player, Location at) {
         EffectUsedEvent.fire(player, EFFECT_ID, at, List.of(), radius);
         List<Mob> burned = at.getWorld().getNearbyEntities(at, radius, radius, radius).stream()
                 .filter(entity -> entity instanceof Mob && !(entity instanceof Allay))
@@ -75,6 +75,5 @@ final class PhoenixBurstListener implements Listener {
         for (Mob mob : burned) {
             mob.setFireTicks(Math.max(mob.getFireTicks(), burnTicks));
         }
-        return burned;
     }
 }
