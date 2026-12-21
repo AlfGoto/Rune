@@ -41,7 +41,8 @@ public final class WeaponsModule implements RuneModule {
         ctx.listen(new BowShotListener(items, shots, effects));
         WeaponCopies copies = ctx.provide(WeaponCopies.class, new WeaponCopies(items, effects));
         ctx.get(BrokenToolListener.class).ignoreAttackWhen(copies::isCopyHit);
-        ctx.listen(new WeaponDamageListener(effects, copies));
+        double backstabAngle = ctx.config().traitNumber("shadow_dagger", "behind_angle");
+        ctx.listen(new WeaponDamageListener(effects, copies, backstabAngle));
         ctx.listen(new InfinityListener(ctx.plugin(), items, effects));
         double spread = ctx.config().runeNumber(Multishot.EFFECT, "spread-degrees").orElse(2.4);
         double jitter = ctx.config().runeNumber(Multishot.EFFECT, "pitch-jitter-degrees").orElse(0.9);

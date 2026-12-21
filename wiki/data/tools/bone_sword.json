@@ -45,5 +45,10 @@
     "type": "job_level"
   },
   "upgradesFrom": [],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "blaze_sword",
+      "name": "Blaze Sword"
+    }
+  ]
 }
