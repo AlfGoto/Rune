@@ -128,13 +128,16 @@ class EpicArcheryWeaponsTest {
         assertEquals(127, arrow.getPierceLevel());
     }
 
-    /** Shoots and lands one arrow next to a zombie and a cow, with a fixed roll. Returns the damage they took. */
-    private double[] land(double roll) {
+    /**
+     * Shoots and lands one arrow on a zombie (or on the cow next to it), with a fixed roll. Returns the damage taken by
+     * that zombie, the cow, and a second zombie in the corner of the scan box (2.8 blocks away).
+     */
+    private double[] land(double roll, boolean onCow) {
         Player player = holding("storm_bow");
         World world = player.getWorld();
         Location spot = new Location(world, 20, 64, 20);
         // MockBukkit has no damage(amount, source): these two only record it.
-        double[] taken = new double[2];
+        double[] taken = new double[3];
         ZombieMock zombie = new ZombieMock(server, UUID.randomUUID()) {
             @Override
             public void damage(double amount, DamageSource source) {
@@ -151,13 +154,21 @@ class EpicArcheryWeaponsTest {
         };
         cow.setLocation(spot.clone().add(1, 0, 0));
         server.registerEntity(cow);
+        ZombieMock corner = new ZombieMock(server, UUID.randomUUID()) {
+            @Override
+            public void damage(double amount, DamageSource source) {
+                taken[2] += amount;
+            }
+        };
+        corner.setLocation(spot.clone().add(2, 0, 2));
+        server.registerEntity(corner);
         ArrowLightningListener listener = new ArrowLightningListener(
                 plugin, effects, plugin.context().get(WeaponCopies.class), 2, 6, () -> roll);
         Arrow arrow = world.spawn(spot, Arrow.class);
         arrow.setShooter(player);
         listener.onShoot(new EntityShootBowEvent(
                 player, player.getInventory().getItemInMainHand(), null, arrow, EquipmentSlot.HAND, 1f, false));
-        ProjectileHitEvent hit = new ProjectileHitEvent(arrow, zombie);
+        ProjectileHitEvent hit = new ProjectileHitEvent(arrow, onCow ? cow : zombie);
         listener.onLand(hit);
         listener.onLand(hit); // one roll per arrow
         server.getScheduler().performOneTick();
@@ -166,14 +177,22 @@ class EpicArcheryWeaponsTest {
 
     @Test
     void lightningStrikesHostileMobsWhereTheArrowLands() {
-        double[] lost = land(14.9);
+        double[] lost = land(14.9, false);
         assertEquals(6.0, lost[0], 1e-9);
         assertEquals(0.0, lost[1], 1e-9);
+        assertEquals(0.0, lost[2], 1e-9, "the radius is a sphere");
+    }
+
+    @Test
+    void lightningHitsThePassiveMobTheArrowHit() {
+        double[] lost = land(14.9, true);
+        assertEquals(6.0, lost[0], 1e-9);
+        assertEquals(6.0, lost[1], 1e-9);
     }
 
     @Test
     void noLightningWhenTheRollMisses() {
-        assertEquals(0.0, land(15.0)[0], 1e-9);
+        assertEquals(0.0, land(15.0, false)[0], 1e-9);
     }
 
     @Test

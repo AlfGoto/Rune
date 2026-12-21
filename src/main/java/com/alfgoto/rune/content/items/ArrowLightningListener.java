@@ -7,6 +7,7 @@ import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopy;
 import com.alfgoto.rune.gameplay.zap.ZapTargets;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.DoubleSupplier;
 import org.bukkit.Location;
@@ -16,6 +17,7 @@ import org.bukkit.damage.DamageType;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Allay;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -120,17 +122,16 @@ final class ArrowLightningListener implements Listener {
                 .withCausingEntity(player)
                 .withDirectEntity(player)
                 .build();
-        for (Entity entity : at.getWorld().getNearbyEntities(at, radius, radius, radius)) {
-            if (!(entity instanceof Mob mob)
-                    || mob instanceof Allay
-                    || mob.isDead()
-                    || IgnoredMobs.isIgnored(mob)
-                    || !(ZapTargets.isTarget(mob) || (!byCopy && mob.equals(hit)))) {
-                continue;
-            }
+        List<LivingEntity> targets = new ArrayList<>(ZapTargets.hostilesNear(at, radius, Integer.MAX_VALUE));
+        // The mob the player's own arrow hit is struck even when it is passive.
+        if (!byCopy && hit instanceof Mob mob && !targets.contains(mob)
+                && !(mob instanceof Allay) && !mob.isDead() && !IgnoredMobs.isIgnored(mob)) {
+            targets.add(mob);
+        }
+        for (LivingEntity target : targets) {
             // The arrow just started the invulnerability window: reset it so the strike lands in full.
-            mob.setNoDamageTicks(0);
-            mob.damage(damage, source);
+            target.setNoDamageTicks(0);
+            target.damage(damage, source);
         }
     }
 }
