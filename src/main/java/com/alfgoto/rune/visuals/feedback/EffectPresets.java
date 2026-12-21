@@ -233,22 +233,30 @@ final class EffectPresets {
     }
 
     /**
-     * A laser beam (Laser Rune, wands): dust in {@code colour} (the Rarity colour of the tooltip) from the player's
-     * eyes to the center. About 2 points per block, at most 400 points, so a 200-block beam stays cheap.
+     * A laser beam (Laser Rune, wands): dust in {@code colour} (the Rarity colour of the tooltip) along the beam's path
+     * (straight, or bent by Homing). About 2 points per block, at most about 400 points, so a 200-block beam stays cheap.
      */
     private static void laser(EffectUsedEvent event, Color colour) {
-        Location to = event.center();
-        World world = to.getWorld();
-        Location from = event.player().getEyeLocation().add(0, -0.15, 0);
-        var step = to.toVector().subtract(from.toVector());
-        int points = (int) Math.max(2, Math.min(400, step.length() * 2));
-        step.multiply(1.0 / points);
+        List<Location> path = event.path();
+        if (path.size() < 2) {
+            return;
+        }
+        World world = event.center().getWorld();
+        // Drawn from a bit under the eyes, so the player sees the beam.
+        Location from = path.get(0).add(0, -0.15, 0);
+        double perBlock = Math.min(2, 400 / Math.max(1, event.radius()));
         Particle.DustOptions dust = new Particle.DustOptions(colour, 1.0f);
         Location at = from.clone();
-        for (int i = 0; i <= points; i++) {
-            world.spawnParticle(Particle.DUST, at, 1, 0, 0, 0, 0, dust);
-            at.add(step);
+        for (Location next : path.subList(1, path.size())) {
+            var step = next.toVector().subtract(at.toVector());
+            int points = (int) Math.max(1, Math.round(step.length() * perBlock));
+            step.multiply(1.0 / points);
+            for (int i = 0; i < points; i++) {
+                world.spawnParticle(Particle.DUST, at, 1, 0, 0, 0, 0, dust);
+                at.add(step);
+            }
         }
+        world.spawnParticle(Particle.DUST, at, 1, 0, 0, 0, 0, dust);
         world.playSound(from, Sound.ENTITY_BLAZE_SHOOT, 0.6f, 2f);
     }
 

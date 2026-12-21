@@ -10,7 +10,7 @@
   "ranks": [
     {
       "capacityCost": 8,
-      "description": "Arrows bend to hit an enemy",
+      "description": "Arrows and lasers bend to an enemy",
       "rank": 1,
       "value": 1
     }

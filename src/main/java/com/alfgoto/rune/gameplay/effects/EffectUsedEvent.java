@@ -25,13 +25,35 @@ public final class EffectUsedEvent extends Event {
     private final Location center;
     private final List<Block> blocks;
     private final double radius;
+    private final List<Location> path;
 
     public EffectUsedEvent(Player player, String effectId, Location center, List<Block> blocks, double radius) {
+        this(player, effectId, center, blocks, radius, List.of());
+    }
+
+    private EffectUsedEvent(
+            Player player,
+            String effectId,
+            Location center,
+            List<Block> blocks,
+            double radius,
+            List<Location> path) {
         this.player = player;
         this.effectId = effectId;
         this.center = center.clone();
         this.blocks = List.copyOf(blocks);
         this.radius = radius;
+        this.path = path.stream().map(Location::clone).toList();
+    }
+
+    /**
+     * An effect that follows a line (a laser beam): {@link #path()} is its points, the last one is also the
+     * {@link #center()}, and {@code length} is its {@link #radius()}.
+     */
+    public static void fireAlong(Player player, String effectId, List<Location> path, double length) {
+        Location end = path.get(path.size() - 1);
+        Bukkit.getPluginManager()
+                .callEvent(new EffectUsedEvent(player, effectId, end, List.of(), length, path));
     }
 
     /** Builds the event and calls it. */
@@ -57,6 +79,11 @@ public final class EffectUsedEvent extends Event {
 
     public double radius() {
         return radius;
+    }
+
+    /** The points of a line effect, in order; empty for the other effects. */
+    public List<Location> path() {
+        return path.stream().map(Location::clone).toList();
     }
 
     public static HandlerList getHandlerList() {
