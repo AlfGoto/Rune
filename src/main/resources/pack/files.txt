@@ -493,9 +493,6 @@ assets/rune/textures/item/menu_locked_archery.png
 assets/rune/items/menu_locked_alchemy.json
 assets/rune/models/item/menu_locked_alchemy.json
 assets/rune/textures/item/menu_locked_alchemy.png
-assets/rune/items/menu_locked_adventuring.json
-assets/rune/models/item/menu_locked_adventuring.json
-assets/rune/textures/item/menu_locked_adventuring.png
 assets/rune/textures/gui/menu/reel.png
 assets/rune/textures/gui/menu/reel_glow_common.png
 assets/rune/textures/gui/menu/reel_glow_uncommon.png

@@ -13,8 +13,7 @@ public final class PlannedJobs {
             "fishing",
             "combat",
             "archery",
-            "alchemy",
-            "adventuring");
+            "alchemy");
 
     private PlannedJobs() {}
 }

@@ -6,7 +6,7 @@ Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in
 _Avoid_: Parkour, Travel, Traversal
 
 ## Decided (Alfred, 2026-11-29)
-- **13th Job**, separate from Adventuring. Agility = moving; Adventuring keeps discovery (biomes, structures, Nether/End) and trading.
+- **Its own Job.** Agility = moving.
 - **Scope** — these movements give Agility XP:
   - On foot: walking, sprinting, jumping, climbing (ladders, vines, scaffolding…).
   - In water: swimming and boats.

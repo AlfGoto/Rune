@@ -454,7 +454,7 @@ def job_card(locked):
 
 LOCKED_ICONS = {'excavation': 'iron_shovel', 'farming': 'iron_hoe', 'ranching': 'lead', 'fishing': 'fishing_rod',
                 'combat': 'iron_sword', 'archery': 'bow', 'alchemy': 'brewing_stand',
-                'adventuring': 'map', 'agility': 'iron_boots'}
+                'agility': 'iron_boots'}
 
 
 def locked_icon(job):

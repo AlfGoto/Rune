@@ -10,7 +10,7 @@ An RPG layer for Minecraft: players level Jobs by playing, and customise themsel
 
 ## Progression
 
-**Job** — A line of activity that earns Job XP from specific in-game actions. There are 11: Mining, Excavation, Woodcutting, Farming, Ranching, Fishing, Combat, Archery, Alchemy, Adventuring, Agility.
+**Job** — A line of activity that earns Job XP from specific in-game actions. There are 10: Mining, Excavation, Woodcutting, Farming, Ranching, Fishing, Combat, Archery, Alchemy, Agility.
 
 **Combat** — The melee Job: kills with a sword-like weapon (sword, dagger, axe; the weapon decides). Kill XP grows with the Danger Level where the mob died. Details in `docs/jobs/combat-archery.md`.
 _Avoid_: Sword job, Swordsmanship
@@ -24,7 +24,7 @@ _Avoid_: Bow job
 
 **Find** (FR: Trouvaille) — A rare custom item that can drop from a Job Action, in any Job (1.1: was Excavation-only). Each Find comes from certain blocks or places (e.g. amber from jungle dirt, a Golden Sapling from leaves). Each Job sets how common its Finds are: Excavation Finds are frequent and are the ingredients of its gear; other Jobs' Finds are rare and gate the high tiers of armor and gear. A Find gives no Cache roll. Each Job can give bonus Job XP for its Finds, by Rarity (D11): Excavation's is on (other Jobs: none); the block always gives its normal XP. It drops with a sound and a particle so the player notices it.
 
-**Agility** (FR: Parcours) — The Job for moving around the world: walking, sprinting, jumping, climbing, swimming, boats, elytra and mounts. XP comes from distance actually travelled, with diminishing returns inside a small area; minecarts and being carried or pushed give nothing. Its gear is a Rune Armor set and Rune Elytras, no tool. Adventuring keeps discovery and trading. Details in `docs/jobs/agility.md`.
+**Agility** (FR: Parcours) — The Job for moving around the world: walking, sprinting, jumping, climbing, swimming, boats, elytra and mounts. XP comes from distance actually travelled, with diminishing returns inside a small area; minecarts and being carried or pushed give nothing. Its gear is a Rune Armor set and Rune Elytras, no tool. Details in `docs/jobs/agility.md`.
 _Avoid_: Parkour, Travel, Traversal
 
 **Farming** (FR: Agriculture) — The Job for harvesting crops at full growth, by hand or with any tool. Crops are the one exception to the placed-block rule: a crop counts when it grew, not when it was planted. XP follows how long the crop takes to grow. Cooking is not part of it. Its gear is the Rune Hoe line and the Gourd Cleaver (a pumpkin and melon axe). Hoes also mine the vanilla hoe blocks (hay bales, leaves, wart blocks…), so speed effects work on them (Affinity on a hoe gives +1 drop chance, not speed). Details in `docs/jobs/farming.md`.
