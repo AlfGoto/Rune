@@ -17,6 +17,12 @@ final class RelicLooks {
             RelicParticle.rare(Particle.SCULK_CHARGE, 3, 0.15).withData(0f);
 
     static final RelicParticle[] WARDEN_PICKAXE = {RelicParticle.of(Particle.SCULK_SOUL, 3), SCULK_POP};
+    /** Dark smoke and a rare soul. */
+    static final RelicParticle[] WITHER_BLADE = {
+        RelicParticle.of(Particle.LARGE_SMOKE, 3), RelicParticle.rare(Particle.SOUL, 3, 0.3)
+    };
+    /** The Warden Pickaxe's sculk soul and sculk pop. */
+    static final RelicParticle[] WARDENS_FANG = WARDEN_PICKAXE;
     static final RelicParticle[] VERDANT_HEART = {RelicParticle.of(Particle.HAPPY_VILLAGER, 2)};
     /** Gold sparks (wax on). */
     static final RelicParticle[] HARVEST_MOON = {RelicParticle.of(Particle.WAX_ON, 3)};

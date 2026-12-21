@@ -58,6 +58,10 @@
       "name": "Copper Shovel"
     },
     {
+      "id": "fang_dagger",
+      "name": "Fang Dagger"
+    },
+    {
       "id": "farmers_hoe",
       "name": "Farmer's Hoe"
     },
@@ -72,6 +76,10 @@
     {
       "id": "ironbound_shovel",
       "name": "Ironbound Shovel"
+    },
+    {
+      "id": "ironbound_sword",
+      "name": "Ironbound Sword"
     },
     {
       "id": "magnetite_pickaxe",

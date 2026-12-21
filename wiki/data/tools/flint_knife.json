@@ -39,5 +39,10 @@
     "type": "job_level"
   },
   "upgradesFrom": [],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "fang_dagger",
+      "name": "Fang Dagger"
+    }
+  ]
 }
