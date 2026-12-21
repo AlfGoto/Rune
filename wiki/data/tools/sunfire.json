@@ -1,0 +1,76 @@
+{
+  "capacity": 18,
+  "category": "fused_relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "sunfire",
+  "job": "archery",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Sunfire",
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "ghast_wand",
+        "name": "Ghast Wand",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "phoenix_bow",
+        "name": "Phoenix Bow",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NBN",
+      "PCG",
+      "BC "
+    ]
+  },
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "wand",
+  "trait": {
+    "description": "Laser burns mobs, 1 shot in 3 is a fireball",
+    "id": "sunfire",
+    "name": "Sunfire"
+  },
+  "unlock": {
+    "job": "archery",
+    "level": 25,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "ghast_wand",
+      "name": "Ghast Wand"
+    },
+    {
+      "id": "phoenix_bow",
+      "name": "Phoenix Bow"
+    }
+  ],
+  "upgradesInto": []
+}

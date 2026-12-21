@@ -208,7 +208,7 @@ No Combat axes (the Woodcutting axes are the axes).
 | Blueprint | Starfall Wand | Legendary | 8 · 2.0 | Laser, gold, range 200 | Archmage Wand + Legendary Core + 2 beacons + 2 netherite blocks |
 | Relic | Phoenix Bow | Legendary | 10 · 1.0 | Fire burst on landing: mobs within 3 blocks burn 4 s, no block damage | — |
 | Relic | Ghast Wand | Legendary | 8 · 2.0 | Laser, range 100; every 3rd shot also a ghast fireball, no block damage | — |
-| Fused | Sunfire | Legendary | 10 · 1.5 | Phoenix burst + Ghast fireball every 3rd shot | Phoenix Bow + Ghast Wand + 2 Legendary Cores + netherite blocks + beacons |
+| Fused | Sunfire (wand) | Legendary | 10 · 1.5 | Laser, range 100; Phoenix burst + Ghast fireball every 3rd shot | Phoenix Bow + Ghast Wand + 2 Legendary Cores + netherite blocks + beacons |
 
 Exact recipe grids are small decisions at build time.
 
@@ -217,7 +217,6 @@ Exact recipe grids are small decisions at build time.
 - **Warden's Fang:** a melee hit on a mob deals extra damage of 5% of its max health (`max_health_percent`). Small decisions: added after the damage % Runes at HIGHEST priority, so Storm and Gale never multiply it, scaled by the attack cooldown (spam clicks give nothing), except weapon copy hits (Turret, Blade Orbit) which always get full strength (`WeaponCopies.isCopyHit()`, the copy's own Attack Speed limits it), mobs only (never players). Particles: the Warden Pickaxe's sculk soul + rare sculk pop (`RelicLooks.WARDENS_FANG`). The Trait text says "Each full hit deals…" (EN, FR "Chaque coup plein inflige…", wiki) because of the cooldown scaling.
 - Item definitions use a vanilla netherite sword model until the Relic textures are drawn (batch 2).
 - **Oblivion (Fused, built):** `content.items.OblivionModule`. Legendary sword (8 · 1.6), both Traits: the Wither Rune's wither (not the vanilla effect, same as the Wither Blade) and Warden's Fang's 5% of max health. No numbers of its own (it reads `wither_blade` and `wardens_fang`). Recipe (Combat 25, no Blueprint, both Relics consumed): `BCB / WNF / NCN` = 2 beacons, 2 Legendary Cores, Wither Blade, Warden's Fang, 3 netherite blocks. Particles: dark smoke, sculk soul, rare soul (`RelicLooks.OBLIVION`).
-- Not built yet: Phoenix Bow, Ghast Wand and the fused Sunfire.
 
 ## Blueprint and Relic sources
 - **No Blueprint from Job Levels** (issue #797). Chosen by Claude (small, can be tuned): **Kingsblade** = Trial Chambers ominous vault (1.5%, Combat 20); **Skypiercer** = Pillager Outpost chests (3%, Archery 20); **Starfall Wand** = Legendary-tier Archery Quest (2%, Archery 20).
@@ -319,7 +318,7 @@ Bow
 - **Relic particles:** `RelicLooks.PHOENIX_BOW` (embers, rare lava) and `GHAST_WAND` (soul fire, rare smoke).
 - **Textures:** Phoenix Bow and Ghast Wand use their pack textures, both animated like every Relic (6 frames, frametime 5). The Phoenix Bow idle texture and its 3 pulling frames are each animated (flames run along the bow); the Ghast Wand's tear glows and its tentacles sway. Validated by Alfred on the canvas board "Archery Relics", 2026-12-21. The PNGs are copied as validated; their generator is not in `tools/texture-gen/` yet.
 - **Stats:** from the Rarity tables (`tools.yml`), so the Ghast Wand shoots 2.0 per second (Legendary wand).
-- **Sunfire** (Fused) is not built.
+- **Sunfire** (Fused, `content.items.SunfireModule`): **built.** A Legendary **wand** (never a bow) with both Traits. The laser has range **100** (`traits.sunfire.range`). The Phoenix burst (same numbers, same listener) is on the **first mob the laser hits**, else where the laser stops (`WandShotEvent`). **Every 3rd shot** also throws a ghast fireball (`GhastFireballListener`, same rules as the Ghast Wand). **10 · 1.5** = the Legendary wand (8 · 2.0) with +25% damage and −25% Attack Speed (`damage_percent`, `attack_speed_penalty`). Recipe (Archery 25, small decision): `NBN / PCG / BC_` = Phoenix Bow + Ghast Wand + 2 Legendary Cores + 2 netherite blocks + 2 beacons. Particles: `RelicLooks.SUNFIRE` (flames, rare soul fire). Texture: the pack's `sunfire` wand (no animation yet, see "Still to draw").
 
 ## Built: Rare Combat weapons (Tempered Blade, Blaze Sword, Shadow Dagger)
 - **Built:** all three Rare, in `content.items.RareCombatWeaponsModule`. Recipes are Upgrades (the Runes carry over), in the recipe book at Combat 11 / 12 / 13. Numbers: `config/traits.yml` (`tempered_blade`, `blaze_sword`, `shadow_dagger`).
