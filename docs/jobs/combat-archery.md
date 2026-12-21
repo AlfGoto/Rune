@@ -1,6 +1,6 @@
 # Combat and Archery — design (grilling with Alfred, 2026-12-20)
 
-Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP"), the sword-like Turret and the shared weapon copy, the 4 craftable wands, the Combat Relics Wither Blade and Warden's Fang, the Fused Oblivion, the Epic Obsidian Blade and Phantom Dagger.** Build map: "Map: Combat & Archery".
+Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP"), the sword-like Turret and the shared weapon copy, the 4 craftable wands, the Combat Relics Wither Blade and Warden's Fang, the Fused Oblivion, the Epic Obsidian Blade and Phantom Dagger, the Legendary Kingsblade (with its Blueprint).** Build map: "Map: Combat & Archery".
 
 ## Weapon families
 
@@ -221,6 +221,9 @@ No Combat axes (the Woodcutting axes are the axes).
 
 Exact recipe grids are small decisions at build time.
 
+**Built (Kingsblade, #830):** `content.items.LegendaryCombatWeaponsModule` + `ExecuteListener`. Legendary sword (8 · 1.6), numbers in `config/traits.yml` (`kingsblade`). Unbreaking 95%, +15% Attack Speed (1.84), no slowness. Blueprint: ominous Trial Vault, 1.5%, Combat 20 (`config/blueprints.yml`); no Quest source. Recipe grid (small decision): `NBN / LWB` = 2 netherite blocks, 2 beacons, Legendary Core, Obsidian Blade. FR name (small decision): "Lame du roi". Blueprint drawing made by `tools/texture-gen/v3/blueprints.py`.
+- **×1.5 under 30% health:** health is read **before** the hit (exactly 30% is not under). Melee hits on mobs only (not sweep hits, not players). It multiplies, like every damage %. Weapon copy hits (Turret, Blade Orbit, Allay Squire) keep it (Q45). Feel (small decision): preset `execute` (red dust, low crit sound).
+
 **Built (Combat Relics: Wither Blade, Warden's Fang):** `content.items.CombatRelicsModule` + `CombatRelicsListener` (Warden's Fang only). Legendary, no recipe, base stats from the Legendary sword (8 · 1.6) and dagger (3.6 · 3.2). Numbers in `config/traits.yml` (`wither_blade`, `wardens_fang`).
 - **Wither Blade:** the Trait is the effect `wither` (`percent` 50, seconds from `runes.wither.seconds`): `WitherListener` and `Withering` do the rest, so it is the Wither Rune's wither (not the vanilla effect), on melee and arrows, and stacks with an installed Wither Rune. Particles: dark smoke + rare soul (`RelicLooks.WITHER_BLADE`).
 - **Warden's Fang:** a melee hit on a mob deals extra damage of 5% of its max health (`max_health_percent`). Small decisions: added after the damage % Runes at HIGHEST priority, so Storm and Gale never multiply it, scaled by the attack cooldown (spam clicks give nothing), except weapon copy hits (Turret, Blade Orbit) which always get full strength (`WeaponCopies.isCopyHit()`, the copy's own Attack Speed limits it), mobs only (never players). Particles: the Warden Pickaxe's sculk soul + rare sculk pop (`RelicLooks.WARDENS_FANG`). The Trait text says "Each full hit deals…" (EN, FR "Chaque coup plein inflige…", wiki) because of the cooldown scaling.
@@ -249,7 +252,7 @@ Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos)
 **Still to draw (same canvas)**
 - Crossbows (Iron Crossbow → Siege Crossbow, with pulling / loaded frames).
 - Sunfire's animation (its still is done with the wands).
-- Job icons (sword, bow) and the Blueprints of Kingsblade, Skypiercer, Starfall Wand.
+- Job icons (sword, bow) and the Blueprints of Skypiercer, Starfall Wand.
 
 ## XP (Claude's starting values, tuned with time)
 - Account Rate: Combat 1.0, Archery 1.0.

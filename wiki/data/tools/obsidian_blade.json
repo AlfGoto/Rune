@@ -56,5 +56,10 @@
       "name": "Tempered Blade"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "kingsblade",
+      "name": "Kingsblade"
+    }
+  ]
 }

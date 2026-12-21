@@ -374,6 +374,13 @@ traits:
   obsidian_blade:
     unbreaking_percent: 95
     attack_speed_penalty: 20
+  # Kingsblade: unbreaking_percent = % less durability use, attack_speed_percent = % Attack Speed, execute_percent =
+  # % more damage (50 = x1.5) on a mob whose health is under execute_health_percent % of its max
+  kingsblade:
+    unbreaking_percent: 95
+    attack_speed_percent: 15
+    execute_percent: 50
+    execute_health_percent: 30
   # Phantom Dagger: seconds = invisible after a kill, radius = blocks in which mobs drop the player as a target
   phantom_dagger:
     seconds: 3
