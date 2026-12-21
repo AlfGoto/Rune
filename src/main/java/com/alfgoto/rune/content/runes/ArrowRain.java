@@ -4,7 +4,7 @@ import com.alfgoto.rune.foundations.area.Shapes;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.weapons.Homing;
+import com.alfgoto.rune.gameplay.weapons.HomingListener;
 import com.alfgoto.rune.gameplay.weapons.LaserShot;
 import com.alfgoto.rune.gameplay.weapons.Multishot;
 import com.alfgoto.rune.gameplay.weapons.ShotWeapon;
@@ -16,7 +16,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.OptionalInt;
 import java.util.Random;
-import java.util.function.BiConsumer;
 import java.util.function.IntPredicate;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
@@ -53,17 +52,16 @@ final class ArrowRain {
     private final ShotWeapon shots;
     private final LaserShot laser;
     private final @Nullable ItemRegistry items;
-    private final BiConsumer<Player, List<AbstractArrow>> homing;
+    private final HomingListener homing;
     private final Random random = new Random();
 
-    /** {@code homing} makes the arrows of a bow with Homing bend to their targets. */
     ArrowRain(
             Settings settings,
             WeaponCopies copies,
             ShotWeapon shots,
             LaserShot laser,
             @Nullable ItemRegistry items,
-            BiConsumer<Player, List<AbstractArrow>> homing) {
+            HomingListener homing) {
         this.settings = settings;
         this.copies = copies;
         this.shots = shots;
@@ -194,9 +192,7 @@ final class ArrowRain {
             arrow.setPersistent(false);
             arrows.add(arrow);
         }
-        if (Homing.active(copy.sources())) {
-            homing.accept(player, arrows);
-        }
+        homing.track(player, arrows, copy.sources());
         return arrows;
     }
 
@@ -204,11 +200,8 @@ final class ArrowRain {
         String preset = beamPreset(copy);
         // Long enough to reach ground lower than the centre.
         double range = settings.height() * 2.0;
-        copies.during(copy, () -> {
-            for (Location point : points) {
-                Location from = point.clone().setDirection(DOWN);
-                laser.fireFrom(player, preset, from, range, copy.hitDamage(), ZapTargets::isTarget);
-            }
-        });
+        for (Location point : points) {
+            copies.beam(copy, player, point.clone().setDirection(DOWN), laser, preset, range, 0);
+        }
     }
 }

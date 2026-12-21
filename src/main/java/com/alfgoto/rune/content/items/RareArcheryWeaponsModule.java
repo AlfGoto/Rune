@@ -43,6 +43,9 @@ import org.bukkit.Material;
 @AutoService(RuneModule.class)
 public final class RareArcheryWeaponsModule implements RuneModule {
 
+    /** The Repeater's Trait effect: bolts per reload. A weapon copy reads it too (Allay Marksman). */
+    public static final String BOLTS_EFFECT = "repeater_bolts";
+
     private ScopeListener scope;
 
     @Override

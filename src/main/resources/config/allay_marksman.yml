@@ -1,0 +1,12 @@
+runes:
+  # Allay Marksman (Allay Rune, bow-like, Epic, no Rank): the Allay shoots the hostile mob nearest to you with the
+  # weapon, at the weapon's Attack Speed (or its laser cooldown).
+  # range = how far from you it looks for a mob (blocks). arrow-speed = speed of its arrows (3 = a full draw).
+  # bolt-gap-ticks = ticks between the bolts of one Repeater reload.
+  allay_marksman:
+    base: 1
+    per-rank: 0
+    max-rank: 1
+    range: 16
+    arrow-speed: 3
+    bolt-gap-ticks: 10

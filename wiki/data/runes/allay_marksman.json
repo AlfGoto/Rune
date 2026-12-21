@@ -1,0 +1,22 @@
+{
+  "fits": [
+    "bow_like"
+  ],
+  "id": "allay_marksman",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 1,
+  "name": "Rune of Allay Marksman",
+  "ranks": [
+    {
+      "capacityCost": 5,
+      "description": "The Allay shoots the nearest hostile mob with this weapon",
+      "rank": 1,
+      "value": 1
+    }
+  ],
+  "rarity": "epic",
+  "sources": {
+    "cacheRarity": "epic"
+  }
+}

@@ -202,6 +202,16 @@ public final class AllayService {
         return true;
     }
 
+    /**
+     * Shows {@code item} in the Allay's hand for an action it does without a trip (it shoots from where it is). It
+     * stays, like after a trip. Nothing changes while the Allay is away on a trip.
+     */
+    public void show(Player player, Material item) {
+        if (!busy(player)) {
+            allayOf(player).ifPresent(allay -> hold(allay, item));
+        }
+    }
+
     /** Puts {@code item} in the main hand of {@code allay} (display only: never drops); null or air empties it. */
     static void hold(Allay allay, Material item) {
         var equipment = allay.getEquipment();

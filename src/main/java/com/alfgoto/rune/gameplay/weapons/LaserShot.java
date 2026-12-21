@@ -15,7 +15,6 @@ import org.bukkit.World;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Allay;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
@@ -73,55 +72,47 @@ public final class LaserShot {
             double damage,
             double yawOffsetDegrees,
             Collection<LivingEntity> claimed) {
-        Location eye = player.getEyeLocation();
+        return fire(player, null, effectId, range, damage, yawOffsetDegrees, claimed, mob -> true);
+    }
+
+    /**
+     * The same beam from {@code from} (its direction is the aim; null = the player's eyes), still shot by the player,
+     * hurting only the mobs {@code canHit} accepts (a weapon copy: the Allay Marksman). A beam with its own start is
+     * already aimed: the Homing of the held weapon never bends it.
+     */
+    public Beam fire(
+            Player player,
+            Location from,
+            String effectId,
+            double range,
+            double damage,
+            double yawOffsetDegrees,
+            Collection<LivingEntity> claimed,
+            Predicate<? super Mob> canHit) {
+        Location eye = from == null ? player.getEyeLocation() : from.clone();
         eye.setYaw(eye.getYaw() + (float) yawOffsetDegrees);
         World world = eye.getWorld();
         Vector direction = eye.getDirection().normalize();
         Vector goal = null;
-        if (Homing.active(effects.tool(player))) {
+        if (from == null && Homing.active(effects.tool(player))) {
             LivingEntity target = homing.pick(eye, direction, range, claimed);
             if (target != null) {
                 claimed.add(target);
                 goal = target.getBoundingBox().getCenter();
             }
         }
-        List<Vector> path = LaserPath.of(eye.toVector(), direction, goal, range);
-        return beam(player, effectId, world, path, damage, entity -> true, yawOffsetDegrees != 0);
-    }
-
-    /**
-     * A beam that does not come from the player's eyes (Arrow Rain: from the sky). It goes straight from {@code from}
-     * (its direction) for {@code range} blocks, stops at the first solid block and hurts the mobs on its line that pass
-     * {@code target}. It never bends (no Homing). The mob's hit delay is kept (like arrows).
-     *
-     * @return the mobs that were hit
-     */
-    public List<Mob> fireFrom(
-            Player player, String effectId, Location from, double range, double damage, Predicate<Entity> target) {
-        List<Vector> path = LaserPath.of(from.toVector(), from.getDirection(), null, range);
-        return beam(player, effectId, from.getWorld(), path, damage, target, false).hits();
-    }
-
-    /** Cuts the line at its first block, hurts the mobs on it that pass {@code target}, and draws it. */
-    private Beam beam(
-            Player player,
-            String effectId,
-            World world,
-            List<Vector> line,
-            double damage,
-            Predicate<Entity> target,
-            boolean resetHitDelay) {
-        List<Vector> path = LaserPath.stopAtBlock(line, (start, end) -> blockHit(world, start, end));
+        List<Vector> path = LaserPath.stopAtBlock(
+                LaserPath.of(eye.toVector(), direction, goal, range), (start, end) -> blockHit(world, start, end));
 
         BoundingBox area = BoundingBox.of(path.get(0), path.get(0));
         path.forEach(area::union);
         List<Mob> mobs = new ArrayList<>(world.getNearbyEntities(
                         area.expand(SEARCH_MARGIN), entity -> entity instanceof Mob
                                 && !(entity instanceof Allay)
-                                && !IgnoredMobs.isIgnored(entity)
-                                && target.test(entity))
+                                && !IgnoredMobs.isIgnored(entity))
                 .stream()
                 .map(entity -> (Mob) entity)
+                .filter(canHit)
                 .toList());
         List<BoundingBox> boxes = mobs.stream().map(Mob::getBoundingBox).toList();
         List<Mob> hit = new ArrayList<>();
@@ -135,7 +126,7 @@ public final class LaserShot {
                 .withDirectEntity(player)
                 .build();
         for (Mob mob : hit) {
-            if (resetHitDelay) {
+            if (yawOffsetDegrees != 0) {
                 mob.setNoDamageTicks(0);
             }
             mob.damage(damage, source);

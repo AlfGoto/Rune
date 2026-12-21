@@ -75,14 +75,13 @@ public final class ArrowRainModule implements RuneModule {
                 (int) config.runeNumber(ID, "height").getAsDouble(),
                 config.runeNumber(ID, "arrow-speed").getAsDouble());
         WeaponCopies copies = ctx.get(WeaponCopies.class);
-        HomingListener homing = ctx.get(HomingListener.class);
         ArrowRain rain = new ArrowRain(
                 settings,
                 copies,
                 ctx.get(ShotWeapon.class),
                 ctx.get(LaserShot.class),
                 ctx.get(ItemRegistry.class),
-                homing::track);
+                ctx.get(HomingListener.class));
         return effect(
                 player -> ArrowRain.aim(player, range),
                 (player, tool) -> copies.copyOf(player, tool),

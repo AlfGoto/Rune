@@ -1,9 +1,9 @@
 package com.alfgoto.rune.gameplay.weapons;
 
+import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -48,6 +48,7 @@ public final class HomingListener implements Listener {
     private final Plugin plugin;
     private final ItemRegistry items;
     private final ActiveEffects effects;
+    private final WeaponCopies copies;
     private final HomingTargets targets;
     private final double turnDegreesPerTick;
     private final Map<UUID, List<Flight>> flights = new HashMap<>();
@@ -56,11 +57,13 @@ public final class HomingListener implements Listener {
             Plugin plugin,
             ItemRegistry items,
             ActiveEffects effects,
+            WeaponCopies copies,
             HomingTargets targets,
             double turnDegreesPerTick) {
         this.plugin = plugin;
         this.items = items;
         this.effects = effects;
+        this.copies = copies;
         this.targets = targets;
         this.turnDegreesPerTick = turnDegreesPerTick;
     }
@@ -87,26 +90,37 @@ public final class HomingListener implements Listener {
         if (!shooter.isOnline()) {
             return;
         }
-        track(shooter, shooter.getWorld()
-                .getNearbyEntitiesByType(AbstractArrow.class, shooter.getLocation(), SHOT_RADIUS)
-                .stream()
-                .filter(arrow -> shooter.equals(arrow.getShooter())
-                        && arrow.getTicksLived() <= SHOT_MAX_AGE_TICKS
-                        && !arrow.isInBlock())
-                .toList());
+        List<Flight> list = flights.computeIfAbsent(shooter.getUniqueId(), id -> new ArrayList<>());
+        List<LivingEntity> claimed = new ArrayList<>();
+        for (AbstractArrow arrow : shooter.getWorld()
+                .getNearbyEntitiesByType(AbstractArrow.class, shooter.getLocation(), SHOT_RADIUS)) {
+            if (!shooter.equals(arrow.getShooter())
+                    || arrow.getTicksLived() > SHOT_MAX_AGE_TICKS
+                    || arrow.isInBlock()
+                    // An arrow a weapon copy shot homes with the copy's effects (track), not the held bow's.
+                    || copies.copyOfArrow(arrow) != null
+                    || list.stream().anyMatch(f -> f.arrow.equals(arrow))) {
+                continue;
+            }
+            LivingEntity target = pick(arrow, claimed);
+            if (target != null) {
+                claimed.add(target);
+            }
+            list.add(new Flight(arrow, target));
+        }
     }
 
     /**
-     * Makes these arrows of {@code shooter} home (also arrows a weapon copy shot, like Arrow Rain's). The caller checks
-     * that the weapon has Homing.
+     * Bends the arrows a weapon copy just shot for {@code owner}, when the copy's {@code sources} have Homing (a shot
+     * of a copy fires no bow event). Each arrow takes a different mob when there are enough.
      */
-    public void track(Player shooter, Collection<? extends AbstractArrow> arrows) {
-        List<Flight> list = flights.computeIfAbsent(shooter.getUniqueId(), id -> new ArrayList<>());
+    public void track(Player owner, List<? extends AbstractArrow> arrows, List<Stacking.Source> sources) {
+        if (arrows.isEmpty() || !Homing.active(sources)) {
+            return;
+        }
+        List<Flight> list = flights.computeIfAbsent(owner.getUniqueId(), id -> new ArrayList<>());
         List<LivingEntity> claimed = new ArrayList<>();
         for (AbstractArrow arrow : arrows) {
-            if (list.stream().anyMatch(f -> f.arrow.equals(arrow))) {
-                continue;
-            }
             LivingEntity target = pick(arrow, claimed);
             if (target != null) {
                 claimed.add(target);

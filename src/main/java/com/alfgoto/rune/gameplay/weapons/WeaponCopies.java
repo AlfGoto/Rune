@@ -5,6 +5,8 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.zap.ZapTargets;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -16,6 +18,7 @@ import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
@@ -80,8 +83,8 @@ public final class WeaponCopies {
     }
 
     /**
-     * Runs extra damage that belongs to {@code copy} (the lightning of its arrow, Arrow Rain's beams): listeners read
-     * the copy's effects ({@link #hittingCopy}), not the owner's held item. The damage itself is up to the caller.
+     * Runs extra damage that belongs to {@code copy} (the lightning of its arrow): listeners read the copy's effects
+     * ({@link #hittingCopy}), not the owner's held item. The damage itself is up to the caller.
      */
     public void during(WeaponCopy copy, Runnable damage) {
         WeaponCopy before = hitting;
@@ -96,26 +99,59 @@ public final class WeaponCopies {
     /**
      * Makes a bow-like copy shoot one arrow from {@code muzzle} at {@code target}, as {@code owner}: the arrow
      * remembers the copy's damage (damage % included, so nothing is multiplied twice), cannot be picked up and never
-     * pushes the mob. It carries the copy for later effects ({@link #copyOfArrow}). Returns the arrow.
+     * pushes the mob. It carries the copy for later effects ({@link #copyOfArrow}) and fires a {@link CopyShotEvent}
+     * (weapon Traits). Returns the arrow.
      */
     public Arrow shoot(WeaponCopy copy, Player owner, Location muzzle, LivingEntity target, ShotWeapon shots, double speed) {
-        return shoot(copy, owner, muzzle, target.getEyeLocation().toVector().subtract(muzzle.toVector()), shots, speed);
+        Vector direction = target.getEyeLocation().toVector().subtract(muzzle.toVector());
+        return shoot(copy, owner, muzzle, direction, shots, speed);
     }
 
-    /** Same as {@link #shoot(WeaponCopy, Player, Location, LivingEntity, ShotWeapon, double)}, along a direction (Arrow Rain). */
-    public Arrow shoot(WeaponCopy copy, Player owner, Location muzzle, Vector towards, ShotWeapon shots, double speed) {
+    /** Same, along {@code aim} (any length): the caller picks the angle (gravity, Multishot's fan). */
+    public Arrow shoot(WeaponCopy copy, Player owner, Location muzzle, Vector aim, ShotWeapon shots, double speed) {
         shotArrows.keySet().removeIf(id -> Bukkit.getEntity(id) == null);
-        Vector direction = towards.clone();
-        if (direction.lengthSquared() < 1e-6) {
-            direction = new Vector(0, 0, 1);
-        }
-        Arrow arrow = muzzle.getWorld().spawnArrow(muzzle, direction.normalize(), (float) speed, 0f);
+        Vector direction = aim.lengthSquared() < 1e-6 ? new Vector(0, 0, 1) : aim.clone().normalize();
+        Arrow arrow = muzzle.getWorld().spawnArrow(muzzle, direction, (float) speed, 0f);
         arrow.setShooter(owner);
         arrow.setPickupStatus(AbstractArrow.PickupStatus.DISALLOWED);
         shots.remember(arrow, copy.hitDamage());
         Piercing.apply(arrow, copy.sources());
         shotArrows.put(arrow.getUniqueId(), copy);
+        Bukkit.getPluginManager().callEvent(new CopyShotEvent(owner, copy, muzzle, arrow, null, List.of()));
         return arrow;
+    }
+
+    /**
+     * Makes a bow-like copy fire a {@link LaserShot} from {@code muzzle} (its direction is the aim) as
+     * {@code owner}, turned {@code yawOffsetDegrees} (Multishot). Only hostile mobs are hurt. It is a copy hit: Wither
+     * and kill XP read the copy, never the held item. Fires a {@link CopyShotEvent}. Returns the mobs hit.
+     */
+    public List<Mob> beam(
+            WeaponCopy copy,
+            Player owner,
+            Location muzzle,
+            LaserShot laser,
+            String effectId,
+            double range,
+            double yawOffsetDegrees) {
+        WeaponCopy before = hitting;
+        hitting = copy;
+        LaserShot.Beam beam;
+        try {
+            beam = laser.fire(
+                    owner,
+                    muzzle,
+                    effectId,
+                    range,
+                    copy.hitDamage(),
+                    yawOffsetDegrees,
+                    new ArrayList<>(),
+                    ZapTargets::isTarget);
+        } finally {
+            hitting = before;
+        }
+        Bukkit.getPluginManager().callEvent(new CopyShotEvent(owner, copy, muzzle, null, beam.end(), beam.hits()));
+        return beam.hits();
     }
 
     /** The copy that shot {@code projectile} (its effect sources, not the owner's held item), or null. */

@@ -11,6 +11,7 @@ import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
+import com.alfgoto.rune.gameplay.weapons.HomingListener;
 import com.alfgoto.rune.gameplay.weapons.Multishot;
 import com.alfgoto.rune.gameplay.weapons.ShotWeapon;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
@@ -64,7 +65,7 @@ class ArrowRainTest {
                 new ShotWeapon(plugin),
                 null,
                 null,
-                (player, arrows) -> {});
+                plugin.context().get(HomingListener.class));
     }
 
     private static WeaponCopy bow(int multishot) {
