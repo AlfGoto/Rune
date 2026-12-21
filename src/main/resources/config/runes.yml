@@ -235,6 +235,8 @@ runes:
     # The parked sword: its top surface is park-gap below the feet; the player is held still for hold-seconds.
     park-gap: 0.1
     hold-seconds: 0.5
+    # Size (blocks) of each invisible Shulker that is the solid part of the parked sword; they overlap along the blade.
+    part-size: 0.6
   # Turret (sword-like weapons, Rare, Active): the value is the Rank. It places a copy of the sword; it hits every
   # hostile mob within radius blocks at the sword's Attack Speed, for seconds-<rank> seconds (10 / 20 / 30 / 45 / 60).
   # The cooldown (recharge) starts when the turret ends. place-range = how far the player can look to place it.

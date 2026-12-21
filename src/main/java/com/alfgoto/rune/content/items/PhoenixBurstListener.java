@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.items;
 
+import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
@@ -80,7 +81,7 @@ final class PhoenixBurstListener implements Listener {
     void burst(Player player, Location at) {
         EffectUsedEvent.fire(player, EFFECT_ID, at, List.of(), radius);
         List<Mob> burned = at.getWorld().getNearbyEntities(at, radius, radius, radius).stream()
-                .filter(entity -> entity instanceof Mob && !(entity instanceof Allay))
+                .filter(entity -> entity instanceof Mob && !(entity instanceof Allay) && !IgnoredMobs.isIgnored(entity))
                 .filter(entity -> entity.getLocation().distanceSquared(at) <= radius * radius)
                 .map(entity -> (Mob) entity)
                 .toList();

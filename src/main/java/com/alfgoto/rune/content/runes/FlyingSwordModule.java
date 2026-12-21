@@ -4,6 +4,7 @@ import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
+import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
@@ -43,7 +44,8 @@ import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
-import org.bukkit.event.vehicle.VehicleEnterEvent;
+import org.bukkit.event.entity.EntityTargetEvent;
+import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
@@ -128,6 +130,7 @@ public final class FlyingSwordModule implements RuneModule {
     private @Nullable ParkedSwords parks;
     private @Nullable AttributeLayers layers;
     private double parkGap;
+    private double partSize;
     private int holdTicks;
     private @Nullable CooldownService cooldowns;
     private @Nullable WeaponCopies copies;
@@ -150,6 +153,7 @@ public final class FlyingSwordModule implements RuneModule {
         var trailConfig = config.runeNumber(ID, "trail-interval");
         var gapConfig = config.runeNumber(ID, "park-gap");
         var holdConfig = config.runeNumber(ID, "hold-seconds");
+        var sizeConfig = config.runeNumber(ID, "part-size");
         String[] secondKeys = new String[MAX_RANK];
         for (int rank = 1; rank <= MAX_RANK; rank++) {
             secondKeys[rank - 1] = "seconds-" + rank;
@@ -159,7 +163,7 @@ public final class FlyingSwordModule implements RuneModule {
                 .fits(Set.of(Fit.SWORD_LIKE))
                 .valueIsRank(MAX_RANK)
                 .require(secondKeys)
-                .require("recharge", "lift", "scale", "trail-interval", "park-gap", "hold-seconds")
+                .require("recharge", "lift", "scale", "trail-interval", "park-gap", "hold-seconds", "part-size")
                 .describe("recharge")
                 .describe("duration", rank -> config.runeNumber(ID, "seconds-" + Math.max(1, Math.min(MAX_RANK, rank)))
                         .orElse(0))
@@ -178,6 +182,7 @@ public final class FlyingSwordModule implements RuneModule {
         this.scale = (float) scaleConfig.getAsDouble();
         this.trailInterval = Math.max(1, (int) trailConfig.getAsDouble());
         this.parkGap = gapConfig.getAsDouble();
+        this.partSize = sizeConfig.getAsDouble();
         this.holdTicks = Math.max(0, (int) Math.round(holdConfig.getAsDouble() * 20));
         this.parks = new ParkedSwords(ctx.plugin());
         this.layers = new AttributeLayers(ctx.plugin());
@@ -398,7 +403,10 @@ public final class FlyingSwordModule implements RuneModule {
     private void park(Player player, Flight flight, ItemStack sword) {
         Location feet = player.getLocation();
         // The solid part is spawned first, then the player is put on it, then the flight goes off: no fall through.
-        parks.park(player, sword, flight.display, feet, parkGap, scale);
+        double angle = Double.isNaN(flight.lastAngle)
+                ? Math.atan2(Math.cos(Math.toRadians(feet.getYaw())), -Math.sin(Math.toRadians(feet.getYaw())))
+                : flight.lastAngle;
+        parks.park(player, sword, flight.display, feet, parkGap, scale, angle, partSize);
         Location on = feet.clone(); // yaw and pitch stay
         on.setY(ParkedSwords.surfaceY(feet.getY(), parkGap) + 0.001);
         player.setVelocity(new Vector());
@@ -469,7 +477,7 @@ public final class FlyingSwordModule implements RuneModule {
         if (!ParkedSwords.intact(entry)) {
             takeBack(player); // an entity is gone (chunk unload, a plugin): the sword is never lost
         } else {
-            ParkedSwords.holdStill(entry);
+            ParkedSwords.align(entry);
         }
     }
 
@@ -541,10 +549,10 @@ public final class FlyingSwordModule implements RuneModule {
             }
         }
 
-        /** Right click on the parked sword: its owner takes it back. It is never a boat to sit in. */
+        /** Right click on a part of the parked sword: its owner takes it back. */
         @EventHandler(ignoreCancelled = true)
         public void onInteract(PlayerInteractEntityEvent event) {
-            if (parks.ownerOfBoat(event.getRightClicked()) == null) {
+            if (parks.ownerOfPart(event.getRightClicked()) == null) {
                 return;
             }
             event.setCancelled(true);
@@ -553,16 +561,25 @@ public final class FlyingSwordModule implements RuneModule {
             }
         }
 
+        /** Nothing targets a part of the parked sword (iron golems attack any Enemy). */
         @EventHandler(ignoreCancelled = true)
-        public void onEnter(VehicleEnterEvent event) {
-            if (parks.ownerOfBoat(event.getVehicle()) != null) {
+        public void onTarget(EntityTargetEvent event) {
+            if (event.getTarget() != null && IgnoredMobs.isIgnored(event.getTarget())) {
+                event.setCancelled(true);
+            }
+        }
+
+        /** Arrows and other shots pass through the parts: they are only a floor. */
+        @EventHandler(ignoreCancelled = true)
+        public void onShot(ProjectileHitEvent event) {
+            if (event.getHitEntity() != null && IgnoredMobs.isIgnored(event.getHitEntity())) {
                 event.setCancelled(true);
             }
         }
 
         /** True when {@code target} is a parked sword (the click is handled: the owner took it back). */
         private boolean clicked(Player player, Entity target) {
-            java.util.UUID owner = parks.ownerOfBoat(target);
+            java.util.UUID owner = parks.ownerOfPart(target);
             if (owner == null) {
                 return false;
             }
