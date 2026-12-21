@@ -38,15 +38,25 @@ public final class WeaponCopies {
         });
     }
 
-    /** Makes the copy hit {@code target} as {@code owner}, with the damage of the weapon and its effects, no knockback. */
+    /** Makes the copy hit {@code target} as {@code owner}, with the damage of the weapon and its effects (normal knockback). */
     public void hit(WeaponCopy copy, Player owner, LivingEntity target) {
+        hit(copy, owner, target, false);
+    }
+
+    /** Same as {@link #hit}, but the target's velocity is put back after the damage: no knockback (the Turret). */
+    public void hitNoKnockback(WeaponCopy copy, Player owner, LivingEntity target) {
+        hit(copy, owner, target, true);
+    }
+
+    private void hit(WeaponCopy copy, Player owner, LivingEntity target, boolean noKnockback) {
         WeaponCopy before = hitting;
         hitting = copy;
-        // A turret never pushes mobs back: put the velocity back after the damage (the player's own hits are untouched).
         Vector velocity = target.getVelocity();
         try {
             target.damage(copy.hitDamage(), owner);
-            target.setVelocity(velocity);
+            if (noKnockback) {
+                target.setVelocity(velocity);
+            }
         } finally {
             hitting = before;
         }
