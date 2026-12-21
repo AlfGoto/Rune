@@ -56,5 +56,10 @@
       "name": "Hunter's Bow"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "longbow",
+      "name": "Longbow"
+    }
+  ]
 }

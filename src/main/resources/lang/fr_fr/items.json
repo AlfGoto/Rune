@@ -168,5 +168,8 @@
   "rune.item.shadow_dagger": "Dague d'ombre",
   "rune.item.hunters_bow": "Arc du chasseur",
   "rune.item.recurve_bow": "Arc recourbé",
-  "rune.item.iron_crossbow": "Arbalète en fer"
+  "rune.item.iron_crossbow": "Arbalète en fer",
+  "rune.item.longbow": "Arc long",
+  "rune.item.repeater": "Arbalète à répétition",
+  "rune.item.scoped_bow": "Arc à lunette"
 }
