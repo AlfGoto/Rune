@@ -32,4 +32,4 @@ quests:
     archery_variety: 6
     archery_distance: 10
   # Distance Quest: a kill counts from this many blocks away, one per Quest Tier, lowest first
-  archery-distances: [20, 25, 30, 35, 40]
+  archery-distances: [15, 20, 25, 30, 35]
