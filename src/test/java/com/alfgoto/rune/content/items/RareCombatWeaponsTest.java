@@ -12,6 +12,7 @@ import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
+import com.alfgoto.rune.gameplay.weapons.WeaponDamage;
 import com.alfgoto.rune.text.Rarity;
 import org.bukkit.Location;
 import org.bukkit.entity.EntityType;
@@ -123,12 +124,11 @@ class RareCombatWeaponsTest {
 
     @Test
     void behindMeansLookingTheSameWayWithinTheAngle() {
-        var listener = new BackstabListener(effects, 60);
-        assertTrue(listener.isBehind(new Vector(0, 0, 1), new Vector(0, 0, 1)));
-        assertTrue(listener.isBehind(new Vector(0, -0.5, 1), new Vector(0.5, 0, 1)));
-        assertFalse(listener.isBehind(new Vector(0, 0, 1), new Vector(1, 0, 0)));
-        assertFalse(listener.isBehind(new Vector(0, 0, 1), new Vector(0, 0, -1)));
-        assertFalse(listener.isBehind(new Vector(0, 1, 0), new Vector(0, 0, 1)));
+        assertTrue(WeaponDamage.isBehind(new Vector(0, 0, 1), new Vector(0, 0, 1), 60));
+        assertTrue(WeaponDamage.isBehind(new Vector(0, -0.5, 1), new Vector(0.5, 0, 1), 60));
+        assertFalse(WeaponDamage.isBehind(new Vector(0, 0, 1), new Vector(1, 0, 0), 60));
+        assertFalse(WeaponDamage.isBehind(new Vector(0, 0, 1), new Vector(0, 0, -1), 60));
+        assertFalse(WeaponDamage.isBehind(new Vector(0, 1, 0), new Vector(0, 0, 1), 60));
     }
 
     @Test
