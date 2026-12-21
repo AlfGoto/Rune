@@ -8,6 +8,7 @@ import java.util.Optional;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.util.Vector;
 
 /**
  * The shared weapon copy service (docs/architecture.md, "weapon copy"). It takes a {@link WeaponCopy} of the weapon a
@@ -37,12 +38,15 @@ public final class WeaponCopies {
         });
     }
 
-    /** Makes the copy hit {@code target} as {@code owner}, with the damage of the weapon and its effects. */
+    /** Makes the copy hit {@code target} as {@code owner}, with the damage of the weapon and its effects, no knockback. */
     public void hit(WeaponCopy copy, Player owner, LivingEntity target) {
         WeaponCopy before = hitting;
         hitting = copy;
+        // A turret never pushes mobs back: put the velocity back after the damage (the player's own hits are untouched).
+        Vector velocity = target.getVelocity();
         try {
             target.damage(copy.hitDamage(), owner);
+            target.setVelocity(velocity);
         } finally {
             hitting = before;
         }

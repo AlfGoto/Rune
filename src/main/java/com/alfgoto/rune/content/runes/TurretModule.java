@@ -48,7 +48,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * Turret (docs/jobs/combat-archery.md, Q7/Q8/Q30/Q44/Q45): Rare Active Rune, Max Rank 5. This is the sword-like
  * turret (bow-like comes with the bow turret). The click places a copy of the sword on the block the player looks at
- * (not the top of a block: at their feet). The sword stays in the hand. Every tick of its own Attack Speed clock the
+ * (not the top of a block: at their feet). The sword stays in the hand. Every tick of its own Attack Speed clock (times {@code attack-speed-multiplier}) the
  * copy hits <b>every</b> hostile mob within {@code radius} blocks, with the damage and every effect of the sword
  * ({@link WeaponCopies}, {@link WeaponCopy}). Clicking again removes it.
  *
@@ -70,6 +70,7 @@ public final class TurretModule implements RuneModule {
     private double radius;
     private double recharge;
     private double placeRange;
+    private double attackSpeedMultiplier = 1;
     private int ringParticles;
     private int ringInterval;
     private Color ringColor = Color.WHITE;
@@ -112,7 +113,7 @@ public final class TurretModule implements RuneModule {
                 .fits(Set.of(Fit.SWORD_LIKE))
                 .valueIsRank(MAX_RANK)
                 .require(secondKeys)
-                .require("radius", "recharge", "place-range", "ring-particles", "ring-interval-ticks", "ring-red", "ring-green", "ring-blue")
+                .require("radius", "recharge", "place-range", "attack-speed-multiplier", "ring-particles", "ring-interval-ticks", "ring-red", "ring-green", "ring-blue")
                 .describe("radius", "recharge")
                 .describe("duration", rank -> config.runeNumber(ID, "seconds-" + Math.max(1, Math.min(MAX_RANK, rank)))
                         .orElse(0))
@@ -127,6 +128,7 @@ public final class TurretModule implements RuneModule {
         this.radius = radiusConfig.getAsDouble();
         this.recharge = rechargeConfig.getAsDouble();
         this.placeRange = rangeConfig.getAsDouble();
+        this.attackSpeedMultiplier = config.runeNumber(ID, "attack-speed-multiplier").orElse(1);
         this.ringParticles = (int) config.runeNumber(ID, "ring-particles").orElse(0);
         this.ringInterval = Math.max(1, (int) config.runeNumber(ID, "ring-interval-ticks").orElse(10));
         this.ringColor = Color.fromRGB(
@@ -231,7 +233,7 @@ public final class TurretModule implements RuneModule {
             end(player);
             return;
         }
-        WeaponCopy.Step step = WeaponCopy.advance(turret.charge, turret.copy.perSecond());
+        WeaponCopy.Step step = WeaponCopy.advance(turret.charge, turret.copy.perSecond(attackSpeedMultiplier));
         turret.charge = step.charge();
         for (int i = 0; i < step.actions(); i++) {
             List<LivingEntity> targets = ZapTargets.hostilesNear(turret.spot, radius, Integer.MAX_VALUE);
