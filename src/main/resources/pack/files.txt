@@ -1626,3 +1626,5 @@ assets/rune/textures/item/phoenix_bow_pulling_1.png.mcmeta
 assets/rune/models/item/phoenix_bow_pulling_2.json
 assets/rune/textures/item/phoenix_bow_pulling_2.png
 assets/rune/textures/item/phoenix_bow_pulling_2.png.mcmeta
+assets/rune/textures/item/blueprint/ink/kingsblade.png
+assets/rune/models/item/blueprint/kingsblade.json

@@ -1,0 +1,73 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "kingsblade",
+  "job": "combat",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Kingsblade",
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "obsidian_blade",
+        "name": "Obsidian Blade",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NBN",
+      "LWB"
+    ]
+  },
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "sword",
+  "trait": {
+    "description": "95% less wear, +15% speed, x1.5 below 30% HP",
+    "id": "kingsblade",
+    "name": "Kingsblade"
+  },
+  "unlock": {
+    "blueprint": "kingsblade",
+    "sources": [
+      {
+        "chancePercent": 1.5,
+        "job": "combat",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/trial_chambers/reward_ominous",
+        "via": "chest"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "obsidian_blade",
+      "name": "Obsidian Blade"
+    }
+  ],
+  "upgradesInto": []
+}
