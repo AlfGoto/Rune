@@ -5,6 +5,8 @@
   "rune.item.homing.desc": "Arrows bend to hit an enemy",
   "rune.item.multishot": "Rune of Multishot",
   "rune.item.multishot.desc": "+{value} extra projectile(s) per shot",
+  "rune.item.infinity": "Infinity",
+  "rune.item.infinity.desc": "{value}% chance a shot keeps its arrow",
   "rune.item.laser": "Rune of Laser",
   "rune.item.laser.desc": "Beam through mobs, {range} blocks. {delay} s delay",
   "rune.item.turret": "Turret",

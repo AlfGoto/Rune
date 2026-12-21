@@ -1403,6 +1403,7 @@ assets/rune/textures/item/rune/logo/multishot.png
 assets/rune/textures/item/rune/logo/laser.png
 assets/rune/textures/item/rune/logo/arrow_rain.png
 assets/rune/textures/item/rune/logo/wither.png
+assets/rune/textures/item/rune/logo/infinity.png
 assets/rune/textures/item/rune/logo/homing.png
 assets/rune/textures/item/rune/logo/sword_arrow.png
 assets/rune/textures/item/rune/logo/allay_squire.png
@@ -1596,6 +1597,11 @@ assets/rune/items/oblivion.json
 assets/rune/models/item/oblivion.json
 assets/rune/textures/item/oblivion.png
 assets/rune/textures/item/oblivion.png.mcmeta
+assets/rune/models/item/rune/infinity_1.json
+assets/rune/models/item/rune/infinity_2.json
+assets/rune/models/item/rune/infinity_3.json
+assets/rune/models/item/rune/infinity_4.json
+assets/rune/items/infinity.json
 assets/rune/textures/item/ghast_wand.png.mcmeta
 assets/rune/items/phoenix_bow.json
 assets/rune/models/item/phoenix_bow.json
