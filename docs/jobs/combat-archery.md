@@ -323,7 +323,7 @@ Bow
 - **Iron Crossbow** (Uncommon, Archery 6): 500 durability, Capacity +2. No other Trait.
 - **Grids (small decision):** Hunter's Bow `.SX/SFX/.SX` (3 sticks, 3 string, 1 flint); Recurve Bow `II/BH` (2 iron ingots, Hunter's Bow, Reinforced Handle); Iron Crossbow `III/CH.` (3 iron ingots, vanilla crossbow, Reinforced Handle). The two Upgrades keep the Runes.
 - **Textures:** Hunter's Bow and Recurve Bow use their pack textures. The Iron Crossbow uses the vanilla crossbow model (placeholder) until its texture is drawn.
-- **Not built yet:** Storm Bow, Skypiercer (their built-in Infinity 70 / 100% comes with them). Siege Crossbow not built yet.
+- **Not built yet:** Skypiercer (its built-in Infinity 100% comes with it).
 
 ## Built: Rare Archery weapons (Longbow, Repeater, Scoped Bow)
 - **Built:** `content.items.RareArcheryWeaponsModule`. Numbers: `config/traits.yml` (`longbow`, `repeater`, `scoped_bow`). Recipes (small decision grids): Longbow `DD/BG` (2 diamonds, Recurve Bow, Gem Setting), Repeater `RRD/CG.` (2 redstone blocks, diamond, Iron Crossbow, Gem Setting), Scoped Bow `XXX/LSG` (3 string, Echo Lens, spyglass, Gem Setting). Archery 11 / 13 / 14.
@@ -331,6 +331,17 @@ Bow
 - **Repeater:** one reload loads 3 bolts (effect `repeater_bolts`, `RepeaterListener`). The reload uses one arrow (Infinity rolls on it as usual). The extra bolts are counted on the crossbow item (PDC, survives a relog); after each shot the next bolt is loaded back one tick later (the server empties the crossbow after the shot event). The 2nd and 3rd bolts are free and cannot be picked up. A Repeater shot with a firework gets no extra bolts (one rocket per reload). Swapping the Repeater away from the hand mid-way keeps the extra bolts only while the same item stays in that slot.
 - **Scoped Bow:** while drawing (main hand), the view zooms and the aimed mob (`Mob`, not an `IgnoredMobs` prop, first thing on the line, so a wall blocks it) glows up to 64 blocks, for that player only (`ScopeListener`, `PrivateDisplays`). Small decisions: the glow is a glowing block display the size of the mob (gold outline, seen through walls), moved to the mob every 2 ticks; the zoom is a movement-speed slow layer of 60% while drawing (`AttributeLayers`, the client narrows its view with the speed), so the player also walks slower while aiming. Everything ends when the draw stops, on quit and on plugin stop.
 - **Textures:** Longbow and Scoped Bow use their pack textures (with the 3 pulling frames). The Repeater uses the vanilla crossbow model (placeholder, like the Iron Crossbow) until its texture is drawn.
+
+## Built: Epic Archery weapons (Siege Crossbow, Storm Bow)
+- **Built:** both Epic, in `content.items.EpicArcheryWeaponsModule`. Archery 19 / 20. Numbers: `config/traits.yml` (`siege_crossbow`, `storm_bow`). Recipes are Upgrades (the Runes carry over), grids are small decisions: Siege Crossbow `BWB/P.P` (2 diamond blocks, Repeater, 2 Abyssal Plates), Storm Bow `BLB/PWP` (2 diamond blocks, lightning rod, 2 Abyssal Plates, Longbow).
+- **Siege Crossbow:** its bolts have the vanilla pierce level **127** (effect `pierce`, `gameplay.weapons.Piercing`, `PierceListener`). Multishot's bolts and a bow turret's bolts pierce too.
+  - With Homing, a bolt bends to its first mob, then flies straight on (it never turns back).
+  - One bolt per reload (it does not keep the Repeater's 3 bolts).
+- **Storm Bow:** effect `arrow_lightning` (**15%**, `ArrowLightningListener`), built-in Infinity 70%. Each arrow (Multishot's and a bow turret's too) rolls once where it lands, block or mob.
+  - Small decisions: the strike deals **6 HP** to the mob hit and to hostile mobs within **2 blocks**. Never players, Allays, or passive mobs the arrow did not hit. A turret arrow's strike only hurts hostile mobs.
+  - No real bolt (no fire, no converted mobs): the Storm armor look (`storm_strike`).
+  - The damage is dealt like a laser shot (arrow type, caused by the player): a kill gives Archery XP, Wither works on it.
+- **Textures:** Storm Bow uses its pack texture. The Siege Crossbow uses the vanilla crossbow model (placeholder) until its texture is drawn.
 
 ## Built: Archery Relics (Phoenix Bow, Ghast Wand)
 - **Built:** both Legendary, no recipe (`content.items.ArcheryRelicsModule`). Numbers: `config/traits.yml` (`phoenix_bow`, `ghast_wand`).

@@ -80,6 +80,20 @@ public final class WeaponCopies {
     }
 
     /**
+     * Runs extra damage that belongs to {@code copy} (the lightning of its arrow): listeners read the copy's effects
+     * ({@link #hittingCopy}), not the owner's held item. The damage itself is up to the caller.
+     */
+    public void during(WeaponCopy copy, Runnable damage) {
+        WeaponCopy before = hitting;
+        hitting = copy;
+        try {
+            damage.run();
+        } finally {
+            hitting = before;
+        }
+    }
+
+    /**
      * Makes a bow-like copy shoot one arrow from {@code muzzle} at {@code target}, as {@code owner}: the arrow
      * remembers the copy's damage (damage % included, so nothing is multiplied twice), cannot be picked up and never
      * pushes the mob. It carries the copy for later effects ({@link #copyOfArrow}). Returns the arrow.
@@ -94,6 +108,7 @@ public final class WeaponCopies {
         arrow.setShooter(owner);
         arrow.setPickupStatus(AbstractArrow.PickupStatus.DISALLOWED);
         shots.remember(arrow, copy.hitDamage());
+        Piercing.apply(arrow, copy.sources());
         shotArrows.put(arrow.getUniqueId(), copy);
         return arrow;
     }
