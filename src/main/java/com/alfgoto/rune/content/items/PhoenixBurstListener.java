@@ -1,0 +1,118 @@
+package com.alfgoto.rune.content.items;
+
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
+import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import java.util.List;
+import org.bukkit.Location;
+import org.bukkit.NamespacedKey;
+import org.bukkit.entity.AbstractArrow;
+import org.bukkit.entity.Allay;
+import org.bukkit.entity.Mob;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityShootBowEvent;
+import org.bukkit.event.entity.ProjectileHitEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.Plugin;
+
+/**
+ * Phoenix Bow: an arrow it shoots remembers it is a Phoenix arrow. Where it lands, every mob within the radius burns
+ * (docs/jobs/combat-archery.md). Only mobs are lit: no fire block is placed, so the world never burns. Multishot
+ * arrows are copies of the arrow, so they carry the mark and burst too.
+ */
+final class PhoenixBurstListener implements Listener {
+
+    /** The Trait effect (an on/off flag) and the look preset. */
+    static final String EFFECT_ID = "phoenix_burst";
+    /** Look presets for the zone animation (one ring step, one ember step). */
+    static final String RING_EFFECT_ID = "phoenix_ring";
+    static final String EMBERS_EFFECT_ID = "phoenix_embers";
+
+    private final NamespacedKey markKey;
+    private final ActiveEffects effects;
+    private final double radius;
+    private final int burnTicks;
+    private final Plugin plugin;
+    private final int rings;
+    private final int ringInterval;
+    private final int emberInterval;
+
+    PhoenixBurstListener(Plugin plugin, ActiveEffects effects, double radius, int burnTicks, int rings,
+            int ringInterval, int emberInterval) {
+        this.plugin = plugin;
+        this.markKey = new NamespacedKey(plugin, "phoenix_arrow");
+        this.effects = effects;
+        this.radius = radius;
+        this.burnTicks = burnTicks;
+        this.rings = Math.max(1, rings);
+        this.ringInterval = Math.max(1, ringInterval);
+        this.emberInterval = Math.max(1, emberInterval);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onShoot(EntityShootBowEvent event) {
+        if (!(event.getEntity() instanceof Player player)
+                || event.getHand() != EquipmentSlot.HAND
+                || !(event.getProjectile() instanceof AbstractArrow arrow)
+                || Stacking.total(EFFECT_ID, effects.tool(player)) <= 0) {
+            return;
+        }
+        arrow.getPersistentDataContainer().set(markKey, PersistentDataType.BYTE, (byte) 1);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onLand(ProjectileHitEvent event) {
+        if (!(event.getEntity() instanceof AbstractArrow arrow)
+                || !arrow.getPersistentDataContainer().has(markKey)
+                || !(arrow.getShooter() instanceof Player player)) {
+            return;
+        }
+        // One burst per arrow, even if it is hit twice (a pierce).
+        arrow.getPersistentDataContainer().remove(markKey);
+        burst(player, event.getHitEntity() != null ? event.getHitEntity().getLocation() : arrow.getLocation());
+    }
+
+    /** Sets every mob within the radius of {@code at} on fire. */
+    void burst(Player player, Location at) {
+        EffectUsedEvent.fire(player, EFFECT_ID, at, List.of(), radius);
+        List<Mob> burned = at.getWorld().getNearbyEntities(at, radius, radius, radius).stream()
+                .filter(entity -> entity instanceof Mob && !(entity instanceof Allay))
+                .filter(entity -> entity.getLocation().distanceSquared(at) <= radius * radius)
+                .map(entity -> (Mob) entity)
+                .toList();
+        for (Mob mob : burned) {
+            mob.setFireTicks(Math.max(mob.getFireTicks(), burnTicks));
+        }
+        animate(player, at.clone());
+    }
+
+    /**
+     * The fire zone look: rings grow from the landing spot to the full radius, then embers rise while the mobs burn.
+     * Each step is one {@link EffectUsedEvent} (the looks are presets); a few delayed steps, no repeating task.
+     */
+    private void animate(Player player, Location at) {
+        for (int ring = 1; ring <= rings; ring++) {
+            double ringRadius = radius * ring / rings;
+            step((ring - 1) * ringInterval, player, RING_EFFECT_ID, at, ringRadius);
+        }
+        for (int tick = emberInterval; tick < burnTicks; tick += emberInterval) {
+            step(tick, player, EMBERS_EFFECT_ID, at, radius);
+        }
+    }
+
+    private void step(int delay, Player player, String effectId, Location at, double stepRadius) {
+        if (delay <= 0) {
+            EffectUsedEvent.fire(player, effectId, at, List.of(), stepRadius);
+            return;
+        }
+        plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+            if (player.isOnline()) {
+                EffectUsedEvent.fire(player, effectId, at, List.of(), stepRadius);
+            }
+        }, delay);
+    }
+}

@@ -58,6 +58,9 @@ final class EffectPresets {
         presets.put("allay_guardian", EffectPresets::allayGuardian);
         presets.put("allay_medic", EffectPresets::allayMedic);
         presets.put("wither", EffectPresets::wither);
+        presets.put("phoenix_burst", EffectPresets::phoenixBurst);
+        presets.put("phoenix_ring", EffectPresets::phoenixRing);
+        presets.put("phoenix_embers", EffectPresets::phoenixEmbers);
         presets.put("laser", event -> laser(event, Color.fromRGB(0xFF, 0x55, 0xFF)));
         // A wand's laser has the colour of its Rarity: wand_laser_common, wand_laser_uncommon…
         for (com.alfgoto.rune.text.Rarity rarity : com.alfgoto.rune.text.Rarity.values()) {
@@ -269,6 +272,36 @@ final class EffectPresets {
         world.spawnParticle(Particle.CRIT, to, 10, 0.3, 0.5, 0.3, 0.3);
         world.playSound(from, Sound.ENTITY_ALLAY_ITEM_GIVEN, 1f, 1.8f);
         world.playSound(to, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.4f, 2f);
+    }
+
+    /** Phoenix Bow: a flame puff and sound where the arrow landed (the rings follow: phoenix_ring). */
+    private static void phoenixBurst(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.spawnParticle(Particle.FLAME, at, 15, 0.3, 0.3, 0.3, 0.05);
+        world.playSound(at, Sound.ITEM_FIRECHARGE_USE, 1f, 0.8f);
+    }
+
+    /** Phoenix Bow: one flame ring at {@code radius} around the landing spot (the zone grows ring by ring). */
+    private static void phoenixRing(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        double radius = event.radius();
+        int points = (int) Math.max(8, radius * 12);
+        for (int i = 0; i < points; i++) {
+            double angle = 2 * Math.PI * i / points;
+            world.spawnParticle(Particle.FLAME, at.getX() + Math.cos(angle) * radius, at.getY() + 0.1,
+                    at.getZ() + Math.sin(angle) * radius, 1, 0, 0.05, 0, 0.01);
+        }
+    }
+
+    /** Phoenix Bow: a few embers rise inside the zone while it burns. */
+    private static void phoenixEmbers(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        double spread = event.radius() * 0.6;
+        world.spawnParticle(Particle.SMALL_FLAME, at, 6, spread, 0.2, spread, 0.02);
+        world.spawnParticle(Particle.LAVA, at, 2, spread, 0.2, spread, 0);
     }
 
     /** Wither: dark smoke on the mob each second it loses health. */

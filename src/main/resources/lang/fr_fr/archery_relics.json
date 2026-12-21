@@ -1,0 +1,6 @@
+{
+  "rune.item.phoenix_bow": "Arc du Phénix",
+  "rune.item.ghast_wand": "Baguette du Ghast",
+  "rune.trait.phoenix_bow": "Les flèches enflamment les mobs à {radius} blocs, {seconds} s",
+  "rune.trait.ghast_wand": "Laser de {range} blocs, 1 tir sur {shots} est une boule de feu"
+}
