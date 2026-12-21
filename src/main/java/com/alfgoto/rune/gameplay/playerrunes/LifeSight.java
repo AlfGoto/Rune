@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.playerrunes;
 
+import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.foundations.displays.PrivateDisplays;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.text.Text;
@@ -50,7 +51,10 @@ public final class LifeSight implements Listener {
 
     /** True for what gets a line: hostile mobs and other players (not animals, villagers, the wearer). */
     static boolean showsBar(Entity target, Player wearer) {
-        if (target.equals(wearer) || !(target instanceof LivingEntity living) || living.isDead()) {
+        if (target.equals(wearer)
+                || !(target instanceof LivingEntity living)
+                || living.isDead()
+                || IgnoredMobs.isIgnored(target)) {
             return false;
         }
         if (target instanceof Player other) {

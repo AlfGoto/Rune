@@ -222,6 +222,26 @@ runes:
     hit-radius: 1.0
     hit-interval-seconds: 0.5
     scale: 1.2
+  # Flying Sword (sword-like weapons, Legendary, Active): the value is the Rank. Fire = creative flight standing on
+  # a big copy of the sword, for seconds-<rank> seconds (5 / 10 / 20 / 60, 0 = unlimited: only a second fire or
+  # switching away ends it). The recharge starts when the flight ends. lift = blocks the player is pushed up on
+  # fire. scale = size of the sword copy. trail-interval = ticks between two wind puffs.
+  flying_sword:
+    max-rank: 5
+    seconds-1: 5
+    seconds-2: 10
+    seconds-3: 20
+    seconds-4: 60
+    seconds-5: 0
+    recharge: 120
+    lift: 1.0
+    scale: 3.0
+    trail-interval: 3
+    # The parked sword: its top surface is park-gap below the feet; the player is held still for hold-seconds.
+    park-gap: 0.1
+    hold-seconds: 0.5
+    # Size (blocks) of each invisible Shulker that is the solid part of the parked sword; they overlap along the blade.
+    part-size: 0.6
   # Turret (sword-like and bow-like weapons, Rare, Active): the value is the Rank. It places a copy of the weapon; a sword hits every
   # hostile mob within radius blocks at the sword's Attack Speed, for seconds-<rank> seconds (10 / 20 / 30 / 45 / 60).
   # The cooldown (recharge) starts when the turret ends. place-range = how far the player can look to place it.

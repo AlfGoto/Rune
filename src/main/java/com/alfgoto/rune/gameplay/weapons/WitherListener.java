@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.weapons;
 
+import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import org.bukkit.damage.DamageType;
@@ -33,7 +34,7 @@ public final class WitherListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onHit(EntityDamageByEntityEvent event) {
-        if (!(event.getEntity() instanceof LivingEntity mob)) {
+        if (!(event.getEntity() instanceof LivingEntity mob) || IgnoredMobs.isIgnored(mob)) {
             return;
         }
         Player player = null;

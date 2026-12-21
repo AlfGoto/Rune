@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.items;
 
+import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
@@ -38,6 +39,7 @@ final class CombatRelicsListener implements Listener {
     public void onFang(EntityDamageByEntityEvent event) {
         if (!(event.getDamager() instanceof Player player)
                 || !(event.getEntity() instanceof Mob mob)
+                || IgnoredMobs.isIgnored(mob)
                 || event.getCause() != DamageCause.ENTITY_ATTACK) {
             return;
         }
