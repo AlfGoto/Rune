@@ -233,6 +233,25 @@ RUNES = {
     'wither': ('Wither', 'legendary', 1, {'W': 'e6e2d2', 'w': '9c988c', 'k': '1a1414', 'p': '7a3a9a',
                                           '_shadow': '0a0606'}, None, [
         '.WWWWWW.', 'WWWWWWWw', 'WkkWWkkw', 'WkkWWkkw', 'WWWkkWWw', '.wWWWWw.', '.w.w.w..', '..p..p..']),
+    # Batch 2 (#824 follow-up): Infinity (vanilla enchant), Sword Arrow, Homing, Flying Sword
+    # Infinity: the vanilla arrow under a gold infinity loop
+    'infinity': ('Infinity', 'rare', 4, {'G': 'ffe27a', 'g': 'c9a23a', 'H': 'ffffff', 'X': 'c1c1c1', 's': '896727',
+                                         'f': 'f2f2f2', '_shadow': '0c0c0c'}, None, [
+        '.gG..Gg.', 'G..gG..g', 'g..Gg..G', '.Gg..gG.', '........', 'f.....X.', '.fsssssH', 'f.....X.']),
+    # Sword Arrow: a sword flying like an arrow, fletching on the pommel, speed lines behind
+    'sword_arrow': ('Sword Arrow', 'legendary', 1, {'H': 'ffffff', 'X': 'c8d4dc', 'D': '7a8a96', 'g': 'f2d36b',
+                                                    'n': '6e4a2c', 'f': 'f2f2f2', 'F': 'b8b8b8', 'w': '8fe6ff',
+                                                    '_shadow': '0a0c10'}, None, [
+        '......HX', '.....HXD', 'w...HXD.', '...HXD..', 'w.gXD...', '..ng....', '.fn.....', 'fF......']),
+    # Homing: an arrow on a curved path into a red target mark
+    'homing': ('Homing', 'legendary', 1, {'H': 'ffffff', 'X': 'c1c1c1', 's': '896727', 'f': 'f2f2f2', 'F': 'b8b8b8',
+                                          'p': 'ff8ad8', 'R': 'ff4040', 'r': 'b81c1c', '_shadow': '0c0c0c'}, None, [
+        'fFssXH..', 'f...X.p.', '.......p', '.......p', '......p.', '..rRrp..', '..R.R...', '..rRr...']),
+    # Flying Sword: a figure standing on a big flat sword
+    'flying_sword': ('Flying Sword', 'legendary', 5, {'K': 'f0c090', 'k': 'b8845a', 'B': '5a8ad8', 'b': '2a4a8a',
+                                                      'H': 'ffffff', 'X': 'c8d4dc', 'D': '7a8a96', 'g': 'f2d36b',
+                                                      'n': '6e4a2c', 'w': '8fe6ff', '_shadow': '0a0c10'}, None, [
+        '....Kk..', '....kk..', '...BBb..', '...BBb..', '....bb..', '....b.b.', 'ngHHHHHX', '.gXXXXDD']),
     # ---- General Player Runes (docs/player-runes.md); Swiftness and Double Jump move to Agility later
     'vitality': ('Vitality', 'rare', 5, 'apple', None, [
         '.HX..HX.', 'HHXXHXXD', 'HXXXXXXD', 'HXXXXXXD', '.XXXXXD.', '..XXXD..', '...XD...', '........']),
