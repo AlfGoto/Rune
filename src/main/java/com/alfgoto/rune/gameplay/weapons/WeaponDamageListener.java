@@ -44,7 +44,7 @@ public final class WeaponDamageListener implements Listener {
         }
     }
 
-    /** The against-a-type effects the target is weak to (vanilla's Smite and Bane of Arthropods mob lists). */
+    /** Type- and direction-specific damage % effects (Smite, Bane of Arthropods and Backstab). */
     private Set<String> typesOf(EntityDamageByEntityEvent event, Player player) {
         Set<String> typed = new HashSet<>();
         if (Tag.ENTITY_TYPES_SENSITIVE_TO_SMITE.isTagged(event.getEntityType())) {
