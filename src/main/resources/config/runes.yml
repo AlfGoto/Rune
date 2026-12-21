@@ -184,7 +184,7 @@ runes:
     base: 25
     per-rank: 25
     max-rank: 4
-  # Multishot (bow-like weapons): +1 extra projectile per Rank, no Max Rank. The extra shots fan out around the base
+  # Multishot (bow-like weapons; tools and sword-like ones with Boomerang): +1 extra projectile per Rank, no Max Rank. The extra shots fan out around the base
   # shot: spread-degrees = sideways step per pair of shots, pitch-jitter-degrees = random up / down wobble.
   multishot:
     base: 1
@@ -476,6 +476,12 @@ runes:
     base: 5
     second: 6
     per-rank: 2
+    # With Multishot (one extra copy per Multishot Rank): a tool breaks blocks within extra-block-radius of the target;
+    # a sword-like weapon goes for hostile mobs within extra-mob-radius of the target. A sword copy with no mob to aim at
+    # flies beside the throw, extra-spread-degrees apart per pair.
+    extra-block-radius: 2
+    extra-mob-radius: 4
+    extra-spread-degrees: 20
   # Great Dig (Active, shovel): sphere radius in blocks (2 / 3 / 4), cooldown in seconds (45 / 30 / 15). reach: how far
   # (blocks) the click looks for the block to dig. No shovel block in sight: no cooldown.
   great_dig:

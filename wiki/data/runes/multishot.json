@@ -1,5 +1,9 @@
 {
   "fits": [
+    "pickaxe",
+    "axe",
+    "shovel",
+    "sword_like",
     "bow_like"
   ],
   "id": "multishot",
