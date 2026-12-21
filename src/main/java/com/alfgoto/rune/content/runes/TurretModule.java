@@ -39,7 +39,9 @@ import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -53,7 +55,8 @@ import org.jspecify.annotations.Nullable;
 /**
  * Turret (docs/jobs/combat-archery.md, Q7/Q8/Q30/Q44/Q45): Rare Active Rune, Max Rank 5. A <b>sword-like</b> turret
  * hits every mob in {@code radius}; a <b>bow</b> or crossbow turret (sneak + right-click) shoots a random hostile mob
- * in {@code bow-radius} at the bow's Attack Speed, and Multishot makes it shoot several <b>different</b> mobs. The click places a copy of the sword on the block the player looks at
+ * in {@code bow-radius} at the bow's Attack Speed, and Multishot makes it shoot several <b>different</b> mobs. The
+ * click places a copy of the sword on the block the player looks at
  * (not the top of a block: at their feet). The sword stays in the hand. Every tick of its own Attack Speed clock (times
  * {@code attack-speed-multiplier}) the copy hits <b>every</b> hostile mob within {@code radius} blocks, with the
  * damage and every effect of the sword ({@link WeaponCopies}, {@link WeaponCopy}). Clicking again removes it.
@@ -140,10 +143,10 @@ public final class TurretModule implements RuneModule {
         this.radius = radiusConfig.getAsDouble();
         this.recharge = rechargeConfig.getAsDouble();
         this.placeRange = rangeConfig.getAsDouble();
-        this.bowRadius = config.runeNumber(ID, "bow-radius").orElse(16);
-        this.bowAttackSpeedMultiplier = config.runeNumber(ID, "bow-attack-speed-multiplier").orElse(1);
-        this.arrowSpeed = config.runeNumber(ID, "arrow-speed").orElse(3);
-        this.bowRingParticles = (int) config.runeNumber(ID, "bow-ring-particles").orElse(0);
+        this.bowRadius = config.runeNumber(ID, "bow-radius").getAsDouble();
+        this.bowAttackSpeedMultiplier = config.runeNumber(ID, "bow-attack-speed-multiplier").getAsDouble();
+        this.arrowSpeed = config.runeNumber(ID, "arrow-speed").getAsDouble();
+        this.bowRingParticles = (int) config.runeNumber(ID, "bow-ring-particles").getAsDouble();
         this.attackSpeedMultiplier = config.runeNumber(ID, "attack-speed-multiplier").orElse(1);
         this.ringParticles = (int) config.runeNumber(ID, "ring-particles").orElse(0);
         this.ringInterval = Math.max(1, (int) config.runeNumber(ID, "ring-interval-ticks").orElse(10));
@@ -321,6 +324,14 @@ public final class TurretModule implements RuneModule {
         @EventHandler
         public void onDeath(PlayerDeathEvent event) {
             end(event.getEntity());
+        }
+
+        /** A turret arrow only hurts hostile mobs: never a player, a villager, a pet or a passive mob in the way. */
+        @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+        public void onArrowHit(EntityDamageByEntityEvent event) {
+            if (copies.copyOfArrow(event.getDamager()) != null && !ZapTargets.isTarget(event.getEntity())) {
+                event.setCancelled(true);
+            }
         }
 
         @EventHandler
