@@ -58,6 +58,7 @@ final class EffectPresets {
         presets.put("allay_guardian", EffectPresets::allayGuardian);
         presets.put("allay_medic", EffectPresets::allayMedic);
         presets.put("wither", EffectPresets::wither);
+        presets.put("phoenix_burst", EffectPresets::phoenixBurst);
         presets.put("laser", event -> laser(event, Color.fromRGB(0xFF, 0x55, 0xFF)));
         // A wand's laser has the colour of its Rarity: wand_laser_common, wand_laser_uncommon…
         for (com.alfgoto.rune.text.Rarity rarity : com.alfgoto.rune.text.Rarity.values()) {
@@ -269,6 +270,15 @@ final class EffectPresets {
         world.spawnParticle(Particle.CRIT, to, 10, 0.3, 0.5, 0.3, 0.3);
         world.playSound(from, Sound.ENTITY_ALLAY_ITEM_GIVEN, 1f, 1.8f);
         world.playSound(to, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.4f, 2f);
+    }
+
+    /** Phoenix Bow: flames and embers where the arrow landed (radius = the burst radius). */
+    private static void phoenixBurst(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.spawnParticle(Particle.FLAME, at, 40, event.radius() / 2, 0.3, event.radius() / 2, 0.05);
+        world.spawnParticle(Particle.LAVA, at, 8, event.radius() / 2, 0.3, event.radius() / 2, 0);
+        world.playSound(at, Sound.ITEM_FIRECHARGE_USE, 1f, 0.8f);
     }
 
     /** Wither: dark smoke on the mob each second it loses health. */

@@ -60,7 +60,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
   - **Durability (small decision):** each shot costs 1 durability; the last shot leaves the wand Broken (0), and a Broken wand does not fire.
   - **Laser kills give Archery XP:** `KillXpListener` sees a laser hit (arrow damage type, caused by the player) and credits the held weapon (wand or bow), same for the Laser Rune.
   - Bow-like Runes that only act on arrows (e.g. Multishot) fit a wand and do nothing there.
-  - Not built yet: Starfall Wand (Blueprint), Ghast Wand (Relic), Multishot / Q13 on a wand.
+  - Not built yet: Starfall Wand (Blueprint), Multishot / Q13 on a wand.
 - **Laser colour:** the Rarity colour of the tooltip. The Laser Rune is Epic → **light purple**. Wands use the colour of their own Rarity.
 - **Q22. The Laser Rune does nothing on a wand** (allowed, useless).
 - **Multishot** ***(built)*** (bow-like, Rare, Alfred's notes). Rank = extra projectiles **+1 / +2 / +3…, no Max Rank**. The shots go roughly the same way as the base one.
@@ -256,3 +256,13 @@ Bow
 - **Numbers:** `config/traits.yml` (`flint_sword`, `bone_sword`).
 - **Grids (small decision):** Flint Sword `F/F/S` (vertical), Bone Sword `B/B/S` with bone blocks, Flint Knife `F/S`.
 - **Textures:** Flint Sword and Bone Sword use their pack textures. The Flint Knife uses the vanilla placeholder model of `test_dagger` until the dagger textures (batch 2) are drawn.
+
+## Built: Archery Relics (Phoenix Bow, Ghast Wand)
+- **Built:** both Legendary, no recipe (`content.items.ArcheryRelicsModule`). Numbers: `config/traits.yml` (`phoenix_bow`, `ghast_wand`).
+- **Phoenix Bow:** an arrow shot from the main hand carries a mark. Where it lands (block or mob), every mob within **3 blocks** burns **4 s** (`PhoenixBurstListener`). No fire block is placed, so blocks never burn. Multishot copies carry the mark. Look: the `phoenix_burst` preset.
+- **Ghast Wand:** a normal wand (`WandListener` fires the laser, range **100**). `GhastFireballListener` counts the laser shots per player; **every 3rd** also throws a ghast fireball (power 1, not incendiary). The explosion never breaks a block and never hurts the thrower.
+- **Loot (`config/blueprints.yml`):** Phoenix Bow = the 4 Bastion chests (1% each, Archery 25); Ghast Wand = Nether Fortress chests (`chests/nether_bridge`, 1%, Archery 25); both 2% from Legendary Archery Quests (`rune:quests/archery`).
+- **Relic particles:** `RelicLooks.PHOENIX_BOW` (embers, rare lava) and `GHAST_WAND` (soul fire, rare smoke).
+- **Textures:** Ghast Wand uses its pack texture. **Phoenix Bow is not drawn yet**: it uses the Hunter's Bow model as a placeholder.
+- **Stats:** from the Rarity tables (`tools.yml`), so the Ghast Wand shoots 2.0 per second (the table above says 1.5; to tune later).
+- **Sunfire** (Fused) is not built.

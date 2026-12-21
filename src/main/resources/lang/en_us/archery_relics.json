@@ -1,0 +1,6 @@
+{
+  "rune.item.phoenix_bow": "Phoenix Bow",
+  "rune.item.ghast_wand": "Ghast Wand",
+  "rune.trait.phoenix_bow": "Arrows burn mobs within {radius} blocks for {seconds} s",
+  "rune.trait.ghast_wand": "Laser of {range} blocks, 1 shot in {shots} is a fireball"
+}

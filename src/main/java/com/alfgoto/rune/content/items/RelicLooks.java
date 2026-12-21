@@ -62,5 +62,15 @@ final class RelicLooks {
     /** Purple light pulled into the crack, and sand falling out of it. */
     static final RelicParticle[] RIFT = {RelicParticle.of(Particle.REVERSE_PORTAL, 3), SAND_DUST};
 
+    /** Embers rising and a rare drop of lava. */
+    static final RelicParticle[] PHOENIX_BOW = {
+        RelicParticle.of(Particle.SMALL_FLAME, 3), RelicParticle.rare(Particle.LAVA, 2, 0.3)
+    };
+
+    /** Soul fire sparks and a rare puff of smoke. */
+    static final RelicParticle[] GHAST_WAND = {
+        RelicParticle.of(Particle.SOUL_FIRE_FLAME, 3), RelicParticle.rare(Particle.LARGE_SMOKE, 2, 0.3)
+    };
+
     private RelicLooks() {}
 }
