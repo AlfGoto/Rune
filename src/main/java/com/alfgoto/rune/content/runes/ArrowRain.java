@@ -204,7 +204,7 @@ final class ArrowRain {
         String preset = beamPreset(copy);
         // Long enough to reach ground lower than the centre.
         double range = settings.height() * 2.0;
-        copies.actAs(copy, () -> {
+        copies.during(copy, () -> {
             for (Location point : points) {
                 Location from = point.clone().setDirection(DOWN);
                 laser.fireFrom(player, preset, from, range, copy.hitDamage(), ZapTargets::isTarget);

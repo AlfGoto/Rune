@@ -183,13 +183,12 @@ public final class KillXpListener implements Listener {
             return Optional.of(bow != null ? bow : held);
         }
         if (damager.equals(killer) && isLaser(hit, killer)) {
-            // A copy's beam (Arrow Rain) counts for the copy's weapon, even if the player changed items since.
+            // A copy's arrow-type damage (Arrow Rain's beams, a turret's Storm Bow lightning) counts for the
+            // copy's weapon, even with an empty hand or a changed item.
             ItemStack copy = copyWeapon.get();
-            if (copy != null) {
-                return Optional.of(copy);
-            }
-            if (!held.getType().isAir()) {
-                return Optional.of(held);
+            ItemStack used = copy != null ? copy : held;
+            if (!used.getType().isAir()) {
+                return Optional.of(used);
             }
         }
         if (damager.equals(killer)) {

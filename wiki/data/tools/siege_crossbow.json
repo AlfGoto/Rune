@@ -1,0 +1,60 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "siege_crossbow",
+  "job": "archery",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Siege Crossbow",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "repeater",
+        "name": "Repeater",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "BWB",
+      "P P"
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "crossbow",
+  "trait": {
+    "description": "Bolts pierce every mob in line",
+    "id": "siege_crossbow",
+    "name": "Siege crossbow"
+  },
+  "unlock": {
+    "job": "archery",
+    "level": 19,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "repeater",
+      "name": "Repeater"
+    }
+  ],
+  "upgradesInto": []
+}

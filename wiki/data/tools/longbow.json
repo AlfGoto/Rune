@@ -56,5 +56,10 @@
       "name": "Recurve Bow"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "storm_bow",
+      "name": "Storm Bow"
+    }
+  ]
 }

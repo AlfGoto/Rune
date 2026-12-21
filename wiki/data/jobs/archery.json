@@ -1007,6 +1007,26 @@
       ]
     },
     {
+      "level": 19,
+      "unlocks": [
+        {
+          "id": "siege_crossbow",
+          "kind": "recipe",
+          "name": "Siege Crossbow"
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "unlocks": [
+        {
+          "id": "storm_bow",
+          "kind": "recipe",
+          "name": "Storm Bow"
+        }
+      ]
+    },
+    {
       "level": 25,
       "unlocks": [
         {

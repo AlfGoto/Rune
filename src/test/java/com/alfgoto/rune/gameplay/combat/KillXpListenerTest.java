@@ -126,28 +126,15 @@ class KillXpListenerTest {
         assertEquals(0, progress.jobXp(player.getUniqueId(), combat), 1e-9);
     }
 
-    /** Arrow Rain's beams: a copy kills with an arrow-type hit, whatever the player holds by then. */
+    /** The lightning of a turret's Storm Bow: arrow-type damage by the player, whose hand is empty. */
     @Test
-    @SuppressWarnings("removal")
-    void aCopyBeamKillGivesArcheryXpEvenWithEmptyHands() {
-        org.bukkit.event.HandlerList.unregisterAll();
+    void aCopysArrowTypeDamageGivesArcheryXpWithAnEmptyHand() {
+        Plugin plugin = MockBukkit.createMockPlugin();
         JobRegistry jobs = new JobRegistry();
-        jobs.register(combat);
         jobs.register(archery);
-        Plugin plugin = MockBukkit.createMockPlugin("Beam");
-        server.getPluginManager()
-                .registerEvents(
-                        new KillXpListener(
-                                plugin,
-                                SETTINGS,
-                                location -> danger,
-                                stack -> stack.getType() == Material.WOODEN_SWORD,
-                                jobs,
-                                progress,
-                                () -> new ItemStack(Material.BOW),
-                                () -> null,
-                                arrow -> null),
-                        plugin);
+        KillXpListener listener = new KillXpListener(
+                plugin, SETTINGS, location -> 0, stack -> false, jobs, progress,
+                () -> new ItemStack(Material.BOW), () -> null);
         Zombie mob = zombie(0);
         mob.setLastDamageCause(new EntityDamageByEntityEvent(
                 player,
@@ -157,9 +144,9 @@ class KillXpListenerTest {
                         .withCausingEntity(player)
                         .withDirectEntity(player)
                         .build(),
-                5.0));
+                6.0));
         mob.setKiller(player);
-        server.getPluginManager().callEvent(new EntityDeathEvent(mob, org.bukkit.damage.DamageSource.builder(
+        listener.onDeath(new EntityDeathEvent(mob, org.bukkit.damage.DamageSource.builder(
                 org.bukkit.damage.DamageType.ARROW).build(), new ArrayList<>()));
         assertEquals(4, progress.jobXp(player.getUniqueId(), archery), 1e-9);
     }

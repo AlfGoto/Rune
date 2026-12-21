@@ -173,5 +173,7 @@
   "rune.item.iron_crossbow": "Iron Crossbow",
   "rune.item.longbow": "Longbow",
   "rune.item.repeater": "Repeater",
-  "rune.item.scoped_bow": "Scoped Bow"
+  "rune.item.scoped_bow": "Scoped Bow",
+  "rune.item.siege_crossbow": "Siege Crossbow",
+  "rune.item.storm_bow": "Storm Bow"
 }
