@@ -14,7 +14,6 @@ import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
 import com.alfgoto.rune.gameplay.weapons.Infinity;
 import com.alfgoto.rune.gameplay.weapons.WeaponDamage;
 import com.alfgoto.rune.text.Rarity;
-import java.util.Set;
 import org.bukkit.entity.Player;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -68,7 +67,7 @@ class ArcheryWeaponsTest {
     @Test
     void huntersBowAddsTenPercentDamageAndKeepsTheArrowQuarterOfTheTime() {
         Player player = holding("hunters_bow");
-        assertEquals(11.0, WeaponDamage.apply(10, effects.tool(player), Set.of()), 1e-9);
+        assertEquals(11.0, WeaponDamage.apply(10, effects.tool(player)), 1e-9);
         assertEquals(25.0, Stacking.total(Infinity.EFFECT, effects.tool(player)), 1e-9);
         assertEquals(0.25, Infinity.chance(effects.tool(player)), 1e-9);
     }
@@ -78,14 +77,14 @@ class ArcheryWeaponsTest {
         Player player = holding("recurve_bow");
         assertEquals(15.0, Stacking.total(AttackSpeed.EFFECT, effects.tool(player)), 1e-9);
         assertEquals(0.40, Infinity.chance(effects.tool(player)), 1e-9);
-        assertEquals(10.0, WeaponDamage.apply(10, effects.tool(player), Set.of()), 1e-9);
+        assertEquals(10.0, WeaponDamage.apply(10, effects.tool(player)), 1e-9);
     }
 
     @Test
     void ironCrossbowHasNoCombatTrait() {
         Player player = holding("iron_crossbow");
         assertEquals(0.0, Infinity.chance(effects.tool(player)), 1e-9);
-        assertEquals(10.0, WeaponDamage.apply(10, effects.tool(player), Set.of()), 1e-9);
+        assertEquals(10.0, WeaponDamage.apply(10, effects.tool(player)), 1e-9);
     }
 
     @Test

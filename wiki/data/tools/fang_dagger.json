@@ -56,5 +56,10 @@
       "name": "Flint Knife"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "shadow_dagger",
+      "name": "Shadow Dagger"
+    }
+  ]
 }
