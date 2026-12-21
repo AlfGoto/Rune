@@ -930,6 +930,26 @@
           "name": "Bone Sword"
         }
       ]
+    },
+    {
+      "level": 5,
+      "unlocks": [
+        {
+          "id": "ironbound_sword",
+          "kind": "recipe",
+          "name": "Ironbound Sword"
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "unlocks": [
+        {
+          "id": "fang_dagger",
+          "kind": "recipe",
+          "name": "Fang Dagger"
+        }
+      ]
     }
   ]
 }

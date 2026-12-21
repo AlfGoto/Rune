@@ -1,0 +1,60 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 250,
+  "harvestTier": "iron",
+  "id": "fang_dagger",
+  "job": "combat",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Fang Dagger",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "flint_knife",
+        "name": "Flint Knife",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "spider_eye",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "EE",
+      "KH"
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 6,
+  "toolType": "dagger",
+  "trait": {
+    "description": "15% of hits wither: 25% of the hit over10 s",
+    "id": "fang_dagger",
+    "name": "Fang dagger"
+  },
+  "unlock": {
+    "job": "combat",
+    "level": 7,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "flint_knife",
+      "name": "Flint Knife"
+    }
+  ],
+  "upgradesInto": []
+}
