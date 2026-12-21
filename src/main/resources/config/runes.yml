@@ -179,6 +179,11 @@ runes:
     per-rank: 0
     max-rank: 1
     seconds: 10
+  # Infinity (bow-like weapons, Rare, passive): +per-rank % chance that a shot keeps its arrow (total clamped to 100%).
+  infinity:
+    base: 25
+    per-rank: 25
+    max-rank: 4
   # Multishot (bow-like weapons): +1 extra projectile per Rank, no Max Rank. The extra shots fan out around the base
   # shot: spread-degrees = sideways step per pair of shots, pitch-jitter-degrees = random up / down wobble.
   multishot:
