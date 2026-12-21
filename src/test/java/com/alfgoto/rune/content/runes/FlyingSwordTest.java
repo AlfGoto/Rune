@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.bukkit.util.Transformation;
+import org.joml.Vector3f;
 import org.junit.jupiter.api.Test;
 
 class FlyingSwordTest {
@@ -44,10 +46,18 @@ class FlyingSwordTest {
     void theBladePointsWhereThePlayerLooks() {
         // Minecraft forward for a yaw: (-sin yaw, cos yaw) on (x, z).
         for (float yaw : new float[] {0, 90, 180, -90}) {
-            var blade = FlyingSwordModule.bladeDirection(yaw, 4f);
+            var blade = bladeDirection(yaw, 4f);
             assertEquals(-Math.sin(Math.toRadians(yaw)), blade.x, 1e-4, "x at yaw " + yaw);
             assertEquals(0, blade.y, 1e-4, "flat at yaw " + yaw);
             assertEquals(Math.cos(Math.toRadians(yaw)), blade.z, 1e-4, "z at yaw " + yaw);
         }
+    }
+
+    /** The direction the blade points to for a yaw in degrees, read from the transformation (same angle as follow). */
+    private static Vector3f bladeDirection(float yawDegrees, float scale) {
+        double yaw = Math.toRadians(yawDegrees);
+        Transformation t = BladeOrbitModule.transformation(Math.atan2(Math.cos(yaw), -Math.sin(yaw)), scale);
+        // The sprite's blade points up-right in its plane: the diagonal (1, 1, 0) of the item.
+        return new Vector3f(1, 1, 0).normalize().rotate(t.getLeftRotation());
     }
 }

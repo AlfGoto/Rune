@@ -60,6 +60,7 @@ final class EffectPresets {
         presets.put("wither", EffectPresets::wither);
         presets.put("flying_sword", EffectPresets::flyingSword);
         presets.put("flying_sword_trail", EffectPresets::flyingSwordTrail);
+        presets.put("flying_sword_hum", EffectPresets::flyingSwordHum);
         presets.put("phoenix_burst", EffectPresets::phoenixBurst);
         presets.put("phoenix_ring", EffectPresets::phoenixRing);
         presets.put("phoenix_embers", EffectPresets::phoenixEmbers);
@@ -319,7 +320,12 @@ final class EffectPresets {
         world.playSound(event.center(), Sound.ITEM_TRIDENT_RIPTIDE_1, 0.5f, 1.6f);
     }
 
-    /** Flying Sword in flight: a soft wind trail under the sword. */
+    /** Flying Sword parked or taken back: a soft sword hum. */
+    private static void flyingSwordHum(EffectUsedEvent event) {
+        event.center().getWorld().playSound(event.center(), Sound.BLOCK_AMETHYST_BLOCK_RESONATE, 0.8f, 0.7f);
+    }
+
+    /** Flying Sword in flight: a soft cloud trail under the sword. */
     private static void flyingSwordTrail(EffectUsedEvent event) {
         event.center().getWorld().spawnParticle(Particle.CLOUD, event.center(), 2, 0.5, 0.05, 0.5, 0.005);
     }

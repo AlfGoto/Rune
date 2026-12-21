@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
@@ -29,6 +30,10 @@ import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeModifier;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -37,6 +42,11 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.event.vehicle.VehicleEnterEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.util.Vector;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
@@ -50,9 +60,10 @@ import org.joml.Vector3f;
  * flight at once, the player standing on a big copy of the sword ({@link ItemDisplay} of the sword's own model).
  * Flight time by Rank 5 / 10 / 20 / 60 s / unlimited (config {@code seconds-<rank>}, 0 = unlimited).
  *
- * <p>The flight ends when time is up, when the Rune is fired again, or when the sword leaves the main hand. For now
- * the end is temporary: flight off, the copy gone, no fall damage from that fall (the parked sword comes later). The
- * cooldown (recharge) starts at the end, so the Rune's own cooldown is 0 and a second fire can end the flight.
+ * <p>The flight ends when time is up, when the Rune is fired again, or when the sword leaves the main hand. The sword
+ * then <b>parks</b> in the air under the feet ({@link ParkedSwords}): the player stops dead on it, the flight is off,
+ * no fall damage. A click on it takes it back and <b>starts the cooldown</b> (recharge), so the Rune's own cooldown is
+ * 0 and a second fire can end the flight. Death, quit, world change and plugin stop return the sword at once.
  * One {@link Heartbeat} beat per tick counts the time and moves the copy. Numbers: config {@code runes.flying_sword}.
  */
 @AutoService(RuneModule.class)
@@ -64,6 +75,8 @@ public final class FlyingSwordModule implements RuneModule {
     static final int UNLIMITED = -1;
     /** The gap between the feet and the sword. */
     static final double GAP = 0.05;
+    /** The layer id of the short hold after parking (AttributeLayers). */
+    static final String HOLD_ID = "flying_sword_hold";
 
     /** The time of one flight. Pure, so it is tested without a server. */
     static final class Clock {
@@ -86,6 +99,9 @@ public final class FlyingSwordModule implements RuneModule {
     /** A flight in progress: the copy under the feet, the time, and the flight the player had before. */
     private static final class Flight {
         final ItemDisplay display;
+        /** The sword that was fired and the slot it was in: it is taken out of the inventory when it parks. */
+        final ItemStack sword;
+        final int slot;
         /** The last turn and height sent to the display: nothing is sent when they did not change. */
         double lastAngle = Double.NaN;
         double lastHeight = Double.NaN;
@@ -94,8 +110,10 @@ public final class FlyingSwordModule implements RuneModule {
         final Clock clock;
         long age;
 
-        Flight(ItemDisplay display, boolean hadAllowFlight, boolean hadFlying, Clock clock) {
+        Flight(ItemDisplay display, ItemStack sword, int slot, boolean hadAllowFlight, boolean hadFlying, Clock clock) {
             this.display = display;
+            this.sword = sword;
+            this.slot = slot;
             this.hadAllowFlight = hadAllowFlight;
             this.hadFlying = hadFlying;
             this.clock = clock;
@@ -105,6 +123,12 @@ public final class FlyingSwordModule implements RuneModule {
     private final Map<UUID, Flight> flights = new HashMap<>();
     /** Players who just ended a flight: their next fall damage is cancelled. */
     private final Set<UUID> noFall = new HashSet<>();
+    /** Players held still for a moment after parking (ticks left): a sprinting player would run off the sword. */
+    private final Map<UUID, Integer> holds = new HashMap<>();
+    private @Nullable ParkedSwords parks;
+    private @Nullable AttributeLayers layers;
+    private double parkGap;
+    private int holdTicks;
     private @Nullable CooldownService cooldowns;
     private @Nullable WeaponCopies copies;
     private double recharge;
@@ -124,6 +148,8 @@ public final class FlyingSwordModule implements RuneModule {
         var liftConfig = config.runeNumber(ID, "lift");
         var scaleConfig = config.runeNumber(ID, "scale");
         var trailConfig = config.runeNumber(ID, "trail-interval");
+        var gapConfig = config.runeNumber(ID, "park-gap");
+        var holdConfig = config.runeNumber(ID, "hold-seconds");
         String[] secondKeys = new String[MAX_RANK];
         for (int rank = 1; rank <= MAX_RANK; rank++) {
             secondKeys[rank - 1] = "seconds-" + rank;
@@ -133,7 +159,7 @@ public final class FlyingSwordModule implements RuneModule {
                 .fits(Set.of(Fit.SWORD_LIKE))
                 .valueIsRank(MAX_RANK)
                 .require(secondKeys)
-                .require("recharge", "lift", "scale", "trail-interval")
+                .require("recharge", "lift", "scale", "trail-interval", "park-gap", "hold-seconds")
                 .describe("recharge")
                 .describe("duration", rank -> config.runeNumber(ID, "seconds-" + Math.max(1, Math.min(MAX_RANK, rank)))
                         .orElse(0))
@@ -151,12 +177,18 @@ public final class FlyingSwordModule implements RuneModule {
         this.lift = liftConfig.getAsDouble();
         this.scale = (float) scaleConfig.getAsDouble();
         this.trailInterval = Math.max(1, (int) trailConfig.getAsDouble());
+        this.parkGap = gapConfig.getAsDouble();
+        this.holdTicks = Math.max(0, (int) Math.round(holdConfig.getAsDouble() * 20));
+        this.parks = new ParkedSwords(ctx.plugin());
+        this.layers = new AttributeLayers(ctx.plugin());
         ctx.listen(new Ender());
         ctx.get(Heartbeat.class).every(1, (player, effects) -> {
             // Common case first: nobody flying, nothing to do (one map lookup).
-            if (!flights.containsKey(player.getUniqueId()) && !noFall.contains(player.getUniqueId())) {
+            UUID id = player.getUniqueId();
+            if (!flights.containsKey(id) && !noFall.contains(id) && !holds.containsKey(id) && !parks.has(id)) {
                 return;
             }
+            tickParked(player);
             boolean holdsRune = Stacking.total(ID, effects.tool(player)) > 0;
             tick(player, holdsRune);
         });
@@ -167,7 +199,7 @@ public final class FlyingSwordModule implements RuneModule {
         List.copyOf(flights.keySet()).forEach(id -> {
             Player player = Bukkit.getPlayer(id);
             if (player != null) {
-                end(player);
+                end(player, End.PLAIN);
             } else {
                 Flight gone = flights.remove(id);
                 if (gone != null) {
@@ -175,6 +207,24 @@ public final class FlyingSwordModule implements RuneModule {
                 }
             }
         });
+        // Plugin stop: every parked sword goes back to its owner (nobody online: it is saved with them, join gives it).
+        if (parks != null) {
+            parks.owners().forEach(id -> {
+                Player player = Bukkit.getPlayer(id);
+                if (player != null) {
+                    parks.returnToInventory(player);
+                } else {
+                    parks.remove(id, null);
+                }
+            });
+        }
+        List.copyOf(holds.keySet()).forEach(id -> {
+            Player player = Bukkit.getPlayer(id);
+            if (player != null) {
+                clearHold(player);
+            }
+        });
+        holds.clear();
         noFall.clear();
     }
 
@@ -189,8 +239,11 @@ public final class FlyingSwordModule implements RuneModule {
         return Effect.builder(ID, EffectTriggers.CLICK).does(click -> {
             Player player = click.player();
             if (flights.containsKey(player.getUniqueId())) {
-                end(player); // fire again = the way to stop an unlimited flight
+                end(player, End.PARK); // fire again = the way to stop an unlimited flight
                 return;
+            }
+            if (parks != null && parks.has(player.getUniqueId())) {
+                return; // the sword is parked: take it back first
             }
             copies.copyOf(player, click.event().item()).filter(WeaponCopy::swordLike).ifPresent(copy -> {
                 int rank = Math.min(MAX_RANK, click.rank());
@@ -216,7 +269,8 @@ public final class FlyingSwordModule implements RuneModule {
         player.setFlying(true);
         player.setFallDistance(0);
         noFall.remove(player.getUniqueId());
-        Flight flight = new Flight(display, hadAllow, hadFlying, new Clock(ticks));
+        Flight flight = new Flight(
+                display, copy.weapon(), player.getInventory().getHeldItemSlot(), hadAllow, hadFlying, new Clock(ticks));
         flights.put(player.getUniqueId(), flight);
         follow(player, flight);
         EffectUsedEvent.fire(player, ID, feet, List.of(), 0);
@@ -231,14 +285,6 @@ public final class FlyingSwordModule implements RuneModule {
         flat.setYaw(0);
         flat.setPitch(0);
         return flat;
-    }
-
-    /** The direction the blade points to (x, z) for a given yaw in degrees, read from the transformation. */
-    static Vector3f bladeDirection(float yawDegrees, float scale) {
-        double yaw = Math.toRadians(yawDegrees);
-        Transformation t = BladeOrbitModule.transformation(Math.atan2(Math.cos(yaw), -Math.sin(yaw)), scale);
-        // The sprite's blade points up-right in its plane: the diagonal (1, 1, 0) of the item.
-        return new Vector3f(1, 1, 0).normalize().rotate(t.getLeftRotation());
     }
 
     private ItemDisplay spawnDisplay(Location at, WeaponCopy copy) {
@@ -264,7 +310,7 @@ public final class FlyingSwordModule implements RuneModule {
         }
         flight.age++;
         if (!holdsRune || player.isDead() || !flight.display.isValid() || flight.clock.tick()) {
-            end(player);
+            end(player, End.PARK);
             return;
         }
         // Landing on a block ends vanilla flight: keep flying (sneak goes down).
@@ -320,12 +366,53 @@ public final class FlyingSwordModule implements RuneModule {
                 base.getRightRotation()));
     }
 
-    /** Ends the flight: copy gone, flight back as it was, no fall damage, recharge starts now (the real end). */
-    private void end(Player player) {
+    /** How a flight ends: the sword parks in the air, or the end is plain (the owner is leaving or dead). */
+    private enum End {
+        PARK,
+        PLAIN
+    }
+
+    /**
+     * Ends the flight. {@link End#PARK}: the sword leaves the inventory and stays under the feet, the player stops
+     * dead on it. Without a sword to park (or any problem) it is a plain end: copy gone, flight back as it was, and
+     * the recharge starts at once, so nothing is ever lost.
+     */
+    private void end(Player player, End how) {
         Flight flight = flights.remove(player.getUniqueId());
         if (flight == null) {
             return;
         }
+        boolean canPark = how == End.PARK
+                && parks != null
+                && !player.isDead()
+                && flight.display.isValid()
+                && !parks.has(player.getUniqueId());
+        ItemStack sword = canPark ? ParkedSwords.takeFrom(player.getInventory(), flight.slot, flight.sword) : null;
+        if (sword == null) {
+            endPlain(player, flight);
+            return;
+        }
+        park(player, flight, sword);
+    }
+
+    private void park(Player player, Flight flight, ItemStack sword) {
+        Location feet = player.getLocation();
+        // The solid part is spawned first, then the player is put on it, then the flight goes off: no fall through.
+        parks.park(player, sword, flight.display, feet, parkGap, scale);
+        Location on = feet.clone(); // yaw and pitch stay
+        on.setY(ParkedSwords.surfaceY(feet.getY(), parkGap) + 0.001);
+        player.setVelocity(new Vector());
+        player.teleport(on);
+        player.setFlying(false);
+        player.setAllowFlight(flight.hadAllowFlight);
+        player.setVelocity(new Vector());
+        player.setFallDistance(0);
+        noFall.add(player.getUniqueId());
+        startHold(player);
+        EffectUsedEvent.fire(player, ID + "_hum", on, List.of(), 0);
+    }
+
+    private void endPlain(Player player, Flight flight) {
         flight.display.remove();
         player.setFlying(flight.hadFlying && flight.hadAllowFlight);
         player.setAllowFlight(flight.hadAllowFlight);
@@ -337,21 +424,81 @@ public final class FlyingSwordModule implements RuneModule {
         EffectUsedEvent.fire(player, ID, player.getLocation(), List.of(), 0);
     }
 
+    /** The owner takes the sword back (a click): it is in the inventory again and the recharge starts. */
+    private void takeBack(Player player) {
+        if (parks != null && parks.returnToInventory(player)) {
+            if (cooldowns != null) {
+                cooldowns.start(player, ID, recharge);
+            }
+            EffectUsedEvent.fire(player, ID + "_hum", player.getLocation(), List.of(), 0);
+        }
+    }
+
+    /** Holds the player still for a moment (0 = no hold): a player still sprinting would run off the sword. */
+    private void startHold(Player player) {
+        if (holdTicks <= 0) {
+            return;
+        }
+        holds.put(player.getUniqueId(), holdTicks);
+        layers.set(player, Attribute.MOVEMENT_SPEED, HOLD_ID, -1, AttributeModifier.Operation.MULTIPLY_SCALAR_1);
+    }
+
+    private void clearHold(Player player) {
+        holds.remove(player.getUniqueId());
+        if (layers != null) {
+            layers.clear(player, Attribute.MOVEMENT_SPEED, HOLD_ID);
+        }
+    }
+
+    /** One tick of the parked state: the hold counts down, the platform stays still, a broken sword comes back. */
+    private void tickParked(Player player) {
+        UUID id = player.getUniqueId();
+        Integer left = holds.get(id);
+        if (left != null) {
+            player.setVelocity(new Vector());
+            if (left <= 1) {
+                clearHold(player);
+            } else {
+                holds.put(id, left - 1);
+            }
+        }
+        ParkedSwords.Parked entry = parks.of(id);
+        if (entry == null) {
+            return;
+        }
+        if (!ParkedSwords.intact(entry)) {
+            takeBack(player); // an entity is gone (chunk unload, a plugin): the sword is never lost
+        } else {
+            ParkedSwords.holdStill(entry);
+        }
+    }
+
     /** The flight goes with its owner (death, leaving, another world); the end of it leaves no fall damage. */
     private final class Ender implements Listener {
         @EventHandler
         public void onDeath(PlayerDeathEvent event) {
-            end(event.getEntity());
-            noFall.remove(event.getEntity().getUniqueId());
+            Player player = event.getEntity();
+            end(player, End.PLAIN);
+            clearHold(player);
+            noFall.remove(player.getUniqueId());
+            if (parks.returnOnDeath(event) && cooldowns != null) {
+                cooldowns.start(player, ID, recharge);
+            }
         }
 
         @EventHandler
         public void onQuit(PlayerQuitEvent event) {
-            end(event.getPlayer());
-            noFall.remove(event.getPlayer().getUniqueId());
+            Player player = event.getPlayer();
+            end(player, End.PLAIN);
+            clearHold(player);
+            noFall.remove(player.getUniqueId());
+            takeBack(player);
         }
 
-        /** A crash mid-flight can save the flight on the player: clear it (Double Jump grants it again). */
+        /**
+         * A crash mid-flight can save the flight on the player: clear it (Double Jump grants it again). A sword saved
+         * in the player's data (a crash while parked) goes back to the inventory.
+         */
         @EventHandler
         public void onJoin(PlayerJoinEvent event) {
             Player player = event.getPlayer();
@@ -359,6 +506,13 @@ public final class FlyingSwordModule implements RuneModule {
             if ((mode == GameMode.SURVIVAL || mode == GameMode.ADVENTURE) && !flights.containsKey(player.getUniqueId())) {
                 player.setFlying(false);
                 player.setAllowFlight(false);
+            }
+            layers.clear(player, Attribute.MOVEMENT_SPEED, HOLD_ID);
+            if (!parks.has(player.getUniqueId())) {
+                ItemStack saved = parks.takeSaved(player);
+                if (saved != null) {
+                    ParkedSwords.giveBack(player, saved);
+                }
             }
         }
 
@@ -373,7 +527,49 @@ public final class FlyingSwordModule implements RuneModule {
 
         @EventHandler
         public void onWorldChange(PlayerChangedWorldEvent event) {
-            end(event.getPlayer());
+            Player player = event.getPlayer();
+            end(player, End.PLAIN);
+            clearHold(player);
+            takeBack(player);
+        }
+
+        /** Left click on the parked sword: its owner takes it back. Nobody else can. */
+        @EventHandler(ignoreCancelled = true)
+        public void onAttack(PrePlayerAttackEntityEvent event) {
+            if (clicked(event.getPlayer(), event.getAttacked())) {
+                event.setCancelled(true);
+            }
+        }
+
+        /** Right click on the parked sword: its owner takes it back. It is never a boat to sit in. */
+        @EventHandler(ignoreCancelled = true)
+        public void onInteract(PlayerInteractEntityEvent event) {
+            if (parks.ownerOfBoat(event.getRightClicked()) == null) {
+                return;
+            }
+            event.setCancelled(true);
+            if (event.getHand() == EquipmentSlot.HAND) {
+                clicked(event.getPlayer(), event.getRightClicked());
+            }
+        }
+
+        @EventHandler(ignoreCancelled = true)
+        public void onEnter(VehicleEnterEvent event) {
+            if (parks.ownerOfBoat(event.getVehicle()) != null) {
+                event.setCancelled(true);
+            }
+        }
+
+        /** True when {@code target} is a parked sword (the click is handled: the owner took it back). */
+        private boolean clicked(Player player, Entity target) {
+            java.util.UUID owner = parks.ownerOfBoat(target);
+            if (owner == null) {
+                return false;
+            }
+            if (owner.equals(player.getUniqueId())) {
+                takeBack(player);
+            }
+            return true;
         }
 
         /** Double-tapping jump would switch flight off: the flight stays on until it ends. */

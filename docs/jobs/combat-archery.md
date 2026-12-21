@@ -107,15 +107,23 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
     - Only its owner can take it back. On logout, death or world change the sword goes back to the inventory (dropped at the feet if full).
     - The helper entity is tagged and ignored by every mob system (kill XP, Danger Level, Turret, Homing, Blade Orbit, Allay targets).
     - Double Jump leaves the player alone during the flight (both use `allowFlight`).
-    - Feel: a soft wind trail under the sword in flight, a sword hum when it parks and when it is taken back.
+    - Feel: a soft cloud trail under the sword in flight, a sword hum when it parks and when it is taken back.
   - **Built (the flight, #870):** `content.runes.FlyingSwordModule`, config `runes.flying_sword` (`seconds-1..5` = 5 / 10 / 20 / 60 / 0 = unlimited, `recharge` 120, `lift` 1, `scale` 3, `trail-interval` 3). The value is the Rank.
     - Fire = `setAllowFlight` + `setFlying` at once, a 1 block lift when there is room, and an `ItemDisplay` of the sword (flat, blade forward).
     - **The sword rides the player** (`addPassenger`, no per-tick teleport, so it never lags). It is translated down by the player's current height + 0.05 (follows Growth / Shrink / Worm Form). A `Heartbeat` beat only updates the turn (1 tick of interpolation), mounts it again if a teleport dropped it, and counts the time. It is taken off the player before any teleport (a passenger can block a dimension change).
     - **The display's own rotation stays yaw 0, pitch 0** (spawn and every remount use `upright(...)`). Only the transformation turns the sword: it follows the player's yaw (flat, never the pitch), and each turn update restarts the interpolation (`setInterpolationDelay(0)`).
     - **#871 (parked sword) must take it off the player before parking it.**
-    - It ends on time, on a second fire, or when the sword leaves the main hand.
-    - **For now the end is temporary:** flight off, the copy removed, the next fall damage cancelled, the 120 s cooldown starts at once. The parked sword is #871 (it moves the cooldown to "taken back").
-    - Presets `flying_sword` and `flying_sword_trail`. `DoubleJump` skips a player who is flying. Rank 5 uses the description `flying_sword_toggle.desc` (no duration).
+    - It ends on time, on a second fire, or when the sword leaves the main hand (then it parks, see below).
+    - **Built (the parked sword, #871):** `ParkedSwords` (`content.runes`), config `park-gap` 0.1, `hold-seconds` 0.5.
+      - When the flight ends (time, second fire, sword switched away) the sword **leaves the inventory** and parks under the feet: the top surface is 0.1 below the feet, not snapped to blocks. The copy leaves the player (`leaveVehicle`) and keeps its blade direction.
+      - **Solid part = an invisible Oak Boat** (non-living, so no Danger Level, kill XP, Zap, Turret, Homing, Blade Orbit or Allay target; thin, any height; no gravity, invulnerable, silent, tagged with the owner). It is spawned **before** the flight goes off, so the player never falls through.
+      - **The player stops dead:** velocity 0, put 0.001 above the surface (yaw and pitch kept), flight off, then held still for `hold-seconds` (`AttributeLayers` layer `flying_sword_hold` on movement speed, velocity zeroed each tick; cleared on quit, death, world change, plugin stop and join).
+      - **Left or right click on it = the owner takes it back** (sword in the inventory, the **120 s cooldown starts now**, a hum). Others can stand on it but cannot take it, and cannot sit in the boat.
+      - **Never lost, never doubled:** quit, world change and plugin stop put it back in the inventory (dropped at the feet if full); death adds it to the drops (or the inventory with keepInventory); if an entity vanishes (chunk unload) it comes back at once; it is also saved in the owner's data, so a crash while parked gives it back on join. One parked sword per player: the Rune cannot be fired again until it is taken back.
+      - Death, quit, world change and plugin stop **during** the flight end it plainly (the sword was never taken out of the inventory) and start the recharge at once.
+      - If the sword is no longer in the inventory when the flight ends (dropped), the end is plain too: nothing is parked.
+      - **Not built (small decision):** a standing, motionless body on the sword (no walking legs). The client plays the leg swing itself; see the PR comment for the options.
+    - Presets `flying_sword`, `flying_sword_trail` and `flying_sword_hum` (parked / taken back). `DoubleJump` skips a player who is flying. Rank 5 uses the description `flying_sword_toggle.desc` (no duration).
     - Logo: `logo/flying_sword` (a figure standing on a big flat sword, `tools/texture-gen/v3/runes.py`), Legendary stone, Rank numerals I–V.
     - **Capacity Cost: 8 / 9 / 10 / 11 / 12 for Ranks 1 to 5** (Legendary default, kept; balancing numbers, can be tuned). Test with the hidden `test_sword_big` (Capacity 12). On join, a Survival or Adventure player loses saved flight (a crash mid-flight); Double Jump grants it again.
 - **Q25/Q42. Kill XP grows with the Danger Level**, no cap (section XP).
