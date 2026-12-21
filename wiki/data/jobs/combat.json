@@ -982,6 +982,26 @@
       ]
     },
     {
+      "level": 18,
+      "unlocks": [
+        {
+          "id": "obsidian_blade",
+          "kind": "recipe",
+          "name": "Obsidian Blade"
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "unlocks": [
+        {
+          "id": "phantom_dagger",
+          "kind": "recipe",
+          "name": "Phantom Dagger"
+        }
+      ]
+    },
+    {
       "level": 25,
       "unlocks": [
         {

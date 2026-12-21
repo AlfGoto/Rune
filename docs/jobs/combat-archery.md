@@ -1,6 +1,6 @@
 # Combat and Archery — design (grilling with Alfred, 2026-12-20)
 
-Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP"), the sword-like Turret and the shared weapon copy, the 4 craftable wands, the Combat Relics Wither Blade and Warden's Fang, the Fused Oblivion, Arrow Rain.** Build map: "Map: Combat & Archery".
+Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP"), the sword-like Turret and the shared weapon copy, the 4 craftable wands, the Combat Relics Wither Blade and Warden's Fang, the Fused Oblivion, the Epic Obsidian Blade and Phantom Dagger, Arrow Rain.** Build map: "Map: Combat & Archery".
 
 ## Weapon families
 
@@ -350,4 +350,12 @@ Bow
 - **Blaze Sword:** a melee hit sets the mob on fire for **4 s** (`BlazeListener`, never shortens a longer fire). Grid `RR/WD/G `: 2 blaze rods, Bone Sword, 1 diamond, Gem Setting.
 - **Shadow Dagger:** **×2 damage from behind** through `WeaponDamage`'s type-specific damage % pipeline, so it multiplies with other damage % sources. "Behind" (small decision) = the player looks the way the mob faces, within **60°** (`behind_angle`), horizontal only. Turret and Allay Squire copy hits do not get the bonus: the damage pipeline skips copy hits. Grid `II/KD/G `: 2 ink sacs, Fang Dagger, 1 diamond, Gem Setting.
 - **Textures:** pack textures (`tempered_blade`, `blaze_sword`, `shadow_dagger`).
-- **Not built:** Obsidian Blade, Phantom Dagger.
+
+## Built: Epic Combat weapons (Obsidian Blade, Phantom Dagger)
+- **Built:** both Epic, in `content.items.EpicCombatWeaponsModule`. Recipes are Upgrades (the Runes carry over), Combat 18 / 20. Numbers: `config/traits.yml` (`obsidian_blade`, `phantom_dagger`).
+- **Obsidian Blade:** Unbreaking 95% (adds to the Unbreaking effect) and −20% Attack Speed (a negative `attack_speed` binding, 1.6 → 1.28). Grid `AWA/D D`: 2 Abyssal Plates, Tempered Blade, 2 diamond blocks.
+- **Phantom Dagger:** a kill makes the player **invisible 3 s** (`PhantomListener`). Grid `MAM/DKD`: 2 phantom membranes, Abyssal Plate, Shadow Dagger, 2 diamond blocks.
+  - Small decisions: any mob counts (also one that gives no XP). A weapon copy kill (Turret, Allay Squire, Blade Orbit) and a kill by its Wither wound count too (Q45).
+  - Invisibility is the vanilla effect: armor and the held item still show to players.
+  - "Mobs lose track": mobs within **32 blocks** (`radius`) drop the player as a target, and no mob can target them until the 3 s end. Attacking does not end it. A new kill restarts the 3 s.
+  - Look: `phantom_cloak` preset (a smoke puff and a soft sound).

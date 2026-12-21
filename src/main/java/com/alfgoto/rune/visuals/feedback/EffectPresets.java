@@ -58,6 +58,7 @@ final class EffectPresets {
         presets.put("allay_guardian", EffectPresets::allayGuardian);
         presets.put("allay_medic", EffectPresets::allayMedic);
         presets.put("wither", EffectPresets::wither);
+        presets.put("phantom_cloak", EffectPresets::phantomCloak);
         presets.put("flying_sword", EffectPresets::flyingSword);
         presets.put("flying_sword_trail", EffectPresets::flyingSwordTrail);
         presets.put("flying_sword_hum", EffectPresets::flyingSwordHum);
@@ -91,6 +92,13 @@ final class EffectPresets {
         if (preset != null) {
             preset.accept(event);
         }
+    }
+
+    /** Phantom Dagger: the player fades into a puff of smoke. */
+    private static void phantomCloak(EffectUsedEvent event) {
+        Location at = event.center();
+        at.getWorld().playSound(at, Sound.ENTITY_ILLUSIONER_MIRROR_MOVE, 0.7f, 1.4f);
+        at.getWorld().spawnParticle(Particle.LARGE_SMOKE, at, 14, 0.3, 0.6, 0.3, 0.02);
     }
 
     /** Thorns: a small spray of sparks on the attacker. The hit sound is played by the Rune code. */
