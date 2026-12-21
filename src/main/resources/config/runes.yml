@@ -200,6 +200,11 @@ runes:
     cone-degrees: 30
     range: 80
     turn-degrees-per-tick: 6
+  # Sword Arrow (sword-like, Legendary, no Rank, passive): the bow shoots the sword instead of the arrow.
+  sword_arrow:
+    base: 1
+    per-rank: 0
+    max-rank: 1
   # Laser (bow-like, Epic): the bow fires a beam instead of an arrow. Rank = range in blocks (range-<rank>).
   # Damage = a full-draw arrow. Cooldown = cooldown-seconds divided by the Attack Speed multiplier.
   laser:

@@ -1,6 +1,8 @@
 {
   "rune.item.attack_speed": "Rune of Attack Speed",
   "rune.item.attack_speed.desc": "+{value}% weapon Attack Speed",
+  "rune.item.sword_arrow": "Sword Arrow",
+  "rune.item.sword_arrow.desc": "Your bow shoots the sword instead of the arrow",
   "rune.item.homing": "Homing",
   "rune.item.homing.desc": "Arrows bend to hit an enemy",
   "rune.item.multishot": "Rune of Multishot",

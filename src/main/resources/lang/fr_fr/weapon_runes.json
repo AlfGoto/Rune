@@ -1,6 +1,8 @@
 {
   "rune.item.attack_speed": "Rune de Vitesse d'attaque",
   "rune.item.attack_speed.desc": "+{value} % de vitesse d'attaque",
+  "rune.item.sword_arrow": "Épée-flèche",
+  "rune.item.sword_arrow.desc": "Votre arc tire l'épée au lieu de la flèche",
   "rune.item.homing": "Autoguidage",
   "rune.item.homing.desc": "Les flèches se courbent pour toucher un ennemi",
   "rune.item.multishot": "Rune de Tir multiple",

@@ -1,0 +1,22 @@
+{
+  "fits": [
+    "sword_like"
+  ],
+  "id": "sword_arrow",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 1,
+  "name": "Sword Arrow",
+  "ranks": [
+    {
+      "capacityCost": 8,
+      "description": "Your bow shoots the sword instead of the arrow",
+      "rank": 1,
+      "value": 1
+    }
+  ],
+  "rarity": "legendary",
+  "sources": {
+    "cacheRarity": "legendary"
+  }
+}

@@ -85,7 +85,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
   - **Bow, crossbow (small decision):** the vanilla draw and reload are timed on the server by the use timer. While the player draws or reloads, the timer is moved forward by (multiplier − 1) ticks every tick (the fraction is kept). Full draw and reload come sooner. The client animation still plays at vanilla speed. **Only the main-hand weapon is sped up:** a bow or crossbow in the offhand works at vanilla speed.
   - Wand, Laser, Turret and Allay will read the same total (`AttackSpeed.perSecond`) when they are built.
 - **Q45. Weapon copies carry every effect.** Anything that acts with a weapon (Turret, Allay Squire / Marksman, Boomerang throw, Arrow Rain, Blade Orbit) carries **all** its effects, as if the player used it. **Multishot on a bow turret shoots several different mobs**, not the same mob several times. **Blade Orbit also orbits a sword turret and the Allay Squire.**
-- **Sword Arrow** (Alfred, 2026-12-20). Legendary, no Rank, **sword-like** (it is installed on the sword).
+- **Sword Arrow** ***(built, see "Built: Sword Arrow")*** (Alfred, 2026-12-20). Legendary, no Rank, **sword-like** (it is installed on the sword).
   - A shot from a bow-like weapon that uses arrows (bow, crossbow) **shoots the sword instead of the arrow**. The flying sword hits like the sword, **with all its effects** (weapon copy). The bow's damage % multiplies too (Q2).
   - **Never with a laser** (Laser Rune bow, wands): a beam shoots no arrow, so no sword.
   - **The sword drops where it lands** (block or mob). **The bow's Infinity chance = chance the sword stays in the inventory** and does not drop.
@@ -269,6 +269,13 @@ Bow
 - **Numbers** (`config/runes.yml`, `homing`): cone 30° (full angle, 15° each side), range 80, turn **6° per tick**.
 - **How:** one tick after a shot, each arrow of the shot (Multishot copies included) picks a target; then one `Heartbeat` beat steers every flying arrow. No target = straight. If the target dies, the arrow picks a new one.
 - **Texture:** logo `logo/homing` (an arrow curving into a red target, `tools/texture-gen/v3/runes.py`).
+
+## Built: Sword Arrow
+- **Built:** the Sword Arrow Rune (`gameplay.weapons.SwordArrow` maths, `SwordArrowListener`; Rune in `content.runes.SwordArrowRuneModule`). Legendary, sword-like, no Rank. Logo `logo/sword_arrow`.
+- **How:** on a main-hand bow or crossbow shot, the first sword with the Rune (hotbar left to right, then the inventory) leaves the inventory. The arrow stays the flying body (hidden, so Multishot and Homing still work); a spinning item display shows the sword. The arrow the shot would use is given back. On landing, `WeaponCopies.hit` hits as the player with the sword's copy: sword effects, base damage times the bow's damage % times the draw.
+- **Drop:** the real sword drops where it lands: glowing, never despawns, can't burn. If it falls under the world, it goes back to the inventory. The bow's stacked Infinity chance (clamped to 100%) is rolled at the shot: kept = the sword never leaves. Creative keeps the sword. Multishot's extra swords hit but never drop.
+- **Not built yet:** Turret on the sword placing where it lands, Blade Orbit around the flying sword, the sword shown in the bow while drawing, Homing is untested with swords. A flight or a dropped sword is not saved across a restart (a flying sword goes back to its owner when the owner quits).
+- **Visual:** spin and angle of the display are a first guess, to tune in game.
 
 ## Built: first Combat weapons
 - **Built:** Flint Sword, Bone Sword, Flint Knife (`content.items.CombatWeaponsModule`). All Common; recipes in the same module, in the recipe book at their Combat level (2 / 3 / 2).
