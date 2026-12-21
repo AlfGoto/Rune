@@ -20,10 +20,16 @@ public final class WeaponDamageListener implements Listener {
     private final ActiveEffects effects;
 
     private final WeaponCopies copies;
+    private final double backstabAngleDegrees;
 
     public WeaponDamageListener(ActiveEffects effects, WeaponCopies copies) {
+        this(effects, copies, 60);
+    }
+
+    public WeaponDamageListener(ActiveEffects effects, WeaponCopies copies, double backstabAngleDegrees) {
         this.effects = effects;
         this.copies = copies;
+        this.backstabAngleDegrees = backstabAngleDegrees;
     }
 
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
@@ -33,18 +39,22 @@ public final class WeaponDamageListener implements Listener {
             return;
         }
         if (event.getDamager() instanceof Player player && event.getCause() == DamageCause.ENTITY_ATTACK) {
-            event.setDamage(WeaponDamage.apply(event.getDamage(), effects.tool(player), typesOf(event)));
+            event.setDamage(WeaponDamage.apply(event.getDamage(), effects.tool(player), typesOf(event, player)));
         }
     }
 
     /** The against-a-type effects the target is weak to (vanilla's Smite and Bane of Arthropods mob lists). */
-    private static Set<String> typesOf(EntityDamageByEntityEvent event) {
+    private Set<String> typesOf(EntityDamageByEntityEvent event, Player player) {
         Set<String> typed = new HashSet<>();
         if (Tag.ENTITY_TYPES_SENSITIVE_TO_SMITE.isTagged(event.getEntityType())) {
             typed.add(WeaponDamage.SMITE);
         }
         if (Tag.ENTITY_TYPES_SENSITIVE_TO_BANE_OF_ARTHROPODS.isTagged(event.getEntityType())) {
             typed.add(WeaponDamage.BANE_OF_ARTHROPODS);
+        }
+        if (WeaponDamage.isBehind(player.getLocation().getDirection(), event.getEntity().getLocation().getDirection(),
+                backstabAngleDegrees)) {
+            typed.add(WeaponDamage.BACKSTAB);
         }
         return typed;
     }
