@@ -321,3 +321,11 @@ traits:
     durability: 100
   bone_sword:
     smite_percent: 20
+  # Ironbound Sword: durability = max durability (Capacity +2 is in the code, like the Ironbound Pickaxe)
+  ironbound_sword:
+    durability: 500
+  # Fang Dagger: chance_percent = % of hits that wither, wither_percent = % of the hit taken again, over seconds
+  fang_dagger:
+    chance_percent: 15
+    wither_percent: 25
+    seconds: 10

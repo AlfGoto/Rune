@@ -72,5 +72,7 @@
   "rune.trait.storm_leggings": "+{value}% melee damage",
   "rune.trait.storm_boots": "{value}% chance of lightning on hit",
   "rune.trait.flint_sword": "+{damage}% damage",
-  "rune.trait.bone_sword": "+{smite}% damage against undead"
+  "rune.trait.bone_sword": "+{smite}% damage against undead",
+  "rune.trait.ironbound_sword": "{durability} durability",
+  "rune.trait.fang_dagger": "{chance}% of hits wither: {percent}% of the hit over{seconds} s"
 }
