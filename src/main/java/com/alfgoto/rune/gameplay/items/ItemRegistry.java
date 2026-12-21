@@ -84,7 +84,7 @@ public final class ItemRegistry {
         meta.getPersistentDataContainer().set(idKey, PersistentDataType.STRING, item.id());
         meta.setItemModel(new NamespacedKey(Text.NAMESPACE, item.model()));
         stack.setItemMeta(meta);
-        toolStats(item).ifPresent(stats -> ToolComponents.apply(stack, stats));
+        toolStats(item).ifPresent(stats -> ToolComponents.apply(stack, stats, item));
         armorStats(item).ifPresent(stats -> ArmorComponents.apply(stack, stats));
         redraw(stack);
         return stack;
