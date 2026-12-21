@@ -87,7 +87,7 @@
     {
       "baseSize": 10,
       "id": "archery_distance",
-      "name": "Kill from far away",
+      "name": "Kill from 20/25/30/35/40+ blocks",
       "objective": [
         {
           "target": 10,

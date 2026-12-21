@@ -6,10 +6,13 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
+import com.alfgoto.rune.gameplay.quests.QuestObjective;
 import com.alfgoto.rune.gameplay.quests.QuestType;
 import com.alfgoto.rune.gameplay.quests.QuestTypeRegistry;
 import com.alfgoto.rune.gameplay.quests.QuestsModule;
+import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
+import java.util.List;
 import java.util.Set;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -33,7 +36,7 @@ public final class ArcheryQuestsModule implements RuneModule {
     public void enable(RuneContext ctx) {
         QuestTypeRegistry types = ctx.get(QuestTypeRegistry.class);
         ItemRegistry items = ctx.get(ItemRegistry.class);
-        double distance = ctx.plugin().getConfig().getDouble("quests.archery-distance", 30);
+        List<Integer> distances = distances(ctx);
         types.register(new QuestType(
                         "archery_hunt",
                         CombatJobsModule.ARCHERY,
@@ -58,7 +61,9 @@ public final class ArcheryQuestsModule implements RuneModule {
                         "archery_distance",
                         CombatJobsModule.ARCHERY,
                         size(ctx, "archery_distance"),
-                        event -> isFullKill(event) && isFarEnough(event, distance))
+                        QuestObjective.byTier((event, tier) ->
+                                isFullKill(event) && isFarEnough(event, distances.get(tier.ordinal()))))
+                .namedWith(tier -> String.valueOf(distances.get(tier.ordinal())))
                 .shownAs(Material.SPYGLASS));
     }
 
@@ -75,6 +80,17 @@ public final class ArcheryQuestsModule implements RuneModule {
             return false;
         }
         return spot.distanceSquared(player.getLocation()) >= blocks * blocks;
+    }
+
+    /** Distance Quest: the blocks of each Quest Tier, {@code quests.archery-distances} in config.yml. */
+    private static List<Integer> distances(RuneContext ctx) {
+        String path = "quests.archery-distances";
+        List<Integer> distances = ctx.plugin().getConfig().getIntegerList(path);
+        if (distances.size() != Rarity.values().length) {
+            throw new IllegalStateException(
+                    "config.yml key " + path + " needs " + Rarity.values().length + " numbers, got " + distances);
+        }
+        return distances;
     }
 
     /** Base size from {@code quests.archery-sizes.<id>} in config.yml. */

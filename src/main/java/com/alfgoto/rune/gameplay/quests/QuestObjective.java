@@ -1,6 +1,8 @@
 package com.alfgoto.rune.gameplay.quests;
 
 import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
+import com.alfgoto.rune.text.Rarity;
+import java.util.function.BiPredicate;
 
 /** Tells whether one Job Action of the Quest's Job counts as 1 progress for a Quest Type. */
 @FunctionalInterface
@@ -10,4 +12,24 @@ public interface QuestObjective {
     QuestObjective ANY = event -> true;
 
     boolean counts(JobActionEvent event);
+
+    /** Same, for a Quest of this Tier (what the tracker asks). The Tier changes nothing unless {@link #byTier}. */
+    default boolean counts(JobActionEvent event, Rarity tier) {
+        return counts(event);
+    }
+
+    /** An objective that depends on the Quest Tier (Distance). Asked without a Tier, it answers for Common. */
+    static QuestObjective byTier(BiPredicate<JobActionEvent, Rarity> test) {
+        return new QuestObjective() {
+            @Override
+            public boolean counts(JobActionEvent event) {
+                return counts(event, Rarity.COMMON);
+            }
+
+            @Override
+            public boolean counts(JobActionEvent event, Rarity tier) {
+                return test.test(event, tier);
+            }
+        };
+    }
 }
