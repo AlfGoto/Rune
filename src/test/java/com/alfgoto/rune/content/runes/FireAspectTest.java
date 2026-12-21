@@ -41,7 +41,7 @@ import org.mockbukkit.mockbukkit.entity.PlayerMock;
 import org.mockbukkit.mockbukkit.entity.ZombieMock;
 import org.mockbukkit.mockbukkit.world.WorldMock;
 
-/** Fire Aspect and the Blaze Sword (docs/jobs/combat-archery.md, "Built: Fire Aspect"). */
+/** Fire Aspect and the Blaze Sword (docs/jobs/combat-archery.md, "Decisions": Fire Aspect). */
 class FireAspectTest {
 
     private ServerMock server;

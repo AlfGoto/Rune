@@ -13,7 +13,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitTask;
 
 /**
- * Fire Aspect's fire (docs/jobs/combat-archery.md, "Built: Fire Aspect"): the Rune and the Blaze Sword call
+ * Fire Aspect's fire (docs/jobs/combat-archery.md, "Decisions": Fire Aspect): the Rune and the Blaze Sword call
  * {@link #ignite}. The mob shows the vanilla fire and takes {@code perSecond} damage once a second while it lasts.
  * A new hit restarts the duration; fires never stack. <b>One loop for every burning mob</b>, started with the first
  * fire and stopped with the last.
