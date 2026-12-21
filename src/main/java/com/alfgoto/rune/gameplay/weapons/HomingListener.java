@@ -110,11 +110,7 @@ public final class HomingListener implements Listener {
 
     private LivingEntity pick(AbstractArrow arrow, List<LivingEntity> claimed) {
         Location at = arrow.getLocation();
-        List<LivingEntity> nearby = at.getWorld()
-                .getNearbyEntities(at, range, range, range, ZapTargets::isTarget)
-                .stream()
-                .map(LivingEntity.class::cast)
-                .toList();
+        List<LivingEntity> nearby = ZapTargets.hostilesNear(at, range, Integer.MAX_VALUE);
         return Homing.pick(
                 at.toVector(),
                 arrow.getVelocity(),
