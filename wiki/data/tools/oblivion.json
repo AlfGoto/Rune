@@ -53,7 +53,7 @@
   "speed": 12,
   "toolType": "sword",
   "trait": {
-    "description": "Withers: 50% over 10 s. Hits for 5% of max health",
+    "description": "Withers. Each full hit deals 5% of the mob's max health",
     "id": "oblivion",
     "name": "Oblivion"
   },
