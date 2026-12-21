@@ -52,6 +52,8 @@
   "rune.item.sandworm": "Ver des sables",
   "rune.item.god_emperor_of_sand": "Dieu-Empereur des sables",
   "rune.item.warden_pickaxe": "Pioche du Gardien",
+  "rune.item.wither_blade": "Lame du Wither",
+  "rune.item.wardens_fang": "Croc du Gardien",
   "rune.item.starbreaker": "Fendeur d'étoiles",
   "rune.item.worldheart": "Cœur du Monde",
   "rune.item.rift": "Faille",
@@ -157,5 +159,7 @@
   "rune.item.storm_legendary_boots": "Bottes de tempête légendaires",
   "rune.item.flint_sword": "Épée en silex",
   "rune.item.bone_sword": "Épée en os",
-  "rune.item.flint_knife": "Couteau en silex"
+  "rune.item.flint_knife": "Couteau en silex",
+  "rune.item.ironbound_sword": "Épée cerclée de fer",
+  "rune.item.fang_dagger": "Dague de croc"
 }
