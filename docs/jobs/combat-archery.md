@@ -324,6 +324,6 @@ Bow
 - **Built:** all three Rare, in `content.items.RareCombatWeaponsModule`. Recipes are Upgrades (the Runes carry over), in the recipe book at Combat 11 / 12 / 13. Numbers: `config/traits.yml` (`tempered_blade`, `blaze_sword`, `shadow_dagger`).
 - **Tempered Blade:** +15% Attack Speed, a Trait binding on the `attack_speed` effect (adds to the Attack Speed Rune). Grid `DD/WG`: 2 diamonds, Ironbound Sword, Gem Setting.
 - **Blaze Sword:** a melee hit sets the mob on fire for **4 s** (`BlazeListener`, never shortens a longer fire). Grid `RR/WD/G `: 2 blaze rods, Bone Sword, 1 diamond, Gem Setting.
-- **Shadow Dagger:** **×2 damage from behind** (`BackstabListener`, after the damage % pipeline, so it multiplies with it). "Behind" (small decision) = the player looks the way the mob faces, within **60°** (`behind_angle`), horizontal only. Grid `II/KD/G `: 2 ink sacs, Fang Dagger, 1 diamond, Gem Setting.
+- **Shadow Dagger:** **×2 damage from behind** through `WeaponDamage`'s type-specific damage % pipeline, so it multiplies with other damage % sources. "Behind" (small decision) = the player looks the way the mob faces, within **60°** (`behind_angle`), horizontal only. Turret and Allay Squire copy hits do not get the bonus: the damage pipeline skips copy hits. Grid `II/KD/G `: 2 ink sacs, Fang Dagger, 1 diamond, Gem Setting.
 - **Textures:** pack textures (`tempered_blade`, `blaze_sword`, `shadow_dagger`).
 - **Not built:** Obsidian Blade, Phantom Dagger.
