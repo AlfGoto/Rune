@@ -24,16 +24,18 @@ class WeaponDamageTest {
     @Test
     void smiteOnlyCountsAgainstItsMobType() {
         var sources = List.of(new Stacking.Source("smite", 40));
-        assertEquals(14, WeaponDamage.apply(10, sources, Set.of("smite")), 1e-9);
-        assertEquals(10, WeaponDamage.apply(10, sources, Set.of("bane_of_arthropods")), 1e-9);
+        assertEquals(14, WeaponDamage.applyAgainst(10, sources, Set.of("smite")), 1e-9);
+        assertEquals(10, WeaponDamage.applyAgainst(10, sources, Set.of("bane_of_arthropods")), 1e-9);
         assertEquals(10, WeaponDamage.apply(10, sources), 1e-9);
     }
 
     @Test
     void smiteMultipliesWithDamage() {
         var sources = List.of(new Stacking.Source("damage", 100), new Stacking.Source("smite", 100));
-        assertEquals(40, WeaponDamage.apply(10, sources, Set.of("smite")), 1e-9);
-        assertEquals(20, WeaponDamage.apply(10, sources, Set.of()), 1e-9);
+        double damage = WeaponDamage.apply(10, sources);
+        assertEquals(20, damage, 1e-9);
+        assertEquals(40, WeaponDamage.applyAgainst(damage, sources, Set.of("smite")), 1e-9);
+        assertEquals(20, WeaponDamage.applyAgainst(damage, sources, Set.of()), 1e-9);
     }
 
     @Test
