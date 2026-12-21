@@ -51,7 +51,10 @@ public final class ArcheryRelicsModule implements RuneModule {
                         .described("radius", radius)
                         .described("seconds", seconds)
                         .withParticles(RelicLooks.PHOENIX_BOW)));
-        ctx.listen(new PhoenixBurstListener(ctx.plugin(), effects, radius, (int) Math.round(seconds * 20)));
+        ctx.listen(new PhoenixBurstListener(ctx.plugin(), effects, radius, (int) Math.round(seconds * 20),
+                (int) config.traitNumber("phoenix_bow", "ring_count"),
+                (int) config.traitNumber("phoenix_bow", "ring_interval_ticks"),
+                (int) config.traitNumber("phoenix_bow", "ember_interval_ticks")));
 
         double range = config.traitNumber("ghast_wand", "range");
         int every = (int) config.traitNumber("ghast_wand", "shots_per_fireball");

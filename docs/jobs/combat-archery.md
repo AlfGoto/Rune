@@ -263,7 +263,7 @@ Bow
 
 ## Built: Archery Relics (Phoenix Bow, Ghast Wand)
 - **Built:** both Legendary, no recipe (`content.items.ArcheryRelicsModule`). Numbers: `config/traits.yml` (`phoenix_bow`, `ghast_wand`).
-- **Phoenix Bow:** an arrow shot from the main hand carries a mark. Where it lands (block or mob), every mob within **3 blocks** burns **4 s** (`PhoenixBurstListener`). No fire block is placed, so blocks never burn. Multishot copies carry the mark. Look: the `phoenix_burst` preset.
+- **Phoenix Bow:** an arrow shot from the main hand carries a mark. Where it lands (block or mob), every mob within **3 blocks** burns **4 s** (`PhoenixBurstListener`). No fire block is placed, so blocks never burn. Multishot copies carry the mark. Look (fire zone): a flame puff + sound (`phoenix_burst`), then **4 rings** (`ring_count`) grow to the full radius, **3 ticks** apart (`ring_interval_ticks`, about 0.5 s, `phoenix_ring`); while the mobs burn, a few embers rise **every 10 ticks** (`ember_interval_ticks`, `phoenix_embers`). Numbers in `traits.phoenix_bow`. Delayed steps use `runTaskLater` (a few per arrow, no repeating task).
 - **Ghast Wand:** a normal wand (`WandListener` fires the laser, range **100**). `GhastFireballListener` counts the laser shots per player; **every 3rd** also throws a ghast fireball (power 1, not incendiary). The explosion never breaks a block and never hurts the thrower.
 - **Loot (`config/blueprints.yml`):** Phoenix Bow = the 4 Bastion chests (1% each, Archery 25); Ghast Wand = Nether Fortress chests (`chests/nether_bridge`, 1%, Archery 25); both 2% from Legendary Archery Quests (`rune:quests/archery`).
 - **Relic particles:** `RelicLooks.PHOENIX_BOW` (embers, rare lava) and `GHAST_WAND` (soul fire, rare smoke).

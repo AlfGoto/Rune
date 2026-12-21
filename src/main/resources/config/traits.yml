@@ -10,6 +10,10 @@ traits:
   phoenix_bow:
     radius: 3
     burn_seconds: 4
+    # Fire zone look: ring_count rings grow to radius, ring_interval_ticks apart; embers rise every ember_interval_ticks while burning.
+    ring_count: 4
+    ring_interval_ticks: 3
+    ember_interval_ticks: 10
   # Ghast Wand (Archery Relic): laser of range blocks; every shots_per_fireball-th shot also throws a ghast fireball
   # (explosion power fireball_power, 1 = small). Never breaks or ignites a block, never hurts the shooter.
   ghast_wand:

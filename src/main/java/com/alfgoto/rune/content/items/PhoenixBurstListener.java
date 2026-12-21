@@ -28,17 +28,29 @@ final class PhoenixBurstListener implements Listener {
 
     /** The Trait effect (an on/off flag) and the look preset. */
     static final String EFFECT_ID = "phoenix_burst";
+    /** Look presets for the zone animation (one ring step, one ember step). */
+    static final String RING_EFFECT_ID = "phoenix_ring";
+    static final String EMBERS_EFFECT_ID = "phoenix_embers";
 
     private final NamespacedKey markKey;
     private final ActiveEffects effects;
     private final double radius;
     private final int burnTicks;
+    private final Plugin plugin;
+    private final int rings;
+    private final int ringInterval;
+    private final int emberInterval;
 
-    PhoenixBurstListener(Plugin plugin, ActiveEffects effects, double radius, int burnTicks) {
+    PhoenixBurstListener(Plugin plugin, ActiveEffects effects, double radius, int burnTicks, int rings,
+            int ringInterval, int emberInterval) {
+        this.plugin = plugin;
         this.markKey = new NamespacedKey(plugin, "phoenix_arrow");
         this.effects = effects;
         this.radius = radius;
         this.burnTicks = burnTicks;
+        this.rings = Math.max(1, rings);
+        this.ringInterval = Math.max(1, ringInterval);
+        this.emberInterval = Math.max(1, emberInterval);
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -75,5 +87,32 @@ final class PhoenixBurstListener implements Listener {
         for (Mob mob : burned) {
             mob.setFireTicks(Math.max(mob.getFireTicks(), burnTicks));
         }
+        animate(player, at.clone());
+    }
+
+    /**
+     * The fire zone look: rings grow from the landing spot to the full radius, then embers rise while the mobs burn.
+     * Each step is one {@link EffectUsedEvent} (the looks are presets); a few delayed steps, no repeating task.
+     */
+    private void animate(Player player, Location at) {
+        for (int ring = 1; ring <= rings; ring++) {
+            double ringRadius = radius * ring / rings;
+            step((ring - 1) * ringInterval, player, RING_EFFECT_ID, at, ringRadius);
+        }
+        for (int tick = emberInterval; tick < burnTicks; tick += emberInterval) {
+            step(tick, player, EMBERS_EFFECT_ID, at, radius);
+        }
+    }
+
+    private void step(int delay, Player player, String effectId, Location at, double stepRadius) {
+        if (delay <= 0) {
+            EffectUsedEvent.fire(player, effectId, at, List.of(), stepRadius);
+            return;
+        }
+        plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
+            if (player.isOnline()) {
+                EffectUsedEvent.fire(player, effectId, at, List.of(), stepRadius);
+            }
+        }, delay);
     }
 }
