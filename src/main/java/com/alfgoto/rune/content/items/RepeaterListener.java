@@ -23,7 +23,7 @@ import org.bukkit.plugin.Plugin;
  * {@code repeater_bolts} is the number of bolts. When the crossbow is loaded, the extra bolts are counted on the item
  * (PDC, so a relog keeps them). After each shot the next bolt is loaded back in the same crossbow one tick later (the
  * server empties it after the event). Only the first bolt uses an arrow; the others are free and cannot be picked up
- * (no free arrows).
+ * (no free bolts).
  */
 final class RepeaterListener implements Listener {
 

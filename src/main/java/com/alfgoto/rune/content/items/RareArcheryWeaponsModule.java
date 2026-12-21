@@ -60,7 +60,8 @@ public final class RareArcheryWeaponsModule implements RuneModule {
 
         double damage = cfg.traitNumber("longbow", "damage_percent");
         double arrowSpeed = cfg.traitNumber("longbow", "arrow_speed_percent");
-        double speed = cfg.traitNumber("longbow", "attack_speed_percent");
+        // A slowness: the config number is positive, the effect is negative.
+        double speed = -cfg.traitNumber("longbow", "attack_speed_percent");
         double infinity = cfg.traitNumber("longbow", "infinity_percent");
         items.register(RuneItem.tool("longbow", Rarity.RARE, ToolKind.BOW, "longbow",
                 ToolSpec.DEFAULT

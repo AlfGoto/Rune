@@ -372,11 +372,11 @@ traits:
   # Iron Crossbow: durability = max durability (Capacity +2 is in the code)
   iron_crossbow:
     durability: 500
-  # Longbow: built-in +% damage, +% arrow speed (50 = x1.5), -% Attack Speed (negative), Infinity %
+  # Longbow: built-in +% damage, +% arrow speed (50 = x1.5), attack_speed_percent = % SLOWER draw, Infinity %
   longbow:
     damage_percent: 25
     arrow_speed_percent: 50
-    attack_speed_percent: -15
+    attack_speed_percent: 15
     infinity_percent: 55
   # Repeater: bolts = bolts loaded by one reload (one shot per click)
   repeater:
