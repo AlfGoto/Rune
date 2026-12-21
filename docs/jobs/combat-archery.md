@@ -136,6 +136,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
 - **Q34. Weapon Mastery = kills**: +1 Capacity every **300 kills**, same for every weapon. A kill counts as much as its XP allows (farm and spawner kills count less).
 - **Q35. Weapons are organised like tools**: named weapons with Traits, Upgrade chains, Relics and Fused Relics.
 - **Q41. Quest Types** (base size = Common, only kills that give full XP count): **Hunt** (Combat: kill 20 zombies; Archery: kill 20 skeletons), **Weapon** (30 kills with a given weapon: Flint Sword / Hunter's Bow), **Variety** (kill 6 different mob types), **Distance** (Archery only: 10 kills from 30+ blocks away). No Danger Level Quest (players never see the Danger Level).
+  - **Built (Archery Quests, issue #841):** `content.quests.ArcheryQuestsModule`, ids `archery_hunt` (20), `archery_weapon` (30), `archery_variety` (6), `archery_distance` (10); sizes and the 30-block distance are in `config/quests.yml`. Only kills with full XP count (not spawner mobs, not repeat kills). Small decisions: Hunt counts skeleton, stray and bogged (not Wither Skeleton); Distance is measured from the player to the mob when it dies; Weapon reads the bow that shot the arrow. Combat Quests (Hunt, Weapon, Variety) are not built yet.
 
 ## Build note (Alfred)
 Shared code first, then features. The weapon foundations (families, base stats, Attack Speed, damage pipeline, kill XP) come before any weapon or Rune. "Weapon copy" (act with a weapon and carry all its effects) is built once, by the first Rune that needs it (Turret), and reused by Arrow Rain, Blade Orbit, Boomerang and the Allay. Wither's damage over time is one cheap loop.
@@ -253,7 +254,7 @@ Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos)
   - **Spawner (small decision):** a mob from a spawner or a Trial Spawner gives **25%**. It is tagged on the mob when it spawns.
   - **Repeat (small decision):** per player, kills within **8 blocks** in the last **60 s**. The first **4** are full, then each kill loses **15%**, down to **10%** (`KillFarmGuard`, memory only).
   - **Extra mob types (small decision):** zombified piglin 4, magma cube 5, wither skeleton 8, ghast 8, plus passive animals cow, pig, sheep, chicken, rabbit at 0.5. Witch, blaze, pillager = 7; enderman, guardian, vindicator = 11.
-  - **Events:** a kill that gives XP fires `JobActionEvent.kill(…)` (with the kill spot and the weapon), so Rune Caches follow. Quests do not use kills yet. `QuestTracker.onJobAction` counts every `JobActionEvent` as a block action, so kill Quests (Hunt, Weapon, Variety, Distance) need their own `QuestAction` first.
+  - **Events:** a kill that gives XP fires `JobActionEvent.kill(…)` (with the kill spot and the weapon), so Rune Caches follow. The kill event also carries the mob type and a `fullXp` flag (false for spawner mobs and repeat kills), so Quests can read them.
 
 ## Alfred's notes (source, 2026-12-20)
 
