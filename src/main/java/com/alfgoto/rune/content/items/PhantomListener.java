@@ -98,8 +98,10 @@ final class PhantomListener implements Listener {
         if (before != null) {
             before.cancel();
         }
+        // The entity scan is a box: keep only the mobs within the radius.
         for (Entity near : player.getNearbyEntities(radius, radius, radius)) {
-            if (near instanceof Mob mob && player.equals(mob.getTarget())) {
+            if (near instanceof Mob mob && player.equals(mob.getTarget())
+                    && mob.getLocation().distanceSquared(player.getLocation()) <= radius * radius) {
                 mob.setTarget(null);
             }
         }

@@ -140,6 +140,17 @@ class EpicCombatWeaponsTest {
     }
 
     @Test
+    void mobsFartherThanTheRadiusKeepTheirTarget() {
+        PlayerMock player = holding("phantom_dagger");
+        // 42 blocks away on the diagonal: inside the 64 block box, outside the 32 block radius.
+        Zombie far = (Zombie) player.getWorld()
+                .spawnEntity(player.getLocation().add(30, 0, 30), EntityType.ZOMBIE);
+        far.setTarget(player);
+        kill(player, DamageCause.ENTITY_ATTACK);
+        assertEquals(player, far.getTarget());
+    }
+
+    @Test
     void otherWeaponsAndOtherDamageGiveNothing() {
         holding("shadow_dagger");
         kill(player, DamageCause.ENTITY_ATTACK);
