@@ -10,7 +10,7 @@ import com.google.auto.service.AutoService;
 import java.util.Set;
 
 /**
- * Mastery: Rune Tools earn Capacity from valuable Job Actions.
+ * Mastery: Rune Tools earn Capacity from valuable Job Actions, weapons from kills.
  * Block Tracking clears a block's tags when it breaks, so this depends on it (and so on Triggers)
  * to read the tags first.
  */
@@ -21,7 +21,9 @@ public final class MasteryModule implements RuneModule {
     public void enable(RuneContext ctx) {
         ToolMastery mastery = ctx.get(ToolMastery.class);
         ctx.listen(new MasteryListener(
-                ctx.get(ItemRegistry.class), mastery, ctx.get(BlockXpRules.class), ctx.get(BlockTracker.class)));    }
+                ctx.get(ItemRegistry.class), mastery, ctx.get(BlockXpRules.class), ctx.get(BlockTracker.class)));
+        ctx.listen(new KillMasteryListener(mastery));
+    }
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {

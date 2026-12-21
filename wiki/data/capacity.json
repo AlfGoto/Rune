@@ -42,5 +42,6 @@
       "toolCapacity": 18
     }
   ],
-  "runeCostPerRank": 1
+  "runeCostPerRank": 1,
+  "weaponMasteryKills": 300
 }
