@@ -12,6 +12,7 @@ import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.traits.TraitsModule;
+import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponsModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
@@ -65,6 +66,6 @@ public final class ArcheryRelicsModule implements RuneModule {
                         .described("range", range)
                         .described("shots", every)
                         .withParticles(RelicLooks.GHAST_WAND)));
-        ctx.listen(new GhastFireballListener(ctx.plugin(), effects, power));
+        ctx.listen(new GhastFireballListener(ctx.plugin(), effects, ctx.get(WeaponCopies.class), power));
     }
 }

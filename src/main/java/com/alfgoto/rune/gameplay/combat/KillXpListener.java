@@ -182,14 +182,15 @@ public final class KillXpListener implements Listener {
             }
             return Optional.of(bow != null ? bow : held);
         }
-        if (damager.equals(killer) && isLaser(hit, killer) && !held.getType().isAir()) {
-            return Optional.of(held);
-        }
         if (damager.equals(killer)) {
+            // A weapon copy (Turret, Allay) comes first: its weapon counts, never the item in the hand.
             ItemStack copy = copyWeapon.get();
             if (copy != null) {
-                return swordLike.test(copy) ? Optional.of(copy) : Optional.empty();
+                return isLaser(hit, killer) || swordLike.test(copy) ? Optional.of(copy) : Optional.empty();
             }
+        }
+        if (damager.equals(killer) && isLaser(hit, killer) && !held.getType().isAir()) {
+            return Optional.of(held);
         }
         if (damager.equals(killer) && swordLike.test(held)) {
             return Optional.of(held);

@@ -4,6 +4,8 @@ import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
+import org.bukkit.Bukkit;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -47,7 +49,22 @@ public final class LaserShot {
      * mob's hit delay first, so the beams of one click all hurt the same mob.
      */
     public List<Mob> fire(Player player, String effectId, double range, double damage, double yawOffsetDegrees) {
-        Location eye = player.getEyeLocation();
+        return fire(player, null, effectId, range, damage, yawOffsetDegrees, mob -> true);
+    }
+
+    /**
+     * The same beam from {@code from} (its direction is the aim; null = the player's eyes), still shot by the player,
+     * hurting only the mobs {@code canHit} accepts (a weapon copy: the Allay Marksman).
+     */
+    public List<Mob> fire(
+            Player player,
+            Location from,
+            String effectId,
+            double range,
+            double damage,
+            double yawOffsetDegrees,
+            Predicate<? super Mob> canHit) {
+        Location eye = from == null ? player.getEyeLocation() : from.clone();
         eye.setYaw(eye.getYaw() + (float) yawOffsetDegrees);
         World world = eye.getWorld();
         Vector start = eye.toVector();
@@ -61,13 +78,15 @@ public final class LaserShot {
                                 && !IgnoredMobs.isIgnored(entity))
                 .stream()
                 .map(entity -> (Mob) entity)
+                .filter(canHit)
                 .toList());
         List<BoundingBox> boxes = mobs.stream().map(Mob::getBoundingBox).toList();
         List<Mob> hit = new ArrayList<>();
         for (int index : hitIndexes(start, direction, length, boxes)) {
             hit.add(mobs.get(index));
         }
-        EffectUsedEvent.fire(player, effectId, end.toLocation(world), List.of(), length);
+        Bukkit.getPluginManager()
+                .callEvent(new EffectUsedEvent(player, effectId, end.toLocation(world), List.of(), length, from));
         DamageSource source = DamageSource.builder(DamageType.ARROW)
                 .withCausingEntity(player)
                 .withDirectEntity(player)

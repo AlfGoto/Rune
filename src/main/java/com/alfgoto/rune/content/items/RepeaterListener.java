@@ -27,7 +27,7 @@ import org.bukkit.plugin.Plugin;
  */
 final class RepeaterListener implements Listener {
 
-    static final String EFFECT = "repeater_bolts";
+    static final String EFFECT = RareArcheryWeaponsModule.BOLTS_EFFECT;
 
     private final Plugin plugin;
     private final ActiveEffects effects;

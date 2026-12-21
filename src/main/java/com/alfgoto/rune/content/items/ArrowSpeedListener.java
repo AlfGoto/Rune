@@ -2,6 +2,7 @@ package com.alfgoto.rune.content.items;
 
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.weapons.CopyShotEvent;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -37,7 +38,18 @@ final class ArrowSpeedListener implements Listener {
                 || !(event.getProjectile() instanceof AbstractArrow arrow)) {
             return;
         }
-        double percent = Stacking.total(EFFECT, effects.tool(player));
+        speedUp(arrow, Stacking.total(EFFECT, effects.tool(player)));
+    }
+
+    /** An arrow a weapon copy shot (Turret, Allay Marksman) flies like the Longbow's own. */
+    @EventHandler
+    public void onCopyShot(CopyShotEvent event) {
+        if (event.arrow() != null) {
+            speedUp(event.arrow(), Stacking.total(EFFECT, event.copy().sources()));
+        }
+    }
+
+    private static void speedUp(AbstractArrow arrow, double percent) {
         if (percent != 0) {
             arrow.setVelocity(arrow.getVelocity().multiply(multiplier(percent)));
         }

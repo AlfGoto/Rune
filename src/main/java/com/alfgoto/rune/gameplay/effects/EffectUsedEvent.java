@@ -25,8 +25,16 @@ public final class EffectUsedEvent extends Event {
     private final Location center;
     private final List<Block> blocks;
     private final double radius;
+    private final Location origin;
 
     public EffectUsedEvent(Player player, String effectId, Location center, List<Block> blocks, double radius) {
+        this(player, effectId, center, blocks, radius, null);
+    }
+
+    /** Same, for an effect that does not start at the player ({@link #from()}): a beam shot by the Allay. */
+    public EffectUsedEvent(
+            Player player, String effectId, Location center, List<Block> blocks, double radius, Location origin) {
+        this.origin = origin == null ? null : origin.clone();
         this.player = player;
         this.effectId = effectId;
         this.center = center.clone();
@@ -49,6 +57,11 @@ public final class EffectUsedEvent extends Event {
 
     public Location center() {
         return center.clone();
+    }
+
+    /** Where the effect starts (a beam): the player's eyes, unless something else fired it. */
+    public Location from() {
+        return origin == null ? player.getEyeLocation() : origin.clone();
     }
 
     public List<Block> blocks() {

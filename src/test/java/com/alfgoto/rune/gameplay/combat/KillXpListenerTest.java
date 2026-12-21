@@ -107,6 +107,34 @@ class KillXpListenerTest {
     }
 
     @Test
+    void aBeamKillByAWeaponCopyCountsTheCopysWeaponForArchery() {
+        ItemStack wand = new ItemStack(Material.BLAZE_ROD);
+        var listener = new KillXpListener(
+                MockBukkit.createMockPlugin(), SETTINGS, location -> danger, stack -> false, jobs(), progress,
+                () -> wand, () -> null);
+        Zombie mob = zombie(0);
+        var arrowType = org.bukkit.damage.DamageSource.builder(org.bukkit.damage.DamageType.ARROW)
+                .withCausingEntity(player)
+                .withDirectEntity(player)
+                .build();
+        mob.setLastDamageCause(new EntityDamageByEntityEvent(
+                player, mob, EntityDamageEvent.DamageCause.PROJECTILE, arrowType, 5.0));
+        mob.setKiller(player);
+        // The hand is empty: the Allay shot with a weapon in the hotbar.
+        listener.onDeath(new EntityDeathEvent(mob, arrowType, new ArrayList<>()));
+
+        assertEquals(4, progress.jobXp(player.getUniqueId(), archery), 1e-9);
+        assertEquals(wand, actions.get(0).tool());
+    }
+
+    private JobRegistry jobs() {
+        JobRegistry jobs = new JobRegistry();
+        jobs.register(combat);
+        jobs.register(archery);
+        return jobs;
+    }
+
+    @Test
     void swordKillGivesCombatXp() {
         killWithSword(zombie(0));
         assertEquals(4, progress.jobXp(player.getUniqueId(), combat), 1e-9);

@@ -27,8 +27,16 @@ public final class HomingModule implements RuneModule {
         double cone = ctx.config().runeNumber(Homing.EFFECT, "cone-degrees").orElseThrow();
         double range = ctx.config().runeNumber(Homing.EFFECT, "range").orElseThrow();
         double turn = ctx.config().runeNumber(Homing.EFFECT, "turn-degrees-per-tick").orElseThrow();
-        listener = new HomingListener(
-                ctx.plugin(), ctx.get(ItemRegistry.class), ctx.get(ActiveEffects.class), cone, range, turn);
+        listener = ctx.provide(
+                HomingListener.class,
+                new HomingListener(
+                        ctx.plugin(),
+                        ctx.get(ItemRegistry.class),
+                        ctx.get(ActiveEffects.class),
+                        ctx.get(WeaponCopies.class),
+                        cone,
+                        range,
+                        turn));
         ctx.listen(listener);
         ctx.get(Heartbeat.class).every(1, (player, active) -> listener.tick(player));
     }

@@ -57,6 +57,7 @@ final class EffectPresets {
         presets.put("allay_prospector", EffectPresets::allayProspector);
         presets.put("allay_guardian", EffectPresets::allayGuardian);
         presets.put("allay_medic", EffectPresets::allayMedic);
+        presets.put("allay_marksman", EffectPresets::allayMarksman);
         presets.put("wither", EffectPresets::wither);
         presets.put("flying_sword", EffectPresets::flyingSword);
         presets.put("flying_sword_trail", EffectPresets::flyingSwordTrail);
@@ -233,13 +234,13 @@ final class EffectPresets {
     }
 
     /**
-     * A laser beam (Laser Rune, wands): dust in {@code colour} (the Rarity colour of the tooltip) from the player's
-     * eyes to the center. About 2 points per block, at most 400 points, so a 200-block beam stays cheap.
+     * A laser beam (Laser Rune, wands): dust in {@code colour} (the Rarity colour of the tooltip) from the start (the
+     * player's eyes, or the Allay) to the center. About 2 points per block, at most 400 points, so a 200-block beam stays cheap.
      */
     private static void laser(EffectUsedEvent event, Color colour) {
         Location to = event.center();
         World world = to.getWorld();
-        Location from = event.player().getEyeLocation().add(0, -0.15, 0);
+        Location from = event.from().add(0, -0.15, 0);
         var step = to.toVector().subtract(from.toVector());
         int points = (int) Math.max(2, Math.min(400, step.length() * 2));
         step.multiply(1.0 / points);
@@ -275,6 +276,14 @@ final class EffectPresets {
         world.spawnParticle(Particle.CRIT, to, 10, 0.3, 0.5, 0.3, 0.3);
         world.playSound(from, Sound.ENTITY_ALLAY_ITEM_GIVEN, 1f, 1.8f);
         world.playSound(to, Sound.ENTITY_LIGHTNING_BOLT_IMPACT, 0.4f, 2f);
+    }
+
+    /** Allay Marksman: a bow twang and a few sparks on the Allay as it looses its arrow. */
+    private static void allayMarksman(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.spawnParticle(Particle.CRIT, at, 6, 0.15, 0.15, 0.15, 0.1);
+        world.playSound(at, Sound.ENTITY_ARROW_SHOOT, 0.7f, 1.4f);
     }
 
     /** Phoenix Bow: a flame puff and sound where the arrow landed (the rings follow: phoenix_ring). */

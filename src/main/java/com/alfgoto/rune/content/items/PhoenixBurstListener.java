@@ -4,9 +4,12 @@ import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.weapons.CopyShotEvent;
+import com.alfgoto.rune.gameplay.zap.ZapTargets;
 import java.util.Comparator;
 import java.util.List;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Allay;
@@ -33,6 +36,9 @@ final class PhoenixBurstListener implements Listener {
     /** Look presets for the zone animation (one ring step, one ember step). */
     static final String RING_EFFECT_ID = "phoenix_ring";
     static final String EMBERS_EFFECT_ID = "phoenix_embers";
+
+    /** The mark on an arrow a weapon copy shot (1 = the player's own). */
+    private static final byte COPY_MARK = 2;
 
     private final NamespacedKey markKey;
     private final ActiveEffects effects;
@@ -66,16 +72,37 @@ final class PhoenixBurstListener implements Listener {
         arrow.getPersistentDataContainer().set(markKey, PersistentDataType.BYTE, (byte) 1);
     }
 
+    /** A weapon copy (Turret, Allay Marksman): same burst, but it only burns hostile mobs (nothing aims it). */
     @EventHandler(priority = EventPriority.MONITOR)
+    public void onCopyShot(CopyShotEvent event) {
+        if (Stacking.total(EFFECT_ID, event.copy().sources()) <= 0) {
+            return;
+        }
+        if (event.arrow() != null) {
+            event.arrow().getPersistentDataContainer().set(markKey, PersistentDataType.BYTE, COPY_MARK);
+            return;
+        }
+        // A beam bursts only for a wand (Sunfire): a bow with the Laser Rune shoots no arrow, so no burst.
+        if (event.copy().weapon().getType() == Material.BOW) {
+            return;
+        }
+        List<Location> hits = event.hits().stream().map(Mob::getLocation).toList();
+        burst(event.owner(), landing(event.muzzle(), hits, event.end()), true);
+    }
+
+    /** An arrow that passes through (cancelled hit) does not burst there. */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onLand(ProjectileHitEvent event) {
         if (!(event.getEntity() instanceof AbstractArrow arrow)
                 || !arrow.getPersistentDataContainer().has(markKey)
                 || !(arrow.getShooter() instanceof Player player)) {
             return;
         }
+        Byte mark = arrow.getPersistentDataContainer().get(markKey, PersistentDataType.BYTE);
         // One burst per arrow, even if it is hit twice (a pierce).
         arrow.getPersistentDataContainer().remove(markKey);
-        burst(player, event.getHitEntity() != null ? event.getHitEntity().getLocation() : arrow.getLocation());
+        burst(player, event.getHitEntity() != null ? event.getHitEntity().getLocation() : arrow.getLocation(),
+                mark != null && mark == COPY_MARK);
     }
 
     /** A wand (Sunfire): the laser shoots no arrow, so the burst is where the beam lands. */
@@ -86,7 +113,7 @@ final class PhoenixBurstListener implements Listener {
             return;
         }
         List<Location> hits = event.hits().stream().map(Mob::getLocation).toList();
-        burst(player, landing(player.getEyeLocation(), hits, event.end()));
+        burst(player, landing(player.getEyeLocation(), hits, event.end()), false);
     }
 
     /** The first mob on the beam (the closest one to the eyes), else where the beam stops. Pure. */
@@ -94,12 +121,13 @@ final class PhoenixBurstListener implements Listener {
         return hits.stream().min(Comparator.comparingDouble(eye::distanceSquared)).orElse(end);
     }
 
-    /** Sets every mob within the radius of {@code at} on fire. */
-    void burst(Player player, Location at) {
+    /** Sets every mob within the radius of {@code at} on fire (only the hostile ones when {@code hostileOnly}). */
+    void burst(Player player, Location at, boolean hostileOnly) {
         EffectUsedEvent.fire(player, EFFECT_ID, at, List.of(), radius);
         List<Mob> burned = at.getWorld().getNearbyEntities(at, radius, radius, radius).stream()
                 .filter(entity -> entity instanceof Mob && !(entity instanceof Allay) && !IgnoredMobs.isIgnored(entity))
                 .filter(entity -> entity.getLocation().distanceSquared(at) <= radius * radius)
+                .filter(entity -> !hostileOnly || ZapTargets.isTarget(entity))
                 .map(entity -> (Mob) entity)
                 .toList();
         for (Mob mob : burned) {
