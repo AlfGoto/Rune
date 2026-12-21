@@ -135,7 +135,8 @@ public final class LaserShot {
                 .withDirectEntity(player)
                 .build();
         for (Mob mob : hit) {
-            if (resetHitDelay) {                mob.setNoDamageTicks(0);
+            if (resetHitDelay) {
+                mob.setNoDamageTicks(0);
             }
             mob.damage(damage, source);
         }
