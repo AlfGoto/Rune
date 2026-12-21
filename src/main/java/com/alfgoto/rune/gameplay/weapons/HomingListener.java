@@ -4,6 +4,7 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.zap.ZapTargets;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -91,14 +92,24 @@ public final class HomingListener implements Listener {
         if (!shooter.isOnline()) {
             return;
         }
+        track(shooter, shooter.getWorld()
+                .getNearbyEntitiesByType(AbstractArrow.class, shooter.getLocation(), SHOT_RADIUS)
+                .stream()
+                .filter(arrow -> shooter.equals(arrow.getShooter())
+                        && arrow.getTicksLived() <= SHOT_MAX_AGE_TICKS
+                        && !arrow.isInBlock())
+                .toList());
+    }
+
+    /**
+     * Makes these arrows of {@code shooter} home (also arrows a weapon copy shot, like Arrow Rain's). The caller checks
+     * that the weapon has Homing.
+     */
+    public void track(Player shooter, Collection<? extends AbstractArrow> arrows) {
         List<Flight> list = flights.computeIfAbsent(shooter.getUniqueId(), id -> new ArrayList<>());
         List<LivingEntity> claimed = new ArrayList<>();
-        for (AbstractArrow arrow : shooter.getWorld()
-                .getNearbyEntitiesByType(AbstractArrow.class, shooter.getLocation(), SHOT_RADIUS)) {
-            if (!shooter.equals(arrow.getShooter())
-                    || arrow.getTicksLived() > SHOT_MAX_AGE_TICKS
-                    || arrow.isInBlock()
-                    || list.stream().anyMatch(f -> f.arrow.equals(arrow))) {
+        for (AbstractArrow arrow : arrows) {
+            if (list.stream().anyMatch(f -> f.arrow.equals(arrow))) {
                 continue;
             }
             LivingEntity target = pick(arrow, claimed);

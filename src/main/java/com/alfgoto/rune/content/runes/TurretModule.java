@@ -40,9 +40,7 @@ import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -340,14 +338,6 @@ public final class TurretModule implements RuneModule {
         @EventHandler
         public void onDeath(PlayerDeathEvent event) {
             end(event.getEntity());
-        }
-
-        /** A turret arrow only hurts hostile mobs: never a player, a villager, a pet or a passive mob in the way. */
-        @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
-        public void onArrowHit(EntityDamageByEntityEvent event) {
-            if (copies.copyOfArrow(event.getDamager()) != null && !ZapTargets.isTarget(event.getEntity())) {
-                event.setCancelled(true);
-            }
         }
 
         @EventHandler

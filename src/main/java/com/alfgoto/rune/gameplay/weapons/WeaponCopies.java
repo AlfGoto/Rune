@@ -85,8 +85,13 @@ public final class WeaponCopies {
      * pushes the mob. It carries the copy for later effects ({@link #copyOfArrow}). Returns the arrow.
      */
     public Arrow shoot(WeaponCopy copy, Player owner, Location muzzle, LivingEntity target, ShotWeapon shots, double speed) {
+        return shoot(copy, owner, muzzle, target.getEyeLocation().toVector().subtract(muzzle.toVector()), shots, speed);
+    }
+
+    /** Same as {@link #shoot(WeaponCopy, Player, Location, LivingEntity, ShotWeapon, double)}, along a direction (Arrow Rain). */
+    public Arrow shoot(WeaponCopy copy, Player owner, Location muzzle, Vector towards, ShotWeapon shots, double speed) {
         shotArrows.keySet().removeIf(id -> Bukkit.getEntity(id) == null);
-        Vector direction = target.getEyeLocation().toVector().subtract(muzzle.toVector());
+        Vector direction = towards.clone();
         if (direction.lengthSquared() < 1e-6) {
             direction = new Vector(0, 0, 1);
         }
@@ -96,6 +101,20 @@ public final class WeaponCopies {
         shots.remember(arrow, copy.hitDamage());
         shotArrows.put(arrow.getUniqueId(), copy);
         return arrow;
+    }
+
+    /**
+     * Runs {@code action} as the copy: damage dealt inside it is a copy hit (its effects, its weapon), like
+     * {@link #hit}. For a copy that damages without a melee hit or an arrow (Arrow Rain's beams).
+     */
+    public void actAs(WeaponCopy copy, Runnable action) {
+        WeaponCopy before = hitting;
+        hitting = copy;
+        try {
+            action.run();
+        } finally {
+            hitting = before;
+        }
     }
 
     /** The copy that shot {@code projectile} (its effect sources, not the owner's held item), or null. */

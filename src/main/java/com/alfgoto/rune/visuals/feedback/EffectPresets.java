@@ -76,6 +76,14 @@ final class EffectPresets {
         presets.put("verdant_regen", event -> verdant(event, Particle.HEART, 1, null));
         presets.put("verdant_food_heal", event -> verdant(event, Particle.HAPPY_VILLAGER, 8, Sound.ENTITY_PLAYER_BURP));
         presets.put("verdant_hunger_save", event -> verdant(event, Particle.COMPOSTER, 3, null));
+        // Arrow Rain: the edge of the area when it is aimed, again when the volley falls, and its beams (Laser, wands).
+        presets.put("arrow_rain", event -> rainEdge(event, Sound.ITEM_CROSSBOW_LOADING_END, 1.2f));
+        presets.put("arrow_rain_volley", event -> rainEdge(event, Sound.ENTITY_ARROW_SHOOT, 0.6f));
+        presets.put("arrow_rain_beam", event -> skyBeam(event, Color.fromRGB(0xFF, 0x55, 0xFF)));
+        for (com.alfgoto.rune.text.Rarity rarity : com.alfgoto.rune.text.Rarity.values()) {
+            Color colour = Color.fromRGB(rarity.color().value());
+            presets.put("arrow_rain_beam_" + rarity.id(), event -> skyBeam(event, colour));
+        }
     }
 
     void play(EffectUsedEvent event) {
@@ -250,6 +258,33 @@ final class EffectPresets {
             at.add(step);
         }
         world.playSound(from, Sound.ENTITY_BLAZE_SHOOT, 0.6f, 2f);
+    }
+
+    /** Arrow Rain: a full circle of dust at the radius (the center is on the ground), and one sound. */
+    private static void rainEdge(EffectUsedEvent event, Sound sound, float pitch) {
+        Location at = event.center();
+        World world = at.getWorld();
+        double radius = event.radius();
+        int points = (int) Math.max(24, radius * 10);
+        Particle.DustOptions dust = new Particle.DustOptions(Color.fromRGB(0xFF, 0x55, 0xFF), 1.4f);
+        for (int i = 0; i < points; i++) {
+            double angle = 2 * Math.PI * i / points;
+            world.spawnParticle(Particle.DUST,
+                    at.clone().add(Math.cos(angle) * radius, 0.2, Math.sin(angle) * radius), 1, 0, 0, 0, 0, dust);
+        }
+        world.playSound(at, sound, 1.5f, pitch);
+    }
+
+    /** Arrow Rain with a laser: a straight beam from the sky down to its end (the center; radius = its length). */
+    private static void skyBeam(EffectUsedEvent event, Color colour) {
+        Location end = event.center();
+        World world = end.getWorld();
+        int points = (int) Math.max(2, Math.min(100, event.radius() * 2));
+        Particle.DustOptions dust = new Particle.DustOptions(colour, 1.0f);
+        for (int i = 0; i <= points; i++) {
+            world.spawnParticle(Particle.DUST, end.clone().add(0, event.radius() * i / points, 0), 1, 0, 0, 0, 0, dust);
+        }
+        world.playSound(end, Sound.ENTITY_BLAZE_SHOOT, 0.3f, 2f);
     }
 
     /** Allay Guardian: a bright arc of sparks from the center (the Allay) to the hit mob, a crackle and a burst on it. */

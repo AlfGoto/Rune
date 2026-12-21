@@ -6,8 +6,8 @@ import org.bukkit.inventory.ItemStack;
 
 /**
  * A weapon copy (docs/jobs/combat-archery.md, Q45): a snapshot of a weapon and <b>every</b> effect it carries, taken
- * when something starts acting with the weapon in place of the player (Turret now; Arrow Rain, Blade Orbit, Boomerang
- * and the Allay later). The copy does not change if the player swaps the weapon or its Runes afterwards.
+ * when something starts acting with the weapon in place of the player (Turret, Arrow Rain, Blade Orbit, the Allay;
+ * Boomerang later). The copy does not change if the player swaps the weapon or its Runes afterwards.
  *
  * <p>Pure data and maths: how hard it hits ({@link #hitDamage()}) and how often ({@link #perSecond()}). The hit itself
  * is {@link WeaponCopies#hit}.

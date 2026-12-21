@@ -1,0 +1,4 @@
+{
+  "rune.item.arrow_rain": "Pluie de flèches",
+  "rune.item.arrow_rain.desc": "Pluie sur la cible, rayon {value}. Recharge {cooldown} s"
+}

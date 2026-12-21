@@ -53,6 +53,7 @@ public final class WeaponsModule implements RuneModule {
         attackSpeed = ctx.provide(AttackSpeed.class, new AttackSpeed(items));
         ctx.listen(attackSpeed);
         heartbeat.every(1, attackSpeed::tick);
+        ctx.listen(new CopyArrowListener(copies));
     }
 
     @Override

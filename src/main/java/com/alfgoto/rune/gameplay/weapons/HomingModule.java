@@ -30,6 +30,7 @@ public final class HomingModule implements RuneModule {
         listener = new HomingListener(
                 ctx.plugin(), ctx.get(ItemRegistry.class), ctx.get(ActiveEffects.class), cone, range, turn);
         ctx.listen(listener);
+        ctx.provide(HomingListener.class, listener);
         ctx.get(Heartbeat.class).every(1, (player, active) -> listener.tick(player));
     }
 

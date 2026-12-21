@@ -4,12 +4,14 @@ import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Allay;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.util.BoundingBox;
@@ -49,16 +51,41 @@ public final class LaserShot {
     public List<Mob> fire(Player player, String effectId, double range, double damage, double yawOffsetDegrees) {
         Location eye = player.getEyeLocation();
         eye.setYaw(eye.getYaw() + (float) yawOffsetDegrees);
-        World world = eye.getWorld();
-        Vector start = eye.toVector();
-        Vector direction = eye.getDirection().normalize();
-        Vector end = end(eye, range).toVector();
+        return beam(player, effectId, eye, range, damage, entity -> true, yawOffsetDegrees != 0);
+    }
+
+    /**
+     * A beam that does not come from the player's eyes (Arrow Rain: from the sky). It goes from {@code from} (its
+     * direction) for {@code range} blocks, stops at the first solid block and hurts the mobs on its line that pass
+     * {@code target}. The mob's hit delay is kept (like arrows). The preset gets the beam's end as center and its length
+     * as radius.
+     *
+     * @return the mobs that were hit
+     */
+    public List<Mob> fireFrom(
+            Player player, String effectId, Location from, double range, double damage, Predicate<Entity> target) {
+        return beam(player, effectId, from, range, damage, target, false);
+    }
+
+    private List<Mob> beam(
+            Player player,
+            String effectId,
+            Location from,
+            double range,
+            double damage,
+            Predicate<Entity> target,
+            boolean resetHitDelay) {
+        World world = from.getWorld();
+        Vector start = from.toVector();
+        Vector direction = from.getDirection().normalize();
+        Vector end = end(from, range).toVector();
         double length = end.distance(start);
 
         List<Mob> mobs = new ArrayList<>(world.getNearbyEntities(
                         BoundingBox.of(start, end).expand(SEARCH_MARGIN), entity -> entity instanceof Mob
                                 && !(entity instanceof Allay)
-                                && !IgnoredMobs.isIgnored(entity))
+                                && !IgnoredMobs.isIgnored(entity)
+                                && target.test(entity))
                 .stream()
                 .map(entity -> (Mob) entity)
                 .toList());
@@ -73,7 +100,7 @@ public final class LaserShot {
                 .withDirectEntity(player)
                 .build();
         for (Mob mob : hit) {
-            if (yawOffsetDegrees != 0) {
+            if (resetHitDelay) {
                 mob.setNoDamageTicks(0);
             }
             mob.damage(damage, source);
