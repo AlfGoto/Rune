@@ -25,8 +25,8 @@ import org.bukkit.inventory.EquipmentSlot;
  * <ul>
  *   <li>sword-like (sword, dagger, axe): the vanilla attack speed attribute of the item itself
  *       ({@link WeaponAttributes}). Nothing is added on the player, or it would count twice;
- *   <li>bow and crossbow: (here) while the player draws or reloads, the use timer runs {@code multiplier} times faster, so the
- *       full draw and the reload come sooner.
+ *   <li>bow and crossbow: (here) while the player draws or reloads, the use timer runs {@code multiplier} times as fast, so
+ *       the full draw and the reload come sooner (bonus) or later (a negative total, like the Longbow).
  * </ul>
  *
  * Other features that act on their own clock (Turret, Allay, Laser cooldown) read
@@ -38,7 +38,7 @@ public final class AttackSpeed implements Listener {
     public static final String EFFECT = "attack_speed";
 
     private final ItemRegistry items;
-    /** Extra use ticks owed to each player drawing a bow-like weapon (the fraction that did not fill a tick yet). */
+    /** Use ticks owed to each player drawing a bow-like weapon (the fraction that did not fill a tick yet). */
     private final Map<UUID, Double> owed = new ConcurrentHashMap<>();
 
     public AttackSpeed(ItemRegistry items) {
@@ -56,24 +56,24 @@ public final class AttackSpeed implements Listener {
     }
 
     /**
-     * How many whole use ticks to add this tick, given the extra {@code owedBefore} and the multiplier. Returns the
-     * whole ticks and the fraction left (so 1.4 gives 0.4 each tick: one extra tick every 2.5 ticks).
+     * How many whole use ticks to add (multiplier above 1) or give back (below 1) this tick, given {@code owedBefore}.
+     * Returns the whole ticks and the fraction left (so 1.4 gives 0.4 each tick: one extra tick every 2.5 ticks).
      */
     static double[] extraTicks(double owedBefore, double multiplier) {
-        double total = owedBefore + Math.max(0, multiplier - 1);
+        double total = owedBefore + Math.abs(multiplier - 1);
         double whole = Math.floor(total);
         return new double[] {whole, total - whole};
     }
 
-    /** One beat (every tick): speeds up the draw or reload of the bow-like weapon in the main hand. */
+    /** One beat (every tick): speeds up or slows down the draw or reload of the bow-like weapon in the main hand. */
     public void tick(Player player, ActiveEffects effects) {
         Optional<ToolKind> kind = items.of(player.getInventory().getItemInMainHand())
                 .flatMap(items::toolStats)
                 .map(ToolStats::kind);
         boolean bowLike = kind.filter(ToolKind::isBowLike).isPresent();
         double percent = bowLike ? Stacking.total(EFFECT, effects.tool(player)) : 0;
-        if (percent > 0 && player.isHandRaised() && player.getActiveItemHand() == EquipmentSlot.HAND) {
-            speedUpUse(player, multiplier(percent));
+        if (percent != 0 && player.isHandRaised() && player.getActiveItemHand() == EquipmentSlot.HAND) {
+            changeUseSpeed(player, multiplier(percent));
         } else {
             owed.remove(player.getUniqueId());
         }
@@ -84,12 +84,18 @@ public final class AttackSpeed implements Listener {
         owed.remove(event.getPlayer().getUniqueId());
     }
 
-    private void speedUpUse(Player player, double multiplier) {
+    private void changeUseSpeed(Player player, double multiplier) {
         double[] extra = extraTicks(owed.getOrDefault(player.getUniqueId(), 0.0), multiplier);
         owed.put(player.getUniqueId(), extra[1]);
         int whole = (int) extra[0];
-        if (whole > 0) {
+        if (whole <= 0) {
+            return;
+        }
+        if (multiplier > 1) {
             player.setActiveItemRemainingTime(Math.max(1, player.getActiveItemRemainingTime() - whole));
+        } else if (player.getActiveItemUsedTime() > whole) {
+            // Never give back more time than the draw has used.
+            player.setActiveItemRemainingTime(player.getActiveItemRemainingTime() + whole);
         }
     }
 

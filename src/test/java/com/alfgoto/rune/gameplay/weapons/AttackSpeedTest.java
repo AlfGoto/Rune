@@ -55,6 +55,19 @@ class AttackSpeedTest {
     }
 
     @Test
+    void aSlownessGivesBackAWholeTickEveryFewTicks() {
+        double owed = 0;
+        int givenBack = 0;
+        for (int tick = 0; tick < 20; tick++) {
+            double[] extra = AttackSpeed.extraTicks(owed, AttackSpeed.multiplier(-15));
+            givenBack += (int) extra[0];
+            owed = extra[1];
+        }
+        // 20 ticks x 0.15 = 3 (the last one may still be owed because of rounding).
+        assertEquals(3, givenBack + owed, 1e-9);
+    }
+
+    @Test
     void theRuneIsCommonAndAddsTenPercentPerRankWithNoMax() {
         Rune rune = plugin.context().get(RuneRegistry.class).get("attack_speed");
         assertEquals(Rarity.COMMON, rune.item().rarity());

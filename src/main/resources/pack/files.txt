@@ -4,6 +4,7 @@ assets/rune/items/test_dagger.json
 assets/rune/items/test_bow.json
 assets/rune/items/test_crossbow.json
 assets/rune/items/iron_crossbow.json
+assets/rune/items/repeater.json
 assets/rune/models/item/test_rune.json
 assets/rune/textures/item/test_rune.png
 assets/rune/items/blueprint.json

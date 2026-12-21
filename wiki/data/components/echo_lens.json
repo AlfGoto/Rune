@@ -36,6 +36,10 @@
     {
       "id": "dowsers_shovel",
       "name": "Dowser's Shovel"
+    },
+    {
+      "id": "scoped_bow",
+      "name": "Scoped Bow"
     }
   ]
 }
