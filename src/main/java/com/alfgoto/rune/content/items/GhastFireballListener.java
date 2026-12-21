@@ -15,9 +15,7 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
-import org.bukkit.event.entity.EntityShootBowEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 
@@ -30,9 +28,6 @@ final class GhastFireballListener implements Listener {
 
     /** The Trait effect: its value is "one shot in N throws a fireball". */
     static final String EFFECT_ID = "ghast_fireball";
-
-    /** The Trait effect of a bow (Sunfire): its value is "one arrow in N also throws a fireball". */
-    static final String BOW_EFFECT_ID = "ghast_fireball_bow";
 
     /** The laser looks of the wands all start with this. */
     private static final String WAND_LOOK = WandsModule.RANGE_EFFECT + "_";
@@ -58,19 +53,8 @@ final class GhastFireballListener implements Listener {
         if (!event.effectId().startsWith(WAND_LOOK)) {
             return;
         }
-        countShot(event.player(), EFFECT_ID);
-    }
-
-    /** Sunfire: an arrow shot from the main hand counts like a laser shot. */
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    public void onArrow(EntityShootBowEvent event) {
-        if (event.getEntity() instanceof Player player && event.getHand() == EquipmentSlot.HAND) {
-            countShot(player, BOW_EFFECT_ID);
-        }
-    }
-
-    private void countShot(Player player, String effectId) {
-        int every = (int) Stacking.total(effectId, effects.tool(player));
+        Player player = event.player();
+        int every = (int) Stacking.total(EFFECT_ID, effects.tool(player));
         if (every <= 0) {
             return;
         }

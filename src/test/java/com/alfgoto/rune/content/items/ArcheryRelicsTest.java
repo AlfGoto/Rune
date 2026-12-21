@@ -11,7 +11,10 @@ import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.weapons.WeaponStats;
 import com.alfgoto.rune.text.Rarity;
+import java.util.List;
+import org.bukkit.Location;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -73,11 +76,32 @@ class ArcheryRelicsTest {
     }
 
     @Test
-    void sunfireIsALegendaryBowWithBothTraits() {
+    void sunfireIsALegendaryWandWithBothTraits() {
         assertEquals(Rarity.LEGENDARY, items.get("sunfire").rarity());
-        assertEquals(ToolKind.BOW, items.toolStats(items.get("sunfire")).orElseThrow().kind());
+        assertEquals(ToolKind.WAND, items.toolStats(items.get("sunfire")).orElseThrow().kind());
+        assertEquals(100, total("sunfire", WandsModule.RANGE_EFFECT));
         assertEquals(1, total("sunfire", PhoenixBurstListener.EFFECT_ID));
-        assertEquals(3, total("sunfire", GhastFireballListener.BOW_EFFECT_ID));
+        assertEquals(3, total("sunfire", GhastFireballListener.EFFECT_ID));
+    }
+
+    @Test
+    void sunfireDoes10DamageAt1Point5ShotsPerSecond() {
+        var stats = WeaponStats.of(
+                items.toolStats(items.get("sunfire")).orElseThrow(),
+                loadout.sources(items.create(items.get("sunfire"), 1)));
+        assertEquals(10, stats.damage(), 1e-9);
+        assertEquals(1.5, stats.attackSpeed(), 1e-9);
+    }
+
+    @Test
+    void wandBurstIsOnTheClosestMobElseWhereTheBeamStops() {
+        var world = MockBukkit.getMock().addSimpleWorld("sunfire");
+        Location eye = new Location(world, 0, 0, 0);
+        Location near = new Location(world, 5, 0, 0);
+        Location far = new Location(world, 9, 0, 0);
+        Location end = new Location(world, 100, 0, 0);
+        assertEquals(near, PhoenixBurstListener.landing(eye, List.of(far, near), end));
+        assertEquals(end, PhoenixBurstListener.landing(eye, List.of(), end));
     }
 
     @Test

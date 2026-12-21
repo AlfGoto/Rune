@@ -208,7 +208,7 @@ No Combat axes (the Woodcutting axes are the axes).
 | Blueprint | Starfall Wand | Legendary | 8 · 2.0 | Laser, gold, range 200 | Archmage Wand + Legendary Core + 2 beacons + 2 netherite blocks |
 | Relic | Phoenix Bow | Legendary | 10 · 1.0 | Fire burst on landing: mobs within 3 blocks burn 4 s, no block damage | — |
 | Relic | Ghast Wand | Legendary | 8 · 2.0 | Laser, range 100; every 3rd shot also a ghast fireball, no block damage | — |
-| Fused | Sunfire | Legendary | 10 · 1.0 | Phoenix burst + Ghast fireball every 3rd shot | Phoenix Bow + Ghast Wand + 2 Legendary Cores + netherite blocks + beacons |
+| Fused | Sunfire (wand) | Legendary | 10 · 1.5 | Laser, range 100; Phoenix burst + Ghast fireball every 3rd shot | Phoenix Bow + Ghast Wand + 2 Legendary Cores + netherite blocks + beacons |
 
 Exact recipe grids are small decisions at build time.
 
@@ -318,7 +318,7 @@ Bow
 - **Relic particles:** `RelicLooks.PHOENIX_BOW` (embers, rare lava) and `GHAST_WAND` (soul fire, rare smoke).
 - **Textures:** Phoenix Bow and Ghast Wand use their pack textures, both animated like every Relic (6 frames, frametime 5). The Phoenix Bow idle texture and its 3 pulling frames are each animated (flames run along the bow); the Ghast Wand's tear glows and its tentacles sway. Validated by Alfred on the canvas board "Archery Relics", 2026-12-21. The PNGs are copied as validated; their generator is not in `tools/texture-gen/` yet.
 - **Stats:** from the Rarity tables (`tools.yml`), so the Ghast Wand shoots 2.0 per second (Legendary wand).
-- **Sunfire** (Fused, `content.items.SunfireModule`): **built.** A Legendary **bow** (small decision: it shoots arrows, so the Phoenix burst works) with both Traits: the Phoenix burst (same numbers, same listener) and a ghast fireball on **every 3rd arrow** (`traits.sunfire.shots_per_fireball`). `GhastFireballListener` counts bow shots with the effect `ghast_fireball_bow`; the fireball keeps the Ghast Wand rules (power 1, no block damage, never hurts the shooter). Recipe (Archery 25, small decision): `NBN / PCG / BC_` = Phoenix Bow + Ghast Wand + 2 Legendary Cores + 2 netherite blocks + 2 beacons. Particles: `RelicLooks.SUNFIRE` (flames, rare soul fire). Texture: the pack's `sunfire` still (no draw frames or animation yet, see "Still to draw"). Stats from the Legendary bow table.
+- **Sunfire** (Fused, `content.items.SunfireModule`): **built.** A Legendary **wand** (never a bow) with both Traits. The laser has range **100** (`traits.sunfire.range`). The Phoenix burst (same numbers, same listener) is on the **first mob the laser hits**, else where the laser stops (`WandShotEvent`). **Every 3rd shot** also throws a ghast fireball (`GhastFireballListener`, same rules as the Ghast Wand). **10 · 1.5** = the Legendary wand (8 · 2.0) with +25% damage and −25% Attack Speed (`damage_percent`, `attack_speed_penalty`). Recipe (Archery 25, small decision): `NBN / PCG / BC_` = Phoenix Bow + Ghast Wand + 2 Legendary Cores + 2 netherite blocks + 2 beacons. Particles: `RelicLooks.SUNFIRE` (flames, rare soul fire). Texture: the pack's `sunfire` wand (no animation yet, see "Still to draw").
 
 ## Built: Rare Combat weapons (Tempered Blade, Blaze Sword, Shadow Dagger)
 - **Built:** all three Rare, in `content.items.RareCombatWeaponsModule`. Recipes are Upgrades (the Runes carry over), in the recipe book at Combat 11 / 12 / 13. Numbers: `config/traits.yml` (`tempered_blade`, `blaze_sword`, `shadow_dagger`).

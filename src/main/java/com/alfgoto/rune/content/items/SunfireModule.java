@@ -14,6 +14,8 @@ import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
+import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
+import com.alfgoto.rune.gameplay.weapons.WeaponDamage;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.List;
@@ -22,10 +24,11 @@ import java.util.Set;
 import org.bukkit.Material;
 
 /**
- * Sunfire, the Fused Archery Relic (docs/jobs/combat-archery.md): a Legendary bow with both Traits, the Phoenix Bow's
- * fire burst where an arrow lands and the Ghast Wand's fireball every 3rd shot. The listeners of
- * {@link ArcheryRelicsModule} do the work. Numbers: config {@code traits.sunfire}, plus the burst and fireball numbers
- * of {@code traits.phoenix_bow} and {@code traits.ghast_wand}.
+ * Sunfire, the Fused Archery Relic (docs/jobs/combat-archery.md): a Legendary wand with both Traits, the Phoenix Bow's
+ * fire burst where the laser lands and the Ghast Wand's fireball every 3rd shot. The listeners of
+ * {@link ArcheryRelicsModule} do the work. Damage and Attack Speed differ from a plain Legendary wand through two
+ * percent effects. Numbers: config {@code traits.sunfire}, plus the burst numbers of {@code traits.phoenix_bow} and the
+ * fireball power of {@code traits.ghast_wand}.
  */
 @AutoService(RuneModule.class)
 public final class SunfireModule implements RuneModule {
@@ -40,15 +43,17 @@ public final class SunfireModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         RuneConfig config = ctx.config();
-        double radius = config.traitNumber("phoenix_bow", "radius");
-        double seconds = config.traitNumber("phoenix_bow", "burn_seconds");
+        double range = config.traitNumber(ID, "range");
+        double damage = config.traitNumber(ID, "damage_percent");
+        double slower = config.traitNumber(ID, "attack_speed_penalty");
         int every = (int) config.traitNumber(ID, "shots_per_fireball");
-        ctx.get(ItemRegistry.class).register(RuneItem.tool(ID, Rarity.LEGENDARY, ToolKind.BOW, ID,
+        ctx.get(ItemRegistry.class).register(RuneItem.tool(ID, Rarity.LEGENDARY, ToolKind.WAND, ID,
                 ToolSpec.DEFAULT.withTrait(ID, 0,
+                                TraitBinding.always(WandsModule.RANGE_EFFECT, range),
                                 TraitBinding.always(PhoenixBurstListener.EFFECT_ID, 1),
-                                TraitBinding.always(GhastFireballListener.BOW_EFFECT_ID, every))
-                        .described("radius", radius)
-                        .described("seconds", seconds)
+                                TraitBinding.always(GhastFireballListener.EFFECT_ID, every),
+                                TraitBinding.always(WeaponDamage.DAMAGE, damage),
+                                TraitBinding.always(AttackSpeed.EFFECT, -slower))
                         .described("shots", every)
                         .withParticles(RelicLooks.SUNFIRE)));
 

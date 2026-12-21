@@ -20,10 +20,14 @@ traits:
     range: 100
     shots_per_fireball: 3
     fireball_power: 1
-  # Sunfire (Fused Archery Relic): keeps the Phoenix Bow burst (phoenix_bow numbers); every shots_per_fireball-th arrow
-  # also throws a ghast fireball (ghast_wand fireball_power).
+  # Sunfire (Fused Archery Relic, a wand): a laser of range blocks with the Phoenix Bow burst (phoenix_bow numbers) where
+  # it lands; every shots_per_fireball-th shot also throws a ghast fireball (ghast_wand fireball_power).
+  # damage_percent / attack_speed_penalty are applied to the Legendary wand (8 and 2.0), giving 10 and 1.5.
   sunfire:
+    range: 100
     shots_per_fireball: 3
+    damage_percent: 25
+    attack_speed_penalty: 25
   # Scythe (Epic hoe, harvests 3x3 through the Sweep effect): slower_percent = % slower, extra_durability_percent =
   # % more durability use (a negative Unbreaking), capacity_penalty = Capacity lost.
   scythe:

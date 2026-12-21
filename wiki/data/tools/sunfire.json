@@ -51,9 +51,9 @@
   },
   "runeSlots": 5,
   "speed": 12,
-  "toolType": "bow",
+  "toolType": "wand",
   "trait": {
-    "description": "Arrows burst in flames, 1 shot in 3 is a fireball",
+    "description": "Laser burns mobs, 1 shot in 3 is a fireball",
     "id": "sunfire",
     "name": "Sunfire"
   },
