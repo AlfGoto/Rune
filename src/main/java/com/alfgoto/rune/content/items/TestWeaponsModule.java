@@ -27,6 +27,8 @@ public final class TestWeaponsModule implements RuneModule {
     public void enable(RuneContext ctx) {
         ItemRegistry items = ctx.get(ItemRegistry.class);
         items.register(RuneItem.tool("test_sword", Rarity.COMMON, ToolKind.SWORD, "test_sword", new ToolSpec(0, null, null, null, 6, null)));
+        // Capacity 12: holds Flying Sword at every Rank (8 to 12).
+        items.register(RuneItem.tool("test_sword_big", Rarity.COMMON, ToolKind.SWORD, "test_sword", new ToolSpec(0, null, null, null, 12, null)));
         items.register(RuneItem.tool("test_dagger", Rarity.COMMON, ToolKind.DAGGER, "test_dagger", ToolSpec.DEFAULT));
         // 2 slots and Capacity 9: room for Laser (5) + Multishot (4) when testing them together.
         items.register(RuneItem.tool("test_bow", Rarity.COMMON, ToolKind.BOW, "test_bow", new ToolSpec(0, null, null, 2, 9, null)));

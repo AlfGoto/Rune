@@ -27,6 +27,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
@@ -35,6 +36,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerToggleFlightEvent;
 import org.jspecify.annotations.Nullable;
@@ -290,6 +292,17 @@ public final class FlyingSwordModule implements RuneModule {
         public void onQuit(PlayerQuitEvent event) {
             end(event.getPlayer());
             noFall.remove(event.getPlayer().getUniqueId());
+        }
+
+        /** A crash mid-flight can save the flight on the player: clear it (Double Jump grants it again). */
+        @EventHandler
+        public void onJoin(PlayerJoinEvent event) {
+            Player player = event.getPlayer();
+            GameMode mode = player.getGameMode();
+            if ((mode == GameMode.SURVIVAL || mode == GameMode.ADVENTURE) && !flights.containsKey(player.getUniqueId())) {
+                player.setFlying(false);
+                player.setAllowFlight(false);
+            }
         }
 
         @EventHandler
