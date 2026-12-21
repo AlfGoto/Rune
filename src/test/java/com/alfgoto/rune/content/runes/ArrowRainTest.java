@@ -127,7 +127,7 @@ class ArrowRainTest {
         Location center = new Location(world, 10.5, 70, -3.5);
         Player player = server.addPlayer();
         for (int radius : new int[] {3, 5, 7, 9}) {
-            List<AbstractArrow> arrows = rain().volley(player, bow(2), center, radius);
+            List<AbstractArrow> arrows = rain().volley(player, bow(2), center, radius).arrows();
             assertEquals(radius * 4 + 2, arrows.size());
             for (AbstractArrow arrow : arrows) {
                 Location at = arrow.getLocation();
@@ -142,7 +142,7 @@ class ArrowRainTest {
     @Test
     void moreArrowsThanBlocksStillShootsThemAll() {
         Location center = new Location(world, 0, 70, 0);
-        assertEquals(80, ArrowRain.dropPoints(center, 3, 80, 14, new Random(1)).size());
+        assertEquals(80, ArrowRain.dropPoints(center, 3, 80, 14, List.of(), new Random(1)).size());
     }
 
     @Test
@@ -169,7 +169,7 @@ class ArrowRainTest {
     void rainArrowsHurtEveryMobButNeverPlayersAllaysOrIgnoredMobs() {
         Player player = server.addPlayer();
         Location center = new Location(world, 0, 70, 0);
-        AbstractArrow arrow = rain().volley(player, bow(0), center, 3).get(0);
+        AbstractArrow arrow = rain().volley(player, bow(0), center, 3).arrows().get(0);
         LivingEntity ignored = (LivingEntity) world.spawnEntity(center, EntityType.ZOMBIE);
         IgnoredMobs.mark(ignored);
 
@@ -184,15 +184,7 @@ class ArrowRainTest {
     void aRainBeamHurtsACowButAnotherCopyBeamDoesNot() {
         Player player = server.addPlayer();
         Location center = new Location(world, 0.5, 70, 0.5);
-        // MockBukkit cannot damage with a DamageSource: this cow just loses the health
-        CowMock cow = new CowMock(server, UUID.randomUUID()) {
-            @Override
-            public void damage(double amount, DamageSource source) {
-                setHealth(Math.max(0, getHealth() - amount));
-            }
-        };
-        cow.setLocation(center);
-        server.registerEntity(cow);
+        CowMock cow = cow(center);
         double full = cow.getHealth();
         // Multishot 60: enough beams to use every block of the circle, the centre one too
         WeaponCopy laserBow = new WeaponCopy(
@@ -210,6 +202,107 @@ class ArrowRainTest {
 
         rain().volley(player, laserBow, center, 3);
         assertTrue(cow.getHealth() < full);
+    }
+
+    @Test
+    void moreMobsThanArrowsAndEveryMobIsStillHurt() {
+        Player player = server.addPlayer();
+        Location center = new Location(world, 0.5, 70, 0.5);
+        List<CowMock> cows = new ArrayList<>();
+        for (int i = 0; i < 30; i++) {
+            cows.add(cow(center.clone().add((i % 5) * 0.4, 0, (i / 5) * 0.3)));
+        }
+        ArrowRain rain = rain();
+
+        var volley = rain.volley(player, bow(0), center, 3);
+        assertEquals(12, volley.arrows().size());
+        rain.land(volley);
+
+        cows.forEach(cow -> assertEquals(cow.getMaxHealth() - 6, cow.getHealth()));
+    }
+
+    @Test
+    void theEdgeOfTheCircleIsHurtButNotOutsideOrAboveACeiling() {
+        Player player = server.addPlayer();
+        Location center = new Location(world, 0.5, 70, 0.5);
+        CowMock edge = cow(center.clone().add(3, 0, 0));
+        CowMock outside = cow(center.clone().add(3.2, 0, 0));
+        world.getBlockAt(-2, 73, 0).setType(Material.STONE);
+        CowMock upstairs = cow(center.clone().add(-2, 4, 0));
+        ArrowRain rain = rain();
+
+        rain.land(rain.volley(player, bow(0), center, 3));
+
+        assertTrue(edge.getHealth() < edge.getMaxHealth());
+        assertEquals(outside.getMaxHealth(), outside.getHealth());
+        assertEquals(upstairs.getMaxHealth(), upstairs.getHealth());
+    }
+
+    @Test
+    void aMobThatWalksInBeforeTheVolleyLandsIsHurt() {
+        Player player = server.addPlayer();
+        Location center = new Location(world, 0.5, 70, 0.5);
+        CowMock cow = cow(center.clone().add(20, 0, 0));
+        ArrowRain rain = rain();
+        var volley = rain.volley(player, bow(0), center, 3);
+
+        cow.setLocation(center);
+        rain.land(volley);
+
+        assertTrue(cow.getHealth() < cow.getMaxHealth());
+    }
+
+    @Test
+    void aMobAnArrowHitTakesNoExtraHit() {
+        Player player = server.addPlayer();
+        Location center = new Location(world, 0.5, 70, 0.5);
+        CowMock cow = cow(center);
+        ArrowRain rain = rain();
+        server.getPluginManager().registerEvents(rain, plugin);
+        var volley = rain.volley(player, bow(0), center, 3);
+
+        assertFalse(hitIsCancelled(volley.arrows().get(0), cow));
+        rain.land(volley);
+
+        assertEquals(cow.getMaxHealth(), cow.getHealth()); // only the event above: no extra hit
+    }
+
+    @Test
+    void theArrowsAreAimedAtTheMobsFirst() {
+        Location center = new Location(world, 0.5, 70, 0.5);
+        List<Location> mobs = List.of(center.clone().add(2.7, 0, 0), center.clone().add(-1.3, 0, 1.9));
+
+        List<Location> points = ArrowRain.dropPoints(center, 3, 12, 14, mobs, new Random(1));
+
+        assertEquals(12, points.size());
+        for (Location mob : mobs) {
+            assertTrue(points.stream().anyMatch(at -> at.getX() == mob.getX() && at.getZ() == mob.getZ()));
+        }
+    }
+
+    @Test
+    void theRainReachesOnlyWhereItsArrowsCanFall() {
+        // open ground, a slab under the feet, a slope above the centre, a floor under a roof
+        assertTrue(ArrowRain.reaches(y -> y < 70, 70, 70, 14));
+        assertTrue(ArrowRain.reaches(y -> y <= 70, 70, 70, 14));
+        assertTrue(ArrowRain.reaches(y -> y < 73, 73, 70, 14));
+        assertTrue(ArrowRain.reaches(y -> y < 70 || y == 73, 70, 70, 14));
+        // on top of that ceiling, in a cave below the ground
+        assertFalse(ArrowRain.reaches(y -> y < 70 || y == 73, 74, 70, 14));
+        assertFalse(ArrowRain.reaches(y -> y < 70 && y != 60, 60, 70, 14));
+    }
+
+    /** A cow that loses health (MockBukkit cannot damage with a DamageSource). */
+    private CowMock cow(Location at) {
+        CowMock cow = new CowMock(server, UUID.randomUUID()) {
+            @Override
+            public void damage(double amount, DamageSource source) {
+                setHealth(Math.max(0, getHealth() - amount));
+            }
+        };
+        cow.setLocation(at);
+        server.registerEntity(cow);
+        return cow;
     }
 
     @Test

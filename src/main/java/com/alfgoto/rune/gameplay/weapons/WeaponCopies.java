@@ -13,6 +13,8 @@ import java.util.Optional;
 import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.damage.DamageSource;
+import org.bukkit.damage.DamageType;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Entity;
@@ -79,6 +81,27 @@ public final class WeaponCopies {
         } finally {
             hitting = before;
         }
+    }
+
+    /**
+     * One hit of the copy with no arrow or beam to carry it (Arrow Rain: a mob every arrow missed): an arrow-type
+     * damage by {@code owner}, so Wither and Archery XP see it like a beam. It always lands (hit delay reset), never
+     * pushes, and only hurts what {@link WeaponCopy#mayHurt} allows. No {@link CopyShotEvent}: nothing was shot.
+     */
+    public void strike(WeaponCopy copy, Player owner, LivingEntity target) {
+        if (!copy.mayHurt(target)) {
+            return;
+        }
+        DamageSource source = DamageSource.builder(DamageType.ARROW)
+                .withCausingEntity(owner)
+                .withDirectEntity(owner)
+                .build();
+        Vector velocity = target.getVelocity();
+        during(copy, () -> {
+            target.setNoDamageTicks(0);
+            target.damage(copy.hitDamage(), source);
+            target.setVelocity(velocity);
+        });
     }
 
     /**

@@ -221,10 +221,12 @@ runes:
     range: 64
     arrows-per-radius: 4
     # Arrows start this many blocks above the ground of the circle (lower under a ceiling) and fall at arrow-speed,
-    # delay-ticks after the click (the circle shows first). They disappear after stay-ticks.
+    # delay-ticks after the click (the circle shows first). land-ticks after that they have landed: each mob of the
+    # circle that nothing hurt takes one hit. They disappear after stay-ticks.
     height: 14
     arrow-speed: 1.5
     delay-ticks: 10
+    land-ticks: 12
     stay-ticks: 100
   # Blade Orbit (sword-like weapons, Uncommon, passive): Rank = number of swords (Max Rank 8), evenly spaced on a
   # circle of radius blocks, height blocks above the feet, turning degrees-per-tick. A sword hits a mob within

@@ -12,9 +12,14 @@ import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopy;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.OptionalInt;
 import java.util.Random;
+import java.util.Set;
+import java.util.UUID;
 import java.util.function.IntPredicate;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
@@ -23,7 +28,12 @@ import org.bukkit.World;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Arrow;
+import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Vector;
 import org.jspecify.annotations.Nullable;
@@ -32,19 +42,26 @@ import org.jspecify.annotations.Nullable;
  * One volley of Arrow Rain (docs/jobs/combat-archery.md, Q15 / Q16): where it is aimed, how many arrows, where they
  * start, and the volley itself. The weapon is a {@link WeaponCopy}, so the arrows carry the bow's effects. A bow with
  * the Laser Rune (and a wand, which has no arrows) rains beams instead. The rain hurts every mob, like a laser.
+ *
+ * <p>Every mob in the circle takes at least one hit per volley: the arrows are aimed at the mobs first, and when the
+ * volley lands ({@link #land}) each mob that nothing hurt takes one hit of the copy.
  */
-final class ArrowRain {
+final class ArrowRain implements Listener {
 
     private static final Vector DOWN = new Vector(0, -1, 0);
     /** How fat the aim ray is for mobs, in blocks. */
     private static final double AIM_SIZE = 0.3;
     /** Aiming at a wall or a ceiling: how far down the ground is searched. */
     private static final double GROUND_SEARCH = 32;
-    /** Each arrow starts at most this far (on each axis) from its block of the circle. */
+    /** Each spread arrow starts at most this far (on each axis) from its block of the circle. */
     private static final double JITTER = 0.3;
 
     /** Numbers of config {@code runes.arrow_rain}. */
     record Settings(int arrowsPerRadius, int height, double arrowSpeed) {}
+
+    /** A volley that was shot: its arrows (none for beams) and the mobs they or the beams have hurt so far. */
+    record Volley(
+            Player player, WeaponCopy copy, Location center, int radius, List<AbstractArrow> arrows, Set<UUID> hit) {}
 
     private final Settings settings;
     private final WeaponCopies copies;
@@ -53,6 +70,10 @@ final class ArrowRain {
     private final @Nullable ItemRegistry items;
     private final HomingListener homing;
     private final Random random = new Random();
+    /** Arrows in the air, by id: the hit mobs of their volley. */
+    private final Map<UUID, Set<UUID>> arrowHits = new HashMap<>();
+    /** The hit mobs of the volley whose beams are firing right now, or null. */
+    private @Nullable Set<UUID> beamHits;
 
     ArrowRain(
             Settings settings,
@@ -126,14 +147,40 @@ final class ArrowRain {
     }
 
     /**
-     * Where the {@code count} arrows start: spread over the blocks of the circle (each block once before any is used
+     * Whether the rain can fall on a mob whose feet are in block {@code feet} of a column: not lower than
+     * {@code height} under {@code base}, not above where the rain of the column starts ({@link #freeY}: under a
+     * ceiling), and nothing solid between the two (a cave below the ground is not reached).
+     */
+    static boolean reaches(IntPredicate solid, int feet, int base, int height) {
+        OptionalInt start = freeY(solid, base, height);
+        if (start.isEmpty() || feet < base - height || feet > start.getAsInt()) {
+            return false;
+        }
+        // The mob's own block is not checked: it may stand on a slab there.
+        for (int y = feet + 1; y <= start.getAsInt(); y++) {
+            if (solid.test(y)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Where the {@code count} arrows start: first one above each of the {@code aims} (the mobs, at random when there
+     * are more mobs than arrows), the rest spread over the blocks of the circle (each block once before any is used
      * again), inside {@code radius} of {@code center}.
      */
-    static List<Location> dropPoints(Location center, int radius, int count, int height, Random random) {
+    static List<Location> dropPoints(
+            Location center, int radius, int count, int height, List<Location> aims, Random random) {
         List<Shapes.Offset> offsets = new ArrayList<>(Shapes.disc(radius, Shapes.NO_CAP));
         Collections.shuffle(offsets, random);
+        List<Location> mobs = new ArrayList<>(aims);
+        Collections.shuffle(mobs, random);
         List<Location> points = new ArrayList<>(count);
-        for (int i = 0; i < count; i++) {
+        for (Location mob : mobs.subList(0, Math.min(count, mobs.size()))) {
+            points.add(dropPoint(center, mob.getX(), mob.getZ(), height));
+        }
+        for (int i = 0; points.size() < count; i++) {
             Shapes.Offset offset = offsets.get(i % offsets.size());
             double x = offset.x() + (random.nextDouble() * 2 - 1) * JITTER;
             double z = offset.z() + (random.nextDouble() * 2 - 1) * JITTER;
@@ -166,6 +213,25 @@ final class ArrowRain {
         return y -> world.getBlockAt(blockX, y, blockZ).getType().isSolid();
     }
 
+    /** The mobs in the circle the rain can fall on. */
+    private List<Mob> mobsInCircle(Location center, int radius) {
+        double reach = settings.height() + 1.0;
+        // A block wider than the circle: a mob right on the edge must be found; the distance check below decides.
+        return center.getWorld().getNearbyEntities(center, radius + 1, reach, radius + 1, LaserShot::isTarget).stream()
+                .map(entity -> (Mob) entity)
+                .filter(mob -> !mob.isDead())
+                .filter(mob -> {
+                    Location at = mob.getLocation();
+                    return Math.hypot(at.getX() - center.getX(), at.getZ() - center.getZ()) <= radius
+                            && reaches(
+                                    solidColumn(center.getWorld(), at.getX(), at.getZ()),
+                                    at.getBlockY(),
+                                    center.getBlockY(),
+                                    settings.height());
+                })
+                .toList();
+    }
+
     /** True when the copy rains beams: a bow with the Laser Rune, or a wand (it shoots no arrows). */
     static boolean beams(WeaponCopy copy) {
         Material type = copy.weapon().getType();
@@ -182,32 +248,63 @@ final class ArrowRain {
         return items.of(copy.weapon()).map(item -> preset + "_" + item.rarity().id()).orElse(preset);
     }
 
-    /** The whole volley, at once: one arrow (or beam) from the sky per drop point. Returns the arrows shot. */
-    List<AbstractArrow> volley(Player player, WeaponCopy copy, Location center, int radius) {
+    /** The whole volley, at once: one arrow (or beam) from the sky per drop point. Call {@link #land} after it. */
+    Volley volley(Player player, WeaponCopy copy, Location center, int radius) {
         EffectUsedEvent.fire(player, ArrowRainModule.VOLLEY_ID, center, List.of(), radius);
         int count = arrows(radius, settings.arrowsPerRadius(), Multishot.extra(copy.sources()));
-        List<Location> points = dropPoints(center, radius, count, settings.height(), random);
+        List<Location> mobs = mobsInCircle(center, radius).stream().map(Mob::getLocation).toList();
+        List<Location> points = dropPoints(center, radius, count, settings.height(), mobs, random);
         WeaponCopy rainCopy = copy.againstAllMobs();
-        if (beams(rainCopy)) {
-            rainBeams(player, rainCopy, points);
-            return List.of();
-        }
         List<AbstractArrow> arrows = new ArrayList<>(points.size());
+        Volley volley = new Volley(player, rainCopy, center, radius, arrows, new HashSet<>());
+        if (beams(rainCopy)) {
+            rainBeams(volley, points);
+            return volley;
+        }
         for (Location point : points) {
             Arrow arrow = copies.shoot(rainCopy, player, point, DOWN, shots, settings.arrowSpeed());
             arrow.setPersistent(false);
             arrows.add(arrow);
+            arrowHits.put(arrow.getUniqueId(), volley.hit());
         }
         homing.track(player, arrows, copy.sources());
-        return arrows;
+        return volley;
     }
 
-    private void rainBeams(Player player, WeaponCopy copy, List<Location> points) {
-        String preset = beamPreset(copy);
+    /** The volley has landed: every mob in the circle that nothing hurt yet takes one hit of the copy. */
+    void land(Volley volley) {
+        volley.arrows().forEach(arrow -> arrowHits.remove(arrow.getUniqueId()));
+        if (!volley.player().isOnline()) {
+            return;
+        }
+        for (Mob mob : mobsInCircle(volley.center(), volley.radius())) {
+            if (!volley.hit().contains(mob.getUniqueId())) {
+                copies.strike(volley.copy(), volley.player(), mob);
+            }
+        }
+    }
+
+    /** Remembers who a volley hurt. A hit the mob resisted fires no event, so it does not count. */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onHit(EntityDamageByEntityEvent event) {
+        Set<UUID> hit = beamHits != null ? beamHits : arrowHits.get(event.getDamager().getUniqueId());
+        if (hit != null) {
+            hit.add(event.getEntity().getUniqueId());
+        }
+    }
+
+    private void rainBeams(Volley volley, List<Location> points) {
+        String preset = beamPreset(volley.copy());
         // Long enough to reach ground lower than the centre.
         double range = settings.height() * 2.0;
-        for (Location point : points) {
-            copies.beam(copy, player, point.clone().setDirection(DOWN), laser, preset, range, 0);
+        beamHits = volley.hit();
+        try {
+            for (Location point : points) {
+                Location muzzle = point.clone().setDirection(DOWN);
+                copies.beam(volley.copy(), volley.player(), muzzle, laser, preset, range, 0);
+            }
+        } finally {
+            beamHits = null;
         }
     }
 }

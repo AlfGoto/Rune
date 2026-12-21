@@ -27,7 +27,6 @@ import java.util.Set;
 import java.util.function.Function;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -36,8 +35,8 @@ import org.jspecify.annotations.Nullable;
 /**
  * Arrow Rain (docs/jobs/combat-archery.md, Q15 / Q16): Epic Active Rune, bow-like, Max Rank 4. Sneak + right-click:
  * one volley centred where the player looks, up to {@code range} blocks. The value is the radius (3 / 5 / 7 / 9).
- * The edge of the circle shows at once; the arrows fall {@code delay-ticks} later. Nothing aimed: nothing happens and
- * no cooldown starts. The volley is {@link ArrowRain}. Numbers: config {@code runes.arrow_rain}.
+ * The edge of the circle shows at once; the arrows fall {@code delay-ticks} later and have landed {@code land-ticks}
+ * after that (beams land at once). Nothing aimed: nothing happens and no cooldown starts. The volley is {@link ArrowRain}. Numbers: config {@code runes.arrow_rain}.
  */
 @AutoService(RuneModule.class)
 public final class ArrowRainModule implements RuneModule {
@@ -60,7 +59,7 @@ public final class ArrowRainModule implements RuneModule {
         RuneSpec.configured(ctx, ID)
                 .rarity(Rarity.EPIC)
                 .fits(Set.of(Fit.BOW_LIKE))
-                .require("range", "arrows-per-radius", "height", "arrow-speed", "delay-ticks", "stay-ticks")
+                .require("range", "arrows-per-radius", "height", "arrow-speed", "delay-ticks", "land-ticks", "stay-ticks")
                 .active(() -> build(ctx))
                 .register();
     }
@@ -69,6 +68,7 @@ public final class ArrowRainModule implements RuneModule {
         var config = ctx.config();
         double range = config.runeNumber(ID, "range").getAsDouble();
         int delayTicks = (int) config.runeNumber(ID, "delay-ticks").getAsDouble();
+        int landTicks = (int) config.runeNumber(ID, "land-ticks").getAsDouble();
         int stayTicks = (int) config.runeNumber(ID, "stay-ticks").getAsDouble();
         ArrowRain.Settings settings = new ArrowRain.Settings(
                 (int) config.runeNumber(ID, "arrows-per-radius").getAsDouble(),
@@ -82,6 +82,7 @@ public final class ArrowRainModule implements RuneModule {
                 ctx.get(LaserShot.class),
                 ctx.get(ItemRegistry.class),
                 ctx.get(HomingListener.class));
+        ctx.listen(rain);
         return effect(
                 player -> ArrowRain.aim(player, range),
                 (player, tool) -> copies.copyOf(player, tool),
@@ -91,9 +92,14 @@ public final class ArrowRainModule implements RuneModule {
                         if (!player.isOnline() || player.isDead() || !player.getWorld().equals(center.getWorld())) {
                             return;
                         }
-                        List<AbstractArrow> arrows = rain.volley(player, copy, center, radius);
-                        Bukkit.getScheduler()
-                                .runTaskLater(ctx.plugin(), () -> arrows.forEach(Entity::remove), stayTicks);
+                        ArrowRain.Volley volley = rain.volley(player, copy, center, radius);
+                        if (volley.arrows().isEmpty()) {
+                            rain.land(volley); // beams
+                            return;
+                        }
+                        Bukkit.getScheduler().runTaskLater(ctx.plugin(), () -> rain.land(volley), landTicks);
+                        Bukkit.getScheduler().runTaskLater(
+                                ctx.plugin(), () -> volley.arrows().forEach(Entity::remove), stayTicks);
                     }, delayTicks);
                 });
     }
