@@ -7,5 +7,7 @@ public enum QuestAction {
     /** A Felled Tree (see CONTEXT.md). */
     TREE_FELLED,
     /** A tree that grew from a sapling. */
-    TREE_GROWN
+    TREE_GROWN,
+    /** A mob kill that gave Job XP (a {@code JobActionEvent} with a mob type). */
+    KILL
 }

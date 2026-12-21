@@ -253,7 +253,8 @@ Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos)
   - **Spawner (small decision):** a mob from a spawner or a Trial Spawner gives **25%**. It is tagged on the mob when it spawns.
   - **Repeat (small decision):** per player, kills within **8 blocks** in the last **60 s**. The first **4** are full, then each kill loses **15%**, down to **10%** (`KillFarmGuard`, memory only).
   - **Extra mob types (small decision):** zombified piglin 4, magma cube 5, wither skeleton 8, ghast 8, plus passive animals cow, pig, sheep, chicken, rabbit at 0.5. Witch, blaze, pillager = 7; enderman, guardian, vindicator = 11.
-  - **Events:** a kill that gives XP fires `JobActionEvent.kill(…)` (with the kill spot and the weapon), so Rune Caches follow. Quests do not use kills yet. `QuestTracker.onJobAction` counts every `JobActionEvent` as a block action, so kill Quests (Hunt, Weapon, Variety, Distance) need their own `QuestAction` first.
+  - **Events:** a kill that gives XP fires `JobActionEvent.kill(…)` (with the kill spot and the weapon), so Rune Caches follow. The event also carries the mob type (`mob()`) and `fullXp()` (false for a spawner or repeated kill).
+  - **Built (Combat Quest Types, Q41):** `content.quests.CombatQuestsModule` registers **Hunt** (`combat_hunt`, 20 zombies), **Weapon** (`combat_weapon`, 30 kills with the Flint Sword) and **Variety** (`combat_variety`, 6 different mob types, capped at 12). They use the new `QuestAction.KILL`: `QuestTracker` counts a `JobActionEvent` with a mob type as a kill, any other as a block action. Only kills with `fullXp()` count. Sizes in `config/quests.yml` (`quests.combat-sizes`), names in `quests.json`. **Not built yet:** the Archery Quest Types (Hunt with skeletons, Weapon with the Hunter's Bow, Distance).
 
 ## Alfred's notes (source, 2026-12-20)
 

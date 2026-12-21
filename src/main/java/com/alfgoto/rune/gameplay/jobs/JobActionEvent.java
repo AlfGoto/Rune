@@ -2,6 +2,7 @@ package com.alfgoto.rune.gameplay.jobs;
 
 import org.bukkit.Location;
 import org.bukkit.block.Block;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
@@ -22,6 +23,8 @@ public final class JobActionEvent extends Event {
     private final @Nullable Block block;
     private final @Nullable ItemStack tool;
     private final @Nullable Location spot;
+    private final @Nullable EntityType mob;
+    private final boolean fullXp;
 
     public JobActionEvent(Player player, Job job) {
         this(player, job, 0, (Block) null, null);
@@ -43,20 +46,51 @@ public final class JobActionEvent extends Event {
         this.block = block;
         this.tool = tool;
         this.spot = null;
+        this.mob = null;
+        this.fullXp = true;
     }
 
-    private JobActionEvent(Player player, Job job, double xp, Location spot, @Nullable ItemStack tool) {
+    private JobActionEvent(
+            Player player,
+            Job job,
+            double xp,
+            Location spot,
+            @Nullable ItemStack tool,
+            EntityType mob,
+            boolean fullXp) {
         this.player = player;
         this.job = job;
         this.xp = xp;
         this.block = null;
         this.tool = tool;
         this.spot = spot;
+        this.mob = mob;
+        this.fullXp = fullXp;
     }
 
-    /** A kill: {@code xp} is the Job XP it gave, {@code spot} where the mob died, {@code weapon} the main-hand item. */
-    public static JobActionEvent kill(Player player, Job job, double xp, Location spot, @Nullable ItemStack weapon) {
-        return new JobActionEvent(player, job, xp, spot, weapon);
+    /**
+     * A kill: {@code xp} is the Job XP it gave, {@code spot} where the mob died, {@code weapon} the weapon,
+     * {@code mob} the type of the dead mob, {@code fullXp} false for a spawner or repeated (farm) kill.
+     */
+    public static JobActionEvent kill(
+            Player player,
+            Job job,
+            double xp,
+            Location spot,
+            @Nullable ItemStack weapon,
+            EntityType mob,
+            boolean fullXp) {
+        return new JobActionEvent(player, job, xp, spot, weapon, mob, fullXp);
+    }
+
+    /** The type of the mob that died, or null when the action is not a kill. */
+    public @Nullable EntityType mob() {
+        return mob;
+    }
+
+    /** False for a kill that gave reduced XP (spawner or repeated kills). True for every other action. */
+    public boolean fullXp() {
+        return fullXp;
     }
 
     /** Job XP the action gave (0 when unknown). */

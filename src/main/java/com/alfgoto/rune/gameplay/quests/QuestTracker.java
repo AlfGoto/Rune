@@ -71,7 +71,7 @@ public final class QuestTracker implements Listener {
 
     @EventHandler
     public void onJobAction(JobActionEvent event) {
-        count(event, QuestAction.BLOCK);
+        count(event, event.mob() != null ? QuestAction.KILL : QuestAction.BLOCK);
     }
 
     /** A felled or grown tree: counts for the Quest Types of that {@link QuestAction}. */
