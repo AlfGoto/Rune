@@ -44,7 +44,10 @@ public final class WeaponsModule implements RuneModule {
                         ctx.config().runeNumber(Homing.EFFECT, "range").orElseThrow()));
         ctx.provide(LaserShot.class, new LaserShot(effects, homing));
         ctx.listen(new BowShotListener(items, shots, effects));
-        WeaponCopies copies = ctx.provide(WeaponCopies.class, new WeaponCopies(items, effects));
+        FlatArrows flat = new FlatArrows(
+                ctx.plugin(), effects, Math.round(ctx.config().traitNumber(FlatArrows.EFFECT, "flight_seconds") * 20));
+        ctx.listen(flat);
+        WeaponCopies copies = ctx.provide(WeaponCopies.class, new WeaponCopies(items, effects, flat));
         ctx.get(BrokenToolListener.class).ignoreAttackWhen(copies::isCopyHit);
         double backstabAngle = ctx.config().traitNumber("shadow_dagger", "behind_angle");
         ctx.listen(new WeaponDamageListener(effects, copies, backstabAngle));

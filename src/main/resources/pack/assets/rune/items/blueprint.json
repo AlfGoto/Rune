@@ -45,6 +45,20 @@
           "type": "minecraft:model",
           "model": "rune:item/blueprint/kingsblade"
         }
+      },
+      {
+        "when": "skypiercer",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/skypiercer"
+        }
+      },
+      {
+        "when": "starfall_wand",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/starfall_wand"
+        }
       }
     ],
     "fallback": {

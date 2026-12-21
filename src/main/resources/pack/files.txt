@@ -1619,3 +1619,7 @@ assets/rune/textures/item/phoenix_bow_pulling_2.png
 assets/rune/textures/item/phoenix_bow_pulling_2.png.mcmeta
 assets/rune/textures/item/blueprint/ink/kingsblade.png
 assets/rune/models/item/blueprint/kingsblade.json
+assets/rune/textures/item/blueprint/ink/skypiercer.png
+assets/rune/models/item/blueprint/skypiercer.json
+assets/rune/textures/item/blueprint/ink/starfall_wand.png
+assets/rune/models/item/blueprint/starfall_wand.json

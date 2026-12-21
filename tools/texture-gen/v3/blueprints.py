@@ -26,6 +26,8 @@ BLUEPRINTS = [
     'eldorado_shovel',  # Eldorado Shovel (Excavation Legendary Shovel)
     'horn_of_plenty',  # Horn of Plenty (Farming 22 milestone)
     'kingsblade',  # Kingsblade (Combat Legendary Sword)
+    'skypiercer',  # Skypiercer (Archery Legendary bow)
+    'starfall_wand',  # Starfall Wand (Archery Legendary wand)
 ]
 
 # -- Paper: P paper, L light (highlight), e edge, c curl (back of the paper), s shadow under the curl,

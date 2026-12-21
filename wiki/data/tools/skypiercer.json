@@ -1,0 +1,76 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "skypiercer",
+  "job": "archery",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 300,
+    "counts": "kills",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Skypiercer",
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "storm_bow",
+        "name": "Storm Bow",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NBN",
+      "LWB"
+    ]
+  },
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "bow",
+  "trait": {
+    "description": "15% lightning · arrows never fall or run out",
+    "id": "skypiercer",
+    "name": "Skypiercer"
+  },
+  "unlock": {
+    "blueprint": "skypiercer",
+    "sources": [
+      {
+        "chancePercent": 3,
+        "job": "archery",
+        "minJobLevel": 20,
+        "table": "minecraft:chests/pillager_outpost",
+        "via": "chest"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "storm_bow",
+      "name": "Storm Bow"
+    }
+  ],
+  "upgradesInto": []
+}

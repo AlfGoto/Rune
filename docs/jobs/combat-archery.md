@@ -69,13 +69,13 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
   - Not built yet: Arrow Rain and bow Turret beams. (Allay Marksman beams are built.) A wand does nothing with the Laser Rune (built: `LaserRuneModule` skips `ToolKind.WAND`).
 - **Wands** ***(built: Apprentice, Adept, Arcane, Archmage)***: `ToolKind.WAND` (bow-like, `BOW_LIKE` Fit, base item = blaze rod, no vanilla use; `Triggers.isBowLike` knows it, so Active Runes fire on sneak + right-click). `content.items.WandsModule` registers the 4 wands, their Archery 4 / 8 / 12 / 18 recipes (each an Upgrade of the one before) and `WandListener`.
   - **Right-click fires `LaserShot`** (no draw; sneak + right-click stays for Active Runes). Damage = the wand's damage with the damage % of its Runes (`WeaponDamage.apply`). Wait between shots = 1 / base Attack Speed, shortened by the Attack Speed Rune (`LaserShot.cooldownSeconds`, `CooldownService` key `wand_laser`).
-  - **Numbers:** damage 4 / 5 / 6 / 7 and Attack Speed 1.0 / 1.25 / 1.5 / 1.75 in `config/tools.yml` (`wand-damage-by-rarity`, `wand-attack-speed-by-rarity`, 5 values: Legendary 8 / 2.0 is for the Starfall Wand later). Range 15 / 30 / 60 / 100 (Legendary 200) in `config/traits.yml` (`traits.wand.range_<rarity>`): it is the value of the wand's Trait effect `wand_laser`.
+  - **Numbers:** damage 4 / 5 / 6 / 7 and Attack Speed 1.0 / 1.25 / 1.5 / 1.75 in `config/tools.yml` (`wand-damage-by-rarity`, `wand-attack-speed-by-rarity`, 5 values: Legendary 8 / 2.0 is the Starfall Wand). Range 15 / 30 / 60 / 100 (Legendary 200) in `config/traits.yml` (`traits.wand.range_<rarity>`): it is the value of the wand's Trait effect `wand_laser`.
   - **Colour:** each Rarity has a preset `wand_laser_<rarity>` in `EffectPresets` (white, green, aqua, light purple, gold), same beam as the `laser` preset.
   - **Recipe grids (small decisions):** Apprentice = amethyst shard, stick, blaze rod on a diagonal. Adept = 2 amethyst shards + Apprentice + Reinforced Handle. Arcane = 2 diamonds + Adept + Gem Setting. Archmage = 4 diamond blocks + 2 Abyssal Plates + Arcane.
   - **Durability (small decision):** each shot costs 1 durability; the last shot leaves the wand Broken (0), and a Broken wand does not fire.
   - **Laser kills give Archery XP:** `KillXpListener` sees a laser hit (arrow damage type, caused by the player) and credits the held weapon (wand or bow), same for the Laser Rune.
   - Bow-like Runes that only act on arrows (e.g. Multishot) fit a wand and do nothing there.
-  - Not built yet: Starfall Wand (Blueprint), Multishot / Q13 on a wand.
+  - Not built yet: Multishot / Q13 on a wand.
 - **Laser colour:** the Rarity colour of the tooltip. The Laser Rune is Epic → **light purple**. Wands use the colour of their own Rarity.
 - **Q22. The Laser Rune does nothing on a wand** (allowed, useless).
 - **Multishot** ***(built)*** (bow-like, Rare, Alfred's notes). Rank = extra projectiles **+1 / +2 / +3…, no Max Rank**. The shots go roughly the same way as the base one.
@@ -259,7 +259,7 @@ Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos)
 **Still to draw (same canvas)**
 - Crossbows (Iron Crossbow → Siege Crossbow, with pulling / loaded frames).
 - Sunfire's animation (its still is done with the wands).
-- Job icons (sword, bow) and the Blueprints of Skypiercer, Starfall Wand.
+- Job icons (sword, bow). (Kingsblade, Skypiercer and Starfall Wand have their Blueprint drawings, made by `tools/texture-gen/v3/blueprints.py`.)
 
 ## XP (Claude's starting values, tuned with time)
 - Account Rate: Combat 1.0, Archery 1.0.
@@ -341,7 +341,7 @@ Bow
 - **Iron Crossbow** (Uncommon, Archery 6): 500 durability, Capacity +2. No other Trait.
 - **Grids (small decision):** Hunter's Bow `.SX/SFX/.SX` (3 sticks, 3 string, 1 flint); Recurve Bow `II/BH` (2 iron ingots, Hunter's Bow, Reinforced Handle); Iron Crossbow `III/CH.` (3 iron ingots, vanilla crossbow, Reinforced Handle). The two Upgrades keep the Runes.
 - **Textures:** Hunter's Bow and Recurve Bow use their pack textures. The Iron Crossbow uses the vanilla crossbow model (placeholder) until its texture is drawn.
-- **Not built yet:** Skypiercer (its built-in Infinity 100% comes with it).
+- Skypiercer (built-in Infinity 100%) is built: see "Built: Legendary Archery weapons".
 
 ## Built: Rare Archery weapons (Longbow, Repeater, Scoped Bow)
 - **Built:** `content.items.RareArcheryWeaponsModule`. Numbers: `config/traits.yml` (`longbow`, `repeater`, `scoped_bow`). Recipes (small decision grids): Longbow `DD/BG` (2 diamonds, Recurve Bow, Gem Setting), Repeater `RRD/CG.` (2 redstone blocks, diamond, Iron Crossbow, Gem Setting), Scoped Bow `XXX/LSG` (3 string, Echo Lens, spyglass, Gem Setting). Archery 11 / 13 / 14.
@@ -360,6 +360,15 @@ Bow
   - No real bolt (no fire, no converted mobs): the Storm armor look (`storm_strike`).
   - The damage is dealt like a laser shot (arrow type, caused by the player): a kill gives Archery XP, Wither works on it.
 - **Textures:** Storm Bow uses its pack texture. The Siege Crossbow uses the vanilla crossbow model (placeholder) until its texture is drawn.
+
+## Built: Legendary Archery weapons (Skypiercer, Starfall Wand)
+- **Built:** `content.items.LegendaryArcheryWeaponsModule`. Both unlocked by their Blueprint. Recipes are Upgrades (the Runes carry over), grid (small decision) `NBN/LWB`: 2 netherite blocks, beacon x2, Legendary Core, previous weapon.
+- **Skypiercer** (Upgrade of Storm Bow): +25% damage, +15% Attack Speed, arrows +50% speed, 15% lightning, built-in Infinity 100%, arrows never fall. Numbers: `config/traits.yml` (`skypiercer`). The lightning radius and damage are the Storm Bow's.
+  - **Arrows never fall** (effect `arrow_no_gravity`, `gameplay.weapons.FlatArrows`): Multishot's arrows and a bow turret's too. Small decisions: an arrow still flying after **10 s** (`traits.arrow_no_gravity.flight_seconds`) is removed; gravity comes back when it lands.
+  - The Trait text only lists the lightning and the arrows (two-line limit).
+- **Starfall Wand** (Upgrade of Archmage Wand): a normal wand, gold laser, 8 damage, 2.0 shots per second, range 200.
+- **Blueprints** (`config/blueprints.yml`): Skypiercer = `chests/pillager_outpost` 3%; Starfall Wand = `rune:quests/archery` 2% (Legendary Archery Quests, so in practice Archery 25). Both need Archery 20.
+- **Textures:** pack textures; the Blueprint drawings are made from them.
 
 ## Built: Archery Relics (Phoenix Bow, Ghast Wand)
 - **Built:** both Legendary, no recipe (`content.items.ArcheryRelicsModule`). Numbers: `config/traits.yml` (`phoenix_bow`, `ghast_wand`).

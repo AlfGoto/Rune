@@ -1,0 +1,8 @@
+{
+  "rune.item.skypiercer": "Perce-ciel",
+  "rune.item.starfall_wand": "Baguette des étoiles filantes",
+  "rune.blueprint.skypiercer": "Perce-ciel",
+  "rune.blueprint.starfall_wand": "Baguette des étoiles filantes",
+  "rune.trait.skypiercer": "{chance}% foudre · flèches infinies, sans chute",
+  "rune.trait.starfall_wand": "Le clic droit tire un laser, portée {range} blocs"
+}

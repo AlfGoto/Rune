@@ -63,7 +63,7 @@ class WeaponCopyTest {
 
     @Test
     void noCopyIsHittingOutsideAHit() {
-        assertEquals(null, new WeaponCopies(null, null).hittingCopy());
-        assertEquals(false, new WeaponCopies(null, null).isCopyHit());
+        assertEquals(null, new WeaponCopies(null, null, null).hittingCopy());
+        assertEquals(false, new WeaponCopies(null, null, null).isCopyHit());
     }
 }

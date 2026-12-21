@@ -35,13 +35,15 @@ public final class WeaponCopies {
 
     private final ItemRegistry items;
     private final ActiveEffects effects;
+    private final FlatArrows flat;
     private WeaponCopy hitting;
     /** Arrows a copy shot, by id: the copy they carry (its effects), forgotten when the arrow is gone. */
     private final Map<UUID, WeaponCopy> shotArrows = new HashMap<>();
 
-    public WeaponCopies(ItemRegistry items, ActiveEffects effects) {
+    public WeaponCopies(ItemRegistry items, ActiveEffects effects, FlatArrows flat) {
         this.items = items;
         this.effects = effects;
+        this.flat = flat;
     }
 
     /** A copy of {@code tool} (the weapon in the main hand of {@code player}), or empty when it is not a Rune weapon. */
@@ -116,6 +118,9 @@ public final class WeaponCopies {
         arrow.setPickupStatus(AbstractArrow.PickupStatus.DISALLOWED);
         shots.remember(arrow, copy.hitDamage());
         Piercing.apply(arrow, copy.sources());
+        if (flat.apply(arrow, copy.sources())) {
+            flat.watch(List.of(arrow));
+        }
         shotArrows.put(arrow.getUniqueId(), copy);
         Bukkit.getPluginManager().callEvent(new CopyShotEvent(owner, copy, muzzle, arrow, null, List.of()));
         return arrow;

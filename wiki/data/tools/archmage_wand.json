@@ -60,5 +60,10 @@
       "name": "Arcane Wand"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "starfall_wand",
+      "name": "Starfall Wand"
+    }
+  ]
 }

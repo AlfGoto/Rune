@@ -34,6 +34,10 @@ structure-loot:
   - {table: "rune:quests/farming", blueprint: horn_of_plenty, chance: 0.03, job: farming, min-level: 20}
   # Kingsblade Blueprint (Combat Legendary): ominous Trial Vault only.
   - {table: "minecraft:chests/trial_chambers/reward_ominous", blueprint: kingsblade, chance: 0.015, job: combat, min-level: 20}
+  # Archery Blueprints (docs/jobs/combat-archery.md): Skypiercer = Pillager Outpost chests, Starfall Wand = Legendary
+  # Archery Quests only.
+  - {table: "minecraft:chests/pillager_outpost", blueprint: skypiercer, chance: 0.03, job: archery, min-level: 20}
+  - {table: "rune:quests/archery", blueprint: starfall_wand, chance: 0.02, job: archery, min-level: 20}
   # Legendary Farming Quests (rune:quests/farming): Harvest Moon and Verdant Heart (ultra-rare).
   - {table: "rune:quests/farming", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
   - {table: "rune:quests/farming", item: verdant_heart, chance: 0.01, job: farming, min-level: 25}
