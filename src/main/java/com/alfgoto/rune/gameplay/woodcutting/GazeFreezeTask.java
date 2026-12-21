@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.woodcutting;
 
+import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
@@ -84,7 +85,7 @@ final class GazeFreezeTask implements Listener {
             Vector look = eyes.getDirection();
             double[] lookArray = {look.getX(), look.getY(), look.getZ()};
             for (Entity entity : player.getNearbyEntities(radius, radius, radius)) {
-                if (!(entity instanceof Monster mob) || !mob.isValid()) {
+                if (!(entity instanceof Monster mob) || !mob.isValid() || IgnoredMobs.isIgnored(mob)) {
                     continue;
                 }
                 Vector to = mob.getEyeLocation().toVector().subtract(eyes.toVector());

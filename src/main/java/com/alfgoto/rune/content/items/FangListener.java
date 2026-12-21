@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.items;
 
+import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.weapons.Withering;
@@ -37,7 +38,8 @@ final class FangListener implements Listener {
     public void onHit(EntityDamageByEntityEvent event) {
         if (event.getCause() != DamageCause.ENTITY_ATTACK
                 || !(event.getDamager() instanceof Player player)
-                || !(event.getEntity() instanceof LivingEntity mob)) {
+                || !(event.getEntity() instanceof LivingEntity mob)
+                || IgnoredMobs.isIgnored(mob)) {
             return;
         }
         double chance = Stacking.total(FANG_CHANCE, effects.tool(player));

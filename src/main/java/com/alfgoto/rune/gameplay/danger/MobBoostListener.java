@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.danger;
 
+import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import java.util.Locale;
 import java.util.function.DoubleSupplier;
@@ -41,7 +42,7 @@ final class MobBoostListener implements Listener {
 
     /** D33: swaps a vanilla hostile for a mob of the table. One mob out, one mob in: the spawn count is unchanged. */
     private boolean swap(CreatureSpawnEvent event, LivingEntity mob, DangerLevel.Breakdown breakdown) {
-        if (!(mob instanceof Monster) || mob.isInWater()) {
+        if (!(mob instanceof Monster) || mob.isInWater() || IgnoredMobs.isIgnored(mob)) {
             return false;
         }
         for (MobTypes.Entry entry : types.entries()) {
@@ -68,7 +69,7 @@ final class MobBoostListener implements Listener {
     @EventHandler(ignoreCancelled = true)
     public void onSpawn(CreatureSpawnEvent event) {
         LivingEntity mob = event.getEntity();
-        if (!(mob instanceof Enemy) || mob instanceof Boss) {
+        if (!(mob instanceof Enemy) || mob instanceof Boss || IgnoredMobs.isIgnored(mob)) {
             return;
         }
         DangerLevel.Breakdown breakdown = danger.at(mob.getLocation());

@@ -22,7 +22,8 @@ import org.bukkit.util.Vector;
  * <p>Paper has no jump-in-air event, so a player with jumps left gets {@code allowFlight}; pressing jump in the
  * air then fires {@link PlayerToggleFlightEvent}, which is cancelled and turned into a push. Landing gives the
  * jumps back. Only Survival and Adventure players are touched, and only when this class turned flight on: a
- * player who can fly for another reason (Creative, another plugin) is left as they are.
+ * player who can fly for another reason (Creative, another plugin) is left as they are, and so is a player who
+ * is flying right now (the Flying Sword Rune uses {@code allowFlight} too).
  */
 public final class DoubleJump implements Listener {
 
@@ -55,6 +56,9 @@ public final class DoubleJump implements Listener {
     /** Updates flight and the jumps left of {@code player}, who is (or is not) standing on the ground. */
     public void tick(Player player, boolean onGround) {
         UUID id = player.getUniqueId();
+        if (player.isFlying()) {
+            return; // someone is flying (the Flying Sword Rune): never take that flight away
+        }
         if (!survival(player)) {
             states.remove(id); // Creative and Spectator flight is not ours to touch
             return;

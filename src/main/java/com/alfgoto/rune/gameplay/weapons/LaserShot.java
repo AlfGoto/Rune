@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.weapons;
 
+import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import java.util.ArrayList;
 import java.util.List;
@@ -56,7 +57,9 @@ public final class LaserShot {
         Vector end = start.clone().add(direction.clone().multiply(length));
 
         List<Mob> mobs = new ArrayList<>(world.getNearbyEntities(
-                        BoundingBox.of(start, end).expand(SEARCH_MARGIN), entity -> entity instanceof Mob && !(entity instanceof Allay))
+                        BoundingBox.of(start, end).expand(SEARCH_MARGIN), entity -> entity instanceof Mob
+                                && !(entity instanceof Allay)
+                                && !IgnoredMobs.isIgnored(entity))
                 .stream()
                 .map(entity -> (Mob) entity)
                 .toList());

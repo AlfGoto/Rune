@@ -1,0 +1,51 @@
+{
+  "fits": [
+    "sword_like"
+  ],
+  "id": "flying_sword",
+  "jobs": [],
+  "kind": "active",
+  "maxRank": 5,
+  "name": "Flying Sword",
+  "ranks": [
+    {
+      "capacityCost": 8,
+      "cooldownSeconds": 0,
+      "description": "Fly standing on a big sword, 5 s. Recharge 120 s",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 9,
+      "cooldownSeconds": 0,
+      "description": "Fly standing on a big sword, 10 s. Recharge 120 s",
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 10,
+      "cooldownSeconds": 0,
+      "description": "Fly standing on a big sword, 20 s. Recharge 120 s",
+      "rank": 3,
+      "value": 3
+    },
+    {
+      "capacityCost": 11,
+      "cooldownSeconds": 0,
+      "description": "Fly standing on a big sword, 60 s. Recharge 120 s",
+      "rank": 4,
+      "value": 4
+    },
+    {
+      "capacityCost": 12,
+      "cooldownSeconds": 0,
+      "description": "Fly on a big sword, no limit. Recharge 120 s",
+      "rank": 5,
+      "value": 5
+    }
+  ],
+  "rarity": "legendary",
+  "sources": {
+    "cacheRarity": "legendary"
+  }
+}

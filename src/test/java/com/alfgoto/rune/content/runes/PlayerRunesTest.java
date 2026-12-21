@@ -426,6 +426,21 @@ class PlayerRunesTest {
     }
 
     @Test
+    void doubleJumpLeavesAFlyingPlayerAlone() {
+        installOk("double_jump", 1);
+        player.setGameMode(GameMode.SURVIVAL);
+        DoubleJump jump = doubleJump();
+        jump.tick(player, true);
+        assertTrue(player.getAllowFlight());
+        // Another flight (the Flying Sword Rune) is running: Double Jump must not switch it off.
+        player.setFlying(true);
+        jump.tick(player, false);
+        jump.tick(player, true);
+        assertTrue(player.getAllowFlight());
+        assertTrue(player.isFlying());
+    }
+
+    @Test
     void withoutTheRuneThereIsNoFlight() {
         player.setGameMode(GameMode.SURVIVAL);
         DoubleJump jump = doubleJump();
