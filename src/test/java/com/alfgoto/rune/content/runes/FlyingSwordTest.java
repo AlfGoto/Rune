@@ -56,7 +56,7 @@ class FlyingSwordTest {
     /** The direction the blade points to for a yaw in degrees, read from the transformation (same angle as follow). */
     private static Vector3f bladeDirection(float yawDegrees, float scale) {
         double yaw = Math.toRadians(yawDegrees);
-        Transformation t = BladeOrbitModule.transformation(Math.atan2(Math.cos(yaw), -Math.sin(yaw)), scale);
+        Transformation t = com.alfgoto.rune.gameplay.weapons.BladeOrbits.transformation(Math.atan2(Math.cos(yaw), -Math.sin(yaw)), scale);
         // The sprite's blade points up-right in its plane: the diagonal (1, 1, 0) of the item.
         return new Vector3f(1, 1, 0).normalize().rotate(t.getLeftRotation());
     }

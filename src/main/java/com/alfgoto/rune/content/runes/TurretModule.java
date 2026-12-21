@@ -15,6 +15,7 @@ import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.weapons.AreaRing;
+import com.alfgoto.rune.gameplay.weapons.BladeOrbits;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopy;
 import com.alfgoto.rune.gameplay.weapons.WeaponsModule;
@@ -67,6 +68,7 @@ public final class TurretModule implements RuneModule {
     private @Nullable CooldownService cooldowns;
     private @Nullable WeaponCopies copies;
     private @Nullable RuneContext context;
+    private @Nullable BladeOrbits orbits;
     private double radius;
     private double recharge;
     private double placeRange;
@@ -94,7 +96,12 @@ public final class TurretModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class, EffectsModule.class, HeartbeatModule.class, WeaponsModule.class);
+        return Set.of(
+                RunesModule.class,
+                EffectsModule.class,
+                HeartbeatModule.class,
+                WeaponsModule.class,
+                BladeOrbitModule.class);
     }
 
     @Override
@@ -136,11 +143,17 @@ public final class TurretModule implements RuneModule {
                 channel(config.runeNumber(ID, "ring-green").orElse(0)),
                 channel(config.runeNumber(ID, "ring-blue").orElse(0)));
         this.context = ctx;
+        this.orbits = ctx.get(BladeOrbits.class);
         ctx.listen(new Ender());
         Heartbeat heartbeat = ctx.get(Heartbeat.class);
         heartbeat.every(1, (player, effects) -> tick(player));
         // One draw per turret on the shared Heartbeat: a ring of a few particles at the radius.
         heartbeat.every(ringInterval, (player, effects) -> drawRing(player));
+    }
+
+    /** The key of the turret's orbit (one turret per player), never the player's own orbit. */
+    private static UUID orbitKey(Player player) {
+        return BladeOrbits.key(player.getUniqueId(), ID);
     }
 
     private static int channel(double value) {
@@ -233,6 +246,8 @@ public final class TurretModule implements RuneModule {
             end(player);
             return;
         }
+        // Blade Orbit on the sword (Q45): the turret has its own orbiting swords (same Rank, own hit limit).
+        orbits.update(orbitKey(player), player, turret.copy, BladeOrbits.countOf(turret.copy), turret.spot);
         WeaponCopy.Step step = WeaponCopy.advance(turret.charge, turret.copy.perSecond(attackSpeedMultiplier));
         turret.charge = step.charge();
         for (int i = 0; i < step.actions(); i++) {
@@ -254,6 +269,7 @@ public final class TurretModule implements RuneModule {
         }
         turret.task.cancel();
         turret.display.remove();
+        orbits.remove(orbitKey(player));
         if (cooldowns != null) {
             cooldowns.start(player, ID, recharge);
         }

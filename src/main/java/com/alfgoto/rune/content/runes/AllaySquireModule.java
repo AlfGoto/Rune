@@ -13,6 +13,7 @@ import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RuneLook;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
+import com.alfgoto.rune.gameplay.weapons.BladeOrbits;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopy;
 import com.alfgoto.rune.gameplay.weapons.WeaponsModule;
@@ -29,6 +30,8 @@ import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 /**
@@ -48,7 +51,12 @@ public final class AllaySquireModule implements RuneModule {
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(
-                RunesModule.class, EffectsModule.class, AllayModule.class, HeartbeatModule.class, WeaponsModule.class);
+                RunesModule.class,
+                EffectsModule.class,
+                AllayModule.class,
+                HeartbeatModule.class,
+                WeaponsModule.class,
+                BladeOrbitModule.class);
     }
 
     @Override
@@ -68,23 +76,49 @@ public final class AllaySquireModule implements RuneModule {
         ActiveEffects effects = ctx.get(ActiveEffects.class);
         AllayService allay = ctx.get(AllayService.class);
         WeaponCopies copies = ctx.get(WeaponCopies.class);
+        BladeOrbits orbits = ctx.get(BladeOrbits.class);
         ctx.listen(new Listener() {
             @EventHandler
             public void onQuit(PlayerQuitEvent event) {
                 charges.remove(event.getPlayer().getUniqueId());
+                orbits.remove(orbitKey(event.getPlayer()));
+            }
+
+            @EventHandler
+            public void onDeath(PlayerDeathEvent event) {
+                orbits.remove(orbitKey(event.getEntity()));
+            }
+
+            @EventHandler
+            public void onWorldChange(PlayerChangedWorldEvent event) {
+                orbits.remove(orbitKey(event.getPlayer()));
             }
         });
         ctx.get(Heartbeat.class).every(1, (player, sources) -> {
-            var tool = allay.allayOf(player).isEmpty() ? Optional.<ActiveEffects.HotbarTool>empty()
+            var squire = allay.allayOf(player);
+            var tool = squire.isEmpty() ? Optional.<ActiveEffects.HotbarTool>empty()
                     : effects.allayTool(player, ID);
             if (tool.isEmpty()) {
                 charges.remove(player.getUniqueId());
+                orbits.remove(orbitKey(player));
                 return;
             }
-            copies.copyOf(player.getInventory().getItem(tool.get().slot()), tool.get().sources())
-                    .filter(WeaponCopy::swordLike)
-                    .ifPresent(copy -> tick(player, copy, range, allay, copies));
+            var copy = copies.copyOf(player.getInventory().getItem(tool.get().slot()), tool.get().sources())
+                    .filter(WeaponCopy::swordLike);
+            if (copy.isEmpty()) {
+                orbits.remove(orbitKey(player));
+                return;
+            }
+            // Blade Orbit on the sword (Q45): the Allay Squire has its own orbiting swords (same Rank, own limit).
+            orbits.update(orbitKey(player), player, copy.get(), BladeOrbits.countOf(copy.get()),
+                    squire.get().getLocation());
+            tick(player, copy.get(), range, allay, copies);
         });
+    }
+
+    /** The key of the Squire's orbit, never the player's own orbit. */
+    private static UUID orbitKey(Player player) {
+        return BladeOrbits.key(player.getUniqueId(), ID);
     }
 
     private void tick(Player player, WeaponCopy copy, double range, AllayService allay, WeaponCopies copies) {
