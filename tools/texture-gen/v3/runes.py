@@ -233,6 +233,11 @@ RUNES = {
     'wither': ('Wither', 'legendary', 1, {'W': 'e6e2d2', 'w': '9c988c', 'k': '1a1414', 'p': '7a3a9a',
                                           '_shadow': '0a0606'}, None, [
         '.WWWWWW.', 'WWWWWWWw', 'WkkWWkkw', 'WkkWWkkw', 'WWWkkWWw', '.wWWWWw.', '.w.w.w..', '..p..p..']),
+    # Fire Aspect: a sword blade with flames climbing along it (not Smelt's lone flame)
+    'fire_aspect': ('Fire Aspect', 'uncommon', None, {'H': 'ffffff', 'X': 'c8d4dc', 'D': '7a8a96', 'g': 'f2d36b',
+                                                      'n': '6e4a2c', 'Y': 'ffe27a', 'O': 'ff9a1f', 'R': 'e0401a',
+                                                      '_shadow': '1a0804'}, None, [
+        '.Y....HX', '.O...HXD', 'ROY.HXD.', '.RYHXD.Y', '.gHXD.YO', '..gDYYOR', '.n.gOOR.', 'n...RR..']),
     # Batch 2 (#824 follow-up): Infinity (vanilla enchant), Sword Arrow, Homing, Flying Sword
     # Infinity: the vanilla arrow under a gold infinity loop
     'infinity': ('Infinity', 'rare', 4, {'G': 'ffe27a', 'g': 'c9a23a', 'H': 'ffffff', 'X': 'c1c1c1', 's': '896727',
@@ -384,7 +389,8 @@ EXCAVATION = ['prospector', 'dig_dash', 'tunnel', 'great_dig', 'worm_form']
 FARMING = ['replant', 'sweep', 'bloom', 'plow', 'harvest_wave']
 PLAYER = ['vitality', 'aegis', 'protection', 'swiftness', 'double_jump', 'growth', 'shrink', 'ender_pocket', 'life_sight']
 COMBAT = ['damage', 'attack_speed', 'smite', 'bane_of_arthropods', 'blade_orbit', 'turret', 'multishot', 'laser',
-          'arrow_rain', 'wither', 'boomerang', 'allay_squire', 'allay_marksman', 'allay_medic']
+          'arrow_rain', 'wither', 'boomerang', 'allay_squire', 'allay_marksman', 'allay_medic',
+          'fire_aspect']
 ARMOR = ['thorns', 'frost_walker', 'light_step', 'zap', 'respiration', 'aqua_affinity', 'soul_speed', 'depth_strider', 'swift_sneak']
 
 
