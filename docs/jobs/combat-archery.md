@@ -253,7 +253,7 @@ Bow
 - **Not built yet:** laser beams, sword arrows and weapon copies (Turret, Arrow Rain, Allay Marksman) do not bend yet.
 - **Numbers** (`config/runes.yml`, `homing`): cone 30° (full angle, 15° each side), range 32, turn **6° per tick**.
 - **How:** one tick after a shot, each arrow of the shot (Multishot copies included) picks a target; then one `Heartbeat` beat steers every flying arrow. No target = straight. If the target dies, the arrow picks a new one.
-- **Texture:** vanilla arrow placeholder logo until the design ticket #824.
+- **Texture:** logo `logo/homing` (an arrow curving into a red target, `tools/texture-gen/v3/runes.py`).
 
 ## Built: first Combat weapons
 - **Built:** Flint Sword, Bone Sword, Flint Knife (`content.items.CombatWeaponsModule`). All Common; recipes in the same module, in the recipe book at their Combat level (2 / 3 / 2).

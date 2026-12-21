@@ -2,6 +2,6 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "rune:item/rune/base/legendary",
-    "layer1": "minecraft:item/arrow"
+    "layer1": "rune:item/rune/logo/homing"
   }
 }
