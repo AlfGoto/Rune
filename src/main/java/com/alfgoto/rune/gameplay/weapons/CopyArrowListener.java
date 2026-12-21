@@ -1,14 +1,13 @@
 package com.alfgoto.rune.gameplay.weapons;
 
-import com.alfgoto.rune.gameplay.zap.ZapTargets;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 /**
- * An arrow a weapon copy shot (bow turret, Arrow Rain) only hurts hostile mobs: never a player, a villager, a pet or a
- * passive mob in the way.
+ * An arrow a weapon copy shot only hurts what its copy may hurt ({@link WeaponCopy#mayHurt}). Bow turret and Allay
+ * Marksman: hostile mobs only. Arrow Rain: every mob. Never a player.
  */
 final class CopyArrowListener implements Listener {
 
@@ -20,7 +19,8 @@ final class CopyArrowListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onArrowHit(EntityDamageByEntityEvent event) {
-        if (copies.copyOfArrow(event.getDamager()) != null && !ZapTargets.isTarget(event.getEntity())) {
+        WeaponCopy copy = copies.copyOfArrow(event.getDamager());
+        if (copy != null && !copy.mayHurt(event.getEntity())) {
             event.setCancelled(true);
         }
     }

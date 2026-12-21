@@ -5,7 +5,6 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
-import com.alfgoto.rune.gameplay.zap.ZapTargets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -123,8 +122,8 @@ public final class WeaponCopies {
 
     /**
      * Makes a bow-like copy fire a {@link LaserShot} from {@code muzzle} (its direction is the aim) as
-     * {@code owner}, turned {@code yawOffsetDegrees} (Multishot). Only hostile mobs are hurt. It is a copy hit: Wither
-     * and kill XP read the copy, never the held item. Fires a {@link CopyShotEvent}. Returns the mobs hit.
+     * {@code owner}, turned {@code yawOffsetDegrees} (Multishot). Only the mobs of {@link WeaponCopy#mayHurt} are hurt.
+     * It is a copy hit: Wither and kill XP read the copy, never the held item. Fires a {@link CopyShotEvent}. Returns the mobs hit.
      */
     public List<Mob> beam(
             WeaponCopy copy,
@@ -146,7 +145,7 @@ public final class WeaponCopies {
                     copy.hitDamage(),
                     yawOffsetDegrees,
                     new ArrayList<>(),
-                    ZapTargets::isTarget);
+                    copy::mayHurt);
         } finally {
             hitting = before;
         }

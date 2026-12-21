@@ -10,7 +10,6 @@ import com.alfgoto.rune.gameplay.weapons.Multishot;
 import com.alfgoto.rune.gameplay.weapons.ShotWeapon;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopy;
-import com.alfgoto.rune.gameplay.zap.ZapTargets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -32,7 +31,7 @@ import org.jspecify.annotations.Nullable;
 /**
  * One volley of Arrow Rain (docs/jobs/combat-archery.md, Q15 / Q16): where it is aimed, how many arrows, where they
  * start, and the volley itself. The weapon is a {@link WeaponCopy}, so the arrows carry the bow's effects. A bow with
- * the Laser Rune (and a wand, which has no arrows) rains beams instead.
+ * the Laser Rune (and a wand, which has no arrows) rains beams instead. The rain hurts every mob, like a laser.
  */
 final class ArrowRain {
 
@@ -71,14 +70,20 @@ final class ArrowRain {
     }
 
     /**
-     * The centre of the circle for what the player looks at (a block or a hostile mob within {@code range}), or null
+     * The centre of the circle for what the player looks at (a block or a mob within {@code range}), or null
      * when there is nothing there (the sky, or too far).
      */
     static @Nullable Location aim(Player player, double range) {
         Location eye = player.getEyeLocation();
         World world = eye.getWorld();
         RayTraceResult hit = world.rayTrace(
-                eye, eye.getDirection(), range, FluidCollisionMode.NEVER, true, AIM_SIZE, ZapTargets::isTarget);
+                eye,
+                eye.getDirection(),
+                range,
+                FluidCollisionMode.NEVER,
+                true,
+                AIM_SIZE,
+                entity -> LaserShot.isTarget(entity) && !entity.isDead());
         if (hit == null) {
             return null;
         }
@@ -182,13 +187,14 @@ final class ArrowRain {
         EffectUsedEvent.fire(player, ArrowRainModule.VOLLEY_ID, center, List.of(), radius);
         int count = arrows(radius, settings.arrowsPerRadius(), Multishot.extra(copy.sources()));
         List<Location> points = dropPoints(center, radius, count, settings.height(), random);
-        if (beams(copy)) {
-            rainBeams(player, copy, points);
+        WeaponCopy rainCopy = copy.againstAllMobs();
+        if (beams(rainCopy)) {
+            rainBeams(player, rainCopy, points);
             return List.of();
         }
         List<AbstractArrow> arrows = new ArrayList<>(points.size());
         for (Location point : points) {
-            Arrow arrow = copies.shoot(copy, player, point, DOWN, shots, settings.arrowSpeed());
+            Arrow arrow = copies.shoot(rainCopy, player, point, DOWN, shots, settings.arrowSpeed());
             arrow.setPersistent(false);
             arrows.add(arrow);
         }

@@ -1,7 +1,9 @@
 package com.alfgoto.rune.gameplay.weapons;
 
 import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.zap.ZapTargets;
 import java.util.List;
+import org.bukkit.entity.Entity;
 import org.bukkit.inventory.ItemStack;
 
 /**
@@ -17,9 +19,32 @@ import org.bukkit.inventory.ItemStack;
  * @param damage the base damage of one full-power action, before any damage %
  * @param baseAttackSpeed the base full-power actions per second, before the Attack Speed Rune
  * @param sources every effect source of the weapon (Runes and Trait)
+ * @param hitsAllMobs what its shots may hurt ({@link #mayHurt}): false = hostile mobs only (Turret, Allay Marksman),
+ *     true = every mob, like a laser (Arrow Rain)
  */
 public record WeaponCopy(
-        ItemStack weapon, boolean swordLike, double damage, double baseAttackSpeed, List<Stacking.Source> sources) {
+        ItemStack weapon,
+        boolean swordLike,
+        double damage,
+        double baseAttackSpeed,
+        List<Stacking.Source> sources,
+        boolean hitsAllMobs) {
+
+    /** A copy whose shots only hurt hostile mobs. */
+    public WeaponCopy(
+            ItemStack weapon, boolean swordLike, double damage, double baseAttackSpeed, List<Stacking.Source> sources) {
+        this(weapon, swordLike, damage, baseAttackSpeed, sources, false);
+    }
+
+    /** The same copy, but its shots (arrows, beams and their Trait effects) hurt every mob. */
+    public WeaponCopy againstAllMobs() {
+        return new WeaponCopy(weapon, swordLike, damage, baseAttackSpeed, sources, true);
+    }
+
+    /** Whether a shot of this copy (arrow or beam) may hurt {@code target}. Never a player or an ignored mob. */
+    public boolean mayHurt(Entity target) {
+        return hitsAllMobs ? LaserShot.isTarget(target) : ZapTargets.isTarget(target);
+    }
 
     /** The total stats of the copied weapon. */
     public WeaponStats stats() {
