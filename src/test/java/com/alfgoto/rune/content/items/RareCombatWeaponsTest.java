@@ -14,6 +14,7 @@ import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
 import com.alfgoto.rune.text.Rarity;
 import org.bukkit.Location;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Zombie;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
@@ -88,7 +89,7 @@ class RareCombatWeaponsTest {
     @Test
     void blazeSwordSetsTheTargetOnFireForFourSeconds() {
         Player player = holding("blaze_sword");
-        Zombie zombie = (Zombie) player.getWorld().spawnEntity(player.getLocation(), org.bukkit.entity.EntityType.ZOMBIE);
+        Zombie zombie = (Zombie) player.getWorld().spawnEntity(player.getLocation(), EntityType.ZOMBIE);
         zombie.setFireTicks(0);
         hit(player, zombie, 7);
         assertEquals(80, zombie.getFireTicks());
@@ -97,7 +98,7 @@ class RareCombatWeaponsTest {
     @Test
     void otherWeaponsDoNotBurn() {
         Player player = holding("tempered_blade");
-        Zombie zombie = (Zombie) player.getWorld().spawnEntity(player.getLocation(), org.bukkit.entity.EntityType.ZOMBIE);
+        Zombie zombie = (Zombie) player.getWorld().spawnEntity(player.getLocation(), EntityType.ZOMBIE);
         zombie.setFireTicks(0);
         hit(player, zombie, 7);
         assertTrue(zombie.getFireTicks() <= 0);
@@ -106,7 +107,7 @@ class RareCombatWeaponsTest {
     @Test
     void shadowDaggerDoublesTheDamageFromBehindOnly() {
         Player player = holding("shadow_dagger");
-        Zombie zombie = (Zombie) player.getWorld().spawnEntity(player.getLocation(), org.bukkit.entity.EntityType.ZOMBIE);
+        Zombie zombie = (Zombie) player.getWorld().spawnEntity(player.getLocation(), EntityType.ZOMBIE);
         Location l = player.getLocation();
         // Both face south (yaw 0): the player is behind the mob.
         l.setYaw(0);
