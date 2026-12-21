@@ -209,7 +209,7 @@ public final class FlyingSwordModule implements RuneModule {
             feet = feet.clone().add(0, lift, 0);
             player.teleport(feet);
         }
-        ItemDisplay display = spawnDisplay(feet, copy);
+        ItemDisplay display = spawnDisplay(upright(feet), copy);
         // The sword rides the player: the client places it every frame, so it never lags (mounted after the lift).
         player.addPassenger(display);
         player.setAllowFlight(true);
@@ -220,6 +220,25 @@ public final class FlyingSwordModule implements RuneModule {
         flights.put(player.getUniqueId(), flight);
         follow(player, flight);
         EffectUsedEvent.fire(player, ID, feet, List.of(), 0);
+    }
+
+    /**
+     * A spot with the yaw and pitch at 0. The display's own rotation adds to its transformation, so it must stay 0:
+     * only the transformation turns the sword (flat, following the yaw, never the pitch).
+     */
+    static Location upright(Location at) {
+        Location flat = at.clone();
+        flat.setYaw(0);
+        flat.setPitch(0);
+        return flat;
+    }
+
+    /** The direction the blade points to (x, z) for a given yaw in degrees, read from the transformation. */
+    static Vector3f bladeDirection(float yawDegrees, float scale) {
+        double yaw = Math.toRadians(yawDegrees);
+        Transformation t = BladeOrbitModule.transformation(Math.atan2(Math.cos(yaw), -Math.sin(yaw)), scale);
+        // The sprite's blade points up-right in its plane: the diagonal (1, 1, 0) of the item.
+        return new Vector3f(1, 1, 0).normalize().rotate(t.getLeftRotation());
     }
 
     private ItemDisplay spawnDisplay(Location at, WeaponCopy copy) {
@@ -262,7 +281,7 @@ public final class FlyingSwordModule implements RuneModule {
     /** A teleport or a dismount drops the passenger: bring the copy back on the player, the flight goes on. */
     private void remount(Player player, Flight flight) {
         if (!player.equals(flight.display.getVehicle())) {
-            flight.display.teleport(player.getLocation());
+            flight.display.teleport(upright(player.getLocation()));
             player.addPassenger(flight.display);
             flight.lastAngle = Double.NaN;
         }
@@ -292,6 +311,8 @@ public final class FlyingSwordModule implements RuneModule {
         flight.lastHeight = height;
         // The turn pivots on the display's own origin = the player's axis, so it never swings out from the feet.
         Transformation base = BladeOrbitModule.transformation(angle, scale);
+        // The turn glides over one tick: restart the interpolation with each update.
+        flight.display.setInterpolationDelay(0);
         flight.display.setTransformation(new Transformation(
                 new Vector3f(0, (float) -seatDrop(height), 0),
                 base.getLeftRotation(),

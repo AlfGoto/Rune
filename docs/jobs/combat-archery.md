@@ -109,6 +109,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
   - **Built (the flight, #870):** `content.runes.FlyingSwordModule`, config `runes.flying_sword` (`seconds-1..5` = 5 / 10 / 20 / 60 / 0 = unlimited, `recharge` 120, `lift` 1, `scale` 3, `trail-interval` 3). The value is the Rank.
     - Fire = `setAllowFlight` + `setFlying` at once, a 1 block lift when there is room, and an `ItemDisplay` of the sword (flat, blade forward).
     - **The sword rides the player** (`addPassenger`, no per-tick teleport, so it never lags). It is translated down by the player's current height + 0.05 (follows Growth / Shrink / Worm Form). A `Heartbeat` beat only updates the turn (1 tick of interpolation), mounts it again if a teleport dropped it, and counts the time. It is taken off the player before any teleport (a passenger can block a dimension change).
+    - **The display's own rotation stays yaw 0, pitch 0** (spawn and every remount use `upright(...)`). Only the transformation turns the sword: it follows the player's yaw (flat, never the pitch), and each turn update restarts the interpolation (`setInterpolationDelay(0)`).
     - **#871 (parked sword) must take it off the player before parking it.**
     - It ends on time, on a second fire, or when the sword leaves the main hand.
     - **For now the end is temporary:** flight off, the copy removed, the next fall damage cancelled, the 120 s cooldown starts at once. The parked sword is #871 (it moves the cooldown to "taken back").

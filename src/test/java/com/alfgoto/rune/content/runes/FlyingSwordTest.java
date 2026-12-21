@@ -39,4 +39,15 @@ class FlyingSwordTest {
             assertFalse(clock.tick());
         }
     }
+
+    @Test
+    void theBladePointsWhereThePlayerLooks() {
+        // Minecraft forward for a yaw: (-sin yaw, cos yaw) on (x, z).
+        for (float yaw : new float[] {0, 90, 180, -90}) {
+            var blade = FlyingSwordModule.bladeDirection(yaw, 4f);
+            assertEquals(-Math.sin(Math.toRadians(yaw)), blade.x, 1e-4, "x at yaw " + yaw);
+            assertEquals(0, blade.y, 1e-4, "flat at yaw " + yaw);
+            assertEquals(Math.cos(Math.toRadians(yaw)), blade.z, 1e-4, "z at yaw " + yaw);
+        }
+    }
 }
