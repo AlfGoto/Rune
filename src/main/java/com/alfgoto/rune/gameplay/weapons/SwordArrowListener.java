@@ -14,7 +14,6 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Item;
@@ -49,22 +48,17 @@ public final class SwordArrowListener implements Listener {
     private static final class Flight {
         final AbstractArrow arrow;
         final WeaponCopy copy;
-        final boolean real;
         /** The real sword left the inventory and must drop (false: Infinity kept it, or Creative). */
         final boolean drops;
         ItemDisplay display;
         int age;
 
-        Flight(AbstractArrow arrow, WeaponCopy copy, boolean real, boolean drops) {
+        Flight(AbstractArrow arrow, WeaponCopy copy, boolean drops) {
             this.arrow = arrow;
             this.copy = copy;
-            this.real = real;
             this.drops = drops;
         }
     }
-
-    /** A shot fired this tick: its Multishot copies are collected one tick later. */
-    private record Pending(AbstractArrow base, WeaponCopy copy, boolean drops) {}
 
     private static final double SHOT_RADIUS = 4;
     private static final int SHOT_MAX_AGE_TICKS = 3;
@@ -99,12 +93,17 @@ public final class SwordArrowListener implements Listener {
             return;
         }
         PlayerInventory inventory = shooter.getInventory();
-        var slot = SwordArrow.pickSlot(i -> swordCopy(shooter, inventory.getItem(i)).isPresent());
+        Map<Integer, WeaponCopy> found = new HashMap<>();
+        var slot = SwordArrow.pickSlot(i -> {
+            Optional<WeaponCopy> sword = swordCopy(shooter, inventory.getItem(i));
+            sword.ifPresent(c -> found.put(i, c));
+            return sword.isPresent();
+        });
         if (slot.isEmpty()) {
             return;
         }
         List<Stacking.Source> bow = effects.tool(shooter);
-        WeaponCopy sword = swordCopy(shooter, inventory.getItem(slot.getAsInt())).orElseThrow();
+        WeaponCopy sword = found.get(slot.getAsInt());
         WeaponCopy copy = SwordArrow.shotCopy(sword, bow, event.getForce());
         boolean creative = shooter.getGameMode() == GameMode.CREATIVE;
         boolean leaves = !creative && !SwordArrow.keeps(bow, ThreadLocalRandom.current());
@@ -112,28 +111,32 @@ public final class SwordArrowListener implements Listener {
             inventory.setItem(slot.getAsInt(), null);
         }
         // The shot does not use the arrow: vanilla already took it, so it goes back (Infinity already did if it saved it).
-        if (!creative && arrow.getPickupStatus() == AbstractArrow.PickupStatus.ALLOWED) {
-            ItemStack used = event.getConsumable();
-            InfinityListener.giveBack(
-                    shooter, used == null || used.getType().isAir() ? new ItemStack(Material.ARROW) : used);
+        ItemStack used = event.getConsumable();
+        if (!creative
+                && arrow.getPickupStatus() == AbstractArrow.PickupStatus.ALLOWED
+                && used != null
+                && !used.getType().isAir()) {
+            InfinityListener.giveBack(shooter, used);
         }
         arrow.setPickupStatus(AbstractArrow.PickupStatus.DISALLOWED);
-        Pending pending = new Pending(arrow, copy, leaves);
-        plugin.getServer().getScheduler().runTask(plugin, () -> start(shooter, pending));
+        // The base flight starts now, so an arrow that hits in its first tick is still the sword.
+        List<Flight> list = flights.computeIfAbsent(shooter.getUniqueId(), id -> new ArrayList<>());
+        add(list, new Flight(arrow, copy, leaves));
+        // Multishot's extra shots are spawned after this event: collect them next tick.
+        plugin.getServer().getScheduler().runTask(plugin, () -> startExtras(shooter, arrow, copy));
     }
 
-    private void start(Player shooter, Pending pending) {
+    private void startExtras(Player shooter, AbstractArrow base, WeaponCopy copy) {
         List<Flight> list = flights.computeIfAbsent(shooter.getUniqueId(), id -> new ArrayList<>());
-        add(list, new Flight(pending.base(), pending.copy(), true, pending.drops()));
         // Multishot's extra shots: copies of the same arrow, spawned this tick near the shooter. They hit, never drop.
         for (Entity near : shooter.getNearbyEntities(SHOT_RADIUS, SHOT_RADIUS, SHOT_RADIUS)) {
             if (near instanceof AbstractArrow extra
-                    && extra != pending.base()
+                    && extra != base
                     && extra.getTicksLived() <= SHOT_MAX_AGE_TICKS
                     && shooter.equals(extra.getShooter())
                     && extra.getPickupStatus() == AbstractArrow.PickupStatus.DISALLOWED
                     && list.stream().noneMatch(f -> f.arrow == extra)) {
-                add(list, new Flight(extra, pending.copy(), false, false));
+                add(list, new Flight(extra, copy, false));
             }
         }
     }
@@ -171,7 +174,7 @@ public final class SwordArrowListener implements Listener {
             copies.hit(flight.copy, owner, target);
             at = target.getLocation();
         }
-        if (flight.real && flight.drops) {
+        if (flight.drops) {
             drop(owner, flight.copy.weapon(), at);
         }
     }
@@ -196,7 +199,7 @@ public final class SwordArrowListener implements Listener {
                 if (!flight.arrow.isValid()) {
                     // The arrow vanished with no hit (unloaded, despawned): the sword goes back to its owner.
                     flight.display.remove();
-                    if (flight.real && flight.drops) {
+                    if (flight.drops) {
                         giveBack(player, flight.copy.weapon());
                     }
                     it.remove();
@@ -265,7 +268,7 @@ public final class SwordArrowListener implements Listener {
             for (Flight flight : list) {
                 flight.display.remove();
                 flight.arrow.remove();
-                if (flight.real && flight.drops) {
+                if (flight.drops) {
                     giveBack(player, flight.copy.weapon());
                 }
             }
