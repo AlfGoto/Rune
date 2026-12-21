@@ -222,7 +222,7 @@ runes:
     hit-radius: 1.0
     hit-interval-seconds: 0.5
     scale: 1.2
-  # Turret (sword-like weapons, Rare, Active): the value is the Rank. It places a copy of the sword; it hits every
+  # Turret (sword-like and bow-like weapons, Rare, Active): the value is the Rank. It places a copy of the weapon; a sword hits every
   # hostile mob within radius blocks at the sword's Attack Speed, for seconds-<rank> seconds (10 / 20 / 30 / 45 / 60).
   # The cooldown (recharge) starts when the turret ends. place-range = how far the player can look to place it.
   turret:
@@ -240,6 +240,12 @@ runes:
     # The ring that shows the reach: ring-particles dust particles at radius, drawn every ring-interval-ticks.
     # Colour (0-255): a warm steel red, like the sword / Combat palette.
     ring-particles: 12
+    # Bow turret: shoots a random hostile mob in bow-radius at the bow's Attack Speed x bow-attack-speed-multiplier;
+    # Multishot = several different mobs. Bigger circle, so more ring particles. Arrows fly at arrow-speed.
+    bow-radius: 16
+    bow-attack-speed-multiplier: 1
+    bow-ring-particles: 40
+    arrow-speed: 3
     ring-interval-ticks: 10
     ring-red: 200
     ring-green: 70

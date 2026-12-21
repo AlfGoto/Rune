@@ -53,6 +53,9 @@ public final class WitherListener implements Listener {
         }
         // A weapon copy hit (Turret) withers with the copy's own effects and weapon, never the item in the hand.
         WeaponCopy copy = copies.hittingCopy();
+        if (copy == null) {
+            copy = copies.copyOfArrow(event.getDamager()); // an arrow a weapon copy shot (bow turret)
+        }
         double percent = Stacking.total(Withering.WITHER, copy != null ? copy.sources() : effects.tool(player));
         if (percent > 0) {
             double total = event.getFinalDamage() * percent / 100.0;
