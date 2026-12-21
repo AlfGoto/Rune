@@ -110,6 +110,7 @@ class RuneConfigTest {
                     axe-actions: 200
                     hoe-actions: 400
                     shovel-actions: 800
+                    weapon-kills: 90
                     max-bonus: 0.5
                   copper:
                     blocks-per-stage: 150
@@ -162,6 +163,7 @@ class RuneConfigTest {
         assertEquals(200, c.tools().axeMasteryActions());
         assertEquals(400, c.tools().hoeMasteryActions());
         assertEquals(800, c.tools().shovelMasteryActions());
+        assertEquals(90, c.tools().weaponMasteryKills());
         assertEquals(0.5, c.tools().masteryMaxBonus());
         assertEquals(new TraitConfig(150, 24, 40, 8, 1.5, -3), c.traits());
         assertEquals(List.of(1.0, 2.0, 3.5), c.tools().speedByTier());
@@ -291,6 +293,7 @@ class RuneConfigTest {
                     axe-actions: 1000
                     hoe-actions: 2000
                     shovel-actions: 5000
+                    weapon-kills: 300
                     max-bonus: 0.75
                   copper:
                     blocks-per-stage: 300
@@ -347,7 +350,7 @@ class RuneConfigTest {
     @Test
     void missingValuesLogAndFallBack() throws Exception {
         RuneConfig c = load("");
-        assertEquals(76, errors.size()); // 75 values + structure-loot
+        assertEquals(77, errors.size()); // 76 values + structure-loot
         assertTrue(errors.stream().anyMatch(e -> e.contains("vanilla-overrides.book-cache-rarity")));
         assertEquals(TraitConfig.defaults(), c.traits());
         assertEquals(5, c.playerCapacityBase());
@@ -472,6 +475,7 @@ class RuneConfigTest {
                     axe-actions: 1000
                     hoe-actions: 2000
                     shovel-actions: 5000
+                    weapon-kills: 300
                     max-bonus: 0.75
                   copper:
                     blocks-per-stage: 300

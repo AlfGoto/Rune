@@ -2,22 +2,27 @@ package com.alfgoto.rune.gameplay.items;
 
 import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.foundations.config.ToolConfig;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Predicate;
+import java.util.stream.Stream;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Tag;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 
 /**
- * Mastery (docs/jobs/mining.md, woodcutting.md): a Rune Tool gains +1 Capacity every N valuable Job
- * Actions, up to a share of its base Capacity. The count is kept on the stack in its PDC under
+ * Mastery (docs/jobs/mining.md, woodcutting.md, combat-archery.md): a Rune Tool gains +1 Capacity every N valuable
+ * Job Actions, up to a share of its base Capacity. The count is kept on the stack in its PDC under
  * {@code rune:mastery}, so it travels with the tool. Pickaxes count ores, axes count logs, hoes
- * count crops, shovels count natural blocks dug; other tools have no Mastery.
+ * count crops, shovels count natural blocks dug, weapons count kills.
  */
 public final class ToolMastery {
 
@@ -69,8 +74,7 @@ public final class ToolMastery {
             case AXE -> config.axeMasteryActions();
             case HOE -> config.hoeMasteryActions();
             case SHOVEL -> config.shovelMasteryActions();
-            // Weapon Mastery counts kills, not blocks: built with the kill rules (docs/jobs/combat-archery.md).
-            case SWORD, DAGGER, BOW, CROSSBOW, WAND -> 0;
+            case SWORD, DAGGER, BOW, CROSSBOW, WAND -> config.weaponMasteryKills();
         };
     }
 
@@ -136,6 +140,43 @@ public final class ToolMastery {
             int max = maxBonus(stats.capacity());
             return Optional.of(new MasteryStatus(progress, per, stats.capacity(), bonus(progress, per, max), max));
         });
+    }
+
+    /**
+     * Counts a kill for the weapon that made it: {@code share} of a full kill (spawner and farm kills count less).
+     * Only weapons ({@link ToolKind#isWeapon}). {@code weapon} may be a snapshot (an arrow, a Wither wound and a weapon
+     * copy each keep a clone), so the count goes on the matching stack of {@code inventory}: the one with the same data,
+     * else one with the same item id, the main hand first. None there = nothing is counted.
+     */
+    public boolean addKill(PlayerInventory inventory, ItemStack weapon, double share) {
+        Optional<RuneItem> item = items.of(weapon);
+        if (item.flatMap(items::toolStats).filter(stats -> stats.kind().isWeapon()).isEmpty()) {
+            return false;
+        }
+        List<ItemStack> same = Stream.concat(
+                        Stream.of(inventory.getItemInMainHand()), Arrays.stream(inventory.getContents()))
+                .filter(stack -> items.of(stack).equals(item))
+                .toList();
+        ItemStack wanted = withoutUse(weapon);
+        return same.stream()
+                .filter(stack -> withoutUse(stack).isSimilar(wanted))
+                .findFirst()
+                .or(() -> same.stream().findFirst())
+                .map(stack -> add(stack, share))
+                .orElse(false);
+    }
+
+    /** A copy of {@code stack} without what changes with use (Mastery count, wear, lore), to compare two weapons. */
+    private ItemStack withoutUse(ItemStack stack) {
+        ItemStack copy = stack.clone();
+        copy.editMeta(meta -> {
+            meta.getPersistentDataContainer().remove(key);
+            meta.lore(null);
+            if (meta instanceof Damageable damageable) {
+                damageable.setDamage(0);
+            }
+        });
+        return copy;
     }
 
     /** Actions counted on {@code stack} (0 if none). */

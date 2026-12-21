@@ -25,6 +25,7 @@ BLUEPRINTS = [
     'telluric_spade',  # Telluric Spade (Excavation Legendary Shovel)
     'eldorado_shovel',  # Eldorado Shovel (Excavation Legendary Shovel)
     'horn_of_plenty',  # Horn of Plenty (Farming 22 milestone)
+    'kingsblade',  # Kingsblade (Combat Legendary Sword)
     'skypiercer',  # Skypiercer (Archery Legendary bow)
     'starfall_wand',  # Starfall Wand (Archery Legendary wand)
 ]

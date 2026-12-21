@@ -35,7 +35,7 @@ public final class CorePlayerRunesModule implements RuneModule {
     public void enable(RuneContext ctx) {
         register(ctx, PlayerRuneIds.VITALITY, Rarity.RARE);
         register(ctx, PlayerRuneIds.AEGIS, Rarity.RARE);
-        // Swiftness and Double Jump are Agility Runes (Agility = the future 13th Job, issue #296). They are general
+        // Swiftness and Double Jump are Agility Runes (Agility = a future Job, issue #296). They are general
         // Runes (no Job) until the Agility Job exists, and will move there then.
         register(ctx, PlayerRuneIds.SWIFTNESS, Rarity.UNCOMMON);
         register(ctx, PlayerRuneIds.DOUBLE_JUMP, Rarity.EPIC); // Agility Rune too, see above

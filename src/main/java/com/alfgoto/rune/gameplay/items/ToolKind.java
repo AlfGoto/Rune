@@ -61,6 +61,11 @@ public enum ToolKind {
         return mineable;
     }
 
+    /** True for a weapon (its Mastery counts kills). An axe hits too, but it is a tool: its Mastery counts logs. */
+    public boolean isWeapon() {
+        return this == SWORD || this == DAGGER || isBowLike();
+    }
+
     /** True for a bow-like weapon: its damage and Attack Speed are about shots, not melee hits. */
     public boolean isBowLike() {
         return this == BOW || this == CROSSBOW || this == WAND;

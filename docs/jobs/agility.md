@@ -3,10 +3,12 @@
 Work in progress. Terms are defined in `../../CONTEXT.md`. Every number lives in config and will be tuned by playtesting. Names are translated (English default + French).
 
 **Agility** (FR: **Parcours**) — the Job for moving around the world.
+
+**Not built yet** (2026-12-21, Alfred): only its card in the Codex Jobs page ("Not playable yet") and its planned wiki page exist.
 _Avoid_: Parkour, Travel, Traversal
 
 ## Decided (Alfred, 2026-11-29)
-- **13th Job**, separate from Adventuring. Agility = moving; Adventuring keeps discovery (biomes, structures, Nether/End) and trading.
+- **Its own Job.** Agility = moving.
 - **Scope** — these movements give Agility XP:
   - On foot: walking, sprinting, jumping, climbing (ladders, vines, scaffolding…).
   - In water: swimming and boats.

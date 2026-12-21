@@ -1,6 +1,6 @@
 # Combat and Archery — design (grilling with Alfred, 2026-12-20)
 
-Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP"), the sword-like Turret and the shared weapon copy, the 4 craftable wands, the Combat Relics Wither Blade and Warden's Fang, the Fused Oblivion, the Epic Obsidian Blade and Phantom Dagger.** Build map: "Map: Combat & Archery".
+Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP"), the sword-like Turret and the shared weapon copy, the 4 craftable wands, the Combat Relics Wither Blade and Warden's Fang, the Fused Oblivion, the Epic Obsidian Blade and Phantom Dagger, the Legendary Kingsblade (with its Blueprint).** Build map: "Map: Combat & Archery".
 
 ## Weapon families
 
@@ -140,7 +140,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
     - Logo: `logo/flying_sword` (a figure standing on a big flat sword, `tools/texture-gen/v3/runes.py`), Legendary stone, Rank numerals I–V.
     - **Capacity Cost: 8 / 9 / 10 / 11 / 12 for Ranks 1 to 5** (Legendary default, kept; balancing numbers, can be tuned). Test with the hidden `test_sword_big` (Capacity 12). On join, a Survival or Adventure player loses saved flight (a crash mid-flight); Double Jump grants it again.
 - **Q25/Q42. Kill XP grows with the Danger Level**, no cap (section XP).
-- **Q34. Weapon Mastery = kills**: +1 Capacity every **300 kills**, same for every weapon. A kill counts as much as its XP allows (farm and spawner kills count less).
+- **Q34. Weapon Mastery = kills**: +1 Capacity every **300 kills**, same for every weapon. A kill counts as much as its XP allows (farm and spawner kills count less). ***(built, see "Built: weapon Mastery")***
 - **Q35. Weapons are organised like tools**: named weapons with Traits, Upgrade chains, Relics and Fused Relics.
 - **Q41. Quest Types** (base size = Common, only kills that give full XP count): **Hunt** (Combat: kill 20 zombies; Archery: kill 20 skeletons), **Weapon** (30 kills with a given weapon: Flint Sword / Hunter's Bow), **Variety** (kill 6 different mob types), **Distance** (Archery only: 10 kills from far away; the distance grows with the Quest Tier: Common 15, Uncommon 20, Rare 25, Epic 30, Legendary 35 blocks). No Danger Level Quest (players never see the Danger Level).
   - **Built (Archery Quests, issue #841):** `content.quests.ArcheryQuestsModule`, ids `archery_hunt` (20), `archery_weapon` (30), `archery_variety` (6), `archery_distance` (10); sizes and the distances (`quests.archery-distances`, one per Quest Tier) are in `config/quests.yml`. The Distance Quest name shows its blocks ("Kill from 15+ blocks"). Only kills with full XP count (not spawner mobs, not repeat kills). Small decisions: Hunt counts skeleton, stray and bogged (not Wither Skeleton); Distance is measured from the player to the mob when it dies; Weapon reads the bow that shot the arrow.
@@ -156,7 +156,7 @@ Shared code first, then features. The weapon foundations (families, base stats, 
 - **Built (sword-like weapons):** `ToolKind.SWORD` and `ToolKind.DAGGER` (a dagger shares the wooden sword base, told apart by `ToolSpec.kind()`). Damage, Attack Speed and the dagger's move speed are in `config/tools.yml` (`sword-damage-by-tier`, `epic-sword-damage`, `dagger-damage-factor`, `*-attack-speed`, `dagger-move-speed`). Their totals (with the Trait and the Runes) are vanilla attributes on the item (`WeaponAttributes`); the dagger's +10% move speed is an `AttributeLayers` layer set by `gameplay.weapons.DaggerSpeed` while it is in the main hand. Hidden test items: `test_sword`, `test_dagger` (Common, vanilla sword models until the textures are in the pack).
 - **Built (families):** the **`SWORD_LIKE` Fit** fits sword, dagger **and axe** (`ToolLoadout.fitsOf`). The axe keeps its own `AXE` Fit too, so Woodcutting Runes still do not fit swords.
 - **Axe stats (small decision):** every Rune axe now has Attack Speed 0.9; its damage stays 7 (the vanilla wooden value it already had), `tools.axe-damage`.
-- Weapon Mastery (kills) is not built yet: swords, daggers, bows and crossbows have no Mastery for now.
+- Swords, daggers, bows, crossbows and wands have Mastery from kills (see "Built: weapon Mastery").
 - **Built (bow-like weapons):** `ToolKind.BOW` and `ToolKind.CROSSBOW` (vanilla bow and crossbow bases). The **`BOW_LIKE` Fit** fits both (and the wand, see "Wands"). Damage (full draw) and Attack Speed are in `config/tools.yml` (`bow-damage-by-rarity` 6 / 7 / 8 / 9 / 10, `crossbow-damage-by-rarity` 10 / 11 / 12 for Uncommon / Rare / Epic, `bow-attack-speed` 1.0, `crossbow-attack-speed` 0.8). They match the vanilla draw and reload times, so no timing is changed. Attack Speed is applied by the Attack Speed Rune (see Q27). A crossbow always shoots at full force (its arrow damage is the full bolt damage).
   - A Rune bow keeps vanilla shooting. Only the item durability is set (no melee attributes, no mining rules).
   - **Arrow damage (small decision):** flat, not vanilla's random crit roll. A shot hits for weapon damage × draw (half draw = half damage). A crossbow always shoots at full force. It is set at `EntityDamageByEntityEvent` LOW priority, so later damage Runes multiply it.
@@ -221,6 +221,9 @@ No Combat axes (the Woodcutting axes are the axes).
 
 Exact recipe grids are small decisions at build time.
 
+**Built (Kingsblade, #830):** `content.items.LegendaryCombatWeaponsModule` + `ExecuteListener`. Legendary sword (8 · 1.6), numbers in `config/traits.yml` (`kingsblade`). Unbreaking 95%, +15% Attack Speed (1.84), no slowness. Blueprint: ominous Trial Vault, 1.5%, Combat 20 (`config/blueprints.yml`); no Quest source. Recipe grid (small decision): `NBN / LWB` = 2 netherite blocks, 2 beacons, Legendary Core, Obsidian Blade. FR name (small decision): "Lame du roi". Blueprint drawing made by `tools/texture-gen/v3/blueprints.py`.
+- **×1.5 under 30% health:** health is read **before** the hit (exactly 30% is not under). Melee hits on mobs only (not sweep hits, not players). It multiplies, like every damage %. Weapon copy hits (Turret, Blade Orbit, Allay Squire) keep it (Q45). Feel (small decision): preset `execute` (red dust, low crit sound).
+
 **Built (Combat Relics: Wither Blade, Warden's Fang):** `content.items.CombatRelicsModule` + `CombatRelicsListener` (Warden's Fang only). Legendary, no recipe, base stats from the Legendary sword (8 · 1.6) and dagger (3.6 · 3.2). Numbers in `config/traits.yml` (`wither_blade`, `wardens_fang`).
 - **Wither Blade:** the Trait is the effect `wither` (`percent` 50, seconds from `runes.wither.seconds`): `WitherListener` and `Withering` do the rest, so it is the Wither Rune's wither (not the vanilla effect), on melee and arrows, and stacks with an installed Wither Rune. Particles: dark smoke + rare soul (`RelicLooks.WITHER_BLADE`).
 - **Warden's Fang:** a melee hit on a mob deals extra damage of 5% of its max health (`max_health_percent`). Small decisions: added after the damage % Runes at HIGHEST priority, so Storm and Gale never multiply it, scaled by the attack cooldown (spam clicks give nothing), except weapon copy hits (Turret, Blade Orbit) which always get full strength (`WeaponCopies.isCopyHit()`, the copy's own Attack Speed limits it), mobs only (never players). Particles: the Warden Pickaxe's sculk soul + rare sculk pop (`RelicLooks.WARDENS_FANG`). The Trait text says "Each full hit deals…" (EN, FR "Chaque coup plein inflige…", wiki) because of the cooldown scaling.
@@ -249,7 +252,7 @@ Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos)
 **Still to draw (same canvas)**
 - Crossbows (Iron Crossbow → Siege Crossbow, with pulling / loaded frames).
 - Sunfire's animation (its still is done with the wands).
-- Job icons (sword, bow) and the Blueprint of Kingsblade (Skypiercer and Starfall Wand have theirs, made by `tools/texture-gen/v3/blueprints.py`).
+- Job icons (sword, bow). (Kingsblade, Skypiercer and Starfall Wand have their Blueprint drawings, made by `tools/texture-gen/v3/blueprints.py`.)
 
 ## XP (Claude's starting values, tuned with time)
 - Account Rate: Combat 1.0, Archery 1.0.
@@ -263,6 +266,13 @@ Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos)
   - **Repeat (small decision):** per player, kills within **8 blocks** in the last **60 s**. The first **4** are full, then each kill loses **15%**, down to **10%** (`KillFarmGuard`, memory only).
   - **Extra mob types (small decision):** zombified piglin 4, magma cube 5, wither skeleton 8, ghast 8, plus passive animals cow, pig, sheep, chicken, rabbit at 0.5. Witch, blaze, pillager = 7; enderman, guardian, vindicator = 11.
   - **Events:** a kill that gives XP fires `JobActionEvent.kill(…)` (with the kill spot and the weapon), so Rune Caches follow. The kill event also carries the mob type and a `fullXp` flag (false for spawner mobs and repeat kills), so Quests can read them.
+
+## Built: weapon Mastery
+- **Built (issue #803):** `gameplay.items.KillMasteryListener` adds every kill to `ToolMastery`. **+1 Capacity every 300 kills** (`tools.mastery.weapon-kills`), up to +75% of the base Capacity.
+- **A kill counts its share of a full kill:** spawner multiplier × repeat multiplier (see "XP"). The mob type and the Danger Level change nothing. A kill with no XP (or in Creative) counts nothing.
+- **Which weapon:** the one that made the kill (held, shot, Wither wound or weapon copy). The count goes on that weapon in the inventory. If it left the inventory, nothing counts.
+- **Small decision:** axes are tools. Their Mastery counts logs only, never kills.
+- **Shown like tools:** no tooltip line (D41-34). The Loadout menu shows the Capacity with Mastery added.
 
 ## Alfred's notes (source, 2026-12-20)
 

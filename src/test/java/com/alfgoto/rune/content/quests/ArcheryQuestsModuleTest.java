@@ -87,7 +87,7 @@ class ArcheryQuestsModuleTest {
 
     private JobActionEvent kill(EntityType mob, double distance, ItemStack weapon, boolean full) {
         return JobActionEvent.kill(
-                player, CombatJobsModule.ARCHERY, 4, new Location(world, distance, 64, 0), weapon, mob, full);
+                player, CombatJobsModule.ARCHERY, 4, new Location(world, distance, 64, 0), weapon, mob, full, 1);
     }
 
     private QuestType type(String id) {

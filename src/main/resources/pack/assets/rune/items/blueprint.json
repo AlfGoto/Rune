@@ -40,6 +40,13 @@
         }
       },
       {
+        "when": "kingsblade",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/kingsblade"
+        }
+      },
+      {
         "when": "skypiercer",
         "model": {
           "type": "minecraft:model",
