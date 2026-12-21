@@ -44,6 +44,7 @@
   "rune.trait.reapers_hoe": "Up to {speed}% faster over {blocks} crops/hoe blocks",
   "rune.trait.harvest_moon": "Harvests crops within {radius} blocks, {cooldown} s cooldown",
   "rune.trait.verdant_heart": "Crops within {radius} blocks grow a stage every {seconds} s",
+  "rune.trait.oblivion": "Withers: {percent}% over {seconds} s. Hits for {health}% of max health",
   "rune.trait.eden": "Harvests crops in {radius} blocks ({cooldown} s), grows in {aura} blocks",
   "rune.trait.sirocco_shovel": "Up to {speed}% faster over {blocks} blocks in a row",
   "rune.trait.tempest_axe": "Fells up to {blocks} blocks, {extra}% more durability use",

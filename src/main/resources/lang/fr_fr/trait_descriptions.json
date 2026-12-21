@@ -44,6 +44,7 @@
   "rune.trait.reapers_hoe": "Jusqu'à {speed} % plus vite sur {blocks} cultures/blocs de houe",
   "rune.trait.harvest_moon": "Récolte à {radius} blocs, recharge {cooldown} s",
   "rune.trait.verdant_heart": "Cultures à {radius} blocs : +1 stade toutes les {seconds} s",
+  "rune.trait.oblivion": "Flétrit : {percent} % sur {seconds} s. Inflige {health} % de la vie max",
   "rune.trait.eden": "Récolte à {radius} blocs ({cooldown} s), pousse à {aura} blocs",
   "rune.trait.sirocco_shovel": "Jusqu'à {speed} % plus vite sur {blocks} blocs d'affilée",
   "rune.trait.tempest_axe": "Abat jusqu'à {blocks} blocs, {extra} % d'usure en plus",
