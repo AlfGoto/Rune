@@ -53,6 +53,11 @@ public final class WeaponCopies {
         return hitting != null;
     }
 
+    /** The copy hitting right now (its effect sources, not the player's held item), or null. */
+    public WeaponCopy hittingCopy() {
+        return hitting;
+    }
+
     /** The weapon of the copy hitting right now (a kill inside {@link #hit} is a kill by this weapon), or null. */
     public ItemStack hittingWeapon() {
         return hitting == null ? null : hitting.weapon();

@@ -26,7 +26,8 @@ public final class TestWeaponsModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         ItemRegistry items = ctx.get(ItemRegistry.class);
-        items.register(RuneItem.tool("test_sword", Rarity.COMMON, ToolKind.SWORD, "test_sword", new ToolSpec(0, null, null, null, 6, null)));
+        // 2 slots and Capacity 11: room for Turret rank 1 (3) + Wither (8) when testing them together.
+        items.register(RuneItem.tool("test_sword", Rarity.COMMON, ToolKind.SWORD, "test_sword", new ToolSpec(0, null, null, 2, 11, null)));
         // Capacity 12: holds Flying Sword at every Rank (8 to 12).
         items.register(RuneItem.tool("test_sword_big", Rarity.COMMON, ToolKind.SWORD, "test_sword", new ToolSpec(0, null, null, null, 12, null)));
         items.register(RuneItem.tool("test_dagger", Rarity.COMMON, ToolKind.DAGGER, "test_dagger", ToolSpec.DEFAULT));

@@ -46,4 +46,18 @@ class WeaponCopyTest {
     void aFastWeaponCanHitTwiceInOneTick() {
         assertEquals(2, WeaponCopy.advance(0, 40).actions());
     }
+
+    @Test
+    void theCopyKeepsItsOwnEffectsWhateverThePlayerHoldsNow() {
+        // The copy reads only its own sources (Wither included), never the held item.
+        var copy = copy(6, 1.6, new Stacking.Source("wither", 30));
+        assertEquals(30, Stacking.total("wither", copy.sources()), 1e-9);
+        assertEquals(0, Stacking.total("wither", List.of()), 1e-9);
+    }
+
+    @Test
+    void noCopyIsHittingOutsideAHit() {
+        assertEquals(null, new WeaponCopies(null, null).hittingCopy());
+        assertEquals(false, new WeaponCopies(null, null).isCopyHit());
+    }
 }
