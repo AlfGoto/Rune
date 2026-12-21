@@ -3,13 +3,14 @@ package com.alfgoto.rune.content.items;
 import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.weapons.CopyShotEvent;
 import com.alfgoto.rune.gameplay.zap.ZapTargets;
 import java.util.Comparator;
 import java.util.List;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Allay;
@@ -42,6 +43,7 @@ final class PhoenixBurstListener implements Listener {
 
     private final NamespacedKey markKey;
     private final ActiveEffects effects;
+    private final ItemRegistry items;
     private final double radius;
     private final int burnTicks;
     private final Plugin plugin;
@@ -49,11 +51,12 @@ final class PhoenixBurstListener implements Listener {
     private final int ringInterval;
     private final int emberInterval;
 
-    PhoenixBurstListener(Plugin plugin, ActiveEffects effects, double radius, int burnTicks, int rings,
-            int ringInterval, int emberInterval) {
+    PhoenixBurstListener(Plugin plugin, ActiveEffects effects, ItemRegistry items, double radius, int burnTicks,
+            int rings, int ringInterval, int emberInterval) {
         this.plugin = plugin;
         this.markKey = new NamespacedKey(plugin, "phoenix_arrow");
         this.effects = effects;
+        this.items = items;
         this.radius = radius;
         this.burnTicks = burnTicks;
         this.rings = Math.max(1, rings);
@@ -83,7 +86,11 @@ final class PhoenixBurstListener implements Listener {
             return;
         }
         // A beam bursts only for a wand (Sunfire): a bow with the Laser Rune shoots no arrow, so no burst.
-        if (event.copy().weapon().getType() == Material.BOW) {
+        boolean wand = items.of(event.copy().weapon())
+                .flatMap(items::toolStats)
+                .filter(stats -> stats.kind() == ToolKind.WAND)
+                .isPresent();
+        if (!wand) {
             return;
         }
         List<Location> hits = event.hits().stream().map(Mob::getLocation).toList();

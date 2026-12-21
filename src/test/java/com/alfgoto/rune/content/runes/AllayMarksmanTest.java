@@ -130,12 +130,16 @@ class AllayMarksmanTest {
     }
 
     @Test
-    void aReadyShotWaitsForAMob() {
+    void aReadyShotWaitsForAMobAndLooksAgainEveryFiveTicks() {
         var clock = new AllayMarksmanModule.Clock();
-        for (int tick = 0; tick < 50; tick++) {
-            assertTrue(clock.tick(1.0));
-            clock.hold();
+        List<Integer> looks = new ArrayList<>();
+        for (int tick = 0; tick < 20; tick++) {
+            if (clock.tick(1.0)) {
+                looks.add(tick);
+                clock.hold();
+            }
         }
+        assertEquals(List.of(0, 5, 10, 15), looks);
     }
 
     @Test

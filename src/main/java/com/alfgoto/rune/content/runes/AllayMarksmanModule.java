@@ -71,6 +71,9 @@ public final class AllayMarksmanModule implements RuneModule {
     /** Gravity of an arrow, in blocks per tick per tick. */
     private static final double ARROW_GRAVITY = 0.05;
 
+    /** After a miss, ticks before a ready copy looks for a mob again (an entity scan is not free). */
+    private static final int RETRY_TICKS = 5;
+
     private final Map<UUID, Clock> clocks = new HashMap<>();
 
     /**
@@ -84,9 +87,14 @@ public final class AllayMarksmanModule implements RuneModule {
         private double charge = 1;
         private int bolts;
         private int wait;
+        private int retry;
 
         /** One tick. True when a shot is due now; then call {@link #fired} or {@link #hold}. */
         boolean tick(double perSecond) {
+            if (retry > 0) {
+                retry--;
+                return false;
+            }
             if (bolts > 0) {
                 wait = Math.max(0, wait - 1);
                 return wait == 0;
@@ -96,11 +104,12 @@ public final class AllayMarksmanModule implements RuneModule {
             return step.actions() > 0;
         }
 
-        /** The due shot could not happen (no mob): it stays ready. */
+        /** The due shot could not happen (no mob): it stays ready and is due again {@link #RETRY_TICKS} later. */
         void hold() {
             if (bolts == 0) {
                 charge = 1;
             }
+            retry = RETRY_TICKS - 1;
         }
 
         /** The due shot happened: {@code boltsPerReload} shots come from one full draw, {@code gap} ticks apart. */
