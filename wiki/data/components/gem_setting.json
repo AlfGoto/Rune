@@ -54,6 +54,10 @@
       "name": "Gourd Cleaver"
     },
     {
+      "id": "longbow",
+      "name": "Longbow"
+    },
+    {
       "id": "panners_shovel",
       "name": "Panner's Shovel"
     },
@@ -64,6 +68,14 @@
     {
       "id": "redstone_pickaxe",
       "name": "Redstone Pickaxe"
+    },
+    {
+      "id": "repeater",
+      "name": "Repeater"
+    },
+    {
+      "id": "scoped_bow",
+      "name": "Scoped Bow"
     },
     {
       "id": "sirocco_shovel",

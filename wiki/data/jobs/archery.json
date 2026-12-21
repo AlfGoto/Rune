@@ -957,12 +957,42 @@
       ]
     },
     {
+      "level": 11,
+      "unlocks": [
+        {
+          "id": "longbow",
+          "kind": "recipe",
+          "name": "Longbow"
+        }
+      ]
+    },
+    {
       "level": 12,
       "unlocks": [
         {
           "id": "arcane_wand",
           "kind": "recipe",
           "name": "Arcane Wand"
+        }
+      ]
+    },
+    {
+      "level": 13,
+      "unlocks": [
+        {
+          "id": "repeater",
+          "kind": "recipe",
+          "name": "Repeater"
+        }
+      ]
+    },
+    {
+      "level": 14,
+      "unlocks": [
+        {
+          "id": "scoped_bow",
+          "kind": "recipe",
+          "name": "Scoped Bow"
         }
       ]
     },
