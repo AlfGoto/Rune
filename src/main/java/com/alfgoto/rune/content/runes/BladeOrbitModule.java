@@ -65,19 +65,21 @@ public final class BladeOrbitModule implements RuneModule {
                 .require("radius", "height", "degrees-per-tick", "hit-radius", "hit-interval-seconds", "scale")
                 .register()
                 .isPresent();
-        if (!registered) {
-            return;
-        }
+        // Always provided: the sword turret and the Allay Squire need the service even when the Rune is off
+        // (no copy then carries Blade Orbit, so nothing is built; the fallbacks below are never used).
         var settings = new BladeOrbits.Settings(
-                radiusConfig.getAsDouble(),
-                heightConfig.getAsDouble(),
-                speedConfig.getAsDouble(),
-                hitRadiusConfig.getAsDouble(),
-                Math.max(1, (int) Math.round(intervalConfig.getAsDouble() * 20)),
-                (float) scaleConfig.getAsDouble());
+                radiusConfig.orElse(1.0),
+                heightConfig.orElse(1.0),
+                speedConfig.orElse(10.0),
+                hitRadiusConfig.orElse(1.0),
+                Math.max(1, (int) Math.round(intervalConfig.orElse(0.5) * 20)),
+                (float) scaleConfig.orElse(1.0));
         this.copies = ctx.get(WeaponCopies.class);
         BladeOrbits shared = ctx.provide(BladeOrbits.class, new BladeOrbits(copies, settings));
         this.orbits = shared;
+        if (!registered) {
+            return;
+        }
         ctx.listen(new Ender(shared));
         ctx.get(Heartbeat.class).every(1, (player, effects) -> {
             int count = (int) Math.min(MAX_RANK, Stacking.total(ID, effects.tool(player)));
