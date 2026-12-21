@@ -370,6 +370,14 @@ traits:
   shadow_dagger:
     backstab_percent: 100
     behind_angle: 60
+  # Obsidian Blade: unbreaking_percent = % less durability use, attack_speed_penalty = % SLOWER attacks
+  obsidian_blade:
+    unbreaking_percent: 95
+    attack_speed_penalty: 20
+  # Phantom Dagger: seconds = invisible after a kill, radius = blocks in which mobs drop the player as a target
+  phantom_dagger:
+    seconds: 3
+    radius: 32
   # Archery weapons (docs/jobs/combat-archery.md). Built-in Infinity (infinity_percent) adds to the Infinity Rune.
   # Hunter's Bow: damage_percent = built-in +% damage
   hunters_bow:

@@ -1,0 +1,60 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "obsidian_blade",
+  "job": "combat",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Obsidian Blade",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "tempered_blade",
+        "name": "Tempered Blade",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "AWA",
+      "D D"
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "sword",
+  "trait": {
+    "description": "95% less durability use, -20% Attack Speed",
+    "id": "obsidian_blade",
+    "name": "Obsidian blade"
+  },
+  "unlock": {
+    "job": "combat",
+    "level": 18,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "tempered_blade",
+      "name": "Tempered Blade"
+    }
+  ],
+  "upgradesInto": []
+}

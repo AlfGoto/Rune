@@ -47,8 +47,16 @@
       "name": "Heartwood Axe"
     },
     {
+      "id": "obsidian_blade",
+      "name": "Obsidian Blade"
+    },
+    {
       "id": "obsidian_pickaxe",
       "name": "Obsidian Pickaxe"
+    },
+    {
+      "id": "phantom_dagger",
+      "name": "Phantom Dagger"
     },
     {
       "id": "sappers_shovel",

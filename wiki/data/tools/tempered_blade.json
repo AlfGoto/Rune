@@ -56,5 +56,10 @@
       "name": "Ironbound Sword"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "obsidian_blade",
+      "name": "Obsidian Blade"
+    }
+  ]
 }
