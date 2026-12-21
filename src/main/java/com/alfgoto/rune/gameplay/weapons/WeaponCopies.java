@@ -30,10 +30,15 @@ public final class WeaponCopies {
 
     /** A copy of {@code tool} (the weapon in the main hand of {@code player}), or empty when it is not a Rune weapon. */
     public Optional<WeaponCopy> copyOf(Player player, ItemStack tool) {
+        return copyOf(tool, effects.tool(player));
+    }
+
+    /** A copy of {@code tool} with the given effect sources (a weapon elsewhere in the hotbar, not in the hand). */
+    public Optional<WeaponCopy> copyOf(ItemStack tool, java.util.List<com.alfgoto.rune.gameplay.effects.Stacking.Source> sources) {
         return items.of(tool).flatMap(items::toolStats).filter(stats -> stats.damage() > 0).map(stats -> {
             ItemStack single = tool.clone();
             single.setAmount(1);
-            return new WeaponCopy(single, isSwordLike(stats), stats.damage(), stats.attackSpeed(), effects.tool(player));
+            return new WeaponCopy(single, isSwordLike(stats), stats.damage(), stats.attackSpeed(), sources);
         });
     }
 

@@ -6,7 +6,6 @@ import com.alfgoto.rune.gameplay.allay.AllayModule;
 import com.alfgoto.rune.gameplay.allay.AllayService;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
-import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
@@ -33,7 +32,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 
 /**
  * Allay Squire (docs/jobs/combat-archery.md, Q10/Q32/Q45): Epic Allay Rune, no Rank, sword-like weapons. While the
- * player holds the weapon, the Allay flies to the hostile mob <b>nearest to the player</b> and hits it with a
+ * weapon is in the hotbar or offhand (held or not), the Allay flies to the hostile mob <b>nearest to the player</b> and hits it with a
  * {@link WeaponCopy} of the weapon (damage and every effect). It has <b>its own copy of the attack cooldown</b>
  * ({@link WeaponCopy#advance}): it hits whenever its bar is full, whatever the player does. A full bar waits (stays
  * ready) while the Allay is away or no mob is near. Numbers: config {@code runes.allay_squire}.
@@ -75,11 +74,13 @@ public final class AllaySquireModule implements RuneModule {
             }
         });
         ctx.get(Heartbeat.class).every(1, (player, sources) -> {
-            if (Stacking.total(ID, effects.tool(player)) <= 0 || allay.allayOf(player).isEmpty()) {
+            var tool = allay.allayOf(player).isEmpty() ? java.util.Optional.<ActiveEffects.HotbarTool>empty()
+                    : effects.allayTool(player, ID);
+            if (tool.isEmpty()) {
                 charges.remove(player.getUniqueId());
                 return;
             }
-            copies.copyOf(player, player.getInventory().getItemInMainHand())
+            copies.copyOf(player.getInventory().getItem(tool.get().slot()), tool.get().sources())
                     .filter(WeaponCopy::swordLike)
                     .ifPresent(copy -> tick(player, copy, range, allay, copies));
         });
