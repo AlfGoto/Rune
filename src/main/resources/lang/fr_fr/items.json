@@ -171,5 +171,7 @@
   "rune.item.iron_crossbow": "Arbalète en fer",
   "rune.item.longbow": "Arc long",
   "rune.item.repeater": "Arbalète à répétition",
-  "rune.item.scoped_bow": "Arc à lunette"
+  "rune.item.scoped_bow": "Arc à lunette",
+  "rune.item.siege_crossbow": "Arbalète de siège",
+  "rune.item.storm_bow": "Arc de la tempête"
 }

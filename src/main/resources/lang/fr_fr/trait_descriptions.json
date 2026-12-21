@@ -86,5 +86,7 @@
   "rune.trait.iron_crossbow": "{durability} de durabilité",
   "rune.trait.longbow": "+{damage}% dégâts · flèches +{arrow_speed}% · {speed}% vit. d'attaque",
   "rune.trait.repeater": "Un rechargement charge {bolts} carreaux, un par clic",
-  "rune.trait.scoped_bow": "Zoom en visant · le monstre visé brille ({range} blocs)"
+  "rune.trait.scoped_bow": "Zoom en visant · le monstre visé brille ({range} blocs)",
+  "rune.trait.siege_crossbow": "Les carreaux traversent tous les monstres alignés",
+  "rune.trait.storm_bow": "{chance}% de foudre à l'impact · {infinity}% d'Infinité"
 }

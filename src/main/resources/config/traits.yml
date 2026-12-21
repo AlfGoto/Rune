@@ -395,3 +395,13 @@ traits:
   scoped_bow:
     range: 64
     zoom_slow_percent: 60
+  # Siege Crossbow: pierce = mobs a bolt goes through (127 is the most the game accepts: every mob in line)
+  siege_crossbow:
+    pierce: 127
+  # Storm Bow: chance_percent = % of arrows that call lightning where they land. The strike deals lightning_damage HP to
+  # the mob hit and to hostile mobs within radius blocks.
+  storm_bow:
+    chance_percent: 15
+    radius: 2
+    lightning_damage: 6
+    infinity_percent: 70

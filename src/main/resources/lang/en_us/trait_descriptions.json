@@ -86,5 +86,7 @@
   "rune.trait.iron_crossbow": "{durability} durability",
   "rune.trait.longbow": "+{damage}% damage · arrows +{arrow_speed}% · {speed}% Attack Speed",
   "rune.trait.repeater": "One reload loads {bolts} bolts, one per click",
-  "rune.trait.scoped_bow": "Zoom while drawing · aimed mob glows ({range} blocks)"
+  "rune.trait.scoped_bow": "Zoom while drawing · aimed mob glows ({range} blocks)",
+  "rune.trait.siege_crossbow": "Bolts pierce every mob in line",
+  "rune.trait.storm_bow": "{chance}% lightning where arrows land · {infinity}% Infinity"
 }

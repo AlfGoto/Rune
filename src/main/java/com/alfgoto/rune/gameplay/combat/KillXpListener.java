@@ -182,8 +182,13 @@ public final class KillXpListener implements Listener {
             }
             return Optional.of(bow != null ? bow : held);
         }
-        if (damager.equals(killer) && isLaser(hit, killer) && !held.getType().isAir()) {
-            return Optional.of(held);
+        if (damager.equals(killer) && isLaser(hit, killer)) {
+            // A copy's arrow-type damage (the lightning of a turret's Storm Bow) counts even with an empty hand.
+            ItemStack copy = copyWeapon.get();
+            ItemStack used = copy != null ? copy : held;
+            if (!used.getType().isAir()) {
+                return Optional.of(used);
+            }
         }
         if (damager.equals(killer)) {
             ItemStack copy = copyWeapon.get();

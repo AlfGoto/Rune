@@ -59,6 +59,14 @@
       "name": "Scythe"
     },
     {
+      "id": "siege_crossbow",
+      "name": "Siege Crossbow"
+    },
+    {
+      "id": "storm_bow",
+      "name": "Storm Bow"
+    },
+    {
       "id": "tempest_axe",
       "name": "Tempest Axe"
     },
