@@ -24,11 +24,13 @@ public final class HomingModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        double cone = ctx.config().runeNumber(Homing.EFFECT, "cone-degrees").orElseThrow();
-        double range = ctx.config().runeNumber(Homing.EFFECT, "range").orElseThrow();
         double turn = ctx.config().runeNumber(Homing.EFFECT, "turn-degrees-per-tick").orElseThrow();
         listener = new HomingListener(
-                ctx.plugin(), ctx.get(ItemRegistry.class), ctx.get(ActiveEffects.class), cone, range, turn);
+                ctx.plugin(),
+                ctx.get(ItemRegistry.class),
+                ctx.get(ActiveEffects.class),
+                ctx.get(HomingTargets.class),
+                turn);
         ctx.listen(listener);
         ctx.provide(HomingListener.class, listener);
         ctx.get(Heartbeat.class).every(1, (player, active) -> listener.tick(player));

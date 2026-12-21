@@ -23,8 +23,11 @@ import com.alfgoto.rune.gameplay.weapons.WeaponStats;
 import com.alfgoto.rune.gameplay.weapons.WeaponsModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
@@ -149,9 +152,11 @@ public final class LaserRuneModule implements RuneModule {
             double step = config.runeNumber(ID, "multishot-spread-degrees").getAsDouble();
             // Laser + Multishot (Q13): one nearly parallel beam per extra projectile, the base beam in the middle.
             int extra = Multishot.extra(effects.tool(player));
-            laser.fire(player, ID, range, damage);
+            // With Homing, each beam bends to its own mob.
+            List<LivingEntity> claimed = new ArrayList<>();
+            laser.fire(player, ID, range, damage, 0, claimed);
             for (int i = 0; i < extra; i++) {
-                laser.fire(player, ID, range, damage, Multishot.yawOffset(i, step));
+                laser.fire(player, ID, range, damage, Multishot.yawOffset(i, step), claimed);
             }
         }
     }

@@ -37,7 +37,12 @@ public final class WeaponsModule implements RuneModule {
         ctx.listen(attributes);
         ShotWeapon shots = ctx.provide(ShotWeapon.class, new ShotWeapon(ctx.plugin()));
         ActiveEffects effects = ctx.get(ActiveEffects.class);
-        ctx.provide(LaserShot.class, new LaserShot());
+        HomingTargets homing = ctx.provide(
+                HomingTargets.class,
+                new HomingTargets(
+                        ctx.config().runeNumber(Homing.EFFECT, "cone-degrees").orElseThrow(),
+                        ctx.config().runeNumber(Homing.EFFECT, "range").orElseThrow()));
+        ctx.provide(LaserShot.class, new LaserShot(effects, homing));
         ctx.listen(new BowShotListener(items, shots, effects));
         WeaponCopies copies = ctx.provide(WeaponCopies.class, new WeaponCopies(items, effects));
         ctx.get(BrokenToolListener.class).ignoreAttackWhen(copies::isCopyHit);
