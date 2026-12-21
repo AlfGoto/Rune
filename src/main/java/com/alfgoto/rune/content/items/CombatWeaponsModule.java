@@ -58,7 +58,7 @@ public final class CombatWeaponsModule implements RuneModule {
 
         // A dagger shares the sword's base material; the Flint Knife has no Trait (its move speed is
         // gameplay.weapons.DaggerSpeed). No texture yet (daggers are batch 2): it uses the vanilla placeholder model of test_dagger.
-        items.register(RuneItem.tool("flint_knife", Rarity.COMMON, ToolKind.DAGGER, "test_dagger", ToolSpec.DEFAULT));
+        items.register(RuneItem.tool("flint_knife", Rarity.COMMON, ToolKind.DAGGER, "flint_knife", ToolSpec.DEFAULT));
 
         recipes(ctx);
     }
