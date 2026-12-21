@@ -3,6 +3,6 @@
   "textures": {
     "layer0": "rune:item/rune/base/rare",
     "layer1": "rune:item/rune/logo/infinity",
-    "layer2": "rune:item/rune/rank/4"
+    "layer2": "rune:item/rune/rank/4_max"
   }
 }
