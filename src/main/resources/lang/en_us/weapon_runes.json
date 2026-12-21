@@ -10,7 +10,7 @@
   "rune.item.laser": "Rune of Laser",
   "rune.item.laser.desc": "Beam through mobs, {range} blocks. {delay} s delay",
   "rune.item.turret": "Turret",
-  "rune.item.turret.desc": "Weapon copy hits nearby, {duration} s. Recharge {recharge} s",
+  "rune.item.turret.desc": "Weapon copy attacks nearby, {duration} s. Recharge {recharge} s",
   "rune.item.blade_orbit": "Blade Orbit",
   "rune.item.blade_orbit.desc": "{value} sword(s) circle you and hit nearby mobs"
 }
