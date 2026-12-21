@@ -22,7 +22,7 @@ final class BlazeListener implements Listener {
         this.effects = effects;
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void onHit(EntityDamageByEntityEvent event) {
         if (event.getCause() != DamageCause.ENTITY_ATTACK
                 || !(event.getDamager() instanceof Player player)
