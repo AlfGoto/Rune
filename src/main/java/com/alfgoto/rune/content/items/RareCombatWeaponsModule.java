@@ -18,6 +18,8 @@ import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.traits.TraitsModule;
 import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
+import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
+import com.alfgoto.rune.gameplay.weapons.WeaponDamage;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.List;
@@ -59,16 +61,16 @@ public final class RareCombatWeaponsModule implements RuneModule {
                 ToolSpec.DEFAULT
                         .withTrait("blaze_sword", 0, TraitBinding.always(BlazeListener.BURN_SECONDS, seconds))
                         .described("seconds", seconds)));
-        ctx.listen(new BlazeListener(effects));
+        ctx.listen(new BlazeListener(effects, ctx.get(WeaponCopies.class)));
 
         // Shadow Dagger: BackstabListener multiplies the hit from behind.
         double extra = cfg.traitNumber("shadow_dagger", "backstab_percent");
         double angle = cfg.traitNumber("shadow_dagger", "behind_angle");
         items.register(RuneItem.tool("shadow_dagger", Rarity.RARE, ToolKind.DAGGER, "shadow_dagger",
                 ToolSpec.DEFAULT
-                        .withTrait("shadow_dagger", 0, TraitBinding.always(BackstabListener.BACKSTAB, extra))
+                        .withTrait("shadow_dagger", 0, TraitBinding.always(WeaponDamage.BACKSTAB, extra))
                         .described("multiplier", 1 + extra / 100.0)));
-        ctx.listen(new BackstabListener(effects, angle));
+        // WeaponDamageListener applies backstab as a type-specific damage % (copy hits are skipped).
 
         recipes(ctx);
     }
