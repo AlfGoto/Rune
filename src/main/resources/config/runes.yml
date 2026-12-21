@@ -221,6 +221,13 @@ runes:
     radius: 3
     recharge: 20
     place-range: 6
+    # The ring that shows the reach: ring-particles dust particles at radius, drawn every ring-interval-ticks.
+    # Colour (0-255): a warm steel red, like the sword / Combat palette.
+    ring-particles: 12
+    ring-interval-ticks: 10
+    ring-red: 200
+    ring-green: 70
+    ring-blue: 60
   # Smite (sword-like only): +20% damage per Rank against undead, no Max Rank. Multiplies with Damage.
   smite:
     base: 20

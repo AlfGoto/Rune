@@ -15,14 +15,14 @@ public final class WitherModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ActiveEffectsModule.class);
+        return Set.of(ActiveEffectsModule.class, WeaponsModule.class);
     }
 
     @Override
     public void enable(RuneContext ctx) {
         withering = ctx.provide(Withering.class, new Withering(ctx.plugin()));
         int seconds = (int) ctx.config().runeNumber(Withering.WITHER, "seconds").orElseThrow();
-        ctx.listen(new WitherListener(withering, ctx.get(ActiveEffects.class), seconds));
+        ctx.listen(new WitherListener(withering, ctx.get(ActiveEffects.class), ctx.get(WeaponCopies.class), seconds));
     }
 
     @Override
