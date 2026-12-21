@@ -1,6 +1,6 @@
 # Combat and Archery — design (grilling with Alfred, 2026-12-20)
 
-Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP"), the sword-like Turret and the shared weapon copy, the 4 craftable wands.** Build map: "Map: Combat & Archery".
+Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP"), the sword-like Turret and the shared weapon copy, the 4 craftable wands, the Combat Relics Wither Blade and Warden's Fang.** Build map: "Map: Combat & Archery".
 
 ## Weapon families
 
@@ -60,7 +60,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
   - **Durability (small decision):** each shot costs 1 durability; the last shot leaves the wand Broken (0), and a Broken wand does not fire.
   - **Laser kills give Archery XP:** `KillXpListener` sees a laser hit (arrow damage type, caused by the player) and credits the held weapon (wand or bow), same for the Laser Rune.
   - Bow-like Runes that only act on arrows (e.g. Multishot) fit a wand and do nothing there.
-  - Not built yet: Starfall Wand (Blueprint), Ghast Wand (Relic), Multishot / Q13 on a wand.
+  - Not built yet: Starfall Wand (Blueprint), Multishot / Q13 on a wand.
 - **Laser colour:** the Rarity colour of the tooltip. The Laser Rune is Epic → **light purple**. Wands use the colour of their own Rarity.
 - **Q22. The Laser Rune does nothing on a wand** (allowed, useless).
 - **Multishot** ***(built)*** (bow-like, Rare, Alfred's notes). Rank = extra projectiles **+1 / +2 / +3…, no Max Rank**. The shots go roughly the same way as the base one.
@@ -159,9 +159,9 @@ No Combat axes (the Woodcutting axes are the axes).
 | 18 | Obsidian Blade | Epic | 8 · 1.28 | Unbreaking 95% · −20% Attack Speed | Tempered Blade + 2 Abyssal Plates + 2 diamond blocks |
 | 20 | Phantom Dagger | Epic | 3.6 · 3.2 | Invisible 3 s after a kill (mobs lose track) | Shadow Dagger + 2 phantom membranes + Abyssal Plate + 2 diamond blocks |
 | Blueprint | Kingsblade | Legendary | 8 · 1.84 | Unbreaking 95% (no slowness) + 15% Attack Speed · ×1.5 damage against mobs under 30% health | Obsidian Blade + Legendary Core + 2 beacons + 2 netherite blocks |
-| Relic | Wither Blade | Legendary | 8 · 1.6 | Wither II 3 s on hit (the vanilla effect) | — |
-| Relic | Warden's Fang (dagger) | Legendary | 3.6 · 3.2 | +5% of the mob's max health per hit | — |
-| Fused | Oblivion | Legendary | 8 · 1.6 | Wither II on hit + 5% of max health per hit | Wither Blade + Warden's Fang + 2 Legendary Cores + netherite blocks + beacons |
+| Relic | Wither Blade | Legendary | 8 · 1.6 | Each hit withers like the Wither Rune: 50% of its damage again over 10 s (stacks) | — |
+| Relic | Warden's Fang (dagger) | Legendary | 3.6 · 3.2 | +5% of the mob's max health per full hit | — |
+| Fused | Oblivion | Legendary | 8 · 1.6 | Wither Rune's wither on hit + 5% of max health per full hit | Wither Blade + Warden's Fang + 2 Legendary Cores + netherite blocks + beacons |
 
 ## Archery weapons
 | Lvl | Weapon | Rarity | Damage · Attack Speed | Effect | Recipe idea |
@@ -181,14 +181,20 @@ No Combat axes (the Woodcutting axes are the axes).
 | Blueprint | Skypiercer | Legendary | 12.5 · 1.15 | Longbow +25% and fast arrows (no slowness) + Recurve +15% + Storm 15% lightning · arrows never fall | Storm Bow + Legendary Core + 2 beacons + 2 netherite blocks |
 | Blueprint | Starfall Wand | Legendary | 8 · 2.0 | Laser, gold, range 200 | Archmage Wand + Legendary Core + 2 beacons + 2 netherite blocks |
 | Relic | Phoenix Bow | Legendary | 10 · 1.0 | Fire burst on landing: mobs within 3 blocks burn 4 s, no block damage | — |
-| Relic | Ghast Wand | Legendary | 8 · 1.5 | Laser, range 100; every 3rd shot also a ghast fireball, no block damage | — |
+| Relic | Ghast Wand | Legendary | 8 · 2.0 | Laser, range 100; every 3rd shot also a ghast fireball, no block damage | — |
 | Fused | Sunfire | Legendary | 10 · 1.5 | Phoenix burst + Ghast fireball every 3rd shot | Phoenix Bow + Ghast Wand + 2 Legendary Cores + netherite blocks + beacons |
 
 Exact recipe grids are small decisions at build time.
 
+**Built (Combat Relics: Wither Blade, Warden's Fang):** `content.items.CombatRelicsModule` + `CombatRelicsListener` (Warden's Fang only). Legendary, no recipe, base stats from the Legendary sword (8 · 1.6) and dagger (3.6 · 3.2). Numbers in `config/traits.yml` (`wither_blade`, `wardens_fang`).
+- **Wither Blade:** the Trait is the effect `wither` (`percent` 50, seconds from `runes.wither.seconds`): `WitherListener` and `Withering` do the rest, so it is the Wither Rune's wither (not the vanilla effect), on melee and arrows, and stacks with an installed Wither Rune. Particles: dark smoke + rare soul (`RelicLooks.WITHER_BLADE`).
+- **Warden's Fang:** a melee hit on a mob deals extra damage of 5% of its max health (`max_health_percent`). Small decisions: added after the damage % Runes at HIGHEST priority, so Storm and Gale never multiply it, scaled by the attack cooldown (spam clicks give nothing), except weapon copy hits (Turret, Blade Orbit) which always get full strength (`WeaponCopies.isCopyHit()`, the copy's own Attack Speed limits it), mobs only (never players). Particles: the Warden Pickaxe's sculk soul + rare sculk pop (`RelicLooks.WARDENS_FANG`). The Trait text says "Each full hit deals…" (EN, FR "Chaque coup plein inflige…", wiki) because of the cooldown scaling.
+- Item definitions use a vanilla netherite sword model until the Relic textures are drawn (batch 2).
+- Not built yet: the fused Oblivion (needs the recipe), Phoenix Bow and Ghast Wand.
+
 ## Blueprint and Relic sources
 - **No Blueprint from Job Levels** (issue #797). Chosen by Claude (small, can be tuned): **Kingsblade** = Trial Chambers ominous vault (1.5%, Combat 20); **Skypiercer** = Pillager Outpost chests (3%, Archery 20); **Starfall Wand** = Legendary-tier Archery Quest (2%, Archery 20).
-- **Relics** (Job Level 25 gate, like every Relic): Wither Blade = Nether Fortress chests (1%); Warden's Fang = Ancient City chests (1%); Phoenix Bow = Bastion chests (1%); Ghast Wand = Nether Fortress chests (1%); each also from Legendary-tier Quests of its Job (2%).
+- **Relics** (Job Level 25 gate, like every Relic; Wither Blade and Warden's Fang are **built** in `config/blueprints.yml`: chests `chests/nether_bridge` and `chests/ancient_city` at 1%, `rune:quests/combat` at 2%): Wither Blade = Nether Fortress chests (1%); Warden's Fang = Ancient City chests (1%); Phoenix Bow = Bastion chests (1%); Ghast Wand = Nether Fortress chests (1%); each also from Legendary-tier Quests of its Job (2%).
 
 ## Textures (art direction: `../art-direction.md`, "Combat & Archery")
 Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos); export with `python3 tools/texture-gen/export_all.py weapons`. Validated by Alfred on the Design canvas "Rune textures — Combat & Archery" (https://claude.ai/artifact/GGPMHV82CUBN26T9q8WW5S), 2026-12-20.
@@ -202,11 +208,12 @@ Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos)
 **Done (batch 2, design ticket #822, validated on the canvas board "Daggers and Relics", 2026-12-21)**
 - Daggers (`minecraft:item/handheld`): `flint_knife`, `fang_dagger`, `shadow_dagger`, `phantom_dagger`. The Flint Knife item uses its texture (it used the `test_dagger` placeholder).
 - Combat Relics: `wither_blade`, `wardens_fang`, Fused `oblivion`. Each is animated (6-frame strip + `.png.mcmeta`, frametime 5), like every Relic.
-- The PNGs are copied from the canvas as validated. Their generator is not in `tools/texture-gen/` yet: redraw them there before changing them.
+- Archery Relics: `phoenix_bow` (+ `_pulling_0..2`, red-orange feather limbs, flame edge and string) and the `ghast_wand` animation, added with #838.
+- The dagger and Combat Relic PNGs are copied from the canvas as validated. Their generator is not in `tools/texture-gen/` yet: redraw them there before changing them.
 
 **Still to draw (same canvas)**
 - Crossbows (Iron Crossbow → Siege Crossbow, with pulling / loaded frames).
-- Archery Relics: Phoenix Bow (Ghast Wand and Sunfire are done with the wands).
+- Sunfire's animation (its still is done with the wands).
 - Job icons (sword, bow) and the Blueprints of Kingsblade, Skypiercer, Starfall Wand.
 
 ## XP (Claude's starting values, tuned with time)
@@ -263,3 +270,17 @@ Bow
 - **Numbers:** `config/traits.yml` (`flint_sword`, `bone_sword`).
 - **Grids (small decision):** Flint Sword `F/F/S` (vertical), Bone Sword `B/B/S` with bone blocks, Flint Knife `F/S`.
 - **Textures:** Flint Sword and Bone Sword use their pack textures. The Flint Knife uses the vanilla placeholder model of `test_dagger` until the dagger textures (batch 2) are drawn.
+- **Built (2):** Ironbound Sword (Combat 5) and Fang Dagger (Combat 7), both Uncommon, in `CombatWeaponsModule`. Recipes are Upgrades (the Runes carry over).
+- **Ironbound Sword:** 500 durability, Capacity +2, no other Trait. Grid `II/WH`: 2 iron ingots, Flint Sword, Reinforced Handle.
+- **Fang Dagger:** 15% of melee hits wither: 25% of the hit over 10 s. `FangListener` calls the Wither service (`Withering`) with its own %, so it looks and stacks like the Wither Rune. Grid `EE/KH`: 2 spider eyes, Flint Knife, Reinforced Handle.
+- **Numbers:** `config/traits.yml` (`ironbound_sword`, `fang_dagger`).
+
+## Built: Archery Relics (Phoenix Bow, Ghast Wand)
+- **Built:** both Legendary, no recipe (`content.items.ArcheryRelicsModule`). Numbers: `config/traits.yml` (`phoenix_bow`, `ghast_wand`).
+- **Phoenix Bow:** an arrow shot from the main hand carries a mark. Where it lands (block or mob), every mob within **3 blocks** burns **4 s** (`PhoenixBurstListener`). No fire block is placed, so blocks never burn. Multishot copies carry the mark. Look (fire zone): a flame puff + sound (`phoenix_burst`), then **4 rings** (`ring_count`) grow to the full radius, **3 ticks** apart (`ring_interval_ticks`, about 0.5 s, `phoenix_ring`); while the mobs burn, a few embers rise **every 10 ticks** (`ember_interval_ticks`, `phoenix_embers`). Numbers in `traits.phoenix_bow`. Delayed steps use `runTaskLater` (a few per arrow, no repeating task).
+- **Ghast Wand:** a normal wand (`WandListener` fires the laser, range **100**). `GhastFireballListener` counts the laser shots per player; **every 3rd** also throws a ghast fireball (power 1, not incendiary). The explosion never breaks a block and never hurts the thrower.
+- **Loot (`config/blueprints.yml`):** Phoenix Bow = the 4 Bastion chests (1% each, Archery 25); Ghast Wand = Nether Fortress chests (`chests/nether_bridge`, 1%, Archery 25); both 2% from Legendary Archery Quests (`rune:quests/archery`).
+- **Relic particles:** `RelicLooks.PHOENIX_BOW` (embers, rare lava) and `GHAST_WAND` (soul fire, rare smoke).
+- **Textures:** Phoenix Bow and Ghast Wand use their pack textures, both animated like every Relic (6 frames, frametime 5). The Phoenix Bow idle texture and its 3 pulling frames are each animated (flames run along the bow); the Ghast Wand's tear glows and its tentacles sway. Validated by Alfred on the canvas board "Archery Relics", 2026-12-21. The PNGs are copied as validated; their generator is not in `tools/texture-gen/` yet.
+- **Stats:** from the Rarity tables (`tools.yml`), so the Ghast Wand shoots 2.0 per second (Legendary wand).
+- **Sunfire** (Fused) is not built.

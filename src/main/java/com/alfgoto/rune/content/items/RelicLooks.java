@@ -17,6 +17,12 @@ final class RelicLooks {
             RelicParticle.rare(Particle.SCULK_CHARGE, 3, 0.15).withData(0f);
 
     static final RelicParticle[] WARDEN_PICKAXE = {RelicParticle.of(Particle.SCULK_SOUL, 3), SCULK_POP};
+    /** Dark smoke and a rare soul. */
+    static final RelicParticle[] WITHER_BLADE = {
+        RelicParticle.of(Particle.LARGE_SMOKE, 3), RelicParticle.rare(Particle.SOUL, 3, 0.3)
+    };
+    /** The Warden Pickaxe's sculk soul and sculk pop. */
+    static final RelicParticle[] WARDENS_FANG = WARDEN_PICKAXE;
     static final RelicParticle[] VERDANT_HEART = {RelicParticle.of(Particle.HAPPY_VILLAGER, 2)};
     /** Gold sparks (wax on). */
     static final RelicParticle[] HARVEST_MOON = {RelicParticle.of(Particle.WAX_ON, 3)};
@@ -61,6 +67,16 @@ final class RelicLooks {
 
     /** Purple light pulled into the crack, and sand falling out of it. */
     static final RelicParticle[] RIFT = {RelicParticle.of(Particle.REVERSE_PORTAL, 3), SAND_DUST};
+
+    /** Embers rising and a rare drop of lava. */
+    static final RelicParticle[] PHOENIX_BOW = {
+        RelicParticle.of(Particle.SMALL_FLAME, 3), RelicParticle.rare(Particle.LAVA, 2, 0.3)
+    };
+
+    /** Soul fire sparks and a rare puff of smoke. */
+    static final RelicParticle[] GHAST_WAND = {
+        RelicParticle.of(Particle.SOUL_FIRE_FLAME, 3), RelicParticle.rare(Particle.LARGE_SMOKE, 2, 0.3)
+    };
 
     private RelicLooks() {}
 }

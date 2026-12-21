@@ -1,0 +1,43 @@
+{
+  "capacity": 18,
+  "category": "relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "ghast_wand",
+  "job": "archery",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Ghast Wand",
+  "rarity": "legendary",
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "wand",
+  "trait": {
+    "description": "Laser of 100 blocks, 1 shot in 3 is a fireball",
+    "id": "ghast_wand",
+    "name": "Ghast wand"
+  },
+  "unlock": {
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "archery",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/nether_bridge",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "archery",
+        "minJobLevel": 25,
+        "table": "rune:quests/archery",
+        "via": "quest"
+      }
+    ],
+    "type": "found"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}

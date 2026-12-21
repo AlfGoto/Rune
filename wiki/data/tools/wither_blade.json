@@ -1,0 +1,43 @@
+{
+  "capacity": 18,
+  "category": "relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "wither_blade",
+  "job": "combat",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Wither Blade",
+  "rarity": "legendary",
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "sword",
+  "trait": {
+    "description": "Each hit withers: 50% again over 10 s",
+    "id": "wither_blade",
+    "name": "Wither blade"
+  },
+  "unlock": {
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "combat",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/nether_bridge",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "combat",
+        "minJobLevel": 25,
+        "table": "rune:quests/combat",
+        "via": "quest"
+      }
+    ],
+    "type": "found"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}

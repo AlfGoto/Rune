@@ -49,6 +49,11 @@ structure-loot:
   - {table: "minecraft:chests/abandoned_camp_secret_chest", item: timberfall, chance: 0.002, job: woodcutting, min-level: 25}
   - {table: "minecraft:chests/abandoned_camp_secret_chest", item: creaking_axe, chance: 0.002, job: woodcutting, min-level: 25, structure: abandoned_camp_pale_garden}
   - {table: "minecraft:chests/abandoned_camp_common_chest", item: creaking_axe, chance: 0.0005, job: woodcutting, min-level: 25, structure: abandoned_camp_pale_garden}
+  # Combat Relics (docs/jobs/combat-archery.md): Nether Fortress / Ancient City chests (1%) and Legendary Combat Quests (2%).
+  - {table: "minecraft:chests/nether_bridge", item: wither_blade, chance: 0.01, job: combat, min-level: 25}
+  - {table: "rune:quests/combat", item: wither_blade, chance: 0.02, job: combat, min-level: 25}
+  - {table: "minecraft:chests/ancient_city", item: wardens_fang, chance: 0.01, job: combat, min-level: 25}
+  - {table: "rune:quests/combat", item: wardens_fang, chance: 0.02, job: combat, min-level: 25}
   # Verdant Heart (Farming Relic): jungle temple chests (docs/jobs/farming.md)
   - {table: "minecraft:chests/jungle_temple", item: verdant_heart, chance: 0.02, job: farming, min-level: 25}
   # Harvest Moon (Farming Relic): every village chest (16 tables, 1% each)
@@ -68,3 +73,12 @@ structure-loot:
   - {table: "minecraft:chests/village/village_tannery", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
   - {table: "minecraft:chests/village/village_temple", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
   - {table: "minecraft:chests/village/village_armorer", item: harvest_moon, chance: 0.01, job: farming, min-level: 25}
+  # Archery Relics (docs/jobs/combat-archery.md): Phoenix Bow = Bastion chests, Ghast Wand = Nether Fortress chests,
+  # both also from Legendary Archery Quests.
+  - {table: "minecraft:chests/bastion_treasure", item: phoenix_bow, chance: 0.01, job: archery, min-level: 25}
+  - {table: "minecraft:chests/bastion_other", item: phoenix_bow, chance: 0.01, job: archery, min-level: 25}
+  - {table: "minecraft:chests/bastion_bridge", item: phoenix_bow, chance: 0.01, job: archery, min-level: 25}
+  - {table: "minecraft:chests/bastion_hoglin_stable", item: phoenix_bow, chance: 0.01, job: archery, min-level: 25}
+  - {table: "minecraft:chests/nether_bridge", item: ghast_wand, chance: 0.01, job: archery, min-level: 25}
+  - {table: "rune:quests/archery", item: phoenix_bow, chance: 0.02, job: archery, min-level: 25}
+  - {table: "rune:quests/archery", item: ghast_wand, chance: 0.02, job: archery, min-level: 25}

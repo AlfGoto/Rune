@@ -1,0 +1,64 @@
+{
+  "capacity": 18,
+  "category": "relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "phoenix_bow",
+  "job": "archery",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Phoenix Bow",
+  "rarity": "legendary",
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "bow",
+  "trait": {
+    "description": "Arrows burn mobs within 3 blocks for 4 s",
+    "id": "phoenix_bow",
+    "name": "Phoenix bow"
+  },
+  "unlock": {
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "archery",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/bastion_bridge",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "archery",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/bastion_hoglin_stable",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "archery",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/bastion_other",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 1,
+        "job": "archery",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/bastion_treasure",
+        "via": "chest"
+      },
+      {
+        "chancePercent": 2,
+        "job": "archery",
+        "minJobLevel": 25,
+        "table": "rune:quests/archery",
+        "via": "quest"
+      }
+    ],
+    "type": "found"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}
