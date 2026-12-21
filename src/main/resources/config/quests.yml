@@ -19,6 +19,12 @@ quests:
     dig_place: 100
     dig_variety: 6
     dig_tool: 300
+  # Combat Quest base sizes (before the Tier multiplier). combat_variety_max = most mob types a Quest can ask for.
+  combat-sizes:
+    combat_hunt: 20
+    combat_weapon: 30
+    combat_variety: 6
+    combat_variety_max: 12
   # Archery Quest base sizes (before the Tier multiplier)
   archery-sizes:
     archery_hunt: 20
