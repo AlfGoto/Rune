@@ -15,7 +15,12 @@ public final class KillXp {
             return 0;
         }
         double danger = 1 + settings.dangerBonus() * Math.max(0, dangerLevel);
+        return base * danger * share(settings, fromSpawner, repeat);
+    }
+
+    /** How much of a full kill this is, whatever the mob and the Danger Level: less from a spawner or a farm. */
+    public static double share(KillXpSettings settings, boolean fromSpawner, double repeat) {
         double spawner = fromSpawner ? settings.spawnerMultiplier() : 1;
-        return base * danger * spawner * repeat;
+        return spawner * repeat;
     }
 }

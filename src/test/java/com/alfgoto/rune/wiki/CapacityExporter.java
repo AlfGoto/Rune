@@ -53,6 +53,7 @@ public final class CapacityExporter implements WikiExporter {
         root.add("runeCostPerRank", WikiJson.number(config.runeCostPerRank()));
         root.addProperty("pickaxeMasteryActions", mastery.actionsPerCapacity(ToolKind.PICKAXE));
         root.addProperty("axeMasteryActions", mastery.actionsPerCapacity(ToolKind.AXE));
+        root.addProperty("weaponMasteryKills", mastery.actionsPerCapacity(ToolKind.SWORD));
         out.put("capacity.json", root);
     }
 }

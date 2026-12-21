@@ -129,7 +129,7 @@ _Avoid_: Bleed
 
 **Capacity Cost** — What a Rune consumes from Capacity; depends on its Rarity and Rank, unless the Rune sets its own (an override for pure utility Runes, e.g. Light Step costs 1).
 
-**Mastery** — Extra Capacity a Rune Tool earns through use: +1 each time it performs a set number of valuable Job Actions (e.g. ores mined for a pickaxe, logs for an axe, natural blocks dug for a shovel, crops harvested for a hoe), up to +75% of its base Capacity. Rune Armor has no Mastery.
+**Mastery** — Extra Capacity a Rune Tool earns through use: +1 each time it performs a set number of valuable Job Actions (e.g. ores mined for a pickaxe, logs for an axe, natural blocks dug for a shovel, crops harvested for a hoe, kills for a weapon), up to +75% of its base Capacity. Rune Armor has no Mastery.
 
 **Loadout** — The set of Runes currently installed on a player, a tool or an armor piece. Holds at most one copy of each Rune (see One copy per Loadout). Can be changed freely at any time. Players have 8 Player Rune slots. A Rune Tool's or Rune Armor piece's Loadout opens by right-clicking that item in the inventory.
 
