@@ -10,7 +10,7 @@ An RPG layer for Minecraft: players level Jobs by playing, and customise themsel
 
 ## Progression
 
-**Job** — A line of activity that earns Job XP from specific in-game actions. There are 13: Mining, Excavation, Woodcutting, Farming, Ranching, Fishing, Combat, Archery, Smithing, Alchemy, Adventuring, Agility, Runesmithing.
+**Job** — A line of activity that earns Job XP from specific in-game actions. There are 11: Mining, Excavation, Woodcutting, Farming, Ranching, Fishing, Combat, Archery, Alchemy, Adventuring, Agility.
 
 **Combat** — The melee Job: kills with a sword-like weapon (sword, dagger, axe; the weapon decides). Kill XP grows with the Danger Level where the mob died. Details in `docs/jobs/combat-archery.md`.
 _Avoid_: Sword job, Swordsmanship
