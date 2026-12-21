@@ -9,7 +9,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
 | Sword-like | sword, dagger (×2 Attack Speed, 45% damage, faster move speed while held), axe (the Woodcutting axes: slower, more damage) | Combat |
 | Bow-like | bow, crossbow, wand (laser by default) | Archery |
 
-- **A Rune that fits one weapon of a family fits all of them.** Damage, Attack Speed, Wither and Turret fit both families. Smite and Bane of Arthropods are sword-like only (for now). Multishot is bow-like only.
+- **A Rune that fits one weapon of a family fits all of them.** Damage, Attack Speed, Wither and Turret fit both families. Smite and Bane of Arthropods are sword-like only (for now). Multishot is bow-like; it also fits what Boomerang fits (pickaxe, axe, shovel, sword-like), where it only works with Boomerang.
 - Kill rule (unchanged): the weapon decides the Job. Sword-like kill → Combat, bow-like kill → Archery. A Wither wound kill counts for the family of the weapon that made the wound (not the item in hand).
 - The vanilla bow and crossbow stay usable (the starting weapons, like the wooden pickaxe: no Capacity). The wooden sword too. The **shield stays vanilla**.
 
@@ -81,7 +81,11 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
 - **Multishot** ***(built)*** (bow-like, Rare, Alfred's notes). Rank = extra projectiles **+1 / +2 / +3…, no Max Rank**. The shots go roughly the same way as the base one.
   - Built: `content.runes.MultishotRuneModule` (fits `BOW_LIKE`, Capacity 3 / 4 / 5…), `gameplay.weapons.Multishot` (pure maths) and `MultishotListener`. On `EntityShootBowEvent` (main hand, Rune bow or crossbow) it copies the arrow N times with `Entity.copy`, so each copy carries the base arrow's damage (Damage % included), crit, fire and tipped effects.
   - Small decisions: copies fan out **2.4°** per pair left / right of the base shot plus **±0.9°** random pitch; copies **cannot be picked up** (no free arrows); no extra ammo is used. Config `runes.multishot` (`base 1`, `per-rank 1`, `spread-degrees`, `pitch-jitter-degrees`), lang `weapon_runes.json`.
-  - Not built yet: Boomerang links, Turret / Arrow Rain copies (they call the same count with `Multishot.extra`). It also works with **Boomerang** on a tool or sword-like weapon (extra throws); without Boomerang it does nothing there.
+  - Not built yet: Arrow Rain copies (it calls the same count with `Multishot.extra`).
+- **Multishot + Boomerang** ***(built, D20 combo)***. On a tool or sword-like weapon with **Boomerang**, each throw sends **one extra copy per Multishot Rank**. Without Boomerang, Multishot does nothing there. Built: `BoomerangModule`, `gameplay.woodcutting.BoomerangExtras`, config `runes.boomerang.extra-*`. Small decisions:
+  - **Tools:** the copies break different blocks within **2 blocks** of the target, the target's type first, then the nearest. Only natural blocks made for that tool that it can harvest, never one that holds things (chest, spawner…). Fewer blocks = fewer copies. Each copy is a normal tool break (XP, wear, Treefeller, Tunneler…). No block at the target = no throw at all.
+  - **Sword-like:** the copies go to the **hostile** mobs in sight within **4 blocks** of the mob the weapon is thrown at, nearest first, one mob each. Copies with no mob to aim at (or no mob on the look line) fly beside the throw, **20°** apart per pair. On the way back every copy hits what it passes. Vanilla hurt immunity applies (like Multishot's arrows).
+  - Only the real throw makes sounds. The weapon can be thrown again once every copy is back.
 - **Q13. Laser + Multishot = several lasers**, one per extra projectile, almost parallel. ***(built)*** Multishot Rank N + Laser = N+1 beams. `LaserRuneModule` fires the base beam, then one `LaserShot.fire(..., yawOffset)` per extra, using `Multishot.extra` / `Multishot.yawOffset`. Small decisions: **0.8°** per pair (config `runes.laser.multishot-spread-degrees`); one cooldown for the whole click; each beam hurts a mob on its own (hit delay reset), so a mob on all beams takes N+1 hits.
 - **Q15/Q16. Arrow Rain** (bow-like, Active, Epic). **One volley**, centred where the player looks, up to **64 blocks** (beyond or at the sky: nothing, no cooldown). Radius **3 / 5 / 7 / 9** by Rank, Max Rank 4. Arrows = radius × 4 (12 / 20 / 28 / 36) + Multishot's extra ones. Cooldown **20 s**. The arrows use the bow's Runes (Damage, Multishot; Laser = beams from the sky). The edge of the area shows with particles.
 - **Q17. Boomerang fits sword-like weapons.** The thrown weapon's trip out ends at the **first mob it hits** (with the weapon's effects). On the way back, every mob it passes through is hit too. Range as D20. **Built:** a sword-like weapon throws at mobs (no block needed; one throw per full-power action: the wait is 1 / Attack Speed of the weapon, so Attack Speed Runes speed it up). A hit is a normal player attack, so Damage, Smite and the weapon's other effects apply. A mob is hit when it is within 1.2 blocks. A solid block turns it back. The first mob is hit again on the way back if the weapon passes it. Axes, pickaxes and shovels still throw at blocks.
@@ -327,7 +331,7 @@ Bow
 - **Iron Crossbow** (Uncommon, Archery 6): 500 durability, Capacity +2. No other Trait.
 - **Grids (small decision):** Hunter's Bow `.SX/SFX/.SX` (3 sticks, 3 string, 1 flint); Recurve Bow `II/BH` (2 iron ingots, Hunter's Bow, Reinforced Handle); Iron Crossbow `III/CH.` (3 iron ingots, vanilla crossbow, Reinforced Handle). The two Upgrades keep the Runes.
 - **Textures:** Hunter's Bow and Recurve Bow use their pack textures. The Iron Crossbow uses the vanilla crossbow model (placeholder) until its texture is drawn.
-- **Not built yet:** Storm Bow, Skypiercer (their built-in Infinity 70 / 100% comes with them). Siege Crossbow not built yet.
+- **Not built yet:** Skypiercer (its built-in Infinity 100% comes with it).
 
 ## Built: Rare Archery weapons (Longbow, Repeater, Scoped Bow)
 - **Built:** `content.items.RareArcheryWeaponsModule`. Numbers: `config/traits.yml` (`longbow`, `repeater`, `scoped_bow`). Recipes (small decision grids): Longbow `DD/BG` (2 diamonds, Recurve Bow, Gem Setting), Repeater `RRD/CG.` (2 redstone blocks, diamond, Iron Crossbow, Gem Setting), Scoped Bow `XXX/LSG` (3 string, Echo Lens, spyglass, Gem Setting). Archery 11 / 13 / 14.
@@ -335,6 +339,17 @@ Bow
 - **Repeater:** one reload loads 3 bolts (effect `repeater_bolts`, `RepeaterListener`). The reload uses one arrow (Infinity rolls on it as usual). The extra bolts are counted on the crossbow item (PDC, survives a relog); after each shot the next bolt is loaded back one tick later (the server empties the crossbow after the shot event). The 2nd and 3rd bolts are free and cannot be picked up. A Repeater shot with a firework gets no extra bolts (one rocket per reload). Swapping the Repeater away from the hand mid-way keeps the extra bolts only while the same item stays in that slot.
 - **Scoped Bow:** while drawing (main hand), the view zooms and the aimed mob (`Mob`, not an `IgnoredMobs` prop, first thing on the line, so a wall blocks it) glows up to 64 blocks, for that player only (`ScopeListener`, `PrivateDisplays`). Small decisions: the glow is a glowing block display the size of the mob (gold outline, seen through walls), moved to the mob every 2 ticks; the zoom is a movement-speed slow layer of 60% while drawing (`AttributeLayers`, the client narrows its view with the speed), so the player also walks slower while aiming. Everything ends when the draw stops, on quit and on plugin stop.
 - **Textures:** Longbow and Scoped Bow use their pack textures (with the 3 pulling frames). The Repeater uses the vanilla crossbow model (placeholder, like the Iron Crossbow) until its texture is drawn.
+
+## Built: Epic Archery weapons (Siege Crossbow, Storm Bow)
+- **Built:** both Epic, in `content.items.EpicArcheryWeaponsModule`. Archery 19 / 20. Numbers: `config/traits.yml` (`siege_crossbow`, `storm_bow`). Recipes are Upgrades (the Runes carry over), grids are small decisions: Siege Crossbow `BWB/P.P` (2 diamond blocks, Repeater, 2 Abyssal Plates), Storm Bow `BLB/PWP` (2 diamond blocks, lightning rod, 2 Abyssal Plates, Longbow).
+- **Siege Crossbow:** its bolts have the vanilla pierce level **127** (effect `pierce`, `gameplay.weapons.Piercing`, `PierceListener`). Multishot's bolts and a bow turret's bolts pierce too.
+  - With Homing, a bolt bends to its first mob, then flies straight on (it never turns back).
+  - One bolt per reload (it does not keep the Repeater's 3 bolts).
+- **Storm Bow:** effect `arrow_lightning` (**15%**, `ArrowLightningListener`), built-in Infinity 70%. Each arrow (Multishot's and a bow turret's too) rolls once where it lands, block or mob.
+  - Small decisions: the strike deals **6 HP** to the mob hit and to hostile mobs within **2 blocks**. Never players, Allays, or passive mobs the arrow did not hit. A turret arrow's strike only hurts hostile mobs.
+  - No real bolt (no fire, no converted mobs): the Storm armor look (`storm_strike`).
+  - The damage is dealt like a laser shot (arrow type, caused by the player): a kill gives Archery XP, Wither works on it.
+- **Textures:** Storm Bow uses its pack texture. The Siege Crossbow uses the vanilla crossbow model (placeholder) until its texture is drawn.
 
 ## Built: Archery Relics (Phoenix Bow, Ghast Wand)
 - **Built:** both Legendary, no recipe (`content.items.ArcheryRelicsModule`). Numbers: `config/traits.yml` (`phoenix_bow`, `ghast_wand`).

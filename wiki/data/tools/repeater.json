@@ -61,5 +61,10 @@
       "name": "Iron Crossbow"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "siege_crossbow",
+      "name": "Siege Crossbow"
+    }
+  ]
 }

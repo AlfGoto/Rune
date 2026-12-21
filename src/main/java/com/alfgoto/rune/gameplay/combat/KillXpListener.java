@@ -183,7 +183,8 @@ public final class KillXpListener implements Listener {
             return Optional.of(bow != null ? bow : held);
         }
         if (damager.equals(killer)) {
-            // A weapon copy (Turret, Allay) comes first: its weapon counts, never the item in the hand.
+            // A weapon copy (Turret, Allay) comes first: its weapon counts, never the item in the hand. Its
+            // arrow-type damage (beam, Storm Bow lightning) counts even with an empty hand.
             ItemStack copy = copyWeapon.get();
             if (copy != null) {
                 return isLaser(hit, killer) || swordLike.test(copy) ? Optional.of(copy) : Optional.empty();

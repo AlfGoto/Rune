@@ -15,6 +15,7 @@ import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.weapons.Multishot;
 import com.alfgoto.rune.gameplay.weapons.WeaponStats;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
@@ -22,8 +23,11 @@ import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
 import com.alfgoto.rune.gameplay.woodcutting.Boomerang;
+import com.alfgoto.rune.gameplay.woodcutting.BoomerangExtras;
+import com.alfgoto.rune.gameplay.zap.ZapTargets;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -32,6 +36,8 @@ import java.util.Set;
 import java.util.UUID;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 /**
@@ -41,6 +47,9 @@ import org.bukkit.inventory.ItemStack;
  * harvest it) as a normal tool break, so Treefeller on the same axe fells the tree; the tool is shown flying out and
  * back. A placed or unharvestable block stops it. No block to break: nothing happens and no
  * cooldown, but the axe cannot be thrown again until it is back in the hand.
+ *
+ * <p>With Multishot on the same weapon, each throw sends one extra copy per Multishot Rank ({@link BoomerangExtras}):
+ * a tool at the blocks around the target, a sword-like weapon at the mobs around it.
  */
 @AutoService(RuneModule.class)
 public final class BoomerangModule implements RuneModule {
@@ -66,6 +75,7 @@ public final class BoomerangModule implements RuneModule {
                         ctx.config().runeNumber(id, "per-rank").getAsDouble()))
                 .fits(Set.of(Fit.AXE, Fit.PICKAXE, Fit.SHOVEL, Fit.SWORD_LIKE))
                 .cooldown(RankValues.of(0, 0))
+                .require("extra-block-radius", "extra-mob-radius", "extra-spread-degrees")
                 .active(() -> effect(ctx, id))
                 .register();
     }
@@ -77,6 +87,10 @@ public final class BoomerangModule implements RuneModule {
         CooldownService cooldowns = ctx.get(CooldownService.class);
         ItemRegistry items = ctx.get(ItemRegistry.class);
         ActiveEffects effects = ctx.get(ActiveEffects.class);
+        // Multishot's extra throws.
+        int blockRadius = (int) ctx.config().runeNumber(id, "extra-block-radius").orElse(0);
+        double mobRadius = ctx.config().runeNumber(id, "extra-mob-radius").orElse(0);
+        double spread = ctx.config().runeNumber(id, "extra-spread-degrees").orElse(0);
         Map<UUID, Block> found = new HashMap<>();
         // One flight per player at a time.
         Set<UUID> flying = new HashSet<>();
@@ -119,28 +133,63 @@ public final class BoomerangModule implements RuneModule {
                         if (perSecond > 0) {
                             cooldowns.start(context.player(), THROW_KEY, 1 / perSecond);
                         }
+                        List<BoomerangExtras.Copy<LivingEntity>> copies = mobCopies(
+                                context.player(),
+                                context.value(),
+                                Multishot.extra(effects.tool(context.player())),
+                                mobRadius,
+                                spread);
+                        Runnable back = BoomerangExtras.afterAll(1 + copies.size(), () -> flying.remove(thrower));
                         Boomerang.flyAtMobs(
+                                ctx.plugin(), context.player(), context.event().item(), context.value(), back);
+                        copies.forEach(copy -> Boomerang.flyCopy(
                                 ctx.plugin(),
                                 context.player(),
                                 context.event().item(),
                                 context.value(),
-                                () -> flying.remove(thrower));
+                                copy,
+                                back));
                         return;
                     }
                     Block log = found.remove(context.player().getUniqueId());
                     if (log != null) {
                         UUID player = context.player().getUniqueId();
                         flying.add(player);
-                        Boomerang.fly(
-                                ctx.plugin(),
-                                context.player(),
-                                context.event().item(),
+                        ItemStack tool = context.event().item();
+                        List<Block> extras = BoomerangExtras.blocksAround(
                                 log,
-                                () -> flying.remove(player));
+                                Multishot.extra(effects.tool(context.player())),
+                                blockRadius,
+                                block -> BoomerangExtras.isExtraTarget(
+                                        block, tool, tracker, b -> breaker.canHarvest(b, tool)));
+                        Runnable back = BoomerangExtras.afterAll(1 + extras.size(), () -> flying.remove(player));
+                        Boomerang.fly(ctx.plugin(), context.player(), tool, log, true, back);
+                        extras.forEach(
+                                extra -> Boomerang.fly(ctx.plugin(), context.player(), tool, extra, false, back));
                         // A normal tool break: Treefeller on this axe fells the tree.
                         // (harvest check: a log the axe cannot harvest is never broken)
-                        breaker.breakAll(context.player(), List.of(log), BlockBreaker.Options.TOOL);
+                        List<Block> targets = new ArrayList<>();
+                        targets.add(log);
+                        targets.addAll(extras);
+                        breaker.breakAll(context.player(), targets, BlockBreaker.Options.TOOL);
                     }
                 });
+    }
+
+    /**
+     * Multishot on a sword-like weapon: the extra copies go to the hostile mobs the player can see around the mob the
+     * weapon is thrown at, nearest first.
+     */
+    private static List<BoomerangExtras.Copy<LivingEntity>> mobCopies(
+            Player player, double range, int extra, double radius, double spread) {
+        if (extra <= 0) {
+            return List.of();
+        }
+        List<LivingEntity> around = Boomerang.firstMob(player, range)
+                .map(target -> ZapTargets.hostilesNear(target.getLocation(), radius, Integer.MAX_VALUE).stream()
+                        .filter(mob -> !mob.equals(target) && player.hasLineOfSight(mob))
+                        .toList())
+                .orElse(List.of());
+        return BoomerangExtras.mobCopies(extra, around, spread);
     }
 }

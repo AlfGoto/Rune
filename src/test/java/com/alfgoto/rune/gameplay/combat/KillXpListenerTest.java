@@ -154,6 +154,31 @@ class KillXpListenerTest {
         assertEquals(0, progress.jobXp(player.getUniqueId(), combat), 1e-9);
     }
 
+    /** The lightning of a turret's Storm Bow: arrow-type damage by the player, whose hand is empty. */
+    @Test
+    void aCopysArrowTypeDamageGivesArcheryXpWithAnEmptyHand() {
+        Plugin plugin = MockBukkit.createMockPlugin();
+        JobRegistry jobs = new JobRegistry();
+        jobs.register(archery);
+        KillXpListener listener = new KillXpListener(
+                plugin, SETTINGS, location -> 0, stack -> false, jobs, progress,
+                () -> new ItemStack(Material.BOW), () -> null);
+        Zombie mob = zombie(0);
+        mob.setLastDamageCause(new EntityDamageByEntityEvent(
+                player,
+                mob,
+                EntityDamageEvent.DamageCause.PROJECTILE,
+                org.bukkit.damage.DamageSource.builder(org.bukkit.damage.DamageType.ARROW)
+                        .withCausingEntity(player)
+                        .withDirectEntity(player)
+                        .build(),
+                6.0));
+        mob.setKiller(player);
+        listener.onDeath(new EntityDeathEvent(mob, org.bukkit.damage.DamageSource.builder(
+                org.bukkit.damage.DamageType.ARROW).build(), new ArrayList<>()));
+        assertEquals(4, progress.jobXp(player.getUniqueId(), archery), 1e-9);
+    }
+
     @Test
     void fistsGiveNothing() {
         kill(zombie(0), player);

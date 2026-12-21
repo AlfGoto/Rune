@@ -15,6 +15,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityShootBowEvent;
+import org.bukkit.event.entity.ProjectileHitEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.plugin.Plugin;
@@ -160,6 +161,20 @@ public final class HomingListener implements Listener {
         Vector goal = flight.target.getBoundingBox().getCenter();
         arrow.setVelocity(Homing.steer(arrow.getVelocity(), arrow.getLocation().toVector(), goal, turnDegreesPerTick));
         return false;
+    }
+
+    /** A piercing arrow stops homing at its first mob: it flies on in a straight line, never back to that mob. */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onHit(ProjectileHitEvent event) {
+        if (event.getHitEntity() != null
+                && event.getEntity() instanceof AbstractArrow arrow
+                && arrow.getPierceLevel() > 0
+                && arrow.getShooter() instanceof Player shooter) {
+            List<Flight> list = flights.get(shooter.getUniqueId());
+            if (list != null) {
+                list.removeIf(flight -> flight.arrow.equals(arrow));
+            }
+        }
     }
 
     @EventHandler

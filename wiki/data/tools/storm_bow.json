@@ -1,0 +1,65 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "storm_bow",
+  "job": "archery",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Storm Bow",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "longbow",
+        "name": "Longbow",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "diamond_block",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "lightning_rod",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "BLB",
+      "PWP"
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "bow",
+  "trait": {
+    "description": "15% lightning where arrows land · 70% Infinity",
+    "id": "storm_bow",
+    "name": "Storm bow"
+  },
+  "unlock": {
+    "job": "archery",
+    "level": 20,
+    "type": "job_level"
+  },
+  "upgradesFrom": [
+    {
+      "id": "longbow",
+      "name": "Longbow"
+    }
+  ],
+  "upgradesInto": []
+}
