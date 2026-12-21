@@ -289,12 +289,17 @@ public final class TurretModule implements RuneModule {
         if (candidates.isEmpty()) {
             return false;
         }
-        Collections.shuffle(candidates);
-        int count = Math.min(candidates.size(), 1 + Multishot.extra(turret.copy.sources()));
-        List<LivingEntity> chosen = candidates.subList(0, count);
+        List<LivingEntity> chosen = pickDifferent(candidates, 1 + Multishot.extra(turret.copy.sources()));
         EffectUsedEvent.fire(player, ID, turret.spot, chosen.stream().map(t -> t.getLocation().getBlock()).toList(), 1);
         chosen.forEach(target -> copies.shoot(turret.copy, player, muzzle, target, shots, arrowSpeed));
         return true;
+    }
+
+    /** Up to {@code shots} different mobs picked at random: never the same twice, fewer when fewer are there. */
+    static <T> List<T> pickDifferent(List<T> candidates, int shots) {
+        List<T> shuffled = new ArrayList<>(candidates);
+        Collections.shuffle(shuffled);
+        return List.copyOf(shuffled.subList(0, Math.max(0, Math.min(shuffled.size(), shots))));
     }
 
     /** Removes the turret and starts the cooldown from now (the real end). */
