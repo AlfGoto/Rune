@@ -1,6 +1,7 @@
 {
   "fits": [
-    "sword_like"
+    "sword_like",
+    "bow_like"
   ],
   "id": "turret",
   "jobs": [],
