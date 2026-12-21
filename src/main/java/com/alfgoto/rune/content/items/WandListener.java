@@ -12,7 +12,6 @@ import com.alfgoto.rune.gameplay.weapons.LaserShot;
 import com.alfgoto.rune.gameplay.weapons.WeaponStats;
 import java.util.Optional;
 import org.bukkit.Bukkit;
-import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
@@ -77,9 +76,8 @@ final class WandListener implements Listener {
         }
         WeaponStats total = WeaponStats.of(stats.get(), sources);
         cooldowns.start(player, key, 1 / Math.max(0.01, total.attackSpeed()));
-        Location end = laser.end(player.getEyeLocation(), range);
-        var hits = laser.fire(player, WandsModule.lookId(item.get().rarity()), range, total.damage());
-        Bukkit.getPluginManager().callEvent(new WandShotEvent(player, end, hits));
+        LaserShot.Beam beam = laser.fire(player, WandsModule.lookId(item.get().rarity()), range, total.damage());
+        Bukkit.getPluginManager().callEvent(new WandShotEvent(player, beam.end(), beam.hits()));
         useDurability(weapon);
     }
 

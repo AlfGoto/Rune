@@ -286,11 +286,17 @@ Bow
 - Active Rune: arrow rain on an area; Rank = area size. Arrows use the weapon's Runes (Multishot more arrows, Damage more damage, laser = particles instead of arrows). The edge of the area is visible with particles.
 - Rune that plants the bow or sword on the ground (turret / area damage), with the weapon's effects.
 
-## Built: Homing (arrows)
-- **Built:** the Homing Rune for **arrows** (`gameplay.weapons.Homing`, `HomingListener`; Rune in `content.runes.HomingRuneModule`). Legendary, bow-like, no Rank.
-- **Not built yet:** laser beams, sword arrows and weapon copies (Turret, Arrow Rain, Allay Marksman) do not bend yet.
-- **Numbers** (`config/runes.yml`, `homing`): cone 30° (full angle, 15° each side), range 80, turn **6° per tick**.
-- **How:** one tick after a shot, each arrow of the shot (Multishot copies included) picks a target; then one `Heartbeat` beat steers every flying arrow. No target = straight. If the target dies, the arrow picks a new one.
+## Built: Homing (arrows, lasers)
+- **Built:** the Homing Rune for **arrows** (`gameplay.weapons.Homing`, `HomingListener`) and **lasers** (`LaserShot`, `LaserPath`); Rune in `content.runes.HomingRuneModule`. Legendary, bow-like, no Rank.
+- **Not built yet:** sword arrows and weapon copies (Turret, Arrow Rain, Allay Marksman) do not bend yet. The ghast fireball of the Ghast Wand and Sunfire flies straight.
+- **Numbers** (`config/runes.yml`, `homing`): cone 30° (full angle, 15° each side), range 80, turn **6° per tick** (arrows).
+- **Arrows:** one tick after a shot, each arrow of the shot (Multishot copies included) picks a target; then one `Heartbeat` beat steers every flying arrow. No target = straight. If the target dies, the arrow picks a new one.
+- **Lasers** (Laser Rune bows and wands): the same target pick (`HomingTargets`), from the eyes, never further than the laser's own range.
+  - The beam **curves** from the eyes through the middle of the mob, then goes on straight. Total length = the laser's range.
+  - It hurts every mob on the curved path. A solid block still stops it.
+  - Sunfire's burst and the wand's beam end follow the curved path.
+  - Each Multishot beam (Laser Rune) picks its own mob. Multishot on a wand is not built yet.
+  - Small decision: the curve is a Bézier curve that leaves along the aim (control point at half the distance to the mob), cut in 1-block segments.
 - **Texture:** logo `logo/homing` (an arrow curving into a red target, `tools/texture-gen/v3/runes.py`).
 
 ## Built: first Combat weapons

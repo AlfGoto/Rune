@@ -2,14 +2,11 @@ package com.alfgoto.rune.gameplay.weapons;
 
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
-import com.alfgoto.rune.gameplay.zap.ZapTargets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import org.bukkit.FluidCollisionMode;
-import org.bukkit.Location;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -49,8 +46,7 @@ public final class HomingListener implements Listener {
     private final Plugin plugin;
     private final ItemRegistry items;
     private final ActiveEffects effects;
-    private final double coneDegrees;
-    private final double range;
+    private final HomingTargets targets;
     private final double turnDegreesPerTick;
     private final Map<UUID, List<Flight>> flights = new HashMap<>();
 
@@ -58,14 +54,12 @@ public final class HomingListener implements Listener {
             Plugin plugin,
             ItemRegistry items,
             ActiveEffects effects,
-            double coneDegrees,
-            double range,
+            HomingTargets targets,
             double turnDegreesPerTick) {
         this.plugin = plugin;
         this.items = items;
         this.effects = effects;
-        this.coneDegrees = coneDegrees;
-        this.range = range;
+        this.targets = targets;
         this.turnDegreesPerTick = turnDegreesPerTick;
     }
 
@@ -110,28 +104,8 @@ public final class HomingListener implements Listener {
     }
 
     private LivingEntity pick(AbstractArrow arrow, List<LivingEntity> claimed) {
-        Location at = arrow.getLocation();
-        List<LivingEntity> nearby = ZapTargets.hostilesNear(at, range, Integer.MAX_VALUE);
-        return Homing.pick(
-                at.toVector(),
-                arrow.getVelocity(),
-                nearby,
-                mob -> mob.getBoundingBox().getCenter(),
-                coneDegrees,
-                range,
-                mob -> lineOfSight(at, mob),
-                claimed);
-    }
-
-    private static boolean lineOfSight(Location from, LivingEntity mob) {
-        Vector to = mob.getBoundingBox().getCenter().subtract(from.toVector());
-        double distance = to.length();
-        if (distance < 1e-6) {
-            return true;
-        }
-        return from.getWorld()
-                        .rayTraceBlocks(from, to.normalize(), distance, FluidCollisionMode.NEVER, true)
-                == null;
+        // An arrow has no range of its own: only the Homing range counts.
+        return targets.pick(arrow.getLocation(), arrow.getVelocity(), Double.MAX_VALUE, claimed);
     }
 
     /** One beat for a player (every tick): steers each of their flying arrows. */
