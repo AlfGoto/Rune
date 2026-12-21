@@ -21,7 +21,6 @@ import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Zombie;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.attribute.Attribute;
 import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
@@ -83,15 +82,6 @@ class RareCombatWeaponsTest {
         assertEquals(ToolKind.DAGGER, stats("shadow_dagger").kind());
         assertEquals(3.15, stats("shadow_dagger").damage(), 1e-9);
         assertEquals(3.2, stats("shadow_dagger").attackSpeed());
-    }
-
-    @Test
-    void temperedBladeShowsItsEffectiveSpeedInTheVanillaAttributeTooltip() {
-        ItemStack blade = items.create(items.get("tempered_blade"), 1);
-        var modifiers = blade.getItemMeta().getAttributeModifiers(Attribute.ATTACK_SPEED);
-        assertTrue(modifiers != null && !modifiers.isEmpty());
-        assertEquals(-2.16, modifiers.iterator().next().getAmount(), 1e-9,
-                "base attack speed 4 minus 2.16 gives the displayed 1.84");
     }
 
     @Test

@@ -12,12 +12,10 @@ import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
-import com.alfgoto.rune.gameplay.items.ToolStats;
-import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
-import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
+import com.alfgoto.rune.gameplay.weapons.WeaponStats;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
@@ -114,12 +112,10 @@ public final class BoomerangModule implements RuneModule {
                     UUID thrower = context.player().getUniqueId();
                     if (atMobs.remove(thrower)) {
                         flying.add(thrower);
-                        double base = items.of(context.event().item())
+                        double perSecond = items.of(context.event().item())
                                 .flatMap(items::toolStats)
-                                .map(ToolStats::attackSpeed)
+                                .map(base -> WeaponStats.of(base, effects.tool(context.player())).attackSpeed())
                                 .orElse(1.0);
-                        double perSecond = AttackSpeed.perSecond(
-                                base, Stacking.total(AttackSpeed.EFFECT, effects.tool(context.player())));
                         if (perSecond > 0) {
                             cooldowns.start(context.player(), THROW_KEY, 1 / perSecond);
                         }

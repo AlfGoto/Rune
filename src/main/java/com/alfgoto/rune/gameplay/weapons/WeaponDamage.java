@@ -7,8 +7,8 @@ import org.bukkit.util.Vector;
 
 /**
  * The weapon damage pipeline (docs/jobs/combat-archery.md, Q2): every damage % source <b>multiplies</b>
- * (+100% and +100% on 10 damage = 40). Every other effect still adds up (Stacking). Pure maths; the hits and shots
- * that use it are in {@link WeaponDamageListener} and {@link BowShotListener}.
+ * (+100% and +100% on 10 damage = 40). Every other effect still adds up (Stacking). Pure maths. The total damage
+ * of a weapon is in {@link WeaponStats}.
  *
  * <p>A new damage % Rune adds its effect id to {@link #EFFECT_IDS}. Smite and Bane of Arthropods are in
  * {@link #AGAINST}: they multiply only against their mob type. Backstab is there too, but only when the attacker
@@ -46,29 +46,27 @@ public final class WeaponDamage {
         return attacker.normalize().dot(mob.normalize()) >= Math.cos(Math.toRadians(angleDegrees));
     }
 
-    /** The factor of the damage % sources among {@code sources} (no mob type): each one is {@code 1 + value / 100}. */
-    public static double multiplier(List<Stacking.Source> sources) {
-        return multiplier(sources, Set.of());
+    /** {@code base} damage after every damage % source of {@code sources} that counts against any target. */
+    public static double apply(double base, List<Stacking.Source> sources) {
+        return base * multiplier(sources, EFFECT_IDS);
     }
 
-    /** Same, and the {@link #AGAINST} effects in {@code typed} (the ones the target is weak to) count too. */
-    public static double multiplier(List<Stacking.Source> sources, Set<String> typed) {
+    /**
+     * {@code damage} (which already has the % of {@link #apply}) after the {@link #AGAINST} effects in {@code typed}:
+     * the ones the target is weak to.
+     */
+    public static double applyAgainst(double damage, List<Stacking.Source> sources, Set<String> typed) {
+        return damage * multiplier(sources, typed);
+    }
+
+    /** The factor of the sources whose effect is in {@code ids}: each one is {@code 1 + value / 100}. */
+    private static double multiplier(List<Stacking.Source> sources, Set<String> ids) {
         double factor = 1;
         for (Stacking.Source source : sources) {
-            if (EFFECT_IDS.contains(source.effectId()) || typed.contains(source.effectId())) {
+            if (ids.contains(source.effectId())) {
                 factor *= 1 + source.value() / 100.0;
             }
         }
         return factor;
-    }
-
-    /** {@code base} damage after every damage % source of {@code sources}. */
-    public static double apply(double base, List<Stacking.Source> sources) {
-        return base * multiplier(sources);
-    }
-
-    /** {@code base} damage after the damage % sources, plus the {@code typed} ones the target is weak to. */
-    public static double apply(double base, List<Stacking.Source> sources, Set<String> typed) {
-        return base * multiplier(sources, typed);
     }
 }

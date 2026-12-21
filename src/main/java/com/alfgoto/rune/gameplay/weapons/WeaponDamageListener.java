@@ -13,8 +13,9 @@ import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 
 /**
- * Melee hits: the damage % of the weapon in the main hand multiplies the hit ({@link WeaponDamage}). A shot is not
- * handled here: its arrow already carries the % of the weapon that shot it ({@link BowShotListener}).
+ * Melee hits: the damage % that depends on the target (Smite, Bane of Arthropods, Backstab) multiplies the hit
+ * ({@link WeaponDamage#AGAINST}). The other damage % is already in the hit: it is on the item
+ * ({@link WeaponAttributes}). A shot is not handled here ({@link BowShotListener}).
  */
 public final class WeaponDamageListener implements Listener {
 
@@ -22,10 +23,6 @@ public final class WeaponDamageListener implements Listener {
 
     private final WeaponCopies copies;
     private final double backstabAngleDegrees;
-
-    public WeaponDamageListener(ActiveEffects effects, WeaponCopies copies) {
-        this(effects, copies, 60);
-    }
 
     public WeaponDamageListener(ActiveEffects effects, WeaponCopies copies, double backstabAngleDegrees) {
         this.effects = effects;
@@ -40,7 +37,8 @@ public final class WeaponDamageListener implements Listener {
             return;
         }
         if (event.getDamager() instanceof Player player && event.getCause() == DamageCause.ENTITY_ATTACK) {
-            event.setDamage(WeaponDamage.apply(event.getDamage(), effects.tool(player), typesOf(event, player)));
+            var typed = typesOf(event, player);
+            event.setDamage(WeaponDamage.applyAgainst(event.getDamage(), effects.tool(player), typed));
         }
     }
 
