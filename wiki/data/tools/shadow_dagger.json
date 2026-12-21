@@ -62,5 +62,10 @@
       "name": "Fang Dagger"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "phantom_dagger",
+      "name": "Phantom Dagger"
+    }
+  ]
 }
