@@ -2,6 +2,7 @@ package com.alfgoto.rune.content.items;
 
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -17,9 +18,11 @@ final class BlazeListener implements Listener {
     static final String BURN_SECONDS = "blaze_burn";
 
     private final ActiveEffects effects;
+    private final WeaponCopies copies;
 
-    BlazeListener(ActiveEffects effects) {
+    BlazeListener(ActiveEffects effects, WeaponCopies copies) {
         this.effects = effects;
+        this.copies = copies;
     }
 
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
@@ -29,7 +32,8 @@ final class BlazeListener implements Listener {
                 || !(event.getEntity() instanceof LivingEntity mob)) {
             return;
         }
-        double seconds = Stacking.total(BURN_SECONDS, effects.tool(player));
+        var copy = copies.hittingCopy();
+        double seconds = Stacking.total(BURN_SECONDS, copy != null ? copy.sources() : effects.tool(player));
         if (seconds > 0) {
             mob.setFireTicks(Math.max(mob.getFireTicks(), (int) Math.round(seconds * 20)));
         }
