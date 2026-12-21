@@ -292,3 +292,11 @@ Bow
 - **Textures:** Phoenix Bow and Ghast Wand use their pack textures, both animated like every Relic (6 frames, frametime 5). The Phoenix Bow idle texture and its 3 pulling frames are each animated (flames run along the bow); the Ghast Wand's tear glows and its tentacles sway. Validated by Alfred on the canvas board "Archery Relics", 2026-12-21. The PNGs are copied as validated; their generator is not in `tools/texture-gen/` yet.
 - **Stats:** from the Rarity tables (`tools.yml`), so the Ghast Wand shoots 2.0 per second (Legendary wand).
 - **Sunfire** (Fused) is not built.
+
+## Built: Rare Combat weapons (Tempered Blade, Blaze Sword, Shadow Dagger)
+- **Built:** all three Rare, in `content.items.RareCombatWeaponsModule`. Recipes are Upgrades (the Runes carry over), in the recipe book at Combat 11 / 12 / 13. Numbers: `config/traits.yml` (`tempered_blade`, `blaze_sword`, `shadow_dagger`).
+- **Tempered Blade:** +15% Attack Speed, a Trait binding on the `attack_speed` effect (adds to the Attack Speed Rune). Grid `DD/WG`: 2 diamonds, Ironbound Sword, Gem Setting.
+- **Blaze Sword:** a melee hit sets the mob on fire for **4 s** (`BlazeListener`, never shortens a longer fire). Grid `RR/WD/G `: 2 blaze rods, Bone Sword, 1 diamond, Gem Setting.
+- **Shadow Dagger:** **×2 damage from behind** (`BackstabListener`, after the damage % pipeline, so it multiplies with it). "Behind" (small decision) = the player looks the way the mob faces, within **60°** (`behind_angle`), horizontal only. Grid `II/KD/G `: 2 ink sacs, Fang Dagger, 1 diamond, Gem Setting.
+- **Textures:** pack textures (`tempered_blade`, `blaze_sword`, `shadow_dagger`).
+- **Not built:** Obsidian Blade, Phantom Dagger.

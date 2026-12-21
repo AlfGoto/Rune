@@ -160,5 +160,8 @@
   "rune.item.bone_sword": "Épée en os",
   "rune.item.flint_knife": "Couteau en silex",
   "rune.item.ironbound_sword": "Épée cerclée de fer",
-  "rune.item.fang_dagger": "Dague de croc"
+  "rune.item.fang_dagger": "Dague de croc",
+  "rune.item.tempered_blade": "Lame trempée",
+  "rune.item.blaze_sword": "Épée de blaze",
+  "rune.item.shadow_dagger": "Dague d'ombre"
 }
