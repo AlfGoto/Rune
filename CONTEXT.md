@@ -84,6 +84,9 @@ _Avoid_: magic bow, staff
 **Turret** (FR: Tourelle) — An Active Rune for both weapon families: it places a copy of the weapon on the ground where the player looks (or at their feet). A bow turret shoots, a sword turret damages the area around it. The player keeps the weapon in hand; firing the Rune again removes the turret. Rank = how long it stays.
 _Avoid_: planted weapon
 
+**Infinity** — A Rare Rune on a bow or crossbow: +25% chance per Rank that a shot does not use its arrow (Rank 4 = never). The chance adds to the built-in Infinity of the bow line, capped at 100%. Does nothing on a laser.
+_Avoid_: free arrows
+
 **Sword Arrow** — A Legendary Rune on a sword-like weapon: the player's bow or crossbow shoots that sword instead of the arrow. It hits with the sword's effects and drops where it lands (the bow's Infinity chance keeps it in the inventory). Never with a laser.
 
 **Homing** — A Legendary Rune for bow-like weapons: every projectile (arrows, Multishot extras, sword arrows) bends to hit a hostile mob. A laser beam bends too.
