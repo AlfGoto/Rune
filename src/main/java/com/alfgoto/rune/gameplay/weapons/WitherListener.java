@@ -22,10 +22,12 @@ public final class WitherListener implements Listener {
     private final Withering withering;
     private final ActiveEffects effects;
     private final int seconds;
+    private final WeaponCopies copies;
 
-    public WitherListener(Withering withering, ActiveEffects effects, int seconds) {
+    public WitherListener(Withering withering, ActiveEffects effects, WeaponCopies copies, int seconds) {
         this.withering = withering;
         this.effects = effects;
+        this.copies = copies;
         this.seconds = seconds;
     }
 
@@ -49,9 +51,16 @@ public final class WitherListener implements Listener {
         if (player == null) {
             return;
         }
-        double percent = Stacking.total(Withering.WITHER, effects.tool(player));
+        // A weapon copy hit (Turret) withers with the copy's own effects and weapon, never the item in the hand.
+        WeaponCopy copy = copies.hittingCopy();
+        double percent = Stacking.total(Withering.WITHER, copy != null ? copy.sources() : effects.tool(player));
         if (percent > 0) {
-            withering.wither(mob, player, event.getFinalDamage() * percent / 100.0, seconds);
+            double total = event.getFinalDamage() * percent / 100.0;
+            if (copy != null) {
+                withering.wither(mob, player, total, seconds, copy.weapon());
+            } else {
+                withering.wither(mob, player, total, seconds);
+            }
         }
     }
 }

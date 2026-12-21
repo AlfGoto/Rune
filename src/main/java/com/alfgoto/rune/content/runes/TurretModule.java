@@ -14,6 +14,7 @@ import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
+import com.alfgoto.rune.gameplay.weapons.AreaRing;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopy;
 import com.alfgoto.rune.gameplay.weapons.WeaponsModule;
@@ -26,6 +27,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import org.bukkit.Bukkit;
+import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.ItemDisplay;
@@ -68,6 +70,9 @@ public final class TurretModule implements RuneModule {
     private double radius;
     private double recharge;
     private double placeRange;
+    private int ringParticles;
+    private int ringInterval;
+    private Color ringColor = Color.WHITE;
 
     /** A placed turret: the sword display, where it stands, the copy, its attack clock and its end task. */
     private static final class Running {
@@ -76,6 +81,7 @@ public final class TurretModule implements RuneModule {
         final WeaponCopy copy;
         final BukkitTask task;
         double charge = 1;
+        int draws;
 
         Running(ItemDisplay display, Location spot, WeaponCopy copy, BukkitTask task) {
             this.display = display;
@@ -106,7 +112,7 @@ public final class TurretModule implements RuneModule {
                 .fits(Set.of(Fit.SWORD_LIKE))
                 .valueIsRank(MAX_RANK)
                 .require(secondKeys)
-                .require("radius", "recharge", "place-range")
+                .require("radius", "recharge", "place-range", "ring-particles", "ring-interval-ticks", "ring-red", "ring-green", "ring-blue")
                 .describe("radius", "recharge")
                 .describe("duration", rank -> config.runeNumber(ID, "seconds-" + Math.max(1, Math.min(MAX_RANK, rank)))
                         .orElse(0))
@@ -121,9 +127,32 @@ public final class TurretModule implements RuneModule {
         this.radius = radiusConfig.getAsDouble();
         this.recharge = rechargeConfig.getAsDouble();
         this.placeRange = rangeConfig.getAsDouble();
+        this.ringParticles = (int) config.runeNumber(ID, "ring-particles").orElse(0);
+        this.ringInterval = Math.max(1, (int) config.runeNumber(ID, "ring-interval-ticks").orElse(10));
+        this.ringColor = Color.fromRGB(
+                channel(config.runeNumber(ID, "ring-red").orElse(0)),
+                channel(config.runeNumber(ID, "ring-green").orElse(0)),
+                channel(config.runeNumber(ID, "ring-blue").orElse(0)));
         this.context = ctx;
         ctx.listen(new Ender());
-        ctx.get(Heartbeat.class).every(1, (player, effects) -> tick(player));
+        Heartbeat heartbeat = ctx.get(Heartbeat.class);
+        heartbeat.every(1, (player, effects) -> tick(player));
+        // One draw per turret on the shared Heartbeat: a ring of a few particles at the radius.
+        heartbeat.every(ringInterval, (player, effects) -> drawRing(player));
+    }
+
+    private static int channel(double value) {
+        return (int) Math.max(0, Math.min(255, value));
+    }
+
+    private void drawRing(Player player) {
+        Running turret = running.get(player.getUniqueId());
+        if (turret == null || ringParticles <= 0 || !turret.display.isValid()) {
+            return;
+        }
+        // The ring turns a little each draw so the few particles light the whole edge over time.
+        double rotation = turret.draws++ * Math.PI / ringParticles;
+        AreaRing.draw(turret.spot, radius, ringParticles, rotation, ringColor);
     }
 
     @Override

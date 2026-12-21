@@ -43,13 +43,18 @@ public final class Withering {
 
     /** The mob takes {@code total} damage again over {@code seconds}; stacks with the wounds it already has. */
     public void wither(LivingEntity mob, Player source, double total, int seconds) {
+        wither(mob, source, total, seconds, source.getInventory().getItemInMainHand());
+    }
+
+    /** Same, for a wound made by {@code weapon} (a weapon copy's sword, not what the player holds now). */
+    public void wither(LivingEntity mob, Player source, double total, int seconds, ItemStack weapon) {
         if (total <= 0 || seconds <= 0 || mob.isDead() || mob.getHealth() <= 0 || mob instanceof Player) {
             return;
         }
         wounds.add(mob.getUniqueId(), total, seconds);
         mobs.put(mob.getUniqueId(), mob);
         sources.put(mob.getUniqueId(), source.getUniqueId());
-        weapons.put(mob.getUniqueId(), source.getInventory().getItemInMainHand().clone());
+        weapons.put(mob.getUniqueId(), weapon.clone());
         if (loop == null) {
             loop = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, PERIOD_TICKS, PERIOD_TICKS);
         }
