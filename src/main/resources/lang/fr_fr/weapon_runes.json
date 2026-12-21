@@ -1,6 +1,8 @@
 {
   "rune.item.attack_speed": "Rune de Vitesse d'attaque",
   "rune.item.attack_speed.desc": "+{value} % de vitesse d'attaque",
+  "rune.item.homing": "Autoguidage",
+  "rune.item.homing.desc": "Les flèches se courbent pour toucher un ennemi",
   "rune.item.multishot": "Rune de Tir multiple",
   "rune.item.multishot.desc": "+{value} projectile(s) en plus par tir",
   "rune.item.infinity": "Infinité",

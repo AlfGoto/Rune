@@ -26,10 +26,11 @@ public final class TestWeaponsModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         ItemRegistry items = ctx.get(ItemRegistry.class);
-        items.register(RuneItem.tool("test_sword", Rarity.COMMON, ToolKind.SWORD, "test_sword", new ToolSpec(0, null, null, null, 6, null)));
+        // 2 slots and Capacity 11: room for Turret rank 1 (3) + Wither (8) when testing them together.
+        items.register(RuneItem.tool("test_sword", Rarity.COMMON, ToolKind.SWORD, "test_sword", new ToolSpec(0, null, null, 2, 11, null)));
         items.register(RuneItem.tool("test_dagger", Rarity.COMMON, ToolKind.DAGGER, "test_dagger", ToolSpec.DEFAULT));
-        // 2 slots and Capacity 9: room for Laser (5) + Multishot (4) when testing them together.
-        items.register(RuneItem.tool("test_bow", Rarity.COMMON, ToolKind.BOW, "test_bow", new ToolSpec(0, null, null, 2, 9, null)));
+        // 2 slots and Capacity 12: room for Laser (5) + Multishot (4), or Homing (8) + Multishot rank 2 (4).
+        items.register(RuneItem.tool("test_bow", Rarity.COMMON, ToolKind.BOW, "test_bow", new ToolSpec(0, null, null, 2, 12, null)));
         // Crossbows start at Uncommon (docs/jobs/combat-archery.md): bolts of 10.
         items.register(
                 RuneItem.tool("test_crossbow", Rarity.UNCOMMON, ToolKind.CROSSBOW, "test_crossbow", ToolSpec.DEFAULT));

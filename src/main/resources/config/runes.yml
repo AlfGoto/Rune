@@ -191,6 +191,15 @@ runes:
     per-rank: 1
     spread-degrees: 2.4
     pitch-jitter-degrees: 0.9
+  # Homing (bow-like, Legendary, no Rank, passive): every arrow bends to the hostile mob closest to its flight line.
+  # cone-degrees = full opening angle ahead, range = blocks, turn-degrees-per-tick = how fast it curves.
+  homing:
+    base: 1
+    per-rank: 0
+    max-rank: 1
+    cone-degrees: 30
+    range: 80
+    turn-degrees-per-tick: 6
   # Laser (bow-like, Epic): the bow fires a beam instead of an arrow. Rank = range in blocks (range-<rank>).
   # Damage = a full-draw arrow. Cooldown = cooldown-seconds divided by the Attack Speed multiplier.
   laser:
@@ -226,6 +235,13 @@ runes:
     radius: 3
     recharge: 20
     place-range: 6
+    # The ring that shows the reach: ring-particles dust particles at radius, drawn every ring-interval-ticks.
+    # Colour (0-255): a warm steel red, like the sword / Combat palette.
+    ring-particles: 12
+    ring-interval-ticks: 10
+    ring-red: 200
+    ring-green: 70
+    ring-blue: 60
   # Smite (sword-like only): +20% damage per Rank against undead, no Max Rank. Multiplies with Damage.
   smite:
     base: 20
@@ -243,6 +259,13 @@ runes:
     interval-seconds: 5
     interval-step-seconds: 1
     min-interval-seconds: 2
+  # Allay Squire (Allay Rune, sword-like, Epic, no Rank): the Allay hits the hostile mob nearest to you with the
+  # weapon. range = how far from you it looks for a mob (blocks). Its Attack Speed comes from the weapon.
+  allay_squire:
+    base: 1
+    per-rank: 0
+    max-rank: 1
+    range: 16
   # Veinminer: the most blocks one mining breaks (the first included). Rank 1 = base, then times ratio each
   # Rank: 8 / 16 / 32.
   veinminer:

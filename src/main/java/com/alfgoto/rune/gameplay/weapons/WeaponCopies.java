@@ -1,9 +1,11 @@
 package com.alfgoto.rune.gameplay.weapons;
 
+import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import java.util.List;
 import java.util.Optional;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -30,10 +32,15 @@ public final class WeaponCopies {
 
     /** A copy of {@code tool} (the weapon in the main hand of {@code player}), or empty when it is not a Rune weapon. */
     public Optional<WeaponCopy> copyOf(Player player, ItemStack tool) {
+        return copyOf(tool, effects.tool(player));
+    }
+
+    /** A copy of {@code tool} with the given effect sources (a weapon elsewhere in the hotbar, not in the hand). */
+    public Optional<WeaponCopy> copyOf(ItemStack tool, List<Stacking.Source> sources) {
         return items.of(tool).flatMap(items::toolStats).filter(stats -> stats.damage() > 0).map(stats -> {
             ItemStack single = tool.clone();
             single.setAmount(1);
-            return new WeaponCopy(single, isSwordLike(stats), stats.damage(), stats.attackSpeed(), effects.tool(player));
+            return new WeaponCopy(single, isSwordLike(stats), stats.damage(), stats.attackSpeed(), sources);
         });
     }
 
@@ -51,6 +58,11 @@ public final class WeaponCopies {
     /** True while {@link #hit} runs: that damage already has its damage %. */
     public boolean isCopyHit() {
         return hitting != null;
+    }
+
+    /** The copy hitting right now (its effect sources, not the player's held item), or null. */
+    public WeaponCopy hittingCopy() {
+        return hitting;
     }
 
     /** The weapon of the copy hitting right now (a kill inside {@link #hit} is a kill by this weapon), or null. */
