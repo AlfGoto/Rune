@@ -41,7 +41,7 @@
   "speed": 6,
   "toolType": "dagger",
   "trait": {
-    "description": "15% of hits wither: 25% of the hit over10 s",
+    "description": "15% of hits wither: 25% of the hit over 10 s",
     "id": "fang_dagger",
     "name": "Fang dagger"
   },

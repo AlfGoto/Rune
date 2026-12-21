@@ -74,5 +74,5 @@
   "rune.trait.flint_sword": "+{damage}% de dégâts",
   "rune.trait.bone_sword": "+{smite}% de dégâts contre les morts-vivants",
   "rune.trait.ironbound_sword": "{durability} de durabilité",
-  "rune.trait.fang_dagger": "{chance}% des coups flétrissent : {percent}% du coup en{seconds} s"
+  "rune.trait.fang_dagger": "{chance}% des coups flétrissent : {percent}% du coup en {seconds} s"
 }
