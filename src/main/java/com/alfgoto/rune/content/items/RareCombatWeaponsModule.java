@@ -65,7 +65,6 @@ public final class RareCombatWeaponsModule implements RuneModule {
 
         // Shadow Dagger: BackstabListener multiplies the hit from behind.
         double extra = cfg.traitNumber("shadow_dagger", "backstab_percent");
-        double angle = cfg.traitNumber("shadow_dagger", "behind_angle");
         items.register(RuneItem.tool("shadow_dagger", Rarity.RARE, ToolKind.DAGGER, "shadow_dagger",
                 ToolSpec.DEFAULT
                         .withTrait("shadow_dagger", 0, TraitBinding.always(WeaponDamage.BACKSTAB, extra))
