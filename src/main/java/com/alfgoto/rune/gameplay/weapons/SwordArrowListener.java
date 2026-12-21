@@ -44,7 +44,7 @@ import org.joml.Vector3f;
 /**
  * Sword Arrow: a bow or crossbow shot from the main hand shoots the player's sword (first one with the Rune in the
  * hotbar, then the rest of the inventory) instead of the arrow. The flight reuses the arrow (hidden) so Multishot,
- * Homing and the physics keep working; a spinning item display shows the sword. The hit is {@link WeaponCopies#hit}
+ * Homing and the physics keep working; an item display keeps the blade aligned with the flight direction. The hit is {@link WeaponCopies#hit}
  * with the sword's copy. The sword drops where it lands, unless the bow's Infinity chance keeps it in the inventory.
  * A laser fires no arrow, so it never reaches this listener. One {@code Heartbeat} beat moves every display.
  */
@@ -57,7 +57,6 @@ public final class SwordArrowListener implements Listener {
         /** The real sword left the inventory and must drop (false: Infinity kept it, or Creative). */
         final boolean drops;
         ItemDisplay display;
-        int age;
 
         Flight(AbstractArrow arrow, WeaponCopy copy, boolean drops) {
             this.arrow = arrow;
@@ -115,7 +114,10 @@ public final class SwordArrowListener implements Listener {
         meta.getPersistentDataContainer().set(virtualAmmoKey, PersistentDataType.BYTE, (byte) 1);
         virtualArrow.setItemMeta(meta);
         if (!inventory.addItem(virtualArrow).isEmpty()) {
-            return; // No free inventory slot: do not make bow use behave unpredictably.
+            if (!inventory.getItemInOffHand().getType().isAir()) {
+                return; // No free inventory slot or offhand: do not make bow use behave unpredictably.
+            }
+            inventory.setItemInOffHand(virtualArrow);
         }
         plugin.getServer().getScheduler().runTaskLater(plugin, () -> removeVirtualAmmo(player), 100L);
     }
@@ -144,9 +146,6 @@ public final class SwordArrowListener implements Listener {
     }
 
     private void removeVirtualAmmo(Player player) {
-        if (!player.isOnline()) {
-            return;
-        }
         PlayerInventory inventory = player.getInventory();
         for (int slot = 0; slot < inventory.getStorageContents().length; slot++) {
             if (isVirtualAmmo(inventory.getItem(slot))) {
@@ -346,6 +345,7 @@ public final class SwordArrowListener implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         Player player = event.getPlayer();
+        removeVirtualAmmo(player);
         List<Flight> list = flights.remove(player.getUniqueId());
         if (list != null) {
             for (Flight flight : list) {
