@@ -10,6 +10,7 @@ import java.util.Optional;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.util.Vector;
 
 /**
  * The shared weapon copy service (docs/architecture.md, "weapon copy"). It takes a {@link WeaponCopy} of the weapon a
@@ -44,12 +45,25 @@ public final class WeaponCopies {
         });
     }
 
-    /** Makes the copy hit {@code target} as {@code owner}, with the damage of the weapon and its effects. */
+    /** Makes the copy hit {@code target} as {@code owner}, with the damage of the weapon and its effects (normal knockback). */
     public void hit(WeaponCopy copy, Player owner, LivingEntity target) {
+        hit(copy, owner, target, false);
+    }
+
+    /** Same as {@link #hit}, but the target's velocity is put back after the damage: no knockback (the Turret). */
+    public void hitNoKnockback(WeaponCopy copy, Player owner, LivingEntity target) {
+        hit(copy, owner, target, true);
+    }
+
+    private void hit(WeaponCopy copy, Player owner, LivingEntity target, boolean noKnockback) {
         WeaponCopy before = hitting;
         hitting = copy;
+        Vector velocity = target.getVelocity();
         try {
             target.damage(copy.hitDamage(), owner);
+            if (noKnockback) {
+                target.setVelocity(velocity);
+            }
         } finally {
             hitting = before;
         }

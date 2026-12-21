@@ -26,6 +26,12 @@ class WeaponCopyTest {
     }
 
     @Test
+    void theMultiplierSlowsTheClock() {
+        assertEquals(0.8, copy(6, 1.6).perSecond(0.5), 1e-9);
+        assertEquals(0, copy(6, 1.6).perSecond(-1), 1e-9);
+    }
+
+    @Test
     void theClockHitsAtTheAttackSpeed() {
         double charge = 0;
         int hits = 0;
