@@ -44,8 +44,6 @@ class ItemModelsTest {
                 .filter(item -> item.model().equals("test_rune") && !item.id().startsWith("test_"))
                 // Texture not made yet (#483): Alfred makes it with Claude Design. Remove this line then.
                 .filter(item -> !item.id().equals("repair_kit"))
-                // Flying Sword logo: placeholder until the design ticket #824 is done. Remove this line then.
-                .filter(item -> !item.id().equals("flying_sword"))
                 .map(RuneItem::id)
                 .toList();
         assertTrue(wrong.isEmpty(), "Real items still on the test model (draw them in tools/texture-gen): " + wrong);

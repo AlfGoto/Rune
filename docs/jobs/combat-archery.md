@@ -111,7 +111,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
     - It ends on time, on a second fire, or when the sword leaves the main hand.
     - **For now the end is temporary:** flight off, the copy removed, the next fall damage cancelled, the 120 s cooldown starts at once. The parked sword is #871 (it moves the cooldown to "taken back").
     - Presets `flying_sword` and `flying_sword_trail`. `DoubleJump` skips a player who is flying. Rank 5 uses the description `flying_sword_toggle.desc` (no duration).
-    - Logo: placeholder (`test_rune` model) until #824.
+    - Logo: `logo/flying_sword` (a figure standing on a big flat sword, `tools/texture-gen/v3/runes.py`), Legendary stone, Rank numerals I–V.
     - **Capacity Cost: 8 / 9 / 10 / 11 / 12 for Ranks 1 to 5** (Legendary default, kept; balancing numbers, can be tuned). Test with the hidden `test_sword_big` (Capacity 12). On join, a Survival or Adventure player loses saved flight (a crash mid-flight); Double Jump grants it again.
 - **Q25/Q42. Kill XP grows with the Danger Level**, no cap (section XP).
 - **Q34. Weapon Mastery = kills**: +1 Capacity every **300 kills**, same for every weapon. A kill counts as much as its XP allows (farm and spawner kills count less).

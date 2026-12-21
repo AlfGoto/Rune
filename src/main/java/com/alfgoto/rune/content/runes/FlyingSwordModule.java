@@ -128,8 +128,6 @@ public final class FlyingSwordModule implements RuneModule {
                 .describe("recharge")
                 .describe("duration", rank -> config.runeNumber(ID, "seconds-" + Math.max(1, Math.min(MAX_RANK, rank)))
                         .orElse(0))
-                // Placeholder logo until the design ticket #824 is done (ItemModelsTest lists it).
-                .model("test_rune")
                 // The cooldown starts when the flight ends (this module), so a second fire can end it.
                 .cooldown(RankValues.of(0, 0))
                 .active(() -> effect(ctx))
