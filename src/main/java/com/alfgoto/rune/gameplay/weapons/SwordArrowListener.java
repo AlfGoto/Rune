@@ -33,6 +33,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.inventory.meta.CrossbowMeta;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
@@ -94,7 +95,7 @@ public final class SwordArrowListener implements Listener {
      * player has a Sword Arrow weapon and no real ammunition. It is consumed by vanilla on release and is never
      * returned; if the draw is cancelled, the temporary item is cleaned up shortly afterwards.
      */
-    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onUseBow(PlayerInteractEvent event) {
         if ((event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK)
                 || event.getHand() != EquipmentSlot.HAND) {
@@ -102,7 +103,9 @@ public final class SwordArrowListener implements Listener {
         }
         Player player = event.getPlayer();
         PlayerInventory inventory = player.getInventory();
-        if (!isRuneBowLike(inventory.getItemInMainHand())
+        ItemStack held = inventory.getItemInMainHand();
+        if (!isRuneBowLike(held)
+                || (held.getItemMeta() instanceof CrossbowMeta crossbow && crossbow.hasChargedProjectiles())
                 || player.getGameMode() == GameMode.CREATIVE
                 || SwordArrow.pickSlot(i -> swordCopy(player, inventory.getItem(i)).isPresent()).isEmpty()
                 || hasArrow(player)
@@ -273,7 +276,7 @@ public final class SwordArrowListener implements Listener {
         dropped.computeIfAbsent(owner.getUniqueId(), id -> new ArrayList<>()).add(item);
     }
 
-    /** Heartbeat beat (every tick): moves and spins the displays, gives back lost swords. */
+    /** Heartbeat beat (every tick): moves and aligns the displays, gives back lost swords. */
     public void tick(Player player) {
         List<Flight> list = flights.get(player.getUniqueId());
         if (list != null) {
