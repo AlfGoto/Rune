@@ -214,7 +214,10 @@ public final class SwordArrowListener implements Listener {
     }
 
     private void startExtras(Player shooter, AbstractArrow base, WeaponCopy copy) {
-        List<Flight> list = flights.computeIfAbsent(shooter.getUniqueId(), id -> new ArrayList<>());
+        List<Flight> list = flights.get(shooter.getUniqueId());
+        if (list == null) {
+            return; // the shooter quit in that tick
+        }
         // Multishot's extra shots: copies of the same arrow, spawned this tick near the shooter. They hit, never drop.
         for (Entity near : shooter.getNearbyEntities(SHOT_RADIUS, SHOT_RADIUS, SHOT_RADIUS)) {
             if (near instanceof AbstractArrow extra
