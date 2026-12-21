@@ -1403,6 +1403,7 @@ assets/rune/textures/item/rune/logo/multishot.png
 assets/rune/textures/item/rune/logo/laser.png
 assets/rune/textures/item/rune/logo/arrow_rain.png
 assets/rune/textures/item/rune/logo/wither.png
+assets/rune/textures/item/rune/logo/sword_arrow.png
 assets/rune/textures/item/rune/logo/allay_squire.png
 assets/rune/textures/item/rune/logo/allay_marksman.png
 assets/rune/textures/item/rune/logo/allay_medic.png
