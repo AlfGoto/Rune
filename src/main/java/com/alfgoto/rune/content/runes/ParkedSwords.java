@@ -1,7 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
-import com.alfgoto.rune.storage.ItemStackCodec;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -18,10 +17,6 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Shulker;
-import org.bukkit.event.entity.PlayerDeathEvent;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.PlayerInventory;
-import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Transformation;
@@ -30,13 +25,13 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * The parked Flying Sword (docs/jobs/combat-archery.md): where the sword stays when the flight ends. It leaves the
- * inventory and hangs in the air under the player's feet: the big {@link ItemDisplay} shows it, and a <b>row of small
+ * air under the player's feet (the sword itself stays in the inventory): the big {@link ItemDisplay} shows it, and a <b>row of small
  * invisible Shulkers</b> along the blade is the solid part. Each Shulker rides its own invisible display, so it keeps
  * any height (a free Shulker snaps to the block grid). The Shulkers are tagged ({@link IgnoredMobs}): no Rune
- * targets, buffs or counts them. The owner takes the sword back with a click on any part.
+ * targets, buffs or counts them. The owner ends it with a click on any part.
  *
- * <p>The sword can never be lost: the item lives in memory <b>and</b> in the owner's data (saved with the player), so
- * a crash gives it back on join. All entities are not persistent; if one is gone, the sword goes back at once.
+ * <p>The sword never leaves the inventory, so nothing can be lost or doubled. All entities are not persistent; if one
+ * is gone, the parked state ends at once.
  */
 final class ParkedSwords {
 
@@ -54,15 +49,13 @@ final class ParkedSwords {
     record Spot(double dx, double dz) {}
 
     /** One parked sword. */
-    record Parked(UUID owner, ItemStack sword, Runnable removeEntities, BooleanSupplier intact, List<Part> parts) {}
+    record Parked(UUID owner, Runnable removeEntities, BooleanSupplier intact, List<Part> parts) {}
 
     private final NamespacedKey ownerKey;
-    private final NamespacedKey savedKey;
     private final Map<UUID, Parked> parked = new HashMap<>();
 
     ParkedSwords(Plugin plugin) {
         this.ownerKey = new NamespacedKey(plugin, "parked_sword_owner");
-        this.savedKey = new NamespacedKey(plugin, "parked_sword_saved");
     }
 
     // ---- pure maths (tested without a server) ----
@@ -104,54 +97,6 @@ final class ParkedSwords {
         return spots;
     }
 
-    /** Whether two stacks are the same sword (damage and amount do not count: the sword may have been used). */
-    static boolean sameSword(@Nullable ItemStack a, @Nullable ItemStack b) {
-        if (a == null || b == null || a.getType().isAir() || a.getType() != b.getType()) {
-            return false;
-        }
-        ItemStack left = a.clone();
-        ItemStack right = b.clone();
-        left.setAmount(1);
-        right.setAmount(1);
-        if (left.getItemMeta() instanceof Damageable damageable) {
-            damageable.setDamage(0);
-            left.setItemMeta(damageable);
-        }
-        if (right.getItemMeta() instanceof Damageable damageable) {
-            damageable.setDamage(0);
-            right.setItemMeta(damageable);
-        }
-        return left.isSimilar(right);
-    }
-
-    /**
-     * Puts the sword in the inventory of {@code player}; what does not fit is dropped at their feet. Never lost.
-     * Returns true when it all went into the inventory.
-     */
-    static boolean giveBack(Player player, ItemStack sword) {
-        Map<Integer, ItemStack> left = player.getInventory().addItem(sword);
-        left.values().forEach(rest -> player.getWorld().dropItem(player.getLocation(), rest));
-        return left.isEmpty();
-    }
-
-    /** Takes the sword out of the inventory: the remembered slot first, then any slot. Null when it is not there. */
-    static @Nullable ItemStack takeFrom(PlayerInventory inventory, int slot, ItemStack like) {
-        if (slot >= 0 && slot < inventory.getSize() && sameSword(inventory.getItem(slot), like)) {
-            ItemStack found = inventory.getItem(slot);
-            inventory.setItem(slot, null);
-            return found;
-        }
-        ItemStack[] contents = inventory.getContents();
-        for (int i = 0; i < contents.length; i++) {
-            if (sameSword(contents[i], like)) {
-                ItemStack found = contents[i];
-                inventory.setItem(i, null);
-                return found;
-            }
-        }
-        return null;
-    }
-
     // ---- the parked swords ----
 
     boolean has(UUID owner) {
@@ -170,11 +115,10 @@ final class ParkedSwords {
 
     /**
      * Spawns the solid parts first (so the player never falls through), then parks the display: it leaves the player,
-     * lies at {@code surfaceY} with the direction it had ({@code angle}). The sword is saved in the owner's data.
+     * lies at {@code surfaceY} with the direction it had ({@code angle}).
      */
     Parked park(
             Player owner,
-            ItemStack sword,
             ItemDisplay display,
             Location feet,
             double gap,
@@ -194,13 +138,8 @@ final class ParkedSwords {
         display.teleport(new Location(world, feet.getX(), displayY(surface, scale), feet.getZ()));
         display.setTransformation(new Transformation(
                 new Vector3f(), was.getLeftRotation(), was.getScale(), was.getRightRotation()));
-        ItemStack single = sword.clone();
-        single.setAmount(1);
-        owner.getPersistentDataContainer()
-                .set(savedKey, PersistentDataType.STRING, ItemStackCodec.encode(new ItemStack[] {single}));
         Parked entry = new Parked(
                 owner.getUniqueId(),
-                single,
                 () -> {
                     display.remove();
                     parts.forEach(part -> {
@@ -242,17 +181,14 @@ final class ParkedSwords {
         return new Part(mount, shulker, y);
     }
 
-    /** Removes the parked sword's entities and forgets it. Returns the sword, or null when there was none. */
-    @Nullable ItemStack remove(UUID owner, @Nullable Player online) {
+    /** Removes the parked sword's entities and forgets it. False when nothing was parked. */
+    boolean remove(UUID owner) {
         Parked entry = parked.remove(owner);
         if (entry == null) {
-            return null;
+            return false;
         }
         entry.removeEntities().run();
-        if (online != null) {
-            online.getPersistentDataContainer().remove(savedKey);
-        }
-        return entry.sword();
+        return true;
     }
 
     /** True while every entity of the parked sword is still there. */
@@ -275,50 +211,11 @@ final class ParkedSwords {
         }
     }
 
-    /** The sword saved in the player's data after a crash: returned and cleared (the join check). Null when none. */
-    @Nullable ItemStack takeSaved(Player player) {
-        String text = player.getPersistentDataContainer().get(savedKey, PersistentDataType.STRING);
-        if (text == null) {
-            return null;
-        }
-        player.getPersistentDataContainer().remove(savedKey);
-        ItemStack[] items = ItemStackCodec.decode(text);
-        return items.length == 0 || items[0].getType().isAir() ? null : items[0];
-    }
-
     /** Parks a sword with no entities (tests, or an owner whose entities are gone). */
-    Parked adopt(UUID owner, ItemStack sword, Runnable removeEntities, BooleanSupplier intact) {
-        Parked entry = new Parked(owner, sword, removeEntities, intact, List.of());
+    Parked adopt(UUID owner, Runnable removeEntities, BooleanSupplier intact) {
+        Parked entry = new Parked(owner, removeEntities, intact, List.of());
         parked.put(owner, entry);
         return entry;
-    }
-
-    /**
-     * The sword goes back to its owner (clicked, quit, world change, plugin stop, broken entities): entities gone, the
-     * saved copy cleared, the sword in the inventory (dropped at the feet when full). False when nothing was parked.
-     */
-    boolean returnToInventory(Player owner) {
-        ItemStack sword = remove(owner.getUniqueId(), owner);
-        if (sword == null) {
-            return false;
-        }
-        giveBack(owner, sword);
-        return true;
-    }
-
-    /** The owner died: the sword is dropped with the rest of their items, or kept with them on keepInventory. */
-    boolean returnOnDeath(PlayerDeathEvent event) {
-        Player owner = event.getEntity();
-        ItemStack sword = remove(owner.getUniqueId(), owner);
-        if (sword == null) {
-            return false;
-        }
-        if (event.getKeepInventory()) {
-            giveBack(owner, sword);
-        } else {
-            event.getDrops().add(sword);
-        }
-        return true;
     }
 
     /** Every owner with a parked sword (a copy, safe to loop while removing). */
