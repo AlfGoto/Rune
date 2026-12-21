@@ -49,8 +49,8 @@ import org.jspecify.annotations.Nullable;
  * Turret (docs/jobs/combat-archery.md, Q7/Q8/Q30/Q44/Q45): Rare Active Rune, Max Rank 5. This is the sword-like
  * turret (bow-like comes with the bow turret). The click places a copy of the sword on the block the player looks at
  * (not the top of a block: at their feet). The sword stays in the hand. Every tick of its own Attack Speed clock (times
- * {@code attack-speed-multiplier}) the copy hits <b>every</b> hostile mob within {@code radius} blocks, with the damage and every effect of the sword
- * ({@link WeaponCopies}, {@link WeaponCopy}). Clicking again removes it.
+ * {@code attack-speed-multiplier}) the copy hits <b>every</b> hostile mob within {@code radius} blocks, with the
+ * damage and every effect of the sword ({@link WeaponCopies}, {@link WeaponCopy}). Clicking again removes it.
  *
  * <p>The value is the Rank; the duration by Rank is config {@code runes.turret.seconds-<rank>} (10 / 20 / 30 / 45 /
  * 60 s). The cooldown ({@code recharge}, 20 s) starts when the turret ends (time out, removed, owner gone), never at
