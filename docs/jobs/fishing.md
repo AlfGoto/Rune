@@ -108,6 +108,17 @@ Fish list (small decisions; names are working names):
 - **Two Legendary rods** combine lines: one for water, one that does everything in water and lava.
 - Small decision: each line has one rod per Rarity, Common to Epic, and each one is an Upgrade of the one before.
 
+Rod ids and names (small decisions, working names):
+
+| Line | Common | Uncommon | Rare | Epic |
+|---|---|---|---|---|
+| Swift | `reed_rod` Reed Rod | `minnow_rod` Minnow Rod | `kingfisher_rod` Kingfisher Rod | `stormreel_rod` Stormreel Rod |
+| Lucky | `clover_rod` Clover Rod | `charm_rod` Charm Rod | `pearl_rod` Pearl Rod | `moonlit_rod` Moonlit Rod |
+| Bountiful | `twin_rod` Twin Rod | `trawler_rod` Trawler Rod | `shoal_rod` Shoal Rod | `maelstrom_rod` Maelstrom Rod |
+| Magma | `basalt_rod` Basalt Rod | `ember_rod` Ember Rod | `firebrand_rod` Firebrand Rod | `inferno_rod` Inferno Rod |
+
+Legendary: `tidecaller` Tidecaller (water: Swift + Lucky + Bountiful) and `worldfisher` Worldfisher (all 4 lines, water and lava).
+
 ### Relic (Q13)
 - **Leviathan**: fished up in any Fishing Spot, ultra rare, only from Fishing Level 25 (the usual Relic rule).
 - On a catch, it has a chance to turn the spot into a **Golden Spot for 1 minute**: everyone fishing there gets much better odds.
@@ -144,6 +155,7 @@ Base sizes are for the Common Tier; the Tier multiplies them.
 
 ## Job XP
 - Small decision: every catch in a Fishing Spot gives Fishing XP, more for a better Rarity. Junk gives a little.
+- Small decision: a catch never also rolls a Rune Cache drop, because Runes are already fished directly. Milestone Caches stay.
 
 ## Textures needed (Claude Design first)
 - 9 new fish, raw and cooked, and cooked versions of the tropical fish and pufferfish.
