@@ -32,7 +32,9 @@ public final class WeaponsModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         ItemRegistry items = ctx.get(ItemRegistry.class);
-        items.addRedrawer(new WeaponAttributes(items, ctx.get(ToolLoadout.class)));
+        WeaponAttributes attributes = new WeaponAttributes(items, ctx.get(ToolLoadout.class));
+        items.addRedrawer(attributes);
+        ctx.listen(attributes);
         ShotWeapon shots = ctx.provide(ShotWeapon.class, new ShotWeapon(ctx.plugin()));
         ActiveEffects effects = ctx.get(ActiveEffects.class);
         ctx.provide(LaserShot.class, new LaserShot());

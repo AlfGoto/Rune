@@ -7,6 +7,11 @@ import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.ItemAttributeModifiers;
 import org.bukkit.NamespacedKey;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerItemHeldEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.inventory.EquipmentSlotGroup;
@@ -19,7 +24,7 @@ import org.bukkit.inventory.ItemStack;
  * <p>It runs on every redraw (created, Rune installed or removed): the item is always up to date. Nothing else may
  * apply these two stats to a melee hit, or they would count twice.
  */
-final class WeaponAttributes implements ItemRedrawer {
+final class WeaponAttributes implements ItemRedrawer, Listener {
 
     /** The vanilla base of a player with an empty hand. The modifiers are added to it. */
     private static final double PLAYER_DAMAGE = 1;
@@ -32,6 +37,24 @@ final class WeaponAttributes implements ItemRedrawer {
     WeaponAttributes(ItemRegistry items, ToolLoadout loadout) {
         this.items = items;
         this.loadout = loadout;
+    }
+
+    /** An item made before this update has old attributes: bring the selected one up to date before it hits. */
+    @EventHandler
+    public void onHeld(PlayerItemHeldEvent event) {
+        refresh(event.getPlayer().getInventory().getItem(event.getNewSlot()));
+    }
+
+    @EventHandler
+    public void onJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        refresh(player.getInventory().getItemInMainHand());
+    }
+
+    private void refresh(ItemStack stack) {
+        if (stack != null) {
+            items.of(stack).ifPresent(item -> redraw(stack, item));
+        }
     }
 
     @Override
