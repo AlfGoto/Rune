@@ -27,6 +27,12 @@ class FlyingSwordTest {
     }
 
     @Test
+    void theSwordDropsByTheCurrentHeightPlusTheGap() {
+        assertEquals(1.8 + FlyingSwordModule.GAP, FlyingSwordModule.seatDrop(1.8), 1e-9);
+        assertEquals(3.6 + FlyingSwordModule.GAP, FlyingSwordModule.seatDrop(3.6), 1e-9);
+    }
+
+    @Test
     void anUnlimitedFlightNeverEndsByItself() {
         var clock = new FlyingSwordModule.Clock(FlyingSwordModule.ticksOf(0));
         for (int i = 0; i < 200_000; i++) {

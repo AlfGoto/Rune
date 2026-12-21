@@ -32,14 +32,18 @@ import org.bukkit.Location;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.event.player.PlayerToggleFlightEvent;
+import org.bukkit.util.Transformation;
 import org.jspecify.annotations.Nullable;
+import org.joml.Vector3f;
 
 /**
  * Flying Sword (docs/jobs/combat-archery.md): Legendary Active Rune, sword-like, Max Rank 5. Firing it gives creative
@@ -58,6 +62,8 @@ public final class FlyingSwordModule implements RuneModule {
     static final int MAX_RANK = 5;
     /** The flight time of an unlimited flight: it never counts down. */
     static final int UNLIMITED = -1;
+    /** The gap between the feet and the sword. */
+    static final double GAP = 0.05;
 
     /** The time of one flight. Pure, so it is tested without a server. */
     static final class Clock {
@@ -80,6 +86,9 @@ public final class FlyingSwordModule implements RuneModule {
     /** A flight in progress: the copy under the feet, the time, and the flight the player had before. */
     private static final class Flight {
         final ItemDisplay display;
+        /** The last turn and height sent to the display: nothing is sent when they did not change. */
+        double lastAngle = Double.NaN;
+        double lastHeight = Double.NaN;
         final boolean hadAllowFlight;
         final boolean hadFlying;
         final Clock clock;
@@ -201,6 +210,8 @@ public final class FlyingSwordModule implements RuneModule {
             player.teleport(feet);
         }
         ItemDisplay display = spawnDisplay(feet, copy);
+        // The sword rides the player: the client places it every frame, so it never lags (mounted after the lift).
+        player.addPassenger(display);
         player.setAllowFlight(true);
         player.setFlying(true);
         player.setFallDistance(0);
@@ -216,8 +227,7 @@ public final class FlyingSwordModule implements RuneModule {
             shown.setPersistent(false);
             shown.setItemStack(copy.weapon());
             shown.setItemDisplayTransform(ItemDisplay.ItemDisplayTransform.FIXED);
-            // Smooth: the display glides to each new position and turn.
-            shown.setTeleportDuration(2);
+            // A passenger has no position to glide: only the turn is smoothed, over one tick.
             shown.setInterpolationDuration(1);
             shown.setInterpolationDelay(0);
         });
@@ -242,23 +252,51 @@ public final class FlyingSwordModule implements RuneModule {
         if (!player.isFlying()) {
             player.setFlying(true);
         }
+        remount(player, flight);
         follow(player, flight);
         if (flight.age % trailInterval == 0) {
             EffectUsedEvent.fire(player, ID + "_trail", player.getLocation(), List.of(), 0);
         }
     }
 
-    /** The big sword lies flat under the feet, its blade pointing where the player looks. */
+    /** A teleport or a dismount drops the passenger: bring the copy back on the player, the flight goes on. */
+    private void remount(Player player, Flight flight) {
+        if (!player.equals(flight.display.getVehicle())) {
+            flight.display.teleport(player.getLocation());
+            player.addPassenger(flight.display);
+            flight.lastAngle = Double.NaN;
+        }
+    }
+
+    /**
+     * How far the copy sits below its mount point (the top of the player): the player's current height plus the gap,
+     * so the sword is under the feet at any size (Growth, Shrink, Worm Form) and any pose.
+     */
+    static double seatDrop(double playerHeight) {
+        return playerHeight + GAP;
+    }
+
+    /**
+     * The big sword lies flat under the feet, its blade pointing where the player looks. The client moves the
+     * passenger itself: only the turn and the drop are sent, and only when they changed.
+     */
     private void follow(Player player, Flight flight) {
-        Location at = player.getLocation();
-        double yaw = Math.toRadians(at.getYaw());
+        double yaw = Math.toRadians(player.getLocation().getYaw());
         // The blade points to the player's forward direction (-sin yaw, cos yaw): BladeOrbit's flat sword, turned.
         double angle = Math.atan2(Math.cos(yaw), -Math.sin(yaw));
-        at.setYaw(0);
-        at.setPitch(0);
-        at.setY(at.getY() - 0.05);
-        flight.display.teleport(at);
-        flight.display.setTransformation(BladeOrbitModule.transformation(angle, scale));
+        double height = player.getHeight();
+        if (angle == flight.lastAngle && height == flight.lastHeight) {
+            return;
+        }
+        flight.lastAngle = angle;
+        flight.lastHeight = height;
+        // The turn pivots on the display's own origin = the player's axis, so it never swings out from the feet.
+        Transformation base = BladeOrbitModule.transformation(angle, scale);
+        flight.display.setTransformation(new Transformation(
+                new Vector3f(0, (float) -seatDrop(height), 0),
+                base.getLeftRotation(),
+                base.getScale(),
+                base.getRightRotation()));
     }
 
     /** Ends the flight: copy gone, flight back as it was, no fall damage, recharge starts now (the real end). */
@@ -300,6 +338,15 @@ public final class FlyingSwordModule implements RuneModule {
             if ((mode == GameMode.SURVIVAL || mode == GameMode.ADVENTURE) && !flights.containsKey(player.getUniqueId())) {
                 player.setFlying(false);
                 player.setAllowFlight(false);
+            }
+        }
+
+        /** A passenger can block a teleport (dimension change): take the copy off first, the next tick mounts it. */
+        @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+        public void onTeleport(PlayerTeleportEvent event) {
+            Flight flight = flights.get(event.getPlayer().getUniqueId());
+            if (flight != null && flight.display.isValid()) {
+                flight.display.leaveVehicle();
             }
         }
 
