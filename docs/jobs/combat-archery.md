@@ -36,7 +36,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
   - Small decisions: the wound is 50% of the hit's **final** damage (after armor). Damage is `MAGIC` caused by the player (kill XP still counts, the Damage Rune never multiplies it, it never makes a new wither). An arrow reads the shooter's main-hand weapon when it lands; a wand laser shot withers too. Look: `wither` preset (dark smoke on the mob each second). Config `runes.wither` (base 50, seconds 10).
 - **Q10/Q32. Allay Squire** ***(built)*** (sword-like weapons): the Allay attacks with that weapon and its effects. **Its own copy of the attack cooldown**: it hits whenever its bar is full, whatever the player does.
   - Built: a 1-tick `Heartbeat` beat on the weapon in the hotbar or offhand (`ActiveEffects.allayTool`, D34): held or not. `WeaponCopy.advance` is its own attack bar. At a full bar it picks the nearest hostile mob to the player (`ZapTargets`, `runes.allay_squire.range` = 16 blocks), sends the Allay (`AllayService.send`) and hits with `WeaponCopies.hit` when it arrives. No mob, or Allay still away: the bar waits full.
-  - Works from the **main-hand** weapon only (a hotbar weapon not in hand does not send it).
+  - Works from any weapon in the hotbar or offhand, held or not (D34: the best one wins).
 - **Q19/Q32. Allay Marksman** (bow-like weapons): the Allay shoots with that weapon and its effects, whenever its own copy of the bow is fully drawn (or its laser cooldown is ready).
 - **Q45. Combat Allay target:** Allay Squire and Allay Marksman go for the **hostile mob nearest to the player**.
 - **Allay Squire and Allay Marksman: Epic, no Rank** (chosen with the textures, validated by Alfred 2026-12-20).

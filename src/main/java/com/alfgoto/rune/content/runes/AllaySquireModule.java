@@ -22,6 +22,7 @@ import com.google.auto.service.AutoService;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import org.bukkit.entity.LivingEntity;
@@ -74,7 +75,7 @@ public final class AllaySquireModule implements RuneModule {
             }
         });
         ctx.get(Heartbeat.class).every(1, (player, sources) -> {
-            var tool = allay.allayOf(player).isEmpty() ? java.util.Optional.<ActiveEffects.HotbarTool>empty()
+            var tool = allay.allayOf(player).isEmpty() ? Optional.<ActiveEffects.HotbarTool>empty()
                     : effects.allayTool(player, ID);
             if (tool.isEmpty()) {
                 charges.remove(player.getUniqueId());
