@@ -1,0 +1,73 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "starfall_wand",
+  "job": "archery",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Starfall Wand",
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "archmage_wand",
+        "name": "Archmage Wand",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NBN",
+      "LWB"
+    ]
+  },
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "wand",
+  "trait": {
+    "description": "Right-click fires a laser, range 200 blocks",
+    "id": "starfall_wand",
+    "name": "Starfall wand"
+  },
+  "unlock": {
+    "blueprint": "starfall_wand",
+    "sources": [
+      {
+        "chancePercent": 2,
+        "job": "archery",
+        "minJobLevel": 20,
+        "table": "rune:quests/archery",
+        "via": "quest"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "archmage_wand",
+      "name": "Archmage Wand"
+    }
+  ],
+  "upgradesInto": []
+}

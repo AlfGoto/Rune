@@ -38,6 +38,20 @@
           "type": "minecraft:model",
           "model": "rune:item/blueprint/horn_of_plenty"
         }
+      },
+      {
+        "when": "skypiercer",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/skypiercer"
+        }
+      },
+      {
+        "when": "starfall_wand",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/starfall_wand"
+        }
       }
     ],
     "fallback": {

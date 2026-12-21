@@ -1,0 +1,8 @@
+{
+  "rune.item.skypiercer": "Skypiercer",
+  "rune.item.starfall_wand": "Starfall Wand",
+  "rune.blueprint.skypiercer": "Skypiercer",
+  "rune.blueprint.starfall_wand": "Starfall Wand",
+  "rune.trait.skypiercer": "{chance}% lightning · arrows never fall or run out",
+  "rune.trait.starfall_wand": "Right-click fires a laser, range {range} blocks"
+}

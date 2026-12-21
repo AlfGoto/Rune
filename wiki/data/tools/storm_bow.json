@@ -61,5 +61,10 @@
       "name": "Longbow"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "skypiercer",
+      "name": "Skypiercer"
+    }
+  ]
 }
