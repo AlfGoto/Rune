@@ -19,6 +19,7 @@ import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
+import com.alfgoto.rune.gameplay.weapons.BladeOrbits;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopy;
 import com.alfgoto.rune.gameplay.weapons.WeaponsModule;
@@ -360,7 +361,7 @@ public final class FlyingSwordModule implements RuneModule {
         flight.lastAngle = angle;
         flight.lastHeight = height;
         // The turn pivots on the display's own origin = the player's axis, so it never swings out from the feet.
-        Transformation base = BladeOrbitModule.transformation(angle, scale);
+        Transformation base = BladeOrbits.transformation(angle, scale);
         // The turn glides over one tick: restart the interpolation with each update.
         flight.display.setInterpolationDelay(0);
         flight.display.setTransformation(new Transformation(
