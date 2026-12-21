@@ -199,9 +199,14 @@ Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos)
 - Rune logos: Damage, Attack Speed, Smite, Bane of Arthropods, Blade Orbit, Turret, Multishot, Laser, Arrow Rain, Wither, Allay Squire, Allay Marksman, Allay Medic (Boomerang keeps its logo).
 - Item definitions (`items/<id>.json`) for all of the above are in the pack already, even though the weapons and Runes are not built yet. Decided (Alfred, 2026-12-20): keep them. They do nothing until the item exists, and each item's ticket uses them as they are (no new item definition, no change to the exporter). Don't remove them in a review.
 
-**Still to draw (batch 2, same canvas)**
-- Daggers (Flint Knife → Phantom Dagger), crossbows (Iron Crossbow → Siege Crossbow, with pulling / loaded frames), wands (Apprentice → Starfall Wand).
-- Relics (Wither Blade, Warden's Fang, Phoenix Bow, Ghast Wand), Fused (Oblivion, Sunfire).
+**Done (batch 2, design ticket #822, validated on the canvas board "Daggers and Relics", 2026-12-21)**
+- Daggers (`minecraft:item/handheld`): `flint_knife`, `fang_dagger`, `shadow_dagger`, `phantom_dagger`. The Flint Knife item uses its texture (it used the `test_dagger` placeholder).
+- Combat Relics: `wither_blade`, `wardens_fang`, Fused `oblivion`. Each is animated (6-frame strip + `.png.mcmeta`, frametime 5), like every Relic.
+- The PNGs are copied from the canvas as validated. Their generator is not in `tools/texture-gen/` yet: redraw them there before changing them.
+
+**Still to draw (same canvas)**
+- Crossbows (Iron Crossbow → Siege Crossbow, with pulling / loaded frames).
+- Archery Relics: Phoenix Bow (Ghast Wand and Sunfire are done with the wands).
 - Job icons (sword, bow) and the Blueprints of Kingsblade, Skypiercer, Starfall Wand.
 
 ## XP (Claude's starting values, tuned with time)
