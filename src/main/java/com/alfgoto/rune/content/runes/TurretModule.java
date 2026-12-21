@@ -61,7 +61,7 @@ import org.jspecify.annotations.Nullable;
  * damage and every effect of the sword ({@link WeaponCopies}, {@link WeaponCopy}). Clicking again removes it.
  *
  * <p>The value is the Rank; the duration by Rank is config {@code runes.turret.seconds-<rank>} (10 / 20 / 30 / 45 /
- * 60 s). The cooldown ({@code recharge}, 20 s) starts when the turret ends (time out, removed, owner gone), never at
+ * 60 s). The cooldown ({@code recharge}, 5 s) starts when the turret ends (time out, removed, owner gone), never at
  * the click, so the Rune's own cooldown is 0 and a second click can remove the turret. Numbers: config
  * {@code runes.turret}.
  */

@@ -12,35 +12,35 @@
     {
       "capacityCost": 3,
       "cooldownSeconds": 0,
-      "description": "Weapon copy attacks nearby, 10 s. Recharge 20 s",
+      "description": "Weapon copy attacks nearby, 10 s. Recharge 5 s",
       "rank": 1,
       "value": 1
     },
     {
       "capacityCost": 4,
       "cooldownSeconds": 0,
-      "description": "Weapon copy attacks nearby, 20 s. Recharge 20 s",
+      "description": "Weapon copy attacks nearby, 20 s. Recharge 5 s",
       "rank": 2,
       "value": 2
     },
     {
       "capacityCost": 5,
       "cooldownSeconds": 0,
-      "description": "Weapon copy attacks nearby, 30 s. Recharge 20 s",
+      "description": "Weapon copy attacks nearby, 30 s. Recharge 5 s",
       "rank": 3,
       "value": 3
     },
     {
       "capacityCost": 6,
       "cooldownSeconds": 0,
-      "description": "Weapon copy attacks nearby, 45 s. Recharge 20 s",
+      "description": "Weapon copy attacks nearby, 45 s. Recharge 5 s",
       "rank": 4,
       "value": 4
     },
     {
       "capacityCost": 7,
       "cooldownSeconds": 0,
-      "description": "Weapon copy attacks nearby, 60 s. Recharge 20 s",
+      "description": "Weapon copy attacks nearby, 60 s. Recharge 5 s",
       "rank": 5,
       "value": 5
     }

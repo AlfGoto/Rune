@@ -217,7 +217,7 @@ runes:
     base: 3
     per-rank: 2
     max-rank: 4
-    cooldown: 20
+    cooldown: 5
     range: 64
     arrows-per-radius: 4
     # Arrows start this many blocks above the ground of the circle (lower under a ceiling) and fall at arrow-speed,
@@ -268,7 +268,7 @@ runes:
     seconds-4: 45
     seconds-5: 60
     radius: 3
-    recharge: 20
+    recharge: 5
     place-range: 6
     # The sword turret's clock = the sword's Attack Speed x this (0.5 = half as fast). Hits never knock back.
     attack-speed-multiplier: 0.5
@@ -538,7 +538,7 @@ runes:
     base: 8
     per-rank: 4
     max-rank: 3
-    cooldown: 20
+    cooldown: 5
     speed-per-block: 0.3
     max-speed: 3.0
     lift: 0.5

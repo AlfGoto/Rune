@@ -75,7 +75,7 @@ class ArrowRainTest {
     }
 
     @Test
-    void isAnEpicActiveBowRuneWithRadius3To9AndCooldown20() {
+    void isAnEpicActiveBowRuneWithRadius3To9AndCooldown5() {
         var rune = plugin.context().get(RuneRegistry.class).get("arrow_rain");
         assertEquals(Rarity.EPIC, rune.rarity());
         assertEquals(Set.of(Fit.BOW_LIKE), rune.fits());
@@ -83,7 +83,7 @@ class ArrowRainTest {
         assertEquals(4, rune.maxRank().getAsInt());
         for (int rank = 1; rank <= 4; rank++) {
             assertEquals(2 * rank + 1, rune.effect().valueAt(rank));
-            assertEquals(20, rune.cooldownSeconds(rank));
+            assertEquals(5, rune.cooldownSeconds(rank));
         }
     }
 

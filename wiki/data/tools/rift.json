@@ -66,7 +66,7 @@
   "speed": 12,
   "toolType": "shovel",
   "trait": {
-    "description": "Sphere 2, tunnel 24, 20 s cooldown",
+    "description": "Sphere 2, tunnel 24, 5 s cooldown",
     "id": "rift",
     "name": "Rift"
   },
