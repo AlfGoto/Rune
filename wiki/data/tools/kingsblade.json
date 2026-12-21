@@ -7,7 +7,10 @@
   "job": "combat",
   "kind": "tool",
   "mastery": {
-    "enabled": false
+    "actionsPerCapacity": 300,
+    "counts": "kills",
+    "enabled": true,
+    "maxBonus": 13
   },
   "name": "Kingsblade",
   "rarity": "legendary",
