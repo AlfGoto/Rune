@@ -14,6 +14,8 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Item;
@@ -25,10 +27,14 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityShootBowEvent;
 import org.bukkit.event.entity.ProjectileHitEvent;
+import org.bukkit.event.block.Action;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Transformation;
 import org.bukkit.util.Vector;
@@ -70,6 +76,7 @@ public final class SwordArrowListener implements Listener {
     private final ToolLoadout loadout;
     private final ActiveEffects effects;
     private final WeaponCopies copies;
+    private final NamespacedKey virtualAmmoKey;
     private final Map<UUID, List<Flight>> flights = new HashMap<>();
     private final Map<UUID, List<Item>> dropped = new HashMap<>();
 
@@ -80,6 +87,83 @@ public final class SwordArrowListener implements Listener {
         this.loadout = loadout;
         this.effects = effects;
         this.copies = copies;
+        this.virtualAmmoKey = new NamespacedKey(plugin, "sword_arrow_virtual_ammo");
+    }
+
+    /**
+     * A bow normally refuses to start drawing without an arrow. Give it one temporary, tagged arrow only when the
+     * player has a Sword Arrow weapon and no real ammunition. It is consumed by vanilla on release and is never
+     * returned; if the draw is cancelled, the temporary item is cleaned up shortly afterwards.
+     */
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    public void onUseBow(PlayerInteractEvent event) {
+        if ((event.getAction() != Action.RIGHT_CLICK_AIR && event.getAction() != Action.RIGHT_CLICK_BLOCK)
+                || event.getHand() != EquipmentSlot.HAND) {
+            return;
+        }
+        Player player = event.getPlayer();
+        PlayerInventory inventory = player.getInventory();
+        if (!isRuneBowLike(inventory.getItemInMainHand())
+                || player.getGameMode() == GameMode.CREATIVE
+                || SwordArrow.pickSlot(i -> swordCopy(player, inventory.getItem(i)).isPresent()).isEmpty()
+                || hasArrow(player)
+                || hasVirtualAmmo(player)) {
+            return;
+        }
+        ItemStack virtualArrow = new ItemStack(Material.ARROW);
+        ItemMeta meta = virtualArrow.getItemMeta();
+        meta.getPersistentDataContainer().set(virtualAmmoKey, PersistentDataType.BYTE, (byte) 1);
+        virtualArrow.setItemMeta(meta);
+        if (!inventory.addItem(virtualArrow).isEmpty()) {
+            return; // No free inventory slot: do not make bow use behave unpredictably.
+        }
+        plugin.getServer().getScheduler().runTaskLater(plugin, () -> removeVirtualAmmo(player), 100L);
+    }
+
+    private boolean hasArrow(Player player) {
+        for (ItemStack stack : player.getInventory().getStorageContents()) {
+            if (stack != null && (stack.getType() == Material.ARROW
+                    || stack.getType() == Material.SPECTRAL_ARROW
+                    || stack.getType() == Material.TIPPED_ARROW) && !isVirtualAmmo(stack)) {
+                return true;
+            }
+        }
+        ItemStack offhand = player.getInventory().getItemInOffHand();
+        return offhand != null && (offhand.getType() == Material.ARROW
+                || offhand.getType() == Material.SPECTRAL_ARROW
+                || offhand.getType() == Material.TIPPED_ARROW) && !isVirtualAmmo(offhand);
+    }
+
+    private boolean hasVirtualAmmo(Player player) {
+        for (ItemStack stack : player.getInventory().getStorageContents()) {
+            if (isVirtualAmmo(stack)) {
+                return true;
+            }
+        }
+        return isVirtualAmmo(player.getInventory().getItemInOffHand());
+    }
+
+    private void removeVirtualAmmo(Player player) {
+        if (!player.isOnline()) {
+            return;
+        }
+        PlayerInventory inventory = player.getInventory();
+        for (int slot = 0; slot < inventory.getStorageContents().length; slot++) {
+            if (isVirtualAmmo(inventory.getItem(slot))) {
+                inventory.setItem(slot, null);
+            }
+        }
+        if (isVirtualAmmo(inventory.getItemInOffHand())) {
+            inventory.setItemInOffHand(null);
+        }
+    }
+
+    private boolean isVirtualAmmo(ItemStack stack) {
+        if (stack == null || stack.getType().isAir()) {
+            return false;
+        }
+        ItemMeta meta = stack.getItemMeta();
+        return meta != null && meta.getPersistentDataContainer().has(virtualAmmoKey, PersistentDataType.BYTE);
     }
 
     /** MONITOR: after the damage, Infinity and Multishot listeners. */
@@ -115,7 +199,8 @@ public final class SwordArrowListener implements Listener {
         if (!creative
                 && arrow.getPickupStatus() == AbstractArrow.PickupStatus.ALLOWED
                 && used != null
-                && !used.getType().isAir()) {
+                && !used.getType().isAir()
+                && !isVirtualAmmo(used)) {
             InfinityListener.giveBack(shooter, used);
         }
         arrow.setPickupStatus(AbstractArrow.PickupStatus.DISALLOWED);
@@ -195,7 +280,6 @@ public final class SwordArrowListener implements Listener {
         if (list != null) {
             for (Iterator<Flight> it = list.iterator(); it.hasNext(); ) {
                 Flight flight = it.next();
-                flight.age++;
                 if (!flight.arrow.isValid()) {
                     // The arrow vanished with no hit (unloaded, despawned): the sword goes back to its owner.
                     flight.display.remove();
@@ -206,7 +290,7 @@ public final class SwordArrowListener implements Listener {
                     continue;
                 }
                 flight.display.teleport(flight.arrow.getLocation());
-                flight.display.setTransformation(spin(flight.age));
+                flight.display.setTransformation(alignToFlight(flight.arrow.getVelocity()));
                 flight.display.setInterpolationDelay(0);
             }
         }
@@ -227,12 +311,11 @@ public final class SwordArrowListener implements Listener {
         }
     }
 
-    /** The sword spins around its flight axis. */
-    static Transformation spin(int age) {
-        Quaternionf rotation = new Quaternionf()
-                .rotateY((float) Math.PI / 2)
-                .rotateX((float) Math.toRadians(age * 40.0))
-                .rotateZ((float) -Math.PI / 4);
+    /** Keeps the blade axis aligned with the direction of travel; unlike an arrow, the sword does not spin. */
+    static Transformation alignToFlight(Vector velocity) {
+        Vector direction = velocity.lengthSquared() < 1e-8 ? new Vector(0, 0, 1) : velocity.clone().normalize();
+        Quaternionf rotation = new Quaternionf().rotateTo(
+                0, 1, 0, (float) direction.getX(), (float) direction.getY(), (float) direction.getZ());
         return new Transformation(new Vector3f(), rotation, new Vector3f(1.2f, 1.2f, 1.2f), new Quaternionf());
     }
 
