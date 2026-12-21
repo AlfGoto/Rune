@@ -1,0 +1,36 @@
+package com.alfgoto.rune.content.runes;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Test;
+
+class FlyingSwordTest {
+
+    @Test
+    void secondsBecomeTicksAndZeroIsUnlimited() {
+        assertEquals(100, FlyingSwordModule.ticksOf(5));
+        assertEquals(200, FlyingSwordModule.ticksOf(10));
+        assertEquals(400, FlyingSwordModule.ticksOf(20));
+        assertEquals(1200, FlyingSwordModule.ticksOf(60));
+        assertEquals(FlyingSwordModule.UNLIMITED, FlyingSwordModule.ticksOf(0));
+    }
+
+    @Test
+    void aTimedFlightEndsOnItsLastTick() {
+        var clock = new FlyingSwordModule.Clock(FlyingSwordModule.ticksOf(5));
+        for (int i = 1; i < 100; i++) {
+            assertFalse(clock.tick(), "tick " + i);
+        }
+        assertTrue(clock.tick());
+    }
+
+    @Test
+    void anUnlimitedFlightNeverEndsByItself() {
+        var clock = new FlyingSwordModule.Clock(FlyingSwordModule.ticksOf(0));
+        for (int i = 0; i < 200_000; i++) {
+            assertFalse(clock.tick());
+        }
+    }
+}

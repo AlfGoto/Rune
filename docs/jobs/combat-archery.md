@@ -106,6 +106,12 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
     - The helper entity is tagged and ignored by every mob system (kill XP, Danger Level, Turret, Homing, Blade Orbit, Allay targets).
     - Double Jump leaves the player alone during the flight (both use `allowFlight`).
     - Feel: a soft wind trail under the sword in flight, a sword hum when it parks and when it is taken back.
+  - **Built (the flight, #870):** `content.runes.FlyingSwordModule`, config `runes.flying_sword` (`seconds-1..5` = 5 / 10 / 20 / 60 / 0 = unlimited, `recharge` 120, `lift` 1, `scale` 3, `trail-interval` 3). The value is the Rank.
+    - Fire = `setAllowFlight` + `setFlying` at once, a 1 block lift when there is room, and an `ItemDisplay` of the sword (teleport duration, flat, blade forward) moved by a `Heartbeat` beat every tick.
+    - It ends on time, on a second fire, or when the sword leaves the main hand.
+    - **For now the end is temporary:** flight off, the copy removed, the next fall damage cancelled, the 120 s cooldown starts at once. The parked sword is #871 (it moves the cooldown to "taken back").
+    - Presets `flying_sword` and `flying_sword_trail`. `DoubleJump` skips a player who is flying. Rank 5 uses the description `flying_sword_toggle.desc` (no duration).
+    - Logo: placeholder (`test_rune` model) until #824.
 - **Q25/Q42. Kill XP grows with the Danger Level**, no cap (section XP).
 - **Q34. Weapon Mastery = kills**: +1 Capacity every **300 kills**, same for every weapon. A kill counts as much as its XP allows (farm and spawner kills count less).
 - **Q35. Weapons are organised like tools**: named weapons with Traits, Upgrade chains, Relics and Fused Relics.

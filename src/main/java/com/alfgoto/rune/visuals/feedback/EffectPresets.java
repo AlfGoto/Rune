@@ -58,6 +58,8 @@ final class EffectPresets {
         presets.put("allay_guardian", EffectPresets::allayGuardian);
         presets.put("allay_medic", EffectPresets::allayMedic);
         presets.put("wither", EffectPresets::wither);
+        presets.put("flying_sword", EffectPresets::flyingSword);
+        presets.put("flying_sword_trail", EffectPresets::flyingSwordTrail);
         presets.put("laser", event -> laser(event, Color.fromRGB(0xFF, 0x55, 0xFF)));
         // A wand's laser has the colour of its Rarity: wand_laser_common, wand_laser_uncommon…
         for (com.alfgoto.rune.text.Rarity rarity : com.alfgoto.rune.text.Rarity.values()) {
@@ -275,6 +277,18 @@ final class EffectPresets {
     private static void wither(EffectUsedEvent event) {
         event.center().getWorld().spawnParticle(Particle.SQUID_INK, event.center(), 6, 0.3, 0.4, 0.3, 0.02);
         event.center().getWorld().spawnParticle(Particle.LARGE_SMOKE, event.center(), 4, 0.3, 0.4, 0.3, 0.01);
+    }
+
+    /** Flying Sword takes off or lands: a burst of cloud and a sword hum under the feet. */
+    private static void flyingSword(EffectUsedEvent event) {
+        World world = event.center().getWorld();
+        world.spawnParticle(Particle.CLOUD, event.center(), 12, 0.6, 0.1, 0.6, 0.05);
+        world.playSound(event.center(), Sound.ITEM_TRIDENT_RIPTIDE_1, 0.5f, 1.6f);
+    }
+
+    /** Flying Sword in flight: a soft wind trail under the sword. */
+    private static void flyingSwordTrail(EffectUsedEvent event) {
+        event.center().getWorld().spawnParticle(Particle.CLOUD, event.center(), 2, 0.5, 0.05, 0.5, 0.005);
     }
 
     /** Allay Medic: a red potion arcs from the Allay to the player and bursts in hearts. {@code blocks} = the player's block. */
