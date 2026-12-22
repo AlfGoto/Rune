@@ -4,18 +4,17 @@ import com.alfgoto.rune.gameplay.caches.Caches;
 import com.alfgoto.rune.text.Rarity;
 import java.util.List;
 import org.bukkit.Material;
-import org.bukkit.entity.Item;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.VillagerAcquireTradeEvent;
-import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.event.world.LootGenerateEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.MerchantRecipe;
 
 /**
- * Enchanted books never come from loot: chests ({@code LootGenerateEvent}), fishing and villager trades give a
- * Rune Cache instead (the amount is kept, the Rarity comes from the config).
+ * Enchanted books never come from loot: chests ({@code LootGenerateEvent}) and villager trades give a
+ * Rune Cache instead (the amount is kept, the Rarity comes from the config). Fishing has its own loot table
+ * ({@code gameplay.fishing.FishingLoot}), with no book in it.
  */
 public class BookLootListener implements Listener {
 
@@ -31,13 +30,6 @@ public class BookLootListener implements Listener {
     public void onLoot(LootGenerateEvent event) {
         List<ItemStack> loot = event.getLoot();
         loot.replaceAll(this::replace);
-    }
-
-    @EventHandler
-    public void onFish(PlayerFishEvent event) {
-        if (event.getState() == PlayerFishEvent.State.CAUGHT_FISH && event.getCaught() instanceof Item item) {
-            item.setItemStack(replace(item.getItemStack()));
-        }
     }
 
     @EventHandler

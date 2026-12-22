@@ -28,6 +28,7 @@ Decided 2026-11-15 (issue #41). Builds on ADR 0002 and `design-decisions.md` ("E
 Weight of an entry = `base weight × boost ^ (entry Rarity index)`. Common = 0 … Legendary = 4.
 
 - `boost` comes from the source Rarity: config `rewards.rarity-boost` = **1 / 1.5 / 2 / 3 / 4** (Common → Legendary).
+- `RollContext.luck` (0 by default) multiplies the boost by `1 + luck`. Only fishing uses it (`jobs/fishing.md`, "Loot").
 - An entry whose reward is not available has weight 0.
 
 With Rune base weights 1000 / 400 / 150 / 40 / 5, the Rune Rarity odds (%) are:
@@ -47,7 +48,7 @@ Number of rolls per open: config `rewards.rolls-by-rarity` = **1 / 1 / 2 / 2 / 3
 
 ## Job bias (60 / 40)
 - A Rune definition can have an optional Job (`Rune.job()`). No Job means a general Rune.
-- `RuneReward` with a Job in the context picks that Job's Runes with chance config `rewards.job-bias` = **0.6**, otherwise general Runes. Without a Job it only picks general Runes. Runes of another Job never drop. (Fishing will be the exception: any Rune can be fished up directly, see `jobs/fishing.md`.)
+- `RuneReward` with a Job in the context picks that Job's Runes with chance config `rewards.job-bias` = **0.6**, otherwise general Runes. Without a Job it only picks general Runes. Runes of another Job never drop. (Fishing is the exception: any Rune can be fished up directly, `RuneReward.anyJob`, see `jobs/fishing.md`.)
 - If the chosen pool has no Rune of that Rarity, it uses the other pool. If both are empty, it steps down one Rarity and tries again. If it finds nothing at all, the entry is not available.
 
 ## First table: `cache`

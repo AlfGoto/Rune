@@ -1,6 +1,6 @@
 # Fishing: design (grilling with Alfred, 2026-12-21 / 22)
 
-**Status: design done. Built: the textures (#944), the Fishing Spots (#917) and Rune rods as a kind of Rune Tool (#921).** Build map: #916. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done. Built: the textures (#944), the Fishing Spots (#917), Rune rods as a kind of Rune Tool (#921) and the loot table (#919).** Build map: #916. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 ## Idea
 - **A support Job**: anyone can fish, and it feeds Runes to every other Job.
@@ -12,7 +12,7 @@
 - **Bite song:** a small rhythm of low notes ("dong") plays while the player can right-click to catch.
 - **Loot song:** a simple ding for Common, then longer and more satisfying suites of notes as the Rarity goes up. Vanilla note sounds.
 
-## Fishing Spots (Q3, Q4, Q5) *(built, #917: water only, loot is still vanilla)*
+## Fishing Spots (Q3, Q4, Q5) *(built, #917: water only)*
 - **A player can only fish in a Fishing Spot**, shown by particles. Outside one, nothing bites.
 - Spots appear and disappear over time, so fishing cannot be automated with redstone.
 - **Shared:** every player sees the same spots and can fish there together. Each player rolls their own loot.
@@ -41,7 +41,7 @@ How it works (small decisions; numbers in `config/fishing.yml`, code `gameplay.f
 - Chum (not built) follows the size, depth and biome rules, but may bring a spot back where one just was.
 - The Nether family comes with lava fishing (not built).
 
-## Loot (Q6, Q12)
+## Loot (Q6, Q12) *(built, #919, except Finds and rod Blueprints)*
 Rough odds per catch (starting values):
 
 | Loot | Odds | Inside |
@@ -58,6 +58,30 @@ Rough odds per catch (starting values):
 - No Finds from other Jobs.
 - When the player has every rod Blueprint, that 1% goes to the other loot (small decision).
 - The old boot is a junk item, not wearable: vanilla armor is Locked Gear (small decision).
+
+### How the roll works (built)
+Code: `gameplay.fishing.FishingLoot` (the roll), `content.rewards.FishingLootContentModule` (the items).
+
+1. The **kind** is rolled: the odds above (`fishing.loot.kinds` in `config/fishing.yml`). A kind with nothing to give (Finds, Blueprints for now) leaves its share to the others: fish 72%, useful 13%, Runes 10%, junk 4%.
+2. **One entry of that kind** is rolled. Luck only acts here.
+
+- **Luck:** an entry weighs `base weight × (1 + luck) ^ (its Rarity index)`, Common = 0 … Legendary = 4. So +50% luck multiplies a Legendary weight by 5, and never changes the share of a kind. Sources add up (`FishingLoot.addLuckBonus`); none is built yet.
+- Every result has a Rarity. A catch fires `FishingCatchEvent` (the result and where the bobber was).
+- The result is the item that flies out of the water. Vanilla XP orbs stay.
+
+Entries (small decisions; fish use the vanilla odds until sizes are built):
+
+| Kind | Entry (Rarity, base weight) |
+|---|---|
+| Fish | Cod (C, 60), Salmon (C, 25), Pufferfish (C, 13), Tropical Fish (C, 2) |
+| Useful | 2-5 Prismarine Shards (C, 22), 2-4 Amethyst Shards (C, 18), Nautilus Shell (U, 16), Name Tag (U, 14), 1-3 Gold Ingots (U, 12), Saddle (U, 10), 1-2 Diamonds (R, 6), Repair Kit (R, 4) |
+| Junk | Old Boot `old_boot` (C, 30), 1-3 Sticks (C, 25), 1-2 Bones (C, 20), 1-2 String (C, 20), Bowl (C, 5) |
+
+**Rune Rarity** (`fishing.loot.rune-odds`), then one Rune of that Rarity, all equal. If there is none, one Rarity lower.
+
+| Common | Uncommon | Rare | Epic | Legendary |
+|---|---|---|---|---|
+| 70% | 22% | 6.5% | 1.3% | 0.2% |
 
 ## Fish (Q7, Q15)
 - The 4 vanilla fish + 9 new ones, 3 per family.
@@ -185,7 +209,7 @@ Ids, generators and wiring: `../art-direction.md`, "Fishing".
 - 4 Finds, the old boot. *(built)*
 - 16 line rods, 2 Legendary rods, Leviathan (animated), each with its "cast" look. *(built)*
 - Logos of the 6 Runes, Fishing Job icon, Blueprint drawings of the 18 craftable rods. *(built)*
-- The items, Runes and Job that use them are not built yet.
+- The old boot is in the game. The other items, the Runes and the Job that use them are not built yet.
 
 ## Later
 - Mobs in the water, Multishot on a rod, more biomes (rivers, swamps), the dopamine pass.

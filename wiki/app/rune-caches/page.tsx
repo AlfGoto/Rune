@@ -63,7 +63,7 @@ export default function RuneCachesPage() {
             {milestoneRule.legendaryEvery} levels a Legendary one.
           </li>
           <li>
-            <span className="font-medium">Chest loot, fishing and villager trades.</span> They give Caches where vanilla
+            <span className="font-medium">Chest loot and villager trades.</span> They give Caches where vanilla
             Minecraft would give enchanted books.
           </li>
           <li>
