@@ -1,6 +1,6 @@
 # Combat and Archery — design (grilling with Alfred, 2026-12-20)
 
-Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP"), the sword-like Turret and the shared weapon copy, the 4 craftable wands, the Combat Relics Wither Blade and Warden's Fang, the Fused Oblivion, the Allay Squire and Allay Marksman, the Epic Obsidian Blade and Phantom Dagger, the Legendary Kingsblade (with its Blueprint), Arrow Rain.** Build map: "Map: Combat & Archery".
+Two Jobs designed together: they share Runes and mechanics but play differently. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. **Status: design done. Built so far: the sword and dagger Rune weapons, the bow and crossbow Rune weapons, the sword-like and bow-like Fits, the base stats (see "Base stats") and the Combat and Archery Jobs with kill XP (see "XP"), the sword-like Turret and the shared weapon copy, the 4 craftable wands, the Combat Relics Wither Blade and Warden's Fang, the Fused Oblivion, the Allay Squire and Allay Marksman, the Epic Obsidian Blade and Phantom Dagger, the Legendary Kingsblade (with its Blueprint), Arrow Rain, the Fire Aspect Rune.** Build map: "Map: Combat & Archery".
 
 ## Weapon families
 
@@ -9,7 +9,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
 | Sword-like | sword, dagger (×2 Attack Speed, 45% damage, faster move speed while held), axe (the Woodcutting axes: slower, more damage) | Combat |
 | Bow-like | bow, crossbow, wand (laser by default) | Archery |
 
-- **A Rune that fits one weapon of a family fits all of them.** Damage, Attack Speed, Wither and Turret fit both families. Smite and Bane of Arthropods are sword-like only (for now). Multishot is bow-like; it also fits what Boomerang fits (pickaxe, axe, shovel, sword-like), where it only works with Boomerang.
+- **A Rune that fits one weapon of a family fits all of them.** Damage, Attack Speed, Wither, Fire Aspect and Turret fit both families. Smite and Bane of Arthropods are sword-like only (for now). Multishot is bow-like; it also fits what Boomerang fits (pickaxe, axe, shovel, sword-like), where it only works with Boomerang.
 - Kill rule (unchanged): the weapon decides the Job. Sword-like kill → Combat, bow-like kill → Archery. A Wither wound kill counts for the family of the weapon that made the wound (not the item in hand).
 - The vanilla bow and crossbow stay usable (the starting weapons, like the wooden pickaxe: no Capacity). The wooden sword too. The **shield stays vanilla**.
 
@@ -37,6 +37,12 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
 - **Q9/Q40. Wither Rune** (was "Bleed"). Legendary, no Rank, both families. Each hit makes the mob take **50% of that hit's damage again over 10 s** (5% per second). **Each hit adds its own wither**: they stack. Build: cheap for the server (one loop over withering mobs, no task per hit). Not the vanilla Wither status effect.
   - ***(built)*** `gameplay.weapons.Withering` (service, `wither(mob, player, total, seconds)`; the Fang Dagger reuses it) + `WitherWounds` (pure bookkeeping, tested) + `WitherListener`. One 1-second loop for all mobs, started with the first wound and stopped with the last.
   - Small decisions: the wound is 50% of the hit's **final** damage (after armor). Damage is `MAGIC` caused by the player (kill XP still counts, the Damage Rune never multiplies it, it never makes a new wither). An arrow reads the shooter's main-hand weapon when it lands (a turret arrow reads its copy, `copyOfArrow`); a wand laser shot withers too. Look: `wither` preset (dark smoke on the mob each second). Config `runes.wither` (base 50, seconds 10).
+- **Fire Aspect** ***(built)*** (Alfred, 2026-12-22; FR: Aura de feu). **Uncommon**, passive, **one Rune for both families**. A hit sets the mob on fire for **4 s**; a new hit restarts the 4 s; fires **never stack** (that is Wither's job). Fire damage = **1 per second per Rank** (Rank 1 = vanilla fire), **no Max Rank**, normal Uncommon Capacity Cost. Damage % never multiplies it. Water and rain put it out, fire-immune mobs don't burn, it never lights blocks. **Fire kills count** (XP, Mastery, Quests) for the weapon that lit the fire.
+  - Built: `gameplay.weapons.Burning` (service, `ignite(mob, player, perSecond, weapon)`) + `FireAspectListener` + `content.runes.FireAspectRuneModule`. Config `runes.fire_aspect` (`base` 1, `per-rank` 1, `seconds` 4), lang `fire_aspect.json`. Logo `logo/fire_aspect` (a sword blade in flames).
+  - The damage is vanilla fire damage with no damager (no knockback, hit effects like Wither never react to it). The vanilla 1-per-second fire damage is cancelled while this fire burns, so lava, fire blocks, Phoenix Bow and other fires are unchanged. The player is set as the killer.
+  - Small decisions: one damage a second, the first one 0.5 s after the hit; the fire is never swallowed by the mob's hurt delay. The **newest hit** decides the strength and the weapon (also when it is weaker). Melee sweep hits don't light (like Wither). Never players or Allays. The look is the vanilla flames.
+  - Which weapon: a weapon copy uses its own Runes; an arrow uses the bow that shot it (even after a switch); else the main hand. A thrown Boomerang is not a weapon copy: like its other effects, it reads the item in hand.
+  - A Phantom Dagger also cloaks on a fire kill.
 - **Q10/Q32. Allay Squire** ***(built)*** (sword-like weapons): the Allay attacks with that weapon and its effects. **Its own copy of the attack cooldown**: it hits whenever its bar is full, whatever the player does.
   - Built: a 1-tick `Heartbeat` beat on the weapon in the hotbar or offhand (`ActiveEffects.allayTool`, D34): held or not. `WeaponCopy.advance` is its own attack bar. At a full bar it picks the nearest hostile mob to the player (`ZapTargets`, `runes.allay_squire.range` = 16 blocks), sends the Allay (`AllayService.send`) and hits with `WeaponCopies.hit` when it arrives. No mob, or Allay still away: the bar waits full.
   - Works from any weapon in the hotbar or offhand, held or not (D34: the best one wins).
@@ -204,7 +210,7 @@ No Combat axes (the Woodcutting axes are the axes).
 | 5 | Ironbound Sword | Uncommon | 6 · 1.6 | 500 durability, Capacity +2 | Flint Sword + 2 iron ingots + Reinforced Handle |
 | 7 | Fang Dagger | Uncommon | 2.7 · 3.2 | 15% of hits wither: 25% of the hit over 10 s | Flint Knife + 2 spider eyes + Reinforced Handle |
 | 11 | Tempered Blade | Rare | 7 · 1.84 | +15% Attack Speed | Ironbound Sword + 2 diamonds + Gem Setting |
-| 12 | Blaze Sword | Rare | 7 · 1.6 | Target on fire 4 s (Fire Aspect I) | Bone Sword + 2 blaze rods + 1 diamond + Gem Setting |
+| 12 | Blaze Sword | Rare | 7 · 1.6 | Built-in Fire Aspect I (1 fire damage a second for 4 s; adds to the Rune) | Bone Sword + 2 blaze rods + 1 diamond + Gem Setting |
 | 13 | Shadow Dagger | Rare | 3.15 · 3.2 | ×2 damage from behind | Fang Dagger + 2 ink sacs + 1 diamond + Gem Setting |
 | 18 | Obsidian Blade | Epic | 8 · 1.28 | Unbreaking 95% · −20% Attack Speed | Tempered Blade + 2 Abyssal Plates + 2 diamond blocks |
 | 20 | Phantom Dagger | Epic | 3.6 · 3.2 | Invisible 3 s after a kill (mobs lose track) | Shadow Dagger + 2 phantom membranes + Abyssal Plate + 2 diamond blocks |
@@ -283,12 +289,13 @@ Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos)
   - **Spawner (small decision):** a mob from a spawner or a Trial Spawner gives **25%**. It is tagged on the mob when it spawns.
   - **Repeat (small decision):** per player, kills within **8 blocks** in the last **60 s**. The first **4** are full, then each kill loses **15%**, down to **10%** (`KillFarmGuard`, memory only).
   - **Extra mob types (small decision):** zombified piglin 4, magma cube 5, wither skeleton 8, ghast 8, plus passive animals cow, pig, sheep, chicken, rabbit at 0.5. Witch, blaze, pillager = 7; enderman, guardian, vindicator = 11.
+  - **Fire kills:** a mob killed by a Fire Aspect fire counts for the weapon that lit it (see "Fire Aspect"). Other fires give nothing.
   - **Events:** a kill that gives XP fires `JobActionEvent.kill(…)` (with the kill spot and the weapon), so Rune Caches follow. The kill event also carries the mob type and a `fullXp` flag (false for spawner mobs and repeat kills), so Quests can read them.
 
 ## Built: weapon Mastery
 - **Built (issue #803):** `gameplay.items.KillMasteryListener` adds every kill to `ToolMastery`. **+1 Capacity every 300 kills** (`tools.mastery.weapon-kills`), up to +75% of the base Capacity.
 - **A kill counts its share of a full kill:** spawner multiplier × repeat multiplier (see "XP"). The mob type and the Danger Level change nothing. A kill with no XP (or in Creative) counts nothing.
-- **Which weapon:** the one that made the kill (held, shot, Wither wound or weapon copy). The count goes on that weapon in the inventory. If it left the inventory, nothing counts.
+- **Which weapon:** the one that made the kill (held, shot, Wither wound, Fire Aspect fire or weapon copy). The count goes on that weapon in the inventory. If it left the inventory, nothing counts.
 - **Small decision:** axes are tools. Their Mastery counts logs only, never kills.
 - **Shown like tools:** no tooltip line (D41-34). The Loadout menu shows the Capacity with Mastery added.
 
@@ -394,7 +401,7 @@ Bow
 ## Built: Rare Combat weapons (Tempered Blade, Blaze Sword, Shadow Dagger)
 - **Built:** all three Rare, in `content.items.RareCombatWeaponsModule`. Recipes are Upgrades (the Runes carry over), in the recipe book at Combat 11 / 12 / 13. Numbers: `config/traits.yml` (`tempered_blade`, `blaze_sword`, `shadow_dagger`).
 - **Tempered Blade:** +15% Attack Speed, a Trait binding on the `attack_speed` effect (adds to the Attack Speed Rune). Grid `DD/WG`: 2 diamonds, Ironbound Sword, Gem Setting.
-- **Blaze Sword:** a melee hit sets the mob on fire for **4 s** (`BlazeListener`, never shortens a longer fire). Grid `RR/WD/G `: 2 blaze rods, Bone Sword, 1 diamond, Gem Setting.
+- **Blaze Sword:** built-in Fire Aspect I, a melee hit sets the mob on fire for **4 s** (`gameplay.weapons.Burning`, never shortens a longer fire; see "Fire Aspect" under "Decisions"). Grid `RR/WD/G `: 2 blaze rods, Bone Sword, 1 diamond, Gem Setting.
 - **Shadow Dagger:** **×2 damage from behind** through `WeaponDamage`'s type-specific damage % pipeline, so it multiplies with other damage % sources. "Behind" (small decision) = the player looks the way the mob faces, within **60°** (`behind_angle`), horizontal only. Turret and Allay Squire copy hits do not get the bonus: the damage pipeline skips copy hits. Grid `II/KD/G `: 2 ink sacs, Fang Dagger, 1 diamond, Gem Setting.
 - **Textures:** pack textures (`tempered_blade`, `blaze_sword`, `shadow_dagger`).
 
