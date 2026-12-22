@@ -31,18 +31,17 @@ public final class ArmorProtectionRunesModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        register(ctx, PlayerRuneIds.PROTECTION, Rarity.COMMON, ANY_PIECE);
-        register(ctx, PlayerRuneIds.FIRE_PROTECTION, Rarity.UNCOMMON, ANY_PIECE);
-        register(ctx, PlayerRuneIds.BLAST_PROTECTION, Rarity.UNCOMMON, ANY_PIECE);
-        register(ctx, PlayerRuneIds.PROJECTILE_PROTECTION, Rarity.UNCOMMON, ANY_PIECE);
-        register(ctx, PlayerRuneIds.FEATHER_FALLING, Rarity.RARE, Set.of(Fit.BOOTS));
+        spec(ctx, PlayerRuneIds.PROTECTION, Rarity.COMMON, ANY_PIECE).register();
+        spec(ctx, PlayerRuneIds.FIRE_PROTECTION, Rarity.UNCOMMON, ANY_PIECE).register();
+        spec(ctx, PlayerRuneIds.BLAST_PROTECTION, Rarity.UNCOMMON, ANY_PIECE).register();
+        spec(ctx, PlayerRuneIds.PROJECTILE_PROTECTION, Rarity.UNCOMMON, ANY_PIECE).register();
+        // A movement Rune (docs/jobs/agility.md).
+        spec(ctx, PlayerRuneIds.FEATHER_FALLING, Rarity.RARE, Set.of(Fit.BOOTS))
+                .job(AgilityJobModule.AGILITY)
+                .register();
     }
 
-    private static void register(RuneContext ctx, String id, Rarity rarity, Set<Fit> fits) {
-        RuneSpec spec = RuneSpec.configured(ctx, id).rarity(rarity).fits(fits);
-        if (id.equals(PlayerRuneIds.FEATHER_FALLING)) {
-            spec.job(AgilityJobModule.AGILITY); // a movement Rune (docs/jobs/agility.md)
-        }
-        spec.register();
+    private static RuneSpec spec(RuneContext ctx, String id, Rarity rarity, Set<Fit> fits) {
+        return RuneSpec.configured(ctx, id).rarity(rarity).fits(fits);
     }
 }
