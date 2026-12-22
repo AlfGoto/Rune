@@ -19,6 +19,8 @@ MC_ASSETS=/path/to/26.x/assets/minecraft/textures python3 tools/texture-gen/expo
 - `blueprints.py`: Blueprints as layers (paper + ink drawing generated from the exported item texture). List `BLUEPRINTS`; `export_all.py blueprints` exports only them. Rules: `docs/art-direction.md`, "Blueprint".
 - `bulwark.py`, `gale.py`, `storm.py`, `verdant.py`: the four 1.1 armor lines (worn layers 64×32 + 16×16 icons). `bulwark.py` holds the shared engine (`Face`, `paint`, ramps); the others import it. `export_all.py armor` exports only them. Rules: `docs/art-direction.md`, "Armor lines".
 - `weapons.py`: Combat & Archery swords (vanilla `iron_sword` template) and bows (`bow` + 3 pulling frames). `export_all.py weapons` exports only them and the Runes.
+- `blades_polish.py`: final look of the swords and daggers, on top of `weapons.py` and the PNGs in `blades_base/`. Exported by `export_all.py weapons`.
+- `crossbows.py`: the 3 crossbows, 6 frames each (vanilla crossbow frames recoloured by part). Exported by `export_all.py weapons`.
 - `wands.py`: Combat & Archery wands (one frame each, staff on the vanilla stick diagonal, crystal tip in the laser colour). Drawn from scratch, no vanilla template. `export_all.py wands` exports only them.
 - `runes_boards.py`: Design-canvas artboards for the Runes.
 - `boards.py`, `preview.py`: contact sheets for the Design canvas / quick PNG previews (not used by the export).
