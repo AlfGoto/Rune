@@ -16,6 +16,7 @@ import org.bukkit.event.entity.EntityToggleGlideEvent;
 import org.bukkit.event.player.PlayerInputEvent;
 import org.bukkit.event.player.PlayerKickEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.util.BoundingBox;
 import org.bukkit.util.Vector;
 
 /**
@@ -23,13 +24,16 @@ import org.bukkit.util.Vector;
  * Rune on the player plus the same Rune in armor).
  *
  * <p>Every new press of the jump key in the air ({@link PlayerInputEvent}) is one jump. Landing gives the jumps
- * back. Flight is never turned on ({@code allowFlight} needs a double tap for each jump, and cancels fall
- * damage). Only Survival and Adventure players who cannot fly are touched.
+ * back, only with a solid block under the feet: "on ground" comes from the client, so it is not enough alone.
+ * Flight is never turned on ({@code allowFlight} needs a double tap for each jump, and cancels fall damage).
+ * Only Survival and Adventure players who cannot fly are touched.
  */
 public final class DoubleJump implements Listener {
 
     /** Ticks after a jump during which landing does not give the jumps back (the client still says "on ground"). */
     private static final int LAND_DELAY_TICKS = 6;
+    /** How far under the feet the server looks for the block the player landed on. */
+    private static final double GROUND_DEPTH = 0.1;
     /** Ticks after the last jump during which the flying kick is cancelled. */
     private static final int KICK_GRACE_TICKS = 20;
 
@@ -58,7 +62,8 @@ public final class DoubleJump implements Listener {
     /** Gives the jumps back to a player who is standing on the ground. */
     public void tick(Player player, boolean onGround) {
         State state = states.get(player.getUniqueId());
-        if (state != null && onGround && player.getTicksLived() - state.lastJumpTick >= LAND_DELAY_TICKS) {
+        if (state != null && onGround && player.getTicksLived() - state.lastJumpTick >= LAND_DELAY_TICKS
+                && standsOnSolid(player)) {
             states.remove(player.getUniqueId());
         }
     }
@@ -132,6 +137,13 @@ public final class DoubleJump implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         states.remove(event.getPlayer().getUniqueId());
         holding.remove(event.getPlayer().getUniqueId());
+    }
+
+    /** The server's own blocks under the feet, over the whole width of the player (Growth and Shrink included). */
+    private static boolean standsOnSolid(Player player) {
+        BoundingBox body = player.getBoundingBox();
+        return player.getWorld().hasCollisionsIn(new BoundingBox(body.getMinX(), body.getMinY() - GROUND_DEPTH,
+                body.getMinZ(), body.getMaxX(), body.getMinY(), body.getMaxZ()));
     }
 
     private int jumps(Player player) {
