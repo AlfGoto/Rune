@@ -26,7 +26,7 @@
   "slot": "helmet",
   "toughness": 0,
   "trait": {
-    "description": "Walk 2% faster",
+    "description": "Walk and glide 2% faster",
     "id": "gale_helmet",
     "name": "Gale helmet"
   },
