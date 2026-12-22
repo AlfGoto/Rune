@@ -173,6 +173,27 @@ def sunfire():               # Fused (Phoenix Bow + Ghast Wand): blaze rod + gol
     s.crystal('fire', 12.4, 3.6, 3.0)
     return s
 
+# Sunfire animation (Fused Relic, docs/art-direction.md, "Relic animations"): a wave of heat climbs the flame shard,
+# the feather tips flicker, and one ember rises off them. Frame 0 = the still.
+SUNFIRE_WAVE = [[(10, 4), (11, 4)], [(11, 3), (12, 3)], [(11, 2), (12, 2), (13, 2)], [(12, 1), (13, 1), (14, 1)], []]
+SUNFIRE_TIPS = [(9, 2), (8, 3), (13, 6)]
+SUNFIRE_EMBER = [(8, 2), (7, 1), (7, 0), None, None]
+
+def sunfire_frames():
+    still = sunfire().image()
+    frames = [still]
+    for i in range(5):
+        f = still.copy()
+        for x, y in SUNFIRE_WAVE[i]:
+            hot = R['fire'][4] if still.getpixel((x, y)) in (R['fire'][3], R['fire'][2]) else R['fire'][3]
+            f.putpixel((x, y), hot)
+        for k, (x, y) in enumerate(SUNFIRE_TIPS):              # the tips take turns: bright, then deep red
+            f.putpixel((x, y), R['feather'][4 if (i + k) % 3 == 0 else 2 if (i + k) % 3 == 1 else 3])
+        if SUNFIRE_EMBER[i]:
+            f.putpixel(SUNFIRE_EMBER[i], R['fire'][3 if i < 2 else 2])
+        frames.append(f)
+    return frames
+
 WANDS = [
     ('apprentice_wand', "Apprentice Wand", 'Common',    '#FFFFFF', apprentice, 'Stick, blaze-rod collar, small quartz shard'),
     ('adept_wand',      "Adept Wand",      'Uncommon',  '#55FF55', adept,      'Spruce, leather grip wrap, iron collar, green shard'),

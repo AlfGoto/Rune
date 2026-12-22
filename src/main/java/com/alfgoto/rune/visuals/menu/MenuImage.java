@@ -52,7 +52,11 @@ public enum MenuImage {
     JOB_RIBBON_MINING('\ue180', 11),
     JOB_RIBBON_WOODCUTTING('\ue181', 11),
     JOB_RIBBON_EXCAVATION('\ue182', 11),
-    JOB_RIBBON_FARMING('\ue183', 11);
+    JOB_RIBBON_FARMING('\ue183', 11),
+    JOB_RIBBON_COMBAT('\ue184', 11),
+    JOB_RIBBON_ARCHERY('\ue185', 11),
+    JOB_RIBBON_AGILITY('\ue186', 11),
+    JOB_RIBBON_FISHING('\ue187', 11);
 
     private final char glyph;
     private final int width;
@@ -98,6 +102,10 @@ public enum MenuImage {
             case "woodcutting" -> JOB_RIBBON_WOODCUTTING;
             case "excavation" -> JOB_RIBBON_EXCAVATION;
             case "farming" -> JOB_RIBBON_FARMING;
+            case "combat" -> JOB_RIBBON_COMBAT;
+            case "archery" -> JOB_RIBBON_ARCHERY;
+            case "agility" -> JOB_RIBBON_AGILITY;
+            case "fishing" -> JOB_RIBBON_FISHING;
             default -> null;
         };
     }

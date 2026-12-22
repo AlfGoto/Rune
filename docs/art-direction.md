@@ -190,7 +190,15 @@ Ten logos, validated by Alfred on the Design canvas https://claude.ai/artifact/Q
 - **Ice Skater is texture only:** Alfred dropped the Rune (2026-12-22). Its logo stays in the pack; do not build the Rune.
 - Grids live in `tools/texture-gen/v3/runes.py` (`AGILITY`), with hand-picked colours. The player is brighter on the dark stones (Rare, Epic).
 - Runes with no Max Rank show XX above Rank 20, like the others.
-- Still to draw: Icarus and the wings of the Elytra Rune (`docs/jobs/agility.md`).
+
+### Icarus and the wings (2026-12-22, design ticket #955)
+Canvas: https://claude.ai/artifact/QhKXDt87RGyP7E6eWPsayC, board "Icarus and the wings". Generator: `tools/texture-gen/v3/icarus.py`, `export_all.py agility`.
+- **Icarus** = the last form of the Legendary Gale Tunic: same white, breeze blue and gold. New: a gold harness crossed on the chest, two gold wing mounts on the back, white feathers on the shoulders and the hem with **sun-burnt amber tips**, a few drops of cream **wax**. No gem.
+- **Icon** `item/icarus.png`: 6 frames, `frametime: 5`. A glint runs down the harness, a drop of wax falls from each wing.
+- **Icarus wings** `entity/equipment/wings/icarus.png`: gold arm, white feathers, amber only on the outer feathers (closer to the sun).
+- **Elytra Rune wings** `entity/equipment/wings/elytra_rune.png`: vanilla elytra outline, pale lilac skin (colours of the Rune logo), four ribs, a light edge. Neutral, so they fit the four armor lines.
+- Vanilla elytra layout: only the outer face (36, 2) and the leading edge are painted.
+- Equipment file `rune:icarus` has the chestplate only. A `wings` layer also shows on the ground, so the wings are wired by #974.
 
 ## Rune Cache and Rune Codex (2026-11-22)
 - **Rune Cache** `rune_cache_<rarity>`: a sealed coffer (`caches.py`). Body wood + metal bands + a seal in the **Rarity's name colour** (white, green, aqua, magenta, gold): Common oak + cobblestone · Uncommon spruce + copper · Rare dark oak + gold · Epic obsidian + crying obsidian · Legendary netherite + gold, same animated sparkles as the Legendary stone.
@@ -199,7 +207,7 @@ Ten logos, validated by Alfred on the Design canvas https://claude.ai/artifact/Q
 ## Codex Job page and the "?" button (2026-12-19, design ticket #689)
 Validated canvas (the reference, match it pixel for pixel): https://claude.ai/artifact/BcnyYYX9yF5bjXQhm1MfaB. Generator: `codex_job()`, `ribbon()` and `help_bookmark()` in `tools/texture-gen/v3/menus.py`.
 - **Job page** `gui/menu/codex_job.png` (background glyph `` of `rune:menus`): an open Codex page, parchment on indigo cover with gold corners. Header = Job icon in a gold frame, name line, Job XP groove. Then 4 unlock rows (card + gold-topped level plaque + cut-out item slot + name line) and Back.
-- **Ribbon** `gui/menu/codex_job_ribbon_<job>.png` (mining, woodcutting, excavation, farming): live 12×30 bookmark per Job (``..``), at x 155, y 3. Colours in `JOB_COLOURS`. A new Job = one line there.
+- **Ribbon** `gui/menu/codex_job_ribbon_<job>.png` (mining, woodcutting, excavation, farming, combat, archery, agility, fishing): live 12×30 bookmark per Job (``..``), at x 155, y 3. Colours in `JOB_COLOURS`. A new Job = one line there.
 - **"?" button**: the `codex` background now has a red ribbon, wax seal and gold "?" at slot 4 (x 79..96, y 17..34). Click = closes the menu and sends a clickable chat link "Open the Rune wiki" to rune-minecraft.com (invisible `Button` on slot 4, `CodexMenus.HELP_SLOT`) *(built, D41-32)*. No other pixel of `codex.png` changed: today's slots work as before.
 - **Slots of the Job page:** Job icon **0** · row plaques **9, 18, 27, 36** · row items **10, 19, 28, 37** (cut out) · Back **45** · Previous **52** · Next **53** (live arrows).
 - **Live text:** Job name (28, 8) · level small (28, 19) · XP bar fill (29, 28) width 117 · level tag centred in the plaque (x 16, y row+5) · row name (46, row+5) width 118.
@@ -220,6 +228,8 @@ One 7×7 gem per Rarity, in the Rarity's name colour, in the `rune:glyphs` font 
 ## Job icons (2026-11-28)
 One 8×8 mini vanilla tool per Job in the `rune:glyphs` font, next to the Rarity icons (`\ue010` Mining = iron pickaxe, `\ue011` Woodcutting = iron axe; bitmap height 8, ascent 7). Drawn from `iron_pickaxe` / `iron_axe` shrunk to 8×8: same 45° handle in vanilla stick brown, iron head (pickaxe: arc with the long prong down the right; axe: wedge blade on the upper-left of the handle's top). Generator: `JOB_SHAPES` in `tools/texture-gen/v3/icons.py`. In code: `Glyphs.withJobIcon(jobId, text)` = icon + space + text, used on the Job XP action bar and the Job level-up subtitle. A Job with no icon yet shows its text alone; a new Job = one line in `JOB_SHAPES` and one in `Glyphs.JOBS`. Concepts: Design canvas "Rune — Gear loadout & icônes de Jobs" (https://claude.ai/artifact/AkfAwgEqUTW4SbcvGaWeLX).
 - Farming icon (``): a mini iron hoe (flat blade hooking down on the left, same 45° handle as the other Job icons).
+- Combat icon (`\ue016`): a mini iron sword, blade to the upper right, guard across the handle. Archery icon (`\ue017`): a mini bow, iron grip, string on the diagonal (2026-12-22).
+
 ## Blueprint (2026-11-28)
 A Blueprint is never drawn by hand: it is the paper plus an ink drawing of the item it unlocks, so a new craftable Legendary gets its Blueprint with no new art. One `minecraft:item/generated` model, two 16×16 layers. Generator: `tools/texture-gen/v3/blueprints.py`.
 
@@ -291,6 +301,7 @@ Every Relic and Fused Relic has an **animated texture** and **particles while he
 | Oblivion | Both: the pulse climbs, the eyes glow, the antennae beat |
 | Phoenix Bow | Flames run along the bow in a wave (idle and each pulling frame) |
 | Ghast Wand | The ghast tear glows and fades, the tentacles sway |
+| Sunfire (Fused) | A wave of heat climbs the flame shard, the feather tips flicker, an ember rises (`wands.sunfire_frames`) |
 
 **Particles.** While a Relic is in the **main hand** (not the off hand, not the inventory), a few vanilla particles spawn in front of the player, seen by nearby players.
 - One repeating task for the server (`visuals/relicparticles`), every `visuals.relic-particles.interval-ticks` (default 10). `visuals.relic-particles.enabled: false` starts no task (after `/reload` or restart).

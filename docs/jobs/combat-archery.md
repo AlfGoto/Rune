@@ -274,9 +274,10 @@ Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos)
 - Crossbows (`tools/texture-gen/v3/crossbows.py`): `iron_crossbow`, `repeater`, `siege_crossbow`, each with `_pulling_0..2`, `_arrow` and `_firework`. The item definition follows the vanilla crossbow (`charge_type`, then `using_item` + `crossbow/pull`).
 - Light polish of the 9 swords and 4 daggers (`tools/texture-gen/v3/blades_polish.py`): same shapes, clearer materials, and the outline goes all the way round every sword tip.
 
-**Still to draw (same canvas)**
-- Sunfire's animation (its still is done with the wands).
-- Job icons (sword, bow). (Kingsblade, Skypiercer and Starfall Wand have their Blueprint drawings, made by `tools/texture-gen/v3/blueprints.py`.)
+**Done (batch 4, 2026-12-22, #823)**
+- Sunfire's animation (`wands.sunfire_frames`, 6 frames).
+- Job icons (sword, bow) in `icons.py`, and the Job page ribbons (Combat red, Archery purple) in `menus.py`.
+- Kingsblade, Skypiercer and Starfall Wand have their Blueprint drawings, made by `tools/texture-gen/v3/blueprints.py`.
 
 ## XP (Claude's starting values, tuned with time)
 - Account Rate: Combat 1.0, Archery 1.0.

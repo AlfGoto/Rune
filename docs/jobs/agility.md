@@ -172,7 +172,7 @@ Base sizes are for the Common Tier; the Tier multiplies them. Only distance that
 
 ## Textures needed (Claude Design first)
 - **Done (2026-12-22):** logos of the 9 new Runes, see `../art-direction.md`, "Agility Runes" (Dash, Auto-step, Charged Jump, Moon Jump, Ground Slam, Wall Climb, Take-off, Dive Bomb, Elytra).
-- Icarus: icon, worn chestplate and wings. The wings shown by the Elytra Rune on any chestplate.
+- **Drawn (2026-12-22, #955), in the pack:** Icarus (animated icon, worn chestplate, wings) and the wings of the Elytra Rune, see `../art-direction.md`, "Icarus and the wings". Showing the wings in game is #974.
 - The Agility Job icon already exists.
 
 ## Later, not in this Job

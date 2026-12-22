@@ -2118,3 +2118,16 @@ assets/rune/models/item/rune/double_jump_17.json
 assets/rune/models/item/rune/double_jump_18.json
 assets/rune/models/item/rune/double_jump_19.json
 assets/rune/models/item/rune/double_jump_20.json
+assets/rune/items/icarus.json
+assets/rune/models/item/icarus.json
+assets/rune/textures/item/icarus.png
+assets/rune/textures/item/icarus.png.mcmeta
+assets/rune/textures/entity/equipment/humanoid/icarus.png
+assets/rune/textures/entity/equipment/wings/icarus.png
+assets/rune/textures/entity/equipment/wings/elytra_rune.png
+assets/rune/equipment/icarus.json
+assets/rune/textures/item/sunfire.png.mcmeta
+assets/rune/textures/gui/menu/codex_job_ribbon_combat.png
+assets/rune/textures/gui/menu/codex_job_ribbon_archery.png
+assets/rune/textures/gui/menu/codex_job_ribbon_agility.png
+assets/rune/textures/gui/menu/codex_job_ribbon_fishing.png

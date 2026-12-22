@@ -184,7 +184,9 @@ JOB_ROWS = [9, 18, 27, 36]
 JOB_BACK, JOB_PREV, JOB_NEXT = 45, 52, 53
 RIBBON_X, RIBBON_Y = 155, 3
 JOB_COLOURS = {'mining': ('5a6b7a', '8fa4b8', 'c8d6e2'), 'woodcutting': ('3f6b2a', '6aa03f', 'a6d672'),
-               'excavation': ('7a5230', 'b07a48', 'dcae78'), 'farming': ('8a6a1f', 'c9a23a', 'f2d36b')}
+               'excavation': ('7a5230', 'b07a48', 'dcae78'), 'farming': ('8a6a1f', 'c9a23a', 'f2d36b'),
+               'combat': ('7a1f1f', 'b03a34', 'de7a6a'), 'archery': ('4a2f6b', '7d55a8', 'b392d6'),
+               'agility': ('1c5f5c', '35a09a', '8cdcd0'), 'fishing': ('1f3f7a', '3a6fb8', '86b4e6')}   # new Jobs last: the order is the glyph order
 
 
 def codex_job():
