@@ -1,6 +1,6 @@
 # Fishing: design (grilling with Alfred, 2026-12-21 / 22)
 
-**Status: design done. Built: the textures (#944), the Fishing Spots (#917) and Rune rods as a kind of Rune Tool (#921).** Build map: #916. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done. Built: the textures (#944), the Fishing Spots (#917), Rune rods as a kind of Rune Tool (#921) and the two Spot Runes (#929).** Build map: #916. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 ## Idea
 - **A support Job**: anyone can fish, and it feeds Runes to every other Job.
@@ -37,6 +37,10 @@ How it works (small decisions; numbers in `config/fishing.yml`, code `gameplay.f
 - Water plants (kelp, seagrass) count as water. The surface needs air above it (no ice, no block).
 - Outside a spot: no fish comes, no wake, no bite.
 - If the spot disappears, a bite that already started can still be caught. A fish still swimming to the bobber turns back.
+- **Spot Runes** (#929, numbers in `config/fishing.yml`), rod in the main hand:
+  - Frequent Spots: the time from one new spot to the next is divided by the bonus, so a new one can appear before the last is gone. +100% = twice as many spots.
+  - Lasting Spots: only spots that appear while it counts stay longer (small decision).
+  - The best value of the players within 32 blocks wins. It never adds up.
 - Look: a ring of dust on the water, wakes and splashes. Aqua in oceans, green with glow in caves.
 - Chum (not built) follows the size, depth and biome rules, but may bring a spot back where one just was.
 - The Nether family comes with lava fishing (not built).
@@ -150,8 +154,8 @@ Fit: fishing rod.
 | Rune | Effect | Rarity | Max Rank | Rank 1 → max (starting values) |
 |---|---|---|---|---|
 | Lure (vanilla name) | Fish bite faster | Common | 5 | wait time -10% → -50% (10% per Rank) |
-| Frequent Spots (working name) | Fishing Spots are more frequent around the player | Uncommon | 5 | +20% → +100% (20% per Rank) |
-| Lasting Spots (working name) | Fishing Spots around the player stay longer | Uncommon | 5 | +20% → +100% (20% per Rank) |
+| Frequent Spots (working name) *(built, #929)* | Fishing Spots are more frequent around the player | Uncommon | 5 | +20% → +100% (20% per Rank) |
+| Lasting Spots (working name) *(built, #929)* | Fishing Spots around the player stay longer | Uncommon | 5 | +20% → +100% (20% per Rank) |
 | Luck of the Sea (vanilla name) | Better Rarity odds | Rare | 5 | +10% luck → +50% (10% per Rank) |
 | Lava Fishing (working name) | The rod can also fish in lava | Epic | 1 | on or off |
 | Chum (working name) | Active: creates a Fishing Spot where the player looks. **Very long cooldown**, so it cannot be abused | Epic | 4 | cooldown 10 / 8 / 6 / 5 min |
@@ -160,6 +164,7 @@ Fit: fishing rod.
 
 - Active Runes on a rod fire with **sneak + right-click**, like on a bow (right-click casts the line). *(built, #921)* Like on a bow, the vanilla use is not cancelled: sneak + right-click also casts or reels.
 - Chum follows the same rules as any spot: 3x3, 2 deep, allowed biome (small decision).
+- Until the Fishing Job exists, the two Spot Runes are general Runes: any Rune Cache can give them (small decision).
 - Not now: Multishot on a rod (several lines at once).
 
 ## Quests (Q14)

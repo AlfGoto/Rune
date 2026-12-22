@@ -22,3 +22,16 @@ fishing:
     rest-seconds: 180
     # A spot no player was near for this long is removed (seconds).
     unseen-seconds: 5
+
+runes:
+  # Fishing Spot Runes (docs/jobs/fishing.md, "Runes"), rod only, while it is in the main hand. The value is a %.
+  # Frequent Spots: that much more spots around the player. Lasting Spots: new spots stay that much longer.
+  # With several players around, the best value wins.
+  frequent_spots:
+    base: 20
+    per-rank: 20
+    max-rank: 5
+  lasting_spots:
+    base: 20
+    per-rank: 20
+    max-rank: 5

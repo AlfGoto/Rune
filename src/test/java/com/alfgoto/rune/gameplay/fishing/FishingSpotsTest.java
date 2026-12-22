@@ -3,15 +3,16 @@ package com.alfgoto.rune.gameplay.fishing;
 import static com.alfgoto.rune.gameplay.fishing.FakeSpotWorld.SEA;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.content.places.CorePlaces;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.places.PlaceRegistry;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 import java.util.UUID;
 import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
@@ -192,12 +193,63 @@ class FishingSpotsTest {
     @Test
     void frequencyBonusShortensTheWait() {
         sea();
-        spots.addFrequencyBonus(p -> 4.0);
+        spots.addFrequencyBonus(p -> 1.0);
         run(1);
-        FishingSpot first = only();
-        run(63);
-        assertNotSame(first, only());
-        assertEquals(5.0, spots.frequencyFactor(player));
+        only();
+        // A spot every (60 + 10) / 2 = 35 s, so the second one is there before the first is gone.
+        run(33);
+        only();
+        run(3);
+        assertEquals(2, spots.living().size());
+        assertEquals(2.0, spots.frequencyFactor(player));
+    }
+
+    @Test
+    void moreFrequencyMeansMoreSpots() {
+        sea();
+        double[] bonus = {0};
+        spots.addFrequencyBonus(p -> bonus[0]);
+        int none = spotsSeen(700);
+        bonus[0] = 0.4;
+        int some = spotsSeen(700);
+        bonus[0] = 1.0;
+        int most = spotsSeen(700);
+        assertTrue(none < some && some < most, none + " " + some + " " + most);
+        assertTrue(most >= 2 * none - 2, none + " " + most);
+    }
+
+    @Test
+    void theBestFrequencyOfTheNearbyPlayersWinsAndDoesNotAddUp() {
+        sea();
+        PlayerMock friend = join(3, 3);
+        spots.addFrequencyBonus(p -> p.equals(friend) ? 1.0 : 0);
+        run(1);
+        run(36);
+        assertEquals(2, spots.living().size(), "the friend's Rune helps");
+        spots.addFrequencyBonus(p -> p.equals(player) ? 1.0 : 0);
+        run(10);
+        assertEquals(2, spots.living().size(), "two Runes are no better than one");
+    }
+
+    @Test
+    void theBestDurationOfTheNearbyPlayersWinsAndDoesNotAddUp() {
+        sea();
+        PlayerMock friend = join(3, 3);
+        spots.addDurationBonus(p -> p.equals(friend) ? 1.0 : 0);
+        spots.addDurationBonus(p -> p.equals(player) ? 0.4 : 0);
+        run(1);
+        FishingSpot spot = only();
+        assertEquals(120 * 20, spot.endsAt() - spot.bornAt());
+    }
+
+    /** How many different spots are alive at some point in the next {@code seconds}. */
+    private int spotsSeen(int seconds) {
+        Set<FishingSpot> seen = new HashSet<>();
+        for (int i = 0; i < seconds; i++) {
+            run(1);
+            seen.addAll(spots.living());
+        }
+        return seen.size();
     }
 
     @Test

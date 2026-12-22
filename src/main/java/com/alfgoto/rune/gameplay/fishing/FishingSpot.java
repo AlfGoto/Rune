@@ -11,6 +11,7 @@ public final class FishingSpot {
     private final int y;
     private final int z;
     private final SpotFamily family;
+    private final long bornAt;
     private final long endsAt;
 
     /** Last server tick a player was near, and last tick its particles were drawn. */
@@ -18,17 +19,23 @@ public final class FishingSpot {
 
     long drawnAt = -1;
 
-    FishingSpot(World world, int x, int y, int z, SpotFamily family, long endsAt) {
+    FishingSpot(World world, int x, int y, int z, SpotFamily family, long bornAt, long endsAt) {
         this.world = world;
         this.x = x;
         this.y = y;
         this.z = z;
         this.family = family;
+        this.bornAt = bornAt;
         this.endsAt = endsAt;
     }
 
     public SpotFamily family() {
         return family;
+    }
+
+    /** The server tick it appeared at. */
+    long bornAt() {
+        return bornAt;
     }
 
     /** The server tick it disappears at. */

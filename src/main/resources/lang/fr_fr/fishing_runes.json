@@ -1,0 +1,6 @@
+{
+  "rune.item.frequent_spots": "Coins fréquents",
+  "rune.item.frequent_spots.desc": "En main : {value} % de coins de pêche en plus autour de vous",
+  "rune.item.lasting_spots": "Coins durables",
+  "rune.item.lasting_spots.desc": "En main : les coins de pêche durent {value} % de plus"
+}

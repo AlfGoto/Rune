@@ -110,7 +110,7 @@ public final class FishingSpots {
         durationBonuses.add(bonus);
     }
 
-    /** 1 plus every frequency bonus: the wait before a new spot is divided by it. */
+    /** 1 plus every frequency bonus: the time from one new spot to the next is divided by it. */
     public double frequencyFactor(Player player) {
         return factor(frequencyBonuses, player);
     }
@@ -140,10 +140,22 @@ public final class FishingSpots {
                 draw(player, spot, now);
             }
         }
-        long near = spots.stream().filter(spot -> isNear(spot, at)).count();
-        if (near < settings.perArea() && !isWaiting(player, now)) {
+        double frequency = best(at, player, this::frequencyFactor);
+        long holding = spots.stream()
+                .filter(spot -> isNear(spot, at) && holdsItsPlace(spot, frequency, now))
+                .count();
+        if (holding < settings.perArea() && !isWaiting(player, frequency, now)) {
             spawnNear(player, now);
         }
+    }
+
+    /**
+     * Whether a living spot still stops the next one from appearing. Without a bonus it does until it disappears.
+     * With one, the next is due after (lifetime + gap) / factor, so there are that many times more spots.
+     */
+    private boolean holdsItsPlace(FishingSpot spot, double frequency, long now) {
+        double cycle = spot.endsAt() - spot.bornAt() + (double) settings.gapSeconds() * TICKS_PER_SECOND;
+        return (now - spot.bornAt()) * frequency < cycle;
     }
 
     private void draw(Player player, FishingSpot spot, long now) {
@@ -178,8 +190,8 @@ public final class FishingSpots {
     }
 
     /** True for a short while after a spot near the player disappeared. */
-    private boolean isWaiting(Player player, long now) {
-        double gap = settings.gapSeconds() * TICKS_PER_SECOND / frequencyFactor(player);
+    private boolean isWaiting(Player player, double frequency, long now) {
+        double gap = settings.gapSeconds() * TICKS_PER_SECOND / frequency;
         Location at = player.getLocation();
         return ended.stream().anyMatch(old -> now - old.at() < gap && isNear(old.spot(), at));
     }
@@ -225,7 +237,8 @@ public final class FishingSpots {
             Optional<SpotFamily> family = rules.familyAt(view, cx, y, cz);
             if (family.isPresent()) {
                 Location center = new Location(world, cx + 0.5, y + 0.9, cz + 0.5);
-                FishingSpot spot = new FishingSpot(world, cx, y, cz, family.get(), now + lifetime(center, by));
+                FishingSpot spot =
+                        new FishingSpot(world, cx, y, cz, family.get(), now, now + lifetime(center, by));
                 spot.seenAt = now;
                 spots.add(spot);
                 return Optional.of(spot);
@@ -244,15 +257,21 @@ public final class FishingSpots {
     private long lifetime(Location center, Player by) {
         int min = settings.minLifetimeSeconds();
         int spread = Math.max(0, settings.maxLifetimeSeconds() - min);
-        double factor = durationFactor(by);
+        double factor = best(center, by, this::durationFactor);
+        return Math.round((min + random.nextInt(spread + 1)) * factor * TICKS_PER_SECOND);
+    }
+
+    /** The best factor of {@code by} and the players near {@code center}: bonuses never add up between players. */
+    private double best(Location center, Player by, ToDoubleFunction<Player> factorOf) {
+        double factor = factorOf.applyAsDouble(by);
         double radius = settings.nearRadius() * settings.nearRadius();
         for (Player player : players.get()) {
             if (player.getWorld().equals(center.getWorld())
                     && player.getLocation().distanceSquared(center) <= radius) {
-                factor = Math.max(factor, durationFactor(player));
+                factor = Math.max(factor, factorOf.applyAsDouble(player));
             }
         }
-        return Math.round((min + random.nextInt(spread + 1)) * factor * TICKS_PER_SECOND);
+        return factor;
     }
 
     private void announce(Player player, FishingSpot spot) {
