@@ -266,7 +266,7 @@ RUNES = {
         'HHHXXXXD', 'HSSSSSSD', 'HSSSSSSD', 'HSSSSSSD', '.HSSSSD.', '.HXSSXD.', '..HXXD..', '...XD...']),
     'swiftness': ('Swiftness', 'uncommon', 5, 'diamond', None, [
         '........', 'HX..HX..', '.HX..HX.', '..XD..XD', '..XD..XD', '.XD..XD.', 'XD..XD..', '........']),
-    'double_jump': ('Double Jump', 'epic', 1, 'feather', 'breeze', [
+    'double_jump': ('Double Jump', 'epic', None, 'feather', 'breeze', [
         '...HX...', '..HXXD..', '.HX..XD.', '...HX...', '..HXXD..', '.HX..XD.', '........', '.hxxxxd.']),
     # ---- Agility (docs/jobs/agility.md), Design canvas https://claude.ai/artifact/QhKXDt87RGyP7E6eWPsayC
     # Dash: a player running, speed lines behind

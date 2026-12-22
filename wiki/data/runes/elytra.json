@@ -1,0 +1,22 @@
+{
+  "fits": [
+    "chestplate"
+  ],
+  "id": "elytra",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 1,
+  "name": "Elytra",
+  "ranks": [
+    {
+      "capacityCost": 8,
+      "description": "Space in the air: glide. Keeps its armor",
+      "rank": 1,
+      "value": 1
+    }
+  ],
+  "rarity": "legendary",
+  "sources": {
+    "cacheRarity": "legendary"
+  }
+}
