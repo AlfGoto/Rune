@@ -11,8 +11,8 @@ import java.util.random.RandomGenerator;
  *
  * <p>The weight of an entry is {@code base weight × (boost × (1 + luck)) ^ (entry Rarity index)}, where the boost
  * is {@code rewards.rarity-boost} for the source Rarity, the luck is {@link RollContext#luck} and Common = 0 …
- * Legendary = 4. An entry that is not {@link Reward#available available} weighs 0. The source Rarity also sets how many times the table
- * is rolled ({@code rewards.rolls-by-rarity}).
+ * Legendary = 4. An entry that is not {@link Reward#available available} weighs 0. The source Rarity also sets how
+ * many times the table is rolled ({@code rewards.rolls-by-rarity}).
  */
 public final class LootRoller {
 

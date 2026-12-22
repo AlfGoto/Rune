@@ -41,8 +41,8 @@ public final class RuneReward implements Reward {
     }
 
     /** A Rune of this Rarity, whatever its Job, with the same step down when there is none. */
-    public static RuneReward anyJob(RuneRegistry runes, Rarity rarity) {
-        return new RuneReward(runes, null, rarity, true);
+    public static RuneReward anyJob(RuneRegistry runes, RuneConfig config, Rarity rarity) {
+        return new RuneReward(runes, config, rarity, true);
     }
 
     /** The Rarity of the Rune this reward gives. */

@@ -84,7 +84,9 @@ class ConfigMergeTest {
             }
         }
         assertFalse(files.isEmpty());
-        String out = ConfigMerge.merge(files);
-        assertTrue(load(out).getKeys(false).size() >= files.size() - 2);
+        YamlConfiguration merged = load(ConfigMerge.merge(files));
+        // Not a count of sections: every new Rune adds a file under the same 'runes' section.
+        files.forEach((name, content) ->
+                assertTrue(merged.getKeys(true).containsAll(load(content).getKeys(true)), name));
     }
 }

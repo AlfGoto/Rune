@@ -59,7 +59,7 @@ public final class FishingLootContentModule implements RuneModule {
         for (Rarity rarity : Rarity.values()) {
             double odds = ctx.plugin().getConfig().getDouble("fishing.loot.rune-odds." + rarity.id());
             if (odds > 0) {
-                loot.add(Kind.RUNES, RuneReward.anyJob(runes, rarity), odds, rarity);
+                loot.add(Kind.RUNES, RuneReward.anyJob(runes, ctx.config(), rarity), odds, rarity);
             }
         }
 
