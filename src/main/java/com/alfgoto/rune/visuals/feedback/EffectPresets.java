@@ -26,6 +26,7 @@ final class EffectPresets {
 
     EffectPresets() {
         presets.put("great_dig", EffectPresets::greatDig);
+        presets.put("auto_step", EffectPresets::autoStep);
         presets.put("great_fell", EffectPresets::greatFell);
         presets.put("bloom", EffectPresets::bloom);
         presets.put("blast_mine", event -> blast(event, 20, 0.8f));
@@ -113,6 +114,13 @@ final class EffectPresets {
         World world = at.getWorld();
         ring(world, at, 0.6, Particle.END_ROD);
         world.playSound(at, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 0.5f, 1.8f);
+    }
+
+    /** Auto-step: a small puff and a soft hop at the feet, on each high step. */
+    private static void autoStep(EffectUsedEvent event) {
+        Location at = event.center().add(0, 0.1, 0);
+        at.getWorld().playSound(at, Sound.ENTITY_BREEZE_JUMP, 0.2f, 1.7f);
+        at.getWorld().spawnParticle(Particle.CLOUD, at, 4, 0.25, 0.02, 0.25, 0.01);
     }
 
     /** Dash Rune: a short whoosh, a puff of white smoke at the feet and small gusts at the waist. */

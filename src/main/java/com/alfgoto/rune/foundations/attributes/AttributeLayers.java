@@ -49,6 +49,25 @@ public final class AttributeLayers {
         }
     }
 
+    /**
+     * Sets the layer of {@code effectId} so that {@code attribute} is at least {@code value}: the highest one counts,
+     * it never adds up with the other sources. Only for attributes whose other layers are {@code ADD_NUMBER} (step
+     * height). The other layers can change at any time, so call it again from a Heartbeat.
+     */
+    public void raiseTo(Attributable owner, Attribute attribute, String effectId, double value) {
+        AttributeInstance instance = owner.getAttribute(attribute);
+        if (instance == null) {
+            return;
+        }
+        AttributeModifier current = instance.getModifier(key(effectId));
+        double own = current == null ? 0 : current.getAmount();
+        double amount = Math.max(0, value - (instance.getValue() - own));
+        // Rounding noise must not send the attribute to the client again.
+        if (Math.abs(amount - own) > 1e-6) {
+            set(owner, attribute, effectId, amount, AttributeModifier.Operation.ADD_NUMBER);
+        }
+    }
+
     /** Removes the layer of {@code effectId} from {@code attribute}. The other layers stay. */
     public void clear(Attributable owner, Attribute attribute, String effectId) {
         AttributeInstance instance = owner.getAttribute(attribute);

@@ -411,6 +411,12 @@ runes:
     base: 20
     per-rank: 20
     max-rank: 3
+  # Auto-step (Agility): the value is the step height in blocks (1 / 1.5 / 2; a vanilla player steps 0.6). Off while
+  # sneaking. It does not add up with other step heights (Worm Form): the highest one counts.
+  auto_step:
+    base: 1
+    per-rank: 0.5
+    max-rank: 3
   # Swift Sneak: added to the sneaking speed (vanilla base 0.3, so +10 per Rank = a third faster per Rank).
   swift_sneak:
     base: 10
