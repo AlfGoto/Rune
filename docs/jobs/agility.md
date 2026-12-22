@@ -1,6 +1,6 @@
 # Agility: design (grilling with Alfred, 2026-11-29, continued 2026-12-22)
 
-**Status: design done, nothing built** (only its locked card in the Codex Jobs page and its planned wiki page exist). Next: textures with Claude Design, then the build map. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done, being built** (map #952). What exists is in "Built" below, plus the locked card in the Codex Jobs page and the planned wiki page. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 **Agility** (FR: **Parcours**): the Job for moving around the world.
 _Avoid_: Parkour, Travel, Traversal
@@ -76,6 +76,14 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 - Dash, Charged Jump, Take-off and Dive Bomb scaling: Alfred. The other rows are small decisions in the same spirit.
 - Capacity Cost is the shared rule (Rarity base + 1 per Rank above 1). Elytra costs 8, so it needs a Rare chestplate or better.
 - No launch limit in the design: flying really high is the fun (Alfred).
+
+## Built
+- **Auto-step** (`auto_step`, #967). Numbers in `config/runes.yml`.
+  - Step height 1 / 1.5 / 2 blocks (a vanilla player steps 0.6). Sneaking turns it off at once.
+  - With Worm Form (or any other step height) the highest value counts (`AttributeLayers.raiseTo`).
+  - A small puff and a soft hop on each step higher than a vanilla one (small decision).
+  - No Job yet (like Swiftness): it moves to Agility when the Job exists.
+  - Not built yet: taking effect on the mount.
 
 ## Gear
 - No tool.
