@@ -27,6 +27,8 @@ _Avoid_: Bow job
 **Agility** (FR: Parcours) — The Job for moving around the world: walking, sprinting, jumping, climbing, swimming, boats, elytra and mounts. XP comes from distance actually travelled, with diminishing returns inside a small area; minecarts and being carried or pushed give nothing. It has no tool and no armor of its own: it gives movement Runes for the player and for armor. Details in `docs/jobs/agility.md`.
 _Avoid_: Parkour, Travel, Traversal
 
+**Speed bonus** — Every modifier that raises the movement speed (Swiftness, Gale, a Speed potion, a dagger in hand). Sprinting and slowdowns never count. It also makes gliding faster by the same %. Details in `docs/jobs/agility/faster-gliding.md`.
+
 **Farming** (FR: Agriculture) — The Job for harvesting crops at full growth, by hand or with any tool. Crops are the one exception to the placed-block rule: a crop counts when it grew, not when it was planted. XP follows how long the crop takes to grow. Cooking is not part of it. Its gear is the Rune Hoe line and the Gourd Cleaver (a pumpkin and melon axe). Hoes also mine the vanilla hoe blocks (hay bales, leaves, wart blocks…), so speed effects work on them (Affinity on a hoe gives +1 drop chance, not speed). Details in `docs/jobs/farming.md`.
 _Avoid_: Gardening
 
@@ -36,10 +38,12 @@ _Avoid_: Gardening
 
 **Fishing** (FR: Pêche) — The Job for fishing with a rod, in water or lava. A peaceful support Job: it supplies Runes to every other Job. Its rods come only from fished Blueprints, never from Job Levels. Details in `docs/jobs/fishing.md`.
 
-**Fishing Spot** (FR: Coin de pêche) — A small area of water or lava, shown by particles, where players can fish. Nothing can be fished outside one. Spots appear and disappear over time, and every player shares them.
+**Fishing Spot** (FR: Coin de pêche) — A small area of water or lava, shown by particles, where players can fish. Nothing can be fished outside one. Spots appear and disappear over time, and every player shares them. New ones only appear around a player holding a fishing rod.
 _Avoid_: fishing zone, fishing hole
 
 **Golden Spot** (FR: Coin doré) — A Fishing Spot turned gold for a short time by the Leviathan Relic: everyone who fishes there gets much better odds.
+
+**Spot Rune** (FR: Rune de coin de pêche) — A Rune on a fishing rod that changes the Fishing Spots around the player while the rod is in the main hand: Frequent Spots (more spots at the same time), Lasting Spots (they stay longer). The best value of the players nearby counts; values never add up between players.
 
 **Woodcutting** — The Job for natural axe blocks (logs, wood, Nether stems, giant mushroom blocks, mangrove roots, structure planks…) plus leaves, whatever tool breaks them. Axe blocks that are crops (pumpkins, melons, cocoa, bamboo) belong to Farming; bee nests and beehives belong to Ranching.
 _Avoid_: Foraging, Lumberjack

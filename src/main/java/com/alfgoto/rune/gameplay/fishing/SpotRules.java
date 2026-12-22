@@ -6,7 +6,7 @@ import java.util.Optional;
 
 /**
  * Where a Fishing Spot may be: {@value #SIZE}×{@value #SIZE} blocks of liquid, {@value #DEPTH} deep, open air above,
- * in a biome of a {@link SpotFamily}. A position is the middle block of the surface layer.
+ * in a cave biome or at the surface of the Overworld. A position is the middle block of the surface layer.
  */
 final class SpotRules {
 
@@ -25,23 +25,22 @@ final class SpotRules {
         if (!isLoaded(world, x, z)) {
             return Optional.empty();
         }
-        Optional<SpotFamily> family = familyOfBiome(world.biomeAt(x, y, z));
-        if (family.isEmpty()) {
-            return family;
-        }
+        SpotFamily family = isCaveBiome(world.biomeAt(x, y, z)) ? SpotFamily.CAVE : SpotFamily.OCEAN;
         for (int dx = -RADIUS; dx <= RADIUS; dx++) {
             for (int dz = -RADIUS; dz <= RADIUS; dz++) {
-                if (!world.isOpen(x + dx, y + 1, z + dz)) {
+                if (!world.isOpen(x + dx, y + 1, z + dz)
+                        // Outside the cave biomes, underground water does not count.
+                        || (family != SpotFamily.CAVE && !world.isSurface(x + dx, y, z + dz))) {
                     return Optional.empty();
                 }
                 for (int depth = 0; depth < DEPTH; depth++) {
-                    if (!world.isLiquid(x + dx, y - depth, z + dz, family.get().liquid())) {
+                    if (!world.isLiquid(x + dx, y - depth, z + dz, family.liquid())) {
                         return Optional.empty();
                     }
                 }
             }
         }
-        return family;
+        return Optional.of(family);
     }
 
     /** True when every column of the area is loaded. */
@@ -56,17 +55,10 @@ final class SpotRules {
         return true;
     }
 
-    private Optional<SpotFamily> familyOfBiome(String biome) {
-        for (Place place : places.all()) {
-            if (place.kind() != Place.Kind.BIOME || !place.keys().contains(biome)) {
-                continue;
-            }
-            for (SpotFamily family : SpotFamily.values()) {
-                if (family.places().contains(place.id())) {
-                    return Optional.of(family);
-                }
-            }
-        }
-        return Optional.empty();
+    private boolean isCaveBiome(String biome) {
+        return places.all().stream()
+                .anyMatch(place -> place.kind() == Place.Kind.BIOME
+                        && place.keys().contains(biome)
+                        && SpotFamily.CAVE.places().contains(place.id()));
     }
 }

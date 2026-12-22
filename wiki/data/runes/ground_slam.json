@@ -3,7 +3,9 @@
     "boots"
   ],
   "id": "ground_slam",
-  "jobs": [],
+  "jobs": [
+    "agility"
+  ],
   "kind": "passive",
   "name": "Ground Slam",
   "ranks": [
@@ -70,6 +72,7 @@
   ],
   "rarity": "rare",
   "sources": {
+    "cacheJob": "agility",
     "cacheRarity": "rare"
   }
 }

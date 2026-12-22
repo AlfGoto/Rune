@@ -1,0 +1,4 @@
+{
+  "rune.item.take_off": "Take-off",
+  "rune.item.take_off.desc": "Open wings: go up {value} blocks. Once per flight"
+}

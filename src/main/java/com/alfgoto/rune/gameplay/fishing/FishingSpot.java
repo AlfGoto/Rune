@@ -18,6 +18,9 @@ public final class FishingSpot {
 
     long drawnAt = -1;
 
+    /** No other spot near this one starts before this tick. */
+    long quietUntil;
+
     FishingSpot(World world, int x, int y, int z, SpotFamily family, long endsAt) {
         this.world = world;
         this.x = x;

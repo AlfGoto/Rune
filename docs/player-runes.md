@@ -12,7 +12,7 @@ General Player Runes (the Runes in this table; Aegis also has its own section be
 | `growth` | Bigger player (`Attribute.SCALE`, see "Growth and Shrink") | Common | +10% / +10% | 150 (x16) |
 | `shrink` | Smaller player (`Attribute.SCALE`) | Common | -10% / -10% | 9 (-90%) |
 
-They have no Job, so Rune Caches can give them with the other general passive Runes. They use their own Rune id as model (textures: `tools/texture-gen/v3/runes.py`). Names and descriptions: `lang/<language>/player_runes.json`.
+Except Swiftness and Double Jump (Agility Runes, see "Agility"), they have no Job, so Rune Caches can give them with the other general passive Runes. They use their own Rune id as model (textures: `tools/texture-gen/v3/runes.py`). Names and descriptions: `lang/<language>/player_runes.json`.
 
 ## Ender Pocket (D28, #656)
 
@@ -51,6 +51,7 @@ Not Player Runes anymore: they **never fit `PLAYER`**. Code: `content.runes.Armo
 
 - Transient attribute modifiers with their own keys (`rune:vitality`, `rune:swiftness`), so Swiftness does not fight the held-tool move speed (HeldTraits, Canopy Stride).
 - Set again 10 times a second, on join and on respawn. Removing the Rune (or the armor piece) removes the modifier. Lowering max health clamps current health. Raising it does not heal.
+- **Swiftness also makes gliding faster, by the same %** (rockets and the gliding Dash too), like every speed bonus: `jobs/agility/faster-gliding.md`.
 
 ## Growth and Shrink (2026-12-05, Alfred, #457)
 
@@ -117,7 +118,7 @@ The Runes fit `PLAYER` only (Alfred, #296). A `PLAYER` Rune never goes in armor,
 
 ## Agility
 
-Swiftness and Double Jump are **Agility Runes**. Agility is a future Job. Until it exists they are general Runes (no Job); they move to Agility then. **Dash** (Common, no Max Rank, on foot and while gliding) is built too, as a general Rune. All Agility Runes are designed in `jobs/agility.md`, which also gives Double Jump its Ranks (+1 jump per Rank, no Max Rank; built, #969).
+Swiftness, Double Jump, Feather Falling and **Dash** (Common, no Max Rank, on foot and while gliding) are **Agility Runes**: they have the Agility Job, so only Agility Caches give them (#959). All Agility Runes are designed in `jobs/agility.md`, which also gives Double Jump its Ranks (+1 jump per Rank, no Max Rank; built, #969).
 
 ## Not in this version
 

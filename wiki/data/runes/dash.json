@@ -3,7 +3,9 @@
     "player"
   ],
   "id": "dash",
-  "jobs": [],
+  "jobs": [
+    "agility"
+  ],
   "kind": "active",
   "name": "Dash",
   "ranks": [
@@ -80,6 +82,7 @@
   ],
   "rarity": "common",
   "sources": {
+    "cacheJob": "agility",
     "cacheRarity": "common"
   }
 }

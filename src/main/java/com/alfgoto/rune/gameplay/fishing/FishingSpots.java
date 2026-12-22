@@ -16,10 +16,15 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.PlayerInventory;
 
 /**
  * The Fishing Spots of the server ({@code docs/jobs/fishing.md}). Spots are shared, exist only near players and never
- * load a chunk. Everything runs from {@link #beat}, called for each online player on the same tick.
+ * load a chunk. New ones only appear around a player holding a fishing rod. Everything runs from {@link #beat}, called
+ * for each online player on the same tick.
+ *
+ * <p>Two spots a same player could see never start or end at the same moment: a new one waits for a quiet moment,
+ * and its end is kept apart from the other ends.
  */
 public final class FishingSpots {
 
@@ -39,6 +44,9 @@ public final class FishingSpots {
     /** A spot that disappeared, and when. */
     private record Ended(FishingSpot spot, long at) {}
 
+    /** The wait between two starts or ends of spots near each other, in ticks. */
+    private record Stagger(long min, long max) {}
+
     private final SpotRules rules;
     private final SpotSettings settings;
     private final Function<World, SpotWorld> worlds;
@@ -48,7 +56,7 @@ public final class FishingSpots {
 
     private final List<FishingSpot> spots = new ArrayList<>();
     private final List<Ended> ended = new ArrayList<>();
-    private final List<ToDoubleFunction<Player>> frequencyBonuses = new ArrayList<>();
+    private final List<ToDoubleFunction<Player>> extraSpotBonuses = new ArrayList<>();
     private final List<ToDoubleFunction<Player>> durationBonuses = new ArrayList<>();
 
     FishingSpots(
@@ -76,7 +84,8 @@ public final class FishingSpots {
 
     /**
      * Creates a spot where a player targets (the block they look at), for Chum. Same rules as any spot (size, depth,
-     * biome, no overlap), except that it may come back where one just was. Empty when it cannot be there.
+     * place, no overlap), except that it neither waits for a quiet moment nor minds that one just was here. Empty
+     * when it cannot be there.
      */
     public Optional<FishingSpot> create(Player by, Location target) {
         World world = target.getWorld();
@@ -95,14 +104,15 @@ public final class FishingSpots {
             y++;
         }
         long now = clock.getAsLong();
-        Optional<FishingSpot> spot = place(view, world, x, y, z, now, false, by);
+        Stagger stagger = stagger(wanted(by.getLocation(), by));
+        Optional<FishingSpot> spot = place(view, world, x, y, z, now, false, by, stagger);
         spot.ifPresent(created -> announce(by, created));
         return spot;
     }
 
-    /** Adds a bonus to how often spots appear around a player ({@code 0.2} = +20%). */
-    public void addFrequencyBonus(ToDoubleFunction<Player> bonus) {
-        frequencyBonuses.add(bonus);
+    /** Adds a bonus to how many spots a player has around them at the same time ({@code 2} = two more). */
+    public void addExtraSpots(ToDoubleFunction<Player> bonus) {
+        extraSpotBonuses.add(bonus);
     }
 
     /** Adds a bonus to how long spots around a player stay ({@code 0.2} = +20%). */
@@ -110,14 +120,14 @@ public final class FishingSpots {
         durationBonuses.add(bonus);
     }
 
-    /** 1 plus every frequency bonus: the wait before a new spot is divided by it. */
-    public double frequencyFactor(Player player) {
-        return factor(frequencyBonuses, player);
+    /** Every extra-spot bonus of this player, added to {@code fishing.spots.per-area}. */
+    public int extraSpots(Player player) {
+        return (int) Math.round(sum(extraSpotBonuses, player));
     }
 
     /** 1 plus every duration bonus: the lifetime of a new spot is multiplied by it. */
     public double durationFactor(Player player) {
-        return factor(durationBonuses, player);
+        return 1 + sum(durationBonuses, player);
     }
 
     /** The living spots, in the order they appeared. */
@@ -125,7 +135,10 @@ public final class FishingSpots {
         return List.copyOf(spots);
     }
 
-    /** One beat for one player: ends old spots, adds one near them if needed, draws the ones near them. */
+    /**
+     * One beat for one player: ends old spots, draws the ones near them and, if they hold a fishing rod, adds one near
+     * them when a place is free. Spots appear one by one: the first at once, then one every few seconds.
+     */
     void beat(Player player) {
         long now = clock.getAsLong();
         Location at = player.getLocation();
@@ -140,10 +153,35 @@ public final class FishingSpots {
                 draw(player, spot, now);
             }
         }
-        long near = spots.stream().filter(spot -> isNear(spot, at)).count();
-        if (near < settings.perArea() && !isWaiting(player, now)) {
-            spawnNear(player, now);
+        // Without a rod: no new spot and no water search.
+        if (!holdsRod(player)) {
+            return;
         }
+        long wanted = wanted(at, player);
+        if (takenPlaces(at, now) < wanted) {
+            spawnNear(player, now, stagger(wanted));
+        }
+    }
+
+    /** Any fishing rod, vanilla or Rune, in either hand. */
+    private static boolean holdsRod(Player player) {
+        PlayerInventory inventory = player.getInventory();
+        return inventory.getItemInMainHand().getType() == Material.FISHING_ROD
+                || inventory.getItemInOffHand().getType() == Material.FISHING_ROD;
+    }
+
+    /** How many spots there should be around this location. */
+    private long wanted(Location at, Player by) {
+        return settings.perArea() + Math.round(best(at, by, this::extraSpots));
+    }
+
+    /** The more spots are wanted, the shorter the wait, so that they all fit in. Never under the floor. */
+    private Stagger stagger(long wanted) {
+        double share = Math.min(1, (double) settings.perArea() / wanted);
+        long min = Math.max(
+                ticks(settings.staggerFloorSeconds()), Math.round(ticks(settings.staggerMinSeconds()) * share));
+        long max = Math.max(min, Math.round(ticks(settings.staggerMaxSeconds()) * share));
+        return new Stagger(min, max);
     }
 
     private void draw(Player player, FishingSpot spot, long now) {
@@ -162,13 +200,14 @@ public final class FishingSpots {
     }
 
     private void expire(long now) {
-        long unseen = (long) settings.unseenSeconds() * TICKS_PER_SECOND;
+        long unseen = ticks(settings.unseenSeconds());
         for (FishingSpot spot : List.copyOf(spots)) {
             if (spot.endsAt() <= now || now - spot.seenAt > unseen) {
                 end(spot, now);
             }
         }
-        long memory = (long) Math.max(settings.restSeconds(), settings.gapSeconds()) * TICKS_PER_SECOND;
+        long memory = ticks(Math.max(
+                Math.max(settings.restSeconds(), settings.gapSeconds()), settings.staggerMinSeconds()));
         ended.removeIf(old -> now - old.at() >= memory);
     }
 
@@ -177,15 +216,18 @@ public final class FishingSpots {
         ended.add(new Ended(spot, now));
     }
 
-    /** True for a short while after a spot near the player disappeared. */
-    private boolean isWaiting(Player player, long now) {
-        double gap = settings.gapSeconds() * TICKS_PER_SECOND / frequencyFactor(player);
-        Location at = player.getLocation();
-        return ended.stream().anyMatch(old -> now - old.at() < gap && isNear(old.spot(), at));
+    /**
+     * The living spots near this location, plus the ones that just disappeared there: an ended spot keeps its own
+     * place for the gap, without blocking the other free places.
+     */
+    private long takenPlaces(Location at, long now) {
+        long gap = ticks(settings.gapSeconds());
+        return spots.stream().filter(spot -> isNear(spot, at)).count()
+                + ended.stream().filter(old -> now - old.at() < gap && isNear(old.spot(), at)).count();
     }
 
     /** Tries a few random columns around the player. A player with no water around costs little. */
-    private void spawnNear(Player player, long now) {
+    private void spawnNear(Player player, long now, Stagger stagger) {
         Location at = player.getLocation();
         World world = at.getWorld();
         SpotWorld view = worlds.apply(world);
@@ -201,7 +243,7 @@ public final class FishingSpots {
             }
             for (int y = at.getBlockY() + settings.searchUp(); y >= at.getBlockY() - settings.searchDown(); y--) {
                 if (isLiquid(view, x, y, z) && view.isOpen(x, y + 1, z)) {
-                    Optional<FishingSpot> spot = place(view, world, x, y, z, now, true, player);
+                    Optional<FishingSpot> spot = place(view, world, x, y, z, now, true, player, stagger);
                     if (spot.isPresent()) {
                         announce(player, spot.get());
                         return;
@@ -212,21 +254,26 @@ public final class FishingSpots {
         }
     }
 
-    /** Adds a spot centred on this surface block or a neighbour, if the rules allow one. */
+    /**
+     * Adds a spot centred on this surface block or a neighbour, if the rules allow one. A {@code natural} spot also
+     * respects the rest of a used place and waits for a quiet moment.
+     */
     private Optional<FishingSpot> place(
-            SpotWorld view, World world, int x, int y, int z, long now, boolean rest, Player by) {
+            SpotWorld view, World world, int x, int y, int z, long now, boolean natural, Player by, Stagger stagger) {
         for (int[] offset : CENTRES) {
             int cx = x + offset[0];
             int cz = z + offset[1];
+            Location center = new Location(world, cx + 0.5, y + 0.9, cz + 0.5);
             if (spots.stream().anyMatch(spot -> spot.overlaps(world, cx, y, cz))
-                    || (rest && isResting(world, cx, y, cz, now))) {
+                    || (natural && (isResting(world, cx, y, cz, now) || !isQuiet(center, now, stagger.min())))) {
                 continue;
             }
             Optional<SpotFamily> family = rules.familyAt(view, cx, y, cz);
             if (family.isPresent()) {
-                Location center = new Location(world, cx + 0.5, y + 0.9, cz + 0.5);
-                FishingSpot spot = new FishingSpot(world, cx, y, cz, family.get(), now + lifetime(center, by));
+                long endsAt = apartFromOtherEnds(center, now + lifetime(center, by), stagger.min());
+                FishingSpot spot = new FishingSpot(world, cx, y, cz, family.get(), endsAt);
                 spot.seenAt = now;
+                spot.quietUntil = now + stagger.min() + random.nextInt((int) (stagger.max() - stagger.min()) + 1);
                 spots.add(spot);
                 return Optional.of(spot);
             }
@@ -236,23 +283,65 @@ public final class FishingSpots {
 
     /** A new spot never appears where one just was, so a small pool cannot hold a permanent spot. */
     private boolean isResting(World world, int x, int y, int z, long now) {
-        long rest = (long) settings.restSeconds() * TICKS_PER_SECOND;
+        long rest = ticks(settings.restSeconds());
         return ended.stream().anyMatch(old -> now - old.at() < rest && old.spot().overlaps(world, x, y, z));
+    }
+
+    /** True when nothing around started or ended just now, and nothing is about to end. */
+    private boolean isQuiet(Location center, long now, long gap) {
+        return spots.stream()
+                        .filter(spot -> sharesPlayers(spot, center))
+                        .allMatch(spot -> now >= spot.quietUntil && spot.endsAt() - now >= gap)
+                && ended.stream()
+                        .filter(old -> sharesPlayers(old.spot(), center))
+                        .allMatch(old -> now - old.at() >= gap);
+    }
+
+    /** Moves this end later until no spot around ends within {@code gap} ticks of it. */
+    private long apartFromOtherEnds(Location center, long end, long gap) {
+        long[] others = spots.stream()
+                .filter(spot -> sharesPlayers(spot, center))
+                .mapToLong(FishingSpot::endsAt)
+                .sorted()
+                .toArray();
+        long apart = end;
+        for (long other : others) {
+            if (Math.abs(apart - other) < gap) {
+                apart = other + gap;
+            }
+        }
+        return apart;
+    }
+
+    /** True when one player could have both this spot and this place around them. */
+    private boolean sharesPlayers(FishingSpot spot, Location center) {
+        double reach = 2 * settings.nearRadius();
+        return spot.world().equals(center.getWorld()) && spot.center().distanceSquared(center) <= reach * reach;
     }
 
     /** A random lifetime, with the best duration bonus of the players around. */
     private long lifetime(Location center, Player by) {
         int min = settings.minLifetimeSeconds();
         int spread = Math.max(0, settings.maxLifetimeSeconds() - min);
-        double factor = durationFactor(by);
+        double factor = best(center, by, this::durationFactor);
+        return Math.round((min + random.nextInt(spread + 1)) * factor * TICKS_PER_SECOND);
+    }
+
+    private static long ticks(int seconds) {
+        return (long) seconds * TICKS_PER_SECOND;
+    }
+
+    /** The best value of {@code by} and the players near {@code center}: bonuses never add up between players. */
+    private double best(Location center, Player by, ToDoubleFunction<Player> factorOf) {
+        double factor = factorOf.applyAsDouble(by);
         double radius = settings.nearRadius() * settings.nearRadius();
         for (Player player : players.get()) {
             if (player.getWorld().equals(center.getWorld())
                     && player.getLocation().distanceSquared(center) <= radius) {
-                factor = Math.max(factor, durationFactor(player));
+                factor = Math.max(factor, factorOf.applyAsDouble(player));
             }
         }
-        return Math.round((min + random.nextInt(spread + 1)) * factor * TICKS_PER_SECOND);
+        return factor;
     }
 
     private void announce(Player player, FishingSpot spot) {
@@ -268,7 +357,7 @@ public final class FishingSpots {
         return LIQUIDS.stream().anyMatch(liquid -> view.isLiquid(x, y, z, liquid));
     }
 
-    private static double factor(List<ToDoubleFunction<Player>> bonuses, Player player) {
-        return 1 + bonuses.stream().mapToDouble(bonus -> bonus.applyAsDouble(player)).sum();
+    private static double sum(List<ToDoubleFunction<Player>> bonuses, Player player) {
+        return bonuses.stream().mapToDouble(bonus -> bonus.applyAsDouble(player)).sum();
     }
 }

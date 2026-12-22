@@ -1,0 +1,7 @@
+runes:
+  # Charged Jump (leggings, docs/jobs/agility.md): hold sneak on the ground, then press Space. Value = blocks added to
+  # the jump for each step-seconds of charge, +0.5 per Rank, no Max Rank and no maximum charge.
+  charged_jump:
+    base: 0.5
+    per-rank: 0.5
+    step-seconds: 0.5

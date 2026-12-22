@@ -39,7 +39,6 @@ public final class DashRune implements Listener {
      * @param groundTravel blocks travelled per block/tick of push from the ground (vanilla physics)
      * @param airTravel the same from the air, where there is less friction
      * @param boostPerRank gliding boost speed added per Rank, as a share of a normal rocket (0.2 = +20%)
-     * @param rocketSpeed blocks per tick a normal firework rocket flies an elytra at
      * @param glideDelayTicks ticks after the wings open during which Space does not boost
      */
     public record Settings(
@@ -52,7 +51,6 @@ public final class DashRune implements Listener {
             double groundTravel,
             double airTravel,
             double boostPerRank,
-            double rocketSpeed,
             int glideDelayTicks) {
 
         /** The numbers of {@code runes.dash}. */
@@ -67,7 +65,6 @@ public final class DashRune implements Listener {
                     number(config, "ground-travel"),
                     number(config, "air-travel"),
                     number(config, "boost-per-rank"),
-                    number(config, "rocket-speed"),
                     (int) number(config, "glide-delay-ticks"));
         }
 

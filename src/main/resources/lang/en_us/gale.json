@@ -19,8 +19,8 @@
   "rune.item.gale_legendary_chestplate": "Gale Golden Tunic",
   "rune.item.gale_legendary_leggings": "Gale Golden Trousers",
   "rune.item.gale_legendary_boots": "Gale Golden Shoes",
-  "rune.trait.gale_helmet": "Walk {value}% faster",
+  "rune.trait.gale_helmet": "Walk and glide {value}% faster",
   "rune.trait.gale_chestplate": "Take {value}% less fall damage",
-  "rune.trait.gale_leggings": "Walk {value}% faster",
+  "rune.trait.gale_leggings": "Walk and glide {value}% faster",
   "rune.trait.gale_boots": "Jump {value}% higher"
 }

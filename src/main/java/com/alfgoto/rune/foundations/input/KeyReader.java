@@ -12,7 +12,9 @@ import org.bukkit.entity.Boat;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityToggleGlideEvent;
 import org.bukkit.event.player.PlayerInputEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
@@ -22,6 +24,10 @@ import org.bukkit.event.player.PlayerQuitEvent;
  *
  * <p>A double tap is two presses of the same direction within the window, with no other direction pressed in
  * between (so strafing left, right, left is not one). After a double tap, a third press starts over.
+ *
+ * <p>The press that opens the wings is not a press "while gliding": the client opens them just before it sends the
+ * key, so without this one press would open the wings and also count as gliding (docs/jobs/agility.md, "Space in the
+ * air").
  */
 public final class KeyReader implements Listener {
 
@@ -37,6 +43,8 @@ public final class KeyReader implements Listener {
         boolean jump;
         boolean sneak;
         long sneakSince;
+        /** The player's age in ticks when the wings last opened, or null. */
+        Integer glidingSince;
     }
 
     public KeyReader(long doubleTapMillis) {
@@ -90,7 +98,15 @@ public final class KeyReader implements Listener {
             Bukkit.getPluginManager().callEvent(new DoubleTapEvent(player, tapped, state.sneak));
         }
         if (jumpPressed) {
-            Bukkit.getPluginManager().callEvent(new JumpPressEvent(player, where(player), sneakSeconds(player)));
+            Bukkit.getPluginManager().callEvent(new JumpPressEvent(player, where(player, state), sneakSeconds(player)));
+        }
+    }
+
+    /** Remembers when the wings opened (not when something cancelled it, like a Double Jump left). */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onGlide(EntityToggleGlideEvent event) {
+        if (event.isGliding() && event.getEntity() instanceof Player player) {
+            states.computeIfAbsent(player.getUniqueId(), id -> new State()).glidingSince = player.getTicksLived();
         }
     }
 
@@ -108,12 +124,13 @@ public final class KeyReader implements Listener {
         };
     }
 
-    private static Where where(Player player) {
+    private static Where where(Player player, State state) {
         Entity vehicle = player.getVehicle();
         if (vehicle != null) {
             return vehicle instanceof Boat ? Where.BOAT : Where.MOUNT;
         }
-        if (player.isGliding()) {
+        boolean justOpened = state.glidingSince != null && player.getTicksLived() - state.glidingSince <= 1;
+        if (player.isGliding() && !justOpened) {
             return Where.GLIDING;
         }
         if (player.isOnGround()) {

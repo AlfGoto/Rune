@@ -1,0 +1,49 @@
+{
+  "fits": [
+    "fishing_rod"
+  ],
+  "id": "frequent_spots",
+  "jobs": [
+    "fishing"
+  ],
+  "kind": "passive",
+  "maxRank": 5,
+  "name": "Frequent Spots",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "description": "While held: 2 more Fishing Spots around you at once",
+      "rank": 1,
+      "value": 2
+    },
+    {
+      "capacityCost": 3,
+      "description": "While held: 4 more Fishing Spots around you at once",
+      "rank": 2,
+      "value": 4
+    },
+    {
+      "capacityCost": 4,
+      "description": "While held: 6 more Fishing Spots around you at once",
+      "rank": 3,
+      "value": 6
+    },
+    {
+      "capacityCost": 5,
+      "description": "While held: 8 more Fishing Spots around you at once",
+      "rank": 4,
+      "value": 8
+    },
+    {
+      "capacityCost": 6,
+      "description": "While held: 10 more Fishing Spots around you at once",
+      "rank": 5,
+      "value": 10
+    }
+  ],
+  "rarity": "uncommon",
+  "sources": {
+    "cacheJob": "fishing",
+    "cacheRarity": "uncommon"
+  }
+}

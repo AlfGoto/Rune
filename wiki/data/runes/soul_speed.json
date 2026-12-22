@@ -3,7 +3,9 @@
     "boots"
   ],
   "id": "soul_speed",
-  "jobs": [],
+  "jobs": [
+    "agility"
+  ],
   "kind": "passive",
   "maxRank": 3,
   "name": "Soul Speed",
@@ -29,6 +31,7 @@
   ],
   "rarity": "uncommon",
   "sources": {
+    "cacheJob": "agility",
     "cacheRarity": "uncommon"
   }
 }

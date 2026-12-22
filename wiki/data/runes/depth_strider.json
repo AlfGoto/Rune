@@ -3,7 +3,9 @@
     "boots"
   ],
   "id": "depth_strider",
-  "jobs": [],
+  "jobs": [
+    "agility"
+  ],
   "kind": "passive",
   "maxRank": 3,
   "name": "Depth Strider",
@@ -29,6 +31,7 @@
   ],
   "rarity": "rare",
   "sources": {
+    "cacheJob": "agility",
     "cacheRarity": "rare"
   }
 }

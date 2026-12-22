@@ -16,7 +16,11 @@ final class FakeSpotWorld implements SpotWorld {
 
     private final Set<Pos> water = new HashSet<>();
     private final Set<Pos> solid = new HashSet<>();
+    private final Set<Pos> roofed = new HashSet<>();
     String biome = "minecraft:ocean";
+    boolean overworld = true;
+    /** True: every block is under the ground, so none is open to the sky. */
+    boolean underground;
     /** Columns with x above this are not loaded. */
     int loadedMaxX = Integer.MAX_VALUE;
 
@@ -36,6 +40,11 @@ final class FakeSpotWorld implements SpotWorld {
 
     void cover(int x, int z) {
         solid.add(new Pos(x, SEA + 1, z));
+    }
+
+    /** Something high above this column: the block over the water stays air, the sky is hidden. */
+    void roof(int x, int z) {
+        roofed.add(new Pos(x, 0, z));
     }
 
     void drain() {
@@ -58,6 +67,12 @@ final class FakeSpotWorld implements SpotWorld {
         read(x, z);
         Pos pos = new Pos(x, y, z);
         return !water.contains(pos) && !solid.contains(pos);
+    }
+
+    @Override
+    public boolean isSurface(int x, int y, int z) {
+        read(x, z);
+        return overworld && !underground && !roofed.contains(new Pos(x, 0, z));
     }
 
     @Override

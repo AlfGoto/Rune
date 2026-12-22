@@ -39,4 +39,15 @@ class BukkitSpotWorldTest {
         world.getBlockAt(0, 70, 0).setType(Material.AIR);
         assertTrue(view.isOpen(0, 70, 0));
     }
+
+    @Test
+    void theSurfaceIsOpenToTheSkyThroughLeaves() {
+        BukkitSpotWorld view = new BukkitSpotWorld(world);
+        world.getBlockAt(0, 70, 0).setType(Material.WATER);
+        assertTrue(view.isSurface(0, 70, 0));
+        world.getBlockAt(0, 80, 0).setType(Material.OAK_LEAVES);
+        assertTrue(view.isSurface(0, 70, 0));
+        world.getBlockAt(0, 90, 0).setType(Material.STONE);
+        assertFalse(view.isSurface(0, 70, 0));
+    }
 }

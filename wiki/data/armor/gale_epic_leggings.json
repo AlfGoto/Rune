@@ -39,7 +39,7 @@
   "slot": "leggings",
   "toughness": 2,
   "trait": {
-    "description": "Walk 16% faster",
+    "description": "Walk and glide 16% faster",
     "id": "gale_leggings",
     "name": "Gale leggings"
   },

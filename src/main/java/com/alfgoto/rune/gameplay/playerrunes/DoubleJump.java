@@ -139,8 +139,11 @@ public final class DoubleJump implements Listener {
         holding.remove(event.getPlayer().getUniqueId());
     }
 
-    /** The server's own blocks under the feet, over the whole width of the player (Growth and Shrink included). */
-    private static boolean standsOnSolid(Player player) {
+    /**
+     * The server's own blocks under the feet, over the whole width of the player (Growth and Shrink included). The
+     * one "has really landed" check, also used by Take-off.
+     */
+    public static boolean standsOnSolid(Player player) {
         BoundingBox body = player.getBoundingBox();
         return player.getWorld().hasCollisionsIn(new BoundingBox(body.getMinX(), body.getMinY() - GROUND_DEPTH,
                 body.getMinZ(), body.getMaxX(), body.getMinY(), body.getMaxZ()));

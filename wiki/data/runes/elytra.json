@@ -3,7 +3,9 @@
     "chestplate"
   ],
   "id": "elytra",
-  "jobs": [],
+  "jobs": [
+    "agility"
+  ],
   "kind": "passive",
   "maxRank": 1,
   "name": "Elytra",
@@ -17,6 +19,7 @@
   ],
   "rarity": "legendary",
   "sources": {
+    "cacheJob": "agility",
     "cacheRarity": "legendary"
   }
 }

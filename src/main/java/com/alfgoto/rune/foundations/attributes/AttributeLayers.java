@@ -82,6 +82,31 @@ public final class AttributeLayers {
         return instance != null && instance.getModifier(key(effectId)) != null;
     }
 
+    /**
+     * The bonus on {@code attribute} from every modifier that raises it, whoever set it (0.25 = +25% over the base
+     * value). Modifiers that lower it never count, and neither does {@code ignored}.
+     */
+    public static double bonus(Attributable owner, Attribute attribute, NamespacedKey ignored) {
+        AttributeInstance instance = owner.getAttribute(attribute);
+        if (instance == null || instance.getBaseValue() <= 0) {
+            return 0;
+        }
+        double added = 0;
+        double scalar = 0;
+        double multiplied = 1;
+        for (AttributeModifier modifier : instance.getModifiers()) {
+            if (modifier.getAmount() <= 0 || modifier.getKey().equals(ignored)) {
+                continue;
+            }
+            switch (modifier.getOperation()) {
+                case ADD_NUMBER -> added += modifier.getAmount();
+                case ADD_SCALAR -> scalar += modifier.getAmount();
+                case MULTIPLY_SCALAR_1 -> multiplied *= 1 + modifier.getAmount();
+            }
+        }
+        return (1 + added / instance.getBaseValue()) * (1 + scalar) * multiplied - 1;
+    }
+
     private NamespacedKey key(String effectId) {
         return new NamespacedKey(plugin, effectId);
     }

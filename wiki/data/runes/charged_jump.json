@@ -1,0 +1,75 @@
+{
+  "fits": [
+    "leggings"
+  ],
+  "id": "charged_jump",
+  "jobs": [],
+  "kind": "active",
+  "name": "Charged Jump",
+  "ranks": [
+    {
+      "capacityCost": 3,
+      "description": "Sneak, then Space: +0.5 blocks per 0.5s held",
+      "rank": 1,
+      "value": 0.5
+    },
+    {
+      "capacityCost": 4,
+      "description": "Sneak, then Space: +1 blocks per 0.5s held",
+      "rank": 2,
+      "value": 1
+    },
+    {
+      "capacityCost": 5,
+      "description": "Sneak, then Space: +1.5 blocks per 0.5s held",
+      "rank": 3,
+      "value": 1.5
+    },
+    {
+      "capacityCost": 6,
+      "description": "Sneak, then Space: +2 blocks per 0.5s held",
+      "rank": 4,
+      "value": 2
+    },
+    {
+      "capacityCost": 7,
+      "description": "Sneak, then Space: +2.5 blocks per 0.5s held",
+      "rank": 5,
+      "value": 2.5
+    },
+    {
+      "capacityCost": 8,
+      "description": "Sneak, then Space: +3 blocks per 0.5s held",
+      "rank": 6,
+      "value": 3
+    },
+    {
+      "capacityCost": 9,
+      "description": "Sneak, then Space: +3.5 blocks per 0.5s held",
+      "rank": 7,
+      "value": 3.5
+    },
+    {
+      "capacityCost": 10,
+      "description": "Sneak, then Space: +4 blocks per 0.5s held",
+      "rank": 8,
+      "value": 4
+    },
+    {
+      "capacityCost": 11,
+      "description": "Sneak, then Space: +4.5 blocks per 0.5s held",
+      "rank": 9,
+      "value": 4.5
+    },
+    {
+      "capacityCost": 12,
+      "description": "Sneak, then Space: +5 blocks per 0.5s held",
+      "rank": 10,
+      "value": 5
+    }
+  ],
+  "rarity": "rare",
+  "sources": {
+    "cacheRarity": "rare"
+  }
+}
