@@ -17,8 +17,8 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
 /**
- * The Dash Rune on foot (docs/jobs/agility.md): double-tap a movement key to dash that way. The value of the
- * effect is the distance in blocks; several sources add up into one longer Dash, with the cooldown of the best
+ * The Dash Rune on foot (docs/jobs/agility.md): double-tap a movement key to dash that way (gliding is
+ * {@link DashGlide}). The value of the effect is the distance in blocks; several sources add up into one longer Dash, with the cooldown of the best
  * single source. Only the player's velocity is set: walls stop the player and fall damage stays.
  *
  * <p>Not to be mixed up with {@code gameplay.area.Dash}, the push of Tree / Ore / Dig Dash towards a block.
@@ -38,6 +38,9 @@ public final class DashRune implements Listener {
      * @param lift upward speed of the push, so ground friction does not stop it
      * @param groundTravel blocks travelled per block/tick of push from the ground (vanilla physics)
      * @param airTravel the same from the air, where there is less friction
+     * @param boostPerRank gliding boost speed added per Rank, as a share of a normal rocket (0.2 = +20%)
+     * @param rocketSpeed blocks per tick a normal firework rocket flies an elytra at
+     * @param glideDelayTicks ticks after the wings open during which Space does not boost
      */
     public record Settings(
             double base,
@@ -47,7 +50,10 @@ public final class DashRune implements Listener {
             double minCooldown,
             double lift,
             double groundTravel,
-            double airTravel) {
+            double airTravel,
+            double boostPerRank,
+            double rocketSpeed,
+            int glideDelayTicks) {
 
         /** The numbers of {@code runes.dash}. */
         public static Settings from(RuneConfig config) {
@@ -59,7 +65,10 @@ public final class DashRune implements Listener {
                     number(config, "min-cooldown"),
                     number(config, "lift"),
                     number(config, "ground-travel"),
-                    number(config, "air-travel"));
+                    number(config, "air-travel"),
+                    number(config, "boost-per-rank"),
+                    number(config, "rocket-speed"),
+                    (int) number(config, "glide-delay-ticks"));
         }
 
         private static double number(RuneConfig config, String key) {
@@ -74,8 +83,38 @@ public final class DashRune implements Listener {
 
         /** The cooldown of one source that gives {@code distance} blocks: that of the Rank with this distance. */
         public double cooldownFor(double distance) {
-            int rank = perRank > 0 ? (int) Math.max(1, Math.round((distance - base) / perRank) + 1) : 1;
-            return cooldownAt(rank);
+            return cooldownAt(rankFor(distance));
+        }
+
+        /** The Rank of one source that gives {@code distance} blocks. */
+        private int rankFor(double distance) {
+            return perRank > 0 ? (int) Math.max(1, Math.round((distance - base) / perRank) + 1) : 1;
+        }
+
+        /** Several sources: the shortest cooldown of them counts. There must be a Dash among {@code sources}. */
+        public double shortestCooldown(List<Stacking.Source> sources) {
+            return sources.stream()
+                    .filter(Settings::isDash)
+                    .mapToDouble(source -> cooldownFor(source.value()))
+                    .min()
+                    .orElseThrow();
+        }
+
+        /** The gliding boost speed of one source at {@code rank}: 1 = a normal rocket. */
+        public double boostAt(int rank) {
+            return 1 + boostPerRank * (rank - 1);
+        }
+
+        /** The boost speeds of every source add up; 0 without a Dash. */
+        public double boost(List<Stacking.Source> sources) {
+            return sources.stream()
+                    .filter(Settings::isDash)
+                    .mapToDouble(source -> boostAt(rankFor(source.value())))
+                    .sum();
+        }
+
+        private static boolean isDash(Stacking.Source source) {
+            return source.effectId().equals(PlayerRuneIds.DASH) && source.value() > 0;
         }
 
         /** The push speed (blocks per tick) that carries the player {@code distance} blocks. */
@@ -101,12 +140,7 @@ public final class DashRune implements Listener {
         if (distance <= 0 || cooldowns.blocked(player, PlayerRuneIds.DASH, ItemStack.empty())) {
             return;
         }
-        // Several sources: the shortest cooldown of them counts.
-        double seconds = sources.stream()
-                .filter(source -> source.effectId().equals(PlayerRuneIds.DASH) && source.value() > 0)
-                .mapToDouble(source -> settings.cooldownFor(source.value()))
-                .min()
-                .orElseThrow();
+        double seconds = settings.shortestCooldown(sources);
         Location from = player.getLocation();
         Vector push = event.direction()
                 .heading(from.getYaw())

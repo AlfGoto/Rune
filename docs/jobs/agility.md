@@ -1,6 +1,6 @@
 # Agility: design (grilling with Alfred, 2026-11-29, continued 2026-12-22)
 
-**Status: design done, being built** (map #952). **Built:** the Job, XP on foot (walk, sprint, jump, climb, swim), **less XP in a small area** (#957), Milestone Caches, the key reader and **Dash on foot** (#960), **Double Jump Ranks** (#969), **Moon Jump** (see "Built"), **Ground Slam** (see "Ground Slam, as built"), **Dive Bomb** (see "Dive Bomb, as built"), **Auto-step** (see "Auto-step, as built") and the **Elytra Rune** with its wings while gliding (see "Elytra, as built"). **Not built yet:** everything else below (boats, mounts, gliding, movement Caches, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done, being built** (map #952). **Built:** the Job, XP on foot (walk, sprint, jump, climb, swim), **less XP in a small area** (#957), Milestone Caches, the key reader and **Dash on foot** (#960), **Dash while gliding** (see "Dash while gliding, as built"), **Double Jump Ranks** (#969), **Moon Jump** (see "Built"), **Ground Slam** (see "Ground Slam, as built"), **Dive Bomb** (see "Dive Bomb, as built"), **Auto-step** (see "Auto-step, as built") and the **Elytra Rune** with its wings while gliding (see "Elytra, as built"). **Not built yet:** everything else below (boats, mounts, gliding XP, movement Caches, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 **Agility** (FR: **Parcours**): the Job for moving around the world.
 _Avoid_: Parkour, Travel, Traversal
@@ -70,7 +70,7 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 - Small decisions: no dash while sneaking. Double-tapping forward also starts a vanilla sprint, so that sprint starts with a dash; the sprint key alone never dashes.
 - **The Dash cooldown never goes below 4 s** (Alfred), whatever the source (Recharge Rune included). After Rank 5 only the distance grows.
 - **Several Dash sources make one longer Dash, never a second Dash:** the distances (and boost speeds) add up and the shortest cooldown counts.
-- **Dash on foot is built** (#960). Gliding and boat are not. Small decisions taken while building it:
+- **Dash on foot is built** (#960), gliding too (#961, see below). Boat is not. Small decisions taken while building it:
   - A double tap = two presses of the same key within 300 ms (config `input.double-tap-ms`), with no other direction pressed in between. So double-tapping two keys together (forward + left) never dashes.
   - Dash does not reuse `gameplay.area.Dash` (the push of Tree / Ore / Dig Dash): that one pushes towards a block, with a speed cap.
   - The push has a small hop. In the air it is weaker than on the ground (less friction), and it levels the player out. Fall damage still counts.
@@ -115,6 +115,17 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 - Capacity Cost is the shared rule (Rarity base + 1 per Rank above 1). Elytra costs 8, so it needs a Rare chestplate or better.
 - No launch limit in the design: flying really high is the fun (Alfred).
 
+### Dash while gliding, as built (small decisions, #961)
+- Numbers: `config/runes.yml`, `runes.dash`.
+- **Space while gliding** = a rocket boost (`fireworkBoost`, a plain rocket: no item used, no damage). It lasts as long as that rocket (about 1 to 1.5 s).
+- Rank 1 is a vanilla rocket. Above it, the server also sets the speed along the look while the rocket flies (a normal rocket = 1.7 blocks per tick).
+- Several sources: their speeds add up (140% + 180% = 320%), the shortest cooldown counts.
+- Same cooldown as the Dash on foot: one starts it, both wait.
+- **The press that opens the wings never boosts:** Space does nothing for 3 ticks after they open.
+- No boost while sneaking, like on foot.
+- Any wings count (vanilla elytra, Elytra Rune).
+- Look: a burst of air and blue flames, on top of the rocket's trail.
+
 ### Ground Slam, as built (small decisions, #964)
 - Numbers: `config/ground_slam.yml`. It has **no Job yet** (like Swiftness and Double Jump).
 - Starts on the sneak press, with no ground less than 4 blocks under the feet. Water and lava count as ground.
@@ -126,7 +137,7 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 
 ### Dive Bomb, as built (small decisions, #972)
 - Numbers: `config/dive_bomb.yml`. It has **no Job yet**, like Ground Slam.
-- **Speed needed: 1.4 blocks per tick** (28 blocks/s) when landing. A firework rocket flies at about 1.6. A steep dive reaches it too.
+- **Speed needed: 1.4 blocks per tick** (28 blocks/s) when landing. A firework rocket flies at about 1.7. A steep dive reaches it too.
 - The speed is the total speed (down and forward): a fast, low landing explodes too.
 - Only the first touch after the air is a landing. Sliding along the ground never explodes again.
 - Any wings count (vanilla elytra, Elytra Rune, Icarus): it only checks that the player is gliding.
