@@ -104,7 +104,7 @@ Named Aegis (FR: Égide) so it does not clash with the vanilla shield (`Fit.SHIE
 - Flight (`allowFlight`) is never turned on: it needed a double tap for each extra jump, and it cancelled fall damage.
 - No jump used in water, on a ladder, in a vehicle or while gliding.
 - With wings (elytra): they open only when no jump is left.
-- The "flying is not enabled" kick is cancelled while the player is using jumps.
+- The "flying is not enabled" kick is cancelled only for 1 second (20 ticks) after the last jump, so nobody can float forever.
 - Push: vertical speed `runes.double_jump.upward` (0.5; a normal jump is 0.42), plus `runes.double_jump.horizontal-boost` (0.15 = 15%) of the current horizontal speed.
 - Landing gives the jumps back. A short delay (6 ticks) after a jump stops the client's late "on ground" from refilling them.
 - Feel of a wind charge: `Particle.GUST` and the wind charge burst sound under the feet.

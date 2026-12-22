@@ -31,6 +31,7 @@ import org.bukkit.Input;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.event.entity.EntityToggleGlideEvent;
 import org.bukkit.event.player.PlayerInputEvent;
+import org.bukkit.event.player.PlayerKickEvent;
 import org.bukkit.generator.BlockPopulator;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
@@ -472,6 +473,27 @@ class PlayerRunesTest {
         EntityToggleGlideEvent late = new EntityToggleGlideEvent(player, true);
         jump.onGlide(late);
         assertFalse(late.isCancelled());
+    }
+
+    @Test
+    void theFlyingKickIsCancelledOnlyRightAfterAJump() {
+        player.setGameMode(GameMode.SURVIVAL);
+        installOk("double_jump", 1);
+        DoubleJump jump = doubleJump();
+        assertFalse(flyingKickCancelled(jump), "no jump used");
+
+        assertTrue(press(jump));
+        player.setTicksLived(player.getTicksLived() + 20);
+        assertTrue(flyingKickCancelled(jump));
+        player.setTicksLived(player.getTicksLived() + 1);
+        assertFalse(flyingKickCancelled(jump), "floating long after the jump");
+    }
+
+    private boolean flyingKickCancelled(DoubleJump jump) {
+        PlayerKickEvent event = new PlayerKickEvent(player, net.kyori.adventure.text.Component.empty(),
+                net.kyori.adventure.text.Component.empty(), PlayerKickEvent.Cause.FLYING_PLAYER);
+        jump.onKick(event);
+        return event.isCancelled();
     }
 
     @Test

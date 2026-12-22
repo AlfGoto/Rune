@@ -30,6 +30,8 @@ public final class DoubleJump implements Listener {
 
     /** Ticks after a jump during which landing does not give the jumps back (the client still says "on ground"). */
     private static final int LAND_DELAY_TICKS = 6;
+    /** Ticks after the last jump during which the flying kick is cancelled. */
+    private static final int KICK_GRACE_TICKS = 20;
 
     private final ActiveEffects effects;
     private final double upward;
@@ -112,11 +114,16 @@ public final class DoubleJump implements Listener {
         }
     }
 
-    /** Many jumps in a row can look like flying to the server: never kick for that. */
+    /**
+     * Many jumps in a row can look like flying to the server: no kick for that. Only right after a jump, so a
+     * player cannot float forever after one.
+     */
     @EventHandler(ignoreCancelled = true)
     public void onKick(PlayerKickEvent event) {
-        if (event.getCause() == PlayerKickEvent.Cause.FLYING_PLAYER
-                && states.containsKey(event.getPlayer().getUniqueId())) {
+        Player player = event.getPlayer();
+        State state = states.get(player.getUniqueId());
+        if (event.getCause() == PlayerKickEvent.Cause.FLYING_PLAYER && state != null
+                && player.getTicksLived() - state.lastJumpTick <= KICK_GRACE_TICKS) {
             event.setCancelled(true);
         }
     }
