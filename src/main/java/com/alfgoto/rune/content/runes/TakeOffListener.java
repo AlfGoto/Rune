@@ -2,6 +2,7 @@ package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.playerrunes.DoubleJump;
+import com.alfgoto.rune.gameplay.playerrunes.Launches;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -51,7 +52,6 @@ final class TakeOffListener implements Listener {
         double highestY;
         int stalled;
         int ticks;
-        boolean climbing = true;
 
         Flight(World world, double fromY, double height) {
             this.world = world;
@@ -63,6 +63,7 @@ final class TakeOffListener implements Listener {
     private final ToDoubleFunction<Player> height;
     private final double speed;
     private final Predicate<Player> wings;
+    private final Launches launches;
     /** The players who took off and have not landed yet. */
     private final Map<UUID, Flight> flights = new HashMap<>();
 
@@ -70,11 +71,14 @@ final class TakeOffListener implements Listener {
      * @param height the stacked Take-off value of a player, in blocks (0 without the Rune)
      * @param speed the fastest climb, in blocks per tick
      * @param wings whether a player has wings (the Elytra Rune)
+     * @param launches told while the player climbs
      */
-    TakeOffListener(ToDoubleFunction<Player> height, double speed, Predicate<Player> wings) {
+    TakeOffListener(
+            ToDoubleFunction<Player> height, double speed, Predicate<Player> wings, Launches launches) {
         this.height = height;
         this.speed = speed;
         this.wings = wings;
+        this.launches = launches;
     }
 
     /** True from the take-off until the player lands. */
@@ -96,6 +100,7 @@ final class TakeOffListener implements Listener {
         var from = player.getLocation();
         Flight flight = new Flight(from.getWorld(), from.getY(), blocks);
         flights.put(player.getUniqueId(), flight);
+        launches.start(player);
         player.setFallDistance(0);
         push(player, blocks);
         EffectUsedEvent.fire(player, ID, from, List.of(), blocks);
@@ -108,7 +113,7 @@ final class TakeOffListener implements Listener {
             return;
         }
         flight.ticks++;
-        if (flight.climbing) {
+        if (launches.climbing(player)) {
             climb(player, flight);
         } else if (flight.ticks >= LAND_DELAY_TICKS && player.isOnGround() && DoubleJump.standsOnSolid(player)) {
             flights.remove(player.getUniqueId());
@@ -118,7 +123,7 @@ final class TakeOffListener implements Listener {
     private void climb(Player player, Flight flight) {
         var at = player.getLocation();
         if (player.isDead() || !player.isGliding() || at.getWorld() != flight.world) {
-            flight.climbing = false;
+            launches.end(player);
             return;
         }
         if (at.getY() > flight.highestY + 0.01) {
@@ -130,7 +135,7 @@ final class TakeOffListener implements Listener {
         double left = flight.top - at.getY();
         if (left <= DONE || flight.stalled > STALL_TICKS) {
             // Stop here: the speed left would carry a glider much higher.
-            flight.climbing = false;
+            launches.end(player);
             player.setVelocity(new Vector());
             return;
         }
@@ -147,19 +152,18 @@ final class TakeOffListener implements Listener {
     /** A teleport ends the climb. It is not a landing. */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onTeleport(PlayerTeleportEvent event) {
-        Flight flight = flights.get(event.getPlayer().getUniqueId());
-        if (flight != null) {
-            flight.climbing = false;
-        }
+        launches.end(event.getPlayer());
     }
 
     @EventHandler
     public void onDeath(PlayerDeathEvent event) {
         flights.remove(event.getEntity().getUniqueId());
+        launches.end(event.getEntity());
     }
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         flights.remove(event.getPlayer().getUniqueId());
+        launches.end(event.getPlayer());
     }
 }

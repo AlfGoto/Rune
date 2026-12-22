@@ -6,7 +6,9 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.playerrunes.DashGlide;
 import com.alfgoto.rune.gameplay.playerrunes.DashRune;
+import com.alfgoto.rune.gameplay.playerrunes.Launches;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerRuneIds;
+import com.alfgoto.rune.gameplay.playerrunes.PlayerRunesModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
@@ -34,7 +36,8 @@ public final class DashRuneModule implements RuneModule {
                 EffectsModule.class,
                 ActiveEffectsModule.class,
                 HeartbeatModule.class,
-                KeyReaderModule.class);
+                KeyReaderModule.class,
+                PlayerRunesModule.class);
     }
 
     @Override
@@ -61,7 +64,7 @@ public final class DashRuneModule implements RuneModule {
                     ActiveEffects effects = ctx.get(ActiveEffects.class);
                     CooldownService cooldowns = ctx.get(CooldownService.class);
                     DashRune.Settings settings = DashRune.Settings.from(ctx.config());
-                    DashGlide glide = new DashGlide(effects, cooldowns, settings);
+                    DashGlide glide = new DashGlide(effects, cooldowns, settings, ctx.get(Launches.class));
                     ctx.listen(new DashRune(effects, cooldowns, settings));
                     ctx.listen(glide);
                     ctx.get(Heartbeat.class).every(1, (player, active) -> glide.tick(player));

@@ -11,6 +11,7 @@ import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.jobs.LevelCurve;
+import com.alfgoto.rune.gameplay.playerrunes.Launches;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.PlayerLoadout;
@@ -271,6 +272,21 @@ class DashGlideTest {
         openWings();
         jumpKey(true); // still held: not a new press
         assertTrue(player.boosts.isEmpty());
+    }
+
+    @Test
+    void noBoostAndNoCooldownDuringALaunch() {
+        install(runes.get("dash"), 1);
+        glide();
+        Launches launches = plugin.context().get(Launches.class);
+        launches.start(player);
+        pressSpace();
+        assertTrue(player.boosts.isEmpty());
+        assertEquals(0, remaining(), 1e-9);
+        // At the top, it works again.
+        launches.end(player);
+        pressSpace();
+        assertEquals(1, player.boosts.size());
     }
 
     @Test

@@ -3,6 +3,8 @@ package com.alfgoto.rune.content.runes;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
+import com.alfgoto.rune.gameplay.playerrunes.Launches;
+import com.alfgoto.rune.gameplay.playerrunes.PlayerRunesModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
@@ -23,7 +25,12 @@ public final class TakeOffModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class, EffectsModule.class, ActiveEffectsModule.class, HeartbeatModule.class);
+        return Set.of(
+                RunesModule.class,
+                EffectsModule.class,
+                ActiveEffectsModule.class,
+                HeartbeatModule.class,
+                PlayerRunesModule.class);
     }
 
     @Override
@@ -43,7 +50,8 @@ public final class TakeOffModule implements RuneModule {
         var listener = new TakeOffListener(
                 player -> active.total(player, id),
                 ctx.config().runeNumber(id, "speed").orElseThrow(),
-                player -> active.total(player, ElytraWings.ID) > 0);
+                player -> active.total(player, ElytraWings.ID) > 0,
+                ctx.get(Launches.class));
         ctx.listen(listener);
         ctx.get(Heartbeat.class).every(1, (player, effects) -> listener.tick(player));
     }

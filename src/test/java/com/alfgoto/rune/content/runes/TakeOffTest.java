@@ -10,6 +10,7 @@ import com.alfgoto.rune.foundations.input.JumpPressEvent.Where;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.jobs.LevelCurve;
+import com.alfgoto.rune.gameplay.playerrunes.Launches;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.PlayerLoadout;
 import com.alfgoto.rune.gameplay.runes.Rune;
@@ -209,6 +210,8 @@ class TakeOffTest {
         assertTrue(player.isGliding());
         assertEquals(1, launches.size());
         assertEquals(10, launches.get(0).radius(), 1e-9);
+        // The climb is on: the Dash waits.
+        assertTrue(plugin.context().get(Launches.class).climbing(player));
         // The press that opened the wings is not a press while gliding (no Dash).
         assertEquals(List.of(Where.AIR), presses);
 
@@ -261,7 +264,7 @@ class TakeOffTest {
     @Test
     void onceUntilLanding() {
         wear(1, true);
-        TakeOffListener listener = new TakeOffListener(p -> 10, 1.5, p -> true);
+        TakeOffListener listener = new TakeOffListener(p -> 10, 1.5, p -> true, new Launches());
         openWings();
         listener.onGlide(new EntityToggleGlideEvent(player, true));
         assertTrue(listener.tookOff(player));
@@ -290,10 +293,12 @@ class TakeOffTest {
     void itClimbsToTheHeightThenStops() {
         wear(1, true);
         for (int height : new int[] {10, 15, 30}) {
-            TakeOffListener listener = new TakeOffListener(p -> height, 1.5, p -> true);
+            Launches climbs = new Launches();
+            TakeOffListener listener = new TakeOffListener(p -> height, 1.5, p -> true, climbs);
             player.teleport(ground);
             player.setGliding(true);
             listener.onGlide(new EntityToggleGlideEvent(player, true));
+            assertTrue(climbs.climbing(player));
 
             double highest = 0;
             for (int tick = 0; tick < 100 && player.getVelocity().getY() > 0; tick++) {
@@ -304,18 +309,21 @@ class TakeOffTest {
             }
             assertEquals(new Vector(), player.getVelocity());
             assertEquals(height, highest, 0.6, "height " + height);
+            assertFalse(climbs.climbing(player));
         }
     }
 
     @Test
     void aCeilingEndsTheClimb() {
         wear(1, true);
-        TakeOffListener listener = new TakeOffListener(p -> 10, 1.5, p -> true);
+        Launches climbs = new Launches();
+        TakeOffListener listener = new TakeOffListener(p -> 10, 1.5, p -> true, climbs);
         player.setGliding(true);
         listener.onGlide(new EntityToggleGlideEvent(player, true));
         for (int tick = 0; tick <= TakeOffListener.STALL_TICKS; tick++) {
             listener.tick(player); // the player never moves
         }
         assertEquals(new Vector(), player.getVelocity());
+        assertFalse(climbs.climbing(player));
     }
 }
