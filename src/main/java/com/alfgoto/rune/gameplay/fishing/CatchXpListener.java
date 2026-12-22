@@ -1,0 +1,88 @@
+package com.alfgoto.rune.gameplay.fishing;
+
+import com.alfgoto.rune.gameplay.items.RuneItem;
+import com.alfgoto.rune.gameplay.jobs.Catch;
+import com.alfgoto.rune.gameplay.jobs.Job;
+import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
+import com.alfgoto.rune.gameplay.jobs.JobProgress;
+import com.alfgoto.rune.gameplay.jobs.JobRegistry;
+import com.alfgoto.rune.text.Rarity;
+import java.util.Optional;
+import java.util.function.Function;
+import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
+import org.bukkit.NamespacedKey;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerFishEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.persistence.PersistentDataType;
+
+/**
+ * Fishing XP for every catch in a Fishing Spot ({@code docs/jobs/fishing.md}, "Job XP"). The bite remembers its
+ * spot on the bobber: the spot may disappear before the player reels in.
+ */
+final class CatchXpListener implements Listener {
+
+    /** Job id (registered by {@code content.jobs.FishingJobModule}). */
+    static final String JOB = "fishing";
+
+    private final FishingSpots spots;
+    private final CatchSettings settings;
+    private final Function<ItemStack, Optional<RuneItem>> itemOf;
+    private final JobRegistry jobs;
+    private final JobProgress progress;
+    private final NamespacedKey familyKey;
+
+    /** {@code itemOf} gives the plugin item of a stack, empty for a vanilla one. */
+    CatchXpListener(
+            FishingSpots spots,
+            CatchSettings settings,
+            Function<ItemStack, Optional<RuneItem>> itemOf,
+            JobRegistry jobs,
+            JobProgress progress,
+            NamespacedKey familyKey) {
+        this.spots = spots;
+        this.settings = settings;
+        this.itemOf = itemOf;
+        this.jobs = jobs;
+        this.progress = progress;
+        this.familyKey = familyKey;
+    }
+
+    // MONITOR: after FishingBiteListener cancelled the bites outside a spot, and after the loot was swapped.
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onFish(PlayerFishEvent event) {
+        if (event.getState() == PlayerFishEvent.State.BITE) {
+            spots.at(event.getHook().getLocation()).ifPresent(spot -> event.getHook()
+                    .getPersistentDataContainer()
+                    .set(familyKey, PersistentDataType.STRING, spot.family().id()));
+        } else if (event.getState() == PlayerFishEvent.State.CAUGHT_FISH && event.getCaught() instanceof Item item) {
+            reward(event, item.getItemStack());
+        }
+    }
+
+    private void reward(PlayerFishEvent event, ItemStack stack) {
+        Player player = event.getPlayer();
+        String family = event.getHook().getPersistentDataContainer().get(familyKey, PersistentDataType.STRING);
+        Optional<Job> job = jobs.registry().find(JOB);
+        if (family == null || job.isEmpty() || player.getGameMode() == GameMode.CREATIVE) {
+            return;
+        }
+        Optional<RuneItem> plugin = itemOf.apply(stack);
+        boolean junk = plugin.map(known -> settings.junkIds().contains(known.id()))
+                .orElseGet(() -> settings.junkItems().contains(stack.getType())
+                        && stack.getEnchantments().isEmpty());
+        Catch caught = new Catch(stack, plugin.map(RuneItem::rarity).orElse(Rarity.COMMON), junk, family);
+        double xp = settings.xp(caught.rarity(), junk);
+        progress.addJobXp(player.getUniqueId(), job.get(), xp);
+        EquipmentSlot hand = event.getHand();
+        ItemStack rod = player.getInventory().getItem(hand == null ? EquipmentSlot.HAND : hand);
+        Bukkit.getPluginManager()
+                .callEvent(JobActionEvent.caught(player, job.get(), xp, event.getHook().getLocation(), rod, caught));
+    }
+}

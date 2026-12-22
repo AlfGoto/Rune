@@ -35,6 +35,7 @@ final class EffectPresets {
         presets.put("dig_dash", event -> dash(event, Sound.BLOCK_GRAVEL_BREAK, Particle.CLOUD));
         presets.put("tree_dash", event -> dash(event, Sound.ENTITY_PLAYER_ATTACK_SWEEP, Particle.HAPPY_VILLAGER));
         presets.put("dash", EffectPresets::footDash);
+        presets.put("dash_glide", EffectPresets::glideDash);
         presets.put("worm_form_trail", EffectPresets::wormTrail);
         presets.put("zap", EffectPresets::zap);
         presets.put("moon_jump", EffectPresets::moonJump);
@@ -163,6 +164,15 @@ final class EffectPresets {
         world.playSound(at, Sound.ENTITY_BREEZE_JUMP, 0.6f, 1.5f);
         world.spawnParticle(Particle.POOF, at.clone().add(0, 0.2, 0), 10, 0.25, 0.1, 0.25, 0.03);
         world.spawnParticle(Particle.SMALL_GUST, at.clone().add(0, 0.9, 0), 3, 0.2, 0.3, 0.2, 0);
+    }
+
+    /** Dash Rune while gliding: a sharp burst of air and blue flames, on top of the rocket's own trail. */
+    private static void glideDash(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.ENTITY_BREEZE_SHOOT, 0.9f, 0.7f);
+        world.spawnParticle(Particle.GUST, at, 1);
+        world.spawnParticle(Particle.SOUL_FIRE_FLAME, at, 25, 0.3, 0.3, 0.3, 0.08);
     }
 
     /** Ground Slam: the player dives. */
