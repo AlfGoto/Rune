@@ -83,6 +83,10 @@ final class EffectPresets {
             presets.put("wand_laser_" + rarity.id(), event -> laser(event, colour));
         }
         presets.put("ore_bloom", EffectPresets::oreBloom);
+        // Fishing Spots: one look per family (fired twice a second), and a splash when a spot appears.
+        presets.put("fishing_spot_ocean", event -> fishingSpot(event, Color.fromRGB(0x55, 0xFF, 0xFF), null));
+        presets.put("fishing_spot_cave", event -> fishingSpot(event, Color.fromRGB(0x55, 0xFF, 0xAA), Particle.GLOW));
+        presets.put("fishing_spot_new", EffectPresets::fishingSpotNew);
         presets.put("ground_slam_start", EffectPresets::groundSlamStart);
         presets.put("ground_slam_fall", EffectPresets::groundSlamFall);
         presets.put("ground_slam", EffectPresets::groundSlam);
@@ -108,12 +112,40 @@ final class EffectPresets {
         }
     }
 
-    /** Moon Jump: a ring of white glints where the player left the ground, and a soft high chime. */
+    /** Moon Jump:a ring of white glints where the player left the ground, and a soft high chime. */
     private static void moonJump(EffectUsedEvent event) {
         Location at = event.center().add(0, 0.1, 0);
         World world = at.getWorld();
         ring(world, at, 0.6, Particle.END_ROD);
         world.playSound(at, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 0.5f, 1.8f);
+    }
+
+    /** A Fishing Spot:a ring of dust on the water, wakes and splashes inside. {@code extra} = a family sparkle. */
+    private static void fishingSpot(EffectUsedEvent event, Color colour, Particle extra) {
+        Location at = event.center();
+        World world = at.getWorld();
+        double radius = event.radius();
+        Particle.DustOptions dust = new Particle.DustOptions(colour, 1.0f);
+        for (int i = 0; i < 16; i++) {
+            double angle = 2 * Math.PI * i / 16;
+            world.spawnParticle(Particle.DUST,
+                    at.clone().add(Math.cos(angle) * radius, 0.1, Math.sin(angle) * radius), 1, 0, 0, 0, 0, dust);
+        }
+        world.spawnParticle(Particle.FISHING, at, 8, radius / 2, 0, radius / 2, 0.02);
+        world.spawnParticle(Particle.SPLASH, at.clone().add(0, 0.1, 0), 8, radius / 2, 0, radius / 2, 0);
+        world.spawnParticle(Particle.BUBBLE_POP, at.clone().add(0, 0.15, 0), 3, radius / 2, 0, radius / 2, 0.01);
+        if (extra != null) {
+            world.spawnParticle(extra, at.clone().add(0, 0.5, 0), 2, radius / 2, 0.3, radius / 2, 0);
+        }
+    }
+
+    /** A Fishing Spot appears: a burst of water and a fish splash. */
+    private static void fishingSpotNew(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.spawnParticle(Particle.SPLASH, at.clone().add(0, 0.2, 0), 40, 0.8, 0.1, 0.8, 0);
+        world.playSound(at, Sound.ENTITY_FISH_SWIM, 1.0f, 0.8f);
+        world.playSound(at, Sound.ENTITY_GENERIC_SPLASH, 0.4f, 1.4f);
     }
 
     /** Auto-step: a small puff and a soft hop at the feet, on each high step. */

@@ -5,7 +5,7 @@ Alfred (the owner) has ADHD: **answer first, then details. Simple English, short
 
 ## What to read (do not read everything)
 
-**`@claude fix conflicts` (or any pure merge of `main`): read no docs.** Merge `main`, fix the conflicts, run `./gradlew test`, push.
+**`@claude fix conflicts` (or any pure merge of `main`): read no docs.** Merge `main`, fix the conflicts, push. **Do not run `./gradlew`** (no test, no build): it is slow, and CI runs the build and tests on the push.
 
 Otherwise, always read, in this order:
 1. `CONTEXT.md` (glossary): read its "_Avoid_" lines (`grep -n '_Avoid_' CONTEXT.md`), then only the sections for the terms your task uses. Use its terms, never its _Avoid_ words.
@@ -54,7 +54,7 @@ Build only what `docs/` decided or what Alfred asked for in the issue. Never add
 - **Reuse first:** a break loop, drop change, cooldown, timer, area scan, attribute change, per-player display, Find roll or new Rune always goes through the service in `docs/architecture.md`. If none fits, say what was missing in the PR. When you add a service, add its row there.
 - Balancing numbers go in `src/main/resources/config/<module>.yml` (merged into one `config.yml` at build). Player-facing text goes in language files (English + French), never hardcoded.
 - Adding a feature never edits a shared file (ADR 0004: self-registering modules).
-- Run `./gradlew test` before pushing. **Never wait for CI** (no `gh pr checks --watch`, no sleep loops: the runner is billed while it waits). Push once, at the end.
+- Run `./gradlew test` before pushing (except for `@claude fix conflicts` or a pure merge of `main`: no `./gradlew`). **Never wait for CI** (no `gh pr checks --watch`, no sleep loops: the runner is billed while it waits). Push once, at the end.
 
 ## Pull requests
 
