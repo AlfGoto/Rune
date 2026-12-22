@@ -22,7 +22,6 @@ public final class PlayerRunesModule implements RuneModule {
     private static final int PERIOD_TICKS = 2;
 
     private AttributeRunes attributes;
-    private DoubleJump doubleJump;
     private AegisRune aegis;
 
     @Override
@@ -49,7 +48,7 @@ public final class PlayerRunesModule implements RuneModule {
 
         double upward = ctx.config().runeNumber("double_jump", "upward").orElseThrow();
         double boost = ctx.config().runeNumber("double_jump", "horizontal-boost").orElseThrow();
-        doubleJump = new DoubleJump(ctx.plugin(), active, upward, boost);
+        DoubleJump doubleJump = new DoubleJump(active, upward, boost);
         ctx.listen(doubleJump);
         heartbeat.every(PERIOD_TICKS, (player, e) -> doubleJump.tick(player, player.isOnGround()));
     }
@@ -61,9 +60,6 @@ public final class PlayerRunesModule implements RuneModule {
         }
         if (aegis != null) {
             aegis.clear();
-        }
-        if (doubleJump != null) {
-            doubleJump.clear();
         }
     }
 }

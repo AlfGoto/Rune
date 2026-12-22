@@ -1,6 +1,6 @@
 # Agility: design (grilling with Alfred, 2026-11-29, continued 2026-12-22)
 
-**Status: design done, being built** (build map: issue #952). Built: the key reader and **Dash on foot** (#960), and **Ground Slam** (see "Ground Slam, as built"). Not built: the Job itself (XP, Caches, Quests, Levels) and everything else. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done, being built** (build map: issue #952). Built: the key reader and **Dash on foot** (#960), **Double Jump Ranks** (#969) and **Ground Slam** (see "Ground Slam, as built"). Not built: the Job itself (XP, Caches, Quests, Levels; only its locked card in the Codex Jobs page and its planned wiki page exist) and everything else. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 **Agility** (FR: **Parcours**): the Job for moving around the world.
 _Avoid_: Parkour, Travel, Traversal
@@ -56,7 +56,7 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 - Gliding wears the chestplate like a vanilla elytra (Unbreaking helps). A Broken chestplate stops gliding (small decision).
 - The wings only show while gliding; on the ground the chestplate keeps its look (small decision).
 - Every Rune has its own particles and sound (small decisions, picked when built).
-- **Double Jump: +1 jump per Rank, no Max Rank**, still Epic (Alfred; it is built today with Max Rank 1).
+- **Double Jump: +1 jump per Rank, no Max Rank**, still Epic (Alfred; **built**, #969). One press of Space in the air = one jump.
 - **Already built, now Agility Runes:** Swiftness, Double Jump (Alfred). Small decision: also Feather Falling, Soul Speed, Depth Strider, Swift Sneak and Frost Walker, so Agility Caches lean towards them.
 - To prototype first: Wall Climb, and Dash in a boat or on a mount (the player's game computes the movement, so they can feel jerky).
 

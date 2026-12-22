@@ -16,7 +16,7 @@
   "rune.item.swiftness": "Swiftness",
   "rune.item.swiftness.desc": "Moves {value}% faster",
   "rune.item.double_jump": "Double Jump",
-  "rune.item.double_jump.desc": "Jump once more in the air",
+  "rune.item.double_jump.desc": "Extra jumps in the air: {value}",
   "rune.item.growth": "Growth",
   "rune.item.growth.desc": "Makes you {value}% bigger",
   "rune.item.shrink": "Shrink",
