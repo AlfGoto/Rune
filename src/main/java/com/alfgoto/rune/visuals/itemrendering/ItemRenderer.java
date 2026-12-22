@@ -5,6 +5,7 @@ import com.alfgoto.rune.gameplay.items.ArmorStats;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRedrawer;
 import com.alfgoto.rune.gameplay.items.RuneItem;
+import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.Fit;
@@ -133,10 +134,13 @@ public final class ItemRenderer implements ItemRedrawer {
             return lore;
         }
         ToolStats s = stats.get();
-        lore.add(stat(
-                "rune.item.lore.harvest_tier",
-                "Harvest Tier: %s",
-                Text.translatable(s.tier().translationKey(), capitalise(s.tier().id()))));
+        // A fishing rod mines nothing: a Harvest Tier would mean nothing on it.
+        if (s.kind() != ToolKind.FISHING_ROD) {
+            lore.add(stat(
+                    "rune.item.lore.harvest_tier",
+                    "Harvest Tier: %s",
+                    Text.translatable(s.tier().translationKey(), capitalise(s.tier().id()))));
+        }
         s.trait().ifPresent(trait -> lore.addAll(traitLines(
                 trait, item.toolSpec().map(ToolSpec::traitValues).orElse(Map.of()))));
         return lore;
