@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.fishing.FishingCatchEvent;
 import com.alfgoto.rune.gameplay.fishing.FishingLoot;
+import com.alfgoto.rune.gameplay.fishing.SpotFamily;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.runes.Rune;
@@ -44,6 +45,7 @@ class FishingLootTest {
     private static final Set<Material> FISH =
             Set.of(Material.COD, Material.SALMON, Material.PUFFERFISH, Material.TROPICAL_FISH);
     private static final Set<Material> JUNK = Set.of(Material.STICK, Material.BONE, Material.STRING, Material.BOWL);
+    private static final Set<String> NETHER_FISH = Set.of("magma_fish", "ghostray", "bone_pike");
     private static final int ROLLS = 50_000;
 
     private ServerMock server;
@@ -86,7 +88,7 @@ class FishingLootTest {
         UUID player = UUID.randomUUID();
         List<ItemStack> out = new ArrayList<>(count);
         for (int i = 0; i < count; i++) {
-            out.add(loot.roll(player, luck, random).orElseThrow().icon());
+            out.add(loot.roll(player, SpotFamily.OCEAN, luck, random).orElseThrow().icon());
         }
         return out;
     }
@@ -116,6 +118,30 @@ class FishingLootTest {
         assertEquals(13 / 0.97, shares.get("useful"), 0.5);
         assertEquals(10 / 0.97, shares.get("runes"), 0.5);
         assertEquals(4 / 0.97, shares.get("junk"), 0.5);
+    }
+
+    /** Every fish among many catches in this family: vanilla type names and plugin item ids. */
+    private Set<String> fishOf(SpotFamily family) {
+        Random random = new Random(11);
+        Set<String> fish = new HashSet<>();
+        for (int i = 0; i < 20_000; i++) {
+            ItemStack stack = loot.roll(player.getUniqueId(), family, 0, random).orElseThrow().icon();
+            String id = items.of(stack).map(RuneItem::id).orElse(null);
+            if (id == null && FISH.contains(stack.getType())) {
+                fish.add(stack.getType().name());
+            } else if (id != null && NETHER_FISH.contains(id)) {
+                fish.add(id);
+            }
+        }
+        return fish;
+    }
+
+    @Test
+    void lavaOnlyGivesLavaFishAndWaterNeverDoes() {
+        Set<String> water = FISH.stream().map(Material::name).collect(Collectors.toSet());
+        assertEquals(NETHER_FISH, fishOf(SpotFamily.NETHER));
+        assertEquals(water, fishOf(SpotFamily.OCEAN));
+        assertEquals(water, fishOf(SpotFamily.CAVE));
     }
 
     @Test
@@ -185,7 +211,7 @@ class FishingLootTest {
     void everyResultHasARarity() {
         Random random = new Random(7);
         for (int i = 0; i < 5_000; i++) {
-            assertNotNull(loot.roll(UUID.randomUUID(), 1, random).orElseThrow().rarity());
+            assertNotNull(loot.roll(UUID.randomUUID(), SpotFamily.OCEAN, 1, random).orElseThrow().rarity());
         }
     }
 

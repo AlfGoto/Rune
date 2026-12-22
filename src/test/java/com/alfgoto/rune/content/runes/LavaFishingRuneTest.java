@@ -2,6 +2,7 @@ package com.alfgoto.rune.content.runes;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.content.jobs.FishingJobModule;
@@ -70,7 +71,15 @@ class LavaFishingRuneTest {
     }
 
     @Test
-    void noFishInALavaCatchForNow() {
+    void theShippedBobberNeverEntersTheLava() {
+        double lowest = plugin.getConfig().getDouble("fishing.lava.float-height")
+                - plugin.getConfig().getDouble("fishing.lava.bite-dip");
+        // 1 is the top of the lava block, and a riding bobber drops 0.03 each tick.
+        assertTrue(lowest >= 1.03, "lowest " + lowest);
+    }
+
+    @Test
+    void aLavaCatchNeverGivesAWaterFish() {
         WorldMock world = (WorldMock) player.getWorld();
         Set<Material> fish = Set.of(Material.COD, Material.SALMON, Material.PUFFERFISH, Material.TROPICAL_FISH);
         Location bobber = new Location(world, 0, 64, 0);

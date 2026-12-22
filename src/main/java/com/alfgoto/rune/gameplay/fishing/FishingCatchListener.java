@@ -1,6 +1,6 @@
 package com.alfgoto.rune.gameplay.fishing;
 
-import java.util.Set;
+import java.util.Arrays;
 import java.util.random.RandomGenerator;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Item;
@@ -34,15 +34,20 @@ final class FishingCatchListener implements Listener {
             return;
         }
         Player player = event.getPlayer();
-        // No Nether fish yet: in lava the fish share goes to the other kinds (docs/jobs/fishing/lava-fishing.md).
-        String family = event.getHook().getPersistentDataContainer().get(familyKey, PersistentDataType.STRING);
-        Set<FishingLoot.Kind> skipped =
-                SpotFamily.NETHER.id().equals(family) ? Set.of(FishingLoot.Kind.FISH) : Set.of();
         double luck = loot.luck(player, event.getHook().getLocation());
-        loot.roll(player.getUniqueId(), luck, random, skipped).ifPresent(drop -> {
+        loot.roll(player.getUniqueId(), familyOf(event), luck, random).ifPresent(drop -> {
             item.setItemStack(drop.icon());
             player.getServer().getPluginManager()
                     .callEvent(new FishingCatchEvent(player, drop, event.getHook().getLocation()));
         });
+    }
+
+    /** The family of the spot of the bite. Water when the bobber has none. */
+    private SpotFamily familyOf(PlayerFishEvent event) {
+        String id = event.getHook().getPersistentDataContainer().get(familyKey, PersistentDataType.STRING);
+        return Arrays.stream(SpotFamily.values())
+                .filter(family -> family.id().equals(id))
+                .findFirst()
+                .orElse(SpotFamily.OCEAN);
     }
 }

@@ -15,7 +15,8 @@ The rules are in `../fishing.md`, "Fishing Spots" and "Runes". Numbers: `config/
 ## The bobber
 Vanilla bobbers only float and bite in water. The cheapest way that looks right:
 
-1. The bobber **rides an empty item display** on the lava surface. A passenger does not move by itself, so there is no sinking and no jitter, also on the player's screen. No resource pack, no packets.
+1. The bobber **rides an empty item display** just above the lava surface. A passenger does not move by itself, so there is no sinking and no jitter, also on the player's screen. No resource pack, no packets.
+   - **It never enters the lava block** (`fishing.lava.float-height` minus `bite-dip` stays at 1.03 or more). The player's game sets a bobber that touches lava on fire by itself, and the server cannot hide it. A riding bobber still drops 0.03 each tick before it is put back.
 2. The bite is timed by the plugin, with the bobber's own wait and lure times (so faster-bite effects work in lava too).
 3. The plugin fires the vanilla fishing events (lured, bite, missed, caught). The spot rule, loot, XP and Quests need nothing special.
 
@@ -29,4 +30,7 @@ Vanilla bobbers only float and bite in water. The cheapest way that looks right:
 - If the player leaves or dies before that, the catch is removed: no loot, as in vanilla. Nobody else can pick it up later.
 
 ## Loot
-- The shared table, **without the fish share** until the Nether fish exist: it goes to the other kinds.
+- The shared table. Only the fish change with the spot family.
+- **Fish are exclusive to their environment:** lava gives only lava fish, never a water fish. Water never gives a lava fish.
+- The 3 lava fish, raw (all Common for now; base weight): Magma Fish `magma_fish` (60), Ghostray `ghostray` (25), Bone Pike `bone_pike` (15). Code: `content.rewards.NetherFishModule`.
+- Paper base: a raw lava fish cannot be eaten, nor cooked into a vanilla fish. Sizes, cooking and effects are not part of this.

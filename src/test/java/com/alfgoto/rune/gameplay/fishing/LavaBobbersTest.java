@@ -36,7 +36,7 @@ class LavaBobbersTest {
 
     private static final SpotSettings SPOTS = new SpotSettings(1, 32, 4, 20, 8, 16, 16, 600, 600, 10, 180, 5, 3, 6, 1);
 
-    private static final LavaSettings LAVA = new LavaSettings(0.9, 0.15, 20, 20, 30, 1, 6);
+    private static final LavaSettings LAVA = new LavaSettings(1.12, 0.08, 20, 20, 30, 1, 6);
 
     private final List<PlayerFishEvent> events = new ArrayList<>();
     private final List<Runnable> later = new ArrayList<>();
@@ -157,6 +157,18 @@ class LavaBobbersTest {
         beat(10);
         assertEquals(1, count(PlayerFishEvent.State.BITE));
         assertTrue(hook.isValid());
+    }
+
+    @Test
+    void theBobberStaysOutOfTheLavaAlsoWhenItDips() {
+        castInSpot();
+        beat(1);
+        // The lava block is at SEA, so its top is SEA + 1.
+        double lowest = SEA + 1 + LavaBobbers.RIDING_DROP;
+        assertTrue(floats().get(0).getLocation().getY() >= lowest);
+        beat(5);
+        assertEquals(1, count(PlayerFishEvent.State.BITE));
+        assertTrue(floats().get(0).getLocation().getY() >= lowest);
     }
 
     @Test

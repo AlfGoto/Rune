@@ -35,8 +35,11 @@ import org.bukkit.util.Vector;
  *
  * <ul>
  *   <li>Without the effect, a bobber that reaches lava burns up.
- *   <li>With it, the bobber <b>rides an empty item display</b> on the surface. A passenger does not move by itself,
- *       on the server and the client alike: no jitter.
+ *   <li>With it, the bobber <b>rides an empty item display</b> just above the surface. A passenger does not move by
+ *       itself, on the server and the client alike: no jitter.
+ *   <li>It must stay out of the lava block. The player's game sets a bobber that touches lava on fire by itself, and
+ *       the server cannot hide those flames ({@code setVisualFire} only rules the server's own fire). A riding bobber
+ *       still drops {@value #RIDING_DROP} blocks each tick before it is put back on its float.
  *   <li>The bite is timed here, with the hook's own wait and lure times, and the usual {@link PlayerFishEvent}s are
  *       fired, so the spot rule, loot, XP and Quests work as in water.
  * </ul>
@@ -47,6 +50,12 @@ final class LavaBobbers implements Listener {
 
     /** The wake is drawn every this many ticks. */
     private static final int WAKE_TICKS = 2;
+
+    /** How far vanilla gravity moves a riding bobber down in a tick, in blocks. */
+    static final double RIDING_DROP = 0.03;
+
+    /** Where the lava surface is drawn, in blocks above the bottom of its block. */
+    private static final double SURFACE = 0.9;
 
     /** How far a sunk bobber is lifted to find the surface. */
     private static final int MAX_CLIMB = 32;
@@ -68,7 +77,15 @@ final class LavaBobbers implements Listener {
         /** Null until the bobber floats on lava. */
         ItemDisplay support;
 
+        /** The surface lava block under the float. */
+        Block lava;
+
+        /** The lava surface under the float: where the particles are. */
         Location surface;
+
+        /** Where the float rests, out of the lava. */
+        Location rest;
+
         Phase phase = Phase.WAITING;
         int ticks;
         double wakeAngle;
@@ -163,7 +180,7 @@ final class LavaBobbers implements Listener {
             burn(line);
         } else if (line.hook.getHookedEntity() != null
                 || !line.support.isValid()
-                || !isLava(line.surface.getBlock())) {
+                || !isLava(line.lava)) {
             sink(line);
         } else {
             swim(line);
@@ -190,8 +207,10 @@ final class LavaBobbers implements Listener {
             block = block.getRelative(BlockFace.UP);
         }
         Location at = line.hook.getLocation();
-        line.surface = new Location(at.getWorld(), at.getX(), block.getY() + settings.floatHeight(), at.getZ());
-        line.support = at.getWorld().spawn(line.surface, ItemDisplay.class, display -> display.setPersistent(false));
+        line.lava = block;
+        line.surface = new Location(at.getWorld(), at.getX(), block.getY() + SURFACE, at.getZ());
+        line.rest = new Location(at.getWorld(), at.getX(), block.getY() + settings.floatHeight(), at.getZ());
+        line.support = at.getWorld().spawn(line.rest,ItemDisplay.class, display -> display.setPersistent(false));
         line.hook.setVelocity(new Vector());
         line.hook.setFireTicks(0);
         line.hook.setVisualFire(TriState.FALSE);
@@ -273,7 +292,7 @@ final class LavaBobbers implements Listener {
             case BITING -> {
                 if (line.ticks <= 0) {
                     fire(line, PlayerFishEvent.State.FAILED_ATTEMPT);
-                    moveTo(line, line.surface);
+                    moveTo(line, line.rest);
                     waitForFish(line);
                 }
             }
@@ -288,7 +307,7 @@ final class LavaBobbers implements Listener {
         line.phase = Phase.BITING;
         line.ticks = between(settings.biteMinTicks(), settings.biteMaxTicks());
         EffectUsedEvent.fire(line.player, "lava_bobber_bite", line.surface, List.of(), 0);
-        moveTo(line, line.surface.clone().subtract(0, settings.biteDip(), 0));
+        moveTo(line, line.rest.clone().subtract(0, settings.biteDip(), 0));
     }
 
     private static void moveTo(Line line, Location to) {
@@ -319,7 +338,7 @@ final class LavaBobbers implements Listener {
      */
     private void land(Line line, boolean wearRod) {
         Player player = line.player;
-        Location from = line.surface.clone();
+        Location from = line.rest.clone();
         // The stack is a stand-in: the loot listener swaps it, like the vanilla catch.
         Item item = from.getWorld().dropItem(from, new ItemStack(Material.COD), dropped -> {
             dropped.setInvulnerable(true);

@@ -5,6 +5,7 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.fishing.FishingLoot;
 import com.alfgoto.rune.gameplay.fishing.FishingLoot.Kind;
 import com.alfgoto.rune.gameplay.fishing.FishingLootModule;
+import com.alfgoto.rune.gameplay.fishing.SpotFamily;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemReward;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
@@ -40,11 +41,12 @@ public final class FishingLootContentModule implements RuneModule {
         // Paper base: a boot nobody can wear (vanilla armor is Locked Gear).
         items.register(new RuneItem(OLD_BOOT, Rarity.COMMON, Material.PAPER, OLD_BOOT));
 
-        // The vanilla odds. Sizes (and their Rarities) come with their own ticket.
-        vanilla(loot, Kind.FISH, Material.COD, 1, 1, Rarity.COMMON, 60);
-        vanilla(loot, Kind.FISH, Material.SALMON, 1, 1, Rarity.COMMON, 25);
-        vanilla(loot, Kind.FISH, Material.PUFFERFISH, 1, 1, Rarity.COMMON, 13);
-        vanilla(loot, Kind.FISH, Material.TROPICAL_FISH, 1, 1, Rarity.COMMON, 2);
+        // The vanilla odds. Sizes (and their Rarities) come with their own ticket. Lava has its own fish
+        // (NetherFishModule).
+        waterFish(loot, Material.COD, 60);
+        waterFish(loot, Material.SALMON, 25);
+        waterFish(loot, Material.PUFFERFISH, 13);
+        waterFish(loot, Material.TROPICAL_FISH, 2);
 
         vanilla(loot, Kind.USEFUL, Material.PRISMARINE_SHARD, 2, 5, Rarity.COMMON, 22);
         vanilla(loot, Kind.USEFUL, Material.AMETHYST_SHARD, 2, 4, Rarity.COMMON, 18);
@@ -68,6 +70,15 @@ public final class FishingLootContentModule implements RuneModule {
         vanilla(loot, Kind.JUNK, Material.BONE, 1, 2, Rarity.COMMON, 20);
         vanilla(loot, Kind.JUNK, Material.STRING, 1, 2, Rarity.COMMON, 20);
         vanilla(loot, Kind.JUNK, Material.BOWL, 1, 1, Rarity.COMMON, 5);
+    }
+
+    private static void waterFish(FishingLoot loot, Material material, double weight) {
+        loot.add(
+                Kind.FISH,
+                new MaterialReward(material, 1, 1, Rarity.COMMON),
+                weight,
+                Rarity.COMMON,
+                Set.of(SpotFamily.OCEAN, SpotFamily.CAVE));
     }
 
     private static void vanilla(
