@@ -57,6 +57,7 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content â†
 | A whole tree was cut | `TreeFelled` (once per tree) | Your own trunk scan |
 | A right-click use on an item | `Triggers.addClickUse` (stops vanilla stripping / tilling) | Cancelling `PlayerInteractEvent` yourself |
 | What a Job Level unlocks | `JobUnlocks` (`gameplay.jobs`): Unlock Tree, Codex, wiki. In game, take the nodes from `JobUnlockSource` (provided by `JobUnlocksModule`, Gameplay) | Rebuilding the list, or a second `JobUnlocks.build` call |
+| **Fishing Spots** (where a player can fish) | `ctx.get(FishingSpots.class)` (`gameplay.fishing`): `at(location)` = the spot a bobber is in (its `family()`), `create(player, location)` (Chum), `addFrequencyBonus` / `addDurationBonus` (Spot Runes), `frequencyFactor` / `durationFactor`. Numbers in `config/fishing.yml`. Nothing bites outside a spot: a feature that reacts to a catch needs no check of its own | Your own spot list, particles or bite check |
 | Runes that can drop / be rolled | `RuneRegistry.obtainable()` | Filtering `test_` yourself |
 | Is this test content? | `TestContent.isTest(id)` | `startsWith("test_")` |
 | Give loot / open a Cache | `LootRoller.roll` (pure), `Caches` | Your own weights |

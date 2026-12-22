@@ -1,0 +1,70 @@
+{
+  "fits": [
+    "boots"
+  ],
+  "id": "moon_jump",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 9,
+  "name": "Moon Jump",
+  "ranks": [
+    {
+      "capacityCost": 3,
+      "description": "10% less gravity. Sneak in the air to fall normally",
+      "rank": 1,
+      "value": 10
+    },
+    {
+      "capacityCost": 4,
+      "description": "20% less gravity. Sneak in the air to fall normally",
+      "rank": 2,
+      "value": 20
+    },
+    {
+      "capacityCost": 5,
+      "description": "30% less gravity. Sneak in the air to fall normally",
+      "rank": 3,
+      "value": 30
+    },
+    {
+      "capacityCost": 6,
+      "description": "40% less gravity. Sneak in the air to fall normally",
+      "rank": 4,
+      "value": 40
+    },
+    {
+      "capacityCost": 7,
+      "description": "50% less gravity. Sneak in the air to fall normally",
+      "rank": 5,
+      "value": 50
+    },
+    {
+      "capacityCost": 8,
+      "description": "60% less gravity. Sneak in the air to fall normally",
+      "rank": 6,
+      "value": 60
+    },
+    {
+      "capacityCost": 9,
+      "description": "70% less gravity. Sneak in the air to fall normally",
+      "rank": 7,
+      "value": 70
+    },
+    {
+      "capacityCost": 10,
+      "description": "80% less gravity. Sneak in the air to fall normally",
+      "rank": 8,
+      "value": 80
+    },
+    {
+      "capacityCost": 11,
+      "description": "90% less gravity. Sneak in the air to fall normally",
+      "rank": 9,
+      "value": 90
+    }
+  ],
+  "rarity": "rare",
+  "sources": {
+    "cacheRarity": "rare"
+  }
+}
