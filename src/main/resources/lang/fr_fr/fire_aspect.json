@@ -1,0 +1,4 @@
+{
+  "rune.item.fire_aspect": "Aura de feu",
+  "rune.item.fire_aspect.desc": "Les coups brûlent : {value} dégâts par s, {seconds} s"
+}

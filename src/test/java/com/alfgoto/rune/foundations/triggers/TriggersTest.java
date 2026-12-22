@@ -195,6 +195,20 @@ class TriggersTest {
         assertEquals(Event.Result.ALLOW, sneaking.useInteractedBlock(), "sneaking strips a log again");
     }
 
+    @Test
+    void rodOnlyCastsOnRightClickAndFiresOnSneakRightClick() {
+        player.getInventory().setItemInMainHand(new ItemStack(Material.FISHING_ROD));
+        triggers.addClickUse((p, tool) -> true);
+        PlayerInteractEvent cast = interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
+        assertTrue(clicks.isEmpty(), "plain right-click only casts");
+        assertEquals(Event.Result.DEFAULT, cast.useItemInHand());
+        server.getScheduler().performOneTick();
+        player.setSneaking(true);
+        PlayerInteractEvent sneaking = interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
+        assertEquals(1, clicks.size(), "sneak + right-click fires on a rod");
+        assertEquals(Event.Result.DEFAULT, sneaking.useItemInHand(), "never cancelled, like a bow");
+    }
+
     private PlayerInteractEvent interact(Action action, EquipmentSlot hand, Block block) {
         PlayerInteractEvent event = new PlayerInteractEvent(
                 player, action, player.getInventory().getItemInMainHand(), block, BlockFace.UP, hand);

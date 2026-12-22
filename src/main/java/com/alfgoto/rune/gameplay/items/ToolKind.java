@@ -10,8 +10,9 @@ import org.bukkit.Tag;
  * The kind of a Rune Tool: which blocks it mines fast. The item uses the vanilla wooden tool as
  * its base (wooden tools are not Locked Gear); its mining components are replaced.
  *
- * <p>Bow, crossbow, trident, fishing rod and shield have no Active Runes for now (revisit with Archery /
- * Fishing / Combat). A right-click with any Rune Tool triggers all its Active Runes: there are no Active Slots.
+ * <p>A right-click with any Rune Tool triggers all its Active Runes: there are no Active Slots. On a bow-like weapon
+ * and a fishing rod it is sneak + right-click (right-click alone shoots or casts). Trident and shield are not Rune
+ * Tools yet.
  */
 public enum ToolKind {
     PICKAXE(Material.WOODEN_PICKAXE, Tag.MINEABLE_PICKAXE),
@@ -34,7 +35,9 @@ public enum ToolKind {
     BOW(Material.BOW),
     CROSSBOW(Material.CROSSBOW),
     /** A wand fires a laser on right-click (docs/jobs/combat-archery.md); blaze rod base: it has no vanilla use. */
-    WAND(Material.BLAZE_ROD);
+    WAND(Material.BLAZE_ROD),
+    /** A rod casts and reels like vanilla (docs/jobs/fishing.md, "Rods"); it mines nothing and has no Mastery. */
+    FISHING_ROD(Material.FISHING_ROD);
 
     private final Material material;
     private final Set<Material> mineable;

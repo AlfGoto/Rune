@@ -362,9 +362,9 @@ traits:
   # Tempered Blade: attack_speed_percent = % Attack Speed (same unit as the Attack Speed Rune)
   tempered_blade:
     attack_speed_percent: 15
-  # Blaze Sword: seconds = how long the target burns after a hit
+  # Blaze Sword: fire_aspect = its built-in Fire Aspect Rank (fire damage per second; time in runes.fire_aspect)
   blaze_sword:
-    seconds: 4
+    fire_aspect: 1
   # Shadow Dagger: backstab_percent = % more damage from behind (100 = x2), behind_angle = max degrees between the
   # player's look and the mob's facing (horizontal) to count as "from behind"
   shadow_dagger:

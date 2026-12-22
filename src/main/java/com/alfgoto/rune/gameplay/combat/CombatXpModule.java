@@ -9,6 +9,8 @@ import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.jobs.JobsModule;
+import com.alfgoto.rune.gameplay.weapons.Burning;
+import com.alfgoto.rune.gameplay.weapons.BurningModule;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponsModule;
 import com.alfgoto.rune.gameplay.weapons.WitherModule;
@@ -22,7 +24,8 @@ public final class CombatXpModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(JobsModule.class, DangerModule.class, ItemsModule.class, WeaponsModule.class, WitherModule.class);
+        return Set.of(JobsModule.class, DangerModule.class, ItemsModule.class, WeaponsModule.class, WitherModule.class,
+                BurningModule.class);
     }
 
     @Override
@@ -42,6 +45,7 @@ public final class CombatXpModule implements RuneModule {
                 arrow -> {
                     var copy = copies.copyOfArrow(arrow);
                     return copy == null ? null : copy.weapon();
-                }));
+                },
+                ctx.get(Burning.class)::hurtingWeapon));
     }
 }

@@ -15,6 +15,8 @@ import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponDamage;
 import com.alfgoto.rune.text.Rarity;
+import java.util.ArrayList;
+import java.util.List;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.EntityType;
@@ -22,6 +24,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.entity.Zombie;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
+import org.bukkit.generator.BlockPopulator;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 import org.junit.jupiter.api.AfterEach;
@@ -29,6 +32,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
+import org.mockbukkit.mockbukkit.world.WorldMock;
 
 /** Tempered Blade, Blaze Sword and Shadow Dagger (docs/jobs/combat-archery.md, "Combat weapons"). */
 class RareCombatWeaponsTest {
@@ -37,10 +41,22 @@ class RareCombatWeaponsTest {
     private RunePlugin plugin;
     private ItemRegistry items;
     private ActiveEffects effects;
+    private Player player;
 
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
+        // MockBukkit SKIPS a test on what it lacks: the player joins before the plugin loads (no getVirtualHost for
+        // the pack join listener), in a world that has populators (Custom ores).
+        server.addWorld(new WorldMock() {
+            private final List<BlockPopulator> populators = new ArrayList<>();
+
+            @Override
+            public List<BlockPopulator> getPopulators() {
+                return populators;
+            }
+        });
+        player = server.addPlayer();
         plugin = MockBukkit.load(RunePlugin.class);
         items = plugin.context().get(ItemRegistry.class);
         effects = plugin.context().get(ActiveEffects.class);
@@ -56,7 +72,6 @@ class RareCombatWeaponsTest {
     }
 
     private Player holding(String weapon) {
-        Player player = server.addPlayer();
         player.getInventory().setItemInMainHand(items.create(items.get(weapon), 1));
         effects.refresh(player);
         return player;
@@ -118,7 +133,7 @@ class RareCombatWeaponsTest {
         effects.refresh(player);
         Zombie first = (Zombie) player.getWorld().spawnEntity(player.getLocation(), EntityType.ZOMBIE);
         first.setFireTicks(0);
-        copies.hit(blazeCopy, player, first);
+        copies.during(blazeCopy, () -> hit(player, first, 7)); // a copy hit (MockBukkit fires no event)
         assertEquals(80, first.getFireTicks(), "the copy keeps the Blaze Sword effect while the player holds a stick");
 
         player.getInventory().setItemInMainHand(items.create(items.get("tempered_blade"), 1));
@@ -128,7 +143,7 @@ class RareCombatWeaponsTest {
         effects.refresh(player);
         Zombie second = (Zombie) player.getWorld().spawnEntity(player.getLocation(), EntityType.ZOMBIE);
         second.setFireTicks(0);
-        copies.hit(plainCopy, player, second);
+        copies.during(plainCopy, () -> hit(player, second, 7));
         assertTrue(second.getFireTicks() <= 0, "holding the Blaze Sword does not give its effect to another copy");
     }
 
