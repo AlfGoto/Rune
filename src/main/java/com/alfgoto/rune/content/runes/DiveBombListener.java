@@ -119,8 +119,8 @@ final class DiveBombListener implements Listener {
         if (dive == null) {
             return;
         }
-        if (dive.shield > 0
-                || (fall || touchesGround(player.getLocation())) && explode(player, dive, player.getLocation())) {
+        if ((fall || touchesGround(player.getLocation()))
+                && (dive.shield > 0 || explode(player, dive, player.getLocation()))) {
             event.setCancelled(true);
         }
     }

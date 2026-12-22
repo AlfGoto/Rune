@@ -218,6 +218,13 @@ class DiveBombTest {
     }
 
     @Test
+    void aWallInTheAirRightAfterALandingStillHurts() {
+        glide(2, 0);
+        player.setLocation(above(5));
+        assertFalse(cancelled(DamageCause.FLY_INTO_WALL));
+    }
+
+    @Test
     void anOldGlideIsForgotten() {
         glide(6, 4);
         for (int i = 0; i <= DiveBombListener.STALE_TICKS; i++) {
