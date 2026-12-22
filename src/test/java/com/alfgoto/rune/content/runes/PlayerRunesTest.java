@@ -28,12 +28,15 @@ import java.util.ArrayList;
 import java.util.List;
 import org.bukkit.GameMode;
 import org.bukkit.Input;
+import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.event.entity.EntityToggleGlideEvent;
 import org.bukkit.event.player.PlayerInputEvent;
 import org.bukkit.event.player.PlayerKickEvent;
 import org.bukkit.generator.BlockPopulator;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.util.BoundingBox;
 import org.bukkit.util.Vector;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -68,6 +71,25 @@ class PlayerRunesTest {
             @Override
             public List<BlockPopulator> getPopulators() {
                 return populators;
+            }
+
+            // Not in MockBukkit: full blocks only (Double Jump looks under the feet).
+            @Override
+            public boolean hasCollisionsIn(BoundingBox box) {
+                for (int x = floor(box.getMinX()); x <= floor(box.getMaxX()); x++) {
+                    for (int y = floor(box.getMinY()); y <= floor(box.getMaxY() - 1e-7); y++) {
+                        for (int z = floor(box.getMinZ()); z <= floor(box.getMaxZ()); z++) {
+                            if (getBlockAt(x, y, z).getType().isSolid()) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+                return false;
+            }
+
+            private int floor(double value) {
+                return (int) Math.floor(value);
             }
         });
         player = server.addPlayer();
@@ -428,6 +450,7 @@ class PlayerRunesTest {
     @Test
     void rankNGivesNJumpsAndLandingResetsThem() {
         player.setGameMode(GameMode.SURVIVAL);
+        player.getLocation().getBlock().getRelative(0, -1, 0).setType(Material.STONE);
         for (int rank = 1; rank <= 3; rank++) {
             installOk("double_jump", rank);
             DoubleJump jump = doubleJump();
@@ -445,6 +468,42 @@ class PlayerRunesTest {
             assertTrue(press(jump));
             playerLoadout.uninstall(player.getUniqueId(), 1);
         }
+    }
+
+    @Test
+    void sayingOnGroundInTheAirGivesNoJumpBack() {
+        player.setGameMode(GameMode.SURVIVAL);
+        installOk("double_jump", 1);
+        DoubleJump jump = doubleJump();
+        Location ground = player.getLocation().toBlockLocation().add(0.5, 0, 0.5);
+        ground.getBlock().getRelative(0, -1, 0).setType(Material.STONE);
+        assertTrue(press(jump));
+
+        // A hacked client: "on ground" high in the air.
+        player.teleport(ground.clone().add(0, 30, 0));
+        player.setTicksLived(player.getTicksLived() + 20);
+        jump.tick(player, true);
+        assertFalse(press(jump));
+
+        player.teleport(ground);
+        jump.tick(player, true);
+        assertTrue(press(jump));
+    }
+
+    @Test
+    void aPressThatStartsOnTheGroundMustBeReleasedBeforeAnAirJump() {
+        player.setGameMode(GameMode.SURVIVAL);
+        installOk("double_jump", 1);
+        DoubleJump jump = doubleJump();
+        player.setOnGround(true);
+        jump.onInput(new PlayerInputEvent(player, new Keys(true))); // the normal jump
+        player.setOnGround(false);
+        player.setVelocity(new Vector(0, -0.5, 0));
+        jump.onInput(new PlayerInputEvent(player, new Keys(true))); // still held, now in the air
+        assertEquals(-0.5, player.getVelocity().getY(), 1e-9);
+
+        jump.onInput(new PlayerInputEvent(player, new Keys(false)));
+        assertTrue(press(jump));
     }
 
     @Test
