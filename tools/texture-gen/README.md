@@ -22,6 +22,7 @@ MC_ASSETS=/path/to/26.x/assets/minecraft/textures python3 tools/texture-gen/expo
 - `blades_polish.py`: final look of the swords and daggers, on top of `weapons.py` and the PNGs in `blades_base/`. Exported by `export_all.py weapons`.
 - `crossbows.py`: the 3 crossbows, 6 frames each (vanilla crossbow frames recoloured by part). Exported by `export_all.py weapons`.
 - `wands.py`: Combat & Archery wands (one frame each, staff on the vanilla stick diagonal, crystal tip in the laser colour). Drawn from scratch, no vanilla template. `export_all.py wands` exports only them.
+- `fish.py`, `fishing_items.py`: Fishing fish (raw + cooked), Finds and the old boot, as ASCII maps. `rods.py` (Swift), `rods_other.py` (Lucky, Bountiful, Magma), `rods_top.py` (Legendary + Leviathan animation): the rods and their cast textures. Validated canvas maps, do not redraw. `export_all.py fishing` exports only them, the Fishing Runes and the Job icons. Rules: `docs/art-direction.md`, "Fishing".
 - `runes_boards.py`: Design-canvas artboards for the Runes.
 - `boards.py`, `preview.py`: contact sheets for the Design canvas / quick PNG previews (not used by the export).
 

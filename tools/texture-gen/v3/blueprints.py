@@ -28,6 +28,12 @@ BLUEPRINTS = [
     'kingsblade',  # Kingsblade (Combat Legendary Sword)
     'skypiercer',  # Skypiercer (Archery Legendary bow)
     'starfall_wand',  # Starfall Wand (Archery Legendary wand)
+    # Fishing: every craftable Rune rod needs its Blueprint, Common to Legendary (docs/jobs/fishing.md, "Rods")
+    'reed_rod', 'minnow_rod', 'kingfisher_rod', 'stormreel_rod',  # Swift
+    'clover_rod', 'charm_rod', 'pearl_rod', 'moonlit_rod',  # Lucky
+    'twin_rod', 'trawler_rod', 'shoal_rod', 'maelstrom_rod',  # Bountiful
+    'basalt_rod', 'ember_rod', 'firebrand_rod', 'inferno_rod',  # Magma
+    'tidecaller', 'worldfisher',  # Legendary
 ]
 
 # -- Paper: P paper, L light (highlight), e edge, c curl (back of the paper), s shadow under the curl,
