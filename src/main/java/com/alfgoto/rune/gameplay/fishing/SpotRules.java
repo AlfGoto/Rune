@@ -2,11 +2,13 @@ package com.alfgoto.rune.gameplay.fishing;
 
 import com.alfgoto.rune.gameplay.places.Place;
 import com.alfgoto.rune.gameplay.places.PlaceRegistry;
+import java.util.Arrays;
 import java.util.Optional;
 
 /**
  * Where a Fishing Spot may be: {@value #SIZE}×{@value #SIZE} blocks of liquid, {@value #DEPTH} deep, open air above,
- * in a cave biome or at the surface of the Overworld. A position is the middle block of the surface layer.
+ * in a cave biome, at the surface of the Overworld, or (lava) in a Nether biome. A position is the middle block of the
+ * surface layer.
  */
 final class SpotRules {
 
@@ -25,12 +27,12 @@ final class SpotRules {
         if (!isLoaded(world, x, z)) {
             return Optional.empty();
         }
-        SpotFamily family = isCaveBiome(world.biomeAt(x, y, z)) ? SpotFamily.CAVE : SpotFamily.OCEAN;
+        SpotFamily family = familyOfBiome(world.biomeAt(x, y, z));
         for (int dx = -RADIUS; dx <= RADIUS; dx++) {
             for (int dz = -RADIUS; dz <= RADIUS; dz++) {
                 if (!world.isOpen(x + dx, y + 1, z + dz)
-                        // Outside the cave biomes, underground water does not count.
-                        || (family != SpotFamily.CAVE && !world.isSurface(x + dx, y, z + dz))) {
+                        // Outside the cave and Nether biomes, underground water does not count.
+                        || (family == SpotFamily.OCEAN && !world.isSurface(x + dx, y, z + dz))) {
                     return Optional.empty();
                 }
                 for (int depth = 0; depth < DEPTH; depth++) {
@@ -55,10 +57,13 @@ final class SpotRules {
         return true;
     }
 
-    private boolean isCaveBiome(String biome) {
+    /** The family of this biome: the one whose Places list it, else the surface family. */
+    private SpotFamily familyOfBiome(String biome) {
         return places.all().stream()
-                .anyMatch(place -> place.kind() == Place.Kind.BIOME
-                        && place.keys().contains(biome)
-                        && SpotFamily.CAVE.places().contains(place.id()));
+                .filter(place -> place.kind() == Place.Kind.BIOME && place.keys().contains(biome))
+                .flatMap(place -> Arrays.stream(SpotFamily.values())
+                        .filter(family -> family.places().contains(place.id())))
+                .findFirst()
+                .orElse(SpotFamily.OCEAN);
     }
 }

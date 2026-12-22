@@ -80,6 +80,7 @@ efficiency | COMMON | fits=[PICKAXE, AXE, SHOVEL, HOE] | effect=efficiency | tri
 deepstride | UNCOMMON | fits=[PICKAXE] | effect=deepstride | trigger=Trigger | max=none | active=false | r1=0.0 cost=2 speed:20.0 value:0.0 | r2=16.0 cost=3 speed:20.0 value:16.0 | r3=32.0 cost=4 speed:20.0 value:32.0 | r4=48.0 cost=5 speed:20.0 value:48.0
 frequent_spots | UNCOMMON | fits=[FISHING_ROD] | effect=frequent_spots | trigger=Trigger | max=5 | active=false | r1=2.0 cost=2 value:2.0 | r2=4.0 cost=3 value:4.0 | r3=6.0 cost=4 value:6.0 | r4=8.0 cost=5 value:8.0
 lasting_spots | UNCOMMON | fits=[FISHING_ROD] | effect=lasting_spots | trigger=Trigger | max=5 | active=false | r1=20.0 cost=2 value:20.0 | r2=40.0 cost=3 value:40.0 | r3=60.0 cost=4 value:60.0 | r4=80.0 cost=5 value:80.0
+lava_fishing | EPIC | fits=[FISHING_ROD] | effect=lava_fishing | trigger=Trigger | max=1 | active=false | r1=1.0 cost=5 value:1.0
 lure | COMMON | fits=[FISHING_ROD] | effect=bite_speed | trigger=Trigger | max=5 | active=false | r1=10.0 cost=1 value:10.0 | r2=20.0 cost=2 value:20.0 | r3=30.0 cost=3 value:30.0 | r4=40.0 cost=4 value:40.0
 luck_of_the_sea | RARE | fits=[FISHING_ROD] | effect=fishing_luck | trigger=Trigger | max=5 | active=false | r1=10.0 cost=3 value:10.0 | r2=20.0 cost=4 value:20.0 | r3=30.0 cost=5 value:30.0 | r4=40.0 cost=6 value:40.0
 sweep | EPIC | fits=[HOE] | effect=sweep | trigger=Trigger | max=4 | active=false | r1=1.0 cost=5 size:2.0 value:1.0 | r2=2.0 cost=6 size:3.0 value:2.0 | r3=3.0 cost=7 size:4.0 value:3.0 | r4=4.0 cost=8 size:5.0 value:4.0

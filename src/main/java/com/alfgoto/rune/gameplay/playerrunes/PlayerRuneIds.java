@@ -17,6 +17,8 @@ public final class PlayerRuneIds {
     public static final String ENDER_POCKET = "ender_pocket";
     public static final String LIFE_SIGHT = "life_sight";
     public static final String DASH = "dash";
+    /** An Armor Rune, here because Icarus has the same effect built in. */
+    public static final String ELYTRA = "elytra";
 
     private PlayerRuneIds() {}
 }

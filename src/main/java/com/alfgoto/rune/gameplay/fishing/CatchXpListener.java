@@ -21,6 +21,7 @@ import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.Plugin;
 
 /**
  * Fishing XP for every catch in a Fishing Spot ({@code docs/jobs/fishing.md}, "Job XP"). The bite remembers its
@@ -52,6 +53,11 @@ final class CatchXpListener implements Listener {
         this.jobs = jobs;
         this.progress = progress;
         this.familyKey = familyKey;
+    }
+
+    /** Where a bite writes its spot family on the bobber. */
+    static NamespacedKey familyKey(Plugin plugin) {
+        return new NamespacedKey(plugin, "spot_family");
     }
 
     // MONITOR: after FishingBiteListener cancelled the bites outside a spot, and after the loot was swapped.

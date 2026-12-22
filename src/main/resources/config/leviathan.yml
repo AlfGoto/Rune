@@ -1,0 +1,15 @@
+# Leviathan, the Fishing Relic, and its Golden Spot (docs/jobs/fishing/leviathan.md).
+traits:
+  leviathan:
+    # Fishing Level needed to fish it up.
+    min_level: 25
+    # Chance for each catch to turn the Fishing Spot into a Golden Spot.
+    chance_percent: 15
+    golden_seconds: 60
+    # Luck of every catch in a Golden Spot (100 = +100%: each Rarity step above Common is twice as likely).
+    golden_luck_percent: 100
+fishing:
+  loot:
+    kinds:
+      # Chance of a catch being Leviathan (in percent of all catches, like the other kinds). Luck does not change it.
+      relics: 0.05

@@ -17,6 +17,7 @@ import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.PlayerInventory;
+import org.jspecify.annotations.Nullable;
 
 /**
  * The Fishing Spots of the server ({@code docs/jobs/fishing.md}). Spots are shared, exist only near players and never
@@ -110,6 +111,32 @@ public final class FishingSpots {
         return spot;
     }
 
+    /**
+     * Turns the spot at this location (a bobber) into a Golden Spot for {@code seconds}. It stays alive that long,
+     * even if it was about to disappear. False when there is no spot there, or it is already golden.
+     */
+    public boolean makeGolden(Player by, Location location, int seconds) {
+        long now = clock.getAsLong();
+        Optional<FishingSpot> found = at(location).filter(spot -> !spot.isGolden(now));
+        found.ifPresent(spot -> {
+            long until = now + ticks(seconds);
+            long end = spot.endsAt();
+            if (end < until) {
+                // The new end stays apart from the ends of the spots around.
+                end = apartFromOtherEnds(spot, spot.center(), until, ticks(settings.staggerFloorSeconds()));
+            }
+            spot.turnGolden(until, end);
+            EffectUsedEvent.fire(by, "golden_spot_new", spot.center(), List.of(), SpotRules.SIZE / 2.0);
+        });
+        return found.isPresent();
+    }
+
+    /** True when this location (a bobber) is in a Golden Spot. */
+    public boolean isGolden(Location location) {
+        long now = clock.getAsLong();
+        return at(location).filter(spot -> spot.isGolden(now)).isPresent();
+    }
+
     /** Adds a bonus to how many spots a player has around them at the same time ({@code 2} = two more). */
     public void addExtraSpots(ToDoubleFunction<Player> bonus) {
         extraSpotBonuses.add(bonus);
@@ -195,14 +222,15 @@ public final class FishingSpots {
             return;
         }
         spot.drawnAt = now;
-        EffectUsedEvent.fire(
-                player, "fishing_spot_" + spot.family().id(), spot.center(), List.of(), SpotRules.SIZE / 2.0);
+        String look = spot.isGolden(now) ? "golden_spot" : "fishing_spot_" + spot.family().id();
+        EffectUsedEvent.fire(player, look, spot.center(), List.of(), SpotRules.SIZE / 2.0);
     }
 
     private void expire(long now) {
         long unseen = ticks(settings.unseenSeconds());
         for (FishingSpot spot : List.copyOf(spots)) {
-            if (spot.endsAt() <= now || now - spot.seenAt > unseen) {
+            // A Golden Spot stays for its whole time, even with nobody near.
+            if (spot.endsAt() <= now || (!spot.isGolden(now) && now - spot.seenAt > unseen)) {
                 end(spot, now);
             }
         }
@@ -270,7 +298,7 @@ public final class FishingSpots {
             }
             Optional<SpotFamily> family = rules.familyAt(view, cx, y, cz);
             if (family.isPresent()) {
-                long endsAt = apartFromOtherEnds(center, now + lifetime(center, by), stagger.min());
+                long endsAt = apartFromOtherEnds(null, center,now + lifetime(center, by), stagger.min());
                 FishingSpot spot = new FishingSpot(world, cx, y, cz, family.get(), endsAt);
                 spot.seenAt = now;
                 spot.quietUntil = now + stagger.min() + random.nextInt((int) (stagger.max() - stagger.min()) + 1);
@@ -298,9 +326,9 @@ public final class FishingSpots {
     }
 
     /** Moves this end later until no spot around ends within {@code gap} ticks of it. */
-    private long apartFromOtherEnds(Location center, long end, long gap) {
+    private long apartFromOtherEnds(@Nullable FishingSpot self, Location center, long end, long gap) {
         long[] others = spots.stream()
-                .filter(spot -> sharesPlayers(spot, center))
+                .filter(spot -> spot != self && sharesPlayers(spot, center))
                 .mapToLong(FishingSpot::endsAt)
                 .sorted()
                 .toArray();
@@ -345,7 +373,9 @@ public final class FishingSpots {
     }
 
     private void announce(Player player, FishingSpot spot) {
-        EffectUsedEvent.fire(player, "fishing_spot_new", spot.center(), List.of(), SpotRules.SIZE / 2.0);
+        // Lava has its own burst: a water splash would look wrong on it.
+        String effect = spot.family() == SpotFamily.NETHER ? "fishing_spot_new_nether" : "fishing_spot_new";
+        EffectUsedEvent.fire(player, effect, spot.center(), List.of(), SpotRules.SIZE / 2.0);
     }
 
     private boolean isNear(FishingSpot spot, Location at) {

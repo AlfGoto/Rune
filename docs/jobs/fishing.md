@@ -44,7 +44,7 @@ How it works (small decisions; numbers in `config/fishing.yml`, code `gameplay.f
 - **Spot Runes** (rod in the main hand): see `fishing/spot-runes.md`.
 - Look: a ring of dust on the water, wakes and splashes. Aqua in the Oceans family, green with glow in caves.
 - Chum follows the size, depth and place rules, but may bring a spot back where one just was, without waiting.
-- The Nether family comes with lava fishing.
+- Nether spots are in lava, with their own look. Who can fish there, the lava bobber and its loot: `fishing/lava-fishing.md`.
 
 ## Loot (Q6, Q12)
 Rough odds per catch (starting values):
@@ -69,6 +69,7 @@ Rough odds per catch (starting values):
 - **Size sets the Rarity:** bigger = better Rarity = rarer. Small / Medium / Big / Huge / Giant = Common → Legendary. Nothing to display (no trophies).
 - **Cooked fish give a potion effect. The kind of fish picks the effect, the Rarity picks its strength.** Raw fish give no effect.
 - Fish of the same kind and Rarity stack, so the tooltip shows the size class, not centimetres.
+- Size odds, item ids and vanilla uses: `fishing/fish-sizes.md`.
 
 | Rarity | Effect level | Duration |
 |---|---|---|
@@ -115,7 +116,7 @@ Fish list (small decisions; names are working names):
   - Only Runes with the `FISHING_ROD` Fit go in it.
   - The vanilla rod stays usable: the starting rod, no Capacity.
   - Durability follows the Harvest Tier of its Rarity, like other tools (small decision). The tooltip shows no Harvest Tier.
-  - No Mastery yet: a catch in a Fishing Spot gives none.
+  - Mastery like every Rune Tool: +1 Capacity every 200 catches in a Fishing Spot. Details: `fishing/rod-mastery.md`.
   - Test rod: `test_fishing_rod` (hidden, Common, 2 slots, Capacity 12, 6 durability, look of the Reed Rod). `test_active_rune` fits it.
 - **Blueprints only come from fishing.** Fishing Levels never unlock anything; they only give Milestone Caches, like the other Jobs.
 - **Every craftable Rune rod, Common to Legendary, needs its Blueprint.** The first one is fished with the vanilla rod, which stays usable. (In the other Jobs only Legendary gear needs a Blueprint.)
@@ -147,6 +148,7 @@ Legendary: `tidecaller` Tidecaller (water: Swift + Lucky + Bountiful) and `world
 - **Leviathan**: fished up in any Fishing Spot, ultra rare, only from Fishing Level 25 (the usual Relic rule).
 - On a catch, it has a chance to turn the spot into a **Golden Spot for 1 minute**: everyone fishing there gets much better odds.
 - Animated texture and particles, like every Legendary Relic. No second Relic and no Fused Relic for now.
+- Details: `fishing/leviathan.md`.
 
 ## Runes (Q10)
 Fit: fishing rod.

@@ -19,8 +19,9 @@ import java.util.Set;
 import org.bukkit.Material;
 
 /**
- * The starting content of the fishing loot (docs/jobs/fishing.md, "Loot"): fish, useful items, Runes and junk, and the
- * old boot. The odds of each kind and of each Rune Rarity are in {@code config/fishing.yml}.
+ * The starting content of the fishing loot (docs/jobs/fishing.md, "Loot"): useful items, Runes and junk, and the old
+ * boot. The fish are in {@link FishContentModule} and {@link NetherFishModule}. The odds of each kind and of each Rune
+ * Rarity are in {@code config/fishing.yml}.
  */
 @AutoService(RuneModule.class)
 public final class FishingLootContentModule implements RuneModule {
@@ -39,12 +40,6 @@ public final class FishingLootContentModule implements RuneModule {
         RuneRegistry runes = ctx.get(RuneRegistry.class);
         // Paper base: a boot nobody can wear (vanilla armor is Locked Gear).
         items.register(new RuneItem(OLD_BOOT, Rarity.COMMON, Material.PAPER, OLD_BOOT));
-
-        // The vanilla odds. Sizes (and their Rarities) come with their own ticket.
-        vanilla(loot, Kind.FISH, Material.COD, 1, 1, Rarity.COMMON, 60);
-        vanilla(loot, Kind.FISH, Material.SALMON, 1, 1, Rarity.COMMON, 25);
-        vanilla(loot, Kind.FISH, Material.PUFFERFISH, 1, 1, Rarity.COMMON, 13);
-        vanilla(loot, Kind.FISH, Material.TROPICAL_FISH, 1, 1, Rarity.COMMON, 2);
 
         vanilla(loot, Kind.USEFUL, Material.PRISMARINE_SHARD, 2, 5, Rarity.COMMON, 22);
         vanilla(loot, Kind.USEFUL, Material.AMETHYST_SHARD, 2, 4, Rarity.COMMON, 18);

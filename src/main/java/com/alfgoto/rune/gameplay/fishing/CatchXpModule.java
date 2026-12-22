@@ -9,7 +9,6 @@ import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.jobs.JobsModule;
 import com.google.auto.service.AutoService;
 import java.util.Set;
-import org.bukkit.NamespacedKey;
 
 /** Job XP for catches (Fishing). Config: {@code fishing.xp}, {@code fishing.junk-items}, {@code fishing.junk-ids}. */
 @AutoService(RuneModule.class)
@@ -29,6 +28,6 @@ public final class CatchXpModule implements RuneModule {
                 items::of,
                 ctx.get(JobRegistry.class),
                 ctx.get(JobProgress.class),
-                new NamespacedKey(ctx.plugin(), "spot_family")));
+                CatchXpListener.familyKey(ctx.plugin())));
     }
 }

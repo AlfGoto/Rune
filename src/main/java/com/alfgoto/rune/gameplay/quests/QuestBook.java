@@ -14,6 +14,8 @@ import java.util.Optional;
 import java.util.UUID;
 import java.util.function.LongSupplier;
 import java.util.random.RandomGenerator;
+import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 
 /**
  * The 3 active Quests of each player, stored in {@link PlayerStorage} as {@code <type id>:<tier id>}
@@ -91,7 +93,12 @@ public final class QuestBook {
 
     /** Adds 1 to the progress of the Quest in {@code slot} (1..3) and returns the new progress. */
     public int advance(UUID player, int slot) {
-        int now = progress(player, slot) + 1;
+        return advance(player, slot, 1);
+    }
+
+    /** Adds {@code amount} to the progress of the Quest in {@code slot} (1..3) and returns the new progress. */
+    public int advance(UUID player, int slot, int amount) {
+        int now = progress(player, slot) + amount;
         storage.set(player, progressKey(slot), Integer.toString(now));
         return now;
     }
@@ -161,9 +168,10 @@ public final class QuestBook {
     /** Draws a Quest: a random eligible Job, one of its Quest Types, a Tier weighted by that Job's level. */
     Quest draw(UUID player) {
         Map<Job, List<QuestType>> eligible = new LinkedHashMap<>();
+        Player online = Bukkit.getPlayer(player);
         for (QuestType type : types.all()) {
             Job job = type.job();
-            if (progress.jobLevel(player, job) >= job.questMinLevel()) {
+            if (progress.jobLevel(player, job) >= job.questMinLevel() && type.canBeDrawnFor(online)) {
                 eligible.computeIfAbsent(job, j -> new ArrayList<>()).add(type);
             }
         }

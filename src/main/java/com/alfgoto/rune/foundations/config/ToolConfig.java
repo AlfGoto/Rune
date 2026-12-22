@@ -22,6 +22,7 @@ public record ToolConfig(
         int hoeMasteryActions,
         int shovelMasteryActions,
         int weaponMasteryKills,
+        int rodMasteryCatches,
         double masteryMaxBonus,
         List<Double> shovelDamageByTier,
         double epicShovelDamage,
@@ -54,6 +55,7 @@ public record ToolConfig(
     public static final String HOE_MASTERY_ACTIONS = "tools.mastery.hoe-actions";
     public static final String SHOVEL_MASTERY_ACTIONS = "tools.mastery.shovel-actions";
     public static final String WEAPON_MASTERY_KILLS = "tools.mastery.weapon-kills";
+    public static final String ROD_MASTERY_CATCHES = "tools.mastery.rod-catches";
     public static final String MASTERY_MAX_BONUS = "tools.mastery.max-bonus";
     public static final String SHOVEL_DAMAGE_BY_TIER = "tools.shovel-damage-by-tier";
     public static final String EPIC_SHOVEL_DAMAGE = "tools.epic-shovel-damage";
@@ -117,6 +119,7 @@ public record ToolConfig(
                 (int) readNumber(section, logger, HOE_MASTERY_ACTIONS),
                 (int) readNumber(section, logger, SHOVEL_MASTERY_ACTIONS),
                 (int) readNumber(section, logger, WEAPON_MASTERY_KILLS),
+                (int) readNumber(section, logger, ROD_MASTERY_CATCHES),
                 Math.min(1.0, readNumber(section, logger, MASTERY_MAX_BONUS)),
                 readNumbers(section, logger, SHOVEL_DAMAGE_BY_TIER, TIER_COUNT, false),
                 readNumber(section, logger, EPIC_SHOVEL_DAMAGE),

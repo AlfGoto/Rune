@@ -1,12 +1,15 @@
 package com.alfgoto.rune.gameplay.fishing;
 
+import java.util.Arrays;
 import java.util.random.RandomGenerator;
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerFishEvent;
+import org.bukkit.persistence.PersistentDataType;
 
 /**
  * Replaces the vanilla catch by a {@link FishingLoot} roll: the item that flies out of the water is the result. Every
@@ -16,10 +19,13 @@ final class FishingCatchListener implements Listener {
 
     private final FishingLoot loot;
     private final RandomGenerator random;
+    private final NamespacedKey familyKey;
 
-    FishingCatchListener(FishingLoot loot, RandomGenerator random) {
+    /** {@code familyKey}: where the bite wrote its spot family on the bobber ({@link CatchXpListener}). */
+    FishingCatchListener(FishingLoot loot, RandomGenerator random, NamespacedKey familyKey) {
         this.loot = loot;
         this.random = random;
+        this.familyKey = familyKey;
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -28,10 +34,20 @@ final class FishingCatchListener implements Listener {
             return;
         }
         Player player = event.getPlayer();
-        loot.roll(player.getUniqueId(), loot.luck(player), random).ifPresent(drop -> {
+        double luck = loot.luck(player, event.getHook().getLocation());
+        loot.roll(player.getUniqueId(), familyOf(event), luck, random).ifPresent(drop -> {
             item.setItemStack(drop.icon());
             player.getServer().getPluginManager()
                     .callEvent(new FishingCatchEvent(player, drop, event.getHook().getLocation()));
         });
+    }
+
+    /** The family of the spot of the bite. Water when the bobber has none. */
+    private SpotFamily familyOf(PlayerFishEvent event) {
+        String id = event.getHook().getPersistentDataContainer().get(familyKey, PersistentDataType.STRING);
+        return Arrays.stream(SpotFamily.values())
+                .filter(family -> family.id().equals(id))
+                .findFirst()
+                .orElse(SpotFamily.OCEAN);
     }
 }

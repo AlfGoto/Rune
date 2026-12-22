@@ -118,7 +118,7 @@ export type Source = {
   job: string;
   minJobLevel: number;
   table: string;
-  via: "chest" | "quest";
+  via: "chest" | "quest" | "fishing";
 };
 
 export type Unlock =

@@ -19,10 +19,10 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 
 /**
- * Mastery (docs/jobs/mining.md, woodcutting.md, combat-archery.md): a Rune Tool gains +1 Capacity every N valuable
- * Job Actions, up to a share of its base Capacity. The count is kept on the stack in its PDC under
- * {@code rune:mastery}, so it travels with the tool. Pickaxes count ores, axes count logs, hoes
- * count crops, shovels count natural blocks dug, weapons count kills.
+ * Mastery (docs/jobs/mining.md, woodcutting.md, combat-archery.md, fishing/rod-mastery.md): a Rune Tool gains +1
+ * Capacity every N valuable Job Actions, up to a share of its base Capacity. The count is kept on the stack in its
+ * PDC under {@code rune:mastery}, so it travels with the tool. Pickaxes count ores, axes count logs, hoes
+ * count crops, shovels count natural blocks dug, weapons count kills, fishing rods count catches.
  */
 public final class ToolMastery {
 
@@ -75,7 +75,7 @@ public final class ToolMastery {
             case HOE -> config.hoeMasteryActions();
             case SHOVEL -> config.shovelMasteryActions();
             case SWORD, DAGGER, BOW, CROSSBOW, WAND -> config.weaponMasteryKills();
-            case FISHING_ROD -> 0;
+            case FISHING_ROD -> config.rodMasteryCatches();
         };
     }
 
