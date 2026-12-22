@@ -5,7 +5,6 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
-import com.alfgoto.rune.gameplay.zap.ZapTargets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -14,6 +13,8 @@ import java.util.Optional;
 import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
+import org.bukkit.damage.DamageSource;
+import org.bukkit.damage.DamageType;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Entity;
@@ -85,6 +86,27 @@ public final class WeaponCopies {
     }
 
     /**
+     * One hit of the copy with no arrow or beam to carry it (Arrow Rain: a mob every arrow missed): an arrow-type
+     * damage by {@code owner}, so Wither and Archery XP see it like a beam. It always lands (hit delay reset), never
+     * pushes, and only hurts what {@link WeaponCopy#mayHurt} allows. No {@link CopyShotEvent}: nothing was shot.
+     */
+    public void strike(WeaponCopy copy, Player owner, LivingEntity target) {
+        if (!copy.mayHurt(target)) {
+            return;
+        }
+        DamageSource source = DamageSource.builder(DamageType.ARROW)
+                .withCausingEntity(owner)
+                .withDirectEntity(owner)
+                .build();
+        Vector velocity = target.getVelocity();
+        during(copy, () -> {
+            target.setNoDamageTicks(0);
+            target.damage(copy.hitDamage(), source);
+            target.setVelocity(velocity);
+        });
+    }
+
+    /**
      * Runs extra damage that belongs to {@code copy} (the lightning of its arrow): listeners read the copy's effects
      * ({@link #hittingCopy}), not the owner's held item. The damage itself is up to the caller.
      */
@@ -128,8 +150,8 @@ public final class WeaponCopies {
 
     /**
      * Makes a bow-like copy fire a {@link LaserShot} from {@code muzzle} (its direction is the aim) as
-     * {@code owner}, turned {@code yawOffsetDegrees} (Multishot). Only hostile mobs are hurt. It is a copy hit: Wither
-     * and kill XP read the copy, never the held item. Fires a {@link CopyShotEvent}. Returns the mobs hit.
+     * {@code owner}, turned {@code yawOffsetDegrees} (Multishot). Only the mobs of {@link WeaponCopy#mayHurt} are hurt.
+     * It is a copy hit: Wither and kill XP read the copy, never the held item. Fires a {@link CopyShotEvent}. Returns the mobs hit.
      */
     public List<Mob> beam(
             WeaponCopy copy,
@@ -151,7 +173,7 @@ public final class WeaponCopies {
                     copy.hitDamage(),
                     yawOffsetDegrees,
                     new ArrayList<>(),
-                    ZapTargets::isTarget);
+                    copy::mayHurt);
         } finally {
             hitting = before;
         }

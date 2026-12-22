@@ -1,19 +1,18 @@
 package com.alfgoto.rune.content.items;
 
-import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.weapons.CopyShotEvent;
+import com.alfgoto.rune.gameplay.weapons.LaserShot;
 import com.alfgoto.rune.gameplay.zap.ZapTargets;
 import java.util.Comparator;
 import java.util.List;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.AbstractArrow;
-import org.bukkit.entity.Allay;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -38,7 +37,7 @@ final class PhoenixBurstListener implements Listener {
     static final String RING_EFFECT_ID = "phoenix_ring";
     static final String EMBERS_EFFECT_ID = "phoenix_embers";
 
-    /** The mark on an arrow a weapon copy shot (1 = the player's own). */
+    /** The mark on an arrow that only burns hostile mobs (1 = it burns every mob). */
     private static final byte COPY_MARK = 2;
 
     private final NamespacedKey markKey;
@@ -75,14 +74,15 @@ final class PhoenixBurstListener implements Listener {
         arrow.getPersistentDataContainer().set(markKey, PersistentDataType.BYTE, (byte) 1);
     }
 
-    /** A weapon copy (Turret, Allay Marksman): same burst, but it only burns hostile mobs (nothing aims it). */
+    /** A weapon copy: same burst. It burns only hostile mobs, unless the copy hurts every mob (Arrow Rain). */
     @EventHandler(priority = EventPriority.MONITOR)
     public void onCopyShot(CopyShotEvent event) {
         if (Stacking.total(EFFECT_ID, event.copy().sources()) <= 0) {
             return;
         }
         if (event.arrow() != null) {
-            event.arrow().getPersistentDataContainer().set(markKey, PersistentDataType.BYTE, COPY_MARK);
+            byte mark = event.copy().hitsAllMobs() ? (byte) 1 : COPY_MARK;
+            event.arrow().getPersistentDataContainer().set(markKey, PersistentDataType.BYTE, mark);
             return;
         }
         // A beam bursts only for a wand (Sunfire): a bow with the Laser Rune shoots no arrow, so no burst.
@@ -94,7 +94,7 @@ final class PhoenixBurstListener implements Listener {
             return;
         }
         List<Location> hits = event.hits().stream().map(Mob::getLocation).toList();
-        burst(event.owner(), landing(event.muzzle(), hits, event.end()), true);
+        burst(event.owner(), landing(event.muzzle(), hits, event.end()), !event.copy().hitsAllMobs());
     }
 
     /** An arrow that passes through (cancelled hit) does not burst there. */
@@ -132,7 +132,7 @@ final class PhoenixBurstListener implements Listener {
     void burst(Player player, Location at, boolean hostileOnly) {
         EffectUsedEvent.fire(player, EFFECT_ID, at, List.of(), radius);
         List<Mob> burned = at.getWorld().getNearbyEntities(at, radius, radius, radius).stream()
-                .filter(entity -> entity instanceof Mob && !(entity instanceof Allay) && !IgnoredMobs.isIgnored(entity))
+                .filter(LaserShot::isTarget)
                 .filter(entity -> entity.getLocation().distanceSquared(at) <= radius * radius)
                 .filter(entity -> !hostileOnly || ZapTargets.isTarget(entity))
                 .map(entity -> (Mob) entity)

@@ -14,7 +14,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 
-/** Dig Dash: Rare, Active, shovel only, range 8 / 12 / 16, cooldown 20 s. */
+/** Dig Dash: Rare, Active, shovel only, range 8 / 12 / 16, cooldown 5 s. */
 class DigDashTest {
 
     private RuneRegistry runes;
@@ -40,7 +40,7 @@ class DigDashTest {
         assertEquals(8, dash.effect().valueAt(1));
         assertEquals(12, dash.effect().valueAt(2));
         assertEquals(16, dash.effect().valueAt(3));
-        assertEquals(20, dash.cooldownSeconds(1));
-        assertEquals(20, dash.cooldownSeconds(3));
+        assertEquals(5, dash.cooldownSeconds(1));
+        assertEquals(5, dash.cooldownSeconds(3));
     }
 }

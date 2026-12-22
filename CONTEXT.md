@@ -96,7 +96,7 @@ _Avoid_: free arrows
 
 **Sword Arrow** — A Legendary Rune on a sword-like weapon: the player's bow or crossbow shoots that sword instead of the arrow. It hits with the sword's effects and drops where it lands (the bow's Infinity chance keeps it in the inventory). Never with a laser.
 
-**Homing** — A Legendary Rune for bow-like weapons: every projectile (arrows, Multishot extras, sword arrows) bends to hit a hostile mob. A laser beam bends too. Built: arrows (including Multishot extras) and lasers; sword arrows and weapon copies come later.
+**Homing** — A Legendary Rune for bow-like weapons: every projectile (arrows, Multishot extras, sword arrows) bends to hit a hostile mob. A laser beam bends too. Built: arrows (including Multishot extras and Arrow Rain) and lasers; sword arrows and bow turret arrows come later.
 _Avoid_: auto target, aimbot
 
 **Flying Sword** — A Legendary Active Rune on a sword-like weapon: the player flies standing on a big copy of the sword. When the flight ends the sword stays parked in the air (solid, players can stand on it) until its owner clicks it to take it back.
@@ -126,7 +126,7 @@ _Avoid_: Bleed
 
 **Zap** — One hit from a Zap effect on one hostile mob.
 
-**Volley** — One round of zaps from one copy of the Rune.
+**Volley** — One round of shots or zaps from one copy of the Rune.
 
 **Stacking** — When the same effect comes from several sources (a Trait and a Rune, different Runes sharing an effect such as variants, or the same Rune in several Loadouts), their values add up. Every effect has a value, so everything stacks. Chance effects can go above 100%: each full 100% is a guaranteed trigger and the rest is the chance of one more (e.g. Smelt at 150% always smelts once and has a 50% chance to smelt the result again: cobblestone → stone → smooth stone). Exceptions: Silk Touch is on/off and turns off drop-changing effects (Fortune, Smelt, Ore Bloom) on its tool; Zap does not add up: each copy (player socket or armor piece) fires its own zap with its own Rank. **Damage %** does not add up either: every damage source multiplies (+100% and +100% on 10 damage = 40, not 30); everything else still adds up.
 
