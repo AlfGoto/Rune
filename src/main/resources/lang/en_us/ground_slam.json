@@ -1,0 +1,4 @@
+{
+  "rune.item.ground_slam": "Ground Slam",
+  "rune.item.ground_slam.desc": "Sneak in the air: {value} damage per block fallen, radius {radius}"
+}
