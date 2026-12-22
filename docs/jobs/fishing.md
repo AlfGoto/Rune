@@ -127,14 +127,16 @@ Legendary: `tidecaller` Tidecaller (water: Swift + Lucky + Bountiful) and `world
 ## Runes (Q10)
 Fit: fishing rod.
 
-| Rune | Effect | Rarity |
-|---|---|---|
-| Lure (vanilla name) | Fish bite faster | Common |
-| Frequent Spots (working name) | Fishing Spots are more frequent around the player | Uncommon |
-| Lasting Spots (working name) | Fishing Spots around the player stay longer | Uncommon |
-| Luck of the Sea (vanilla name) | Better Rarity odds | Rare |
-| Lava Fishing (working name) | The rod can also fish in lava | Epic |
-| Chum (working name) | Active: creates a Fishing Spot where the player looks. **Very long cooldown**, so it cannot be abused | Epic |
+| Rune | Effect | Rarity | Max Rank | Rank 1 → max (starting values) |
+|---|---|---|---|---|
+| Lure (vanilla name) | Fish bite faster | Common | 5 | wait time -10% → -50% (10% per Rank) |
+| Frequent Spots (working name) | Fishing Spots are more frequent around the player | Uncommon | 5 | +20% → +100% (20% per Rank) |
+| Lasting Spots (working name) | Fishing Spots around the player stay longer | Uncommon | 5 | +20% → +100% (20% per Rank) |
+| Luck of the Sea (vanilla name) | Better Rarity odds | Rare | 5 | +10% luck → +50% (10% per Rank) |
+| Lava Fishing (working name) | The rod can also fish in lava | Epic | 1 | on or off |
+| Chum (working name) | Active: creates a Fishing Spot where the player looks. **Very long cooldown**, so it cannot be abused | Epic | 4 | cooldown 10 / 8 / 6 / 5 min |
+
+- Max Ranks approved by Alfred (2026-12-22). Lure and Chum need a limit: no instant bites, no non-stop Fishing Spots.
 
 - Active Runes on a rod fire with **sneak + right-click**, like on a bow (right-click casts the line).
 - Chum follows the same rules as any spot: 3x3, 2 deep, allowed biome (small decision).

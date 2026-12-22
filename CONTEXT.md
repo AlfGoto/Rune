@@ -24,7 +24,7 @@ _Avoid_: Bow job
 
 **Find** (FR: Trouvaille) — A rare custom item that can drop from a Job Action, in any Job (1.1: was Excavation-only). Each Find comes from certain blocks or places (e.g. amber from jungle dirt, a Golden Sapling from leaves). Each Job sets how common its Finds are: Excavation Finds are frequent and are the ingredients of its gear; other Jobs' Finds are rare and gate the high tiers of armor and gear. A Find gives no Cache roll. Each Job can give bonus Job XP for its Finds, by Rarity (D11): Excavation's is on (other Jobs: none); the block always gives its normal XP. It drops with a sound and a particle so the player notices it.
 
-**Agility** (FR: Parcours) — The Job for moving around the world: walking, sprinting, jumping, climbing, swimming, boats, elytra and mounts. XP comes from distance actually travelled, with diminishing returns inside a small area; minecarts and being carried or pushed give nothing. Its gear is a Rune Armor set and Rune Elytras, no tool. Details in `docs/jobs/agility.md`.
+**Agility** (FR: Parcours) — The Job for moving around the world: walking, sprinting, jumping, climbing, swimming, boats, elytra and mounts. XP comes from distance actually travelled, with diminishing returns inside a small area; minecarts and being carried or pushed give nothing. It has no tool and no armor of its own: it gives movement Runes for the player and for armor. Details in `docs/jobs/agility.md`.
 _Avoid_: Parkour, Travel, Traversal
 
 **Farming** (FR: Agriculture) — The Job for harvesting crops at full growth, by hand or with any tool. Crops are the one exception to the placed-block rule: a crop counts when it grew, not when it was planted. XP follows how long the crop takes to grow. Cooking is not part of it. Its gear is the Rune Hoe line and the Gourd Cleaver (a pumpkin and melon axe). Hoes also mine the vanilla hoe blocks (hay bales, leaves, wart blocks…), so speed effects work on them (Affinity on a hoe gives +1 drop chance, not speed). Details in `docs/jobs/farming.md`.
@@ -108,13 +108,18 @@ _Avoid_: Bleed
 
 **Fire Aspect** (Rune, FR: Aura de feu) — An Uncommon Rune for both weapon families: a hit lights the mob for 4 s, 1 fire damage per second per Rank. A new hit restarts the fire; fires never stack. Not Smelt. The Blaze Sword has Rank 1 built in (its Trait).
 
-**Player Rune** — A Rune installed on the player. Always passive (e.g. Swiftness, Growth, Shrink). Kept on death. Every Player Rune is player-only: it fits `PLAYER` and never goes in armor (see `docs/player-runes.md`).
+**Player Rune** — A Rune installed on the player. Usually passive (e.g. Swiftness, Growth, Shrink); a movement Rune such as Dash can be active, with its own button (see Dash). Kept on death. Every Player Rune is player-only: it fits `PLAYER` and never goes in armor (see `docs/player-runes.md`).
 
-**Armor Rune** — A Rune installed in a piece of Rune Armor. Always passive. Only Runes whose Fits name that armor piece can go here; Player Runes (`PLAYER`) never do. Travels with the armor. Examples: Fire, Blast and Projectile Protection (every piece), Feather Falling (boots only).
+**Armor Rune** — A Rune installed in a piece of Rune Armor. Usually passive; a movement Rune can be active, with its own button (e.g. Ground Slam: sneak in the air). Only Runes whose Fits name that armor piece can go here; Player Runes (`PLAYER`) never do. Travels with the armor. Examples: Fire, Blast and Projectile Protection (every piece), Feather Falling (boots only).
+
+**Dash** (FR: Ruée) — An Agility Player Rune: a burst of speed on foot (double-tap a direction), a rocket boost while gliding, a turbo in a boat. Several sources make one longer Dash, never a second one. Tree Dash, Ore Dash and Dig Dash are different Runes (Tool Runes that go to a block).
+
+**Elytra** (Rune) — A Legendary chestplate Rune: the chestplate becomes wings and keeps its armor. A vanilla elytra is still a normal item, with no Runes.
+_Avoid_: Rune Elytra (dropped gear line)
 
 **Tool Rune** — A Rune installed in a Rune Tool. Passive or Active. Travels with the tool.
 
-**Active Rune** — A Tool Rune triggered by a right-click (air or block) with its tool, then goes on cooldown.
+**Active Rune** — A Rune the player triggers, which then usually goes on cooldown. On a tool: a right-click (air or block) with that tool. On the player or armor (Agility Runes): each Rune has its own button.
 
 **Active Rune right-click** — Every Active Rune on a Rune Tool fires on the same right-click, in air or on a block, in any Rune slot. There are no Active Slots. Each Rune has its own cooldown; one that is recharging is skipped, the others still fire. Left-click triggers nothing. Not fired on interactable blocks or with a usable off-hand item. Sneaking = plain tool: while sneaking, right-click fires no skill and vanilla comes back (Shift + right-click strips, paths, tills); without Shift a tool with an active skill never does those. Tools whose right-click is already their use (trident, fishing rod, shield) have no Active Runes for now (designed for the fishing rod: sneak + right-click, like a bow). **Bow-like weapons** (bow, crossbow, wand): their Active Runes fire with **sneak + right-click** (right-click alone shoots), the one exception to "sneaking = plain tool".
 
