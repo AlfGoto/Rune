@@ -11,7 +11,10 @@ public final class FishingSpot {
     private final int y;
     private final int z;
     private final SpotFamily family;
-    private final long endsAt;
+    private long endsAt;
+
+    /** It is a Golden Spot until this tick (0 = never was). */
+    private long goldenUntil;
 
     /** Last server tick a player was near, and last tick its particles were drawn. */
     long seenAt;
@@ -37,6 +40,17 @@ public final class FishingSpot {
     /** The server tick it disappears at. */
     public long endsAt() {
         return endsAt;
+    }
+
+    /** True while this is a Golden Spot. */
+    boolean isGolden(long now) {
+        return now < goldenUntil;
+    }
+
+    /** Turns it gold until {@code until}. It then ends at {@code end}, never before the gold does. */
+    void turnGolden(long until, long end) {
+        goldenUntil = until;
+        endsAt = Math.max(until, end);
     }
 
     /** The middle of the spot, on the water. */

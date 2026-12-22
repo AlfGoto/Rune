@@ -5,6 +5,8 @@ import com.alfgoto.rune.foundations.registry.TestContent;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.Ingredient;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
+import com.alfgoto.rune.gameplay.fishing.FishedRelic;
+import com.alfgoto.rune.gameplay.fishing.FishingLoot;
 import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.ArmorStats;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -173,7 +175,8 @@ public final class GearExporter implements WikiExporter {
             List<StructureLootConfig.Entry> found = structureSources(item.id(), false);
             Optional<String> job = recipe != null
                     ? Optional.of(recipe.job().id())
-                    : found.stream().map(StructureLootConfig.Entry::job).findFirst();
+                    : found.stream().map(StructureLootConfig.Entry::job).findFirst()
+                            .or(() -> fished(item.id()).map(relic -> relic.job().id()));
             job.ifPresent(j -> json.addProperty("job", j));
 
             List<String> upgradesFrom = new ArrayList<>();
@@ -299,6 +302,32 @@ public final class GearExporter implements WikiExporter {
             return json;
         }
 
+        /** The fishing loot entry of a Relic that is fished up, if this item is one. */
+        private Optional<FishedRelic> fished(String id) {
+            return context.rune().get(FishingLoot.class).entries(FishingLoot.Kind.RELICS).stream()
+                    .map(entry -> entry.reward())
+                    .filter(FishedRelic.class::isInstance)
+                    .map(FishedRelic.class::cast)
+                    .filter(relic -> relic.itemId().equals(id))
+                    .findFirst();
+        }
+
+        /** The "found" sources of a Relic: structure chests and Quests, then fishing. */
+        private JsonArray relicSources(String id, List<StructureLootConfig.Entry> entries) {
+            JsonArray array = sources(entries);
+            fished(id).ifPresent(relic -> {
+                JsonObject row = new JsonObject();
+                row.addProperty("table", "fishing");
+                row.addProperty("via", "fishing");
+                row.add("chancePercent", WikiJson.number(
+                        context.rune().plugin().getConfig().getDouble("fishing.loot.kinds.relics")));
+                row.addProperty("job", relic.job().id());
+                row.addProperty("minJobLevel", relic.minLevel());
+                array.add(row);
+            });
+            return array;
+        }
+
         private List<StructureLootConfig.Entry> structureSources(String id, boolean blueprint) {
             return context.rune().config().structureLoot().entries().stream()
                     .filter(e -> e.blueprint() == blueprint && e.id().equals(id))
@@ -329,7 +358,7 @@ public final class GearExporter implements WikiExporter {
             if (recipe == null) {
                 // A Relic: found only, in the loot tables of config.yml (structure-loot).
                 json.addProperty("type", "found");
-                json.add("sources", sources(relicSources));
+                json.add("sources", relicSources(item.id(), relicSources));
             } else if (recipe.blueprint()) {
                 json.addProperty("type", "blueprint");
                 json.addProperty("blueprint", recipe.id());

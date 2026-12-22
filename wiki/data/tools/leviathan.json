@@ -1,0 +1,36 @@
+{
+  "capacity": 18,
+  "category": "relic",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "leviathan",
+  "job": "fishing",
+  "kind": "tool",
+  "mastery": {
+    "enabled": false
+  },
+  "name": "Leviathan",
+  "rarity": "legendary",
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "fishing_rod",
+  "trait": {
+    "description": "15% per catch: Golden Spot for 60 s",
+    "id": "leviathan",
+    "name": "Leviathan"
+  },
+  "unlock": {
+    "sources": [
+      {
+        "chancePercent": 0.05,
+        "job": "fishing",
+        "minJobLevel": 25,
+        "table": "fishing",
+        "via": "fishing"
+      }
+    ],
+    "type": "found"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}

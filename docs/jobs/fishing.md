@@ -147,6 +147,7 @@ Legendary: `tidecaller` Tidecaller (water: Swift + Lucky + Bountiful) and `world
 - **Leviathan**: fished up in any Fishing Spot, ultra rare, only from Fishing Level 25 (the usual Relic rule).
 - On a catch, it has a chance to turn the spot into a **Golden Spot for 1 minute**: everyone fishing there gets much better odds.
 - Animated texture and particles, like every Legendary Relic. No second Relic and no Fused Relic for now.
+- Details: `fishing/leviathan.md`.
 
 ## Runes (Q10)
 Fit: fishing rod.
