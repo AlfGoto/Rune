@@ -1,6 +1,7 @@
 package com.alfgoto.rune.content.runes;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
@@ -15,6 +16,7 @@ import com.alfgoto.rune.text.Rarity;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -198,15 +200,14 @@ class ChargedJumpTest {
         assertTrue(kickedForFlying(), "no launch yet");
         charge(2);
         jump();
-        assertTrue(!kickedForFlying());
+        assertFalse(kickedForFlying());
         server.getScheduler().performTicks(ChargedJumpListener.STALL_TICKS + 1);
         assertTrue(kickedForFlying(), "the climb is over");
     }
 
     private boolean kickedForFlying() {
         PlayerKickEvent kick = new PlayerKickEvent(
-                player, net.kyori.adventure.text.Component.empty(), net.kyori.adventure.text.Component.empty(),
-                PlayerKickEvent.Cause.FLYING_PLAYER);
+                player, Component.empty(), Component.empty(), PlayerKickEvent.Cause.FLYING_PLAYER);
         server.getPluginManager().callEvent(kick);
         return !kick.isCancelled();
     }
