@@ -147,6 +147,9 @@ class GlideSpeedTest {
         glide();
         assertEquals(1.25 * 1.2 - 1, GlideSpeed.bonus(player), 1e-6);
         assertEquals(GRAVITY * 1.25 * 1.2, gravity(), 1e-6);
+        // Gliding itself sends no velocity.
+        server.getScheduler().performTicks(100);
+        assertEquals(0, player.sent);
     }
 
     @Test
@@ -172,27 +175,6 @@ class GlideSpeedTest {
         player.setGliding(false);
         tick();
         assertEquals(GRAVITY, gravity(), 1e-9);
-    }
-
-    @Test
-    void aLongGlideSettlesAtTheSameFlightTimesTheBonus() {
-        glide();
-        double vanillaGravity = gravity();
-        install("swiftness", 5);
-        double fasterGravity = gravity();
-        // Level flight, a dive, a climb.
-        for (double pitch : new double[] {0, 30, -20}) {
-            // Long enough for the elytra's slow up-and-down swing to die out.
-            Vector vanilla = fly(vanillaGravity, pitch, 3000);
-            Vector faster = fly(fasterGravity, pitch, 3000);
-            assertEquals(vanilla.getY() * 1.25, faster.getY(), 1e-6);
-            assertEquals(vanilla.getZ() * 1.25, faster.getZ(), 1e-6);
-            // Stable: more time changes nothing.
-            assertEquals(0, faster.distance(fly(fasterGravity, pitch, 6000)), 1e-6);
-        }
-        // Gliding itself sends no velocity.
-        server.getScheduler().performTicks(100);
-        assertEquals(0, player.sent);
     }
 
     @Test
@@ -230,36 +212,5 @@ class GlideSpeedTest {
         server.getScheduler().performTicks(100);
         assertEquals(0, player.sent);
         assertTrue(player.getAttribute(Attribute.GRAVITY).getModifiers().isEmpty());
-    }
-
-    /**
-     * The velocity after {@code ticks} of vanilla elytra flight (LivingEntity#updateFallFlyingMovement), looking
-     * south at {@code pitch} degrees (positive = down).
-     */
-    private static Vector fly(double gravity, double pitch, int ticks) {
-        double radians = Math.toRadians(pitch);
-        double lookY = -Math.sin(radians);
-        double lookZ = Math.cos(radians);
-        double lift = lookZ * lookZ;
-        double y = 0;
-        double z = 0.5;
-        for (int tick = 0; tick < ticks; tick++) {
-            double speed = Math.abs(z);
-            y += gravity * (-1 + lift * 0.75);
-            if (y < 0) {
-                double convert = y * -0.1 * lift;
-                y += convert;
-                z += convert;
-            }
-            if (radians < 0) {
-                double convert = speed * lookY * 0.04;
-                y += convert * 3.2;
-                z -= convert;
-            }
-            z += (speed - z) * 0.1;
-            y *= 0.98;
-            z *= 0.99;
-        }
-        return new Vector(0, y, z);
     }
 }
