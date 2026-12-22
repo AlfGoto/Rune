@@ -48,7 +48,7 @@ _Avoid_: Parkour, Travel, Traversal
   - Only the first rider steers: a passenger earns nothing. Minecarts give nothing.
   - **Boat** (water, ice, land): counts only while holding forward or backward, and going that way (seen from the boat). Turning with left or right alone gives nothing.
   - **Mounts with a saddle** (horse, donkey, mule, camel, nautilus...) and the **Happy Ghast with a harness**: the same rule as on foot. A llama cannot be steered.
-  - **Pig and strider:** they need no key, so holding their stick is enough, going the way the rider looks. AFK guard: after 10 s with no view turn and no key, nothing counts.
+  - **Pig and strider:** they need a saddle and the rider holding their stick, but no key. It counts going the way the rider looks. AFK guard: after 10 s with no view turn and no key, nothing counts.
   - **Gliding:** no key needed, every direction counts, rockets included.
   - Getting on or off a vehicle counts nothing for that read.
   - The teleport limit is 8 blocks per tick in a boat, on a mount or gliding (blue ice, fast dives).
