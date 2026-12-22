@@ -491,7 +491,8 @@ runes:
     base: 0.5
     per-rank: 0.5
     step-seconds: 0.5
-  # Dash (Player Rune, docs/jobs/agility.md): double-tap a movement key. Distance = base + per-rank x (Rank - 1)
+  # Dash (Player Rune, docs/jobs/agility.md): double-tap a movement key on foot, Space while gliding.
+  # Distance = base + per-rank x (Rank - 1)
   # blocks, no Max Rank. Cooldown = cooldown + cooldown-per-rank x (Rank - 1) seconds, never below min-cooldown
   # (Recharge included). lift = upward speed of the push. ground-travel / air-travel = blocks travelled per
   # block/tick of push (vanilla physics): only change them if a dash is too long or too short.
@@ -504,6 +505,12 @@ runes:
     lift: 0.2
     ground-travel: 4.03
     air-travel: 6
+    # Gliding: a rocket boost at 1 + boost-per-rank x (Rank - 1) times a normal rocket (several sources add up).
+    # rocket-speed = blocks per tick a normal rocket flies at. glide-delay-ticks = ticks after the wings open
+    # during which Space does nothing, so the press that opens them never boosts.
+    boost-per-rank: 0.2
+    rocket-speed: 1.7
+    glide-delay-ticks: 3
   # Elytra (chestplate, Legendary, no Rank, docs/jobs/agility.md): the chestplate glides like a vanilla elytra.
   elytra:
     base: 1

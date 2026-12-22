@@ -26,6 +26,6 @@
   "rune.item.life_sight": "Life Sight",
   "rune.item.life_sight.desc": "See enemy and player health within {value} blocks",
   "rune.item.dash": "Dash",
-  "rune.item.dash.desc": "Double-tap a direction: dash {value} blocks. {recharge} s recharge",
+  "rune.item.dash.desc": "Double-tap: dash {value} blocks. Glide, Space: {boost}%. {recharge} s",
   "rune.life_sight.line": "❤ %s"
 }
