@@ -3,6 +3,8 @@
 **Read this before writing code.** If a service below does the job, use it. **Never write your own copy.**
 If none fits, say so in the PR (one line: what was missing). Do not add a new shared service on your own.
 
+**Newer services have one file each in `docs/services/`.** Read them too: `cat docs/services/*.md`.
+
 Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content → Gameplay → Foundations; nothing depends on Visuals.
 
 ## Services
@@ -73,4 +75,4 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content �
 - **Placed blocks never multiply drops** and give no Finds: always go through `BlockOrigin` (D39).
 - **Area work has a budget**: never break or scan thousands of blocks in one tick yourself (D43).
 - **One feature = new files**, registered by its own module (ADR 0004). Don't edit a shared file to add one.
-- When you add a service, add **one row** to this table in the same PR.
+- When you add a service, create **`docs/services/<service>.md`** in the same PR (3 lines: you need to…, use, never). Do not add a row to this table: every parallel PR would conflict on it. Only edit a row when its service changes.

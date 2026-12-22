@@ -54,9 +54,15 @@ public final class BlockTrackingModule implements RuneModule {
 
 ### 6. Docs
 - A new design decision goes in a new ADR, or in the doc of its topic (`docs/jobs/mining.md`…), rather than at the end of a shared section of `docs/design-decisions.md`.
+- **2026-12-22:** the docs became the main source of conflicts (47 on `docs/jobs/agility.md` alone), because each PR updated the same "Built" line. So: docs never say what is built (the issues do), decisions taken while building go in `docs/jobs/<job>/<feature>.md`, and a new service gets its own `docs/services/<service>.md`.
+
+### 7. Pack files and effect looks (2026-12-22)
+- `pack/files.txt` is built by the `packIndex` Gradle task from the files on disk.
+- The particles and sounds of a new effect are an `EffectLook` class tagged `@AutoService(EffectLook.class)`. `EffectPresets` finds it.
+- A new Rune has its own config fragment and its own language files.
 
 ## Consequences
 - Two features built in parallel only conflict if they really change the same thing.
 - A module can be tested alone: create a `RuneContext`, call `enable`.
 - Load order is explicit (`dependsOn()`), not the order of lines in `onEnable()`.
-- Still shared, and still able to conflict: `pack/files.txt` (one line per asset). Fix it the same way when it starts to hurt.
+- Still shared, and still able to conflict: `rune-registry-snapshot.txt` (one line per Rune).

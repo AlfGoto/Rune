@@ -241,7 +241,7 @@ A Blueprint is never drawn by hand: it is the paper plus an ink drawing of the i
 - Paper everywhere + ink only: a Blueprint never looks like the item itself, even in a full inventory, and the drawing keeps the item's exact silhouette, so you know which Legendary it unlocks.
 - Outline + one shading tone only: full shading muddies at 16 px.
 - **In the pack**: item definition `rune:blueprint` is a `select` on `custom_model_data` `strings[0]` = the Blueprint id; it picks model `rune:item/blueprint/<id>` (paper + ink). Any other id (e.g. `test_blueprint`) shows the plain paper (`rune:item/blueprint`). In the plugin, `BlueprintModelRenderer` writes the Blueprint id on every redraw.
-- **A new Blueprint**: its item texture must exist; add its id to `BLUEPRINTS` in `blueprints.py`, run `python3 tools/texture-gen/export_all.py blueprints` (only the Blueprints, no vanilla assets needed). `BlueprintModelsTest` fails if a drawing's model or ink is missing or not in `files.txt`.
+- **A new Blueprint**: its item texture must exist; add its id to `BLUEPRINTS` in `blueprints.py`, run `python3 tools/texture-gen/export_all.py blueprints` (only the Blueprints, no vanilla assets needed). `BlueprintModelsTest` fails if a drawing's model or ink is missing.
 - Drawn: Briseroc, Elder Axe, Telluric Spade, Eldorado Shovel, Horn of Plenty, Kingsblade, Skypiercer, Starfall Wand and the 18 craftable fishing rods. The armor Blueprints were removed in 1.1 (D6).
 
 ## Excavation (2026-11-29)
@@ -277,7 +277,7 @@ Every Relic and Fused Relic has an **animated texture** and **particles while he
 **Texture.** Vanilla animation: a vertical strip of 16×16 frames + a `.mcmeta` next to the PNG.
 - Frame 0 = the still texture. 6 frames, `frametime: 5` (30-tick loop), `interpolate: false`.
 - Only the motif moves: a few pixels dim, blend or drift. Same rules as every item: 16×16, no anti-aliasing, no glow, vanilla palettes.
-- Made by `tools/texture-gen/v3/relic_animations.py` (one function per Relic, list `RELICS`); `export_all.py` writes the strip + `.mcmeta` and lists both in `files.txt`.
+- Made by `tools/texture-gen/v3/relic_animations.py` (one function per Relic, list `RELICS`); `export_all.py` writes the strip + `.mcmeta`.
 
 | Relic | Animation |
 |---|---|
