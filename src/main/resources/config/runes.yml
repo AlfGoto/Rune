@@ -485,6 +485,12 @@ runes:
     per-rank: 1
     upward: 0.5
     horizontal-boost: 0.15
+  # Charged Jump (leggings, docs/jobs/agility.md): hold sneak on the ground, then press Space. Value = blocks added to
+  # the jump for each step-seconds of charge, +0.5 per Rank, no Max Rank and no maximum charge.
+  charged_jump:
+    base: 0.5
+    per-rank: 0.5
+    step-seconds: 0.5
   # Dash (Player Rune, docs/jobs/agility.md): double-tap a movement key. Distance = base + per-rank x (Rank - 1)
   # blocks, no Max Rank. Cooldown = cooldown + cooldown-per-rank x (Rank - 1) seconds, never below min-cooldown
   # (Recharge included). lift = upward speed of the push. ground-travel / air-travel = blocks travelled per

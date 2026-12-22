@@ -38,6 +38,8 @@ final class EffectPresets {
         presets.put("worm_form_trail", EffectPresets::wormTrail);
         presets.put("zap", EffectPresets::zap);
         presets.put("moon_jump", EffectPresets::moonJump);
+        presets.put("charged_jump_charge", EffectPresets::chargedJumpCharge);
+        presets.put("charged_jump", EffectPresets::chargedJump);
         presets.put("turret", EffectPresets::turret);
         presets.put("storm_strike", EffectPresets::stormStrike);
         presets.put("thorns", EffectPresets::thorns);
@@ -119,6 +121,26 @@ final class EffectPresets {
         World world = at.getWorld();
         ring(world, at, 0.6, Particle.END_ROD);
         world.playSound(at, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 0.5f, 1.8f);
+    }
+
+    /** Charged Jump, while charging: a ring at the feet that grows (radius 0.5 to 1.5), and a note that rises with it. */
+    private static void chargedJumpCharge(EffectUsedEvent event) {
+        Location at = event.center().add(0, 0.1, 0);
+        World world = at.getWorld();
+        ring(world, at, event.radius(), Particle.WAX_OFF);
+        float pitch = (float) Math.min(2, 0.5 + (event.radius() - 0.5) * 1.5);
+        world.playSound(at, Sound.BLOCK_NOTE_BLOCK_BIT, 0.6f, pitch);
+    }
+
+    /** Charged Jump, the takeoff: a burst of wind. The radius is the blocks gained: the higher, the louder. */
+    private static void chargedJump(EffectUsedEvent event) {
+        Location at = event.center().add(0, 0.1, 0);
+        World world = at.getWorld();
+        float power = (float) Math.min(1, event.radius() / 40);
+        ring(world, at, 0.8 + power, Particle.CLOUD);
+        world.spawnParticle(Particle.GUST, at, 1);
+        world.playSound(at, Sound.ENTITY_WIND_CHARGE_WIND_BURST, 0.8f + power, 1.4f - 0.6f * power);
+        world.playSound(at, Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 0.5f + power, 1f);
     }
 
     /** A Fishing Spot:a ring of dust on the water, wakes and splashes inside. {@code extra} = a family sparkle. */
