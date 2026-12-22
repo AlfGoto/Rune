@@ -1,12 +1,13 @@
 # Agility: design (grilling with Alfred, 2026-11-29, continued 2026-12-22)
 
-**Status: design done, being built** (map #952). **Built:** the Job, XP on foot (walk, sprint, jump, climb, swim), Milestone Caches, the key reader and **Dash on foot** (#960), **Double Jump Ranks** (#969), **Moon Jump** (see "Built"), **Ground Slam** (see "Ground Slam, as built"), **Dive Bomb** (see "Dive Bomb, as built"), **Take-off** (see "Take-off, as built"), **Auto-step** (see "Auto-step, as built") and the **Elytra Rune** (see "Elytra, as built"). **Not built yet:** everything else below (small area, boats, mounts, gliding, movement Caches, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done, being built** (map #952). **Built:** the Job, XP on foot (walk, sprint, jump, climb, swim), **less XP in a small area** (#957), Milestone Caches, the key reader and **Dash on foot** (#960), **Double Jump Ranks** (#969), **Moon Jump** (see "Built"), **Ground Slam** (see "Ground Slam, as built"), **Dive Bomb** (see "Dive Bomb, as built"), **Take-off** (see "Take-off, as built"), **Auto-step** (see "Auto-step, as built") and the **Elytra Rune** (see "Elytra, as built"). **Not built yet:** everything else below (boats, mounts, gliding, movement Caches, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 **Agility** (FR: **Parcours**): the Job for moving around the world.
 _Avoid_: Parkour, Travel, Traversal
 
 ## Built
 - **The Job**, XP on foot (walk, sprint, jump, climb, swim) and Milestone Caches.
+- **Less XP in a small area** (#957): see "XP".
 - **Moon Jump** (`moon_jump`, #965), for the player on foot. Small decisions:
   - Gravity is normal only **while** sneak is held in the air. Letting go floats again. On the ground, sneaking changes nothing, so a sneak jump is a normal jump.
   - Off while gliding.
@@ -22,6 +23,15 @@ _Avoid_: Parkour, Travel, Traversal
 ## XP (Alfred, 2026-11-29)
 - **What counts:** walking, sprinting, jumping, climbing, swimming, boats, elytra gliding (rockets included), mounts (horse, camel, strider...). Taming and breeding stay with Ranching. Minecarts never count.
 - **XP = distance really travelled**, with less and less XP inside a small area (circles and loops are pointless). Small decision: XP starts to drop after 5 minutes within 32 blocks, and comes back when the player leaves.
+- **Small area, built** (#957, small decisions, numbers in `config/agility.yml`, `agility.small-area`):
+  - The player's position is remembered every 5 s, for 15 minutes.
+  - "In the area" = remembered positions within 32 blocks of where the player is now. Standing still counts too.
+  - Up to 5 minutes: full XP. Then it drops evenly to 0 at 10 minutes.
+  - Leaving the area gives full XP again (within 5 s). Coming back soon is still reduced.
+  - Rejoining resets nothing. A server restart does. Another world is another area.
+  - Reduced XP: the movement `JobActionEvent` has `fullXp()` false, so Quests will not count it. At 0 XP there is no event.
+  - No message: the action bar shows the smaller XP, then nothing.
+  - It reuses the kill anti-farm, now called `RepeatGuard`.
 - **0 XP when the player does not move by themselves:** water currents, bubble columns, pistons, slime launchers, knockback, or a vehicle or mount with no player input.
 - Small decisions: moving with a Rune (Dash, Take-off, Flying Sword...) counts. Falling does not: only the horizontal distance counts, except climbing, so a Charged Jump on the spot gives nothing.
 - **Every block gives the same XP, whatever the mode** (Alfred, 2026-12-22, "for now"; replaces "same XP per minute for every mode"). Faster modes level faster.
