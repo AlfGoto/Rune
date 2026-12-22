@@ -117,7 +117,7 @@ The Runes fit `PLAYER` only (Alfred, #296). A `PLAYER` Rune never goes in armor,
 
 ## Agility
 
-Swiftness and Double Jump are **Agility Runes**. Agility is a future Job. Until it exists they are general Runes (no Job); they move to Agility then. The other Agility Runes (Dash…) are designed in `jobs/agility.md`, which also gives Double Jump its Ranks (+1 jump per Rank, no Max Rank; built, #969).
+Swiftness and Double Jump are **Agility Runes**. Agility is a future Job. Until it exists they are general Runes (no Job); they move to Agility then. **Dash** (Common, no Max Rank, on foot) is built too, as a general Rune. All Agility Runes are designed in `jobs/agility.md`, which also gives Double Jump its Ranks (+1 jump per Rank, no Max Rank; built, #969).
 
 ## Not in this version
 

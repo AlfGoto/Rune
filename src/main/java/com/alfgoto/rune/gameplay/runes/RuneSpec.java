@@ -54,6 +54,7 @@ public final class RuneSpec {
     private @Nullable Supplier<Effect<RuneClickEvent>> activeEffect;
     private @Nullable RankValues fixedCooldown;
     private boolean hidesTool;
+    private boolean ownButton;
 
     private RuneSpec(RuneContext ctx, String id) {
         this.ctx = Objects.requireNonNull(ctx, "ctx");
@@ -163,6 +164,15 @@ public final class RuneSpec {
     }
 
     /**
+     * An Active Rune with its own button instead of the right-click (Agility Runes, e.g. Dash): the module listens
+     * to the key itself. Its description says the button.
+     */
+    public RuneSpec ownButton() {
+        this.ownButton = true;
+        return this;
+    }
+
+    /**
      * While this Rune is active for the player, the tool in their hand is invisible (hand and hotbar). The Rune's
      * module tells {@link ToolHider#activeWhen} when it is active. No other hiding code is needed.
      */
@@ -262,6 +272,9 @@ public final class RuneSpec {
         rune.withLook(look);
         if (hidesTool) {
             rune.hidesTool();
+        }
+        if (ownButton) {
+            rune.ownButton();
         }
         ctx.get(RuneRegistry.class).register(rune);
         return Optional.of(rune);

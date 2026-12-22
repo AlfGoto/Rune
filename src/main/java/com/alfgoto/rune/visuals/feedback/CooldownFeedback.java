@@ -10,7 +10,7 @@ import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
-/** Shows "is recharging" in the action bar when a click Trait is refused by the Cooldown service. */
+/** Shows "is recharging" in the action bar when the Cooldown service refuses a use, and "ready" when it ends. */
 public final class CooldownFeedback implements Listener {
 
     /** Cooldowns shorter than this (seconds) get no cue: it would be noise. */
@@ -50,13 +50,17 @@ public final class CooldownFeedback implements Listener {
         return Component.text(id);
     }
 
+    /** The refused item names the message; with no item (a Player Rune such as Dash) the cooldown key does. */
     @EventHandler
     public void onBlocked(CooldownBlockedEvent event) {
-        items.of(event.tool()).ifPresent(item -> event.player().sendActionBar(Component.translatable(
+        Component used = items.of(event.tool())
+                .<Component>map(item -> Component.translatable(item.translationKey(), item.fallbackName()))
+                .orElseGet(() -> name(event.key()));
+        event.player().sendActionBar(Component.translatable(
                         "rune.feedback.active_cooldown",
                         "%s is recharging: %ss",
-                        Component.translatable(item.translationKey(), item.fallbackName()),
+                        used,
                         Component.text(XpFeedback.format(Math.ceil(event.secondsLeft() * 10 - 1e-9) / 10)))
-                .color(NamedTextColor.RED)));
+                .color(NamedTextColor.RED));
     }
 }
