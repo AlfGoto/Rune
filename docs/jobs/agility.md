@@ -41,6 +41,29 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 - **Already built, now Agility Runes:** Swiftness, Double Jump (Alfred). Small decision: also Feather Falling, Soul Speed, Depth Strider, Swift Sneak and Frost Walker, so Agility Caches lean towards them.
 - To prototype first: Wall Climb and Boat Dash (the player's game computes the movement, so they can feel jerky), and Space shared by Double Jump, Take-off and gliding.
 
+### Scaling (small decisions, starting values)
+Height and distance are in blocks. 2 HP = 1 heart.
+
+| Rune | What grows | Rank 1 | Rank 2 | Rank 3 | Rank 4 | Rank 5 |
+|---|---|---|---|---|---|---|
+| Dash | Cooldown | 10 s | 7.3 s | 5.7 s | 4.7 s | 4 s |
+| Charged Jump | Height at full charge (1.5 s) | 4 | 6 | 8 | 10 | 12 |
+| Auto-step | Step height | 1 | 1.5 | 2 | | |
+| Ice Skater | Top speed bonus, reached after 3 s of sprint | +20% | +35% | +50% | | |
+| Moon Jump | Gravity | -20% | -35% | -50% | | |
+| Ground Slam | Damage per block fallen (20 blocks counted at most) | 1 HP | 1.5 HP | 2 HP | | |
+| Ground Slam | Radius | 3 | 4 | 5 | | |
+| Wall Climb | Climb time (about 4 blocks per second), back on landing | 1 s | 1.5 s | 2 s | | |
+| Take-off | Launch height | 15 | 20 | 25 | | |
+| Take-off | Cooldown | 30 s | 25 s | 20 s | | |
+| Dive Bomb | Damage | 10 HP | 15 HP | 20 HP | | |
+| Dive Bomb | Radius | 3 | 4 | 5 | | |
+| Elytra | No Rank | | | | | |
+
+- Capacity Cost is the shared rule (Rarity base + 1 per Rank above 1). Elytra costs 8, so it needs a Rare chestplate or better (Capacity 10).
+- Charged Jump does not protect from fall damage: Feather Falling or a Gale Tunic does.
+- Only Dash and Take-off have a cooldown.
+
 ## Gear
 - No tool.
 - Vanilla elytras stay usable, with no Capacity and no Runes. They are not Locked Gear (Alfred, 2026-11-29).
