@@ -3,6 +3,8 @@
 **Read this before writing code.** If a service below does the job, use it. **Never write your own copy.**
 If none fits, say so in the PR (one line: what was missing). Do not add a new shared service on your own.
 
+**Newer services have one file each in `docs/services/`.** Read them too: `cat docs/services/*.md`.
+
 Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content → Gameplay → Foundations; nothing depends on Visuals.
 
 ## Services
@@ -53,7 +55,7 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content �
 | Particles / sound when an effect fires | `EffectUsedEvent.fire(player, effectId, center, blocks, radius)`; the look is a preset in `visuals/feedback/EffectPresets` | `spawnParticle` / `playSound` in gameplay or content |
 | **A Find** (rare item from a Job action) | `FindDef` with a `FindSource` (`BLOCK`, `FELLED_TREE`, `LEAVES`, `HARVEST`) in `FindRegistry`; per-Job XP in `config/finds.yml` | Your own roll in a listener |
 | **Less XP for staying in one spot** (repeated kills, movement in a small area) | `RepeatGuard` (`gameplay.jobs`): `record(player, location, now)` returns the XP multiplier; `Rules` = radius, memory, free count, step, floor | Your own list of recent spots |
-| Something that counts as a Job action (Quests, Caches) | Listen to `JobActionEvent`. A kill fires `JobActionEvent.kill(…)` (kill spot, weapon; `gameplay.combat.KillXpListener`). Movement fires `JobActionEvent.movement(…)` (mode, distance, one per group of blocks; `gameplay.agility`): count `distance()`, not events, and only when `fullXp()` | Re-checking natural blocks yourself |
+| Something that counts as a Job action (Quests, Caches) | Listen to `JobActionEvent`. A kill fires `JobActionEvent.kill(…)` (kill spot, weapon; `gameplay.combat.KillXpListener`). Movement fires `JobActionEvent.movement(…)` (mode, distance, one per group of blocks; `gameplay.agility`): count `distance()`, not events, and only when `fullXp()`. A catch in a Fishing Spot fires `JobActionEvent.caught(…)` (`gameplay.fishing`): `caught()` = item, Rarity, junk, spot family; it never drops a Cache | Re-checking natural blocks yourself, a `PlayerFishEvent` handler to count catches |
 | Replant: take 1 matching seed / sapling from the inventory and plant it | `Replanter.plant(player, block, data, item)` (`gameplay.planting`): none in the inventory = no plant, Creative pays nothing, not a `placed` block. Used by tree and crop Replant; the Allay's Harvester (built) and Forester reuse it | Your own `removeItem` + `setBlockData` |
 | A whole tree was cut | `TreeFelled` (once per tree) | Your own trunk scan |
 | A right-click use on an item | `Triggers.addClickUse` (stops vanilla stripping / tilling) | Cancelling `PlayerInteractEvent` yourself |
@@ -73,4 +75,4 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content �
 - **Placed blocks never multiply drops** and give no Finds: always go through `BlockOrigin` (D39).
 - **Area work has a budget**: never break or scan thousands of blocks in one tick yourself (D43).
 - **One feature = new files**, registered by its own module (ADR 0004). Don't edit a shared file to add one.
-- When you add a service, add **one row** to this table in the same PR.
+- When you add a service, create **`docs/services/<service>.md`** in the same PR (3 lines: you need to…, use, never). Do not add a row to this table: every parallel PR would conflict on it. Only edit a row when its service changes.

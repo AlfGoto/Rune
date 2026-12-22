@@ -47,8 +47,10 @@ final class CacheDropListener implements Listener, JobLevelListener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void onJobAction(JobActionEvent event) {
         // Movement never drops a Cache on the ground: it would be left behind the player (docs/jobs/agility.md).
+        // A catch never does either: Runes are fished directly (docs/jobs/fishing.md, "Job XP").
         if (event.location() == null
                 || event.movementMode() != null
+                || event.caught() != null
                 || event.player().getGameMode() == GameMode.CREATIVE) {
             return;
         }

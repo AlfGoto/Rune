@@ -21,7 +21,7 @@ public final class Glyphs {
     /** Job icons (a mini vanilla tool each), by Job id. A Job with no icon yet has none. */
     static final Map<String, Character> JOBS =
             Map.of("mining", '\ue010', "woodcutting", '\ue011', "excavation", '\ue012', "agility", '\ue013',
-                    "farming", '\ue014', "combat", '\ue016', "archery", '\ue017');
+                    "farming", '\ue014', "fishing", '\ue015', "combat", '\ue016', "archery", '\ue017');
 
     public static Component glyph(char character) {
         return Component.text(character).font(FONT);
