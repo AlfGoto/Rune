@@ -37,6 +37,7 @@ public final class Rune implements Identified {
     private @Nullable Long capacityCostOverride;
     private RuneLook look = RuneLook.STANDARD;
     private boolean hidesTool;
+    private boolean ownButton;
 
     /** A general Rune (no Job). */
     public Rune(RuneItem item, EffectBinding<?> effect, Set<Fit> fits) {
@@ -164,6 +165,17 @@ public final class Rune implements Identified {
     /** True when the tool is hidden while this Rune is active. */
     public boolean hidesToolWhenActive() {
         return hidesTool;
+    }
+
+    /** Marks an Active Rune with its own button instead of the right-click (see {@link RuneSpec#ownButton}). */
+    public Rune ownButton() {
+        this.ownButton = true;
+        return this;
+    }
+
+    /** True for an Active Rune with its own button. {@link #isActive} is only the right-click ones. */
+    public boolean hasOwnButton() {
+        return ownButton;
     }
 
     /** The lang key of this Rune's description template: its own id, or the shared template of a variant. */

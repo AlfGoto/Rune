@@ -25,5 +25,7 @@
   "rune.item.ender_pocket.desc": "Adds {value} rows to your ender chest",
   "rune.item.life_sight": "Life Sight",
   "rune.item.life_sight.desc": "See enemy and player health within {value} blocks",
+  "rune.item.dash": "Dash",
+  "rune.item.dash.desc": "Double-tap a direction: dash {value} blocks. {recharge} s recharge",
   "rune.life_sight.line": "❤ %s"
 }
