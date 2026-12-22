@@ -106,7 +106,8 @@ Named Aegis (FR: Égide) so it does not clash with the vanilla shield (`Fit.SHIE
 - With wings (elytra): they open only when no jump is left.
 - The "flying is not enabled" kick is cancelled only for 1 second (20 ticks) after the last jump, so nobody can float forever.
 - Push: vertical speed `runes.double_jump.upward` (0.5; a normal jump is 0.42), plus `runes.double_jump.horizontal-boost` (0.15 = 15%) of the current horizontal speed.
-- Landing gives the jumps back. A short delay (6 ticks) after a jump stops the client's late "on ground" from refilling them.
+- **A press that starts on the ground is a normal jump.** The key must be released before an air jump counts.
+- Landing gives the jumps back, **only with a solid block under the feet** (server check). "On ground" comes from the client, so a hacked client cannot refill in the air. A short delay (6 ticks) after a jump stops the client's late "on ground" from refilling them.
 - Feel of a wind charge: `Particle.GUST` and the wind charge burst sound under the feet.
 - Creative and Spectator are never touched, nor players who can fly for another reason (`allowFlight` on: the Flying Sword Rune, another plugin).
 
