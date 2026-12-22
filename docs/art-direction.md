@@ -171,6 +171,26 @@ Generator `tools/texture-gen/v3/weapons.py`; list in `docs/jobs/combat-archery.m
 - **Combat Relics**: Wither Blade = black blade, purple wither line, wither skull guard with purple eyes, gold pommel · Warden's Fang = barbed deep-sculk dagger, soul-cyan ridge, Warden antennae on the guard tips, echo gem · Oblivion (Fused) = the Wither Blade with a purple and cyan line and the Warden antennae.
 - **Rune logos**: Damage (red-guard sword), Attack Speed (sword + speed lines), Smite (zombie head), Bane of Arthropods (spider), Blade Orbit (sword on a ring), Turret (bow on a tripod), Multishot (three arrows), Laser (pink-white beam), Arrow Rain (falling arrows over the area edge), Wither (bone skull, purple drips), Allay Squire / Marksman / Medic (Allay + sword / bow / Instant Health potion). Batch 2: Infinity (gold infinity loop over an arrow), Sword Arrow (sword flying like an arrow, fletching on the pommel), Homing (arrow curving into a red target), Flying Sword (figure standing on a big flat sword).
 
+## Agility Runes (2026-12-22)
+Ten logos, validated by Alfred on the Design canvas https://claude.ai/artifact/QhKXDt87RGyP7E6eWPsayC. Rule for them: **the logo shows what the Rune does** (a small player in blue doing it, when possible).
+
+| Rune | Rarity | Max Rank | Logo |
+|---|---|---|---|
+| Dash | Common | — | a player running, speed lines behind |
+| Auto-step | Uncommon | 3 | an arrow going up grass steps |
+| Charged Jump | Rare | — | a charge bar, a player going up |
+| Ice Skater | Uncommon | — | a red ice skate on ice |
+| Moon Jump | Rare | 9 | a player floating in a crescent moon |
+| Ground Slam | Rare | — | a big arrow cracking the ground |
+| Wall Climb | Epic | — | a player on a brick wall, arrows up |
+| Take-off | Common | — | a winged player, flames under the feet |
+| Dive Bomb | Epic | — | the same player, head down into an explosion |
+| Elytra | Legendary | 1 | the elytra wings |
+
+- Grids live in `tools/texture-gen/v3/runes.py` (`AGILITY`), with hand-picked colours. The player is brighter on the dark stones (Rare, Epic).
+- Runes with no Max Rank show XX above Rank 20, like the others.
+- Still to draw: Icarus and the wings of the Elytra Rune (`docs/jobs/agility.md`).
+
 ## Rune Cache and Rune Codex (2026-11-22)
 - **Rune Cache** `rune_cache_<rarity>`: a sealed coffer (`caches.py`). Body wood + metal bands + a seal in the **Rarity's name colour** (white, green, aqua, magenta, gold): Common oak + cobblestone · Uncommon spruce + copper · Rare dark oak + gold · Epic obsidian + crying obsidian · Legendary netherite + gold, same animated sparkles as the Legendary stone.
 - **Rune Codex** `rune_codex`: the vanilla 26.1 book, indigo leather, gold corners, a glowing cyan rune on the cover.

@@ -263,6 +263,47 @@ RUNES = {
         '........', 'HX..HX..', '.HX..HX.', '..XD..XD', '..XD..XD', '.XD..XD.', 'XD..XD..', '........']),
     'double_jump': ('Double Jump', 'epic', 1, 'feather', 'breeze', [
         '...HX...', '..HXXD..', '.HX..XD.', '...HX...', '..HXXD..', '.HX..XD.', '........', '.hxxxxd.']),
+    # ---- Agility (docs/jobs/agility.md), Design canvas https://claude.ai/artifact/QhKXDt87RGyP7E6eWPsayC
+    # Dash: a player running, speed lines behind
+    'dash': ('Dash', 'common', None, {'K': 'f0c090', 'B': '5a8ad8', 'b': '2a4a8a', 'w': '8fe6ff', 'W': 'e8fbff', '_shadow': '0a0c10'}, None, [
+        '.....KK.', 'WWw..KK.', '...BBB..', '.WwbBBBK',
+        '...BBb..', 'WWw.bb..', '..bb..b.', '.b....b.']),
+    # Auto-step: an arrow going up grass steps
+    'auto_step': ('Auto-step', 'uncommon', 3, {'T': '7fd048', 'D': '9a6a43', 'd': '6e4a2c', 'W': 'ffffff', '_shadow': '0a0d06'}, None, [
+        '..WWWW..', '....WW..', '...W.WTT', '..W...dD',
+        '.W..TTDd', '....dDdD', '..TTDdDd', 'TTdDdDdD']),
+    # Charged Jump: a charge bar, a player going up
+    'charged_jump': ('Charged Jump', 'rare', None, {'K': 'f0c090', 'B': '6a9af0', 'b': '3f66b8', 'k': 'd8d8d8', 'R': 'ff5a3a', 'O': 'ffb040', 'Y': 'ffe27a', 'G': '8fe34a', '_shadow': '0c0c0c'}, None, [
+        'kkk..GG.', 'kRk.GGGG', 'kOk.G..G', 'kYk.....',
+        'kYk..KK.', 'kGk.BBBB', 'kGk..BB.', 'kkk.b..b']),
+    # Ice Skater: a red ice skate on ice
+    'ice_skater': ('Ice Skater', 'uncommon', None, {'R': 'e05050', 'r': 'a82c2c', 'W': 'ffffff', 'I': 'e8f4ff', 'i': '9fc4dc', 'C': '7fdcff', '_shadow': '0a0c10'}, None, [
+        '.WWWW...', '.RWRr...', '.RRWr...', '.RWRRRr.',
+        '.RRRRRRr', '..i..i..', 'IIIIIIIi', 'CC.CCC.C']),
+    # Moon Jump: a player floating in a crescent moon
+    'moon_jump': ('Moon Jump', 'rare', 9, {'K': 'f0c090', 'B': '6a9af0', 'b': '3f66b8', 'M': 'fff3b0', 'm': 'e0c060', '_shadow': '0a0c14'}, None, [
+        '..MMM...', '.MMm....', 'MMm..KK.', 'MM..BBBB',
+        'MM...BB.', 'MMm.b..b', '.MMm...M', '..MMMMM.']),
+    # Ground Slam: a big arrow cracking the ground
+    'ground_slam': ('Ground Slam', 'rare', None, {'O': 'ffc050', 'o': 'f08020', 'f': 'ff5a20', 'S': 'b8b8b8', 's': '7a7a7a', 'k': '1a1a1a', '_shadow': '0c0806'}, None, [
+        '...Oo...', '...Oo...', '.OOOooo.', '..OOoo..',
+        'f..Oo..f', '.f....f.', 'SSSkkSSS', 'sSkSSkSs']),
+    # Wall Climb: a player on a brick wall, arrows up
+    'wall_climb': ('Wall Climb', 'epic', None, {'K': 'f0c090', 'B': '6a9af0', 'b': '3f66b8', 'G': '8fe34a', 'R': 'c86a54', 'm': 'e0d0c0', '_shadow': '0c0806'}, None, [
+        '.G...mRR', 'GGG..RRm', '...KKmRR', '.G.KKBRm',
+        'GGGBBmRR', '...BBBRm', '...b.mRR', '..bb.RRm']),
+    # Take-off: a winged player, flames under the feet
+    'take_off': ('Take-off', 'common', None, {'K': 'f0c090', 'B': '5a8ad8', 'b': '2a4a8a', 'W': 'ffffff', 'w': 'c4c8dc', 'Y': 'fff3a0', 'O': 'ffb040', 'o': 'ff6a20', '_shadow': '0a0c10'}, None, [
+        'W..KK..W', 'WW.KK.WW', 'wWWBBWWw', '.wWBBWw.',
+        '..wbbw..', '...YY...', '..OYYO..', '.o.OO.o.']),
+    # Dive Bomb: the same player, head down into an explosion
+    'dive_bomb': ('Dive Bomb', 'epic', None, {'K': 'f0c090', 'B': '6a9af0', 'b': '3f66b8', 'W': 'ffffff', 'w': 'c4c8dc', 'O': 'ffb040', 'o': 'ff5a20', 'Y': 'fff3a0', '_shadow': '100604'}, None, [
+        'W..bb..W', 'WW.bb.WW', 'wWWBBWWw', '.wWBBWw.',
+        '...KK...', 'o......o', '.oOYYOo.', 'oOYYYYOo']),
+    # Elytra: the elytra wings
+    'elytra': ('Elytra', 'legendary', 1, {'P': 'e8e4f4', 'p': 'b4aecc', 'q': '7a7494', 'k': '5a5472', '_shadow': '0a0810'}, None, [
+        '..pkkp..', '.PpqqpP.', 'PPPkkPPP', 'PPPqqPPP',
+        'PPp..pPP', 'PPp..pPP', 'Pp....pP', 'q......q']),
     # Ender Pocket (#659): an ender chest with a green "+"
     'ender_pocket': ('Ender Pocket', 'rare', 3, {'O': '5f8c84', 'o': '365a58', 'x': '203a3a', 'E': '7ff5c8',
                                                  'e': '2fb08a', '_shadow': '05100f'}, None, [
@@ -383,6 +424,8 @@ WOODCUTTING = ['leaf_fall', 'orchard', 'canopy_stride', 'replant', 'tree_dash',
 EXCAVATION = ['prospector', 'dig_dash', 'tunnel', 'great_dig', 'worm_form']
 FARMING = ['replant', 'sweep', 'bloom', 'plow', 'harvest_wave']
 PLAYER = ['vitality', 'aegis', 'protection', 'swiftness', 'double_jump', 'growth', 'shrink', 'ender_pocket', 'life_sight']
+AGILITY = ['dash', 'auto_step', 'charged_jump', 'ice_skater', 'moon_jump', 'ground_slam',
+           'wall_climb', 'take_off', 'dive_bomb', 'elytra']
 COMBAT = ['damage', 'attack_speed', 'smite', 'bane_of_arthropods', 'blade_orbit', 'turret', 'multishot', 'laser',
           'arrow_rain', 'wither', 'boomerang', 'allay_squire', 'allay_marksman', 'allay_medic']
 ARMOR = ['thorns', 'frost_walker', 'light_step', 'zap', 'respiration', 'aqua_affinity', 'soul_speed', 'depth_strider', 'swift_sneak']
