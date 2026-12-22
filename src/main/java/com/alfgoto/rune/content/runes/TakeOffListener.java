@@ -2,7 +2,6 @@ package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.playerrunes.DoubleJump;
-import io.papermc.paper.datacomponent.DataComponentTypes;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,7 +17,6 @@ import org.bukkit.event.entity.EntityToggleGlideEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
 /**
@@ -71,7 +69,7 @@ final class TakeOffListener implements Listener {
     /**
      * @param height the stacked Take-off value of a player, in blocks (0 without the Rune)
      * @param speed the fastest climb, in blocks per tick
-     * @param wings whether a player has wings (the Elytra Rune, or a chestplate that glides, like Icarus)
+     * @param wings whether a player has wings (the Elytra Rune)
      */
     TakeOffListener(ToDoubleFunction<Player> height, double speed, Predicate<Player> wings) {
         this.height = height;
@@ -144,12 +142,6 @@ final class TakeOffListener implements Listener {
 
     private void push(Player player, double left) {
         player.setVelocity(new Vector(0, Math.min(speed, Math.max(MIN_SPEED, left * SLOW_DOWN)), 0));
-    }
-
-    /** A worn chestplate with the vanilla glider component. */
-    static boolean wearsGlider(Player player) {
-        ItemStack chestplate = player.getInventory().getChestplate();
-        return chestplate != null && !chestplate.isEmpty() && chestplate.hasData(DataComponentTypes.GLIDER);
     }
 
     /** A teleport ends the climb. It is not a landing. */

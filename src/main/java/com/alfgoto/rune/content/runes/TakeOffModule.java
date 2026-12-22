@@ -43,7 +43,7 @@ public final class TakeOffModule implements RuneModule {
         var listener = new TakeOffListener(
                 player -> active.total(player, id),
                 ctx.config().runeNumber(id, "speed").orElseThrow(),
-                player -> active.total(player, ElytraWings.ID) > 0 || TakeOffListener.wearsGlider(player));
+                player -> active.total(player, ElytraWings.ID) > 0);
         ctx.listen(listener);
         ctx.get(Heartbeat.class).every(1, (player, effects) -> listener.tick(player));
     }
