@@ -25,8 +25,8 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Auto-step (Agility, leggings, Uncommon): walks up blocks without jumping, off while sneaking. Done by
- * {@link AutoStep}. Numbers: config, "runes.auto_step" (value = step height in blocks). It has no Job until the
- * Agility Job exists, like Swiftness.
+ * {@link AutoStep}. Numbers: config, "runes.auto_step" (value = step height in blocks). It has no Job yet, like
+ * Swiftness.
  */
 @AutoService(RuneModule.class)
 public final class AutoStepModule implements RuneModule {
