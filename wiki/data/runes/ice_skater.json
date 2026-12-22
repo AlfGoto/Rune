@@ -1,0 +1,75 @@
+{
+  "fits": [
+    "boots"
+  ],
+  "id": "ice_skater",
+  "jobs": [],
+  "kind": "passive",
+  "name": "Ice Skater",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "description": "Sprint to slide on ice, up to 15% faster. Sneak to stop",
+      "rank": 1,
+      "value": 15
+    },
+    {
+      "capacityCost": 3,
+      "description": "Sprint to slide on ice, up to 30% faster. Sneak to stop",
+      "rank": 2,
+      "value": 30
+    },
+    {
+      "capacityCost": 4,
+      "description": "Sprint to slide on ice, up to 45% faster. Sneak to stop",
+      "rank": 3,
+      "value": 45
+    },
+    {
+      "capacityCost": 5,
+      "description": "Sprint to slide on ice, up to 60% faster. Sneak to stop",
+      "rank": 4,
+      "value": 60
+    },
+    {
+      "capacityCost": 6,
+      "description": "Sprint to slide on ice, up to 75% faster. Sneak to stop",
+      "rank": 5,
+      "value": 75
+    },
+    {
+      "capacityCost": 7,
+      "description": "Sprint to slide on ice, up to 90% faster. Sneak to stop",
+      "rank": 6,
+      "value": 90
+    },
+    {
+      "capacityCost": 8,
+      "description": "Sprint to slide on ice, up to 105% faster. Sneak to stop",
+      "rank": 7,
+      "value": 105
+    },
+    {
+      "capacityCost": 9,
+      "description": "Sprint to slide on ice, up to 120% faster. Sneak to stop",
+      "rank": 8,
+      "value": 120
+    },
+    {
+      "capacityCost": 10,
+      "description": "Sprint to slide on ice, up to 135% faster. Sneak to stop",
+      "rank": 9,
+      "value": 135
+    },
+    {
+      "capacityCost": 11,
+      "description": "Sprint to slide on ice, up to 150% faster. Sneak to stop",
+      "rank": 10,
+      "value": 150
+    }
+  ],
+  "rarity": "uncommon",
+  "sources": {
+    "cacheRarity": "uncommon"
+  }
+}
