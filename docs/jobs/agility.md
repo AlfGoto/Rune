@@ -1,12 +1,12 @@
 # Agility: design (grilling with Alfred, 2026-11-29, continued 2026-12-22)
 
-**Status: design done, being built** (map #952). **Built:** the Job, XP on foot (walk, sprint, jump, climb, swim), **less XP in a small area** (#957), Milestone Caches, the key reader and **Dash on foot** (#960), **Dash while gliding** (see "Dash while gliding, as built"), **Double Jump Ranks** (#969), **Moon Jump** (see "Built"), **Ground Slam** (see "Ground Slam, as built"), **Dive Bomb** (see "Dive Bomb, as built"), **Auto-step** (see "Auto-step, as built"), **Charged Jump** (see "Charged Jump, as built") and the **Elytra Rune** with its wings while gliding (see "Elytra, as built"). **Not built yet:** everything else below (boats, mounts, gliding XP, movement Caches, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done, being built** (map #952). **Built:** the Job, XP on foot (walk, sprint, jump, climb, swim), XP in boats, on mounts and while gliding (#958), **less XP in a small area** (#957), Milestone Caches, the key reader and **Dash on foot** (#960), **Dash while gliding** (see "Dash while gliding, as built"), **Double Jump Ranks** (#969), **Moon Jump** (see "Built"), **Ground Slam** (see "Ground Slam, as built"), **Dive Bomb** (see "Dive Bomb, as built"), **Auto-step** (see "Auto-step, as built"), **Charged Jump** (see "Charged Jump, as built") and the **Elytra Rune** with its wings while gliding (see "Elytra, as built"). **Not built yet:** everything else below (movement Caches, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 **Agility** (FR: **Parcours**): the Job for moving around the world.
 _Avoid_: Parkour, Travel, Traversal
 
 ## Built
-- **The Job**, XP on foot (walk, sprint, jump, climb, swim) and Milestone Caches.
+- **The Job**, XP on foot, in boats, on mounts and gliding (see "XP"), and Milestone Caches.
 - **Less XP in a small area** (#957): see "XP".
 - **Moon Jump** (`moon_jump`, #965), for the player on foot. Small decisions:
   - Gravity is normal only **while** sneak is held in the air. Letting go floats again. On the ground, sneaking changes nothing, so a sneak jump is a normal jump.
@@ -45,6 +45,15 @@ _Avoid_: Parkour, Travel, Traversal
   - Swim = swimming or afloat. Wading in shallow water is walking.
   - A Rune move with no key held (a tool dash) counts nothing.
   - Movement drops no Cache on the ground (Caches in the inventory are not built yet).
+- **Built (#958), boats, mounts and gliding** (small decisions, same 0.1 XP per block, horizontal distance):
+  - Only the first rider steers: a passenger earns nothing. Minecarts give nothing.
+  - **Boat** (water, ice, land): counts only while holding forward or backward, and going that way (seen from the boat). Turning with left or right alone gives nothing.
+  - **Mounts with a saddle** (horse, donkey, mule, camel, nautilus...) and the **Happy Ghast with a harness**: the same rule as on foot. A llama cannot be steered.
+  - **Pig and strider:** they need a saddle and the rider holding their stick, but no key. It counts going the way the rider looks. AFK guard: after 10 s with no view turn and no key, nothing counts.
+  - **Gliding:** no key needed, every direction counts, rockets included.
+  - Getting on or off a vehicle counts nothing for that read.
+  - The teleport limit is 8 blocks per tick in a boat, on a mount or gliding (blue ice, fast dives).
+  - A push (knockback, piston) while riding or gliding only lasts the 10 ticks.
 - To watch in playtests: flying covers many more blocks than walking. If walking feels useless, go back to a value per mode.
 
 ## Rune Caches (Alfred, 2026-12-22)
