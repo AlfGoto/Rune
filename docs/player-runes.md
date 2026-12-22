@@ -117,7 +117,7 @@ The Runes fit `PLAYER` only (Alfred, #296). A `PLAYER` Rune never goes in armor,
 
 ## Agility
 
-Swiftness, Double Jump, Feather Falling and **Dash** (Common, no Max Rank, on foot) are **Agility Runes**: they have the Agility Job, so only Agility Caches give them (#959). All Agility Runes are designed in `jobs/agility.md`, which also gives Double Jump its Ranks (+1 jump per Rank, no Max Rank; built, #969).
+Swiftness, Double Jump, Feather Falling and **Dash** (Common, no Max Rank, on foot and while gliding) are **Agility Runes**: they have the Agility Job, so only Agility Caches give them (#959). All Agility Runes are designed in `jobs/agility.md`, which also gives Double Jump its Ranks (+1 jump per Rank, no Max Rank; built, #969).
 
 ## Not in this version
 

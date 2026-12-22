@@ -5,12 +5,15 @@ import com.alfgoto.rune.foundations.input.KeyReaderModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
+import com.alfgoto.rune.gameplay.playerrunes.DashGlide;
 import com.alfgoto.rune.gameplay.playerrunes.DashRune;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerRuneIds;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.Fit;
+import com.alfgoto.rune.gameplay.runes.Heartbeat;
+import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.text.Rarity;
@@ -18,14 +21,20 @@ import com.google.auto.service.AutoService;
 import java.util.Set;
 
 /**
- * The Dash Player Rune (docs/jobs/agility.md): Common, no Max Rank. An Agility Rune. Numbers in config {@code runes.dash}, the effect is {@link DashRune}.
+ * The Dash Player Rune (docs/jobs/agility.md): Common, no Max Rank. An Agility Rune. Numbers in config
+ * {@code runes.dash}, the effect is {@link DashRune} on foot and {@link DashGlide} while gliding.
  */
 @AutoService(RuneModule.class)
 public final class DashRuneModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class, EffectsModule.class, ActiveEffectsModule.class, KeyReaderModule.class);
+        return Set.of(
+                RunesModule.class,
+                EffectsModule.class,
+                ActiveEffectsModule.class,
+                HeartbeatModule.class,
+                KeyReaderModule.class);
     }
 
     @Override
@@ -36,12 +45,27 @@ public final class DashRuneModule implements RuneModule {
                 .job(AgilityJobModule.AGILITY)
                 .maxRankOptional()
                 .ownButton()
-                .require("cooldown", "cooldown-per-rank", "min-cooldown", "lift", "ground-travel", "air-travel")
+                .require(
+                        "cooldown",
+                        "cooldown-per-rank",
+                        "min-cooldown",
+                        "lift",
+                        "ground-travel",
+                        "air-travel",
+                        "boost-per-rank",
+                        "rocket-speed",
+                        "glide-delay-ticks")
                 .describe("recharge", rank -> DashRune.Settings.from(ctx.config()).cooldownAt(rank))
+                .describe("boost", rank -> 100 * DashRune.Settings.from(ctx.config()).boostAt(rank))
                 .register()
-                .ifPresent(rune -> ctx.listen(new DashRune(
-                        ctx.get(ActiveEffects.class),
-                        ctx.get(CooldownService.class),
-                        DashRune.Settings.from(ctx.config()))));
+                .ifPresent(rune -> {
+                    ActiveEffects effects = ctx.get(ActiveEffects.class);
+                    CooldownService cooldowns = ctx.get(CooldownService.class);
+                    DashRune.Settings settings = DashRune.Settings.from(ctx.config());
+                    DashGlide glide = new DashGlide(effects, cooldowns, settings);
+                    ctx.listen(new DashRune(effects, cooldowns, settings));
+                    ctx.listen(glide);
+                    ctx.get(Heartbeat.class).every(1, (player, active) -> glide.tick(player));
+                });
     }
 }

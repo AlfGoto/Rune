@@ -12,70 +12,70 @@
     {
       "capacityCost": 1,
       "cooldownSeconds": 10,
-      "description": "Double-tap a direction: dash 2 blocks. 10 s recharge",
+      "description": "Double-tap: dash 2 blocks. Glide, Space: 100%. 10 s",
       "rank": 1,
       "value": 2
     },
     {
       "capacityCost": 2,
       "cooldownSeconds": 8.5,
-      "description": "Double-tap a direction: dash 4 blocks. 8.5 s recharge",
+      "description": "Double-tap: dash 4 blocks. Glide, Space: 120%. 8.5 s",
       "rank": 2,
       "value": 4
     },
     {
       "capacityCost": 3,
       "cooldownSeconds": 7,
-      "description": "Double-tap a direction: dash 6 blocks. 7 s recharge",
+      "description": "Double-tap: dash 6 blocks. Glide, Space: 140%. 7 s",
       "rank": 3,
       "value": 6
     },
     {
       "capacityCost": 4,
       "cooldownSeconds": 5.5,
-      "description": "Double-tap a direction: dash 8 blocks. 5.5 s recharge",
+      "description": "Double-tap: dash 8 blocks. Glide, Space: 160%. 5.5 s",
       "rank": 4,
       "value": 8
     },
     {
       "capacityCost": 5,
       "cooldownSeconds": 4,
-      "description": "Double-tap a direction: dash 10 blocks. 4 s recharge",
+      "description": "Double-tap: dash 10 blocks. Glide, Space: 180%. 4 s",
       "rank": 5,
       "value": 10
     },
     {
       "capacityCost": 6,
       "cooldownSeconds": 4,
-      "description": "Double-tap a direction: dash 12 blocks. 4 s recharge",
+      "description": "Double-tap: dash 12 blocks. Glide, Space: 200%. 4 s",
       "rank": 6,
       "value": 12
     },
     {
       "capacityCost": 7,
       "cooldownSeconds": 4,
-      "description": "Double-tap a direction: dash 14 blocks. 4 s recharge",
+      "description": "Double-tap: dash 14 blocks. Glide, Space: 220%. 4 s",
       "rank": 7,
       "value": 14
     },
     {
       "capacityCost": 8,
       "cooldownSeconds": 4,
-      "description": "Double-tap a direction: dash 16 blocks. 4 s recharge",
+      "description": "Double-tap: dash 16 blocks. Glide, Space: 240%. 4 s",
       "rank": 8,
       "value": 16
     },
     {
       "capacityCost": 9,
       "cooldownSeconds": 4,
-      "description": "Double-tap a direction: dash 18 blocks. 4 s recharge",
+      "description": "Double-tap: dash 18 blocks. Glide, Space: 260%. 4 s",
       "rank": 9,
       "value": 18
     },
     {
       "capacityCost": 10,
       "cooldownSeconds": 4,
-      "description": "Double-tap a direction: dash 20 blocks. 4 s recharge",
+      "description": "Double-tap: dash 20 blocks. Glide, Space: 280%. 4 s",
       "rank": 10,
       "value": 20
     }
