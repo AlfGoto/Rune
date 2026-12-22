@@ -479,6 +479,19 @@ runes:
     per-rank: 1
     upward: 0.5
     horizontal-boost: 0.15
+  # Dash (Player Rune, docs/jobs/agility.md): double-tap a movement key. Distance = base + per-rank x (Rank - 1)
+  # blocks, no Max Rank. Cooldown = cooldown + cooldown-per-rank x (Rank - 1) seconds, never below min-cooldown
+  # (Recharge included). lift = upward speed of the push. ground-travel / air-travel = blocks travelled per
+  # block/tick of push (vanilla physics): only change them if a dash is too long or too short.
+  dash:
+    base: 2
+    per-rank: 2
+    cooldown: 10
+    cooldown-per-rank: -1.5
+    min-cooldown: 4
+    lift: 0.2
+    ground-travel: 4.03
+    air-travel: 6
   # Elytra (chestplate, Legendary, no Rank, docs/jobs/agility.md): the chestplate glides like a vanilla elytra.
   elytra:
     base: 1

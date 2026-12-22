@@ -44,7 +44,13 @@ public final class CooldownService implements Listener {
 
     /** Starts the cooldown of {@code key}, shortened by the player's reduction. Returns the seconds it lasts. */
     public double start(Player player, String key, double seconds) {
-        double reduced = Cooldowns.reduce(seconds, reductionPercent.applyAsDouble(player));
+        return start(player, key, seconds, 0);
+    }
+
+    /** Same, but no reduction brings it below {@code floorSeconds} (the Dash Rune: never below 4 s). */
+    public double start(Player player, String key, double seconds, double floorSeconds) {
+        double reduced =
+                Math.max(floorSeconds, Cooldowns.reduce(seconds, reductionPercent.applyAsDouble(player)));
         if (reduced > 0) {
             long ready = millis.getAsLong() + Math.round(reduced * 1000);
             cooldowns.computeIfAbsent(player.getUniqueId(), id -> new HashMap<>()).put(key, new Entry(ready, reduced));

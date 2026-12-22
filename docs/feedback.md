@@ -23,6 +23,7 @@ Visuals show what Gameplay does. Gameplay never depends on Visuals (ADR 0003).
   - `great_dig`, `great_fell`, `bloom`, `allay_miner`, `harvest_wave`, `harvest_moon`: see the code.
   - `blast_mine` (1.1): explosion puff, stone cloud and debris at the mined block (20 particles), explode + stone-break sounds. Fired once per blast.
   - `great_blast` (1.1): same, bigger (45 particles, lower pitch).
+  - `dash` (the Dash Player Rune): a breeze jump sound, a puff of white smoke at the feet and small gusts at the waist.
   - `ore_dash`, `dig_dash`, `tree_dash` (1.1): all three play a wind-burst sound and a cloud at the player feet. Fired by `Dash.dash` (the shared push): a new dash gets feedback by passing its id. Each adds its own touch:
     - Ore Dash: amethyst chime and crit sparks.
     - Dig Dash: gravel sound and a cloud.
