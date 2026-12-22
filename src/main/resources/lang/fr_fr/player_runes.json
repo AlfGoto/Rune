@@ -26,6 +26,6 @@
   "rune.item.life_sight": "Vision vitale",
   "rune.item.life_sight.desc": "Voir la santé des ennemis et des joueurs à {value} blocs",
   "rune.item.dash": "Ruée",
-  "rune.item.dash.desc": "2 fois une direction : ruée de {value} blocs. Recharge {recharge} s",
+  "rune.item.dash.desc": "2x direction : ruée {value} blocs. En vol, Espace : {boost} %. {recharge} s",
   "rune.life_sight.line": "❤ %s"
 }
