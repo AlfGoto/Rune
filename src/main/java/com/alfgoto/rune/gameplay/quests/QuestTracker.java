@@ -27,8 +27,9 @@ import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Counts Quest progress and completes Quests. Each {@link JobActionEvent} adds 1 to every active Quest of
- * that Job (a Quest Type's {@link QuestObjective} can ignore some, e.g. wrong block or wrong tool). A
+ * Counts Quest progress and completes Quests. Each {@link JobActionEvent} adds 1 (or the
+ * {@link QuestType#amount} of the Quest Type) to every active Quest of that Job (a Quest Type's
+ * {@link QuestObjective} can ignore some, e.g. wrong block or wrong tool). A
  * finished Quest gives Job XP and an Account XP bonus (config {@code quests.reward-*}) and the Drops of a
  * real Rune Cache item of the Quest Tier for the Quest's Job (opened later with the Cache reel; it replaces
  * the old direct loot roll). A Legendary Quest also rolls the Relics of its Job. Then the slot gets a new Quest.
@@ -90,13 +91,17 @@ public final class QuestTracker implements Listener {
             if (!type.job().equals(event.job()) || type.action() != action || !type.objective().counts(event, quest.tier())) {
                 continue;
             }
+            int amount = type.amount(event);
+            if (amount < 1) {
+                continue;
+            }
             if (type.distinct() != null) {
                 String key = type.distinct().apply(event);
                 if (key == null || !book.markSeen(id, slot, key)) {
                     continue;
                 }
             }
-            int done = book.advance(id, slot);
+            int done = book.advance(id, slot, amount);
             if (done >= quest.target()) {
                 complete(player, slot, quest);
             } else {

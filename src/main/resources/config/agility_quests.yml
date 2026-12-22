@@ -1,0 +1,8 @@
+quests:
+  # Agility Quest base sizes in blocks (before the Tier multiplier), docs/jobs/agility.md, "Quests"
+  agility-sizes:
+    agility_run: 1000
+    agility_swim: 200
+    agility_boat: 800
+    agility_climb: 100
+    agility_glide: 1500

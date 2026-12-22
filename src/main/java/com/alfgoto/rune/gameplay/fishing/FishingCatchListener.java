@@ -38,7 +38,8 @@ final class FishingCatchListener implements Listener {
         String family = event.getHook().getPersistentDataContainer().get(familyKey, PersistentDataType.STRING);
         Set<FishingLoot.Kind> skipped =
                 SpotFamily.NETHER.id().equals(family) ? Set.of(FishingLoot.Kind.FISH) : Set.of();
-        loot.roll(player.getUniqueId(), loot.luck(player), random, skipped).ifPresent(drop -> {
+        double luck = loot.luck(player, event.getHook().getLocation());
+        loot.roll(player.getUniqueId(), luck, random, skipped).ifPresent(drop -> {
             item.setItemStack(drop.icon());
             player.getServer().getPluginManager()
                     .callEvent(new FishingCatchEvent(player, drop, event.getHook().getLocation()));

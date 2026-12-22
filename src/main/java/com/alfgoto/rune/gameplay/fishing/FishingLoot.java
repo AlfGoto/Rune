@@ -16,6 +16,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.ToDoubleFunction;
 import java.util.random.RandomGenerator;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 
 /**
@@ -34,7 +35,9 @@ public final class FishingLoot {
         RUNES,
         JUNK,
         FINDS,
-        BLUEPRINTS;
+        BLUEPRINTS,
+        /** Relics that are fished up ({@link FishedRelic}). */
+        RELICS;
 
         /** The config key of this kind, e.g. {@code fish}. */
         public String id() {
@@ -46,6 +49,7 @@ public final class FishingLoot {
     private final Map<Kind, Double> odds;
     private final Map<Kind, List<LootTable.Entry>> entries = new EnumMap<>(Kind.class);
     private final List<ToDoubleFunction<Player>> luckBonuses = new ArrayList<>();
+    private final List<ToDoubleFunction<Location>> spotLuckBonuses = new ArrayList<>();
 
     FishingLoot(LootRoller roller, Map<Kind, Double> odds) {
         this.roller = roller;
@@ -60,6 +64,22 @@ public final class FishingLoot {
     /** Adds a bonus to a player's luck ({@code 0.1} = +10%). */
     public void addLuckBonus(ToDoubleFunction<Player> bonus) {
         luckBonuses.add(bonus);
+    }
+
+    /** Adds a luck bonus that comes from where the bobber is (a Golden Spot): it helps every player there. */
+    public void addSpotLuckBonus(ToDoubleFunction<Location> bonus) {
+        spotLuckBonuses.add(bonus);
+    }
+
+    /** The luck of a catch with the bobber there: the player's own bonuses, plus those of the place. */
+    public double luck(Player player, Location bobber) {
+        return luck(player)
+                + spotLuckBonuses.stream().mapToDouble(bonus -> bonus.applyAsDouble(bobber)).sum();
+    }
+
+    /** The entries of a kind, in the order they were added. */
+    public List<LootTable.Entry> entries(Kind kind) {
+        return List.copyOf(entries.getOrDefault(kind, List.of()));
     }
 
     /** Every luck bonus of this player, added up. 0 with none. */
