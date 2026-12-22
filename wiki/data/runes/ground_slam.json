@@ -1,0 +1,75 @@
+{
+  "fits": [
+    "boots"
+  ],
+  "id": "ground_slam",
+  "jobs": [],
+  "kind": "passive",
+  "name": "Ground Slam",
+  "ranks": [
+    {
+      "capacityCost": 3,
+      "description": "Sneak in the air: 1 damage per block fallen, radius 3",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 4,
+      "description": "Sneak in the air: 1.5 damage per block fallen, radius 4",
+      "rank": 2,
+      "value": 1.5
+    },
+    {
+      "capacityCost": 5,
+      "description": "Sneak in the air: 2 damage per block fallen, radius 5",
+      "rank": 3,
+      "value": 2
+    },
+    {
+      "capacityCost": 6,
+      "description": "Sneak in the air: 2.5 damage per block fallen, radius 6",
+      "rank": 4,
+      "value": 2.5
+    },
+    {
+      "capacityCost": 7,
+      "description": "Sneak in the air: 3 damage per block fallen, radius 7",
+      "rank": 5,
+      "value": 3
+    },
+    {
+      "capacityCost": 8,
+      "description": "Sneak in the air: 3.5 damage per block fallen, radius 8",
+      "rank": 6,
+      "value": 3.5
+    },
+    {
+      "capacityCost": 9,
+      "description": "Sneak in the air: 4 damage per block fallen, radius 8",
+      "rank": 7,
+      "value": 4
+    },
+    {
+      "capacityCost": 10,
+      "description": "Sneak in the air: 4.5 damage per block fallen, radius 8",
+      "rank": 8,
+      "value": 4.5
+    },
+    {
+      "capacityCost": 11,
+      "description": "Sneak in the air: 5 damage per block fallen, radius 8",
+      "rank": 9,
+      "value": 5
+    },
+    {
+      "capacityCost": 12,
+      "description": "Sneak in the air: 5.5 damage per block fallen, radius 8",
+      "rank": 10,
+      "value": 5.5
+    }
+  ],
+  "rarity": "rare",
+  "sources": {
+    "cacheRarity": "rare"
+  }
+}

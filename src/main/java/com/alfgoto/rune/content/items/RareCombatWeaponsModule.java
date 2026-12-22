@@ -15,10 +15,10 @@ import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
-import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.traits.TraitsModule;
 import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
-import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
+import com.alfgoto.rune.gameplay.weapons.Burning;
+import com.alfgoto.rune.gameplay.weapons.BurningModule;
 import com.alfgoto.rune.gameplay.weapons.WeaponDamage;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
@@ -29,7 +29,7 @@ import org.bukkit.Material;
 
 /**
  * The Rare Combat weapons (docs/jobs/combat-archery.md, "Combat weapons"): Tempered Blade (Combat 11, +15% Attack
- * Speed), Blaze Sword (Combat 12, target burns 4 s) and Shadow Dagger (Combat 13, x2 damage from behind). All three
+ * Speed), Blaze Sword (Combat 12, built-in Fire Aspect I) and Shadow Dagger (Combat 13, x2 damage from behind). All three
  * are Upgrades (the Runes carry over). Numbers: config {@code traits.tempered_blade}, {@code blaze_sword},
  * {@code shadow_dagger}.
  */
@@ -39,14 +39,13 @@ public final class RareCombatWeaponsModule implements RuneModule {
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(ItemsModule.class, TraitsModule.class, CraftingModule.class, CombatJobsModule.class,
-                CombatWeaponsModule.class);
+                CombatWeaponsModule.class, BurningModule.class);
     }
 
     @Override
     public void enable(RuneContext ctx) {
         ItemRegistry items = ctx.get(ItemRegistry.class);
         var cfg = ctx.config();
-        ActiveEffects effects = ctx.get(ActiveEffects.class);
 
         // Tempered Blade: only the binding. WeaponStats counts it, on the item and in its tooltip.
         double speed = cfg.traitNumber("tempered_blade", "attack_speed_percent");
@@ -55,13 +54,12 @@ public final class RareCombatWeaponsModule implements RuneModule {
                         .withTrait("tempered_blade", 0, TraitBinding.always(AttackSpeed.EFFECT, speed))
                         .described("speed", speed)));
 
-        // Blaze Sword: BlazeListener sets the target on fire.
-        double seconds = cfg.traitNumber("blaze_sword", "seconds");
+        // Blaze Sword: a built-in Fire Aspect (it adds to the Rune). BurningModule does the fire.
+        double fire = cfg.traitNumber("blaze_sword", Burning.FIRE_ASPECT);
         items.register(RuneItem.tool("blaze_sword", Rarity.RARE, ToolKind.SWORD, "blaze_sword",
                 ToolSpec.DEFAULT
-                        .withTrait("blaze_sword", 0, TraitBinding.always(BlazeListener.BURN_SECONDS, seconds))
-                        .described("seconds", seconds)));
-        ctx.listen(new BlazeListener(effects, ctx.get(WeaponCopies.class)));
+                        .withTrait("blaze_sword", 0, TraitBinding.always(Burning.FIRE_ASPECT, fire))
+                        .described("seconds", cfg.runeNumber(Burning.FIRE_ASPECT, "seconds").orElseThrow())));
 
         // Shadow Dagger: WeaponDamageListener multiplies the hit from behind (copy hits are skipped).
         double extra = cfg.traitNumber("shadow_dagger", "backstab_percent");

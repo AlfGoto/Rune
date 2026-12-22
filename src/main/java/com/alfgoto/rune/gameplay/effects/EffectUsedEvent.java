@@ -48,7 +48,8 @@ public final class EffectUsedEvent extends Event {
 
     /**
      * An effect that follows a line (a laser beam): {@link #path()} is its points, the last one is also the
-     * {@link #center()}, and {@code length} is its {@link #radius()}.
+     * {@link #center()}, and {@code length} is its {@link #radius()}. A fall ({@code Impact}) is a line too: its
+     * radius is then the reach of the impact.
      */
     public static void fireAlong(Player player, String effectId, List<Location> path, double length) {
         Location end = path.get(path.size() - 1);

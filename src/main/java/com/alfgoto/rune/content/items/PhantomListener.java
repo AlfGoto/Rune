@@ -5,6 +5,7 @@ import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.gameplay.weapons.Burning;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.Withering;
 import java.util.HashMap;
@@ -33,7 +34,7 @@ import org.bukkit.scheduler.BukkitTask;
 /**
  * The Phantom Dagger Trait: a kill with it makes the player invisible for {@link #CLOAK} seconds. Mobs within
  * {@code radius} blocks drop them as a target, and no mob can target them until it ends. A kill by the dagger in the
- * hand, by a weapon copy of it or by a Wither wound it made all count.
+ * hand, by a weapon copy of it, or by a Wither wound or a fire it made all count.
  */
 final class PhantomListener implements Listener {
 
@@ -45,17 +46,19 @@ final class PhantomListener implements Listener {
     private final ToolLoadout loadout;
     private final WeaponCopies copies;
     private final Withering withering;
+    private final Burning burning;
     private final double radius;
     /** Players no mob can target, with the task that ends it. */
     private final Map<UUID, BukkitTask> cloaked = new HashMap<>();
 
     PhantomListener(Plugin plugin, ActiveEffects effects, ToolLoadout loadout, WeaponCopies copies,
-            Withering withering, double radius) {
+            Withering withering, Burning burning, double radius) {
         this.plugin = plugin;
         this.effects = effects;
         this.loadout = loadout;
         this.copies = copies;
         this.withering = withering;
+        this.burning = burning;
         this.radius = radius;
     }
 
@@ -65,12 +68,20 @@ final class PhantomListener implements Listener {
             return;
         }
         Player killer = mob.getKiller();
-        if (killer == null
-                || !(mob.getLastDamageCause() instanceof EntityDamageByEntityEvent hit)
-                || !hit.getDamager().equals(killer)) {
+        if (killer == null) {
             return;
         }
-        double seconds = Stacking.total(CLOAK, killingSources(killer, hit.getCause()));
+        ItemStack fire = burning.hurtingWeapon(mob);
+        List<Stacking.Source> sources;
+        if (fire != null) {
+            sources = loadout.sources(fire, killer);
+        } else if (mob.getLastDamageCause() instanceof EntityDamageByEntityEvent hit
+                && hit.getDamager().equals(killer)) {
+            sources = killingSources(killer, hit.getCause());
+        } else {
+            return;
+        }
+        double seconds = Stacking.total(CLOAK, sources);
         if (seconds > 0) {
             cloak(killer, (int) Math.round(seconds * 20));
         }
