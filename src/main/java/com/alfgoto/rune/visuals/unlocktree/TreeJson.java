@@ -32,7 +32,8 @@ final class TreeJson {
     private static final Map<String, String[]> JOB_ICONS = Map.of(
             "mining", new String[] {"wooden_pickaxe", "flint_pickaxe"},
             "woodcutting", new String[] {"wooden_axe", "flint_hatchet"},
-            "farming", new String[] {"wooden_hoe", "reapers_hoe"});
+            "farming", new String[] {"wooden_hoe", "reapers_hoe"},
+            "agility", new String[] {"iron_boots", null});
 
     private TreeJson() {}
 

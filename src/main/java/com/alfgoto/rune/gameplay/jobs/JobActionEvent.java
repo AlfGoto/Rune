@@ -26,6 +26,8 @@ public final class JobActionEvent extends Event {
     private final @Nullable EntityType mob;
     private final boolean fullXp;
     private final double killShare;
+    private final @Nullable MovementMode movementMode;
+    private final double distance;
 
     public JobActionEvent(Player player, Job job) {
         this(player, job, 0, (Block) null, null);
@@ -50,6 +52,23 @@ public final class JobActionEvent extends Event {
         this.mob = null;
         this.fullXp = true;
         this.killShare = 0;
+        this.movementMode = null;
+        this.distance = 0;
+    }
+
+    private JobActionEvent(
+            Player player, Job job, double xp, Location spot, MovementMode movementMode, double distance) {
+        this.player = player;
+        this.job = job;
+        this.xp = xp;
+        this.block = null;
+        this.tool = null;
+        this.spot = spot;
+        this.mob = null;
+        this.fullXp = true;
+        this.killShare = 0;
+        this.movementMode = movementMode;
+        this.distance = distance;
     }
 
     private JobActionEvent(
@@ -70,6 +89,17 @@ public final class JobActionEvent extends Event {
         this.mob = mob;
         this.fullXp = fullXp;
         this.killShare = killShare;
+        this.movementMode = null;
+        this.distance = 0;
+    }
+
+    /**
+     * Movement: {@code distance} blocks moved in {@code mode} gave {@code xp} Job XP. {@code spot} is where the player
+     * is at the end of it. Fired once per group of blocks, not per step.
+     */
+    public static JobActionEvent movement(
+            Player player, Job job, double xp, Location spot, MovementMode mode, double distance) {
+        return new JobActionEvent(player, job, xp, spot, mode, distance);
     }
 
     /**
@@ -88,6 +118,16 @@ public final class JobActionEvent extends Event {
             boolean fullXp,
             double killShare) {
         return new JobActionEvent(player, job, xp, spot, weapon, mob, fullXp, killShare);
+    }
+
+    /** How the player moved, or null when the action is not movement. */
+    public @Nullable MovementMode movementMode() {
+        return movementMode;
+    }
+
+    /** The blocks moved; 0 when the action is not movement. */
+    public double distance() {
+        return distance;
     }
 
     /** The type of the mob that was killed, or null when the action is not a kill. */

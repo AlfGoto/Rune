@@ -46,7 +46,10 @@ final class CacheDropListener implements Listener, JobLevelListener {
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onJobAction(JobActionEvent event) {
-        if (event.location() == null || event.player().getGameMode() == GameMode.CREATIVE) {
+        // Movement never drops a Cache on the ground: it would be left behind the player (docs/jobs/agility.md).
+        if (event.location() == null
+                || event.movementMode() != null
+                || event.player().getGameMode() == GameMode.CREATIVE) {
             return;
         }
         if (random.getAsDouble() >= rules.chance(event.xp(), cacheHunter(event))) {
