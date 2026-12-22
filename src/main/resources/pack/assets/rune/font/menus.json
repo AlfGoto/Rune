@@ -535,6 +535,42 @@
       "chars": [
         "\ue183"
       ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/codex_job_ribbon_combat.png",
+      "height": 30,
+      "ascent": 10,
+      "chars": [
+        "\ue184"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/codex_job_ribbon_archery.png",
+      "height": 30,
+      "ascent": 10,
+      "chars": [
+        "\ue185"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/codex_job_ribbon_agility.png",
+      "height": 30,
+      "ascent": 10,
+      "chars": [
+        "\ue186"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/codex_job_ribbon_fishing.png",
+      "height": 30,
+      "ascent": 10,
+      "chars": [
+        "\ue187"
+      ]
     }
   ]
 }

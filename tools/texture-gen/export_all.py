@@ -15,6 +15,8 @@ and appends any missing line to src/main/resources/pack/files.txt.
     python3 tools/texture-gen/export_all.py weapons      # only the swords, daggers, bows (v3/weapons.py, blades_polish.py), crossbows (v3/crossbows.py) and the Runes (v3/runes.py)
     python3 tools/texture-gen/export_all.py wands        # only the wands (v3/wands.py, no vanilla assets needed)
     python3 tools/texture-gen/export_all.py fishing      # only Fishing: fish, Finds, rods, Fishing Runes, Job icons
+    python3 tools/texture-gen/export_all.py agility      # only Icarus and the wings (v3/icarus.py, no vanilla assets needed)
+    python3 tools/texture-gen/export_all.py menus        # only the menus and Job ribbons (v3/menus.py)
 """
 import json, os, sys
 
@@ -23,13 +25,16 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, 'v3'))
 import blueprints  # noqa: E402  (v3, needs no vanilla assets)
 import bulwark, gale, storm, verdant  # noqa: E402  (v3 armor lines, need no vanilla assets)
+import icarus  # noqa: E402  (v3 Icarus and the wings, need no vanilla assets)
 import wands  # noqa: E402  (v3 wands, need no vanilla assets)
 import fish, fishing_items, rods, rods_other, rods_top  # noqa: E402  (v3 Fishing items, need no vanilla assets)
 if sys.argv[1:] == ['weapons']:
     import weapons, blades_polish, crossbows, runes, caches  # noqa: E402  (v3, vanilla 26.1 item textures as templates)
 elif sys.argv[1:] == ['fishing']:
     import runes, icons  # noqa: E402  (v3, the Rune palettes read vanilla textures)
-elif sys.argv[1:] not in (['blueprints'], ['blocks'], ['armor'], ['wands']):
+elif sys.argv[1:] == ['menus']:
+    import menus  # noqa: E402  (v3)
+elif sys.argv[1:] not in (['blueprints'], ['blocks'], ['armor'], ['wands'], ['agility']):
     import weapons, blades_polish, crossbows  # noqa: E402  (v3 swords, daggers, bows and crossbows)
     import gui  # noqa: E402  (v2 kit/pix: menus)
     import tools, components, finds, items, runes, caches, icons, menus, relic_animations, god_emperor  # noqa: E402  (v3)
@@ -288,10 +293,46 @@ def crossbow_files():
 
 
 def wand_files():
-    """Combat & Archery wands (v3 wands.py): one handheld frame each (a wand fires a laser, no pull frames)."""
+    """Combat & Archery wands (v3 wands.py): one handheld frame each (a wand fires a laser, no pull frames).
+    Sunfire is animated by wands.py. The Ghast Wand strip comes from the canvas, no generator: never overwritten."""
     out = []
     for key, _name, _rarity, _colour, draw, _desc in wands.WANDS:
+        strip = os.path.join(PACK, 'textures', 'item', key + '.png')
+        keep = open(strip, 'rb').read() if key == 'ghast_wand' and os.path.exists(strip) else None
         out += item_files(key, draw().image(), 'minecraft:item/handheld')
+        if keep:
+            with open(strip, 'wb') as f:
+                f.write(keep)
+        if key == 'sunfire':
+            out += strip_files(wands.sunfire_frames(), key)
+    return out
+
+
+def strip_files(frames, key, frametime=5):
+    """A Relic-style animated item texture: 16x16 frames stacked in one PNG + its .mcmeta."""
+    from PIL import Image
+    path = os.path.join(PACK, 'textures', 'item', key + '.png')
+    strip = Image.new('RGBA', (16, 16 * len(frames)), (0, 0, 0, 0))
+    for i, f in enumerate(frames):
+        strip.paste(f, (0, 16 * i))
+    strip.save(path)
+    with open(path + '.mcmeta', 'w') as f:
+        f.write(json.dumps({"animation": {"frametime": frametime, "interpolate": False}}) + '\n')
+    return ['assets/rune/textures/item/%s.png' % key, 'assets/rune/textures/item/%s.png.mcmeta' % key]
+
+
+def agility_files():
+    """Icarus and the wings of the Elytra Rune (v3 icarus.py). The equipment file rune:icarus has the chestplate
+    only: a "wings" layer also shows on the ground, and the wings must only show while gliding."""
+    out = item_files('icarus', icarus.icon(), 'minecraft:item/generated')
+    out += strip_files(icarus.icon_frames(), 'icarus', icarus.FRAMETIME)
+    for layer, key, draw in (('humanoid', 'icarus', icarus.worn), ('wings', 'icarus', icarus.icarus_wings),
+                             ('wings', 'elytra_rune', icarus.elytra_rune_wings)):
+        os.makedirs(os.path.join(PACK, 'textures', 'entity', 'equipment', layer), exist_ok=True)
+        draw().save(os.path.join(PACK, 'textures', 'entity', 'equipment', layer, key + '.png'))
+        out.append('assets/rune/textures/entity/equipment/%s/%s.png' % (layer, key))
+    write_json(os.path.join(PACK, 'equipment', 'icarus.json'), {"layers": {"humanoid": [{"texture": "rune:icarus"}]}})
+    out.append('assets/rune/equipment/icarus.json')
     return out
 
 
@@ -389,6 +430,12 @@ def main():
         lines = fishing_files() + rune_files(only=runes.FISHING) + icon_files()
         print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
         return
+    if sys.argv[1:] in (['agility'], ['menus']):
+        for d in ('textures/item', 'items', 'models/item', 'equipment'):
+            os.makedirs(os.path.join(PACK, d), exist_ok=True)
+        lines = agility_files() if sys.argv[1] == 'agility' else menu_files()
+        print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
+        return
     if sys.argv[1:] == ['blocks']:   # only the Custom Blocks
         lines = block_files()
         print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
@@ -435,6 +482,7 @@ def main():
     else:
         print('MC_ASSETS not set or generic_54.png missing: menu backgrounds skipped')
     lines += armor_files()
+    lines += agility_files()
     lines += block_files()
     lines += blueprint_files()  # last: reads the item textures written above
     print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))

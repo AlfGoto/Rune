@@ -7,7 +7,15 @@ import { cn } from "@/lib/utils";
  * `planned` = the Job has status "planned" in the export.
  */
 // Glyph slots exist only in Glyphs.java (Java side), so they are listed here by hand.
-const SLOTS: Record<string, number> = { mining: 0, woodcutting: 1, farming: 4 };
+const SLOTS: Record<string, number> = {
+  mining: 0,
+  woodcutting: 1,
+  excavation: 2,
+  agility: 3,
+  farming: 4,
+  combat: 6,
+  archery: 7,
+};
 
 export function JobIcon({ id, planned = false, className }: { id: string; planned?: boolean; className?: string }) {
   const size = cn("inline-block size-4 shrink-0", className);
