@@ -1,0 +1,49 @@
+{
+  "fits": [
+    "fishing_rod"
+  ],
+  "id": "lure",
+  "jobs": [
+    "fishing"
+  ],
+  "kind": "passive",
+  "maxRank": 5,
+  "name": "Lure",
+  "ranks": [
+    {
+      "capacityCost": 1,
+      "description": "While held: 10% less waiting for a bite",
+      "rank": 1,
+      "value": 10
+    },
+    {
+      "capacityCost": 2,
+      "description": "While held: 20% less waiting for a bite",
+      "rank": 2,
+      "value": 20
+    },
+    {
+      "capacityCost": 3,
+      "description": "While held: 30% less waiting for a bite",
+      "rank": 3,
+      "value": 30
+    },
+    {
+      "capacityCost": 4,
+      "description": "While held: 40% less waiting for a bite",
+      "rank": 4,
+      "value": 40
+    },
+    {
+      "capacityCost": 5,
+      "description": "While held: 50% less waiting for a bite",
+      "rank": 5,
+      "value": 50
+    }
+  ],
+  "rarity": "common",
+  "sources": {
+    "cacheJob": "fishing",
+    "cacheRarity": "common"
+  }
+}
