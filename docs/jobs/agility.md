@@ -40,7 +40,8 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 - **The Dash cooldown never goes below 4 s** (Alfred), whatever the source (Recharge Rune included). After Rank 5 only the distance grows.
 - **Several Dash sources make one longer Dash, never a second Dash:** the distances (and boost speeds) add up and the shortest cooldown counts.
 - **Dash on foot is built** (#960). Gliding and boat are not. Small decisions taken while building it:
-  - A double tap = two presses of the same key within 300 ms (config `input.double-tap-ms`), with no other direction pressed in between.
+  - A double tap = two presses of the same key within 300 ms (config `input.double-tap-ms`), with no other direction pressed in between. So double-tapping two keys together (forward + left) never dashes.
+  - Dash does not reuse `gameplay.area.Dash` (the push of Tree / Ore / Dig Dash): that one pushes towards a block, with a speed cap.
   - The push has a small hop. In the air it is weaker than on the ground (less friction), and it levels the player out. Fall damage still counts.
   - No dash while riding, gliding or flying. Swimming counts as on foot.
   - Dash is a general Rune (no Job) until the Agility Job exists: any Cache can give it.
