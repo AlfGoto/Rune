@@ -37,18 +37,7 @@ public final class WitherListener implements Listener {
         if (!(event.getEntity() instanceof LivingEntity mob) || IgnoredMobs.isIgnored(mob)) {
             return;
         }
-        Player player = null;
-        if (event.getCause() == DamageCause.ENTITY_ATTACK && event.getDamager() instanceof Player p) {
-            player = p;
-        } else if (event.getCause() == DamageCause.PROJECTILE
-                && event.getDamager() instanceof Player p
-                && event.getDamageSource().getDamageType() == DamageType.ARROW) {
-            player = p; // a laser shot (wand, Laser Rune): arrow type, caused and delivered by the player
-        } else if (event.getCause() == DamageCause.PROJECTILE
-                && event.getDamager() instanceof AbstractArrow arrow
-                && arrow.getShooter() instanceof Player p) {
-            player = p;
-        }
+        Player player = attacker(event);
         if (player == null) {
             return;
         }
@@ -66,5 +55,20 @@ public final class WitherListener implements Listener {
                 withering.wither(mob, player, total, seconds);
             }
         }
+    }
+
+    /** The player behind a weapon hit: a melee hit, a laser shot or an arrow they shot; else null. */
+    static Player attacker(EntityDamageByEntityEvent event) {
+        if (event.getCause() == DamageCause.ENTITY_ATTACK && event.getDamager() instanceof Player p) {
+            return p;
+        }
+        if (event.getCause() != DamageCause.PROJECTILE) {
+            return null;
+        }
+        if (event.getDamager() instanceof Player p) {
+            // a laser shot (wand, Laser Rune): arrow type, caused and delivered by the player
+            return event.getDamageSource().getDamageType() == DamageType.ARROW ? p : null;
+        }
+        return event.getDamager() instanceof AbstractArrow arrow && arrow.getShooter() instanceof Player p ? p : null;
     }
 }

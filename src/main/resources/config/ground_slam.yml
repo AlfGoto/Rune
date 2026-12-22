@@ -1,0 +1,13 @@
+runes:
+  # Ground Slam (boots, no Max Rank, docs/jobs/agility.md): sneak in the air at least min-height blocks above the
+  # ground to crash down. Damage in HP per block fallen = base + per-rank x (Rank - 1), with no maximum.
+  # Radius = radius + radius-per-rank x (Rank - 1), never above max-radius (lag). speed = fall speed in blocks
+  # per tick.
+  ground_slam:
+    base: 1
+    per-rank: 0.5
+    min-height: 4
+    radius: 3
+    radius-per-rank: 1
+    max-radius: 8
+    speed: 2.5

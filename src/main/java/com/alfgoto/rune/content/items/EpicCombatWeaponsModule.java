@@ -20,6 +20,8 @@ import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.traits.TraitsModule;
 import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
+import com.alfgoto.rune.gameplay.weapons.Burning;
+import com.alfgoto.rune.gameplay.weapons.BurningModule;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WitherModule;
 import com.alfgoto.rune.gameplay.weapons.Withering;
@@ -41,7 +43,7 @@ public final class EpicCombatWeaponsModule implements RuneModule {
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(ItemsModule.class, TraitsModule.class, CraftingModule.class, CombatJobsModule.class,
-                WitherModule.class, RareCombatWeaponsModule.class);
+                WitherModule.class, BurningModule.class, RareCombatWeaponsModule.class);
     }
 
     @Override
@@ -68,7 +70,8 @@ public final class EpicCombatWeaponsModule implements RuneModule {
                         .withTrait("phantom_dagger", 0, TraitBinding.always(PhantomListener.CLOAK, seconds))
                         .described("seconds", seconds)));
         ctx.listen(new PhantomListener(ctx.plugin(), ctx.get(ActiveEffects.class), ctx.get(ToolLoadout.class),
-                ctx.get(WeaponCopies.class), ctx.get(Withering.class), radius));
+                ctx.get(WeaponCopies.class), ctx.get(Withering.class),
+                ctx.get(Burning.class), radius));
 
         recipes(ctx);
     }

@@ -137,9 +137,9 @@ public final class Triggers implements Listener {
     /**
      * Right-click, in air or on a block, fires one {@link RuneClickEvent}. Nothing fires when the off-hand item has
      * its own use, or when the block is interactable (chest, door...). Sneaking = plain tool: nothing fires and
-     * vanilla comes back (Shift + right-click strips, paths, tills). A bow-like weapon is the exception: it fires
-     * on sneak + right-click only, and plain right-click draws. Paper can send a block and an air interact for
-     * one click, so one tick fires at most one event.
+     * vanilla comes back (Shift + right-click strips, paths, tills). A bow-like weapon and a fishing rod are the
+     * exception: they fire on sneak + right-click only, and plain right-click draws or casts. Paper can send a block
+     * and an air interact for one click, so one tick fires at most one event.
      */
     @EventHandler(priority = EventPriority.HIGH)
     public void onInteract(PlayerInteractEvent event) {
@@ -153,8 +153,9 @@ public final class Triggers implements Listener {
         }
         Player player = event.getPlayer();
         ItemStack item = player.getInventory().getItemInMainHand();
-        // A bow-like weapon is the one exception: right-click shoots, so its skills fire on sneak + right-click.
-        if (player.isSneaking() != isBowLike(item)) {
+        // Bows and rods are the exception: right-click is their use, so their skills fire on sneak + right-click.
+        boolean sneakFires = firesOnSneak(item);
+        if (player.isSneaking() != sneakFires) {
             return;
         }
         ItemStack offHand = player.getInventory().getItemInOffHand();
@@ -167,7 +168,7 @@ public final class Triggers implements Listener {
                 return;
             }
         }
-        if (block && !isBowLike(item) && clickUses.stream().anyMatch(use -> use.test(player, item))) {
+        if (block && !sneakFires && clickUses.stream().anyMatch(use -> use.test(player, item))) {
             event.setUseInteractedBlock(Event.Result.DENY);
             event.setUseItemInHand(Event.Result.DENY);
         }
@@ -179,11 +180,15 @@ public final class Triggers implements Listener {
         call(new RuneClickEvent(player, ClickType.RIGHT, item));
     }
 
-    /** Bow-like weapons (bow, crossbow, wand: a blaze rod base): right-click is already their use. */
-    public static boolean isBowLike(ItemStack item) {
+    /**
+     * Items whose right-click is already their use: bow-like weapons (bow, crossbow, wand: a blaze rod base) and
+     * fishing rods. Their skills fire on sneak + right-click.
+     */
+    private static boolean firesOnSneak(ItemStack item) {
         return item.getType() == Material.BOW
                 || item.getType() == Material.CROSSBOW
-                || item.getType() == Material.BLAZE_ROD;
+                || item.getType() == Material.BLAZE_ROD
+                || item.getType() == Material.FISHING_ROD;
     }
 
     @EventHandler

@@ -1,0 +1,4 @@
+{
+  "rune.item.fire_aspect": "Fire Aspect",
+  "rune.item.fire_aspect.desc": "Hits burn: {value} damage per s, {seconds} s"
+}
