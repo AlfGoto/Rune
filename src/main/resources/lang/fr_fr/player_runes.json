@@ -16,7 +16,7 @@
   "rune.item.swiftness": "Rapidité",
   "rune.item.swiftness.desc": "Se déplace {value} % plus vite",
   "rune.item.double_jump": "Double saut",
-  "rune.item.double_jump.desc": "Permet un saut de plus dans les airs",
+  "rune.item.double_jump.desc": "Sauts en plus dans les airs : {value}",
   "rune.item.growth": "Croissance",
   "rune.item.growth.desc": "Vous rend {value} % plus grand",
   "rune.item.shrink": "Rétrécissement",
@@ -25,5 +25,7 @@
   "rune.item.ender_pocket.desc": "Ajoute {value} rangées à votre coffre de l'Ender",
   "rune.item.life_sight": "Vision vitale",
   "rune.item.life_sight.desc": "Voir la santé des ennemis et des joueurs à {value} blocs",
+  "rune.item.dash": "Ruée",
+  "rune.item.dash.desc": "2 fois une direction : ruée de {value} blocs. Recharge {recharge} s",
   "rune.life_sight.line": "❤ %s"
 }

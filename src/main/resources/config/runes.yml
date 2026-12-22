@@ -411,6 +411,12 @@ runes:
     base: 20
     per-rank: 20
     max-rank: 3
+  # Auto-step (Agility): the value is the step height in blocks (1 / 1.5 / 2; a vanilla player steps 0.6). Off while
+  # sneaking. It does not add up with other step heights (Worm Form): the highest one counts.
+  auto_step:
+    base: 1
+    per-rank: 0.5
+    max-rank: 3
   # Swift Sneak: added to the sneaking speed (vanilla base 0.3, so +10 per Rank = a third faster per Rank).
   swift_sneak:
     base: 10
@@ -467,14 +473,31 @@ runes:
     base: 10
     per-rank: 10
     max-rank: 9
-  # Double Jump: value = jumps in the air. upward = vertical speed of a jump (a normal jump is 0.42);
-  # horizontal-boost = share of the current horizontal speed added on a jump (0.15 = 15% more).
+  # Double Jump: value = extra jumps in the air, +1 per Rank, no Max Rank. upward = vertical speed of a jump (a
+  # normal jump is 0.42); horizontal-boost = share of the current horizontal speed added on a jump (0.15 = 15% more).
   double_jump:
+    base: 1
+    per-rank: 1
+    upward: 0.5
+    horizontal-boost: 0.15
+  # Dash (Player Rune, docs/jobs/agility.md): double-tap a movement key. Distance = base + per-rank x (Rank - 1)
+  # blocks, no Max Rank. Cooldown = cooldown + cooldown-per-rank x (Rank - 1) seconds, never below min-cooldown
+  # (Recharge included). lift = upward speed of the push. ground-travel / air-travel = blocks travelled per
+  # block/tick of push (vanilla physics): only change them if a dash is too long or too short.
+  dash:
+    base: 2
+    per-rank: 2
+    cooldown: 10
+    cooldown-per-rank: -1.5
+    min-cooldown: 4
+    lift: 0.2
+    ground-travel: 4.03
+    air-travel: 6
+  # Elytra (chestplate, Legendary, no Rank, docs/jobs/agility.md): the chestplate glides like a vanilla elytra.
+  elytra:
     base: 1
     per-rank: 0
     max-rank: 1
-    upward: 0.5
-    horizontal-boost: 0.15
   # Replant: on/off (Max Rank 1). Axe: plants a sapling where a Felled Tree stood. Hoe: replants a harvested crop, using one seed from the inventory.
   replant:
     base: 1

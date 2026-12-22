@@ -7,7 +7,7 @@ General Player Runes (the Runes in this table; Aegis also has its own section be
 | `vitality` | Extra max health (`Attribute.MAX_HEALTH` modifier, own key) | Rare | +2 HP (1 heart) / +2 HP | 5 |
 | `aegis` | Absorption hearts that refill (`Attribute.MAX_ABSORPTION` modifier, own key) | Rare | +2 HP (1 heart) / +2 HP, one heart every 10 s / -1 s (min 4 s) | 7 |
 | `swiftness` | Faster movement (`Attribute.MOVEMENT_SPEED`, `MULTIPLY_SCALAR_1`, own key) | Uncommon | 5% / +5% | 5 (25%) |
-| `double_jump` | One extra jump in the air | Epic | 1 jump | 1 |
+| `double_jump` | Extra jumps in the air | Epic | 1 jump / +1 jump | none |
 | `recharge` | Shorter cooldown of every Active Rune on every tool and every click Trait (D5; effect `cooldown_reduction`, read by `CooldownService` from the player) | Common | 8% / +8%, total clamped to 60% | 5 (40%) |
 | `growth` | Bigger player (`Attribute.SCALE`, see "Growth and Shrink") | Common | +10% / +10% | 150 (x16) |
 | `shrink` | Smaller player (`Attribute.SCALE`) | Common | -10% / -10% | 9 (-90%) |
@@ -98,13 +98,18 @@ Named Aegis (FR: Égide) so it does not clash with the vanilla shield (`Fit.SHIE
 
 ## Double Jump
 
-- Count of jumps = stacked value of the effect (`Stacking.total`) over the player and the armor they wear. Player + boots will give 2 jumps when Double Jump comes to boots.
-- On the ground (Survival / Adventure only): `setAllowFlight(true)` while the player has jumps left.
-- Jump pressed in the air fires `PlayerToggleFlightEvent`: it is cancelled and the player is pushed up, one jump is used, `fallDistance` is reset to 0, and `setAllowFlight(false)` is set when no jump is left.
+- **Rank N = N extra jumps, no Max Rank.** Capacity is the only limit.
+- Count of jumps = stacked value of the effect (`Stacking.total`) over the player and the armor they wear. Player + boots will add their jumps when Double Jump comes to boots.
+- **Each new press of jump in the air is one jump** (`PlayerInputEvent`; a held key is one press). Survival / Adventure only. The player is pushed up and `fallDistance` is reset to 0.
+- Flight (`allowFlight`) is never turned on: it needed a double tap for each extra jump, and it cancelled fall damage.
+- No jump used in water, on a ladder, in a vehicle or while gliding.
+- With wings (elytra): they open only when no jump is left.
+- The "flying is not enabled" kick is cancelled only for 1 second (20 ticks) after the last jump, so nobody can float forever.
 - Push: vertical speed `runes.double_jump.upward` (0.5; a normal jump is 0.42), plus `runes.double_jump.horizontal-boost` (0.15 = 15%) of the current horizontal speed.
-- Landing gives the jumps back. A short delay (6 ticks) after a jump stops the client's late "on ground" from refilling them.
+- **A press that starts on the ground is a normal jump.** The key must be released before an air jump counts.
+- Landing gives the jumps back, **only with a solid block under the feet** (server check). "On ground" comes from the client, so a hacked client cannot refill in the air. A short delay (6 ticks) after a jump stops the client's late "on ground" from refilling them.
 - Feel of a wind charge: `Particle.GUST` and the wind charge burst sound under the feet.
-- Creative and Spectator are never touched, nor players who can fly for another reason: if `allowFlight` was already on, Double Jump does nothing for that player. It takes back only the flight it gave.
+- Creative and Spectator are never touched, nor players who can fly for another reason (`allowFlight` on: the Flying Sword Rune, another plugin).
 
 ## Fits and armor
 
@@ -112,7 +117,7 @@ The Runes fit `PLAYER` only (Alfred, #296). A `PLAYER` Rune never goes in armor,
 
 ## Agility
 
-Swiftness and Double Jump are **Agility Runes**. Agility is a future Job. Until it exists they are general Runes (no Job); they move to Agility then. The other Agility Runes (Dash…) are designed in `jobs/agility.md`, which also gives Double Jump more Ranks (+1 jump per Rank, no Max Rank; not built yet).
+Swiftness and Double Jump are **Agility Runes**. Agility is a future Job. Until it exists they are general Runes (no Job); they move to Agility then. **Dash** (Common, no Max Rank, on foot) is built too, as a general Rune. All Agility Runes are designed in `jobs/agility.md`, which also gives Double Jump its Ranks (+1 jump per Rank, no Max Rank; built, #969).
 
 ## Not in this version
 

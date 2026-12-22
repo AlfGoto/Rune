@@ -16,6 +16,7 @@ public final class PlayerRuneIds {
     public static final String FEATHER_FALLING = "feather_falling";
     public static final String ENDER_POCKET = "ender_pocket";
     public static final String LIFE_SIGHT = "life_sight";
+    public static final String DASH = "dash";
 
     private PlayerRuneIds() {}
 }

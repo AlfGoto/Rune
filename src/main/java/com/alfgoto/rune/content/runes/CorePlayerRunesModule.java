@@ -47,16 +47,21 @@ public final class CorePlayerRunesModule implements RuneModule {
         // The effect itself is applied by gameplay.playerrunes. Model = the Rune id (textures from
         // tools/texture-gen/v3/runes.py, docs/art-direction.md).
         var config = ctx.config();
-        RuneSpec.configured(ctx, id).rarity(rarity).fits(Set.of(Fit.PLAYER)).register().ifPresent(rune -> {
+        var spec = RuneSpec.configured(ctx, id).rarity(rarity).fits(Set.of(Fit.PLAYER));
+        if (id.equals(PlayerRuneIds.DOUBLE_JUMP)) {
+            spec.maxRankOptional(); // +1 jump per Rank (docs/jobs/agility.md, "Scaling")
+        }
+        spec.register().ifPresent(rune -> {
             double base = config.runeNumber(id, "base").orElseThrow();
             double perRank = config.runeNumber(id, "per-rank").orElseThrow();
-            int max = rune.maxRank().orElseThrow();
             if (id.equals(PlayerRuneIds.VITALITY)) {
                 // The description shows hearts: the value is in HP (2 HP = 1 heart).
+                int max = rune.maxRank().orElseThrow();
                 rune.withDescriptionValue("hearts", RankValues.of(base / 2, perRank / 2, max));
             }
             if (id.equals(PlayerRuneIds.AEGIS)) {
                 // The description shows the max in hearts (value in HP) and the seconds between two refills.
+                int max = rune.maxRank().orElseThrow();
                 rune.withDescriptionValue("hearts", RankValues.of(base / 2, perRank / 2, max));
                 AegisRune.Settings.from(config)
                         .ifPresent(settings -> rune.withDescriptionValue("delay", rank -> settings.delaySeconds(rank)));
