@@ -7,7 +7,7 @@ public final class KillXp {
 
     private KillXp() {}
 
-    /** The Job XP of a kill. 0 for a mob type with no XP. {@code repeat} comes from {@link KillFarmGuard}. */
+    /** The Job XP of a kill. 0 for a mob type with no XP. {@code repeat} is the anti-farm multiplier. */
     public static double xp(
             KillXpSettings settings, EntityType type, double dangerLevel, boolean fromSpawner, double repeat) {
         double base = settings.mobXp().getOrDefault(type, 0.0);
