@@ -1,7 +1,7 @@
 agility:
   # Job XP per block moved: on foot, swimming, in a boat, on a mount, gliding (docs/jobs/agility.md, "XP")
   xp-per-block: 0.1
-  # Blocks grouped in one XP gain (per mode), so the action bar does not flicker
+  # Blocks grouped in one XP gain (per mode): each gain is one Job Action
   event-blocks: 10
   # Ticks between two reads of the players' positions
   check-ticks: 4

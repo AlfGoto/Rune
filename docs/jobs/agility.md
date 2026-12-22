@@ -20,6 +20,7 @@ _Avoid_: Parkour, Travel, Traversal
 - **Elytra Rune** (`elytra`, #970) and its wings (#974): see "Elytra, as built".
 
 ## XP (Alfred, 2026-11-29)
+- **No XP line in the action bar** (Alfred, 2026-12-22): Agility XP is passive. Level-ups still show, and the Codex shows the progress. See "XP feedback" in `../feedback.md`.
 - **What counts:** walking, sprinting, jumping, climbing, swimming, boats, elytra gliding (rockets included), mounts (horse, camel, strider...). Taming and breeding stay with Ranching. Minecarts never count.
 - **XP = distance really travelled**, with less and less XP inside a small area (circles and loops are pointless). Small decision: XP starts to drop after 5 minutes within 32 blocks, and comes back when the player leaves.
 - **Small area, built** (#957, small decisions, numbers in `config/agility.yml`, `agility.small-area`):
@@ -29,7 +30,7 @@ _Avoid_: Parkour, Travel, Traversal
   - Leaving the area gives full XP again (within 5 s). Coming back soon is still reduced.
   - Rejoining resets nothing. A server restart does. Another world is another area.
   - Reduced XP: the movement `JobActionEvent` has `fullXp()` false, so Quests will not count it. At 0 XP there is no event.
-  - No message: the action bar shows the smaller XP, then nothing.
+  - No message.
   - It reuses the kill anti-farm, now called `RepeatGuard`.
 - **0 XP when the player does not move by themselves:** water currents, bubble columns, pistons, slime launchers, knockback, or a vehicle or mount with no player input.
 - Small decisions: moving with a Rune (Dash, Take-off, Flying Sword...) counts. Falling does not: only the horizontal distance counts, except climbing, so a Charged Jump on the spot gives nothing.
