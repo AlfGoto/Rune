@@ -4,6 +4,8 @@ import com.alfgoto.rune.content.jobs.AgilityJobModule;
 import com.alfgoto.rune.foundations.input.KeyReaderModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
+import com.alfgoto.rune.gameplay.agility.GlideSpeed;
+import com.alfgoto.rune.gameplay.agility.GlideSpeedModule;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.playerrunes.DashGlide;
 import com.alfgoto.rune.gameplay.playerrunes.DashRune;
@@ -14,8 +16,6 @@ import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.Fit;
-import com.alfgoto.rune.gameplay.runes.Heartbeat;
-import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.text.Rarity;
@@ -35,9 +35,9 @@ public final class DashRuneModule implements RuneModule {
                 RunesModule.class,
                 EffectsModule.class,
                 ActiveEffectsModule.class,
-                HeartbeatModule.class,
                 KeyReaderModule.class,
-                PlayerRunesModule.class);
+                PlayerRunesModule.class,
+                GlideSpeedModule.class);
     }
 
     @Override
@@ -56,7 +56,6 @@ public final class DashRuneModule implements RuneModule {
                         "ground-travel",
                         "air-travel",
                         "boost-per-rank",
-                        "rocket-speed",
                         "glide-delay-ticks")
                 .describe("recharge", rank -> DashRune.Settings.from(ctx.config()).cooldownAt(rank))
                 .describe("boost", rank -> 100 * DashRune.Settings.from(ctx.config()).boostAt(rank))
@@ -65,10 +64,9 @@ public final class DashRuneModule implements RuneModule {
                     ActiveEffects effects = ctx.get(ActiveEffects.class);
                     CooldownService cooldowns = ctx.get(CooldownService.class);
                     DashRune.Settings settings = DashRune.Settings.from(ctx.config());
-                    DashGlide glide = new DashGlide(effects, cooldowns, settings, ctx.get(Launches.class));
                     ctx.listen(new DashRune(effects, cooldowns, settings));
-                    ctx.listen(glide);
-                    ctx.get(Heartbeat.class).every(1, (player, active) -> glide.tick(player));
+                    ctx.listen(new DashGlide(
+                            effects, cooldowns, settings, ctx.get(GlideSpeed.class), ctx.get(Launches.class)));
                 });
     }
 }

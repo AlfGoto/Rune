@@ -19,8 +19,8 @@
   "rune.item.gale_legendary_chestplate": "Tunique de bourrasque en or",
   "rune.item.gale_legendary_leggings": "Pantalon de bourrasque en or",
   "rune.item.gale_legendary_boots": "Souliers de bourrasque en or",
-  "rune.trait.gale_helmet": "Marche {value}% plus vite",
+  "rune.trait.gale_helmet": "Marche et plane {value}% plus vite",
   "rune.trait.gale_chestplate": "Subit {value}% de dégâts de chute en moins",
-  "rune.trait.gale_leggings": "Marche {value}% plus vite",
+  "rune.trait.gale_leggings": "Marche et plane {value}% plus vite",
   "rune.trait.gale_boots": "Saute {value}% plus haut"
 }

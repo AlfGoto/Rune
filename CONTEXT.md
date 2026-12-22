@@ -27,6 +27,8 @@ _Avoid_: Bow job
 **Agility** (FR: Parcours) — The Job for moving around the world: walking, sprinting, jumping, climbing, swimming, boats, elytra and mounts. XP comes from distance actually travelled, with diminishing returns inside a small area; minecarts and being carried or pushed give nothing. It has no tool and no armor of its own: it gives movement Runes for the player and for armor. Details in `docs/jobs/agility.md`.
 _Avoid_: Parkour, Travel, Traversal
 
+**Speed bonus** — Every modifier that raises the movement speed (Swiftness, Gale, a Speed potion, a dagger in hand). Sprinting and slowdowns never count. It also makes gliding faster by the same %. Details in `docs/jobs/agility/faster-gliding.md`.
+
 **Farming** (FR: Agriculture) — The Job for harvesting crops at full growth, by hand or with any tool. Crops are the one exception to the placed-block rule: a crop counts when it grew, not when it was planted. XP follows how long the crop takes to grow. Cooking is not part of it. Its gear is the Rune Hoe line and the Gourd Cleaver (a pumpkin and melon axe). Hoes also mine the vanilla hoe blocks (hay bales, leaves, wart blocks…), so speed effects work on them (Affinity on a hoe gives +1 drop chance, not speed). Details in `docs/jobs/farming.md`.
 _Avoid_: Gardening
 

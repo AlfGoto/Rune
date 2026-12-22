@@ -44,7 +44,7 @@ import org.mockbukkit.mockbukkit.entity.PlayerMock;
 /** The Dash Rune while gliding (docs/jobs/agility.md), with the shipped numbers. */
 class DashGlideTest {
 
-    /** A normal rocket, blocks per tick (config {@code runes.dash.rocket-speed}). */
+    /** A normal rocket, blocks per tick (config {@code agility.glide.rocket-speed}). */
     private static final double ROCKET = 1.7;
 
     /** MockBukkit has no firework boost: this player records the rocket asked for and spawns one. */
