@@ -5,11 +5,14 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 import com.alfgoto.rune.gameplay.jobs.MovementMode;
 import org.bukkit.Material;
+import org.bukkit.entity.Camel;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.HappyGhast;
 import org.bukkit.entity.Horse;
+import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Llama;
 import org.bukkit.entity.Minecart;
+import org.bukkit.entity.Nautilus;
 import org.bukkit.entity.Pig;
 import org.bukkit.entity.boat.OakBoat;
 import org.bukkit.inventory.EquipmentSlot;
@@ -73,6 +76,23 @@ class RideTest {
         assertNull(ride(horse));
         horse.getEquipment().setItem(EquipmentSlot.SADDLE, ItemStack.of(Material.SADDLE));
         assertEquals(Ride.Steering.KEYS, Ride.of(player, horse).steering());
+    }
+
+    @Test
+    void aCamelIsSteeredWithTheKeys() {
+        assertSaddledIsSteeredWithTheKeys(spawn(Camel.class));
+    }
+
+    @Test
+    void aNautilusIsSteeredWithTheKeys() {
+        assertSaddledIsSteeredWithTheKeys(spawn(Nautilus.class));
+    }
+
+    private void assertSaddledIsSteeredWithTheKeys(LivingEntity mount) {
+        mount.getEquipment().setItem(EquipmentSlot.SADDLE, ItemStack.of(Material.SADDLE));
+        Ride ride = ride(mount);
+        assertEquals(MovementMode.MOUNT, ride.mode());
+        assertEquals(Ride.Steering.KEYS, ride.steering());
     }
 
     @Test
