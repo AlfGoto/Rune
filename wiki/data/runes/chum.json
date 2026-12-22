@@ -1,0 +1,47 @@
+{
+  "fits": [
+    "fishing_rod"
+  ],
+  "id": "chum",
+  "jobs": [
+    "fishing"
+  ],
+  "kind": "active",
+  "maxRank": 4,
+  "name": "Chum",
+  "ranks": [
+    {
+      "capacityCost": 5,
+      "cooldownSeconds": 600,
+      "description": "Fishing Spot where you look. Cooldown 10 min",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 6,
+      "cooldownSeconds": 480,
+      "description": "Fishing Spot where you look. Cooldown 8 min",
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 7,
+      "cooldownSeconds": 360,
+      "description": "Fishing Spot where you look. Cooldown 6 min",
+      "rank": 3,
+      "value": 3
+    },
+    {
+      "capacityCost": 8,
+      "cooldownSeconds": 300,
+      "description": "Fishing Spot where you look. Cooldown 5 min",
+      "rank": 4,
+      "value": 4
+    }
+  ],
+  "rarity": "epic",
+  "sources": {
+    "cacheJob": "fishing",
+    "cacheRarity": "epic"
+  }
+}
