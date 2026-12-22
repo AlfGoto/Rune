@@ -53,12 +53,12 @@ traits:
   # in seconds. Drops go to the inventory. The extra blocks roll Finds at finds.area-multiplier.
   sandworm:
     length: 16
-    cooldown_seconds: 20
+    cooldown_seconds: 5
   # Rift (Excavation Fused Relic): right-click digs a 5x5 tunnel of length blocks, cooldown in seconds. The sphere
   # is traits.tidecarver.radius.
   rift:
     length: 24
-    cooldown_seconds: 20
+    cooldown_seconds: 5
   # Evoker's Hatchet: line length (blocks), cap on the blocks of each tree the line fells, cooldown (seconds)
   evokers_hatchet:
     range: 12

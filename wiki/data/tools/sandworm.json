@@ -18,7 +18,7 @@
   "speed": 12,
   "toolType": "shovel",
   "trait": {
-    "description": "Tunnel of 16 blocks, 20 s cooldown",
+    "description": "Tunnel of 16 blocks, 5 s cooldown",
     "id": "sandworm",
     "name": "Sandworm"
   },

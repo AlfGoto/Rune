@@ -1,0 +1,44 @@
+{
+  "fits": [
+    "bow_like"
+  ],
+  "id": "arrow_rain",
+  "jobs": [],
+  "kind": "active",
+  "maxRank": 4,
+  "name": "Arrow Rain",
+  "ranks": [
+    {
+      "capacityCost": 5,
+      "cooldownSeconds": 5,
+      "description": "Arrows fall where you look, radius 3. Cooldown 5 s",
+      "rank": 1,
+      "value": 3
+    },
+    {
+      "capacityCost": 6,
+      "cooldownSeconds": 5,
+      "description": "Arrows fall where you look, radius 5. Cooldown 5 s",
+      "rank": 2,
+      "value": 5
+    },
+    {
+      "capacityCost": 7,
+      "cooldownSeconds": 5,
+      "description": "Arrows fall where you look, radius 7. Cooldown 5 s",
+      "rank": 3,
+      "value": 7
+    },
+    {
+      "capacityCost": 8,
+      "cooldownSeconds": 5,
+      "description": "Arrows fall where you look, radius 9. Cooldown 5 s",
+      "rank": 4,
+      "value": 9
+    }
+  ],
+  "rarity": "epic",
+  "sources": {
+    "cacheRarity": "epic"
+  }
+}

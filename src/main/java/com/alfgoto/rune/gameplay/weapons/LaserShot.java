@@ -15,6 +15,7 @@ import org.bukkit.World;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Allay;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
@@ -47,6 +48,11 @@ public final class LaserShot {
     public LaserShot(ActiveEffects effects, HomingTargets homing) {
         this.effects = effects;
         this.homing = homing;
+    }
+
+    /** Whether a beam may hit {@code entity}: any mob, passive ones included. Never a player, Allay or ignored mob. */
+    public static boolean isTarget(Entity entity) {
+        return entity instanceof Mob && !(entity instanceof Allay) && !IgnoredMobs.isIgnored(entity);
     }
 
     /**
@@ -106,10 +112,7 @@ public final class LaserShot {
 
         BoundingBox area = BoundingBox.of(path.get(0), path.get(0));
         path.forEach(area::union);
-        List<Mob> mobs = new ArrayList<>(world.getNearbyEntities(
-                        area.expand(SEARCH_MARGIN), entity -> entity instanceof Mob
-                                && !(entity instanceof Allay)
-                                && !IgnoredMobs.isIgnored(entity))
+        List<Mob> mobs = new ArrayList<>(world.getNearbyEntities(area.expand(SEARCH_MARGIN), LaserShot::isTarget)
                 .stream()
                 .map(entity -> (Mob) entity)
                 .filter(canHit)

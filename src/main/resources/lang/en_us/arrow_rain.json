@@ -1,0 +1,4 @@
+{
+  "rune.item.arrow_rain": "Arrow Rain",
+  "rune.item.arrow_rain.desc": "Arrows fall where you look, radius {value}. Cooldown {cooldown} s"
+}

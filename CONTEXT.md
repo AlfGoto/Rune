@@ -34,6 +34,13 @@ _Avoid_: Gardening
 
 **Cascade** — When a player breaks a sugar cane, cactus, bamboo or kelp block, the blocks above it are broken as the player, top down. Each gives full XP, a Cache roll and a Mastery count. Sneaking stops it. Piston, water, TNT and villager breaks are not player breaks and give nothing.
 
+**Fishing** (FR: Pêche) — The Job for fishing with a rod, in water or lava. A peaceful support Job: it supplies Runes to every other Job. Its rods come only from fished Blueprints, never from Job Levels. Not built yet. Details in `docs/jobs/fishing.md`.
+
+**Fishing Spot** (FR: Coin de pêche) — A small area of water or lava, shown by particles, where players can fish. Nothing can be fished outside one. Spots appear and disappear over time, and every player shares them.
+_Avoid_: fishing zone, fishing hole
+
+**Golden Spot** (FR: Coin doré) — A Fishing Spot turned gold for a short time by the Leviathan Relic: everyone who fishes there gets much better odds.
+
 **Woodcutting** — The Job for natural axe blocks (logs, wood, Nether stems, giant mushroom blocks, mangrove roots, structure planks…) plus leaves, whatever tool breaks them. Axe blocks that are crops (pumpkins, melons, cocoa, bamboo) belong to Farming; bee nests and beehives belong to Ranching.
 _Avoid_: Foraging, Lumberjack
 
@@ -89,7 +96,7 @@ _Avoid_: free arrows
 
 **Sword Arrow** — A Legendary Rune on a sword-like weapon: the player's bow or crossbow shoots that sword instead of the arrow. It hits with the sword's effects and drops where it lands (the bow's Infinity chance keeps it in the inventory). Never with a laser.
 
-**Homing** — A Legendary Rune for bow-like weapons: every projectile (arrows, Multishot extras, sword arrows) bends to hit a hostile mob. A laser beam bends too. Built: arrows (including Multishot extras) and lasers; sword arrows and weapon copies come later.
+**Homing** — A Legendary Rune for bow-like weapons: every projectile (arrows, Multishot extras, sword arrows) bends to hit a hostile mob. A laser beam bends too. Built: arrows (including Multishot extras and Arrow Rain) and lasers; sword arrows and bow turret arrows come later.
 _Avoid_: auto target, aimbot
 
 **Flying Sword** — A Legendary Active Rune on a sword-like weapon: the player flies standing on a big copy of the sword. When the flight ends the sword stays parked in the air (solid, players can stand on it) until its owner clicks it to take it back.
@@ -109,7 +116,7 @@ _Avoid_: Bleed
 
 **Active Rune** — A Tool Rune triggered by a right-click (air or block) with its tool, then goes on cooldown.
 
-**Active Rune right-click** — Every Active Rune on a Rune Tool fires on the same right-click, in air or on a block, in any Rune slot. There are no Active Slots. Each Rune has its own cooldown; one that is recharging is skipped, the others still fire. Left-click triggers nothing. Not fired on interactable blocks or with a usable off-hand item. Sneaking = plain tool: while sneaking, right-click fires no skill and vanilla comes back (Shift + right-click strips, paths, tills); without Shift a tool with an active skill never does those. Tools whose right-click is already their use (trident, fishing rod, shield) have no Active Runes for now. **Bow-like weapons** (bow, crossbow, wand): their Active Runes fire with **sneak + right-click** (right-click alone shoots), the one exception to "sneaking = plain tool".
+**Active Rune right-click** — Every Active Rune on a Rune Tool fires on the same right-click, in air or on a block, in any Rune slot. There are no Active Slots. Each Rune has its own cooldown; one that is recharging is skipped, the others still fire. Left-click triggers nothing. Not fired on interactable blocks or with a usable off-hand item. Sneaking = plain tool: while sneaking, right-click fires no skill and vanilla comes back (Shift + right-click strips, paths, tills); without Shift a tool with an active skill never does those. Tools whose right-click is already their use (trident, fishing rod, shield) have no Active Runes for now (designed for the fishing rod: sneak + right-click, like a bow). **Bow-like weapons** (bow, crossbow, wand): their Active Runes fire with **sneak + right-click** (right-click alone shoots), the one exception to "sneaking = plain tool".
 
 **Rarity** — Tier shared by Runes, Rune Tools, Rune Armor, Rune Caches and Quests (as Quest Tier): Common, Uncommon, Rare, Epic, Legendary. Legendary is reserved for game-changing effects (e.g. Veinminer). On a Rune Cache, Rarity does not guarantee the Rarity of its contents (see Rune Cache).
 
@@ -121,7 +128,7 @@ _Avoid_: Bleed
 
 **Zap** — One hit from a Zap effect on one hostile mob.
 
-**Volley** — One round of zaps from one copy of the Rune.
+**Volley** — One round of shots or zaps from one copy of the Rune.
 
 **Stacking** — When the same effect comes from several sources (a Trait and a Rune, different Runes sharing an effect such as variants, or the same Rune in several Loadouts), their values add up. Every effect has a value, so everything stacks. Chance effects can go above 100%: each full 100% is a guaranteed trigger and the rest is the chance of one more (e.g. Smelt at 150% always smelts once and has a 50% chance to smelt the result again: cobblestone → stone → smooth stone). Exceptions: Silk Touch is on/off and turns off drop-changing effects (Fortune, Smelt, Ore Bloom) on its tool; Zap does not add up: each copy (player socket or armor piece) fires its own zap with its own Rank. **Damage %** does not add up either: every damage source multiplies (+100% and +100% on 10 damage = 40, not 30); everything else still adds up.
 
@@ -196,7 +203,7 @@ _Avoid_: Job armor, armor set (for a line)
 
 **Starter Recipe** — A cheap Common Rune Tool or Rune Armor recipe that every player knows from the start, made only from early-game materials.
 
-**Blueprint** — An item that unlocks the recipe for a craftable Legendary Rune Tool or Rune Armor piece (not a Relic). Each Blueprint has its own source: structure chests, a vault, or a Quest reward (never a Job Level). Briseroc, Telluric Spade, Elder Axe and Horn of Plenty drop from structure chests and Legendary Quests of their Job. The player right-clicks it to use it: the recipe is unlocked for good and the Blueprint is consumed. Its id is its recipe's id. It looks like a parchment sheet with an ink drawing of the item it unlocks.
+**Blueprint** — An item that unlocks the recipe for a craftable Legendary Rune Tool or Rune Armor piece (not a Relic). Each Blueprint has its own source: structure chests, a vault, or a Quest reward (never a Job Level). Fishing is the exception (not built yet): every Rune rod, whatever its Rarity, needs a Blueprint, and it only comes from fishing. Briseroc, Telluric Spade, Elder Axe and Horn of Plenty drop from structure chests and Legendary Quests of their Job. The player right-clicks it to use it: the recipe is unlocked for good and the Blueprint is consumed. Its id is its recipe's id. It looks like a parchment sheet with an ink drawing of the item it unlocks.
 
 **Broken** — State of a Rune Tool or Rune Armor piece at 0 durability: unusable but keeps its Runes. Repaired at an anvil. Repair Runes (Mending, Renewal) never repair a Broken item.
 

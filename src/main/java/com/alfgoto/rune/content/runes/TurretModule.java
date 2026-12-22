@@ -40,9 +40,7 @@ import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
-import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
@@ -63,7 +61,7 @@ import org.jspecify.annotations.Nullable;
  * damage and every effect of the sword ({@link WeaponCopies}, {@link WeaponCopy}). Clicking again removes it.
  *
  * <p>The value is the Rank; the duration by Rank is config {@code runes.turret.seconds-<rank>} (10 / 20 / 30 / 45 /
- * 60 s). The cooldown ({@code recharge}, 20 s) starts when the turret ends (time out, removed, owner gone), never at
+ * 60 s). The cooldown ({@code recharge}, 5 s) starts when the turret ends (time out, removed, owner gone), never at
  * the click, so the Rune's own cooldown is 0 and a second click can remove the turret. Numbers: config
  * {@code runes.turret}.
  */
@@ -340,14 +338,6 @@ public final class TurretModule implements RuneModule {
         @EventHandler
         public void onDeath(PlayerDeathEvent event) {
             end(event.getEntity());
-        }
-
-        /** A turret arrow only hurts hostile mobs: never a player, a villager, a pet or a passive mob in the way. */
-        @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
-        public void onArrowHit(EntityDamageByEntityEvent event) {
-            if (copies.copyOfArrow(event.getDamager()) != null && !ZapTargets.isTarget(event.getEntity())) {
-                event.setCancelled(true);
-            }
         }
 
         @EventHandler

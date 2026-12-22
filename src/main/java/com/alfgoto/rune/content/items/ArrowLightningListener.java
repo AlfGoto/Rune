@@ -104,16 +104,16 @@ final class ArrowLightningListener implements Listener {
             if (copy == null) {
                 strike(player, at, hit, false);
             } else {
-                copies.during(copy, () -> strike(player, at, hit, true));
+                copies.during(copy, () -> strike(player, at, hit, !copy.hitsAllMobs()));
             }
         });
     }
 
     /**
-     * Lightning at {@code at}: hurts the mob the arrow hit and the hostile mobs within the radius. An arrow of a weapon
-     * copy only ever hurts hostile mobs.
+     * Lightning at {@code at}: hurts the mob the arrow hit and the hostile mobs within the radius. With
+     * {@code hostileOnly} (a copy arrow that only hurts hostile mobs), a passive mob the arrow hit is not struck.
      */
-    private void strike(Player player, Location at, Entity hit, boolean byCopy) {
+    private void strike(Player player, Location at, Entity hit, boolean hostileOnly) {
         if (!player.isOnline()) {
             return;
         }
@@ -123,8 +123,8 @@ final class ArrowLightningListener implements Listener {
                 .withDirectEntity(player)
                 .build();
         List<LivingEntity> targets = new ArrayList<>(ZapTargets.hostilesNear(at, radius, Integer.MAX_VALUE));
-        // The mob the player's own arrow hit is struck even when it is passive.
-        if (!byCopy && hit instanceof Mob mob && !targets.contains(mob)
+        // The mob hit by the player's own arrow (or a rain arrow) is struck even when it is passive.
+        if (!hostileOnly && hit instanceof Mob mob && !targets.contains(mob)
                 && !(mob instanceof Allay) && !mob.isDead() && !IgnoredMobs.isIgnored(mob)) {
             targets.add(mob);
         }

@@ -47,7 +47,7 @@ Number of rolls per open: config `rewards.rolls-by-rarity` = **1 / 1 / 2 / 2 / 3
 
 ## Job bias (60 / 40)
 - A Rune definition can have an optional Job (`Rune.job()`). No Job means a general Rune.
-- `RuneReward` with a Job in the context picks that Job's Runes with chance config `rewards.job-bias` = **0.6**, otherwise general Runes. Without a Job it only picks general Runes. Runes of another Job never drop.
+- `RuneReward` with a Job in the context picks that Job's Runes with chance config `rewards.job-bias` = **0.6**, otherwise general Runes. Without a Job it only picks general Runes. Runes of another Job never drop. (Fishing will be the exception: any Rune can be fished up directly, see `jobs/fishing.md`.)
 - If the chosen pool has no Rune of that Rarity, it uses the other pool. If both are empty, it steps down one Rarity and tries again. If it finds nothing at all, the entry is not available.
 
 ## First table: `cache`

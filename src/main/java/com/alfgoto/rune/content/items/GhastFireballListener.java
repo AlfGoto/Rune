@@ -4,6 +4,7 @@ import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.weapons.CopyShotEvent;
+import com.alfgoto.rune.gameplay.weapons.LaserShot;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.zap.ZapTargets;
 import java.util.HashMap;
@@ -45,8 +46,10 @@ final class GhastFireballListener implements Listener {
     private final Map<UUID, Integer> copyShots = new HashMap<>();
     private final WeaponCopies copies;
 
-    /** The mark on a fireball a weapon copy threw (1 = the player's own). */
+    /** The mark on a copy's fireball that only hurts hostile mobs (1 = the player's own). */
     private static final byte COPY_MARK = 2;
+    /** The mark on a copy's fireball that hurts every mob (Arrow Rain). */
+    private static final byte ALL_MOBS_MARK = 3;
 
     GhastFireballListener(Plugin plugin, ActiveEffects effects, WeaponCopies copies, float power) {
         this.copies = copies;
@@ -93,6 +96,7 @@ final class GhastFireballListener implements Listener {
         if (!isFireballShot(copyShots.merge(player.getUniqueId(), 1, Integer::sum), every)) {
             return;
         }
+        byte mark = event.copy().hitsAllMobs() ? ALL_MOBS_MARK : COPY_MARK;
         Vector direction = event.muzzle().getDirection();
         // One block ahead, clear of the Allay.
         Location at = event.muzzle().add(direction);
@@ -101,7 +105,7 @@ final class GhastFireballListener implements Listener {
             fireball.setDirection(direction);
             fireball.setYield(power);
             fireball.setIsIncendiary(false);
-            fireball.getPersistentDataContainer().set(markKey, PersistentDataType.BYTE, COPY_MARK);
+            fireball.getPersistentDataContainer().set(markKey, PersistentDataType.BYTE, mark);
         });
     }
 
@@ -117,11 +121,15 @@ final class GhastFireballListener implements Listener {
         }
     }
 
-    /** A weapon copy's fireball only hurts hostile mobs. */
+    /** A weapon copy's fireball only hurts what its copy may hurt: hostile mobs, or every mob (never a player). */
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onCopyDamage(EntityDamageByEntityEvent event) {
         Byte mark = event.getDamager().getPersistentDataContainer().get(markKey, PersistentDataType.BYTE);
-        if (mark != null && mark == COPY_MARK && !ZapTargets.isTarget(event.getEntity())) {
+        if (mark == null) {
+            return;
+        }
+        if (mark == COPY_MARK && !ZapTargets.isTarget(event.getEntity())
+                || mark == ALL_MOBS_MARK && !LaserShot.isTarget(event.getEntity())) {
             event.setCancelled(true);
         }
     }
