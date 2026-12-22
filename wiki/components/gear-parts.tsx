@@ -103,6 +103,9 @@ function jobName(id: string) {
 
 function sourceText(s: Source) {
   const chance = `${s.chancePercent}%`;
+  if (s.via === "fishing") {
+    return `Fished up in any Fishing Spot (${chance} of catches), from ${jobName(s.job)} Level ${s.minJobLevel}`;
+  }
   if (s.via === "quest") {
     return `Reward of a Legendary ${jobName(s.job)} Quest (${chance}), from Job Level ${s.minJobLevel}`;
   }
