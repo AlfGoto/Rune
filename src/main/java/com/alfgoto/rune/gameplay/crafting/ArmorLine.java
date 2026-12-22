@@ -199,6 +199,10 @@ public final class ArmorLine {
         ArmorSpec spec = ArmorSpec.of(kind)
                 .withTrait(traitId, 0, TraitBinding.always(traitEffects.get(kind), value))
                 .described("value", value);
+        String asset = equipment.apply(rarity);
+        if (asset != null) {
+            spec = spec.withEquipment(asset);
+        }
         int[] defense = defenses.get(kind);
         if (defense != null) {
             spec = new ArmorSpec(

@@ -60,6 +60,7 @@ public final class VerdantArmorModule implements RuneModule {
                 // Rare materials (D9): a Farming Find, then an Excavation Find (ids of the Finds modules).
                 .materials(Rarity.EPIC, Ingredient.rune("golden_wheat_seeds"))
                 .materials(Rarity.LEGENDARY, Ingredient.rune("crystallized_soul"))
+                .equipment(rarity -> "rune:" + LINE + "_" + rarity.id())
                 .level(Rarity.UNCOMMON, levels.getInt("verdant.unlock-level.uncommon"))
                 .level(Rarity.RARE, levels.getInt("verdant.unlock-level.rare"))
                 .level(Rarity.EPIC, levels.getInt("verdant.unlock-level.epic"))
