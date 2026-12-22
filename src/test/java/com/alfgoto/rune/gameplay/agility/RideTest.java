@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import com.alfgoto.rune.gameplay.jobs.MovementMode;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.HappyGhast;
 import org.bukkit.entity.Horse;
 import org.bukkit.entity.Llama;
 import org.bukkit.entity.Minecart;
@@ -72,6 +73,16 @@ class RideTest {
         assertNull(ride(horse));
         horse.getEquipment().setItem(EquipmentSlot.SADDLE, ItemStack.of(Material.SADDLE));
         assertEquals(Ride.Steering.KEYS, Ride.of(player, horse).steering());
+    }
+
+    @Test
+    void aHappyGhastNeedsAHarness() {
+        HappyGhast ghast = spawn(HappyGhast.class);
+        assertNull(ride(ghast));
+        ghast.getEquipment().setItem(EquipmentSlot.BODY, ItemStack.of(Material.BLUE_HARNESS));
+        Ride ride = Ride.of(player, ghast);
+        assertEquals(MovementMode.MOUNT, ride.mode());
+        assertEquals(Ride.Steering.KEYS, ride.steering());
     }
 
     @Test
