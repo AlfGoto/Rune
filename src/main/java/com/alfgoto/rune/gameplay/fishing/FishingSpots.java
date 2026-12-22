@@ -23,9 +23,6 @@ import org.bukkit.entity.Player;
  */
 public final class FishingSpots {
 
-    /** A spot no player was near for this long is removed. */
-    private static final long UNSEEN_TICKS = 100;
-
     /** How far {@link #create} climbs to find the surface above the targeted block. */
     private static final int MAX_CLIMB = 16;
 
@@ -165,8 +162,9 @@ public final class FishingSpots {
     }
 
     private void expire(long now) {
+        long unseen = (long) settings.unseenSeconds() * TICKS_PER_SECOND;
         for (FishingSpot spot : List.copyOf(spots)) {
-            if (spot.endsAt() <= now || now - spot.seenAt > UNSEEN_TICKS) {
+            if (spot.endsAt() <= now || now - spot.seenAt > unseen) {
                 end(spot, now);
             }
         }

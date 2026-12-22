@@ -14,7 +14,8 @@ record SpotSettings(
         int minLifetimeSeconds,
         int maxLifetimeSeconds,
         int gapSeconds,
-        int restSeconds) {
+        int restSeconds,
+        int unseenSeconds) {
 
     static SpotSettings load(ConfigurationSection config) {
         return new SpotSettings(
@@ -28,6 +29,7 @@ record SpotSettings(
                 config.getInt("fishing.spots.min-lifetime-seconds"),
                 config.getInt("fishing.spots.max-lifetime-seconds"),
                 config.getInt("fishing.spots.gap-seconds"),
-                config.getInt("fishing.spots.rest-seconds"));
+                config.getInt("fishing.spots.rest-seconds"),
+                config.getInt("fishing.spots.unseen-seconds"));
     }
 }

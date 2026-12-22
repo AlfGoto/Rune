@@ -20,3 +20,5 @@ fishing:
     gap-seconds: 10
     # No new spot where one just was, for this long (seconds).
     rest-seconds: 180
+    # A spot no player was near for this long is removed (seconds).
+    unseen-seconds: 5

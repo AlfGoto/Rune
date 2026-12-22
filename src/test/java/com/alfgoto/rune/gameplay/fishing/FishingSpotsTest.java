@@ -28,8 +28,8 @@ import org.mockbukkit.mockbukkit.world.WorldMock;
 
 class FishingSpotsTest {
 
-    /** 60 s lifetime, 10 s gap, 180 s rest: fixed so the clock is easy to follow. */
-    private static final SpotSettings SETTINGS = new SpotSettings(1, 32, 4, 20, 8, 16, 16, 60, 60, 10, 180);
+    /** 60 s lifetime, 10 s gap, 180 s rest, 5 s unseen: fixed so the clock is easy to follow. */
+    private static final SpotSettings SETTINGS = new SpotSettings(1, 32, 4, 20, 8, 16, 16, 60, 60, 10, 180, 5);
 
     private ServerMock server;
     private WorldMock world;

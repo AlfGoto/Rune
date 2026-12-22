@@ -33,7 +33,7 @@ How it works (small decisions; numbers in `config/fishing.yml`, code `gameplay.f
 - A player with no spot within 32 blocks gets one, 4 to 20 blocks away. Players close to each other share it.
 - It lives 60 to 120 s. The next one appears 10 s later.
 - No new spot where one just was, for 3 min.
-- A spot nobody is near disappears after 5 s. It never loads a chunk.
+- A spot nobody is near disappears after 5 s (`fishing.spots.unseen-seconds`). It never loads a chunk.
 - Water plants (kelp, seagrass) count as water. The surface needs air above it (no ice, no block).
 - Outside a spot: no fish comes, no wake, no bite.
 - If the spot disappears, a bite that already started can still be caught. A fish still swimming to the bobber turns back.
