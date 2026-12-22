@@ -1,6 +1,6 @@
 # Agility: design (grilling with Alfred, 2026-11-29, continued 2026-12-22)
 
-**Status: design done, being built** (map #952). **Built:** the Job, XP on foot (walk, sprint, jump, climb, swim), Milestone Caches, **Double Jump Ranks** (#969), **Ground Slam** (see "Ground Slam, as built"), **Ice Skater** (see "Ice Skater, as built") and the **Elytra Rune** (see "Elytra, as built"). **Not built yet:** everything else below (small area, boats, mounts, gliding, movement Caches, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done, being built** (map #952). **Built:** the Job, XP on foot (walk, sprint, jump, climb, swim), Milestone Caches, the key reader and **Dash on foot** (#960), **Double Jump Ranks** (#969), **Ground Slam** (see "Ground Slam, as built"), **Ice Skater** (see "Ice Skater, as built") and the **Elytra Rune** (see "Elytra, as built"). **Not built yet:** everything else below (small area, boats, mounts, gliding, movement Caches, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 **Agility** (FR: **Parcours**): the Job for moving around the world.
 _Avoid_: Parkour, Travel, Traversal
@@ -48,6 +48,13 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 - Small decisions: no dash while sneaking. Double-tapping forward also starts a vanilla sprint, so that sprint starts with a dash; the sprint key alone never dashes.
 - **The Dash cooldown never goes below 4 s** (Alfred), whatever the source (Recharge Rune included). After Rank 5 only the distance grows.
 - **Several Dash sources make one longer Dash, never a second Dash:** the distances (and boost speeds) add up and the shortest cooldown counts.
+- **Dash on foot is built** (#960). Gliding and boat are not. Small decisions taken while building it:
+  - A double tap = two presses of the same key within 300 ms (config `input.double-tap-ms`), with no other direction pressed in between. So double-tapping two keys together (forward + left) never dashes.
+  - Dash does not reuse `gameplay.area.Dash` (the push of Tree / Ore / Dig Dash): that one pushes towards a block, with a speed cap.
+  - The push has a small hop. In the air it is weaker than on the ground (less friction), and it levels the player out. Fall damage still counts.
+  - No dash while riding, gliding or flying. Swimming counts as on foot.
+  - Dash is a general Rune for now (no Job yet, like Ground Slam and the Elytra Rune): any Cache can give it.
+  - Recharge shortens its cooldown, down to 4 s.
 - **Space in the air, in this order: Double Jump until no jump is left, then Take-off** (Alfred), which opens the wings. Without the Take-off Rune, the wings just open. Take-off fires once, until the player lands.
 - **Charged Jump gives normal fall damage** (Alfred): the player needs a plan to land (Ground Slam, Feather Falling, a Gale Tunic, wings).
 - **Ground Slam and Dive Bomb hurt hostile mobs only**, never players or animals (small decision, close to the Zap rule).
@@ -67,7 +74,7 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 
 | Rune | What grows | Rank 1, 2, 3, 4, 5 | Max Rank |
 |---|---|---|---|
-| Dash | Distance | 2, 3, 4, 5, 6 | none |
+| Dash | Distance | 2, 4, 6, 8, 10 | none |
 | Dash | Cooldown | 10, 8.5, 7, 5.5, 4 s, then stays at 4 s | |
 | Dash (gliding, boat) | Boost speed, Rank 1 = a normal rocket (small decision) | +0, 20, 40, 60, 80% | none |
 | Charged Jump | Blocks gained per 0.5 s of charge, no maximum charge time | 0.5, 1, 1.5, 2, 2.5 | none |
@@ -82,7 +89,7 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 | Double Jump | Extra jumps | 1, 2, 3, 4, 5 | none |
 | Elytra | No Rank | | |
 
-- Dash, Charged Jump, Take-off and Dive Bomb scaling: Alfred. The other rows are small decisions in the same spirit.
+- Dash, Charged Jump, Take-off and Dive Bomb scaling: Alfred. Dash distance raised from +1 to +2 per Rank (Alfred, 2026-12-22). The other rows are small decisions in the same spirit.
 - Capacity Cost is the shared rule (Rarity base + 1 per Rank above 1). Elytra costs 8, so it needs a Rare chestplate or better.
 - No launch limit in the design: flying really high is the fun (Alfred).
 
@@ -120,8 +127,8 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 
 ### Icarus (Alfred's idea, 2026-12-22; working name)
 - **A craftable Legendary chestplate: the Upgrade of the Legendary Gale Tunic.** Not a Relic, because it is crafted.
-- **Trait:** built-in wings (same effect as the Elytra Rune), built-in Rank 5 Dash (6 blocks, 4 s; Alfred), and it keeps the Gale Tunic's Trait (no fall damage). Nothing else is built in: Take-off stays a Rune.
-- A Dash Rune adds its blocks on top: with a Rank 3 Rune, 10 blocks every 4 s.
+- **Trait:** built-in wings (same effect as the Elytra Rune), built-in Rank 5 Dash (10 blocks, 4 s; Alfred), and it keeps the Gale Tunic's Trait (no fall damage). Nothing else is built in: Take-off stays a Rune.
+- A Dash Rune adds its blocks on top: with a Rank 3 Rune, 16 blocks every 4 s.
 - **Its Blueprint is really hard to get:** End City chests only, 1% per chest, Agility Level 25 (small decisions).
 - Recipe (small decision): Legendary Gale Tunic + elytra + Legendary Core + 2 netherite blocks.
 - Runes carry over, as for every Upgrade. If the Elytra Rune was installed, it does nothing more and can be taken out.

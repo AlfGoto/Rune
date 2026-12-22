@@ -33,6 +33,7 @@ final class EffectPresets {
         presets.put("ore_dash", event -> dash(event, Sound.BLOCK_AMETHYST_BLOCK_CHIME, Particle.CRIT));
         presets.put("dig_dash", event -> dash(event, Sound.BLOCK_GRAVEL_BREAK, Particle.CLOUD));
         presets.put("tree_dash", event -> dash(event, Sound.ENTITY_PLAYER_ATTACK_SWEEP, Particle.HAPPY_VILLAGER));
+        presets.put("dash", EffectPresets::footDash);
         presets.put("worm_form_trail", EffectPresets::wormTrail);
         presets.put("zap", EffectPresets::zap);
         presets.put("turret", EffectPresets::turret);
@@ -105,6 +106,15 @@ final class EffectPresets {
         if (preset != null) {
             preset.accept(event);
         }
+    }
+
+    /** Dash Rune: a short whoosh, a puff of white smoke at the feet and small gusts at the waist. */
+    private static void footDash(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.ENTITY_BREEZE_JUMP, 0.6f, 1.5f);
+        world.spawnParticle(Particle.POOF, at.clone().add(0, 0.2, 0), 10, 0.25, 0.1, 0.25, 0.03);
+        world.spawnParticle(Particle.SMALL_GUST, at.clone().add(0, 0.9, 0), 3, 0.2, 0.3, 0.2, 0);
     }
 
     /** Ground Slam: the player dives. */
