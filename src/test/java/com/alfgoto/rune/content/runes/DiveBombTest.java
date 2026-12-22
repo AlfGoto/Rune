@@ -13,24 +13,28 @@ import com.alfgoto.rune.text.Rarity;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.event.entity.EntityToggleGlideEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
+import org.mockbukkit.mockbukkit.entity.CowMock;
+import org.mockbukkit.mockbukkit.entity.LivingEntityMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.entity.ZombieMock;
 import org.mockbukkit.mockbukkit.world.WorldMock;
 
 /** Dive Bomb (docs/jobs/agility.md): damage, radius, the speed needed, no damage to the player, hostile mobs only. */
@@ -48,8 +52,13 @@ class DiveBombTest {
 
     /** A player who is not in water or lava. */
     private static final class Glider extends PlayerMock {
-        Glider(ServerMock server) {
-            super(server, "glider");
+        Glider(ServerMock server, String name) {
+            super(server, name);
+        }
+
+        @Override
+        public void damage(double amount, DamageSource source) {
+            setHealth(Math.max(0, getHealth() - amount));
         }
 
         @Override
@@ -67,8 +76,10 @@ class DiveBombTest {
     void setUp() {
         server = MockBukkit.mock();
         plugin = MockBukkit.load(RunePlugin.class);
+        // MockBukkit SKIPS a test on what it lacks: it has no getVirtualHost for the pack join listener.
+        PlayerJoinEvent.getHandlerList().unregister(plugin);
         world = server.addSimpleWorld("dive");
-        player = new Glider(server);
+        player = new Glider(server, "glider");
         server.addPlayer(player);
         dive = new DiveBombListener(p -> damage, RULES);
         server.getPluginManager().registerEvents(new Listener() {
@@ -101,8 +112,33 @@ class DiveBombTest {
         dive.onMove(new PlayerMoveEvent(player, above(from), above(to)));
     }
 
-    private LivingEntity spawn(EntityType type, double east) {
-        return (LivingEntity) world.spawnEntity(above(0).add(east, 0, 0), type);
+    /** MockBukkit has no damage with a source (it would SKIP the test): these mobs just lose the health. */
+    private LivingEntity zombie(double east) {
+        return place(
+                new ZombieMock(server, UUID.randomUUID()) {
+                    @Override
+                    public void damage(double amount, DamageSource source) {
+                        setHealth(Math.max(0, getHealth() - amount));
+                    }
+                },
+                east);
+    }
+
+    private LivingEntity cow(double east) {
+        return place(
+                new CowMock(server, UUID.randomUUID()) {
+                    @Override
+                    public void damage(double amount, DamageSource source) {
+                        setHealth(Math.max(0, getHealth() - amount));
+                    }
+                },
+                east);
+    }
+
+    private LivingEntity place(LivingEntityMock mob, double east) {
+        mob.setLocation(above(0).add(east, 0, 0));
+        server.registerEntity(mob);
+        return mob;
     }
 
     @SuppressWarnings("UnstableApiUsage")
@@ -135,10 +171,11 @@ class DiveBombTest {
 
     @Test
     void aFastLandingHurtsHostileMobsOnlyAndBreaksNothing() {
-        LivingEntity zombie = spawn(EntityType.ZOMBIE, 2);
-        LivingEntity far = spawn(EntityType.ZOMBIE, 6);
-        LivingEntity cow = spawn(EntityType.COW, 1);
-        PlayerMock friend = server.addPlayer();
+        LivingEntity zombie = zombie(2);
+        LivingEntity far = zombie(6);
+        LivingEntity cow = cow(1);
+        PlayerMock friend = new Glider(server, "friend");
+        server.addPlayer(friend);
         friend.setLocation(above(0).add(1, 0, 0));
 
         glide(4, 2);
@@ -164,7 +201,7 @@ class DiveBombTest {
 
     @Test
     void aSlowLandingDoesNothing() {
-        LivingEntity zombie = spawn(EntityType.ZOMBIE, 2);
+        LivingEntity zombie = zombie(2);
         glide(2, 1);
         glide(1, 0);
         assertFalse(cancelled(DamageCause.FALL), "a normal landing still hurts");
@@ -192,6 +229,20 @@ class DiveBombTest {
             dive.tick(player);
         }
         assertFalse(cancelled(DamageCause.FALL), "a later fall hurts again");
+    }
+
+    @Test
+    void slidingOnTheGroundIsNotANewLanding() {
+        glide(2, 0);
+        for (int i = 0; i < DiveBombListener.SHIELD_TICKS; i++) {
+            dive.tick(player);
+        }
+        for (int x = 0; x < 6; x += 2) {
+            player.setLocation(above(0).add(x + 2, 0, 0));
+            dive.onMove(new PlayerMoveEvent(player, above(0).add(x, 0, 0), above(0).add(x + 2, 0, 0)));
+        }
+        dive.onGlide(new EntityToggleGlideEvent(player, false));
+        assertEquals(1, looks.size());
     }
 
     @Test

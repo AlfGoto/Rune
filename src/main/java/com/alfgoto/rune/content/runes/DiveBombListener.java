@@ -82,8 +82,8 @@ final class DiveBombListener implements Listener {
             return;
         }
         double speed = from.distance(to);
-        if (speed <= 0) {
-            return; // Only the head turned.
+        if (speed <= 0 || touchesGround(from)) {
+            return; // Only the head turned, or sliding: only the first touch after the air is a landing.
         }
         Dive dive = dives.computeIfAbsent(player.getUniqueId(), id -> new Dive());
         if (dive.shield > 0) {
