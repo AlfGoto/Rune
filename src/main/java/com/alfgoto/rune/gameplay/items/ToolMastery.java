@@ -75,6 +75,7 @@ public final class ToolMastery {
             case HOE -> config.hoeMasteryActions();
             case SHOVEL -> config.shovelMasteryActions();
             case SWORD, DAGGER, BOW, CROSSBOW, WAND -> config.weaponMasteryKills();
+            case FISHING_ROD -> 0;
         };
     }
 
@@ -88,7 +89,7 @@ public final class ToolMastery {
             case SHOVEL -> Tag.MINEABLE_SHOVEL.isTagged(block)
                     && block != Material.SUSPICIOUS_SAND
                     && block != Material.SUSPICIOUS_GRAVEL;
-            case SWORD, DAGGER, BOW, CROSSBOW, WAND -> false;
+            case SWORD, DAGGER, BOW, CROSSBOW, WAND, FISHING_ROD -> false;
         };
     }
 

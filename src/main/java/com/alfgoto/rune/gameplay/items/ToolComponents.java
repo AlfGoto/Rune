@@ -22,8 +22,8 @@ final class ToolComponents {
     private ToolComponents() {}
 
     static void apply(ItemStack stack, ToolStats stats) {
-        if (stats.kind().isBowLike()) {
-            // A bow shoots, it does not mine or hit: only the durability. Its damage is applied to the arrow.
+        if (stats.kind().isBowLike() || stats.kind() == ToolKind.FISHING_ROD) {
+            // A bow shoots and a rod casts, they do not mine: only the durability. A bow's damage goes on the arrow.
             stack.setData(DataComponentTypes.MAX_DAMAGE, stats.durability());
             return;
         }
