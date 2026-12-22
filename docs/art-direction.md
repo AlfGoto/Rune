@@ -187,6 +187,7 @@ Ten logos, validated by Alfred on the Design canvas https://claude.ai/artifact/Q
 | Dive Bomb | Epic | — | the same player, head down into an explosion |
 | Elytra | Legendary | 1 | the elytra wings |
 
+- **Ice Skater is texture only:** Alfred dropped the Rune (2026-12-22). Its logo stays in the pack; do not build the Rune.
 - Grids live in `tools/texture-gen/v3/runes.py` (`AGILITY`), with hand-picked colours. The player is brighter on the dark stones (Rare, Epic).
 - Runes with no Max Rank show XX above Rank 20, like the others.
 - Still to draw: Icarus and the wings of the Elytra Rune (`docs/jobs/agility.md`).
