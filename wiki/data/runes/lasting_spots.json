@@ -1,0 +1,46 @@
+{
+  "fits": [
+    "fishing_rod"
+  ],
+  "id": "lasting_spots",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 5,
+  "name": "Lasting Spots",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "description": "While held: new Fishing Spots around you last 20% longer",
+      "rank": 1,
+      "value": 20
+    },
+    {
+      "capacityCost": 3,
+      "description": "While held: new Fishing Spots around you last 40% longer",
+      "rank": 2,
+      "value": 40
+    },
+    {
+      "capacityCost": 4,
+      "description": "While held: new Fishing Spots around you last 60% longer",
+      "rank": 3,
+      "value": 60
+    },
+    {
+      "capacityCost": 5,
+      "description": "While held: new Fishing Spots around you last 80% longer",
+      "rank": 4,
+      "value": 80
+    },
+    {
+      "capacityCost": 6,
+      "description": "While held: new Fishing Spots around you last 100% longer",
+      "rank": 5,
+      "value": 100
+    }
+  ],
+  "rarity": "uncommon",
+  "sources": {
+    "cacheRarity": "uncommon"
+  }
+}
