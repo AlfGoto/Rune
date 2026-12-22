@@ -220,7 +220,7 @@ Textures are never drawn by hand: each item below is a line in `tools/texture-ge
 | `verdant_heart.png` | Relic: a vine-wrapped green heart pommel with a sprouting head |
 | `eden.png` | Fused Relic: harvest-moon crescent and verdant heart merged, glowing leaf tips |
 
-Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json` and every file is listed in `files.txt`. The Copper Hoe's item model follows the stage and the wax, like the Copper Pickaxe.
+Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json`. The Copper Hoe's item model follows the stage and the wax, like the Copper Pickaxe.
 
 ### Everflow Bucket (1 file, `minecraft:item/generated`)
 - `everflow_bucket.png`: the vanilla water bucket shape with a pale blue-ice rim, a bright water surface and a small glint; Epic fanciness (extra highlight pixels, no gold).

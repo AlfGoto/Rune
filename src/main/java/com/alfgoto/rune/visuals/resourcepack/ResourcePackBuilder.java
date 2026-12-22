@@ -92,7 +92,7 @@ public final class ResourcePackBuilder {
         zip.closeEntry();
     }
 
-    private static byte[] resource(String path) throws IOException {
+    static byte[] resource(String path) throws IOException {
         try (InputStream in = ResourcePackBuilder.class.getResourceAsStream(path)) {
             if (in == null) {
                 throw new IOException("Missing resource: " + path);
