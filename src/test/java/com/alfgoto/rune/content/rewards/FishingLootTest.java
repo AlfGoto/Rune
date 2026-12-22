@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.fishing.FishingCatchEvent;
 import com.alfgoto.rune.gameplay.fishing.FishingLoot;
+import com.alfgoto.rune.gameplay.fishing.SizedFish;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.runes.Rune;
@@ -41,8 +42,6 @@ import org.mockbukkit.mockbukkit.world.WorldMock;
 /** The fishing loot table (docs/jobs/fishing.md, "Loot"). */
 class FishingLootTest {
 
-    private static final Set<Material> FISH =
-            Set.of(Material.COD, Material.SALMON, Material.PUFFERFISH, Material.TROPICAL_FISH);
     private static final Set<Material> JUNK = Set.of(Material.STICK, Material.BONE, Material.STRING, Material.BOWL);
     private static final int ROLLS = 50_000;
 
@@ -53,6 +52,7 @@ class FishingLootTest {
     private FishingLoot loot;
     private ItemRegistry items;
     private RuneRegistry runes;
+    private SizedFish sizedFish;
 
     @BeforeEach
     void setUp() {
@@ -73,6 +73,7 @@ class FishingLootTest {
         loot = plugin.context().get(FishingLoot.class);
         items = plugin.context().get(ItemRegistry.class);
         runes = plugin.context().get(RuneRegistry.class);
+        sizedFish = plugin.context().get(SizedFish.class);
     }
 
     @AfterEach
@@ -99,7 +100,7 @@ class FishingLootTest {
         if (FishingLootContentModule.OLD_BOOT.equals(id) || (id == null && JUNK.contains(stack.getType()))) {
             return "junk";
         }
-        return id == null && FISH.contains(stack.getType()) ? "fish" : "useful";
+        return id != null && sizedFish.of(id).isPresent() ? "fish" : "useful";
     }
 
     private Map<String, Double> shares(List<ItemStack> catches) {

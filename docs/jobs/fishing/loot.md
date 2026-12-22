@@ -10,11 +10,11 @@ Code: `gameplay.fishing.FishingLoot` (the roll), `content.rewards.FishingLootCon
 - Every result has a Rarity. A catch fires `FishingCatchEvent` (the result and where the bobber was).
 - The result is the item that flies out of the water. Vanilla XP orbs stay.
 
-Entries (small decisions; fish use the vanilla odds until the fish have sizes):
+Entries (small decisions; fish use the vanilla odds, then a size: `fish-sizes.md`):
 
 | Kind | Entry (Rarity, base weight) |
 |---|---|
-| Fish | Cod (C, 60), Salmon (C, 25), Pufferfish (C, 13), Tropical Fish (C, 2) |
+| Fish | Cod (60), Salmon (25), Pufferfish (13), Tropical Fish (2). The size gives the Rarity |
 | Useful | 2-5 Prismarine Shards (C, 22), 2-4 Amethyst Shards (C, 18), Nautilus Shell (U, 16), Name Tag (U, 14), 1-3 Gold Ingots (U, 12), Saddle (U, 10), 1-2 Diamonds (R, 6), Repair Kit (R, 4) |
 | Junk | Old Boot `old_boot` (C, 30), 1-3 Sticks (C, 25), 1-2 Bones (C, 20), 1-2 String (C, 20), Bowl (C, 5) |
 

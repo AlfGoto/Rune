@@ -45,6 +45,9 @@ _Avoid_: fishing zone, fishing hole
 
 **Spot Rune** (FR: Rune de coin de pêche) — A Rune on a fishing rod that changes the Fishing Spots around the player while the rod is in the main hand: Frequent Spots (more spots at the same time), Lasting Spots (they stay longer). The best value of the players nearby counts; values never add up between players.
 
+**Fish Size** (FR: Taille) — How big a fished fish is: Small, Medium, Big, Huge or Giant. The size is the fish's Rarity (Common → Legendary): bigger is rarer. Fish of the same kind and size stack.
+_Avoid_: centimetres, weight
+
 **Woodcutting** — The Job for natural axe blocks (logs, wood, Nether stems, giant mushroom blocks, mangrove roots, structure planks…) plus leaves, whatever tool breaks them. Axe blocks that are crops (pumpkins, melons, cocoa, bamboo) belong to Farming; bee nests and beehives belong to Ranching.
 _Avoid_: Foraging, Lumberjack
 
