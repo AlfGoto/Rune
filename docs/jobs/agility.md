@@ -1,6 +1,6 @@
 # Agility: design (grilling with Alfred, 2026-11-29, continued 2026-12-22)
 
-**Status: design done, being built** (map #952). **Built:** the Job, XP on foot (walk, sprint, jump, climb, swim), Milestone Caches, the key reader and **Dash on foot** (#960), **Double Jump Ranks** (#969), **Ground Slam** (see "Ground Slam, as built"), **Ice Skater** (see "Ice Skater, as built") and the **Elytra Rune** (see "Elytra, as built"). **Not built yet:** everything else below (small area, boats, mounts, gliding, movement Caches, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done, being built** (map #952). **Built:** the Job, XP on foot (walk, sprint, jump, climb, swim), Milestone Caches, the key reader and **Dash on foot** (#960), **Double Jump Ranks** (#969), **Ground Slam** (see "Ground Slam, as built"), **Ice Skater** (see "Ice Skater, as built"), **Auto-step** (see "Auto-step, as built") and the **Elytra Rune** (see "Elytra, as built"). **Not built yet:** everything else below (small area, boats, mounts, gliding, movement Caches, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 **Agility** (FR: **Parcours**): the Job for moving around the world.
 _Avoid_: Parkour, Travel, Traversal
@@ -34,7 +34,7 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 | Rune | Goes on | Rarity | Button | Effect | Rank raises |
 |---|---|---|---|---|---|
 | Dash | player | Common | double-tap a movement key on foot, Space in a boat or while gliding | See below | distance, shorter cooldown |
-| Auto-step | leggings | Uncommon | none | Walks up full blocks without jumping | step height |
+| Auto-step (**built**) | leggings | Uncommon | none | Walks up blocks without jumping | step height |
 | Charged Jump | leggings | Rare | hold sneak, then Space | The longer the hold, the higher the jump, with no limit (Alfred). A charging sound rises while holding | blocks gained per 0.5 s |
 | Ice Skater (**built**) | boots | Uncommon | none, while sprinting | Slides and builds speed; sneaking stops it | top speed |
 | Moon Jump | boots | Rare | none | Lower gravity: high, floaty jumps; sneaking in the air falls normally | lower gravity |
@@ -109,6 +109,14 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 - A rider gets nothing: the mount part is its own ticket.
 - It has **no Job yet**, like Ground Slam.
 - Look: a puff of snow and a high glass step at the start, then a little snow and a quiet scrape while on the ground.
+
+### Auto-step, as built (small decisions, #967)
+- Numbers: `config/runes.yml`.
+- Step height 1 / 1.5 / 2 blocks (a vanilla player steps 0.6). Sneaking turns it off at once.
+- With Worm Form (or any other step height) the highest value counts (`AttributeLayers.raiseTo`).
+- A small puff and a soft hop on each step higher than a vanilla one (small decision).
+- It has **no Job yet**, like Ground Slam.
+- Not built yet: taking effect on the mount.
 
 ### Elytra, as built (small decisions, #970)
 - Numbers: `config/runes.yml`. It has **no Job yet**, like Ground Slam.
