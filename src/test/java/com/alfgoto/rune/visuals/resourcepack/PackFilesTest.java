@@ -24,7 +24,7 @@ import java.util.zip.ZipInputStream;
 import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 
-/** The pack only contains files listed in files.txt: a file missing from it shows as a checkerboard in game. */
+/** The pack only contains files listed in files.txt (built by the packIndex Gradle task): a missing one shows as a checkerboard. */
 class PackFilesTest {
 
     private static final Path PACK_DIR = Path.of("src/main/resources/pack");
@@ -33,7 +33,8 @@ class PackFilesTest {
     @Test
     void everyAssetFileIsListedAndEveryListedFileExists() throws IOException {
         TreeSet<String> listed = new TreeSet<>();
-        for (String line : Files.readString(PACK_DIR.resolve("files.txt")).split("\\R")) {
+        for (String line : new String(ResourcePackBuilder.resource(ResourcePackBuilder.ASSET_INDEX), StandardCharsets.UTF_8)
+                .split("\\R")) {
             if (!line.isBlank()) {
                 listed.add(line.strip());
             }
@@ -47,7 +48,7 @@ class PackFilesTest {
         notListed.removeAll(listed);
         TreeSet<String> notFound = new TreeSet<>(listed);
         notFound.removeAll(onDisk);
-        assertTrue(notListed.isEmpty(), "Files in pack/assets but not in files.txt (add them): " + notListed);
+        assertTrue(notListed.isEmpty(), "Files in pack/assets but not in the built files.txt (packIndex task): " + notListed);
         assertTrue(notFound.isEmpty(), "Lines of files.txt pointing to a missing file: " + notFound);
     }
 

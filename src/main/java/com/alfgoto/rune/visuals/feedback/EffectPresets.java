@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.ServiceLoader;
 import java.util.function.Consumer;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -16,7 +17,10 @@ import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
 
-/** One preset per effect id: a burst at the center, a ring, or both. One burst per use, never one per block. */
+/**
+ * One preset per effect id: a burst at the center, a ring, or both. One burst per use, never one per block.
+ * Do not add new ones here: write an {@link EffectLook} class instead.
+ */
 final class EffectPresets {
 
     /** The height in blocks where the Ground Slam look stops growing. */
@@ -35,12 +39,9 @@ final class EffectPresets {
         presets.put("dig_dash", event -> dash(event, Sound.BLOCK_GRAVEL_BREAK, Particle.CLOUD));
         presets.put("tree_dash", event -> dash(event, Sound.ENTITY_PLAYER_ATTACK_SWEEP, Particle.HAPPY_VILLAGER));
         presets.put("dash", EffectPresets::footDash);
-        presets.put("take_off", EffectPresets::takeOff);
-        presets.put("take_off_trail", EffectPresets::takeOffTrail);
         presets.put("dash_glide", EffectPresets::glideDash);
         presets.put("worm_form_trail", EffectPresets::wormTrail);
         presets.put("zap", EffectPresets::zap);
-        presets.put("moon_jump", EffectPresets::moonJump);
         presets.put("turret", EffectPresets::turret);
         presets.put("storm_strike", EffectPresets::stormStrike);
         presets.put("thorns", EffectPresets::thorns);
@@ -107,6 +108,13 @@ final class EffectPresets {
             Color colour = Color.fromRGB(rarity.color().value());
             presets.put("arrow_rain_beam_" + rarity.id(), event -> skyBeam(event, colour));
         }
+        for (EffectLook look : ServiceLoader.load(EffectLook.class, EffectLook.class.getClassLoader())) {
+            look.presets().forEach((id, preset) -> {
+                if (presets.put(id, preset) != null) {
+                    throw new IllegalStateException("Effect preset '" + id + "' is defined twice");
+                }
+            });
+        }
     }
 
     void play(EffectUsedEvent event) {
@@ -114,14 +122,6 @@ final class EffectPresets {
         if (preset != null) {
             preset.accept(event);
         }
-    }
-
-    /** Moon Jump:a ring of white glints where the player left the ground, and a soft high chime. */
-    private static void moonJump(EffectUsedEvent event) {
-        Location at = event.center().add(0, 0.1, 0);
-        World world = at.getWorld();
-        ring(world, at, 0.6, Particle.END_ROD);
-        world.playSound(at, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 0.5f, 1.8f);
     }
 
     /** A Fishing Spot:a ring of dust on the water, wakes and splashes inside. {@code extra} = a family sparkle. */
@@ -166,24 +166,6 @@ final class EffectPresets {
         world.playSound(at, Sound.ENTITY_BREEZE_JUMP, 0.6f, 1.5f);
         world.spawnParticle(Particle.POOF, at.clone().add(0, 0.2, 0), 10, 0.25, 0.1, 0.25, 0.03);
         world.spawnParticle(Particle.SMALL_GUST, at.clone().add(0, 0.9, 0), 3, 0.2, 0.3, 0.2, 0);
-    }
-
-    /** Take-off: a rocket roar, flames and smoke under the feet. */
-    private static void takeOff(EffectUsedEvent event) {
-        Location at = event.center();
-        World world = at.getWorld();
-        world.playSound(at, Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1.5f, 0.7f);
-        world.playSound(at, Sound.ITEM_FIRECHARGE_USE, 1f, 0.8f);
-        world.playSound(at, Sound.ENTITY_WIND_CHARGE_WIND_BURST, 1f, 0.6f);
-        world.spawnParticle(Particle.FLAME, at, 40, 0.3, 0.1, 0.3, 0.08);
-        world.spawnParticle(Particle.LARGE_SMOKE, at, 12, 0.4, 0.1, 0.4, 0.03);
-    }
-
-    /** Take-off: flames left under the feet on the way up. */
-    private static void takeOffTrail(EffectUsedEvent event) {
-        Location at = event.center();
-        at.getWorld().spawnParticle(Particle.FLAME, at, 6, 0.15, 0.3, 0.15, 0.01);
-        at.getWorld().spawnParticle(Particle.SMOKE, at, 4, 0.15, 0.3, 0.15, 0.01);
     }
 
     /** Dash Rune while gliding: a sharp burst of air and blue flames, on top of the rocket's own trail. */
@@ -853,7 +835,7 @@ final class EffectPresets {
     }
 
     /** One ring of particles (at most 24 points). */
-    private static void ring(World world, Location center, double radius, Particle particle) {
+    static void ring(World world, Location center, double radius, Particle particle) {
         int points = (int) Math.min(24, Math.max(12, radius * 4));
         for (int i = 0; i < points; i++) {
             double angle = 2 * Math.PI * i / points;
