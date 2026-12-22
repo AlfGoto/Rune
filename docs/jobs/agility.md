@@ -1,11 +1,12 @@
 # Agility: design (grilling with Alfred, 2026-11-29, continued 2026-12-22)
 
-**Status: design done, build in progress** (map: issue #952). The Job itself is not registered yet (locked card in the Codex Jobs page, planned wiki page). Built so far: see "Built". Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done, being built** (map: issue #952). Built so far: see "Built". **Not built yet:** everything else below (small area, boats, mounts, gliding, movement Caches, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 **Agility** (FR: **Parcours**): the Job for moving around the world.
 _Avoid_: Parkour, Travel, Traversal
 
 ## Built
+- **The Job**, XP on foot (walk, sprint, jump, climb, swim) and Milestone Caches.
 - **Moon Jump** (`moon_jump`, #965), for the player on foot. Small decisions:
   - Gravity is normal only **while** sneak is held in the air. Letting go floats again. On the ground, sneaking changes nothing, so a sneak jump is a normal jump.
   - Off while gliding.
@@ -24,6 +25,15 @@ _Avoid_: Parkour, Travel, Traversal
 - Small decisions: moving with a Rune (Dash, Take-off, Flying Sword...) counts. Falling does not: only the horizontal distance counts, except climbing, so a Charged Jump on the spot gives nothing.
 - **Every block gives the same XP, whatever the mode** (Alfred, 2026-12-22, "for now"; replaces "same XP per minute for every mode"). Faster modes level faster.
 - Small decisions: 0.1 XP per block, so the first level takes 500 blocks. Account Rate 0.5, because a player also moves while doing every other Job.
+- **Built (#956), on foot** (small decisions, numbers in `config/agility.yml`):
+  - Positions are read every 4 ticks. XP comes in groups of 10 blocks per mode (+1 XP), each with one movement `JobActionEvent`.
+  - Nothing counts without a movement key, or against the keys held (currents, pushes). A player who holds a key with the current keeps the XP.
+  - After a knockback or a piston (slime launchers), nothing counts for 10 ticks, then until the player lands.
+  - Faster than 3 blocks per tick = a teleport, counts nothing.
+  - Climbing counts up and down.
+  - Swim = swimming or afloat. Wading in shallow water is walking.
+  - A Rune move with no key held (a tool dash) counts nothing.
+  - Movement drops no Cache on the ground (Caches in the inventory are not built yet).
 - To watch in playtests: flying covers many more blocks than walking. If walking feels useless, go back to a value per mode.
 
 ## Rune Caches (Alfred, 2026-12-22)
@@ -90,7 +100,7 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 - No launch limit in the design: flying really high is the fun (Alfred).
 
 ### Ground Slam, as built (small decisions, #964)
-- Numbers: `config/ground_slam.yml`. It has **no Job until the Agility Job exists** (like Swiftness and Double Jump).
+- Numbers: `config/ground_slam.yml`. It has **no Job yet** (like Swiftness and Double Jump).
 - Starts on the sneak press, with no ground less than 4 blocks under the feet. Water and lava count as ground.
 - Falls straight down at 2.5 blocks per tick. Damage counts **full blocks** from where the slam started.
 - Mob armor reduces the damage, like any hit. It is not a melee hit: the held weapon's Runes and Traits add nothing.
@@ -99,7 +109,7 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 - The impact is `Impact.strike` (`gameplay.impact`), for Dive Bomb.
 
 ### Elytra, as built (small decisions, #970)
-- Numbers: `config/runes.yml`. It has **no Job until the Agility Job exists**, like Ground Slam.
+- Numbers: `config/runes.yml`. It has **no Job yet**, like Ground Slam.
 - The chestplate gets the vanilla `glider` component, written at every redraw. The game does the rest.
 - **As a vanilla elytra, the wings stop at 1 durability left**, so gliding alone never makes the chestplate Broken.
 - **No visible wings for now**: vanilla ones would need a second worn texture per chestplate and would show on the ground too. They come with "push the Icarus and wings textures".
@@ -133,7 +143,7 @@ Base sizes are for the Common Tier; the Tier multiplies them. Only distance that
 | Glide | 1,500 blocks, only given to a player wearing wings |
 
 ## Agility Levels (small decision)
-- They only give Milestone Caches: Agility has no recipe to unlock.
+- They only give Milestone Caches: Agility has no recipe to unlock. **Built.**
 
 ## Textures needed (Claude Design first)
 - **Done (2026-12-22):** logos of the 10 new Runes, see `../art-direction.md`, "Agility Runes" (Dash, Auto-step, Charged Jump, Ice Skater, Moon Jump, Ground Slam, Wall Climb, Take-off, Dive Bomb, Elytra).
