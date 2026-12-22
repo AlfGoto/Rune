@@ -106,6 +106,8 @@ _Avoid_: auto target, aimbot
 **Wither** (Rune) — A Legendary Rune for both weapon families: each hit makes the mob take 50% of that hit's damage again over 10 s. Each hit adds its own, so they stack. Not the vanilla Wither status effect, not the Wither boss.
 _Avoid_: Bleed
 
+**Fire Aspect** (Rune, FR: Aura de feu) — An Uncommon Rune for both weapon families: a hit lights the mob for 4 s, 1 fire damage per second per Rank. A new hit restarts the fire; fires never stack. Not Smelt. The Blaze Sword has Rank 1 built in (its Trait).
+
 **Player Rune** — A Rune installed on the player. Usually passive (e.g. Swiftness, Growth, Shrink); a movement Rune such as Dash can be active, with its own button (see Dash). Kept on death. Every Player Rune is player-only: it fits `PLAYER` and never goes in armor (see `docs/player-runes.md`).
 
 **Armor Rune** — A Rune installed in a piece of Rune Armor. Usually passive; a movement Rune can be active, with its own button (e.g. Ground Slam: sneak in the air). Only Runes whose Fits name that armor piece can go here; Player Runes (`PLAYER`) never do. Travels with the armor. Examples: Fire, Blast and Projectile Protection (every piece), Feather Falling (boots only).
@@ -119,7 +121,7 @@ _Avoid_: Rune Elytra (dropped gear line)
 
 **Active Rune** — A Rune the player triggers, which then usually goes on cooldown. On a tool: a right-click (air or block) with that tool. On the player or armor (Agility Runes): each Rune has its own button.
 
-**Active Rune right-click** — Every Active Rune on a Rune Tool fires on the same right-click, in air or on a block, in any Rune slot. There are no Active Slots. Each Rune has its own cooldown; one that is recharging is skipped, the others still fire. Left-click triggers nothing. Not fired on interactable blocks or with a usable off-hand item. Sneaking = plain tool: while sneaking, right-click fires no skill and vanilla comes back (Shift + right-click strips, paths, tills); without Shift a tool with an active skill never does those. Tools whose right-click is already their use (trident, fishing rod, shield) have no Active Runes for now (designed for the fishing rod: sneak + right-click, like a bow). **Bow-like weapons** (bow, crossbow, wand): their Active Runes fire with **sneak + right-click** (right-click alone shoots), the one exception to "sneaking = plain tool".
+**Active Rune right-click** — Every Active Rune on a Rune Tool fires on the same right-click, in air or on a block, in any Rune slot. There are no Active Slots. Each Rune has its own cooldown; one that is recharging is skipped, the others still fire. Left-click triggers nothing. Not fired on interactable blocks or with a usable off-hand item. Sneaking = plain tool: while sneaking, right-click fires no skill and vanilla comes back (Shift + right-click strips, paths, tills); without Shift a tool with an active skill never does those. **Bow-like weapons** (bow, crossbow, wand) and **fishing rods**: right-click is already their use, so their Active Runes fire with **sneak + right-click** (right-click alone shoots or casts), the one exception to "sneaking = plain tool". Trident and shield have no Active Runes for now.
 
 **Rarity** — Tier shared by Runes, Rune Tools, Rune Armor, Rune Caches and Quests (as Quest Tier): Common, Uncommon, Rare, Epic, Legendary. Legendary is reserved for game-changing effects (e.g. Veinminer). On a Rune Cache, Rarity does not guarantee the Rarity of its contents (see Rune Cache).
 

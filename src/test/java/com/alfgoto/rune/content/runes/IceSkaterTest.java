@@ -79,6 +79,12 @@ class IceSkaterTest {
         public AttributeInstance getAttribute(Attribute attribute) {
             return attribute == Attribute.FRICTION_MODIFIER ? friction : super.getAttribute(attribute);
         }
+
+        /** Missing in MockBukkit, and Ground Slam asks on every sneak. */
+        @Override
+        public boolean isInLava() {
+            return false;
+        }
     }
 
     @AfterEach
