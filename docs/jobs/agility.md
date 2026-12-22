@@ -36,7 +36,6 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 | Dash | player | Common | double-tap a movement key on foot, Space in a boat or while gliding | See below | distance, shorter cooldown |
 | Auto-step (**built**) | leggings | Uncommon | none | Walks up blocks without jumping | step height |
 | Charged Jump | leggings | Rare | hold sneak, then Space | The longer the hold, the higher the jump, with no limit (Alfred). A charging sound rises while holding | blocks gained per 0.5 s |
-| Ice Skater | boots | Uncommon | none, while sprinting | Slides and builds speed; sneaking stops it | top speed |
 | Moon Jump | boots | Rare | none | Lower gravity: high, floaty jumps; sneaking in the air falls normally | lower gravity |
 | Ground Slam (**built**) | boots | Rare | sneak in the air, at least 4 blocks up | Crashes down and damages mobs around; more height = more damage; no fall damage | damage, radius |
 | Wall Climb | chestplate | Epic | forward against a wall, in the air | Climbs the wall for a short time | climb time |
@@ -59,7 +58,7 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 - **Charged Jump gives normal fall damage** (Alfred): the player needs a plan to land (Ground Slam, Feather Falling, a Gale Tunic, wings).
 - **Ground Slam and Dive Bomb hurt hostile mobs only**, never players or animals (small decision, close to the Zap rule).
 - **On a mount, the player's Runes take effect on the mount** (Alfred). There is no mount Rune.
-  - Small decisions: Swiftness, Ice Skater, Moon Jump, Auto-step, Soul Speed, Frost Walker and Feather Falling change the mount instead of the rider. Dash (double-tap) pushes the mount. Runes that need sneak (Charged Jump, Ground Slam) do nothing, because sneaking dismounts. Wall Climb, Double Jump, Take-off and Dive Bomb do nothing either.
+  - Small decisions: Swiftness, Moon Jump, Auto-step, Soul Speed, Frost Walker and Feather Falling change the mount instead of the rider. Dash (double-tap) pushes the mount. Runes that need sneak (Charged Jump, Ground Slam) do nothing, because sneaking dismounts. Wall Climb, Double Jump, Take-off and Dive Bomb do nothing either.
   - The effect ends when the player gets off.
 - No extra hunger cost, and no on/off switch: Runes can be swapped for free (small decisions).
 - Gliding wears the chestplate like a vanilla elytra (Unbreaking helps). A Broken chestplate stops gliding (small decision).
@@ -83,7 +82,6 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 | Ground Slam | Damage per block fallen, no maximum height | 1, 1.5, 2, 2.5, 3 HP | none |
 | Dive Bomb, Ground Slam | Radius | 3, 4, 5, 6, 7, then stays at 8 (lag) | |
 | Wall Climb | Climb time, about 4 blocks per second, back on landing | 1, 1.5, 2, 2.5, 3 s | none |
-| Ice Skater | Top speed, reached after 3 s of sprint | +15, 30, 45, 60, 75% | none |
 | Moon Jump | Gravity | -10, -20, -30, -40, -50% | 9 |
 | Auto-step | Step height | 1, 1.5, 2 | 3 |
 | Double Jump | Extra jumps | 1, 2, 3, 4, 5 | none |
@@ -148,7 +146,7 @@ Base sizes are for the Common Tier; the Tier multiplies them. Only distance that
 - They only give Milestone Caches: Agility has no recipe to unlock. **Built.**
 
 ## Textures needed (Claude Design first)
-- **Done (2026-12-22):** logos of the 10 new Runes, see `../art-direction.md`, "Agility Runes" (Dash, Auto-step, Charged Jump, Ice Skater, Moon Jump, Ground Slam, Wall Climb, Take-off, Dive Bomb, Elytra).
+- **Done (2026-12-22):** logos of the 9 new Runes, see `../art-direction.md`, "Agility Runes" (Dash, Auto-step, Charged Jump, Moon Jump, Ground Slam, Wall Climb, Take-off, Dive Bomb, Elytra).
 - Icarus: icon, worn chestplate and wings. The wings shown by the Elytra Rune on any chestplate.
 - The Agility Job icon already exists.
 
