@@ -44,7 +44,7 @@ How it works (small decisions; numbers in `config/fishing.yml`, code `gameplay.f
 - **Spot Runes** (rod in the main hand): see `fishing/spot-runes.md`.
 - Look: a ring of dust on the water, wakes and splashes. Aqua in the Oceans family, green with glow in caves.
 - Chum follows the size, depth and place rules, but may bring a spot back where one just was, without waiting.
-- The Nether family comes with lava fishing.
+- Nether spots are in lava, with their own look. Who can fish there, the lava bobber and its loot: `fishing/lava-fishing.md`.
 
 ## Loot (Q6, Q12)
 Rough odds per catch (starting values):

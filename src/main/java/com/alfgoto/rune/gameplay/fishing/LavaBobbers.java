@@ -1,0 +1,347 @@
+package com.alfgoto.rune.gameplay.fishing;
+
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.BiConsumer;
+import java.util.function.Predicate;
+import java.util.random.RandomGenerator;
+import net.kyori.adventure.util.TriState;
+import org.bukkit.Location;
+import org.bukkit.Material;
+import org.bukkit.block.Block;
+import org.bukkit.block.BlockFace;
+import org.bukkit.entity.ExperienceOrb;
+import org.bukkit.entity.FishHook;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.ItemDisplay;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.PlayerDeathEvent;
+import org.bukkit.event.player.PlayerFishEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.util.Vector;
+
+/**
+ * Bobbers in lava ({@code docs/jobs/fishing/lava-fishing.md}). Vanilla only floats and bites in water, so:
+ *
+ * <ul>
+ *   <li>Without the effect, a bobber that reaches lava burns up.
+ *   <li>With it, the bobber <b>rides an empty item display</b> on the surface. A passenger does not move by itself,
+ *       on the server and the client alike: no jitter.
+ *   <li>The bite is timed here, with the hook's own wait and lure times, and the usual {@link PlayerFishEvent}s are
+ *       fired, so the spot rule, loot, XP and Quests work as in water.
+ * </ul>
+ *
+ * <p>Only the rod in the main hand counts. A player has one bobber at most. {@link #beat} runs every tick.
+ */
+final class LavaBobbers implements Listener {
+
+    /** The wake is drawn every this many ticks. */
+    private static final int WAKE_TICKS = 2;
+
+    /** How far a sunk bobber is lifted to find the surface. */
+    private static final int MAX_CLIMB = 32;
+
+    /** How far the wake starts per tick of swimming left, in blocks. */
+    private static final double WAKE_SPEED = 0.1;
+
+    private enum Phase {
+        WAITING,
+        LURING,
+        BITING
+    }
+
+    private static final class Line {
+        final Player player;
+        final FishHook hook;
+        final EquipmentSlot hand;
+        final int slot;
+        /** Null until the bobber floats on lava. */
+        ItemDisplay support;
+
+        Location surface;
+        Phase phase = Phase.WAITING;
+        int ticks;
+        double wakeAngle;
+
+        Line(Player player, FishHook hook, EquipmentSlot hand, int slot) {
+            this.player = player;
+            this.hook = hook;
+            this.hand = hand;
+            this.slot = slot;
+        }
+    }
+
+    private final LavaSettings settings;
+    private final Predicate<Player> canFishInLava;
+    private final BiConsumer<Long, Runnable> later;
+    private final BiConsumer<Player, EquipmentSlot> wear;
+    private final RandomGenerator random;
+    private final Map<UUID, Line> lines = new HashMap<>();
+
+    /** {@code later} runs a task after a number of ticks; {@code wear} damages the rod in a hand by 1. */
+    LavaBobbers(
+            LavaSettings settings,
+            Predicate<Player> canFishInLava,
+            BiConsumer<Long, Runnable> later,
+            BiConsumer<Player, EquipmentSlot> wear,
+            RandomGenerator random) {
+        this.settings = settings;
+        this.canFishInLava = canFishInLava;
+        this.later = later;
+        this.wear = wear;
+        this.random = random;
+    }
+
+    // MONITOR: nobody cancels the cast or the reel after this.
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onFish(PlayerFishEvent event) {
+        Player player = event.getPlayer();
+        switch (event.getState()) {
+            case FISHING -> {
+                forget(player);
+                EquipmentSlot hand = event.getHand() == null ? EquipmentSlot.HAND : event.getHand();
+                lines.put(
+                        player.getUniqueId(),
+                        new Line(player, event.getHook(), hand, player.getInventory().getHeldItemSlot()));
+            }
+            case REEL_IN, IN_GROUND -> reel(event);
+            default -> {
+                // Bites and catches need nothing here.
+            }
+        }
+    }
+
+    @EventHandler
+    public void onQuit(PlayerQuitEvent event) {
+        cut(event.getPlayer());
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onDeath(PlayerDeathEvent event) {
+        cut(event.getEntity());
+    }
+
+    /** One tick of this player's bobber. */
+    void beat(Player player) {
+        Line line = lines.get(player.getUniqueId());
+        if (line == null) {
+            return;
+        }
+        // Vanilla already dropped the bobber (no rod left in hand, too far).
+        if (!line.hook.isValid()) {
+            forget(player);
+        } else if (player.isDead() || !player.getWorld().equals(line.hook.getWorld())) {
+            cut(player);
+        } else if (line.support == null) {
+            // A bobber stuck on a mob (a strider) follows it: neither floated nor burnt.
+            if (line.hook.getHookedEntity() == null && isLava(line.hook.getLocation().getBlock())) {
+                if (mayFloat(line)) {
+                    afloat(line);
+                } else {
+                    burn(line);
+                }
+            }
+        } else if (player.getInventory().getHeldItemSlot() != line.slot) {
+            cut(player);
+        } else if (!mayFloat(line)) {
+            burn(line);
+        } else if (line.hook.getHookedEntity() != null
+                || !line.support.isValid()
+                || !isLava(line.surface.getBlock())) {
+            sink(line);
+        } else {
+            swim(line);
+        }
+    }
+
+    /** Removes every bobber that floats (the plugin stops). */
+    void clear() {
+        List.copyOf(lines.values()).forEach(line -> {
+            if (line.support != null) {
+                cut(line.player);
+            }
+        });
+        lines.clear();
+    }
+
+    private boolean mayFloat(Line line) {
+        return line.hand == EquipmentSlot.HAND && canFishInLava.test(line.player);
+    }
+
+    private void afloat(Line line) {
+        Block block = line.hook.getLocation().getBlock();
+        for (int i = 0; i < MAX_CLIMB && isLava(block.getRelative(BlockFace.UP)); i++) {
+            block = block.getRelative(BlockFace.UP);
+        }
+        Location at = line.hook.getLocation();
+        line.surface = new Location(at.getWorld(), at.getX(), block.getY() + settings.floatHeight(), at.getZ());
+        line.support = at.getWorld().spawn(line.surface, ItemDisplay.class, display -> display.setPersistent(false));
+        line.hook.setVelocity(new Vector());
+        line.hook.setFireTicks(0);
+        line.hook.setVisualFire(TriState.FALSE);
+        line.support.addPassenger(line.hook);
+        waitForFish(line);
+    }
+
+    /** The bobber no longer floats: back to vanilla physics. */
+    private void sink(Line line) {
+        line.support.remove();
+        line.support = null;
+    }
+
+    private void burn(Line line) {
+        EffectUsedEvent.fire(line.player, "lava_bobber_burn", line.hook.getLocation(), List.of(), 0);
+        cut(line.player);
+    }
+
+    /** Removes the bobber itself. */
+    private void cut(Player player) {
+        Line line = lines.get(player.getUniqueId());
+        if (line != null) {
+            forget(player);
+            line.hook.remove();
+        }
+    }
+
+    /** Stops following the bobber and removes what holds it. */
+    private void forget(Player player) {
+        Line line = lines.remove(player.getUniqueId());
+        if (line != null && line.support != null) {
+            line.support.remove();
+        }
+    }
+
+    private void waitForFish(Line line) {
+        line.phase = Phase.WAITING;
+        line.ticks = between(line.hook.getMinWaitTime(), line.hook.getMaxWaitTime());
+    }
+
+    private void swim(Line line) {
+        line.ticks--;
+        switch (line.phase) {
+            case WAITING -> {
+                if (line.ticks > 0) {
+                    return;
+                }
+                // Cancelled outside a Fishing Spot.
+                if (fire(line, PlayerFishEvent.State.LURED)) {
+                    line.phase = Phase.LURING;
+                    line.ticks = between(line.hook.getMinLureTime(), line.hook.getMaxLureTime());
+                    line.wakeAngle = random.nextDouble() * 2 * Math.PI;
+                } else {
+                    waitForFish(line);
+                }
+            }
+            case LURING -> {
+                if (line.ticks <= 0) {
+                    bite(line);
+                } else if (line.ticks % WAKE_TICKS == 0) {
+                    double distance = line.ticks * WAKE_SPEED;
+                    Location wake = line.surface
+                            .clone()
+                            .add(Math.cos(line.wakeAngle) * distance, 0, Math.sin(line.wakeAngle) * distance);
+                    EffectUsedEvent.fire(line.player, "lava_bobber_wake", wake, List.of(), 0);
+                }
+            }
+            case BITING -> {
+                if (line.ticks <= 0) {
+                    fire(line, PlayerFishEvent.State.FAILED_ATTEMPT);
+                    moveTo(line, line.surface);
+                    waitForFish(line);
+                }
+            }
+        }
+    }
+
+    private void bite(Line line) {
+        if (!fire(line, PlayerFishEvent.State.BITE)) {
+            waitForFish(line);
+            return;
+        }
+        line.phase = Phase.BITING;
+        line.ticks = between(settings.biteMinTicks(), settings.biteMaxTicks());
+        EffectUsedEvent.fire(line.player, "lava_bobber_bite", line.surface, List.of(), 0);
+        moveTo(line, line.surface.clone().subtract(0, settings.biteDip(), 0));
+    }
+
+    private static void moveTo(Line line, Location to) {
+        // Paper keeps the passengers on a teleport.
+        line.support.teleport(to);
+    }
+
+    /** False when a listener cancelled it. */
+    private static boolean fire(Line line, PlayerFishEvent.State state) {
+        return new PlayerFishEvent(line.player, null, line.hook, line.hand, state).callEvent();
+    }
+
+    /** The player reels in: vanilla sees no bite, so a catch is given here. */
+    private void reel(PlayerFishEvent event) {
+        Line line = lines.get(event.getPlayer().getUniqueId());
+        if (line == null || !line.hook.equals(event.getHook())) {
+            return;
+        }
+        if (line.support != null && line.phase == Phase.BITING) {
+            land(line, event.getState() == PlayerFishEvent.State.REEL_IN);
+        }
+        forget(line.player);
+    }
+
+    /**
+     * The catch flies to the player and cannot burn. {@code wearRod}: damage the rod by 1, as vanilla does for a
+     * catch (a bobber on the ground already costs the rod more).
+     */
+    private void land(Line line, boolean wearRod) {
+        Player player = line.player;
+        Location from = line.surface.clone();
+        // The stack is a stand-in: the loot listener swaps it, like the vanilla catch.
+        Item item = from.getWorld().dropItem(from, new ItemStack(Material.COD), dropped -> {
+            dropped.setInvulnerable(true);
+            dropped.setVisualFire(TriState.FALSE);
+            dropped.setPickupDelay(0);
+        });
+        PlayerFishEvent caught =
+                new PlayerFishEvent(player, item, line.hook, line.hand, PlayerFishEvent.State.CAUGHT_FISH);
+        caught.setExpToDrop(1 + random.nextInt(6));
+        if (!caught.callEvent()) {
+            item.remove();
+            return;
+        }
+        // The vanilla arc from the bobber to the player.
+        Vector to = player.getLocation().toVector().subtract(from.toVector());
+        item.setVelocity(new Vector(
+                to.getX() * 0.1, to.getY() * 0.1 + Math.sqrt(to.length()) * 0.08, to.getZ() * 0.1));
+        // It may hit a ledge and fall back into the lava: bring it to the player.
+        later.accept((long) settings.itemRescueTicks(), () -> {
+            if (item.isValid() && player.isOnline() && !player.isDead()) {
+                item.teleport(player.getLocation());
+            }
+        });
+        int experience = caught.getExpToDrop();
+        if (experience > 0) {
+            player.getWorld()
+                    .spawn(
+                            player.getLocation().add(0, 0.5, 0),
+                            ExperienceOrb.class,
+                            orb -> orb.setExperience(experience));
+        }
+        if (wearRod) {
+            wear.accept(player, line.hand);
+        }
+    }
+
+    private int between(int min, int max) {
+        return min + random.nextInt(Math.max(0, max - min) + 1);
+    }
+
+    private static boolean isLava(Block block) {
+        return block.getType() == Material.LAVA;
+    }
+}

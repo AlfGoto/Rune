@@ -1,0 +1,31 @@
+# Lava fishing: build decisions
+
+The rules are in `../fishing.md`, "Fishing Spots" and "Runes". Numbers: `config/lava_fishing.yml`. Code: `gameplay.fishing.LavaBobbers`. Small decisions, can be tuned.
+
+## Nether spots
+- Same rules as any spot (3x3, 2 deep, air above), in lava, in the five Nether biomes. No sky needed.
+- Lava anywhere else never gets a spot.
+- Look: a ring of blue soul flames (easy to see on lava), lava pops and smoke. Code: `visuals.feedback.LavaFishingLook`.
+
+## Who can fish in lava
+- The rod in the **main hand** must give the effect `lava_fishing`: the Lava Fishing Rune (Epic, Max Rank 1). The Magma rods bind the same effect.
+- Without it, the bobber **burns** (smoke and a hiss) as soon as it touches lava.
+- Losing the effect while the bobber floats (Rune removed) also burns it.
+
+## The bobber
+Vanilla bobbers only float and bite in water. The cheapest way that looks right:
+
+1. The bobber **rides an empty item display** on the lava surface. A passenger does not move by itself, so there is no sinking and no jitter, also on the player's screen. No resource pack, no packets.
+2. The bite is timed by the plugin, with the bobber's own wait and lure times (so faster-bite effects work in lava too).
+3. The plugin fires the vanilla fishing events (lured, bite, missed, caught). The spot rule, loot, XP and Quests need nothing special.
+
+- A bite: the bobber dips, with a splash and a lava pop. It can be caught for 1 to 2 s, like in vanilla.
+- A catch costs the rod 1 durability and gives 1 to 6 vanilla XP, like in vanilla.
+- The bobber is removed when the player leaves, dies, changes hotbar slot, or goes too far.
+
+## The catch
+- The item flies to the player and **cannot burn** (invulnerable, no flames).
+- If it has not arrived after 1.5 s (it hit a ledge), it is brought to the player.
+
+## Loot
+- The shared table, **without the fish share** until the Nether fish exist: it goes to the other kinds.

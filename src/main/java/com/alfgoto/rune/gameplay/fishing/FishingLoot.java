@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.ToDoubleFunction;
 import java.util.random.RandomGenerator;
@@ -68,12 +69,17 @@ public final class FishingLoot {
 
     /** One catch. It gives nothing: empty only when no entry at all is available. */
     public Optional<Drop> roll(UUID player, double luck, RandomGenerator random) {
+        return roll(player, luck, random, Set.of());
+    }
+
+    /** One catch with nothing of the {@code skipped} kinds: their share goes to the other kinds. */
+    public Optional<Drop> roll(UUID player, double luck, RandomGenerator random, Set<Kind> skipped) {
         RollContext context = RollContext.of(player, Rarity.COMMON).withLuck(luck);
         LootTable.Builder kinds = LootTable.builder("fishing");
         boolean empty = true;
         for (Kind kind : Kind.values()) {
             double weight = odds.getOrDefault(kind, 0.0);
-            if (weight > 0 && entries.containsKey(kind)) {
+            if (weight > 0 && entries.containsKey(kind) && !skipped.contains(kind)) {
                 // Every kind is "Common" in this table, so luck never changes the share of a kind.
                 kinds.add(new KindReward(table(kind)), weight, Rarity.COMMON);
                 empty = false;
