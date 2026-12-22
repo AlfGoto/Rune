@@ -80,6 +80,7 @@ class CatchXpTest {
         PlaceRegistry places = new PlaceRegistry();
         CorePlaces.registerAll(places);
         spots = new FishingSpots(places, SPOTS, w -> water, server::getOnlinePlayers, () -> now, new Random(1));
+        player.getInventory().setItemInMainHand(new ItemStack(Material.FISHING_ROD));
         spots.beat(player);
         progress = new JobProgress(new MemoryStorage(), new LevelCurve(1000, 1.3), new LevelCurve(1000, 1.3));
         JobRegistry jobs = new JobRegistry();

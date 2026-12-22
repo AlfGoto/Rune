@@ -33,6 +33,7 @@ Build map: #916 (what is built and what is left is there, never in this doc). De
 
 How it works (small decisions; numbers in `config/fishing.yml`, code `gameplay.fishing`):
 - **A player has 3 spots at the same time** within 32 blocks, 3 to 24 blocks away (Alfred, 2026-12-22, after a playtest: there were not enough). Players close to each other share them.
+- **New spots only appear around a player who holds a fishing rod** (Alfred, 2026-12-22). Details: `fishing/fishing-spots.md`.
 - **Spots never appear or disappear at the same time** (Alfred, 2026-12-22). On arrival the first appears at once, then the others one by one. Details: `fishing/fishing-spots.md`.
 - A spot lives 2 to 4 min (Alfred, 2026-12-22: 2 times longer than before). Its place is filled again 10 s later or more. The other free places do not wait for it.
 - No new spot where one just was, for 1 min.

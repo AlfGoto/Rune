@@ -16,10 +16,12 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.PlayerInventory;
 
 /**
  * The Fishing Spots of the server ({@code docs/jobs/fishing.md}). Spots are shared, exist only near players and never
- * load a chunk. Everything runs from {@link #beat}, called for each online player on the same tick.
+ * load a chunk. New ones only appear around a player holding a fishing rod. Everything runs from {@link #beat}, called
+ * for each online player on the same tick.
  *
  * <p>Two spots a same player could see never start or end at the same moment: a new one waits for a quiet moment,
  * and its end is kept apart from the other ends.
@@ -134,8 +136,8 @@ public final class FishingSpots {
     }
 
     /**
-     * One beat for one player: ends old spots, adds one near them if a place is free, draws the ones near them.
-     * Spots appear one by one: the first at once, then one every few seconds.
+     * One beat for one player: ends old spots, draws the ones near them and, if they hold a fishing rod, adds one near
+     * them when a place is free. Spots appear one by one: the first at once, then one every few seconds.
      */
     void beat(Player player) {
         long now = clock.getAsLong();
@@ -151,10 +153,21 @@ public final class FishingSpots {
                 draw(player, spot, now);
             }
         }
+        // Without a rod: no new spot and no water search.
+        if (!holdsRod(player)) {
+            return;
+        }
         long wanted = wanted(at, player);
         if (takenPlaces(at, now) < wanted) {
             spawnNear(player, now, stagger(wanted));
         }
+    }
+
+    /** Any fishing rod, vanilla or Rune, in either hand. */
+    private static boolean holdsRod(Player player) {
+        PlayerInventory inventory = player.getInventory();
+        return inventory.getItemInMainHand().getType() == Material.FISHING_ROD
+                || inventory.getItemInOffHand().getType() == Material.FISHING_ROD;
     }
 
     /** How many spots there should be around this location. */

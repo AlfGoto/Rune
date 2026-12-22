@@ -17,10 +17,12 @@ import java.util.Map;
 import java.util.Random;
 import java.util.UUID;
 import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerFishEvent;
+import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -71,7 +73,17 @@ class FishingSpotsTest {
     private PlayerMock join(double x, double z) {
         PlayerMock joined = server.addPlayer();
         joined.teleport(new Location(world, x, SEA + 1, z));
+        joined.getInventory().setItemInMainHand(rod());
         return joined;
+    }
+
+    private static ItemStack rod() {
+        return new ItemStack(Material.FISHING_ROD);
+    }
+
+    private static void putAway(PlayerMock angler) {
+        angler.getInventory().setItemInMainHand(null);
+        angler.getInventory().setItemInOffHand(null);
     }
 
     private void sea() {
@@ -106,6 +118,55 @@ class FishingSpotsTest {
     void noSpotWithoutWater() {
         run(10);
         assertTrue(spots.living().isEmpty());
+    }
+
+    @Test
+    void noRodMeansNoSpotAndNoWaterSearch() {
+        sea();
+        putAway(player);
+        run(10);
+        assertTrue(spots.living().isEmpty());
+        assertEquals(0, water.blockReads);
+    }
+
+    @Test
+    void aRodInTheOffHandCountsToo() {
+        sea();
+        putAway(player);
+        player.getInventory().setItemInOffHand(rod());
+        run(1);
+        only();
+    }
+
+    @Test
+    void puttingTheRodAwayKeepsTheSpotsAndStartsNoNewOne() {
+        sea();
+        useShippedNumbers();
+        run(1);
+        FishingSpot spot = only();
+        long endsAt = spot.endsAt();
+        putAway(player);
+        run(60);
+        assertEquals(spot, only());
+        assertEquals(endsAt, spot.endsAt());
+        run(200);
+        assertTrue(spots.living().isEmpty());
+        player.getInventory().setItemInMainHand(rod());
+        run(1);
+        only();
+    }
+
+    @Test
+    void aPlayerWithoutARodKeepsAFriendsSpotAlive() {
+        sea();
+        PlayerMock friend = join(3, 3);
+        putAway(friend);
+        run(1);
+        FishingSpot spot = only();
+        player.teleport(new Location(world, 500, SEA + 1, 500));
+        putAway(player);
+        run(20);
+        assertEquals(spot, only());
     }
 
     @Test
