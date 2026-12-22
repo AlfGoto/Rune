@@ -272,13 +272,13 @@ class FishingSpotsTest {
         neverTogether(3 * 20);
     }
 
-    /** Ten minutes beat by beat: any two starts or ends are at least {@code gap} ticks apart. */
+    /** Twenty minutes beat by beat: any two starts or ends are at least {@code gap} ticks apart. */
     private void neverTogether(long gap) {
         List<FishingSpot> before = List.of();
         long last = now - gap;
         long starts = 0;
         long ends = 0;
-        for (int beat = 0; beat < 1200; beat++) {
+        for (int beat = 0; beat < 2400; beat++) {
             now += 10;
             server.getOnlinePlayers().forEach(p -> spots.beat(p));
             List<FishingSpot> living = spots.living();
