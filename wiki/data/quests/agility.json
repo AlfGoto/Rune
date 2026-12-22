@@ -1,0 +1,198 @@
+{
+  "job": "agility",
+  "name": "Agility",
+  "questMinJobLevel": 1,
+  "questTypes": [
+    {
+      "baseSize": 1000,
+      "id": "agility_run",
+      "name": "Run",
+      "objective": [
+        {
+          "target": 1000,
+          "tier": "common"
+        },
+        {
+          "target": 1500,
+          "tier": "uncommon"
+        },
+        {
+          "target": 2000,
+          "tier": "rare"
+        },
+        {
+          "target": 3000,
+          "tier": "epic"
+        },
+        {
+          "target": 5000,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 200,
+      "id": "agility_swim",
+      "name": "Swim",
+      "objective": [
+        {
+          "target": 200,
+          "tier": "common"
+        },
+        {
+          "target": 300,
+          "tier": "uncommon"
+        },
+        {
+          "target": 400,
+          "tier": "rare"
+        },
+        {
+          "target": 600,
+          "tier": "epic"
+        },
+        {
+          "target": 1000,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 800,
+      "id": "agility_boat",
+      "name": "Boat",
+      "objective": [
+        {
+          "target": 800,
+          "tier": "common"
+        },
+        {
+          "target": 1200,
+          "tier": "uncommon"
+        },
+        {
+          "target": 1600,
+          "tier": "rare"
+        },
+        {
+          "target": 2400,
+          "tier": "epic"
+        },
+        {
+          "target": 4000,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 100,
+      "id": "agility_climb",
+      "name": "Climb",
+      "objective": [
+        {
+          "target": 100,
+          "tier": "common"
+        },
+        {
+          "target": 150,
+          "tier": "uncommon"
+        },
+        {
+          "target": 200,
+          "tier": "rare"
+        },
+        {
+          "target": 300,
+          "tier": "epic"
+        },
+        {
+          "target": 500,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 1500,
+      "id": "agility_glide",
+      "name": "Glide",
+      "objective": [
+        {
+          "target": 1500,
+          "tier": "common"
+        },
+        {
+          "target": 2250,
+          "tier": "uncommon"
+        },
+        {
+          "target": 3000,
+          "tier": "rare"
+        },
+        {
+          "target": 4500,
+          "tier": "epic"
+        },
+        {
+          "target": 7500,
+          "tier": "legendary"
+        }
+      ]
+    }
+  ],
+  "rerollTokens": {
+    "earnedPerWorldDay": 1,
+    "maxTokens": 3
+  },
+  "tiers": [
+    {
+      "minJobLevel": 1,
+      "multiplier": 1,
+      "name": "Common",
+      "rewardAccountXp": 25,
+      "rewardJobXp": 50,
+      "tier": "common",
+      "weightBase": 100,
+      "weightPerJobLevel": -1.2
+    },
+    {
+      "minJobLevel": 1,
+      "multiplier": 1.5,
+      "name": "Uncommon",
+      "rewardAccountXp": 40,
+      "rewardJobXp": 75,
+      "tier": "uncommon",
+      "weightBase": 60,
+      "weightPerJobLevel": 0
+    },
+    {
+      "minJobLevel": 1,
+      "multiplier": 2,
+      "name": "Rare",
+      "rewardAccountXp": 50,
+      "rewardJobXp": 100,
+      "tier": "rare",
+      "weightBase": 30,
+      "weightPerJobLevel": 0.6
+    },
+    {
+      "minJobLevel": 15,
+      "multiplier": 3,
+      "name": "Epic",
+      "rewardAccountXp": 75,
+      "rewardJobXp": 150,
+      "tier": "epic",
+      "weightBase": 10,
+      "weightPerJobLevel": 0.5
+    },
+    {
+      "minJobLevel": 25,
+      "multiplier": 5,
+      "name": "Legendary",
+      "rewardAccountXp": 125,
+      "rewardJobXp": 250,
+      "tier": "legendary",
+      "weightBase": 5,
+      "weightPerJobLevel": 0.2
+    }
+  ]
+}
