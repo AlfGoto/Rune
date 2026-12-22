@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "rune:verdant_uncommon"
+      }
+    ],
+    "wings": [
+      {
+        "texture": "rune:elytra_rune"
+      }
+    ]
+  }
+}
