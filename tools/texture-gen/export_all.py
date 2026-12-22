@@ -12,7 +12,7 @@ and appends any missing line to src/main/resources/pack/files.txt.
     python3 tools/texture-gen/export_all.py blueprints   # only the Blueprints (v3/blueprints.py)
     python3 tools/texture-gen/export_all.py blocks       # only the Custom Blocks (v3/blocks.py)
     python3 tools/texture-gen/export_all.py armor        # only the armor lines (v3/bulwark.py, gale.py, storm.py, verdant.py)
-    python3 tools/texture-gen/export_all.py weapons      # only the swords and bows (v3/weapons.py) and the Runes (v3/runes.py)
+    python3 tools/texture-gen/export_all.py weapons      # only the swords, daggers, bows (v3/weapons.py, blades_polish.py), crossbows (v3/crossbows.py) and the Runes (v3/runes.py)
     python3 tools/texture-gen/export_all.py wands        # only the wands (v3/wands.py, no vanilla assets needed)
     python3 tools/texture-gen/export_all.py fishing      # only Fishing: fish, Finds, rods, Fishing Runes, Job icons
 """
@@ -26,11 +26,11 @@ import bulwark, gale, storm, verdant  # noqa: E402  (v3 armor lines, need no van
 import wands  # noqa: E402  (v3 wands, need no vanilla assets)
 import fish, fishing_items, rods, rods_other, rods_top  # noqa: E402  (v3 Fishing items, need no vanilla assets)
 if sys.argv[1:] == ['weapons']:
-    import weapons, runes, caches  # noqa: E402  (v3, vanilla 26.1 item textures as templates)
+    import weapons, blades_polish, crossbows, runes, caches  # noqa: E402  (v3, vanilla 26.1 item textures as templates)
 elif sys.argv[1:] == ['fishing']:
     import runes, icons  # noqa: E402  (v3, the Rune palettes read vanilla textures)
 elif sys.argv[1:] not in (['blueprints'], ['blocks'], ['armor'], ['wands']):
-    import weapons  # noqa: E402  (v3 swords and bows)
+    import weapons, blades_polish, crossbows  # noqa: E402  (v3 swords, daggers, bows and crossbows)
     import gui  # noqa: E402  (v2 kit/pix: menus)
     import tools, components, finds, items, runes, caches, icons, menus, relic_animations, god_emperor  # noqa: E402  (v3)
 
@@ -234,12 +234,13 @@ def block_files():
 
 
 def weapon_files():
-    """Combat & Archery weapons (v3 weapons.py, docs/jobs/combat-archery.md). Swords: one handheld item.
+    """Combat & Archery weapons (docs/jobs/combat-archery.md). Swords and daggers (v3 weapons.py, then
+    blades_polish.py): one handheld item; a Relic's PNG is a 6-frame strip, its .mcmeta is already in the pack.
     Bows: 4 textures (idle + pulling_0..2) and an item definition that follows the draw like the vanilla bow."""
     out = []
     tex = weapons.build_all()
-    for spec in weapons.SWORDS:
-        out += item_files(spec[0], tex[spec[0]].im, 'minecraft:item/handheld')
+    for key, img in blades_polish.build().items():
+        out += item_files(key, img, 'minecraft:item/handheld')
     for spec in weapons.BOWS:
         key = spec[0]
         for f in weapons.BOW_FRAMES:
@@ -258,6 +259,31 @@ def weapon_files():
                         "entries": [{"threshold": 0.65, "model": m('_pulling_1')},
                                     {"threshold": 0.9, "model": m('_pulling_2')}]}}})
         out.append('assets/rune/items/%s.json' % key)
+    return out + crossbow_files()
+
+
+def crossbow_files():
+    """Crossbows (v3 crossbows.py): 6 textures each and the vanilla crossbow item definition (loaded arrow, loaded
+    firework, else idle / 3 pull steps). The hidden test_crossbow shows the Iron Crossbow."""
+    out = []
+    for name, p in crossbows.build().items():
+        p.im.save(os.path.join(PACK, 'textures', 'item', name + '.png'))
+        write_json(os.path.join(PACK, 'models', 'item', name + '.json'),
+                   {"parent": "minecraft:item/crossbow", "textures": {"layer0": "rune:item/" + name}})
+        out += ['assets/rune/models/item/%s.json' % name, 'assets/rune/textures/item/%s.png' % name]
+    for item_id, look in [(k, k) for k in crossbows.XBOWS] + [('test_crossbow', 'iron_crossbow')]:
+        def m(suffix):
+            return {"type": "minecraft:model", "model": "rune:item/" + look + suffix}
+        write_json(os.path.join(PACK, 'items', item_id + '.json'), {"model": {
+            "type": "minecraft:select", "property": "minecraft:charge_type",
+            "cases": [{"when": "arrow", "model": m('_arrow')}, {"when": "rocket", "model": m('_firework')}],
+            "fallback": {
+                "type": "minecraft:condition", "property": "minecraft:using_item", "on_false": m(''),
+                "on_true": {"type": "minecraft:range_dispatch", "property": "minecraft:crossbow/pull",
+                            "fallback": m('_pulling_0'),
+                            "entries": [{"threshold": 0.58, "model": m('_pulling_1')},
+                                        {"threshold": 1.0, "model": m('_pulling_2')}]}}}})
+        out.append('assets/rune/items/%s.json' % item_id)
     return out
 
 
@@ -345,7 +371,7 @@ def main():
         lines = armor_files()
         print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
         return
-    if sys.argv[1:] == ['weapons']:   # only the swords, bows and Runes
+    if sys.argv[1:] == ['weapons']:   # only the swords, daggers, bows, crossbows and Runes
         for d in ('textures/item', 'items', 'models/item'):
             os.makedirs(os.path.join(PACK, d), exist_ok=True)
         lines = weapon_files() + rune_files()

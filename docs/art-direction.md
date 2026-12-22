@@ -166,8 +166,30 @@ Generator `tools/texture-gen/v3/weapons.py`; list in `docs/jobs/combat-archery.m
 - **Bows**: 4 textures each (`bow`, `bow_pulling_0..2`). Limbs (stick shades), grip (`6b6b6b` / `969696`), string (`444444`), tips (the limb ends). The nocked arrow stays vanilla. Ladder: Common = flint tips, string grip · Uncommon = iron tips, leather grip · Rare = gold tips and grip + gem · Epic = dark limbs + a band of a second material, netherite tips · Legendary = gold tips and filigree. Options: `curl` (recurve tips), `long` (longer tips), `scope` (brass scope + Echo Lens), `string` colour.
 - **Wands** (`v3/wands.py`): one frame each (a wand fires a laser: no pull frames). Staff on the vanilla stick diagonal (3 px per row), crystal shard at the top right in the wand's laser colour. Ladder: Common = stick + blaze-rod collar, small quartz · Uncommon = spruce, leather wrap, iron collar · Rare = dark oak, gold setting with prongs + gem · Epic = obsidian, amethyst inlays, dark fork round the shard · Legendary = gold filigree spiral, gold star points, gem. Ghast Wand = blaze rod + ghast head holding a ghast tear; Sunfire (Fused) = blaze rod + gold, set ghast tear, fire feathers, flame shard.
 - **Daggers** (batch 2, #822): their own shape, not a short sword (like mod daggers: Spartan Weaponry, Minecraft Dungeons). A straight double-edged blade, one pixel wider than a sword's and about two thirds as long, with a bright central ridge and a long sharp point; a crossguard bar in a contrasting material; a grip half as long as the blade; a pommel. Ladder: Common = one-edged flint knife lashed to a stick with string, no guard · Uncommon = plain iron guard · Rare = thick gold guard + gem, wrapped grip, gold pommel · Epic = netherite guard with tips swept to the blade, soul-wrapped grip, a second material on the ridge.
+- **Polish of swords and daggers** (`v3/blades_polish.py`, 2026-12-22): stay close to the vanilla sword; a few pixels, never a new silhouette. **The outline always goes all the way round the tip** (without it the sword looks cut). One clean line down the middle of the blade, no dotted lines. Dark blades get a lit edge so they read in a grey slot.
+- **Crossbows** (`v3/crossbows.py`, 2026-12-22): the 6 vanilla frames recoloured by part (limbs, stock, butt, stirrup, string). Iron = iron limbs, spruce stock · Repeater = netherite limbs, gold tips and butt, redstone magazine, 3 bolts when loaded · Siege = netherite limbs, obsidian stock, crying obsidian string and tips. The nocked arrow and the firework stay vanilla.
 - **Combat Relics**: Wither Blade = black blade, purple wither line, wither skull guard with purple eyes, gold pommel · Warden's Fang = barbed deep-sculk dagger, soul-cyan ridge, Warden antennae on the guard tips, echo gem · Oblivion (Fused) = the Wither Blade with a purple and cyan line and the Warden antennae.
 - **Rune logos**: Damage (red-guard sword), Attack Speed (sword + speed lines), Smite (zombie head), Bane of Arthropods (spider), Blade Orbit (sword on a ring), Turret (bow on a tripod), Multishot (three arrows), Laser (pink-white beam), Arrow Rain (falling arrows over the area edge), Wither (bone skull, purple drips), Allay Squire / Marksman / Medic (Allay + sword / bow / Instant Health potion). Batch 2: Infinity (gold infinity loop over an arrow), Sword Arrow (sword flying like an arrow, fletching on the pommel), Homing (arrow curving into a red target), Flying Sword (figure standing on a big flat sword).
+
+## Agility Runes (2026-12-22)
+Ten logos, validated by Alfred on the Design canvas https://claude.ai/artifact/QhKXDt87RGyP7E6eWPsayC. Rule for them: **the logo shows what the Rune does** (a small player in blue doing it, when possible).
+
+| Rune | Rarity | Max Rank | Logo |
+|---|---|---|---|
+| Dash | Common | — | a player running, speed lines behind |
+| Auto-step | Uncommon | 3 | an arrow going up grass steps |
+| Charged Jump | Rare | — | a charge bar, a player going up |
+| Ice Skater | Uncommon | — | a red ice skate on ice |
+| Moon Jump | Rare | 9 | a player floating in a crescent moon |
+| Ground Slam | Rare | — | a big arrow cracking the ground |
+| Wall Climb | Epic | — | a player on a brick wall, arrows up |
+| Take-off | Common | — | a winged player, flames under the feet |
+| Dive Bomb | Epic | — | the same player, head down into an explosion |
+| Elytra | Legendary | 1 | the elytra wings |
+
+- Grids live in `tools/texture-gen/v3/runes.py` (`AGILITY`), with hand-picked colours. The player is brighter on the dark stones (Rare, Epic).
+- Runes with no Max Rank show XX above Rank 20, like the others.
+- Still to draw: Icarus and the wings of the Elytra Rune (`docs/jobs/agility.md`).
 
 ## Rune Cache and Rune Codex (2026-11-22)
 - **Rune Cache** `rune_cache_<rarity>`: a sealed coffer (`caches.py`). Body wood + metal bands + a seal in the **Rarity's name colour** (white, green, aqua, magenta, gold): Common oak + cobblestone · Uncommon spruce + copper · Rare dark oak + gold · Epic obsidian + crying obsidian · Legendary netherite + gold, same animated sparkles as the Legendary stone.
