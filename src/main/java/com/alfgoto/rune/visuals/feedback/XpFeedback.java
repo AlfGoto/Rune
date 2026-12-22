@@ -13,7 +13,9 @@ import net.kyori.adventure.title.Title;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
-/** Shows Job XP gains: action bar, level-up title and sound, Account Level-up message. */
+/**
+ * Shows Job XP gains: action bar (not for a Job with passive XP), level-up title and sound, Account Level-up message.
+ */
 public final class XpFeedback implements JobXpListener {
 
     private static final Key LEVEL_UP_SOUND = Key.key("minecraft", "entity.player.levelup");
@@ -26,9 +28,11 @@ public final class XpFeedback implements JobXpListener {
         }
         Component jobName = Component.translatable(gain.job().translationKey(), gain.job().fallbackName());
         String jobId = gain.job().id();
-        player.sendActionBar(Glyphs.withJobIcon(jobId, Component.translatable(
-                        "rune.feedback.xp_gain", "+%s %s XP", Component.text(format(gain.amount())), jobName)
-                .color(NamedTextColor.GREEN)));
+        if (!gain.job().passiveXp()) {
+            player.sendActionBar(Glyphs.withJobIcon(jobId, Component.translatable(
+                            "rune.feedback.xp_gain", "+%s %s XP", Component.text(format(gain.amount())), jobName)
+                    .color(NamedTextColor.GREEN)));
+        }
         if (gain.jobLeveledUp()) {
             player.showTitle(Title.title(
                     Component.translatable("rune.feedback.level_up.title", "Level up!")

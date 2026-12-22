@@ -8,11 +8,14 @@ import com.alfgoto.rune.gameplay.jobs.JobsModule;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 
-/** Registers Agility (docs/jobs/agility.md). Account Rate 0.5: a player also moves while doing every other Job. */
+/**
+ * Registers Agility (docs/jobs/agility.md). Account Rate 0.5: a player also moves while doing every other Job. Its XP
+ * is passive: no action bar line.
+ */
 @AutoService(RuneModule.class)
 public final class AgilityJobModule implements RuneModule {
 
-    public static final Job AGILITY = Job.builder("agility").accountRate(0.5).build();
+    public static final Job AGILITY = Job.builder("agility").accountRate(0.5).passiveXp().build();
 
     @Override
     public void enable(RuneContext ctx) {
