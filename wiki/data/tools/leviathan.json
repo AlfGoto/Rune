@@ -18,7 +18,7 @@
   "speed": 12,
   "toolType": "fishing_rod",
   "trait": {
-    "description": "15% per catch: Golden Spot for 60 s",
+    "description": "15%: Golden Spot 60 s, bites x2, better loot",
     "id": "leviathan",
     "name": "Leviathan"
   },
