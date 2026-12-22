@@ -1,5 +1,5 @@
 fishing:
-  # Fishing Spots (docs/jobs/fishing.md). A spot is 3x3 water, 2 deep, in an ocean or cave biome.
+  # Fishing Spots (docs/jobs/fishing.md). A spot is 3x3 water, 2 deep: in a cave biome, or anywhere in the Overworld under the open sky.
   spots:
     # Spots at the same time around a player (Frequent Spots adds more). Spots are shared: players close to each
     # other see the same ones.
@@ -23,6 +23,36 @@ fishing:
     rest-seconds: 60
     # A spot no player was near for this long is removed (seconds).
     unseen-seconds: 5
+    # Spots near each other never appear or end together. Seconds between two of them, random between min and max
+    # (with per-area spots). With more spots (Frequent Spots) the wait shrinks in proportion, never under the floor.
+    stagger-min-seconds: 3
+    stagger-max-seconds: 6
+    stagger-floor-seconds: 1
+  # Fishing XP for one catch in a Fishing Spot, by the Rarity of what was caught (docs/jobs/fishing.md, "Job XP").
+  # An item with no Rune Rarity (a vanilla item) is Common.
+  xp:
+    junk: 2
+    common: 8
+    uncommon: 14
+    rare: 24
+    epic: 40
+    legendary: 70
+  # Vanilla items that count as junk. An enchanted one (the fishing rod of vanilla treasure) does not.
+  junk-items:
+    - LILY_PAD
+    - BOWL
+    - LEATHER
+    - LEATHER_BOOTS
+    - ROTTEN_FLESH
+    - STICK
+    - STRING
+    - POTION
+    - BONE
+    - INK_SAC
+    - TRIPWIRE_HOOK
+    - BAMBOO
+    - COCOA_BEANS
+    - FISHING_ROD
 
 runes:
   # Fishing Spot Runes (docs/jobs/fishing.md, "Runes"), rod only, while it is in the main hand.

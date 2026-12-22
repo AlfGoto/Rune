@@ -3,7 +3,9 @@
     "fishing_rod"
   ],
   "id": "lasting_spots",
-  "jobs": [],
+  "jobs": [
+    "fishing"
+  ],
   "kind": "passive",
   "maxRank": 5,
   "name": "Lasting Spots",
@@ -41,6 +43,7 @@
   ],
   "rarity": "uncommon",
   "sources": {
+    "cacheJob": "fishing",
     "cacheRarity": "uncommon"
   }
 }

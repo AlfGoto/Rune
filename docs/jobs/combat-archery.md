@@ -288,7 +288,7 @@ Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos)
   - **Job:** the last hit decides. Hit by the player with a sword-like item (Rune sword, dagger, axe, or the vanilla wooden sword) → Combat. Hit by an arrow the player shot → Archery. Fists, tridents and other hits give nothing. Creative gives nothing.
   - **XP:** base XP of the mob type × (1 + 0.05 × Danger Level at the mob) × spawner × repeat. A mob type not in the config gives 0. Small slimes and magma cubes (size under 3) give 0 (their splits would be a farm).
   - **Spawner (small decision):** a mob from a spawner or a Trial Spawner gives **25%**. It is tagged on the mob when it spawns.
-  - **Repeat (small decision):** per player, kills within **8 blocks** in the last **60 s**. The first **4** are full, then each kill loses **15%**, down to **10%** (`KillFarmGuard`, memory only).
+  - **Repeat (small decision):** per player, kills within **8 blocks** in the last **60 s**. The first **4** are full, then each kill loses **15%**, down to **10%** (`RepeatGuard`, memory only).
   - **Extra mob types (small decision):** zombified piglin 4, magma cube 5, wither skeleton 8, ghast 8, plus passive animals cow, pig, sheep, chicken, rabbit at 0.5. Witch, blaze, pillager = 7; enderman, guardian, vindicator = 11.
   - **Fire kills:** a mob killed by a Fire Aspect fire counts for the weapon that lit it (see "Fire Aspect"). Other fires give nothing.
   - **Events:** a kill that gives XP fires `JobActionEvent.kill(…)` (with the kill spot and the weapon), so Rune Caches follow. The kill event also carries the mob type and a `fullXp` flag (false for spawner mobs and repeat kills), so Quests can read them.

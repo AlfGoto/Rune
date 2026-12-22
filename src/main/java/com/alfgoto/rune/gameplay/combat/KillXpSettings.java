@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.combat;
 
+import com.alfgoto.rune.gameplay.jobs.RepeatGuard;
 import java.util.EnumMap;
 import java.util.Map;
 import org.bukkit.configuration.ConfigurationSection;
@@ -31,6 +32,12 @@ public record KillXpSettings(
 
     public KillXpSettings {
         mobXp = Map.copyOf(mobXp);
+    }
+
+    /** The rules of the anti-farm for repeated kills. */
+    RepeatGuard.Rules repeatRules() {
+        return new RepeatGuard.Rules(
+                repeatRadius, repeatWindowSeconds, repeatFreeKills, repeatStep, repeatMinMultiplier);
     }
 
     /** Reads the {@code combat.kill-xp} section of the config. */

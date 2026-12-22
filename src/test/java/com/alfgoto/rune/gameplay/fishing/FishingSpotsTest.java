@@ -33,7 +33,7 @@ import org.mockbukkit.mockbukkit.world.WorldMock;
 class FishingSpotsTest {
 
     /** 60 s lifetime, 10 s gap, 180 s rest, 5 s unseen: fixed so the clock is easy to follow. */
-    private static final SpotSettings SETTINGS = new SpotSettings(1, 32, 4, 20, 8, 16, 16, 60, 60, 10, 180, 5);
+    private static final SpotSettings SETTINGS = new SpotSettings(1, 32, 4, 20, 8, 16, 16, 60, 60, 10, 180, 5, 3, 6, 1);
 
     private ServerMock server;
     private WorldMock world;
@@ -109,9 +109,27 @@ class FishingSpotsTest {
     }
 
     @Test
-    void noSpotInAnotherBiomeAndCaveSpotsInCaves() {
+    void aRiverHasSpots() {
+        aSmallSurfaceWaterHasASpot("minecraft:river");
+    }
+
+    @Test
+    void aPlainsLakeHasSpots() {
+        aSmallSurfaceWaterHasASpot("minecraft:plains");
+    }
+
+    private void aSmallSurfaceWaterHasASpot(String biome) {
+        water.biome = biome;
+        water.pool(4, 6, -1, 1, 2);
+        run(1);
+        assertEquals(SpotFamily.OCEAN, only().family());
+    }
+
+    @Test
+    void undergroundWaterOnlyHasSpotsInCaves() {
         sea();
-        water.biome = "minecraft:river";
+        water.biome = "minecraft:plains";
+        water.underground = true;
         run(10);
         assertTrue(spots.living().isEmpty());
         water.biome = "minecraft:lush_caves";
@@ -197,8 +215,10 @@ class FishingSpotsTest {
     void inOpenOceanAPlayerKeepsThreeSpots() {
         sea();
         useShippedNumbers();
-        run(2);
-        assertEquals(3, spots.living().size(), "no wait between the first ones");
+        run(1);
+        assertEquals(1, spots.living().size(), "the first one at once, not all of them");
+        run(12);
+        assertEquals(3, spots.living().size());
         keeps(3, 600);
     }
 
@@ -207,7 +227,9 @@ class FishingSpotsTest {
         sea();
         useShippedNumbers();
         spots.addExtraSpots(p -> 10);
-        run(7);
+        run(1);
+        assertEquals(1, spots.living().size());
+        run(19);
         assertEquals(13, spots.living().size());
         keeps(13, 600);
     }
@@ -217,16 +239,62 @@ class FishingSpotsTest {
         sea();
         useShippedNumbers();
         run(1);
-        assertEquals(2, spots.living().size());
-        FishingSpot first = spots.living().get(0);
+        FishingSpot first = only();
         water.cover(first.x(), first.z());
         run(1);
-        assertEquals(2, spots.living().size(), "the third place is filled at once");
-        assertFalse(spots.living().contains(first));
+        assertTrue(spots.living().isEmpty(), "nothing appears as one ends");
         run(8);
-        assertEquals(2, spots.living().size(), "the ended one waits");
-        run(3);
+        assertEquals(2, spots.living().size(), "the free places fill, the ended one waits");
+        run(10);
         assertEquals(3, spots.living().size());
+    }
+
+    @Test
+    void threeSpotsNeverStartOrEndTogether() {
+        sea();
+        useShippedNumbers();
+        neverTogether(3 * 20);
+    }
+
+    @Test
+    void thirteenSpotsNeverStartOrEndTogether() {
+        sea();
+        useShippedNumbers();
+        spots.addExtraSpots(p -> 10);
+        neverTogether(20);
+    }
+
+    @Test
+    void twoPlayersDoNotMakeSpotsStartTogether() {
+        sea();
+        useShippedNumbers();
+        join(20, 0);
+        neverTogether(3 * 20);
+    }
+
+    /** Ten minutes beat by beat: any two starts or ends are at least {@code gap} ticks apart. */
+    private void neverTogether(long gap) {
+        List<FishingSpot> before = List.of();
+        long last = now - gap;
+        long starts = 0;
+        long ends = 0;
+        for (int beat = 0; beat < 1200; beat++) {
+            now += 10;
+            server.getOnlinePlayers().forEach(p -> spots.beat(p));
+            List<FishingSpot> living = spots.living();
+            List<FishingSpot> old = before;
+            long born = living.stream().filter(spot -> !old.contains(spot)).count();
+            long gone = old.stream().filter(spot -> !living.contains(spot)).count();
+            if (born + gone > 0) {
+                assertEquals(1, born + gone, "together at tick " + now);
+                assertTrue(now - last >= gap, "only " + (now - last) + " ticks apart at tick " + now);
+                last = now;
+                starts += born;
+                ends += gone;
+            }
+            before = living;
+        }
+        assertTrue(starts > 10 && ends > 10, starts + " starts, " + ends + " ends");
     }
 
     @Test
@@ -234,7 +302,7 @@ class FishingSpotsTest {
         sea();
         PlayerMock friend = join(3, 3);
         spots.addExtraSpots(p -> p.equals(friend) ? 2 : 0);
-        run(5);
+        run(10);
         assertEquals(3, spots.living().size(), "the friend's Rune helps");
         spots.addExtraSpots(p -> p.equals(player) ? 2 : 0);
         run(5);
@@ -264,7 +332,7 @@ class FishingSpotsTest {
 
     /**
      * Every second: never more than {@code wanted} spots, no two on the same water, and a place is only empty for a
-     * short while after its spot disappeared.
+     * short while after its spot disappeared (the 10 s gap, plus the wait for a quiet moment).
      */
     private void keeps(int wanted, int seconds) {
         Map<FishingSpot, Integer> lastSeen = new HashMap<>();
@@ -280,7 +348,7 @@ class FishingSpotsTest {
                                 .count());
             }
             int at = second;
-            long justEnded = lastSeen.values().stream().filter(seen -> seen < at && at - seen <= 11).count();
+            long justEnded = lastSeen.values().stream().filter(seen -> seen < at && at - seen <= 18).count();
             assertTrue(living.size() <= wanted, "too many: " + living.size());
             assertTrue(living.size() + justEnded >= wanted, "lost spots at " + at + " s: " + living.size());
         }

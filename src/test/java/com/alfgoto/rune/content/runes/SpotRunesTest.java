@@ -3,10 +3,14 @@ package com.alfgoto.rune.content.runes;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.alfgoto.rune.RunePlugin;
+import com.alfgoto.rune.content.jobs.FishingJobModule;
 import com.alfgoto.rune.gameplay.fishing.FishingSpots;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import java.util.List;
+import java.util.Optional;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -26,7 +30,17 @@ class SpotRunesTest {
     void setUp() {
         server = MockBukkit.mock();
         plugin = MockBukkit.load(RunePlugin.class);
+        // MockBukkit SKIPS a test on what it lacks: it has no getVirtualHost for the pack join listener.
+        PlayerJoinEvent.getHandlerList().unregister(plugin);
         player = server.addPlayer();
+    }
+
+    @Test
+    void theyAreFishingRunes() {
+        RuneRegistry runes = plugin.context().get(RuneRegistry.class);
+        for (String id : List.of("frequent_spots", "lasting_spots")) {
+            assertEquals(Optional.of(FishingJobModule.FISHING), runes.find(id).orElseThrow().job(), id);
+        }
     }
 
     @AfterEach

@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.content.jobs.FishingJobModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
@@ -28,7 +29,12 @@ public final class SpotRunesModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class, EffectsModule.class, ActiveEffectsModule.class, FishingSpotsModule.class);
+        return Set.of(
+                RunesModule.class,
+                EffectsModule.class,
+                ActiveEffectsModule.class,
+                FishingSpotsModule.class,
+                FishingJobModule.class);
     }
 
     @Override
@@ -37,6 +43,7 @@ public final class SpotRunesModule implements RuneModule {
             RuneSpec.configured(ctx, id)
                     .rarity(Rarity.UNCOMMON)
                     .fits(Set.of(Fit.FISHING_ROD))
+                    .job(FishingJobModule.FISHING)
                     .register();
         }
         FishingSpots spots = ctx.get(FishingSpots.class);

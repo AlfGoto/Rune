@@ -4,11 +4,13 @@ import java.util.Set;
 import org.bukkit.Material;
 
 /**
- * A family of Fishing Spots: the Places (biomes) where it appears and the liquid it needs
- * ({@code docs/jobs/fishing.md}). The Nether family (lava) comes with lava fishing.
+ * A family of Fishing Spots: where it appears and the liquid it needs ({@code docs/jobs/fishing.md}). The Nether
+ * family (lava) comes with lava fishing.
  */
 public enum SpotFamily {
-    OCEAN("ocean", Material.WATER, Set.of("ocean")),
+    /** Any surface water of the Overworld: oceans, rivers, lakes. */
+    OCEAN("ocean", Material.WATER, Set.of()),
+    /** Water of the cave biomes, underground too. */
     CAVE("cave", Material.WATER, Set.of("lush_caves", "dripstone_caves", "deep_dark", "sulfur_caves"));
 
     private final String id;
@@ -30,7 +32,7 @@ public enum SpotFamily {
         return liquid;
     }
 
-    /** Ids of the biome Places of this family. */
+    /** Ids of the biome Places of this family. None for the surface family: it takes any biome. */
     public Set<String> places() {
         return places;
     }
