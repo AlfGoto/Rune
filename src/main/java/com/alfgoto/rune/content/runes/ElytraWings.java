@@ -33,7 +33,7 @@ final class ElytraWings implements ItemRedrawer {
         }
         if (loadout.total(stack, ID) > 0 && !BrokenToolListener.isBroken(stack.getItemMeta(), item)) {
             stack.setData(DataComponentTypes.GLIDER);
-        } else {
+        } else if (stack.hasData(DataComponentTypes.GLIDER)) {
             stack.resetData(DataComponentTypes.GLIDER);
         }
     }
