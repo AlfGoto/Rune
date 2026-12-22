@@ -1,6 +1,6 @@
 {
   "rune.item.frequent_spots": "Frequent Spots",
-  "rune.item.frequent_spots.desc": "While held: {value}% more Fishing Spots around you",
+  "rune.item.frequent_spots.desc": "While held: {value} more Fishing Spots around you at once",
   "rune.item.lasting_spots": "Lasting Spots",
   "rune.item.lasting_spots.desc": "While held: new Fishing Spots around you last {value}% longer"
 }

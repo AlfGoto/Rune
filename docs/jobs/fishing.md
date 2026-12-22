@@ -30,15 +30,16 @@
 - **Lava fishing** needs a Magma rod, or the Rune that gives the same effect to another rod.
 
 How it works (small decisions; numbers in `config/fishing.yml`, code `gameplay.fishing`):
-- A player with no spot within 32 blocks gets one, 3 to 14 blocks away. Players close to each other share it.
-- It lives 60 to 120 s. The next one appears 10 s later.
-- No new spot where one just was, for 3 min.
+- **A player has 3 spots at the same time** within 32 blocks, 3 to 24 blocks away (Alfred, 2026-12-22, after a playtest: there were not enough). Players close to each other share them.
+- On arrival they appear one every half second, with no wait.
+- A spot lives 60 to 120 s. Its place is filled again 10 s later. The other free places do not wait.
+- No new spot where one just was, for 1 min.
 - A spot nobody is near disappears after 5 s (`fishing.spots.unseen-seconds`). It never loads a chunk.
 - Water plants (kelp, seagrass) count as water. The surface needs air above it (no ice, no block).
 - Outside a spot: no fish comes, no wake, no bite.
 - If the spot disappears, a bite that already started can still be caught. A fish still swimming to the bobber turns back.
 - **Spot Runes** (#929, numbers in `config/fishing.yml`), rod in the main hand:
-  - Frequent Spots: the time from one new spot to the next is divided by the bonus, so a new one can appear before the last is gone. +100% = twice as many spots.
+  - Frequent Spots: more spots at the same time, +2 per Rank (5 spots at Rank 1, 13 at Rank 5).
   - Lasting Spots: only spots that appear while it counts stay longer (small decision).
   - The best value of the players within 32 blocks wins. It never adds up.
 - Look: a ring of dust on the water, wakes and splashes. Aqua in oceans, green with glow in caves.
@@ -154,7 +155,7 @@ Fit: fishing rod.
 | Rune | Effect | Rarity | Max Rank | Rank 1 → max (starting values) |
 |---|---|---|---|---|
 | Lure (vanilla name) | Fish bite faster | Common | 5 | wait time -10% → -50% (10% per Rank) |
-| Frequent Spots (working name) *(built, #929)* | Fishing Spots are more frequent around the player | Uncommon | 5 | +20% → +100% (20% per Rank) |
+| Frequent Spots (working name) *(built, #929)* | More Fishing Spots at the same time around the player | Uncommon | 5 | +2 → +10 spots (2 per Rank) |
 | Lasting Spots (working name) *(built, #929)* | Fishing Spots around the player stay longer | Uncommon | 5 | +20% → +100% (20% per Rank) |
 | Luck of the Sea (vanilla name) | Better Rarity odds | Rare | 5 | +10% luck → +50% (10% per Rank) |
 | Lava Fishing (working name) | The rod can also fish in lava | Epic | 1 | on or off |

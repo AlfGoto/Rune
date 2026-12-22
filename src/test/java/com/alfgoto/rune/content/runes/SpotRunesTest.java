@@ -50,10 +50,10 @@ class SpotRunesTest {
     }
 
     @Test
-    void frequentSpotsGives20PercentPerRank() {
+    void frequentSpotsGivesTwoMoreSpotsPerRank() {
         for (int rank = 1; rank <= 5; rank++) {
             player.getInventory().setItemInMainHand(rod("frequent_spots", rank));
-            assertEquals(1 + 0.2 * rank, spots().frequencyFactor(player), 1e-9);
+            assertEquals(2 * rank, spots().extraSpots(player));
             assertEquals(1, spots().durationFactor(player), 1e-9);
         }
     }
@@ -63,13 +63,13 @@ class SpotRunesTest {
         for (int rank = 1; rank <= 5; rank++) {
             player.getInventory().setItemInMainHand(rod("lasting_spots", rank));
             assertEquals(1 + 0.2 * rank, spots().durationFactor(player), 1e-9);
-            assertEquals(1, spots().frequencyFactor(player), 1e-9);
+            assertEquals(0, spots().extraSpots(player));
         }
     }
 
     @Test
     void onlyTheRodInTheMainHandCounts() {
         player.getInventory().setItemInOffHand(rod("frequent_spots", 5));
-        assertEquals(1, spots().frequencyFactor(player), 1e-9);
+        assertEquals(0, spots().extraSpots(player));
     }
 }

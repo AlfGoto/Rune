@@ -41,12 +41,12 @@ public final class SpotRunesModule implements RuneModule {
         }
         FishingSpots spots = ctx.get(FishingSpots.class);
         ActiveEffects effects = ctx.get(ActiveEffects.class);
-        spots.addFrequencyBonus(player -> bonus(effects, player, FREQUENT));
-        spots.addDurationBonus(player -> bonus(effects, player, LASTING));
+        spots.addExtraSpots(player -> held(effects, player, FREQUENT));
+        spots.addDurationBonus(player -> held(effects, player, LASTING) / 100);
     }
 
-    /** The bonus of the held rod, as a part of 1 ({@code 0.2} = +20%). */
-    private static double bonus(ActiveEffects effects, Player player, String id) {
-        return Stacking.total(id, effects.tool(player)) / 100;
+    /** The value of this Rune on the held rod: a number of spots (Frequent) or a % (Lasting). */
+    private static double held(ActiveEffects effects, Player player, String id) {
+        return Stacking.total(id, effects.tool(player));
     }
 }

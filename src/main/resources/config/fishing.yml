@@ -1,35 +1,36 @@
 fishing:
   # Fishing Spots (docs/jobs/fishing.md). A spot is 3x3 water, 2 deep, in an ocean or cave biome.
   spots:
-    # Spots wanted around a player. Spots are shared: players close to each other see the same ones.
-    per-area: 1
+    # Spots at the same time around a player (Frequent Spots adds more). Spots are shared: players close to each
+    # other see the same ones.
+    per-area: 3
     # A spot this close to a player counts as theirs (blocks).
     near-radius: 32
     # A new spot appears between these distances from the player (blocks, on the ground)...
     min-distance: 3
-    max-distance: 14
+    max-distance: 24
     # ...on water from this far above to this far below the player (blocks).
     search-up: 8
     search-down: 16
-    # Random columns tried per half second while a player has no spot.
+    # Random columns tried per half second while a place is free. At most one new spot each time.
     tries: 16
     # A spot lives a random time between these (seconds).
     min-lifetime-seconds: 60
     max-lifetime-seconds: 120
-    # Wait after a spot disappears before the next one appears near the same player (seconds).
+    # A spot that disappeared is replaced after this long (seconds). Other free places do not wait.
     gap-seconds: 10
     # No new spot where one just was, for this long (seconds).
-    rest-seconds: 180
+    rest-seconds: 60
     # A spot no player was near for this long is removed (seconds).
     unseen-seconds: 5
 
 runes:
-  # Fishing Spot Runes (docs/jobs/fishing.md, "Runes"), rod only, while it is in the main hand. The value is a %.
-  # Frequent Spots: that much more spots around the player. Lasting Spots: new spots stay that much longer.
+  # Fishing Spot Runes (docs/jobs/fishing.md, "Runes"), rod only, while it is in the main hand.
+  # Frequent Spots: that many more spots at the same time. Lasting Spots: new spots stay that much % longer.
   # With several players around, the best value wins.
   frequent_spots:
-    base: 20
-    per-rank: 20
+    base: 2
+    per-rank: 2
     max-rank: 5
   lasting_spots:
     base: 20

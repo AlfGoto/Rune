@@ -8,13 +8,16 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.alfgoto.rune.content.places.CorePlaces;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.places.PlaceRegistry;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
-import java.util.Set;
 import java.util.UUID;
 import org.bukkit.Location;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerFishEvent;
@@ -191,44 +194,51 @@ class FishingSpotsTest {
     }
 
     @Test
-    void frequencyBonusShortensTheWait() {
+    void inOpenOceanAPlayerKeepsThreeSpots() {
         sea();
-        spots.addFrequencyBonus(p -> 1.0);
+        useShippedNumbers();
+        run(2);
+        assertEquals(3, spots.living().size(), "no wait between the first ones");
+        keeps(3, 600);
+    }
+
+    @Test
+    void withFrequentSpotsFiveAPlayerKeepsThirteenSpots() {
+        sea();
+        useShippedNumbers();
+        spots.addExtraSpots(p -> 10);
+        run(7);
+        assertEquals(13, spots.living().size());
+        keeps(13, 600);
+    }
+
+    @Test
+    void oneSpotEndingDoesNotBlockTheFreePlaces() {
+        sea();
+        useShippedNumbers();
         run(1);
-        only();
-        // A spot every (60 + 10) / 2 = 35 s, so the second one is there before the first is gone.
-        run(33);
-        only();
-        run(3);
         assertEquals(2, spots.living().size());
-        assertEquals(2.0, spots.frequencyFactor(player));
+        FishingSpot first = spots.living().get(0);
+        water.cover(first.x(), first.z());
+        run(1);
+        assertEquals(2, spots.living().size(), "the third place is filled at once");
+        assertFalse(spots.living().contains(first));
+        run(8);
+        assertEquals(2, spots.living().size(), "the ended one waits");
+        run(3);
+        assertEquals(3, spots.living().size());
     }
 
     @Test
-    void moreFrequencyMeansMoreSpots() {
-        sea();
-        double[] bonus = {0};
-        spots.addFrequencyBonus(p -> bonus[0]);
-        int none = spotsSeen(700);
-        bonus[0] = 0.4;
-        int some = spotsSeen(700);
-        bonus[0] = 1.0;
-        int most = spotsSeen(700);
-        assertTrue(none < some && some < most, none + " " + some + " " + most);
-        assertTrue(most >= 2 * none - 2, none + " " + most);
-    }
-
-    @Test
-    void theBestFrequencyOfTheNearbyPlayersWinsAndDoesNotAddUp() {
+    void theMostExtraSpotsOfTheNearbyPlayersWinsAndDoesNotAddUp() {
         sea();
         PlayerMock friend = join(3, 3);
-        spots.addFrequencyBonus(p -> p.equals(friend) ? 1.0 : 0);
-        run(1);
-        run(36);
-        assertEquals(2, spots.living().size(), "the friend's Rune helps");
-        spots.addFrequencyBonus(p -> p.equals(player) ? 1.0 : 0);
-        run(10);
-        assertEquals(2, spots.living().size(), "two Runes are no better than one");
+        spots.addExtraSpots(p -> p.equals(friend) ? 2 : 0);
+        run(5);
+        assertEquals(3, spots.living().size(), "the friend's Rune helps");
+        spots.addExtraSpots(p -> p.equals(player) ? 2 : 0);
+        run(5);
+        assertEquals(3, spots.living().size(), "two Runes are no better than one");
     }
 
     @Test
@@ -237,19 +247,43 @@ class FishingSpotsTest {
         PlayerMock friend = join(3, 3);
         spots.addDurationBonus(p -> p.equals(friend) ? 1.0 : 0);
         spots.addDurationBonus(p -> p.equals(player) ? 0.4 : 0);
+        long born = now + 10;
         run(1);
-        FishingSpot spot = only();
-        assertEquals(120 * 20, spot.endsAt() - spot.bornAt());
+        assertEquals(born + 120 * 20, only().endsAt());
     }
 
-    /** How many different spots are alive at some point in the next {@code seconds}. */
-    private int spotsSeen(int seconds) {
-        Set<FishingSpot> seen = new HashSet<>();
-        for (int i = 0; i < seconds; i++) {
+    /** The numbers of {@code config/fishing.yml}, instead of the fixed ones of {@link #SETTINGS}. */
+    private void useShippedNumbers() {
+        YamlConfiguration config = YamlConfiguration.loadConfiguration(
+                new InputStreamReader(getClass().getResourceAsStream("/config.yml"), StandardCharsets.UTF_8));
+        PlaceRegistry places = new PlaceRegistry();
+        CorePlaces.registerAll(places);
+        spots = new FishingSpots(
+                places, SpotSettings.load(config), w -> water, server::getOnlinePlayers, () -> now, new Random(1));
+    }
+
+    /**
+     * Every second: never more than {@code wanted} spots, no two on the same water, and a place is only empty for a
+     * short while after its spot disappeared.
+     */
+    private void keeps(int wanted, int seconds) {
+        Map<FishingSpot, Integer> lastSeen = new HashMap<>();
+        for (int second = 0; second < seconds; second++) {
             run(1);
-            seen.addAll(spots.living());
+            List<FishingSpot> living = spots.living();
+            for (FishingSpot spot : living) {
+                lastSeen.put(spot, second);
+                assertEquals(
+                        1,
+                        living.stream()
+                                .filter(other -> other.overlaps(world, spot.x(), spot.y(), spot.z()))
+                                .count());
+            }
+            int at = second;
+            long justEnded = lastSeen.values().stream().filter(seen -> seen < at && at - seen <= 11).count();
+            assertTrue(living.size() <= wanted, "too many: " + living.size());
+            assertTrue(living.size() + justEnded >= wanted, "lost spots at " + at + " s: " + living.size());
         }
-        return seen.size();
     }
 
     @Test

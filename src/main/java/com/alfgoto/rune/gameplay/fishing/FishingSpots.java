@@ -48,7 +48,7 @@ public final class FishingSpots {
 
     private final List<FishingSpot> spots = new ArrayList<>();
     private final List<Ended> ended = new ArrayList<>();
-    private final List<ToDoubleFunction<Player>> frequencyBonuses = new ArrayList<>();
+    private final List<ToDoubleFunction<Player>> extraSpotBonuses = new ArrayList<>();
     private final List<ToDoubleFunction<Player>> durationBonuses = new ArrayList<>();
 
     FishingSpots(
@@ -100,9 +100,9 @@ public final class FishingSpots {
         return spot;
     }
 
-    /** Adds a bonus to how often spots appear around a player ({@code 0.2} = +20%). */
-    public void addFrequencyBonus(ToDoubleFunction<Player> bonus) {
-        frequencyBonuses.add(bonus);
+    /** Adds a bonus to how many spots a player has around them at the same time ({@code 2} = two more). */
+    public void addExtraSpots(ToDoubleFunction<Player> bonus) {
+        extraSpotBonuses.add(bonus);
     }
 
     /** Adds a bonus to how long spots around a player stay ({@code 0.2} = +20%). */
@@ -110,14 +110,14 @@ public final class FishingSpots {
         durationBonuses.add(bonus);
     }
 
-    /** 1 plus every frequency bonus: the time from one new spot to the next is divided by it. */
-    public double frequencyFactor(Player player) {
-        return factor(frequencyBonuses, player);
+    /** Every extra-spot bonus of this player, added to {@code fishing.spots.per-area}. */
+    public int extraSpots(Player player) {
+        return (int) Math.round(sum(extraSpotBonuses, player));
     }
 
     /** 1 plus every duration bonus: the lifetime of a new spot is multiplied by it. */
     public double durationFactor(Player player) {
-        return factor(durationBonuses, player);
+        return 1 + sum(durationBonuses, player);
     }
 
     /** The living spots, in the order they appeared. */
@@ -125,7 +125,10 @@ public final class FishingSpots {
         return List.copyOf(spots);
     }
 
-    /** One beat for one player: ends old spots, adds one near them if needed, draws the ones near them. */
+    /**
+     * One beat for one player: ends old spots, adds one near them if a place is free, draws the ones near them.
+     * One spot per beat, so a player who arrives gets all of theirs in a few seconds.
+     */
     void beat(Player player) {
         long now = clock.getAsLong();
         Location at = player.getLocation();
@@ -140,22 +143,10 @@ public final class FishingSpots {
                 draw(player, spot, now);
             }
         }
-        double frequency = best(at, player, this::frequencyFactor);
-        long holding = spots.stream()
-                .filter(spot -> isNear(spot, at) && holdsItsPlace(spot, frequency, now))
-                .count();
-        if (holding < settings.perArea() && !isWaiting(player, frequency, now)) {
+        long wanted = settings.perArea() + Math.round(best(at, player, this::extraSpots));
+        if (takenPlaces(at, now) < wanted) {
             spawnNear(player, now);
         }
-    }
-
-    /**
-     * Whether a living spot still stops the next one from appearing. Without a bonus it does until it disappears.
-     * With one, the next is due after (lifetime + gap) / factor, so there are that many times more spots.
-     */
-    private boolean holdsItsPlace(FishingSpot spot, double frequency, long now) {
-        double cycle = spot.endsAt() - spot.bornAt() + (double) settings.gapSeconds() * TICKS_PER_SECOND;
-        return (now - spot.bornAt()) * frequency < cycle;
     }
 
     private void draw(Player player, FishingSpot spot, long now) {
@@ -189,11 +180,14 @@ public final class FishingSpots {
         ended.add(new Ended(spot, now));
     }
 
-    /** True for a short while after a spot near the player disappeared. */
-    private boolean isWaiting(Player player, double frequency, long now) {
-        double gap = settings.gapSeconds() * TICKS_PER_SECOND / frequency;
-        Location at = player.getLocation();
-        return ended.stream().anyMatch(old -> now - old.at() < gap && isNear(old.spot(), at));
+    /**
+     * The living spots near this location, plus the ones that just disappeared there: an ended spot keeps its own
+     * place for the gap, without blocking the other free places.
+     */
+    private long takenPlaces(Location at, long now) {
+        long gap = (long) settings.gapSeconds() * TICKS_PER_SECOND;
+        return spots.stream().filter(spot -> isNear(spot, at)).count()
+                + ended.stream().filter(old -> now - old.at() < gap && isNear(old.spot(), at)).count();
     }
 
     /** Tries a few random columns around the player. A player with no water around costs little. */
@@ -237,8 +231,7 @@ public final class FishingSpots {
             Optional<SpotFamily> family = rules.familyAt(view, cx, y, cz);
             if (family.isPresent()) {
                 Location center = new Location(world, cx + 0.5, y + 0.9, cz + 0.5);
-                FishingSpot spot =
-                        new FishingSpot(world, cx, y, cz, family.get(), now, now + lifetime(center, by));
+                FishingSpot spot = new FishingSpot(world, cx, y, cz, family.get(), now + lifetime(center, by));
                 spot.seenAt = now;
                 spots.add(spot);
                 return Optional.of(spot);
@@ -261,7 +254,7 @@ public final class FishingSpots {
         return Math.round((min + random.nextInt(spread + 1)) * factor * TICKS_PER_SECOND);
     }
 
-    /** The best factor of {@code by} and the players near {@code center}: bonuses never add up between players. */
+    /** The best value of {@code by} and the players near {@code center}: bonuses never add up between players. */
     private double best(Location center, Player by, ToDoubleFunction<Player> factorOf) {
         double factor = factorOf.applyAsDouble(by);
         double radius = settings.nearRadius() * settings.nearRadius();
@@ -287,7 +280,7 @@ public final class FishingSpots {
         return LIQUIDS.stream().anyMatch(liquid -> view.isLiquid(x, y, z, liquid));
     }
 
-    private static double factor(List<ToDoubleFunction<Player>> bonuses, Player player) {
-        return 1 + bonuses.stream().mapToDouble(bonus -> bonus.applyAsDouble(player)).sum();
+    private static double sum(List<ToDoubleFunction<Player>> bonuses, Player player) {
+        return bonuses.stream().mapToDouble(bonus -> bonus.applyAsDouble(player)).sum();
     }
 }
