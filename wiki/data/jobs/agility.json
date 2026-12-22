@@ -1,7 +1,7 @@
 {
   "accountRate": 0.5,
   "blockXp": {},
-  "description": "Walk, run, jump, climb and swim. Being pushed or carried does not count.",
+  "description": "Walk, run, climb, swim, row, ride and glide. Being pushed or carried does not count, nor do minecarts.",
   "id": "agility",
   "levels": [
     {

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 class MovementTrackerTest {
 
-    private static final MovementSettings SETTINGS = new MovementSettings(0.1, 10, 4, 10, 3);
+    private static final MovementSettings SETTINGS = new MovementSettings(0.1, 10, 4, 10, 3, 8, 200);
     private static final UUID PLAYER = UUID.randomUUID();
     private static final UUID WORLD = UUID.randomUUID();
 
