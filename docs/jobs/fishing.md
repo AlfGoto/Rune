@@ -69,6 +69,7 @@ Rough odds per catch (starting values):
 - **Size sets the Rarity:** bigger = better Rarity = rarer. Small / Medium / Big / Huge / Giant = Common → Legendary. Nothing to display (no trophies).
 - **Cooked fish give a potion effect. The kind of fish picks the effect, the Rarity picks its strength.** Raw fish give no effect.
 - Fish of the same kind and Rarity stack, so the tooltip shows the size class, not centimetres.
+- Size odds, item ids and vanilla uses: `fishing/fish-sizes.md`.
 
 | Rarity | Effect level | Duration |
 |---|---|---|

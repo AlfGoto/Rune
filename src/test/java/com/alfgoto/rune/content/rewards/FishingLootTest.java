@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.fishing.FishingCatchEvent;
 import com.alfgoto.rune.gameplay.fishing.FishingLoot;
+import com.alfgoto.rune.gameplay.fishing.SizedFish;
 import com.alfgoto.rune.gameplay.fishing.SpotFamily;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
@@ -42,9 +43,8 @@ import org.mockbukkit.mockbukkit.world.WorldMock;
 /** The fishing loot table (docs/jobs/fishing.md, "Loot"). */
 class FishingLootTest {
 
-    private static final Set<Material> FISH =
-            Set.of(Material.COD, Material.SALMON, Material.PUFFERFISH, Material.TROPICAL_FISH);
     private static final Set<Material> JUNK = Set.of(Material.STICK, Material.BONE, Material.STRING, Material.BOWL);
+    private static final Set<String> WATER_FISH = Set.of("cod", "salmon", "pufferfish", "tropical_fish");
     private static final Set<String> NETHER_FISH = Set.of("magma_fish", "ghostray", "bone_pike");
     private static final int ROLLS = 50_000;
 
@@ -55,6 +55,7 @@ class FishingLootTest {
     private FishingLoot loot;
     private ItemRegistry items;
     private RuneRegistry runes;
+    private SizedFish sizedFish;
 
     @BeforeEach
     void setUp() {
@@ -75,6 +76,7 @@ class FishingLootTest {
         loot = plugin.context().get(FishingLoot.class);
         items = plugin.context().get(ItemRegistry.class);
         runes = plugin.context().get(RuneRegistry.class);
+        sizedFish = plugin.context().get(SizedFish.class);
     }
 
     @AfterEach
@@ -101,7 +103,7 @@ class FishingLootTest {
         if (FishingLootContentModule.OLD_BOOT.equals(id) || (id == null && JUNK.contains(stack.getType()))) {
             return "junk";
         }
-        return id == null && FISH.contains(stack.getType()) ? "fish" : "useful";
+        return id != null && sizedFish.of(id).isPresent() ? "fish" : "useful";
     }
 
     private Map<String, Double> shares(List<ItemStack> catches) {
@@ -120,16 +122,18 @@ class FishingLootTest {
         assertEquals(4 / 0.97, shares.get("junk"), 0.5);
     }
 
-    /** Every fish among many catches in this family: vanilla type names and plugin item ids. */
+    /** Every fish among many catches in this family: kinds of sized fish and lava fish ids. */
     private Set<String> fishOf(SpotFamily family) {
         Random random = new Random(11);
         Set<String> fish = new HashSet<>();
         for (int i = 0; i < 20_000; i++) {
             ItemStack stack = loot.roll(player.getUniqueId(), family, 0, random).orElseThrow().icon();
             String id = items.of(stack).map(RuneItem::id).orElse(null);
-            if (id == null && FISH.contains(stack.getType())) {
-                fish.add(stack.getType().name());
-            } else if (id != null && NETHER_FISH.contains(id)) {
+            if (id == null) {
+                continue;
+            }
+            sizedFish.of(id).ifPresent(found -> fish.add(found.kind()));
+            if (NETHER_FISH.contains(id)) {
                 fish.add(id);
             }
         }
@@ -138,10 +142,9 @@ class FishingLootTest {
 
     @Test
     void lavaOnlyGivesLavaFishAndWaterNeverDoes() {
-        Set<String> water = FISH.stream().map(Material::name).collect(Collectors.toSet());
         assertEquals(NETHER_FISH, fishOf(SpotFamily.NETHER));
-        assertEquals(water, fishOf(SpotFamily.OCEAN));
-        assertEquals(water, fishOf(SpotFamily.CAVE));
+        assertEquals(WATER_FISH, fishOf(SpotFamily.OCEAN));
+        assertEquals(WATER_FISH, fishOf(SpotFamily.CAVE));
     }
 
     @Test

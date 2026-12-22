@@ -1,0 +1,9 @@
+fishing:
+  # Odds of each size of a fished fish. The size is its Rarity (docs/jobs/fishing/fish-sizes.md). Luck shifts them
+  # towards the bigger ones.
+  fish-sizes:
+    small: 60
+    medium: 27
+    big: 10
+    huge: 2.5
+    giant: 0.5

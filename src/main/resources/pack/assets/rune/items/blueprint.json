@@ -61,6 +61,13 @@
         }
       },
       {
+        "when": "icarus",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/icarus"
+        }
+      },
+      {
         "when": "reed_rod",
         "model": {
           "type": "minecraft:model",

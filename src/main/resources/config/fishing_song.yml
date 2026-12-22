@@ -1,0 +1,5 @@
+fishing:
+  # The songs of a catch (docs/jobs/fishing/catch-songs.md). The notes themselves are in FishingSongLook.java.
+  song:
+    # Ticks between two notes of the bite song (20 ticks = 1 second). A bite lasts 1 to 2 seconds.
+    bite-interval-ticks: 8
