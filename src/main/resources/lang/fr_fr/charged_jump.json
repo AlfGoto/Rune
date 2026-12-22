@@ -1,0 +1,4 @@
+{
+  "rune.item.charged_jump": "Saut chargé",
+  "rune.item.charged_jump.desc": "Accroupi puis Espace : +{value} blocs par {seconds}s"
+}

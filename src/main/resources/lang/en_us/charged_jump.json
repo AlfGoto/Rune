@@ -1,0 +1,4 @@
+{
+  "rune.item.charged_jump": "Charged Jump",
+  "rune.item.charged_jump.desc": "Sneak, then Space: +{value} blocks per {seconds}s held"
+}
