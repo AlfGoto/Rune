@@ -1,0 +1,7 @@
+runes:
+  # Fishing Spot Rune (docs/jobs/fishing/spot-runes.md): new spots stay that much % longer, while the rod is in the
+  # main hand. With several players around, the best value wins.
+  lasting_spots:
+    base: 20
+    per-rank: 20
+    max-rank: 5

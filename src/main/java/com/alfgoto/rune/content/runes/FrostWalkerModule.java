@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.content.jobs.AgilityJobModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
@@ -31,6 +32,7 @@ public final class FrostWalkerModule implements RuneModule {
         var registered = RuneSpec.configured(ctx, ID)
                 .rarity(Rarity.EPIC)
                 .fits(Set.of(Fit.BOOTS))
+                .job(AgilityJobModule.AGILITY)
                 .require("base-radius")
                 .register();
         if (registered.isEmpty()) {

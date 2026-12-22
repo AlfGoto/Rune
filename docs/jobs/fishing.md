@@ -1,6 +1,6 @@
 # Fishing: design (grilling with Alfred, 2026-12-21 / 22)
 
-**Status: design done. Built: the textures (#944), the Fishing Spots (#917), Rune rods as a kind of Rune Tool (#921), the Fishing Job with its XP (#918) and the two Spot Runes (#929).** Build map: #916. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+Build map: #916 (what is built and what is left is there, never in this doc). Details of each new feature: one file each in `fishing/`. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 ## Idea
 - **A support Job**: anyone can fish, and it feeds Runes to every other Job.
@@ -12,7 +12,7 @@
 - **Bite song:** a small rhythm of low notes ("dong") plays while the player can right-click to catch.
 - **Loot song:** a simple ding for Common, then longer and more satisfying suites of notes as the Rarity goes up. Vanilla note sounds.
 
-## Fishing Spots (Q3, Q4, Q5) *(built, #917: water only, loot is still vanilla)*
+## Fishing Spots (Q3, Q4, Q5)
 - **A player can only fish in a Fishing Spot**, shown by particles. Outside one, nothing bites.
 - Spots appear and disappear over time, so fishing cannot be automated with redstone.
 - **Shared:** every player sees the same spots and can fish there together. Each player rolls their own loot.
@@ -26,31 +26,24 @@
 | Caves | Lush Caves, Dripstone Caves, Deep Dark, Sulfur Caves (surface or underground) | water |
 | Nether | the Nether biomes | lava |
 
-- **Surface = open to the sky** (leaves above do not count). Underground water only counts in a cave biome, even under an ocean.
+- **Surface = open to the sky.** Underground water only counts in a cave biome, even under an ocean.
 - Lakes have no biome of their own in Minecraft, so a hand-dug pool open to the sky also counts.
-- Small decision: rivers, lakes and swamps use the Oceans family (same look, same loot). No new family.
 - One shared loot table everywhere, plus a few exclusive items per family (its fish and its Find).
 - **Lava fishing** needs a Magma rod, or the Rune that gives the same effect to another rod.
 
 How it works (small decisions; numbers in `config/fishing.yml`, code `gameplay.fishing`):
 - **A player has 3 spots at the same time** within 32 blocks, 3 to 24 blocks away (Alfred, 2026-12-22, after a playtest: there were not enough). Players close to each other share them.
-- **Spots never appear or disappear at the same time** (Alfred, 2026-12-22). On arrival the first appears at once, then the others one by one.
-  - Small decision: between two starts, two ends, or a start and an end, 3 to 6 s (random). With more spots (Frequent Spots) the wait shrinks in proportion, never under 1 s.
-  - This counts for all spots a same player could see. A spot's end is pushed a few seconds later if needed.
-  - Spots nobody is near may all disappear together (nobody sees it).
+- **Spots never appear or disappear at the same time** (Alfred, 2026-12-22). On arrival the first appears at once, then the others one by one. Details: `fishing/fishing-spots.md`.
 - A spot lives 60 to 120 s. Its place is filled again 10 s later or more. The other free places do not wait for it.
 - No new spot where one just was, for 1 min.
 - A spot nobody is near disappears after 5 s (`fishing.spots.unseen-seconds`). It never loads a chunk.
 - Water plants (kelp, seagrass) count as water. The surface needs air above it (no ice, no block).
 - Outside a spot: no fish comes, no wake, no bite.
 - If the spot disappears, a bite that already started can still be caught. A fish still swimming to the bobber turns back.
-- **Spot Runes** (#929, numbers in `config/fishing.yml`), rod in the main hand:
-  - Frequent Spots: more spots at the same time, +2 per Rank (5 spots at Rank 1, 13 at Rank 5).
-  - Lasting Spots: only spots that appear while it counts stay longer (small decision).
-  - The best value of the players within 32 blocks wins. It never adds up.
-- Look: a ring of dust on the water, wakes and splashes. Aqua on the surface (oceans family), green with glow in caves.
-- Chum (not built) follows the size, depth and place rules, but may bring a spot back where one just was, without waiting.
-- The Nether family comes with lava fishing (not built).
+- **Spot Runes** (rod in the main hand): see `fishing/spot-runes.md`.
+- Look: a ring of dust on the water, wakes and splashes. Aqua in the Oceans family, green with glow in caves.
+- Chum follows the size, depth and place rules, but may bring a spot back where one just was, without waiting.
+- The Nether family comes with lava fishing.
 
 ## Loot (Q6, Q12)
 Rough odds per catch (starting values):
@@ -116,14 +109,13 @@ Fish list (small decisions; names are working names):
 - **The first Magma rod never needs an Ember Scale** (you cannot fish in lava without it). It uses normal Nether materials (magma blocks, blaze rods).
 
 ## Rods (Q8, Q9)
-- **A Rune rod is a kind of Rune Tool** *(built, #921)*: vanilla `FISHING_ROD` base (`ToolKind.FISHING_ROD`), with Rarity, Trait, Rune slots, Capacity and durability. It casts and catches like vanilla, and shows its "cast" look while the line is out.
+- **A Rune rod is a kind of Rune Tool**: vanilla `FISHING_ROD` base (`ToolKind.FISHING_ROD`), with Rarity, Trait, Rune slots, Capacity and durability. It casts and catches like vanilla, and shows its "cast" look while the line is out.
   - Broken (0 durability): it can't cast, and keeps its Runes.
   - Only Runes with the `FISHING_ROD` Fit go in it.
   - The vanilla rod stays usable: the starting rod, no Capacity.
   - Durability follows the Harvest Tier of its Rarity, like other tools (small decision). The tooltip shows no Harvest Tier.
   - No Mastery yet: a catch in a Fishing Spot gives none.
   - Test rod: `test_fishing_rod` (hidden, Common, 2 slots, Capacity 12, 6 durability, look of the Reed Rod). `test_active_rune` fits it.
-  - The rods below are not built yet.
 - **Blueprints only come from fishing.** Fishing Levels never unlock anything; they only give Milestone Caches, like the other Jobs.
 - **Every craftable Rune rod, Common to Legendary, needs its Blueprint.** The first one is fished with the vanilla rod, which stays usable. (In the other Jobs only Legendary gear needs a Blueprint.)
 - **A Blueprint the player already unlocked can never be fished again by that player.**
@@ -161,17 +153,16 @@ Fit: fishing rod.
 | Rune | Effect | Rarity | Max Rank | Rank 1 → max (starting values) |
 |---|---|---|---|---|
 | Lure (vanilla name) | Fish bite faster | Common | 5 | wait time -10% → -50% (10% per Rank) |
-| Frequent Spots (working name) *(built, #929)* | More Fishing Spots at the same time around the player | Uncommon | 5 | +2 → +10 spots (2 per Rank) |
-| Lasting Spots (working name) *(built, #929)* | Fishing Spots around the player stay longer | Uncommon | 5 | +20% → +100% (20% per Rank) |
+| Frequent Spots (working name) | More Fishing Spots at the same time around the player | Uncommon | 5 | +2 → +10 spots (2 per Rank) |
+| Lasting Spots (working name) | Fishing Spots around the player stay longer | Uncommon | 5 | +20% → +100% (20% per Rank) |
 | Luck of the Sea (vanilla name) | Better Rarity odds | Rare | 5 | +10% luck → +50% (10% per Rank) |
 | Lava Fishing (working name) | The rod can also fish in lava | Epic | 1 | on or off |
 | Chum (working name) | Active: creates a Fishing Spot where the player looks. **Very long cooldown**, so it cannot be abused | Epic | 4 | cooldown 10 / 8 / 6 / 5 min |
 
 - Max Ranks approved by Alfred (2026-12-22). Lure and Chum need a limit: no instant bites, no non-stop Fishing Spots.
 
-- Active Runes on a rod fire with **sneak + right-click**, like on a bow (right-click casts the line). *(built, #921)* Like on a bow, the vanilla use is not cancelled: sneak + right-click also casts or reels.
+- Active Runes on a rod fire with **sneak + right-click**, like on a bow (right-click casts the line). Like on a bow, the vanilla use is not cancelled: sneak + right-click also casts or reels.
 - Chum follows the same rules as any spot: 3x3, 2 deep, allowed place (small decision).
-- The two Spot Runes are Fishing Runes: Rune Caches from Fishing can give them, never those of another Job (small decision, now that the Fishing Job exists).
 - Not now: Multishot on a rod (several lines at once).
 
 ## Quests (Q14)
@@ -187,7 +178,7 @@ Base sizes are for the Common Tier; the Tier multiplies them.
 
 - A Nether Place Quest is only given to a player who can already fish in lava.
 
-## Job XP *(built, #918)*
+## Job XP
 - Small decision: every catch in a Fishing Spot gives Fishing XP, more for a better Rarity. Junk gives a little.
 - Small decision: a catch never also rolls a Rune Cache drop, because Runes are already fished directly. Milestone Caches stay.
 - Small decision: Account Rate **1.0**, like Mining (the player does nothing else while fishing).
@@ -204,13 +195,12 @@ Base sizes are for the Common Tier; the Tier multiplies them.
 - A catch fires a `JobActionEvent` (`caught()`: item, Rarity, junk, spot family) for Quests (`gameplay.fishing.CatchXpListener`).
 - Fishing Levels unlock nothing but Milestone Caches.
 
-## Textures *(built, #944)*
+## Textures
 Ids, generators and wiring: `../art-direction.md`, "Fishing".
-- 9 new fish, raw and cooked, and cooked versions of the tropical fish and pufferfish. *(built)*
-- 4 Finds, the old boot. *(built)*
-- 16 line rods, 2 Legendary rods, Leviathan (animated), each with its "cast" look. *(built)*
-- Logos of the 6 Runes, Fishing Job icon, Blueprint drawings of the 18 craftable rods. *(built)*
-- The items and Runes that use them are not built yet. The Job and its icon are.
+- 9 new fish, raw and cooked, and cooked versions of the tropical fish and pufferfish.
+- 4 Finds, the old boot.
+- 16 line rods, 2 Legendary rods, Leviathan (animated), each with its "cast" look.
+- Logos of the 6 Runes, Fishing Job icon, Blueprint drawings of the 18 craftable rods.
 
 ## Later
 - Mobs in the water, Multishot on a rod, the dopamine pass.

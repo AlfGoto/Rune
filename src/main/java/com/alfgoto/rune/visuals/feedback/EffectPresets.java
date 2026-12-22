@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.ServiceLoader;
 import java.util.function.Consumer;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -16,7 +17,10 @@ import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.BlockData;
 
-/** One preset per effect id: a burst at the center, a ring, or both. One burst per use, never one per block. */
+/**
+ * One preset per effect id: a burst at the center, a ring, or both. One burst per use, never one per block.
+ * Do not add new ones here: write an {@link EffectLook} class instead.
+ */
 final class EffectPresets {
 
     /** The height in blocks where the Ground Slam look stops growing. */
@@ -38,7 +42,6 @@ final class EffectPresets {
         presets.put("dash_glide", EffectPresets::glideDash);
         presets.put("worm_form_trail", EffectPresets::wormTrail);
         presets.put("zap", EffectPresets::zap);
-        presets.put("moon_jump", EffectPresets::moonJump);
         presets.put("turret", EffectPresets::turret);
         presets.put("storm_strike", EffectPresets::stormStrike);
         presets.put("thorns", EffectPresets::thorns);
@@ -105,6 +108,13 @@ final class EffectPresets {
             Color colour = Color.fromRGB(rarity.color().value());
             presets.put("arrow_rain_beam_" + rarity.id(), event -> skyBeam(event, colour));
         }
+        for (EffectLook look : ServiceLoader.load(EffectLook.class, EffectLook.class.getClassLoader())) {
+            look.presets().forEach((id, preset) -> {
+                if (presets.put(id, preset) != null) {
+                    throw new IllegalStateException("Effect preset '" + id + "' is defined twice");
+                }
+            });
+        }
     }
 
     void play(EffectUsedEvent event) {
@@ -112,14 +122,6 @@ final class EffectPresets {
         if (preset != null) {
             preset.accept(event);
         }
-    }
-
-    /** Moon Jump:a ring of white glints where the player left the ground, and a soft high chime. */
-    private static void moonJump(EffectUsedEvent event) {
-        Location at = event.center().add(0, 0.1, 0);
-        World world = at.getWorld();
-        ring(world, at, 0.6, Particle.END_ROD);
-        world.playSound(at, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 0.5f, 1.8f);
     }
 
     /** A Fishing Spot:a ring of dust on the water, wakes and splashes inside. {@code extra} = a family sparkle. */
@@ -833,7 +835,7 @@ final class EffectPresets {
     }
 
     /** One ring of particles (at most 24 points). */
-    private static void ring(World world, Location center, double radius, Particle particle) {
+    static void ring(World world, Location center, double radius, Particle particle) {
         int points = (int) Math.min(24, Math.max(12, radius * 4));
         for (int i = 0; i < points; i++) {
             double angle = 2 * Math.PI * i / points;

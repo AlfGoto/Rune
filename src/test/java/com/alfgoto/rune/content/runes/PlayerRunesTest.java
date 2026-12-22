@@ -208,7 +208,6 @@ class PlayerRunesTest {
         assertEquals(1, rune("double_jump").effect().valueAt(1));
         assertEquals(3, rune("double_jump").effect().valueAt(3));
         assertTrue(rune("double_jump").maxRank().isEmpty());
-        assertTrue(rune("double_jump").job().isEmpty()); // general: in the Rune Cache pool
         assertFalse(rune("vitality").isTest());
     }
 

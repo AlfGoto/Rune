@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.content.jobs.AgilityJobModule;
 import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
@@ -41,14 +42,17 @@ public final class MovementRunesModule implements RuneModule {
         RuneSpec.configured(ctx, MovementRunes.SOUL_SPEED)
                 .rarity(Rarity.UNCOMMON)
                 .fits(Set.of(Fit.BOOTS))
+                .job(AgilityJobModule.AGILITY)
                 .register();
         RuneSpec.configured(ctx, MovementRunes.DEPTH_STRIDER)
                 .rarity(Rarity.RARE)
                 .fits(Set.of(Fit.BOOTS))
+                .job(AgilityJobModule.AGILITY)
                 .register();
         RuneSpec.configured(ctx, MovementRunes.SWIFT_SNEAK)
                 .rarity(Rarity.RARE)
                 .fits(Set.of(Fit.LEGGINGS))
+                .job(AgilityJobModule.AGILITY)
                 .register();
         plugin = ctx.plugin();
         movement = new MovementRunes(ctx.get(ActiveEffects.class), new AttributeLayers(plugin));

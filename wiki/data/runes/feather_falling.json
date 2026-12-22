@@ -3,7 +3,9 @@
     "boots"
   ],
   "id": "feather_falling",
-  "jobs": [],
+  "jobs": [
+    "agility"
+  ],
   "kind": "passive",
   "maxRank": 5,
   "name": "Feather Falling",
@@ -41,6 +43,7 @@
   ],
   "rarity": "rare",
   "sources": {
+    "cacheJob": "agility",
     "cacheRarity": "rare"
   }
 }
