@@ -1,0 +1,4 @@
+{
+  "rune.item.lure": "Lure",
+  "rune.item.lure.desc": "While held: {value}% less waiting for a bite"
+}

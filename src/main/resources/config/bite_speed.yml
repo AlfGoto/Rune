@@ -1,0 +1,4 @@
+fishing:
+  bite:
+    # Rods and Runes add up, but the wait for a bite never drops under this % of the vanilla wait (5 to 30 s).
+    min-wait-percent: 20

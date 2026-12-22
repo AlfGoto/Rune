@@ -1,0 +1,6 @@
+runes:
+  # Fishing Rune: that many % of luck (better Rarities on every catch), while the rod is in the main hand.
+  luck_of_the_sea:
+    base: 10
+    per-rank: 10
+    max-rank: 5
