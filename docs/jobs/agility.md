@@ -7,14 +7,16 @@ _Avoid_: Parkour, Travel, Traversal
 
 ## XP (Alfred, 2026-11-29)
 - **What counts:** walking, sprinting, jumping, climbing, swimming, boats, elytra gliding (rockets included), mounts (horse, camel, strider...). Taming and breeding stay with Ranching. Minecarts never count.
-- **XP = distance really travelled**, with less and less XP inside a small area (circles and loops are pointless).
+- **XP = distance really travelled**, with less and less XP inside a small area (circles and loops are pointless). Small decision: XP starts to drop after 5 minutes within 32 blocks, and comes back when the player leaves.
 - **0 XP when the player does not move by themselves:** water currents, bubble columns, pistons, slime launchers, knockback, or a vehicle or mount with no player input.
-- **Same XP per minute for every mode:** fast modes give less per block. Swimming and climbing give a little more per minute.
-- Small decisions: about 30 XP per minute of travel. Account Rate 0.5, because a player also moves while doing every other Job.
+- Small decisions: moving with a Rune (Dash, Take-off, Flying Sword...) counts. Falling does not: only the horizontal distance counts, except climbing, so a Charged Jump on the spot gives nothing.
+- **Every block gives the same XP, whatever the mode** (Alfred, 2026-12-22, "for now"; replaces "same XP per minute for every mode"). Faster modes level faster.
+- Small decisions: 0.1 XP per block, so the first level takes 500 blocks. Account Rate 0.5, because a player also moves while doing every other Job.
+- To watch in playtests: flying covers many more blocks than walking. If walking feels useless, go back to a value per mode.
 
 ## Rune Caches (Alfred, 2026-12-22)
 - **Moving gives Agility Rune Caches, put directly in the inventory** (nothing drops on the ground behind the player).
-- Small decisions: shared chance (Job XP x 0.05%), a sound when one arrives, dropped at the feet only if the inventory is full.
+- Small decisions: shared chance (Job XP x 0.05%, so about 1 Cache per 20,000 blocks), a sound when one arrives, dropped at the feet only if the inventory is full.
 
 ## Runes (list chosen by Alfred, 2026-12-22)
 Runes go on the player or on armor, on **one given piece whenever it makes sense**. **The button depends on the Rune.** So Player Runes and Armor Runes can now be active (they were always passive before).
@@ -22,47 +24,58 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 
 | Rune | Goes on | Rarity | Button | Effect | Rank raises |
 |---|---|---|---|---|---|
-| Dash | player | Common | double-tap a movement key on foot, Space in a boat or while gliding | See below | shorter cooldown |
+| Dash | player | Common | double-tap a movement key on foot, Space in a boat or while gliding | See below | distance, shorter cooldown |
 | Auto-step | leggings | Uncommon | none | Walks up full blocks without jumping | step height |
-| Charged Jump | leggings | Rare | hold sneak, then Space | The longer the hold, the higher the jump. A charging sound rises while holding | max height |
+| Charged Jump | leggings | Rare | hold sneak, then Space | The longer the hold, the higher the jump, with no limit (Alfred). A charging sound rises while holding | blocks gained per 0.5 s |
 | Ice Skater | boots | Uncommon | none, while sprinting | Slides and builds speed; sneaking stops it | top speed |
 | Moon Jump | boots | Rare | none | Lower gravity: high, floaty jumps; sneaking in the air falls normally | lower gravity |
 | Ground Slam | boots | Rare | sneak in the air, at least 4 blocks up | Crashes down and damages mobs around; more height = more damage; no fall damage | damage, radius |
 | Wall Climb | chestplate | Epic | forward against a wall, in the air | Climbs the wall for a short time | climb time |
-| Take-off | chestplate | Epic | Space just after a jump, with wings | Launches the player up with the wings open; cooldown | height, cooldown |
+| Take-off | chestplate | Common | Space in the air when no jump is left, with wings | Launches the player up with the wings open; no cooldown | height |
 | Dive Bomb | helmet | Epic | none, hit the ground fast while gliding | Explosion that hurts mobs; no damage to the player, no broken blocks | damage, radius |
 | Elytra | chestplate | Legendary | Space in the air, like vanilla | The chestplate becomes wings and keeps its armor | no Rank |
 
-- **Dash, one Rune for three modes:** on foot, double-tap forward, back, left or right to dash in that direction (Alfred); while gliding, exactly the effect of a firework rocket; in a boat, a turbo.
+- **Dash, one Rune for three modes:** on foot, double-tap forward, back, left or right to dash in that direction (Alfred); while gliding, a boost like a firework rocket, faster and faster with the Rank (Alfred); in a boat, a turbo, faster with the Rank too.
 - Small decisions: no dash while sneaking. Double-tapping forward also starts a vanilla sprint, so that sprint starts with a dash; the sprint key alone never dashes.
-- Dash cooldown: 10 s at Rank 1 down to 4 s at Rank 5 (Max Rank), so rockets stay useful.
-- **Several Dash sources add up into one faster Dash, never a second Dash** (normal Stacking). The value is the recharge speed: 100% at Rank 1, +37.5% per Rank, cooldown = 10 s / total. Icarus (100%) + a Rank 5 Rune (250%) = 350%, about 2.9 s. The Recharge Rune then shortens it like any other cooldown.
-- Space in the air, in this order: Take-off if it is ready and the player has wings, then Double Jump, then normal gliding.
+- **The Dash cooldown never goes below 4 s** (Alfred), whatever the source (Recharge Rune included). After Rank 5 only the distance grows.
+- **Several Dash sources make one longer Dash, never a second Dash:** the distances (and boost speeds) add up and the shortest cooldown counts.
+- **Space in the air, in this order: Double Jump until no jump is left, then Take-off** (Alfred), which opens the wings. Without the Take-off Rune, the wings just open. Take-off fires once, until the player lands.
+- **Charged Jump gives normal fall damage** (Alfred): the player needs a plan to land (Ground Slam, Feather Falling, a Gale Tunic, wings).
+- **Ground Slam and Dive Bomb hurt hostile mobs only**, never players or animals (small decision, close to the Zap rule).
+- **On a mount, the player's Runes take effect on the mount** (Alfred). There is no mount Rune.
+  - Small decisions: Swiftness, Ice Skater, Moon Jump, Auto-step, Soul Speed, Frost Walker and Feather Falling change the mount instead of the rider. Dash (double-tap) pushes the mount. Runes that need sneak (Charged Jump, Ground Slam) do nothing, because sneaking dismounts. Wall Climb, Double Jump, Take-off and Dive Bomb do nothing either.
+  - The effect ends when the player gets off.
+- No extra hunger cost, and no on/off switch: Runes can be swapped for free (small decisions).
+- Gliding wears the chestplate like a vanilla elytra (Unbreaking helps). A Broken chestplate stops gliding (small decision).
+- The wings only show while gliding; on the ground the chestplate keeps its look (small decision).
+- Every Rune has its own particles and sound (small decisions, picked when built).
+- **Double Jump: +1 jump per Rank, no Max Rank**, still Epic (Alfred; it is built today with Max Rank 1).
 - **Already built, now Agility Runes:** Swiftness, Double Jump (Alfred). Small decision: also Feather Falling, Soul Speed, Depth Strider, Swift Sneak and Frost Walker, so Agility Caches lean towards them.
-- To prototype first: Wall Climb and Boat Dash (the player's game computes the movement, so they can feel jerky), and Space shared by Double Jump, Take-off and gliding.
+- To prototype first: Wall Climb, and Dash in a boat or on a mount (the player's game computes the movement, so they can feel jerky).
 
-### Scaling (small decisions, starting values)
-Height and distance are in blocks. 2 HP = 1 heart.
+### Scaling (Alfred, 2026-12-22: funny and mostly without limits; starting values)
+Heights and distances are in blocks. 2 HP = 1 heart.
 
-| Rune | What grows | Rank 1 | Rank 2 | Rank 3 | Rank 4 | Rank 5 |
-|---|---|---|---|---|---|---|
-| Dash | Cooldown | 10 s | 7.3 s | 5.7 s | 4.7 s | 4 s |
-| Charged Jump | Height at full charge (1.5 s) | 4 | 6 | 8 | 10 | 12 |
-| Auto-step | Step height | 1 | 1.5 | 2 | | |
-| Ice Skater | Top speed bonus, reached after 3 s of sprint | +20% | +35% | +50% | | |
-| Moon Jump | Gravity | -20% | -35% | -50% | | |
-| Ground Slam | Damage per block fallen (20 blocks counted at most) | 1 HP | 1.5 HP | 2 HP | | |
-| Ground Slam | Radius | 3 | 4 | 5 | | |
-| Wall Climb | Climb time (about 4 blocks per second), back on landing | 1 s | 1.5 s | 2 s | | |
-| Take-off | Launch height | 15 | 20 | 25 | | |
-| Take-off | Cooldown | 30 s | 25 s | 20 s | | |
-| Dive Bomb | Damage | 10 HP | 15 HP | 20 HP | | |
-| Dive Bomb | Radius | 3 | 4 | 5 | | |
-| Elytra | No Rank | | | | | |
+| Rune | What grows | Rank 1, 2, 3, 4, 5 | Max Rank |
+|---|---|---|---|
+| Dash | Distance | 2, 3, 4, 5, 6 | none |
+| Dash | Cooldown | 10, 8.5, 7, 5.5, 4 s, then stays at 4 s | |
+| Dash (gliding, boat) | Boost speed, Rank 1 = a normal rocket (small decision) | +0, 20, 40, 60, 80% | none |
+| Charged Jump | Blocks gained per 0.5 s of charge, no maximum charge time | 0.5, 1, 1.5, 2, 2.5 | none |
+| Take-off | Launch height | 10, 15, 20, 25, 30 | none |
+| Dive Bomb | Damage | 10, 15, 20, 25, 30 HP | none |
+| Ground Slam | Damage per block fallen, no maximum height | 1, 1.5, 2, 2.5, 3 HP | none |
+| Dive Bomb, Ground Slam | Radius | 3, 4, 5, 6, 7, then stays at 8 (lag) | |
+| Wall Climb | Climb time, about 4 blocks per second, back on landing | 1, 1.5, 2, 2.5, 3 s | none |
+| Ice Skater | Top speed, reached after 3 s of sprint | +15, 30, 45, 60, 75% | none |
+| Moon Jump | Gravity | -10, -20, -30, -40, -50% | 9 |
+| Auto-step | Step height | 1, 1.5, 2 | 3 |
+| Double Jump | Extra jumps | 1, 2, 3, 4, 5 | none |
+| Elytra | No Rank | | |
 
-- Capacity Cost is the shared rule (Rarity base + 1 per Rank above 1). Elytra costs 8, so it needs a Rare chestplate or better (Capacity 10).
-- Charged Jump does not protect from fall damage: Feather Falling or a Gale Tunic does.
-- Only Dash and Take-off have a cooldown.
+- Dash, Charged Jump, Take-off and Dive Bomb scaling: Alfred. The other rows are small decisions in the same spirit.
+- Capacity Cost is the shared rule (Rarity base + 1 per Rank above 1). Elytra costs 8, so it needs a Rare chestplate or better.
+- No launch limit in the design: flying really high is the fun (Alfred).
 
 ## Gear
 - No tool.
@@ -74,7 +87,8 @@ Height and distance are in blocks. 2 HP = 1 heart.
 
 ### Icarus (Alfred's idea, 2026-12-22; working name)
 - **A craftable Legendary chestplate: the Upgrade of the Legendary Gale Tunic.** Not a Relic, because it is crafted.
-- **Trait:** built-in wings (same effect as the Elytra Rune), built-in Dash (same as a Rank 1 Dash Rune), and it keeps the Gale Tunic's Trait (no fall damage). Nothing else is built in: Take-off stays a Rune.
+- **Trait:** built-in wings (same effect as the Elytra Rune), built-in Rank 5 Dash (6 blocks, 4 s; Alfred), and it keeps the Gale Tunic's Trait (no fall damage). Nothing else is built in: Take-off stays a Rune.
+- A Dash Rune adds its blocks on top: with a Rank 3 Rune, 10 blocks every 4 s.
 - **Its Blueprint is really hard to get:** End City chests only, 1% per chest, Agility Level 25 (small decisions).
 - Recipe (small decision): Legendary Gale Tunic + elytra + Legendary Core + 2 netherite blocks.
 - Runes carry over, as for every Upgrade. If the Elytra Rune was installed, it does nothing more and can be taken out.
@@ -101,3 +115,4 @@ Base sizes are for the Common Tier; the Tier multiplies them. Only distance that
 ## Later, not in this Job
 - **Teleportation and ender pearls** (Pearl Rider, Blink, Recall...): they belong to a future hidden **Magic** Job, unlocked with the Laser, as magic x agility combos (Alfred, 2026-12-22).
 - Not chosen for now: wall run, wall jump, slide, grappling hook, hover, tandem, mount Runes, other boat Runes.
+- No Agility Allay Rune for now (Alfred, 2026-12-22). Idea kept: an Allay that catches the player before a deadly fall.

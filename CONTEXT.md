@@ -110,7 +110,7 @@ _Avoid_: Bleed
 
 **Armor Rune** — A Rune installed in a piece of Rune Armor. Usually passive; a movement Rune can be active, with its own button (e.g. Ground Slam: sneak in the air). Only Runes whose Fits name that armor piece can go here; Player Runes (`PLAYER`) never do. Travels with the armor. Examples: Fire, Blast and Projectile Protection (every piece), Feather Falling (boots only).
 
-**Dash** (FR: Ruée) — An Agility Player Rune: a burst of speed on foot (double-tap a direction), a rocket boost while gliding, a turbo in a boat. Several sources make one faster Dash, never a second one. Tree Dash, Ore Dash and Dig Dash are different Runes (Tool Runes that go to a block).
+**Dash** (FR: Ruée) — An Agility Player Rune: a burst of speed on foot (double-tap a direction), a rocket boost while gliding, a turbo in a boat. Several sources make one longer Dash, never a second one. Tree Dash, Ore Dash and Dig Dash are different Runes (Tool Runes that go to a block).
 
 **Elytra** (Rune) — A Legendary chestplate Rune: the chestplate becomes wings and keeps its armor. A vanilla elytra is still a normal item, with no Runes.
 _Avoid_: Rune Elytra (dropped gear line)
