@@ -1,9 +1,17 @@
 # Agility: design (grilling with Alfred, 2026-11-29, continued 2026-12-22)
 
-**Status: design done, nothing built** (only its locked card in the Codex Jobs page and its planned wiki page exist). Next: textures with Claude Design, then the build map. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done, build in progress** (map: issue #952). The Job itself is not registered yet (locked card in the Codex Jobs page, planned wiki page). Built so far: see "Built". Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 **Agility** (FR: **Parcours**): the Job for moving around the world.
 _Avoid_: Parkour, Travel, Traversal
+
+## Built
+- **Moon Jump** (`moon_jump`, #965), for the player on foot. Small decisions:
+  - Gravity is normal only **while** sneak is held in the air. Letting go floats again. On the ground, sneaking changes nothing, so a sneak jump is a normal jump.
+  - Off while gliding.
+  - Each low gravity jump: a ring of white glints and a soft chime.
+  - Fall damage is vanilla. So from about Rank 7, landing your own jump can hurt a little.
+  - Not built yet: on a mount (#973), leaning Agility Rune Caches (#959).
 
 ## XP (Alfred, 2026-11-29)
 - **What counts:** walking, sprinting, jumping, climbing, swimming, boats, elytra gliding (rockets included), mounts (horse, camel, strider...). Taming and breeding stay with Ranching. Minecarts never count.
@@ -28,7 +36,7 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 | Auto-step | leggings | Uncommon | none | Walks up full blocks without jumping | step height |
 | Charged Jump | leggings | Rare | hold sneak, then Space | The longer the hold, the higher the jump, with no limit (Alfred). A charging sound rises while holding | blocks gained per 0.5 s |
 | Ice Skater | boots | Uncommon | none, while sprinting | Slides and builds speed; sneaking stops it | top speed |
-| Moon Jump | boots | Rare | none | Lower gravity: high, floaty jumps; sneaking in the air falls normally | lower gravity |
+| Moon Jump (built) | boots | Rare | none | Lower gravity: high, floaty jumps; sneaking in the air falls normally | lower gravity |
 | Ground Slam | boots | Rare | sneak in the air, at least 4 blocks up | Crashes down and damages mobs around; more height = more damage; no fall damage | damage, radius |
 | Wall Climb | chestplate | Epic | forward against a wall, in the air | Climbs the wall for a short time | climb time |
 | Take-off | chestplate | Common | Space in the air when no jump is left, with wings | Launches the player up with the wings open; no cooldown | height |

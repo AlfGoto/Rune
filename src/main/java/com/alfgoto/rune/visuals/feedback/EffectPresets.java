@@ -30,6 +30,7 @@ final class EffectPresets {
         presets.put("tree_dash", event -> dash(event, Sound.ENTITY_PLAYER_ATTACK_SWEEP, Particle.HAPPY_VILLAGER));
         presets.put("worm_form_trail", EffectPresets::wormTrail);
         presets.put("zap", EffectPresets::zap);
+        presets.put("moon_jump", EffectPresets::moonJump);
         presets.put("turret", EffectPresets::turret);
         presets.put("storm_strike", EffectPresets::stormStrike);
         presets.put("thorns", EffectPresets::thorns);
@@ -95,6 +96,14 @@ final class EffectPresets {
         if (preset != null) {
             preset.accept(event);
         }
+    }
+
+    /** Moon Jump: a ring of white glints where the player left the ground, and a soft high chime. */
+    private static void moonJump(EffectUsedEvent event) {
+        Location at = event.center().add(0, 0.1, 0);
+        World world = at.getWorld();
+        ring(world, at, 0.6, Particle.END_ROD);
+        world.playSound(at, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 0.5f, 1.8f);
     }
 
     /** Phantom Dagger: the player fades into a puff of smoke. */
