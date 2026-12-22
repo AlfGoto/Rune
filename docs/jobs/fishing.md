@@ -30,7 +30,7 @@
 - **Lava fishing** needs a Magma rod, or the Rune that gives the same effect to another rod.
 
 How it works (small decisions; numbers in `config/fishing.yml`, code `gameplay.fishing`):
-- A player with no spot within 32 blocks gets one, 4 to 20 blocks away. Players close to each other share it.
+- A player with no spot within 32 blocks gets one, 3 to 14 blocks away. Players close to each other share it.
 - It lives 60 to 120 s. The next one appears 10 s later.
 - No new spot where one just was, for 3 min.
 - A spot nobody is near disappears after 5 s (`fishing.spots.unseen-seconds`). It never loads a chunk.

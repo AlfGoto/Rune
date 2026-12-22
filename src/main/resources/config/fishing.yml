@@ -6,8 +6,8 @@ fishing:
     # A spot this close to a player counts as theirs (blocks).
     near-radius: 32
     # A new spot appears between these distances from the player (blocks, on the ground)...
-    min-distance: 4
-    max-distance: 20
+    min-distance: 3
+    max-distance: 14
     # ...on water from this far above to this far below the player (blocks).
     search-up: 8
     search-down: 16
