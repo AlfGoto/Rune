@@ -3,7 +3,9 @@
     "leggings"
   ],
   "id": "auto_step",
-  "jobs": [],
+  "jobs": [
+    "agility"
+  ],
   "kind": "passive",
   "maxRank": 3,
   "name": "Auto-step",
@@ -29,6 +31,7 @@
   ],
   "rarity": "uncommon",
   "sources": {
+    "cacheJob": "agility",
     "cacheRarity": "uncommon"
   }
 }

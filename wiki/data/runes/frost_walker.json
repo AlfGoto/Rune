@@ -3,7 +3,9 @@
     "boots"
   ],
   "id": "frost_walker",
-  "jobs": [],
+  "jobs": [
+    "agility"
+  ],
   "kind": "passive",
   "maxRank": 2,
   "name": "Frost Walker",
@@ -23,6 +25,7 @@
   ],
   "rarity": "epic",
   "sources": {
+    "cacheJob": "agility",
     "cacheRarity": "epic"
   }
 }

@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.content.jobs.AgilityJobModule;
 import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
@@ -40,6 +41,7 @@ public final class MoonJumpModule implements RuneModule {
         var registered = RuneSpec.configured(ctx, MoonJump.ID)
                 .rarity(Rarity.RARE)
                 .fits(Set.of(Fit.BOOTS))
+                .job(AgilityJobModule.AGILITY)
                 .register();
         if (registered.isEmpty()) {
             return;

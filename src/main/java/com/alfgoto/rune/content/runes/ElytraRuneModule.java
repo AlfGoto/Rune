@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.content.jobs.AgilityJobModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
@@ -17,8 +18,7 @@ import java.util.Set;
 
 /**
  * Elytra (docs/jobs/agility.md): Legendary, chestplate, no Rank. The chestplate glides like a vanilla elytra and
- * keeps its armor, Trait and Runes. Its wings show only while gliding ({@link GlidingWings}). It has no Job until
- * the Agility Job exists, like Swiftness and Double Jump.
+ * keeps its armor, Trait and Runes. Its wings show only while gliding ({@link GlidingWings}).
  */
 @AutoService(RuneModule.class)
 public final class ElytraRuneModule implements RuneModule {
@@ -33,6 +33,7 @@ public final class ElytraRuneModule implements RuneModule {
         var registered = RuneSpec.configured(ctx, ElytraWings.ID)
                 .rarity(Rarity.LEGENDARY)
                 .fits(Set.of(Fit.CHESTPLATE))
+                .job(AgilityJobModule.AGILITY)
                 .register();
         if (registered.isEmpty()) {
             return;

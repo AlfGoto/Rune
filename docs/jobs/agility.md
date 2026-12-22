@@ -30,7 +30,7 @@ _Avoid_: Parkour, Travel, Traversal
   - Climbing counts up and down.
   - Swim = swimming or afloat. Wading in shallow water is walking.
   - A Rune move with no key held (a tool dash) counts nothing.
-  - Movement drops no Cache on the ground.
+  - Its Cache goes into the inventory (see "Rune Caches").
 - **Boats, mounts and gliding** (#958, small decisions, same 0.1 XP per block, horizontal distance):
   - Only the first rider steers: a passenger earns nothing. Minecarts give nothing.
   - **Boat** (water, ice, land): counts only while holding forward or backward, and going that way (seen from the boat). Turning with left or right alone gives nothing.
@@ -71,7 +71,7 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
   - Dash does not reuse `gameplay.area.Dash` (the push of Tree / Ore / Dig Dash): that one pushes towards a block, with a speed cap.
   - The push has a small hop. In the air it is weaker than on the ground (less friction), and it levels the player out. Fall damage still counts.
   - No dash while riding, gliding or flying. Swimming counts as on foot.
-  - Dash is a general Rune for now (no Job yet, like Ground Slam and the Elytra Rune): any Cache can give it.
+  - Dash is an Agility Rune.
   - Recharge shortens its cooldown, down to 4 s.
 - **Space in the air, in this order: Double Jump until no jump is left, then Take-off** (Alfred), which opens the wings. Without the Take-off Rune, the wings just open. Take-off fires once, until the player lands.
 - **Charged Jump gives normal fall damage** (Alfred): the player needs a plan to land (Ground Slam, Feather Falling, a Gale Tunic, wings).

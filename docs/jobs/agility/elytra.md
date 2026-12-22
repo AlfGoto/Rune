@@ -1,6 +1,6 @@
 # Elytra: small decisions (#970)
 
-- Numbers: `config/runes.yml`. It has **no Job yet**, like Ground Slam.
+- Numbers: `config/runes.yml`. It is an Agility Rune.
 - The chestplate gets the vanilla `glider` component, written at every redraw. The game does the rest.
 - **As a vanilla elytra, the wings stop at 1 durability left**, so gliding alone never makes the chestplate Broken.
 - **Wings show only while gliding** (#974). A vanilla wings layer also shows on the ground, so the worn chestplate takes a second equipment file, `<asset>_gliding` (the same chestplate + the wings), only in the air.

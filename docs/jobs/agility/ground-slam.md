@@ -1,6 +1,6 @@
 # Ground Slam: small decisions (#964)
 
-- Numbers: `config/ground_slam.yml`. It has **no Job yet** (like Swiftness and Double Jump).
+- Numbers: `config/ground_slam.yml`. It is an Agility Rune.
 - Starts on the sneak press, with no ground less than 4 blocks under the feet. Water and lava count as ground.
 - Falls straight down at 2.5 blocks per tick. Damage counts **full blocks** from where the slam started.
 - Mob armor reduces the damage, like any hit. It is not a melee hit: the held weapon's Runes and Traits add nothing.
