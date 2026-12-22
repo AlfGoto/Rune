@@ -1,6 +1,7 @@
 package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.gameplay.impact.Impact;
+import com.alfgoto.rune.gameplay.weapons.LaserShot;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -20,7 +21,7 @@ import org.bukkit.event.player.PlayerTeleportEvent;
 
 /**
  * Dive Bomb (docs/jobs/agility.md): gliding into the ground fast makes an explosion ({@link Impact}), and that
- * landing gives no fall or crash damage. Any wings count: it only reads {@link Player#isGliding()}.
+ * landing gives no fall or crash damage. It hurts every mob, passive ones too, never a player. Any wings count: it only reads {@link Player#isGliding()}.
  *
  * <p>The speed is how far each move of a glide goes (the server does not know the velocity of a player). The move
  * that hits the ground is cut short by the ground, so the fastest of the last moves counts. A landing is seen on
@@ -145,7 +146,7 @@ final class DiveBombListener implements Listener {
         }
         dive.shield = SHIELD_TICKS;
         player.setFallDistance(0);
-        Impact.strike(player, ID, at, at, rules.radius(value), value);
+        Impact.strike(player, ID, at, at, rules.radius(value), value, LaserShot::isTarget);
         return true;
     }
 

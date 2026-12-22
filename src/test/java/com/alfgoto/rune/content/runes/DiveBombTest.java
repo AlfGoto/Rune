@@ -31,13 +31,14 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
+import org.mockbukkit.mockbukkit.entity.AllayMock;
 import org.mockbukkit.mockbukkit.entity.CowMock;
 import org.mockbukkit.mockbukkit.entity.LivingEntityMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
 import org.mockbukkit.mockbukkit.entity.ZombieMock;
 import org.mockbukkit.mockbukkit.world.WorldMock;
 
-/** Dive Bomb (docs/jobs/agility.md): damage, radius, the speed needed, no damage to the player, hostile mobs only. */
+/** Dive Bomb (docs/jobs/agility.md): damage, radius, the speed needed, no damage to the player, every mob but no player. */
 class DiveBombTest {
 
     private static final DiveBombRules RULES = new DiveBombRules(10, 5, 1.4, 3, 1, 8);
@@ -135,6 +136,17 @@ class DiveBombTest {
                 east);
     }
 
+    private LivingEntity allay(double east) {
+        return place(
+                new AllayMock(server, UUID.randomUUID()) {
+                    @Override
+                    public void damage(double amount, DamageSource source) {
+                        setHealth(Math.max(0, getHealth() - amount));
+                    }
+                },
+                east);
+    }
+
     private LivingEntity place(LivingEntityMock mob, double east) {
         mob.setLocation(above(0).add(east, 0, 0));
         server.registerEntity(mob);
@@ -170,10 +182,11 @@ class DiveBombTest {
     }
 
     @Test
-    void aFastLandingHurtsHostileMobsOnlyAndBreaksNothing() {
+    void aFastLandingHurtsEveryMobButNoPlayerAndBreaksNothing() {
         LivingEntity zombie = zombie(2);
         LivingEntity far = zombie(6);
         LivingEntity cow = cow(1);
+        LivingEntity allay = allay(1.5);
         PlayerMock friend = new Glider(server, "friend");
         server.addPlayer(friend);
         friend.setLocation(above(0).add(1, 0, 0));
@@ -183,7 +196,8 @@ class DiveBombTest {
 
         assertEquals(zombie.getMaxHealth() - 10, zombie.getHealth(), 1e-9);
         assertEquals(far.getMaxHealth(), far.getHealth(), 1e-9);
-        assertEquals(cow.getMaxHealth(), cow.getHealth(), 1e-9);
+        assertEquals(Math.max(0, cow.getMaxHealth() - 10), cow.getHealth(), 1e-9);
+        assertEquals(allay.getMaxHealth(), allay.getHealth(), 1e-9);
         assertEquals(friend.getMaxHealth(), friend.getHealth(), 1e-9);
         assertEquals(player.getMaxHealth(), player.getHealth(), 1e-9);
         assertEquals(Material.STONE, world.getBlockAt(0, 63, 0).getType());

@@ -2,6 +2,7 @@ package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.impact.Impact;
+import com.alfgoto.rune.gameplay.zap.ZapTargets;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -125,7 +126,7 @@ final class GroundSlamListener implements Listener {
             return;
         }
         Impact.strike(player, ID, start, at, rules.radius(perBlock),
-                GroundSlamRules.damage(perBlock, start.getY(), at.getY()));
+                GroundSlamRules.damage(perBlock, start.getY(), at.getY()), ZapTargets::isTarget);
     }
 
     private void push(Player player) {

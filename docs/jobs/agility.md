@@ -57,7 +57,8 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
   - Recharge shortens its cooldown, down to 4 s.
 - **Space in the air, in this order: Double Jump until no jump is left, then Take-off** (Alfred), which opens the wings. Without the Take-off Rune, the wings just open. Take-off fires once, until the player lands.
 - **Charged Jump gives normal fall damage** (Alfred): the player needs a plan to land (Ground Slam, Feather Falling, a Gale Tunic, wings).
-- **Ground Slam and Dive Bomb hurt hostile mobs only**, never players or animals (small decision, close to the Zap rule).
+- **Ground Slam hurts hostile mobs only**, never players or animals (small decision, close to the Zap rule).
+- **Dive Bomb hurts every mob**, passive ones too (animals, villagers, pets) (Alfred, 2026-12-22). Never players or Allays (the same "every mob" rule as the Laser).
 - **On a mount, the player's Runes take effect on the mount** (Alfred). There is no mount Rune.
   - Small decisions: Swiftness, Ice Skater, Moon Jump, Auto-step, Soul Speed, Frost Walker and Feather Falling change the mount instead of the rider. Dash (double-tap) pushes the mount. Runes that need sneak (Charged Jump, Ground Slam) do nothing, because sneaking dismounts. Wall Climb, Double Jump, Take-off and Dive Bomb do nothing either.
   - The effect ends when the player gets off.
