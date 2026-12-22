@@ -17,6 +17,8 @@ import java.util.Set;
 import org.bukkit.Location;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.EntityType;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.generator.BlockPopulator;
@@ -150,6 +152,18 @@ class MoonJumpTest {
         player.setGliding(false);
         beat();
         assertEquals(NORMAL * 0.5, gravity(), 1e-9);
+    }
+
+    @Test
+    void aRiderGetsNormalGravity() {
+        wearBoots(5);
+        Entity horse = player.getWorld().spawnEntity(player.getLocation(), EntityType.HORSE);
+        horse.addPassenger(player);
+        beat();
+        assertEquals(NORMAL, gravity(), 1e-9, "riding");
+        horse.removePassenger(player);
+        beat();
+        assertEquals(NORMAL * 0.5, gravity(), 1e-9, "back on foot");
     }
 
     @Test

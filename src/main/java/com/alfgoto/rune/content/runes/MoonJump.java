@@ -14,7 +14,8 @@ import org.bukkit.event.Listener;
 
 /**
  * The Moon Jump Rune (docs/jobs/agility.md): lower gravity, as one {@link AttributeLayers} layer. Sneaking in the air
- * and gliding give normal gravity back. Run a few times a second from a Heartbeat. A Rune value is a percent of
+ * and gliding give normal gravity back, and a rider gets none
+ * (the mount part is #973). Run a few times a second from a Heartbeat. A Rune value is a percent of
  * gravity taken away. Fall damage is left to vanilla.
  */
 final class MoonJump implements Listener {
@@ -54,7 +55,7 @@ final class MoonJump implements Listener {
     @SuppressWarnings("deprecation") // isOnGround is told by the client, which also computes the fall.
     private double lowering(Player player) {
         boolean sneakingInTheAir = player.isSneaking() && !player.isOnGround();
-        if (sneakingInTheAir || player.isGliding()) {
+        if (sneakingInTheAir || player.isGliding() || player.isInsideVehicle()) {
             return 0;
         }
         return Math.max(0, effects.total(player, ID));
