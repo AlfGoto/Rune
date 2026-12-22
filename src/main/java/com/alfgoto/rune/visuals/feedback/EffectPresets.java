@@ -13,9 +13,14 @@ import org.bukkit.Material;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.World;
+import org.bukkit.block.Block;
+import org.bukkit.block.data.BlockData;
 
 /** One preset per effect id: a burst at the center, a ring, or both. One burst per use, never one per block. */
 final class EffectPresets {
+
+    /** The height in blocks where the Ground Slam look stops growing. */
+    private static final double SLAM_FULL_HEIGHT = 40;
 
     private final Map<String, Consumer<EffectUsedEvent>> presets = new HashMap<>();
 
@@ -76,6 +81,9 @@ final class EffectPresets {
             presets.put("wand_laser_" + rarity.id(), event -> laser(event, colour));
         }
         presets.put("ore_bloom", EffectPresets::oreBloom);
+        presets.put("ground_slam_start", EffectPresets::groundSlamStart);
+        presets.put("ground_slam_fall", EffectPresets::groundSlamFall);
+        presets.put("ground_slam", EffectPresets::groundSlam);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 1.0f));
         presets.put("harvest_moon", event -> harvest(event, 0.6f, 1.4f));
         presets.put("verdant_regen", event -> verdant(event, Particle.HEART, 1, null));
@@ -105,6 +113,60 @@ final class EffectPresets {
         world.playSound(at, Sound.ENTITY_BREEZE_JUMP, 0.6f, 1.5f);
         world.spawnParticle(Particle.POOF, at.clone().add(0, 0.2, 0), 10, 0.25, 0.1, 0.25, 0.03);
         world.spawnParticle(Particle.SMALL_GUST, at.clone().add(0, 0.9, 0), 3, 0.2, 0.3, 0.2, 0);
+    }
+
+    /** Ground Slam: the player dives. */
+    private static void groundSlamStart(EffectUsedEvent event) {
+        Location at = event.center();
+        at.getWorld().playSound(at, Sound.ENTITY_WIND_CHARGE_WIND_BURST, 0.8f, 0.6f);
+        at.getWorld().spawnParticle(Particle.GUST, at, 1);
+    }
+
+    /** Ground Slam: a short trail above the falling player. */
+    private static void groundSlamFall(EffectUsedEvent event) {
+        Location at = event.center();
+        at.getWorld().spawnParticle(Particle.CLOUD, at.clone().add(0, 1.5, 0), 6, 0.25, 0.6, 0.25, 0.01);
+    }
+
+    /**
+     * Ground Slam: rings of cracked ground out to the reach (the radius), and a heavy sound. The path starts where
+     * the fall started, so the higher the fall, the more debris and the deeper the sound.
+     */
+    private static void groundSlam(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        double height = event.path().isEmpty() ? 0 : Math.max(0, event.path().get(0).getY() - at.getY());
+        float power = (float) Math.min(1, height / SLAM_FULL_HEIGHT);
+        Block under = at.clone().add(0, -0.2, 0).getBlock();
+        BlockData ground = under.getType().isAir() ? Material.DIRT.createBlockData() : under.getBlockData();
+
+        world.playSound(at, height < 12 ? Sound.ITEM_MACE_SMASH_GROUND : Sound.ITEM_MACE_SMASH_GROUND_HEAVY,
+                1f + power, 1.1f - 0.5f * power);
+        world.playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 0.3f + power, 0.7f - 0.2f * power);
+
+        world.spawnParticle(Particle.BLOCK, at.clone().add(0, 0.2, 0), 30 + (int) (90 * power),
+                0.8, 0.2, 0.8, 0, ground);
+        if (power >= 0.5f) {
+            world.spawnParticle(Particle.EXPLOSION, at.clone().add(0, 0.5, 0), 3, 0.8, 0.2, 0.8, 0);
+        }
+        int perPillar = 2 + (int) (4 * power);
+        for (double radius = 1.5; radius <= event.radius(); radius += 1.5) {
+            crackRing(world, at, radius, ground, perPillar);
+        }
+        crackRing(world, at, event.radius(), ground, perPillar);
+    }
+
+    /** One ring of dust pillars of the ground block, about one every 1.2 blocks, with a little smoke. */
+    private static void crackRing(World world, Location at, double radius, BlockData ground, int perPillar) {
+        int points = (int) Math.max(8, radius * 5);
+        for (int i = 0; i < points; i++) {
+            double angle = 2 * Math.PI * i / points;
+            Location spot = at.clone().add(Math.cos(angle) * radius, 0.1, Math.sin(angle) * radius);
+            world.spawnParticle(Particle.DUST_PILLAR, spot, perPillar, 0.2, 0, 0.2, 0, ground);
+            if (i % 3 == 0) {
+                world.spawnParticle(Particle.CAMPFIRE_COSY_SMOKE, spot, 1, 0.1, 0, 0.1, 0.01);
+            }
+        }
     }
 
     /** Phantom Dagger: the player fades into a puff of smoke. */

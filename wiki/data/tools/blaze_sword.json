@@ -50,7 +50,7 @@
   "speed": 8,
   "toolType": "sword",
   "trait": {
-    "description": "Sets the target on fire for 4 s",
+    "description": "Built-in Fire Aspect I: the target burns 4 s",
     "id": "blaze_sword",
     "name": "Blaze sword"
   },

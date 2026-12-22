@@ -179,6 +179,12 @@ runes:
     per-rank: 0
     max-rank: 1
     seconds: 10
+  # Fire Aspect (sword-like and bow-like weapons, Uncommon): a hit burns the mob for seconds, base damage per second
+  # (+per-rank each Rank), no Max Rank. A new hit restarts the time; fires never stack.
+  fire_aspect:
+    base: 1
+    per-rank: 1
+    seconds: 4
   # Infinity (bow-like weapons, Rare, passive): +per-rank % chance that a shot keeps its arrow (total clamped to 100%).
   infinity:
     base: 25
