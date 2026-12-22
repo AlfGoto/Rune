@@ -108,7 +108,7 @@ Base sizes are for the Common Tier; the Tier multiplies them. Only distance that
 - They only give Milestone Caches: Agility has no recipe to unlock.
 
 ## Textures needed (Claude Design first)
-- Logos of the 10 new Runes (Dash, Auto-step, Charged Jump, Ice Skater, Moon Jump, Ground Slam, Wall Climb, Take-off, Dive Bomb, Elytra).
+- **Done (2026-12-22):** logos of the 10 new Runes, see `../art-direction.md`, "Agility Runes" (Dash, Auto-step, Charged Jump, Ice Skater, Moon Jump, Ground Slam, Wall Climb, Take-off, Dive Bomb, Elytra).
 - Icarus: icon, worn chestplate and wings. The wings shown by the Elytra Rune on any chestplate.
 - The Agility Job icon already exists.
 
