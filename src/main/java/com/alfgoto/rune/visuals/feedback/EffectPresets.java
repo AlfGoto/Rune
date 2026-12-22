@@ -90,6 +90,7 @@ final class EffectPresets {
         presets.put("ground_slam_start", EffectPresets::groundSlamStart);
         presets.put("ground_slam_fall", EffectPresets::groundSlamFall);
         presets.put("ground_slam", EffectPresets::groundSlam);
+        presets.put("dive_bomb", EffectPresets::diveBomb);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 1.0f));
         presets.put("harvest_moon", event -> harvest(event, 0.6f, 1.4f));
         presets.put("verdant_regen", event -> verdant(event, Particle.HEART, 1, null));
@@ -203,6 +204,23 @@ final class EffectPresets {
             crackRing(world, at, radius, ground, perPillar);
         }
         crackRing(world, at, event.radius(), ground, perPillar);
+    }
+
+    /** Dive Bomb: a big blast, then smoke and sparks at the reach (the radius). Particles only, no fire. */
+    private static void diveBomb(EffectUsedEvent event) {
+        Location at = event.center();
+        World world = at.getWorld();
+        world.playSound(at, Sound.ENTITY_GENERIC_EXPLODE, 2f, 0.8f);
+        world.playSound(at, Sound.ENTITY_DRAGON_FIREBALL_EXPLODE, 1.5f, 1.2f);
+        world.spawnParticle(Particle.EXPLOSION_EMITTER, at.clone().add(0, 0.8, 0), 1);
+        double radius = event.radius();
+        int points = (int) Math.max(12, radius * 7);
+        for (int i = 0; i < points; i++) {
+            double angle = 2 * Math.PI * i / points;
+            Location spot = at.clone().add(Math.cos(angle) * radius, 0.3, Math.sin(angle) * radius);
+            world.spawnParticle(Particle.LARGE_SMOKE, spot, 2, 0.15, 0.1, 0.15, 0.01);
+            world.spawnParticle(Particle.FIREWORK, spot, 1, 0.1, 0.1, 0.1, 0.08);
+        }
     }
 
     /** One ring of dust pillars of the ground block, about one every 1.2 blocks, with a little smoke. */

@@ -1,0 +1,4 @@
+{
+  "rune.item.dive_bomb": "Dive Bomb",
+  "rune.item.dive_bomb.desc": "Fast glide landing: {value} damage, radius {radius}"
+}

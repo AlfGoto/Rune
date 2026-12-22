@@ -1,0 +1,12 @@
+runes:
+  # Dive Bomb (helmet, no Max Rank, docs/jobs/agility.md): glide into the ground fast to make an explosion.
+  # Damage in HP = base + per-rank x (Rank - 1). Radius = radius + radius-per-rank x (Rank - 1), never above
+  # max-radius (lag). min-speed = speed at landing, in blocks per tick (a firework rocket flies at about 1.6;
+  # below this it is a normal landing).
+  dive_bomb:
+    base: 10
+    per-rank: 5
+    min-speed: 1.4
+    radius: 3
+    radius-per-rank: 1
+    max-radius: 8

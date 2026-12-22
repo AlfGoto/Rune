@@ -1,0 +1,4 @@
+{
+  "rune.item.dive_bomb": "Bombe en piqué",
+  "rune.item.dive_bomb.desc": "Piqué au sol : {value} dégâts, rayon {radius}"
+}

@@ -13,15 +13,16 @@ import com.alfgoto.rune.text.Rarity;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
-import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
 import org.junit.jupiter.api.AfterEach;
@@ -29,7 +30,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
+import org.mockbukkit.mockbukkit.entity.CowMock;
+import org.mockbukkit.mockbukkit.entity.LivingEntityMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.entity.ZombieMock;
 import org.mockbukkit.mockbukkit.world.WorldMock;
 
 /** Ground Slam (docs/jobs/agility.md): damage, radius, the 4-block rule, no fall damage, hostile mobs only. */
@@ -78,6 +82,8 @@ class GroundSlamTest {
     void setUp() {
         server = MockBukkit.mock();
         plugin = MockBukkit.load(RunePlugin.class);
+        // MockBukkit SKIPS a test on what it lacks: it has no getVirtualHost for the pack join listener.
+        PlayerJoinEvent.getHandlerList().unregister(plugin);
         world = server.addSimpleWorld("slam");
         player = new Faller(server);
         server.addPlayer(player);
@@ -120,8 +126,33 @@ class GroundSlamTest {
         slam.tick(player);
     }
 
-    private LivingEntity spawn(EntityType type, double east) {
-        return (LivingEntity) world.spawnEntity(above(0).add(east, 0, 0), type);
+    /** MockBukkit has no damage with a source (it would SKIP the test): these mobs just lose the health. */
+    private LivingEntity zombie(double east) {
+        return place(
+                new ZombieMock(server, UUID.randomUUID()) {
+                    @Override
+                    public void damage(double amount, DamageSource source) {
+                        setHealth(Math.max(0, getHealth() - amount));
+                    }
+                },
+                east);
+    }
+
+    private LivingEntity cow(double east) {
+        return place(
+                new CowMock(server, UUID.randomUUID()) {
+                    @Override
+                    public void damage(double amount, DamageSource source) {
+                        setHealth(Math.max(0, getHealth() - amount));
+                    }
+                },
+                east);
+    }
+
+    private LivingEntity place(LivingEntityMock mob, double east) {
+        mob.setLocation(above(0).add(east, 0, 0));
+        server.registerEntity(mob);
+        return mob;
     }
 
     @Test
@@ -182,9 +213,9 @@ class GroundSlamTest {
 
     @Test
     void theImpactHurtsHostileMobsInTheRadiusOnly() {
-        LivingEntity zombie = spawn(EntityType.ZOMBIE, 2);
-        LivingEntity far = spawn(EntityType.ZOMBIE, 6);
-        LivingEntity cow = spawn(EntityType.COW, 1);
+        LivingEntity zombie = zombie(2);
+        LivingEntity far = zombie(6);
+        LivingEntity cow = cow(1);
         PlayerMock friend = server.addPlayer();
         friend.setLocation(above(0).add(1, 0, 0));
         sneakAt(10);
