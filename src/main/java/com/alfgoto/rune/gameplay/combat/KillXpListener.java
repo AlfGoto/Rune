@@ -7,6 +7,7 @@ import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
+import com.alfgoto.rune.gameplay.jobs.RepeatGuard;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -49,7 +50,7 @@ public final class KillXpListener implements Listener {
     public static final String ARCHERY = "archery";
 
     private final KillXpSettings settings;
-    private final KillFarmGuard guard;
+    private final RepeatGuard guard;
     private final ToDoubleFunction<Location> dangerAt;
     private final Predicate<ItemStack> swordLike;
     private final JobRegistry jobs;
@@ -118,7 +119,7 @@ public final class KillXpListener implements Listener {
         this.copyWeapon = copyWeapon;
         this.woundWeapon = woundWeapon;
         this.settings = settings;
-        this.guard = new KillFarmGuard(settings);
+        this.guard = new RepeatGuard(settings.repeatRules());
         this.dangerAt = dangerAt;
         this.swordLike = swordLike;
         this.jobs = jobs;
