@@ -115,7 +115,7 @@ Fish list (small decisions; names are working names):
   - Only Runes with the `FISHING_ROD` Fit go in it.
   - The vanilla rod stays usable: the starting rod, no Capacity.
   - Durability follows the Harvest Tier of its Rarity, like other tools (small decision). The tooltip shows no Harvest Tier.
-  - No Mastery yet: a catch in a Fishing Spot gives none.
+  - Mastery like every Rune Tool: +1 Capacity every 200 catches in a Fishing Spot. Details: `fishing/rod-mastery.md`.
   - Test rod: `test_fishing_rod` (hidden, Common, 2 slots, Capacity 12, 6 durability, look of the Reed Rod). `test_active_rune` fits it.
 - **Blueprints only come from fishing.** Fishing Levels never unlock anything; they only give Milestone Caches, like the other Jobs.
 - **Every craftable Rune rod, Common to Legendary, needs its Blueprint.** The first one is fished with the vanilla rod, which stays usable. (In the other Jobs only Legendary gear needs a Blueprint.)

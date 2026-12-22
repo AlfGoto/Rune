@@ -136,6 +136,7 @@ public final class GearExporter implements WikiExporter {
                 case HOE -> "crops harvested";
                 case SHOVEL -> "natural blocks dug";
                 case SWORD, DAGGER, BOW, CROSSBOW, WAND -> "kills";
+                case FISHING_ROD -> "catches";
                 default -> "logs cut";
             };
             json.addProperty("counts", mastery.hasOwn(item) ? "pumpkins and melons" : counts);
