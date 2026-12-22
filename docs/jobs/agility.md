@@ -13,6 +13,7 @@ _Avoid_: Parkour, Travel, Traversal
   - Fall damage is vanilla. So from about Rank 7, landing your own jump can hurt a little.
   - Not built yet: on a mount (#973), leaning Agility Rune Caches (#959).
 - **Ground Slam** (`ground_slam`, #964): see "Ground Slam, as built".
+- **Double Jump Ranks** (`double_jump`, #969): +1 jump per Rank (see "Scaling").
 
 ## XP (Alfred, 2026-11-29)
 - **What counts:** walking, sprinting, jumping, climbing, swimming, boats, elytra gliding (rockets included), mounts (horse, camel, strider...). Taming and breeding stay with Ranching. Minecarts never count.
@@ -58,7 +59,7 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 - Gliding wears the chestplate like a vanilla elytra (Unbreaking helps). A Broken chestplate stops gliding (small decision).
 - The wings only show while gliding; on the ground the chestplate keeps its look (small decision).
 - Every Rune has its own particles and sound (small decisions, picked when built).
-- **Double Jump: +1 jump per Rank, no Max Rank**, still Epic (Alfred; it is built today with Max Rank 1).
+- **Double Jump: +1 jump per Rank, no Max Rank**, still Epic (Alfred; **built**, #969). One press of Space in the air = one jump.
 - **Already built, now Agility Runes:** Swiftness, Double Jump (Alfred). Small decision: also Feather Falling, Soul Speed, Depth Strider, Swift Sneak and Frost Walker, so Agility Caches lean towards them.
 - To prototype first: Wall Climb, and Dash in a boat or on a mount (the player's game computes the movement, so they can feel jerky).
 
