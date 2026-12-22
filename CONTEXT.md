@@ -99,6 +99,8 @@ _Avoid_: auto target, aimbot
 **Wither** (Rune) — A Legendary Rune for both weapon families: each hit makes the mob take 50% of that hit's damage again over 10 s. Each hit adds its own, so they stack. Not the vanilla Wither status effect, not the Wither boss.
 _Avoid_: Bleed
 
+**Fire Aspect** (Rune, FR: Aura de feu) — An Uncommon Rune for both weapon families: a hit lights the mob for 4 s, 1 fire damage per second per Rank. A new hit restarts the fire; fires never stack. Not Smelt. The Blaze Sword has Rank 1 built in (its Trait).
+
 **Player Rune** — A Rune installed on the player. Always passive (e.g. Swiftness, Growth, Shrink). Kept on death. Every Player Rune is player-only: it fits `PLAYER` and never goes in armor (see `docs/player-runes.md`).
 
 **Armor Rune** — A Rune installed in a piece of Rune Armor. Always passive. Only Runes whose Fits name that armor piece can go here; Player Runes (`PLAYER`) never do. Travels with the armor. Examples: Fire, Blast and Projectile Protection (every piece), Feather Falling (boots only).
