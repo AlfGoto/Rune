@@ -28,6 +28,8 @@ import org.bukkit.inventory.ItemStack;
  * speed (stronger boost, speed bonus of the player) is the job of {@link GlideSpeed}, the only thing that sets the
  * velocity of a glider.
  *
+ * <p>No boost during a launch ({@link Launches}).
+ *
  * <p>The client sends "open the wings" before the key press that did it, so that press already looks like a
  * gliding one: a press right after the wings open does nothing.
  */
@@ -40,15 +42,21 @@ public final class DashGlide implements Listener {
     private final CooldownService cooldowns;
     private final DashRune.Settings settings;
     private final GlideSpeed glideSpeed;
+    private final Launches launches;
     /** When the wings of a player last opened, in ticks lived. */
     private final Map<UUID, Integer> openedAt = new HashMap<>();
 
     public DashGlide(
-            ActiveEffects effects, CooldownService cooldowns, DashRune.Settings settings, GlideSpeed glideSpeed) {
+            ActiveEffects effects,
+            CooldownService cooldowns,
+            DashRune.Settings settings,
+            GlideSpeed glideSpeed,
+            Launches launches) {
         this.effects = effects;
         this.cooldowns = cooldowns;
         this.settings = settings;
         this.glideSpeed = glideSpeed;
+        this.launches = launches;
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -62,7 +70,8 @@ public final class DashGlide implements Listener {
     public void onJump(JumpPressEvent event) {
         Player player = event.player();
         // No Dash while sneaking, as on foot.
-        if (event.where() != JumpPressEvent.Where.GLIDING || event.sneakSeconds() > 0 || justOpened(player)) {
+        if (event.where() != JumpPressEvent.Where.GLIDING || event.sneakSeconds() > 0 || justOpened(player)
+                || launches.climbing(player)) {
             return;
         }
         List<Stacking.Source> sources = effects.sources(player);

@@ -3,7 +3,9 @@
     "leggings"
   ],
   "id": "swift_sneak",
-  "jobs": [],
+  "jobs": [
+    "agility"
+  ],
   "kind": "passive",
   "maxRank": 3,
   "name": "Swift Sneak",
@@ -29,6 +31,7 @@
   ],
   "rarity": "rare",
   "sources": {
+    "cacheJob": "agility",
     "cacheRarity": "rare"
   }
 }

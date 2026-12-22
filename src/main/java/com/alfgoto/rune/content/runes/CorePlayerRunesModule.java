@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.content.jobs.AgilityJobModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
@@ -20,8 +21,8 @@ import java.util.Set;
  * Double Jump, Growth and Shrink.
  * They fit the player only ({@link Fit#PLAYER}), so Rune Armor never takes them. Numbers
  * (base, per-rank, max-rank) are in config.yml under {@code runes.<id>}; the effects run in
- * {@code gameplay.playerrunes}. They have no Job, so Rune Caches can give them with the other general passive
- * Runes.
+ * {@code gameplay.playerrunes}. Swiftness and Double Jump are Agility Runes. The others have no Job, so Rune
+ * Caches can give them with the other general passive Runes.
  */
 @AutoService(RuneModule.class)
 public final class CorePlayerRunesModule implements RuneModule {
@@ -35,10 +36,8 @@ public final class CorePlayerRunesModule implements RuneModule {
     public void enable(RuneContext ctx) {
         register(ctx, PlayerRuneIds.VITALITY, Rarity.RARE);
         register(ctx, PlayerRuneIds.AEGIS, Rarity.RARE);
-        // Swiftness and Double Jump are Agility Runes (Agility = a future Job, issue #296). They are general
-        // Runes (no Job) until the Agility Job exists, and will move there then.
         register(ctx, PlayerRuneIds.SWIFTNESS, Rarity.UNCOMMON);
-        register(ctx, PlayerRuneIds.DOUBLE_JUMP, Rarity.EPIC); // Agility Rune too, see above
+        register(ctx, PlayerRuneIds.DOUBLE_JUMP, Rarity.EPIC);
         register(ctx, PlayerRuneIds.GROWTH, Rarity.COMMON);
         register(ctx, PlayerRuneIds.SHRINK, Rarity.COMMON);
     }
@@ -50,6 +49,9 @@ public final class CorePlayerRunesModule implements RuneModule {
         var spec = RuneSpec.configured(ctx, id).rarity(rarity).fits(Set.of(Fit.PLAYER));
         if (id.equals(PlayerRuneIds.DOUBLE_JUMP)) {
             spec.maxRankOptional(); // +1 jump per Rank (docs/jobs/agility.md, "Scaling")
+        }
+        if (id.equals(PlayerRuneIds.SWIFTNESS) || id.equals(PlayerRuneIds.DOUBLE_JUMP)) {
+            spec.job(AgilityJobModule.AGILITY);
         }
         spec.register().ifPresent(rune -> {
             double base = config.runeNumber(id, "base").orElseThrow();

@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.content.jobs.AgilityJobModule;
 import com.alfgoto.rune.foundations.input.KeyReaderModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
@@ -8,7 +9,9 @@ import com.alfgoto.rune.gameplay.agility.GlideSpeedModule;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.playerrunes.DashGlide;
 import com.alfgoto.rune.gameplay.playerrunes.DashRune;
+import com.alfgoto.rune.gameplay.playerrunes.Launches;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerRuneIds;
+import com.alfgoto.rune.gameplay.playerrunes.PlayerRunesModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
@@ -20,9 +23,8 @@ import com.google.auto.service.AutoService;
 import java.util.Set;
 
 /**
- * The Dash Player Rune (docs/jobs/agility.md): Common, no Max Rank. A general Rune (no Job) until the Agility Job
- * exists. Numbers in config {@code runes.dash}, the effect is {@link DashRune} on foot and {@link DashGlide}
- * while gliding.
+ * The Dash Player Rune (docs/jobs/agility.md): Common, no Max Rank. An Agility Rune. Numbers in config
+ * {@code runes.dash}, the effect is {@link DashRune} on foot and {@link DashGlide} while gliding.
  */
 @AutoService(RuneModule.class)
 public final class DashRuneModule implements RuneModule {
@@ -34,6 +36,7 @@ public final class DashRuneModule implements RuneModule {
                 EffectsModule.class,
                 ActiveEffectsModule.class,
                 KeyReaderModule.class,
+                PlayerRunesModule.class,
                 GlideSpeedModule.class);
     }
 
@@ -42,6 +45,7 @@ public final class DashRuneModule implements RuneModule {
         RuneSpec.configured(ctx, PlayerRuneIds.DASH)
                 .rarity(Rarity.COMMON)
                 .fits(Set.of(Fit.PLAYER))
+                .job(AgilityJobModule.AGILITY)
                 .maxRankOptional()
                 .ownButton()
                 .require(
@@ -61,7 +65,8 @@ public final class DashRuneModule implements RuneModule {
                     CooldownService cooldowns = ctx.get(CooldownService.class);
                     DashRune.Settings settings = DashRune.Settings.from(ctx.config());
                     ctx.listen(new DashRune(effects, cooldowns, settings));
-                    ctx.listen(new DashGlide(effects, cooldowns, settings, ctx.get(GlideSpeed.class)));
+                    ctx.listen(new DashGlide(
+                            effects, cooldowns, settings, ctx.get(GlideSpeed.class), ctx.get(Launches.class)));
                 });
     }
 }

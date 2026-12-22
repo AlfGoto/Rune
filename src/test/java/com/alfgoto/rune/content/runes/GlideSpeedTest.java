@@ -8,6 +8,7 @@ import com.alfgoto.rune.foundations.input.JumpPressEvent;
 import com.alfgoto.rune.gameplay.agility.GlideSpeed;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.jobs.LevelCurve;
+import com.alfgoto.rune.gameplay.playerrunes.Launches;
 import com.alfgoto.rune.gameplay.runes.PlayerLoadout;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout.Result;
@@ -188,6 +189,20 @@ class GlideSpeedTest {
         player.sent = 0;
         server.getScheduler().performTicks(5);
         assertEquals(0, player.sent);
+    }
+
+    @Test
+    void aRocketWaitsForTheEndOfALaunch() {
+        install("swiftness", 5);
+        glide();
+        Launches launches = plugin.context().get(Launches.class);
+        launches.start(player);
+        useRocket();
+        tick();
+        assertEquals(0, player.sent);
+        launches.end(player);
+        tick();
+        assertEquals(1.25 * ROCKET, player.getVelocity().getZ(), 1e-6);
     }
 
     @Test

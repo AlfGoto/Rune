@@ -12,6 +12,7 @@
   - Same flight path, only faster: you go as far for the same height, and lose height faster per second.
   - No snowball: long level flight settles at a stable speed.
 - **Rockets:** gravity does not change a rocket's push, so the server sets the velocity along the look while the rocket flies (a normal rocket = 1.7 blocks per tick, `agility.glide.rocket-speed`).
+- **Take-off:** a rocket adds nothing during the climb. It pushes again from the top.
 - A speed bonus from holding something counts too (a dagger in hand).
 - Because you really go faster, hitting a wall hurts more, and a Dive Bomb is easier to reach.
 - **Slow Falling:** vanilla limits gravity, so there is no gliding bonus while falling with it.

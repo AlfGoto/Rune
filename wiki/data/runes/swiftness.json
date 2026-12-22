@@ -3,7 +3,9 @@
     "player"
   ],
   "id": "swiftness",
-  "jobs": [],
+  "jobs": [
+    "agility"
+  ],
   "kind": "passive",
   "maxRank": 5,
   "name": "Swiftness",
@@ -41,6 +43,7 @@
   ],
   "rarity": "uncommon",
   "sources": {
+    "cacheJob": "agility",
     "cacheRarity": "uncommon"
   }
 }

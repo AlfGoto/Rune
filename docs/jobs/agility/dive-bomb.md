@@ -1,6 +1,6 @@
 # Dive Bomb: small decisions (#972)
 
-- Numbers: `config/dive_bomb.yml`. It has **no Job yet**, like Ground Slam.
+- Numbers: `config/dive_bomb.yml`. It is an Agility Rune.
 - **Speed needed: 1.4 blocks per tick** (28 blocks/s) when landing. A firework rocket flies at about 1.7. A steep dive reaches it too.
 - The speed is the total speed (down and forward): a fast, low landing explodes too.
 - Only the first touch after the air is a landing. Sliding along the ground never explodes again.

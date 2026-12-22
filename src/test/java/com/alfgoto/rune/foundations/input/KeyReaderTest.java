@@ -10,6 +10,7 @@ import java.util.concurrent.atomic.AtomicLong;
 import org.bukkit.Input;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityToggleGlideEvent;
 import org.bukkit.event.player.PlayerInputEvent;
 import org.bukkit.util.Vector;
 import org.junit.jupiter.api.AfterEach;
@@ -182,6 +183,19 @@ class KeyReaderTest {
         player.getWorld().spawn(player.getLocation(), org.bukkit.entity.boat.OakBoat.class).addPassenger(player);
         after(100, "J");
         assertEquals(Where.BOAT, jumps.get(3).where());
+    }
+
+    @Test
+    void thePressThatOpensTheWingsIsNotAPressWhileGliding() {
+        reader.onGlide(new EntityToggleGlideEvent(player, true));
+        player.setGliding(true);
+        after(0, "J");
+        assertEquals(Where.AIR, jumps.get(0).where());
+
+        after(100, "");
+        player.setTicksLived(player.getTicksLived() + 5);
+        after(100, "J");
+        assertEquals(Where.GLIDING, jumps.get(1).where());
     }
 
     @Test

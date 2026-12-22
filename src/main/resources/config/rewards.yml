@@ -8,7 +8,8 @@ rewards:
   job-bias: 0.6
 caches:
   # Rune Cache drop chance per Job Action = Job XP x this, in percent (0.05: iron ore, 8 XP = 0.4%).
-  # Raise it to test (10000 = every natural block drops a Cache). The Cache drops at the block.
+  # Raise it to test (10000 = every natural block drops a Cache). The Cache drops at the block
+  # (movement: it goes into the inventory).
   drop-percent-per-xp: 0.05
   # Rarity of a Cache dropped by a Job Action (common, uncommon, rare, epic, legendary). No drops in Creative.
   drop-rarity: common

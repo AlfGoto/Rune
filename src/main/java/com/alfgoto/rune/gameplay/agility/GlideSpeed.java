@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.agility;
 
 import com.alfgoto.rune.foundations.attributes.AttributeLayers;
+import com.alfgoto.rune.gameplay.playerrunes.Launches;
 import com.destroystokyo.paper.event.player.PlayerElytraBoostEvent;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -26,7 +27,8 @@ import org.bukkit.event.player.PlayerQuitEvent;
  * stable speed (nothing is multiplied again each tick).
  *
  * <p>A rocket's push does not depend on gravity, so while one flies the velocity is set along the look. This is the
- * one place that does it, for vanilla rockets and for the gliding Dash ({@link #rocket}).
+ * one place that does it, for vanilla rockets and for the gliding Dash ({@link #rocket}). Not during a launch
+ * ({@link Launches}): the climb owns the velocity.
  */
 public final class GlideSpeed implements Listener {
 
@@ -40,11 +42,13 @@ public final class GlideSpeed implements Listener {
 
     private final AttributeLayers layers;
     private final double rocketSpeed;
+    private final Launches launches;
     private final Map<UUID, List<Rocket>> rockets = new HashMap<>();
 
-    GlideSpeed(AttributeLayers layers, double rocketSpeed) {
+    GlideSpeed(AttributeLayers layers, double rocketSpeed, Launches launches) {
         this.layers = layers;
         this.rocketSpeed = rocketSpeed;
+        this.launches = launches;
     }
 
     /** The speed bonus of {@code player}, from every source but sprinting (0.25 = +25%). Never negative. */
@@ -84,7 +88,7 @@ public final class GlideSpeed implements Listener {
         }
         double factor = flying.stream().mapToDouble(Rocket::factor).max().orElseThrow() * (1 + bonus);
         // A normal rocket with no bonus is left to vanilla.
-        if (factor > 1) {
+        if (factor > 1 && !launches.climbing(player)) {
             player.setVelocity(player.getLocation().getDirection().multiply(factor * rocketSpeed));
         }
     }

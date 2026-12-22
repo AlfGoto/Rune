@@ -6,6 +6,7 @@
 - Several sources: their speeds add up (140% + 180% = 320%), the shortest cooldown counts.
 - Same cooldown as the Dash on foot: one starts it, both wait.
 - **The press that opens the wings never boosts:** Space does nothing for 3 ticks after they open.
+- **No boost while Take-off is climbing** (the climb would overwrite it): no cooldown starts. It works again at the top.
 - No boost while sneaking, like on foot.
 - Any wings count (vanilla elytra, Elytra Rune).
 - Look: a burst of air and blue flames, on top of the rocket's trail.

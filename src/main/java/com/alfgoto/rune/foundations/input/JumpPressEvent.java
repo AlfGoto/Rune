@@ -19,6 +19,7 @@ public final class JumpPressEvent extends Event {
         BOAT,
         /** Riding anything that is not a boat. */
         MOUNT,
+        /** The wings were already open: the press that opens them counts as {@link #AIR}. */
         GLIDING
     }
 
