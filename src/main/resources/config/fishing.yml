@@ -28,6 +28,24 @@ fishing:
     stagger-min-seconds: 3
     stagger-max-seconds: 6
     stagger-floor-seconds: 1
+  # What a catch gives (docs/jobs/fishing.md, "Loot"). The items of each kind are in the code.
+  loot:
+    # Chance of each kind of catch. A kind with nothing to give (Finds and rod Blueprints for now)
+    # leaves its share to the others.
+    kinds:
+      fish: 70
+      useful: 13
+      runes: 10
+      junk: 4
+      finds: 2
+      blueprints: 1
+    # Chance of each Rune Rarity, before luck. Luck multiplies it by (1 + luck) once per step above Common.
+    rune-odds:
+      common: 70
+      uncommon: 22
+      rare: 6.5
+      epic: 1.3
+      legendary: 0.2
   # Fishing XP for one catch in a Fishing Spot, by the Rarity of what was caught (docs/jobs/fishing.md, "Job XP").
   # An item with no Rune Rarity (a vanilla item) is Common.
   xp:
@@ -53,3 +71,6 @@ fishing:
     - BAMBOO
     - COCOA_BEANS
     - FISHING_ROD
+  # Items of the plugin that count as junk, by item id.
+  junk-ids:
+    - old_boot

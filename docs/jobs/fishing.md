@@ -189,8 +189,8 @@ Base sizes are for the Common Tier; the Tier multiplies them.
 |---|---|---|---|---|---|---|
 | XP | 2 | 8 | 14 | 24 | 40 | 70 |
 
-- The Rarity is the item's Rune Rarity. A vanilla item is Common (the loot is still vanilla).
-- Junk = the vanilla items of `fishing.junk-items`, unless enchanted.
+- The Rarity is the item's Rune Rarity. A vanilla item is Common, even when the loot table gives it a higher one.
+- Junk = the vanilla items of `fishing.junk-items` (unless enchanted) and the plugin items of `fishing.junk-ids` (the old boot).
 - No XP in Creative.
 - The spot is remembered at the bite: a catch still counts if the spot is gone when the player reels in.
 - A catch fires a `JobActionEvent` (`caught()`: item, Rarity, junk, spot family) for Quests (`gameplay.fishing.CatchXpListener`).

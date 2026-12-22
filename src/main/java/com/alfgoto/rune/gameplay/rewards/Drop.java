@@ -17,7 +17,10 @@ public interface Drop {
         return null;
     }
 
-    /** An item stack that shows this result in a menu. Never {@code null}. */
+    /**
+     * An item stack that shows this result in a menu. Never {@code null}. For a result that is an item, it is that
+     * item (a fishing catch flies out of the water as this stack).
+     */
     default ItemStack icon() {
         return new ItemStack(Material.PAPER);
     }

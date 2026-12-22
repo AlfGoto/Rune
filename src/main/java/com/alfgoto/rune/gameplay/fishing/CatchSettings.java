@@ -8,8 +8,8 @@ import java.util.Set;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 
-/** The {@code fishing.xp} and {@code fishing.junk-items} values (config/fishing.yml). */
-record CatchSettings(double junkXp, Map<Rarity, Double> xp, Set<Material> junkItems) {
+/** The {@code fishing.xp}, {@code fishing.junk-items} and {@code fishing.junk-ids} values (config/fishing.yml). */
+record CatchSettings(double junkXp, Map<Rarity, Double> xp, Set<Material> junkItems, Set<String> junkIds) {
 
     static CatchSettings load(ConfigurationSection config) {
         Map<Rarity, Double> xp = new EnumMap<>(Rarity.class);
@@ -23,7 +23,8 @@ record CatchSettings(double junkXp, Map<Rarity, Double> xp, Set<Material> junkIt
                 junk.add(material);
             }
         }
-        return new CatchSettings(config.getDouble("fishing.xp.junk"), xp, junk);
+        Set<String> junkIds = Set.copyOf(config.getStringList("fishing.junk-ids"));
+        return new CatchSettings(config.getDouble("fishing.xp.junk"), xp, junk, junkIds);
     }
 
     double xp(Rarity rarity, boolean junk) {

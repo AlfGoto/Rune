@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.content.places.CorePlaces;
+import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
@@ -54,7 +55,8 @@ class CatchXpTest {
                     Rarity.RARE, 24.0,
                     Rarity.EPIC, 40.0,
                     Rarity.LEGENDARY, 70.0),
-            Set.of(Material.STICK, Material.FISHING_ROD));
+            Set.of(Material.STICK, Material.FISHING_ROD),
+            Set.of("old_boot"));
 
     private final Job fishing = Job.builder("fishing").build();
     private final List<JobActionEvent> actions = new ArrayList<>();
@@ -68,6 +70,8 @@ class CatchXpTest {
     private long now = 1000;
     /** The Rarity "the item registry" gives the next catch; null = a vanilla item. */
     private Rarity rarity;
+    /** The id of that plugin item. */
+    private String itemId = "test_item";
 
     @BeforeEach
     void setUp() {
@@ -88,7 +92,7 @@ class CatchXpTest {
         listener = new CatchXpListener(
                 spots,
                 CATCHES,
-                stack -> Optional.ofNullable(rarity),
+                stack -> Optional.ofNullable(rarity).map(each -> new RuneItem(itemId, each, Material.PAPER, itemId)),
                 jobs,
                 progress,
                 new NamespacedKey("rune", "spot_family"));
@@ -153,6 +157,10 @@ class CatchXpTest {
         ItemStack treasureRod = new ItemStack(Material.FISHING_ROD);
         treasureRod.addUnsafeEnchantment(Enchantment.LURE, 1);
         assertEquals(8, fish(treasureRod), 1e-6);
+        // The old boot is a plugin item: junk by its id, though it has a Rarity.
+        rarity = Rarity.COMMON;
+        itemId = "old_boot";
+        assertEquals(2, fish(new ItemStack(Material.PAPER)), 1e-6);
     }
 
     @Test

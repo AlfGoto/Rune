@@ -36,7 +36,7 @@ _Avoid_: Gardening
 
 **Cascade** — When a player breaks a sugar cane, cactus, bamboo or kelp block, the blocks above it are broken as the player, top down. Each gives full XP, a Cache roll and a Mastery count. Sneaking stops it. Piston, water, TNT and villager breaks are not player breaks and give nothing.
 
-**Fishing** (FR: Pêche) — The Job for fishing with a rod, in water or lava. A peaceful support Job: it supplies Runes to every other Job. Its rods come only from fished Blueprints, never from Job Levels. Built so far: the Fishing Spots, the Job and XP for each catch. Details in `docs/jobs/fishing.md`.
+**Fishing** (FR: Pêche) — The Job for fishing with a rod, in water or lava. A peaceful support Job: it supplies Runes to every other Job. Its rods come only from fished Blueprints, never from Job Levels. Details in `docs/jobs/fishing.md`.
 
 **Fishing Spot** (FR: Coin de pêche) — A small area of water or lava, shown by particles, where players can fish. Nothing can be fished outside one. Spots appear and disappear over time, and every player shares them. New ones only appear around a player holding a fishing rod.
 _Avoid_: fishing zone, fishing hole
@@ -155,7 +155,7 @@ _Avoid_: Rune Elytra (dropped gear line)
 
 **One copy per Loadout** — A Loadout never holds the same Rune twice, whatever the Ranks. To get more of an effect, the player ranks the Rune up. Variants are different Runes, so they can sit together (Fire Protection and Blast Protection). The same Rune can still be in several Loadouts (the player and an armor piece) when its Fits allow it; those copies stack. A Loadout saved with a duplicate before this rule keeps it: only new installs are checked.
 
-**Rune Cache** — A sealed item containing a random reward (usually Runes). Dropped by Job Actions, found in loot, fishing and villager trades where vanilla had enchanted books, and given by Quests; the player opens it whenever they choose. Every Cache rolls the same loot table; the Cache's Rarity only shifts the odds and the quantity of what it gives (a Legendary Cache may give several Epic Runes instead of a Legendary one). A Cache dropped by a Job leans towards that Job's Runes.
+**Rune Cache** — A sealed item containing a random reward (usually Runes). Dropped by Job Actions, found in loot and villager trades where vanilla had enchanted books, and given by Quests; the player opens it whenever they choose. Every Cache rolls the same loot table; the Cache's Rarity only shifts the odds and the quantity of what it gives (a Legendary Cache may give several Epic Runes instead of a Legendary one). A Cache dropped by a Job leans towards that Job's Runes.
 
 **Cache reel** — The spinning menu shown when a Rune Cache is opened, a Drawn menu: items of random Rarities scroll under a pointer and slow down, then it lands on the best Rarity among the loot, lights up in that colour, plays a sound and shows every reward. Closing it early still gives the loot. Display only: the loot is rolled before the reel.
 

@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.fishing;
 
+import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.jobs.Catch;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
@@ -32,22 +33,22 @@ final class CatchXpListener implements Listener {
 
     private final FishingSpots spots;
     private final CatchSettings settings;
-    private final Function<ItemStack, Optional<Rarity>> rarityOf;
+    private final Function<ItemStack, Optional<RuneItem>> itemOf;
     private final JobRegistry jobs;
     private final JobProgress progress;
     private final NamespacedKey familyKey;
 
-    /** {@code rarityOf} gives the Rarity of a Rune item, empty for a vanilla one. */
+    /** {@code itemOf} gives the plugin item of a stack, empty for a vanilla one. */
     CatchXpListener(
             FishingSpots spots,
             CatchSettings settings,
-            Function<ItemStack, Optional<Rarity>> rarityOf,
+            Function<ItemStack, Optional<RuneItem>> itemOf,
             JobRegistry jobs,
             JobProgress progress,
             NamespacedKey familyKey) {
         this.spots = spots;
         this.settings = settings;
-        this.rarityOf = rarityOf;
+        this.itemOf = itemOf;
         this.jobs = jobs;
         this.progress = progress;
         this.familyKey = familyKey;
@@ -72,11 +73,11 @@ final class CatchXpListener implements Listener {
         if (family == null || job.isEmpty() || player.getGameMode() == GameMode.CREATIVE) {
             return;
         }
-        Optional<Rarity> rarity = rarityOf.apply(stack);
-        boolean junk = rarity.isEmpty()
-                && settings.junkItems().contains(stack.getType())
-                && stack.getEnchantments().isEmpty();
-        Catch caught = new Catch(stack, rarity.orElse(Rarity.COMMON), junk, family);
+        Optional<RuneItem> plugin = itemOf.apply(stack);
+        boolean junk = plugin.map(known -> settings.junkIds().contains(known.id()))
+                .orElseGet(() -> settings.junkItems().contains(stack.getType())
+                        && stack.getEnchantments().isEmpty());
+        Catch caught = new Catch(stack, plugin.map(RuneItem::rarity).orElse(Rarity.COMMON), junk, family);
         double xp = settings.xp(caught.rarity(), junk);
         progress.addJobXp(player.getUniqueId(), job.get(), xp);
         EquipmentSlot hand = event.getHand();
