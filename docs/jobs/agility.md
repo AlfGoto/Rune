@@ -1,6 +1,6 @@
 # Agility: design (grilling with Alfred, 2026-11-29, continued 2026-12-22)
 
-**Status: design done, being built** (map #952). **Built:** the Job, XP on foot (walk, sprint, jump, climb, swim), Milestone Caches, the key reader and **Dash on foot** (#960), **Double Jump Ranks** (#969), **Moon Jump** (see "Built"), **Ground Slam** (see "Ground Slam, as built"), **Dive Bomb** (see "Dive Bomb, as built"), **Auto-step** (see "Auto-step, as built") and the **Elytra Rune** (see "Elytra, as built"). **Not built yet:** everything else below (small area, boats, mounts, gliding, movement Caches, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done, being built** (map #952). **Built:** the Job, XP on foot (walk, sprint, jump, climb, swim), Milestone Caches, the key reader and **Dash on foot** (#960), **Double Jump Ranks** (#969), **Moon Jump** (see "Built"), **Ground Slam** (see "Ground Slam, as built"), **Dive Bomb** (see "Dive Bomb, as built"), **Take-off** (see "Take-off, as built"), **Auto-step** (see "Auto-step, as built") and the **Elytra Rune** (see "Elytra, as built"). **Not built yet:** everything else below (small area, boats, mounts, gliding, movement Caches, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 **Agility** (FR: **Parcours**): the Job for moving around the world.
 _Avoid_: Parkour, Travel, Traversal
@@ -17,6 +17,7 @@ _Avoid_: Parkour, Travel, Traversal
 - **Ground Slam** (`ground_slam`, #964): see "Ground Slam, as built".
 - **Double Jump Ranks** (`double_jump`, #969): +1 jump per Rank (see "Scaling").
 - **Elytra Rune** (`elytra`, #970): see "Elytra, as built".
+- **Take-off** (`take_off`, #971): see "Take-off, as built".
 
 ## XP (Alfred, 2026-11-29)
 - **What counts:** walking, sprinting, jumping, climbing, swimming, boats, elytra gliding (rockets included), mounts (horse, camel, strider...). Taming and breeding stay with Ranching. Minecarts never count.
@@ -52,7 +53,7 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 | Moon Jump (**built**) | boots | Rare | none | Lower gravity: high, floaty jumps; sneaking in the air falls normally | lower gravity |
 | Ground Slam (**built**) | boots | Rare | sneak in the air, at least 4 blocks up | Crashes down and damages mobs around; more height = more damage; no fall damage | damage, radius |
 | Wall Climb | chestplate | Epic | forward against a wall, in the air | Climbs the wall for a short time | climb time |
-| Take-off | chestplate | Common | Space in the air when no jump is left, with wings | Launches the player up with the wings open; no cooldown | height |
+| Take-off (**built**) | chestplate | Common | Space in the air when no jump is left, with wings | Launches the player up with the wings open; no cooldown | height |
 | Dive Bomb (**built**) | helmet | Epic | none, hit the ground fast while gliding | Explosion that hurts mobs; no damage to the player, no broken blocks | damage, radius |
 | Elytra (**built**) | chestplate | Legendary | Space in the air, like vanilla | The chestplate becomes wings and keeps its armor | no Rank |
 
@@ -132,6 +133,16 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 - A small puff and a soft hop on each step higher than a vanilla one (small decision).
 - It has **no Job yet**, like Ground Slam.
 - Not built yet: taking effect on the mount.
+
+### Take-off, as built (small decisions, #971)
+- Numbers: `config/runes.yml`. It has **no Job yet**, like Dive Bomb.
+- It fires when the wings open, so it needs wings (the Elytra Rune, later Icarus). Double Jump keeps them shut while a jump is left.
+- The climb goes **straight up** and takes about 1 to 2 s. The player cannot steer until the top, then glides.
+- The height is the same wherever the player looks. A high ping can add a block or two.
+- A ceiling stops the climb (no damage).
+- "Until landing" = standing on a solid block, like Double Jump. Water does not count.
+- The press that opens the wings is never also a press "while gliding" (`KeyReader`), so it never dashes.
+- Look: flames under the feet and behind, a rocket roar.
 
 ### Elytra, as built (small decisions, #970)
 - Numbers: `config/runes.yml`. It has **no Job yet**, like Ground Slam.
