@@ -3,7 +3,9 @@
     "boots"
   ],
   "id": "moon_jump",
-  "jobs": [],
+  "jobs": [
+    "agility"
+  ],
   "kind": "passive",
   "maxRank": 9,
   "name": "Moon Jump",
@@ -65,6 +67,7 @@
   ],
   "rarity": "rare",
   "sources": {
+    "cacheJob": "agility",
     "cacheRarity": "rare"
   }
 }
