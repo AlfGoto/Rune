@@ -1,6 +1,6 @@
 # Fishing: design (grilling with Alfred, 2026-12-21 / 22)
 
-**Status: design done, nothing built.** Build map: #916. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done. Only the textures are built (#944).** Build map: #916. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 ## Idea
 - **A support Job**: anyone can fish, and it feeds Runes to every other Job.
@@ -159,11 +159,13 @@ Base sizes are for the Common Tier; the Tier multiplies them.
 - Small decision: every catch in a Fishing Spot gives Fishing XP, more for a better Rarity. Junk gives a little.
 - Small decision: a catch never also rolls a Rune Cache drop, because Runes are already fished directly. Milestone Caches stay.
 
-## Textures needed (Claude Design first)
-- 9 new fish, raw and cooked, and cooked versions of the tropical fish and pufferfish.
-- 4 Finds, the old boot.
-- 16 line rods, 2 Legendary rods, Leviathan (animated). Each rod also needs its "cast" look.
-- Logos of the 6 Runes, Fishing Job icon. Blueprint drawings are generated from the rods.
+## Textures *(built, #944)*
+Ids, generators and wiring: `../art-direction.md`, "Fishing".
+- 9 new fish, raw and cooked, and cooked versions of the tropical fish and pufferfish. *(built)*
+- 4 Finds, the old boot. *(built)*
+- 16 line rods, 2 Legendary rods, Leviathan (animated), each with its "cast" look. *(built)*
+- Logos of the 6 Runes, Fishing Job icon, Blueprint drawings of the 18 craftable rods. *(built)*
+- The items, Runes and Job that use them are not built yet.
 
 ## Later
 - Mobs in the water, Multishot on a rod, more biomes (rivers, swamps), the dopamine pass.

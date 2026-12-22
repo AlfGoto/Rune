@@ -64,6 +64,8 @@ JOB_SHAPES = {
     'agility': ['..HLM.FF', '..HLM.Ff', '..LLM.f.', '..LLM...', '..LMDD..', '.HLLLMD.', '.LMMMMD.', '.DDDDDD.'],
     # iron hoe: flat blade on top that hooks down on the left, same 45° handle
     'farming': ['.HLLLMw.', 'HD...w..', 'D...w...', '...w....', '..w.....', '.w......', 'w.......', '........'],
+    # vanilla fishing rod: the rod on the same diagonal, its line (f) hanging from the tip, the hook (M/D) at the end
+    'fishing': ['......ww', '.....w.f', '....w..f', '...w...f', '..w....f', '.w...M.f', 'w.....D.', '........'],
 }
 JOBS = list(JOB_SHAPES)  # font order:  mining,  woodcutting,  excavation,  agility,  farming (new Jobs are appended)
 JOB_FIRST_CHAR = 0xE010

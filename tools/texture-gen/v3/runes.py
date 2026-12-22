@@ -353,6 +353,36 @@ RUNES = {
         '.hx..XD.', '.xd..XD.', 'hxxd.XD.', 'hxxd.XD.', 'hxxdHXXD', '.xd.HXXD', '.xd..XD.', '........']),
 }
 
+# -- Fishing Runes (docs/art-direction.md, "Fishing Runes") ------------------------
+# Lure and Luck of the Sea are vanilla enchantments: logos generated here. The 4 others are pixel for pixel the
+# validated canvas (issue #943). A blue fish (the last 4 rows) = Fishing Spots, in Frequent Spots and Chum.
+_SPOT = {'A': '9fe3ff', 'B': '45a8ee', 'b': '1d5fb8', 'k': '081428', '_shadow': '081428'}
+_FISH = ['.AAAA..A', 'AkBBBBAB', 'BBBBBBBb', '.bbbb..b']
+FISHING_RUNES = {
+    # Lure: a red and white fishing float on its line, ripples around = the fish come faster
+    'lure': ('Lure', 'common', 5, {'s': 'e8e8e8', 'R': 'ff5a5a', 'r': 'c22a2a', 'W': 'ffffff', 'w': 'c8c8c8',
+                                   'A': '9fe3ff', 'B': '45a8ee', '_shadow': '0a1420'}, None, [
+        '...s....', '...s....', '..RRRr..', '.RRRRrr.', '.WWWWww.', 'B.WWww.B', '.A....A.', '..ABBA..']),
+    # Frequent Spots: a green "+" over a Fishing Spot = more spots
+    'frequent_spots': ('Frequent Spots', 'uncommon', 5, dict(_SPOT, E='8af56e', e='2fae3a'), None, [
+        '.....E..', '.A..EEe.', 'A....e..', '........'] + _FISH),
+    # Lasting Spots: an hourglass full of water = the spots stay longer
+    'lasting_spots': ('Lasting Spots', 'uncommon', 5, dict(_SPOT, W='ffffff', n='c08a52', N='8f5e32'), None, [
+        'nnnnnnnN', '.W.AA.W.', '..WBBW..', '...WB...', '..W.BW..', '.W.AB.W.', '.WABBbW.', 'nnnnnnnN']),
+    # Luck of the Sea: a gold glint over two waves = better Rarity odds
+    'luck_of_the_sea': ('Luck of the Sea', 'rare', 5, dict(_SPOT, G='ffd35a', g='c9921a', W='fffbd0'), None, [
+        '...G....', '...G....', '.GGWgg..', '...g....', '...g....', '.AA..AA.', 'ABBAABBA', 'bbbbbbbb']),
+    # Lava Fishing: a fishing rod with its line in lava
+    'lava_fishing': ('Lava Fishing', 'epic', 1, {'w': 'c08a52', 'd': '8a5a2c', 's': 'e8e8e8', 'H': 'ffffff', 'Y': 'ffd35a',
+                                                 'O': 'f48522', 'R': 'ca4e06', '_shadow': '1a0804'}, None, [
+        '....ww..', '...wdds.', '..wd..s.', '.wd...s.', 'wd..H.H.', 'd...HHH.', 'YOYOOYOY', 'RORROORR']),
+    # Chum: bait falling, the fish comes = it makes a Fishing Spot
+    'chum': ('Chum', 'epic', 4, dict(_SPOT, P='ffc2ba', p='e0706a', q='a83a44'), None, [
+        '....Pp..', '.Pp.pq..', '.pq.....', '........'] + _FISH),
+}
+RUNES.update(FISHING_RUNES)
+FISHING = list(FISHING_RUNES)
+
 # -- Allay Runes (docs/art-direction.md, "Allay Runes") ---------------------------
 # Validated Claude Design canvas: https://claude.ai/artifact/MQRUQjqCHUrt6NUnpuQdjD (issue #676).
 # Own stone per Rarity (`allay_<rarity>` = base + wings + crystal) and 9 logos with their own colours.

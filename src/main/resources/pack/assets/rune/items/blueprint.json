@@ -59,6 +59,132 @@
           "type": "minecraft:model",
           "model": "rune:item/blueprint/starfall_wand"
         }
+      },
+      {
+        "when": "reed_rod",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/reed_rod"
+        }
+      },
+      {
+        "when": "minnow_rod",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/minnow_rod"
+        }
+      },
+      {
+        "when": "kingfisher_rod",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/kingfisher_rod"
+        }
+      },
+      {
+        "when": "stormreel_rod",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/stormreel_rod"
+        }
+      },
+      {
+        "when": "clover_rod",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/clover_rod"
+        }
+      },
+      {
+        "when": "charm_rod",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/charm_rod"
+        }
+      },
+      {
+        "when": "pearl_rod",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/pearl_rod"
+        }
+      },
+      {
+        "when": "moonlit_rod",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/moonlit_rod"
+        }
+      },
+      {
+        "when": "twin_rod",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/twin_rod"
+        }
+      },
+      {
+        "when": "trawler_rod",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/trawler_rod"
+        }
+      },
+      {
+        "when": "shoal_rod",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/shoal_rod"
+        }
+      },
+      {
+        "when": "maelstrom_rod",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/maelstrom_rod"
+        }
+      },
+      {
+        "when": "basalt_rod",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/basalt_rod"
+        }
+      },
+      {
+        "when": "ember_rod",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/ember_rod"
+        }
+      },
+      {
+        "when": "firebrand_rod",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/firebrand_rod"
+        }
+      },
+      {
+        "when": "inferno_rod",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/inferno_rod"
+        }
+      },
+      {
+        "when": "tidecaller",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/tidecaller"
+        }
+      },
+      {
+        "when": "worldfisher",
+        "model": {
+          "type": "minecraft:model",
+          "model": "rune:item/blueprint/worldfisher"
+        }
       }
     ],
     "fallback": {
