@@ -26,6 +26,7 @@ Vanilla bobbers only float and bite in water. The cheapest way that looks right:
 ## The catch
 - The item flies to the player and **cannot burn** (invulnerable, no flames).
 - If it has not arrived after 1.5 s (it hit a ledge), it is brought to the player.
+- If the player leaves or dies before that, the catch is removed: no loot, as in vanilla. Nobody else can pick it up later.
 
 ## Loot
 - The shared table, **without the fish share** until the Nether fish exist: it goes to the other kinds.

@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.UUID;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Item;
@@ -124,6 +125,20 @@ class LavaBobbersTest {
                 .toList();
     }
 
+    private Item caught() {
+        return (Item) events.stream()
+                .filter(event -> event.getState() == PlayerFishEvent.State.CAUGHT_FISH)
+                .findFirst()
+                .orElseThrow()
+                .getCaught();
+    }
+
+    private void quit() {
+        server.getPluginManager()
+                .callEvent(new PlayerQuitEvent(
+                        player, Component.empty(), PlayerQuitEvent.QuitReason.DISCONNECTED));
+    }
+
     private long count(PlayerFishEvent.State state) {
         return events.stream().filter(event -> event.getState() == state).count();
     }
@@ -187,17 +202,41 @@ class LavaBobbersTest {
         call(hook, PlayerFishEvent.State.REEL_IN);
 
         assertEquals(1, count(PlayerFishEvent.State.CAUGHT_FISH));
-        Item item = (Item) events.stream()
-                .filter(event -> event.getState() == PlayerFishEvent.State.CAUGHT_FISH)
-                .findFirst()
-                .orElseThrow()
-                .getCaught();
+        Item item = caught();
         assertTrue(item.isInvulnerable());
         assertEquals(1, rodWear);
         assertTrue(floats().isEmpty());
         // Still on the way after a while (it hit something): it is brought to the player.
         later.forEach(Runnable::run);
         assertEquals(player.getLocation(), item.getLocation());
+    }
+
+    @Test
+    void leavingBeforeTheCatchArrivesRemovesIt() {
+        FishHookMock hook = castInSpot();
+        beat(5);
+        call(hook, PlayerFishEvent.State.REEL_IN);
+        quit();
+        assertTrue(caught().isDead());
+    }
+
+    @Test
+    void dyingBeforeTheCatchArrivesRemovesIt() {
+        FishHookMock hook = castInSpot();
+        beat(5);
+        call(hook, PlayerFishEvent.State.REEL_IN);
+        player.setHealth(0);
+        assertTrue(caught().isDead());
+    }
+
+    @Test
+    void aCatchThatArrivedStaysWhenThePlayerLeaves() {
+        FishHookMock hook = castInSpot();
+        beat(5);
+        call(hook, PlayerFishEvent.State.REEL_IN);
+        later.forEach(Runnable::run);
+        quit();
+        assertFalse(caught().isDead());
     }
 
     @Test
@@ -223,8 +262,7 @@ class LavaBobbersTest {
     void leavingRemovesTheBobber() {
         FishHookMock hook = castInSpot();
         beat(1);
-        bobbers.onQuit(new PlayerQuitEvent(
-                player, net.kyori.adventure.text.Component.empty(), PlayerQuitEvent.QuitReason.DISCONNECTED));
+        quit();
         assertFalse(hook.isValid());
         assertTrue(floats().isEmpty());
     }

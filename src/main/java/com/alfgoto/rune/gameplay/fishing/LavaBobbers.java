@@ -2,8 +2,10 @@ package com.alfgoto.rune.gameplay.fishing;
 
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.Predicate;
@@ -79,12 +81,16 @@ final class LavaBobbers implements Listener {
         }
     }
 
+    /** A catch still on its way to its player. */
+    private record Flight(UUID player, Item item) {}
+
     private final LavaSettings settings;
     private final Predicate<Player> canFishInLava;
     private final BiConsumer<Long, Runnable> later;
     private final BiConsumer<Player, EquipmentSlot> wear;
     private final RandomGenerator random;
     private final Map<UUID, Line> lines = new HashMap<>();
+    private final Set<Flight> flights = new HashSet<>();
 
     /** {@code later} runs a task after a number of ticks; {@code wear} damages the rod in a hand by 1. */
     LavaBobbers(
@@ -122,11 +128,13 @@ final class LavaBobbers implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         cut(event.getPlayer());
+        loseCatches(event.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onDeath(PlayerDeathEvent event) {
         cut(event.getEntity());
+        loseCatches(event.getEntity());
     }
 
     /** One tick of this player's bobber. */
@@ -217,6 +225,17 @@ final class LavaBobbers implements Listener {
         if (line != null && line.support != null) {
             line.support.remove();
         }
+    }
+
+    /** Removes the catches that have not arrived: vanilla gives nothing to a player who left or died. */
+    private void loseCatches(Player player) {
+        flights.removeIf(flight -> {
+            boolean theirs = flight.player().equals(player.getUniqueId());
+            if (theirs) {
+                flight.item().remove();
+            }
+            return theirs;
+        });
     }
 
     private void waitForFish(Line line) {
@@ -319,8 +338,10 @@ final class LavaBobbers implements Listener {
         item.setVelocity(new Vector(
                 to.getX() * 0.1, to.getY() * 0.1 + Math.sqrt(to.length()) * 0.08, to.getZ() * 0.1));
         // It may hit a ledge and fall back into the lava: bring it to the player.
+        Flight flight = new Flight(player.getUniqueId(), item);
+        flights.add(flight);
         later.accept((long) settings.itemRescueTicks(), () -> {
-            if (item.isValid() && player.isOnline() && !player.isDead()) {
+            if (flights.remove(flight) && item.isValid()) {
                 item.teleport(player.getLocation());
             }
         });
