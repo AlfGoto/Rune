@@ -44,7 +44,7 @@ import org.mockbukkit.mockbukkit.world.WorldMock;
 
 class CatchXpTest {
 
-    private static final SpotSettings SPOTS = new SpotSettings(1, 32, 4, 20, 8, 16, 16, 60, 60, 10, 180, 5);
+    private static final SpotSettings SPOTS = new SpotSettings(1, 32, 4, 20, 8, 16, 16, 60, 60, 10, 180, 5, 3, 6, 1);
 
     private static final CatchSettings CATCHES = new CatchSettings(
             2,
@@ -80,6 +80,7 @@ class CatchXpTest {
         PlaceRegistry places = new PlaceRegistry();
         CorePlaces.registerAll(places);
         spots = new FishingSpots(places, SPOTS, w -> water, server::getOnlinePlayers, () -> now, new Random(1));
+        player.getInventory().setItemInMainHand(new ItemStack(Material.FISHING_ROD));
         spots.beat(player);
         progress = new JobProgress(new MemoryStorage(), new LevelCurve(1000, 1.3), new LevelCurve(1000, 1.3));
         JobRegistry jobs = new JobRegistry();

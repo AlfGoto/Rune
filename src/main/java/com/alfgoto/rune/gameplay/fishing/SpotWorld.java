@@ -16,6 +16,9 @@ public interface SpotWorld {
     /** True when the block is air. */
     boolean isOpen(int x, int y, int z);
 
+    /** True when this is the Overworld and nothing but air and leaves is above this block (open to the sky). */
+    boolean isSurface(int x, int y, int z);
+
     /** The biome key, e.g. {@code minecraft:ocean}. */
     String biomeAt(int x, int y, int z);
 }

@@ -1,0 +1,7 @@
+runes:
+  # Fishing Spot Rune (docs/jobs/fishing/spot-runes.md): that many more spots at the same time, while the rod is in
+  # the main hand. With several players around, the best value wins.
+  frequent_spots:
+    base: 2
+    per-rank: 2
+    max-rank: 5

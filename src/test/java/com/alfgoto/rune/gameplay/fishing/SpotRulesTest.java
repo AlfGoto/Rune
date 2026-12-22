@@ -53,10 +53,9 @@ class SpotRulesTest {
     }
 
     @Test
-    void everyOceanBiome() {
+    void anySurfaceWaterOfTheOverworldIsOceanFamily() {
         FakeSpotWorld world = smallPool();
-        for (String biome : List.of("ocean", "deep_ocean", "warm_ocean", "lukewarm_ocean", "deep_lukewarm_ocean",
-                "cold_ocean", "deep_cold_ocean", "frozen_ocean", "deep_frozen_ocean")) {
+        for (String biome : List.of("ocean", "deep_frozen_ocean", "river", "frozen_river", "plains", "swamp")) {
             world.biome = "minecraft:" + biome;
             assertEquals(Optional.of(SpotFamily.OCEAN), at(world), biome);
         }
@@ -72,9 +71,29 @@ class SpotRulesTest {
     }
 
     @Test
-    void otherBiomesDoNot() {
+    void undergroundWaterOnlyCountsInACaveBiome() {
         FakeSpotWorld world = smallPool();
-        for (String biome : List.of("plains", "river", "swamp", "nether_wastes", "the_end")) {
+        world.underground = true;
+        for (String biome : List.of("plains", "river", "ocean")) {
+            world.biome = "minecraft:" + biome;
+            assertTrue(at(world).isEmpty(), biome);
+        }
+        world.biome = "minecraft:lush_caves";
+        assertEquals(Optional.of(SpotFamily.CAVE), at(world));
+    }
+
+    @Test
+    void everyColumnMustSeeTheSky() {
+        FakeSpotWorld world = smallPool();
+        world.roof(1, 1);
+        assertTrue(at(world).isEmpty());
+    }
+
+    @Test
+    void noSurfaceWaterOutsideTheOverworld() {
+        FakeSpotWorld world = smallPool();
+        world.overworld = false;
+        for (String biome : List.of("nether_wastes", "the_end")) {
             world.biome = "minecraft:" + biome;
             assertTrue(at(world).isEmpty(), biome);
         }

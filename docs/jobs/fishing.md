@@ -16,29 +16,34 @@ Build map: #916 (what is built and what is left is there, never in this doc). De
 - **A player can only fish in a Fishing Spot**, shown by particles. Outside one, nothing bites.
 - Spots appear and disappear over time, so fishing cannot be automated with redstone.
 - **Shared:** every player sees the same spots and can fish there together. Each player rolls their own loot.
-- **Where:** at least 3x3 blocks of water (or lava), 2 blocks deep, in an allowed biome.
+- **Where:** at least 3x3 blocks of water (or lava), 2 blocks deep, in an allowed place. The same size rule everywhere.
 - Small decision: a new spot never appears where the last one just was, so a 3x3 pool cannot hold a permanent spot.
-- **Allowed biomes, three families** (few on purpose; rivers and swamps are out for now):
+- **Allowed places, three families** (rivers and lakes added by Alfred, 2026-12-22):
 
-| Family | Biomes | Liquid |
+| Family | Where | Liquid |
 |---|---|---|
-| Oceans | warm, lukewarm, normal, cold, frozen, and their deep versions | water |
-| Caves | Lush Caves, Dripstone Caves, Deep Dark, Sulfur Caves | water |
+| Oceans | **any surface water in the Overworld**, whatever the biome: oceans, rivers (also frozen rivers), lakes, swamps | water |
+| Caves | Lush Caves, Dripstone Caves, Deep Dark, Sulfur Caves (surface or underground) | water |
 | Nether | the Nether biomes | lava |
 
+- **Surface = open to the sky.** Underground water only counts in a cave biome, even under an ocean.
+- Lakes have no biome of their own in Minecraft, so a hand-dug pool open to the sky also counts.
 - One shared loot table everywhere, plus a few exclusive items per family (its fish and its Find).
 - **Lava fishing** needs a Magma rod, or the Rune that gives the same effect to another rod.
 
 How it works (small decisions; numbers in `config/fishing.yml`, code `gameplay.fishing`):
-- A player with no spot within 32 blocks gets one, 3 to 14 blocks away. Players close to each other share it.
-- It lives 60 to 120 s. The next one appears 10 s later.
-- No new spot where one just was, for 3 min.
+- **A player has 3 spots at the same time** within 32 blocks, 3 to 24 blocks away (Alfred, 2026-12-22, after a playtest: there were not enough). Players close to each other share them.
+- **New spots only appear around a player who holds a fishing rod** (Alfred, 2026-12-22). Details: `fishing/fishing-spots.md`.
+- **Spots never appear or disappear at the same time** (Alfred, 2026-12-22). On arrival the first appears at once, then the others one by one. Details: `fishing/fishing-spots.md`.
+- A spot lives 2 to 4 min (Alfred, 2026-12-22: 2 times longer than before). Its place is filled again 10 s later or more. The other free places do not wait for it.
+- No new spot where one just was, for 1 min.
 - A spot nobody is near disappears after 5 s (`fishing.spots.unseen-seconds`). It never loads a chunk.
 - Water plants (kelp, seagrass) count as water. The surface needs air above it (no ice, no block).
 - Outside a spot: no fish comes, no wake, no bite.
 - If the spot disappears, a bite that already started can still be caught. A fish still swimming to the bobber turns back.
-- Look: a ring of dust on the water, wakes and splashes. Aqua in oceans, green with glow in caves.
-- Chum follows the size, depth and biome rules, but may bring a spot back where one just was.
+- **Spot Runes** (rod in the main hand): see `fishing/spot-runes.md`.
+- Look: a ring of dust on the water, wakes and splashes. Aqua in the Oceans family, green with glow in caves.
+- Chum follows the size, depth and place rules, but may bring a spot back where one just was, without waiting.
 - The Nether family comes with lava fishing.
 
 ## Loot (Q6, Q12)
@@ -149,7 +154,7 @@ Fit: fishing rod.
 | Rune | Effect | Rarity | Max Rank | Rank 1 → max (starting values) |
 |---|---|---|---|---|
 | Lure (vanilla name) | Fish bite faster | Common | 5 | wait time -10% → -50% (10% per Rank) |
-| Frequent Spots (working name) | Fishing Spots are more frequent around the player | Uncommon | 5 | +20% → +100% (20% per Rank) |
+| Frequent Spots (working name) | More Fishing Spots at the same time around the player | Uncommon | 5 | +2 → +10 spots (2 per Rank) |
 | Lasting Spots (working name) | Fishing Spots around the player stay longer | Uncommon | 5 | +20% → +100% (20% per Rank) |
 | Luck of the Sea (vanilla name) | Better Rarity odds | Rare | 5 | +10% luck → +50% (10% per Rank) |
 | Lava Fishing (working name) | The rod can also fish in lava | Epic | 1 | on or off |
@@ -158,7 +163,7 @@ Fit: fishing rod.
 - Max Ranks approved by Alfred (2026-12-22). Lure and Chum need a limit: no instant bites, no non-stop Fishing Spots.
 
 - Active Runes on a rod fire with **sneak + right-click**, like on a bow (right-click casts the line). Like on a bow, the vanilla use is not cancelled: sneak + right-click also casts or reels.
-- Chum follows the same rules as any spot: 3x3, 2 deep, allowed biome (small decision).
+- Chum follows the same rules as any spot: 3x3, 2 deep, allowed place (small decision).
 - Not now: Multishot on a rod (several lines at once).
 
 ## Quests (Q14)
@@ -199,4 +204,4 @@ Ids, generators and wiring: `../art-direction.md`, "Fishing".
 - Logos of the 6 Runes, Fishing Job icon, Blueprint drawings of the 18 craftable rods.
 
 ## Later
-- Mobs in the water, Multishot on a rod, more biomes (rivers, swamps), the dopamine pass.
+- Mobs in the water, Multishot on a rod, the dopamine pass.

@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.fishing;
 
+import org.bukkit.HeightMap;
 import org.bukkit.Material;
 import org.bukkit.World;
 
@@ -29,6 +30,13 @@ record BukkitSpotWorld(World world) implements SpotWorld {
     @Override
     public boolean isOpen(int x, int y, int z) {
         return world.getBlockAt(x, y, z).getType().isAir();
+    }
+
+    @Override
+    public boolean isSurface(int x, int y, int z) {
+        // The heightmap counts water and solid blocks, not leaves: a tree over a river does not hide the sky.
+        return world.getEnvironment() == World.Environment.NORMAL
+                && world.getHighestBlockYAt(x, z, HeightMap.MOTION_BLOCKING_NO_LEAVES) <= y;
     }
 
     @Override

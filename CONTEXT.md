@@ -36,10 +36,12 @@ _Avoid_: Gardening
 
 **Fishing** (FR: Pêche) — The Job for fishing with a rod, in water or lava. A peaceful support Job: it supplies Runes to every other Job. Its rods come only from fished Blueprints, never from Job Levels. Built so far: the Fishing Spots, the Job and XP for each catch. Details in `docs/jobs/fishing.md`.
 
-**Fishing Spot** (FR: Coin de pêche) — A small area of water or lava, shown by particles, where players can fish. Nothing can be fished outside one. Spots appear and disappear over time, and every player shares them.
+**Fishing Spot** (FR: Coin de pêche) — A small area of water or lava, shown by particles, where players can fish. Nothing can be fished outside one. Spots appear and disappear over time, and every player shares them. New ones only appear around a player holding a fishing rod.
 _Avoid_: fishing zone, fishing hole
 
 **Golden Spot** (FR: Coin doré) — A Fishing Spot turned gold for a short time by the Leviathan Relic: everyone who fishes there gets much better odds.
+
+**Spot Rune** (FR: Rune de coin de pêche) — A Rune on a fishing rod that changes the Fishing Spots around the player while the rod is in the main hand: Frequent Spots (more spots at the same time), Lasting Spots (they stay longer). The best value of the players nearby counts; values never add up between players.
 
 **Woodcutting** — The Job for natural axe blocks (logs, wood, Nether stems, giant mushroom blocks, mangrove roots, structure planks…) plus leaves, whatever tool breaks them. Axe blocks that are crops (pumpkins, melons, cocoa, bamboo) belong to Farming; bee nests and beehives belong to Ranching.
 _Avoid_: Foraging, Lumberjack
