@@ -52,7 +52,7 @@ public final class RunesExporter implements WikiExporter {
         json.add("jobs", jobs);
         json.addProperty("rarity", first.rarity().id());
         first.maxRank().ifPresent(max -> json.addProperty("maxRank", max));
-        json.addProperty("kind", first.isActive() ? "active" : "passive");
+        json.addProperty("kind", first.isActive() || first.hasOwnButton() ? "active" : "passive");
 
         Set<Fit> fits = EnumSet.noneOf(Fit.class);
         runes.forEach(r -> fits.addAll(r.fits()));
@@ -87,6 +87,8 @@ public final class RunesExporter implements WikiExporter {
             row.addProperty("capacityCost", registry.capacityCost(rune, rank));
             if (rune.isActive()) {
                 row.add("cooldownSeconds", WikiJson.number(rune.cooldownSeconds(rank)));
+            } else if (rune.hasOwnButton() && values.containsKey("recharge")) {
+                row.add("cooldownSeconds", WikiJson.number(values.get("recharge")));
             }
             if (template != null) {
                 String description = fill(template, values);
