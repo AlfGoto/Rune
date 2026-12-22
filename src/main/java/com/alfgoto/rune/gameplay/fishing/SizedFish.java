@@ -7,6 +7,7 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import org.bukkit.Material;
 
 /**
@@ -42,15 +43,17 @@ public final class SizedFish {
      * @param kind its id, also the name of its item model in the pack
      * @param material the vanilla item it is
      * @param weight how often it comes, against the other kinds of fish
+     * @param families the only spot families it is fished in
      */
-    public void add(String kind, Material material, double weight) {
+    public void add(String kind, Material material, double weight, Set<SpotFamily> families) {
         for (FishSize size : FishSize.values()) {
             Fish fish = new Fish(kind, size);
             items.register(new RuneItem(fish.itemId(), size.rarity(), material, kind));
             byItemId.put(fish.itemId(), fish);
             double share = weight * odds.getOrDefault(size, 0.0);
             if (share > 0) {
-                loot.add(FishingLoot.Kind.FISH, new ItemReward(items, fish.itemId(), 1, 1), share, size.rarity());
+                ItemReward reward = new ItemReward(items, fish.itemId(), 1, 1);
+                loot.add(FishingLoot.Kind.FISH, reward, share, size.rarity(), families);
             }
         }
     }

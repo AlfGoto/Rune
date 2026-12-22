@@ -20,7 +20,8 @@ import org.bukkit.Material;
 
 /**
  * The starting content of the fishing loot (docs/jobs/fishing.md, "Loot"): useful items, Runes and junk, and the old
- * boot. The fish are in {@link FishContentModule}. The odds of each kind and of each Rune Rarity are in {@code config/fishing.yml}.
+ * boot. The fish are in {@link FishContentModule} and {@link NetherFishModule}. The odds of each kind and of each Rune
+ * Rarity are in {@code config/fishing.yml}.
  */
 @AutoService(RuneModule.class)
 public final class FishingLootContentModule implements RuneModule {

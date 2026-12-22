@@ -8,6 +8,7 @@ import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.content.jobs.FishingJobModule;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.fishing.FishingLoot;
+import com.alfgoto.rune.gameplay.fishing.SpotFamily;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
@@ -67,7 +68,7 @@ class LeviathanTest {
         Random random = new Random(3);
         long found = 0;
         for (int i = 0; i < ROLLS; i++) {
-            var stack = loot.roll(player.getUniqueId(), luck, random).orElseThrow().icon();
+            var stack = loot.roll(player.getUniqueId(), SpotFamily.OCEAN, luck, random).orElseThrow().icon();
             if (items.of(stack).map(RuneItem::id).filter("leviathan"::equals).isPresent()) {
                 found++;
             }

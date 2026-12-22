@@ -1,0 +1,25 @@
+{
+  "fits": [
+    "fishing_rod"
+  ],
+  "id": "lava_fishing",
+  "jobs": [
+    "fishing"
+  ],
+  "kind": "passive",
+  "maxRank": 1,
+  "name": "Lava Fishing",
+  "ranks": [
+    {
+      "capacityCost": 5,
+      "description": "The rod can also fish in lava",
+      "rank": 1,
+      "value": 1
+    }
+  ],
+  "rarity": "epic",
+  "sources": {
+    "cacheJob": "fishing",
+    "cacheRarity": "epic"
+  }
+}

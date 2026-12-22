@@ -1,0 +1,20 @@
+runes:
+  # Lava Fishing (docs/jobs/fishing/lava-fishing.md): on or off, so one Rank.
+  lava_fishing:
+    max-rank: 1
+fishing:
+  # The bobber in lava. Heights are in blocks above the bottom of the surface lava block (its surface is at 0.89).
+  lava:
+    # The bobber must never enter the lava block, or the player's game draws flames on it. It drops 0.03 each tick
+    # before it is put back: keep float-height minus bite-dip at 1.03 or more.
+    float-height: 1.12
+    # How far the bobber dips on a bite (blocks).
+    bite-dip: 0.08
+    # A bite can be caught during a random time between these (ticks), like in vanilla.
+    bite-min-ticks: 20
+    bite-max-ticks: 40
+    # A catch that has not reached the player after this long is brought to them (ticks).
+    item-rescue-ticks: 30
+    # A catch gives a random amount of vanilla XP between these.
+    catch-xp-min: 1
+    catch-xp-max: 6

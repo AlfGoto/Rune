@@ -373,7 +373,9 @@ public final class FishingSpots {
     }
 
     private void announce(Player player, FishingSpot spot) {
-        EffectUsedEvent.fire(player, "fishing_spot_new", spot.center(), List.of(), SpotRules.SIZE / 2.0);
+        // Lava has its own burst: a water splash would look wrong on it.
+        String effect = spot.family() == SpotFamily.NETHER ? "fishing_spot_new_nether" : "fishing_spot_new";
+        EffectUsedEvent.fire(player, effect, spot.center(), List.of(), SpotRules.SIZE / 2.0);
     }
 
     private boolean isNear(FishingSpot spot, Location at) {

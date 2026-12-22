@@ -6,7 +6,7 @@ import java.util.HashSet;
 import java.util.Set;
 import org.bukkit.Material;
 
-/** A world made of boxes of water in the air. Reading an unloaded column fails the test. */
+/** A world made of boxes of water (or lava) in the air. Reading an unloaded column fails the test. */
 final class FakeSpotWorld implements SpotWorld {
 
     /** Surface height of {@link #pool}. */
@@ -18,6 +18,8 @@ final class FakeSpotWorld implements SpotWorld {
     private final Set<Pos> solid = new HashSet<>();
     private final Set<Pos> roofed = new HashSet<>();
     String biome = "minecraft:ocean";
+    /** What the pools are filled with: water, or lava. */
+    Material filledWith = Material.WATER;
     boolean overworld = true;
     /** True: every block is under the ground, so none is open to the sky. */
     boolean underground;
@@ -59,7 +61,7 @@ final class FakeSpotWorld implements SpotWorld {
     @Override
     public boolean isLiquid(int x, int y, int z, Material liquid) {
         read(x, z);
-        return liquid == Material.WATER && water.contains(new Pos(x, y, z));
+        return liquid == filledWith && water.contains(new Pos(x, y, z));
     }
 
     @Override

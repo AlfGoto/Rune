@@ -26,6 +26,7 @@ public final class FishingLootModule implements RuneModule {
             odds.put(kind, ctx.plugin().getConfig().getDouble("fishing.loot.kinds." + kind.id()));
         }
         FishingLoot loot = ctx.provide(FishingLoot.class, new FishingLoot(ctx.get(LootRoller.class), odds));
-        ctx.listen(new FishingCatchListener(loot, RandomGenerator.getDefault()));
+        ctx.listen(new FishingCatchListener(
+                loot, RandomGenerator.getDefault(), CatchXpListener.familyKey(ctx.plugin())));
     }
 }

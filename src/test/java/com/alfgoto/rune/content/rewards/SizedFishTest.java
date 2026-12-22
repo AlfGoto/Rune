@@ -8,6 +8,7 @@ import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.fishing.FishSize;
 import com.alfgoto.rune.gameplay.fishing.FishingLoot;
 import com.alfgoto.rune.gameplay.fishing.SizedFish;
+import com.alfgoto.rune.gameplay.fishing.SpotFamily;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.text.Text;
@@ -64,7 +65,7 @@ class SizedFishTest {
         Random random = new Random(42);
         Map<FishSize, Integer> counts = new EnumMap<>(FishSize.class);
         for (int i = 0; i < ROLLS; i++) {
-            ItemStack stack = loot.roll(UUID.randomUUID(), luck, random).orElseThrow().icon();
+            ItemStack stack = loot.roll(UUID.randomUUID(), SpotFamily.OCEAN, luck, random).orElseThrow().icon();
             items.of(stack)
                     .flatMap(item -> fish.of(item.id()))
                     .ifPresent(found -> counts.merge(found.size(), 1, Integer::sum));
