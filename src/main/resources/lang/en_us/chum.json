@@ -1,0 +1,10 @@
+{
+  "rune.item.chum": "Chum",
+  "rune.item.chum.desc": "Fishing Spot where you look. Cooldown {minutes} min",
+  "rune.feedback.chum.no_water": "Look at water, at most %s blocks away",
+  "rune.feedback.chum.too_small": "Not enough water: a Fishing Spot needs 3×3",
+  "rune.feedback.chum.too_shallow": "Too shallow: a Fishing Spot needs water 2 blocks deep",
+  "rune.feedback.chum.covered": "Something is over the water",
+  "rune.feedback.chum.underground": "This water needs the open sky, or a cave biome",
+  "rune.feedback.chum.taken": "There is already a Fishing Spot here"
+}

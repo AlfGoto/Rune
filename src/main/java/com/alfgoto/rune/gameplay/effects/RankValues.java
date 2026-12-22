@@ -18,6 +18,7 @@ public final class RankValues {
     private final int maxRank; // 0 = no Max Rank
     private final double ratio; // 0 = linear; otherwise the value is multiplied by this each Rank
     private double first = Double.NaN; // NaN = none; otherwise the value of Rank 1 (Rank 2 starts the linear part)
+    private double[] table; // null = none; otherwise the value of each Rank
 
     private RankValues(double base, double perRank, int maxRank, double ratio) {
         this.base = base;
@@ -35,6 +36,21 @@ public final class RankValues {
             throw new IllegalArgumentException("Base must be finite and the ratio a positive number");
         }
         return new RankValues(base, 0, maxRank, ratio);
+    }
+
+    /** One value per Rank, when they follow no rule (600, 480, 360, 300). The Max Rank is how many there are. */
+    public static RankValues listed(double... values) {
+        if (values.length == 0) {
+            throw new IllegalArgumentException("A list of values needs at least one");
+        }
+        for (double value : values) {
+            if (!Double.isFinite(value)) {
+                throw new IllegalArgumentException("Values must be finite numbers");
+            }
+        }
+        RankValues listed = create(values[0], 0, values.length);
+        listed.table = values.clone();
+        return listed;
     }
 
     /**
@@ -94,6 +110,9 @@ public final class RankValues {
             throw new IllegalArgumentException("Rank starts at 1, got " + rank);
         }
         int effective = maxRank == 0 ? rank : Math.min(rank, maxRank);
+        if (table != null) {
+            return table[effective - 1];
+        }
         if (!Double.isNaN(first)) {
             return effective == 1 ? first : base + perRank * (effective - 2);
         }

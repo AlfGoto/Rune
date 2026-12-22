@@ -1,0 +1,13 @@
+runes:
+  # Chum (docs/jobs/fishing/chum.md): sneak + right-click with the rod creates a Fishing Spot where you look.
+  chum:
+    max-rank: 4
+    # How far the player can aim, in blocks. Keep it under fishing.spots.near-radius.
+    range: 24
+    # Cooldown of each Rank, in seconds (10 / 8 / 6 / 5 minutes).
+    cooldown-1: 600
+    cooldown-2: 480
+    cooldown-3: 360
+    cooldown-4: 300
+    # Recharge never brings the cooldown under this (seconds).
+    min-cooldown: 240

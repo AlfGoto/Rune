@@ -55,6 +55,7 @@ public final class RuneSpec {
     private @Nullable RankValues fixedCooldown;
     private boolean hidesTool;
     private boolean ownButton;
+    private double cooldownFloor;
 
     private RuneSpec(RuneContext ctx, String id) {
         this.ctx = Objects.requireNonNull(ctx, "ctx");
@@ -160,6 +161,12 @@ public final class RuneSpec {
     /** A cooldown that is not in config (a test Rune, or none at all). */
     public RuneSpec cooldown(RankValues cooldown) {
         this.fixedCooldown = Objects.requireNonNull(cooldown, "cooldown");
+        return this;
+    }
+
+    /** No cooldown reduction (Recharge) brings the cooldown of this Active Rune below {@code seconds}. */
+    public RuneSpec cooldownFloor(double seconds) {
+        this.cooldownFloor = seconds;
         return this;
     }
 
@@ -270,6 +277,7 @@ public final class RuneSpec {
             rune.withCapacityCost(capacityCost);
         }
         rune.withLook(look);
+        rune.withCooldownFloor(cooldownFloor);
         if (hidesTool) {
             rune.hidesTool();
         }

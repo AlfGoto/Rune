@@ -79,7 +79,8 @@ public final class ActiveRunes implements Listener {
         if (!binding.run(event, rank)) {
             return;
         }
-        double seconds = cooldowns.start(event.player(), rune.id(), rune.cooldownSeconds(rank));
+        double seconds = cooldowns.start(
+                event.player(), rune.id(), rune.cooldownSeconds(rank), rune.cooldownFloorSeconds());
         listeners.forEach(l -> l.onUsed(event.player(), rune, seconds));
     }
 }

@@ -1,0 +1,10 @@
+{
+  "rune.item.chum": "Amorce",
+  "rune.item.chum.desc": "Coin de pêche au point visé. Recharge {minutes} min",
+  "rune.feedback.chum.no_water": "Visez de l'eau, à %s blocs au plus",
+  "rune.feedback.chum.too_small": "Pas assez d'eau : un coin de pêche demande 3×3",
+  "rune.feedback.chum.too_shallow": "Pas assez profond : un coin de pêche demande 2 blocs d'eau",
+  "rune.feedback.chum.covered": "Quelque chose couvre l'eau",
+  "rune.feedback.chum.underground": "Cette eau doit être à ciel ouvert, ou dans un biome de grotte",
+  "rune.feedback.chum.taken": "Il y a déjà un coin de pêche ici"
+}

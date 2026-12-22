@@ -1,8 +1,10 @@
 package com.alfgoto.rune.gameplay.runes;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.LongSupplier;
 import java.util.function.ToDoubleFunction;
@@ -15,7 +17,7 @@ import org.bukkit.inventory.ItemStack;
 
 /**
  * The one place cooldowns live: per player and per key (a Rune id, or {@code trait:<id>} for a Trait). Kept in
- * memory: it resets when the server restarts or the player leaves.
+ * memory: it resets when the server restarts or the player leaves (except the keys of {@link #keepThroughRelog}).
  *
  * <p>{@link #start} applies the cooldown reduction (Recharge). Where it is read from is one function given at
  * construction (the player's Runes, read through {@code ActiveEffects}: D5). The "is recharging" message is not
@@ -27,6 +29,7 @@ public final class CooldownService implements Listener {
     private final ToDoubleFunction<Player> reductionPercent;
     private final LongSupplier millis;
     private final Map<UUID, Map<String, Entry>> cooldowns = new HashMap<>();
+    private final Set<String> keptThroughRelog = new HashSet<>();
 
     /** When a key is ready, and how long its cooldown lasted (for the "ready again" event). */
     private record Entry(long ready, double seconds) {}
@@ -40,6 +43,14 @@ public final class CooldownService implements Listener {
     CooldownService(ToDoubleFunction<Player> reductionPercent, LongSupplier millis) {
         this.reductionPercent = reductionPercent;
         this.millis = millis;
+    }
+
+    /**
+     * The cooldown of {@code key} is not forgotten when the player leaves: for a very long one, that a relog must not
+     * reset (Chum). It still resets when the server restarts.
+     */
+    public void keepThroughRelog(String key) {
+        keptThroughRelog.add(key);
     }
 
     /** Starts the cooldown of {@code key}, shortened by the player's reduction. Returns the seconds it lasts. */
@@ -122,6 +133,9 @@ public final class CooldownService implements Listener {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
-        cooldowns.remove(event.getPlayer().getUniqueId());
+        cooldowns.computeIfPresent(event.getPlayer().getUniqueId(), (id, keys) -> {
+            keys.keySet().retainAll(keptThroughRelog);
+            return keys.isEmpty() ? null : keys;
+        });
     }
 }

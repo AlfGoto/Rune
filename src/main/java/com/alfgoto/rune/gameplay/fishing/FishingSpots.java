@@ -85,29 +85,74 @@ public final class FishingSpots {
     /**
      * Creates a spot where a player targets (the block they look at), for Chum. Same rules as any spot (size, depth,
      * place, no overlap), except that it neither waits for a quiet moment nor minds that one just was here. Empty
-     * when it cannot be there.
+     * when it cannot be there ({@link #problemAt} says why).
      */
     public Optional<FishingSpot> create(Player by, Location target) {
         World world = target.getWorld();
         SpotWorld view = worlds.apply(world);
         int x = target.getBlockX();
-        int y = target.getBlockY();
         int z = target.getBlockZ();
         if (!view.isLoaded(x, z)) {
             return Optional.empty();
         }
-        // The targeted block may be under the surface, or just above it (the shore of a pool).
+        int y = surfaceOf(view, x, target.getBlockY(), z);
+        long now = clock.getAsLong();
+        Stagger stagger = stagger(wanted(by.getLocation(), by));
+        Optional<FishingSpot> spot = place(view, world, x, y, z, now, false, by, stagger);
+        spot.ifPresent(created -> announce(by, created));
+        return spot;
+    }
+
+    /**
+     * Why {@link #create} would make no spot at this target, or empty when it would make one. Like it, it looks at the
+     * neighbours too: the answer is the one of the place that came closest.
+     */
+    public Optional<SpotProblem> problemAt(Location target) {
+        World world = target.getWorld();
+        SpotWorld view = worlds.apply(world);
+        int x = target.getBlockX();
+        int z = target.getBlockZ();
+        if (!view.isLoaded(x, z)) {
+            return Optional.of(SpotProblem.NO_WATER);
+        }
+        int y = surfaceOf(view, x, target.getBlockY(), z);
+        SpotProblem closest = null;
+        for (int[] offset : CENTRES) {
+            int cx = x + offset[0];
+            int cz = z + offset[1];
+            if (!rules.isLoaded(view, cx, cz)) {
+                continue;
+            }
+            SpotProblem problem = rules.problemAt(view, cx, y, cz).orElse(null);
+            if (problem == null) {
+                if (!overlapsSpot(world, cx, y, cz)) {
+                    return Optional.empty();
+                }
+                problem = SpotProblem.TAKEN;
+            }
+            if (closest == null || problem.compareTo(closest) > 0) {
+                closest = problem;
+            }
+        }
+        if (closest == null || (closest != SpotProblem.TAKEN && !isLiquid(view, x, y, z))) {
+            return Optional.of(SpotProblem.NO_WATER);
+        }
+        return Optional.of(closest);
+    }
+
+    /** The surface of the liquid at a targeted block, which may be under it or just above it (a shore). */
+    private static int surfaceOf(SpotWorld view, int x, int y, int z) {
         if (!isLiquid(view, x, y, z) && isLiquid(view, x, y - 1, z)) {
             y--;
         }
         for (int i = 0; i < MAX_CLIMB && isLiquid(view, x, y + 1, z); i++) {
             y++;
         }
-        long now = clock.getAsLong();
-        Stagger stagger = stagger(wanted(by.getLocation(), by));
-        Optional<FishingSpot> spot = place(view, world, x, y, z, now, false, by, stagger);
-        spot.ifPresent(created -> announce(by, created));
-        return spot;
+        return y;
+    }
+
+    private boolean overlapsSpot(World world, int x, int y, int z) {
+        return spots.stream().anyMatch(spot -> spot.overlaps(world, x, y, z));
     }
 
     /** Adds a bonus to how many spots a player has around them at the same time ({@code 2} = two more). */
@@ -264,7 +309,7 @@ public final class FishingSpots {
             int cx = x + offset[0];
             int cz = z + offset[1];
             Location center = new Location(world, cx + 0.5, y + 0.9, cz + 0.5);
-            if (spots.stream().anyMatch(spot -> spot.overlaps(world, cx, y, cz))
+            if (overlapsSpot(world, cx, y, cz)
                     || (natural && (isResting(world, cx, y, cz, now) || !isQuiet(center, now, stagger.min())))) {
                 continue;
             }

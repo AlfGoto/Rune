@@ -38,6 +38,7 @@ public final class Rune implements Identified {
     private RuneLook look = RuneLook.STANDARD;
     private boolean hidesTool;
     private boolean ownButton;
+    private double cooldownFloorSeconds;
 
     /** A general Rune (no Job). */
     public Rune(RuneItem item, EffectBinding<?> effect, Set<Fit> fits) {
@@ -112,6 +113,17 @@ public final class Rune implements Identified {
             throw new IllegalStateException("Not an Active Rune: " + id());
         }
         return cooldown.at(rank);
+    }
+
+    /** No cooldown reduction (Recharge) brings the cooldown below this. Call it before the Rune is used. */
+    public Rune withCooldownFloor(double seconds) {
+        this.cooldownFloorSeconds = seconds;
+        return this;
+    }
+
+    /** The cooldown floor in seconds, 0 when there is none. */
+    public double cooldownFloorSeconds() {
+        return cooldownFloorSeconds;
     }
 
     /**
