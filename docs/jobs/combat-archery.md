@@ -177,7 +177,7 @@ Shared code first, then features. The weapon foundations (families, base stats, 
   - **Arrow damage (small decision):** flat, not vanilla's random crit roll. A shot hits for weapon damage × draw (half draw = half damage). A crossbow always shoots at full force. It is set at `EntityDamageByEntityEvent` LOW priority, so later damage Runes multiply it.
   - **The arrow remembers its damage:** `gameplay.weapons.ShotWeapon` stores the damage on the arrow itself. The weapon copy (so its Runes) is added by Turret, the first Rune that needs it (see the build note).
   - A crossbow below Uncommon uses the Uncommon bolt damage, above Epic the Epic one (no such crossbow is planned).
-  - Hidden test items: `test_bow` (Common, 2 slots, Capacity 12 so Laser + Multishot, or Homing + Multishot rank 2, fit together), `test_crossbow` (Uncommon), `test_bow` uses the `hunters_bow` model; `test_crossbow` keeps the vanilla model until its texture is in the pack.
+  - Hidden test items: `test_bow` (Common, 2 slots, Capacity 12 so Laser + Multishot, or Homing + Multishot rank 2, fit together), `test_crossbow` (Uncommon), `test_bow` uses the `hunters_bow` model; `test_crossbow` uses the `iron_crossbow` model.
   - The vanilla bow and crossbow are not touched (no Rune data on the arrow, vanilla damage).
 - Arrow damage (full draw) by Rarity 6 / 7 / 8 / 9 / 10. Crossbow bolts 10 / 11 / 12 (Uncommon / Rare / Epic). Wand laser 4 / 5 / 6 / 7 / 8, range 15 / 30 / 60 / 100 / 200.
 
@@ -262,10 +262,13 @@ Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos)
 - Daggers (`minecraft:item/handheld`): `flint_knife`, `fang_dagger`, `shadow_dagger`, `phantom_dagger`. The Flint Knife item uses its texture (it used the `test_dagger` placeholder).
 - Combat Relics: `wither_blade`, `wardens_fang`, Fused `oblivion`. Each is animated (6-frame strip + `.png.mcmeta`, frametime 5), like every Relic.
 - Archery Relics: `phoenix_bow` (+ `_pulling_0..2`, red-orange feather limbs, flame edge and string) and the `ghast_wand` animation, added with #838.
-- The dagger and Combat Relic PNGs are copied from the canvas as validated. Their generator is not in `tools/texture-gen/` yet: redraw them there before changing them.
+- The 4 daggers, Wither Blade and Oblivion start from the validated PNGs in `tools/texture-gen/v3/blades_base/`; the final look is made by `blades_polish.py` (batch 3). Warden's Fang and the Archery Relics are copied from the canvas as validated, with no generator yet: redraw them in `tools/texture-gen/` before changing them.
+
+**Done (batch 3, validated on the canvas boards "Swords and daggers polish" and "Crossbows", 2026-12-22)**
+- Crossbows (`tools/texture-gen/v3/crossbows.py`): `iron_crossbow`, `repeater`, `siege_crossbow`, each with `_pulling_0..2`, `_arrow` and `_firework`. The item definition follows the vanilla crossbow (`charge_type`, then `using_item` + `crossbow/pull`).
+- Light polish of the 9 swords and 4 daggers (`tools/texture-gen/v3/blades_polish.py`): same shapes, clearer materials, and the outline goes all the way round every sword tip.
 
 **Still to draw (same canvas)**
-- Crossbows (Iron Crossbow → Siege Crossbow, with pulling / loaded frames).
 - Sunfire's animation (its still is done with the wands).
 - Job icons (sword, bow). (Kingsblade, Skypiercer and Starfall Wand have their Blueprint drawings, made by `tools/texture-gen/v3/blueprints.py`.)
 
@@ -348,7 +351,7 @@ Bow
 - **Recurve Bow** (Uncommon, Archery 5): +15% Attack Speed (binding on `attack_speed`) and built-in Infinity 40%.
 - **Iron Crossbow** (Uncommon, Archery 6): 500 durability, Capacity +2. No other Trait.
 - **Grids (small decision):** Hunter's Bow `.SX/SFX/.SX` (3 sticks, 3 string, 1 flint); Recurve Bow `II/BH` (2 iron ingots, Hunter's Bow, Reinforced Handle); Iron Crossbow `III/CH.` (3 iron ingots, vanilla crossbow, Reinforced Handle). The two Upgrades keep the Runes.
-- **Textures:** Hunter's Bow and Recurve Bow use their pack textures. The Iron Crossbow uses the vanilla crossbow model (placeholder) until its texture is drawn.
+- **Textures:** Hunter's Bow and Recurve Bow use their pack textures. The Iron Crossbow uses its pack textures (6 frames).
 - Skypiercer (built-in Infinity 100%) is built: see "Built: Legendary Archery weapons".
 
 ## Built: Rare Archery weapons (Longbow, Repeater, Scoped Bow)
@@ -356,7 +359,7 @@ Bow
 - **Longbow:** +25% damage (damage %), arrows +50% speed (effect `arrow_speed`, `ArrowSpeedListener`, applied before Multishot copies the arrow), −15% Attack Speed (a negative `attack_speed` binding; `AttackSpeed` slows the draw), built-in Infinity 55%. Damage does not depend on the speed (Rune bows set it). The Trait text does not list Infinity (two-line limit); the Infinity is built in like the other bows.
 - **Repeater:** one reload loads 3 bolts (effect `repeater_bolts`, `RepeaterListener`). The reload uses one arrow (Infinity rolls on it as usual). The extra bolts are counted on the crossbow item (PDC, survives a relog); after each shot the next bolt is loaded back one tick later (the server empties the crossbow after the shot event). The 2nd and 3rd bolts are free and cannot be picked up. A Repeater shot with a firework gets no extra bolts (one rocket per reload). Swapping the Repeater away from the hand mid-way keeps the extra bolts only while the same item stays in that slot.
 - **Scoped Bow:** while drawing (main hand), the view zooms and the aimed mob (`Mob`, not an `IgnoredMobs` prop, first thing on the line, so a wall blocks it) glows up to 64 blocks, for that player only (`ScopeListener`, `PrivateDisplays`). Small decisions: the glow is a glowing block display the size of the mob (gold outline, seen through walls), moved to the mob every 2 ticks; the zoom is a movement-speed slow layer of 60% while drawing (`AttributeLayers`, the client narrows its view with the speed), so the player also walks slower while aiming. Everything ends when the draw stops, on quit and on plugin stop.
-- **Textures:** Longbow and Scoped Bow use their pack textures (with the 3 pulling frames). The Repeater uses the vanilla crossbow model (placeholder, like the Iron Crossbow) until its texture is drawn.
+- **Textures:** Longbow and Scoped Bow use their pack textures (with the 3 pulling frames). The Repeater uses its pack textures (6 frames).
 
 ## Built: Epic Archery weapons (Siege Crossbow, Storm Bow)
 - **Built:** both Epic, in `content.items.EpicArcheryWeaponsModule`. Archery 19 / 20. Numbers: `config/traits.yml` (`siege_crossbow`, `storm_bow`). Recipes are Upgrades (the Runes carry over), grids are small decisions: Siege Crossbow `BWB/P.P` (2 diamond blocks, Repeater, 2 Abyssal Plates), Storm Bow `BLB/PWP` (2 diamond blocks, lightning rod, 2 Abyssal Plates, Longbow).
@@ -367,7 +370,7 @@ Bow
   - Small decisions: the strike deals **6 HP** to the mob hit and to hostile mobs within **2 blocks**. Never players, Allays, or passive mobs the arrow did not hit. A turret arrow's strike only hurts hostile mobs.
   - No real bolt (no fire, no converted mobs): the Storm armor look (`storm_strike`).
   - The damage is dealt like a laser shot (arrow type, caused by the player): a kill gives Archery XP, Wither works on it.
-- **Textures:** Storm Bow uses its pack texture. The Siege Crossbow uses the vanilla crossbow model (placeholder) until its texture is drawn.
+- **Textures:** Storm Bow uses its pack texture. The Siege Crossbow uses its pack textures (6 frames).
 
 ## Built: Legendary Archery weapons (Skypiercer, Starfall Wand)
 - **Built:** `content.items.LegendaryArcheryWeaponsModule`. Both unlocked by their Blueprint. Recipes are Upgrades (the Runes carry over), grid (small decision) `NBN/LWB`: 2 netherite blocks, beacon x2, Legendary Core, previous weapon.
