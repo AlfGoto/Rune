@@ -1,6 +1,6 @@
 # Agility: design (grilling with Alfred, 2026-11-29, continued 2026-12-22)
 
-**Status: design done, build started** (map #952). Built: **Double Jump Ranks** (#969) and **Ground Slam** (see "Ground Slam, as built"). The Job itself is not built yet (only its locked card in the Codex Jobs page and its planned wiki page exist). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done, build started** (map #952). Built: **Double Jump Ranks** (#969), **Ground Slam** (see "Ground Slam, as built") and **Dive Bomb** (see "Dive Bomb, as built"). The Job itself is not built yet (only its locked card in the Codex Jobs page and its planned wiki page exist). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 **Agility** (FR: **Parcours**): the Job for moving around the world.
 _Avoid_: Parkour, Travel, Traversal
@@ -32,7 +32,7 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 | Ground Slam (**built**) | boots | Rare | sneak in the air, at least 4 blocks up | Crashes down and damages mobs around; more height = more damage; no fall damage | damage, radius |
 | Wall Climb | chestplate | Epic | forward against a wall, in the air | Climbs the wall for a short time | climb time |
 | Take-off | chestplate | Common | Space in the air when no jump is left, with wings | Launches the player up with the wings open; no cooldown | height |
-| Dive Bomb | helmet | Epic | none, hit the ground fast while gliding | Explosion that hurts mobs; no damage to the player, no broken blocks | damage, radius |
+| Dive Bomb (**built**) | helmet | Epic | none, hit the ground fast while gliding | Explosion that hurts mobs; no damage to the player, no broken blocks | damage, radius |
 | Elytra | chestplate | Legendary | Space in the air, like vanilla | The chestplate becomes wings and keeps its armor | no Rank |
 
 - **Dash, one Rune for three modes:** on foot, double-tap forward, back, left or right to dash in that direction (Alfred); while gliding, a boost like a firework rocket, faster and faster with the Rank (Alfred); in a boat, a turbo, faster with the Rank too.
@@ -84,7 +84,17 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 - Mob armor reduces the damage, like any hit. It is not a melee hit: the held weapon's Runes and Traits add nothing.
 - **No impact** (and nothing else happens) if the player lands in water or lava, grabs a ladder, opens wings, flies, teleports, or stops going down for 1 s (slime bounce).
 - Look: a dive sound and trail, then rings of cracked ground out to the radius. The sound and debris grow with the height, up to 40 blocks.
-- The impact is `Impact.strike` (`gameplay.impact`), for Dive Bomb.
+- The impact is `Impact.strike` (`gameplay.impact`), shared with Dive Bomb.
+
+### Dive Bomb, as built (small decisions, #972)
+- Numbers: `config/dive_bomb.yml`. No Job until the Agility Job exists.
+- **Speed needed: 1.4 blocks per tick** (28 blocks/s) when landing. A firework rocket flies at about 1.6. A steep dive reaches it too.
+- The speed is the total speed (down and forward): a fast, low landing explodes too.
+- Any wings count (vanilla elytra, Elytra Rune, Icarus): it only checks that the player is gliding.
+- The explosion is like the Ground Slam impact: mob armor reduces it, and the held weapon adds nothing.
+- That landing gives no fall damage and no crash damage. Hitting a wall in the air is not a landing: it hurts as usual.
+- Landing in water or lava: nothing.
+- Look: a big blast, a ring of smoke and sparks at the radius, two explosion sounds. No fire.
 
 ## Gear
 - No tool.

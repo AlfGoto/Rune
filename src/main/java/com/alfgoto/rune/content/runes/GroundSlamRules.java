@@ -14,7 +14,13 @@ record GroundSlamRules(
 
     /** The reach of the impact for this damage per block, never above the max radius. */
     double radius(double damagePerBlock) {
-        double ranksAboveOne = perRank > 0 ? Math.max(0, Math.round((damagePerBlock - base) / perRank)) : 0;
+        return radius(damagePerBlock, base, perRank, radius, radiusPerRank, maxRadius);
+    }
+
+    /** The reach of an impact Rune (also Dive Bomb): the Rank is read back from the stacked value. */
+    static double radius(
+            double value, double base, double perRank, double radius, double radiusPerRank, double maxRadius) {
+        double ranksAboveOne = perRank > 0 ? Math.max(0, Math.round((value - base) / perRank)) : 0;
         return Math.min(maxRadius, radius + radiusPerRank * ranksAboveOne);
     }
 
