@@ -1,0 +1,11 @@
+agility:
+  # Job XP per block moved on foot: walking, sprinting, jumping, climbing, swimming (docs/jobs/agility.md, "XP")
+  xp-per-block: 0.1
+  # Blocks grouped in one XP gain (per mode), so the action bar does not flicker
+  event-blocks: 10
+  # Ticks between two reads of the players' positions
+  check-ticks: 4
+  # Ticks after a knockback or a piston during which nothing counts (then until the player lands)
+  push-grace-ticks: 10
+  # Anything faster than this is a teleport and counts nothing
+  max-blocks-per-tick: 3
