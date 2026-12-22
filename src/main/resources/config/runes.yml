@@ -474,6 +474,11 @@ runes:
     per-rank: 1
     upward: 0.5
     horizontal-boost: 0.15
+  # Elytra (chestplate, Legendary, no Rank, docs/jobs/agility.md): the chestplate glides like a vanilla elytra.
+  elytra:
+    base: 1
+    per-rank: 0
+    max-rank: 1
   # Replant: on/off (Max Rank 1). Axe: plants a sapling where a Felled Tree stood. Hoe: replants a harvested crop, using one seed from the inventory.
   replant:
     base: 1
