@@ -58,7 +58,7 @@ public final class AutoStepModule implements RuneModule {
         ctx.get(Heartbeat.class).every(PERIOD_TICKS, (player, e) -> step.beat(player, player.isOnGround()));
         ctx.listen(new Listener() {
             // The step must be gone as soon as the player sneaks, or they walk over the edge.
-            @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+            @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
             public void onSneak(PlayerToggleSneakEvent event) {
                 step.apply(event.getPlayer(), event.isSneaking());
             }

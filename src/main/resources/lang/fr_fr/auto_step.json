@@ -1,4 +1,4 @@
 {
   "rune.item.auto_step": "Marche auto",
-  "rune.item.auto_step.desc": "Marches de {value} sans sauter. Pas accroupi"
+  "rune.item.auto_step.desc": "Monte {value} bloc(s) sans sauter. Inactif accroupi"
 }

@@ -25,7 +25,7 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 | Rune | Goes on | Rarity | Button | Effect | Rank raises |
 |---|---|---|---|---|---|
 | Dash | player | Common | double-tap a movement key on foot, Space in a boat or while gliding | See below | distance, shorter cooldown |
-| Auto-step | leggings | Uncommon | none | Walks up full blocks without jumping | step height |
+| Auto-step | leggings | Uncommon | none | Walks up blocks without jumping | step height |
 | Charged Jump | leggings | Rare | hold sneak, then Space | The longer the hold, the higher the jump, with no limit (Alfred). A charging sound rises while holding | blocks gained per 0.5 s |
 | Ice Skater | boots | Uncommon | none, while sprinting | Slides and builds speed; sneaking stops it | top speed |
 | Moon Jump | boots | Rare | none | Lower gravity: high, floaty jumps; sneaking in the air falls normally | lower gravity |
