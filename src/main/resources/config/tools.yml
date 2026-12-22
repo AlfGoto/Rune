@@ -53,6 +53,8 @@ tools:
     # Weapons (sword, dagger, bow, crossbow, wand) count kills. A full kill is 1; a spawner or farm kill counts less,
     # like its XP (combat.kill-xp). Axes are tools: they count logs.
     weapon-kills: 300
+    # Rune rods count catches in a Fishing Spot, junk too.
+    rod-catches: 200
     # Mastery stops at this share of the tool's base Capacity (0.75 = +75%, rounded down)
     max-bonus: 0.75
   # Copper Pickaxe and Copper Axe (docs/jobs/mining.md): the tool oxidizes as blocks are broken.
