@@ -467,12 +467,11 @@ runes:
     base: 10
     per-rank: 10
     max-rank: 9
-  # Double Jump: value = jumps in the air. upward = vertical speed of a jump (a normal jump is 0.42);
-  # horizontal-boost = share of the current horizontal speed added on a jump (0.15 = 15% more).
+  # Double Jump: value = extra jumps in the air, +1 per Rank, no Max Rank. upward = vertical speed of a jump (a
+  # normal jump is 0.42); horizontal-boost = share of the current horizontal speed added on a jump (0.15 = 15% more).
   double_jump:
     base: 1
-    per-rank: 0
-    max-rank: 1
+    per-rank: 1
     upward: 0.5
     horizontal-boost: 0.15
   # Replant: on/off (Max Rank 1). Axe: plants a sapling where a Felled Tree stood. Hoe: replants a harvested crop, using one seed from the inventory.
