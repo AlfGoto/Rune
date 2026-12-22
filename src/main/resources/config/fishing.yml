@@ -22,3 +22,28 @@ fishing:
     rest-seconds: 180
     # A spot no player was near for this long is removed (seconds).
     unseen-seconds: 5
+  # Fishing XP for one catch in a Fishing Spot, by the Rarity of what was caught (docs/jobs/fishing.md, "Job XP").
+  # An item with no Rune Rarity (a vanilla item) is Common.
+  xp:
+    junk: 2
+    common: 8
+    uncommon: 14
+    rare: 24
+    epic: 40
+    legendary: 70
+  # Vanilla items that count as junk. An enchanted one (the fishing rod of vanilla treasure) does not.
+  junk-items:
+    - LILY_PAD
+    - BOWL
+    - LEATHER
+    - LEATHER_BOOTS
+    - ROTTEN_FLESH
+    - STICK
+    - STRING
+    - POTION
+    - BONE
+    - INK_SAC
+    - TRIPWIRE_HOOK
+    - BAMBOO
+    - COCOA_BEANS
+    - FISHING_ROD

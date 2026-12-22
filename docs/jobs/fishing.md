@@ -1,6 +1,6 @@
 # Fishing: design (grilling with Alfred, 2026-12-21 / 22)
 
-**Status: design done. Built: the textures (#944), the Fishing Spots (#917) and Rune rods as a kind of Rune Tool (#921).** Build map: #916. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done. Built: the textures (#944), the Fishing Spots (#917), Rune rods as a kind of Rune Tool (#921) and the Fishing Job with its XP (#918).** Build map: #916. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 ## Idea
 - **A support Job**: anyone can fish, and it feeds Runes to every other Job.
@@ -175,9 +175,22 @@ Base sizes are for the Common Tier; the Tier multiplies them.
 
 - A Nether Place Quest is only given to a player who can already fish in lava.
 
-## Job XP
+## Job XP *(built, #918)*
 - Small decision: every catch in a Fishing Spot gives Fishing XP, more for a better Rarity. Junk gives a little.
 - Small decision: a catch never also rolls a Rune Cache drop, because Runes are already fished directly. Milestone Caches stay.
+- Small decision: Account Rate **1.0**, like Mining (the player does nothing else while fishing).
+- Starting XP (`fishing.xp` in `config/fishing.yml`):
+
+| Catch | Junk | Common | Uncommon | Rare | Epic | Legendary |
+|---|---|---|---|---|---|---|
+| XP | 2 | 8 | 14 | 24 | 40 | 70 |
+
+- The Rarity is the item's Rune Rarity. A vanilla item is Common (the loot is still vanilla).
+- Junk = the vanilla items of `fishing.junk-items`, unless enchanted.
+- No XP in Creative.
+- The spot is remembered at the bite: a catch still counts if the spot is gone when the player reels in.
+- A catch fires a `JobActionEvent` (`caught()`: item, Rarity, junk, spot family) for Quests (`gameplay.fishing.CatchXpListener`).
+- Fishing Levels unlock nothing but Milestone Caches.
 
 ## Textures *(built, #944)*
 Ids, generators and wiring: `../art-direction.md`, "Fishing".
@@ -185,7 +198,7 @@ Ids, generators and wiring: `../art-direction.md`, "Fishing".
 - 4 Finds, the old boot. *(built)*
 - 16 line rods, 2 Legendary rods, Leviathan (animated), each with its "cast" look. *(built)*
 - Logos of the 6 Runes, Fishing Job icon, Blueprint drawings of the 18 craftable rods. *(built)*
-- The items, Runes and Job that use them are not built yet.
+- The items and Runes that use them are not built yet. The Job and its icon are.
 
 ## Later
 - Mobs in the water, Multishot on a rod, more biomes (rivers, swamps), the dopamine pass.

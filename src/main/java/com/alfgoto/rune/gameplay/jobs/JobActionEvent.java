@@ -28,6 +28,7 @@ public final class JobActionEvent extends Event {
     private final double killShare;
     private final @Nullable MovementMode movementMode;
     private final double distance;
+    private final @Nullable Catch caught;
 
     public JobActionEvent(Player player, Job job) {
         this(player, job, 0, (Block) null, null);
@@ -54,6 +55,7 @@ public final class JobActionEvent extends Event {
         this.killShare = 0;
         this.movementMode = null;
         this.distance = 0;
+        this.caught = null;
     }
 
     private JobActionEvent(
@@ -69,6 +71,23 @@ public final class JobActionEvent extends Event {
         this.killShare = 0;
         this.movementMode = movementMode;
         this.distance = distance;
+        this.caught = null;
+    }
+
+    private JobActionEvent(
+            Player player, Job job, double xp, Location spot, @Nullable ItemStack tool, Catch caught) {
+        this.player = player;
+        this.job = job;
+        this.xp = xp;
+        this.block = null;
+        this.tool = tool;
+        this.spot = spot;
+        this.mob = null;
+        this.fullXp = true;
+        this.killShare = 0;
+        this.movementMode = null;
+        this.distance = 0;
+        this.caught = caught;
     }
 
     private JobActionEvent(
@@ -91,6 +110,21 @@ public final class JobActionEvent extends Event {
         this.killShare = killShare;
         this.movementMode = null;
         this.distance = 0;
+        this.caught = null;
+    }
+
+    /**
+     * A catch in a Fishing Spot: {@code caught} is what came out of the water and gave {@code xp} Job XP,
+     * {@code spot} where the bobber was, {@code rod} the fishing rod used.
+     */
+    public static JobActionEvent caught(
+            Player player, Job job, double xp, Location spot, @Nullable ItemStack rod, Catch caught) {
+        return new JobActionEvent(player, job, xp, spot, rod, caught);
+    }
+
+    /** What was fished up, or null when the action is not a catch. */
+    public @Nullable Catch caught() {
+        return caught;
     }
 
     /**
@@ -150,7 +184,7 @@ public final class JobActionEvent extends Event {
         return xp;
     }
 
-    /** Where the action happened (the block's center, or where a mob died), or null when unknown. */
+    /** Where the action happened (the block's center, where a mob died, or the bobber), or null when unknown. */
     public @Nullable Location location() {
         if (spot != null) {
             return spot.clone();
@@ -163,7 +197,7 @@ public final class JobActionEvent extends Event {
         return block;
     }
 
-    /** The item held in the main hand when the action happened, or null when unknown. */
+    /** The item held in the main hand (for a catch: the rod, in either hand), or null when unknown. */
     public @Nullable ItemStack tool() {
         return tool;
     }
