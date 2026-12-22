@@ -198,15 +198,14 @@ class GlidingWingsTest {
             }
             chestplates++;
             String base = spec.equipmentId().orElse(GlidingWings.VANILLA_LOOK).substring("rune:".length());
-            assertGliding(base, "rune:elytra_rune");
+            // Icarus has its own wings.
+            assertGliding(base, base.equals("icarus") ? "rune:icarus" : "rune:elytra_rune");
             if (spec.equipmentId().isPresent()) {
                 assertEquals(
                         layers(base).get("humanoid"), layers(base + GlidingWings.SUFFIX).get("humanoid"), base);
             }
         }
         assertTrue(chestplates >= 20, "Only " + chestplates + " chestplates");
-        // Icarus is not built yet, its files are ready.
-        assertGliding("icarus", "rune:icarus");
     }
 
     private void assertGliding(String base, String wings) throws IOException {

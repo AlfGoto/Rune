@@ -1,0 +1,5 @@
+traits:
+  # Icarus (docs/jobs/agility/icarus.md): the Rank of its built-in Dash. Distance and cooldown follow runes.dash.
+  # Its no-fall-damage is traits.gale_chestplate.legendary.
+  icarus:
+    dash_rank: 5

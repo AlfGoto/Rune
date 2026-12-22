@@ -1,0 +1,5 @@
+{
+  "rune.item.icarus": "Icarus",
+  "rune.trait.icarus": "Wings, {distance}-block Dash ({cooldown} s), no fall damage",
+  "rune.blueprint.icarus": "Icarus"
+}
