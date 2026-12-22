@@ -32,6 +32,8 @@ structure-loot:
   - {table: "minecraft:chests/village/village_snowy_house", blueprint: horn_of_plenty, chance: 0.01, job: farming, min-level: 20}
   - {table: "minecraft:chests/village/village_desert_house", blueprint: horn_of_plenty, chance: 0.01, job: farming, min-level: 20}
   - {table: "rune:quests/farming", blueprint: horn_of_plenty, chance: 0.03, job: farming, min-level: 20}
+  # Icarus Blueprint (Agility Legendary chestplate): End City chests only.
+  - {table: "minecraft:chests/end_city_treasure", blueprint: icarus, chance: 0.01, job: agility, min-level: 25}
   # Kingsblade Blueprint (Combat Legendary): ominous Trial Vault only.
   - {table: "minecraft:chests/trial_chambers/reward_ominous", blueprint: kingsblade, chance: 0.015, job: combat, min-level: 20}
   # Archery Blueprints (docs/jobs/combat-archery.md): Skypiercer = Pillager Outpost chests, Starfall Wand = Legendary

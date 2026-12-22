@@ -8,6 +8,7 @@ import com.alfgoto.rune.content.places.CorePlaces;
 import com.alfgoto.rune.gameplay.places.PlaceRegistry;
 import java.util.List;
 import java.util.Optional;
+import org.bukkit.Material;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -97,6 +98,35 @@ class SpotRulesTest {
             world.biome = "minecraft:" + biome;
             assertTrue(at(world).isEmpty(), biome);
         }
+    }
+
+    @Test
+    void lavaOfEveryNetherBiome() {
+        FakeSpotWorld world = smallPool();
+        world.filledWith = Material.LAVA;
+        world.overworld = false;
+        for (String biome :
+                List.of("nether_wastes", "soul_sand_valley", "crimson_forest", "warped_forest", "basalt_deltas")) {
+            world.biome = "minecraft:" + biome;
+            assertEquals(Optional.of(SpotFamily.NETHER), at(world), biome);
+        }
+    }
+
+    @Test
+    void lavaOutsideTheNetherDoesNot() {
+        FakeSpotWorld world = smallPool();
+        world.filledWith = Material.LAVA;
+        for (String biome : List.of("plains", "lush_caves", "the_end")) {
+            world.biome = "minecraft:" + biome;
+            assertTrue(at(world).isEmpty(), biome);
+        }
+    }
+
+    @Test
+    void waterInANetherBiomeDoesNot() {
+        FakeSpotWorld world = smallPool();
+        world.biome = "minecraft:nether_wastes";
+        assertTrue(at(world).isEmpty());
     }
 
     @Test

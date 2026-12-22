@@ -44,7 +44,7 @@ How it works (small decisions; numbers in `config/fishing.yml`, code `gameplay.f
 - **Spot Runes** (rod in the main hand): see `fishing/spot-runes.md`.
 - Look: a ring of dust on the water, wakes and splashes. Aqua in the Oceans family, green with glow in caves.
 - Chum follows the size, depth and place rules, but may bring a spot back where one just was, without waiting.
-- The Nether family comes with lava fishing.
+- Nether spots are in lava, with their own look. Who can fish there, the lava bobber and its loot: `fishing/lava-fishing.md`.
 
 ## Loot (Q6, Q12)
 Rough odds per catch (starting values):
@@ -69,6 +69,7 @@ Rough odds per catch (starting values):
 - **Size sets the Rarity:** bigger = better Rarity = rarer. Small / Medium / Big / Huge / Giant = Common → Legendary. Nothing to display (no trophies).
 - **Cooked fish give a potion effect. The kind of fish picks the effect, the Rarity picks its strength.** Raw fish give no effect.
 - Fish of the same kind and Rarity stack, so the tooltip shows the size class, not centimetres.
+- Size odds, item ids and vanilla uses: `fishing/fish-sizes.md`.
 
 | Rarity | Effect level | Duration |
 |---|---|---|

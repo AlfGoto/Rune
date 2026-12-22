@@ -119,7 +119,8 @@ class GoldenCatchTest {
         UUID fisher = UUID.randomUUID();
         double[] shares = new double[6];
         for (int i = 0; i < ROLLS; i++) {
-            shares[kind(loot.roll(fisher, 0, bobber, random).orElseThrow())] += 100.0 / ROLLS;
+            var drop = loot.roll(fisher, SpotFamily.OCEAN, 0, bobber, random).orElseThrow();
+            shares[kind(drop)] += 100.0 / ROLLS;
         }
         return shares;
     }
@@ -158,7 +159,9 @@ class GoldenCatchTest {
         Random random = new Random(3);
         long found = 0;
         for (int i = 0; i < ROLLS; i++) {
-            var stack = loot.roll(player.getUniqueId(), 0, bobber, random).orElseThrow().icon();
+            var stack = loot.roll(player.getUniqueId(), SpotFamily.OCEAN, 0, bobber, random)
+                    .orElseThrow()
+                    .icon();
             if (items.of(stack).map(RuneItem::id).filter("leviathan"::equals).isPresent()) {
                 found++;
             }

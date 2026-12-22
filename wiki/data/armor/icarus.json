@@ -1,0 +1,71 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 592,
+  "id": "icarus",
+  "job": "agility",
+  "kind": "armor",
+  "name": "Icarus",
+  "protection": 8,
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gale_legendary_chestplate",
+        "name": "Gale Golden Tunic",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "elytra",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      " E ",
+      "NTN",
+      " C "
+    ]
+  },
+  "runeSlots": 5,
+  "slot": "chestplate",
+  "toughness": 3,
+  "trait": {
+    "description": "Wings, 10-block Dash (4 s), no fall damage",
+    "id": "icarus",
+    "name": "Icarus"
+  },
+  "unlock": {
+    "blueprint": "icarus",
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "agility",
+        "minJobLevel": 25,
+        "table": "minecraft:chests/end_city_treasure",
+        "via": "chest"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "gale_legendary_chestplate",
+      "name": "Gale Golden Tunic"
+    }
+  ],
+  "upgradesInto": []
+}
