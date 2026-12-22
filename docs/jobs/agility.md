@@ -1,12 +1,12 @@
 # Agility: design (grilling with Alfred, 2026-11-29, continued 2026-12-22)
 
-**Status: design done, being built** (map #952). **Built:** the Job, XP on foot (walk, sprint, jump, climb, swim), **less XP in a small area** (#957), Milestone Caches, the key reader and **Dash on foot** (#960), **Dash while gliding** (see "Dash while gliding, as built"), **Double Jump Ranks** (#969), **Moon Jump** (see "Built"), **Ground Slam** (see "Ground Slam, as built"), **Dive Bomb** (see "Dive Bomb, as built"), **Auto-step** (see "Auto-step, as built"), the **Elytra Rune** (see "Elytra, as built") and **Faster gliding** (see "Faster gliding"). **Not built yet:** everything else below (boats, mounts, gliding XP, movement Caches, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done, being built** (map #952). **Built:** the Job, XP on foot (walk, sprint, jump, climb, swim), XP in boats, on mounts and while gliding (#958), **less XP in a small area** (#957), Milestone Caches, the key reader and **Dash on foot** (#960), **Dash while gliding** (see "Dash while gliding, as built"), **Double Jump Ranks** (#969), **Moon Jump** (see "Built"), **Ground Slam** (see "Ground Slam, as built"), **Dive Bomb** (see "Dive Bomb, as built"), **Auto-step** (see "Auto-step, as built"), the **Elytra Rune** with its wings while gliding (see "Elytra, as built") and **Faster gliding** (see "Faster gliding"). **Not built yet:** everything else below (movement Caches, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 **Agility** (FR: **Parcours**): the Job for moving around the world.
 _Avoid_: Parkour, Travel, Traversal
 
 ## Built
-- **The Job**, XP on foot (walk, sprint, jump, climb, swim) and Milestone Caches.
+- **The Job**, XP on foot, in boats, on mounts and gliding (see "XP"), and Milestone Caches.
 - **Less XP in a small area** (#957): see "XP".
 - **Moon Jump** (`moon_jump`, #965), for the player on foot. Small decisions:
   - Gravity is normal only **while** sneak is held in the air. Letting go floats again. On the ground, sneaking changes nothing, so a sneak jump is a normal jump.
@@ -17,7 +17,7 @@ _Avoid_: Parkour, Travel, Traversal
   - Not built yet: on a mount (#973), leaning Agility Rune Caches (#959).
 - **Ground Slam** (`ground_slam`, #964): see "Ground Slam, as built".
 - **Double Jump Ranks** (`double_jump`, #969): +1 jump per Rank (see "Scaling").
-- **Elytra Rune** (`elytra`, #970): see "Elytra, as built".
+- **Elytra Rune** (`elytra`, #970) and its wings (#974): see "Elytra, as built".
 
 ## XP (Alfred, 2026-11-29)
 - **What counts:** walking, sprinting, jumping, climbing, swimming, boats, elytra gliding (rockets included), mounts (horse, camel, strider...). Taming and breeding stay with Ranching. Minecarts never count.
@@ -44,6 +44,15 @@ _Avoid_: Parkour, Travel, Traversal
   - Swim = swimming or afloat. Wading in shallow water is walking.
   - A Rune move with no key held (a tool dash) counts nothing.
   - Movement drops no Cache on the ground (Caches in the inventory are not built yet).
+- **Built (#958), boats, mounts and gliding** (small decisions, same 0.1 XP per block, horizontal distance):
+  - Only the first rider steers: a passenger earns nothing. Minecarts give nothing.
+  - **Boat** (water, ice, land): counts only while holding forward or backward, and going that way (seen from the boat). Turning with left or right alone gives nothing.
+  - **Mounts with a saddle** (horse, donkey, mule, camel, nautilus...) and the **Happy Ghast with a harness**: the same rule as on foot. A llama cannot be steered.
+  - **Pig and strider:** they need a saddle and the rider holding their stick, but no key. It counts going the way the rider looks. AFK guard: after 10 s with no view turn and no key, nothing counts.
+  - **Gliding:** no key needed, every direction counts, rockets included.
+  - Getting on or off a vehicle counts nothing for that read.
+  - The teleport limit is 8 blocks per tick in a boat, on a mount or gliding (blue ice, fast dives).
+  - A push (knockback, piston) while riding or gliding only lasts the 10 ticks.
 - To watch in playtests: flying covers many more blocks than walking. If walking feels useless, go back to a value per mode.
 
 ## Rune Caches (Alfred, 2026-12-22)
@@ -158,7 +167,10 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 - Numbers: `config/runes.yml`. It has **no Job yet**, like Ground Slam.
 - The chestplate gets the vanilla `glider` component, written at every redraw. The game does the rest.
 - **As a vanilla elytra, the wings stop at 1 durability left**, so gliding alone never makes the chestplate Broken.
-- **No visible wings for now**: vanilla ones would need a second worn texture per chestplate and would show on the ground too. They come with "push the Icarus and wings textures".
+- **Wings show only while gliding** (#974). A vanilla wings layer also shows on the ground, so the worn chestplate takes a second equipment file, `<asset>_gliding` (the same chestplate + the wings), only in the air.
+  - Every Rune chestplate has one. A new armor line: run `export_all.py agility` (a test fails without it).
+  - The other chestplates get the Elytra Rune wings. Icarus gets its own (`icarus_gliding`, ready for when it is built).
+  - Only the look changes. It is undone when the glide ends, or the piece is taken off, dropped, or the player dies or quits (and on join, after a crash).
 - With Double Jump, the wings open once no jump is left.
 
 ## Faster gliding (Alfred, 2026-12-22; built, #1004)
@@ -210,7 +222,7 @@ Base sizes are for the Common Tier; the Tier multiplies them. Only distance that
 
 ## Textures needed (Claude Design first)
 - **Done (2026-12-22):** logos of the 9 new Runes, see `../art-direction.md`, "Agility Runes" (Dash, Auto-step, Charged Jump, Moon Jump, Ground Slam, Wall Climb, Take-off, Dive Bomb, Elytra).
-- **Drawn (2026-12-22, #955), in the pack:** Icarus (animated icon, worn chestplate, wings) and the wings of the Elytra Rune, see `../art-direction.md`, "Icarus and the wings". Showing the wings in game is #974.
+- **Drawn (2026-12-22, #955), in the pack:** Icarus (animated icon, worn chestplate, wings) and the wings of the Elytra Rune, see `../art-direction.md`, "Icarus and the wings". The wings show in game while gliding (**built**, #974).
 - The Agility Job icon already exists.
 
 ## Later, not in this Job

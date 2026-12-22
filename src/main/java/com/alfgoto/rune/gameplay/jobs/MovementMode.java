@@ -7,5 +7,11 @@ public enum MovementMode {
     /** Ladders, vines and scaffolding. */
     CLIMB,
     /** In water. */
-    SWIM
+    SWIM,
+    /** In a boat, on water, ice or land. */
+    BOAT,
+    /** Steering an animal: horse, camel, pig, strider, Happy Ghast... */
+    MOUNT,
+    /** Gliding with wings, rockets included. */
+    GLIDE
 }

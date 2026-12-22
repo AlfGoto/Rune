@@ -8,6 +8,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.inventory.ItemStack;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Puts a Rune Armor piece's stats on its stack with vanilla components, so the game itself gives the
@@ -15,7 +16,7 @@ import org.bukkit.inventory.ItemStack;
  * piece's slot) replaces the leather defaults, {@code max_damage} sets the durability, and {@code equippable}
  * gives the worn layer (kept while Broken: {@link #clear} only removes the protection).
  */
-final class ArmorComponents {
+public final class ArmorComponents {
 
     private ArmorComponents() {}
 
@@ -27,11 +28,21 @@ final class ArmorComponents {
         stack.setData(DataComponentTypes.MAX_DAMAGE, stats.durability());
         // The worn layer. Vanilla equip behaviour (sound, dispensable, swappable, damage on hurt) is the default.
         // No asset id: no component, the piece keeps the vanilla look of its base item.
-        stats.equipment().ifPresent(asset -> stack.setData(
+        stats.equipment().ifPresent(asset -> wear(stack, stats.kind(), asset));
+    }
+
+    /**
+     * Sets the worn look of a piece: the equipment asset {@code asset} (e.g. {@code rune:gale_rare}), or the
+     * vanilla look of its base item when {@code null}. Nothing else changes.
+     */
+    public static void wear(ItemStack stack, ArmorKind kind, @Nullable String asset) {
+        if (asset == null) {
+            stack.resetData(DataComponentTypes.EQUIPPABLE);
+            return;
+        }
+        stack.setData(
                 DataComponentTypes.EQUIPPABLE,
-                Equippable.equippable(stats.kind().equipmentSlot())
-                        .assetId(Key.key(asset))
-                        .build()));
+                Equippable.equippable(kind.equipmentSlot()).assetId(Key.key(asset)).build());
     }
 
     /** Removes the protection (used while a piece is Broken). */

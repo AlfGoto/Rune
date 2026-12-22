@@ -1,5 +1,5 @@
 agility:
-  # Job XP per block moved on foot: walking, sprinting, jumping, climbing, swimming (docs/jobs/agility.md, "XP")
+  # Job XP per block moved: on foot, swimming, in a boat, on a mount, gliding (docs/jobs/agility.md, "XP")
   xp-per-block: 0.1
   # Blocks grouped in one XP gain (per mode), so the action bar does not flicker
   event-blocks: 10
@@ -7,8 +7,12 @@ agility:
   check-ticks: 4
   # Ticks after a knockback or a piston during which nothing counts (then until the player lands)
   push-grace-ticks: 10
-  # Anything faster than this is a teleport and counts nothing
+  # On foot, anything faster than this is a teleport and counts nothing
   max-blocks-per-tick: 3
+  # The same in a boat, on a mount or gliding (a boat on blue ice does about 3.6)
+  max-ride-blocks-per-tick: 8
+  # On a pig or a strider, nothing counts after this many ticks without turning the view (they need no key)
+  stick-look-ticks: 200
   # Less XP for a player who stays in a small area (circles and loops give nothing in the end)
   small-area:
     # Blocks around the player that count as the same area
