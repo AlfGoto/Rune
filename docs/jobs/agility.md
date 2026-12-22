@@ -1,6 +1,6 @@
 # Agility: design (grilling with Alfred, 2026-11-29, continued 2026-12-22)
 
-**Status: design done, nothing built** (only its locked card in the Codex Jobs page and its planned wiki page exist). Next: textures with Claude Design, then the build map. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done, build started** (map #952). Built: **Ground Slam** (see "Ground Slam, as built"). The Job itself is not built yet. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 **Agility** (FR: **Parcours**): the Job for moving around the world.
 _Avoid_: Parkour, Travel, Traversal
@@ -29,7 +29,7 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 | Charged Jump | leggings | Rare | hold sneak, then Space | The longer the hold, the higher the jump, with no limit (Alfred). A charging sound rises while holding | blocks gained per 0.5 s |
 | Ice Skater | boots | Uncommon | none, while sprinting | Slides and builds speed; sneaking stops it | top speed |
 | Moon Jump | boots | Rare | none | Lower gravity: high, floaty jumps; sneaking in the air falls normally | lower gravity |
-| Ground Slam | boots | Rare | sneak in the air, at least 4 blocks up | Crashes down and damages mobs around; more height = more damage; no fall damage | damage, radius |
+| Ground Slam (**built**) | boots | Rare | sneak in the air, at least 4 blocks up | Crashes down and damages mobs around; more height = more damage; no fall damage | damage, radius |
 | Wall Climb | chestplate | Epic | forward against a wall, in the air | Climbs the wall for a short time | climb time |
 | Take-off | chestplate | Common | Space in the air when no jump is left, with wings | Launches the player up with the wings open; no cooldown | height |
 | Dive Bomb | helmet | Epic | none, hit the ground fast while gliding | Explosion that hurts mobs; no damage to the player, no broken blocks | damage, radius |
@@ -76,6 +76,15 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 - Dash, Charged Jump, Take-off and Dive Bomb scaling: Alfred. The other rows are small decisions in the same spirit.
 - Capacity Cost is the shared rule (Rarity base + 1 per Rank above 1). Elytra costs 8, so it needs a Rare chestplate or better.
 - No launch limit in the design: flying really high is the fun (Alfred).
+
+### Ground Slam, as built (small decisions, #964)
+- Numbers: `config/ground_slam.yml`. It has **no Job until the Agility Job exists** (like Swiftness and Double Jump).
+- Starts on the sneak press, with no ground less than 4 blocks under the feet. Water and lava count as ground.
+- Falls straight down at 2.5 blocks per tick. Damage counts **full blocks** from where the slam started.
+- Mob armor reduces the damage, like any hit. It is not a melee hit: the held weapon's Runes and Traits add nothing.
+- **No impact** (and nothing else happens) if the player lands in water or lava, grabs a ladder, opens wings, flies, teleports, or stops going down for 1 s (slime bounce).
+- Look: a dive sound and trail, then rings of cracked ground out to the radius. The sound and debris grow with the height, up to 40 blocks.
+- The impact is `Impact.strike` (`gameplay.impact`), for Dive Bomb.
 
 ## Gear
 - No tool.

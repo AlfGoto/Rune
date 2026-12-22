@@ -1,0 +1,4 @@
+{
+  "rune.item.ground_slam": "Frappe au sol",
+  "rune.item.ground_slam.desc": "Accroupi en l'air : {value} dégâts par bloc, rayon {radius}"
+}
