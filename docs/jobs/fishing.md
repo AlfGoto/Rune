@@ -1,6 +1,6 @@
 # Fishing: design (grilling with Alfred, 2026-12-21 / 22)
 
-**Status: design done. Only the textures are built (#944).** Build map: #916. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done. Built: the textures (#944) and the Fishing Spots (#917).** Build map: #916. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 ## Idea
 - **A support Job**: anyone can fish, and it feeds Runes to every other Job.
@@ -12,7 +12,7 @@
 - **Bite song:** a small rhythm of low notes ("dong") plays while the player can right-click to catch.
 - **Loot song:** a simple ding for Common, then longer and more satisfying suites of notes as the Rarity goes up. Vanilla note sounds.
 
-## Fishing Spots (Q3, Q4, Q5)
+## Fishing Spots (Q3, Q4, Q5) *(built, #917: water only, loot is still vanilla)*
 - **A player can only fish in a Fishing Spot**, shown by particles. Outside one, nothing bites.
 - Spots appear and disappear over time, so fishing cannot be automated with redstone.
 - **Shared:** every player sees the same spots and can fish there together. Each player rolls their own loot.
@@ -28,6 +28,18 @@
 
 - One shared loot table everywhere, plus a few exclusive items per family (its fish and its Find).
 - **Lava fishing** needs a Magma rod, or the Rune that gives the same effect to another rod.
+
+How it works (small decisions; numbers in `config/fishing.yml`, code `gameplay.fishing`):
+- A player with no spot within 32 blocks gets one, 4 to 20 blocks away. Players close to each other share it.
+- It lives 60 to 120 s. The next one appears 10 s later.
+- No new spot where one just was, for 3 min.
+- A spot nobody is near disappears after 5 s. It never loads a chunk.
+- Water plants (kelp, seagrass) count as water. The surface needs air above it (no ice, no block).
+- Outside a spot: no fish comes, no wake, no bite.
+- If the spot disappears, a bite that already started can still be caught. A fish still swimming to the bobber turns back.
+- Look: a ring of dust on the water, wakes and splashes. Aqua in oceans, green with glow in caves.
+- Chum (not built) follows the size, depth and biome rules, but may bring a spot back where one just was.
+- The Nether family comes with lava fishing (not built).
 
 ## Loot (Q6, Q12)
 Rough odds per catch (starting values):

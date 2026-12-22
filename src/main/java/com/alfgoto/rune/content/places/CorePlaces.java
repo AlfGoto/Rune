@@ -74,6 +74,9 @@ public final class CorePlaces {
                 "minecraft:wooded_badlands"));
         registry.register(Place.biome("frozen_peaks", "minecraft:frozen_peaks"));
         registry.register(Place.biome("soul_sand_valley", "minecraft:soul_sand_valley"));
+        // Fishing Spot cave biomes (docs/jobs/fishing.md), with lush_caves and deep_dark.
+        registry.register(Place.biome("dripstone_caves", "minecraft:dripstone_caves"));
+        registry.register(Place.biome("sulfur_caves", "minecraft:sulfur_caves"));
         // Farming Place (docs/jobs/farming.md). The Mushroom Hoe was removed in 1.1 (D1).
         registry.register(Place.biome("mushroom_fields", "minecraft:mushroom_fields"));
         registry.register(Place.structure("mineshaft", "minecraft:mineshaft", "minecraft:mineshaft_mesa"));
