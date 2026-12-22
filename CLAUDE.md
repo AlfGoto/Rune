@@ -5,12 +5,12 @@ Alfred (the owner) has ADHD: **answer first, then details. Simple English, short
 
 ## What to read (do not read everything)
 
-**`@claude fix conflicts` (or any pure merge of `main`): read no docs.** Merge `main`, fix the conflicts, push. **Do not run `./gradlew`** (no test, no build): it is slow, and CI runs the build and tests on the push.
+**`@claude fix conflicts` (or any pure merge of `main`): read no docs.** Merge `main`, fix the conflicts, push. **Do not run `./gradlew`** (no test, no build): it is slow, and CI runs the build and tests on the push. If the conflict is on something the "No shared files" rules below forbid (a "Built" line, a row in `docs/architecture.md`, `pack/files.txt`), do not keep both sides: move the PR's text to its own file, as those rules say.
 
 Otherwise, always read, in this order:
 1. `CONTEXT.md` (glossary): read its "_Avoid_" lines (`grep -n '_Avoid_' CONTEXT.md`), then only the sections for the terms your task uses. Use its terms, never its _Avoid_ words.
 2. `docs/adr/0003-code-architecture.md` and `docs/adr/0004-self-registering-modules.md`. Dependency rule: **Content → Gameplay → Foundations, nothing depends on Visuals.** The other ADRs are in the table below.
-3. **Before writing code:** `docs/architecture.md` (one table: what to use for each job). **Use those services, never write your own copy.**
+3. **Before writing code:** `docs/architecture.md` (one table: what to use for each job) and `cat docs/services/*.md` (the newer ones). **Use those services, never write your own copy.**
 
 Never read `docs/history/` (archive, including the finished 1.1 rework and audit) unless a doc points you to a D-number or F-number there.
 
@@ -21,7 +21,7 @@ Then read **only what the task touches** (use `grep -n '^## ' <file>` to find th
 | Mining or Woodcutting content | `docs/jobs/<job>.md` |
 | Combat or Archery content (weapons, weapon Runes, kill XP) | `docs/jobs/combat-archery.md` |
 | Fishing content (Fishing Spots, rods, fish, loot) | `docs/jobs/fishing.md` |
-| Agility content (movement XP, movement Runes, Icarus) | `docs/jobs/agility.md` |
+| Agility content (movement XP, movement Runes, Icarus) | `docs/jobs/agility.md`, and the Rune's file in `docs/jobs/agility/` |
 | Runes, Effects, Stacking, Loadouts, Capacity | `docs/design-decisions.md`: "Runes", "Capacity", "Items" |
 | Crafting, Components, Blueprints, Upgrades | `docs/design-decisions.md`: "Crafting", "Tools & armor" |
 | Quests, Caches, loot | `docs/design-decisions.md`: "Quests", "Rune Caches"; `docs/rewards.md` |
@@ -51,9 +51,14 @@ Build only what `docs/` decided or what Alfred asked for in the issue. Never add
 
 ## Code rules
 
-- **Reuse first:** a break loop, drop change, cooldown, timer, area scan, attribute change, per-player display, Find roll or new Rune always goes through the service in `docs/architecture.md`. If none fits, say what was missing in the PR. When you add a service, add its row there.
+- **Reuse first:** a break loop, drop change, cooldown, timer, area scan, attribute change, per-player display, Find roll or new Rune always goes through the service in `docs/architecture.md`. If none fits, say what was missing in the PR. When you add a service, create `docs/services/<service>.md`.
 - Balancing numbers go in `src/main/resources/config/<module>.yml` (merged into one `config.yml` at build). Player-facing text goes in language files (English + French), never hardcoded.
-- Adding a feature never edits a shared file (ADR 0004: self-registering modules).
+- **No shared files.** Many PRs run in parallel: adding a feature never edits a file that other features edit too (ADR 0004). So:
+  - **Never write what is built** ("Built:", "Status:", "not built yet", "(built)") in `docs/`. The GitHub issues say it.
+  - **Decisions taken while building** go in a new file `docs/jobs/<job>/<feature>.md`, not in the Job's doc.
+  - **A new Rune** has its own `config/<rune>.yml` (under `runes:`) and its own `lang/<language>/<rune>.json`, not `runes.yml`, `rune_descriptions.json` or another shared file.
+  - **New particles or sounds**: a new `EffectLook` class (`visuals.feedback`), not a line in `EffectPresets`. Describe it in its Javadoc, not in `docs/feedback.md`.
+  - **A new texture**: just add the file. `pack/files.txt` is built by Gradle.
 - Run `./gradlew test` before pushing (except for `@claude fix conflicts` or a pure merge of `main`: no `./gradlew`). **Never wait for CI** (no `gh pr checks --watch`, no sleep loops: the runner is billed while it waits). Push once, at the end.
 
 ## Pull requests

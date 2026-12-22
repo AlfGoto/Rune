@@ -31,4 +31,4 @@ MC_ASSETS=/path/to/26.x/assets/minecraft/textures python3 tools/texture-gen/expo
 ## v2 (legacy) — menus
 - `gui.py` (+ `legacy_kit.py`, `legacy_pix.py`): chest-menu backgrounds (`codex_main`, `rune_loadout`) and the in-slot menu icons. `MC_ASSETS` (vanilla `gui/container/generic_54.png`) is only needed for the backgrounds.
 
-`export_all.py` writes PNGs, item definitions, models and equipment definitions into `src/main/resources/pack/assets/rune/` and appends missing lines to `files.txt`. Not part of the Gradle build.
+`export_all.py` writes PNGs, item definitions, models and equipment definitions into `src/main/resources/pack/assets/rune/` (Gradle builds the list of pack files itself). Not part of the Gradle build.

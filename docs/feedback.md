@@ -5,6 +5,10 @@ Visuals show what Gameplay does. Gameplay never depends on Visuals (ADR 0003).
 ## XP feedback (2026-11-13)
 - `visuals.feedback` listens to `JobProgress.addJobXp` through a `JobXpListener`.
 - Every gain shows `+12 Mining XP` in the action bar, with the Job icon in front (2026-11-28, see "Job icons" in `docs/art-direction.md`).
+  - **Except passive XP (Alfred, 2026-12-22):** Agility gains show **no action bar line**. Moving gives them all the time, so the line spams and hides the useful ones.
+  - All movement modes, and every other source of Agility XP (rewards, `/rune xp add`).
+  - Decided: it is a property of the Job (`Job.builder(id).passiveXp()`), not a Job name check in `XpFeedback`.
+  - The Job Level-up title and sound, and the Account Level-up message, are unchanged.
 - A Job Level-up shows a title (the subtitle starts with the Job icon) and plays the level-up sound.
 - An Account Level-up sends a chat message.
 - All text is in `lang/*/feedback.json` (English + French).
@@ -16,7 +20,7 @@ Visuals show what Gameplay does. Gameplay never depends on Visuals (ADR 0003).
 - See "Unlock Tree" in `docs/design-decisions.md`.
 
 ## Rune visual feedback (2026-12-13)
-- Active Runes with an area or dash effect fire `EffectUsedEvent`; `visuals/feedback/EffectPresets` has one preset per effect id.
+- Active Runes with an area or dash effect fire `EffectUsedEvent`; `visuals/feedback/EffectPresets` has one preset per effect id. A new effect is an `EffectLook` class instead (ADR 0004), described in its Javadoc.
 - Boomerang has its own feedback (trident throw and pickup sounds, no event). See the code.
 - **One burst per use, never one particle per block.**
 - Presets:
