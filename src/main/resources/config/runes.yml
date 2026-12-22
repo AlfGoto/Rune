@@ -451,6 +451,15 @@ runes:
     base: 5
     per-rank: 5
     max-rank: 5
+  # Ice Skater: % more top speed while sprinting (no Max Rank), reached after ramp-seconds.
+  # friction-modifier = how slippery the ground gets (1 = normal, lower = more slippery): a block of slipperiness s
+  # becomes 1 - (1 - s) x friction-modifier. 0.035 turns normal ground (0.6) into 0.986 (between packed and blue ice)
+  # and keeps the same top speed; values around 0.3 to 0.6 would make the player much slower.
+  ice_skater:
+    base: 15
+    per-rank: 15
+    ramp-seconds: 3
+    friction-modifier: 0.035
   # Growth / Shrink: % bigger / smaller player (Attribute.SCALE). Shrink is stored as a positive number (-10% at Rank 1).
   # Total = Growth - Shrink, clamped in code to -90% .. +1500% (scale 0.1 .. 16). Growth max-rank 150 reaches x16.
   growth:

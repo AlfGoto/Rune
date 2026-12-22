@@ -75,6 +75,8 @@ final class EffectPresets {
             presets.put("wand_laser_" + rarity.id(), event -> laser(event, colour));
         }
         presets.put("ore_bloom", EffectPresets::oreBloom);
+        presets.put("ice_skater", EffectPresets::iceSkater);
+        presets.put("ice_skater_trail", EffectPresets::iceSkaterTrail);
         presets.put("harvest_wave", event -> harvest(event, 0.8f, 1.0f));
         presets.put("harvest_moon", event -> harvest(event, 0.6f, 1.4f));
         presets.put("verdant_regen", event -> verdant(event, Particle.HEART, 1, null));
@@ -450,6 +452,20 @@ final class EffectPresets {
                 Particle.BLOCK, at, 8, 0.3, 0.3, 0.3, 0, Material.DIRT.createBlockData());
     }
 
+
+    /** Ice Skater starts to slide: a puff of snow and a high, icy step. */
+    private static void iceSkater(EffectUsedEvent event) {
+        Location at = event.center();
+        at.getWorld().playSound(at, Sound.BLOCK_GLASS_STEP, 0.8f, 1.8f);
+        at.getWorld().spawnParticle(Particle.SNOWFLAKE, at.clone().add(0, 0.1, 0), 12, 0.3, 0.05, 0.3, 0.04);
+    }
+
+    /** Ice Skater sliding: a little snow and a quiet scrape of the blades. */
+    private static void iceSkaterTrail(EffectUsedEvent event) {
+        Location at = event.center();
+        at.getWorld().playSound(at, Sound.BLOCK_GLASS_STEP, 0.15f, 2f);
+        at.getWorld().spawnParticle(Particle.SNOWFLAKE, at.clone().add(0, 0.1, 0), 3, 0.2, 0.02, 0.2, 0.01);
+    }
 
     /** Veinminer: sparks on a few blocks of the vein (capped), one chime. */
     private static void veinminer(EffectUsedEvent event) {

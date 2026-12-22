@@ -1,6 +1,6 @@
 # Agility: design (grilling with Alfred, 2026-11-29, continued 2026-12-22)
 
-**Status: design done, nothing built** (only its locked card in the Codex Jobs page and its planned wiki page exist). Next: textures with Claude Design, then the build map. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done, being built** (build map: issue #952; what exists is under "Built"). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 **Agility** (FR: **Parcours**): the Job for moving around the world.
 _Avoid_: Parkour, Travel, Traversal
@@ -76,6 +76,14 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 - Dash, Charged Jump, Take-off and Dive Bomb scaling: Alfred. The other rows are small decisions in the same spirit.
 - Capacity Cost is the shared rule (Rarity base + 1 per Rank above 1). Elytra costs 8, so it needs a Rare chestplate or better.
 - No launch limit in the design: flying really high is the fun (Alfred).
+
+## Built
+- **Ice Skater** (`ice_skater`, FR: Patineur; issue #966). Small decisions:
+  - The ground gets slippery as soon as the sprint starts (`friction-modifier` 0.035: between packed and blue ice, same top speed as normal ground). The extra speed grows evenly over 3 s.
+  - A jump keeps the speed. "Takes off" also means flying. Stopping the sprint in any way starts again from zero.
+  - A rider gets nothing: the mount part is its own ticket.
+  - No Job until the Agility Job is registered (like Swiftness).
+  - Look: a puff of snow and a high glass step at the start, then a little snow and a quiet scrape while on the ground.
 
 ## Gear
 - No tool.
