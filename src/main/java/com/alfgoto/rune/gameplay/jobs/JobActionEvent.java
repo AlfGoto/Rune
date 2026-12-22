@@ -57,7 +57,13 @@ public final class JobActionEvent extends Event {
     }
 
     private JobActionEvent(
-            Player player, Job job, double xp, Location spot, MovementMode movementMode, double distance) {
+            Player player,
+            Job job,
+            double xp,
+            Location spot,
+            MovementMode movementMode,
+            double distance,
+            boolean fullXp) {
         this.player = player;
         this.job = job;
         this.xp = xp;
@@ -65,7 +71,7 @@ public final class JobActionEvent extends Event {
         this.tool = null;
         this.spot = spot;
         this.mob = null;
-        this.fullXp = true;
+        this.fullXp = fullXp;
         this.killShare = 0;
         this.movementMode = movementMode;
         this.distance = distance;
@@ -95,11 +101,12 @@ public final class JobActionEvent extends Event {
 
     /**
      * Movement: {@code distance} blocks moved in {@code mode} gave {@code xp} Job XP. {@code spot} is where the player
-     * is at the end of it. Fired once per group of blocks, not per step.
+     * is at the end of it. Fired once per group of blocks, not per step. {@code fullXp} is false when the player stayed
+     * in a small area and got less XP: Quests ignore that distance. No event at all when it gave 0 XP.
      */
     public static JobActionEvent movement(
-            Player player, Job job, double xp, Location spot, MovementMode mode, double distance) {
-        return new JobActionEvent(player, job, xp, spot, mode, distance);
+            Player player, Job job, double xp, Location spot, MovementMode mode, double distance, boolean fullXp) {
+        return new JobActionEvent(player, job, xp, spot, mode, distance, fullXp);
     }
 
     /**
@@ -135,7 +142,10 @@ public final class JobActionEvent extends Event {
         return mob;
     }
 
-    /** False when the kill gave reduced XP (spawner or repeat). Always true for other actions. */
+    /**
+     * False when the action gave reduced XP: a kill from a spawner or repeated in one spot, or movement in a small area.
+     * Always true for other actions.
+     */
     public boolean fullXp() {
         return fullXp;
     }

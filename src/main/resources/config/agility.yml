@@ -9,3 +9,15 @@ agility:
   push-grace-ticks: 10
   # Anything faster than this is a teleport and counts nothing
   max-blocks-per-tick: 3
+  # Less XP for a player who stays in a small area (circles and loops give nothing in the end)
+  small-area:
+    # Blocks around the player that count as the same area
+    radius: 32
+    # Time in the area that still gives full XP
+    full-xp-seconds: 300
+    # Then the XP drops to 0 over this time
+    fade-seconds: 300
+    # How long the time spent in an area is remembered
+    memory-seconds: 900
+    # One position is remembered every N seconds
+    sample-seconds: 5
