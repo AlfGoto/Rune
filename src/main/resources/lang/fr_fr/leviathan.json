@@ -1,4 +1,4 @@
 {
   "rune.item.leviathan": "Léviathan",
-  "rune.trait.leviathan": "{chance} % par prise : Coin doré pendant {seconds} s"
+  "rune.trait.leviathan": "{chance} % : Coin doré {seconds} s, touches x{speed}, meilleur butin"
 }
