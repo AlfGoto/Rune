@@ -333,6 +333,30 @@ def agility_files():
         out.append('assets/rune/textures/entity/equipment/%s/%s.png' % (layer, key))
     write_json(os.path.join(PACK, 'equipment', 'icarus.json'), {"layers": {"humanoid": [{"texture": "rune:icarus"}]}})
     out.append('assets/rune/equipment/icarus.json')
+    return out + gliding_files()
+
+
+# The vanilla leather chestplate, the look of a Rune chestplate with no equipment asset of its own.
+LEATHER = [{"dyeable": {"color_when_undyed": -6265536}, "texture": "minecraft:leather"},
+           {"texture": "minecraft:leather_overlay"}]
+
+
+def gliding_files():
+    """One <asset>_gliding per chestplate asset: the same chestplate plus its wings, worn only while gliding
+    (content/runes/GlidingWings). Reads the equipment files already written, so it runs after armor_files."""
+    folder = os.path.join(PACK, 'equipment')
+    chests = {'leather': LEATHER}
+    for name in sorted(os.listdir(folder)):
+        key = name[:-len('.json')]
+        if not key.endswith('_gliding'):
+            with open(os.path.join(folder, name)) as f:
+                chests[key] = json.load(f)['layers']['humanoid']
+    out = []
+    for key, humanoid in chests.items():
+        wings = 'rune:icarus' if key == 'icarus' else 'rune:elytra_rune'
+        write_json(os.path.join(folder, key + '_gliding.json'),
+                   {"layers": {"humanoid": humanoid, "wings": [{"texture": wings}]}})
+        out.append('assets/rune/equipment/%s_gliding.json' % key)
     return out
 
 
