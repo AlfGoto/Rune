@@ -28,6 +28,7 @@ BLUEPRINTS = [
     'kingsblade',  # Kingsblade (Combat Legendary Sword)
     'skypiercer',  # Skypiercer (Archery Legendary bow)
     'starfall_wand',  # Starfall Wand (Archery Legendary wand)
+    'icarus',  # Icarus (Agility Legendary chestplate)
     # Fishing: every craftable Rune rod needs its Blueprint, Common to Legendary (docs/jobs/fishing.md, "Rods")
     'reed_rod', 'minnow_rod', 'kingfisher_rod', 'stormreel_rod',  # Swift
     'clover_rod', 'charm_rod', 'pearl_rod', 'moonlit_rod',  # Lucky

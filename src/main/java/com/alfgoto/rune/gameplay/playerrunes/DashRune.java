@@ -73,6 +73,11 @@ public final class DashRune implements Listener {
             return value.orElseThrow(() -> new IllegalStateException("Config 'runes.dash." + key + "' is missing"));
         }
 
+        /** The distance (blocks) of a Dash at {@code rank}: what a Trait with a built-in Dash of that Rank gives. */
+        public double distanceAt(int rank) {
+            return base + perRank * (rank - 1);
+        }
+
         /** The cooldown of a Dash at {@code rank}, never below the floor. */
         public double cooldownAt(int rank) {
             return Math.max(minCooldown, cooldown + cooldownPerRank * (rank - 1));

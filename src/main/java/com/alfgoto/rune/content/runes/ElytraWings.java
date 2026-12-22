@@ -5,6 +5,7 @@ import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRedrawer;
 import com.alfgoto.rune.gameplay.items.RuneItem;
+import com.alfgoto.rune.gameplay.playerrunes.PlayerRuneIds;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import org.bukkit.inventory.ItemStack;
@@ -18,7 +19,7 @@ import org.bukkit.inventory.ItemStack;
  */
 final class ElytraWings implements ItemRedrawer {
 
-    static final String ID = "elytra";
+    static final String ID = PlayerRuneIds.ELYTRA;
 
     private final ToolLoadout loadout;
 
