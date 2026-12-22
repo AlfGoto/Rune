@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.caches;
 
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.GiveSubcommand;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -9,6 +10,7 @@ import com.alfgoto.rune.gameplay.jobs.JobLevelListener;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.text.Rarity;
 import com.alfgoto.rune.text.Text;
+import java.util.List;
 import java.util.UUID;
 import java.util.function.DoubleSupplier;
 import net.kyori.adventure.text.Component;
@@ -21,13 +23,17 @@ import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Gives Caches for Jobs: a chance of a Cache at the block on every Job Action (Rarity from config, none in Creative),
- * and the Milestone Cache when a Job Level goes up. Both Caches are for the Job that earned them.
+ * Gives Caches for Jobs: a chance of a Cache on every Job Action (Rarity from config, none in Creative), and the
+ * Milestone Cache when a Job Level goes up. Both Caches are for the Job that earned them. A Job Action's Cache drops
+ * where it happened; a movement one goes into the inventory (docs/jobs/agility.md, "Rune Caches").
  */
 final class CacheDropListener implements Listener, JobLevelListener {
 
     /** Effect id of Cache Hunter: more Cache chance, in percent. */
     static final String CACHE_HUNTER = "cache_hunter";
+
+    /** The {@link EffectUsedEvent} of a movement Cache that went to the player: Visuals plays its sound. */
+    static final String MOVEMENT_CACHE = "movement_cache";
 
     private final Caches caches;
     private final CacheDrops rules;
@@ -46,18 +52,24 @@ final class CacheDropListener implements Listener, JobLevelListener {
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onJobAction(JobActionEvent event) {
-        // Movement never drops a Cache on the ground: it would be left behind the player (docs/jobs/agility.md).
-        if (event.location() == null
-                || event.movementMode() != null
-                || event.player().getGameMode() == GameMode.CREATIVE) {
+        if (event.location() == null || event.player().getGameMode() == GameMode.CREATIVE) {
             return;
         }
         if (random.getAsDouble() >= rules.chance(event.xp(), cacheHunter(event))) {
             return;
         }
-        event.location()
-                .getWorld()
-                .dropItemNaturally(event.location(), caches.create(rules.dropRarity(), event.job().id()));
+        ItemStack cache = caches.create(rules.dropRarity(), event.job().id());
+        if (event.movementMode() == null) {
+            event.location().getWorld().dropItemNaturally(event.location(), cache);
+        } else {
+            deliver(event.player(), cache);
+        }
+    }
+
+    /** Movement: a Cache on the ground would be left behind, so it goes to the inventory (at the feet if full). */
+    private static void deliver(Player player, ItemStack cache) {
+        GiveSubcommand.give(player, cache);
+        EffectUsedEvent.fire(player, MOVEMENT_CACHE, player.getLocation(), List.of(), 0);
     }
 
     /** The stacked Cache Hunter value (Trait and Runes) of the tool of the action, 0 without a Rune Tool. */

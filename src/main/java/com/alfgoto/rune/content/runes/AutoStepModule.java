@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.content.jobs.AgilityJobModule;
 import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
@@ -25,8 +26,7 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Auto-step (Agility, leggings, Uncommon): walks up blocks without jumping, off while sneaking. Done by
- * {@link AutoStep}. Numbers: config, "runes.auto_step" (value = step height in blocks). It has no Job yet, like
- * Swiftness.
+ * {@link AutoStep}. Numbers: config, "runes.auto_step" (value = step height in blocks).
  */
 @AutoService(RuneModule.class)
 public final class AutoStepModule implements RuneModule {
@@ -47,6 +47,7 @@ public final class AutoStepModule implements RuneModule {
         boolean registered = RuneSpec.configured(ctx, AutoStep.ID)
                 .rarity(Rarity.UNCOMMON)
                 .fits(Set.of(Fit.LEGGINGS))
+                .job(AgilityJobModule.AGILITY)
                 .register()
                 .isPresent();
         if (!registered) {

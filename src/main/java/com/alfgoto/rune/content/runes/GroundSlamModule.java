@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.content.jobs.AgilityJobModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
@@ -15,8 +16,7 @@ import com.google.auto.service.AutoService;
 import java.util.Set;
 
 /**
- * Ground Slam (docs/jobs/agility.md): Rare, boots, no Max Rank. Numbers: {@code runes.ground_slam}. It has no Job
- * until the Agility Job exists, like Swiftness and Double Jump.
+ * Ground Slam (docs/jobs/agility.md): Rare, boots, no Max Rank. Numbers: {@code runes.ground_slam}.
  */
 @AutoService(RuneModule.class)
 public final class GroundSlamModule implements RuneModule {
@@ -32,6 +32,7 @@ public final class GroundSlamModule implements RuneModule {
         var registered = RuneSpec.configured(ctx, id)
                 .rarity(Rarity.RARE)
                 .fits(Set.of(Fit.BOOTS))
+                .job(AgilityJobModule.AGILITY)
                 .maxRankOptional()
                 .require("min-height", "radius", "radius-per-rank", "max-radius", "speed")
                 .register();

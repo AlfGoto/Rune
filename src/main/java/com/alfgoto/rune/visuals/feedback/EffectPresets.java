@@ -38,6 +38,7 @@ final class EffectPresets {
         presets.put("worm_form_trail", EffectPresets::wormTrail);
         presets.put("zap", EffectPresets::zap);
         presets.put("moon_jump", EffectPresets::moonJump);
+        presets.put("movement_cache", EffectPresets::movementCache);
         presets.put("turret", EffectPresets::turret);
         presets.put("storm_strike", EffectPresets::stormStrike);
         presets.put("thorns", EffectPresets::thorns);
@@ -111,6 +112,13 @@ final class EffectPresets {
         if (preset != null) {
             preset.accept(event);
         }
+    }
+
+    /** A Cache that came while moving: heard by its player only. */
+    private static void movementCache(EffectUsedEvent event) {
+        Location at = event.center();
+        event.player().playSound(at, Sound.BLOCK_VAULT_EJECT_ITEM, 0.8f, 1.2f);
+        event.player().playSound(at, Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1.0f, 1.2f);
     }
 
     /** Moon Jump:a ring of white glints where the player left the ground, and a soft high chime. */

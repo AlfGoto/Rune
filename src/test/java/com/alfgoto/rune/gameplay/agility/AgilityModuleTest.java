@@ -14,7 +14,6 @@ import com.alfgoto.rune.gameplay.jobs.PlannedJobs;
 import java.util.ArrayList;
 import java.util.List;
 import org.bukkit.GameMode;
-import org.bukkit.entity.Item;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
@@ -75,18 +74,6 @@ class AgilityModuleTest {
         assertEquals(1, actions.size());
         assertEquals(MovementMode.SWIM, actions.getFirst().movementMode());
         assertEquals(10, actions.getFirst().distance());
-    }
-
-    @Test
-    void movementNeverDropsACacheOnTheGround() {
-        PlayerMock player = server.addPlayer();
-        Job agility = plugin.context().get(JobRegistry.class).registry().get("agility");
-
-        // Enough XP for a certain Cache drop on any other Job Action.
-        server.getPluginManager().callEvent(JobActionEvent.movement(
-                player, agility, 1_000_000, player.getLocation(), MovementMode.WALK, 10));
-
-        assertEquals(0, player.getWorld().getEntitiesByClass(Item.class).size());
     }
 
     @Test

@@ -1,6 +1,6 @@
 # Agility: design (grilling with Alfred, 2026-11-29, continued 2026-12-22)
 
-**Status: design done, being built** (map #952). **Built:** the Job, XP on foot (walk, sprint, jump, climb, swim), Milestone Caches, the key reader and **Dash on foot** (#960), **Double Jump Ranks** (#969), **Moon Jump** (see "Built"), **Ground Slam** (see "Ground Slam, as built"), **Dive Bomb** (see "Dive Bomb, as built"), **Auto-step** (see "Auto-step, as built") and the **Elytra Rune** (see "Elytra, as built"). **Not built yet:** everything else below (small area, boats, mounts, gliding, movement Caches, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done, being built** (map #952). **Built:** the Job, XP on foot (walk, sprint, jump, climb, swim), Milestone Caches, **movement Caches** (see "Rune Caches"), the key reader and **Dash on foot** (#960), **Double Jump Ranks** (#969), **Moon Jump** (see "Built"), **Ground Slam** (see "Ground Slam, as built"), **Dive Bomb** (see "Dive Bomb, as built"), **Auto-step** (see "Auto-step, as built") and the **Elytra Rune** (see "Elytra, as built"). **Not built yet:** everything else below (small area, boats, mounts, gliding, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 **Agility** (FR: **Parcours**): the Job for moving around the world.
 _Avoid_: Parkour, Travel, Traversal
@@ -13,7 +13,7 @@ _Avoid_: Parkour, Travel, Traversal
   - A rider gets normal gravity. Changing the mount comes with #973.
   - Each low gravity jump: a ring of white glints and a soft chime.
   - Fall damage is vanilla. So from about Rank 7, landing your own jump can hurt a little.
-  - Not built yet: on a mount (#973), leaning Agility Rune Caches (#959).
+  - Not built yet: on a mount (#973).
 - **Ground Slam** (`ground_slam`, #964): see "Ground Slam, as built".
 - **Double Jump Ranks** (`double_jump`, #969): +1 jump per Rank (see "Scaling").
 - **Elytra Rune** (`elytra`, #970): see "Elytra, as built".
@@ -33,12 +33,14 @@ _Avoid_: Parkour, Travel, Traversal
   - Climbing counts up and down.
   - Swim = swimming or afloat. Wading in shallow water is walking.
   - A Rune move with no key held (a tool dash) counts nothing.
-  - Movement drops no Cache on the ground (Caches in the inventory are not built yet).
+  - Its Cache goes into the inventory (see "Rune Caches").
 - To watch in playtests: flying covers many more blocks than walking. If walking feels useless, go back to a value per mode.
 
 ## Rune Caches (Alfred, 2026-12-22)
 - **Moving gives Agility Rune Caches, put directly in the inventory** (nothing drops on the ground behind the player).
 - Small decisions: shared chance (Job XP x 0.05%, so about 1 Cache per 20,000 blocks), a sound when one arrives, dropped at the feet only if the inventory is full.
+- **Built (#959).** Small decisions: the sound (vault eject + amethyst chime) is heard by its player only, and also plays when the Cache falls at the feet. No chat message.
+- The movement Runes have the Agility Job (list in "Runes"). As every Job Rune, **they only drop from Agility Caches**: no longer from general Caches or other Jobs' Caches. A new movement Rune sets the Job itself.
 
 ## Runes (list chosen by Alfred, 2026-12-22)
 Runes go on the player or on armor, on **one given piece whenever it makes sense**. **The button depends on the Rune.** So Player Runes and Armor Runes can now be active (they were always passive before).
@@ -65,7 +67,7 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
   - Dash does not reuse `gameplay.area.Dash` (the push of Tree / Ore / Dig Dash): that one pushes towards a block, with a speed cap.
   - The push has a small hop. In the air it is weaker than on the ground (less friction), and it levels the player out. Fall damage still counts.
   - No dash while riding, gliding or flying. Swimming counts as on foot.
-  - Dash is a general Rune for now (no Job yet, like Ground Slam and the Elytra Rune): any Cache can give it.
+  - Dash is an Agility Rune.
   - Recharge shortens its cooldown, down to 4 s.
 - **Space in the air, in this order: Double Jump until no jump is left, then Take-off** (Alfred), which opens the wings. Without the Take-off Rune, the wings just open. Take-off fires once, until the player lands.
 - **Charged Jump gives normal fall damage** (Alfred): the player needs a plan to land (Ground Slam, Feather Falling, a Gale Tunic, wings).
@@ -106,7 +108,7 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 - No launch limit in the design: flying really high is the fun (Alfred).
 
 ### Ground Slam, as built (small decisions, #964)
-- Numbers: `config/ground_slam.yml`. It has **no Job yet** (like Swiftness and Double Jump).
+- Numbers: `config/ground_slam.yml`. It is an Agility Rune.
 - Starts on the sneak press, with no ground less than 4 blocks under the feet. Water and lava count as ground.
 - Falls straight down at 2.5 blocks per tick. Damage counts **full blocks** from where the slam started.
 - Mob armor reduces the damage, like any hit. It is not a melee hit: the held weapon's Runes and Traits add nothing.
@@ -115,7 +117,7 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 - The impact is `Impact.strike` (`gameplay.impact`), shared with Dive Bomb.
 
 ### Dive Bomb, as built (small decisions, #972)
-- Numbers: `config/dive_bomb.yml`. It has **no Job yet**, like Ground Slam.
+- Numbers: `config/dive_bomb.yml`. It is an Agility Rune.
 - **Speed needed: 1.4 blocks per tick** (28 blocks/s) when landing. A firework rocket flies at about 1.6. A steep dive reaches it too.
 - The speed is the total speed (down and forward): a fast, low landing explodes too.
 - Only the first touch after the air is a landing. Sliding along the ground never explodes again.
@@ -130,11 +132,11 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 - Step height 1 / 1.5 / 2 blocks (a vanilla player steps 0.6). Sneaking turns it off at once.
 - With Worm Form (or any other step height) the highest value counts (`AttributeLayers.raiseTo`).
 - A small puff and a soft hop on each step higher than a vanilla one (small decision).
-- It has **no Job yet**, like Ground Slam.
+- It is an Agility Rune.
 - Not built yet: taking effect on the mount.
 
 ### Elytra, as built (small decisions, #970)
-- Numbers: `config/runes.yml`. It has **no Job yet**, like Ground Slam.
+- Numbers: `config/runes.yml`. It is an Agility Rune.
 - The chestplate gets the vanilla `glider` component, written at every redraw. The game does the rest.
 - **As a vanilla elytra, the wings stop at 1 durability left**, so gliding alone never makes the chestplate Broken.
 - **No visible wings for now**: vanilla ones would need a second worn texture per chestplate and would show on the ground too. They come with "push the Icarus and wings textures".

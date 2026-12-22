@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.content.jobs.AgilityJobModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
@@ -38,6 +39,10 @@ public final class ArmorProtectionRunesModule implements RuneModule {
     }
 
     private static void register(RuneContext ctx, String id, Rarity rarity, Set<Fit> fits) {
-        RuneSpec.configured(ctx, id).rarity(rarity).fits(fits).register();
+        RuneSpec spec = RuneSpec.configured(ctx, id).rarity(rarity).fits(fits);
+        if (id.equals(PlayerRuneIds.FEATHER_FALLING)) {
+            spec.job(AgilityJobModule.AGILITY); // a movement Rune (docs/jobs/agility.md)
+        }
+        spec.register();
     }
 }
