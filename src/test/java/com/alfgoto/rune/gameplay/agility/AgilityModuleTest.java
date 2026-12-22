@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.agility;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -67,13 +68,38 @@ class AgilityModuleTest {
                 progress,
                 MovementSettings.read(plugin.getConfig()),
                 player,
-                new MovementTracker.Moved(MovementMode.SWIM, 10));
+                new MovementTracker.Moved(MovementMode.SWIM, 10),
+                1);
 
         assertEquals(1, progress.jobXp(player.getUniqueId(), jobs.registry().get("agility")), 1e-6);
         assertEquals(0.5, progress.accountXp(player.getUniqueId()), 1e-6);
         assertEquals(1, actions.size());
         assertEquals(MovementMode.SWIM, actions.getFirst().movementMode());
         assertEquals(10, actions.getFirst().distance());
+        assertTrue(actions.getFirst().fullXp());
+    }
+
+    @Test
+    void reducedXpIsNotFullAndZeroXpFiresNothing() {
+        List<JobActionEvent> actions = new ArrayList<>();
+        server.getPluginManager().registerEvents(new Listener() {
+            @EventHandler
+            public void onAction(JobActionEvent event) {
+                actions.add(event);
+            }
+        }, plugin);
+        PlayerMock player = server.addPlayer();
+        JobRegistry jobs = plugin.context().get(JobRegistry.class);
+        JobProgress progress = plugin.context().get(JobProgress.class);
+        MovementSettings settings = MovementSettings.read(plugin.getConfig());
+        MovementTracker.Moved moved = new MovementTracker.Moved(MovementMode.WALK, 10);
+
+        AgilityModule.reward(jobs, progress, settings, player, moved, 0.5);
+        AgilityModule.reward(jobs, progress, settings, player, moved, 0);
+
+        assertEquals(0.5, progress.jobXp(player.getUniqueId(), jobs.registry().get("agility")), 1e-6);
+        assertEquals(1, actions.size());
+        assertFalse(actions.getFirst().fullXp());
     }
 
     @Test

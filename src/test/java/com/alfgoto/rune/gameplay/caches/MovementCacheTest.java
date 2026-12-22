@@ -59,7 +59,7 @@ class MovementCacheTest {
 
     private void move() {
         server.getPluginManager().callEvent(JobActionEvent.movement(
-                player, job("agility"), CERTAIN, player.getLocation(), MovementMode.WALK, 10));
+                player, job("agility"), CERTAIN, player.getLocation(), MovementMode.WALK, 10, true));
     }
 
     private List<ItemStack> cachesInInventory() {
