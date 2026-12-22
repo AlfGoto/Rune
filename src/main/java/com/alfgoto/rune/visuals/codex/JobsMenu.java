@@ -205,6 +205,7 @@ final class JobsMenu extends Menu {
             case "fishing" -> Material.FISHING_ROD;
             case "combat" -> Material.IRON_SWORD;
             case "archery" -> Material.BOW;
+            case "agility" -> Material.IRON_BOOTS;
             default -> Material.EXPERIENCE_BOTTLE;
         };
     }
