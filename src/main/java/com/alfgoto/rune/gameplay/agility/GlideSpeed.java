@@ -18,7 +18,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 /**
- * A faster player also glides faster (docs/jobs/agility.md, "Faster gliding"): +25% speed = 25% faster gliding.
+ * A faster player also glides faster (docs/jobs/agility/faster-gliding.md): +25% speed = 25% faster gliding.
  *
  * <p>Gliding itself sends <b>no velocity</b>: the player's gravity is raised by the bonus while they glide. The
  * player's own game computes the glide, and every part of vanilla elytra physics except gravity is proportional to

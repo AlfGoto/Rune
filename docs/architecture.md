@@ -3,6 +3,8 @@
 **Read this before writing code.** If a service below does the job, use it. **Never write your own copy.**
 If none fits, say so in the PR (one line: what was missing). Do not add a new shared service on your own.
 
+**Newer services have one file each in `docs/services/`.** Read them too: `cat docs/services/*.md`.
+
 Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content → Gameplay → Foundations; nothing depends on Visuals.
 
 ## Services
@@ -25,7 +27,6 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content �
 | A cooldown | `CooldownService.start(player, key, seconds)` / `remaining` / `blocked`. Key = Rune id or `trait:<id>`. Recharge is applied for you (`start(…, seconds, floorSeconds)` = never below the floor). Cooldown from the **end** of an effect: `startAfter(player, key, effectSeconds, cooldownSeconds)` at the start, then `start` at the real end (Worm Form). A "ready again" cue: listen to `CooldownReadyEvent` (fired once per ended cooldown by `sweep(player)`, from `Heartbeat`), never poll `remaining` | A `Map<UUID, Long>` |
 | Something every N ticks per player | `Heartbeat.every(ticks, phase, (player, effects) -> …)`. Use `phase` to spread work (Zap: 0/5/10/15) | `runTaskTimer` |
 | Change speed, scale, step height… for a while | `AttributeLayers.set / clear(owner, attribute, effectId)` (layers compose). Highest value counts instead of adding up (Auto-step's step height): `raiseTo(owner, attribute, effectId, value)`, again on each `Heartbeat` beat. A player's whole bonus on an attribute, from every source: `AttributeLayers.bonus(owner, attribute, ignoredKey)` (slowdowns never count) | `new AttributeModifier` in a feature, a list of speed Runes and Traits |
-| **Push a glider with a rocket**, or know their speed bonus | `GlideSpeed` (`gameplay.agility`): `rocket(player, firework, factor)` (1 = a normal rocket; the speed bonus is added for you, the strongest rocket counts), `GlideSpeed.bonus(player)`. Needs `GlideSpeedModule` in `dependsOn()`. Rule: `docs/jobs/agility.md`, "Faster gliding" | `setVelocity` on a gliding player |
 | The Danger Level of a spot (mob boost, mob types) | `ctx.get(DangerLevel.class).at(location)` (`gameplay.danger`); numbers in `config/danger.yml`; rule in `docs/danger.md` | Your own distance / night maths |
 | Blocks in an area | `Shapes.square / disc / box / cylinder / sphere / cube / line / cone(…, cap)` (`foundations.area`) | Nested `for x / y / z` loops |
 | The player's **Allay** (spawn / follow / protect) | `AllayService` (`gameplay.allay`), driven by `ActiveEffectsChangedEvent`; an Allay Rune = `RuneSpec….look(RuneLook.ALLAY)`. `docs/allay.md` | Spawning an Allay yourself, a second Allay |
@@ -74,4 +75,4 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content �
 - **Placed blocks never multiply drops** and give no Finds: always go through `BlockOrigin` (D39).
 - **Area work has a budget**: never break or scan thousands of blocks in one tick yourself (D43).
 - **One feature = new files**, registered by its own module (ADR 0004). Don't edit a shared file to add one.
-- When you add a service, add **one row** to this table in the same PR.
+- When you add a service, create **`docs/services/<service>.md`** in the same PR (3 lines: you need to…, use, never). Do not add a row to this table: every parallel PR would conflict on it. Only edit a row when its service changes.

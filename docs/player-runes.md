@@ -51,7 +51,7 @@ Not Player Runes anymore: they **never fit `PLAYER`**. Code: `content.runes.Armo
 
 - Transient attribute modifiers with their own keys (`rune:vitality`, `rune:swiftness`), so Swiftness does not fight the held-tool move speed (HeldTraits, Canopy Stride).
 - Set again 10 times a second, on join and on respawn. Removing the Rune (or the armor piece) removes the modifier. Lowering max health clamps current health. Raising it does not heal.
-- **Swiftness also makes gliding faster, by the same %** (rockets and the gliding Dash too), like every speed bonus: `jobs/agility.md`, "Faster gliding".
+- **Swiftness also makes gliding faster, by the same %** (rockets and the gliding Dash too), like every speed bonus: `jobs/agility/faster-gliding.md`.
 
 ## Growth and Shrink (2026-12-05, Alfred, #457)
 

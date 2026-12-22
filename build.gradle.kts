@@ -45,6 +45,9 @@ sourceSets.test { java.srcDir("tools/config-merge") }
 
 val configFragments = layout.projectDirectory.dir("src/main/resources/config")
 val mergedConfigDir = layout.buildDirectory.dir("generated/config")
+// pack/files.txt (every asset of the resource pack) is built from the files on disk, never written by hand (ADR 0004).
+val packDir = layout.projectDirectory.dir("src/main/resources/pack")
+val packIndexDir = layout.buildDirectory.dir("generated/pack-index")
 val configLauncher = javaToolchains.launcherFor(java.toolchain)
 
 tasks {
@@ -61,9 +64,23 @@ tasks {
             args(tool.asFile.absolutePath, outFile.get().asFile.absolutePath, configFragments.asFile.absolutePath)
         }
     }
+    register("packIndex") {
+        group = "build"
+        description = "Lists every file of src/main/resources/pack/assets in pack/files.txt."
+        val root = packDir.asFile
+        val assets = fileTree(packDir) { include("assets/**") }
+        val outFile = packIndexDir.map { it.file("pack/files.txt") }
+        inputs.files(assets).withPathSensitivity(PathSensitivity.RELATIVE)
+        outputs.file(outFile)
+        doLast {
+            val lines = assets.files.map { it.relativeTo(root).invariantSeparatorsPath }.sorted()
+            outFile.get().asFile.writeText(lines.joinToString("\n", postfix = "\n"))
+        }
+    }
     processResources {
-        dependsOn("mergeConfig")
+        dependsOn("mergeConfig", "packIndex")
         from(mergedConfigDir)
+        from(packIndexDir)
         exclude("config/**")
     }
     test {

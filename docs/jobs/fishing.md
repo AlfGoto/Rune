@@ -1,6 +1,6 @@
 # Fishing: design (grilling with Alfred, 2026-12-21 / 22)
 
-**Status: design done. Built: the textures (#944), the Fishing Spots (#917), Rune rods as a kind of Rune Tool (#921) and the Fishing Job with its XP (#918).** Build map: #916. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+Build map: #916 (what is built and what is left is there, never in this doc). Details of each new feature: one file each in `fishing/`. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 ## Idea
 - **A support Job**: anyone can fish, and it feeds Runes to every other Job.
@@ -12,7 +12,7 @@
 - **Bite song:** a small rhythm of low notes ("dong") plays while the player can right-click to catch.
 - **Loot song:** a simple ding for Common, then longer and more satisfying suites of notes as the Rarity goes up. Vanilla note sounds.
 
-## Fishing Spots (Q3, Q4, Q5) *(built, #917: water only, loot is still vanilla)*
+## Fishing Spots (Q3, Q4, Q5)
 - **A player can only fish in a Fishing Spot**, shown by particles. Outside one, nothing bites.
 - Spots appear and disappear over time, so fishing cannot be automated with redstone.
 - **Shared:** every player sees the same spots and can fish there together. Each player rolls their own loot.
@@ -38,8 +38,8 @@ How it works (small decisions; numbers in `config/fishing.yml`, code `gameplay.f
 - Outside a spot: no fish comes, no wake, no bite.
 - If the spot disappears, a bite that already started can still be caught. A fish still swimming to the bobber turns back.
 - Look: a ring of dust on the water, wakes and splashes. Aqua in oceans, green with glow in caves.
-- Chum (not built) follows the size, depth and biome rules, but may bring a spot back where one just was.
-- The Nether family comes with lava fishing (not built).
+- Chum follows the size, depth and biome rules, but may bring a spot back where one just was.
+- The Nether family comes with lava fishing.
 
 ## Loot (Q6, Q12)
 Rough odds per catch (starting values):
@@ -105,14 +105,13 @@ Fish list (small decisions; names are working names):
 - **The first Magma rod never needs an Ember Scale** (you cannot fish in lava without it). It uses normal Nether materials (magma blocks, blaze rods).
 
 ## Rods (Q8, Q9)
-- **A Rune rod is a kind of Rune Tool** *(built, #921)*: vanilla `FISHING_ROD` base (`ToolKind.FISHING_ROD`), with Rarity, Trait, Rune slots, Capacity and durability. It casts and catches like vanilla, and shows its "cast" look while the line is out.
+- **A Rune rod is a kind of Rune Tool**: vanilla `FISHING_ROD` base (`ToolKind.FISHING_ROD`), with Rarity, Trait, Rune slots, Capacity and durability. It casts and catches like vanilla, and shows its "cast" look while the line is out.
   - Broken (0 durability): it can't cast, and keeps its Runes.
   - Only Runes with the `FISHING_ROD` Fit go in it.
   - The vanilla rod stays usable: the starting rod, no Capacity.
   - Durability follows the Harvest Tier of its Rarity, like other tools (small decision). The tooltip shows no Harvest Tier.
   - No Mastery yet: a catch in a Fishing Spot gives none.
   - Test rod: `test_fishing_rod` (hidden, Common, 2 slots, Capacity 12, 6 durability, look of the Reed Rod). `test_active_rune` fits it.
-  - The rods below are not built yet.
 - **Blueprints only come from fishing.** Fishing Levels never unlock anything; they only give Milestone Caches, like the other Jobs.
 - **Every craftable Rune rod, Common to Legendary, needs its Blueprint.** The first one is fished with the vanilla rod, which stays usable. (In the other Jobs only Legendary gear needs a Blueprint.)
 - **A Blueprint the player already unlocked can never be fished again by that player.**
@@ -158,7 +157,7 @@ Fit: fishing rod.
 
 - Max Ranks approved by Alfred (2026-12-22). Lure and Chum need a limit: no instant bites, no non-stop Fishing Spots.
 
-- Active Runes on a rod fire with **sneak + right-click**, like on a bow (right-click casts the line). *(built, #921)* Like on a bow, the vanilla use is not cancelled: sneak + right-click also casts or reels.
+- Active Runes on a rod fire with **sneak + right-click**, like on a bow (right-click casts the line). Like on a bow, the vanilla use is not cancelled: sneak + right-click also casts or reels.
 - Chum follows the same rules as any spot: 3x3, 2 deep, allowed biome (small decision).
 - Not now: Multishot on a rod (several lines at once).
 
@@ -175,7 +174,7 @@ Base sizes are for the Common Tier; the Tier multiplies them.
 
 - A Nether Place Quest is only given to a player who can already fish in lava.
 
-## Job XP *(built, #918)*
+## Job XP
 - Small decision: every catch in a Fishing Spot gives Fishing XP, more for a better Rarity. Junk gives a little.
 - Small decision: a catch never also rolls a Rune Cache drop, because Runes are already fished directly. Milestone Caches stay.
 - Small decision: Account Rate **1.0**, like Mining (the player does nothing else while fishing).
@@ -192,13 +191,12 @@ Base sizes are for the Common Tier; the Tier multiplies them.
 - A catch fires a `JobActionEvent` (`caught()`: item, Rarity, junk, spot family) for Quests (`gameplay.fishing.CatchXpListener`).
 - Fishing Levels unlock nothing but Milestone Caches.
 
-## Textures *(built, #944)*
+## Textures
 Ids, generators and wiring: `../art-direction.md`, "Fishing".
-- 9 new fish, raw and cooked, and cooked versions of the tropical fish and pufferfish. *(built)*
-- 4 Finds, the old boot. *(built)*
-- 16 line rods, 2 Legendary rods, Leviathan (animated), each with its "cast" look. *(built)*
-- Logos of the 6 Runes, Fishing Job icon, Blueprint drawings of the 18 craftable rods. *(built)*
-- The items and Runes that use them are not built yet. The Job and its icon are.
+- 9 new fish, raw and cooked, and cooked versions of the tropical fish and pufferfish.
+- 4 Finds, the old boot.
+- 16 line rods, 2 Legendary rods, Leviathan (animated), each with its "cast" look.
+- Logos of the 6 Runes, Fishing Job icon, Blueprint drawings of the 18 craftable rods.
 
 ## Later
 - Mobs in the water, Multishot on a rod, more biomes (rivers, swamps), the dopamine pass.

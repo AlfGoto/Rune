@@ -31,7 +31,7 @@ import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.attribute.AttributeInstanceMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
 
-/** Faster gliding with a speed bonus (docs/jobs/agility.md), with the shipped numbers. */
+/** Faster gliding with a speed bonus (docs/jobs/agility/faster-gliding.md), with the shipped numbers. */
 class GlideSpeedTest {
 
     private static final double GRAVITY = 0.08;
