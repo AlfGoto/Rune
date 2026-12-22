@@ -1,6 +1,6 @@
 # Agility: design (grilling with Alfred, 2026-11-29, continued 2026-12-22)
 
-**Status: design done, being built** (map #952). **Built:** the Job, XP on foot (walk, sprint, jump, climb, swim), **less XP in a small area** (#957), Milestone Caches, the key reader and **Dash on foot** (#960), **Dash while gliding** (see "Dash while gliding, as built"), **Double Jump Ranks** (#969), **Moon Jump** (see "Built"), **Ground Slam** (see "Ground Slam, as built"), **Dive Bomb** (see "Dive Bomb, as built"), **Auto-step** (see "Auto-step, as built") and the **Elytra Rune** (see "Elytra, as built"). **Not built yet:** everything else below (boats, mounts, gliding XP, movement Caches, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done, being built** (map #952). **Built:** the Job, XP on foot (walk, sprint, jump, climb, swim), **less XP in a small area** (#957), Milestone Caches, the key reader and **Dash on foot** (#960), **Dash while gliding** (see "Dash while gliding, as built"), **Double Jump Ranks** (#969), **Moon Jump** (see "Built"), **Ground Slam** (see "Ground Slam, as built"), **Dive Bomb** (see "Dive Bomb, as built"), **Auto-step** (see "Auto-step, as built"), the **Elytra Rune** (see "Elytra, as built") and **Faster gliding** (see "Faster gliding"). **Not built yet:** everything else below (boats, mounts, gliding XP, movement Caches, the other new Runes, Icarus, Quests). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 **Agility** (FR: **Parcours**): the Job for moving around the world.
 _Avoid_: Parkour, Travel, Traversal
@@ -160,6 +160,23 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 - **As a vanilla elytra, the wings stop at 1 durability left**, so gliding alone never makes the chestplate Broken.
 - **No visible wings for now**: vanilla ones would need a second worn texture per chestplate and would show on the ground too. They come with "push the Icarus and wings textures".
 - With Double Jump, the wings open once no jump is left.
+
+## Faster gliding (Alfred, 2026-12-22; built, #1004)
+- **A faster player also glides faster: +25% speed = 25% faster gliding** than the same flight without the bonus.
+- **Every speed bonus counts together:** Swiftness, the Gale Hood and Trousers, a vanilla Speed potion, and any future source (it reads the movement speed attribute, not a list).
+- **Sprinting and slowdowns do not count.** Gliding is never slower than vanilla.
+- **Rockets and the gliding Dash get the same %.**
+- Any wings count (vanilla elytra, Elytra Rune, later Icarus). No design cap.
+
+As built (small decisions):
+- **Gliding:** no velocity is sent. The player's gravity is raised by the same % while they glide. The player's own game computes the flight, so it is smooth.
+  - Same flight path, only faster: you go as far for the same height, and lose height faster per second.
+  - No snowball: long level flight settles at a stable speed.
+- **Rockets:** gravity does not change a rocket's push, so the server sets the velocity along the look while the rocket flies (a normal rocket = 1.7 blocks per tick, `agility.glide.rocket-speed`).
+- A speed bonus from holding something counts too (a dagger in hand).
+- Because you really go faster, hitting a wall hurts more, and a Dive Bomb is easier to reach.
+- **Slow Falling:** vanilla limits gravity, so there is no gliding bonus while falling with it.
+- **Technical limit:** Minecraft caps gravity at 1 (12.5 times normal), so gliding stops getting faster above +1150%.
 
 ## Gear
 - No tool.

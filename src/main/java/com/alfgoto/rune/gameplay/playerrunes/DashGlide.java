@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.playerrunes;
 
 import com.alfgoto.rune.foundations.input.JumpPressEvent;
+import com.alfgoto.rune.gameplay.agility.GlideSpeed;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
@@ -23,8 +24,9 @@ import org.bukkit.inventory.ItemStack;
  * The Dash Rune while gliding (docs/jobs/agility.md): Space fires a rocket boost, with no rocket used. It shares
  * the cooldown of the Dash on foot.
  *
- * <p>The boost is a plain rocket with no firework effect (so no damage), from {@link Player#fireworkBoost}. A
- * stronger boost also sets the velocity along the look, on every tick the rocket lives ({@link #tick}).
+ * <p>The boost is a plain rocket with no firework effect (so no damage), from {@link Player#fireworkBoost}. Its
+ * speed (stronger boost, speed bonus of the player) is the job of {@link GlideSpeed}, the only thing that sets the
+ * velocity of a glider.
  *
  * <p>The client sends "open the wings" before the key press that did it, so that press already looks like a
  * gliding one: a press right after the wings open does nothing.
@@ -34,20 +36,19 @@ public final class DashGlide implements Listener {
     /** The id of the look (a preset), not an effect of its own. */
     private static final String LOOK = "dash_glide";
 
-    /** A boost faster than a normal rocket, while its rocket lives. */
-    private record Boost(Firework rocket, double speed) {}
-
     private final ActiveEffects effects;
     private final CooldownService cooldowns;
     private final DashRune.Settings settings;
+    private final GlideSpeed glideSpeed;
     /** When the wings of a player last opened, in ticks lived. */
     private final Map<UUID, Integer> openedAt = new HashMap<>();
-    private final Map<UUID, Boost> boosts = new HashMap<>();
 
-    public DashGlide(ActiveEffects effects, CooldownService cooldowns, DashRune.Settings settings) {
+    public DashGlide(
+            ActiveEffects effects, CooldownService cooldowns, DashRune.Settings settings, GlideSpeed glideSpeed) {
         this.effects = effects;
         this.cooldowns = cooldowns;
         this.settings = settings;
+        this.glideSpeed = glideSpeed;
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -75,28 +76,12 @@ public final class DashGlide implements Listener {
         }
         cooldowns.start(player, PlayerRuneIds.DASH, settings.shortestCooldown(sources), settings.minCooldown());
         EffectUsedEvent.fire(player, LOOK, player.getLocation(), List.of(), 0);
-        if (boost > 1) {
-            boosts.put(player.getUniqueId(), new Boost(rocket, boost * settings.rocketSpeed()));
-        }
-    }
-
-    /** One tick: keeps a fast boost going until its rocket is gone or the wings close. */
-    public void tick(Player player) {
-        Boost boost = boosts.get(player.getUniqueId());
-        if (boost == null) {
-            return;
-        }
-        if (!player.isGliding() || !boost.rocket().isValid()) {
-            boosts.remove(player.getUniqueId());
-            return;
-        }
-        player.setVelocity(player.getLocation().getDirection().multiply(boost.speed()));
+        glideSpeed.rocket(player, rocket, boost);
     }
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         openedAt.remove(event.getPlayer().getUniqueId());
-        boosts.remove(event.getPlayer().getUniqueId());
     }
 
     private boolean justOpened(Player player) {

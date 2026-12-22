@@ -21,3 +21,7 @@ agility:
     memory-seconds: 900
     # One position is remembered every N seconds
     sample-seconds: 5
+  # Gliding: a faster player also glides faster, by the same % (docs/jobs/agility.md, "Faster gliding")
+  glide:
+    # Blocks per tick a normal firework rocket flies an elytra at
+    rocket-speed: 1.7

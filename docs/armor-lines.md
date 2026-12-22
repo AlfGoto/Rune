@@ -16,6 +16,7 @@ Common pieces are **Starter Recipes**. Every higher piece is an **Upgrade** of t
 - Gale uses its worn textures (`.equipment`) at every Rarity, so Common to Rare changed look too (like Bulwark).
 - Unlock Levels are in `config/gale.yml` (`gale.unlock-level.<rarity>`).
 - Effects use `ActiveEffects` and `AttributeLayers` (walk speed, jump strength); fall damage is cut in a listener.
+- The Gale walk speed also makes gliding faster, by the same % (`jobs/agility.md`, "Faster gliding").
 
 | Piece | Rarity | Trait | Numbers | Recipe |
 |---|---|---|---|---|

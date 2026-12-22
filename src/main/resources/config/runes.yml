@@ -500,10 +500,9 @@ runes:
     ground-travel: 4.03
     air-travel: 6
     # Gliding: a rocket boost at 1 + boost-per-rank x (Rank - 1) times a normal rocket (several sources add up).
-    # rocket-speed = blocks per tick a normal rocket flies at. glide-delay-ticks = ticks after the wings open
-    # during which Space does nothing, so the press that opens them never boosts.
+    # glide-delay-ticks = ticks after the wings open during which Space does nothing, so the press that opens them
+    # never boosts. The speed of a normal rocket is agility.glide.rocket-speed.
     boost-per-rank: 0.2
-    rocket-speed: 1.7
     glide-delay-ticks: 3
   # Elytra (chestplate, Legendary, no Rank, docs/jobs/agility.md): the chestplate glides like a vanilla elytra.
   elytra:
