@@ -1,0 +1,4 @@
+{
+  "rune.item.auto_step": "Auto-step",
+  "rune.item.auto_step.desc": "Walk up {value}-block steps. Off while sneaking"
+}
