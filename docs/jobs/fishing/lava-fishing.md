@@ -20,7 +20,7 @@ Vanilla bobbers only float and bite in water. The cheapest way that looks right:
 3. The plugin fires the vanilla fishing events (lured, bite, missed, caught). The spot rule, loot, XP and Quests need nothing special.
 
 - A bite: the bobber dips, with a splash and a lava pop. It can be caught for 1 to 2 s, like in vanilla.
-- A catch costs the rod 1 durability and gives 1 to 6 vanilla XP, like in vanilla.
+- A catch costs the rod 1 durability and gives 1 to 6 vanilla XP, like in vanilla (`fishing.lava.catch-xp-min` and `catch-xp-max`).
 - The bobber is removed when the player leaves, dies, changes hotbar slot, or goes too far.
 
 ## The catch

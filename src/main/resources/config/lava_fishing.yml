@@ -13,3 +13,6 @@ fishing:
     bite-max-ticks: 40
     # A catch that has not reached the player after this long is brought to them (ticks).
     item-rescue-ticks: 30
+    # A catch gives a random amount of vanilla XP between these.
+    catch-xp-min: 1
+    catch-xp-max: 6

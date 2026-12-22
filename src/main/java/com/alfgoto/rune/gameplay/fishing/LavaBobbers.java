@@ -328,7 +328,7 @@ final class LavaBobbers implements Listener {
         });
         PlayerFishEvent caught =
                 new PlayerFishEvent(player, item, line.hook, line.hand, PlayerFishEvent.State.CAUGHT_FISH);
-        caught.setExpToDrop(1 + random.nextInt(6));
+        caught.setExpToDrop(between(settings.catchXpMin(), settings.catchXpMax()));
         if (!caught.callEvent()) {
             item.remove();
             return;

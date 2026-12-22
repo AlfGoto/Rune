@@ -36,7 +36,7 @@ class LavaBobbersTest {
 
     private static final SpotSettings SPOTS = new SpotSettings(1, 32, 4, 20, 8, 16, 16, 600, 600, 10, 180, 5, 3, 6, 1);
 
-    private static final LavaSettings LAVA = new LavaSettings(0.9, 0.15, 20, 20, 30);
+    private static final LavaSettings LAVA = new LavaSettings(0.9, 0.15, 20, 20, 30, 1, 6);
 
     private final List<PlayerFishEvent> events = new ArrayList<>();
     private final List<Runnable> later = new ArrayList<>();
