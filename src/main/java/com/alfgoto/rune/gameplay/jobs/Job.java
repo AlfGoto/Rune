@@ -16,10 +16,18 @@ public final class Job implements Identified {
 
     private final int questMinLevel;
 
-    private Job(String id, double accountRate, int questMinLevel) {
+    private final boolean passiveXp;
+
+    private Job(String id, double accountRate, int questMinLevel, boolean passiveXp) {
         this.id = id;
         this.accountRate = accountRate;
         this.questMinLevel = questMinLevel;
+        this.passiveXp = passiveXp;
+    }
+
+    /** XP gained just by playing (Agility: moving). Its gains are too frequent to show one by one. */
+    public boolean passiveXp() {
+        return passiveXp;
     }
 
     /** Quest Eligibility: the Job Level needed before this Job supplies Quests (1 gathering, 2 crafting-type). */
@@ -55,6 +63,7 @@ public final class Job implements Identified {
         private final String id;
         private double accountRate = 1.0;
         private int questMinLevel = 1;
+        private boolean passiveXp;
 
         private Builder(String id) {
             this.id = Objects.requireNonNull(id, "id");
@@ -62,6 +71,11 @@ public final class Job implements Identified {
 
         public Builder questMinLevel(int questMinLevel) {
             this.questMinLevel = questMinLevel;
+            return this;
+        }
+
+        public Builder passiveXp() {
+            this.passiveXp = true;
             return this;
         }
 
@@ -80,7 +94,7 @@ public final class Job implements Identified {
             if (questMinLevel < 1) {
                 throw new IllegalArgumentException("Quest min level must be 1 or more, got " + questMinLevel);
             }
-            return new Job(id, accountRate, questMinLevel);
+            return new Job(id, accountRate, questMinLevel, passiveXp);
         }
     }
 }

@@ -6,8 +6,8 @@
 
 MC_ASSETS is only needed for the menu backgrounds (gui.py starts from vanilla gui/container/generic_54.png).
 Items come from v3/ (tools.py, components.py, ...).
-Writes PNGs, item definitions, models and equipment definitions under src/main/resources/pack/assets/rune/
-and appends any missing line to src/main/resources/pack/files.txt.
+Writes PNGs, item definitions, models and equipment definitions under src/main/resources/pack/assets/rune/.
+The list of pack files is built by Gradle (packIndex task).
 
     python3 tools/texture-gen/export_all.py blueprints   # only the Blueprints (v3/blueprints.py)
     python3 tools/texture-gen/export_all.py blocks       # only the Custom Blocks (v3/blocks.py)
@@ -414,55 +414,45 @@ def armor_files():
     return lines
 
 
-def append_listed(lines):
-    listed = os.path.join(ROOT, 'files.txt')
-    have = set(open(listed).read().split())
-    missing = [l for l in dict.fromkeys(lines) if l not in have]
-    if missing:
-        with open(listed, 'a') as f:
-            f.write('\n'.join(missing) + '\n')
-    return missing
-
-
 def main():
     if sys.argv[1:] == ['blueprints']:   # only the Blueprints (no vanilla assets needed)
         lines = blueprint_files()
-        print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
+        print('%d files written' % len(lines))
         return
     if sys.argv[1:] == ['armor']:   # only the armor lines (no vanilla assets needed)
         for d in ('textures/item', 'items', 'models/item', 'equipment',
                   'textures/entity/equipment/humanoid', 'textures/entity/equipment/humanoid_leggings'):
             os.makedirs(os.path.join(PACK, d), exist_ok=True)
         lines = armor_files()
-        print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
+        print('%d files written' % len(lines))
         return
     if sys.argv[1:] == ['weapons']:   # only the swords, daggers, bows, crossbows and Runes
         for d in ('textures/item', 'items', 'models/item'):
             os.makedirs(os.path.join(PACK, d), exist_ok=True)
         lines = weapon_files() + rune_files()
-        print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
+        print('%d files written' % len(lines))
         return
     if sys.argv[1:] == ['wands']:   # only the wands (no vanilla assets needed)
         for d in ('textures/item', 'items', 'models/item'):
             os.makedirs(os.path.join(PACK, d), exist_ok=True)
         lines = wand_files()
-        print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
+        print('%d files written' % len(lines))
         return
     if sys.argv[1:] == ['fishing']:   # only Fishing (and the Job icons font)
         for d in ('textures/item', 'items', 'models/item'):
             os.makedirs(os.path.join(PACK, d), exist_ok=True)
         lines = fishing_files() + rune_files(only=runes.FISHING) + icon_files()
-        print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
+        print('%d files written' % len(lines))
         return
     if sys.argv[1:] in (['agility'], ['menus']):
         for d in ('textures/item', 'items', 'models/item', 'equipment'):
             os.makedirs(os.path.join(PACK, d), exist_ok=True)
         lines = agility_files() if sys.argv[1] == 'agility' else menu_files()
-        print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
+        print('%d files written' % len(lines))
         return
     if sys.argv[1:] == ['blocks']:   # only the Custom Blocks
         lines = block_files()
-        print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
+        print('%d files written' % len(lines))
         return
     for d in ('textures/item', 'items', 'models/item', 'textures/gui', 'equipment',
               'textures/entity/equipment/humanoid', 'textures/entity/equipment/humanoid_leggings'):
@@ -509,7 +499,7 @@ def main():
     lines += agility_files()
     lines += block_files()
     lines += blueprint_files()  # last: reads the item textures written above
-    print('%d files written, %d new lines in files.txt' % (len(lines), len(append_listed(lines))))
+    print('%d files written' % len(lines))
 
 
 if __name__ == '__main__':

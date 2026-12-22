@@ -3,6 +3,8 @@
 **Read this before writing code.** If a service below does the job, use it. **Never write your own copy.**
 If none fits, say so in the PR (one line: what was missing). Do not add a new shared service on your own.
 
+**Newer services have one file each in `docs/services/`.** Read them too: `cat docs/services/*.md`.
+
 Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content â†’ Gameplay â†’ Foundations; nothing depends on Visuals.
 
 ## Services
@@ -59,7 +61,6 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content â†
 | A right-click use on an item | `Triggers.addClickUse` (stops vanilla stripping / tilling) | Cancelling `PlayerInteractEvent` yourself |
 | What a Job Level unlocks | `JobUnlocks` (`gameplay.jobs`): Unlock Tree, Codex, wiki. In game, take the nodes from `JobUnlockSource` (provided by `JobUnlocksModule`, Gameplay) | Rebuilding the list, or a second `JobUnlocks.build` call |
 | **Fishing Spots** (where a player can fish) | `ctx.get(FishingSpots.class)` (`gameplay.fishing`): `at(location)` = the spot a bobber is in (its `family()`), `create(player, location)` (Chum), `addFrequencyBonus` / `addDurationBonus` (Spot Runes), `frequencyFactor` / `durationFactor`. Numbers in `config/fishing.yml`. Nothing bites outside a spot: a feature that reacts to a catch needs no check of its own | Your own spot list, particles or bite check |
-| **What a fishing catch gives** (fish, Finds, Blueprints, luck) | `ctx.get(FishingLoot.class)` (`gameplay.fishing`): `add(Kind, reward, weight, rarity)` puts an entry in a kind, `addLuckBonus` for rods, Runes and the Golden Spot. A catch fires `FishingCatchEvent` (the `Drop`, with its Rarity). Needs `FishingLootModule` in `dependsOn()` | A `PlayerFishEvent` handler that changes the catch, your own odds |
 | Runes that can drop / be rolled | `RuneRegistry.obtainable()` | Filtering `test_` yourself |
 | Is this test content? | `TestContent.isTest(id)` | `startsWith("test_")` |
 | Give loot / open a Cache | `LootRoller.roll` (pure), `Caches` | Your own weights |
@@ -74,4 +75,4 @@ Get a service in a module with `ctx.get(X.class)`. Layers (ADR 0003): Content â†
 - **Placed blocks never multiply drops** and give no Finds: always go through `BlockOrigin` (D39).
 - **Area work has a budget**: never break or scan thousands of blocks in one tick yourself (D43).
 - **One feature = new files**, registered by its own module (ADR 0004). Don't edit a shared file to add one.
-- When you add a service, add **one row** to this table in the same PR.
+- When you add a service, create **`docs/services/<service>.md`** in the same PR (3 lines: you need toâ€¦, use, never). Do not add a row to this table: every parallel PR would conflict on it. Only edit a row when its service changes.
