@@ -23,9 +23,10 @@ import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Gives Caches for Jobs: a chance of a Cache on every Job Action (Rarity from config, none in Creative), and the
- * Milestone Cache when a Job Level goes up. Both Caches are for the Job that earned them. A Job Action's Cache drops
- * where it happened; a movement one goes into the inventory (docs/jobs/agility.md, "Rune Caches").
+ * Gives Caches for Jobs: a chance of a Cache on every Job Action except a catch (Rarity from config, none in
+ * Creative), and the Milestone Cache when a Job Level goes up. Both Caches are for the Job that earned them. A Job
+ * Action's Cache drops where it happened; a movement one goes into the inventory (docs/jobs/agility.md, "Rune
+ * Caches").
  */
 final class CacheDropListener implements Listener, JobLevelListener {
 
@@ -52,7 +53,8 @@ final class CacheDropListener implements Listener, JobLevelListener {
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onJobAction(JobActionEvent event) {
-        if (event.location() == null || event.player().getGameMode() == GameMode.CREATIVE) {
+        // A catch never gives a Cache: Runes are fished directly (docs/jobs/fishing.md, "Job XP").
+        if (event.location() == null || event.caught() != null || event.player().getGameMode() == GameMode.CREATIVE) {
             return;
         }
         if (random.getAsDouble() >= rules.chance(event.xp(), cacheHunter(event))) {
