@@ -198,7 +198,7 @@ Canvas: https://claude.ai/artifact/QhKXDt87RGyP7E6eWPsayC, board "Icarus and the
 - **Icarus wings** `entity/equipment/wings/icarus.png`: gold arm, white feathers, amber only on the outer feathers (closer to the sun).
 - **Elytra Rune wings** `entity/equipment/wings/elytra_rune.png`: vanilla elytra outline, pale lilac skin (colours of the Rune logo), four ribs, a light edge. Neutral, so they fit the four armor lines.
 - Vanilla elytra layout: only the outer face (36, 2) and the leading edge are painted.
-- Equipment file `rune:icarus` has the chestplate only. A `wings` layer also shows on the ground, so the wings are wired by #974.
+- Equipment file `rune:icarus` has the chestplate only, because a `wings` layer also shows on the ground. The wings are in `<asset>_gliding` files (one per chestplate, `leather_gliding` for the vanilla look), worn only while gliding.
 
 ## Rune Cache and Rune Codex (2026-11-22)
 - **Rune Cache** `rune_cache_<rarity>`: a sealed coffer (`caches.py`). Body wood + metal bands + a seal in the **Rarity's name colour** (white, green, aqua, magenta, gold): Common oak + cobblestone · Uncommon spruce + copper · Rare dark oak + gold · Epic obsidian + crying obsidian · Legendary netherite + gold, same animated sparkles as the Legendary stone.

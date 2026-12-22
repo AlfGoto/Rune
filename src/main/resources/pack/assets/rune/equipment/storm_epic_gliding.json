@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "rune:storm_epic"
+      }
+    ],
+    "wings": [
+      {
+        "texture": "rune:elytra_rune"
+      }
+    ]
+  }
+}
