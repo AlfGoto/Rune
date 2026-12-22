@@ -1,0 +1,75 @@
+{
+  "fits": [
+    "chestplate"
+  ],
+  "id": "take_off",
+  "jobs": [],
+  "kind": "active",
+  "name": "Take-off",
+  "ranks": [
+    {
+      "capacityCost": 1,
+      "description": "Open wings: go up 10 blocks. Once per flight",
+      "rank": 1,
+      "value": 10
+    },
+    {
+      "capacityCost": 2,
+      "description": "Open wings: go up 15 blocks. Once per flight",
+      "rank": 2,
+      "value": 15
+    },
+    {
+      "capacityCost": 3,
+      "description": "Open wings: go up 20 blocks. Once per flight",
+      "rank": 3,
+      "value": 20
+    },
+    {
+      "capacityCost": 4,
+      "description": "Open wings: go up 25 blocks. Once per flight",
+      "rank": 4,
+      "value": 25
+    },
+    {
+      "capacityCost": 5,
+      "description": "Open wings: go up 30 blocks. Once per flight",
+      "rank": 5,
+      "value": 30
+    },
+    {
+      "capacityCost": 6,
+      "description": "Open wings: go up 35 blocks. Once per flight",
+      "rank": 6,
+      "value": 35
+    },
+    {
+      "capacityCost": 7,
+      "description": "Open wings: go up 40 blocks. Once per flight",
+      "rank": 7,
+      "value": 40
+    },
+    {
+      "capacityCost": 8,
+      "description": "Open wings: go up 45 blocks. Once per flight",
+      "rank": 8,
+      "value": 45
+    },
+    {
+      "capacityCost": 9,
+      "description": "Open wings: go up 50 blocks. Once per flight",
+      "rank": 9,
+      "value": 50
+    },
+    {
+      "capacityCost": 10,
+      "description": "Open wings: go up 55 blocks. Once per flight",
+      "rank": 10,
+      "value": 55
+    }
+  ],
+  "rarity": "common",
+  "sources": {
+    "cacheRarity": "common"
+  }
+}
