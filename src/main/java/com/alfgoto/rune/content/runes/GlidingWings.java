@@ -61,7 +61,11 @@ final class GlidingWings implements Listener {
         this.items = items;
     }
 
+    /** Runs for every player on the beat: one who neither glides nor has wings costs no item lookup. */
     void sync(Player player) {
+        if (!player.isGliding() && !winged.contains(player.getUniqueId())) {
+            return;
+        }
         apply(player, player.isGliding() && !player.isDead());
     }
 

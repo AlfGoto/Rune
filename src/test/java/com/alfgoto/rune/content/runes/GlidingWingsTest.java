@@ -21,6 +21,7 @@ import io.papermc.paper.datacomponent.item.Equippable;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
 import org.bukkit.event.entity.EntityToggleGlideEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
@@ -143,7 +144,7 @@ class GlidingWingsTest {
         assertFalse(look(worn()) != null && look(worn()).endsWith(GlidingWings.SUFFIX));
     }
 
-    /** Double Jump refuses the wings while a jump is left. */
+    /** A glide that another listener cancels shows nothing. */
     @Test
     void aRefusedGlideShowsNothing() {
         wear(withWings("gale_rare_chestplate"));
@@ -181,7 +182,7 @@ class GlidingWingsTest {
     void nothingIsSavedWithWings() {
         wear(withWings("gale_rare_chestplate"));
         glide(true);
-        server.getPluginManager().callEvent(new PlayerQuitEvent(player, (net.kyori.adventure.text.Component) null,
+        server.getPluginManager().callEvent(new PlayerQuitEvent(player, Component.empty(),
                 PlayerQuitEvent.QuitReason.DISCONNECTED));
         assertEquals("rune:gale_rare", look(worn()));
     }
