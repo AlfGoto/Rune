@@ -17,65 +17,65 @@
     {
       "capacityCost": 2,
       "cooldownSeconds": 8.5,
-      "description": "Double-tap a direction: dash 3 blocks. 8.5 s recharge",
+      "description": "Double-tap a direction: dash 4 blocks. 8.5 s recharge",
       "rank": 2,
-      "value": 3
+      "value": 4
     },
     {
       "capacityCost": 3,
       "cooldownSeconds": 7,
-      "description": "Double-tap a direction: dash 4 blocks. 7 s recharge",
+      "description": "Double-tap a direction: dash 6 blocks. 7 s recharge",
       "rank": 3,
-      "value": 4
+      "value": 6
     },
     {
       "capacityCost": 4,
       "cooldownSeconds": 5.5,
-      "description": "Double-tap a direction: dash 5 blocks. 5.5 s recharge",
+      "description": "Double-tap a direction: dash 8 blocks. 5.5 s recharge",
       "rank": 4,
-      "value": 5
+      "value": 8
     },
     {
       "capacityCost": 5,
       "cooldownSeconds": 4,
-      "description": "Double-tap a direction: dash 6 blocks. 4 s recharge",
+      "description": "Double-tap a direction: dash 10 blocks. 4 s recharge",
       "rank": 5,
-      "value": 6
+      "value": 10
     },
     {
       "capacityCost": 6,
       "cooldownSeconds": 4,
-      "description": "Double-tap a direction: dash 7 blocks. 4 s recharge",
+      "description": "Double-tap a direction: dash 12 blocks. 4 s recharge",
       "rank": 6,
-      "value": 7
+      "value": 12
     },
     {
       "capacityCost": 7,
       "cooldownSeconds": 4,
-      "description": "Double-tap a direction: dash 8 blocks. 4 s recharge",
+      "description": "Double-tap a direction: dash 14 blocks. 4 s recharge",
       "rank": 7,
-      "value": 8
+      "value": 14
     },
     {
       "capacityCost": 8,
       "cooldownSeconds": 4,
-      "description": "Double-tap a direction: dash 9 blocks. 4 s recharge",
+      "description": "Double-tap a direction: dash 16 blocks. 4 s recharge",
       "rank": 8,
-      "value": 9
+      "value": 16
     },
     {
       "capacityCost": 9,
       "cooldownSeconds": 4,
-      "description": "Double-tap a direction: dash 10 blocks. 4 s recharge",
+      "description": "Double-tap a direction: dash 18 blocks. 4 s recharge",
       "rank": 9,
-      "value": 10
+      "value": 18
     },
     {
       "capacityCost": 10,
       "cooldownSeconds": 4,
-      "description": "Double-tap a direction: dash 11 blocks. 4 s recharge",
+      "description": "Double-tap a direction: dash 20 blocks. 4 s recharge",
       "rank": 10,
-      "value": 11
+      "value": 20
     }
   ],
   "rarity": "common",

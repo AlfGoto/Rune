@@ -65,7 +65,7 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 
 | Rune | What grows | Rank 1, 2, 3, 4, 5 | Max Rank |
 |---|---|---|---|
-| Dash | Distance | 2, 3, 4, 5, 6 | none |
+| Dash | Distance | 2, 4, 6, 8, 10 | none |
 | Dash | Cooldown | 10, 8.5, 7, 5.5, 4 s, then stays at 4 s | |
 | Dash (gliding, boat) | Boost speed, Rank 1 = a normal rocket (small decision) | +0, 20, 40, 60, 80% | none |
 | Charged Jump | Blocks gained per 0.5 s of charge, no maximum charge time | 0.5, 1, 1.5, 2, 2.5 | none |
@@ -80,7 +80,7 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 | Double Jump | Extra jumps | 1, 2, 3, 4, 5 | none |
 | Elytra | No Rank | | |
 
-- Dash, Charged Jump, Take-off and Dive Bomb scaling: Alfred. The other rows are small decisions in the same spirit.
+- Dash, Charged Jump, Take-off and Dive Bomb scaling: Alfred. Dash distance raised from +1 to +2 per Rank (Alfred, 2026-12-22). The other rows are small decisions in the same spirit.
 - Capacity Cost is the shared rule (Rarity base + 1 per Rank above 1). Elytra costs 8, so it needs a Rare chestplate or better.
 - No launch limit in the design: flying really high is the fun (Alfred).
 
@@ -94,8 +94,8 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 
 ### Icarus (Alfred's idea, 2026-12-22; working name)
 - **A craftable Legendary chestplate: the Upgrade of the Legendary Gale Tunic.** Not a Relic, because it is crafted.
-- **Trait:** built-in wings (same effect as the Elytra Rune), built-in Rank 5 Dash (6 blocks, 4 s; Alfred), and it keeps the Gale Tunic's Trait (no fall damage). Nothing else is built in: Take-off stays a Rune.
-- A Dash Rune adds its blocks on top: with a Rank 3 Rune, 10 blocks every 4 s.
+- **Trait:** built-in wings (same effect as the Elytra Rune), built-in Rank 5 Dash (10 blocks, 4 s; Alfred), and it keeps the Gale Tunic's Trait (no fall damage). Nothing else is built in: Take-off stays a Rune.
+- A Dash Rune adds its blocks on top: with a Rank 3 Rune, 16 blocks every 4 s.
 - **Its Blueprint is really hard to get:** End City chests only, 1% per chest, Agility Level 25 (small decisions).
 - Recipe (small decision): Legendary Gale Tunic + elytra + Legendary Core + 2 netherite blocks.
 - Runes carry over, as for every Upgrade. If the Elytra Rune was installed, it does nothing more and can be taken out.

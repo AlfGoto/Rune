@@ -171,7 +171,7 @@ class DashRuneTest {
 
     @Test
     void distanceAndCooldownPerRankNeverBelowFourSeconds() {
-        double[] distances = {2, 3, 4, 5, 6, 7, 8};
+        double[] distances = {2, 4, 6, 8, 10, 12, 14};
         double[] seconds = {10, 8.5, 7, 5.5, 4, 4, 4};
         for (int rank = 1; rank <= distances.length; rank++) {
             double distance = runes.get("dash").effect().valueAt(rank);
@@ -189,13 +189,13 @@ class DashRuneTest {
         Vector push = player.getVelocity();
         assertTrue(push.getX() > 0);
         assertEquals(0, push.getZ(), 1e-9);
-        assertEquals(4, travel(push), 0.1);
+        assertEquals(6, travel(push), 0.15);
         assertEquals(7, remaining(), 0.1);
     }
 
     @Test
     void everyRankTravelsItsDistanceOnFlatGround() {
-        for (int distance = 2; distance <= 12; distance++) {
+        for (int distance = 2; distance <= 20; distance++) {
             Vector push = new Vector(settings.speed(distance, true), settings.lift(), 0);
             assertEquals(distance, travel(push), distance * 0.02, "distance " + distance);
         }
@@ -207,7 +207,7 @@ class DashRuneTest {
         player.setOnGround(false);
         player.setFallDistance(12);
         tap(Direction.FORWARD, false);
-        assertEquals(4 / 6.0, player.getVelocity().getZ(), 1e-9);
+        assertEquals(6 / 6.0, player.getVelocity().getZ(), 1e-9);
         assertEquals(12, player.getFallDistance(), 1e-6);
     }
 
@@ -239,17 +239,17 @@ class DashRuneTest {
 
     @Test
     void twoSourcesMakeOneLongerDashWithTheShortestCooldown() {
-        // A second source of the effect, like the built-in Dash of a later chestplate: 6 blocks (Rank 5).
+        // A second source of the effect, like the built-in Dash of a later chestplate: 10 blocks (Rank 5).
         Rune other = runes.register(new Rune(
                 new RuneItem("test_dash_source", Rarity.COMMON, Material.PAPER, "test_rune"),
-                Effect.named("dash").with(6, 0, 1),
+                Effect.named("dash").with(10, 0, 1),
                 Set.of(Fit.PLAYER)));
-        install(runes.get("dash"), 3); // 4 blocks, 7 s
+        install(runes.get("dash"), 3); // 6 blocks, 7 s
         install(other, 1);
         tap(Direction.FORWARD, false);
         assertEquals(1, used.size());
-        assertEquals(10, used.get(0).radius(), 1e-9);
-        assertEquals(10, travel(player.getVelocity()), 0.2);
+        assertEquals(16, used.get(0).radius(), 1e-9);
+        assertEquals(16, travel(player.getVelocity()), 0.35);
         assertEquals(4, remaining(), 0.1);
     }
 

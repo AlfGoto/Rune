@@ -475,7 +475,7 @@ runes:
   # block/tick of push (vanilla physics): only change them if a dash is too long or too short.
   dash:
     base: 2
-    per-rank: 1
+    per-rank: 2
     cooldown: 10
     cooldown-per-rank: -1.5
     min-cooldown: 4
