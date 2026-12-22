@@ -19,6 +19,9 @@ import org.bukkit.block.data.BlockData;
 /** One preset per effect id: a burst at the center, a ring, or both. One burst per use, never one per block. */
 final class EffectPresets {
 
+    /** The height in blocks where the Ground Slam look stops growing. */
+    private static final double SLAM_FULL_HEIGHT = 40;
+
     private final Map<String, Consumer<EffectUsedEvent>> presets = new HashMap<>();
 
     EffectPresets() {
@@ -114,9 +117,6 @@ final class EffectPresets {
         Location at = event.center();
         at.getWorld().spawnParticle(Particle.CLOUD, at.clone().add(0, 1.5, 0), 6, 0.25, 0.6, 0.25, 0.01);
     }
-
-    /** The height in blocks where the Ground Slam look stops growing. */
-    private static final double SLAM_FULL_HEIGHT = 40;
 
     /**
      * Ground Slam: rings of cracked ground out to the reach (the radius), and a heavy sound. The path starts where
