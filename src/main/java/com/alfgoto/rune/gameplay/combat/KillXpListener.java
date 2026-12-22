@@ -58,6 +58,7 @@ public final class KillXpListener implements Listener {
     private final Supplier<ItemStack> copyWeapon;
     private final Supplier<ItemStack> woundWeapon;
     private final Function<Entity, ItemStack> arrowCopyWeapon;
+    private final Function<LivingEntity, ItemStack> fireWeapon;
 
     public KillXpListener(
             Plugin plugin,
@@ -96,6 +97,23 @@ public final class KillXpListener implements Listener {
             Supplier<ItemStack> copyWeapon,
             Supplier<ItemStack> woundWeapon,
             Function<Entity, ItemStack> arrowCopyWeapon) {
+        this(plugin, settings, dangerAt, swordLike, jobs, progress, copyWeapon, woundWeapon, arrowCopyWeapon,
+                mob -> null);
+    }
+
+    /** {@code fireWeapon} gives the weapon whose Fire Aspect fire is hurting that mob right now, or null. */
+    public KillXpListener(
+            Plugin plugin,
+            KillXpSettings settings,
+            ToDoubleFunction<Location> dangerAt,
+            Predicate<ItemStack> swordLike,
+            JobRegistry jobs,
+            JobProgress progress,
+            Supplier<ItemStack> copyWeapon,
+            Supplier<ItemStack> woundWeapon,
+            Function<Entity, ItemStack> arrowCopyWeapon,
+            Function<LivingEntity, ItemStack> fireWeapon) {
+        this.fireWeapon = fireWeapon;
         this.arrowCopyWeapon = arrowCopyWeapon;
         this.copyWeapon = copyWeapon;
         this.woundWeapon = woundWeapon;
@@ -126,21 +144,30 @@ public final class KillXpListener implements Listener {
         if (mob instanceof Slime slime && slime.getSize() < settings.slimeMinSize()) {
             return;
         }
-        if (!(mob.getLastDamageCause() instanceof EntityDamageByEntityEvent hit)) {
-            return;
+        // A fire or a Wither wound counts for the weapon that made it, not the item in hand.
+        ItemStack lingering = fireWeapon.apply(mob);
+        EntityDamageByEntityEvent hit =
+                mob.getLastDamageCause() instanceof EntityDamageByEntityEvent byEntity ? byEntity : null;
+        ItemStack wound = woundWeapon.get();
+        if (lingering == null && wound != null && hit != null && hit.getDamager().equals(killer)) {
+            lingering = wound;
         }
         ItemStack held = killer.getInventory().getItemInMainHand();
-        ItemStack wound = woundWeapon.get();
-        boolean byWound = wound != null && !wound.getType().isAir() && hit.getDamager().equals(killer);
-        Optional<ItemStack> weapon = byWound ? Optional.of(wound) : weaponOf(hit, killer, held);
+        Optional<ItemStack> weapon;
+        boolean arrow;
+        if (lingering != null && !lingering.getType().isAir()) {
+            weapon = Optional.of(lingering);
+            arrow = !swordLike.test(lingering);
+        } else if (hit != null) {
+            weapon = weaponOf(hit, killer, held);
+            // A laser shot (wand or Laser Rune) is an arrow-type hit caused by the player: it counts for Archery.
+            arrow = hit.getDamager() instanceof AbstractArrow || isLaser(hit, killer);
+        } else {
+            return;
+        }
         if (weapon.isEmpty()) {
             return;
         }
-        // A laser shot (wand or Laser Rune) is an arrow-type hit caused by the player: it counts for Archery.
-        // A Wither wound counts for the family of the weapon that made it, not the item in hand.
-        boolean arrow = byWound
-                ? !swordLike.test(wound)
-                : hit.getDamager() instanceof AbstractArrow || isLaser(hit, killer);
         Optional<Job> job = jobs.registry().find(arrow ? ARCHERY : COMBAT);
         if (job.isEmpty()) {
             return;

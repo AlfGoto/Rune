@@ -79,7 +79,7 @@
   "rune.trait.ironbound_sword": "{durability} de durabilité",
   "rune.trait.fang_dagger": "{chance}% des coups flétrissent : {percent}% du coup en {seconds} s",
   "rune.trait.tempered_blade": "+{speed} % de vitesse d'attaque",
-  "rune.trait.blaze_sword": "Enflamme la cible pendant {seconds} s",
+  "rune.trait.blaze_sword": "Aura de feu I intégrée : la cible brûle {seconds} s",
   "rune.trait.shadow_dagger": "Dégâts x{multiplier} dans le dos",
   "rune.trait.obsidian_blade": "{unbreaking} % d'usure en moins, -{slower} % de vitesse d'attaque",
   "rune.trait.kingsblade": "-{unbreaking} % usure, +{speed} % vitesse, x{multiplier} < {health} % PV",
