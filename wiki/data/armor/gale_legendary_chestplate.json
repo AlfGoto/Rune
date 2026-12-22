@@ -60,5 +60,10 @@
       "name": "Gale Gilded Tunic"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "icarus",
+      "name": "Icarus"
+    }
+  ]
 }
