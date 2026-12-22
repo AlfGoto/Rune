@@ -469,6 +469,19 @@ runes:
     max-rank: 1
     upward: 0.5
     horizontal-boost: 0.15
+  # Dash (Player Rune, docs/jobs/agility.md): double-tap a movement key. Distance = base + per-rank x (Rank - 1)
+  # blocks, no Max Rank. Cooldown = cooldown + cooldown-per-rank x (Rank - 1) seconds, never below min-cooldown
+  # (Recharge included). lift = upward speed of the push. ground-travel / air-travel = blocks travelled per
+  # block/tick of push (vanilla physics): only change them if a dash is too long or too short.
+  dash:
+    base: 2
+    per-rank: 1
+    cooldown: 10
+    cooldown-per-rank: -1.5
+    min-cooldown: 4
+    lift: 0.2
+    ground-travel: 4.03
+    air-travel: 6
   # Replant: on/off (Max Rank 1). Axe: plants a sapling where a Felled Tree stood. Hoe: replants a harvested crop, using one seed from the inventory.
   replant:
     base: 1

@@ -1,0 +1,3 @@
+input:
+  # Two presses of the same movement key within this many milliseconds are a double tap (vanilla sprint: 350).
+  double-tap-ms: 300
