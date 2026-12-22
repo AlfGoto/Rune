@@ -126,7 +126,7 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 | Aegis | Rare | VII | yellow absorption heart (same shape as Vitality, gold instead of red) |
 | Protections (logo `protection`) | Uncommon | V | iron-rimmed shield with a socket: Fire Protection = flame, Blast Protection = redstone, Projectile Protection = flint, Feather Falling = breeze |
 | Swiftness | Uncommon | V | double chevron in Swiftness-potion blue |
-| Double Jump | Epic | I | two white up-chevrons over a breeze puff |
+| Double Jump | Epic | — (Ranks above XX show XX) | two white up-chevrons over a breeze puff |
 | Growth | Common | 150 (Ranks above XX show XX, gold at 150) | grey player, big green arrow up |
 | Shrink | Common | IX | grey player (same as Growth), big red arrow down |
 | Sweep | Epic | IV | iron blade arc over three wheat stalks |

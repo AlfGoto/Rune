@@ -1,6 +1,6 @@
 # Agility: design (grilling with Alfred, 2026-11-29, continued 2026-12-22)
 
-**Status: design done, build started** (map #952). Built: **Ground Slam** (see "Ground Slam, as built") and **Ice Skater** (see "Ice Skater, as built"). The Job itself is not built yet. Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
+**Status: design done, build started** (map #952). Built: **Double Jump Ranks** (#969), **Ground Slam** (see "Ground Slam, as built"), **Ice Skater** (see "Ice Skater, as built") and the **Elytra Rune** (see "Elytra, as built"). The Job itself is not built yet (only its locked card in the Codex Jobs page and its planned wiki page exist). Terms are in `../../CONTEXT.md`. Every number lives in config and is tuned by playtests. "Small decision" = picked by Claude, can be tuned.
 
 **Agility** (FR: **Parcours**): the Job for moving around the world.
 _Avoid_: Parkour, Travel, Traversal
@@ -33,7 +33,7 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 | Wall Climb | chestplate | Epic | forward against a wall, in the air | Climbs the wall for a short time | climb time |
 | Take-off | chestplate | Common | Space in the air when no jump is left, with wings | Launches the player up with the wings open; no cooldown | height |
 | Dive Bomb | helmet | Epic | none, hit the ground fast while gliding | Explosion that hurts mobs; no damage to the player, no broken blocks | damage, radius |
-| Elytra | chestplate | Legendary | Space in the air, like vanilla | The chestplate becomes wings and keeps its armor | no Rank |
+| Elytra (**built**) | chestplate | Legendary | Space in the air, like vanilla | The chestplate becomes wings and keeps its armor | no Rank |
 
 - **Dash, one Rune for three modes:** on foot, double-tap forward, back, left or right to dash in that direction (Alfred); while gliding, a boost like a firework rocket, faster and faster with the Rank (Alfred); in a boat, a turbo, faster with the Rank too.
 - Small decisions: no dash while sneaking. Double-tapping forward also starts a vanilla sprint, so that sprint starts with a dash; the sprint key alone never dashes.
@@ -49,7 +49,7 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 - Gliding wears the chestplate like a vanilla elytra (Unbreaking helps). A Broken chestplate stops gliding (small decision).
 - The wings only show while gliding; on the ground the chestplate keeps its look (small decision).
 - Every Rune has its own particles and sound (small decisions, picked when built).
-- **Double Jump: +1 jump per Rank, no Max Rank**, still Epic (Alfred; it is built today with Max Rank 1).
+- **Double Jump: +1 jump per Rank, no Max Rank**, still Epic (Alfred; **built**, #969). One press of Space in the air = one jump.
 - **Already built, now Agility Runes:** Swiftness, Double Jump (Alfred). Small decision: also Feather Falling, Soul Speed, Depth Strider, Swift Sneak and Frost Walker, so Agility Caches lean towards them.
 - To prototype first: Wall Climb, and Dash in a boat or on a mount (the player's game computes the movement, so they can feel jerky).
 
@@ -93,6 +93,13 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 - A rider gets nothing: the mount part is its own ticket.
 - No Job until the Agility Job is registered (like Swiftness).
 - Look: a puff of snow and a high glass step at the start, then a little snow and a quiet scrape while on the ground.
+
+### Elytra, as built (small decisions, #970)
+- Numbers: `config/runes.yml`. It has **no Job until the Agility Job exists**, like Ground Slam.
+- The chestplate gets the vanilla `glider` component, written at every redraw. The game does the rest.
+- **As a vanilla elytra, the wings stop at 1 durability left**, so gliding alone never makes the chestplate Broken.
+- **No visible wings for now**: vanilla ones would need a second worn texture per chestplate and would show on the ground too. They come with "push the Icarus and wings textures".
+- With Double Jump, the wings open once no jump is left.
 
 ## Gear
 - No tool.

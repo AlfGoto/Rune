@@ -24,17 +24,27 @@ import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout.Result;
 import com.alfgoto.rune.storage.PlayerStorage;
 import com.alfgoto.rune.text.Rarity;
+import java.util.ArrayList;
 import java.util.List;
 import org.bukkit.GameMode;
+import org.bukkit.Input;
+import org.bukkit.Location;
+import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
-import org.bukkit.event.player.PlayerToggleFlightEvent;
+import org.bukkit.event.entity.EntityToggleGlideEvent;
+import org.bukkit.event.player.PlayerInputEvent;
+import org.bukkit.event.player.PlayerKickEvent;
+import org.bukkit.generator.BlockPopulator;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.util.BoundingBox;
+import org.bukkit.util.Vector;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.world.WorldMock;
 
 /** The one-copy-per-Loadout rule and the general Player Runes (docs/player-runes.md). */
 class PlayerRunesTest {
@@ -53,7 +63,35 @@ class PlayerRunesTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        // The player joins before the plugin loads: MockBukkit has no getVirtualHost for the pack join listener.
+        // MockBukkit SKIPS a test on what it lacks: the player joins before the plugin loads (no getVirtualHost for
+        // the pack join listener), in a world that has populators (Custom ores).
+        server.addWorld(new WorldMock() {
+            private final List<BlockPopulator> populators = new ArrayList<>();
+
+            @Override
+            public List<BlockPopulator> getPopulators() {
+                return populators;
+            }
+
+            // Not in MockBukkit: full blocks only (Double Jump looks under the feet).
+            @Override
+            public boolean hasCollisionsIn(BoundingBox box) {
+                for (int x = floor(box.getMinX()); x <= floor(box.getMaxX()); x++) {
+                    for (int y = floor(box.getMinY()); y <= floor(box.getMaxY() - 1e-7); y++) {
+                        for (int z = floor(box.getMinZ()); z <= floor(box.getMaxZ()); z++) {
+                            if (getBlockAt(x, y, z).getType().isSolid()) {
+                                return true;
+                            }
+                        }
+                    }
+                }
+                return false;
+            }
+
+            private int floor(double value) {
+                return (int) Math.floor(value);
+            }
+        });
         player = server.addPlayer();
         plugin = MockBukkit.load(RunePlugin.class);
         items = plugin.context().get(ItemRegistry.class);
@@ -106,13 +144,11 @@ class PlayerRunesTest {
 
     @Test
     void theToolLoadoutRefusesASecondCopyButTakesVariants() {
-        ItemStack pick = items.create(
-                items.register(RuneItem.tool("pr_pick", Rarity.LEGENDARY, ToolKind.PICKAXE, "test_rune", ToolSpec.DEFAULT)),
-                1);
-        assertEquals(Result.INSTALLED, toolLoadout.install(pick, rune("fire_protection"), 1));
-        assertEquals(Result.ALREADY_INSTALLED, toolLoadout.install(pick, rune("fire_protection"), 2));
-        assertEquals(Result.INSTALLED, toolLoadout.install(pick, rune("blast_protection"), 1));
-        assertEquals(2, toolLoadout.installed(pick).size());
+        ItemStack chestplate = armor(ArmorKind.CHESTPLATE);
+        assertEquals(Result.INSTALLED, toolLoadout.install(chestplate, rune("fire_protection"), 1));
+        assertEquals(Result.ALREADY_INSTALLED, toolLoadout.install(chestplate, rune("fire_protection"), 2));
+        assertEquals(Result.INSTALLED, toolLoadout.install(chestplate, rune("blast_protection"), 1));
+        assertEquals(2, toolLoadout.installed(chestplate).size());
     }
 
     @Test
@@ -170,7 +206,8 @@ class PlayerRunesTest {
         assertEquals(25, rune("swiftness").effect().valueAt(5));
         assertEquals(Rarity.EPIC, rune("double_jump").rarity());
         assertEquals(1, rune("double_jump").effect().valueAt(1));
-        assertEquals(1, rune("double_jump").maxRank().getAsInt());
+        assertEquals(3, rune("double_jump").effect().valueAt(3));
+        assertTrue(rune("double_jump").maxRank().isEmpty());
         assertTrue(rune("double_jump").job().isEmpty()); // general: in the Rune Cache pool
         assertFalse(rune("vitality").isTest());
     }
@@ -367,34 +404,155 @@ class PlayerRunesTest {
     // --- Double Jump ---
 
     private DoubleJump doubleJump() {
-        return new DoubleJump(plugin, effects, 0.5, 0.15);
+        return new DoubleJump(effects, 0.5, 0.15);
+    }
+
+    private record Keys(boolean isJump) implements Input {
+        @Override
+        public boolean isForward() {
+            return false;
+        }
+
+        @Override
+        public boolean isBackward() {
+            return false;
+        }
+
+        @Override
+        public boolean isLeft() {
+            return false;
+        }
+
+        @Override
+        public boolean isRight() {
+            return false;
+        }
+
+        @Override
+        public boolean isSneak() {
+            return false;
+        }
+
+        @Override
+        public boolean isSprint() {
+            return false;
+        }
+    }
+
+    /** Presses then releases jump in the air; true if the player was pushed up. */
+    private boolean press(DoubleJump jump) {
+        player.setVelocity(new Vector(0, -0.5, 0));
+        jump.onInput(new PlayerInputEvent(player, new Keys(true)));
+        jump.onInput(new PlayerInputEvent(player, new Keys(false)));
+        return player.getVelocity().getY() == 0.5;
     }
 
     @Test
-    void doubleJumpGivesOneJumpInTheAirAndLandingResetsIt() {
-        installOk("double_jump", 1);
+    void rankNGivesNJumpsAndLandingResetsThem() {
         player.setGameMode(GameMode.SURVIVAL);
+        player.getLocation().getBlock().getRelative(0, -1, 0).setType(Material.STONE);
+        for (int rank = 1; rank <= 3; rank++) {
+            installOk("double_jump", rank);
+            DoubleJump jump = doubleJump();
+            player.setFallDistance(5);
+            for (int i = 0; i < rank; i++) {
+                assertTrue(press(jump), "Rank " + rank + ", jump " + (i + 1));
+            }
+            assertEquals(0, player.getFallDistance());
+            assertFalse(press(jump), "Rank " + rank + " has no jump left");
+            assertFalse(player.getAllowFlight());
+
+            // Landing (after the short delay) gives the jumps back.
+            player.setTicksLived(player.getTicksLived() + 20);
+            jump.tick(player, true);
+            assertTrue(press(jump));
+            playerLoadout.uninstall(player.getUniqueId(), 1);
+        }
+    }
+
+    @Test
+    void sayingOnGroundInTheAirGivesNoJumpBack() {
+        player.setGameMode(GameMode.SURVIVAL);
+        installOk("double_jump", 1);
         DoubleJump jump = doubleJump();
+        Location ground = player.getLocation().toBlockLocation().add(0.5, 0, 0.5);
+        ground.getBlock().getRelative(0, -1, 0).setType(Material.STONE);
+        assertTrue(press(jump));
 
-        jump.tick(player, true);
-        assertTrue(player.getAllowFlight()); // a jump is left
-
-        player.setFallDistance(5);
-        PlayerToggleFlightEvent first = new PlayerToggleFlightEvent(player, true);
-        jump.onToggleFlight(first);
-        assertTrue(first.isCancelled());
-        assertEquals(0.5, player.getVelocity().getY(), 1e-9);
-        assertEquals(0, player.getFallDistance());
-        assertFalse(player.getAllowFlight()); // no jump left
-
-        // In the air: no second jump.
-        jump.tick(player, false);
-        assertFalse(player.getAllowFlight());
-
-        // Landing (after the short delay) gives the jump back.
+        // A hacked client: "on ground" high in the air.
+        player.teleport(ground.clone().add(0, 30, 0));
         player.setTicksLived(player.getTicksLived() + 20);
         jump.tick(player, true);
-        assertTrue(player.getAllowFlight());
+        assertFalse(press(jump));
+
+        player.teleport(ground);
+        jump.tick(player, true);
+        assertTrue(press(jump));
+    }
+
+    @Test
+    void aPressThatStartsOnTheGroundMustBeReleasedBeforeAnAirJump() {
+        player.setGameMode(GameMode.SURVIVAL);
+        installOk("double_jump", 1);
+        DoubleJump jump = doubleJump();
+        player.setOnGround(true);
+        jump.onInput(new PlayerInputEvent(player, new Keys(true))); // the normal jump
+        player.setOnGround(false);
+        player.setVelocity(new Vector(0, -0.5, 0));
+        jump.onInput(new PlayerInputEvent(player, new Keys(true))); // still held, now in the air
+        assertEquals(-0.5, player.getVelocity().getY(), 1e-9);
+
+        jump.onInput(new PlayerInputEvent(player, new Keys(false)));
+        assertTrue(press(jump));
+    }
+
+    @Test
+    void aHeldJumpKeyIsOneJump() {
+        player.setGameMode(GameMode.SURVIVAL);
+        installOk("double_jump", 2);
+        DoubleJump jump = doubleJump();
+        jump.onInput(new PlayerInputEvent(player, new Keys(true)));
+        player.setVelocity(new Vector(0, -0.5, 0));
+        jump.onInput(new PlayerInputEvent(player, new Keys(true))); // another key changes, jump still held
+        assertEquals(-0.5, player.getVelocity().getY(), 1e-9);
+    }
+
+    @Test
+    void theWingsOpenOnlyWhenNoJumpIsLeft() {
+        player.setGameMode(GameMode.SURVIVAL);
+        installOk("double_jump", 1);
+        DoubleJump jump = doubleJump();
+
+        EntityToggleGlideEvent early = new EntityToggleGlideEvent(player, true);
+        jump.onGlide(early);
+        assertTrue(early.isCancelled());
+
+        assertTrue(press(jump));
+        player.setTicksLived(player.getTicksLived() + 5);
+        EntityToggleGlideEvent late = new EntityToggleGlideEvent(player, true);
+        jump.onGlide(late);
+        assertFalse(late.isCancelled());
+    }
+
+    @Test
+    void theFlyingKickIsCancelledOnlyRightAfterAJump() {
+        player.setGameMode(GameMode.SURVIVAL);
+        installOk("double_jump", 1);
+        DoubleJump jump = doubleJump();
+        assertFalse(flyingKickCancelled(jump), "no jump used");
+
+        assertTrue(press(jump));
+        player.setTicksLived(player.getTicksLived() + 20);
+        assertTrue(flyingKickCancelled(jump));
+        player.setTicksLived(player.getTicksLived() + 1);
+        assertFalse(flyingKickCancelled(jump), "floating long after the jump");
+    }
+
+    private boolean flyingKickCancelled(DoubleJump jump) {
+        PlayerKickEvent event = new PlayerKickEvent(player, net.kyori.adventure.text.Component.empty(),
+                net.kyori.adventure.text.Component.empty(), PlayerKickEvent.Cause.FLYING_PLAYER);
+        jump.onKick(event);
+        return event.isCancelled();
     }
 
     @Test
@@ -408,43 +566,18 @@ class PlayerRunesTest {
         DoubleJump jump = doubleJump();
 
         player.setGameMode(GameMode.CREATIVE);
-        player.setAllowFlight(true);
-        jump.tick(player, true);
-        PlayerToggleFlightEvent event = new PlayerToggleFlightEvent(player, true);
-        jump.onToggleFlight(event);
-        assertFalse(event.isCancelled());
-        assertTrue(player.getAllowFlight());
+        assertFalse(press(jump));
 
         // A Survival player who can already fly for another reason is left alone.
         player.setGameMode(GameMode.SURVIVAL);
         player.setAllowFlight(true);
-        jump.tick(player, true);
-        PlayerToggleFlightEvent other = new PlayerToggleFlightEvent(player, true);
-        jump.onToggleFlight(other);
-        assertFalse(other.isCancelled());
+        assertFalse(press(jump));
         assertTrue(player.getAllowFlight());
     }
 
     @Test
-    void doubleJumpLeavesAFlyingPlayerAlone() {
-        installOk("double_jump", 1);
+    void withoutTheRuneThereIsNoJump() {
         player.setGameMode(GameMode.SURVIVAL);
-        DoubleJump jump = doubleJump();
-        jump.tick(player, true);
-        assertTrue(player.getAllowFlight());
-        // Another flight (the Flying Sword Rune) is running: Double Jump must not switch it off.
-        player.setFlying(true);
-        jump.tick(player, false);
-        jump.tick(player, true);
-        assertTrue(player.getAllowFlight());
-        assertTrue(player.isFlying());
-    }
-
-    @Test
-    void withoutTheRuneThereIsNoFlight() {
-        player.setGameMode(GameMode.SURVIVAL);
-        DoubleJump jump = doubleJump();
-        jump.tick(player, true);
-        assertFalse(player.getAllowFlight());
+        assertFalse(press(doubleJump()));
     }
 }
