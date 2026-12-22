@@ -243,7 +243,7 @@ All textures of the Excavation Job, same rules as Mining and Woodcutting. Genera
 - **Job icons**: `` Excavation = iron shovel (blade upper right), `` Agility = iron boot with a feather (8×8, same ramp as the pickaxe and axe). Agility also has a locked menu icon (`menu_locked_agility`).
 
 ## Fishing (2026-12-22, design tickets #940–#943)
-All textures of the Fishing Job, from the Design canvas https://claude.ai/artifact/2Db5HJzTN3QNvFsXEUAAaR (validated by Alfred). `export_all.py fishing` rebuilds only them. No item or Rune uses them yet: the ids below are the ids to use.
+All textures of the Fishing Job, from the Design canvas https://claude.ai/artifact/2Db5HJzTN3QNvFsXEUAAaR (validated by Alfred). `export_all.py fishing` rebuilds only them. The ids below are the ids to use. No item or Rune uses them yet, except `test_fishing_rod` (look of `reed_rod`).
 
 | What | Ids | Generator | Model |
 |---|---|---|---|

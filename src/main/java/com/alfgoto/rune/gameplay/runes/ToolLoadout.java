@@ -103,6 +103,7 @@ public final class ToolLoadout {
             case HOE -> Set.of(Fit.HOE);
             case SWORD, DAGGER -> Set.of(Fit.SWORD_LIKE);
             case BOW, CROSSBOW, WAND -> Set.of(Fit.BOW_LIKE);
+            case FISHING_ROD -> Set.of(Fit.FISHING_ROD);
         };
     }
 
