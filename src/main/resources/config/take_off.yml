@@ -1,0 +1,7 @@
+runes:
+  # Take-off (chestplate, Common, no Max Rank, docs/jobs/agility.md): opening the wings launches the player up.
+  # Height in blocks = base + per-rank x (Rank - 1). speed = fastest climb, in blocks per tick.
+  take_off:
+    base: 10
+    per-rank: 5
+    speed: 1.5

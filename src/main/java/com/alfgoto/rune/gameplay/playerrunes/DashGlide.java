@@ -26,6 +26,8 @@ import org.bukkit.inventory.ItemStack;
  * <p>The boost is a plain rocket with no firework effect (so no damage), from {@link Player#fireworkBoost}. A
  * stronger boost also sets the velocity along the look, on every tick the rocket lives ({@link #tick}).
  *
+ * <p>No boost during a launch ({@link Launches}).
+ *
  * <p>The client sends "open the wings" before the key press that did it, so that press already looks like a
  * gliding one: a press right after the wings open does nothing.
  */
@@ -40,14 +42,17 @@ public final class DashGlide implements Listener {
     private final ActiveEffects effects;
     private final CooldownService cooldowns;
     private final DashRune.Settings settings;
+    private final Launches launches;
     /** When the wings of a player last opened, in ticks lived. */
     private final Map<UUID, Integer> openedAt = new HashMap<>();
     private final Map<UUID, Boost> boosts = new HashMap<>();
 
-    public DashGlide(ActiveEffects effects, CooldownService cooldowns, DashRune.Settings settings) {
+    public DashGlide(
+            ActiveEffects effects, CooldownService cooldowns, DashRune.Settings settings, Launches launches) {
         this.effects = effects;
         this.cooldowns = cooldowns;
         this.settings = settings;
+        this.launches = launches;
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -61,7 +66,8 @@ public final class DashGlide implements Listener {
     public void onJump(JumpPressEvent event) {
         Player player = event.player();
         // No Dash while sneaking, as on foot.
-        if (event.where() != JumpPressEvent.Where.GLIDING || event.sneakSeconds() > 0 || justOpened(player)) {
+        if (event.where() != JumpPressEvent.Where.GLIDING || event.sneakSeconds() > 0 || justOpened(player)
+                || launches.climbing(player)) {
             return;
         }
         List<Stacking.Source> sources = effects.sources(player);

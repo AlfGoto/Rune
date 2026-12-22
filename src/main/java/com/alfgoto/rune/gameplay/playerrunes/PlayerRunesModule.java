@@ -33,6 +33,7 @@ public final class PlayerRunesModule implements RuneModule {
     public void enable(RuneContext ctx) {
         ActiveEffects active = ctx.get(ActiveEffects.class);
         Heartbeat heartbeat = ctx.get(Heartbeat.class);
+        ctx.provide(Launches.class, new Launches());
 
         attributes = new AttributeRunes(ctx.plugin(), active);
         ctx.listen(attributes);
