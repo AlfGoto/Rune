@@ -30,6 +30,11 @@ public final class BiteSpeed {
         speeds.add(speed);
     }
 
+    /** Drops the line of a player who left: {@link #beat} will not run for them again. */
+    void forget(UUID player) {
+        lines.remove(player);
+    }
+
     /** One tick of this player's line, if they have one out. */
     void beat(Player player) {
         FishHook hook = player.getFishHook();
