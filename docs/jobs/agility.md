@@ -15,6 +15,7 @@ _Avoid_: Parkour, Travel, Traversal
   - Not built yet: on a mount (#973), leaning Agility Rune Caches (#959).
 - **Ground Slam** (`ground_slam`, #964): see "Ground Slam, as built".
 - **Double Jump Ranks** (`double_jump`, #969): +1 jump per Rank (see "Scaling").
+- **Elytra Rune** (`elytra`, #970): see "Elytra, as built".
 
 ## XP (Alfred, 2026-11-29)
 - **What counts:** walking, sprinting, jumping, climbing, swimming, boats, elytra gliding (rockets included), mounts (horse, camel, strider...). Taming and breeding stay with Ranching. Minecarts never count.
@@ -44,7 +45,7 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 | Wall Climb | chestplate | Epic | forward against a wall, in the air | Climbs the wall for a short time | climb time |
 | Take-off | chestplate | Common | Space in the air when no jump is left, with wings | Launches the player up with the wings open; no cooldown | height |
 | Dive Bomb | helmet | Epic | none, hit the ground fast while gliding | Explosion that hurts mobs; no damage to the player, no broken blocks | damage, radius |
-| Elytra | chestplate | Legendary | Space in the air, like vanilla | The chestplate becomes wings and keeps its armor | no Rank |
+| Elytra (**built**) | chestplate | Legendary | Space in the air, like vanilla | The chestplate becomes wings and keeps its armor | no Rank |
 
 - **Dash, one Rune for three modes:** on foot, double-tap forward, back, left or right to dash in that direction (Alfred); while gliding, a boost like a firework rocket, faster and faster with the Rank (Alfred); in a boat, a turbo, faster with the Rank too.
 - Small decisions: no dash while sneaking. Double-tapping forward also starts a vanilla sprint, so that sprint starts with a dash; the sprint key alone never dashes.
@@ -96,6 +97,13 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 - **No impact** (and nothing else happens) if the player lands in water or lava, grabs a ladder, opens wings, flies, teleports, or stops going down for 1 s (slime bounce).
 - Look: a dive sound and trail, then rings of cracked ground out to the radius. The sound and debris grow with the height, up to 40 blocks.
 - The impact is `Impact.strike` (`gameplay.impact`), for Dive Bomb.
+
+### Elytra, as built (small decisions, #970)
+- Numbers: `config/runes.yml`. It has **no Job until the Agility Job exists**, like Ground Slam.
+- The chestplate gets the vanilla `glider` component, written at every redraw. The game does the rest.
+- **As a vanilla elytra, the wings stop at 1 durability left**, so gliding alone never makes the chestplate Broken.
+- **No visible wings for now**: vanilla ones would need a second worn texture per chestplate and would show on the ground too. They come with "push the Icarus and wings textures".
+- With Double Jump, the wings open once no jump is left.
 
 ## Gear
 - No tool.
