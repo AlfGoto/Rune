@@ -46,6 +46,10 @@ public final class GearExporter implements WikiExporter {
     /** Legendary Quest rewards live in the structure-loot tables {@code rune:quests/<job>} (QuestTracker.relicTable). */
     private static final String QUEST_TABLE_PREFIX = "rune:quests/";
     private static final Pattern PLACEHOLDER = Pattern.compile("\\{([a-z][a-z0-9_]*)}");
+    /** The Trident has no recipe and no loot table: it replaces the vanilla trident, and its kills are Combat. */
+    private static final String TRIDENT_JOB = "combat";
+    private static final String TRIDENT_NOTE = "It cannot be crafted. Every trident you get is this one: "
+            + "from Drowned, chests, vaults and trial spawners.";
 
     @Override
     public String name() {
@@ -104,6 +108,10 @@ public final class GearExporter implements WikiExporter {
             return items.find(id).map(i -> i.tool() != null || i.armor() != null).orElse(false);
         }
 
+        private boolean isTrident(RuneItem item) {
+            return items.toolStats(item).map(stats -> stats.kind() == ToolKind.TRIDENT).orElse(false);
+        }
+
         private String name(RuneItem item) {
             return context.text(item.translationKey(), item.fallbackName());
         }
@@ -137,7 +145,7 @@ public final class GearExporter implements WikiExporter {
                 case PICKAXE -> "ores mined";
                 case HOE -> "crops harvested";
                 case SHOVEL -> "natural blocks dug";
-                case SWORD, DAGGER, BOW, CROSSBOW, WAND -> "kills";
+                case SWORD, DAGGER, TRIDENT, BOW, CROSSBOW, WAND -> "kills";
                 case FISHING_ROD -> "catches";
                 default -> "logs cut";
             };
@@ -177,7 +185,8 @@ public final class GearExporter implements WikiExporter {
             Optional<String> job = recipe != null
                     ? Optional.of(recipe.job().id())
                     : found.stream().map(StructureLootConfig.Entry::job).findFirst()
-                            .or(() -> fished(item.id()).map(relic -> relic.job().id()));
+                            .or(() -> fished(item.id()).map(relic -> relic.job().id()))
+                            .or(() -> isTrident(item) ? Optional.of(TRIDENT_JOB) : Optional.empty());
             job.ifPresent(j -> json.addProperty("job", j));
 
             List<String> upgradesFrom = new ArrayList<>();
@@ -193,7 +202,8 @@ public final class GearExporter implements WikiExporter {
             boolean consumesRelic = upgradesFrom.stream().anyMatch(id -> recipes.get(id) == null);
             String category;
             if (recipe == null) {
-                category = "relic";
+                // A Relic is always Legendary; any other found-only piece (the Trident) is a standard one.
+                category = item.rarity() == Rarity.LEGENDARY ? "relic" : "standard";
             } else if (consumesRelic) {
                 category = "fused_relic";
             } else if (item.rarity() == Rarity.LEGENDARY) {
@@ -360,6 +370,9 @@ public final class GearExporter implements WikiExporter {
                 // A Relic: found only, in the loot tables of config.yml (structure-loot).
                 json.addProperty("type", "found");
                 json.add("sources", relicSources(item.id(), relicSources));
+                if (isTrident(item)) {
+                    json.addProperty("note", TRIDENT_NOTE);
+                }
             } else if (recipe.blueprint()) {
                 json.addProperty("type", "blueprint");
                 json.addProperty("blueprint", recipe.id());

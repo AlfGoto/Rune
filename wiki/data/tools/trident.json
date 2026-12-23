@@ -1,13 +1,14 @@
 {
   "capacity": 10,
-  "category": "relic",
+  "category": "standard",
   "durability": 1561,
   "harvestTier": "diamond",
   "id": "trident",
+  "job": "combat",
   "kind": "tool",
   "mastery": {
     "actionsPerCapacity": 300,
-    "counts": "logs cut",
+    "counts": "kills",
     "enabled": true,
     "maxBonus": 7
   },
@@ -22,6 +23,7 @@
     "name": "Trident"
   },
   "unlock": {
+    "note": "It cannot be crafted. Every trident you get is this one: from Drowned, chests, vaults and trial spawners.",
     "sources": [],
     "type": "found"
   },

@@ -30,3 +30,4 @@ Decisions taken while building (issue #1024). The Combat & Archery design is in 
 - **Old vanilla tridents** already owned by players stay as they are. A vanilla trident gets no Rune effect.
 - **Creative:** a thrown trident is never given back (the item never left the inventory).
 - **Look:** the item uses the vanilla model (`minecraft:trident`), nothing in the resource pack.
+- **Wiki:** listed under Combat. It is not a Relic (not Legendary): the page says it replaces every trident. No sprite, as the pack has no trident texture.

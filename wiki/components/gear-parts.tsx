@@ -147,6 +147,9 @@ export function HowToGet({ unlock, category }: { unlock: Unlock; category?: stri
       </div>
     );
   }
+  if (unlock.note) {
+    return <p className="mt-4 text-sm">{unlock.note}</p>;
+  }
   return (
     <div className="mt-4 text-sm">
       <p>
