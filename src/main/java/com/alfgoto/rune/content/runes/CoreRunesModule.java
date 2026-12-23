@@ -60,22 +60,24 @@ public final class CoreRunesModule implements RuneModule {
         Set<Fit> diggers = Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL);
         Set<Fit> diggersAndHoes = Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL, Fit.HOE);
         rune(ctx, "fortune", Rarity.UNCOMMON, diggersAndHoes);
-        rune(ctx, "smelt", Rarity.RARE, diggersAndHoes);
+        // Smelt and Magnet also work on mob loot (gameplay.combat.KillLootListener).
+        Set<Fit> toolsAndWeapons =
+                Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL, Fit.HOE, Fit.SWORD_LIKE, Fit.BOW_LIKE);
+        rune(ctx, "smelt", Rarity.RARE, toolsAndWeapons);
         rune(ctx, "silk_touch", Rarity.EPIC, diggers);
 
         // Tool Runes (docs/jobs/mining.md): Unbreaking is done by gameplay.durability, Magnet by gameplay.drops and
         // Cache Hunter by gameplay.caches. Each only names its value here.
         // Unbreaking fits everything that wears: every tool, weapon, rod and armor piece.
         rune(ctx, "unbreaking", Rarity.UNCOMMON, Fit.GEAR);
-        // Wanted on every tool: Capacity Cost 1.
+        // Wanted on every tool and weapon: Capacity Cost 1.
         RuneSpec.configured(ctx, "magnet")
                 .rarity(Rarity.UNCOMMON)
-                .fits(diggersAndHoes)
+                .fits(toolsAndWeapons)
                 .capacityCost(1)
                 .register();
         // A kill gives Caches too, a catch never does: weapons yes, rods no.
-        rune(ctx, "cache_hunter", Rarity.RARE,
-                Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL, Fit.HOE, Fit.SWORD_LIKE, Fit.BOW_LIKE));
+        rune(ctx, "cache_hunter", Rarity.RARE, toolsAndWeapons);
 
         // Recharge (D5): a Player Rune. It shortens the cooldown of every Active Rune on every tool and of every
         // click Trait (gameplay.runes.CooldownService reads it from the player). Its effect id is

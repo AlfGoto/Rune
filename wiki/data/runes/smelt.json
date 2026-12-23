@@ -3,7 +3,9 @@
     "pickaxe",
     "axe",
     "shovel",
-    "hoe"
+    "hoe",
+    "sword_like",
+    "bow_like"
   ],
   "id": "smelt",
   "jobs": [],
@@ -13,13 +15,13 @@
   "ranks": [
     {
       "capacityCost": 3,
-      "description": "50% chance to smelt what you mine",
+      "description": "50% chance to smelt or cook your drops",
       "rank": 1,
       "value": 50
     },
     {
       "capacityCost": 4,
-      "description": "100% chance to smelt what you mine",
+      "description": "100% chance to smelt or cook your drops",
       "rank": 2,
       "value": 100
     }

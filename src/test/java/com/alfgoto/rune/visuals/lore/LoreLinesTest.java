@@ -141,7 +141,9 @@ class LoreLinesTest {
         assertEquals(2, fortune.count());
         assertEquals(List.of("%1$s%% chance of", "one extra drop"), fortune.parts().get("en_us"));
         LoreLines.Wrapped smelt = LoreLines.find("rune.item.smelt.desc").orElseThrow();
-        assertEquals(List.of("%1$s%% chance to", "smelt what you mine"), smelt.parts().get("en_us"));
+        assertEquals(2, smelt.count());
+        assertEquals(
+                "%1$s%% chance to smelt or cook your drops", String.join(" ", smelt.parts().get("en_us")));
     }
 
     @Test

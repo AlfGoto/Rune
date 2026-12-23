@@ -9,7 +9,6 @@ import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.jobs.RepeatGuard;
 import java.util.Optional;
-import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -19,20 +18,15 @@ import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
-import org.bukkit.entity.AbstractArrow;
-import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
-import org.bukkit.entity.Firework;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Slime;
-import org.bukkit.entity.Trident;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.CreatureSpawnEvent;
-import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
@@ -51,22 +45,13 @@ public final class KillXpListener implements Listener {
 
     public static final String ARCHERY = "archery";
 
-    /** The damage types of Runes that hurt by themselves, never of a weapon: Zap and Allay Guardian, crashes, Thorns. */
-    private static final Set<DamageType> RUNE_HITS =
-            Set.of(DamageType.LIGHTNING_BOLT, DamageType.EXPLOSION, DamageType.THORNS);
-
     private final KillXpSettings settings;
     private final RepeatGuard guard;
     private final ToDoubleFunction<Location> dangerAt;
-    private final Predicate<ItemStack> swordLike;
+    private final KillWeapon weapons;
     private final JobRegistry jobs;
     private final JobProgress progress;
     private final NamespacedKey spawnerKey;
-    private final Supplier<ItemStack> copyWeapon;
-    private final Supplier<ItemStack> woundWeapon;
-    private final Function<Entity, ItemStack> shotWeapon;
-    private final Function<LivingEntity, ItemStack> fireWeapon;
-    private final Predicate<ItemStack> bowLike;
 
     public KillXpListener(
             Plugin plugin,
@@ -128,15 +113,22 @@ public final class KillXpListener implements Listener {
             Function<Entity, ItemStack> shotWeapon,
             Function<LivingEntity, ItemStack> fireWeapon,
             Predicate<ItemStack> bowLike) {
-        this.bowLike = bowLike;
-        this.fireWeapon = fireWeapon;
-        this.shotWeapon = shotWeapon;
-        this.copyWeapon = copyWeapon;
-        this.woundWeapon = woundWeapon;
+        this(plugin, settings, dangerAt,
+                new KillWeapon(swordLike, bowLike, copyWeapon, woundWeapon, shotWeapon, fireWeapon), jobs, progress);
+    }
+
+    /** {@code weapons} tells which weapon made a kill. */
+    public KillXpListener(
+            Plugin plugin,
+            KillXpSettings settings,
+            ToDoubleFunction<Location> dangerAt,
+            KillWeapon weapons,
+            JobRegistry jobs,
+            JobProgress progress) {
+        this.weapons = weapons;
         this.settings = settings;
         this.guard = new RepeatGuard(settings.repeatRules());
         this.dangerAt = dangerAt;
-        this.swordLike = swordLike;
         this.jobs = jobs;
         this.progress = progress;
         this.spawnerKey = new NamespacedKey(plugin, "from_spawner");
@@ -160,39 +152,11 @@ public final class KillXpListener implements Listener {
         if (mob instanceof Slime slime && slime.getSize() < settings.slimeMinSize()) {
             return;
         }
-        // A fire or a Wither wound counts for the weapon that made it, not the item in hand.
-        ItemStack lingering = fireWeapon.apply(mob);
-        EntityDamageByEntityEvent hit =
-                mob.getLastDamageCause() instanceof EntityDamageByEntityEvent byEntity ? byEntity : null;
-        ItemStack wound = woundWeapon.get();
-        if (lingering == null && wound != null && hit != null && hit.getDamager().equals(killer)) {
-            lingering = wound;
-        }
-        ItemStack held = killer.getInventory().getItemInMainHand();
-        Optional<ItemStack> weapon;
-        boolean arrow;
-        if (lingering != null && !lingering.getType().isAir()) {
-            weapon = Optional.of(lingering);
-            arrow = !swordLike.test(lingering);
-        } else if (hit != null) {
-            weapon = weaponOf(hit, killer, held);
-            // A laser shot (wand or Laser Rune) is an arrow-type hit caused by the player: it counts for Archery.
-            // A thrown trident is an arrow to the server, but a Combat weapon.
-            arrow = (hit.getDamager() instanceof AbstractArrow && !(hit.getDamager() instanceof Trident))
-                    || hit.getDamager() instanceof Firework
-                    || isLaser(hit, killer);
-            if (weapon.isEmpty() && isRuneHit(hit, killer)) {
-                // Zap, Allay Guardian, Ground Slam, Dive Bomb, Thorns: the held weapon decides the Job, else Combat.
-                weapon = Optional.of(held);
-                arrow = bowLike.test(held);
-            }
-        } else {
+        KillWeapon.Kill kill = weapons.of(mob, killer).orElse(null);
+        if (kill == null) {
             return;
         }
-        if (weapon.isEmpty()) {
-            return;
-        }
-        Optional<Job> job = jobs.registry().find(arrow ? ARCHERY : COMBAT);
+        Optional<Job> job = jobs.registry().find(kill.ranged() ? ARCHERY : COMBAT);
         if (job.isEmpty()) {
             return;
         }
@@ -206,7 +170,7 @@ public final class KillXpListener implements Listener {
         progress.addJobXp(killer.getUniqueId(), job.get(), xp);
         Bukkit.getPluginManager()
                 .callEvent(JobActionEvent.kill(
-                        killer, job.get(), xp, mob.getLocation(), weapon.get(), mob.getType(),
+                        killer, job.get(), xp, mob.getLocation(), kill.weapon(), mob.getType(),
                         !fromSpawner && repeat >= 1.0,
                         KillXp.share(settings, fromSpawner, repeat)));
     }
@@ -214,58 +178,6 @@ public final class KillXpListener implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         guard.forget(event.getPlayer().getUniqueId());
-    }
-
-    /** A laser shot hits with the arrow damage type, caused and delivered by the player (`LaserShot`). */
-    private static boolean isLaser(EntityDamageByEntityEvent hit, Player killer) {
-        return hit.getDamager().equals(killer) && hit.getDamageSource().getDamageType() == DamageType.ARROW;
-    }
-
-    /** A hit of a Rune that hurts by itself, delivered by the player. */
-    private static boolean isRuneHit(EntityDamageByEntityEvent hit, Player killer) {
-        return hit.getDamager().equals(killer) && RUNE_HITS.contains(hit.getDamageSource().getDamageType());
-    }
-
-    /** The weapon of a kill, or empty when it is not a weapon kill (fists, a vanilla trident, a bare projectile). */
-    private Optional<ItemStack> weaponOf(EntityDamageByEntityEvent hit, Player killer, ItemStack held) {
-        Entity damager = hit.getDamager();
-        if (damager instanceof Trident trident) {
-            // A thrown Rune trident remembers itself; a vanilla one is no weapon.
-            return killer.equals(trident.getShooter())
-                    ? Optional.ofNullable(shotWeapon.apply(trident)).filter(swordLike)
-                    : Optional.empty();
-        }
-        if (damager instanceof AbstractArrow arrow) {
-            if (!killer.equals(arrow.getShooter())) {
-                return Optional.empty();
-            }
-            ItemStack bow = shotWeapon.apply(arrow);
-            if (bow == null) {
-                bow = arrow.getWeapon();
-            }
-            return Optional.of(bow != null ? bow : held);
-        }
-        if (damager instanceof Firework rocket) {
-            // A Rune crossbow's rocket counts for that crossbow; any other rocket is no weapon kill.
-            return killer.equals(rocket.getShooter())
-                    ? Optional.ofNullable(shotWeapon.apply(rocket))
-                    : Optional.empty();
-        }
-        if (damager.equals(killer)) {
-            // A weapon copy (Turret, Allay) comes first: its weapon counts, never the item in the hand. Its
-            // arrow-type damage (beam, Storm Bow lightning) counts even with an empty hand.
-            ItemStack copy = copyWeapon.get();
-            if (copy != null) {
-                return isLaser(hit, killer) || swordLike.test(copy) ? Optional.of(copy) : Optional.empty();
-            }
-        }
-        if (damager.equals(killer) && isLaser(hit, killer) && !held.getType().isAir()) {
-            return Optional.of(held);
-        }
-        if (damager.equals(killer) && swordLike.test(held)) {
-            return Optional.of(held);
-        }
-        return Optional.empty();
     }
 
     /** A Rune sword, dagger, axe or trident, or the vanilla wooden sword (a Rune sword is built on it). */
