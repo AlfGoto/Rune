@@ -15,10 +15,12 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.ToDoubleBiFunction;
 import java.util.function.ToDoubleFunction;
 import java.util.random.RandomGenerator;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
+import org.jspecify.annotations.Nullable;
 
 /**
  * What a catch in a Fishing Spot gives ({@code docs/jobs/fishing.md}, "Loot"). Content modules fill it.
@@ -26,6 +28,9 @@ import org.bukkit.entity.Player;
  * <p>A catch rolls twice: first the {@link Kind}, with the odds of {@code fishing.loot.kinds}, then one entry of that
  * kind. Only the entries of the spot's {@link SpotFamily} count. Luck only shifts the second roll: it brings rarer
  * entries, and never changes the share of a kind. A kind with nothing available leaves its share to the others.
+ *
+ * <p>The place of the bobber (a Golden Spot) may change the odds of the kinds ({@link #addSpotKindFactor}): fish then
+ * take or give the difference, so the total stays the same.
  */
 public final class FishingLoot {
 
@@ -54,6 +59,7 @@ public final class FishingLoot {
     private final Map<Kind, List<Listed>> entries = new EnumMap<>(Kind.class);
     private final List<ToDoubleFunction<Player>> luckBonuses = new ArrayList<>();
     private final List<ToDoubleFunction<Location>> spotLuckBonuses = new ArrayList<>();
+    private final List<ToDoubleBiFunction<Location, Kind>> spotKindFactors = new ArrayList<>();
 
     FishingLoot(LootRoller roller, Map<Kind, Double> odds) {
         this.roller = roller;
@@ -87,6 +93,14 @@ public final class FishingLoot {
         spotLuckBonuses.add(bonus);
     }
 
+    /**
+     * Multiplies the odds of a kind for the catches of a place ({@code 2} = twice as often, {@code 0} = never, {@code 1}
+     * = no change). {@link Kind#FISH} takes or gives the difference, so its own factor is not used.
+     */
+    public void addSpotKindFactor(ToDoubleBiFunction<Location, Kind> factor) {
+        spotKindFactors.add(factor);
+    }
+
     /** The luck of a catch with the bobber there: the player's own bonuses, plus those of the place. */
     public double luck(Player player, Location bobber) {
         return luck(player)
@@ -103,24 +117,66 @@ public final class FishingLoot {
         return Math.max(0, luckBonuses.stream().mapToDouble(bonus -> bonus.applyAsDouble(player)).sum());
     }
 
-    /** One catch in a spot of this family. It gives nothing: empty only when no entry at all is available. */
+    /** One catch in a spot of this family, with no place bonus. */
     public Optional<Drop> roll(UUID player, SpotFamily family, double luck, RandomGenerator random) {
+        return roll(player, family, luck, null, random);
+    }
+
+    /**
+     * One catch in a spot of this family with the bobber there. It gives nothing: empty only when no entry at all is
+     * available.
+     */
+    public Optional<Drop> roll(
+            UUID player, SpotFamily family, double luck, @Nullable Location bobber, RandomGenerator random) {
         RollContext context = RollContext.of(player, Rarity.COMMON).withLuck(luck);
-        LootTable.Builder kinds = LootTable.builder("fishing");
-        boolean empty = true;
+        Map<Kind, KindReward> rewards = new EnumMap<>(Kind.class);
         for (Kind kind : Kind.values()) {
-            double weight = odds.getOrDefault(kind, 0.0);
             List<LootTable.Entry> here = entries.getOrDefault(kind, List.of()).stream()
                     .filter(listed -> listed.families().contains(family))
                     .map(Listed::entry)
                     .toList();
-            if (weight > 0 && !here.isEmpty()) {
+            if (odds.getOrDefault(kind, 0.0) > 0 && !here.isEmpty()) {
+                KindReward reward = new KindReward(table(kind, here));
+                if (reward.available(context)) {
+                    rewards.put(kind, reward);
+                }
+            }
+        }
+        LootTable.Builder kinds = LootTable.builder("fishing");
+        boolean empty = true;
+        for (Map.Entry<Kind, Double> share : shares(rewards.keySet(), bobber).entrySet()) {
+            if (share.getValue() > 0) {
                 // Every kind is "Common" in this table, so luck never changes the share of a kind.
-                kinds.add(new KindReward(table(kind, here)), weight, Rarity.COMMON);
+                kinds.add(rewards.get(share.getKey()), share.getValue(), Rarity.COMMON);
                 empty = false;
             }
         }
         return empty ? Optional.empty() : roller.rollOne(kinds.build(), context, random);
+    }
+
+    /** The weight of each of these kinds for a catch with the bobber there. */
+    private Map<Kind, Double> shares(Set<Kind> available, @Nullable Location bobber) {
+        Map<Kind, Double> shares = new EnumMap<>(Kind.class);
+        double total = 0;
+        double others = 0;
+        for (Kind kind : available) {
+            double normal = odds.get(kind);
+            double share = normal;
+            if (bobber != null) {
+                for (ToDoubleBiFunction<Location, Kind> factor : spotKindFactors) {
+                    share *= factor.applyAsDouble(bobber, kind);
+                }
+            }
+            shares.put(kind, share);
+            total += normal;
+            if (kind != Kind.FISH) {
+                others += share;
+            }
+        }
+        if (shares.containsKey(Kind.FISH)) {
+            shares.put(Kind.FISH, Math.max(0, total - others));
+        }
+        return shares;
     }
 
     private static LootTable table(Kind kind, List<LootTable.Entry> here) {

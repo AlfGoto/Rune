@@ -24,7 +24,7 @@ public final class LavaFishingModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(HeartbeatModule.class);
+        return Set.of(HeartbeatModule.class, BiteSpeedModule.class);
     }
 
     @Override
@@ -36,6 +36,7 @@ public final class LavaFishingModule implements RuneModule {
                 player -> Stacking.total(EFFECT, effects.tool(player)) > 0,
                 (ticks, task) -> plugin.getServer().getScheduler().runTaskLater(plugin, task, ticks),
                 (player, hand) -> player.damageItemStack(hand, 1),
+                ctx.get(BiteSpeed.class)::speed,
                 RandomGenerator.getDefault());
         ctx.listen(bobbers);
         ctx.get(Heartbeat.class).every(1, (player, active) -> bobbers.beat(player));

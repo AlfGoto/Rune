@@ -17,7 +17,7 @@ Vanilla bobbers only float and bite in water. The cheapest way that looks right:
 
 1. The bobber **rides an empty item display** just above the lava surface. A passenger does not move by itself, so there is no sinking and no jitter, also on the player's screen. No resource pack, no packets.
    - **It never enters the lava block** (`fishing.lava.float-height` minus `bite-dip` stays at 1.03 or more). The player's game sets a bobber that touches lava on fire by itself, and the server cannot hide it. A riding bobber still drops 0.03 each tick before it is put back.
-2. The bite is timed by the plugin, with the bobber's own wait and lure times (so faster-bite effects work in lava too).
+2. The bite is timed by the plugin, with the bobber's own wait and lure times (so faster-bite effects work in lava too). A `BiteSpeed` (Golden Spot) speeds up this countdown, not the catch window.
 3. The plugin fires the vanilla fishing events (lured, bite, missed, caught). The spot rule, loot, XP and Quests need nothing special.
 
 - A bite: the bobber dips, with a splash and a lava pop. It can be caught for 1 to 2 s, like in vanilla.

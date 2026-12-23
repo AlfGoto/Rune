@@ -2,6 +2,7 @@ package com.alfgoto.rune.gameplay.fishing;
 
 import java.util.Arrays;
 import java.util.random.RandomGenerator;
+import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
@@ -34,11 +35,12 @@ final class FishingCatchListener implements Listener {
             return;
         }
         Player player = event.getPlayer();
-        double luck = loot.luck(player, event.getHook().getLocation());
-        loot.roll(player.getUniqueId(), familyOf(event), luck, random).ifPresent(drop -> {
+        Location bobber = event.getHook().getLocation();
+        double luck = loot.luck(player, bobber);
+        loot.roll(player.getUniqueId(), familyOf(event), luck, bobber, random).ifPresent(drop -> {
             item.setItemStack(drop.icon());
             player.getServer().getPluginManager()
-                    .callEvent(new FishingCatchEvent(player, drop, event.getHook().getLocation()));
+                    .callEvent(new FishingCatchEvent(player, drop, bobber));
         });
     }
 
