@@ -147,6 +147,60 @@ class TriggersTest {
     }
 
     @Test
+    void crossbowFiresWithRocketsInTheOffHand() {
+        holds(Material.CROSSBOW, Material.FIREWORK_ROCKET);
+        player.setSneaking(true);
+        PlayerInteractEvent air = interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.HAND, null);
+        server.getScheduler().performOneTick();
+        PlayerInteractEvent block = interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
+        assertEquals(2, clicks.size());
+        // The crossbow keeps its own use: holding the click still loads the rocket, as with bolts.
+        assertEquals(Event.Result.DEFAULT, air.useItemInHand());
+        assertEquals(Event.Result.DEFAULT, block.useItemInHand());
+    }
+
+    @Test
+    void offHandRocketOfACrossbowIsNeverLaunched() {
+        holds(Material.CROSSBOW, Material.FIREWORK_ROCKET);
+        for (boolean sneaking : List.of(true, false)) {
+            player.setSneaking(sneaking);
+            assertEquals(Event.Result.DENY,
+                    interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.OFF_HAND, null).useItemInHand());
+            assertEquals(Event.Result.DENY,
+                    interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.OFF_HAND, stone()).useItemInHand());
+        }
+        assertTrue(clicks.isEmpty());
+    }
+
+    @Test
+    void otherWeaponsLeaveOffHandRocketsAlone() {
+        for (Material item : List.of(Material.WOODEN_PICKAXE, Material.WOODEN_SWORD, Material.BOW)) {
+            holds(item, Material.FIREWORK_ROCKET);
+            for (boolean sneaking : List.of(true, false)) {
+                player.setSneaking(sneaking);
+                interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.HAND, null);
+                interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());
+                assertEquals(Event.Result.DEFAULT,
+                        interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.OFF_HAND, stone()).useItemInHand());
+            }
+            assertTrue(clicks.isEmpty(), "the rocket keeps its use with " + item);
+        }
+    }
+
+    @Test
+    void crossbowWithAnotherOffHandItemStillFiresNothing() {
+        holds(Material.CROSSBOW, Material.SHIELD);
+        player.setSneaking(true);
+        interact(Action.RIGHT_CLICK_AIR, EquipmentSlot.HAND, null);
+        assertTrue(clicks.isEmpty());
+    }
+
+    private void holds(Material mainHand, Material offHand) {
+        player.getInventory().setItemInMainHand(new ItemStack(mainHand));
+        player.getInventory().setItemInOffHand(new ItemStack(offHand));
+    }
+
+    @Test
     void sneakingIsAPlainTool() {
         player.setSneaking(true);
         interact(Action.RIGHT_CLICK_BLOCK, EquipmentSlot.HAND, stone());

@@ -8,6 +8,9 @@ import org.bukkit.inventory.ItemStack;
  * The vanilla items that have their own right-click use. With one of them in the off-hand, a right-click fires no
  * skill and vanilla is left alone. This is the one place to extend the list; Rune items (Cache, Blueprint) are
  * added with {@link Triggers#addOffHandItem}.
+ *
+ * <p>The exception: ammo of the weapon in the main hand (rockets for a crossbow). The click is the weapon's, so the
+ * ammo never blocks its skill and is never used on its own.
  */
 final class OffHandPriority {
 
@@ -23,11 +26,19 @@ final class OffHandPriority {
 
     private OffHandPriority() {}
 
-    static boolean hasOwnUse(ItemStack item) {
-        if (item == null || item.getType().isAir()) {
+    static boolean isAmmo(ItemStack mainHand, ItemStack offHand) {
+        return mainHand != null
+                && offHand != null
+                && mainHand.getType() == Material.CROSSBOW
+                && offHand.getType() == Material.FIREWORK_ROCKET;
+    }
+
+    /** Whether the off-hand item takes the right-click away from the main hand. */
+    static boolean hasOwnUse(ItemStack mainHand, ItemStack offHand) {
+        if (offHand == null || offHand.getType().isAir() || isAmmo(mainHand, offHand)) {
             return false;
         }
-        Material type = item.getType();
+        Material type = offHand.getType();
         return type.isBlock() || type.isEdible() || OTHERS.contains(type);
     }
 }

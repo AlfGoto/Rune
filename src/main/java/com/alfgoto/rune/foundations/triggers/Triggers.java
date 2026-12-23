@@ -28,6 +28,7 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 
 /**
  * Turns Paper events into Rune events.
@@ -139,11 +140,13 @@ public final class Triggers implements Listener {
      * its own use, or when the block is interactable (chest, door...). Sneaking = plain tool: nothing fires and
      * vanilla comes back (Shift + right-click strips, paths, tills). A bow-like weapon and a fishing rod are the
      * exception: they fire on sneak + right-click only, and plain right-click draws or casts. Paper can send a block
-     * and an air interact for one click, so one tick fires at most one event.
+     * and an air interact for one click, so one tick fires at most one event. Off-hand ammo of the main-hand weapon
+     * ({@link OffHandPriority#isAmmo}) does not stop the skill.
      */
     @EventHandler(priority = EventPriority.HIGH)
     public void onInteract(PlayerInteractEvent event) {
         if (event.getHand() != EquipmentSlot.HAND) {
+            keepAmmo(event);
             return;
         }
         Action action = event.getAction();
@@ -159,7 +162,7 @@ public final class Triggers implements Listener {
             return;
         }
         ItemStack offHand = player.getInventory().getItemInOffHand();
-        if (OffHandPriority.hasOwnUse(offHand) || offHandItems.stream().anyMatch(own -> own.test(offHand))) {
+        if (OffHandPriority.hasOwnUse(item, offHand) || offHandItems.stream().anyMatch(own -> own.test(offHand))) {
             return;
         }
         if (block) {
@@ -178,6 +181,21 @@ public final class Triggers implements Listener {
             return;
         }
         call(new RuneClickEvent(player, ClickType.RIGHT, item));
+    }
+
+    /**
+     * Off-hand ammo of the main-hand weapon (a crossbow's rockets) is only loaded by the weapon, never used itself:
+     * no right-click launches it from the off-hand.
+     */
+    private void keepAmmo(PlayerInteractEvent event) {
+        Action action = event.getAction();
+        if (action != Action.RIGHT_CLICK_BLOCK && action != Action.RIGHT_CLICK_AIR) {
+            return;
+        }
+        PlayerInventory inventory = event.getPlayer().getInventory();
+        if (OffHandPriority.isAmmo(inventory.getItemInMainHand(), inventory.getItemInOffHand())) {
+            event.setUseItemInHand(Event.Result.DENY);
+        }
     }
 
     /**
