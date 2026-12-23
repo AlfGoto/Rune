@@ -124,7 +124,7 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 | Great Fell | Legendary | III | three trees |
 | Vitality | Rare | V | red heart |
 | Aegis | Rare | VII | yellow absorption heart (same shape as Vitality, gold instead of red) |
-| Protections (logo `protection`) | Uncommon | III (Feather Falling V) | iron-rimmed shield with a socket: Fire Protection = flame, Blast Protection = redstone, Projectile Protection = flint, Feather Falling = breeze |
+| Protections (logo `protection`) | Protection Common, the others Uncommon | III (Feather Falling V) | iron-rimmed shield with a socket: Fire Protection = flame, Blast Protection = redstone, Projectile Protection = flint, Feather Falling = breeze |
 | Swiftness | Uncommon | V | double chevron in Swiftness-potion blue |
 | Double Jump | Epic | — (Ranks above XX show XX) | two white up-chevrons over a breeze puff |
 | Growth | Common | 150 (Ranks above XX show XX, gold at 150) | grey player, big green arrow up |
