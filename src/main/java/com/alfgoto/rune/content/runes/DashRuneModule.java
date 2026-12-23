@@ -8,6 +8,7 @@ import com.alfgoto.rune.gameplay.agility.GlideSpeed;
 import com.alfgoto.rune.gameplay.agility.GlideSpeedModule;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.playerrunes.DashGlide;
+import com.alfgoto.rune.gameplay.playerrunes.DashRide;
 import com.alfgoto.rune.gameplay.playerrunes.DashRune;
 import com.alfgoto.rune.gameplay.playerrunes.Launches;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerRuneIds;
@@ -16,6 +17,8 @@ import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.Fit;
+import com.alfgoto.rune.gameplay.runes.Heartbeat;
+import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.text.Rarity;
@@ -24,7 +27,8 @@ import java.util.Set;
 
 /**
  * The Dash Player Rune (docs/jobs/agility.md): Common, no Max Rank. An Agility Rune. Numbers in config
- * {@code runes.dash}, the effect is {@link DashRune} on foot and {@link DashGlide} while gliding.
+ * {@code runes.dash}, the effect is {@link DashRune} on foot, {@link DashGlide} while gliding and {@link DashRide} in a
+ * boat or on a mount.
  */
 @AutoService(RuneModule.class)
 public final class DashRuneModule implements RuneModule {
@@ -37,7 +41,8 @@ public final class DashRuneModule implements RuneModule {
                 ActiveEffectsModule.class,
                 KeyReaderModule.class,
                 PlayerRunesModule.class,
-                GlideSpeedModule.class);
+                GlideSpeedModule.class,
+                HeartbeatModule.class);
     }
 
     @Override
@@ -56,7 +61,13 @@ public final class DashRuneModule implements RuneModule {
                         "ground-travel",
                         "air-travel",
                         "boost-per-rank",
-                        "glide-delay-ticks")
+                        "glide-delay-ticks",
+                        "boat-push",
+                        "boat-pushes",
+                        "boat-push-every-ticks",
+                        "mount-push",
+                        "mount-lift",
+                        "max-speed")
                 .describe("recharge", rank -> DashRune.Settings.from(ctx.config()).cooldownAt(rank))
                 .describe("boost", rank -> 100 * DashRune.Settings.from(ctx.config()).boostAt(rank))
                 .register()
@@ -67,6 +78,9 @@ public final class DashRuneModule implements RuneModule {
                     ctx.listen(new DashRune(effects, cooldowns, settings));
                     ctx.listen(new DashGlide(
                             effects, cooldowns, settings, ctx.get(GlideSpeed.class), ctx.get(Launches.class)));
+                    DashRide ride = new DashRide(effects, cooldowns, settings, DashRide.Settings.from(ctx.config()));
+                    ctx.listen(ride);
+                    ctx.get(Heartbeat.class).every(1, (player, beatEffects) -> ride.tick(player));
                 });
     }
 }

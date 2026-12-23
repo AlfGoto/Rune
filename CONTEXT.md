@@ -123,7 +123,7 @@ _Avoid_: Bleed
 
 **Armor Rune** — A Rune installed in a piece of Rune Armor. Usually passive; a movement Rune can be active, with its own button (e.g. Ground Slam: sneak in the air). Only Runes whose Fits name that armor piece can go here; Player Runes (`PLAYER`) never do. Travels with the armor. Examples: Fire, Blast and Projectile Protection (every piece), Feather Falling (boots only).
 
-**Dash** (FR: Ruée) — An Agility Player Rune: a burst of speed on foot (double-tap a direction), a rocket boost while gliding, a turbo in a boat. Several sources make one longer Dash, never a second one. Tree Dash, Ore Dash and Dig Dash are different Runes (Tool Runes that go to a block).
+**Dash** (FR: Ruée) — An Agility Player Rune: a burst of speed on foot (double-tap a direction), a rocket boost while gliding, a turbo in a boat, a push on a mount. Several sources make one longer Dash, never a second one. Tree Dash, Ore Dash and Dig Dash are different Runes (Tool Runes that go to a block).
 
 **Steered Mount** (FR: Monture dirigée) — The mount a player controls: they are its first rider, and it is saddled or harnessed (a pig or strider also needs its stick in hand). It earns Agility XP, and the rider's movement Runes act on it. A boat or a minecart is not one, and a passenger steers nothing.
 
