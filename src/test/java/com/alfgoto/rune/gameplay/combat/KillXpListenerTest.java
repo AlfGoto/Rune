@@ -127,6 +127,38 @@ class KillXpListenerTest {
         assertEquals(wand, actions.get(0).tool());
     }
 
+    /** A Zap, Allay Guardian, Ground Slam or Thorns kill: dealt by the player, with no weapon. */
+    private void killWithRune(org.bukkit.damage.DamageType type, Material held) {
+        var listener = new KillXpListener(
+                MockBukkit.createMockPlugin(), SETTINGS, location -> danger,
+                stack -> stack.getType() == Material.WOODEN_SWORD, jobs(), progress,
+                () -> null, () -> null, shot -> null, mob -> null, stack -> stack.getType() == Material.BOW);
+        player.getInventory().setItemInMainHand(new ItemStack(held));
+        Zombie mob = zombie(0);
+        var source = org.bukkit.damage.DamageSource.builder(type)
+                .withCausingEntity(player)
+                .withDirectEntity(player)
+                .build();
+        mob.setLastDamageCause(new EntityDamageByEntityEvent(
+                player, mob, EntityDamageEvent.DamageCause.CUSTOM, source, 5.0));
+        mob.setKiller(player);
+        listener.onDeath(new EntityDeathEvent(mob, source, new ArrayList<>()));
+    }
+
+    @Test
+    void aRuneKillWithABowInHandGivesArcheryXp() {
+        killWithRune(org.bukkit.damage.DamageType.LIGHTNING_BOLT, Material.BOW);
+        assertEquals(4, progress.jobXp(player.getUniqueId(), archery), 1e-9);
+    }
+
+    @Test
+    void aRuneKillWithAToolOrAnEmptyHandGivesCombatXp() {
+        killWithRune(org.bukkit.damage.DamageType.EXPLOSION, Material.WOODEN_PICKAXE);
+        killWithRune(org.bukkit.damage.DamageType.THORNS, Material.AIR);
+        assertEquals(8, progress.jobXp(player.getUniqueId(), combat), 1e-9);
+        assertEquals(0, progress.jobXp(player.getUniqueId(), archery), 1e-9);
+    }
+
     private JobRegistry jobs() {
         JobRegistry jobs = new JobRegistry();
         jobs.register(combat);
