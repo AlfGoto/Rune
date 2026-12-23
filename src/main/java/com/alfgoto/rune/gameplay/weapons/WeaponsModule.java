@@ -52,6 +52,7 @@ public final class WeaponsModule implements RuneModule {
         RocketVolley volley = new RocketVolley(ctx.plugin());
         ctx.listen(volley);
         WeaponCopies copies = ctx.provide(WeaponCopies.class, new WeaponCopies(items, effects, flat, volley));
+        ctx.listen(ctx.provide(SwingStrength.class, new SwingStrength()));
         ctx.get(BrokenToolListener.class).ignoreAttackWhen(copies::isCopyHit);
         double backstabAngle = ctx.config().traitNumber("shadow_dagger", "behind_angle");
         ctx.listen(new WeaponDamageListener(effects, copies, backstabAngle));

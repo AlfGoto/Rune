@@ -3,7 +3,9 @@ package com.alfgoto.rune.content.items;
 import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.weapons.SwingStrength;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
+import com.alfgoto.rune.gameplay.weapons.WeaponCopy;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.Mob;
@@ -29,8 +31,10 @@ final class CombatRelicsListener implements Listener {
 
     private final ActiveEffects effects;
     private final WeaponCopies copies;
+    private final SwingStrength swings;
 
-    CombatRelicsListener(ActiveEffects effects, WeaponCopies copies) {
+    CombatRelicsListener(ActiveEffects effects, WeaponCopies copies, SwingStrength swings) {
+        this.swings = swings;
         this.effects = effects;
         this.copies = copies;
     }
@@ -43,12 +47,13 @@ final class CombatRelicsListener implements Listener {
                 || event.getCause() != DamageCause.ENTITY_ATTACK) {
             return;
         }
-        double percent = Stacking.total(MAX_HEALTH_PERCENT, effects.tool(player));
+        WeaponCopy copy = copies.hittingCopy();
+        double percent = Stacking.total(MAX_HEALTH_PERCENT, copy != null ? copy.sources() : effects.tool(player));
         AttributeInstance maxHealth = mob.getAttribute(Attribute.MAX_HEALTH);
         if (percent <= 0 || maxHealth == null) {
             return;
         }
-        double strength = copies.isCopyHit() ? 1 : player.getAttackCooldown();
+        double strength = copy != null ? 1 : swings.of(player, mob);
         event.setDamage(event.getDamage() + maxHealth.getValue() * percent / 100.0 * strength);
     }
 }
