@@ -3,7 +3,9 @@
     "pickaxe"
   ],
   "id": "veinminer",
-  "jobs": [],
+  "jobs": [
+    "mining"
+  ],
   "kind": "passive",
   "maxRank": 3,
   "name": "Rune of Veinminer",

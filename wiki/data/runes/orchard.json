@@ -3,7 +3,9 @@
     "axe"
   ],
   "id": "orchard",
-  "jobs": [],
+  "jobs": [
+    "woodcutting"
+  ],
   "kind": "passive",
   "maxRank": 3,
   "name": "Orchard",

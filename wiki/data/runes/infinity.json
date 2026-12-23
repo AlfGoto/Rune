@@ -3,7 +3,9 @@
     "bow_like"
   ],
   "id": "infinity",
-  "jobs": [],
+  "jobs": [
+    "archery"
+  ],
   "kind": "passive",
   "maxRank": 4,
   "name": "Infinity",

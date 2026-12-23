@@ -3,7 +3,9 @@
     "pickaxe"
   ],
   "id": "ore_sense",
-  "jobs": [],
+  "jobs": [
+    "mining"
+  ],
   "kind": "passive",
   "maxRank": 3,
   "name": "Rune of Ore Sense",

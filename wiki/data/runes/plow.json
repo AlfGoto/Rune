@@ -3,7 +3,9 @@
     "hoe"
   ],
   "id": "plow",
-  "jobs": [],
+  "jobs": [
+    "farming"
+  ],
   "kind": "active",
   "maxRank": 4,
   "name": "Plow",

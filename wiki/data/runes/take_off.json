@@ -3,7 +3,9 @@
     "chestplate"
   ],
   "id": "take_off",
-  "jobs": [],
+  "jobs": [
+    "agility"
+  ],
   "kind": "active",
   "name": "Take-off",
   "ranks": [

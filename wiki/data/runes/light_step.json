@@ -3,7 +3,9 @@
     "boots"
   ],
   "id": "light_step",
-  "jobs": [],
+  "jobs": [
+    "farming"
+  ],
   "kind": "passive",
   "maxRank": 1,
   "name": "Light Step",

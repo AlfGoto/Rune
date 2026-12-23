@@ -3,7 +3,9 @@
     "axe"
   ],
   "id": "treefeller",
-  "jobs": [],
+  "jobs": [
+    "woodcutting"
+  ],
   "kind": "passive",
   "maxRank": 3,
   "name": "Treefeller",

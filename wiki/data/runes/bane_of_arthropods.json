@@ -3,7 +3,9 @@
     "sword_like"
   ],
   "id": "bane_of_arthropods",
-  "jobs": [],
+  "jobs": [
+    "combat"
+  ],
   "kind": "passive",
   "name": "Bane of Arthropods",
   "ranks": [

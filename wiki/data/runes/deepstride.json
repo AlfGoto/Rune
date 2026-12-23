@@ -3,7 +3,9 @@
     "pickaxe"
   ],
   "id": "deepstride",
-  "jobs": [],
+  "jobs": [
+    "mining"
+  ],
   "kind": "passive",
   "name": "Rune of Deepstride",
   "ranks": [

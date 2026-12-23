@@ -4,7 +4,10 @@
     "bow_like"
   ],
   "id": "wither",
-  "jobs": [],
+  "jobs": [
+    "archery",
+    "combat"
+  ],
   "kind": "passive",
   "maxRank": 1,
   "name": "Wither",

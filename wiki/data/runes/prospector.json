@@ -3,7 +3,9 @@
     "shovel"
   ],
   "id": "prospector",
-  "jobs": [],
+  "jobs": [
+    "excavation"
+  ],
   "kind": "passive",
   "maxRank": 3,
   "name": "Prospector",
