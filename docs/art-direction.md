@@ -182,7 +182,7 @@ Ten logos, validated by Alfred on the Design canvas https://claude.ai/artifact/Q
 | Ice Skater | Uncommon | — | a red ice skate on ice |
 | Moon Jump | Rare | 9 | a player floating in a crescent moon |
 | Ground Slam | Rare | — | a big arrow cracking the ground |
-| Wall Climb | Epic | — | a player on a brick wall, arrows up |
+| Wall Climb | Legendary | 1 | a ladder (Alfred, 2026-12-23): oak rails and rungs |
 | Take-off | Common | — | a winged player, flames under the feet |
 | Dive Bomb | Epic | — | the same player, head down into an explosion |
 | Elytra | Legendary | 1 | the elytra wings |

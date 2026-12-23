@@ -57,7 +57,7 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 | Charged Jump | leggings | Rare | hold sneak, then Space | The longer the hold, the higher the jump, with no limit (Alfred). A charging sound rises while holding | blocks gained per 0.5 s |
 | Moon Jump | boots | Rare | none | Lower gravity: high, floaty jumps; sneaking in the air falls normally | lower gravity |
 | Ground Slam | boots | Rare | sneak in the air, at least 4 blocks up | Crashes down and damages mobs around; more height = more damage; no fall damage | damage, radius |
-| Wall Climb | chestplate | Epic | forward against a wall, in the air | Climbs the wall for a short time | climb time |
+| Wall Climb | chestplate | Legendary | none: walk or jump into a wall and hold forward | A wall is a ladder, with no time limit (Alfred, 2026-12-23). See `agility/wall-climb.md` | no Rank |
 | Take-off | chestplate | Common | Space in the air when no jump is left, with wings | Launches the player up with the wings open; no cooldown | height |
 | Dive Bomb | helmet | Epic | none, hit the ground fast while gliding | Explosion that hurts mobs; no damage to the player, no broken blocks | damage, radius |
 | Elytra | chestplate | Legendary | Space in the air, like vanilla | The chestplate becomes wings and keeps its armor | no Rank |
@@ -95,7 +95,8 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 - Every Rune has its own particles and sound (small decisions, picked when built).
 - **Double Jump: +1 jump per Rank, no Max Rank**, still Epic (Alfred). One press of Space in the air = one jump.
 - **Older Runes, now Agility Runes:** Swiftness, Double Jump (Alfred). Small decision: also Feather Falling, Soul Speed, Depth Strider, Swift Sneak and Frost Walker, so Agility Caches lean towards them.
-- To prototype first: Wall Climb, and Dash in a boat or on a mount (the player's game computes the movement, so they can feel jerky). Dash in a boat or on a mount: see "Dash variants" above.
+- **Wall Climb method** (prototype #953, chosen by Alfred, 2026-12-23): the same mechanics as ladders, with a fake climbable block sent to the climber only. No server push.
+- Dash in a boat or on a mount (the player's game computes the movement, so it can feel jerky): see "Dash variants" above.
 
 ### Scaling (Alfred, 2026-12-22: funny and mostly without limits; starting values)
 Heights and distances are in blocks. 2 HP = 1 heart.
@@ -110,7 +111,7 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 | Dive Bomb | Damage | 10, 15, 20, 25, 30 HP | none |
 | Ground Slam | Damage per block fallen, no maximum height | 1, 1.5, 2, 2.5, 3 HP | none |
 | Dive Bomb, Ground Slam | Radius | 3, 4, 5, 6, 7, then stays at 8 (lag) | |
-| Wall Climb | Climb time, about 4 blocks per second, back on landing | 1, 1.5, 2, 2.5, 3 s | none |
+| Wall Climb | No Rank: ladder speed, no time limit (Alfred, 2026-12-23) | | 1 |
 | Moon Jump | Gravity | -10, -20, -30, -40, -50% | 9 |
 | Auto-step | Step height | 1, 1.5, 2 | 3 |
 | Double Jump | Extra jumps | 1, 2, 3, 4, 5 | none |
