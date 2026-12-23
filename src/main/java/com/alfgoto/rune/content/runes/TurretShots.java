@@ -13,7 +13,6 @@ import org.bukkit.Location;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
-import org.bukkit.util.Vector;
 
 /**
  * One action of a bow-like turret (bow, crossbow, wand): it picks random hostile mobs in reach that it can shoot, one
@@ -72,11 +71,7 @@ final class TurretShots {
     }
 
     private void beam(Player owner, Location muzzle, LivingEntity target, WeaponCopy copy, CopyShotPlan plan) {
-        Vector direction = target.getBoundingBox().getCenter().subtract(muzzle.toVector());
-        Location from = muzzle.clone();
-        if (direction.lengthSquared() > 1e-6) {
-            from.setDirection(direction);
-        }
+        Location from = CopyShotPlan.aimedAt(muzzle, target);
         copies.beamNoKnockback(copy, owner, from, laser, plan.look(), plan.range());
     }
 }

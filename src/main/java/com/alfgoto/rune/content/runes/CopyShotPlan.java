@@ -13,6 +13,7 @@ import com.alfgoto.rune.gameplay.weapons.WeaponCopy;
 import java.util.List;
 import org.bukkit.Location;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.util.Vector;
 
 /**
  * How a bow-like weapon copy shoots, shared by the Allay Marksman and the Turret: beams or arrows, the beam's look and
@@ -48,5 +49,15 @@ record CopyShotPlan(boolean beam, String look, double range, double perSecond, i
     boolean reaches(Location muzzle, LivingEntity mob) {
         return (!beam || mob.getBoundingBox().getCenter().distance(muzzle.toVector()) <= range)
                 && mob.hasLineOfSight(muzzle);
+    }
+
+    /** A copy of {@code muzzle} turned to the middle of {@code mob}: where the beam at it starts. */
+    static Location aimedAt(Location muzzle, LivingEntity mob) {
+        Vector direction = mob.getBoundingBox().getCenter().subtract(muzzle.toVector());
+        Location from = muzzle.clone();
+        if (direction.lengthSquared() > 1e-6) {
+            from.setDirection(direction);
+        }
+        return from;
     }
 }

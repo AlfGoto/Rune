@@ -229,11 +229,7 @@ public final class AllayMarksmanModule implements RuneModule {
         }
 
         private void beams(Player player, Location muzzle, LivingEntity target, WeaponCopy copy, CopyShotPlan shot) {
-            Vector direction = centre(target).subtract(muzzle.toVector());
-            Location from = muzzle.clone();
-            if (direction.lengthSquared() > 1e-6) {
-                from.setDirection(direction);
-            }
+            Location from = CopyShotPlan.aimedAt(muzzle, target);
             double step = config.runeNumber(LaserRuneModule.ID, "multishot-spread-degrees").orElseThrow();
             for (int i = 0; i <= shot.extra(); i++) {
                 double yaw = i == 0 ? 0 : Multishot.yawOffset(i - 1, step);
