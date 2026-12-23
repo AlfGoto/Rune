@@ -10,8 +10,10 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.Withering;
 import com.alfgoto.rune.text.Rarity;
+import io.papermc.paper.event.player.PrePlayerAttackEntityEvent;
 import java.util.List;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Zombie;
@@ -87,7 +89,47 @@ class CombatRelicsTest {
                 new EntityDamageByEntityEvent(player, zombie, DamageCause.ENTITY_ATTACK, 4.0);
         server.getPluginManager().callEvent(event);
         double max = zombie.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getValue();
-        assertEquals(4.0 + max * 0.05 * player.getAttackCooldown(), event.getDamage(), 1.0E-6);
+        assertEquals(4.0 + max * 0.05, event.getDamage(), 1.0E-6);
+    }
+
+    @Test
+    void wardensFangFollowsTheAttackBarOfTheSwing() {
+        PlayerMock tired = new PlayerMock(server, "tired") {
+            @Override
+            public float getAttackCooldown() {
+                return 0.5f;
+            }
+        };
+        server.addPlayer(tired);
+        Zombie zombie = (Zombie) player.getWorld().spawnEntity(player.getLocation(), EntityType.ZOMBIE);
+        tired.getInventory().setItemInMainHand(items.create(items.get("wardens_fang"), 1));
+        server.getPluginManager().callEvent(new PrePlayerAttackEntityEvent(tired, zombie, true));
+        EntityDamageByEntityEvent event =
+                new EntityDamageByEntityEvent(tired, zombie, DamageCause.ENTITY_ATTACK, 4.0);
+        server.getPluginManager().callEvent(event);
+        double max = zombie.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getValue();
+        assertEquals(4.0 + max * 0.025, event.getDamage(), 1.0E-6);
+    }
+
+    /** The damage of a hit by a copy of {@code weapon} while the player holds nothing. */
+    private double copyHit(String weapon) {
+        WeaponCopies copies = plugin.context().get(WeaponCopies.class);
+        var stack = items.create(items.get(weapon), 1);
+        player.getInventory().setItemInMainHand(stack);
+        var copy = copies.copyOf(player, stack).orElseThrow();
+        player.getInventory().setItemInMainHand(null);
+        Zombie zombie = (Zombie) player.getWorld().spawnEntity(player.getLocation(), EntityType.ZOMBIE);
+        EntityDamageByEntityEvent event =
+                new EntityDamageByEntityEvent(player, zombie, DamageCause.ENTITY_ATTACK, 4.0);
+        copies.during(copy, () -> server.getPluginManager().callEvent(event));
+        return event.getDamage();
+    }
+
+    @Test
+    void aWeaponCopyCarriesSmiteAndWardensFangWithAnotherItemInHand() {
+        assertEquals(4.0 * 1.2, copyHit("bone_sword"), 1.0E-6); // built-in Smite +20%, a zombie is undead
+        assertEquals(4.0 + 20 * 0.05, copyHit("wardens_fang"), 1.0E-6);
+        assertEquals(4.0, copyHit("test_sword"), 1.0E-6);
     }
 
     @Test
@@ -109,7 +151,7 @@ class CombatRelicsTest {
         var tool = plugin.context().get(ActiveEffects.class).tool(player);
         assertEquals(50.0, com.alfgoto.rune.gameplay.effects.Stacking.total(Withering.WITHER, tool), 1.0E-9);
         double max = zombie.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getValue();
-        assertEquals(4.0 + max * 0.05 * player.getAttackCooldown(), event.getDamage(), 1.0E-6);
+        assertEquals(4.0 + max * 0.05, event.getDamage(), 1.0E-6);
     }
 
     @Test

@@ -17,7 +17,9 @@ import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.traits.TraitsModule;
+import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponDamage;
+import com.alfgoto.rune.gameplay.weapons.WeaponsModule;
 import com.alfgoto.rune.gameplay.weapons.WitherModule;
 import com.alfgoto.rune.gameplay.weapons.Withering;
 import com.alfgoto.rune.text.Rarity;
@@ -40,7 +42,7 @@ public final class CombatWeaponsModule implements RuneModule {
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(ItemsModule.class, TraitsModule.class, CraftingModule.class, CombatJobsModule.class,
-                WitherModule.class);
+                WitherModule.class, WeaponsModule.class);
     }
 
     @Override
@@ -82,7 +84,8 @@ public final class CombatWeaponsModule implements RuneModule {
                         .described("chance", chance)
                         .described("percent", percent)
                         .described("seconds", seconds)));
-        ctx.listen(new FangListener(ctx.get(Withering.class), ctx.get(ActiveEffects.class), percent, seconds));
+        ctx.listen(new FangListener(
+                ctx.get(Withering.class), ctx.get(ActiveEffects.class), ctx.get(WeaponCopies.class), percent, seconds));
 
         recipes(ctx);
     }

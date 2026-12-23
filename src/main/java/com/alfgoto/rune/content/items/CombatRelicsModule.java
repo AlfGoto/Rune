@@ -12,6 +12,7 @@ import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
+import com.alfgoto.rune.gameplay.weapons.SwingStrength;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponsModule;
 import com.alfgoto.rune.gameplay.weapons.WitherModule;
@@ -53,6 +54,7 @@ public final class CombatRelicsModule implements RuneModule {
                                 TraitBinding.always(CombatRelicsListener.MAX_HEALTH_PERCENT, percent))
                         .described("percent", percent)
                         .withParticles(RelicLooks.WARDENS_FANG)));
-        ctx.listen(new CombatRelicsListener(ctx.get(ActiveEffects.class), ctx.get(WeaponCopies.class)));
+        ctx.listen(new CombatRelicsListener(
+                ctx.get(ActiveEffects.class), ctx.get(WeaponCopies.class), ctx.get(SwingStrength.class)));
     }
 }
