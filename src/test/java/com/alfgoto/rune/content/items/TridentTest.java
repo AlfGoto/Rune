@@ -319,8 +319,8 @@ class TridentTest {
     @Test
     void aTridentStillOutTooLongIsHandedBackWithItsRunes() {
         hold("damage");
+        // It stays next to the player, as if stuck in a block there: too long still hands it back.
         Thrown trident = throwTrident();
-        trident.setLocation(player.getLocation().add(20, 0, 0));
         for (int i = 0; i <= 15 * 20; i++) {
             tridents.tick(player);
         }

@@ -5,7 +5,7 @@ Decisions taken while building (issue #1024). The Combat & Archery design is in 
 ## Rules (Alfred, 2026-12-23)
 
 - **One item:** `trident`, Rare, vanilla look, vanilla damage and Attack Speed. No Upgrade line, no recipe.
-- **Every trident a player gets is this one:** Drowned drop, chests, vaults. Never a vanilla or enchanted one. A mob keeps its vanilla trident in hand.
+- **Every trident a player gets is this one:** Drowned drop, chests, vaults, trial spawners. Never a vanilla or enchanted one. A mob keeps its vanilla trident in hand.
 - **Loyalty built in:** a thrown trident always comes back, also from the void. The item has no enchantment.
 - **Runes: sword-like only.** No Riptide, Channeling, Impaling or Loyalty Rune. The `TRIDENT` Fit is gone.
 - Runes count in melee and thrown. The thrown trident remembers its effects.
@@ -17,7 +17,7 @@ Decisions taken while building (issue #1024). The Combat & Archery design is in 
 - **Numbers:** melee 9, thrown 8, Attack Speed 1.1 (`tools.trident-*`). Durability, slots and Capacity are the Rare ones.
 - **Loyalty III** (`trident.loyalty-level`).
 - **Handed straight back** (into the inventory, or at the player's feet when full) when vanilla Loyalty can't bring it:
-  - out for more than 15 s and not next to the player (`trident.max-flight-seconds`);
+  - out for more than 15 s, even stuck next to the player (`trident.max-flight-seconds`);
   - farther than 128 blocks (`trident.max-distance`);
   - another world, spectator, quit, server stop.
 - **Death in flight:** it drops with the inventory (kept with keepInventory).

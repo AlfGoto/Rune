@@ -49,9 +49,6 @@ public final class ThrownTridents implements Listener, ToolMastery.AwayWeapons {
      */
     public record Settings(int loyalty, int maxTicks, double maxDistance, double throwDamage) {}
 
-    /** A hovering trident this close is left to be picked up (a full inventory). */
-    private static final double NEAR = 3;
-
     private static final class Flight {
         private final Trident trident;
         private final UUID owner;
@@ -131,8 +128,9 @@ public final class ThrownTridents implements Listener, ToolMastery.AwayWeapons {
             recall(owner, flight);
             return;
         }
-        double distance = trident.getLocation().distance(owner.getLocation());
-        if (distance > settings.maxDistance() || (flight.ticks > settings.maxTicks() && distance > NEAR)) {
+        // Too long counts even next to the player: a trident stuck there must not be left to despawn.
+        if (flight.ticks > settings.maxTicks()
+                || trident.getLocation().distance(owner.getLocation()) > settings.maxDistance()) {
             recall(owner, flight);
             return;
         }
