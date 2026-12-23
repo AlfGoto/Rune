@@ -101,7 +101,7 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 | Rune | Rarity | Max Rank | Logo |
 |---|---|---|---|
 | Efficiency | Common | V | lightning bolt |
-| Unbreaking | Uncommon | II | iron shield |
+| Unbreaking | Uncommon | IV | iron shield |
 | Fortune | Uncommon | III | emerald four-leaf clover |
 | Magnet | Uncommon | none (1 Rank) | red horseshoe magnet, iron tips |
 | Ore Sense | Uncommon | III | cyan eye |

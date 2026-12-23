@@ -13,11 +13,11 @@ runes:
     base: 1
     per-rank: 0
     max-rank: 1
-  # Unbreaking: % less durability use (each point of damage is spared with this chance, capped at 95 in code).
+  # Unbreaking: % less durability use (each point of damage is spared with this chance, capped at 100).
   unbreaking:
-    base: 50
-    per-rank: 30
-    max-rank: 2
+    base: 25
+    per-rank: 25
+    max-rank: 4
   # Magnet: radius in blocks around the first broken block of an area use. Drops there go straight into the inventory.
   magnet:
     base: 6
