@@ -4,3 +4,20 @@ runes:
     base: 1
     per-rank: 0
     max-rank: 1
+    # How far from the player a wall still counts as touched, in blocks.
+    reach: 0.15
+    # How much the look must point at the wall to climb it (1 = straight at it).
+    toward: 0.35
+    # A player falling faster than this (blocks per tick) has not caught the wall yet: the fall still counts.
+    caught-fall: 0.35
+    # Vines below a falling player: ticks of fall covered, and the most blocks, so their game finds the ladder in time.
+    fall-lead-ticks: 4
+    max-below: 6
+    # The vines are sent again this often: the player's game can lose one.
+    refresh-ticks: 10
+    # After the last climb, ticks during which the flying kick is cancelled.
+    kick-grace-ticks: 40
+    # Letting go for less than this is the same climb: no new grab sound.
+    regrab-ticks: 10
+    # One step sound this often while going up.
+    step-sound-ticks: 8

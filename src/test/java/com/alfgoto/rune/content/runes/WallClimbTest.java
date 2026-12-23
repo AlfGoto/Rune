@@ -121,7 +121,8 @@ class WallClimbTest {
                         return touching && side == BlockFace.EAST;
                     }
                 },
-                Material.VINE.createBlockData());
+                Material.VINE.createBlockData(),
+                WallClimb.Numbers.read(key -> plugin.context().config().runeNumber(WallClimb.ID, key).orElseThrow()));
         server.getPluginManager().registerEvents(climb, plugin);
     }
 

@@ -13,6 +13,7 @@
 - A vine is never put where the climber's eyes are.
 
 ## Small decisions
+- Numbers (reach, look angle, fall limit, timings): `config/wall_climb.yml`.
 - Climbing gives Agility XP as climbing.
 - On the wall, Space climbs: no Double Jump, no wings.
 - Nothing while gliding, flying, riding or in water.

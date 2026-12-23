@@ -49,18 +49,22 @@ public final class WallClimbModule implements RuneModule {
                 .rarity(Rarity.LEGENDARY)
                 .fits(Set.of(Fit.CHESTPLATE))
                 .job(AgilityJobModule.AGILITY)
+                .require(WallClimb.Numbers.KEYS)
                 .register();
         if (registered.isEmpty()) {
             return;
         }
         plugin = ctx.plugin();
         ActiveEffects active = ctx.get(ActiveEffects.class);
+        var numbers = WallClimb.Numbers.read(
+                key -> ctx.config().runeNumber(WallClimb.ID, key).orElseThrow());
         wallClimb = new WallClimb(
                 player -> active.total(player, WallClimb.ID) > 0,
                 ctx.get(PrivateDisplays.class),
                 ctx.get(WallHolds.class),
-                WallClimb.Senses.of(),
-                Material.VINE.createBlockData());
+                WallClimb.Senses.of(numbers.reach()),
+                Material.VINE.createBlockData(),
+                numbers);
         ctx.listen(wallClimb);
         ctx.get(Heartbeat.class).every(1, (player, effects) -> wallClimb.tick(player));
     }

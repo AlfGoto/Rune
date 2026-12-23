@@ -5,6 +5,7 @@ import com.alfgoto.rune.foundations.input.Direction;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.playerrunes.WallHolds;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -13,6 +14,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Predicate;
+import java.util.function.ToDoubleFunction;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -39,22 +41,32 @@ final class WallClimb implements Listener {
 
     static final String ID = "wall_climb";
 
-    /** How far from the player a wall still counts as touched, in blocks. */
-    static final double REACH = 0.15;
-    /** How much the look must point at the wall to climb it (1 = straight at it). */
-    private static final double TOWARD = 0.35;
-    /** A player falling faster than this per tick has not caught the wall yet, so their fall still counts. */
-    private static final double CAUGHT_FALL = 0.35;
-    /** Ticks of fall covered by vines below a falling player, so their game finds the ladder in time. */
-    private static final int FALL_LEAD_TICKS = 4;
-    private static final int MAX_BELOW = 6;
-    /** The vines are sent again this often: the player's game can lose one (hitting it, a shape update). */
-    static final int REFRESH_TICKS = 10;
-    /** Ticks after the last climb during which the flying kick is cancelled. */
-    private static final int KICK_GRACE_TICKS = 40;
-    /** Letting go for less than this is the same climb: no new grab sound. */
-    private static final int REGRAB_TICKS = 10;
-    private static final int STEP_SOUND_TICKS = 8;
+    /** The numbers, config "runes.wall_climb" (docs/jobs/agility/wall-climb.md). */
+    record Numbers(
+            double reach,
+            double toward,
+            double caughtFall,
+            int fallLeadTicks,
+            int maxBelow,
+            int refreshTicks,
+            int kickGraceTicks,
+            int regrabTicks,
+            int stepSoundTicks) {
+
+        /** Their config keys, in the order of the record. */
+        static final String[] KEYS = {
+            "reach", "toward", "caught-fall", "fall-lead-ticks", "max-below", "refresh-ticks", "kick-grace-ticks",
+            "regrab-ticks", "step-sound-ticks"
+        };
+
+        /** @param number the value of a config key */
+        static Numbers read(ToDoubleFunction<String> number) {
+            double[] n = Arrays.stream(KEYS).mapToDouble(number).toArray();
+            // The two cycles are never under 1 tick.
+            return new Numbers(n[0], n[1], n[2], (int) n[3], (int) n[4], Math.max(1, (int) n[5]), (int) n[6],
+                    (int) n[7], Math.max(1, (int) n[8]));
+        }
+    }
 
     private static final List<BlockFace> SIDES =
             List.of(BlockFace.NORTH, BlockFace.SOUTH, BlockFace.EAST, BlockFace.WEST);
@@ -74,7 +86,8 @@ final class WallClimb implements Listener {
         /** Whether there is something solid right against that side of the player. */
         boolean touches(Player player, BlockFace side);
 
-        static Senses of() {
+        /** @param reach how far from the player a wall still counts as touched, in blocks */
+        static Senses of(double reach) {
             return new Senses() {
                 @Override
                 public boolean forward(Player player) {
@@ -92,7 +105,7 @@ final class WallClimb implements Listener {
                     // Without the lowest and highest bits, so floor and ceiling are not walls.
                     BoundingBox probe = new BoundingBox(body.getMinX(), body.getMinY() + 0.01, body.getMinZ(),
                             body.getMaxX(), body.getMaxY() - 0.01, body.getMaxZ())
-                            .shift(side.getModX() * REACH, 0, side.getModZ() * REACH);
+                            .shift(side.getModX() * reach, 0, side.getModZ() * reach);
                     return player.getWorld().hasCollisionsIn(probe);
                 }
             };
@@ -110,6 +123,7 @@ final class WallClimb implements Listener {
     private final WallHolds walls;
     private final Senses senses;
     private final BlockData vine;
+    private final Numbers numbers;
     private final Map<UUID, Hold> holds = new HashMap<>();
     /** The last tick of each player's last climb. */
     private final Map<UUID, Integer> lastHeld = new HashMap<>();
@@ -118,7 +132,14 @@ final class WallClimb implements Listener {
      * @param rune whether a player wears the Rune
      * @param vine what is shown: a vine with no face
      */
-    WallClimb(Predicate<Player> rune, PrivateDisplays displays, WallHolds walls, Senses senses, BlockData vine) {
+    WallClimb(
+            Predicate<Player> rune,
+            PrivateDisplays displays,
+            WallHolds walls,
+            Senses senses,
+            BlockData vine,
+            Numbers numbers) {
+        this.numbers = numbers;
         this.rune = rune;
         this.displays = displays;
         this.walls = walls;
@@ -167,18 +188,18 @@ final class WallClimb implements Listener {
         show(player, hold, cells);
 
         boolean climbing = !grabbed && y > hold.lastY + 0.05;
-        if (fall <= CAUGHT_FALL) {
+        if (fall <= numbers.caughtFall()) {
             player.setFallDistance(0);
         }
         hold.lastY = y;
         hold.ticks++;
-        sound(player, sides, grabbed, climbing && hold.ticks % STEP_SOUND_TICKS == 0);
+        sound(player, sides, grabbed, climbing && hold.ticks % numbers.stepSoundTicks() == 0);
         lastHeld.put(player.getUniqueId(), player.getTicksLived());
     }
 
     private void sound(Player player, Set<BlockFace> sides, boolean grabbed, boolean step) {
         Integer last = lastHeld.get(player.getUniqueId());
-        boolean newClimb = grabbed && (last == null || player.getTicksLived() - last > REGRAB_TICKS);
+        boolean newClimb = grabbed && (last == null || player.getTicksLived() - last > numbers.regrabTicks());
         if (!newClimb && !step) {
             return;
         }
@@ -198,21 +219,21 @@ final class WallClimb implements Listener {
                 && !senses.inWater(player);
     }
 
-    private static boolean facing(Player player, Set<BlockFace> sides) {
+    private boolean facing(Player player, Set<BlockFace> sides) {
         Vector look = Direction.FORWARD.heading(player.getLocation().getYaw());
         return sides.stream()
-                .anyMatch(side -> side.getModX() * look.getX() + side.getModZ() * look.getZ() > TOWARD);
+                .anyMatch(side -> side.getModX() * look.getX() + side.getModZ() * look.getZ() > numbers.toward());
     }
 
     /**
      * A climb starts only on a wall at least 2 blocks high: the block beside the feet and the one above it, or the
      * one below it when there is no floor there.
      */
-    private static boolean startable(Player player, Block feet, Set<BlockFace> sides) {
+    private boolean startable(Player player, Block feet, Set<BlockFace> sides) {
         Vector look = Direction.FORWARD.heading(player.getLocation().getYaw());
         boolean overFloor = isFree(feet.getRelative(BlockFace.DOWN));
         for (BlockFace side : sides) {
-            if (side.getModX() * look.getX() + side.getModZ() * look.getZ() <= TOWARD) {
+            if (side.getModX() * look.getX() + side.getModZ() * look.getZ() <= numbers.toward()) {
                 continue;
             }
             Block wall = feet.getRelative(side);
@@ -229,8 +250,8 @@ final class WallClimb implements Listener {
      * Where the vines go: the feet, one below (more when falling) so the slide is smooth, and one above once the
      * eyes are higher than it. The eyes are never inside a vine: its outline would catch every click.
      */
-    private static Set<Block> cells(Player player, Block feet, Set<BlockFace> sides, double fall) {
-        int below = 1 + Math.min(MAX_BELOW, (int) Math.ceil(fall * FALL_LEAD_TICKS));
+    private Set<Block> cells(Player player, Block feet, Set<BlockFace> sides, double fall) {
+        int below = 1 + Math.min(numbers.maxBelow(), (int) Math.ceil(fall * numbers.fallLeadTicks()));
         double eyes = player.getLocation().getY() + player.getEyeHeight();
         int above = (int) Math.floor(eyes) > feet.getY() + 1 ? 1 : 0;
         Set<Block> cells = new HashSet<>();
@@ -252,7 +273,7 @@ final class WallClimb implements Listener {
     }
 
     private void show(Player player, Hold hold, Set<Block> cells) {
-        boolean refresh = hold.ticks % REFRESH_TICKS == REFRESH_TICKS - 1;
+        boolean refresh = hold.ticks % numbers.refreshTicks() == numbers.refreshTicks() - 1;
         for (Block shown : new ArrayList<>(hold.vines.keySet())) {
             if (refresh || !cells.contains(shown) || hold.vines.get(shown).isRemoved()) {
                 hold.vines.remove(shown).remove();
@@ -286,7 +307,7 @@ final class WallClimb implements Listener {
     public void onKick(PlayerKickEvent event) {
         Integer last = lastHeld.get(event.getPlayer().getUniqueId());
         if (event.getCause() == PlayerKickEvent.Cause.FLYING_PLAYER && last != null
-                && event.getPlayer().getTicksLived() - last <= KICK_GRACE_TICKS) {
+                && event.getPlayer().getTicksLived() - last <= numbers.kickGraceTicks()) {
             event.setCancelled(true);
         }
     }
