@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 import org.bukkit.Location;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
@@ -71,20 +72,24 @@ public final class MagnetListener implements DropPipeline.Step {
             later.accept(() -> {
                 sweeping.remove(id);
                 if (player.isOnline()) {
-                    sweep(player, center, radius);
+                    sweep(player, center, radius, item -> true);
                 }
             });
         }
     }
 
-    /** Pulls the items lying within {@code radius} of {@code center}, never the ones a player threw. */
-    public static void sweep(Player player, Location center, double radius) {
+    /**
+     * Pulls the {@code wanted} items lying within {@code radius} of {@code center}, never the ones a player threw.
+     * A player's death drops have no thrower: {@code wanted} must leave them out if they must stay.
+     */
+    public static void sweep(Player player, Location center, double radius, Predicate<Item> wanted) {
         Collection<Item> nearby = center.getWorld()
                 .getNearbyEntities(center, radius, radius, radius)
                 .stream()
                 .filter(Item.class::isInstance)
                 .map(Item.class::cast)
                 .filter(item -> item.getThrower() == null)
+                .filter(wanted)
                 .toList();
         pull(player.getInventory(), nearby.iterator(), false);
     }

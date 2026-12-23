@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.combat;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
@@ -14,6 +15,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.EntityType;
+import org.bukkit.entity.Item;
 import org.bukkit.entity.Zombie;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
@@ -77,6 +79,19 @@ class KillLootTest {
     void magnetSendsTheLootToTheKiller() {
         assertTrue(kill("magnet", new ItemStack(Material.ROTTEN_FLESH, 2)).isEmpty());
         assertTrue(player.getInventory().contains(Material.ROTTEN_FLESH, 2));
+    }
+
+    @Test
+    void magnetLeavesOlderItemsOnTheGround() {
+        // Death drops have no thrower: only their age tells them from the loot of the kill.
+        Item old = player.getWorld().dropItem(player.getLocation(), new ItemStack(Material.DIAMOND));
+        old.setTicksLived(200);
+        Item fresh = player.getWorld().dropItem(player.getLocation(), new ItemStack(Material.EMERALD));
+        kill("magnet");
+        server.getScheduler().performOneTick();
+        assertTrue(old.isValid());
+        assertFalse(fresh.isValid());
+        assertTrue(player.getInventory().contains(Material.EMERALD));
     }
 
     @Test

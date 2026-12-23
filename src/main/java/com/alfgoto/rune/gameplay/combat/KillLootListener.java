@@ -28,6 +28,9 @@ import org.bukkit.inventory.ItemStack;
  */
 final class KillLootListener implements Listener {
 
+    /** An item this young on the tick after a kill comes from that kill. */
+    private static final int NEW_DROP_TICKS = 2;
+
     private final KillWeapon weapons;
     private final ToolLoadout loadout;
     private final ItemRegistry items;
@@ -66,11 +69,12 @@ final class KillLootListener implements Listener {
             double radius = Stacking.total(MagnetListener.ID, sources);
             if (radius > 0) {
                 collect(killer, event.getDrops());
-                // What lies around too, like a Rune Cache of this kill: it is on the ground next tick.
+                // What the kill leaves on the ground too, like its Rune Cache: it is there next tick. Older items
+                // stay: they can be the gear of a dead player.
                 Location center = mob.getLocation();
                 later.accept(() -> {
                     if (killer.isOnline() && !killer.isDead()) {
-                        MagnetListener.sweep(killer, center, radius);
+                        MagnetListener.sweep(killer, center, radius, item -> item.getTicksLived() <= NEW_DROP_TICKS);
                     }
                 });
             }
