@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
+import com.alfgoto.rune.gameplay.finds.FindRegistry;
 import com.alfgoto.rune.gameplay.fishing.FishingCatchEvent;
 import com.alfgoto.rune.gameplay.fishing.FishingLoot;
 import com.alfgoto.rune.gameplay.fishing.SizedFish;
@@ -100,6 +101,9 @@ class FishingLootTest {
             return "runes";
         }
         String id = items.of(stack).map(RuneItem::id).orElse(null);
+        if (id != null && plugin.context().get(FindRegistry.class).isFind(id)) {
+            return "finds";
+        }
         if (FishingLootContentModule.OLD_BOOT.equals(id) || (id == null && JUNK.contains(stack.getType()))) {
             return "junk";
         }
@@ -115,11 +119,12 @@ class FishingLootTest {
     @Test
     void everyKindComesAtItsOddsAndTheMissingOnesShareTheirPart() {
         Map<String, Double> shares = shares(catches(ROLLS, 0));
-        // 70 / 13 / 10 / 4 out of 97: Finds (2) and Blueprints (1) are not built.
-        assertEquals(70 / 0.97, shares.get("fish"), 0.5);
-        assertEquals(13 / 0.97, shares.get("useful"), 0.5);
-        assertEquals(10 / 0.97, shares.get("runes"), 0.5);
-        assertEquals(4 / 0.97, shares.get("junk"), 0.5);
+        // 70 / 13 / 10 / 4 / 2 out of 99: rod Blueprints (1) have no entry.
+        assertEquals(70 / 0.99, shares.get("fish"), 0.5);
+        assertEquals(13 / 0.99, shares.get("useful"), 0.5);
+        assertEquals(10 / 0.99, shares.get("runes"), 0.5);
+        assertEquals(4 / 0.99, shares.get("junk"), 0.5);
+        assertEquals(2 / 0.99, shares.get("finds"), 0.3);
     }
 
     /** Every fish among many catches in this family: kinds of sized fish and lava fish ids. */

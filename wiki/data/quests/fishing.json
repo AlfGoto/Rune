@@ -111,6 +111,33 @@
           "tier": "legendary"
         }
       ]
+    },
+    {
+      "baseSize": 10,
+      "id": "fish_place",
+      "name": "Fish in one place",
+      "objective": [
+        {
+          "target": 10,
+          "tier": "common"
+        },
+        {
+          "target": 15,
+          "tier": "uncommon"
+        },
+        {
+          "target": 20,
+          "tier": "rare"
+        },
+        {
+          "target": 30,
+          "tier": "epic"
+        },
+        {
+          "target": 50,
+          "tier": "legendary"
+        }
+      ]
     }
   ],
   "rerollTokens": {

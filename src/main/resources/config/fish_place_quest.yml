@@ -1,0 +1,4 @@
+quests:
+  # Fishing Place Quest (docs/jobs/fishing/place-quest.md): catches in one spot family, before the Tier multiplier
+  fish-place:
+    size: 10

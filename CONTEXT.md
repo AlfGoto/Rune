@@ -231,6 +231,8 @@ _Avoid_: daily quest (Quests never reset on a timer)
 
 **Quest Type** — The kind of objective a Quest asks for (e.g. Collect, Place, Depth, Variety, Reforestation). Each Job has its own list of Quest Types.
 
+**Quest Variant** — What one Quest of a Quest Type asks for, picked at the draw and kept with the Quest (the Fishing Place Quest: open sky, cave or Nether). Not a Rune variant (different Runes sharing an effect, like Fire Protection and Blast Protection).
+
 **Quest Tier** — A Quest's difficulty and loot level, using the five Rarities (Common → Legendary). The Tier multiplies the objective's size and improves the reward odds. It is drawn at random; the higher the player's Job Level, the more the odds lean towards hard Tiers. Epic Quests need Job Level 15, Legendary Quests Job Level 25.
 
 **Quest Eligibility** — A Job only supplies Quests once the player reaches its minimum Job Level (1 for gathering Jobs, 2 for crafting-type Jobs like Alchemy).

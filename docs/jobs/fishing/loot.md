@@ -3,7 +3,7 @@
 Odds and rules: `../fishing.md`, "Loot".
 Code: `gameplay.fishing.FishingLoot` (the roll), `content.rewards.FishingLootContentModule` (the items).
 
-1. The **kind** is rolled: the odds in "Loot" (`fishing.loot.kinds` in `config/fishing.yml`). A kind with nothing to give (Finds, Blueprints until they have entries) leaves its share to the others: fish 72%, useful 13%, Runes 10%, junk 4%.
+1. The **kind** is rolled: the odds in "Loot" (`fishing.loot.kinds` in `config/fishing.yml`). A kind with nothing to give leaves its share to the others.
 2. **One entry of that kind** is rolled. Luck only acts here.
 
 An entry says which **spot families** it comes from (a fish must). A catch only rolls the entries of its spot's family.
@@ -20,6 +20,8 @@ Entries (small decisions; fish use the vanilla odds, then a size: `fish-sizes.md
 | Fish, Nether | Magma Fish (C, 60), Ghostray (C, 25), Bone Pike (C, 15). No size |
 | Useful | 2-5 Prismarine Shards (C, 22), 2-4 Amethyst Shards (C, 18), Nautilus Shell (U, 16), Name Tag (U, 14), 1-3 Gold Ingots (U, 12), Saddle (U, 10), 1-2 Diamonds (R, 6), Repair Kit (R, 4) |
 | Junk | Old Boot `old_boot` (C, 30), 1-3 Sticks (C, 25), 1-2 Bones (C, 20), 1-2 String (C, 20), Bowl (C, 5) |
+
+The Fishing Finds: `finds.md`.
 
 **Rune Rarity** (`fishing.loot.rune-odds`), then one Rune of that Rarity, all equal. If there is none, one Rarity lower.
 
