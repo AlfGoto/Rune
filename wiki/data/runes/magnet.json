@@ -3,7 +3,9 @@
     "pickaxe",
     "axe",
     "shovel",
-    "hoe"
+    "hoe",
+    "sword_like",
+    "bow_like"
   ],
   "id": "magnet",
   "jobs": [],
