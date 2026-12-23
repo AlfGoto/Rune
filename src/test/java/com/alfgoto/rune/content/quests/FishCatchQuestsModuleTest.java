@@ -72,7 +72,7 @@ class FishCatchQuestsModuleTest {
         book().set(player.getUniqueId(), 1, type(id), Rarity.COMMON);
         fish(item("small_cod"), Rarity.COMMON);
         fish(item("big_cod"), Rarity.RARE);
-        fish(item("magma_fish"), Rarity.COMMON);
+        fish(item("small_magma_fish"), Rarity.COMMON);
         fish(rune(), Rarity.EPIC);
         fish(new ItemStack(Material.STICK), Rarity.COMMON);
         return book().progress(player.getUniqueId(), 1);

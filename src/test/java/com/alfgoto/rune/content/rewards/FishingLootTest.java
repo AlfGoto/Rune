@@ -130,7 +130,7 @@ class FishingLootTest {
         assertEquals(2 / 0.99, shares.get("finds"), 0.3);
     }
 
-    /** Every fish among many catches in this family: kinds of sized fish and lava fish ids. */
+    /** The kinds of fish among many catches in this family. */
     private Set<String> fishOf(SpotFamily family) {
         Random random = new Random(11);
         Set<String> fish = new HashSet<>();
@@ -141,9 +141,6 @@ class FishingLootTest {
                 continue;
             }
             sizedFish.of(id).ifPresent(found -> fish.add(found.kind()));
-            if (NETHER_FISH.contains(id)) {
-                fish.add(id);
-            }
         }
         return fish;
     }

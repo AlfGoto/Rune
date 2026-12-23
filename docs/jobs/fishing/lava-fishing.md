@@ -32,5 +32,6 @@ Vanilla bobbers only float and bite in water. The cheapest way that looks right:
 ## Loot
 - The shared table. Only the fish change with the spot family.
 - **Fish are exclusive to their environment:** lava gives only lava fish, never a water fish. Water never gives a lava fish.
-- The 3 lava fish, raw (all Common for now; base weight): Magma Fish `magma_fish` (60), Ghostray `ghostray` (25), Bone Pike `bone_pike` (15). Code: `content.rewards.NetherFishModule`.
-- Paper base: a raw lava fish cannot be eaten, nor cooked into a vanilla fish. Sizes, cooking and effects are not part of this.
+- The 3 lava fish (kind weight): Magma Fish `magma_fish` (60), Ghostray `ghostray` (25), Bone Pike `bone_pike` (15). Code: `content.rewards.NetherFishModule`.
+- Sizes, cooking and effects are the same as for water fish: `fish-sizes.md`, `cooked-fish.md`.
+- Paper base: a raw lava fish cannot be eaten, nor cooked into a vanilla fish. It has no vanilla use (cats, trades, brewing). Cooked, it is a vanilla cooked cod with its own look.
