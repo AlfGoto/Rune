@@ -12,11 +12,9 @@ import com.alfgoto.rune.text.Text;
 import com.alfgoto.rune.visuals.itemrendering.ItemRenderingModule;
 import com.google.auto.service.AutoService;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
-import java.util.stream.Collectors;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -62,21 +60,13 @@ public final class FishLoreModule implements RuneModule {
 
     /** E.g. "Speed II (2:00)", like a vanilla potion. The effect name and level are vanilla translations. */
     private static Component effectLine(SizedFish.Meal meal) {
-        Component text = Component.translatable(
-                meal.effect().translationKey(), englishName(meal.effect().getKey().getKey()));
+        Component text = Component.translatable(meal.effect().translationKey());
         if (meal.hasLevels()) {
             text = text.append(Component.space())
                     .append(Component.translatable("enchantment.level." + meal.level(), "I".repeat(meal.level())));
         }
         String time = String.format(Locale.ROOT, " (%d:%02d)", meal.seconds() / 60, meal.seconds() % 60);
         return text.append(Component.text(time)).color(NamedTextColor.BLUE);
-    }
-
-    /** {@code water_breathing} becomes {@code Water Breathing}. */
-    private static String englishName(String id) {
-        return Arrays.stream(id.split("_"))
-                .map(word -> Character.toUpperCase(word.charAt(0)) + word.substring(1))
-                .collect(Collectors.joining(" "));
     }
 
     private static Component line(Component component) {

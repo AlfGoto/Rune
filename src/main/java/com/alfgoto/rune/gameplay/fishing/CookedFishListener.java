@@ -31,7 +31,7 @@ final class CookedFishListener implements Listener {
                 .ifPresent(found -> event.setResult(items.create(items.get(found.cookedItemId()), 1)));
     }
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    @EventHandler(ignoreCancelled = true)
     public void onEat(PlayerItemConsumeEvent event) {
         items.of(event.getItem()).map(RuneItem::id).flatMap(fish::cookedOf).ifPresent(found -> {
             SizedFish.Meal meal = fish.meal(found);
