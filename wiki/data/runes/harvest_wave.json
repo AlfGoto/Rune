@@ -3,7 +3,9 @@
     "hoe"
   ],
   "id": "harvest_wave",
-  "jobs": [],
+  "jobs": [
+    "farming"
+  ],
   "kind": "active",
   "maxRank": 3,
   "name": "Harvest Wave",

@@ -3,7 +3,9 @@
     "pickaxe"
   ],
   "id": "great_blast",
-  "jobs": [],
+  "jobs": [
+    "mining"
+  ],
   "kind": "active",
   "maxRank": 3,
   "name": "Rune of Great Blast",

@@ -3,7 +3,9 @@
     "axe"
   ],
   "id": "great_fell",
-  "jobs": [],
+  "jobs": [
+    "woodcutting"
+  ],
   "kind": "active",
   "maxRank": 3,
   "name": "Great Fell",

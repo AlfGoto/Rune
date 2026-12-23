@@ -4,7 +4,10 @@
     "bow_like"
   ],
   "id": "attack_speed",
-  "jobs": [],
+  "jobs": [
+    "archery",
+    "combat"
+  ],
   "kind": "passive",
   "name": "Rune of Attack Speed",
   "ranks": [

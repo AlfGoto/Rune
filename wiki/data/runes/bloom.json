@@ -3,7 +3,9 @@
     "hoe"
   ],
   "id": "bloom",
-  "jobs": [],
+  "jobs": [
+    "farming"
+  ],
   "kind": "active",
   "maxRank": 3,
   "name": "Rune of Bloom",

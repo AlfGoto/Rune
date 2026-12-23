@@ -3,7 +3,9 @@
     "sword_like"
   ],
   "id": "flying_sword",
-  "jobs": [],
+  "jobs": [
+    "combat"
+  ],
   "kind": "active",
   "maxRank": 5,
   "name": "Flying Sword",

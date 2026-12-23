@@ -3,7 +3,9 @@
     "hoe"
   ],
   "id": "sweep",
-  "jobs": [],
+  "jobs": [
+    "farming"
+  ],
   "kind": "passive",
   "maxRank": 4,
   "name": "Sweep",

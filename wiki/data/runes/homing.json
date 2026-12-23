@@ -3,7 +3,9 @@
     "bow_like"
   ],
   "id": "homing",
-  "jobs": [],
+  "jobs": [
+    "archery"
+  ],
   "kind": "passive",
   "maxRank": 1,
   "name": "Homing",

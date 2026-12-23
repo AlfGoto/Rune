@@ -11,9 +11,13 @@ import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.jobs.Job;
+import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.rewards.Drop;
 import com.alfgoto.rune.gameplay.rewards.RollContext;
 import com.alfgoto.rune.text.Rarity;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
@@ -33,6 +37,8 @@ class RuneRewardTest {
 
     private ServerMock server;
     private RuneRegistry runes;
+    private RuneRegistry shippedRunes;
+    private JobRegistry jobs;
     private final RuneConfig config = RuneConfig.defaults();
     private final UUID id = UUID.randomUUID();
 
@@ -40,6 +46,8 @@ class RuneRewardTest {
     void setUp() {
         server = MockBukkit.mock();
         RunePlugin plugin = MockBukkit.load(RunePlugin.class);
+        shippedRunes = plugin.context().get(RuneRegistry.class);
+        jobs = plugin.context().get(JobRegistry.class);
         runes = new RuneRegistry(plugin, new ItemRegistry(plugin), new CapacityCost(config));
     }
 
@@ -184,5 +192,65 @@ class RuneRewardTest {
         assertFalse(reward.available(RollContext.of(id, Rarity.COMMON)));
         assertFalse(reward.available(new RollContext(id, Rarity.COMMON, "woodcutting")));
         assertTrue(reward.available(new RollContext(id, Rarity.COMMON, "mining")));
+    }
+
+    /** How often each Rune comes out of {@code n} rolls of the shipped Runes. */
+    private Map<String, Integer> shipped(Rarity rarity, String job, int n) {
+        RuneReward reward = new RuneReward(shippedRunes, config, rarity);
+        Map<String, Integer> count = new HashMap<>();
+        Random random = new Random(7);
+        for (int i = 0; i < n; i++) {
+            ItemStack stack = reward.roll(new RollContext(id, rarity, job), random).icon();
+            count.merge(shippedRunes.of(stack).orElseThrow().id(), 1, Integer::sum);
+        }
+        return count;
+    }
+
+    @Test
+    void aCombatCacheGivesSwordRunesAndNeverAToolRune() {
+        var common = shipped(Rarity.COMMON, "combat", 2000);
+        assertTrue(common.getOrDefault("damage", 0) > common.getOrDefault("efficiency", 0), common.toString());
+        var uncommon = shipped(Rarity.UNCOMMON, "combat", 2000);
+        assertTrue(uncommon.containsKey("blade_orbit"));
+        assertFalse(uncommon.containsKey("plow"));
+        assertFalse(uncommon.containsKey("leaf_fall"));
+    }
+
+    @Test
+    void theRunesWantedOnEveryItemDropMoreOften() {
+        var uncommon = shipped(Rarity.UNCOMMON, "combat", 4000);
+        assertTrue(uncommon.getOrDefault("unbreaking", 0) > 2 * uncommon.getOrDefault("fortune", 0), uncommon.toString());
+    }
+
+    /** Fishing Milestone Caches roll here (not through {@code anyJob}), and Fishing has no Rune of its own. */
+    @Test
+    void aLegendaryFishingCacheStillGivesALegendary() {
+        var legendary = shipped(Rarity.LEGENDARY, "fishing", 50);
+        assertFalse(legendary.isEmpty());
+        for (String rune : legendary.keySet()) {
+            assertEquals(Rarity.LEGENDARY, shippedRunes.get(rune).rarity(), rune);
+        }
+    }
+
+    @Test
+    void theConfigOnlyNamesRealJobs() {
+        Set<String> named = new HashSet<>();
+        config.runeDrops().jobsByRune().values().forEach(named::addAll);
+        assertFalse(named.isEmpty());
+        for (String job : named) {
+            assertTrue(jobs.registry().contains(job), job);
+        }
+    }
+
+    @Test
+    void theConfigOnlyNamesRealRunes() {
+        var drops = config.runeDrops();
+        assertFalse(drops.jobsByRune().isEmpty());
+        assertFalse(drops.weights().isEmpty());
+        Set<String> named = new HashSet<>(drops.jobsByRune().keySet());
+        named.addAll(drops.weights().keySet());
+        for (String rune : named) {
+            assertTrue(shippedRunes.obtainable().stream().anyMatch(r -> r.id().equals(rune)), rune);
+        }
     }
 }

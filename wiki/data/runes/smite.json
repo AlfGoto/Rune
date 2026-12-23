@@ -3,7 +3,9 @@
     "sword_like"
   ],
   "id": "smite",
-  "jobs": [],
+  "jobs": [
+    "combat"
+  ],
   "kind": "passive",
   "name": "Smite",
   "ranks": [

@@ -3,7 +3,9 @@
     "bow_like"
   ],
   "id": "laser",
-  "jobs": [],
+  "jobs": [
+    "archery"
+  ],
   "kind": "passive",
   "maxRank": 4,
   "name": "Rune of Laser",

@@ -3,7 +3,9 @@
     "sword_like"
   ],
   "id": "blade_orbit",
-  "jobs": [],
+  "jobs": [
+    "combat"
+  ],
   "kind": "passive",
   "maxRank": 8,
   "name": "Blade Orbit",
