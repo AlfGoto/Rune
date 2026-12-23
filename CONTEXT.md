@@ -38,7 +38,7 @@ _Avoid_: Gardening
 
 **Fishing** (FR: Pêche) — The Job for fishing with a rod, in water or lava. A peaceful support Job: it supplies Runes to every other Job. Its rods come only from fished Blueprints, never from Job Levels. Details in `docs/jobs/fishing.md`.
 
-**Fishing Spot** (FR: Coin de pêche) — A small area of water or lava, shown by particles, where players can fish. Nothing can be fished outside one. Spots appear and disappear over time, and every player shares them. New ones only appear around a player holding a fishing rod.
+**Fishing Spot** (FR: Coin de pêche) — A small area of water or lava, shown by particles, where players can fish. Nothing can be fished outside one. Spots appear and disappear over time, and every player shares them. New ones only appear around a player holding a fishing rod or a Trident.
 _Avoid_: fishing zone, fishing hole
 
 **Golden Spot** (FR: Coin doré) — A Fishing Spot turned gold for a short time by the Leviathan Relic: everyone who fishes there gets faster bites and much better odds.

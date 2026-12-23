@@ -371,6 +371,36 @@ class TridentTest {
     }
 
     @Test
+    void watchersFollowTheWayOutUntilItHitsSomething() {
+        List<org.bukkit.Location> seen = new ArrayList<>();
+        tridents.addFlightWatcher((owner, trident, from, to) -> {
+            seen.add(to);
+            return false;
+        });
+        hold();
+        Thrown trident = throwTrident();
+        tridents.tick(player);
+        trident.dealtDamage = true;
+        tridents.tick(player); // the tick it hits still counts
+        tridents.tick(player); // on the way back
+        assertEquals(2, seen.size());
+    }
+
+    @Test
+    void aThrowAWatcherUsedUpIsNotWatchedAgain() {
+        List<org.bukkit.Location> seen = new ArrayList<>();
+        tridents.addFlightWatcher((owner, trident, from, to) -> {
+            seen.add(to);
+            return true;
+        });
+        hold();
+        throwTrident();
+        tridents.tick(player);
+        tridents.tick(player);
+        assertEquals(1, seen.size());
+    }
+
+    @Test
     void aCreativeThrowIsNeverGivenBackTwice() {
         hold();
         Thrown trident = throwTrident();

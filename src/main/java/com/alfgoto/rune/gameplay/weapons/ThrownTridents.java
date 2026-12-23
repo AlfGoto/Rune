@@ -7,12 +7,14 @@ import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolMastery;
 import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import org.bukkit.GameMode;
+import org.bukkit.Location;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -49,16 +51,31 @@ public final class ThrownTridents implements Listener, ToolMastery.AwayWeapons {
      */
     public record Settings(int loyalty, int maxTicks, double maxDistance, double throwDamage) {}
 
+    /** Follows the way out of every thrown Rune trident. */
+    public interface FlightWatcher {
+        /**
+         * The trident went from {@code from} to {@code to} in one tick, before or while hitting something (never on
+         * its way back). True when this throw is used up: no watcher is told about it again.
+         */
+        boolean moved(Player owner, Trident trident, Location from, Location to);
+    }
+
     private static final class Flight {
         private final Trident trident;
         private final UUID owner;
         private final ItemStack weapon;
         private int ticks;
+        /** Where it was at the last tick. */
+        private Location last;
+        /** False once it hit something, or a watcher used the throw up. */
+        private boolean watched;
 
         private Flight(Trident trident, UUID owner, ItemStack weapon) {
             this.trident = trident;
             this.owner = owner;
             this.weapon = weapon;
+            this.last = trident.getLocation();
+            this.watched = !trident.hasDealtDamage();
         }
     }
 
@@ -70,6 +87,8 @@ public final class ThrownTridents implements Listener, ToolMastery.AwayWeapons {
     /** Tridents in the air or stuck, by entity id. */
     private final Map<UUID, Flight> flights = new LinkedHashMap<>();
 
+    private final List<FlightWatcher> watchers = new ArrayList<>();
+
     public ThrownTridents(
             Settings settings, ItemRegistry items, ToolLoadout loadout, ShotWeapon shots, ToolMastery mastery) {
         this.settings = settings;
@@ -77,6 +96,10 @@ public final class ThrownTridents implements Listener, ToolMastery.AwayWeapons {
         this.loadout = loadout;
         this.shots = shots;
         this.mastery = mastery;
+    }
+
+    public void addFlightWatcher(FlightWatcher watcher) {
+        watchers.add(watcher);
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -134,11 +157,24 @@ public final class ThrownTridents implements Listener, ToolMastery.AwayWeapons {
             recall(owner, flight);
             return;
         }
+        watch(owner, flight);
         // Falling into the void: it turns around before the world deletes it.
         if (!trident.hasDealtDamage() && trident.getLocation().getY() < trident.getWorld().getMinHeight()) {
             trident.setVelocity(new Vector());
             trident.setHasDealtDamage(true); // what makes Loyalty start the trip back
         }
+    }
+
+    private void watch(Player owner, Flight flight) {
+        if (!flight.watched) {
+            return;
+        }
+        Location from = flight.last;
+        Location to = flight.trident.getLocation();
+        flight.last = to;
+        boolean used = watchers.stream().anyMatch(watcher -> watcher.moved(owner, flight.trident, from, to));
+        // Read after the move: the tick it hits something still counts.
+        flight.watched = !used && !flight.trident.hasDealtDamage();
     }
 
     /** Removes the entity and returns its item, or empty when the player is owed nothing (a Creative throw). */
