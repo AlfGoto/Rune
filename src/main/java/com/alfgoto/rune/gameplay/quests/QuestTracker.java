@@ -88,7 +88,7 @@ public final class QuestTracker implements Listener {
             int slot = entry.getKey();
             Quest quest = entry.getValue();
             QuestType type = quest.type();
-            if (!type.job().equals(event.job()) || type.action() != action || !type.objective().counts(event, quest.tier())) {
+            if (!type.job().equals(event.job()) || type.action() != action || !type.objective().counts(event, quest.tier(), quest.variant())) {
                 continue;
             }
             int amount = type.amount(event);

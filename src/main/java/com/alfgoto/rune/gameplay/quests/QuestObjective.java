@@ -18,6 +18,29 @@ public interface QuestObjective {
         return counts(event);
     }
 
+    /** Same, for a Quest with this variant (null when its Type has none). Only {@link #byVariant} reads it. */
+    default boolean counts(JobActionEvent event, Rarity tier, String variant) {
+        return counts(event, tier);
+    }
+
+    /**
+     * An objective that depends on the variant picked at the draw ({@link QuestType#withVariants}). Asked without
+     * a variant, nothing counts.
+     */
+    static QuestObjective byVariant(BiPredicate<JobActionEvent, String> test) {
+        return new QuestObjective() {
+            @Override
+            public boolean counts(JobActionEvent event) {
+                return false;
+            }
+
+            @Override
+            public boolean counts(JobActionEvent event, Rarity tier, String variant) {
+                return variant != null && test.test(event, variant);
+            }
+        };
+    }
+
     /** An objective that depends on the Quest Tier (Distance). Asked without a Tier, it answers for Common. */
     static QuestObjective byTier(BiPredicate<JobActionEvent, Rarity> test) {
         return new QuestObjective() {
