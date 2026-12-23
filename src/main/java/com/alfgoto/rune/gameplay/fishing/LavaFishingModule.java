@@ -11,7 +11,7 @@ import java.util.Set;
 import java.util.random.RandomGenerator;
 
 /**
- * Fishing in lava: any rod in the main hand with the effect {@value #EFFECT} (the Lava Fishing Rune, later the Magma
+ * Fishing in lava: any rod in the main hand with the effect {@value #EFFECT} (the Lava Fishing Rune, the Magma
  * rods). Without it the bobber burns.
  */
 @AutoService(RuneModule.class)

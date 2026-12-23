@@ -1,0 +1,14 @@
+{
+  "rune.item.basalt_rod": "Canne en basalte",
+  "rune.item.ember_rod": "Canne de braise",
+  "rune.item.firebrand_rod": "Canne du brandon",
+  "rune.item.inferno_rod": "Canne infernale",
+  "rune.blueprint.basalt_rod": "Canne en basalte",
+  "rune.blueprint.ember_rod": "Canne de braise",
+  "rune.blueprint.firebrand_rod": "Canne du brandon",
+  "rune.blueprint.inferno_rod": "Canne infernale",
+  "rune.trait.basalt_rod": "Pêche dans la lave, avec +{luck} % de chance là-bas",
+  "rune.trait.ember_rod": "Pêche dans la lave, avec +{luck} % de chance là-bas",
+  "rune.trait.firebrand_rod": "Pêche dans la lave, avec +{luck} % de chance là-bas",
+  "rune.trait.inferno_rod": "Pêche dans la lave, avec +{luck} % de chance là-bas"
+}

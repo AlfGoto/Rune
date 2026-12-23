@@ -36,8 +36,9 @@ final class FishingCatchListener implements Listener {
         }
         Player player = event.getPlayer();
         Location bobber = event.getHook().getLocation();
-        double luck = loot.luck(player, bobber);
-        loot.roll(player.getUniqueId(), familyOf(event), luck, bobber, random).ifPresent(drop -> {
+        SpotFamily family = familyOf(event);
+        double luck = loot.luck(player, bobber, family);
+        loot.roll(player.getUniqueId(), family, luck, bobber, random).ifPresent(drop -> {
             item.setItemStack(drop.icon());
             player.getServer().getPluginManager()
                     .callEvent(new FishingCatchEvent(player, drop, bobber));
