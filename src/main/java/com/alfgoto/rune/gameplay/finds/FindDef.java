@@ -10,7 +10,8 @@ import org.jetbrains.annotations.Nullable;
  * One Find (CONTEXT.md): which blocks can drop it, where, and how likely. Read from {@code finds.<id>} in the config.
  *
  * @param id the item id (also the config key)
- * @param chance chance per roll, from 0 to 1 (1/200 = 0.005)
+ * @param chance chance per roll, from 0 to 1 (1/200 = 0.005); for {@link FindSource#CATCH}, the weight among the
+ *               Finds of one catch
  * @param blocks the blocks that can drop it (for a Felled Tree: the log of its base)
  * @param biomes biome keys (e.g. {@code beach}) the block must be in; empty = anywhere
  * @param thunderstorm true = drops only while the world has a thunderstorm

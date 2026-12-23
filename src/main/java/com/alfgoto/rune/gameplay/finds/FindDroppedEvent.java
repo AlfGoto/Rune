@@ -28,7 +28,7 @@ public final class FindDroppedEvent extends Event {
         return find;
     }
 
-    /** The centre of the block it dropped from. */
+    /** The centre of the block it dropped from, or the bobber for a catch. */
     public Location at() {
         return at;
     }

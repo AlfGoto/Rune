@@ -1,0 +1,17 @@
+finds:
+  # Fishing Finds (docs/jobs/fishing/finds.md). source: catch = rolled by the fishing loot, never by a block.
+  # How often a catch is a Find at all: fishing.loot.kinds.finds (fishing.yml).
+  # chance = the weight of the Find among the Finds of one spot family: 0.95 + 0.05 = 1, so about 1 Find in 20 is a
+  # Golden Hook (before luck). 0 = never fished.
+  black_pearl:
+    chance: 0.95
+    source: catch
+  glowing_scale:
+    chance: 0.95
+    source: catch
+  ember_scale:
+    chance: 0.95
+    source: catch
+  golden_hook:
+    chance: 0.05
+    source: catch
