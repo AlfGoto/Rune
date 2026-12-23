@@ -7,6 +7,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Firework;
+import org.bukkit.entity.Trident;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
@@ -26,23 +27,27 @@ public final class ShotWeapon {
         this.weaponKey = new NamespacedKey(plugin, "shot_weapon");
     }
 
-    /** Makes {@code rocket} remember a copy of the Rune crossbow that shot it (vanilla rockets keep no weapon). */
-    public void rememberWeapon(Firework rocket, ItemStack weapon) {
-        rocket.getPersistentDataContainer()
+    /**
+     * Makes {@code projectile} remember a copy of the Rune weapon that shot it: a crossbow's rocket (vanilla rockets
+     * keep no weapon) or a thrown trident (the weapon is the projectile itself).
+     */
+    public void rememberWeapon(Entity projectile, ItemStack weapon) {
+        projectile.getPersistentDataContainer()
                 .set(weaponKey, PersistentDataType.STRING, ItemStackCodec.encode(new ItemStack[] {weapon}));
     }
 
     /**
      * The weapon that shot {@code projectile}, as it was then: an arrow or bolt keeps it in vanilla, a Rune crossbow's
-     * rocket through {@link #rememberWeapon}. Empty for anything else (a vanilla rocket, a gliding rocket).
+     * rocket and a thrown Rune trident through {@link #rememberWeapon}. Empty for anything else (a vanilla rocket, a
+     * gliding rocket, a vanilla trident).
      */
     public Optional<ItemStack> weaponOf(Entity projectile) {
-        if (projectile instanceof AbstractArrow arrow) {
-            return Optional.ofNullable(arrow.getWeapon()).filter(weapon -> !weapon.getType().isAir());
-        }
-        if (projectile instanceof Firework) {
+        if (projectile instanceof Firework || projectile instanceof Trident) {
             String stored = projectile.getPersistentDataContainer().get(weaponKey, PersistentDataType.STRING);
             return Optional.ofNullable(stored).map(text -> ItemStackCodec.decode(text)[0]);
+        }
+        if (projectile instanceof AbstractArrow arrow) {
+            return Optional.ofNullable(arrow.getWeapon()).filter(weapon -> !weapon.getType().isAir());
         }
         return Optional.empty();
     }

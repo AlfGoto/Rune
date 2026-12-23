@@ -10,6 +10,7 @@ import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Firework;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Trident;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -20,7 +21,8 @@ import org.bukkit.inventory.ItemStack;
 /**
  * The Wither Rune: a melee hit or an arrow of a player whose main-hand weapon has Wither makes the mob take
  * {@code percent}% of the damage it just took again over {@code seconds}. Each hit is its own wound ({@link Withering}).
- * An arrow counts the main-hand weapon at the moment it lands; a Rune crossbow's rocket counts the crossbow that shot it.
+ * An arrow counts the main-hand weapon at the moment it lands; a Rune crossbow's rocket counts the crossbow that shot it,
+ * and a thrown Rune trident counts itself.
  */
 public final class WitherListener implements Listener {
 
@@ -61,16 +63,18 @@ public final class WitherListener implements Listener {
         if (copy == null) {
             copy = copies.copyOfArrow(event.getDamager()); // an arrow a weapon copy shot (bow turret)
         }
-        ItemStack rocketWeapon =
-                event.getDamager() instanceof Firework rocket ? shots.weaponOf(rocket).orElse(null) : null;
+        // A rocket or a thrown trident remembers its weapon: swapping items while it flies changes nothing.
+        ItemStack flown = event.getDamager() instanceof Firework || event.getDamager() instanceof Trident
+                ? shots.weaponOf(event.getDamager()).orElse(null)
+                : null;
         ItemStack weapon;
         List<Stacking.Source> sources;
         if (copy != null) {
             weapon = copy.weapon();
             sources = copy.sources();
-        } else if (rocketWeapon != null) {
-            weapon = rocketWeapon;
-            sources = loadout.sources(rocketWeapon, player);
+        } else if (flown != null) {
+            weapon = flown;
+            sources = loadout.sources(flown, player);
         } else {
             weapon = player.getInventory().getItemInMainHand();
             sources = effects.tool(player);
@@ -81,11 +85,15 @@ public final class WitherListener implements Listener {
         }
     }
 
-    /** The player behind a weapon hit: a melee hit, a laser shot, an arrow or a Rune rocket they shot; else null. */
+    /** The player behind a weapon hit: a melee hit, a laser shot, an arrow, a Rune rocket or a Rune trident they shot; else null. */
     static Player attacker(EntityDamageByEntityEvent event, ShotWeapon shots) {
         // An explosion, not a PROJECTILE cause. Only the rockets of a Rune crossbow remember a weapon.
         if (event.getDamager() instanceof Firework rocket) {
             return shots.weaponOf(rocket).isPresent() && rocket.getShooter() instanceof Player p ? p : null;
+        }
+        // Only a thrown Rune trident remembers its damage: a vanilla one is no weapon hit.
+        if (event.getDamager() instanceof Trident trident && shots.damageOf(trident).isEmpty()) {
+            return null;
         }
         if (event.getCause() == DamageCause.ENTITY_ATTACK && event.getDamager() instanceof Player p) {
             return p;

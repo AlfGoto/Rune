@@ -53,6 +53,10 @@ public record ToolStats(
             double sword = epicPlus ? config.epicSwordDamage() : config.swordDamageByTier().get(tier.ordinal());
             damage = kind == ToolKind.DAGGER ? sword * config.daggerDamageFactor() : sword;
             attackSpeed = kind == ToolKind.DAGGER ? config.daggerAttackSpeed() : config.swordAttackSpeed();
+        } else if (kind == ToolKind.TRIDENT) {
+            // The vanilla melee hit; a throw has its own damage (tools.trident-throw-damage).
+            damage = config.tridentDamage();
+            attackSpeed = config.tridentAttackSpeed();
         } else if (kind == ToolKind.BOW) {
             // Bow-like: damage = a fully drawn arrow, Attack Speed = full draws per second.
             damage = config.bowDamageByRarity().get(item.rarity().ordinal());

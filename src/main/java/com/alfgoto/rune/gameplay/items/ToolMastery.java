@@ -2,16 +2,19 @@ package com.alfgoto.rune.gameplay.items;
 
 import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.foundations.config.ToolConfig;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Tag;
+import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.Damageable;
@@ -31,6 +34,14 @@ public final class ToolMastery {
     private final NamespacedKey key;
     /** Tools with their own Mastery rule (they count other blocks than their kind), by item id. */
     private final Map<String, Own> own = new HashMap<>();
+
+    /** Weapons that are out of the inventory (a thrown trident): they count their own kills. */
+    private final List<AwayWeapons> away = new ArrayList<>();
+
+    /** Counts a kill on a weapon that is not in the inventory right now; false when {@code weapon} is not one of them. */
+    public interface AwayWeapons {
+        boolean addKill(UUID owner, ItemStack weapon, double share);
+    }
 
     /** A tool's own Mastery: the blocks it counts and the actions for +1 Capacity. */
     private record Own(int actionsPerCapacity, Predicate<Material> counts) {}
@@ -74,7 +85,7 @@ public final class ToolMastery {
             case AXE -> config.axeMasteryActions();
             case HOE -> config.hoeMasteryActions();
             case SHOVEL -> config.shovelMasteryActions();
-            case SWORD, DAGGER, BOW, CROSSBOW, WAND -> config.weaponMasteryKills();
+            case SWORD, DAGGER, TRIDENT, BOW, CROSSBOW, WAND -> config.weaponMasteryKills();
             case FISHING_ROD -> config.rodMasteryCatches();
         };
     }
@@ -89,7 +100,7 @@ public final class ToolMastery {
             case SHOVEL -> Tag.MINEABLE_SHOVEL.isTagged(block)
                     && block != Material.SUSPICIOUS_SAND
                     && block != Material.SUSPICIOUS_GRAVEL;
-            case SWORD, DAGGER, BOW, CROSSBOW, WAND, FISHING_ROD -> false;
+            case SWORD, DAGGER, TRIDENT, BOW, CROSSBOW, WAND, FISHING_ROD -> false;
         };
     }
 
@@ -141,6 +152,17 @@ public final class ToolMastery {
             int max = maxBonus(stats.capacity());
             return Optional.of(new MasteryStatus(progress, per, stats.capacity(), bonus(progress, per, max), max));
         });
+    }
+
+    /** Adds weapons that may be away from the inventory when they kill. */
+    public void addAwayWeapons(AwayWeapons weapons) {
+        away.add(weapons);
+    }
+
+    /** Like {@link #addKill(PlayerInventory, ItemStack, double)}, after asking the weapons that are away. */
+    public boolean addKill(Player player, ItemStack weapon, double share) {
+        return away.stream().anyMatch(weapons -> weapons.addKill(player.getUniqueId(), weapon, share))
+                || addKill(player.getInventory(), weapon, share);
     }
 
     /**

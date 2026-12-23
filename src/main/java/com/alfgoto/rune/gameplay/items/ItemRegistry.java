@@ -3,7 +3,6 @@ package com.alfgoto.rune.gameplay.items;
 import com.alfgoto.rune.foundations.config.ArmorConfig;
 import com.alfgoto.rune.foundations.config.ToolConfig;
 import com.alfgoto.rune.foundations.registry.Registry;
-import com.alfgoto.rune.text.Text;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -82,7 +81,7 @@ public final class ItemRegistry {
         ItemStack stack = new ItemStack(item.material(), amount);
         ItemMeta meta = stack.getItemMeta();
         meta.getPersistentDataContainer().set(idKey, PersistentDataType.STRING, item.id());
-        meta.setItemModel(new NamespacedKey(Text.NAMESPACE, item.model()));
+        meta.setItemModel(item.modelKey());
         stack.setItemMeta(meta);
         toolStats(item).ifPresent(stats -> ToolComponents.apply(stack, stats));
         armorStats(item).ifPresent(stats -> ArmorComponents.apply(stack, stats));

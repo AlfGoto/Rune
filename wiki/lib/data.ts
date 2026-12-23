@@ -124,7 +124,7 @@ export type Source = {
 export type Unlock =
   | { type: "job_level"; job: string; level: number }
   | { type: "blueprint"; blueprint: string; sources: Source[] }
-  | { type: "found"; sources: Source[] };
+  | { type: "found"; sources: Source[]; note?: string };
 
 export type Gear = {
   id: string;
