@@ -1,6 +1,7 @@
 # Smelt and Magnet on weapons
 
 Alfred, 2026-12-23. Both Runes fit every weapon: sword, dagger, trident, axe, bow, crossbow, wand.
+This adds to the tool fits of these two Runes in `docs/design-decisions.md` and `docs/jobs/mining.md`.
 
 - **Smelt cooks the raw food** a mob drops (beef, chicken, cod, potato...), with its usual chance.
 - **Magnet sends the mob's loot to the killer's inventory**, however far the mob died. What the kill leaves around the mob, within the radius, comes too (like a Rune Cache). What does not fit stays on the ground.
