@@ -11,7 +11,7 @@ import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.google.auto.service.AutoService;
 import java.util.Set;
 
-/** Steers Homing arrows. Config: {@code runes.homing} (cone-degrees, range, turn-degrees-per-tick). */
+/** Steers Homing arrows and rockets. Config: {@code runes.homing} (cone-degrees, range, turn-degrees-per-tick). */
 @AutoService(RuneModule.class)
 public final class HomingModule implements RuneModule {
 
@@ -33,6 +33,7 @@ public final class HomingModule implements RuneModule {
                         ctx.get(ActiveEffects.class),
                         ctx.get(WeaponCopies.class),
                         ctx.get(HomingTargets.class),
+                        ctx.get(ShotWeapon.class),
                         turn));
         ctx.listen(listener);
         ctx.get(Heartbeat.class).every(1, (player, active) -> listener.tick(player));
