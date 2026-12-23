@@ -89,23 +89,24 @@ class RepairRunesTest {
             assertEquals(Fit.GEAR, runes.get(id).fits());
         }
         assertEquals(Rarity.RARE, runes.get("mending").item().rarity());
-        assertEquals(Rarity.EPIC, runes.get("renewal").item().rarity());
-        assertEquals(2, runes.get("mending").effect().valueAt(1));
-        assertEquals(4, runes.get("mending").effect().valueAt(3));
-        assertEquals(5, runes.get("renewal").effect().valueAt(5));
+        assertEquals(Rarity.RARE, runes.get("renewal").item().rarity());
+        assertEquals(4, runes.get("mending").effect().valueAt(1));
+        assertEquals(1, runes.get("mending").maxRank().orElseThrow());
+        assertEquals(5, runes.get("renewal").effect().valueAt(1));
+        assertEquals(1, runes.get("renewal").maxRank().orElseThrow());
     }
 
     @Test
     void mendingRepairsWithPickedUpXpAndKeepsTheRest() {
-        ItemStack pick = pick("mending", 1, 5); // 2 durability per XP: 3 XP repair 5 (6 >= 5)
+        ItemStack pick = pick("mending", 1, 5); // 4 durability per XP: 2 XP repair 5 (8 >= 5)
         player.getInventory().setItemInMainHand(pick);
-        assertEquals(7, xp(10));
+        assertEquals(8, xp(10));
         assertEquals(0, damageOf(player.getInventory().getItemInMainHand()));
     }
 
     @Test
     void mendingUsesAllTheXpWhenTheItemIsVeryDamaged() {
-        player.getInventory().setItemInMainHand(pick("mending", 3, 50)); // 4 per XP
+        player.getInventory().setItemInMainHand(pick("mending", 1, 50)); // 4 per XP
         assertEquals(0, xp(5));
         assertEquals(30, damageOf(player.getInventory().getItemInMainHand()));
     }
@@ -120,7 +121,7 @@ class RepairRunesTest {
         damage(boots, 20);
         player.getInventory().setBoots(boots);
         assertEquals(0, xp(4));
-        assertEquals(12, damageOf(player.getInventory().getBoots()));
+        assertEquals(4, damageOf(player.getInventory().getBoots()));
     }
 
     @Test
@@ -129,7 +130,7 @@ class RepairRunesTest {
         player.getInventory().setItemInMainHand(pick);
         assertEquals(10, xp(10));
         assertEquals(100, damageOf(player.getInventory().getItemInMainHand()));
-        ItemStack renewal = pick("renewal", 5, 100);
+        ItemStack renewal = pick("renewal", 1, 100);
         player.getInventory().setItemInMainHand(renewal);
         repair.renew(player);
         assertEquals(100, damageOf(player.getInventory().getItemInMainHand()));
@@ -137,9 +138,9 @@ class RepairRunesTest {
 
     @Test
     void renewalRepairsItsValueEachStepAndStopsAtZero() {
-        player.getInventory().setItemInMainHand(pick("renewal", 3, 10));
+        player.getInventory().setItemInMainHand(pick("renewal", 1, 10));
         repair.renew(player);
-        assertEquals(7, damageOf(player.getInventory().getItemInMainHand()));
+        assertEquals(5, damageOf(player.getInventory().getItemInMainHand()));
         for (int i = 0; i < 5; i++) {
             repair.renew(player);
         }

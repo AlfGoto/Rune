@@ -96,13 +96,10 @@ class KillLootTest {
 
     @Test
     void smeltCooksRawFoodOnly() {
-        boolean cooked = false;
-        for (int i = 0; i < 40; i++) { // the chance is under 100%
-            List<ItemStack> drops = kill("smelt", new ItemStack(Material.BEEF, 3), new ItemStack(Material.IRON_SWORD));
-            assertEquals(3, drops.get(0).getAmount());
-            assertEquals(Material.IRON_SWORD, drops.get(1).getType());
-            cooked |= drops.get(0).getType() == Material.COOKED_BEEF;
-        }
-        assertTrue(cooked);
+        // Max Rank = 100%.
+        List<ItemStack> drops = kill("smelt", new ItemStack(Material.BEEF, 3), new ItemStack(Material.IRON_SWORD));
+        assertEquals(Material.COOKED_BEEF, drops.get(0).getType());
+        assertEquals(3, drops.get(0).getAmount());
+        assertEquals(Material.IRON_SWORD, drops.get(1).getType());
     }
 }

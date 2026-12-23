@@ -17,20 +17,6 @@
           "type": "minecraft:model",
           "model": "rune:item/rune/projectile_protection_3"
         }
-      },
-      {
-        "threshold": 4,
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/rune/projectile_protection_4"
-        }
-      },
-      {
-        "threshold": 5,
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/rune/projectile_protection_5"
-        }
       }
     ],
     "fallback": {

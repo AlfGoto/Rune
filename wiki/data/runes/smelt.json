@@ -10,26 +10,20 @@
   "id": "smelt",
   "jobs": [],
   "kind": "passive",
-  "maxRank": 3,
+  "maxRank": 2,
   "name": "Rune of Smelting",
   "ranks": [
     {
       "capacityCost": 3,
-      "description": "25% chance to smelt or cook your drops",
-      "rank": 1,
-      "value": 25
-    },
-    {
-      "capacityCost": 4,
       "description": "50% chance to smelt or cook your drops",
-      "rank": 2,
+      "rank": 1,
       "value": 50
     },
     {
-      "capacityCost": 5,
-      "description": "75% chance to smelt or cook your drops",
-      "rank": 3,
-      "value": 75
+      "capacityCost": 4,
+      "description": "100% chance to smelt or cook your drops",
+      "rank": 2,
+      "value": 100
     }
   ],
   "rarity": "rare",
