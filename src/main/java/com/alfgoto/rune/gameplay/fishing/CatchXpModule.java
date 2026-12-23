@@ -25,13 +25,15 @@ public final class CatchXpModule implements RuneModule {
     public void enable(RuneContext ctx) {
         ItemRegistry items = ctx.get(ItemRegistry.class);
         Blueprints blueprints = ctx.get(Blueprints.class);
-        ctx.listen(new CatchXpListener(
-                ctx.get(FishingSpots.class),
-                CatchSettings.load(ctx.plugin().getConfig()),
-                items::of,
-                stack -> blueprints.idOf(stack).map(blueprints::rarityOf),
-                ctx.get(JobRegistry.class),
-                ctx.get(JobProgress.class),
-                CatchXpListener.familyKey(ctx.plugin())));
+        ctx.listen(ctx.provide(
+                CatchXpListener.class,
+                new CatchXpListener(
+                        ctx.get(FishingSpots.class),
+                        CatchSettings.load(ctx.plugin().getConfig()),
+                        items::of,
+                        stack -> blueprints.idOf(stack).map(blueprints::rarityOf),
+                        ctx.get(JobRegistry.class),
+                        ctx.get(JobProgress.class),
+                        CatchXpListener.familyKey(ctx.plugin()))));
     }
 }

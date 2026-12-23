@@ -10,19 +10,21 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.function.Function;
 import java.util.function.LongSupplier;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.function.ToDoubleFunction;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.jspecify.annotations.Nullable;
 
 /**
  * The Fishing Spots of the server ({@code docs/jobs/fishing.md}). Spots are shared, exist only near players and never
- * load a chunk. New ones only appear around a player holding a fishing rod. Everything runs from {@link #beat}, called
- * for each online player on the same tick.
+ * load a chunk. New ones only appear around a player holding a fishing rod, or another item of {@link #addSpotItem}.
+ * Everything runs from {@link #beat}, called for each online player on the same tick.
  *
  * <p>Two spots a same player could see never start or end at the same moment: a new one waits for a quiet moment,
  * and its end is kept apart from the other ends.
@@ -59,6 +61,7 @@ public final class FishingSpots {
     private final List<Ended> ended = new ArrayList<>();
     private final List<ToDoubleFunction<Player>> extraSpotBonuses = new ArrayList<>();
     private final List<ToDoubleFunction<Player>> durationBonuses = new ArrayList<>();
+    private final List<Predicate<ItemStack>> spotItems = new ArrayList<>();
 
     FishingSpots(
             PlaceRegistry places,
@@ -81,6 +84,24 @@ public final class FishingSpots {
         return spots.stream()
                 .filter(spot -> spot.endsAt() > now && spot.contains(location))
                 .findFirst();
+    }
+
+    /**
+     * Ends a spot at once, for every player (a thrown Trident). Its place then rests like after any end. False when
+     * it is already gone.
+     */
+    public boolean end(FishingSpot spot) {
+        long now = clock.getAsLong();
+        if (spot.endsAt() <= now || !spots.contains(spot)) {
+            return false;
+        }
+        end(spot, now);
+        return true;
+    }
+
+    /** Another item that makes spots appear while held, like a fishing rod (the Trident). */
+    public void addSpotItem(Predicate<ItemStack> item) {
+        spotItems.add(item);
     }
 
     /**
@@ -163,8 +184,9 @@ public final class FishingSpots {
     }
 
     /**
-     * One beat for one player: ends old spots, draws the ones near them and, if they hold a fishing rod, adds one near
-     * them when a place is free. Spots appear one by one: the first at once, then one every few seconds.
+     * One beat for one player: ends old spots, draws the ones near them and, if they hold a fishing rod or another spot
+     * item, adds one near them when a place is free. Spots appear one by one: the first at once, then one every few
+     * seconds.
      */
     void beat(Player player) {
         long now = clock.getAsLong();
@@ -180,8 +202,8 @@ public final class FishingSpots {
                 draw(player, spot, now);
             }
         }
-        // Without a rod: no new spot and no water search.
-        if (!holdsRod(player)) {
+        // Without a rod or spot item: no new spot and no water search.
+        if (!holdsSpotItem(player)) {
             return;
         }
         long wanted = wanted(at, player);
@@ -190,11 +212,14 @@ public final class FishingSpots {
         }
     }
 
-    /** Any fishing rod, vanilla or Rune, in either hand. */
-    private static boolean holdsRod(Player player) {
+    /** Any fishing rod (vanilla or Rune) or other spot item, in either hand. */
+    private boolean holdsSpotItem(Player player) {
         PlayerInventory inventory = player.getInventory();
-        return inventory.getItemInMainHand().getType() == Material.FISHING_ROD
-                || inventory.getItemInOffHand().getType() == Material.FISHING_ROD;
+        return isSpotItem(inventory.getItemInMainHand()) || isSpotItem(inventory.getItemInOffHand());
+    }
+
+    private boolean isSpotItem(ItemStack stack) {
+        return stack.getType() == Material.FISHING_ROD || spotItems.stream().anyMatch(item -> item.test(stack));
     }
 
     /** How many spots there should be around this location. */

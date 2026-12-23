@@ -18,7 +18,7 @@
   "speed": 8,
   "toolType": "trident",
   "trait": {
-    "description": "Thrown, it always comes back",
+    "description": "Thrown, it comes back. In a Fishing Spot: 1 catch, spot gone",
     "id": "trident",
     "name": "Trident"
   },

@@ -3,8 +3,9 @@
 The rules are in `../fishing.md`, "Fishing Spots". Numbers: `fishing.spots` in `config/fishing.yml`. Small decisions, can be tuned.
 
 ## Rod in hand (#929, Alfred, 2026-12-22)
-- **A new spot only appears around a player holding a fishing rod.** Any rod (vanilla or Rune), main hand or off hand.
-- No rod = no water search for that player (cheaper for the server).
+- **A new spot only appears around a player holding a fishing rod or a Trident.** Any rod (vanilla or Rune), main hand or off hand.
+- The Trident (#1025, Alfred, 2026-12-23): the Rune one, either hand, same number and timing. See `trident-fishing.md`.
+- No rod or Trident = no water search for that player (cheaper for the server).
 - Spots already there stay until their normal end. Swapping items removes, resets and speeds up nothing.
 - A player without a rod still sees the spots, and keeps them alive by being near.
 - The Spot Runes keep their own rule: main hand only.
