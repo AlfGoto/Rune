@@ -293,10 +293,10 @@ RUNES = {
     'ground_slam': ('Ground Slam', 'rare', None, {'O': 'ffc050', 'o': 'f08020', 'f': 'ff5a20', 'S': 'b8b8b8', 's': '7a7a7a', 'k': '1a1a1a', '_shadow': '0c0806'}, None, [
         '...Oo...', '...Oo...', '.OOOooo.', '..OOoo..',
         'f..Oo..f', '.f....f.', 'SSSkkSSS', 'sSkSSkSs']),
-    # Wall Climb: a player on a brick wall, arrows up
-    'wall_climb': ('Wall Climb', 'epic', None, {'K': 'f0c090', 'B': '6a9af0', 'b': '3f66b8', 'G': '8fe34a', 'R': 'c86a54', 'm': 'e0d0c0', '_shadow': '0c0806'}, None, [
-        '.G...mRR', 'GGG..RRm', '...KKmRR', '.G.KKBRm',
-        'GGGBBmRR', '...BBBRm', '...b.mRR', '..bb.RRm']),
+    # Wall Climb: an oak ladder, two rails and three rungs
+    'wall_climb': ('Wall Climb', 'legendary', 1, {'H': 'f4d08c', 'L': 'd8a860', 'D': 'a87438', '_shadow': '1c0f04'}, None, [
+        '.H....D.', '.HLLLLD.', '.H....D.', '.HLLLLD.',
+        '.H....D.', '.HLLLLD.', '.H....D.', '.H....D.']),
     # Take-off: a winged player, flames under the feet
     'take_off': ('Take-off', 'common', None, {'K': 'f0c090', 'B': '5a8ad8', 'b': '2a4a8a', 'W': 'ffffff', 'w': 'c4c8dc', 'Y': 'fff3a0', 'O': 'ffb040', 'o': 'ff6a20', '_shadow': '0a0c10'}, None, [
         'W..KK..W', 'WW.KK.WW', 'wWWBBWWw', '.wWBBWw.',
