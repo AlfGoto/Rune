@@ -35,7 +35,13 @@ class SizedFishTest {
             "cod", Material.COD,
             "salmon", Material.SALMON,
             "pufferfish", Material.PUFFERFISH,
-            "tropical_fish", Material.TROPICAL_FISH);
+            "tropical_fish", Material.TROPICAL_FISH,
+            "tuna", Material.COD,
+            "flying_fish", Material.COD,
+            "sailfish", Material.COD,
+            "glowfin", Material.COD,
+            "crystal_blindfish", Material.COD,
+            "mosscarp", Material.COD);
     private static final int ROLLS = 100_000;
 
     private FishingLoot loot;

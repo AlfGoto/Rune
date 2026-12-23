@@ -9,8 +9,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import org.bukkit.entity.AbstractArrow;
+import org.bukkit.entity.Firework;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -22,25 +24,25 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
 
 /**
- * Homing: every arrow a Rune bow-like weapon shoots from the main hand (Multishot's extra arrows included) bends to
- * hit a hostile mob. A shot picks its targets one tick after it is fired (when Multishot has spawned its copies);
- * each arrow of the shot takes a different mob when there are enough. One {@code Heartbeat} beat steers all the
- * flying arrows of a player: no task per arrow.
+ * Homing: every arrow, bolt or firework rocket a Rune bow-like weapon shoots from the main hand (Multishot's extra
+ * ones included) bends to hit a hostile mob. A shot picks its targets one tick after it is fired (when Multishot has
+ * spawned its copies); each projectile of the shot takes a different mob when there are enough. One
+ * {@code Heartbeat} beat steers everything a player has in flight: no task per projectile.
  */
 public final class HomingListener implements Listener {
 
-    /** An arrow in flight and the mob it bends towards (null = straight). */
+    /** An arrow or rocket in flight and the mob it bends towards (null = straight). */
     private static final class Flight {
-        final AbstractArrow arrow;
+        final Projectile projectile;
         LivingEntity target;
 
-        Flight(AbstractArrow arrow, LivingEntity target) {
-            this.arrow = arrow;
+        Flight(Projectile projectile, LivingEntity target) {
+            this.projectile = projectile;
             this.target = target;
         }
     }
 
-    /** Arrows spawned this close to the shooter, this young, belong to the shot. */
+    /** Projectiles spawned this close to the shooter, this young, belong to the shot. */
     private static final double SHOT_RADIUS = 4;
 
     private static final int SHOT_MAX_AGE_TICKS = 3;
@@ -50,6 +52,7 @@ public final class HomingListener implements Listener {
     private final ActiveEffects effects;
     private final WeaponCopies copies;
     private final HomingTargets targets;
+    private final ShotWeapon shots;
     private final double turnDegreesPerTick;
     private final Map<UUID, List<Flight>> flights = new HashMap<>();
 
@@ -59,12 +62,14 @@ public final class HomingListener implements Listener {
             ActiveEffects effects,
             WeaponCopies copies,
             HomingTargets targets,
+            ShotWeapon shots,
             double turnDegreesPerTick) {
         this.plugin = plugin;
         this.items = items;
         this.effects = effects;
         this.copies = copies;
         this.targets = targets;
+        this.shots = shots;
         this.turnDegreesPerTick = turnDegreesPerTick;
     }
 
@@ -74,7 +79,7 @@ public final class HomingListener implements Listener {
         if (!(event.getEntity() instanceof Player shooter)
                 || event.getHand() != EquipmentSlot.HAND
                 || event.getBow() == null
-                || !(event.getProjectile() instanceof AbstractArrow)) {
+                || !(event.getProjectile() instanceof AbstractArrow || event.getProjectile() instanceof Firework)) {
             return;
         }
         boolean bowLike = items.of(event.getBow())
@@ -92,22 +97,29 @@ public final class HomingListener implements Listener {
         }
         List<Flight> list = flights.computeIfAbsent(shooter.getUniqueId(), id -> new ArrayList<>());
         List<LivingEntity> claimed = new ArrayList<>();
-        for (AbstractArrow arrow : shooter.getWorld()
-                .getNearbyEntitiesByType(AbstractArrow.class, shooter.getLocation(), SHOT_RADIUS)) {
-            if (!shooter.equals(arrow.getShooter())
-                    || arrow.getTicksLived() > SHOT_MAX_AGE_TICKS
-                    || arrow.isInBlock()
-                    // An arrow a weapon copy shot homes with the copy's effects (track), not the held bow's.
-                    || copies.copyOfArrow(arrow) != null
-                    || list.stream().anyMatch(f -> f.arrow.equals(arrow))) {
+        for (Projectile shot : shooter.getWorld()
+                .getNearbyEntitiesByType(Projectile.class, shooter.getLocation(), SHOT_RADIUS)) {
+            if (!shooter.equals(shot.getShooter())
+                    || shot.getTicksLived() > SHOT_MAX_AGE_TICKS
+                    || !canSteer(shot)
+                    || list.stream().anyMatch(f -> f.projectile.equals(shot))) {
                 continue;
             }
-            LivingEntity target = pick(arrow, claimed);
+            LivingEntity target = pick(shot, claimed);
             if (target != null) {
                 claimed.add(target);
             }
-            list.add(new Flight(arrow, target));
+            list.add(new Flight(shot, target));
         }
+    }
+
+    /** A flying arrow or bolt, or a Rune crossbow's rocket (never a boost rocket or one placed by hand). */
+    private boolean canSteer(Projectile shot) {
+        if (shot instanceof AbstractArrow arrow) {
+            // An arrow a weapon copy shot homes with the copy's effects (track), not the held bow's.
+            return !arrow.isInBlock() && copies.copyOfArrow(arrow) == null;
+        }
+        return shot instanceof Firework && shots.weaponOf(shot).isPresent();
     }
 
     /**
@@ -129,12 +141,12 @@ public final class HomingListener implements Listener {
         }
     }
 
-    private LivingEntity pick(AbstractArrow arrow, List<LivingEntity> claimed) {
-        // An arrow has no range of its own: only the Homing range counts.
-        return targets.pick(arrow.getLocation(), arrow.getVelocity(), Double.MAX_VALUE, claimed);
+    private LivingEntity pick(Projectile projectile, List<LivingEntity> claimed) {
+        // An arrow or rocket has no range here: only the Homing range counts.
+        return targets.pick(projectile.getLocation(), projectile.getVelocity(), Double.MAX_VALUE, claimed);
     }
 
-    /** One beat for a player (every tick): steers each of their flying arrows. */
+    /** One beat for a player (every tick): steers each of their flying arrows and rockets. */
     public void tick(Player player) {
         List<Flight> list = flights.get(player.getUniqueId());
         if (list == null) {
@@ -146,20 +158,22 @@ public final class HomingListener implements Listener {
         }
     }
 
-    /** Steers one arrow; true when it is done (landed or gone). */
+    /** Steers one projectile; true when it is done (landed, exploded or gone). */
     private boolean steer(Flight flight) {
-        AbstractArrow arrow = flight.arrow;
-        if (!arrow.isValid() || arrow.isInBlock() || arrow.isOnGround()) {
+        Projectile projectile = flight.projectile;
+        if (!projectile.isValid()
+                || projectile instanceof AbstractArrow arrow && (arrow.isInBlock() || arrow.isOnGround())) {
             return true;
         }
         if (flight.target == null || !flight.target.isValid() || flight.target.isDead()) {
-            flight.target = pick(arrow, List.of());
+            flight.target = pick(projectile, List.of());
             if (flight.target == null) {
                 return false;
             }
         }
         Vector goal = flight.target.getBoundingBox().getCenter();
-        arrow.setVelocity(Homing.steer(arrow.getVelocity(), arrow.getLocation().toVector(), goal, turnDegreesPerTick));
+        projectile.setVelocity(Homing.steer(
+                projectile.getVelocity(), projectile.getLocation().toVector(), goal, turnDegreesPerTick));
         return false;
     }
 
@@ -172,7 +186,7 @@ public final class HomingListener implements Listener {
                 && arrow.getShooter() instanceof Player shooter) {
             List<Flight> list = flights.get(shooter.getUniqueId());
             if (list != null) {
-                list.removeIf(flight -> flight.arrow.equals(arrow));
+                list.removeIf(flight -> flight.projectile.equals(arrow));
             }
         }
     }

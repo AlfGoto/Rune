@@ -45,7 +45,10 @@ import org.mockbukkit.mockbukkit.world.WorldMock;
 class FishingLootTest {
 
     private static final Set<Material> JUNK = Set.of(Material.STICK, Material.BONE, Material.STRING, Material.BOWL);
-    private static final Set<String> WATER_FISH = Set.of("cod", "salmon", "pufferfish", "tropical_fish");
+    private static final Set<String> OCEAN_FISH =
+            Set.of("cod", "salmon", "pufferfish", "tropical_fish", "tuna", "flying_fish", "sailfish");
+    private static final Set<String> CAVE_FISH =
+            Set.of("cod", "salmon", "pufferfish", "tropical_fish", "glowfin", "crystal_blindfish", "mosscarp");
     private static final Set<String> NETHER_FISH = Set.of("magma_fish", "ghostray", "bone_pike");
     private static final int ROLLS = 50_000;
 
@@ -145,8 +148,8 @@ class FishingLootTest {
     @Test
     void lavaOnlyGivesLavaFishAndWaterNeverDoes() {
         assertEquals(NETHER_FISH, fishOf(SpotFamily.NETHER));
-        assertEquals(WATER_FISH, fishOf(SpotFamily.OCEAN));
-        assertEquals(WATER_FISH, fishOf(SpotFamily.CAVE));
+        assertEquals(OCEAN_FISH, fishOf(SpotFamily.OCEAN));
+        assertEquals(CAVE_FISH, fishOf(SpotFamily.CAVE));
     }
 
     @Test

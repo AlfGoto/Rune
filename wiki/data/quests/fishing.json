@@ -60,7 +60,7 @@
     {
       "baseSize": 4,
       "id": "fish_variety",
-      "maxSize": 7,
+      "maxSize": 13,
       "name": "Catch fish types",
       "objective": [
         {
@@ -72,15 +72,15 @@
           "tier": "uncommon"
         },
         {
-          "target": 7,
+          "target": 8,
           "tier": "rare"
         },
         {
-          "target": 7,
+          "target": 12,
           "tier": "epic"
         },
         {
-          "target": 7,
+          "target": 13,
           "tier": "legendary"
         }
       ]
