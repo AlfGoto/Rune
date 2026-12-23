@@ -1,0 +1,78 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "stormreel_rod",
+  "job": "fishing",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 200,
+    "counts": "catches",
+    "enabled": true,
+    "maxBonus": 10
+  },
+  "name": "Stormreel Rod",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "black_pearl",
+        "name": "Black Pearl",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "kingfisher_rod",
+        "name": "Kingfisher Rod",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "lightning_rod",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "BLB",
+      "PRP",
+      " B "
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "fishing_rod",
+  "trait": {
+    "description": "Fish bite 50% faster",
+    "id": "stormreel_rod",
+    "name": "Stormreel rod"
+  },
+  "unlock": {
+    "blueprint": "stormreel_rod",
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "fishing",
+        "minJobLevel": 1,
+        "table": "fishing",
+        "via": "fishing"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "kingfisher_rod",
+      "name": "Kingfisher Rod"
+    }
+  ],
+  "upgradesInto": []
+}
