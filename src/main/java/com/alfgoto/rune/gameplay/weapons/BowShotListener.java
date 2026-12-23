@@ -6,6 +6,8 @@ import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.Optional;
 import org.bukkit.entity.AbstractArrow;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -18,23 +20,30 @@ import org.bukkit.inventory.ItemStack;
 /**
  * Rune bows and crossbows (docs/jobs/combat-archery.md, "Base stats"): an arrow they shoot remembers its damage and
  * hits for the weapon's damage times the draw (a full draw = the full damage). A vanilla bow or crossbow is left alone.
+ *
+ * <p>A firework rocket shot by a Rune crossbow keeps its vanilla explosion damage (stars, distance), times the weapon's
+ * damage / the Iron Crossbow's base damage (docs/jobs/combat-archery/crossbow-fireworks.md).
  */
 public final class BowShotListener implements Listener {
 
     private final ItemRegistry items;
     private final ShotWeapon shots;
     private final ActiveEffects effects;
+    /** The crossbow damage at which a rocket deals its vanilla damage (the Iron Crossbow's base). */
+    private final double rocketBase;
 
-    public BowShotListener(ItemRegistry items, ShotWeapon shots, ActiveEffects effects) {
+    public BowShotListener(ItemRegistry items, ShotWeapon shots, ActiveEffects effects, double rocketBase) {
         this.items = items;
         this.effects = effects;
         this.shots = shots;
+        this.rocketBase = rocketBase;
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onShoot(EntityShootBowEvent event) {
         ItemStack weapon = event.getBow();
-        if (weapon == null || !(event.getProjectile() instanceof AbstractArrow arrow)) {
+        Entity projectile = event.getProjectile();
+        if (weapon == null || !(projectile instanceof AbstractArrow || projectile instanceof Firework)) {
             return;
         }
         Optional<ToolStats> stats = items.of(weapon).flatMap(items::toolStats);
@@ -48,7 +57,10 @@ public final class BowShotListener implements Listener {
         double damage = event.getEntity() instanceof Player shooter && event.getHand() == EquipmentSlot.HAND
                 ? WeaponStats.of(stats.get(), effects.tool(shooter)).damage()
                 : stats.get().damage();
-        shots.remember(arrow, damage * force);
+        shots.remember(projectile, damage * force);
+        if (projectile instanceof Firework rocket) {
+            shots.rememberWeapon(rocket, weapon);
+        }
     }
 
     /** LOW: later damage changes (Runes) multiply this base. */
@@ -56,6 +68,11 @@ public final class BowShotListener implements Listener {
     public void onHit(EntityDamageByEntityEvent event) {
         if (event.getDamager() instanceof AbstractArrow arrow) {
             shots.damageOf(arrow).ifPresent(event::setDamage);
+        } else if (event.getDamager() instanceof Firework rocket
+                // The shooter's own blast stays vanilla: their Runes never hurt them more.
+                && !event.getEntity().equals(rocket.getShooter())) {
+            shots.damageOf(rocket)
+                    .ifPresent(damage -> event.setDamage(event.getDamage() * damage / rocketBase));
         }
     }
 }

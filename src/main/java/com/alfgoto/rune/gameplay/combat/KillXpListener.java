@@ -21,6 +21,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.Firework;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
@@ -39,8 +40,8 @@ import org.bukkit.plugin.Plugin;
 
 /**
  * Job XP for kills (docs/jobs/combat-archery.md, "XP"). The weapon decides the Job: a sword-like hit (Rune sword,
- * dagger, axe, or the vanilla wooden sword) gives Combat XP, an arrow gives Archery XP. The XP grows with the Danger
- * Level. A mob from a spawner and repeated kills in one spot give less.
+ * dagger, axe, or the vanilla wooden sword) gives Combat XP, an arrow or a Rune crossbow's rocket gives Archery XP.
+ * The XP grows with the Danger Level. A mob from a spawner and repeated kills in one spot give less.
  */
 public final class KillXpListener implements Listener {
 
@@ -58,7 +59,7 @@ public final class KillXpListener implements Listener {
     private final NamespacedKey spawnerKey;
     private final Supplier<ItemStack> copyWeapon;
     private final Supplier<ItemStack> woundWeapon;
-    private final Function<Entity, ItemStack> arrowCopyWeapon;
+    private final Function<Entity, ItemStack> shotWeapon;
     private final Function<LivingEntity, ItemStack> fireWeapon;
 
     public KillXpListener(
@@ -87,7 +88,10 @@ public final class KillXpListener implements Listener {
         this(plugin, settings, dangerAt, swordLike, jobs, progress, copyWeapon, woundWeapon, arrow -> null);
     }
 
-    /** {@code arrowCopyWeapon} gives the weapon of the copy that shot an arrow (a bow Turret), or null. */
+    /**
+     * {@code shotWeapon} gives the weapon a projectile remembers, or null: the copy that shot an arrow (a bow Turret),
+     * or the Rune crossbow that shot a firework rocket.
+     */
     public KillXpListener(
             Plugin plugin,
             KillXpSettings settings,
@@ -97,8 +101,8 @@ public final class KillXpListener implements Listener {
             JobProgress progress,
             Supplier<ItemStack> copyWeapon,
             Supplier<ItemStack> woundWeapon,
-            Function<Entity, ItemStack> arrowCopyWeapon) {
-        this(plugin, settings, dangerAt, swordLike, jobs, progress, copyWeapon, woundWeapon, arrowCopyWeapon,
+            Function<Entity, ItemStack> shotWeapon) {
+        this(plugin, settings, dangerAt, swordLike, jobs, progress, copyWeapon, woundWeapon, shotWeapon,
                 mob -> null);
     }
 
@@ -112,10 +116,10 @@ public final class KillXpListener implements Listener {
             JobProgress progress,
             Supplier<ItemStack> copyWeapon,
             Supplier<ItemStack> woundWeapon,
-            Function<Entity, ItemStack> arrowCopyWeapon,
+            Function<Entity, ItemStack> shotWeapon,
             Function<LivingEntity, ItemStack> fireWeapon) {
         this.fireWeapon = fireWeapon;
-        this.arrowCopyWeapon = arrowCopyWeapon;
+        this.shotWeapon = shotWeapon;
         this.copyWeapon = copyWeapon;
         this.woundWeapon = woundWeapon;
         this.settings = settings;
@@ -162,7 +166,9 @@ public final class KillXpListener implements Listener {
         } else if (hit != null) {
             weapon = weaponOf(hit, killer, held);
             // A laser shot (wand or Laser Rune) is an arrow-type hit caused by the player: it counts for Archery.
-            arrow = hit.getDamager() instanceof AbstractArrow || isLaser(hit, killer);
+            arrow = hit.getDamager() instanceof AbstractArrow
+                    || hit.getDamager() instanceof Firework
+                    || isLaser(hit, killer);
         } else {
             return;
         }
@@ -205,11 +211,17 @@ public final class KillXpListener implements Listener {
             if (!killer.equals(arrow.getShooter())) {
                 return Optional.empty();
             }
-            ItemStack bow = arrowCopyWeapon.apply(arrow);
+            ItemStack bow = shotWeapon.apply(arrow);
             if (bow == null) {
                 bow = arrow.getWeapon();
             }
             return Optional.of(bow != null ? bow : held);
+        }
+        if (damager instanceof Firework rocket) {
+            // A Rune crossbow's rocket counts for that crossbow; any other rocket is no weapon kill.
+            return killer.equals(rocket.getShooter())
+                    ? Optional.ofNullable(shotWeapon.apply(rocket))
+                    : Optional.empty();
         }
         if (damager.equals(killer)) {
             // A weapon copy (Turret, Allay) comes first: its weapon counts, never the item in the hand. Its
