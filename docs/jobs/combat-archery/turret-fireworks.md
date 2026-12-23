@@ -1,6 +1,6 @@
 # Crossbow turret with firework rockets
 
-Alfred, 2026-12-23 (#1034). The Turret itself: `../combat-archery.md`, `turret-laser.md`. Rocket damage: `crossbow-fireworks.md`.
+From #1034. The Turret itself: `../combat-archery.md`, `turret-laser.md`. Rocket damage: `crossbow-fireworks.md`.
 
 ## Decided
 
