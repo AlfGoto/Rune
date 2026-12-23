@@ -1,0 +1,18 @@
+rune-drops:
+  # The Runes each Job's Caches lean towards, besides the ones that name their Job in code. A Rune can have several
+  # Jobs. A Rune in no list is general: every Job's Caches can give it.
+  jobs:
+    mining: [ore_sense, ore_bloom, veinminer, ore_dash, deepstride, blast_mine, great_blast, boomerang]
+    woodcutting: [treefeller, great_fell, tree_dash, leaf_fall, orchard, canopy_stride, replant, boomerang]
+    excavation: [prospector, boomerang]
+    farming: [sweep, bloom, harvest_wave, plow, replant, light_step]
+    combat: [damage, attack_speed, smite, bane_of_arthropods, blade_orbit, fire_aspect, turret, multishot, boomerang, allay_squire, wither, flying_sword]
+    archery: [damage, attack_speed, fire_aspect, turret, multishot, infinity, laser, arrow_rain, allay_marksman, homing, wither]
+    agility: [take_off, charged_jump]
+  # How often a Rune drops next to the others of its Rarity (1 = normal). For the Runes a player wants on every item.
+  weights:
+    mending: 3
+    renewal: 3
+    unbreaking: 3
+    magnet: 3
+    protection: 3

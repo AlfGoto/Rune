@@ -71,6 +71,7 @@ public final class RuneConfig {
     private final SpeedRuneConfig speedRunes;
     private int unlockTreeMaxLevel;
     private CacheConfig caches;
+    private RuneDropConfig runeDrops;
     private StructureLootConfig structureLoot;
     private ConfigurationSection runes; // the 'runes' section, null when there is none
     private ConfigurationSection traitSection; // the 'traits' section, null when there is none
@@ -207,6 +208,7 @@ public final class RuneConfig {
         loaded.traitSection = section.getConfigurationSection("traits");
         loaded.unlockTreeMaxLevel = readCount(section, logger, UNLOCK_TREE_MAX_LEVEL);
         loaded.caches = CacheConfig.load(section, logger);
+        loaded.runeDrops = RuneDropConfig.load(section, logger);
         loaded.structureLoot = StructureLootConfig.load(section, logger);
         loaded.traits = TraitConfig.load(section, logger);
         loaded.bookCacheRarity = Rarity.fromId(BundledConfig.string(BOOK_CACHE_RARITY));
@@ -381,6 +383,11 @@ public final class RuneConfig {
     /** How many times a source of each Rarity rolls a loot table, lowest first. */
     public List<Integer> rewardsRollsByRarity() {
         return rewardsRollsByRarity;
+    }
+
+    /** The Jobs and drop weights of the Runes ({@code rune-drops}). */
+    public RuneDropConfig runeDrops() {
+        return runeDrops;
     }
 
     /** Chance that a Job-bound Rune roll picks that Job's Runes (0.6). */

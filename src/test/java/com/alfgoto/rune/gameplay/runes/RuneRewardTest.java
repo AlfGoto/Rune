@@ -14,6 +14,9 @@ import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.rewards.Drop;
 import com.alfgoto.rune.gameplay.rewards.RollContext;
 import com.alfgoto.rune.text.Rarity;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
@@ -33,6 +36,7 @@ class RuneRewardTest {
 
     private ServerMock server;
     private RuneRegistry runes;
+    private RuneRegistry shippedRunes;
     private final RuneConfig config = RuneConfig.defaults();
     private final UUID id = UUID.randomUUID();
 
@@ -40,6 +44,7 @@ class RuneRewardTest {
     void setUp() {
         server = MockBukkit.mock();
         RunePlugin plugin = MockBukkit.load(RunePlugin.class);
+        shippedRunes = plugin.context().get(RuneRegistry.class);
         runes = new RuneRegistry(plugin, new ItemRegistry(plugin), new CapacityCost(config));
     }
 
@@ -184,5 +189,53 @@ class RuneRewardTest {
         assertFalse(reward.available(RollContext.of(id, Rarity.COMMON)));
         assertFalse(reward.available(new RollContext(id, Rarity.COMMON, "woodcutting")));
         assertTrue(reward.available(new RollContext(id, Rarity.COMMON, "mining")));
+    }
+
+    /** How often each Rune comes out of {@code n} rolls of the shipped Runes. */
+    private Map<String, Integer> shipped(Rarity rarity, String job, int n) {
+        runes = shippedRunes;
+        RuneReward reward = new RuneReward(runes, config, rarity);
+        Map<String, Integer> count = new HashMap<>();
+        Random random = new Random(7);
+        for (int i = 0; i < n; i++) {
+            String text = reward.roll(new RollContext(id, Rarity.COMMON, job), random).describe().toString();
+            runes.obtainable().stream()
+                    .filter(rune -> text.contains("\"" + rune.item().translationKey() + "\""))
+                    .forEach(rune -> count.merge(rune.id(), 1, Integer::sum));
+        }
+        return count;
+    }
+
+    @Test
+    void aCombatCacheGivesSwordRunesAndNeverAToolRune() {
+        var common = shipped(Rarity.COMMON, "combat", 2000);
+        assertTrue(common.get("damage") > common.get("efficiency"), common.toString());
+        var uncommon = shipped(Rarity.UNCOMMON, "combat", 2000);
+        assertTrue(uncommon.containsKey("blade_orbit"));
+        assertFalse(uncommon.containsKey("plow"));
+        assertFalse(uncommon.containsKey("leaf_fall"));
+    }
+
+    @Test
+    void theRunesWantedOnEveryItemDropMoreOften() {
+        var uncommon = shipped(Rarity.UNCOMMON, "combat", 4000);
+        assertTrue(uncommon.get("unbreaking") > 2 * uncommon.get("fortune"), uncommon.toString());
+    }
+
+    @Test
+    void aJobWithNoLegendaryStillGivesOne() {
+        for (String rune : shipped(Rarity.LEGENDARY, "fishing", 50).keySet()) {
+            assertEquals(Rarity.LEGENDARY, runes.get(rune).rarity(), rune);
+        }
+    }
+
+    @Test
+    void theConfigOnlyNamesRealRunes() {
+        var drops = config.runeDrops();
+        Set<String> named = new HashSet<>(drops.jobsByRune().keySet());
+        named.addAll(drops.weights().keySet());
+        for (String rune : named) {
+            assertTrue(shippedRunes.obtainable().stream().anyMatch(r -> r.id().equals(rune)), rune);
+        }
     }
 }

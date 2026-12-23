@@ -10,6 +10,7 @@ import com.google.gson.JsonObject;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -48,7 +49,9 @@ public final class RunesExporter implements WikiExporter {
         json.addProperty("name", context.text("rune.item." + first.id(), first.item().fallbackName()));
 
         JsonArray jobs = new JsonArray();
-        runes.stream().flatMap(r -> r.job().stream()).map(j -> j.id()).distinct().sorted().forEach(jobs::add);
+        Set<String> jobIds = new TreeSet<>(context.rune().config().runeDrops().jobs(first.id()));
+        first.job().ifPresent(job -> jobIds.add(job.id()));
+        jobIds.forEach(jobs::add);
         json.add("jobs", jobs);
         json.addProperty("rarity", first.rarity().id());
         first.maxRank().ifPresent(max -> json.addProperty("maxRank", max));
