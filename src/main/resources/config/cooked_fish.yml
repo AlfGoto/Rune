@@ -1,0 +1,26 @@
+fishing:
+  # Cooked fish (docs/jobs/fishing/cooked-fish.md). The kind of fish picks the effect, its Rarity the strength.
+  cooked-fish:
+    # By Rarity. An effect with no useful level (Water Breathing, Night Vision...) stays level I: it only gets longer.
+    strength:
+      common:
+        level: 1
+        seconds: 30
+      uncommon:
+        level: 1
+        seconds: 90
+      rare:
+        level: 2
+        seconds: 120
+      epic:
+        level: 2
+        seconds: 300
+      legendary:
+        level: 3
+        seconds: 600
+    # Cooking a fished fish: the vanilla values of a cod.
+    cooking:
+      xp: 0.35
+      furnace-seconds: 10
+      smoker-seconds: 5
+      campfire-seconds: 30
