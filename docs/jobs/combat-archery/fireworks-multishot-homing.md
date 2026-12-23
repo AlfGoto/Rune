@@ -10,7 +10,7 @@ Decisions taken while building (issue #1023). Rocket damage and kills: `crossbow
 
 ## Small decisions
 
-- **Every rocket of one shot counts.** A mob hit by several of them takes each hit, even at the same moment (like Multishot's lasers). So Multishot multiplies the damage on one mob.
+- **Every rocket of one shot counts.** A living entity hit by several of them takes each hit, even at the same moment (like Multishot's lasers). So Multishot multiplies the damage on one target.
 - **Not the shooter.** Vanilla no-damage time still protects them: their Runes never hurt them more.
 - **Bolts and arrows are unchanged:** vanilla no-damage time.
 - Homing turns rockets as fast as arrows (`runes.homing.turn-degrees-per-tick`). Rockets are slower, so they curve tighter.

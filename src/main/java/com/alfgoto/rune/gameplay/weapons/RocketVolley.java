@@ -13,10 +13,10 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 
 /**
- * The rockets of one Multishot shot: every one of them counts on a mob. Vanilla gives a hit mob a short no-damage time,
- * so rockets exploding together would hurt it once. Just before a rocket explodes, that time is cleared on the mobs
- * whose last hit came from another rocket of the same shot (docs/jobs/combat-archery/fireworks-multishot-homing.md).
- * Never on the shooter.
+ * The rockets of one Multishot shot: every one of them counts on a living entity. Vanilla gives it a short no-damage
+ * time after a hit, so rockets exploding together would hurt it once. Just before a rocket explodes, that time is
+ * cleared on the living entities whose last hit came from another rocket of the same shot
+ * (docs/jobs/combat-archery/fireworks-multishot-homing.md). Never on the shooter.
  */
 public final class RocketVolley implements Listener {
 
