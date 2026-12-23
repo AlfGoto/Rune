@@ -1,0 +1,7 @@
+quests:
+  # Fishing Quest base sizes (before the Tier multiplier), docs/jobs/fishing.md, "Quests"
+  fishing-sizes:
+    fish_catch: 10
+    fish_size: 2
+    fish_variety: 4
+    fish_treasure: 2

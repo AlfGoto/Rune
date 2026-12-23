@@ -5,6 +5,115 @@
   "questTypes": [
     {
       "baseSize": 10,
+      "id": "fish_catch",
+      "name": "Catch fish",
+      "objective": [
+        {
+          "target": 10,
+          "tier": "common"
+        },
+        {
+          "target": 15,
+          "tier": "uncommon"
+        },
+        {
+          "target": 20,
+          "tier": "rare"
+        },
+        {
+          "target": 30,
+          "tier": "epic"
+        },
+        {
+          "target": 50,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 2,
+      "id": "fish_size",
+      "name": "Catch Rare+ fish",
+      "objective": [
+        {
+          "target": 2,
+          "tier": "common"
+        },
+        {
+          "target": 3,
+          "tier": "uncommon"
+        },
+        {
+          "target": 4,
+          "tier": "rare"
+        },
+        {
+          "target": 6,
+          "tier": "epic"
+        },
+        {
+          "target": 10,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 4,
+      "id": "fish_variety",
+      "maxSize": 7,
+      "name": "Catch fish types",
+      "objective": [
+        {
+          "target": 4,
+          "tier": "common"
+        },
+        {
+          "target": 6,
+          "tier": "uncommon"
+        },
+        {
+          "target": 7,
+          "tier": "rare"
+        },
+        {
+          "target": 7,
+          "tier": "epic"
+        },
+        {
+          "target": 7,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 2,
+      "id": "fish_treasure",
+      "name": "Fish up Runes",
+      "objective": [
+        {
+          "target": 2,
+          "tier": "common"
+        },
+        {
+          "target": 3,
+          "tier": "uncommon"
+        },
+        {
+          "target": 4,
+          "tier": "rare"
+        },
+        {
+          "target": 6,
+          "tier": "epic"
+        },
+        {
+          "target": 10,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 10,
       "id": "fish_place",
       "name": "Fish in one place",
       "objective": [
