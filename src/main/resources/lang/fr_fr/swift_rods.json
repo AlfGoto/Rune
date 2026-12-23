@@ -1,0 +1,14 @@
+{
+  "rune.item.reed_rod": "Canne en roseau",
+  "rune.item.minnow_rod": "Canne à vairon",
+  "rune.item.kingfisher_rod": "Canne du martin-pêcheur",
+  "rune.item.stormreel_rod": "Canne tempête",
+  "rune.blueprint.reed_rod": "Canne en roseau",
+  "rune.blueprint.minnow_rod": "Canne à vairon",
+  "rune.blueprint.kingfisher_rod": "Canne du martin-pêcheur",
+  "rune.blueprint.stormreel_rod": "Canne tempête",
+  "rune.trait.reed_rod": "Les poissons mordent {speed} % plus vite",
+  "rune.trait.minnow_rod": "Les poissons mordent {speed} % plus vite",
+  "rune.trait.kingfisher_rod": "Les poissons mordent {speed} % plus vite",
+  "rune.trait.stormreel_rod": "Les poissons mordent {speed} % plus vite"
+}

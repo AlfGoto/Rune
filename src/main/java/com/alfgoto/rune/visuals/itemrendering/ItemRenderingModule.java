@@ -19,9 +19,10 @@ public final class ItemRenderingModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         ItemRegistry items = ctx.get(ItemRegistry.class);
+        Blueprints blueprints = ctx.get(Blueprints.class);
         items.addRedrawer(new ItemRenderer(ctx.get(RuneRegistry.class), items::toolStats)
                 .withArmor(items::armorStats)
-                .withBlueprints(ctx.get(Blueprints.class)::idOf));
+                .withBlueprints(blueprints::idOf, blueprints::rarityOf));
         // Content modules fill the Rune registry after this one: check the descriptions once all are enabled.
         RuneRegistry runes = ctx.get(RuneRegistry.class);
         ctx.plugin().getServer().getScheduler().runTask(ctx.plugin(), () -> {

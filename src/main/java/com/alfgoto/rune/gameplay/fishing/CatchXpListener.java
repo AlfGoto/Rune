@@ -35,21 +35,27 @@ final class CatchXpListener implements Listener {
     private final FishingSpots spots;
     private final CatchSettings settings;
     private final Function<ItemStack, Optional<RuneItem>> itemOf;
+    private final Function<ItemStack, Optional<Rarity>> blueprintRarity;
     private final JobRegistry jobs;
     private final JobProgress progress;
     private final NamespacedKey familyKey;
 
-    /** {@code itemOf} gives the plugin item of a stack, empty for a vanilla one. */
+    /**
+     * {@code itemOf} gives the plugin item of a stack, empty for a vanilla one. {@code blueprintRarity} gives the Rarity
+     * of a Blueprint stack (the one of the item it unlocks), empty for other stacks.
+     */
     CatchXpListener(
             FishingSpots spots,
             CatchSettings settings,
             Function<ItemStack, Optional<RuneItem>> itemOf,
+            Function<ItemStack, Optional<Rarity>> blueprintRarity,
             JobRegistry jobs,
             JobProgress progress,
             NamespacedKey familyKey) {
         this.spots = spots;
         this.settings = settings;
         this.itemOf = itemOf;
+        this.blueprintRarity = blueprintRarity;
         this.jobs = jobs;
         this.progress = progress;
         this.familyKey = familyKey;
@@ -83,7 +89,9 @@ final class CatchXpListener implements Listener {
         boolean junk = plugin.map(known -> settings.junkIds().contains(known.id()))
                 .orElseGet(() -> settings.junkItems().contains(stack.getType())
                         && stack.getEnchantments().isEmpty());
-        Catch caught = new Catch(stack, plugin.map(RuneItem::rarity).orElse(Rarity.COMMON), junk, family);
+        Rarity rarity = blueprintRarity.apply(stack)
+                .orElseGet(() -> plugin.map(RuneItem::rarity).orElse(Rarity.COMMON));
+        Catch caught = new Catch(stack, rarity, junk, family);
         double xp = settings.xp(caught.rarity(), junk);
         progress.addJobXp(player.getUniqueId(), job.get(), xp);
         EquipmentSlot hand = event.getHand();

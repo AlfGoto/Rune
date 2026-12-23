@@ -1,0 +1,11 @@
+# The Swift rods (docs/jobs/fishing/swift-rods.md). bite_speed_percent = % less waiting before a bite. It adds up with
+# the Lure Rune; the floor is fishing.bite.min-wait-percent.
+traits:
+  reed_rod:
+    bite_speed_percent: 20
+  minnow_rod:
+    bite_speed_percent: 30
+  kingfisher_rod:
+    bite_speed_percent: 40
+  stormreel_rod:
+    bite_speed_percent: 50

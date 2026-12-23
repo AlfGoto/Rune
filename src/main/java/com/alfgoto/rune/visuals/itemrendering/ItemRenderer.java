@@ -11,6 +11,7 @@ import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
+import com.alfgoto.rune.text.Rarity;
 import com.alfgoto.rune.text.Text;
 import com.alfgoto.rune.visuals.lore.LoreLines;
 import java.util.ArrayList;
@@ -39,6 +40,7 @@ public final class ItemRenderer implements ItemRedrawer {
     private final Function<RuneItem, Optional<ToolStats>> toolStats;
     private Function<RuneItem, Optional<ArmorStats>> armorStats = item -> Optional.empty();
     private Function<ItemStack, Optional<String>> blueprintId = stack -> Optional.empty();
+    private Function<String, Rarity> blueprintRarity = id -> Rarity.LEGENDARY;
 
     private BiPredicate<ItemMeta, RuneItem> isBroken =
             BrokenToolListener::isBroken;
@@ -61,9 +63,14 @@ public final class ItemRenderer implements ItemRedrawer {
         this.toolStats = toolStats;
     }
 
-    /** {@code blueprintId} gives the Blueprint id of a Blueprint stack (empty for other items). */
-    public ItemRenderer withBlueprints(Function<ItemStack, Optional<String>> blueprintId) {
+    /**
+     * {@code blueprintId} gives the Blueprint id of a Blueprint stack (empty for other items), {@code rarity} the Rarity
+     * of the item a Blueprint id unlocks.
+     */
+    public ItemRenderer withBlueprints(
+            Function<ItemStack, Optional<String>> blueprintId, Function<String, Rarity> rarity) {
         this.blueprintId = blueprintId;
+        this.blueprintRarity = rarity;
         return this;
     }
 
@@ -71,7 +78,7 @@ public final class ItemRenderer implements ItemRedrawer {
     public void redraw(ItemStack stack, RuneItem item) {
         String blueprint = blueprintId.apply(stack).orElse(null);
         if (blueprint != null) {
-            drawBlueprint(stack, item, blueprint);
+            drawBlueprint(stack, blueprintRarity.apply(blueprint), blueprint);
             return;
         }
         stack.editMeta(meta -> {
@@ -97,14 +104,14 @@ public final class ItemRenderer implements ItemRedrawer {
     }
 
     /** "Blueprint: <recipe>" in the Rarity colour, with the Rarity and what using it does. */
-    private static void drawBlueprint(ItemStack stack, RuneItem item, String id) {
+    private static void drawBlueprint(ItemStack stack, Rarity rarity, String id) {
         Component recipe = Text.translatable(Text.key("blueprint", id), capitalise(id.replace('_', ' ')));
         stack.editMeta(meta -> {
             meta.itemName(Text.translatable("rune.item.blueprint_named", "Blueprint: %s", recipe)
-                    .color(item.rarity().color())
+                    .color(rarity.color())
                     .decoration(TextDecoration.ITALIC, false));
             meta.lore(List.of(
-                    Text.rarityLine(item.rarity()).decoration(TextDecoration.ITALIC, false),
+                    Text.rarityLine(rarity).decoration(TextDecoration.ITALIC, false),
                     line(Text.translatable("rune.item.lore.blueprint", "Unlocks the recipe: %s", recipe)
                             .color(NamedTextColor.GRAY)),
                     line(Text.translatable("rune.item.lore.blueprint_use", "Right-click to learn it")

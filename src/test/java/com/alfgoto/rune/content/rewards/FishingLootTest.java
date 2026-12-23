@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
+import com.alfgoto.rune.gameplay.blueprints.Blueprints;
 import com.alfgoto.rune.gameplay.finds.FindRegistry;
 import com.alfgoto.rune.gameplay.fishing.FishingCatchEvent;
 import com.alfgoto.rune.gameplay.fishing.FishingLoot;
@@ -88,10 +89,9 @@ class FishingLootTest {
     /** One catch of each roll, as item stacks. */
     private List<ItemStack> catches(int count, double luck) {
         Random random = new Random(42);
-        UUID player = UUID.randomUUID();
         List<ItemStack> out = new ArrayList<>(count);
         for (int i = 0; i < count; i++) {
-            out.add(loot.roll(player, SpotFamily.OCEAN, luck, random).orElseThrow().icon());
+            out.add(loot.roll(player.getUniqueId(), SpotFamily.OCEAN, luck, random).orElseThrow().icon());
         }
         return out;
     }
@@ -107,6 +107,9 @@ class FishingLootTest {
         if (FishingLootContentModule.OLD_BOOT.equals(id) || (id == null && JUNK.contains(stack.getType()))) {
             return "junk";
         }
+        if (Blueprints.ITEM_ID.equals(id)) {
+            return "blueprints";
+        }
         return id != null && sizedFish.of(id).isPresent() ? "fish" : "useful";
     }
 
@@ -117,14 +120,14 @@ class FishingLootTest {
     }
 
     @Test
-    void everyKindComesAtItsOddsAndTheMissingOnesShareTheirPart() {
+    void everyKindComesAtItsOdds() {
         Map<String, Double> shares = shares(catches(ROLLS, 0));
-        // 70 / 13 / 10 / 4 / 2 out of 99: rod Blueprints (1) have no entry.
-        assertEquals(70 / 0.99, shares.get("fish"), 0.5);
-        assertEquals(13 / 0.99, shares.get("useful"), 0.5);
-        assertEquals(10 / 0.99, shares.get("runes"), 0.5);
-        assertEquals(4 / 0.99, shares.get("junk"), 0.5);
-        assertEquals(2 / 0.99, shares.get("finds"), 0.3);
+        assertEquals(70, shares.get("fish"), 0.5);
+        assertEquals(13, shares.get("useful"), 0.5);
+        assertEquals(10, shares.get("runes"), 0.5);
+        assertEquals(4, shares.get("junk"), 0.5);
+        assertEquals(2, shares.get("finds"), 0.3);
+        assertEquals(1, shares.get("blueprints"), 0.2);
     }
 
     /** Every fish among many catches in this family: kinds of sized fish and lava fish ids. */

@@ -235,7 +235,7 @@ A Blueprint is never drawn by hand: it is the paper plus an ink drawing of the i
 
 | Layer | File | One per | Rule |
 |---|---|---|---|
-| 0 paper | `item/blueprint/paper.png` | — | parchment sheet (Quests menu parchment ramp), dark edge, curled bottom-right corner, gold wax seal bottom-left (Legendary name colour: every Blueprint unlocks a Legendary) |
+| 0 paper | `item/blueprint/paper.png` | — | parchment sheet (Quests menu parchment ramp), dark edge, curled bottom-right corner, gold wax seal bottom-left (gold for every Rarity: the name and the Rarity line show the Rarity) |
 | 1 ink | `item/blueprint/ink/<id>.png` | Blueprint | built from the item's own exported texture: its outline (pixels next to transparency) = dark ink, its darker pixels (below 80% of its median brightness) = light ink, the rest = bare paper. Ink = Codex indigo. Never drawn over the seal or the curl |
 
 - Paper everywhere + ink only: a Blueprint never looks like the item itself, even in a full inventory, and the drawing keeps the item's exact silhouette, so you know which Legendary it unlocks.
