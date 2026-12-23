@@ -1,0 +1,11 @@
+# The Lucky rods (docs/jobs/fishing/lucky-rods.md). fishing_luck_percent = % of luck (better Rarities on every catch).
+# It adds up with the Luck of the Sea Rune.
+traits:
+  clover_rod:
+    fishing_luck_percent: 20
+  charm_rod:
+    fishing_luck_percent: 35
+  pearl_rod:
+    fishing_luck_percent: 55
+  moonlit_rod:
+    fishing_luck_percent: 80

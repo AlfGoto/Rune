@@ -1,0 +1,64 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 131,
+  "harvestTier": "stone",
+  "id": "clover_rod",
+  "job": "fishing",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 200,
+    "counts": "catches",
+    "enabled": true,
+    "maxBonus": 2
+  },
+  "name": "Clover Rod",
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "fishing_rod",
+        "type": "vanilla"
+      },
+      {
+        "count": 3,
+        "id": "lily_pad",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "LLL",
+      " R "
+    ]
+  },
+  "runeSlots": 1,
+  "speed": 4,
+  "toolType": "fishing_rod",
+  "trait": {
+    "description": "+20% luck, for rarer catches",
+    "id": "clover_rod",
+    "name": "Clover rod"
+  },
+  "unlock": {
+    "blueprint": "clover_rod",
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "fishing",
+        "minJobLevel": 1,
+        "table": "fishing",
+        "via": "fishing"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "charm_rod",
+      "name": "Charm Rod"
+    }
+  ]
+}

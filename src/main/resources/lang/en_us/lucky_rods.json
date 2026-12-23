@@ -1,0 +1,14 @@
+{
+  "rune.item.clover_rod": "Clover Rod",
+  "rune.item.charm_rod": "Charm Rod",
+  "rune.item.pearl_rod": "Pearl Rod",
+  "rune.item.moonlit_rod": "Moonlit Rod",
+  "rune.blueprint.clover_rod": "Clover Rod",
+  "rune.blueprint.charm_rod": "Charm Rod",
+  "rune.blueprint.pearl_rod": "Pearl Rod",
+  "rune.blueprint.moonlit_rod": "Moonlit Rod",
+  "rune.trait.clover_rod": "+{luck}% luck, for rarer catches",
+  "rune.trait.charm_rod": "+{luck}% luck, for rarer catches",
+  "rune.trait.pearl_rod": "+{luck}% luck, for rarer catches",
+  "rune.trait.moonlit_rod": "+{luck}% luck, for rarer catches"
+}
