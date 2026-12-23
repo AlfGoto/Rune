@@ -19,9 +19,6 @@ import java.util.Set;
 @AutoService(RuneModule.class)
 public final class RepairRunesModule implements RuneModule {
 
-    private static final Set<Fit> GEAR = Set.of(
-            Fit.PICKAXE, Fit.AXE, Fit.SHOVEL, Fit.HOE, Fit.HELMET, Fit.CHESTPLATE, Fit.LEGGINGS, Fit.BOOTS);
-
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(RunesModule.class, EffectsModule.class);
@@ -35,7 +32,7 @@ public final class RepairRunesModule implements RuneModule {
 
     private static void register(RuneContext ctx, String id, Rarity rarity, boolean needsSeconds) {
         // The repair is done by RepairRunes; the Rune only names the value.
-        RuneSpec spec = RuneSpec.configured(ctx, id).rarity(rarity).fits(GEAR);
+        RuneSpec spec = RuneSpec.configured(ctx, id).rarity(rarity).fits(Fit.GEAR);
         if (needsSeconds) {
             spec.describe("seconds");
         }

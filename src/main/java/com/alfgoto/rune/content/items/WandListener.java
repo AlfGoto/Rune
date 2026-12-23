@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.items;
 
+import com.alfgoto.rune.gameplay.durability.Unbreaking;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
@@ -11,6 +12,7 @@ import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.weapons.LaserShot;
 import com.alfgoto.rune.gameplay.weapons.WeaponStats;
 import java.util.Optional;
+import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -78,15 +80,16 @@ final class WandListener implements Listener {
         cooldowns.start(player, key, 1 / Math.max(0.01, total.attackSpeed()));
         LaserShot.Beam beam = laser.fire(player, WandsModule.lookId(item.get().rarity()), range, total.damage());
         Bukkit.getPluginManager().callEvent(new WandShotEvent(player, beam.end(), beam.hits()));
-        useDurability(weapon);
+        useDurability(weapon, Stacking.total(Unbreaking.ID, sources));
     }
 
-    /** Each shot costs 1 durability. The last shot leaves the wand Broken (0 durability), it never disappears. */
-    private void useDurability(ItemStack weapon) {
-        if (!(weapon.getItemMeta() instanceof Damageable meta) || !meta.hasMaxDamage()) {
+    /** Each shot costs 1 durability, less with Unbreaking. The last shot leaves the wand Broken (0 durability), it never disappears. */
+    private void useDurability(ItemStack weapon, double unbreakingPercent) {
+        int wear = Unbreaking.damage(1, unbreakingPercent, ThreadLocalRandom.current()::nextDouble);
+        if (wear <= 0 || !(weapon.getItemMeta() instanceof Damageable meta) || !meta.hasMaxDamage()) {
             return;
         }
-        meta.setDamage(Math.min(meta.getMaxDamage(), meta.getDamage() + 1));
+        meta.setDamage(Math.min(meta.getMaxDamage(), meta.getDamage() + wear));
         weapon.setItemMeta(meta);
         if (meta.getDamage() >= meta.getMaxDamage()) {
             items.redraw(weapon);

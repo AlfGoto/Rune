@@ -77,7 +77,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
   - **Numbers:** damage 4 / 5 / 6 / 7 and Attack Speed 1.0 / 1.25 / 1.5 / 1.75 in `config/tools.yml` (`wand-damage-by-rarity`, `wand-attack-speed-by-rarity`, 5 values: Legendary 8 / 2.0 is the Starfall Wand). Range 15 / 30 / 60 / 100 (Legendary 200) in `config/traits.yml` (`traits.wand.range_<rarity>`): it is the value of the wand's Trait effect `wand_laser`.
   - **Colour:** each Rarity has a preset `wand_laser_<rarity>` in `EffectPresets` (white, green, aqua, light purple, gold), same beam as the `laser` preset.
   - **Recipe grids (small decisions):** Apprentice = amethyst shard, stick, blaze rod on a diagonal. Adept = 2 amethyst shards + Apprentice + Reinforced Handle. Arcane = 2 diamonds + Adept + Gem Setting. Archmage = 4 diamond blocks + 2 Abyssal Plates + Arcane.
-  - **Durability (small decision):** each shot costs 1 durability; the last shot leaves the wand Broken (0), and a Broken wand does not fire.
+  - **Durability (small decision):** each shot costs 1 durability (less with Unbreaking); the last shot leaves the wand Broken (0), and a Broken wand does not fire.
   - **Laser kills give Archery XP:** `KillXpListener` sees a laser hit (arrow damage type, caused by the player) and credits the held weapon (wand or bow), same for the Laser Rune.
   - Bow-like Runes that only act on arrows (e.g. Multishot) fit a wand and do nothing there.
   - Not built yet: Multishot / Q13 on a wand.
