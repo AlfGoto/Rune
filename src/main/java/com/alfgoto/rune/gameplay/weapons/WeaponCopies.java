@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Predicate;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.damage.DamageSource;
@@ -161,6 +162,18 @@ public final class WeaponCopies {
             String effectId,
             double range,
             double yawOffsetDegrees) {
+        return beam(copy, owner, muzzle, laser, effectId, range, yawOffsetDegrees, copy::mayHurt);
+    }
+
+    private List<Mob> beam(
+            WeaponCopy copy,
+            Player owner,
+            Location muzzle,
+            LaserShot laser,
+            String effectId,
+            double range,
+            double yawOffsetDegrees,
+            Predicate<? super Mob> canHit) {
         WeaponCopy before = hitting;
         hitting = copy;
         LaserShot.Beam beam;
@@ -173,12 +186,28 @@ public final class WeaponCopies {
                     copy.hitDamage(),
                     yawOffsetDegrees,
                     new ArrayList<>(),
-                    copy::mayHurt);
+                    canHit);
         } finally {
             hitting = before;
         }
         Bukkit.getPluginManager().callEvent(new CopyShotEvent(owner, copy, muzzle, null, beam.end(), beam.hits()));
         return beam.hits();
+    }
+
+    /** A straight {@link #beam} that never pushes: every mob it hurts keeps its velocity (the Turret). */
+    public List<Mob> beamNoKnockback(
+            WeaponCopy copy, Player owner, Location muzzle, LaserShot laser, String effectId, double range) {
+        Map<Mob, Vector> velocities = new HashMap<>();
+        // The beam asks about each mob before it hurts it: the moment to remember its velocity.
+        List<Mob> hits = beam(copy, owner, muzzle, laser, effectId, range, 0, mob -> {
+            if (!copy.mayHurt(mob)) {
+                return false;
+            }
+            velocities.put(mob, mob.getVelocity());
+            return true;
+        });
+        hits.forEach(mob -> mob.setVelocity(velocities.get(mob)));
+        return hits;
     }
 
     /** The copy that shot {@code projectile} (its effect sources, not the owner's held item), or null. */
