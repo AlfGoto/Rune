@@ -15,6 +15,7 @@ import com.alfgoto.rune.gameplay.jobs.PlannedJobs;
 import java.util.ArrayList;
 import java.util.List;
 import org.bukkit.GameMode;
+import org.bukkit.Input;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
@@ -100,6 +101,71 @@ class AgilityModuleTest {
         assertEquals(0.5, progress.jobXp(player.getUniqueId(), jobs.registry().get("agility")), 1e-6);
         assertEquals(1, actions.size());
         assertFalse(actions.getFirst().fullXp());
+    }
+
+    @Test
+    void holdingAWallInTheAirIsClimbing() {
+        // MockBukkit does not say which keys a player holds, nor whether they are on a ladder or in water.
+        PlayerMock player = new PlayerMock(server, "Climber") {
+            @Override
+            public Input getCurrentInput() {
+                return new Input() {
+                    @Override
+                    public boolean isForward() {
+                        return true;
+                    }
+
+                    @Override
+                    public boolean isBackward() {
+                        return false;
+                    }
+
+                    @Override
+                    public boolean isLeft() {
+                        return false;
+                    }
+
+                    @Override
+                    public boolean isRight() {
+                        return false;
+                    }
+
+                    @Override
+                    public boolean isJump() {
+                        return false;
+                    }
+
+                    @Override
+                    public boolean isSneak() {
+                        return false;
+                    }
+
+                    @Override
+                    public boolean isSprint() {
+                        return false;
+                    }
+                };
+            }
+
+            @Override
+            public boolean isClimbing() {
+                return false;
+            }
+
+            @Override
+            public boolean isInWater() {
+                return false;
+            }
+        };
+        server.addPlayer(player);
+        player.setGameMode(GameMode.SURVIVAL);
+        player.setOnGround(false);
+
+        assertTrue(MovementSample.of(player, true).climbing());
+        assertFalse(MovementSample.of(player, false).climbing());
+
+        player.setOnGround(true);
+        assertFalse(MovementSample.of(player, true).climbing());
     }
 
     @Test

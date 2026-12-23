@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Predicate;
 import java.util.function.ToDoubleFunction;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
@@ -58,16 +59,20 @@ final class GroundSlamListener implements Listener {
     private final ToDoubleFunction<Player> damagePerBlock;
     private final GroundSlamRules rules;
     private final double speed;
+    private final Predicate<Player> onWall;
     private final Map<UUID, Slam> slams = new HashMap<>();
 
     /**
      * @param damagePerBlock the stacked Ground Slam value of a player (0 without the Rune)
      * @param speed the fall speed of a slam, in blocks per tick
+     * @param onWall whether a player holds a wall (Wall Climb): sneak stays there, as on a ladder
      */
-    GroundSlamListener(ToDoubleFunction<Player> damagePerBlock, GroundSlamRules rules, double speed) {
+    GroundSlamListener(
+            ToDoubleFunction<Player> damagePerBlock, GroundSlamRules rules, double speed, Predicate<Player> onWall) {
         this.damagePerBlock = damagePerBlock;
         this.rules = rules;
         this.speed = speed;
+        this.onWall = onWall;
     }
 
     boolean slamming(Player player) {
@@ -135,12 +140,13 @@ final class GroundSlamListener implements Listener {
     }
 
     /** Not while gliding, flying, riding (sneaking dismounts), climbing or in water or lava. */
-    private static boolean canSlam(Player player) {
+    private boolean canSlam(Player player) {
         return player.getGameMode() != GameMode.SPECTATOR
                 && !player.isGliding()
                 && !player.isFlying()
                 && !player.isInsideVehicle()
                 && !player.isClimbing()
+                && !onWall.test(player)
                 && !player.isInWater()
                 && !player.isInLava();
     }

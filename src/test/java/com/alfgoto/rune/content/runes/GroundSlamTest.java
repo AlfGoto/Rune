@@ -47,6 +47,7 @@ class GroundSlamTest {
     private Faller player;
     private GroundSlamListener slam;
     private double damagePerBlock = 1;
+    private boolean onWall;
     private final List<EffectUsedEvent> looks = new ArrayList<>();
 
     /** A player whose ground, water and flight states the test sets. */
@@ -87,7 +88,7 @@ class GroundSlamTest {
         world = server.addSimpleWorld("slam");
         player = new Faller(server);
         server.addPlayer(player);
-        slam = new GroundSlamListener(p -> damagePerBlock, RULES, 2.5);
+        slam = new GroundSlamListener(p -> damagePerBlock, RULES, 2.5, p -> onWall);
         server.getPluginManager().registerEvents(new Listener() {
             @EventHandler
             public void onLook(EffectUsedEvent event) {
@@ -185,6 +186,14 @@ class GroundSlamTest {
     @Test
     void below4BlocksNothingHappens() {
         sneakAt(3.9);
+        assertFalse(slam.slamming(player));
+        assertTrue(looks.isEmpty());
+    }
+
+    @Test
+    void sneakingOnAWallStaysThereAndDoesNotSlam() {
+        onWall = true;
+        sneakAt(10);
         assertFalse(slam.slamming(player));
         assertTrue(looks.isEmpty());
     }

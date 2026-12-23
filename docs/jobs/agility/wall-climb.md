@@ -16,6 +16,7 @@
 - Numbers (reach, look angle, fall limit, timings): `config/wall_climb.yml`.
 - Climbing gives Agility XP as climbing.
 - On the wall, Space climbs: no Double Jump, no wings.
+- On the wall, sneak stays: no Ground Slam.
 - Nothing while gliding, flying, riding or in water.
 - A fall only stops counting once the ladder has slowed it down.
 - Particles of the wall's block and a spider step, on the grab and while going up.

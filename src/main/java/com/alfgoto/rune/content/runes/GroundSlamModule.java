@@ -4,6 +4,8 @@ import com.alfgoto.rune.content.jobs.AgilityJobModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
+import com.alfgoto.rune.gameplay.playerrunes.PlayerRunesModule;
+import com.alfgoto.rune.gameplay.playerrunes.WallHolds;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
@@ -23,7 +25,12 @@ public final class GroundSlamModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class, EffectsModule.class, ActiveEffectsModule.class, HeartbeatModule.class);
+        return Set.of(
+                RunesModule.class,
+                EffectsModule.class,
+                ActiveEffectsModule.class,
+                HeartbeatModule.class,
+                PlayerRunesModule.class);
     }
 
     @Override
@@ -53,7 +60,10 @@ public final class GroundSlamModule implements RuneModule {
         registered.get().withDescriptionValue("radius", rank -> rules.radius(base + perRank * (rank - 1)));
         ActiveEffects active = ctx.get(ActiveEffects.class);
         var listener = new GroundSlamListener(
-                player -> active.total(player, id), rules, config.runeNumber(id, "speed").orElseThrow());
+                player -> active.total(player, id),
+                rules,
+                config.runeNumber(id, "speed").orElseThrow(),
+                ctx.get(WallHolds.class)::holding);
         ctx.listen(listener);
         ctx.get(Heartbeat.class).every(1, (player, effects) -> listener.tick(player));
     }
