@@ -197,7 +197,7 @@ runes:
     per-rank: 1
     spread-degrees: 2.4
     pitch-jitter-degrees: 0.9
-  # Homing (bow-like, Legendary, no Rank, passive): every arrow bends to the hostile mob closest to its flight line.
+  # Homing (bow-like, Legendary, no Rank, passive): every arrow or rocket bends to the hostile mob closest to its flight line.
   # cone-degrees = full opening angle ahead, range = blocks, turn-degrees-per-tick = how fast it curves.
   homing:
     base: 1
