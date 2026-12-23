@@ -106,8 +106,8 @@ class AgilityModuleTest {
     void creativeAndSpectatorEarnNothing() {
         PlayerMock player = server.addPlayer();
         player.setGameMode(GameMode.CREATIVE);
-        assertNull(MovementSample.of(player));
+        assertNull(MovementSample.of(player, false));
         player.setGameMode(GameMode.SPECTATOR);
-        assertNull(MovementSample.of(player));
+        assertNull(MovementSample.of(player, false));
     }
 }

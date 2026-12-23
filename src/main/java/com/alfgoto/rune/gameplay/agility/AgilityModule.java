@@ -6,6 +6,8 @@ import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.jobs.JobsModule;
+import com.alfgoto.rune.gameplay.playerrunes.PlayerRunesModule;
+import com.alfgoto.rune.gameplay.playerrunes.WallHolds;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.google.auto.service.AutoService;
@@ -24,7 +26,7 @@ public final class AgilityModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(JobsModule.class, HeartbeatModule.class);
+        return Set.of(JobsModule.class, HeartbeatModule.class, PlayerRunesModule.class);
     }
 
     @Override
@@ -35,11 +37,12 @@ public final class AgilityModule implements RuneModule {
         MovementTracker tracker = new MovementTracker(settings);
         SmallArea area = new SmallArea(SmallArea.Settings.read(ctx.plugin().getConfig()));
         ctx.listen(new MovementListener(tracker));
+        WallHolds walls = ctx.get(WallHolds.class);
         ctx.get(Heartbeat.class).every(settings.checkTicks(), (player, effects) -> {
             // Read on every beat: standing still counts as staying in the area.
             double multiplier =
                     area.multiplier(player.getUniqueId(), player.getLocation(), System.currentTimeMillis());
-            tracker.beat(player.getUniqueId(), MovementSample.of(player))
+            tracker.beat(player.getUniqueId(), MovementSample.of(player, walls.holding(player)))
                     .ifPresent(moved -> reward(jobs, progress, settings, player, moved, multiplier));
         });
     }

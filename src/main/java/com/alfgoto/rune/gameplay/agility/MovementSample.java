@@ -55,8 +55,10 @@ record MovementSample(
     /**
      * The sample of {@code player}, or null when they earn nothing (Creative, Spectator, dead, a passenger, a minecart,
      * a mount they cannot steer).
+     *
+     * @param onWall the player holds a wall (Wall Climb): off the ground, that is climbing
      */
-    static @Nullable MovementSample of(Player player) {
+    static @Nullable MovementSample of(Player player, boolean onWall) {
         GameMode mode = player.getGameMode();
         if ((mode != GameMode.SURVIVAL && mode != GameMode.ADVENTURE) || player.isDead()) {
             return null;
@@ -70,9 +72,9 @@ record MovementSample(
             return riding(player, Ride.GLIDE, player.getLocation());
         }
         Location at = player.getLocation();
-        boolean climbing = player.isClimbing();
         boolean inWater = player.isInWater();
         boolean onGround = player.isOnGround();
+        boolean climbing = player.isClimbing() || (onWall && !onGround);
         return new MovementSample(
                 at.getWorld().getUID(),
                 at.getX(),

@@ -403,7 +403,7 @@ class PlayerRunesTest {
     // --- Double Jump ---
 
     private DoubleJump doubleJump() {
-        return new DoubleJump(effects, 0.5, 0.15);
+        return new DoubleJump(effects, 0.5, 0.15, player -> false);
     }
 
     private record Keys(boolean isJump) implements Input {

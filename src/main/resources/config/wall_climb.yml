@@ -1,0 +1,6 @@
+runes:
+  # Wall Climb (chestplate, Legendary, no Rank, docs/jobs/agility/wall-climb.md): a wall is a ladder.
+  wall_climb:
+    base: 1
+    per-rank: 0
+    max-rank: 1
