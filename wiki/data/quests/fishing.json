@@ -1,0 +1,172 @@
+{
+  "job": "fishing",
+  "name": "Fishing",
+  "questMinJobLevel": 1,
+  "questTypes": [
+    {
+      "baseSize": 10,
+      "id": "fish_catch",
+      "name": "Catch fish",
+      "objective": [
+        {
+          "target": 10,
+          "tier": "common"
+        },
+        {
+          "target": 15,
+          "tier": "uncommon"
+        },
+        {
+          "target": 20,
+          "tier": "rare"
+        },
+        {
+          "target": 30,
+          "tier": "epic"
+        },
+        {
+          "target": 50,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 2,
+      "id": "fish_size",
+      "name": "Catch Rare+ fish",
+      "objective": [
+        {
+          "target": 2,
+          "tier": "common"
+        },
+        {
+          "target": 3,
+          "tier": "uncommon"
+        },
+        {
+          "target": 4,
+          "tier": "rare"
+        },
+        {
+          "target": 6,
+          "tier": "epic"
+        },
+        {
+          "target": 10,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 4,
+      "id": "fish_variety",
+      "maxSize": 7,
+      "name": "Catch fish types",
+      "objective": [
+        {
+          "target": 4,
+          "tier": "common"
+        },
+        {
+          "target": 6,
+          "tier": "uncommon"
+        },
+        {
+          "target": 7,
+          "tier": "rare"
+        },
+        {
+          "target": 7,
+          "tier": "epic"
+        },
+        {
+          "target": 7,
+          "tier": "legendary"
+        }
+      ]
+    },
+    {
+      "baseSize": 2,
+      "id": "fish_treasure",
+      "name": "Fish up Runes",
+      "objective": [
+        {
+          "target": 2,
+          "tier": "common"
+        },
+        {
+          "target": 3,
+          "tier": "uncommon"
+        },
+        {
+          "target": 4,
+          "tier": "rare"
+        },
+        {
+          "target": 6,
+          "tier": "epic"
+        },
+        {
+          "target": 10,
+          "tier": "legendary"
+        }
+      ]
+    }
+  ],
+  "rerollTokens": {
+    "earnedPerWorldDay": 1,
+    "maxTokens": 3
+  },
+  "tiers": [
+    {
+      "minJobLevel": 1,
+      "multiplier": 1,
+      "name": "Common",
+      "rewardAccountXp": 25,
+      "rewardJobXp": 50,
+      "tier": "common",
+      "weightBase": 100,
+      "weightPerJobLevel": -1.2
+    },
+    {
+      "minJobLevel": 1,
+      "multiplier": 1.5,
+      "name": "Uncommon",
+      "rewardAccountXp": 40,
+      "rewardJobXp": 75,
+      "tier": "uncommon",
+      "weightBase": 60,
+      "weightPerJobLevel": 0
+    },
+    {
+      "minJobLevel": 1,
+      "multiplier": 2,
+      "name": "Rare",
+      "rewardAccountXp": 50,
+      "rewardJobXp": 100,
+      "tier": "rare",
+      "weightBase": 30,
+      "weightPerJobLevel": 0.6
+    },
+    {
+      "minJobLevel": 15,
+      "multiplier": 3,
+      "name": "Epic",
+      "rewardAccountXp": 75,
+      "rewardJobXp": 150,
+      "tier": "epic",
+      "weightBase": 10,
+      "weightPerJobLevel": 0.5
+    },
+    {
+      "minJobLevel": 25,
+      "multiplier": 5,
+      "name": "Legendary",
+      "rewardAccountXp": 125,
+      "rewardJobXp": 250,
+      "tier": "legendary",
+      "weightBase": 5,
+      "weightPerJobLevel": 0.2
+    }
+  ]
+}
