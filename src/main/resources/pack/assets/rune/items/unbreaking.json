@@ -10,20 +10,6 @@
           "type": "minecraft:model",
           "model": "rune:item/rune/unbreaking_2"
         }
-      },
-      {
-        "threshold": 3,
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/rune/unbreaking_3"
-        }
-      },
-      {
-        "threshold": 4,
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/rune/unbreaking_4"
-        }
       }
     ],
     "fallback": {

@@ -9,12 +9,15 @@ public final class Unbreaking {
     /** Effect id of Unbreaking: less durability use, in percent. */
     public static final String ID = "unbreaking";
 
+    /** Gear always wears a little, so repairing stays useful. */
+    static final double MAX_PERCENT = 95;
+
     private Unbreaking() {}
 
     /**
      * The durability a tool really loses. Each point of {@code damage} is spared with the chance
      * {@code percent} (like vanilla Unbreaking), so 25% over many uses is 25% less durability use.
-     * 100% or more spares everything.
+     * Never more than {@link #MAX_PERCENT}%.
      *
      * @param random gives a number in [0, 1)
      */
@@ -30,7 +33,7 @@ public final class Unbreaking {
             }
             return total;
         }
-        double spare = Math.min(100, percent);
+        double spare = Math.min(MAX_PERCENT, percent);
         int kept = 0;
         for (int i = 0; i < damage; i++) {
             if (random.getAsDouble() * 100 >= spare) {

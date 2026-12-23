@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "rune:item/rune/base/common",
+    "layer0": "rune:item/rune/base/uncommon",
     "layer1": "rune:item/rune/logo/unbreaking",
-    "layer2": "rune:item/rune/rank/2"
+    "layer2": "rune:item/rune/rank/2_max"
   }
 }

@@ -101,16 +101,16 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 | Rune | Rarity | Max Rank | Logo |
 |---|---|---|---|
 | Efficiency | Common | V | lightning bolt |
-| Unbreaking | Common | IV | iron shield |
+| Unbreaking | Uncommon | II | iron shield |
 | Fortune | Uncommon | III | emerald four-leaf clover |
-| Magnet | Uncommon | III | red horseshoe magnet, iron tips |
+| Magnet | Uncommon | none (1 Rank) | red horseshoe magnet, iron tips |
 | Ore Sense | Uncommon | III | cyan eye |
 | Deepstride | Uncommon | — | cyan arrow pointing down |
 | Leaf Fall | Uncommon | III | falling leaf |
 | Orchard | Uncommon | III | apple |
 | Canopy Stride | Uncommon | — | leather boot with a leaf |
-| Smelt | Rare | III | flame |
-| Cache Hunter | Rare | III | gold key |
+| Smelt | Rare | II | flame |
+| Cache Hunter | Rare | II | gold key |
 | Ore Dash | Rare | III | breeze arrow with speed lines |
 | Replant | Rare | I | sapling |
 | Tree Dash | Rare | III | tree with speed lines |
@@ -124,7 +124,7 @@ A Rune texture is never drawn whole: it is one `minecraft:item/generated` model 
 | Great Fell | Legendary | III | three trees |
 | Vitality | Rare | V | red heart |
 | Aegis | Rare | VII | yellow absorption heart (same shape as Vitality, gold instead of red) |
-| Protections (logo `protection`) | Uncommon | V | iron-rimmed shield with a socket: Fire Protection = flame, Blast Protection = redstone, Projectile Protection = flint, Feather Falling = breeze |
+| Protections (logo `protection`) | Uncommon | III (Feather Falling V) | iron-rimmed shield with a socket: Fire Protection = flame, Blast Protection = redstone, Projectile Protection = flint, Feather Falling = breeze |
 | Swiftness | Uncommon | V | double chevron in Swiftness-potion blue |
 | Double Jump | Epic | — (Ranks above XX show XX) | two white up-chevrons over a breeze puff |
 | Growth | Common | 150 (Ranks above XX show XX, gold at 150) | grey player, big green arrow up |
@@ -330,7 +330,7 @@ Every Relic and Fused Relic has an **animated texture** and **particles while he
 ## Repair Kit, Mending and Renewal (2026-12-16, design ticket #700)
 Canvas (validated by Alfred): https://claude.ai/artifact/PQaFRec2DMzDWgVV5gmtuG
 - **Repair Kit:** plain 16×16 item, a toolbox with an amber plate and a teal spark. Grid in `v3/items.py` (`repair_kit`).
-- **Mending** (Rare): grey anvil with a green sparkle. **Renewal** (Epic): cyan ring around a gold hourglass.
+- **Mending** (Uncommon): grey anvil with a green sparkle. **Renewal** (Rare): cyan ring around a gold hourglass.
 - Both logos are 8×8 at x4..11 / y3..10 with a 1 px shadow below-right, like every Rune logo. **Their colours are exact hex values** (`CUSTOM_LOGOS` in `v3/runes.py`), not a material ramp: the canvas wins.
 - Same stone per Rarity, same Rank numerals as every other Rune.
 

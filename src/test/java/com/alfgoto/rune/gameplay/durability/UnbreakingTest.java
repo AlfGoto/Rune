@@ -66,9 +66,9 @@ class UnbreakingTest {
     }
 
     @Test
-    void aHundredPercentSparesEverything() {
-        assertEquals(0, Unbreaking.damage(50, 100, () -> 0.999));
-        assertEquals(0, Unbreaking.damage(50, 250, () -> 0.999)); // capped
+    void neverMoreThan95PercentIsSpared() {
+        assertEquals(0, Unbreaking.damage(50, 250, () -> 0.94));
+        assertEquals(50, Unbreaking.damage(50, 250, () -> 0.96)); // capped
     }
 
     @Test
@@ -82,9 +82,9 @@ class UnbreakingTest {
     void theRuneHasTheDocsValues() {
         var unbreaking = runes.get("unbreaking");
         assertEquals(Rarity.UNCOMMON, unbreaking.item().rarity());
-        assertEquals(25, unbreaking.effect().valueAt(1));
-        assertEquals(100, unbreaking.effect().valueAt(4)); // Max Rank 4: -25% per Rank
-        assertEquals(4, unbreaking.effect().values().maxRank().orElseThrow());
+        assertEquals(50, unbreaking.effect().valueAt(1));
+        assertEquals(80, unbreaking.effect().valueAt(2));
+        assertEquals(2, unbreaking.effect().values().maxRank().orElseThrow());
     }
 
     private ItemStack tool(int rank) {
@@ -100,15 +100,15 @@ class UnbreakingTest {
 
     @Test
     @SuppressWarnings("deprecation")
-    void rankFourToolLosesNoDurabilityAndPlainToolLosesAll() {
+    void rankTwoToolLosesLittleAndPlainToolLosesAll() {
         PlayerItemDamageEvent plain = new PlayerItemDamageEvent(player, tool(0), 20);
         server.getPluginManager().callEvent(plain);
         assertEquals(20, plain.getDamage());
         assertTrue(!plain.isCancelled());
 
-        PlayerItemDamageEvent unbreaking = new PlayerItemDamageEvent(player, tool(4), 20);
+        PlayerItemDamageEvent unbreaking = new PlayerItemDamageEvent(player, tool(2), 1000);
         server.getPluginManager().callEvent(unbreaking);
-        assertTrue(unbreaking.isCancelled()); // 100%: nothing is lost
+        assertTrue(unbreaking.getDamage() < 300, "lost " + unbreaking.getDamage()); // 80%: about 200
     }
 
     private ItemStack armor(int rank) {
@@ -130,9 +130,9 @@ class UnbreakingTest {
         assertEquals(20, plain.getDamage());
         assertTrue(!plain.isCancelled());
 
-        PlayerItemDamageEvent unbreaking = new PlayerItemDamageEvent(player, armor(4), 20);
+        PlayerItemDamageEvent unbreaking = new PlayerItemDamageEvent(player, armor(2), 1000);
         server.getPluginManager().callEvent(unbreaking);
-        assertTrue(unbreaking.isCancelled()); // 100%: nothing is lost
+        assertTrue(unbreaking.getDamage() < 300, "lost " + unbreaking.getDamage()); // 80%: about 200
     }
 
     @Test
@@ -145,6 +145,6 @@ class UnbreakingTest {
             server.getPluginManager().callEvent(event);
             total += event.isCancelled() ? 0 : event.getDamage();
         }
-        assertTrue(total < 4000 * 0.85 && total > 4000 * 0.65, "lost " + total + " of 4000");
+        assertTrue(total < 4000 * 0.6 && total > 4000 * 0.4, "lost " + total + " of 4000");
     }
 }

@@ -85,8 +85,8 @@ class MagnetTest {
     void theRuneHasTheDocsValues() {
         var magnet = runes.get("magnet");
         assertEquals(Rarity.UNCOMMON, magnet.item().rarity());
-        assertEquals(2, magnet.effect().valueAt(1)); // radius +2 per Rank
-        assertEquals(6, magnet.effect().valueAt(3));
+        assertEquals(6, magnet.effect().valueAt(1));
+        assertEquals(1, magnet.maxRank().orElseThrow());
     }
 
     @Test
@@ -109,7 +109,7 @@ class MagnetTest {
 
     @Test
     void itemsInTheRadiusArePulledToo() {
-        hold(1); // radius 2
+        hold(1); // radius 6
         Block block = world.getBlockAt(0, 10, 0);
         Item near = world.dropItem(new Location(world, 1.5, 10.5, 0.5), new ItemStack(Material.DIAMOND, 2));
         Item far = world.dropItem(new Location(world, 8.5, 10.5, 0.5), new ItemStack(Material.EMERALD, 1));
@@ -121,8 +121,8 @@ class MagnetTest {
     }
 
     @Test
-    void aBiggerRankReachesFurther() {
-        hold(3); // radius 6
+    void theRadiusReachesSixBlocks() {
+        hold(1); // radius 6
         Block block = world.getBlockAt(0, 10, 0);
         world.dropItem(new Location(world, 5.5, 10.5, 0.5), new ItemStack(Material.EMERALD, 1));
         drops(block, List.of());
