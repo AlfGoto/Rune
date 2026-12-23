@@ -103,7 +103,7 @@ _Avoid_: free arrows
 
 **Sword Arrow** — A Legendary Rune on a sword-like weapon: the player's bow or crossbow shoots that sword instead of the arrow. It hits with the sword's effects and drops where it lands (the bow's Infinity chance keeps it in the inventory). Never with a laser.
 
-**Homing** — A Legendary Rune for bow-like weapons: every projectile (arrows, Multishot extras, sword arrows) bends to hit a hostile mob. A laser beam bends too. Built: arrows (including Multishot extras and Arrow Rain) and lasers; sword arrows and bow turret arrows come later.
+**Homing** — A Legendary Rune for bow-like weapons: every projectile (arrows, firework rockets of a Rune crossbow, Multishot extras, sword arrows) bends to hit a hostile mob. A laser beam bends too.
 _Avoid_: auto target, aimbot
 
 **Flying Sword** — A Legendary Active Rune on a sword-like weapon: the player flies standing on a big copy of the sword. When the flight ends the sword stays parked in the air (solid, players can stand on it) until its owner clicks it to take it back.
