@@ -197,7 +197,7 @@ class RuneRewardTest {
         Map<String, Integer> count = new HashMap<>();
         Random random = new Random(7);
         for (int i = 0; i < n; i++) {
-            ItemStack stack = reward.roll(new RollContext(id, Rarity.COMMON, job), random).icon();
+            ItemStack stack = reward.roll(new RollContext(id, rarity, job), random).icon();
             count.merge(shippedRunes.of(stack).orElseThrow().id(), 1, Integer::sum);
         }
         return count;
@@ -231,6 +231,8 @@ class RuneRewardTest {
     @Test
     void theConfigOnlyNamesRealRunes() {
         var drops = config.runeDrops();
+        assertFalse(drops.jobsByRune().isEmpty());
+        assertFalse(drops.weights().isEmpty());
         Set<String> named = new HashSet<>(drops.jobsByRune().keySet());
         named.addAll(drops.weights().keySet());
         for (String rune : named) {

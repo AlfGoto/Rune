@@ -1,5 +1,6 @@
 package com.alfgoto.rune.foundations.config;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -23,6 +24,7 @@ public record RuneDropConfig(Map<String, Set<String>> jobsByRune, Map<String, Do
                 }
             }
         }
+        jobsByRune.replaceAll((rune, ids) -> Collections.unmodifiableSet(ids));
         Map<String, Double> weights = new HashMap<>();
         ConfigurationSection numbers = section.getConfigurationSection(WEIGHTS);
         if (numbers != null) {
