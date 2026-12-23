@@ -86,7 +86,7 @@ class RepairRunesTest {
     void theRunesFitEveryToolAndArmorButNeverThePlayer() {
         for (String id : new String[] {"mending", "renewal"}) {
             assertFalse(runes.get(id).fits().contains(Fit.PLAYER));
-            assertEquals(8, runes.get(id).fits().size());
+            assertEquals(Fit.GEAR, runes.get(id).fits());
         }
         assertEquals(Rarity.RARE, runes.get("mending").item().rarity());
         assertEquals(Rarity.EPIC, runes.get("renewal").item().rarity());
