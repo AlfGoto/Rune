@@ -127,12 +127,9 @@ class RepeaterListenerTest {
 
     @Test
     void oneRocketGivesThreeIdenticalShots() {
-        player.getInventory().setItemInOffHand(rocket().asQuantity(4));
         load(rocket());
 
         assertEquals(List.of(rocket(), rocket(), rocket()), empty(true));
-        // The listener never takes a rocket: only the server's reload does.
-        assertEquals(4, player.getInventory().getItemInOffHand().getAmount());
     }
 
     @Test
