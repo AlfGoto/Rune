@@ -29,6 +29,7 @@ Works like a normal fish:
 
 Does not work:
 - A sized fish does not stack with a plain vanilla fish (from a mob or a chest).
-- Cooking gives a plain cooked fish: the size is lost (until cooked fish get their effects, #924).
-- The same for the fisherman trade that gives cooked fish back.
+- The fisherman trade that gives cooked fish back gives a plain one: the size is lost.
 - A bigger fish feeds no more than a small one.
+
+Cooking keeps the kind and the size: `cooked-fish.md`.

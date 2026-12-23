@@ -1,0 +1,23 @@
+{
+  "rune.item.small_cooked_cod": "Cooked Cod",
+  "rune.item.medium_cooked_cod": "Cooked Cod",
+  "rune.item.big_cooked_cod": "Cooked Cod",
+  "rune.item.huge_cooked_cod": "Cooked Cod",
+  "rune.item.giant_cooked_cod": "Cooked Cod",
+  "rune.item.small_cooked_salmon": "Cooked Salmon",
+  "rune.item.medium_cooked_salmon": "Cooked Salmon",
+  "rune.item.big_cooked_salmon": "Cooked Salmon",
+  "rune.item.huge_cooked_salmon": "Cooked Salmon",
+  "rune.item.giant_cooked_salmon": "Cooked Salmon",
+  "rune.item.small_cooked_pufferfish": "Cooked Pufferfish",
+  "rune.item.medium_cooked_pufferfish": "Cooked Pufferfish",
+  "rune.item.big_cooked_pufferfish": "Cooked Pufferfish",
+  "rune.item.huge_cooked_pufferfish": "Cooked Pufferfish",
+  "rune.item.giant_cooked_pufferfish": "Cooked Pufferfish",
+  "rune.item.small_cooked_tropical_fish": "Cooked Tropical Fish",
+  "rune.item.medium_cooked_tropical_fish": "Cooked Tropical Fish",
+  "rune.item.big_cooked_tropical_fish": "Cooked Tropical Fish",
+  "rune.item.huge_cooked_tropical_fish": "Cooked Tropical Fish",
+  "rune.item.giant_cooked_tropical_fish": "Cooked Tropical Fish",
+  "rune.item.lore.cooked_fish": "When eaten:"
+}

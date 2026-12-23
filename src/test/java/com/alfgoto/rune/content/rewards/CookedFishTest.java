@@ -1,0 +1,140 @@
+package com.alfgoto.rune.content.rewards;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.alfgoto.rune.RunePlugin;
+import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import java.util.List;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
+import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
+import org.bukkit.block.Block;
+import org.bukkit.event.block.BlockCookEvent;
+import org.bukkit.event.player.PlayerItemConsumeEvent;
+import org.bukkit.inventory.CookingRecipe;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.RecipeChoice;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockbukkit.mockbukkit.MockBukkit;
+import org.mockbukkit.mockbukkit.ServerMock;
+import org.mockbukkit.mockbukkit.entity.PlayerMock;
+
+/** Cooked fish (docs/jobs/fishing/cooked-fish.md). */
+class CookedFishTest {
+
+    private static final List<String> KINDS = List.of("cod", "salmon", "pufferfish", "tropical_fish");
+    private static final List<String> SIZES = List.of("small", "medium", "big", "huge", "giant");
+
+    private ServerMock server;
+    private RunePlugin plugin;
+    private ItemRegistry items;
+
+    @BeforeEach
+    void setUp() {
+        server = MockBukkit.mock();
+        plugin = MockBukkit.load(RunePlugin.class);
+        server.getScheduler().performOneTick();
+        items = plugin.context().get(ItemRegistry.class);
+    }
+
+    @AfterEach
+    void tearDown() {
+        MockBukkit.unmock();
+    }
+
+    private ItemStack create(String id) {
+        return items.create(items.get(id), 1);
+    }
+
+    private String idOf(ItemStack stack) {
+        return items.of(stack).orElseThrow().id();
+    }
+
+    private PotionEffect eat(ItemStack stack, PotionEffectType type) {
+        PlayerMock player = server.addPlayer();
+        server.getPluginManager().callEvent(new PlayerItemConsumeEvent(player, stack, EquipmentSlot.HAND));
+        return player.getPotionEffect(type);
+    }
+
+    @Test
+    void everyFishCooksIntoItsOwnKindAndSizeInTheThreeBlocks() {
+        for (String kind : KINDS) {
+            for (String size : SIZES) {
+                String raw = size + "_" + kind;
+                String cooked = size + "_cooked_" + kind;
+                for (String block : List.of("furnace_", "smoker_", "campfire_")) {
+                    CookingRecipe<?> recipe =
+                            (CookingRecipe<?>) server.getRecipe(new NamespacedKey(plugin, block + cooked));
+                    assertNotNull(recipe, block + cooked);
+                    assertEquals(cooked, idOf(recipe.getResult()));
+                    RecipeChoice.ExactChoice input = (RecipeChoice.ExactChoice) recipe.getInputChoice();
+                    assertEquals(raw, idOf(input.getChoices().getFirst()));
+                }
+                assertEquals(items.get(raw).rarity(), items.get(cooked).rarity());
+            }
+        }
+    }
+
+    /** A block can keep using the vanilla recipe, which only knows "salmon". */
+    @Test
+    void aVanillaRecipeResultIsReplaced() {
+        Block block = server.addSimpleWorld("world").getBlockAt(0, 64, 0);
+        BlockCookEvent event =
+                new BlockCookEvent(block, create("big_salmon"), new ItemStack(Material.COOKED_SALMON));
+        server.getPluginManager().callEvent(event);
+        assertEquals("big_cooked_salmon", idOf(event.getResult()));
+
+        BlockCookEvent vanilla =
+                new BlockCookEvent(block, new ItemStack(Material.SALMON), new ItemStack(Material.COOKED_SALMON));
+        server.getPluginManager().callEvent(vanilla);
+        assertTrue(items.of(vanilla.getResult()).isEmpty());
+    }
+
+    @Test
+    void theKindPicksTheEffectAndTheRarityTheStrength() {
+        int[] levels = {1, 1, 2, 2, 3};
+        int[] seconds = {30, 90, 120, 300, 600};
+        for (int i = 0; i < SIZES.size(); i++) {
+            String size = SIZES.get(i);
+            assertEffect(eat(create(size + "_cooked_cod"), PotionEffectType.REGENERATION), levels[i], seconds[i]);
+            assertEffect(eat(create(size + "_cooked_salmon"), PotionEffectType.SPEED), levels[i], seconds[i]);
+            assertEffect(eat(create(size + "_cooked_pufferfish"), PotionEffectType.RESISTANCE), levels[i], seconds[i]);
+            // Water Breathing has no useful level: it only gets longer.
+            assertEffect(
+                    eat(create(size + "_cooked_tropical_fish"), PotionEffectType.WATER_BREATHING), 1, seconds[i]);
+        }
+    }
+
+    private static void assertEffect(PotionEffect effect, int level, int seconds) {
+        assertNotNull(effect);
+        assertEquals(level - 1, effect.getAmplifier());
+        assertEquals(seconds * 20, effect.getDuration());
+    }
+
+    @Test
+    void rawAndVanillaFishGiveNothing() {
+        assertNull(eat(create("giant_salmon"), PotionEffectType.SPEED));
+        assertNull(eat(new ItemStack(Material.COOKED_SALMON), PotionEffectType.SPEED));
+        assertNull(eat(new ItemStack(Material.COOKED_COD), PotionEffectType.REGENERATION));
+    }
+
+    @Test
+    void theTooltipSaysTheEffectTheLevelAndTheDuration() {
+        assertEquals("Speed II (2:00)", lastLine("big_cooked_salmon"));
+        assertEquals("Water Breathing (10:00)", lastLine("giant_cooked_tropical_fish"));
+        assertEquals("Regeneration I (0:30)", lastLine("small_cooked_cod"));
+    }
+
+    private String lastLine(String id) {
+        return PlainTextComponentSerializer.plainText()
+                .serialize(create(id).getItemMeta().lore().getLast());
+    }
+}

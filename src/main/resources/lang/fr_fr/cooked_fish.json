@@ -1,0 +1,23 @@
+{
+  "rune.item.small_cooked_cod": "Morue cuite",
+  "rune.item.medium_cooked_cod": "Morue cuite",
+  "rune.item.big_cooked_cod": "Morue cuite",
+  "rune.item.huge_cooked_cod": "Morue cuite",
+  "rune.item.giant_cooked_cod": "Morue cuite",
+  "rune.item.small_cooked_salmon": "Saumon cuit",
+  "rune.item.medium_cooked_salmon": "Saumon cuit",
+  "rune.item.big_cooked_salmon": "Saumon cuit",
+  "rune.item.huge_cooked_salmon": "Saumon cuit",
+  "rune.item.giant_cooked_salmon": "Saumon cuit",
+  "rune.item.small_cooked_pufferfish": "Poisson-globe cuit",
+  "rune.item.medium_cooked_pufferfish": "Poisson-globe cuit",
+  "rune.item.big_cooked_pufferfish": "Poisson-globe cuit",
+  "rune.item.huge_cooked_pufferfish": "Poisson-globe cuit",
+  "rune.item.giant_cooked_pufferfish": "Poisson-globe cuit",
+  "rune.item.small_cooked_tropical_fish": "Poisson tropical cuit",
+  "rune.item.medium_cooked_tropical_fish": "Poisson tropical cuit",
+  "rune.item.big_cooked_tropical_fish": "Poisson tropical cuit",
+  "rune.item.huge_cooked_tropical_fish": "Poisson tropical cuit",
+  "rune.item.giant_cooked_tropical_fish": "Poisson tropical cuit",
+  "rune.item.lore.cooked_fish": "Une fois mangé :"
+}
