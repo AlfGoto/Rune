@@ -1,0 +1,12 @@
+fishing:
+  # The fish of one family only (docs/jobs/fishing/family-fish.md). How often each comes against the other fish of its
+  # family: Cod 60, Salmon 25, Pufferfish 13, Tropical Fish 2.
+  family-fish:
+    # Oceans
+    tuna: 20
+    flying_fish: 15
+    sailfish: 10
+    # Caves
+    glowfin: 20
+    crystal_blindfish: 15
+    mosscarp: 10

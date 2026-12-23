@@ -33,7 +33,9 @@ import org.mockbukkit.mockbukkit.world.WorldMock;
 /** Cooked fish (docs/jobs/fishing/cooked-fish.md). */
 class CookedFishTest {
 
-    private static final List<String> KINDS = List.of("cod", "salmon", "pufferfish", "tropical_fish");
+    private static final List<String> KINDS = List.of(
+            "cod", "salmon", "pufferfish", "tropical_fish",
+            "tuna", "flying_fish", "sailfish", "glowfin", "crystal_blindfish", "mosscarp");
     private static final List<String> SIZES = List.of("small", "medium", "big", "huge", "giant");
 
     private ServerMock server;
@@ -126,6 +128,12 @@ class CookedFishTest {
             // Water Breathing has no useful level: it only gets longer.
             assertEffect(
                     eat(create(size + "_cooked_tropical_fish"), PotionEffectType.WATER_BREATHING), 1, seconds[i]);
+            assertEffect(eat(create(size + "_cooked_tuna"), PotionEffectType.STRENGTH), levels[i], seconds[i]);
+            assertEffect(eat(create(size + "_cooked_flying_fish"), PotionEffectType.JUMP_BOOST), levels[i], seconds[i]);
+            assertEffect(eat(create(size + "_cooked_sailfish"), PotionEffectType.DOLPHINS_GRACE), 1, seconds[i]);
+            assertEffect(eat(create(size + "_cooked_glowfin"), PotionEffectType.NIGHT_VISION), 1, seconds[i]);
+            assertEffect(eat(create(size + "_cooked_crystal_blindfish"), PotionEffectType.HASTE), levels[i], seconds[i]);
+            assertEffect(eat(create(size + "_cooked_mosscarp"), PotionEffectType.ABSORPTION), levels[i], seconds[i]);
         }
     }
 

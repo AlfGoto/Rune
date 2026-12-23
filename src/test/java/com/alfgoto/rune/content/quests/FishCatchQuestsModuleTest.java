@@ -110,10 +110,10 @@ class FishCatchQuestsModuleTest {
 
     @Test
     void varietyIsCappedAtTheKindsThatExist() {
-        // Cod, salmon, pufferfish, tropical fish and the 3 Nether fish.
-        assertEquals(7, type("fish_variety").maxSize());
+        // The 10 water fish and the 3 Nether fish.
+        assertEquals(13, type("fish_variety").maxSize());
         assertEquals(4, book().target(type("fish_variety"), Rarity.COMMON));
-        assertEquals(7, book().target(type("fish_variety"), Rarity.LEGENDARY));
+        assertEquals(13, book().target(type("fish_variety"), Rarity.LEGENDARY));
     }
 
     @Test
