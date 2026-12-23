@@ -55,6 +55,7 @@ final class StormListener implements Listener {
                         lightningDamage,
                         DamageSource.builder(DamageType.LIGHTNING_BOLT)
                                 .withCausingEntity(player)
+                                .withDirectEntity(player) // Paper refuses a causing entity alone
                                 .build());
                 if (target.isDead()) {
                     return;

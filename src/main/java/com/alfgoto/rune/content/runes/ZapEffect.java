@@ -56,6 +56,7 @@ final class ZapEffect {
                     rank * damagePerRank,
                     DamageSource.builder(DamageType.LIGHTNING_BOLT)
                             .withCausingEntity(player)
+                            .withDirectEntity(player) // Paper refuses a causing entity alone
                             .build());
         });
     }
