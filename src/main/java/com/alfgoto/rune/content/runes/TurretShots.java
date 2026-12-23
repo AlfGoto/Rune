@@ -16,14 +16,18 @@ import org.bukkit.entity.Player;
 
 /**
  * One action of a bow-like turret (bow, crossbow, wand): it picks random hostile mobs in reach that it can shoot, one
- * per projectile (1 + Multishot's extra), never the same mob twice, and shoots each with an arrow or a beam
- * ({@link CopyShotPlan}). Arrows bend with Homing. Beams never push. It never plays the sword turret's slash: arrows
- * have their own look ({@link #ARROW_LOOK}, at the muzzle) and a beam only has the beam's look.
+ * per projectile (1 + Multishot's extra), never the same mob twice, and shoots each with an arrow, a firework rocket or
+ * a beam ({@link CopyShotPlan}). Arrows bend with Homing, rockets fly straight. Beams never push. It never plays the
+ * sword turret's slash: arrows and rockets have their own look ({@link #ARROW_LOOK}, {@link #ROCKET_LOOK}, at the
+ * muzzle) and a beam only has the beam's look.
  */
 final class TurretShots {
 
     /** The effect id of one volley of turret arrows. */
     static final String ARROW_LOOK = "turret_shot";
+
+    /** The effect id of one volley of turret rockets. */
+    static final String ROCKET_LOOK = "turret_rocket";
 
     /** How high above its spot the turret shoots from. */
     private static final double MUZZLE_HEIGHT = 1.2;
@@ -34,6 +38,7 @@ final class TurretShots {
     private final HomingListener homing;
     private final double radius;
     private final double arrowSpeed;
+    private final double rocketSpeed;
 
     TurretShots(
             WeaponCopies copies,
@@ -41,13 +46,15 @@ final class TurretShots {
             LaserShot laser,
             HomingListener homing,
             double radius,
-            double arrowSpeed) {
+            double arrowSpeed,
+            double rocketSpeed) {
         this.copies = copies;
         this.shots = shots;
         this.laser = laser;
         this.homing = homing;
         this.radius = radius;
         this.arrowSpeed = arrowSpeed;
+        this.rocketSpeed = rocketSpeed;
     }
 
     /** Shoots once from the turret at {@code spot}. False when no mob can be shot: nothing happens. */
@@ -61,6 +68,9 @@ final class TurretShots {
         List<LivingEntity> chosen = TurretModule.pickDifferent(candidates, 1 + plan.extra());
         if (plan.beam()) {
             chosen.forEach(target -> beam(owner, muzzle, target, copy, plan));
+        } else if (plan.rocket() != null) {
+            EffectUsedEvent.fire(owner, ROCKET_LOOK, muzzle, List.of(), 0);
+            copies.shootRockets(copy, owner, muzzle, chosen, plan.rocket(), shots, rocketSpeed);
         } else {
             EffectUsedEvent.fire(owner, ARROW_LOOK, muzzle, List.of(), 0);
             List<AbstractArrow> arrows = new ArrayList<>();

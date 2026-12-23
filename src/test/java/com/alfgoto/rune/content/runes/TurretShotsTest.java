@@ -123,7 +123,8 @@ class TurretShotsTest {
                 plugin.context().get(LaserShot.class),
                 plugin.context().get(HomingListener.class),
                 16,
-                3);
+                3,
+                1.6);
     }
 
     /** A copy of the weapon {@code id} with extra effect sources (Runes). */

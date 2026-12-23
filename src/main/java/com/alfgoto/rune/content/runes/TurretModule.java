@@ -43,11 +43,16 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.inventory.ItemStack;
 import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.RayTraceResult;
 import org.bukkit.util.Transformation;
@@ -59,7 +64,9 @@ import org.jspecify.annotations.Nullable;
  * Turret (docs/jobs/combat-archery.md, Q7/Q8/Q30/Q44/Q45): Rare Active Rune, Max Rank 5. A <b>sword-like</b> turret
  * hits every mob in {@code radius}; a <b>bow-like</b> turret (bow, crossbow, wand; sneak + right-click) shoots a
  * random hostile mob in {@code bow-radius} with arrows or beams ({@link TurretShots}, {@link CopyShotPlan}), and
- * Multishot makes it shoot several <b>different</b> mobs. The
+ * Multishot makes it shoot several <b>different</b> mobs. A
+ * crossbow with a rocket loaded (else in the off-hand) when it is placed shoots copies of that rocket
+ * (docs/jobs/combat-archery/turret-fireworks.md). The
  * click places a copy of the sword on the block the player looks at
  * (not the top of a block: at their feet). The sword stays in the hand. Every tick of its own Attack Speed clock (times
  * {@code attack-speed-multiplier}) the copy hits <b>every</b> hostile mob within {@code radius} blocks, with the
@@ -77,6 +84,8 @@ public final class TurretModule implements RuneModule {
     static final int MAX_RANK = 5;
 
     private final Map<UUID, Running> running = new HashMap<>();
+    /** The server tick of a turret click whose loaded rocket must stay in the crossbow. */
+    private final Map<UUID, Integer> keptRockets = new HashMap<>();
     private @Nullable CooldownService cooldowns;
     private @Nullable WeaponCopies copies;
     private @Nullable RuneContext context;
@@ -142,7 +151,7 @@ public final class TurretModule implements RuneModule {
                 .fits(Set.of(Fit.SWORD_LIKE, Fit.BOW_LIKE))
                 .valueIsRank(MAX_RANK)
                 .require(secondKeys)
-                .require("radius", "recharge", "place-range", "attack-speed-multiplier", "bow-radius", "bow-attack-speed-multiplier", "bow-ring-particles", "arrow-speed", "ring-particles", "ring-interval-ticks", "ring-red", "ring-green", "ring-blue")
+                .require("radius", "recharge", "place-range", "attack-speed-multiplier", "bow-radius", "bow-attack-speed-multiplier", "bow-ring-particles", "arrow-speed", "rocket-speed", "ring-particles", "ring-interval-ticks", "ring-red", "ring-green", "ring-blue")
                 .describe("radius", "recharge")
                 .describe("duration", rank -> config.runeNumber(ID, "seconds-" + Math.max(1, Math.min(MAX_RANK, rank)))
                         .orElse(0))
@@ -166,7 +175,8 @@ public final class TurretModule implements RuneModule {
                 ctx.get(LaserShot.class),
                 ctx.get(HomingListener.class),
                 bowRadius,
-                config.runeNumber(ID, "arrow-speed").getAsDouble());
+                config.runeNumber(ID, "arrow-speed").getAsDouble(),
+                config.runeNumber(ID, "rocket-speed").getAsDouble());
         this.bowRingParticles = (int) config.runeNumber(ID, "bow-ring-particles").getAsDouble();
         this.attackSpeedMultiplier = config.runeNumber(ID, "attack-speed-multiplier").orElse(1);
         this.ringParticles = (int) config.runeNumber(ID, "ring-particles").orElse(0);
@@ -225,7 +235,11 @@ public final class TurretModule implements RuneModule {
         this.copies = ctx.get(WeaponCopies.class);
         return Effect.builder(ID, EffectTriggers.CLICK).does(click -> {
             Player player = click.player();
-            if (running.containsKey(player.getUniqueId())) {
+            Running old = running.get(player.getUniqueId());
+            if (old != null) {
+                if (old.plan != null && old.plan.rocket() != null) {
+                    keepRocket(player, click.event().item());
+                }
                 end(player); // the second use removes it
                 return;
             }
@@ -234,11 +248,28 @@ public final class TurretModule implements RuneModule {
                 if (!copy.swordLike() && plan == null) {
                     return;
                 }
+                if (plan != null) {
+                    plan = plan.withRocket(CopyShotPlan.rocketOf(
+                            click.event().item(), player.getInventory().getItemInOffHand()));
+                    if (plan.rocket() != null) {
+                        keepRocket(player, click.event().item());
+                    }
+                }
                 int rank = click.rank();
                 double seconds = ctx.config().runeNumber(ID, "seconds-" + Math.min(MAX_RANK, rank)).orElse(0);
                 start(player, copy, plan, seconds);
             });
         });
+    }
+
+    /**
+     * A sneak + right-click also shoots a loaded crossbow. When it places or removes a rocket turret, the loaded rocket
+     * stays in the crossbow: {@code Ender#onClick} stops that shot, right after this click.
+     */
+    private void keepRocket(Player player, ItemStack crossbow) {
+        if (CopyShotPlan.loadedRocket(crossbow) != null) {
+            keptRockets.put(player.getUniqueId(), Bukkit.getCurrentTick());
+        }
     }
 
     /**
@@ -356,8 +387,18 @@ public final class TurretModule implements RuneModule {
             end(event.getEntity());
         }
 
+        /** After {@code Triggers} (HIGH) fired the turret click. Air clicks start cancelled: no ignoreCancelled. */
+        @EventHandler(priority = EventPriority.HIGHEST)
+        public void onClick(PlayerInteractEvent event) {
+            Integer tick = keptRockets.get(event.getPlayer().getUniqueId());
+            if (tick != null && tick == Bukkit.getCurrentTick() && event.getHand() == EquipmentSlot.HAND) {
+                event.setUseItemInHand(Event.Result.DENY);
+            }
+        }
+
         @EventHandler
         public void onQuit(PlayerQuitEvent event) {
+            keptRockets.remove(event.getPlayer().getUniqueId());
             end(event.getPlayer());
         }
 

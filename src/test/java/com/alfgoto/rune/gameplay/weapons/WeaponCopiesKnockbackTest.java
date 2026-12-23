@@ -42,14 +42,14 @@ class WeaponCopiesKnockbackTest {
     @Test
     void hitNoKnockbackPutsTheVelocityBack() {
         Vector[] velocity = {BEFORE.clone()};
-        new WeaponCopies(null, null, null).hitNoKnockback(copy(), null, mob(velocity));
+        new WeaponCopies(null, null, null, null).hitNoKnockback(copy(), null, mob(velocity));
         assertEquals(BEFORE, velocity[0]);
     }
 
     @Test
     void hitKeepsTheKnockback() {
         Vector[] velocity = {BEFORE.clone()};
-        new WeaponCopies(null, null, null).hit(copy(), null, mob(velocity));
+        new WeaponCopies(null, null, null, null).hit(copy(), null, mob(velocity));
         assertEquals(PUSHED, velocity[0]);
     }
 }

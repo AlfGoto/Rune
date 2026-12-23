@@ -49,15 +49,15 @@ public final class WeaponsModule implements RuneModule {
         FlatArrows flat = new FlatArrows(
                 ctx.plugin(), effects, Math.round(ctx.config().traitNumber(FlatArrows.EFFECT, "flight_seconds") * 20));
         ctx.listen(flat);
-        WeaponCopies copies = ctx.provide(WeaponCopies.class, new WeaponCopies(items, effects, flat));
+        RocketVolley volley = new RocketVolley(ctx.plugin());
+        ctx.listen(volley);
+        WeaponCopies copies = ctx.provide(WeaponCopies.class, new WeaponCopies(items, effects, flat, volley));
         ctx.get(BrokenToolListener.class).ignoreAttackWhen(copies::isCopyHit);
         double backstabAngle = ctx.config().traitNumber("shadow_dagger", "behind_angle");
         ctx.listen(new WeaponDamageListener(effects, copies, backstabAngle));
         ctx.listen(new InfinityListener(ctx.plugin(), items, effects));
         double spread = ctx.config().runeNumber(Multishot.EFFECT, "spread-degrees").orElse(2.4);
         double jitter = ctx.config().runeNumber(Multishot.EFFECT, "pitch-jitter-degrees").orElse(0.9);
-        RocketVolley volley = new RocketVolley(ctx.plugin());
-        ctx.listen(volley);
         ctx.listen(new MultishotListener(items, effects, volley, spread, jitter));
         dagger = new DaggerSpeed(ctx.plugin(), items, ctx.config().tools());
         Heartbeat heartbeat = ctx.get(Heartbeat.class);

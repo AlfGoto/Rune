@@ -34,6 +34,14 @@ public final class RocketVolley implements Listener {
         base.getPersistentDataContainer().set(key, PersistentDataType.STRING, base.getUniqueId().toString());
     }
 
+    /** Puts {@code rocket} in the volley {@code first} started (a rocket spawned on its own, not copied). */
+    void join(Firework rocket, Firework first) {
+        String volley = volleyOf(first);
+        if (volley != null) {
+            rocket.getPersistentDataContainer().set(key, PersistentDataType.STRING, volley);
+        }
+    }
+
     private String volleyOf(Entity rocket) {
         return rocket.getPersistentDataContainer().get(key, PersistentDataType.STRING);
     }

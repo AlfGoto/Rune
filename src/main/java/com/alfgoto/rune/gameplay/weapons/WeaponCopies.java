@@ -19,10 +19,12 @@ import org.bukkit.damage.DamageType;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.Firework;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.util.Vector;
 
 /**
@@ -38,14 +40,16 @@ public final class WeaponCopies {
     private final ItemRegistry items;
     private final ActiveEffects effects;
     private final FlatArrows flat;
+    private final RocketVolley volley;
     private WeaponCopy hitting;
-    /** Arrows a copy shot, by id: the copy they carry (its effects), forgotten when the arrow is gone. */
+    /** Arrows and rockets a copy shot, by id: the copy they carry (its effects), forgotten when they are gone. */
     private final Map<UUID, WeaponCopy> shotArrows = new HashMap<>();
 
-    public WeaponCopies(ItemRegistry items, ActiveEffects effects, FlatArrows flat) {
+    public WeaponCopies(ItemRegistry items, ActiveEffects effects, FlatArrows flat, RocketVolley volley) {
         this.items = items;
         this.effects = effects;
         this.flat = flat;
+        this.volley = volley;
     }
 
     /** A copy of {@code tool} (the weapon in the main hand of {@code player}), or empty when it is not a Rune weapon. */
@@ -134,7 +138,7 @@ public final class WeaponCopies {
 
     /** Same, along {@code aim} (any length): the caller picks the angle (gravity, Multishot's fan). */
     public Arrow shoot(WeaponCopy copy, Player owner, Location muzzle, Vector aim, ShotWeapon shots, double speed) {
-        shotArrows.keySet().removeIf(id -> Bukkit.getEntity(id) == null);
+        forgetGoneShots();
         Vector direction = aim.lengthSquared() < 1e-6 ? new Vector(0, 0, 1) : aim.clone().normalize();
         Arrow arrow = muzzle.getWorld().spawnArrow(muzzle, direction, (float) speed, 0f);
         arrow.setShooter(owner);
@@ -147,6 +151,51 @@ public final class WeaponCopies {
         shotArrows.put(arrow.getUniqueId(), copy);
         Bukkit.getPluginManager().callEvent(new CopyShotEvent(owner, copy, muzzle, arrow, null, List.of()));
         return arrow;
+    }
+
+    /**
+     * Makes a crossbow copy shoot one firework rocket per mob of {@code targets} from {@code muzzle}, straight at it, as
+     * {@code owner}: each is a copy of {@code rocket} (stars, flight duration), flying like a crossbow shot. No item is
+     * used. Like a player's crossbow rocket it remembers the copy's damage and weapon, and like every copy shot it
+     * carries the copy ({@link #copyOfArrow}) and only hurts what {@link WeaponCopy#mayHurt} allows, so never the
+     * owner. Every rocket of the call counts on a mob several of them reach ({@link RocketVolley}). No
+     * {@link CopyShotEvent}: weapon Traits act on arrows and beams only. Returns the rockets.
+     */
+    public List<Firework> shootRockets(
+            WeaponCopy copy,
+            Player owner,
+            Location muzzle,
+            List<? extends LivingEntity> targets,
+            ItemStack rocket,
+            ShotWeapon shots,
+            double speed) {
+        forgetGoneShots();
+        FireworkMeta meta = (FireworkMeta) rocket.getItemMeta();
+        List<Firework> rockets = new ArrayList<>();
+        for (LivingEntity target : targets) {
+            Vector aim = target.getBoundingBox().getCenter().subtract(muzzle.toVector());
+            Vector direction = aim.lengthSquared() < 1e-6 ? new Vector(0, 0, 1) : aim.normalize();
+            Firework firework = muzzle.getWorld().spawn(muzzle, Firework.class, spawned -> {
+                spawned.setFireworkMeta(meta);
+                spawned.setShotAtAngle(true); // flies straight, not up
+                spawned.setShooter(owner);
+                spawned.setVelocity(direction.clone().multiply(speed));
+            });
+            shots.remember(firework, copy.hitDamage());
+            shots.rememberWeapon(firework, copy.weapon());
+            shotArrows.put(firework.getUniqueId(), copy);
+            if (rockets.isEmpty()) {
+                volley.start(firework);
+            } else {
+                volley.join(firework, rockets.getFirst());
+            }
+            rockets.add(firework);
+        }
+        return rockets;
+    }
+
+    private void forgetGoneShots() {
+        shotArrows.keySet().removeIf(id -> Bukkit.getEntity(id) == null);
     }
 
     /**
