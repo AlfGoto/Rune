@@ -26,7 +26,7 @@ public final class RepairRunesModule implements RuneModule {
 
     @Override
     public void enable(RuneContext ctx) {
-        register(ctx, RepairRunes.MENDING, Rarity.UNCOMMON, false);
+        register(ctx, RepairRunes.MENDING, Rarity.RARE, false);
         register(ctx, RepairRunes.RENEWAL, Rarity.RARE, true);
     }
 

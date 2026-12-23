@@ -330,7 +330,7 @@ Every Relic and Fused Relic has an **animated texture** and **particles while he
 ## Repair Kit, Mending and Renewal (2026-12-16, design ticket #700)
 Canvas (validated by Alfred): https://claude.ai/artifact/PQaFRec2DMzDWgVV5gmtuG
 - **Repair Kit:** plain 16×16 item, a toolbox with an amber plate and a teal spark. Grid in `v3/items.py` (`repair_kit`).
-- **Mending** (Uncommon): grey anvil with a green sparkle. **Renewal** (Rare): cyan ring around a gold hourglass.
+- **Mending** (Rare): grey anvil with a green sparkle. **Renewal** (Rare): cyan ring around a gold hourglass.
 - Both logos are 8×8 at x4..11 / y3..10 with a 1 px shadow below-right, like every Rune logo. **Their colours are exact hex values** (`CUSTOM_LOGOS` in `v3/runes.py`), not a material ramp: the canvas wins.
 - Same stone per Rarity, same Rank numerals as every other Rune.
 

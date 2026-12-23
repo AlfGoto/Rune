@@ -347,7 +347,7 @@ RUNES = {
                                                  'k': '3a0a0a', '_shadow': '140404'}, None, [
         '..wwww..', '.wWrrWw.', 'wWrkkrWw', '.wWrrWw.', '..wwww..', '........', 'RRRRRRrk', 'rrrrrrkk']),
     # Repair Runes (design ticket #700): own colours in CUSTOM_LOGOS (a grey anvil + green sparkle; a cyan ring + gold hourglass)
-    'mending': ('Mending', 'uncommon', 1, 'iron', None, [
+    'mending': ('Mending', 'rare', 1, 'iron', None, [
         '...hG...', '..hGGq..', '..GGqq..', '...qq...', 'IIIIIIIi', '.kIIIik.', '...Ii...', '.IIIIIi.']),
     'renewal': ('Renewal', 'rare', 1, 'iron', None, [
         '..cCCc..', '.C....C.', 'C.ssss.C', 'C..sS..d', 'c..Ss...', 'C.ssss.d', '.C...dCd', '..Cdd...']),

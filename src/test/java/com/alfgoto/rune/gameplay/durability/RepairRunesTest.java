@@ -88,7 +88,7 @@ class RepairRunesTest {
             assertFalse(runes.get(id).fits().contains(Fit.PLAYER));
             assertEquals(Fit.GEAR, runes.get(id).fits());
         }
-        assertEquals(Rarity.UNCOMMON, runes.get("mending").item().rarity());
+        assertEquals(Rarity.RARE, runes.get("mending").item().rarity());
         assertEquals(Rarity.RARE, runes.get("renewal").item().rarity());
         assertEquals(4, runes.get("mending").effect().valueAt(1));
         assertEquals(1, runes.get("mending").maxRank().orElseThrow());
