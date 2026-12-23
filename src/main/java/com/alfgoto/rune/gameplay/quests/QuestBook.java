@@ -19,8 +19,9 @@ import org.bukkit.entity.Player;
 
 /**
  * The 3 active Quests of each player, stored in {@link PlayerStorage} as {@code <type id>:<tier id>}
- * under {@code quest/slot/1..3}, with their progress under {@code quest/progress/1..3}. An empty slot is filled when the Quests are read, so a player always
- * has 3 as long as at least one Quest Type is eligible.
+ * under {@code quest/slot/1..3}, with their progress under {@code quest/progress/1..3} and, for Types with
+ * variants, the variant of the Quest under {@code quest/variant/1..3}. An empty slot is filled when the Quests are
+ * read, so a player always has 3 as long as at least one Quest Type is eligible.
  */
 public final class QuestBook {
 
@@ -76,7 +77,7 @@ public final class QuestBook {
     /** Replaces the Quest in {@code slot} (1..3), ignoring Job Level and Tier gates. */
     public Quest set(UUID player, int slot, QuestType type, Rarity tier) {
         requireSlot(slot);
-        Quest quest = quest(type, tier);
+        Quest quest = quest(type, tier, pickVariant(type, Bukkit.getPlayer(player)));
         write(player, slot, quest);
         return quest;
     }
@@ -130,6 +131,7 @@ public final class QuestBook {
             storage.remove(player, key(slot));
             storage.remove(player, progressKey(slot));
             storage.remove(player, seenKey(slot));
+            storage.remove(player, variantKey(slot));
             return Optional.empty();
         }
         write(player, slot, quest);
@@ -183,11 +185,20 @@ public final class QuestBook {
         List<QuestType> candidates = eligible.get(job);
         QuestType type = candidates.get(random.nextInt(candidates.size()));
         Rarity tier = tierDraw.draw(progress.jobLevel(player, job), random);
-        return quest(type, tier);
+        return quest(type, tier, pickVariant(type, online));
     }
 
-    private Quest quest(QuestType type, Rarity tier) {
-        return new Quest(type, tier, target(type, tier));
+    private Quest quest(QuestType type, Rarity tier, String variant) {
+        return new Quest(type, tier, target(type, tier), variant);
+    }
+
+    /** A variant offered to {@code player}, any variant if none is (debug command). Null for a Type without. */
+    private String pickVariant(QuestType type, Player player) {
+        List<String> options = type.variantsFor(player);
+        if (options.isEmpty()) {
+            options = type.variants();
+        }
+        return options.isEmpty() ? null : options.get(random.nextInt(options.size()));
     }
 
     private Quest read(UUID player, int slot) {
@@ -201,13 +212,28 @@ public final class QuestBook {
         }
         QuestType type = types.find(raw.substring(0, colon)).orElse(null);
         Rarity tier = Rarity.fromId(raw.substring(colon + 1));
-        return type == null || tier == null ? null : quest(type, tier);
+        if (type == null || tier == null) {
+            return null;
+        }
+        String variant = null;
+        if (!type.variants().isEmpty()) {
+            variant = storage.get(player, variantKey(slot)).filter(type.variants()::contains).orElse(null);
+            if (variant == null) {
+                return null; // unknown variant: draw again
+            }
+        }
+        return quest(type, tier, variant);
     }
 
     private void write(UUID player, int slot, Quest quest) {
         storage.set(player, key(slot), quest.type().id() + ":" + quest.tier().id());
         storage.remove(player, progressKey(slot)); // a new Quest starts at 0
         storage.remove(player, seenKey(slot));
+        if (quest.variant() == null) {
+            storage.remove(player, variantKey(slot));
+        } else {
+            storage.set(player, variantKey(slot), quest.variant());
+        }
     }
 
     private static String key(int slot) {
@@ -220,6 +246,10 @@ public final class QuestBook {
 
     private static String seenKey(int slot) {
         return "quest/seen/" + slot;
+    }
+
+    private static String variantKey(int slot) {
+        return "quest/variant/" + slot;
     }
 
     private static void requireSlot(int slot) {

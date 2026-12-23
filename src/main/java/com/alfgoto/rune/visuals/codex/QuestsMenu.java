@@ -109,7 +109,7 @@ public final class QuestsMenu extends Menu {
         boolean complete = done >= quest.target();
         canvas.image(MenuImage.note(quest.tier()), x0)
                 .lines(x0 + 25, 56, 10, 2, text.get(
-                                quest.type().translationKey(),
+                                quest.translationKey(),
                                 quest.type().fallbackName(),
                                 quest.nameArgs().toArray()),
                         INK, MenuFont.NORMAL, Align.CENTER, 46)

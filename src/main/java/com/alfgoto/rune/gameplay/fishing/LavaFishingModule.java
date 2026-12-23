@@ -17,7 +17,8 @@ import java.util.random.RandomGenerator;
 @AutoService(RuneModule.class)
 public final class LavaFishingModule implements RuneModule {
 
-    static final String EFFECT = "lava_fishing";
+    /** The effect that lets a rod fish in lava. */
+    public static final String EFFECT = "lava_fishing";
 
     private LavaBobbers bobbers;
 
