@@ -11,6 +11,7 @@ import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.jobs.Job;
+import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.rewards.Drop;
 import com.alfgoto.rune.gameplay.rewards.RollContext;
 import com.alfgoto.rune.text.Rarity;
@@ -37,6 +38,7 @@ class RuneRewardTest {
     private ServerMock server;
     private RuneRegistry runes;
     private RuneRegistry shippedRunes;
+    private JobRegistry jobs;
     private final RuneConfig config = RuneConfig.defaults();
     private final UUID id = UUID.randomUUID();
 
@@ -45,6 +47,7 @@ class RuneRewardTest {
         server = MockBukkit.mock();
         RunePlugin plugin = MockBukkit.load(RunePlugin.class);
         shippedRunes = plugin.context().get(RuneRegistry.class);
+        jobs = plugin.context().get(JobRegistry.class);
         runes = new RuneRegistry(plugin, new ItemRegistry(plugin), new CapacityCost(config));
     }
 
@@ -219,12 +222,23 @@ class RuneRewardTest {
         assertTrue(uncommon.getOrDefault("unbreaking", 0) > 2 * uncommon.getOrDefault("fortune", 0), uncommon.toString());
     }
 
+    /** Fishing Milestone Caches roll here (not through {@code anyJob}), and Fishing has no Rune of its own. */
     @Test
-    void aJobWithNoLegendaryStillGivesOne() {
+    void aLegendaryFishingCacheStillGivesALegendary() {
         var legendary = shipped(Rarity.LEGENDARY, "fishing", 50);
         assertFalse(legendary.isEmpty());
         for (String rune : legendary.keySet()) {
             assertEquals(Rarity.LEGENDARY, shippedRunes.get(rune).rarity(), rune);
+        }
+    }
+
+    @Test
+    void theConfigOnlyNamesRealJobs() {
+        Set<String> named = new HashSet<>();
+        config.runeDrops().jobsByRune().values().forEach(named::addAll);
+        assertFalse(named.isEmpty());
+        for (String job : named) {
+            assertTrue(jobs.registry().contains(job), job);
         }
     }
 

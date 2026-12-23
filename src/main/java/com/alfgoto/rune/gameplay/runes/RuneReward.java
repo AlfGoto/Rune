@@ -97,6 +97,7 @@ public final class RuneReward implements Reward {
                 .toList();
         List<Rune> wanted = wantJob ? job : general;
         List<Rune> other = wantJob ? general : job;
+        // Both empty: a Legendary Fishing Cache (Milestone) has no Fishing and no general Legendary Rune.
         return !wanted.isEmpty() ? wanted : !other.isEmpty() ? other : noJobInCode;
     }
 
