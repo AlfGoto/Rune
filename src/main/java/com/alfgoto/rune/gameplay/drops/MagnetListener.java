@@ -77,7 +77,8 @@ public final class MagnetListener implements DropPipeline.Step {
         }
     }
 
-    private static void sweep(Player player, Location center, double radius) {
+    /** Pulls the items lying within {@code radius} of {@code center}, never the ones a player threw. */
+    public static void sweep(Player player, Location center, double radius) {
         Collection<Item> nearby = center.getWorld()
                 .getNearbyEntities(center, radius, radius, radius)
                 .stream()

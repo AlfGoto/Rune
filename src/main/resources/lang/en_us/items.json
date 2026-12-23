@@ -6,7 +6,7 @@
   "rune.item.fortune": "Fortune",
   "rune.item.fortune.desc": "{value}% chance of one extra drop",
   "rune.item.smelt": "Rune of Smelting",
-  "rune.item.smelt.desc": "{value}% chance to smelt what you mine",
+  "rune.item.smelt.desc": "{value}% chance to smelt or cook your drops",
   "rune.item.silk_touch": "Silk Touch",
   "rune.item.test_pickaxe": "Test Pickaxe",
   "rune.item.test_axe": "Test Axe",

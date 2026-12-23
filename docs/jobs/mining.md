@@ -193,10 +193,10 @@ Generic effects fit pickaxe, axe and shovel; cave/ore effects are pickaxe-only.
 | Efficiency | Common | 5 | +8% mining speed | pickaxe, axe, shovel |
 | Unbreaking | Uncommon | 4 | −25% durability use | every tool, weapon, fishing rod and armor piece |
 | Fortune | Uncommon | 3 | +15% chance of +1 drop | pickaxe, axe, shovel |
-| Magnet | Uncommon | 3 | Pull radius +2 blocks | pickaxe, axe, shovel |
+| Magnet | Uncommon | 3 | Pull radius +2 blocks | pickaxe, axe, shovel, hoe, every weapon |
 | Ore Sense | Uncommon | 3 | +5% chance to outline nearby ores | pickaxe |
 | Deepstride | Uncommon | none | Mine faster (+20% mining speed) below Y 0, +16 Y per Rank | pickaxe |
-| Smelt | Rare | 3 | +25% smelt chance | pickaxe, axe, shovel |
+| Smelt | Rare | 3 | +25% smelt chance | pickaxe, axe, shovel, hoe, every weapon |
 | Cache Hunter | Rare | 3 | +15% Rune Cache chance | pickaxe, axe, shovel, hoe, every weapon |
 | Ore Dash *(Active)* | Rare | 3 | Dash to the ore you look at, range 8/12/16, cooldown 10 s | pickaxe |
 | Boomerang *(Active)* | Epic | none | Throws the tool 5 / 6 / 8 / 10 blocks, then +2 per Rank; breaks the first natural block it can harvest, no cooldown | axe, pickaxe, shovel |

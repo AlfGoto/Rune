@@ -35,20 +35,23 @@ public final class CombatXpModule implements RuneModule {
         DangerLevel danger = ctx.get(DangerLevel.class);
         WeaponCopies copies = ctx.get(WeaponCopies.class);
         ShotWeapon shots = ctx.get(ShotWeapon.class);
-        ctx.listen(new KillXpListener(
-                ctx.plugin(),
-                settings,
-                location -> danger.at(location).total(),
-                KillXpListener.swordLike(ctx.get(ItemRegistry.class)),
-                ctx.get(JobRegistry.class),
-                ctx.get(JobProgress.class),
+        ItemRegistry items = ctx.get(ItemRegistry.class);
+        KillWeapon weapons = ctx.provide(KillWeapon.class, new KillWeapon(
+                KillXpListener.swordLike(items),
+                KillXpListener.bowLike(items),
                 copies::hittingWeapon,
                 ctx.get(Withering.class)::hurtingWeapon,
                 shot -> {
                     var copy = copies.copyOfArrow(shot);
                     return copy != null ? copy.weapon() : shots.weaponOf(shot).orElse(null);
                 },
-                ctx.get(Burning.class)::hurtingWeapon,
-                KillXpListener.bowLike(ctx.get(ItemRegistry.class))));
+                ctx.get(Burning.class)::hurtingWeapon));
+        ctx.listen(new KillXpListener(
+                ctx.plugin(),
+                settings,
+                location -> danger.at(location).total(),
+                weapons,
+                ctx.get(JobRegistry.class),
+                ctx.get(JobProgress.class)));
     }
 }
