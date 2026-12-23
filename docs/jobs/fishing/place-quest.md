@@ -9,3 +9,4 @@ The rules are in `../fishing.md`, "Quests". Numbers: `config/fish_place_quest.ym
 - **The Nether** is only picked if a rod with the lava fishing effect is in the inventory at the draw (not Broken).
   - The Quest then stays, even if the player loses that rod. They can reroll it.
   - `/rune debug quest set` follows the same rule.
+- To fish in lava, the rod must be in the **main hand** (lava fishing rule). The draw only needs it in the inventory.

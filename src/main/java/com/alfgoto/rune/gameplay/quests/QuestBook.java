@@ -20,8 +20,8 @@ import org.bukkit.entity.Player;
 /**
  * The 3 active Quests of each player, stored in {@link PlayerStorage} as {@code <type id>:<tier id>}
  * under {@code quest/slot/1..3}, with their progress under {@code quest/progress/1..3} and, for Types with
- * variants, the variant of the Quest under {@code quest/variant/1..3}. An empty slot is filled when the Quests are read, so a player always
- * has 3 as long as at least one Quest Type is eligible.
+ * variants, the variant of the Quest under {@code quest/variant/1..3}. An empty slot is filled when the Quests are
+ * read, so a player always has 3 as long as at least one Quest Type is eligible.
  */
 public final class QuestBook {
 
