@@ -67,7 +67,12 @@ public final class CoreRunesModule implements RuneModule {
         // Cache Hunter by gameplay.caches. Each only names its value here.
         // Unbreaking fits everything that wears: every tool, weapon, rod and armor piece.
         rune(ctx, "unbreaking", Rarity.UNCOMMON, Fit.GEAR);
-        rune(ctx, "magnet", Rarity.UNCOMMON, diggersAndHoes);
+        // Wanted on every tool: Capacity Cost 1.
+        RuneSpec.configured(ctx, "magnet")
+                .rarity(Rarity.UNCOMMON)
+                .fits(diggersAndHoes)
+                .capacityCost(1)
+                .register();
         // A kill gives Caches too, a catch never does: weapons yes, rods no.
         rune(ctx, "cache_hunter", Rarity.RARE,
                 Set.of(Fit.PICKAXE, Fit.AXE, Fit.SHOVEL, Fit.HOE, Fit.SWORD_LIKE, Fit.BOW_LIKE));

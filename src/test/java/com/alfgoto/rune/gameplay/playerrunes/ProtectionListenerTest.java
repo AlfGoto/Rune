@@ -139,12 +139,12 @@ class ProtectionListenerTest {
 
     @Test
     void blastProjectileAndFeatherFallingArmorRunesCutDamage() {
-        player.getInventory().setChestplate(piece(ArmorKind.CHESTPLATE, "blast_protection", 5)); // 40%
-        assertEquals(6.0, damageAfter(DamageCause.ENTITY_EXPLOSION), 1e-9);
-        assertEquals(6.0, damageAfter(DamageCause.BLOCK_EXPLOSION), 1e-9);
+        player.getInventory().setChestplate(piece(ArmorKind.CHESTPLATE, "blast_protection", 3)); // 30%
+        assertEquals(7.0, damageAfter(DamageCause.ENTITY_EXPLOSION), 1e-9);
+        assertEquals(7.0, damageAfter(DamageCause.BLOCK_EXPLOSION), 1e-9);
         assertEquals(10.0, damageAfter(DamageCause.PROJECTILE), 1e-9);
-        player.getInventory().setLeggings(piece(ArmorKind.LEGGINGS, "projectile_protection", 5));
-        assertEquals(6.0, damageAfter(DamageCause.PROJECTILE), 1e-9);
+        player.getInventory().setLeggings(piece(ArmorKind.LEGGINGS, "projectile_protection", 3));
+        assertEquals(7.0, damageAfter(DamageCause.PROJECTILE), 1e-9);
         assertEquals(10.0, damageAfter(DamageCause.FALL), 1e-9);
         player.getInventory().setBoots(piece(ArmorKind.BOOTS, "feather_falling", 5));
         assertEquals(6.0, damageAfter(DamageCause.FALL), 1e-9);
@@ -205,13 +205,13 @@ class ProtectionListenerTest {
         for (Fit fit : List.of(Fit.HELMET, Fit.CHESTPLATE, Fit.LEGGINGS, Fit.BOOTS)) {
             assertTrue(runes.get(PlayerRuneIds.PROTECTION).fits().contains(fit), fit.name());
         }
-        player.getInventory().setChestplate(piece(ArmorKind.CHESTPLATE, PlayerRuneIds.PROTECTION, 5)); // 20%
-        assertEquals(8.0, damageAfter(DamageCause.FALL), 1e-9);
-        assertEquals(8.0, damageAfter(DamageCause.ENTITY_ATTACK), 1e-9);
-        assertEquals(8.0, damageAfter(DamageCause.FIRE), 1e-9);
-        player.getInventory().setHelmet(piece(ArmorKind.HELMET, "fire_protection", 5)); // +40% fire
-        assertEquals(4.0, damageAfter(DamageCause.FIRE), 1e-9);
-        assertEquals(8.0, damageAfter(DamageCause.FALL), 1e-9);
+        player.getInventory().setChestplate(piece(ArmorKind.CHESTPLATE, PlayerRuneIds.PROTECTION, 3)); // 15%
+        assertEquals(8.5, damageAfter(DamageCause.FALL), 1e-9);
+        assertEquals(8.5, damageAfter(DamageCause.ENTITY_ATTACK), 1e-9);
+        assertEquals(8.5, damageAfter(DamageCause.FIRE), 1e-9);
+        player.getInventory().setHelmet(piece(ArmorKind.HELMET, "fire_protection", 3)); // +30% fire
+        assertEquals(5.5, damageAfter(DamageCause.FIRE), 1e-9);
+        assertEquals(8.5, damageAfter(DamageCause.FALL), 1e-9);
     }
 
     @Test
@@ -221,8 +221,8 @@ class ProtectionListenerTest {
 
     @Test
     void aProtectionRuneCutsOnlyItsCauses() {
-        player.getInventory().setHelmet(piece(ArmorKind.HELMET, "fire_protection", 5)); // 40%
-        assertEquals(6.0, damageAfter(DamageCause.FIRE), 1e-9);
+        player.getInventory().setHelmet(piece(ArmorKind.HELMET, "fire_protection", 3)); // 30%
+        assertEquals(7.0, damageAfter(DamageCause.FIRE), 1e-9);
         assertEquals(10.0, damageAfter(DamageCause.FALL), 1e-9);
     }
 
@@ -235,7 +235,8 @@ class ProtectionListenerTest {
     @Test
     void piecesStackThenClamp() {
         player.getInventory().setHelmet(fireHelmet(5)); // 50%
-        player.getInventory().setChestplate(piece(ArmorKind.CHESTPLATE, "fire_protection", 5)); // +40%
+        player.getInventory().setChestplate(piece(ArmorKind.CHESTPLATE, "fire_protection", 3)); // +30%
+        player.getInventory().setLeggings(piece(ArmorKind.LEGGINGS, "fire_protection", 3)); // +30%: 110% in all
         assertEquals(10 * (1 - Protections.MAX_PERCENT / 100.0), damageAfter(DamageCause.FIRE), 1e-9);
     }
 

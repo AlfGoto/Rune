@@ -10,13 +10,6 @@
           "type": "minecraft:model",
           "model": "rune:item/rune/cache_hunter_2"
         }
-      },
-      {
-        "threshold": 3,
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/rune/cache_hunter_3"
-        }
       }
     ],
     "fallback": {

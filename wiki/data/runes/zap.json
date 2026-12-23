@@ -8,7 +8,7 @@
   "id": "zap",
   "jobs": [],
   "kind": "passive",
-  "maxRank": 4,
+  "maxRank": 3,
   "name": "Zap",
   "ranks": [
     {
@@ -28,12 +28,6 @@
       "description": "Zaps a nearby enemy every second for 6 damage",
       "rank": 3,
       "value": 3
-    },
-    {
-      "capacityCost": 6,
-      "description": "Zaps a nearby enemy every second for 8 damage",
-      "rank": 4,
-      "value": 4
     }
   ],
   "rarity": "rare",

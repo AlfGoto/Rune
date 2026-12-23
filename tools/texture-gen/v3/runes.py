@@ -142,15 +142,15 @@ RUNES = {
         'HHHHHHXD', 'HXXXXXXD', 'HXXHHXXD', 'HXXHHXXD', '.HXXXXD.', '.HXXXXD.', '..HXXD..', '...XD...']),
     'fortune': ('Fortune', 'uncommon', 3, 'emerald', None, [
         '.HX..HX.', 'HXXX.XXD', 'HXXXXXXD', '..XXXX..', '..XXXX..', 'HXXXXXXD', 'HXXD.XXD', '.XD..XD.']),
-    'magnet': ('Magnet', 'uncommon', 3, 'redstone', 'iron', [
+    'magnet': ('Magnet', 'uncommon', 1, 'redstone', 'iron', [
         '.HXXXXD.', 'HXXXXXXD', 'HXD..HXD', 'HXD..HXD', 'HXD..HXD', 'HXD..HXD', 'hxd..hxd', 'hxd..hxd']),
     'ore_sense': ('Ore Sense', 'uncommon', 3, 'soul', 'sculk', [
         '........', '..HXXX..', '.HX..XD.', 'HX.hx.XD', 'HX.xd.XD', '.XX..XD.', '..XXXD..', '........']),
     'deepstride': ('Deepstride', 'uncommon', None, 'soul', None, [
         '...HX...', '...HX...', '...HX...', '...HX...', 'HXXHXXXD', '.HXXXXD.', '..HXXD..', '...XD...']),
-    'smelt': ('Smelt', 'rare', 3, 'flame', None, [
+    'smelt': ('Smelt', 'rare', 2, 'flame', None, [
         '...H....', '...HX...', '..HXX.H.', '..HXXDX.', '.HXHXXXD', '.HXHHXXD', '.HXHHXXD', '..XXXXD.']),
-    'cache_hunter': ('Cache Hunter', 'rare', 3, 'gold', None, [
+    'cache_hunter': ('Cache Hunter', 'rare', 2, 'gold', None, [
         '.HXXD...', 'HX..XD..', 'HX..XD..', '.XXXD...', '..XD....', '..XXD...', '..XD....', '..XXD...']),
     'recharge': ('Recharge', 'common', 5, 'diamond', None, [  # a circular arrow: the cooldown winding back
         '..HXXXH.', '.HX..XXX', 'HX....XD', 'HX......', 'XD......', 'XD....XD', '.XD..XD.', '..XDDD..']),
@@ -262,7 +262,7 @@ RUNES = {
         '.HX..HX.', 'HHXXHXXD', 'HXXXXXXD', 'HXXXXXXD', '.XXXXXD.', '..XXXD..', '...XD...', '........']),
     'aegis': ('Aegis', 'rare', 7, 'absorb', None, [  # yellow absorption heart (Vitality's heart, in gold)
         '.HX..HX.', 'HHXXHXXD', 'HXXXXXXD', 'HXXXXXXD', '.XXXXXD.', '..XXXD..', '...XD...', '........']),
-    'protection': ('<type> Protection', 'uncommon', 5, 'iron', None, [
+    'protection': ('<type> Protection', 'uncommon', 3, 'iron', None, [
         'HHHXXXXD', 'HSSSSSSD', 'HSSSSSSD', 'HSSSSSSD', '.HSSSSD.', '.HXSSXD.', '..HXXD..', '...XD...']),
     'swiftness': ('Swiftness', 'uncommon', 5, 'diamond', None, [
         '........', 'HX..HX..', '.HX..HX.', '..XD..XD', '..XD..XD', '.XD..XD.', 'XD..XD..', '........']),
@@ -339,7 +339,7 @@ RUNES = {
                                              'f': '6e4a2c', 'd': '4a2e1a', '_shadow': '120b06'}, None, [
         '......WW', '....wWWW', '...wWgW.', '..wWgw..', '..Wgw...', '.g......', 'FfFfFfFf', 'dfdfdfdf']),
     # Zap (D27, #644): a forked electric arc from a copper armor stud
-    'zap': ('Zap', 'rare', 4, {'W': 'ffffff', 'L': 'a8e4ff', 'B': '4fb3ff', 'c': 'f0956a', 'C': 'c4603a',
+    'zap': ('Zap', 'rare', 3, {'W': 'ffffff', 'L': 'a8e4ff', 'B': '4fb3ff', 'c': 'f0956a', 'C': 'c4603a',
                               'D': '8a3d22', '_shadow': '101a24'}, None, [
         '.W....W.', '..L..L..', '...BL...', '..WB....', '...LW...', '..BL....', '.cCB....', 'cCCD....']),
     # Life Sight (#659): an eye over a red health bar
@@ -347,9 +347,9 @@ RUNES = {
                                                  'k': '3a0a0a', '_shadow': '140404'}, None, [
         '..wwww..', '.wWrrWw.', 'wWrkkrWw', '.wWrrWw.', '..wwww..', '........', 'RRRRRRrk', 'rrrrrrkk']),
     # Repair Runes (design ticket #700): own colours in CUSTOM_LOGOS (a grey anvil + green sparkle; a cyan ring + gold hourglass)
-    'mending': ('Mending', 'rare', 3, 'iron', None, [
+    'mending': ('Mending', 'rare', 1, 'iron', None, [
         '...hG...', '..hGGq..', '..GGqq..', '...qq...', 'IIIIIIIi', '.kIIIik.', '...Ii...', '.IIIIIi.']),
-    'renewal': ('Renewal', 'epic', 5, 'iron', None, [
+    'renewal': ('Renewal', 'rare', 1, 'iron', None, [
         '..cCCc..', '.C....C.', 'C.ssss.C', 'C..sS..d', 'c..Ss...', 'C.ssss.d', '.C...dCd', '..Cdd...']),
     # Size Runes (#457): the same full-size grey player, a big arrow up (green) or down (red)
     'growth': ('Growth', 'common', 150, 'leaves_green', 'iron', [
@@ -518,6 +518,14 @@ VARIANTS = {
 
 # a variant whose Rarity differs from its family's (stone = Rarity): Feather Falling is Rare (D18)
 VARIANT_RARITY = {'feather_falling': 'rare', 'protection': 'common'}
+
+
+# a variant whose Max Rank differs from its family's
+VARIANT_MAX_RANK = {'feather_falling': 5}
+
+
+def variant_max_rank(rid, variant=None):
+    return VARIANT_MAX_RANK.get(variant, RUNES[rid][2])
 
 
 def variant_rarity(rid, variant=None):

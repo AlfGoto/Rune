@@ -4,6 +4,6 @@
     "layer0": "rune:item/rune/base/uncommon",
     "layer1": "rune:item/rune/logo/protection",
     "layer2": "rune:item/rune/socket/projectile_protection",
-    "layer3": "rune:item/rune/rank/3"
+    "layer3": "rune:item/rune/rank/3_max"
   }
 }
