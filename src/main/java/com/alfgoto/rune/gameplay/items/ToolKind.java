@@ -11,8 +11,8 @@ import org.bukkit.Tag;
  * its base (wooden tools are not Locked Gear); its mining components are replaced.
  *
  * <p>A right-click with any Rune Tool triggers all its Active Runes: there are no Active Slots. On a bow-like weapon
- * and a fishing rod it is sneak + right-click (right-click alone shoots or casts). Trident and shield are not Rune
- * Tools yet.
+ * and a fishing rod it is sneak + right-click (right-click alone shoots or casts), and on a trident too (right-click
+ * alone throws it). The shield is not a Rune Tool.
  */
 public enum ToolKind {
     PICKAXE(Material.WOODEN_PICKAXE, Tag.MINEABLE_PICKAXE),
@@ -31,6 +31,8 @@ public enum ToolKind {
     SWORD(Material.WOODEN_SWORD),
     /** Same vanilla base as the sword: a dagger is told apart by {@link ToolSpec#kind()}. */
     DAGGER(Material.WOODEN_SWORD),
+    /** A sword-like weapon that is also thrown and comes back (docs/jobs/combat-archery/trident.md). */
+    TRIDENT(Material.TRIDENT),
     /** Bow-like weapons shoot arrows (docs/jobs/combat-archery.md); they mine nothing at speed. */
     BOW(Material.BOW),
     CROSSBOW(Material.CROSSBOW),
@@ -66,7 +68,7 @@ public enum ToolKind {
 
     /** True for a weapon (its Mastery counts kills). An axe hits too, but it is a tool: its Mastery counts logs. */
     public boolean isWeapon() {
-        return this == SWORD || this == DAGGER || isBowLike();
+        return this == SWORD || this == DAGGER || this == TRIDENT || isBowLike();
     }
 
     /** True for a bow-like weapon: its damage and Attack Speed are about shots, not melee hits. */

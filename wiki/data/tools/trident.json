@@ -1,0 +1,32 @@
+{
+  "capacity": 10,
+  "category": "standard",
+  "durability": 1561,
+  "harvestTier": "diamond",
+  "id": "trident",
+  "job": "combat",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 300,
+    "counts": "kills",
+    "enabled": true,
+    "maxBonus": 7
+  },
+  "name": "Trident",
+  "rarity": "rare",
+  "runeSlots": 3,
+  "speed": 8,
+  "toolType": "trident",
+  "trait": {
+    "description": "Thrown, it always comes back",
+    "id": "trident",
+    "name": "Trident"
+  },
+  "unlock": {
+    "note": "It cannot be crafted. Every trident you get is this one: from Drowned, chests, vaults and trial spawners.",
+    "sources": [],
+    "type": "found"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}

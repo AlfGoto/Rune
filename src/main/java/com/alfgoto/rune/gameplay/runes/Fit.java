@@ -9,11 +9,10 @@ public enum Fit {
     AXE,
     SHOVEL,
     HOE,
-    /** Sword-like weapons: sword, dagger and axe (a Rune that fits one fits all, docs/jobs/combat-archery.md). */
+    /** Sword-like weapons: sword, dagger, axe and trident (a Rune that fits one fits all, docs/jobs/combat-archery.md). */
     SWORD_LIKE,
     /** Bow-like weapons: bow and crossbow, later the wand (a Rune that fits one fits all, docs/jobs/combat-archery.md). */
     BOW_LIKE,
-    TRIDENT,
     FISHING_ROD,
     SHIELD,
     HELMET,

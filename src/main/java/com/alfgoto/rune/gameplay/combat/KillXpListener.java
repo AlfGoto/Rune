@@ -40,7 +40,7 @@ import org.bukkit.plugin.Plugin;
 
 /**
  * Job XP for kills (docs/jobs/combat-archery.md, "XP"). The weapon decides the Job: a sword-like hit (Rune sword,
- * dagger, axe, or the vanilla wooden sword) gives Combat XP, an arrow or a Rune crossbow's rocket gives Archery XP.
+ * dagger, axe, trident in melee or thrown, or the vanilla wooden sword) gives Combat XP, an arrow or a Rune crossbow's rocket gives Archery XP.
  * The XP grows with the Danger Level. A mob from a spawner and repeated kills in one spot give less.
  */
 public final class KillXpListener implements Listener {
@@ -166,7 +166,8 @@ public final class KillXpListener implements Listener {
         } else if (hit != null) {
             weapon = weaponOf(hit, killer, held);
             // A laser shot (wand or Laser Rune) is an arrow-type hit caused by the player: it counts for Archery.
-            arrow = hit.getDamager() instanceof AbstractArrow
+            // A thrown trident is an arrow to the server, but a Combat weapon.
+            arrow = (hit.getDamager() instanceof AbstractArrow && !(hit.getDamager() instanceof Trident))
                     || hit.getDamager() instanceof Firework
                     || isLaser(hit, killer);
         } else {
@@ -204,10 +205,16 @@ public final class KillXpListener implements Listener {
         return hit.getDamager().equals(killer) && hit.getDamageSource().getDamageType() == DamageType.ARROW;
     }
 
-    /** The weapon of a kill, or empty when it is not a weapon kill (fists, a trident, a bare projectile). */
+    /** The weapon of a kill, or empty when it is not a weapon kill (fists, a vanilla trident, a bare projectile). */
     private Optional<ItemStack> weaponOf(EntityDamageByEntityEvent hit, Player killer, ItemStack held) {
         Entity damager = hit.getDamager();
-        if (damager instanceof AbstractArrow arrow && !(arrow instanceof Trident)) {
+        if (damager instanceof Trident trident) {
+            // A thrown Rune trident remembers itself; a vanilla one is no weapon.
+            return killer.equals(trident.getShooter())
+                    ? Optional.ofNullable(shotWeapon.apply(trident)).filter(swordLike)
+                    : Optional.empty();
+        }
+        if (damager instanceof AbstractArrow arrow) {
             if (!killer.equals(arrow.getShooter())) {
                 return Optional.empty();
             }
@@ -240,13 +247,16 @@ public final class KillXpListener implements Listener {
         return Optional.empty();
     }
 
-    /** A Rune sword, dagger or axe, or the vanilla wooden sword (a Rune sword is built on it). */
+    /** A Rune sword, dagger, axe or trident, or the vanilla wooden sword (a Rune sword is built on it). */
     public static Predicate<ItemStack> swordLike(ItemRegistry items) {
         return stack -> stack.getType() == Material.WOODEN_SWORD
                 || items.of(stack)
                         .flatMap(items::toolStats)
                         .map(ToolStats::kind)
-                        .filter(kind -> kind == ToolKind.SWORD || kind == ToolKind.DAGGER || kind == ToolKind.AXE)
+                        .filter(kind -> kind == ToolKind.SWORD
+                                || kind == ToolKind.DAGGER
+                                || kind == ToolKind.AXE
+                                || kind == ToolKind.TRIDENT)
                         .isPresent();
     }
 }

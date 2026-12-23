@@ -145,10 +145,11 @@ public final class ToolHider {
             stack.editMeta(meta -> meta.setItemModel(null));
             return true;
         }
-        String model = copper.copperTool(stack).isPresent()
-                ? CopperOxidation.model(item.get(), copper.stage(stack), copper.waxed(stack))
-                : item.get().model();
-        stack.editMeta(meta -> meta.setItemModel(new NamespacedKey(Text.NAMESPACE, model)));
+        NamespacedKey model = copper.copperTool(stack).isPresent()
+                ? new NamespacedKey(
+                        Text.NAMESPACE, CopperOxidation.model(item.get(), copper.stage(stack), copper.waxed(stack)))
+                : item.get().modelKey();
+        stack.editMeta(meta -> meta.setItemModel(model));
         return true;
     }
 }

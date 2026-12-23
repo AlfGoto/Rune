@@ -66,7 +66,12 @@ class PackFilesTest {
         try {
             RunePlugin plugin = MockBukkit.load(RunePlugin.class);
             ItemRegistry items = plugin.context().get(ItemRegistry.class);
-            for (String model : items.all().stream().map(RuneItem::model).distinct().toList()) {
+            // A vanilla look (the trident) needs no file in the pack.
+            for (String model : items.all().stream()
+                    .map(RuneItem::model)
+                    .filter(name -> !name.startsWith("minecraft:"))
+                    .distinct()
+                    .toList()) {
                 String def = "assets/rune/items/" + model + ".json";
                 if (!zip.containsKey(def)) {
                     missing.add(def);

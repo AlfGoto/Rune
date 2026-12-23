@@ -22,7 +22,7 @@ public final class KillMasteryListener implements Listener {
     public void onJobAction(JobActionEvent event) {
         ItemStack weapon = event.tool();
         if (event.mob() != null && weapon != null) {
-            mastery.addKill(event.player().getInventory(), weapon, event.killShare());
+            mastery.addKill(event.player(), weapon, event.killShare());
         }
     }
 }

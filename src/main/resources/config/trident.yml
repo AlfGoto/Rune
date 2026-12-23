@@ -1,0 +1,6 @@
+trident:
+  # Loyalty level of a thrown Rune trident (3 = vanilla's fastest way back). The item has no enchantment.
+  loyalty-level: 3
+  # A trident still out after this many seconds, or farther than this many blocks, is handed straight back.
+  max-flight-seconds: 15
+  max-distance: 128
