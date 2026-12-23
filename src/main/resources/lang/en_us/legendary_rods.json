@@ -1,0 +1,8 @@
+{
+  "rune.item.tidecaller": "Tidecaller",
+  "rune.item.worldfisher": "Worldfisher",
+  "rune.blueprint.tidecaller": "Tidecaller",
+  "rune.blueprint.worldfisher": "Worldfisher",
+  "rune.trait.tidecaller": "Bites {speed}% faster, +{luck}% luck, {chance}% extra catch",
+  "rune.trait.worldfisher": "Lava too. Bite +{speed}%, luck +{luck}%, extra {chance}%"
+}

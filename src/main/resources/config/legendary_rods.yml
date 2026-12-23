@@ -1,0 +1,12 @@
+# The Legendary rods (docs/jobs/fishing/legendary-rods.md). Same meaning as in the four rod line files. A Legendary
+# keeps the bonuses of the rods it consumes: never set a number under the one of the Epic rod of that line.
+traits:
+  tidecaller:
+    bite_speed_percent: 60
+    fishing_luck_percent: 100
+    extra_catch_percent: 140
+  worldfisher:
+    bite_speed_percent: 60
+    fishing_luck_percent: 100
+    extra_catch_percent: 140
+    lava_luck_percent: 60

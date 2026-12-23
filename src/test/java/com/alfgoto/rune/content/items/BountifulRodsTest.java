@@ -13,6 +13,7 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobActionEvent;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
+import com.alfgoto.rune.gameplay.quests.QuestTracker;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.IndestructibleItems;
 import java.util.ArrayList;
@@ -76,6 +77,12 @@ class BountifulRodsTest {
         for (var registered : ItemSpawnEvent.getHandlerList().getRegisteredListeners()) {
             if (registered.getListener() instanceof IndestructibleItems) {
                 ItemSpawnEvent.getHandlerList().unregister(registered.getListener());
+            }
+        }
+        // A random Quest could end during the 100 reel-ins and add its own Job XP: no Quest progress here.
+        for (var registered : JobActionEvent.getHandlerList().getRegisteredListeners()) {
+            if (registered.getListener() instanceof QuestTracker) {
+                JobActionEvent.getHandlerList().unregister(registered.getListener());
             }
         }
         server.getPluginManager()
