@@ -33,8 +33,14 @@ public final class WeaponDamageListener implements Listener {
 
     @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void onHit(EntityDamageByEntityEvent event) {
-        // A weapon copy hit already carries its own damage % (WeaponCopy.hitDamage): never multiply it twice.
-        if (copies.isCopyHit()) {
+        WeaponCopy copy = copies.hittingCopy();
+        if (copy != null) {
+            // A copy hit already carries its damage % (WeaponCopy.hitDamage), but not the ones that depend on the mob.
+            // No Backstab: a copy has no "behind".
+            if (event.getCause() == DamageCause.ENTITY_ATTACK) {
+                event.setDamage(WeaponDamage.applyAgainst(
+                        event.getDamage(), copy.sources(), mobTypes(event.getEntityType())));
+            }
             return;
         }
         if (event.getDamager() instanceof Player player && event.getCause() == DamageCause.ENTITY_ATTACK) {

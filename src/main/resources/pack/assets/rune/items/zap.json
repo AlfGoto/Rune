@@ -17,13 +17,6 @@
           "type": "minecraft:model",
           "model": "rune:item/rune/zap_3"
         }
-      },
-      {
-        "threshold": 4,
-        "model": {
-          "type": "minecraft:model",
-          "model": "rune:item/rune/zap_4"
-        }
       }
     ],
     "fallback": {

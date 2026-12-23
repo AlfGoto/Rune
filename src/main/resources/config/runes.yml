@@ -6,9 +6,9 @@ runes:
     per-rank: 15
     max-rank: 3
   smelt:
-    base: 25
-    per-rank: 25
-    max-rank: 3
+    base: 50
+    per-rank: 50
+    max-rank: 2
   silk_touch:
     base: 1
     per-rank: 0
@@ -20,14 +20,14 @@ runes:
     max-rank: 4
   # Magnet: radius in blocks around the first broken block of an area use. Drops there go straight into the inventory.
   magnet:
-    base: 2
-    per-rank: 2
-    max-rank: 3
-  # Cache Hunter: % more Rune Cache chance (relative: 15 turns a 2% chance into 2.3%).
+    base: 6
+    per-rank: 0
+    max-rank: 1
+  # Cache Hunter: % more Rune Cache chance (relative: 25 turns a 2% chance into 2.5%).
   cache_hunter:
-    base: 15
-    per-rank: 15
-    max-rank: 3
+    base: 25
+    per-rank: 25
+    max-rank: 2
   # Recharge (Player Rune, D5): % shorter cooldown for every Active Rune and click Trait. The total
   # from all sources is capped at 60% in code (Cooldowns.MAX_PERCENT).
   recharge:
@@ -37,14 +37,14 @@ runes:
   # Mending: durability repaired per vanilla XP point picked up, on the tool in hand and worn armor (never a
   # Broken item).
   mending:
-    base: 2
-    per-rank: 1
-    max-rank: 3
+    base: 4
+    per-rank: 0
+    max-rank: 1
   # Renewal: durability repaired every `seconds` seconds, on the tool in hand and worn armor (never a Broken item).
   renewal:
-    base: 1
-    per-rank: 1
-    max-rank: 5
+    base: 5
+    per-rank: 0
+    max-rank: 1
     seconds: 10
   # Attack Speed (docs/jobs/combat-archery.md): no Max Rank. The value is the % added to the weapon's base
   # (+10% per Rank: 1.6 x 1.4 at Rank 4).
@@ -370,21 +370,21 @@ runes:
   # Protections (Fire, Blast, Projectile Protection, Feather Falling): % less damage of one type. The total of a type is capped at 80% in code.
   # Protection (all damage): weaker per Rank than the typed ones, it adds to them (same 80% cap per damage type).
   protection:
-    base: 4
-    per-rank: 4
-    max-rank: 5
+    base: 5
+    per-rank: 5
+    max-rank: 3
   fire_protection:
-    base: 8
-    per-rank: 8
-    max-rank: 5
+    base: 10
+    per-rank: 10
+    max-rank: 3
   blast_protection:
-    base: 8
-    per-rank: 8
-    max-rank: 5
+    base: 10
+    per-rank: 10
+    max-rank: 3
   projectile_protection:
-    base: 8
-    per-rank: 8
-    max-rank: 5
+    base: 10
+    per-rank: 10
+    max-rank: 3
   feather_falling:
     base: 8
     per-rank: 8
@@ -447,7 +447,7 @@ runes:
   zap:
     base: 1
     per-rank: 1
-    max-rank: 4
+    max-rank: 3
     range: 8
     damage-per-rank: 2
   # Light Step: boots, never tramples farmland (D27). Capacity Cost is fixed to 1 in code.

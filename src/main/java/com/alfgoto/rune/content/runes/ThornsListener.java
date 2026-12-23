@@ -48,7 +48,12 @@ final class ThornsListener implements Listener {
             return;
         }
         int damage = ThreadLocalRandom.current().nextInt(minDamage, maxDamage + 1);
-        attacker.damage(damage, DamageSource.builder(DamageType.THORNS).withCausingEntity(player).build());
+        attacker.damage(
+                damage,
+                DamageSource.builder(DamageType.THORNS)
+                        .withCausingEntity(player)
+                        .withDirectEntity(player) // Paper refuses a causing entity alone
+                        .build());
         attacker.getWorld().playSound(attacker.getLocation(), Sound.ENCHANT_THORNS_HIT, 1f, 1f);
         EffectUsedEvent.fire(player, ThornsModule.ID, attacker.getLocation().add(0, 1, 0), List.of(), 0);
     }

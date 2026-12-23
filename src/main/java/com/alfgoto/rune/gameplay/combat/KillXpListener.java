@@ -9,6 +9,7 @@ import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.jobs.RepeatGuard;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -50,6 +51,10 @@ public final class KillXpListener implements Listener {
 
     public static final String ARCHERY = "archery";
 
+    /** The damage types of Runes that hurt by themselves, never of a weapon: Zap and Allay Guardian, crashes, Thorns. */
+    private static final Set<DamageType> RUNE_HITS =
+            Set.of(DamageType.LIGHTNING_BOLT, DamageType.EXPLOSION, DamageType.THORNS);
+
     private final KillXpSettings settings;
     private final RepeatGuard guard;
     private final ToDoubleFunction<Location> dangerAt;
@@ -61,6 +66,7 @@ public final class KillXpListener implements Listener {
     private final Supplier<ItemStack> woundWeapon;
     private final Function<Entity, ItemStack> shotWeapon;
     private final Function<LivingEntity, ItemStack> fireWeapon;
+    private final Predicate<ItemStack> bowLike;
 
     public KillXpListener(
             Plugin plugin,
@@ -103,10 +109,13 @@ public final class KillXpListener implements Listener {
             Supplier<ItemStack> woundWeapon,
             Function<Entity, ItemStack> shotWeapon) {
         this(plugin, settings, dangerAt, swordLike, jobs, progress, copyWeapon, woundWeapon, shotWeapon,
-                mob -> null);
+                mob -> null, stack -> false);
     }
 
-    /** {@code fireWeapon} gives the weapon whose Fire Aspect fire is hurting that mob right now, or null. */
+    /**
+     * {@code fireWeapon} gives the weapon whose Fire Aspect fire is hurting that mob right now, or null.
+     * {@code bowLike} = the held items that make a kill of a Rune (Zap, Ground Slam...) count for Archery.
+     */
     public KillXpListener(
             Plugin plugin,
             KillXpSettings settings,
@@ -117,7 +126,9 @@ public final class KillXpListener implements Listener {
             Supplier<ItemStack> copyWeapon,
             Supplier<ItemStack> woundWeapon,
             Function<Entity, ItemStack> shotWeapon,
-            Function<LivingEntity, ItemStack> fireWeapon) {
+            Function<LivingEntity, ItemStack> fireWeapon,
+            Predicate<ItemStack> bowLike) {
+        this.bowLike = bowLike;
         this.fireWeapon = fireWeapon;
         this.shotWeapon = shotWeapon;
         this.copyWeapon = copyWeapon;
@@ -170,6 +181,11 @@ public final class KillXpListener implements Listener {
             arrow = (hit.getDamager() instanceof AbstractArrow && !(hit.getDamager() instanceof Trident))
                     || hit.getDamager() instanceof Firework
                     || isLaser(hit, killer);
+            if (weapon.isEmpty() && isRuneHit(hit, killer)) {
+                // Zap, Allay Guardian, Ground Slam, Dive Bomb, Thorns: the held weapon decides the Job, else Combat.
+                weapon = Optional.of(held);
+                arrow = bowLike.test(held);
+            }
         } else {
             return;
         }
@@ -203,6 +219,11 @@ public final class KillXpListener implements Listener {
     /** A laser shot hits with the arrow damage type, caused and delivered by the player (`LaserShot`). */
     private static boolean isLaser(EntityDamageByEntityEvent hit, Player killer) {
         return hit.getDamager().equals(killer) && hit.getDamageSource().getDamageType() == DamageType.ARROW;
+    }
+
+    /** A hit of a Rune that hurts by itself, delivered by the player. */
+    private static boolean isRuneHit(EntityDamageByEntityEvent hit, Player killer) {
+        return hit.getDamager().equals(killer) && RUNE_HITS.contains(hit.getDamageSource().getDamageType());
     }
 
     /** The weapon of a kill, or empty when it is not a weapon kill (fists, a vanilla trident, a bare projectile). */
@@ -257,6 +278,16 @@ public final class KillXpListener implements Listener {
                                 || kind == ToolKind.DAGGER
                                 || kind == ToolKind.AXE
                                 || kind == ToolKind.TRIDENT)
+                        .isPresent();
+    }
+
+    /** A Rune bow, crossbow or wand, or the vanilla bow and crossbow. */
+    public static Predicate<ItemStack> bowLike(ItemRegistry items) {
+        return stack -> stack.getType() == Material.BOW
+                || stack.getType() == Material.CROSSBOW
+                || items.of(stack)
+                        .flatMap(items::toolStats)
+                        .filter(stats -> stats.kind().isBowLike())
                         .isPresent();
     }
 }

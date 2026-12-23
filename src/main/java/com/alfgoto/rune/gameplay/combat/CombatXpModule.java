@@ -48,6 +48,7 @@ public final class CombatXpModule implements RuneModule {
                     var copy = copies.copyOfArrow(shot);
                     return copy != null ? copy.weapon() : shots.weaponOf(shot).orElse(null);
                 },
-                ctx.get(Burning.class)::hurtingWeapon));
+                ctx.get(Burning.class)::hurtingWeapon,
+                KillXpListener.bowLike(ctx.get(ItemRegistry.class))));
     }
 }

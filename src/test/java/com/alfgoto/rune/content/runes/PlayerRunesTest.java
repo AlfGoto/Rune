@@ -199,7 +199,7 @@ class PlayerRunesTest {
         assertEquals(5, rune("vitality").maxRank().getAsInt());
         for (String id : new String[] {"fire_protection", "blast_protection", "projectile_protection"}) {
             assertEquals(Rarity.UNCOMMON, rune(id).rarity());
-            assertEquals(40, rune(id).effect().valueAt(5));
+            assertEquals(30, rune(id).effect().valueAt(3));
         }
         assertEquals(Rarity.RARE, rune("feather_falling").rarity());
         assertEquals(40, rune("feather_falling").effect().valueAt(5));

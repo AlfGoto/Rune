@@ -3,6 +3,8 @@ package com.alfgoto.rune.content.items;
 import com.alfgoto.rune.gameplay.combat.IgnoredMobs;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
+import com.alfgoto.rune.gameplay.weapons.WeaponCopy;
 import com.alfgoto.rune.gameplay.weapons.Withering;
 import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.entity.LivingEntity;
@@ -24,10 +26,12 @@ final class FangListener implements Listener {
 
     private final Withering withering;
     private final ActiveEffects effects;
+    private final WeaponCopies copies;
     private final double percent;
     private final int seconds;
 
-    FangListener(Withering withering, ActiveEffects effects, double percent, int seconds) {
+    FangListener(Withering withering, ActiveEffects effects, WeaponCopies copies, double percent, int seconds) {
+        this.copies = copies;
         this.withering = withering;
         this.effects = effects;
         this.percent = percent;
@@ -42,7 +46,8 @@ final class FangListener implements Listener {
                 || IgnoredMobs.isIgnored(mob)) {
             return;
         }
-        double chance = Stacking.total(FANG_CHANCE, effects.tool(player));
+        WeaponCopy copy = copies.hittingCopy();
+        double chance = Stacking.total(FANG_CHANCE, copy != null ? copy.sources() : effects.tool(player));
         if (chance > 0 && ThreadLocalRandom.current().nextDouble() * 100 < chance) {
             withering.wither(mob, player, event.getFinalDamage() * percent / 100.0, seconds);
         }
