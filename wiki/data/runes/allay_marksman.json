@@ -3,7 +3,9 @@
     "bow_like"
   ],
   "id": "allay_marksman",
-  "jobs": [],
+  "jobs": [
+    "archery"
+  ],
   "kind": "passive",
   "maxRank": 1,
   "name": "Rune of Allay Marksman",

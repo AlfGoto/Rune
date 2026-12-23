@@ -4,7 +4,10 @@
     "bow_like"
   ],
   "id": "turret",
-  "jobs": [],
+  "jobs": [
+    "archery",
+    "combat"
+  ],
   "kind": "active",
   "maxRank": 5,
   "name": "Turret",

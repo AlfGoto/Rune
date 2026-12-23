@@ -7,7 +7,10 @@
     "bow_like"
   ],
   "id": "multishot",
-  "jobs": [],
+  "jobs": [
+    "archery",
+    "combat"
+  ],
   "kind": "passive",
   "name": "Rune of Multishot",
   "ranks": [

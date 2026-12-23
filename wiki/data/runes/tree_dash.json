@@ -3,7 +3,9 @@
     "axe"
   ],
   "id": "tree_dash",
-  "jobs": [],
+  "jobs": [
+    "woodcutting"
+  ],
   "kind": "active",
   "maxRank": 3,
   "name": "Tree Dash",

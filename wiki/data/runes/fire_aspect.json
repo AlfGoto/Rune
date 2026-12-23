@@ -4,7 +4,10 @@
     "bow_like"
   ],
   "id": "fire_aspect",
-  "jobs": [],
+  "jobs": [
+    "archery",
+    "combat"
+  ],
   "kind": "passive",
   "name": "Fire Aspect",
   "ranks": [

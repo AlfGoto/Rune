@@ -3,7 +3,9 @@
     "axe"
   ],
   "id": "canopy_stride",
-  "jobs": [],
+  "jobs": [
+    "woodcutting"
+  ],
   "kind": "passive",
   "name": "Canopy Stride",
   "ranks": [

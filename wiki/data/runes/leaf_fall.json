@@ -3,7 +3,9 @@
     "axe"
   ],
   "id": "leaf_fall",
-  "jobs": [],
+  "jobs": [
+    "woodcutting"
+  ],
   "kind": "passive",
   "maxRank": 3,
   "name": "Leaf Fall",

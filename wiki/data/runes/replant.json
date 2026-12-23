@@ -4,7 +4,10 @@
     "hoe"
   ],
   "id": "replant",
-  "jobs": [],
+  "jobs": [
+    "farming",
+    "woodcutting"
+  ],
   "kind": "passive",
   "maxRank": 1,
   "name": "Replant",

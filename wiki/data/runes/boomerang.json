@@ -6,7 +6,12 @@
     "sword_like"
   ],
   "id": "boomerang",
-  "jobs": [],
+  "jobs": [
+    "combat",
+    "excavation",
+    "mining",
+    "woodcutting"
+  ],
   "kind": "active",
   "name": "Boomerang",
   "ranks": [

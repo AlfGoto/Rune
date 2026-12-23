@@ -3,7 +3,9 @@
     "sword_like"
   ],
   "id": "allay_squire",
-  "jobs": [],
+  "jobs": [
+    "combat"
+  ],
   "kind": "passive",
   "maxRank": 1,
   "name": "Rune of Allay Squire",

@@ -3,7 +3,9 @@
     "pickaxe"
   ],
   "id": "ore_bloom",
-  "jobs": [],
+  "jobs": [
+    "mining"
+  ],
   "kind": "passive",
   "maxRank": 5,
   "name": "Rune of Ore Bloom",

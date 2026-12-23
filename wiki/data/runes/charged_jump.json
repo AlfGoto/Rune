@@ -3,7 +3,9 @@
     "leggings"
   ],
   "id": "charged_jump",
-  "jobs": [],
+  "jobs": [
+    "agility"
+  ],
   "kind": "active",
   "name": "Charged Jump",
   "ranks": [

@@ -3,7 +3,9 @@
     "bow_like"
   ],
   "id": "arrow_rain",
-  "jobs": [],
+  "jobs": [
+    "archery"
+  ],
   "kind": "active",
   "maxRank": 4,
   "name": "Arrow Rain",
