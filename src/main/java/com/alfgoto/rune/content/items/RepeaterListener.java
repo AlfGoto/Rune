@@ -7,6 +7,8 @@ import java.util.List;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.AbstractArrow;
+import org.bukkit.entity.Entity;
+import org.bukkit.entity.Firework;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -19,11 +21,12 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 
 /**
- * Repeater: one reload loads several bolts, one per click (docs/jobs/combat-archery.md). The Trait effect
- * {@code repeater_bolts} is the number of bolts. When the crossbow is loaded, the extra bolts are counted on the item
- * (PDC, so a relog keeps them). After each shot the next bolt is loaded back in the same crossbow one tick later (the
- * server empties it after the event). Only the first bolt uses an arrow; the others are free and cannot be picked up
- * (no free bolts).
+ * Repeater: one reload loads several bolts or firework rockets, one per click (docs/jobs/combat-archery.md,
+ * docs/jobs/combat-archery/repeater-fireworks.md). The Trait effect {@code repeater_bolts} is the number of shots. When
+ * the crossbow is loaded, the extra shots are counted on the item (PDC, so a relog keeps them). After each shot a copy
+ * of what was just shot is loaded back in the same crossbow one tick later (the server empties it after the event), so
+ * bolts and rockets never mix. Only the first shot uses an item; the others are free, and a free bolt cannot be picked
+ * up (no free bolts).
  */
 final class RepeaterListener implements Listener {
 
@@ -31,9 +34,9 @@ final class RepeaterListener implements Listener {
 
     private final Plugin plugin;
     private final ActiveEffects effects;
-    /** On the crossbow item: bolts still to load back after the current shot. */
+    /** On the crossbow item: shots still to load back after the current one. */
     private final NamespacedKey leftKey;
-    /** On the crossbow item: the loaded bolt is an extra one (free). */
+    /** On the crossbow item: what is loaded is an extra shot (free). */
     private final NamespacedKey freeKey;
 
     RepeaterListener(Plugin plugin, ActiveEffects effects) {
@@ -43,7 +46,7 @@ final class RepeaterListener implements Listener {
         this.freeKey = new NamespacedKey(plugin, "repeater_free");
     }
 
-    /** A reload: the Repeater counts its extra bolts (bolts - 1). */
+    /** A reload: the Repeater counts its extra shots (bolts - 1). */
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onLoad(EntityLoadCrossbowEvent event) {
         if (!(event.getEntity() instanceof Player player) || event.getHand() != EquipmentSlot.HAND) {
@@ -69,8 +72,11 @@ final class RepeaterListener implements Listener {
         ItemStack weapon = event.getBow();
         if (!(event.getEntity() instanceof Player player)
                 || weapon == null
-                || weapon.getType() != Material.CROSSBOW
-                || !(event.getProjectile() instanceof AbstractArrow arrow)) {
+                || weapon.getType() != Material.CROSSBOW) {
+            return;
+        }
+        Entity projectile = event.getProjectile();
+        if (!(projectile instanceof AbstractArrow || projectile instanceof Firework)) {
             return;
         }
         var data = weapon.getItemMeta().getPersistentDataContainer();
@@ -78,16 +84,29 @@ final class RepeaterListener implements Listener {
         if (left == null && !data.has(freeKey)) {
             return;
         }
-        if (data.has(freeKey)) {
+        if (data.has(freeKey) && projectile instanceof AbstractArrow arrow) {
             arrow.setPickupStatus(AbstractArrow.PickupStatus.DISALLOWED);
         }
         EquipmentSlot hand = event.getHand();
-        ItemStack consumable = event.getConsumable();
-        ItemStack ammo = consumable != null && !consumable.getType().isAir()
-                ? consumable.asOne() : new ItemStack(Material.ARROW);
+        ItemStack ammo = ammo(event.getConsumable(), projectile);
         int remaining = left == null ? 0 : left;
-        // The server empties the crossbow after this event: load the next bolt (or clean up) next tick.
+        // The server empties the crossbow after this event: load the next shot (or clean up) next tick.
         plugin.getServer().getScheduler().runTask(plugin, () -> reload(player, hand, remaining, ammo));
+    }
+
+    /** The item to load back: the one just shot, so a rocket keeps its stars and flight duration. */
+    private static ItemStack ammo(ItemStack consumable, Entity projectile) {
+        boolean given = consumable != null && !consumable.getType().isAir();
+        if (!(projectile instanceof Firework rocket)) {
+            return given ? consumable.asOne() : new ItemStack(Material.ARROW);
+        }
+        if (given && consumable.getType() == Material.FIREWORK_ROCKET) {
+            return consumable.asOne();
+        }
+        // No rocket item in the event: rebuild it from the rocket that flies.
+        ItemStack item = new ItemStack(Material.FIREWORK_ROCKET);
+        item.setItemMeta(rocket.getFireworkMeta());
+        return item;
     }
 
     private void reload(Player player, EquipmentSlot hand, int left, ItemStack ammo) {
