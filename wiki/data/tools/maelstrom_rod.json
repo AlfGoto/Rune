@@ -74,5 +74,14 @@
       "name": "Shoal Rod"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "tidecaller",
+      "name": "Tidecaller"
+    },
+    {
+      "id": "worldfisher",
+      "name": "Worldfisher"
+    }
+  ]
 }
