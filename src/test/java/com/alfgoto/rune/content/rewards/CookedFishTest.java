@@ -33,7 +33,8 @@ import org.mockbukkit.mockbukkit.world.WorldMock;
 /** Cooked fish (docs/jobs/fishing/cooked-fish.md). */
 class CookedFishTest {
 
-    private static final List<String> KINDS = List.of("cod", "salmon", "pufferfish", "tropical_fish");
+    private static final List<String> KINDS =
+            List.of("cod", "salmon", "pufferfish", "tropical_fish", "magma_fish", "ghostray", "bone_pike");
     private static final List<String> SIZES = List.of("small", "medium", "big", "huge", "giant");
 
     private ServerMock server;
@@ -129,6 +130,20 @@ class CookedFishTest {
         }
     }
 
+    @Test
+    void theNetherFishGiveTheirOwnEffects() {
+        int[] levels = {1, 1, 2, 2, 3};
+        int[] seconds = {30, 90, 120, 300, 600};
+        for (int i = 0; i < SIZES.size(); i++) {
+            String size = SIZES.get(i);
+            // Fire Resistance and Slow Falling have no useful level: they only get longer.
+            assertEffect(eat(create(size + "_cooked_magma_fish"), PotionEffectType.FIRE_RESISTANCE), 1, seconds[i]);
+            assertEffect(eat(create(size + "_cooked_ghostray"), PotionEffectType.SLOW_FALLING), 1, seconds[i]);
+            assertEffect(
+                    eat(create(size + "_cooked_bone_pike"), PotionEffectType.HEALTH_BOOST), levels[i], seconds[i]);
+        }
+    }
+
     private static void assertEffect(PotionEffect effect, int level, int seconds) {
         assertNotNull(effect);
         assertEquals(level - 1, effect.getAmplifier());
@@ -138,6 +153,7 @@ class CookedFishTest {
     @Test
     void rawAndVanillaFishGiveNothing() {
         assertNull(eat(create("giant_salmon"), PotionEffectType.SPEED));
+        assertNull(eat(create("giant_magma_fish"), PotionEffectType.FIRE_RESISTANCE));
         assertNull(eat(new ItemStack(Material.COOKED_SALMON), PotionEffectType.SPEED));
         assertNull(eat(new ItemStack(Material.COOKED_COD), PotionEffectType.REGENERATION));
     }

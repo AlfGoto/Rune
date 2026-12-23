@@ -17,7 +17,7 @@ Entries (small decisions; fish use the vanilla odds, then a size: `fish-sizes.md
 | Kind | Entry (Rarity, base weight) |
 |---|---|
 | Fish, oceans and caves | Cod (60), Salmon (25), Pufferfish (13), Tropical Fish (2). The size gives the Rarity |
-| Fish, Nether | Magma Fish (C, 60), Ghostray (C, 25), Bone Pike (C, 15). No size |
+| Fish, Nether | Magma Fish (60), Ghostray (25), Bone Pike (15). The size gives the Rarity |
 | Useful | 2-5 Prismarine Shards (C, 22), 2-4 Amethyst Shards (C, 18), Nautilus Shell (U, 16), Name Tag (U, 14), 1-3 Gold Ingots (U, 12), Saddle (U, 10), 1-2 Diamonds (R, 6), Repair Kit (R, 4) |
 | Junk | Old Boot `old_boot` (C, 30), 1-3 Sticks (C, 25), 1-2 Bones (C, 20), 1-2 String (C, 20), Bowl (C, 5) |
 
