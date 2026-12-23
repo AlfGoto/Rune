@@ -8,7 +8,6 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashMap;
-import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -51,7 +50,7 @@ public final class SizedFish {
     private final FishingLoot loot;
     private final Map<FishSize, Double> odds;
     private final Map<Rarity, Strength> strengths;
-    private final Map<String, Fish> byItemId = new LinkedHashMap<>();
+    private final Map<String, Fish> byItemId = new HashMap<>();
     private final Map<String, Fish> byCookedId = new HashMap<>();
     private final Map<String, PotionEffectType> effects = new HashMap<>();
 

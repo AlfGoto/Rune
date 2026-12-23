@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import java.util.ArrayList;
 import java.util.List;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Material;
@@ -14,6 +15,7 @@ import org.bukkit.NamespacedKey;
 import org.bukkit.block.Block;
 import org.bukkit.event.block.BlockCookEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
+import org.bukkit.generator.BlockPopulator;
 import org.bukkit.inventory.CookingRecipe;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
@@ -26,6 +28,7 @@ import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.world.WorldMock;
 
 /** Cooked fish (docs/jobs/fishing/cooked-fish.md). */
 class CookedFishTest {
@@ -36,10 +39,23 @@ class CookedFishTest {
     private ServerMock server;
     private RunePlugin plugin;
     private ItemRegistry items;
+    private PlayerMock player;
 
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
+        // MockBukkit reports what it lacks by SKIPPING the test, so keep this setup: the player joins before the
+        // plugin loads (no getVirtualHost for the pack join listener), in a world that has populators (Custom ores).
+        WorldMock world = new WorldMock() {
+            private final List<BlockPopulator> populators = new ArrayList<>();
+
+            @Override
+            public List<BlockPopulator> getPopulators() {
+                return populators;
+            }
+        };
+        server.addWorld(world);
+        player = server.addPlayer();
         plugin = MockBukkit.load(RunePlugin.class);
         server.getScheduler().performOneTick();
         items = plugin.context().get(ItemRegistry.class);
@@ -59,7 +75,7 @@ class CookedFishTest {
     }
 
     private PotionEffect eat(ItemStack stack, PotionEffectType type) {
-        PlayerMock player = server.addPlayer();
+        player.removePotionEffect(type);
         server.getPluginManager().callEvent(new PlayerItemConsumeEvent(player, stack, EquipmentSlot.HAND));
         return player.getPotionEffect(type);
     }
@@ -86,7 +102,7 @@ class CookedFishTest {
     /** A block can keep using the vanilla recipe, which only knows "salmon". */
     @Test
     void aVanillaRecipeResultIsReplaced() {
-        Block block = server.addSimpleWorld("world").getBlockAt(0, 64, 0);
+        Block block = player.getWorld().getBlockAt(0, 64, 0);
         BlockCookEvent event =
                 new BlockCookEvent(block, create("big_salmon"), new ItemStack(Material.COOKED_SALMON));
         server.getPluginManager().callEvent(event);
