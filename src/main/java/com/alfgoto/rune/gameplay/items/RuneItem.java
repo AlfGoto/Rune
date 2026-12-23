@@ -7,6 +7,7 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Optional;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -14,7 +15,8 @@ import org.jspecify.annotations.Nullable;
  * Each item type adds what is specific to it later (slots, Rank…).
  *
  * <p>{@code model} is the name of an item definition of the resource pack, in the {@code rune}
- * namespace (e.g. {@code test_rune} for {@code assets/rune/items/test_rune.json}).
+ * namespace (e.g. {@code test_rune} for {@code assets/rune/items/test_rune.json}), or a vanilla one written in full
+ * ({@code minecraft:trident}: the item keeps the vanilla look).
  *
  * <p>{@code tool} is set for a Rune Tool (see {@link #tool(String, Rarity, ToolKind, String, ToolSpec)}),
  * and {@code null} for any other item.
@@ -76,6 +78,14 @@ public record RuneItem(
     /** The Rune Tool data, or empty when this item is not a Rune Tool. */
     public Optional<ToolSpec> toolSpec() {
         return Optional.ofNullable(tool);
+    }
+
+    /** The item model a stack is given ({@link #model}). */
+    public NamespacedKey modelKey() {
+        String vanilla = NamespacedKey.MINECRAFT + ":";
+        return model.startsWith(vanilla)
+                ? NamespacedKey.minecraft(model.substring(vanilla.length()))
+                : new NamespacedKey(Text.NAMESPACE, model);
     }
 
     /** Translation key of the item name, e.g. {@code rune.item.flint_pickaxe}. */

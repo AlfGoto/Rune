@@ -1,0 +1,78 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "inferno_rod",
+  "job": "fishing",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 200,
+    "counts": "catches",
+    "enabled": true,
+    "maxBonus": 10
+  },
+  "name": "Inferno Rod",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "ember_scale",
+        "name": "Ember Scale",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "firebrand_rod",
+        "name": "Firebrand Rod",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "ghast_tear",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "SLS",
+      "PRP",
+      " S "
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "fishing_rod",
+  "trait": {
+    "description": "Fishes in lava, with +50% luck there",
+    "id": "inferno_rod",
+    "name": "Inferno rod"
+  },
+  "unlock": {
+    "blueprint": "inferno_rod",
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "fishing",
+        "minJobLevel": 1,
+        "table": "fishing",
+        "via": "fishing"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "firebrand_rod",
+      "name": "Firebrand Rod"
+    }
+  ],
+  "upgradesInto": []
+}

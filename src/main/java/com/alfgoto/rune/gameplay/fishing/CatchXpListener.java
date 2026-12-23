@@ -11,6 +11,7 @@ import java.util.Optional;
 import java.util.function.Function;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
+import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
@@ -22,6 +23,7 @@ import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Fishing XP for every catch in a Fishing Spot ({@code docs/jobs/fishing.md}, "Job XP"). The bite remembers its
@@ -90,6 +92,16 @@ final class CatchXpListener implements Listener {
     private void reward(PlayerFishEvent event, ItemStack stack) {
         Player player = event.getPlayer();
         String family = event.getHook().getPersistentDataContainer().get(familyKey, PersistentDataType.STRING);
+        EquipmentSlot hand = event.getHand();
+        ItemStack rod = player.getInventory().getItem(hand == null ? EquipmentSlot.HAND : hand);
+        reward(player, stack, family, event.getHook().getLocation(), rod);
+    }
+
+    /**
+     * XP and the Job Action of one catch. {@code family} is the id of the spot family, {@code null} when the catch was
+     * in no spot (nothing is given). {@code rod} is {@code null} when no rod made it (a Trident).
+     */
+    void reward(Player player, ItemStack stack, @Nullable String family, Location at, @Nullable ItemStack rod) {
         Optional<Job> job = jobs.registry().find(JOB);
         if (family == null || job.isEmpty() || player.getGameMode() == GameMode.CREATIVE) {
             return;
@@ -103,9 +115,6 @@ final class CatchXpListener implements Listener {
         Catch caught = new Catch(stack, rarity, junk, family);
         double xp = settings.xp(caught.rarity(), junk);
         progress.addJobXp(player.getUniqueId(), job.get(), xp);
-        EquipmentSlot hand = event.getHand();
-        ItemStack rod = player.getInventory().getItem(hand == null ? EquipmentSlot.HAND : hand);
-        Bukkit.getPluginManager()
-                .callEvent(JobActionEvent.caught(player, job.get(), xp, event.getHook().getLocation(), rod, caught));
+        Bukkit.getPluginManager().callEvent(JobActionEvent.caught(player, job.get(), xp, at, rod, caught));
     }
 }

@@ -12,7 +12,7 @@ An RPG layer for Minecraft: players level Jobs by playing, and customise themsel
 
 **Job** — A line of activity that earns Job XP from specific in-game actions. There are 10: Mining, Excavation, Woodcutting, Farming, Ranching, Fishing, Combat, Archery, Alchemy, Agility.
 
-**Combat** — The melee Job: kills with a sword-like weapon (sword, dagger, axe; the weapon decides). Kill XP grows with the Danger Level where the mob died. Details in `docs/jobs/combat-archery.md`.
+**Combat** — The melee Job: kills with a sword-like weapon (sword, dagger, axe, trident; the weapon decides). Kill XP grows with the Danger Level where the mob died. Details in `docs/jobs/combat-archery.md`.
 _Avoid_: Sword job, Swordsmanship
 
 **Archery** — The ranged Job: kills with a bow-like weapon (bow, crossbow, wand). Kill XP grows with the Danger Level where the mob died. Details in `docs/jobs/combat-archery.md`.
@@ -38,7 +38,7 @@ _Avoid_: Gardening
 
 **Fishing** (FR: Pêche) — The Job for fishing with a rod, in water or lava. A peaceful support Job: it supplies Runes to every other Job. Its rods come only from fished Blueprints, never from Job Levels. Details in `docs/jobs/fishing.md`.
 
-**Fishing Spot** (FR: Coin de pêche) — A small area of water or lava, shown by particles, where players can fish. Nothing can be fished outside one. Spots appear and disappear over time, and every player shares them. New ones only appear around a player holding a fishing rod.
+**Fishing Spot** (FR: Coin de pêche) — A small area of water or lava, shown by particles, where players can fish. Nothing can be fished outside one. Spots appear and disappear over time, and every player shares them. New ones only appear around a player holding a fishing rod or a Trident.
 _Avoid_: fishing zone, fishing hole
 
 **Extra catch** (FR: Prise en plus) — A 2nd or 3rd item from one reel-in, given by a rod Trait or a Rune. Each one is a full catch, with its own loot roll, XP, Quest progress and Mastery. 3 catches at most per reel-in.
@@ -88,14 +88,16 @@ _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, H
 
 **Allay Rune** — A Rune whose effect is done by the Allay (e.g. Allay Collector, Allay Miner). Every Allay Rune name starts with "Allay". Fits the player, armor or a tool depending on the Rune. Must be strong and visible, never a small passive boost. Has its own Rune look.
 
-**Weapon family** — Sword-like weapons (sword, dagger, axe; Combat) and bow-like weapons (bow, crossbow, wand; Archery). A Rune that fits one weapon of a family fits all of them.
+**Weapon family** — Sword-like weapons (sword, dagger, axe, trident; Combat) and bow-like weapons (bow, crossbow, wand; Archery). A Rune that fits one weapon of a family fits all of them.
 
-**Attack Speed** (FR: Vitesse d'attaque) — How many full-power actions a weapon makes per second: fully drawn shots (bow, crossbow), shots (wand, laser), fully charged hits (sword, dagger, axe). Can be below or above 1. Also the name of the Rune that raises it by a %.
+**Attack Speed** (FR: Vitesse d'attaque) — How many full-power actions a weapon makes per second: fully drawn shots (bow, crossbow), shots (wand, laser), fully charged hits (sword, dagger, axe, trident). Can be below or above 1. Also the name of the Rune that raises it by a %.
 
 **Dagger** (FR: Dague) — A sword-like weapon (Combat): twice the sword's Attack Speed for 45% of its damage, and faster move speed while held.
 
 **Wand** (FR: Baguette) — A bow-like weapon (Archery) that fires a laser by default, in the colour of its Rarity, and looks like a mage staff. The Laser Rune does nothing on it.
 _Avoid_: magic bow, staff
+
+**Trident** — The one trident of Rune: a Rare sword-like weapon (Combat) that is also thrown and always comes back (Loyalty built in). Every trident a player gets is this one. Details in `docs/jobs/combat-archery/trident.md`.
 
 **Turret** (FR: Tourelle) — An Active Rune for both weapon families: it places a copy of the weapon on the ground where the player looks (or at their feet). A bow turret shoots, a sword turret damages the area around it. The player keeps the weapon in hand; firing the Rune again removes the turret. Rank = how long it stays.
 _Avoid_: planted weapon
@@ -130,7 +132,7 @@ _Avoid_: Rune Elytra (dropped gear line)
 
 **Active Rune** — A Rune the player triggers, which then usually goes on cooldown. On a tool: a right-click (air or block) with that tool. On the player or armor (Agility Runes): each Rune has its own button.
 
-**Active Rune right-click** — Every Active Rune on a Rune Tool fires on the same right-click, in air or on a block, in any Rune slot. There are no Active Slots. Each Rune has its own cooldown; one that is recharging is skipped, the others still fire. Left-click triggers nothing. Not fired on interactable blocks or with a usable off-hand item (a crossbow's rockets don't count: they are its ammo). Sneaking = plain tool: while sneaking, right-click fires no skill and vanilla comes back (Shift + right-click strips, paths, tills); without Shift a tool with an active skill never does those. **Bow-like weapons** (bow, crossbow, wand) and **fishing rods**: right-click is already their use, so their Active Runes fire with **sneak + right-click** (right-click alone shoots or casts), the one exception to "sneaking = plain tool". Trident and shield have no Active Runes for now.
+**Active Rune right-click** — Every Active Rune on a Rune Tool fires on the same right-click, in air or on a block, in any Rune slot. There are no Active Slots. Each Rune has its own cooldown; one that is recharging is skipped, the others still fire. Left-click triggers nothing. Not fired on interactable blocks or with a usable off-hand item (a crossbow's rockets don't count: they are its ammo). Sneaking = plain tool: while sneaking, right-click fires no skill and vanilla comes back (Shift + right-click strips, paths, tills); without Shift a tool with an active skill never does those. **Bow-like weapons** (bow, crossbow, wand), the **trident** and **fishing rods**: right-click is already their use, so their Active Runes fire with **sneak + right-click** (right-click alone shoots, throws or casts), the one exception to "sneaking = plain tool". A trident with an Active Rune does not throw on sneak + right-click. The shield has no Active Runes for now.
 
 **Rarity** — Tier shared by Runes, Rune Tools, Rune Armor, Rune Caches and Quests (as Quest Tier): Common, Uncommon, Rare, Epic, Legendary. Legendary is reserved for game-changing effects (e.g. Veinminer). On a Rune Cache, Rarity does not guarantee the Rarity of its contents (see Rune Cache).
 

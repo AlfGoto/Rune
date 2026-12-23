@@ -32,6 +32,8 @@ class ItemModelsTest {
     void everyItemModelExistsInThePack() {
         List<String> missing = items.all().stream()
                 .map(RuneItem::model)
+                // A vanilla look (the trident) needs no file in the pack.
+                .filter(model -> !model.startsWith("minecraft:"))
                 .filter(model -> getClass().getResource("/pack/assets/rune/items/" + model + ".json") == null)
                 .distinct()
                 .toList();

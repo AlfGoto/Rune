@@ -4,6 +4,7 @@ import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import java.util.HashSet;
 import java.util.Set;
 import org.bukkit.Tag;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -42,15 +43,21 @@ public final class WeaponDamageListener implements Listener {
         }
     }
 
-    /** Type- and direction-specific damage % effects (Smite, Bane of Arthropods and Backstab). */
-    private Set<String> typesOf(EntityDamageByEntityEvent event, Player player) {
+    /** The damage % effects that count against this mob type (Smite, Bane of Arthropods). */
+    static Set<String> mobTypes(EntityType type) {
         Set<String> typed = new HashSet<>();
-        if (Tag.ENTITY_TYPES_SENSITIVE_TO_SMITE.isTagged(event.getEntityType())) {
+        if (Tag.ENTITY_TYPES_SENSITIVE_TO_SMITE.isTagged(type)) {
             typed.add(WeaponDamage.SMITE);
         }
-        if (Tag.ENTITY_TYPES_SENSITIVE_TO_BANE_OF_ARTHROPODS.isTagged(event.getEntityType())) {
+        if (Tag.ENTITY_TYPES_SENSITIVE_TO_BANE_OF_ARTHROPODS.isTagged(type)) {
             typed.add(WeaponDamage.BANE_OF_ARTHROPODS);
         }
+        return typed;
+    }
+
+    /** Type- and direction-specific damage % effects (Smite, Bane of Arthropods and Backstab). */
+    private Set<String> typesOf(EntityDamageByEntityEvent event, Player player) {
+        Set<String> typed = mobTypes(event.getEntityType());
         if (event.getEntity() instanceof LivingEntity mob
                 && WeaponDamage.isBehind(player.getLocation().getDirection(), mob.getLocation().getDirection(),
                         backstabAngleDegrees)) {

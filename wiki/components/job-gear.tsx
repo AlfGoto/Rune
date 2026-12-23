@@ -25,7 +25,7 @@ function unlockText(g: Gear) {
   if (u.type === "blueprint") {
     return "Blueprint";
   }
-  return "Relic";
+  return u.note ? "Loot" : "Relic";
 }
 
 /** The tool tab: Upgrade lines, then every tool. */

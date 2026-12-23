@@ -41,8 +41,9 @@ final class FishingCatchListener implements Listener {
         }
         Player player = event.getPlayer();
         Location bobber = event.getHook().getLocation();
-        double luck = loot.luck(player, bobber);
-        loot.roll(player.getUniqueId(), familyOf(event), luck, bobber, random).ifPresent(drop -> {
+        SpotFamily family = familyOf(event);
+        double luck = loot.luck(player, bobber, family);
+        loot.roll(player.getUniqueId(), family, luck, bobber, random).ifPresent(drop -> {
             item.setItemStack(drop.icon());
             player.getServer().getPluginManager()
                     .callEvent(new FishingCatchEvent(player, drop, bobber));
@@ -57,11 +58,13 @@ final class FishingCatchListener implements Listener {
         }
         Player player = event.getPlayer();
         Location bobber = event.getHook().getLocation();
+        SpotFamily family = familyOf(event);
+        double luck = loot.luck(player, bobber, family);
         int extras = loot.extraCatches(player, random);
         for (int i = 0; i < extras; i++) {
             // One on each side of the first item.
             double turn = i == 0 ? SPREAD : -SPREAD;
-            loot.roll(player.getUniqueId(), familyOf(event), loot.luck(player, bobber), bobber, random)
+            loot.roll(player.getUniqueId(), family, luck, bobber, random)
                     .ifPresent(drop -> {
                         Item item = bobber.getWorld().dropItem(bobber, drop.icon());
                         item.setPickupDelay(first.getPickupDelay());
