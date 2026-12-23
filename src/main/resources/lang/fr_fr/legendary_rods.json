@@ -3,6 +3,6 @@
   "rune.item.worldfisher": "Pêche-monde",
   "rune.blueprint.tidecaller": "Appelle-marée",
   "rune.blueprint.worldfisher": "Pêche-monde",
-  "rune.trait.tidecaller": "Morsure +{speed} %, chance +{luck} %, prise en plus {chance} %",
+  "rune.trait.tidecaller": "Mord {speed} % plus vite, chance +{luck} %, prise en plus {chance} %",
   "rune.trait.worldfisher": "Lave aussi. Vite {speed} %, chance {luck} %, extra {chance} %"
 }
