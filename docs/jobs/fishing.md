@@ -43,7 +43,6 @@ How it works (small decisions; numbers in `config/fishing.yml`, code `gameplay.f
 - If the spot disappears, a bite that already started can still be caught. A fish still swimming to the bobber turns back.
 - **Spot Runes** (rod in the main hand): see `fishing/spot-runes.md`.
 - Look: a ring of dust on the water, wakes and splashes. Aqua in the Oceans family, green with glow in caves.
-- Chum follows the size, depth and place rules, but may bring a spot back where one just was, without waiting.
 - Nether spots are in lava, with their own look. Who can fish there, the lava bobber and its loot: `fishing/lava-fishing.md`.
 
 ## Loot (Q6, Q12)
@@ -160,12 +159,10 @@ Fit: fishing rod.
 | Lasting Spots (working name) | Fishing Spots around the player stay longer | Uncommon | 5 | +20% → +100% (20% per Rank) |
 | Luck of the Sea (vanilla name) | Better Rarity odds | Rare | 5 | +10% luck → +50% (10% per Rank) |
 | Lava Fishing (working name) | The rod can also fish in lava | Epic | 1 | on or off |
-| Chum (working name) | Active: creates a Fishing Spot where the player looks. **Very long cooldown**, so it cannot be abused | Epic | 4 | cooldown 10 / 8 / 6 / 5 min |
 
-- Max Ranks approved by Alfred (2026-12-22). Lure and Chum need a limit: no instant bites, no non-stop Fishing Spots.
+- Max Ranks approved by Alfred (2026-12-22). Lure needs a limit: no instant bites.
 
 - Active Runes on a rod fire with **sneak + right-click**, like on a bow (right-click casts the line). Like on a bow, the vanilla use is not cancelled: sneak + right-click also casts or reels.
-- Chum follows the same rules as any spot: 3x3, 2 deep, allowed place (small decision).
 - Not now: Multishot on a rod (several lines at once).
 
 ## Quests (Q14)

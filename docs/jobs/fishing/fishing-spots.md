@@ -8,7 +8,6 @@ The rules are in `../fishing.md`, "Fishing Spots". Numbers: `fishing.spots` in `
 - Spots already there stay until their normal end. Swapping items removes, resets and speeds up nothing.
 - A player without a rod still sees the spots, and keeps them alive by being near.
 - The Spot Runes keep their own rule: main hand only.
-- Chum is not concerned: it places a spot where the player targets.
 
 ## One by one (#929)
 - Between two starts, two ends, or a start and an end: 3 to 6 s (random).

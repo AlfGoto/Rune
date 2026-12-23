@@ -267,7 +267,7 @@ All textures of the Fishing Job, from the Design canvas https://claude.ai/artifa
 
 - **Rod model** (like the vanilla fishing rod): `<id>.png` = line in, `<id>_cast.png` = line out, both `minecraft:item/handheld_rod`. Item definition `rune:<id>` is a `condition` on `minecraft:fishing_rod/cast`.
 - **Leviathan animation:** both textures are 6-frame strips, `frametime: 5`, `interpolate: false`. The eye dims then glows, a light runs up the scales from tail to head. Its held particles come with the Relic.
-- **Rune logos** (`v3/runes.py`, `FISHING_RUNES`): Frequent Spots (blue fish + green "+"), Lasting Spots (hourglass full of water), Lava Fishing (rod with its hook over lava), Chum (bait falling to a blue fish): from the canvas. Lure (red and white float) and Luck of the Sea (gold glint over waves): generated, small decision.
+- **Rune logos** (`v3/runes.py`, `FISHING_RUNES`): Frequent Spots (blue fish + green "+"), Lasting Spots (hourglass full of water), Lava Fishing (rod with its hook over lava): from the canvas. Lure (red and white float) and Luck of the Sea (gold glint over waves): generated, small decision.
 - **Job icon:** `` = vanilla fishing rod shrunk to 8×8 (rod on the same diagonal, line, hook). `Glyphs.JOBS` gets its line with the Job registration.
 - **Blueprints:** the 18 craftable rods have their ink drawing (`blueprints.py`). Leviathan has none (never crafted).
 

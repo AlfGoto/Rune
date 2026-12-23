@@ -1,0 +1,49 @@
+{
+  "fits": [
+    "fishing_rod"
+  ],
+  "id": "luck_of_the_sea",
+  "jobs": [
+    "fishing"
+  ],
+  "kind": "passive",
+  "maxRank": 5,
+  "name": "Luck of the Sea",
+  "ranks": [
+    {
+      "capacityCost": 3,
+      "description": "While held: +10% luck, for rarer catches",
+      "rank": 1,
+      "value": 10
+    },
+    {
+      "capacityCost": 4,
+      "description": "While held: +20% luck, for rarer catches",
+      "rank": 2,
+      "value": 20
+    },
+    {
+      "capacityCost": 5,
+      "description": "While held: +30% luck, for rarer catches",
+      "rank": 3,
+      "value": 30
+    },
+    {
+      "capacityCost": 6,
+      "description": "While held: +40% luck, for rarer catches",
+      "rank": 4,
+      "value": 40
+    },
+    {
+      "capacityCost": 7,
+      "description": "While held: +50% luck, for rarer catches",
+      "rank": 5,
+      "value": 50
+    }
+  ],
+  "rarity": "rare",
+  "sources": {
+    "cacheJob": "fishing",
+    "cacheRarity": "rare"
+  }
+}

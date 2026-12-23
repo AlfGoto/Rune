@@ -1,0 +1,6 @@
+runes:
+  # Fishing Rune: that many % less waiting before a bite, while the rod is in the main hand.
+  lure:
+    base: 10
+    per-rank: 10
+    max-rank: 5
