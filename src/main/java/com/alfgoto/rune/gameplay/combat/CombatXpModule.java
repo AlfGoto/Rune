@@ -11,6 +11,7 @@ import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.jobs.JobsModule;
 import com.alfgoto.rune.gameplay.weapons.Burning;
 import com.alfgoto.rune.gameplay.weapons.BurningModule;
+import com.alfgoto.rune.gameplay.weapons.ShotWeapon;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponsModule;
 import com.alfgoto.rune.gameplay.weapons.WitherModule;
@@ -33,6 +34,7 @@ public final class CombatXpModule implements RuneModule {
         KillXpSettings settings = KillXpSettings.read(ctx.plugin().getConfig());
         DangerLevel danger = ctx.get(DangerLevel.class);
         WeaponCopies copies = ctx.get(WeaponCopies.class);
+        ShotWeapon shots = ctx.get(ShotWeapon.class);
         ctx.listen(new KillXpListener(
                 ctx.plugin(),
                 settings,
@@ -42,9 +44,9 @@ public final class CombatXpModule implements RuneModule {
                 ctx.get(JobProgress.class),
                 copies::hittingWeapon,
                 ctx.get(Withering.class)::hurtingWeapon,
-                arrow -> {
-                    var copy = copies.copyOfArrow(arrow);
-                    return copy == null ? null : copy.weapon();
+                shot -> {
+                    var copy = copies.copyOfArrow(shot);
+                    return copy != null ? copy.weapon() : shots.weaponOf(shot).orElse(null);
                 },
                 ctx.get(Burning.class)::hurtingWeapon));
     }

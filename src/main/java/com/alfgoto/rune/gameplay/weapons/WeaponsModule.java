@@ -43,7 +43,9 @@ public final class WeaponsModule implements RuneModule {
                         ctx.config().runeNumber(Homing.EFFECT, "cone-degrees").orElseThrow(),
                         ctx.config().runeNumber(Homing.EFFECT, "range").orElseThrow()));
         ctx.provide(LaserShot.class, new LaserShot(effects, homing));
-        ctx.listen(new BowShotListener(items, shots, effects));
+        // Index 0 = Uncommon, the Iron Crossbow's Rarity: its rocket with no Damage Rune hits like vanilla.
+        double rocketBase = ctx.config().tools().crossbowDamageByRarity().getFirst();
+        ctx.listen(new BowShotListener(items, shots, effects, rocketBase));
         FlatArrows flat = new FlatArrows(
                 ctx.plugin(), effects, Math.round(ctx.config().traitNumber(FlatArrows.EFFECT, "flight_seconds") * 20));
         ctx.listen(flat);

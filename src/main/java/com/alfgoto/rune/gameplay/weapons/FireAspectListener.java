@@ -5,7 +5,6 @@ import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import java.util.List;
-import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Allay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
@@ -20,8 +19,8 @@ import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Fire Aspect on a hit (melee, arrow, bolt, laser, weapon copy): the mob burns ({@link Burning}). A weapon copy uses
- * its own effects; an arrow uses the bow that shot it, even if the player switched items while it flew.
+ * Fire Aspect on a hit (melee, arrow, bolt, rocket, laser, weapon copy): the mob burns ({@link Burning}). A weapon
+ * copy uses its own effects; a shot uses the weapon that shot it, even if the player switched items while it flew.
  */
 public final class FireAspectListener implements Listener {
 
@@ -29,8 +28,11 @@ public final class FireAspectListener implements Listener {
     private final ActiveEffects effects;
     private final ToolLoadout loadout;
     private final WeaponCopies copies;
+    private final ShotWeapon shots;
 
-    public FireAspectListener(Burning burning, ActiveEffects effects, ToolLoadout loadout, WeaponCopies copies) {
+    public FireAspectListener(
+            Burning burning, ActiveEffects effects, ToolLoadout loadout, WeaponCopies copies, ShotWeapon shots) {
+        this.shots = shots;
         this.burning = burning;
         this.effects = effects;
         this.loadout = loadout;
@@ -45,7 +47,7 @@ public final class FireAspectListener implements Listener {
                 || event.getDamager() instanceof Trident) {
             return;
         }
-        Player player = WitherListener.attacker(event);
+        Player player = WitherListener.attacker(event, shots);
         if (player == null) {
             return;
         }
@@ -55,13 +57,11 @@ public final class FireAspectListener implements Listener {
         }
         ItemStack weapon;
         List<Stacking.Source> sources;
-        ItemStack bow = event.getCause() == DamageCause.PROJECTILE && event.getDamager() instanceof AbstractArrow arrow
-                ? arrow.getWeapon()
-                : null;
+        ItemStack bow = shots.weaponOf(event.getDamager()).orElse(null);
         if (copy != null) {
             weapon = copy.weapon();
             sources = copy.sources();
-        } else if (bow != null && !bow.getType().isAir()) {
+        } else if (bow != null) {
             weapon = bow;
             sources = loadout.sources(bow, player);
         } else {

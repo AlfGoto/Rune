@@ -25,7 +25,11 @@ public final class BurningModule implements RuneModule {
         int seconds = (int) ctx.config().runeNumber(Burning.FIRE_ASPECT, "seconds").orElseThrow();
         burning = ctx.provide(Burning.class, new Burning(ctx.plugin(), seconds));
         ctx.listen(new FireAspectListener(
-                burning, ctx.get(ActiveEffects.class), ctx.get(ToolLoadout.class), ctx.get(WeaponCopies.class)));
+                burning,
+                ctx.get(ActiveEffects.class),
+                ctx.get(ToolLoadout.class),
+                ctx.get(WeaponCopies.class),
+                ctx.get(ShotWeapon.class)));
     }
 
     @Override
