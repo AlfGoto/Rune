@@ -1,0 +1,77 @@
+{
+  "capacity": 10,
+  "category": "standard",
+  "durability": 1561,
+  "harvestTier": "diamond",
+  "id": "shoal_rod",
+  "job": "fishing",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 200,
+    "counts": "catches",
+    "enabled": true,
+    "maxBonus": 7
+  },
+  "name": "Shoal Rod",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "gem_setting",
+        "name": "Gem Setting",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "glowing_scale",
+        "name": "Glowing Scale",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "trawler_rod",
+        "name": "Trawler Rod",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "SGS",
+      " R "
+    ]
+  },
+  "runeSlots": 3,
+  "speed": 8,
+  "toolType": "fishing_rod",
+  "trait": {
+    "description": "70% chance of an extra catch",
+    "id": "shoal_rod",
+    "name": "Shoal rod"
+  },
+  "unlock": {
+    "blueprint": "shoal_rod",
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "fishing",
+        "minJobLevel": 1,
+        "table": "fishing",
+        "via": "fishing"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "trawler_rod",
+      "name": "Trawler Rod"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "maelstrom_rod",
+      "name": "Maelstrom Rod"
+    }
+  ]
+}
