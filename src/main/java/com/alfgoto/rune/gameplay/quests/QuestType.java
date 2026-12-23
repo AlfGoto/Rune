@@ -7,6 +7,7 @@ import com.alfgoto.rune.text.Rarity;
 import com.alfgoto.rune.text.Text;
 import java.util.Objects;
 import java.util.function.Function;
+import java.util.function.IntSupplier;
 import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
 import org.bukkit.Material;
@@ -24,7 +25,7 @@ public final class QuestType implements Identified {
     private final QuestObjective objective;
     private final QuestAction action;
     private final Function<JobActionEvent, String> distinct;
-    private final int maxSize;
+    private final IntSupplier maxSize;
     private final QuestIcon icon;
     private final Function<Rarity, String> nameValue;
     private final ToIntFunction<JobActionEvent> amount;
@@ -37,7 +38,7 @@ public final class QuestType implements Identified {
 
     /** A Quest Type where only the Job Actions accepted by {@code objective} count. */
     public QuestType(String id, Job job, int baseSize, QuestObjective objective) {
-        this(id, job, baseSize, objective, QuestAction.BLOCK, null, Integer.MAX_VALUE, null, null, event -> 1, null);
+        this(id, job, baseSize, objective, QuestAction.BLOCK, null, () -> Integer.MAX_VALUE, null, null, event -> 1, null);
     }
 
     private QuestType(
@@ -47,14 +48,11 @@ public final class QuestType implements Identified {
             QuestObjective objective,
             QuestAction action,
             Function<JobActionEvent, String> distinct,
-            int maxSize,
+            IntSupplier maxSize,
             QuestIcon icon,
             Function<Rarity, String> nameValue,
             ToIntFunction<JobActionEvent> amount,
             Predicate<Player> drawnFor) {
-        if (maxSize < 1) {
-            throw new IllegalArgumentException("Max size must be 1 or more, got " + maxSize);
-        }
         this.action = Objects.requireNonNull(action, "action");
         this.distinct = distinct;
         this.maxSize = maxSize;
@@ -108,8 +106,19 @@ public final class QuestType implements Identified {
 
     /** The same Quest Type, with a target never above {@code maxSize} (e.g. only 12 wood types exist). */
     public QuestType cappedAt(int maxSize) {
-        return new QuestType(
-                id, job, baseSize, objective, action, distinct, maxSize, icon, nameValue, amount, drawnFor);
+        if (maxSize < 1) {
+            throw new IllegalArgumentException("Max size must be 1 or more, got " + maxSize);
+        }
+        return cappedAt(() -> maxSize);
+    }
+
+    /**
+     * Same, with a cap read each time it is needed, for a number other modules fill after this Quest Type is
+     * registered (the kinds of fish).
+     */
+    public QuestType cappedAt(IntSupplier maxSize) {
+        return new QuestType(id, job, baseSize, objective, action, distinct,
+                Objects.requireNonNull(maxSize, "maxSize"), icon, nameValue, amount, drawnFor);
     }
 
     /**
@@ -166,7 +175,7 @@ public final class QuestType implements Identified {
 
     /** The largest target this Quest Type can have, whatever the Tier. */
     public int maxSize() {
-        return maxSize;
+        return Math.max(1, maxSize.getAsInt());
     }
 
     /** Tells which Job Actions of this Quest's Job count as progress. */

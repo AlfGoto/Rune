@@ -175,7 +175,7 @@ Base sizes are for the Common Tier; the Tier multiplies them.
 |---|---|
 | Catch | 10 fish |
 | Place | 10 catches in one family (oceans, caves or Nether) |
-| Size | 3 fish, Rare or bigger |
+| Size | 2 fish, Rare or bigger |
 | Variety | 4 different kinds of fish |
 | Treasure | 2 Runes fished up |
 

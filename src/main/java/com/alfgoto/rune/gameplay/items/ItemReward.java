@@ -28,6 +28,11 @@ public final class ItemReward implements Reward {
         this.max = max;
     }
 
+    /** The id of the item this reward gives. */
+    public String itemId() {
+        return itemId;
+    }
+
     @Override
     public boolean available(RollContext context) {
         return items.find(itemId).isPresent();
