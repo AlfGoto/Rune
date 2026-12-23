@@ -23,7 +23,7 @@ public enum Fit {
 
     /**
      * Everything with durability that takes Runes: every tool, weapon, rod and armor piece. For a Rune about wear
-     * (Unbreaking, Mending, Renewal). A new kind of gear is added here, so no Rune forgets it.
+     * (Unbreaking, Mending, Renewal). Not the shield: it is vanilla. A new kind of gear is added here, so no Rune forgets it.
      */
     public static final Set<Fit> GEAR = Set.of(
             PICKAXE, AXE, SHOVEL, HOE, SWORD_LIKE, BOW_LIKE, FISHING_ROD, HELMET, CHESTPLATE, LEGGINGS, BOOTS);
