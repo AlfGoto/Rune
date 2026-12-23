@@ -111,21 +111,13 @@ class MagnetTest {
     void itemsInTheRadiusArePulledToo() {
         hold(1); // radius 6
         Block block = world.getBlockAt(0, 10, 0);
-        Item near = world.dropItem(new Location(world, 1.5, 10.5, 0.5), new ItemStack(Material.DIAMOND, 2));
+        Item near = world.dropItem(new Location(world, 5.5, 10.5, 0.5), new ItemStack(Material.DIAMOND, 2));
         Item far = world.dropItem(new Location(world, 8.5, 10.5, 0.5), new ItemStack(Material.EMERALD, 1));
         drops(block, List.of());
+        server.getScheduler().performOneTick(); // the sweep runs on the next tick
         assertEquals(2, count(Material.DIAMOND));
         assertTrue(near.isDead() || !near.isValid());
         assertEquals(0, count(Material.EMERALD)); // outside the radius
         assertFalse(far.isDead());
-    }
-
-    @Test
-    void theRadiusReachesSixBlocks() {
-        hold(1); // radius 6
-        Block block = world.getBlockAt(0, 10, 0);
-        world.dropItem(new Location(world, 5.5, 10.5, 0.5), new ItemStack(Material.EMERALD, 1));
-        drops(block, List.of());
-        assertEquals(1, count(Material.EMERALD));
     }
 }

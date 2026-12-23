@@ -236,6 +236,7 @@ class ProtectionListenerTest {
     void piecesStackThenClamp() {
         player.getInventory().setHelmet(fireHelmet(5)); // 50%
         player.getInventory().setChestplate(piece(ArmorKind.CHESTPLATE, "fire_protection", 3)); // +30%
+        player.getInventory().setLeggings(piece(ArmorKind.LEGGINGS, "fire_protection", 3)); // +30%: 110% in all
         assertEquals(10 * (1 - Protections.MAX_PERCENT / 100.0), damageAfter(DamageCause.FIRE), 1e-9);
     }
 

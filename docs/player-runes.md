@@ -44,7 +44,7 @@ Not Player Runes anymore: they **never fit `PLAYER`**. Code: `content.runes.Armo
 - Numbers (`runes.<id>` in config): Fire, Blast, Projectile Protection = 10% / +10% per Rank, Max Rank 3. `protection` is weaker: 5% / +5% per Rank, Max Rank 3. Feather Falling = 8% / +8% per Rank, Max Rank 5.
 - Causes (`EntityDamageEvent.DamageCause`): fire = FIRE, FIRE_TICK, LAVA, HOT_FLOOR; blast = BLOCK_EXPLOSION, ENTITY_EXPLOSION; projectile = PROJECTILE; fall = FALL.
 - `ProtectionListener` reads `ActiveEffects.total` (worn pieces, Broken pieces give nothing). The damage is multiplied by `1 - reduction`. Pieces stack, and the total of a type is **clamped to 80% in code** (`Protections.MAX_PERCENT`).
-- `protection` reduces every cause except VOID, KILL, SUICIDE, STARVATION, WORLD_BORDER, CUSTOM (like vanilla, those ignore armor). **It adds to the typed Protection of the cause, then the one 80% cap applies** (e.g. Protection 20% + Fire Protection 30% = 50% fire).
+- `protection` reduces every cause except VOID, KILL, SUICIDE, STARVATION, WORLD_BORDER, CUSTOM (like vanilla, those ignore armor). **It adds to the typed Protection of the cause, then the one 80% cap applies** (e.g. Protection 15% + Fire Protection 30% = 45% fire).
 - Not in this version: Poison/Wither, Freeze, Drowning, Magic.
 
 ## Vitality and Swiftness
