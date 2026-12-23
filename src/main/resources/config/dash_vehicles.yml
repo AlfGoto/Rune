@@ -1,0 +1,12 @@
+runes:
+  dash:
+    # In a boat (Space): boat-push = speed (blocks per tick) a Rank 1 turbo adds, +boost-per-rank per Rank. It is
+    # given in boat-pushes small pushes, one every boat-push-every-ticks ticks.
+    boat-push: 0.8
+    boat-pushes: 5
+    boat-push-every-ticks: 2
+    # On a mount (double-tap): mount-push = speed a Rank 1 Dash adds; each further block of Dash adds what it adds on
+    # foot. mount-lift = the small hop. max-speed = a vehicle that moved further in one tick was teleported.
+    mount-push: 1.2
+    mount-lift: 0.25
+    max-speed: 8

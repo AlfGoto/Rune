@@ -73,6 +73,10 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
   - No dash while riding, gliding or flying. Swimming counts as on foot.
   - Dash is an Agility Rune.
   - Recharge shortens its cooldown, down to 4 s.
+- **Dash in a boat and on a mount** (#962; details: `agility/dash-vehicles.md`). The variants were **picked by Claude, not by Alfred**: Alfred played the prototype (#954) and liked the Dash, but named no variant.
+  - Boat: several small pushes.
+  - Horse, camel, strider: one push with a small hop.
+  - Mount attributes (gravity, step height, speed): as prototyped.
 - **Space in the air, in this order: Double Jump until no jump is left, then Take-off** (Alfred), which opens the wings. Without the Take-off Rune, the wings just open. Take-off fires once, until the player lands.
 - **Charged Jump gives normal fall damage** (Alfred): the player needs a plan to land (Ground Slam, Feather Falling, a Gale Tunic, wings).
 - **Ground Slam hurts hostile mobs only**, never players or animals (small decision, close to the Zap rule).
