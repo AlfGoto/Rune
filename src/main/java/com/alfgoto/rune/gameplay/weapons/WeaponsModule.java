@@ -13,6 +13,7 @@ import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.google.auto.service.AutoService;
 import java.util.Set;
+import org.bukkit.Bukkit;
 
 /** Weapon rules: the dagger's move speed and the bow-like shots. Base stats are in {@code ToolStats}. */
 @AutoService(RuneModule.class)
@@ -23,6 +24,7 @@ public final class WeaponsModule implements RuneModule {
 
     private DaggerSpeed dagger;
     private AttackSpeed attackSpeed;
+    private HurtDelay hurtDelay;
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
@@ -52,7 +54,10 @@ public final class WeaponsModule implements RuneModule {
         RocketVolley volley = new RocketVolley(ctx.plugin());
         ctx.listen(volley);
         WeaponCopies copies = ctx.provide(WeaponCopies.class, new WeaponCopies(items, effects, flat, volley));
-        ctx.listen(ctx.provide(SwingStrength.class, new SwingStrength()));
+        SwingStrength swings = ctx.provide(SwingStrength.class, new SwingStrength());
+        ctx.listen(swings);
+        hurtDelay = new HurtDelay(copies, swings, task -> Bukkit.getScheduler().runTask(ctx.plugin(), task));
+        ctx.listen(hurtDelay);
         ctx.get(BrokenToolListener.class).ignoreAttackWhen(copies::isCopyHit);
         double backstabAngle = ctx.config().traitNumber("shadow_dagger", "behind_angle");
         ctx.listen(new WeaponDamageListener(effects, copies, backstabAngle));
@@ -71,6 +76,9 @@ public final class WeaponsModule implements RuneModule {
 
     @Override
     public void disable() {
+        if (hurtDelay != null) {
+            hurtDelay.close();
+        }
         if (attackSpeed != null) {
             attackSpeed.clear();
         }
