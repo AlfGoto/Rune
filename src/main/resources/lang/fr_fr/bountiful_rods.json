@@ -1,0 +1,14 @@
+{
+  "rune.item.twin_rod": "Canne jumelle",
+  "rune.item.trawler_rod": "Canne chalutière",
+  "rune.item.shoal_rod": "Canne du banc",
+  "rune.item.maelstrom_rod": "Canne maelström",
+  "rune.blueprint.twin_rod": "Canne jumelle",
+  "rune.blueprint.trawler_rod": "Canne chalutière",
+  "rune.blueprint.shoal_rod": "Canne du banc",
+  "rune.blueprint.maelstrom_rod": "Canne maelström",
+  "rune.trait.twin_rod": "{chance} % de chances d'une prise en plus",
+  "rune.trait.trawler_rod": "{chance} % de chances d'une prise en plus",
+  "rune.trait.shoal_rod": "{chance} % de chances d'une prise en plus",
+  "rune.trait.maelstrom_rod": "{chance} % de chances d'une prise en plus"
+}

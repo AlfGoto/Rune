@@ -1,0 +1,14 @@
+{
+  "rune.item.twin_rod": "Twin Rod",
+  "rune.item.trawler_rod": "Trawler Rod",
+  "rune.item.shoal_rod": "Shoal Rod",
+  "rune.item.maelstrom_rod": "Maelstrom Rod",
+  "rune.blueprint.twin_rod": "Twin Rod",
+  "rune.blueprint.trawler_rod": "Trawler Rod",
+  "rune.blueprint.shoal_rod": "Shoal Rod",
+  "rune.blueprint.maelstrom_rod": "Maelstrom Rod",
+  "rune.trait.twin_rod": "{chance}% chance of an extra catch",
+  "rune.trait.trawler_rod": "{chance}% chance of an extra catch",
+  "rune.trait.shoal_rod": "{chance}% chance of an extra catch",
+  "rune.trait.maelstrom_rod": "{chance}% chance of an extra catch"
+}

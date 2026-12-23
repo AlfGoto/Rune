@@ -15,8 +15,13 @@ import org.bukkit.persistence.PersistentDataType;
 /**
  * Replaces the vanilla catch by a {@link FishingLoot} roll: the item that flies out of the water is the result. Every
  * bite happens in a Fishing Spot ({@link FishingBiteListener}), so every catch is rolled, even if the spot just left.
+ * Extra catches ({@link FishingLoot#extraCatches}) are more rolls, each with its own item. The rod is worn once, as
+ * vanilla does for one reel-in.
  */
 final class FishingCatchListener implements Listener {
+
+    /** Radians between the flights of two catches, so that the items do not hide each other. */
+    private static final double SPREAD = 0.12;
 
     private final FishingLoot loot;
     private final RandomGenerator random;
@@ -42,6 +47,29 @@ final class FishingCatchListener implements Listener {
             player.getServer().getPluginManager()
                     .callEvent(new FishingCatchEvent(player, drop, bobber));
         });
+    }
+
+    // MONITOR: nobody cancels the catch after this.
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onExtraCatches(PlayerFishEvent event) {
+        if (event.getState() != PlayerFishEvent.State.CAUGHT_FISH || !(event.getCaught() instanceof Item first)) {
+            return;
+        }
+        Player player = event.getPlayer();
+        Location bobber = event.getHook().getLocation();
+        int extras = loot.extraCatches(player, random);
+        for (int i = 0; i < extras; i++) {
+            // One on each side of the first item.
+            double turn = i == 0 ? SPREAD : -SPREAD;
+            loot.roll(player.getUniqueId(), familyOf(event), loot.luck(player, bobber), bobber, random)
+                    .ifPresent(drop -> {
+                        Item item = bobber.getWorld().dropItem(bobber, drop.icon());
+                        item.setPickupDelay(first.getPickupDelay());
+                        item.setVelocity(CatchArc.velocity(bobber, player.getLocation()).rotateAroundY(turn));
+                        player.getServer().getPluginManager().callEvent(new FishingCatchEvent(
+                                player, drop, bobber, new FishingCatchEvent.Extra(event, item)));
+                    });
+        }
     }
 
     /** The family of the spot of the bite. Water when the bobber has none. */

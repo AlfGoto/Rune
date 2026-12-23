@@ -78,6 +78,15 @@ final class CatchXpListener implements Listener {
         }
     }
 
+    /** An extra catch counts like the first one: its own XP, Quests and Mastery. */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onExtraCatch(FishingCatchEvent event) {
+        FishingCatchEvent.Extra extra = event.extra();
+        if (extra != null) {
+            reward(extra.reel(), extra.item().getItemStack());
+        }
+    }
+
     private void reward(PlayerFishEvent event, ItemStack stack) {
         Player player = event.getPlayer();
         String family = event.getHook().getPersistentDataContainer().get(familyKey, PersistentDataType.STRING);

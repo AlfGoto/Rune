@@ -377,18 +377,8 @@ final class LavaBobbers implements Listener {
             item.remove();
             return;
         }
-        // The vanilla arc from the bobber to the player.
-        Vector to = player.getLocation().toVector().subtract(from.toVector());
-        item.setVelocity(new Vector(
-                to.getX() * 0.1, to.getY() * 0.1 + Math.sqrt(to.length()) * 0.08, to.getZ() * 0.1));
-        // It may hit a ledge and fall back into the lava: bring it to the player.
-        Flight flight = new Flight(player.getUniqueId(), item);
-        flights.add(flight);
-        later.accept((long) settings.itemRescueTicks(), () -> {
-            if (flights.remove(flight) && item.isValid()) {
-                item.teleport(player.getLocation());
-            }
-        });
+        item.setVelocity(CatchArc.velocity(from, player.getLocation()));
+        follow(player, item);
         int experience = caught.getExpToDrop();
         if (experience > 0) {
             player.getWorld()
@@ -400,6 +390,30 @@ final class LavaBobbers implements Listener {
         if (wearRod) {
             wear.accept(player, line.hand);
         }
+    }
+
+    /** An extra catch of a lava bobber flies like the first one: it cannot burn and cannot get lost. */
+    @EventHandler
+    public void onExtraCatch(FishingCatchEvent event) {
+        FishingCatchEvent.Extra extra = event.extra();
+        Line line = lines.get(event.getPlayer().getUniqueId());
+        if (extra == null || line == null || line.support == null || !line.hook.equals(extra.reel().getHook())) {
+            return;
+        }
+        extra.item().setInvulnerable(true);
+        extra.item().setVisualFire(TriState.FALSE);
+        follow(event.getPlayer(), extra.item());
+    }
+
+    /** It may hit a ledge and fall back into the lava: bring it to the player. */
+    private void follow(Player player, Item item) {
+        Flight flight = new Flight(player.getUniqueId(), item);
+        flights.add(flight);
+        later.accept((long) settings.itemRescueTicks(), () -> {
+            if (flights.remove(flight) && item.isValid()) {
+                item.teleport(player.getLocation());
+            }
+        });
     }
 
     private int between(int min, int max) {
