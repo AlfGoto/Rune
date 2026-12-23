@@ -9,6 +9,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.Predicate;
+import java.util.function.ToDoubleFunction;
 import java.util.random.RandomGenerator;
 import net.kyori.adventure.util.TriState;
 import org.bukkit.Location;
@@ -42,6 +43,8 @@ import org.bukkit.util.Vector;
  *       still drops {@value #RIDING_DROP} blocks each tick before it is put back on its float.
  *   <li>The bite is timed here, with the hook's own wait and lure times, and the usual {@link PlayerFishEvent}s are
  *       fired, so the spot rule, loot, XP and Quests work as in water.
+ *   <li>The game counts nothing down in lava, so {@link BiteSpeed} has nothing to read: its speed is applied to the
+ *       countdowns here. The catch window is not touched.
  * </ul>
  *
  * <p>Only the rod in the main hand counts. A player has one bobber at most. {@link #beat} runs every tick.
@@ -88,6 +91,13 @@ final class LavaBobbers implements Listener {
 
         Phase phase = Phase.WAITING;
         int ticks;
+
+        /** Part of a tick not taken off the wait or the swim yet (a speed like 1.5). */
+        double owed;
+
+        /** Ticks spent floating: paces the wake. */
+        int age;
+
         double wakeAngle;
 
         Line(Player player, FishHook hook, EquipmentSlot hand, int slot) {
@@ -105,21 +115,27 @@ final class LavaBobbers implements Listener {
     private final Predicate<Player> canFishInLava;
     private final BiConsumer<Long, Runnable> later;
     private final BiConsumer<Player, EquipmentSlot> wear;
+    private final ToDoubleFunction<Location> biteSpeed;
     private final RandomGenerator random;
     private final Map<UUID, Line> lines = new HashMap<>();
     private final Set<Flight> flights = new HashSet<>();
 
-    /** {@code later} runs a task after a number of ticks; {@code wear} damages the rod in a hand by 1. */
+    /**
+     * {@code later} runs a task after a number of ticks; {@code wear} damages the rod in a hand by 1; {@code biteSpeed}
+     * is how fast fish come to a bobber there ({@code 1} = normal).
+     */
     LavaBobbers(
             LavaSettings settings,
             Predicate<Player> canFishInLava,
             BiConsumer<Long, Runnable> later,
             BiConsumer<Player, EquipmentSlot> wear,
+            ToDoubleFunction<Location> biteSpeed,
             RandomGenerator random) {
         this.settings = settings;
         this.canFishInLava = canFishInLava;
         this.later = later;
         this.wear = wear;
+        this.biteSpeed = biteSpeed;
         this.random = random;
     }
 
@@ -263,7 +279,8 @@ final class LavaBobbers implements Listener {
     }
 
     private void swim(Line line) {
-        line.ticks--;
+        line.age++;
+        line.ticks -= line.phase == Phase.BITING ? 1 : fasterTick(line);
         switch (line.phase) {
             case WAITING -> {
                 if (line.ticks > 0) {
@@ -281,7 +298,7 @@ final class LavaBobbers implements Listener {
             case LURING -> {
                 if (line.ticks <= 0) {
                     bite(line);
-                } else if (line.ticks % WAKE_TICKS == 0) {
+                } else if (line.age % WAKE_TICKS == 0) {
                     double distance = line.ticks * WAKE_SPEED;
                     Location wake = line.surface
                             .clone()
@@ -297,6 +314,14 @@ final class LavaBobbers implements Listener {
                 }
             }
         }
+    }
+
+    /** How many ticks of the wait or the swim pass in this one. */
+    private int fasterTick(Line line) {
+        line.owed += biteSpeed.applyAsDouble(line.rest);
+        int whole = (int) line.owed;
+        line.owed -= whole;
+        return whole;
     }
 
     private void bite(Line line) {

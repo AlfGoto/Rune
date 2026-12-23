@@ -16,7 +16,8 @@ import org.bukkit.entity.Player;
  *
  * <p>The bobber is not in the water yet when the line is cast, so this is read on every tick: whatever the hook counted
  * down since the last tick, it counts down {@code speed - 1} times more. So rods, Runes and the weather multiply with
- * it, a line already waiting speeds up, and it goes back to normal by itself.
+ * it, a line already waiting speeds up, and it goes back to normal by itself. The game counts nothing down in lava:
+ * {@link LavaBobbers} applies {@link #speed} to its own countdowns.
  */
 public final class BiteSpeed {
 
@@ -61,7 +62,8 @@ public final class BiteSpeed {
         }
     }
 
-    private double speed(Location bobber) {
+    /** How fast fish come to a bobber here: every added speed, multiplied. */
+    double speed(Location bobber) {
         double total = 1;
         for (ToDoubleFunction<Location> speed : speeds) {
             total *= speed.applyAsDouble(bobber);

@@ -1,4 +1,4 @@
-# Leviathan and the Golden Spot (#937)
+# Leviathan and the Golden Spot
 
 The rules are in `../fishing.md`, "Relic". Numbers: `config/leviathan.yml`. Small decisions, can be tuned.
 
@@ -20,7 +20,7 @@ The rules are in `../fishing.md`, "Relic". Numbers: `config/leviathan.yml`. Smal
 - The spot already gone when the player reels in: no gold.
 - Drained or frozen water still removes it.
 - **Luck +100%** for every catch there, any rod. It adds to the player's own luck.
-- **Fish come 2x faster**, for every player there, any rod:
+- **Fish come 2x faster**, for every player there, any rod, in water and in lava:
   - The wait for a bite and the swim to the bobber. The time to right-click does not change.
   - It multiplies with the rod and its Runes. Their minimum wait does not limit it.
   - A line already waiting speeds up when the spot turns gold, and goes back to normal after.

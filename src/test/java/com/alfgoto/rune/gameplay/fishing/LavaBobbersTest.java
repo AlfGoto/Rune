@@ -64,8 +64,15 @@ class LavaBobbersTest {
         CorePlaces.registerAll(places);
         spots = new FishingSpots(places, SPOTS, w -> lava, server::getOnlinePlayers, () -> 1000, new Random(1));
         spots.beat(player);
+        BiteSpeed bites = new BiteSpeed();
+        bites.add(bobber -> spots.isGolden(bobber) ? 2 : 1);
         bobbers = new LavaBobbers(
-                LAVA, p -> hasEffect, (ticks, task) -> later.add(task), (p, hand) -> rodWear++, new Random(1));
+                LAVA,
+                p -> hasEffect,
+                (ticks, task) -> later.add(task),
+                (p, hand) -> rodWear++,
+                bites::speed,
+                new Random(1));
         var plugin = MockBukkit.createMockPlugin();
         server.getPluginManager().registerEvents(new FishingBiteListener(spots), plugin);
         server.getPluginManager().registerEvents(bobbers, plugin);
@@ -204,6 +211,53 @@ class LavaBobbersTest {
         beat(100);
         assertTrue(count(PlayerFishEvent.State.FAILED_ATTEMPT) >= 2);
         assertTrue(count(PlayerFishEvent.State.BITE) >= 3);
+    }
+
+    /** A cast in the spot with a long wait (40 ticks) and swim (20 ticks), already floating. */
+    private void castSlowInSpot() {
+        FishHookMock hook = castInSpot();
+        hook.setMaxWaitTime(40);
+        hook.setMinWaitTime(40);
+        hook.setMaxLureTime(20);
+        hook.setMinLureTime(20);
+        beat(1);
+    }
+
+    private void turnGold() {
+        assertTrue(spots.makeGolden(player, spot().center(), 60));
+    }
+
+    @Test
+    void inAGoldenSpotTheWaitAndTheSwimGoTwiceAsFast() {
+        turnGold();
+        castSlowInSpot();
+        beat(29);
+        assertEquals(0, count(PlayerFishEvent.State.BITE));
+        beat(1);
+        assertEquals(1, count(PlayerFishEvent.State.BITE));
+    }
+
+    @Test
+    void aLineAlreadyWaitingSpeedsUpWhenTheSpotTurnsGold() {
+        castSlowInSpot();
+        // 20 of the 40 ticks of wait at the normal speed, then 10 + 10 in gold.
+        beat(20);
+        turnGold();
+        beat(19);
+        assertEquals(0, count(PlayerFishEvent.State.BITE));
+        beat(1);
+        assertEquals(1, count(PlayerFishEvent.State.BITE));
+    }
+
+    @Test
+    void aGoldenSpotDoesNotShortenTheCatchWindow() {
+        turnGold();
+        castSlowInSpot();
+        beat(30);
+        beat(LAVA.biteMinTicks() - 1);
+        assertEquals(0, count(PlayerFishEvent.State.FAILED_ATTEMPT));
+        beat(1);
+        assertEquals(1, count(PlayerFishEvent.State.FAILED_ATTEMPT));
     }
 
     @Test
