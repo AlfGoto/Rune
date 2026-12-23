@@ -15,6 +15,7 @@ Grids (top row first):
 - Pearl: `BGS / _R_`
 - Moonlit: `BCS / PRP / S_B`
 
+- **Charm Rod has no Find.** Only the Rare and Epic rods need Black Pearls and Glowing Scales.
 - It adds up with the Luck of the Sea Rune (`lure-and-luck.md`): Moonlit + Rank 5 = 130%.
 - What luck does: `loot.md`. It never changes the share of a kind.
 - Slots, Capacity and durability come from the Rarity.
