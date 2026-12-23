@@ -2,6 +2,8 @@
 
 The off-hand is where a player holds rockets to load a crossbow. So there they are **ammo**, not an item with its own use.
 
+This is an exception to the off-hand list in `docs/design-decisions.md` ("Active Runes"), where a firework blocks every skill.
+
 - **Crossbow in the main hand + rockets in the off-hand:** sneak + right-click fires the Active Runes, as with bolts.
 - The Laser Rune's plain right-click fires the beam, as usual.
 - **No right-click launches the off-hand rocket** (air, block, gliding). Only the crossbow may load it.
