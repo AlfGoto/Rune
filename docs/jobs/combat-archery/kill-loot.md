@@ -9,5 +9,7 @@ Alfred, 2026-12-23. Both Runes fit every weapon: sword, dagger, trident, axe, bo
 ## Small decisions
 
 - **Smelt only touches food.** Smelting the iron sword of a zombie would give a nugget.
+- **Smelt rolls once per kill**, for all its food.
+- **Spawner mobs count too**: this is loot, not XP.
 - **A player's death drops are never touched** (PvP).
 - Not on fishing rods: Magnet has nothing to do there (the catch flies to you).
