@@ -20,6 +20,8 @@ import java.util.List;
 import java.util.Set;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.damage.DamageSource;
+import org.bukkit.damage.DamageType;
 import org.bukkit.entity.LivingEntity;
 
 /**
@@ -76,7 +78,13 @@ public final class AllayGuardianModule implements RuneModule {
                 for (LivingEntity target : ZapTargets.hostilesNear(from, reach, volley)) {
                     // The arc: the preset draws a line from the Allay to the block of the target.
                     EffectUsedEvent.fire(player, ID, from, List.of(target.getLocation().getBlock()), reach);
-                    target.damage(hit, player);
+                    // A zap, like the Zap Rune: not a melee hit, so the held weapon's Runes never add to it.
+                    target.damage(
+                            hit,
+                            DamageSource.builder(DamageType.LIGHTNING_BOLT)
+                                    .withCausingEntity(player)
+                                    .withDirectEntity(player)
+                                    .build());
                 }
             }
         });
