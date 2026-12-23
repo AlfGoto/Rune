@@ -1,0 +1,14 @@
+{
+  "rune.item.basalt_rod": "Basalt Rod",
+  "rune.item.ember_rod": "Ember Rod",
+  "rune.item.firebrand_rod": "Firebrand Rod",
+  "rune.item.inferno_rod": "Inferno Rod",
+  "rune.blueprint.basalt_rod": "Basalt Rod",
+  "rune.blueprint.ember_rod": "Ember Rod",
+  "rune.blueprint.firebrand_rod": "Firebrand Rod",
+  "rune.blueprint.inferno_rod": "Inferno Rod",
+  "rune.trait.basalt_rod": "Fishes in lava, with +{luck}% luck there",
+  "rune.trait.ember_rod": "Fishes in lava, with +{luck}% luck there",
+  "rune.trait.firebrand_rod": "Fishes in lava, with +{luck}% luck there",
+  "rune.trait.inferno_rod": "Fishes in lava, with +{luck}% luck there"
+}

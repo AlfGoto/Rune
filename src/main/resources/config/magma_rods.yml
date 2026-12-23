@@ -1,0 +1,11 @@
+# The Magma rods (docs/jobs/fishing/magma-rods.md). lava_luck_percent = % of luck, for catches in lava only. It adds up
+# with the Luck of the Sea Rune.
+traits:
+  basalt_rod:
+    lava_luck_percent: 20
+  ember_rod:
+    lava_luck_percent: 30
+  firebrand_rod:
+    lava_luck_percent: 40
+  inferno_rod:
+    lava_luck_percent: 50

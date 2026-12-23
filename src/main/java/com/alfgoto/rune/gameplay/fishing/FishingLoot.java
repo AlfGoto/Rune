@@ -59,6 +59,7 @@ public final class FishingLoot {
     private final Map<Kind, List<Listed>> entries = new EnumMap<>(Kind.class);
     private final List<ToDoubleFunction<Player>> luckBonuses = new ArrayList<>();
     private final List<ToDoubleFunction<Location>> spotLuckBonuses = new ArrayList<>();
+    private final Map<SpotFamily, List<ToDoubleFunction<Player>>> familyLuckBonuses = new EnumMap<>(SpotFamily.class);
     private final List<ToDoubleBiFunction<Location, Kind>> spotKindFactors = new ArrayList<>();
 
     FishingLoot(LootRoller roller, Map<Kind, Double> odds) {
@@ -93,6 +94,11 @@ public final class FishingLoot {
         spotLuckBonuses.add(bonus);
     }
 
+    /** Adds a player's luck bonus that only counts in the spots of one family (the Magma rods, in lava). */
+    public void addFamilyLuckBonus(SpotFamily family, ToDoubleFunction<Player> bonus) {
+        familyLuckBonuses.computeIfAbsent(family, f -> new ArrayList<>()).add(bonus);
+    }
+
     /**
      * Multiplies the odds of a kind for the catches of a place ({@code 2} = twice as often, {@code 0} = never, {@code 1}
      * = no change). {@link Kind#FISH} takes or gives the difference, so its own factor is not used.
@@ -105,6 +111,14 @@ public final class FishingLoot {
     public double luck(Player player, Location bobber) {
         return luck(player)
                 + spotLuckBonuses.stream().mapToDouble(bonus -> bonus.applyAsDouble(bobber)).sum();
+    }
+
+    /** The luck of a catch in a spot of this family: {@link #luck(Player, Location)} plus the family's bonuses. */
+    public double luck(Player player, Location bobber, SpotFamily family) {
+        return luck(player, bobber)
+                + familyLuckBonuses.getOrDefault(family, List.of()).stream()
+                        .mapToDouble(bonus -> bonus.applyAsDouble(player))
+                        .sum();
     }
 
     /** The entries of a kind, whatever their families, in the order they were added. */
