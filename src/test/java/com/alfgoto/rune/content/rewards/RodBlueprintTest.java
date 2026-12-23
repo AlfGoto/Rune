@@ -100,6 +100,8 @@ class RodBlueprintTest {
     void oneCatchInAHundredIsARodBlueprintAndBetterRaritiesAreRarer() {
         List<String> ids = fished(0);
         assertEquals(1, 100.0 * ids.size() / ROLLS, 0.2);
+        Set<String> rods = rodRecipes().stream().map(CraftingRecipe::id).collect(Collectors.toSet());
+        assertTrue(rods.containsAll(ids), ids.toString());
         Map<Rarity, Integer> counts = new EnumMap<>(Rarity.class);
         ids.forEach(id -> counts.merge(blueprints.rarityOf(id), 1, Integer::sum));
         assertTrue(counts.get(Rarity.COMMON) > counts.get(Rarity.UNCOMMON), counts.toString());
@@ -116,19 +118,12 @@ class RodBlueprintTest {
         assertFalse(seen.contains("reed_rod"), seen.toString());
         assertFalse(seen.contains("kingfisher_rod"), seen.toString());
         assertTrue(seen.containsAll(Set.of("minnow_rod", "stormreel_rod")), seen.toString());
-    }
-
-    @Test
-    void withEveryRodBlueprintTheShareGoesToTheOtherLoot() {
-        rodRecipes().forEach(recipe -> unlock(recipe.id()));
+        // With every rod Blueprint, the share goes to the other loot: fished() would throw on an empty roll.
+        rodRecipes().stream()
+                .map(CraftingRecipe::id)
+                .filter(id -> !blueprints.isUnlocked(player.getUniqueId(), id))
+                .forEach(this::unlock);
         assertEquals(List.of(), fished(0));
-        // And every catch still gives something: fished() would throw on an empty roll.
-    }
-
-    @Test
-    void onlyRodsAreInThePool() {
-        Set<String> rods = rodRecipes().stream().map(CraftingRecipe::id).collect(Collectors.toSet());
-        assertTrue(rods.containsAll(fished(20)));
     }
 
     @Test
