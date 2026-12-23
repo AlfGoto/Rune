@@ -9,5 +9,10 @@ public enum FindSource {
     /** A leaf block a player broke, and leaves that decay (the Golden Sapling). */
     LEAVES,
     /** A mature crop a player harvested (the golden seeds). */
-    HARVEST
+    HARVEST,
+    /**
+     * A catch in a Fishing Spot (the Fishing Finds). The engine never rolls it: the fishing loot does, and the
+     * {@code chance} of the Find is its weight among the Finds of one catch.
+     */
+    CATCH
 }

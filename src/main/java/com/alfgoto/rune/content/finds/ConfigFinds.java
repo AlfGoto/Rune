@@ -11,6 +11,7 @@ import com.alfgoto.rune.text.Rarity;
 import java.util.EnumSet;
 import java.util.HashSet;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.Set;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
@@ -23,7 +24,8 @@ final class ConfigFinds {
 
     private ConfigFinds() {}
 
-    static void register(
+    /** The registered Find, or empty when its config is wrong: the item exists, but the Find never drops. */
+    static Optional<FindDef> register(
             RuneContext ctx,
             ItemRegistry items,
             FindRegistry finds,
@@ -37,7 +39,7 @@ final class ConfigFinds {
         if (section == null || !(section.get("chance") instanceof Number chance) || chance.doubleValue() < 0
                 || chance.doubleValue() > 1) {
             ctx.logger().severe("Config 'finds." + id + ".chance' must be a number from 0 to 1. This Find never drops.");
-            return;
+            return Optional.empty();
         }
         Set<Material> blocks = EnumSet.noneOf(Material.class);
         for (String name : section.getStringList("blocks")) {
@@ -60,7 +62,7 @@ final class ConfigFinds {
             ctx.logger().severe("Config 'finds." + id + ".source': unknown source '" + sourceName + "'.");
         }
         boolean thunderstorm = section.getBoolean("thunderstorm", false);
-        finds.register(new FindDef(
+        FindDef def = new FindDef(
                 id,
                 chance.doubleValue(),
                 blocks,
@@ -69,6 +71,8 @@ final class ConfigFinds {
                 section.getInt("min-y", Integer.MIN_VALUE),
                 section.getInt("max-y", Integer.MAX_VALUE),
                 source,
-                job));
+                job);
+        finds.register(def);
+        return Optional.of(def);
     }
 }

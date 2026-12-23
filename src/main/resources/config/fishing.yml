@@ -30,8 +30,7 @@ fishing:
     stagger-floor-seconds: 1
   # What a catch gives (docs/jobs/fishing.md, "Loot"). The items of each kind are in the code.
   loot:
-    # Chance of each kind of catch. A kind with nothing to give (Finds and rod Blueprints for now)
-    # leaves its share to the others.
+    # Chance of each kind of catch. A kind with nothing to give leaves its share to the others.
     kinds:
       fish: 70
       useful: 13
