@@ -80,13 +80,18 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 - **On a mount, the player's Runes take effect on the mount** (Alfred). There is no mount Rune.
   - Small decisions: Swiftness, Moon Jump, Auto-step, Soul Speed, Frost Walker and Feather Falling change the mount instead of the rider. Dash (double-tap) pushes the mount. Runes that need sneak (Charged Jump, Ground Slam) do nothing, because sneaking dismounts. Wall Climb, Double Jump, Take-off and Dive Bomb do nothing either.
   - The effect ends when the player gets off.
+  - How the six Runes act on a mount: `agility/mount-runes.md`.
+  - **Dash variants** (picked by Claude, not by Alfred: they played the prototype #954, said they like the Dash, but named no variant). Easy to change:
+    - Boat: several small pushes (`many`).
+    - Horse, camel, strider: one push with a small hop (`one`).
+  - Mount attributes (gravity, step height, speed): used as prototyped (also picked by Claude: Alfred did not comment on them).
 - No extra hunger cost, and no on/off switch: Runes can be swapped for free (small decisions).
 - Gliding wears the chestplate like a vanilla elytra (Unbreaking helps). A Broken chestplate stops gliding (small decision).
 - The wings only show while gliding; on the ground the chestplate keeps its look (small decision).
 - Every Rune has its own particles and sound (small decisions, picked when built).
 - **Double Jump: +1 jump per Rank, no Max Rank**, still Epic (Alfred). One press of Space in the air = one jump.
 - **Older Runes, now Agility Runes:** Swiftness, Double Jump (Alfred). Small decision: also Feather Falling, Soul Speed, Depth Strider, Swift Sneak and Frost Walker, so Agility Caches lean towards them.
-- To prototype first: Wall Climb, and Dash in a boat or on a mount (the player's game computes the movement, so they can feel jerky).
+- To prototype first: Wall Climb, and Dash in a boat or on a mount (the player's game computes the movement, so they can feel jerky). Dash in a boat or on a mount: see "Dash variants" above.
 
 ### Scaling (Alfred, 2026-12-22: funny and mostly without limits; starting values)
 Heights and distances are in blocks. 2 HP = 1 heart.

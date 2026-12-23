@@ -39,8 +39,12 @@ final class FrostWalkerListener implements Listener {
         if (level <= 0) {
             return;
         }
-        int radius = baseRadius + level;
-        Block center = to.getBlock().getRelative(0, -1, 0);
+        freezeAround(to, baseRadius + level);
+    }
+
+    /** Freezes the still water around {@code feet} (a player or a mount), {@code radius} blocks away at most. */
+    static void freezeAround(Location feet, int radius) {
+        Block center = feet.getBlock().getRelative(0, -1, 0);
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
                 // "+ 1" rounds the shape, like vanilla.

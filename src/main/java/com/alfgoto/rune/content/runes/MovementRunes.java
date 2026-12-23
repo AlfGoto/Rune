@@ -5,6 +5,7 @@ import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import org.bukkit.Material;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier.Operation;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 
 /**
@@ -51,9 +52,10 @@ final class MovementRunes {
         return Math.max(0, effects.total(player, id)) / 100;
     }
 
-    private static boolean onSoulBlock(Player player) {
+    /** Whether {@code mover} (a player or a mount) stands on a soul block. */
+    static boolean onSoulBlock(Entity mover) {
         // Like vanilla: the block just under the feet.
-        return isSoulBlock(player.getLocation().subtract(0, 0.5, 0).getBlock().getType());
+        return isSoulBlock(mover.getLocation().subtract(0, 0.5, 0).getBlock().getType());
     }
 
     static boolean isSoulBlock(Material type) {
