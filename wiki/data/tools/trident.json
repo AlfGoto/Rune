@@ -1,0 +1,30 @@
+{
+  "capacity": 10,
+  "category": "relic",
+  "durability": 1561,
+  "harvestTier": "diamond",
+  "id": "trident",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 300,
+    "counts": "logs cut",
+    "enabled": true,
+    "maxBonus": 7
+  },
+  "name": "Trident",
+  "rarity": "rare",
+  "runeSlots": 3,
+  "speed": 8,
+  "toolType": "trident",
+  "trait": {
+    "description": "Thrown, it always comes back",
+    "id": "trident",
+    "name": "Trident"
+  },
+  "unlock": {
+    "sources": [],
+    "type": "found"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": []
+}
