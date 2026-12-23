@@ -193,15 +193,12 @@ class RuneRewardTest {
 
     /** How often each Rune comes out of {@code n} rolls of the shipped Runes. */
     private Map<String, Integer> shipped(Rarity rarity, String job, int n) {
-        runes = shippedRunes;
-        RuneReward reward = new RuneReward(runes, config, rarity);
+        RuneReward reward = new RuneReward(shippedRunes, config, rarity);
         Map<String, Integer> count = new HashMap<>();
         Random random = new Random(7);
         for (int i = 0; i < n; i++) {
-            String text = reward.roll(new RollContext(id, Rarity.COMMON, job), random).describe().toString();
-            runes.obtainable().stream()
-                    .filter(rune -> text.contains("\"" + rune.item().translationKey() + "\""))
-                    .forEach(rune -> count.merge(rune.id(), 1, Integer::sum));
+            ItemStack stack = reward.roll(new RollContext(id, Rarity.COMMON, job), random).icon();
+            count.merge(shippedRunes.of(stack).orElseThrow().id(), 1, Integer::sum);
         }
         return count;
     }
@@ -224,8 +221,10 @@ class RuneRewardTest {
 
     @Test
     void aJobWithNoLegendaryStillGivesOne() {
-        for (String rune : shipped(Rarity.LEGENDARY, "fishing", 50).keySet()) {
-            assertEquals(Rarity.LEGENDARY, runes.get(rune).rarity(), rune);
+        var legendary = shipped(Rarity.LEGENDARY, "fishing", 50);
+        assertFalse(legendary.isEmpty());
+        for (String rune : legendary.keySet()) {
+            assertEquals(Rarity.LEGENDARY, shippedRunes.get(rune).rarity(), rune);
         }
     }
 
