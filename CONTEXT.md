@@ -125,6 +125,8 @@ _Avoid_: Bleed
 
 **Dash** (FR: Ruée) — An Agility Player Rune: a burst of speed on foot (double-tap a direction), a rocket boost while gliding, a turbo in a boat. Several sources make one longer Dash, never a second one. Tree Dash, Ore Dash and Dig Dash are different Runes (Tool Runes that go to a block).
 
+**Steered Mount** (FR: Monture dirigée) — The mount a player controls: they are its first rider, and it is saddled or harnessed (a pig or strider also needs its stick in hand). It earns Agility XP, and the rider's movement Runes act on it. A boat or a minecart is not one, and a passenger steers nothing.
+
 **Elytra** (Rune) — A Legendary chestplate Rune: the chestplate becomes wings and keeps its armor. A vanilla elytra is still a normal item, with no Runes.
 _Avoid_: Rune Elytra (dropped gear line)
 

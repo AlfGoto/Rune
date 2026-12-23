@@ -16,7 +16,8 @@ import org.bukkit.entity.Player;
 /**
  * What Auto-step does (docs/jobs/agility.md): while not sneaking, the step height of the player is at least the
  * Rune value, in blocks. It never adds up with another source: the highest step counts
- * ({@link AttributeLayers#raiseTo}). Run a few times a second from a Heartbeat.
+ * ({@link AttributeLayers#raiseTo}). A rider gets none (their mount does: {@link MountRunes}). Run a few times a second
+ * from a Heartbeat.
  *
  * <p>A step higher than a vanilla one gets the {@code auto_step} particles and sound: the player was on the ground
  * on two beats in a row, and higher on the second one.
@@ -57,7 +58,7 @@ final class AutoStep {
 
     /** Sets the layer of {@code player} and returns the Rune's step height (0 = off). */
     double apply(Player player, boolean sneaking) {
-        double height = sneaking ? 0 : highest(player);
+        double height = sneaking || player.isInsideVehicle() ? 0 : highest(effects.sources(player));
         if (height > 0) {
             layers.raiseTo(player, Attribute.STEP_HEIGHT, ID, height);
         } else {
@@ -84,8 +85,8 @@ final class AutoStep {
     }
 
     /** Several sources don't add up: the highest one. */
-    private double highest(Player player) {
-        return effects.sources(player).stream()
+    static double highest(List<Stacking.Source> sources) {
+        return sources.stream()
                 .filter(source -> source.effectId().equals(ID))
                 .mapToDouble(Stacking.Source::value)
                 .max()
