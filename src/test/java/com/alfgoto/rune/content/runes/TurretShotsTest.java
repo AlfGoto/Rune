@@ -245,6 +245,30 @@ class TurretShotsTest {
     }
 
     @Test
+    void aBowLikeTurretShotNeverPlaysTheSwordSlash() {
+        zombie(8, 0);
+
+        assertTrue(fire(copy("test_bow")));
+        assertEquals(List.of(TurretShots.ARROW_LOOK), seen.effects);
+
+        seen.effects.clear();
+        assertTrue(fire(copy("test_crossbow", rune("laser", 1))));
+        assertTrue(fire(copy("adept_wand")));
+
+        assertEquals(List.of("laser", "wand_laser_uncommon"), seen.effects);
+    }
+
+    @Test
+    void aSwordTurretHitStillPlaysTheSlash() {
+        zombie(3, 0);
+
+        assertTrue(TurretModule.swing(
+                plugin.context().get(WeaponCopies.class), owner, spot, copy("test_sword"), 4));
+
+        assertTrue(seen.effects.contains(TurretModule.ID));
+    }
+
+    @Test
     void aSwordTurretHasNoShot() {
         assertNull(TurretModule.planOf(plugin.context().config(), items, copy("test_sword")));
     }

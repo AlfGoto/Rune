@@ -18,9 +18,13 @@ import org.bukkit.util.Vector;
 /**
  * One action of a bow-like turret (bow, crossbow, wand): it picks random hostile mobs in reach that it can shoot, one
  * per projectile (1 + Multishot's extra), never the same mob twice, and shoots each with an arrow or a beam
- * ({@link CopyShotPlan}). Arrows bend with Homing. Beams never push.
+ * ({@link CopyShotPlan}). Arrows bend with Homing. Beams never push. It never plays the sword turret's slash: arrows
+ * have their own look ({@link #ARROW_LOOK}, at the muzzle) and a beam only has the beam's look.
  */
 final class TurretShots {
+
+    /** The effect id of one volley of turret arrows. */
+    static final String ARROW_LOOK = "turret_shot";
 
     /** How high above its spot the turret shoots from. */
     private static final double MUZZLE_HEIGHT = 1.2;
@@ -56,15 +60,10 @@ final class TurretShots {
             return false;
         }
         List<LivingEntity> chosen = TurretModule.pickDifferent(candidates, 1 + plan.extra());
-        EffectUsedEvent.fire(
-                owner,
-                TurretModule.ID,
-                spot,
-                chosen.stream().map(mob -> mob.getLocation().getBlock()).toList(),
-                1);
         if (plan.beam()) {
             chosen.forEach(target -> beam(owner, muzzle, target, copy, plan));
         } else {
+            EffectUsedEvent.fire(owner, ARROW_LOOK, muzzle, List.of(), 0);
             List<AbstractArrow> arrows = new ArrayList<>();
             chosen.forEach(target -> arrows.add(copies.shoot(copy, owner, muzzle, target, shots, arrowSpeed)));
             homing.track(owner, arrows, copy.sources());

@@ -305,21 +305,26 @@ public final class TurretModule implements RuneModule {
         WeaponCopy.Step step = WeaponCopy.advance(turret.charge, perSecond);
         turret.charge = step.charge();
         for (int i = 0; i < step.actions(); i++) {
-            if (turret.plan != null) {
-                if (!shooter.fire(player, turret.spot, turret.copy, turret.plan)) {
-                    turret.charge = 1; // stays ready until a mob comes
-                    break;
-                }
-                continue;
-            }
-            List<LivingEntity> targets = ZapTargets.hostilesNear(turret.spot, radius, Integer.MAX_VALUE);
-            if (targets.isEmpty()) {
+            boolean acted = turret.plan != null
+                    ? shooter.fire(player, turret.spot, turret.copy, turret.plan)
+                    : swing(copies, player, turret.spot, turret.copy, radius);
+            if (!acted) {
                 turret.charge = 1; // stays ready until a mob comes
                 break;
             }
-            EffectUsedEvent.fire(player, ID, turret.spot, targets.stream().map(t -> t.getLocation().getBlock()).toList(), radius);
-            targets.forEach(target -> copies.hitNoKnockback(turret.copy, player, target));
         }
+    }
+
+    /** One swing of a sword turret: the slash, and a hit on every hostile mob in reach. False when there is none. */
+    static boolean swing(WeaponCopies copies, Player owner, Location spot, WeaponCopy copy, double radius) {
+        List<LivingEntity> targets = ZapTargets.hostilesNear(spot, radius, Integer.MAX_VALUE);
+        if (targets.isEmpty()) {
+            return false;
+        }
+        EffectUsedEvent.fire(
+                owner, ID, spot, targets.stream().map(t -> t.getLocation().getBlock()).toList(), radius);
+        targets.forEach(target -> copies.hitNoKnockback(copy, owner, target));
+        return true;
     }
 
     /** Up to {@code shots} different mobs picked at random: never the same twice, fewer when fewer are there. */

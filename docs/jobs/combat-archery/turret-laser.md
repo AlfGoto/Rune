@@ -12,6 +12,7 @@ Alfred, 2026-12-23 (#1033). The Turret itself: `../combat-archery.md`, Q7 and Q4
 - Weapon Traits work on the beams (`CopyShotEvent`).
 - Beams hurt **hostile mobs only**, with no knockback.
 - Area (16 blocks), ring, duration and cooldown of the turret: unchanged.
+- **The sword slash is only for sword turrets.** Turret arrows have their own look (bow sound, a few sparks). Turret beams only have the beam's look. The puff when a turret is placed or removed is the same for all.
 
 ## Small decisions (can be tuned)
 
