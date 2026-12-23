@@ -104,6 +104,10 @@ function jobName(id: string) {
 function sourceText(s: Source) {
   const chance = `${s.chancePercent}%`;
   if (s.via === "fishing") {
+    // A rod Blueprint: no Job Level, and the chance is the one of all rod Blueprints together.
+    if (s.minJobLevel <= 1) {
+      return `Fished up in any Fishing Spot (${chance} of catches give a rod Blueprint)`;
+    }
     return `Fished up in any Fishing Spot (${chance} of catches), from ${jobName(s.job)} Level ${s.minJobLevel}`;
   }
   if (s.via === "quest") {

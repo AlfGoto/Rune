@@ -93,6 +93,7 @@ class CatchXpTest {
                 spots,
                 CATCHES,
                 stack -> Optional.ofNullable(rarity).map(each -> new RuneItem(itemId, each, Material.PAPER, itemId)),
+                stack -> Optional.empty(),
                 jobs,
                 progress,
                 new NamespacedKey("rune", "spot_family"));

@@ -1,0 +1,64 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 131,
+  "harvestTier": "stone",
+  "id": "reed_rod",
+  "job": "fishing",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 200,
+    "counts": "catches",
+    "enabled": true,
+    "maxBonus": 2
+  },
+  "name": "Reed Rod",
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "fishing_rod",
+        "type": "vanilla"
+      },
+      {
+        "count": 3,
+        "id": "sugar_cane",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "CCC",
+      " R "
+    ]
+  },
+  "runeSlots": 1,
+  "speed": 4,
+  "toolType": "fishing_rod",
+  "trait": {
+    "description": "Fish bite 20% faster",
+    "id": "reed_rod",
+    "name": "Reed rod"
+  },
+  "unlock": {
+    "blueprint": "reed_rod",
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "fishing",
+        "minJobLevel": 1,
+        "table": "fishing",
+        "via": "fishing"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "minnow_rod",
+      "name": "Minnow Rod"
+    }
+  ]
+}

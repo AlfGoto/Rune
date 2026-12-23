@@ -1,0 +1,14 @@
+{
+  "rune.item.reed_rod": "Reed Rod",
+  "rune.item.minnow_rod": "Minnow Rod",
+  "rune.item.kingfisher_rod": "Kingfisher Rod",
+  "rune.item.stormreel_rod": "Stormreel Rod",
+  "rune.blueprint.reed_rod": "Reed Rod",
+  "rune.blueprint.minnow_rod": "Minnow Rod",
+  "rune.blueprint.kingfisher_rod": "Kingfisher Rod",
+  "rune.blueprint.stormreel_rod": "Stormreel Rod",
+  "rune.trait.reed_rod": "Fish bite {speed}% faster",
+  "rune.trait.minnow_rod": "Fish bite {speed}% faster",
+  "rune.trait.kingfisher_rod": "Fish bite {speed}% faster",
+  "rune.trait.stormreel_rod": "Fish bite {speed}% faster"
+}

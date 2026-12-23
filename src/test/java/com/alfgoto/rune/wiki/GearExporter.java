@@ -329,6 +329,23 @@ public final class GearExporter implements WikiExporter {
             return array;
         }
 
+        /** Where a Blueprint comes from: structure chests and Quests. A rod Blueprint is fished up. */
+        private JsonArray blueprintSources(RuneItem item, List<StructureLootConfig.Entry> entries) {
+            JsonArray array = sources(entries);
+            boolean rod = item.toolSpec().map(spec -> spec.kind() == ToolKind.FISHING_ROD).orElse(false);
+            if (rod) {
+                JsonObject row = new JsonObject();
+                row.addProperty("table", "fishing");
+                row.addProperty("via", "fishing");
+                row.add("chancePercent", WikiJson.number(
+                        context.rune().plugin().getConfig().getDouble("fishing.loot.kinds.blueprints")));
+                row.addProperty("job", "fishing");
+                row.addProperty("minJobLevel", 1);
+                array.add(row);
+            }
+            return array;
+        }
+
         private List<StructureLootConfig.Entry> structureSources(String id, boolean blueprint) {
             return context.rune().config().structureLoot().entries().stream()
                     .filter(e -> e.blueprint() == blueprint && e.id().equals(id))
@@ -363,7 +380,7 @@ public final class GearExporter implements WikiExporter {
             } else if (recipe.blueprint()) {
                 json.addProperty("type", "blueprint");
                 json.addProperty("blueprint", recipe.id());
-                json.add("sources", sources(structureSources(recipe.id(), true)));
+                json.add("sources", blueprintSources(item, structureSources(recipe.id(), true)));
             } else {
                 json.addProperty("type", "job_level");
                 json.addProperty("job", recipe.job().id());

@@ -4,7 +4,9 @@ import com.alfgoto.rune.foundations.registry.Registry;
 import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.storage.PlayerStorage;
+import com.alfgoto.rune.text.Rarity;
 import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
@@ -56,6 +58,16 @@ public final class Blueprints {
 
     public Collection<Blueprint> all() {
         return blueprints.all();
+    }
+
+    /** The item the recipe of this Blueprint makes. */
+    public Optional<RuneItem> resultOf(String blueprintId) {
+        return book.find(blueprintId).flatMap(recipe -> items.find(recipe.result()));
+    }
+
+    /** A Blueprint has the Rarity of the item it unlocks. Legendary when that item is unknown. */
+    public Rarity rarityOf(String blueprintId) {
+        return resultOf(blueprintId).map(RuneItem::rarity).orElse(Rarity.LEGENDARY);
     }
 
     /** A new Blueprint item. */

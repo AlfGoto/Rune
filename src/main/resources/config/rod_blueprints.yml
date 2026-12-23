@@ -1,0 +1,11 @@
+# Rod Blueprints in the fishing loot (docs/jobs/fishing/rod-blueprints.md). How often a catch is a Blueprint at all:
+# fishing.loot.kinds.blueprints (fishing.yml).
+fishing:
+  loot:
+    # Chance of each rod Rarity, before luck. A Rarity with no Blueprint left to unlock leaves its share to the others.
+    blueprint-odds:
+      common: 60
+      uncommon: 27
+      rare: 10
+      epic: 2.5
+      legendary: 0.5

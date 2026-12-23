@@ -1,0 +1,76 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 250,
+  "harvestTier": "iron",
+  "id": "minnow_rod",
+  "job": "fishing",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 200,
+    "counts": "catches",
+    "enabled": true,
+    "maxBonus": 4
+  },
+  "name": "Minnow Rod",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "reed_rod",
+        "name": "Reed Rod",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "prismarine_shard",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "PPP",
+      "HR "
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 6,
+  "toolType": "fishing_rod",
+  "trait": {
+    "description": "Fish bite 30% faster",
+    "id": "minnow_rod",
+    "name": "Minnow rod"
+  },
+  "unlock": {
+    "blueprint": "minnow_rod",
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "fishing",
+        "minJobLevel": 1,
+        "table": "fishing",
+        "via": "fishing"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "reed_rod",
+      "name": "Reed Rod"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "kingfisher_rod",
+      "name": "Kingfisher Rod"
+    }
+  ]
+}

@@ -8,7 +8,6 @@ import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.jobs.Job;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobRegistry;
-import com.alfgoto.rune.text.Rarity;
 import com.alfgoto.rune.text.Text;
 import java.util.ArrayList;
 import java.util.List;
@@ -97,7 +96,7 @@ public final class StructureLoot {
                             "rune.reward.blueprint",
                             "Blueprint: %s",
                             Component.translatable(blueprint.translationKey(), blueprint.fallbackName()))
-                    .color(Rarity.LEGENDARY.color());
+                    .color(blueprints.rarityOf(blueprint.id()).color());
             return new Result(blueprints.create(blueprint), name);
         }
         RuneItem item = items.find(entry.id()).orElse(null);
