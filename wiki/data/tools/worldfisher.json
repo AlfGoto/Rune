@@ -1,0 +1,118 @@
+{
+  "capacity": 18,
+  "category": "craftable_legendary",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "worldfisher",
+  "job": "fishing",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 200,
+    "counts": "catches",
+    "enabled": true,
+    "maxBonus": 13
+  },
+  "name": "Worldfisher",
+  "rarity": "legendary",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "golden_hook",
+        "name": "Golden Hook",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "inferno_rod",
+        "name": "Inferno Rod",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "legendary_core",
+        "name": "Legendary Core",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "maelstrom_rod",
+        "name": "Maelstrom Rod",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "moonlit_rod",
+        "name": "Moonlit Rod",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "stormreel_rod",
+        "name": "Stormreel Rod",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "beacon",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "heart_of_the_sea",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "netherite_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "NHE",
+      "SLB",
+      "OCM"
+    ]
+  },
+  "runeSlots": 5,
+  "speed": 12,
+  "toolType": "fishing_rod",
+  "trait": {
+    "description": "Lava too. Bite +60%, luck +100%, extra 140%",
+    "id": "worldfisher",
+    "name": "Worldfisher"
+  },
+  "unlock": {
+    "blueprint": "worldfisher",
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "fishing",
+        "minJobLevel": 1,
+        "table": "fishing",
+        "via": "fishing"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "inferno_rod",
+      "name": "Inferno Rod"
+    },
+    {
+      "id": "maelstrom_rod",
+      "name": "Maelstrom Rod"
+    },
+    {
+      "id": "moonlit_rod",
+      "name": "Moonlit Rod"
+    },
+    {
+      "id": "stormreel_rod",
+      "name": "Stormreel Rod"
+    }
+  ],
+  "upgradesInto": []
+}

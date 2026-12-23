@@ -74,5 +74,10 @@
       "name": "Firebrand Rod"
     }
   ],
-  "upgradesInto": []
+  "upgradesInto": [
+    {
+      "id": "worldfisher",
+      "name": "Worldfisher"
+    }
+  ]
 }
