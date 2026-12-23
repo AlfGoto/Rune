@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
@@ -8,6 +9,8 @@ import com.alfgoto.rune.gameplay.effects.EffectTriggers;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.effects.RankValues;
+import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
@@ -16,7 +19,9 @@ import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.weapons.AreaRing;
 import com.alfgoto.rune.gameplay.weapons.BladeOrbits;
-import com.alfgoto.rune.gameplay.weapons.Multishot;
+import com.alfgoto.rune.gameplay.weapons.HomingListener;
+import com.alfgoto.rune.gameplay.weapons.HomingModule;
+import com.alfgoto.rune.gameplay.weapons.LaserShot;
 import com.alfgoto.rune.gameplay.weapons.ShotWeapon;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopy;
@@ -34,7 +39,6 @@ import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
-import org.bukkit.Material;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.LivingEntity;
@@ -53,8 +57,9 @@ import org.jspecify.annotations.Nullable;
 
 /**
  * Turret (docs/jobs/combat-archery.md, Q7/Q8/Q30/Q44/Q45): Rare Active Rune, Max Rank 5. A <b>sword-like</b> turret
- * hits every mob in {@code radius}; a <b>bow</b> or crossbow turret (sneak + right-click) shoots a random hostile mob
- * in {@code bow-radius} at the bow's Attack Speed, and Multishot makes it shoot several <b>different</b> mobs. The
+ * hits every mob in {@code radius}; a <b>bow-like</b> turret (bow, crossbow, wand; sneak + right-click) shoots a
+ * random hostile mob in {@code bow-radius} with arrows or beams ({@link TurretShots}, {@link CopyShotPlan}), and
+ * Multishot makes it shoot several <b>different</b> mobs. The
  * click places a copy of the sword on the block the player looks at
  * (not the top of a block: at their feet). The sword stays in the hand. Every tick of its own Attack Speed clock (times
  * {@code attack-speed-multiplier}) the copy hits <b>every</b> hostile mob within {@code radius} blocks, with the
@@ -79,9 +84,9 @@ public final class TurretModule implements RuneModule {
     private double radius;
     private double bowRadius;
     private double bowAttackSpeedMultiplier = 1;
-    private double arrowSpeed = 3;
     private int bowRingParticles;
-    private @Nullable ShotWeapon shots;
+    private @Nullable TurretShots shooter;
+    private @Nullable ItemRegistry items;
     private double recharge;
     private double placeRange;
     private double attackSpeedMultiplier = 1;
@@ -93,16 +98,18 @@ public final class TurretModule implements RuneModule {
     private static final class Running {
         final ItemDisplay display;
         final Location spot;
-        final boolean bow;
+        /** How a bow-like turret shoots; null for a sword turret. */
+        final @Nullable CopyShotPlan plan;
         final WeaponCopy copy;
         final BukkitTask task;
         double charge = 1;
         int draws;
 
-        Running(ItemDisplay display, Location spot, boolean bow, WeaponCopy copy, BukkitTask task) {
+        Running(
+                ItemDisplay display, Location spot, @Nullable CopyShotPlan plan, WeaponCopy copy, BukkitTask task) {
             this.display = display;
             this.spot = spot;
-            this.bow = bow;
+            this.plan = plan;
             this.copy = copy;
             this.task = task;
         }
@@ -115,6 +122,8 @@ public final class TurretModule implements RuneModule {
                 EffectsModule.class,
                 HeartbeatModule.class,
                 WeaponsModule.class,
+                ItemsModule.class,
+                HomingModule.class,
                 BladeOrbitModule.class);
     }
 
@@ -150,7 +159,14 @@ public final class TurretModule implements RuneModule {
         this.placeRange = rangeConfig.getAsDouble();
         this.bowRadius = config.runeNumber(ID, "bow-radius").getAsDouble();
         this.bowAttackSpeedMultiplier = config.runeNumber(ID, "bow-attack-speed-multiplier").getAsDouble();
-        this.arrowSpeed = config.runeNumber(ID, "arrow-speed").getAsDouble();
+        this.items = ctx.get(ItemRegistry.class);
+        this.shooter = new TurretShots(
+                ctx.get(WeaponCopies.class),
+                ctx.get(ShotWeapon.class),
+                ctx.get(LaserShot.class),
+                ctx.get(HomingListener.class),
+                bowRadius,
+                config.runeNumber(ID, "arrow-speed").getAsDouble());
         this.bowRingParticles = (int) config.runeNumber(ID, "bow-ring-particles").getAsDouble();
         this.attackSpeedMultiplier = config.runeNumber(ID, "attack-speed-multiplier").orElse(1);
         this.ringParticles = (int) config.runeNumber(ID, "ring-particles").orElse(0);
@@ -179,13 +195,13 @@ public final class TurretModule implements RuneModule {
 
     private void drawRing(Player player) {
         Running turret = running.get(player.getUniqueId());
-        int particles = turret == null ? 0 : turret.bow ? bowRingParticles : ringParticles;
+        int particles = turret == null ? 0 : turret.plan != null ? bowRingParticles : ringParticles;
         if (turret == null || particles <= 0 || !turret.display.isValid()) {
             return;
         }
         // The ring turns a little each draw so the few particles light the whole edge over time.
         double rotation = turret.draws++ * Math.PI / particles;
-        AreaRing.draw(turret.spot, turret.bow ? bowRadius : radius, particles, rotation, ringColor);
+        AreaRing.draw(turret.spot, turret.plan != null ? bowRadius : radius, particles, rotation, ringColor);
     }
 
     @Override
@@ -207,28 +223,37 @@ public final class TurretModule implements RuneModule {
     private Effect<RuneClickEvent> effect(RuneContext ctx) {
         this.cooldowns = ctx.get(CooldownService.class);
         this.copies = ctx.get(WeaponCopies.class);
-        this.shots = ctx.get(ShotWeapon.class);
         return Effect.builder(ID, EffectTriggers.CLICK).does(click -> {
             Player player = click.player();
             if (running.containsKey(player.getUniqueId())) {
                 end(player); // the second use removes it
                 return;
             }
-            copies.copyOf(player, click.event().item()).filter(TurretModule::canTurret).ifPresent(copy -> {
+            copies.copyOf(player, click.event().item()).ifPresent(copy -> {
+                CopyShotPlan plan = planOf(ctx.config(), items, copy);
+                if (!copy.swordLike() && plan == null) {
+                    return;
+                }
                 int rank = click.rank();
                 double seconds = ctx.config().runeNumber(ID, "seconds-" + Math.min(MAX_RANK, rank)).orElse(0);
-                start(player, copy, seconds);
+                start(player, copy, plan, seconds);
             });
         });
     }
 
-    /** A sword-like weapon hits; a bow or crossbow shoots. A wand (bow-like, no arrows) does nothing. */
-    static boolean canTurret(WeaponCopy copy) {
-        Material type = copy.weapon().getType();
-        return copy.swordLike() || type == Material.BOW || type == Material.CROSSBOW;
+    /**
+     * How a bow-like copy (bow, crossbow, wand) shoots; null for anything else. A turret takes a weapon that is
+     * sword-like (it hits) or has a plan (it shoots).
+     */
+    static @Nullable CopyShotPlan planOf(RuneConfig config, ItemRegistry items, WeaponCopy copy) {
+        return items.of(copy.weapon())
+                .flatMap(item -> items.toolStats(item)
+                        .filter(stats -> stats.kind().isBowLike())
+                        .map(stats -> CopyShotPlan.of(config, item, stats.kind(), copy)))
+                .orElse(null);
     }
 
-    private void start(Player player, WeaponCopy copy, double seconds) {
+    private void start(Player player, WeaponCopy copy, @Nullable CopyShotPlan plan, double seconds) {
         Location spot = spotFor(player);
         ItemDisplay display = spot.getWorld().spawn(spot, ItemDisplay.class, shown -> {
             shown.setPersistent(false);
@@ -243,7 +268,7 @@ public final class TurretModule implements RuneModule {
         });
         BukkitTask task = Bukkit.getScheduler()
                 .runTaskLater(context.plugin(), () -> end(player), Math.max(1, Math.round(seconds * 20)));
-        running.put(player.getUniqueId(), new Running(display, spot, !copy.swordLike(), copy, task));
+        running.put(player.getUniqueId(), new Running(display, spot, plan, copy, task));
         EffectUsedEvent.fire(player, ID, spot, List.of(), copy.swordLike() ? radius : bowRadius);
     }
 
@@ -273,12 +298,15 @@ public final class TurretModule implements RuneModule {
         }
         // Blade Orbit on the sword (Q45): the turret has its own orbiting swords (same Rank, own hit limit).
         orbits.update(orbitKey(player), player, turret.copy, BladeOrbits.countOf(turret.copy), turret.spot);
-        double multiplier = turret.bow ? bowAttackSpeedMultiplier : attackSpeedMultiplier;
-        WeaponCopy.Step step = WeaponCopy.advance(turret.charge, turret.copy.perSecond(multiplier));
+        // A bow-like turret keeps the clock of its shot: a Laser bow waits the laser cooldown, not the draw.
+        double perSecond = turret.plan != null
+                ? turret.plan.perSecond() * Math.max(0, bowAttackSpeedMultiplier)
+                : turret.copy.perSecond(attackSpeedMultiplier);
+        WeaponCopy.Step step = WeaponCopy.advance(turret.charge, perSecond);
         turret.charge = step.charge();
         for (int i = 0; i < step.actions(); i++) {
-            if (turret.bow) {
-                if (!shoot(player, turret)) {
+            if (turret.plan != null) {
+                if (!shooter.fire(player, turret.spot, turret.copy, turret.plan)) {
                     turret.charge = 1; // stays ready until a mob comes
                     break;
                 }
@@ -292,23 +320,6 @@ public final class TurretModule implements RuneModule {
             EffectUsedEvent.fire(player, ID, turret.spot, targets.stream().map(t -> t.getLocation().getBlock()).toList(), radius);
             targets.forEach(target -> copies.hitNoKnockback(turret.copy, player, target));
         }
-    }
-
-    /**
-     * One bow action: picks random hostile mobs in reach that the bow can see, one per shot (1 + Multishot's extra),
-     * never the same mob twice in one action, and shoots each. False when no mob is in sight.
-     */
-    private boolean shoot(Player player, Running turret) {
-        Location muzzle = turret.spot.clone().add(0, 1.2, 0);
-        List<LivingEntity> candidates = new ArrayList<>(ZapTargets.hostilesNear(turret.spot, bowRadius, Integer.MAX_VALUE));
-        candidates.removeIf(mob -> !mob.hasLineOfSight(muzzle));
-        if (candidates.isEmpty()) {
-            return false;
-        }
-        List<LivingEntity> chosen = pickDifferent(candidates, 1 + Multishot.extra(turret.copy.sources()));
-        EffectUsedEvent.fire(player, ID, turret.spot, chosen.stream().map(t -> t.getLocation().getBlock()).toList(), 1);
-        chosen.forEach(target -> copies.shoot(turret.copy, player, muzzle, target, shots, arrowSpeed));
-        return true;
     }
 
     /** Up to {@code shots} different mobs picked at random: never the same twice, fewer when fewer are there. */

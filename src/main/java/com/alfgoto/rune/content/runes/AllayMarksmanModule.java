@@ -1,7 +1,5 @@
 package com.alfgoto.rune.content.runes;
 
-import com.alfgoto.rune.content.items.RareArcheryWeaponsModule;
-import com.alfgoto.rune.content.items.WandsModule;
 import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
@@ -9,11 +7,9 @@ import com.alfgoto.rune.gameplay.allay.AllayModule;
 import com.alfgoto.rune.gameplay.allay.AllayService;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
-import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.items.RuneItem;
-import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
@@ -21,7 +17,6 @@ import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RuneLook;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
-import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
 import com.alfgoto.rune.gameplay.weapons.HomingListener;
 import com.alfgoto.rune.gameplay.weapons.HomingModule;
 import com.alfgoto.rune.gameplay.weapons.LaserShot;
@@ -75,12 +70,6 @@ public final class AllayMarksmanModule implements RuneModule {
     private static final int RETRY_TICKS = 5;
 
     private final Map<UUID, Clock> clocks = new HashMap<>();
-
-    /**
-     * How a copy shoots: beams or arrows, the beam's look and range, shots (reloads) per second, Multishot's extra
-     * projectiles and the bolts of one reload (Repeater, else 1).
-     */
-    record Shot(boolean beam, String look, double range, double perSecond, int extra, int bolts) {}
 
     /** The copy's own draw: full = ready. A Repeater then gives its bolts one by one before it reloads. */
     static final class Clock {
@@ -200,7 +189,7 @@ public final class AllayMarksmanModule implements RuneModule {
             if (item.isEmpty() || !body.getWorld().equals(player.getWorld())) {
                 return;
             }
-            Shot shot = shotOf(config, item.get(), items.toolStats(item.get()).orElseThrow().kind(), copy);
+            CopyShotPlan shot = CopyShotPlan.of(config, item.get(), items.toolStats(item.get()).orElseThrow().kind(), copy);
             Clock clock = clocks.computeIfAbsent(player.getUniqueId(), id -> new Clock());
             if (!clock.tick(shot.perSecond())) {
                 return;
@@ -208,8 +197,7 @@ public final class AllayMarksmanModule implements RuneModule {
             Location muzzle = body.getEyeLocation();
             Optional<LivingEntity> target = ZapTargets.hostilesNear(player.getLocation(), range, Integer.MAX_VALUE)
                     .stream()
-                    .filter(mob -> !shot.beam() || centre(mob).distance(muzzle.toVector()) <= shot.range())
-                    .filter(mob -> mob.hasLineOfSight(muzzle))
+                    .filter(mob -> shot.reaches(muzzle, mob))
                     .findFirst();
             if (target.isEmpty()) {
                 clock.hold();
@@ -224,7 +212,7 @@ public final class AllayMarksmanModule implements RuneModule {
             clock.fired(shot.bolts(), boltGap);
         }
 
-        private void arrows(Player player, Location muzzle, LivingEntity target, WeaponCopy copy, Shot shot) {
+        private void arrows(Player player, Location muzzle, LivingEntity target, WeaponCopy copy, CopyShotPlan shot) {
             Vector aim = aim(muzzle.toVector(), centre(target), arrowSpeed);
             double step = config.runeNumber(Multishot.EFFECT, "spread-degrees").orElseThrow();
             List<AbstractArrow> arrows = new ArrayList<>();
@@ -240,7 +228,7 @@ public final class AllayMarksmanModule implements RuneModule {
             EffectUsedEvent.fire(player, ID, muzzle, List.of(), 0);
         }
 
-        private void beams(Player player, Location muzzle, LivingEntity target, WeaponCopy copy, Shot shot) {
+        private void beams(Player player, Location muzzle, LivingEntity target, WeaponCopy copy, CopyShotPlan shot) {
             Vector direction = centre(target).subtract(muzzle.toVector());
             Location from = muzzle.clone();
             if (direction.lengthSquared() > 1e-6) {
@@ -267,29 +255,6 @@ public final class AllayMarksmanModule implements RuneModule {
         public void onQuit(PlayerQuitEvent event) {
             clocks.remove(event.getPlayer().getUniqueId());
         }
-    }
-
-    /**
-     * How {@code copy} shoots, like its weapon does in the player's hand. A wand: one beam of its own range (the Laser
-     * Rune and Multishot do nothing on it). A bow or crossbow with the Laser Rune: beams of that Rank's range, ready
-     * again after the laser cooldown. Else arrows, one draw per action of its Attack Speed.
-     */
-    static Shot shotOf(RuneConfig config, RuneItem item, ToolKind kind, WeaponCopy copy) {
-        List<Stacking.Source> sources = copy.sources();
-        if (kind == ToolKind.WAND) {
-            double reach = Stacking.total(WandsModule.RANGE_EFFECT, sources);
-            return new Shot(true, WandsModule.lookId(item.rarity()), reach, copy.perSecond(), 0, 1);
-        }
-        int extra = Multishot.extra(sources);
-        int rank = (int) Stacking.total(LaserRuneModule.ID, sources);
-        if (rank > 0) {
-            double seconds = LaserShot.cooldownSeconds(
-                    config.runeNumber(LaserRuneModule.ID, "cooldown-seconds").orElse(1),
-                    Stacking.total(AttackSpeed.EFFECT, sources));
-            return new Shot(true, LaserRuneModule.ID, LaserRuneModule.range(config, rank), 1 / seconds, extra, 1);
-        }
-        int bolts = (int) Math.max(1, Stacking.total(RareArcheryWeaponsModule.BOLTS_EFFECT, sources));
-        return new Shot(false, "", 0, copy.perSecond(), extra, bolts);
     }
 
     private static Vector centre(LivingEntity mob) {

@@ -45,13 +45,13 @@ class AllayMarksmanTest {
     }
 
     /** The shot of a copy of the weapon {@code id}, with extra effect sources (Runes). */
-    private AllayMarksmanModule.Shot shot(String id, Stacking.Source... extra) {
+    private CopyShotPlan shot(String id, Stacking.Source... extra) {
         var item = items.get(id);
         var stack = items.create(item, 1);
         List<Stacking.Source> sources = new ArrayList<>(loadout.sources(stack));
         sources.addAll(List.of(extra));
         WeaponCopy copy = copies.copyOf(stack, sources).orElseThrow();
-        return AllayMarksmanModule.shotOf(config, item, items.toolStats(item).orElseThrow().kind(), copy);
+        return CopyShotPlan.of(config, item, items.toolStats(item).orElseThrow().kind(), copy);
     }
 
     private static Stacking.Source rune(String effect, double value) {
@@ -59,7 +59,7 @@ class AllayMarksmanTest {
     }
 
     /** Shots in {@code ticks} ticks when a mob is always there. */
-    private static int shots(AllayMarksmanModule.Shot shot, int ticks) {
+    private static int shots(CopyShotPlan shot, int ticks) {
         var clock = new AllayMarksmanModule.Clock();
         int fired = 0;
         for (int tick = 0; tick < ticks; tick++) {
