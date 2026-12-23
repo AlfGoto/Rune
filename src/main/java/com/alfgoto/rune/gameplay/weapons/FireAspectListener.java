@@ -9,7 +9,6 @@ import org.bukkit.entity.Allay;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.Trident;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -19,7 +18,7 @@ import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Fire Aspect on a hit (melee, arrow, bolt, rocket, laser, weapon copy): the mob burns ({@link Burning}). A weapon
+ * Fire Aspect on a hit (melee, arrow, bolt, rocket, thrown trident, laser, weapon copy): the mob burns ({@link Burning}). A weapon
  * copy uses its own effects; a shot uses the weapon that shot it, even if the player switched items while it flew.
  */
 public final class FireAspectListener implements Listener {
@@ -43,8 +42,7 @@ public final class FireAspectListener implements Listener {
     public void onHit(EntityDamageByEntityEvent event) {
         if (!(event.getEntity() instanceof Mob mob)
                 || mob instanceof Allay
-                || IgnoredMobs.isIgnored(mob)
-                || event.getDamager() instanceof Trident) {
+                || IgnoredMobs.isIgnored(mob)) {
             return;
         }
         Player player = WitherListener.attacker(event, shots);

@@ -26,7 +26,8 @@ import org.bukkit.inventory.EquipmentSlot;
  *   <li>sword-like (sword, dagger, axe): the vanilla attack speed attribute of the item itself
  *       ({@link WeaponAttributes}). Nothing is added on the player, or it would count twice;
  *   <li>bow and crossbow: (here) while the player draws or reloads, the use timer runs {@code multiplier} times as fast, so
- *       the full draw and the reload come sooner (bonus) or later (a negative total, like the Longbow).
+ *       the full draw and the reload come sooner (bonus) or later (a negative total, like the Longbow);
+ *   <li>trident: the attribute for its hits, and the charge of its throw like a bow's draw.
  * </ul>
  *
  * Other features that act on their own clock (Turret, Allay, Laser cooldown) read
@@ -65,13 +66,14 @@ public final class AttackSpeed implements Listener {
         return new double[] {whole, total - whole};
     }
 
-    /** One beat (every tick): speeds up or slows down the draw or reload of the bow-like weapon in the main hand. */
+    /** One beat (every tick): speeds up or slows down the draw, reload or throw charge of the weapon in the main hand. */
     public void tick(Player player, ActiveEffects effects) {
         Optional<ToolKind> kind = items.of(player.getInventory().getItemInMainHand())
                 .flatMap(items::toolStats)
                 .map(ToolStats::kind);
-        boolean bowLike = kind.filter(ToolKind::isBowLike).isPresent();
-        double percent = bowLike ? Stacking.total(EFFECT, effects.tool(player)) : 0;
+        // A trident's throw is charged like a bow is drawn.
+        boolean charged = kind.filter(k -> k.isBowLike() || k == ToolKind.TRIDENT).isPresent();
+        double percent = charged ? Stacking.total(EFFECT, effects.tool(player)) : 0;
         if (percent != 0 && player.isHandRaised() && player.getActiveItemHand() == EquipmentSlot.HAND) {
             changeUseSpeed(player, multiplier(percent));
         } else {

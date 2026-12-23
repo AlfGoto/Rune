@@ -203,6 +203,9 @@ public final class WeaponCopies {
 
     private static boolean isSwordLike(ToolStats stats) {
         ToolKind kind = stats.kind();
-        return kind == ToolKind.SWORD || kind == ToolKind.DAGGER || kind == ToolKind.AXE;
+        return kind == ToolKind.SWORD
+                || kind == ToolKind.DAGGER
+                || kind == ToolKind.AXE
+                || kind == ToolKind.TRIDENT;
     }
 }

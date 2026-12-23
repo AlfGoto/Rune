@@ -6,7 +6,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
 
 | Family | Weapons | Job |
 |---|---|---|
-| Sword-like | sword, dagger (×2 Attack Speed, 45% damage, faster move speed while held), axe (the Woodcutting axes: slower, more damage) | Combat |
+| Sword-like | sword, dagger (×2 Attack Speed, 45% damage, faster move speed while held), axe (the Woodcutting axes: slower, more damage), trident (thrown too: `combat-archery/trident.md`) | Combat |
 | Bow-like | bow, crossbow, wand (laser by default) | Archery |
 
 - **A Rune that fits one weapon of a family fits all of them.** Damage, Attack Speed, Wither, Fire Aspect and Turret fit both families. Smite and Bane of Arthropods are sword-like only (for now). Multishot is bow-like; it also fits what Boomerang fits (pickaxe, axe, shovel, sword-like), where it only works with Boomerang.
@@ -285,7 +285,7 @@ Drawn by `tools/texture-gen/v3/weapons.py` (weapons) and `runes.py` (Rune logos)
 - **Danger Level bonus: XP × (1 + 5% per Danger Level), no cap.**
 - Anti-farm: mobs from spawners and repeated kills in a small area give less. Mastery, Quests and Rune Caches follow the XP (Cache chance = XP × 0.05%).
 - **Built (kill XP):** Combat and Archery are registered (`content.jobs.CombatJobsModule`, Account Rate 1.0), so the Codex Jobs page shows them as playable. `gameplay.combat.KillXpListener` gives the XP on `EntityDeathEvent`. All numbers: `config/combat.yml` (`combat.kill-xp`).
-  - **Job:** the last hit decides. Hit by the player with a sword-like item (Rune sword, dagger, axe, or the vanilla wooden sword) → Combat. Hit by an arrow the player shot → Archery. Fists, tridents and other hits give nothing. Creative gives nothing.
+  - **Job:** the last hit decides. Hit by the player with a sword-like item (Rune sword, dagger, axe, or the vanilla wooden sword) → Combat. Hit by an arrow the player shot → Archery. A thrown Rune trident → Combat. Fists, vanilla tridents and other hits give nothing. Creative gives nothing.
   - **XP:** base XP of the mob type × (1 + 0.05 × Danger Level at the mob) × spawner × repeat. A mob type not in the config gives 0. Small slimes and magma cubes (size under 3) give 0 (their splits would be a farm).
   - **Spawner (small decision):** a mob from a spawner or a Trial Spawner gives **25%**. It is tagged on the mob when it spawns.
   - **Repeat (small decision):** per player, kills within **8 blocks** in the last **60 s**. The first **4** are full, then each kill loses **15%**, down to **10%** (`RepeatGuard`, memory only).

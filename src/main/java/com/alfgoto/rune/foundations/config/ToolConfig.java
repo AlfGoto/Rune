@@ -42,7 +42,10 @@ public record ToolConfig(
         double bowAttackSpeed,
         double crossbowAttackSpeed,
         List<Double> wandDamageByRarity,
-        List<Double> wandAttackSpeedByRarity) {
+        List<Double> wandAttackSpeedByRarity,
+        double tridentDamage,
+        double tridentThrowDamage,
+        double tridentAttackSpeed) {
 
     public static final String SPEED_BY_TIER = "tools.speed-by-tier";
     public static final String EPIC_SPEED = "tools.epic-speed";
@@ -77,6 +80,10 @@ public record ToolConfig(
     public static final String CROSSBOW_ATTACK_SPEED = "tools.crossbow-attack-speed";
     public static final String WAND_DAMAGE_BY_RARITY = "tools.wand-damage-by-rarity";
     public static final String WAND_ATTACK_SPEED_BY_RARITY = "tools.wand-attack-speed-by-rarity";
+
+    public static final String TRIDENT_DAMAGE = "tools.trident-damage";
+    public static final String TRIDENT_THROW_DAMAGE = "tools.trident-throw-damage";
+    public static final String TRIDENT_ATTACK_SPEED = "tools.trident-attack-speed";
 
     /** One crossbow value per Rarity from Uncommon to Epic. */
     static final int CROSSBOW_RARITY_COUNT = 3;
@@ -139,7 +146,10 @@ public record ToolConfig(
                 readNumber(section, logger, BOW_ATTACK_SPEED),
                 readNumber(section, logger, CROSSBOW_ATTACK_SPEED),
                 readNumbers(section, logger, WAND_DAMAGE_BY_RARITY, RARITY_COUNT, false),
-                readNumbers(section, logger, WAND_ATTACK_SPEED_BY_RARITY, RARITY_COUNT, false));
+                readNumbers(section, logger, WAND_ATTACK_SPEED_BY_RARITY, RARITY_COUNT, false),
+                readNumber(section, logger, TRIDENT_DAMAGE),
+                readNumber(section, logger, TRIDENT_THROW_DAMAGE),
+                readNumber(section, logger, TRIDENT_ATTACK_SPEED));
     }
 
     private static double readNumber(ConfigurationSection s, Logger log, String path) {

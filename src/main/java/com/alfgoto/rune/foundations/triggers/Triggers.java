@@ -138,8 +138,9 @@ public final class Triggers implements Listener {
     /**
      * Right-click, in air or on a block, fires one {@link RuneClickEvent}. Nothing fires when the off-hand item has
      * its own use, or when the block is interactable (chest, door...). Sneaking = plain tool: nothing fires and
-     * vanilla comes back (Shift + right-click strips, paths, tills). A bow-like weapon and a fishing rod are the
-     * exception: they fire on sneak + right-click only, and plain right-click draws or casts. Paper can send a block
+     * vanilla comes back (Shift + right-click strips, paths, tills). A bow-like weapon, a trident and a fishing rod
+     * are the exception: they fire on sneak + right-click only, and plain right-click draws, throws or casts. A trident
+     * with a skill does not throw on sneak + right-click. Paper can send a block
      * and an air interact for one click, so one tick fires at most one event. Off-hand ammo of the main-hand weapon
      * ({@link OffHandPriority#isAmmo}) does not stop the skill.
      */
@@ -175,6 +176,10 @@ public final class Triggers implements Listener {
             event.setUseInteractedBlock(Event.Result.DENY);
             event.setUseItemInHand(Event.Result.DENY);
         }
+        // A trident's skill takes the place of the throw.
+        if (item.getType() == Material.TRIDENT && clickUses.stream().anyMatch(use -> use.test(player, item))) {
+            event.setUseItemInHand(Event.Result.DENY);
+        }
         int tick = server.getCurrentTick();
         Integer last = lastClick.put(player.getUniqueId(), tick);
         if (last != null && last == tick) {
@@ -199,13 +204,14 @@ public final class Triggers implements Listener {
     }
 
     /**
-     * Items whose right-click is already their use: bow-like weapons (bow, crossbow, wand: a blaze rod base) and
-     * fishing rods. Their skills fire on sneak + right-click.
+     * Items whose right-click is already their use: bow-like weapons (bow, crossbow, wand: a blaze rod base),
+     * tridents and fishing rods. Their skills fire on sneak + right-click.
      */
     private static boolean firesOnSneak(ItemStack item) {
         return item.getType() == Material.BOW
                 || item.getType() == Material.CROSSBOW
                 || item.getType() == Material.BLAZE_ROD
+                || item.getType() == Material.TRIDENT
                 || item.getType() == Material.FISHING_ROD;
     }
 
