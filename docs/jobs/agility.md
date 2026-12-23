@@ -84,7 +84,7 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
   - **Dash variants** (picked by Claude, not by Alfred: they played the prototype #954, said they like the Dash, but named no variant). Easy to change:
     - Boat: several small pushes (`many`).
     - Horse, camel, strider: one push with a small hop (`one`).
-  - Mount attributes (gravity, step height, speed): used as prototyped (also picked by Claude: Alfred did not comment on them).
+  - Mount attributes (gravity, step height, speed): the same attributes as the prototype, but with each Rune's own value by Rank (e.g. Swiftness 4 = +20%), not the prototype's fixed values (also picked by Claude: Alfred did not comment on them).
 - No extra hunger cost, and no on/off switch: Runes can be swapped for free (small decisions).
 - Gliding wears the chestplate like a vanilla elytra (Unbreaking helps). A Broken chestplate stops gliding (small decision).
 - The wings only show while gliding; on the ground the chestplate keeps its look (small decision).

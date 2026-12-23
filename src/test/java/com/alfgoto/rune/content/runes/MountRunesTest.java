@@ -3,11 +3,13 @@ package com.alfgoto.rune.content.runes;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import com.alfgoto.rune.RunePlugin;
+import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.gameplay.items.ArmorKind;
 import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.jobs.LevelCurve;
+import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.PlayerLoadout;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
@@ -184,6 +186,16 @@ class MountRunesTest {
         assertChanged(horse);
         // A Happy Ghast flies with this one.
         assertEquals(0.4 * 1.2, value(horse, Attribute.FLYING_SPEED), 1e-9);
+    }
+
+    @Test
+    void theRidersOwnAutoStepIsOff() {
+        // Asked straight: a mock player has no step height to read.
+        wear(ArmorKind.LEGGINGS, "auto_step", 3);
+        AutoStep step = new AutoStep(plugin.context().get(ActiveEffects.class), new AttributeLayers(plugin));
+        assertEquals(2, step.apply(player, false), 1e-9, "on foot");
+        horse.addPassenger(player);
+        assertEquals(0, step.apply(player, false), 1e-9, "riding");
     }
 
     @Test
