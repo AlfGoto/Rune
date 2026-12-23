@@ -209,7 +209,7 @@ class RuneRewardTest {
     @Test
     void aCombatCacheGivesSwordRunesAndNeverAToolRune() {
         var common = shipped(Rarity.COMMON, "combat", 2000);
-        assertTrue(common.get("damage") > common.get("efficiency"), common.toString());
+        assertTrue(common.getOrDefault("damage", 0) > common.getOrDefault("efficiency", 0), common.toString());
         var uncommon = shipped(Rarity.UNCOMMON, "combat", 2000);
         assertTrue(uncommon.containsKey("blade_orbit"));
         assertFalse(uncommon.containsKey("plow"));
@@ -219,7 +219,7 @@ class RuneRewardTest {
     @Test
     void theRunesWantedOnEveryItemDropMoreOften() {
         var uncommon = shipped(Rarity.UNCOMMON, "combat", 4000);
-        assertTrue(uncommon.get("unbreaking") > 2 * uncommon.get("fortune"), uncommon.toString());
+        assertTrue(uncommon.getOrDefault("unbreaking", 0) > 2 * uncommon.getOrDefault("fortune", 0), uncommon.toString());
     }
 
     @Test
