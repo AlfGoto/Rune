@@ -1,0 +1,76 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 250,
+  "harvestTier": "iron",
+  "id": "trawler_rod",
+  "job": "fishing",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 200,
+    "counts": "catches",
+    "enabled": true,
+    "maxBonus": 4
+  },
+  "name": "Trawler Rod",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "twin_rod",
+        "name": "Twin Rod",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "lead",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "L L",
+      "HR "
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 6,
+  "toolType": "fishing_rod",
+  "trait": {
+    "description": "40% chance of an extra catch",
+    "id": "trawler_rod",
+    "name": "Trawler rod"
+  },
+  "unlock": {
+    "blueprint": "trawler_rod",
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "fishing",
+        "minJobLevel": 1,
+        "table": "fishing",
+        "via": "fishing"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "twin_rod",
+      "name": "Twin Rod"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "shoal_rod",
+      "name": "Shoal Rod"
+    }
+  ]
+}

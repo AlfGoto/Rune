@@ -41,6 +41,8 @@ _Avoid_: Gardening
 **Fishing Spot** (FR: Coin de pêche) — A small area of water or lava, shown by particles, where players can fish. Nothing can be fished outside one. Spots appear and disappear over time, and every player shares them. New ones only appear around a player holding a fishing rod or a Trident.
 _Avoid_: fishing zone, fishing hole
 
+**Extra catch** (FR: Prise en plus) — A 2nd or 3rd item from one reel-in, given by a rod Trait or a Rune. Each one is a full catch, with its own loot roll, XP, Quest progress and Mastery. 3 catches at most per reel-in.
+
 **Golden Spot** (FR: Coin doré) — A Fishing Spot turned gold for a short time by the Leviathan Relic: everyone who fishes there gets faster bites and much better odds.
 
 **Spot Rune** (FR: Rune de coin de pêche) — A Rune on a fishing rod that changes the Fishing Spots around the player while the rod is in the main hand: Frequent Spots (more spots at the same time), Lasting Spots (they stay longer). The best value of the players nearby counts; values never add up between players.

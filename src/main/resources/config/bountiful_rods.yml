@@ -1,0 +1,11 @@
+# The Bountiful rods (docs/jobs/fishing/bountiful-rods.md). extra_catch_percent = chance of an extra catch. Above 100,
+# one extra catch is sure and the rest is the chance of a second one (3 catches at most).
+traits:
+  twin_rod:
+    extra_catch_percent: 20
+  trawler_rod:
+    extra_catch_percent: 40
+  shoal_rod:
+    extra_catch_percent: 70
+  maelstrom_rod:
+    extra_catch_percent: 120

@@ -1,0 +1,64 @@
+{
+  "capacity": 3,
+  "category": "standard",
+  "durability": 131,
+  "harvestTier": "stone",
+  "id": "twin_rod",
+  "job": "fishing",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 200,
+    "counts": "catches",
+    "enabled": true,
+    "maxBonus": 2
+  },
+  "name": "Twin Rod",
+  "rarity": "common",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "fishing_rod",
+        "type": "vanilla"
+      },
+      {
+        "count": 3,
+        "id": "string",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "SSS",
+      " R "
+    ]
+  },
+  "runeSlots": 1,
+  "speed": 4,
+  "toolType": "fishing_rod",
+  "trait": {
+    "description": "20% chance of an extra catch",
+    "id": "twin_rod",
+    "name": "Twin rod"
+  },
+  "unlock": {
+    "blueprint": "twin_rod",
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "fishing",
+        "minJobLevel": 1,
+        "table": "fishing",
+        "via": "fishing"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [],
+  "upgradesInto": [
+    {
+      "id": "trawler_rod",
+      "name": "Trawler Rod"
+    }
+  ]
+}

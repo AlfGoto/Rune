@@ -114,6 +114,10 @@
       "name": "Recurve Bow"
     },
     {
+      "id": "trawler_rod",
+      "name": "Trawler Rod"
+    },
+    {
       "id": "woodsmans_axe",
       "name": "Woodsman's Axe"
     }

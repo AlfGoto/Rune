@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.content.places.CorePlaces;
 import com.alfgoto.rune.gameplay.places.PlaceRegistry;
+import com.alfgoto.rune.gameplay.rewards.Drop;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -16,6 +17,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.ItemDisplay;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerFishEvent;
@@ -275,6 +277,50 @@ class LavaBobbersTest {
         // Still on the way after a while (it hit something): it is brought to the player.
         later.forEach(Runnable::run);
         assertEquals(player.getLocation(), item.getLocation());
+    }
+
+    private static Drop drop() {
+        return new Drop() {
+            @Override
+            public Component describe() {
+                return Component.empty();
+            }
+
+            @Override
+            public void give(Player target) {}
+        };
+    }
+
+    @Test
+    void anExtraCatchCannotBurnEither() {
+        List<Item> extras = new ArrayList<>();
+        server.getPluginManager()
+                .registerEvents(
+                        new Listener() {
+                            @EventHandler
+                            public void onCatch(PlayerFishEvent event) {
+                                if (event.getState() == PlayerFishEvent.State.CAUGHT_FISH) {
+                                    Item item = world.dropItem(
+                                            event.getHook().getLocation(), new ItemStack(Material.COD));
+                                    extras.add(item);
+                                    new FishingCatchEvent(
+                                                    player,
+                                                    drop(),
+                                                    event.getHook().getLocation(),
+                                                    new FishingCatchEvent.Extra(event, item))
+                                            .callEvent();
+                                }
+                            }
+                        },
+                        MockBukkit.createMockPlugin());
+        FishHookMock hook = castInSpot();
+        beat(5);
+        call(hook, PlayerFishEvent.State.REEL_IN);
+
+        Item extra = extras.getFirst();
+        assertTrue(extra.isInvulnerable());
+        later.forEach(Runnable::run);
+        assertEquals(player.getLocation(), extra.getLocation());
     }
 
     @Test

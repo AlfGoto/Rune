@@ -1,0 +1,78 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "maelstrom_rod",
+  "job": "fishing",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 200,
+    "counts": "catches",
+    "enabled": true,
+    "maxBonus": 10
+  },
+  "name": "Maelstrom Rod",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 3,
+        "id": "glowing_scale",
+        "name": "Glowing Scale",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "shoal_rod",
+        "name": "Shoal Rod",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "nautilus_shell",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "SNS",
+      "PRP",
+      " S "
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "fishing_rod",
+  "trait": {
+    "description": "120% chance of an extra catch",
+    "id": "maelstrom_rod",
+    "name": "Maelstrom rod"
+  },
+  "unlock": {
+    "blueprint": "maelstrom_rod",
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "fishing",
+        "minJobLevel": 1,
+        "table": "fishing",
+        "via": "fishing"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "shoal_rod",
+      "name": "Shoal Rod"
+    }
+  ],
+  "upgradesInto": []
+}

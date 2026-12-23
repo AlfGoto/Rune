@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.fishing;
 
+import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.rewards.Drop;
 import com.alfgoto.rune.gameplay.rewards.LootRoller;
 import com.alfgoto.rune.gameplay.rewards.LootTable;
@@ -54,6 +55,10 @@ public final class FishingLoot {
     /** An entry and the spot families it comes from. */
     private record Listed(LootTable.Entry entry, Set<SpotFamily> families) {}
 
+    /** One reel-in brings 3 catches at most: the first one and these. */
+    private static final int MAX_EXTRA_CATCHES = 2;
+
+    private final List<ToDoubleFunction<Player>> extraCatchChances = new ArrayList<>();
     private final LootRoller roller;
     private final Map<Kind, Double> odds;
     private final Map<Kind, List<Listed>> entries = new EnumMap<>(Kind.class);
@@ -92,6 +97,22 @@ public final class FishingLoot {
     /** Adds a luck bonus that comes from where the bobber is (a Golden Spot): it helps every player there. */
     public void addSpotLuckBonus(ToDoubleFunction<Location> bonus) {
         spotLuckBonuses.add(bonus);
+    }
+
+    /** Adds a chance of an extra catch for a player, in percent. */
+    public void addExtraCatchChance(ToDoubleFunction<Player> percent) {
+        extraCatchChances.add(percent);
+    }
+
+    /**
+     * How many catches one reel-in adds to the first one, 0 to 2. The chances add up, and each full 100% is a sure
+     * extra catch ({@link Stacking#rolls}). Each extra catch is one more {@link #roll}.
+     */
+    public int extraCatches(Player player, RandomGenerator random) {
+        double percent = extraCatchChances.stream()
+                .mapToDouble(chance -> chance.applyAsDouble(player))
+                .sum();
+        return Math.min(MAX_EXTRA_CATCHES, Stacking.rolls(percent, random::nextDouble));
     }
 
     /** Adds a player's luck bonus that only counts in the spots of one family (the Magma rods, in lava). */
