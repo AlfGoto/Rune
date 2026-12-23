@@ -19,7 +19,8 @@ import org.bukkit.util.Vector;
 /**
  * The Dash Rune on foot (docs/jobs/agility.md): double-tap a movement key to dash that way (gliding is
  * {@link DashGlide}, boats and mounts {@link DashRide}). The value of the effect is the distance in blocks; several
- * sources add up into one longer Dash, with the cooldown of the best single source. Only the player's velocity is set: walls stop the player and fall damage stays.
+ * sources add up into one longer Dash, with the cooldown of the best single source. Only the player's velocity is set:
+ * walls stop the player and fall damage stays.
  *
  * <p>Not to be mixed up with {@code gameplay.area.Dash}, the push of Tree / Ore / Dig Dash towards a block.
  */
