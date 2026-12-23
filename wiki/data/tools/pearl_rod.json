@@ -1,0 +1,83 @@
+{
+  "capacity": 10,
+  "category": "standard",
+  "durability": 1561,
+  "harvestTier": "diamond",
+  "id": "pearl_rod",
+  "job": "fishing",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 200,
+    "counts": "catches",
+    "enabled": true,
+    "maxBonus": 7
+  },
+  "name": "Pearl Rod",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "black_pearl",
+        "name": "Black Pearl",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "charm_rod",
+        "name": "Charm Rod",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "gem_setting",
+        "name": "Gem Setting",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "glowing_scale",
+        "name": "Glowing Scale",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "BGS",
+      " R "
+    ]
+  },
+  "runeSlots": 3,
+  "speed": 8,
+  "toolType": "fishing_rod",
+  "trait": {
+    "description": "+55% luck, for rarer catches",
+    "id": "pearl_rod",
+    "name": "Pearl rod"
+  },
+  "unlock": {
+    "blueprint": "pearl_rod",
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "fishing",
+        "minJobLevel": 1,
+        "table": "fishing",
+        "via": "fishing"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "charm_rod",
+      "name": "Charm Rod"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "moonlit_rod",
+      "name": "Moonlit Rod"
+    }
+  ]
+}

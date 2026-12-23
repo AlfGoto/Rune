@@ -1,0 +1,84 @@
+{
+  "capacity": 14,
+  "category": "standard",
+  "durability": 2031,
+  "harvestTier": "diamond",
+  "id": "moonlit_rod",
+  "job": "fishing",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 200,
+    "counts": "catches",
+    "enabled": true,
+    "maxBonus": 10
+  },
+  "name": "Moonlit Rod",
+  "rarity": "epic",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 2,
+        "id": "abyssal_plate",
+        "name": "Abyssal Plate",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "black_pearl",
+        "name": "Black Pearl",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "glowing_scale",
+        "name": "Glowing Scale",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "pearl_rod",
+        "name": "Pearl Rod",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "clock",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "BCS",
+      "PRP",
+      "S B"
+    ]
+  },
+  "runeSlots": 4,
+  "speed": 12,
+  "toolType": "fishing_rod",
+  "trait": {
+    "description": "+80% luck, for rarer catches",
+    "id": "moonlit_rod",
+    "name": "Moonlit rod"
+  },
+  "unlock": {
+    "blueprint": "moonlit_rod",
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "fishing",
+        "minJobLevel": 1,
+        "table": "fishing",
+        "via": "fishing"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "pearl_rod",
+      "name": "Pearl Rod"
+    }
+  ],
+  "upgradesInto": []
+}

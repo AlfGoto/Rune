@@ -1,0 +1,81 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 250,
+  "harvestTier": "iron",
+  "id": "charm_rod",
+  "job": "fishing",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 200,
+    "counts": "catches",
+    "enabled": true,
+    "maxBonus": 4
+  },
+  "name": "Charm Rod",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "clover_rod",
+        "name": "Clover Rod",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "emerald",
+        "type": "vanilla"
+      },
+      {
+        "count": 2,
+        "id": "gold_ingot",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "GEG",
+      "HR "
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 6,
+  "toolType": "fishing_rod",
+  "trait": {
+    "description": "+35% luck, for rarer catches",
+    "id": "charm_rod",
+    "name": "Charm rod"
+  },
+  "unlock": {
+    "blueprint": "charm_rod",
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "fishing",
+        "minJobLevel": 1,
+        "table": "fishing",
+        "via": "fishing"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "clover_rod",
+      "name": "Clover Rod"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "pearl_rod",
+      "name": "Pearl Rod"
+    }
+  ]
+}
