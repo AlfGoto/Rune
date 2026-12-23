@@ -1,0 +1,81 @@
+{
+  "capacity": 6,
+  "category": "standard",
+  "durability": 250,
+  "harvestTier": "iron",
+  "id": "ember_rod",
+  "job": "fishing",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 200,
+    "counts": "catches",
+    "enabled": true,
+    "maxBonus": 4
+  },
+  "name": "Ember Rod",
+  "rarity": "uncommon",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "basalt_rod",
+        "name": "Basalt Rod",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "reinforced_handle",
+        "name": "Reinforced Handle",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "blaze_rod",
+        "type": "vanilla"
+      },
+      {
+        "count": 1,
+        "id": "magma_block",
+        "type": "vanilla"
+      }
+    ],
+    "shape": [
+      "BMB",
+      "HR "
+    ]
+  },
+  "runeSlots": 2,
+  "speed": 6,
+  "toolType": "fishing_rod",
+  "trait": {
+    "description": "Fishes in lava, with +30% luck there",
+    "id": "ember_rod",
+    "name": "Ember rod"
+  },
+  "unlock": {
+    "blueprint": "ember_rod",
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "fishing",
+        "minJobLevel": 1,
+        "table": "fishing",
+        "via": "fishing"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "basalt_rod",
+      "name": "Basalt Rod"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "firebrand_rod",
+      "name": "Firebrand Rod"
+    }
+  ]
+}

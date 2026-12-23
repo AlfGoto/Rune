@@ -1,0 +1,77 @@
+{
+  "capacity": 10,
+  "category": "standard",
+  "durability": 1561,
+  "harvestTier": "diamond",
+  "id": "firebrand_rod",
+  "job": "fishing",
+  "kind": "tool",
+  "mastery": {
+    "actionsPerCapacity": 200,
+    "counts": "catches",
+    "enabled": true,
+    "maxBonus": 7
+  },
+  "name": "Firebrand Rod",
+  "rarity": "rare",
+  "recipe": {
+    "amount": 1,
+    "ingredients": [
+      {
+        "count": 1,
+        "id": "ember_rod",
+        "name": "Ember Rod",
+        "type": "item"
+      },
+      {
+        "count": 2,
+        "id": "ember_scale",
+        "name": "Ember Scale",
+        "type": "item"
+      },
+      {
+        "count": 1,
+        "id": "gem_setting",
+        "name": "Gem Setting",
+        "type": "item"
+      }
+    ],
+    "shape": [
+      "SGS",
+      " R "
+    ]
+  },
+  "runeSlots": 3,
+  "speed": 8,
+  "toolType": "fishing_rod",
+  "trait": {
+    "description": "Fishes in lava, with +40% luck there",
+    "id": "firebrand_rod",
+    "name": "Firebrand rod"
+  },
+  "unlock": {
+    "blueprint": "firebrand_rod",
+    "sources": [
+      {
+        "chancePercent": 1,
+        "job": "fishing",
+        "minJobLevel": 1,
+        "table": "fishing",
+        "via": "fishing"
+      }
+    ],
+    "type": "blueprint"
+  },
+  "upgradesFrom": [
+    {
+      "id": "ember_rod",
+      "name": "Ember Rod"
+    }
+  ],
+  "upgradesInto": [
+    {
+      "id": "inferno_rod",
+      "name": "Inferno Rod"
+    }
+  ]
+}
