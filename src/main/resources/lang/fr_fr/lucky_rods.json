@@ -1,0 +1,14 @@
+{
+  "rune.item.clover_rod": "Canne au trèfle",
+  "rune.item.charm_rod": "Canne porte-bonheur",
+  "rune.item.pearl_rod": "Canne à perle",
+  "rune.item.moonlit_rod": "Canne au clair de lune",
+  "rune.blueprint.clover_rod": "Canne au trèfle",
+  "rune.blueprint.charm_rod": "Canne porte-bonheur",
+  "rune.blueprint.pearl_rod": "Canne à perle",
+  "rune.blueprint.moonlit_rod": "Canne au clair de lune",
+  "rune.trait.clover_rod": "+{luck} % de chance, pour des prises plus rares",
+  "rune.trait.charm_rod": "+{luck} % de chance, pour des prises plus rares",
+  "rune.trait.pearl_rod": "+{luck} % de chance, pour des prises plus rares",
+  "rune.trait.moonlit_rod": "+{luck} % de chance, pour des prises plus rares"
+}
