@@ -22,5 +22,5 @@ A **Rune crossbow** loaded with firework rockets follows its Runes, like with bo
 
 - Vanilla crossbow, gliding rockets (Elytra, Dash), rockets placed by hand.
 - Laser Rune: the beam still replaces the shot.
-- Turret, Allay Marksman and Arrow Rain still shoot bolts.
+- Allay Marksman and Arrow Rain still shoot bolts. The Turret shoots rockets: `turret-fireworks.md`.
 - Siege Crossbow: a rocket explodes on the first mob (no pierce).

@@ -289,6 +289,8 @@ runes:
     bow-attack-speed-multiplier: 1
     bow-ring-particles: 40
     arrow-speed: 3
+    # A crossbow turret's firework rockets (1.6 = a vanilla crossbow shot).
+    rocket-speed: 1.6
     ring-interval-ticks: 10
     ring-red: 200
     ring-green: 70

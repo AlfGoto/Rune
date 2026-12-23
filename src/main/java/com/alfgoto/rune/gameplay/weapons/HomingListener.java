@@ -115,9 +115,12 @@ public final class HomingListener implements Listener {
 
     /** A flying arrow or bolt, or a Rune crossbow's rocket (never a boost rocket or one placed by hand). */
     private boolean canSteer(Projectile shot) {
+        // A weapon copy's shot never takes the held bow's Homing (its arrows use track, its rockets fly straight).
+        if (copies.copyOfArrow(shot) != null) {
+            return false;
+        }
         if (shot instanceof AbstractArrow arrow) {
-            // An arrow a weapon copy shot homes with the copy's effects (track), not the held bow's.
-            return !arrow.isInBlock() && copies.copyOfArrow(arrow) == null;
+            return !arrow.isInBlock();
         }
         return shot instanceof Firework && shots.weaponOf(shot).isPresent();
     }
