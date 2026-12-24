@@ -73,7 +73,7 @@ No Job Level is needed.
 - Never under 1 heart of max health.
 
 ### Rooted
-- "Still" = no walking for 0.5 s. Looking around and hitting are fine.
+- "Still" = no walking for 1 s. Looking around and hitting are fine.
 - Look: roots around the feet while it is on.
 
 ### Blood Price

@@ -6,4 +6,4 @@ runes:
     per-rank: 50
     max-rank: 3
     price-ratio: 0.5
-    still-seconds: 0.5
+    still-seconds: 1

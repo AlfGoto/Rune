@@ -75,7 +75,7 @@ class RootedTest {
     }
 
     private void stand() {
-        server.getScheduler().performTicks(20);
+        server.getScheduler().performTicks(30);
     }
 
     private void walk() {
