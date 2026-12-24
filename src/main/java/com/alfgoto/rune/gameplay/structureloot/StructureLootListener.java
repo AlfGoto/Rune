@@ -1,6 +1,7 @@
 package com.alfgoto.rune.gameplay.structureloot;
 
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Predicate;
 import org.bukkit.Location;
@@ -15,7 +16,8 @@ import org.bukkit.inventory.ItemStack;
 
 /**
  * Adds the structure loot to a chest when it is generated (first opened). The chest is generated for the player
- * who opens it, so the Job Level gate is theirs. A chest with no player (a dispenser-like source) gets nothing.
+ * who opens it, so the Job Level gate is theirs. A chest with no player (broken before it was opened, a hopper)
+ * only gets the entries with no gate.
  */
 final class StructureLootListener implements Listener {
 
@@ -27,15 +29,13 @@ final class StructureLootListener implements Listener {
 
     @EventHandler
     public void onLoot(LootGenerateEvent event) {
-        if (!(event.getEntity() instanceof Player player)) {
-            return;
-        }
+        UUID player = event.getEntity() instanceof Player opener ? opener.getUniqueId() : null;
         String table = event.getLootTable().getKey().toString();
         List<ItemStack> loot = event.getLoot();
         Location at = event.getLootContext().getLocation();
         Predicate<String> inStructure = key -> inStructure(at, key);
         for (StructureLoot.Result result :
-                structureLoot.roll(player.getUniqueId(), table, ThreadLocalRandom.current(), inStructure)) {
+                structureLoot.roll(player, table, ThreadLocalRandom.current(), inStructure)) {
             loot.add(result.stack());
         }
     }

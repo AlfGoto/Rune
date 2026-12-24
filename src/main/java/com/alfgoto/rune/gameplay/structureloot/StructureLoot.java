@@ -18,10 +18,12 @@ import java.util.function.Predicate;
 import java.util.random.RandomGenerator;
 import net.kyori.adventure.text.Component;
 import org.bukkit.inventory.ItemStack;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Relics and Blueprints injected into structure chests, per loot table key, with a Job Level gate (config
  * {@code structure-loot}). A roll only gives an entry to a player who meets its gate: nothing for the others.
+ * The Caches of {@code cache-loot} have no gate.
  * An item or Blueprint that is not registered yet is skipped, and so is a Blueprint the player already used.
  */
 public final class StructureLoot {
@@ -55,8 +57,11 @@ public final class StructureLoot {
         return out;
     }
 
-    /** Rolls every entry of {@code table} for {@code player}. The caller gives the results. */
-    public List<Result> roll(UUID player, String table, RandomGenerator random) {
+    /**
+     * Rolls every entry of {@code table} for {@code player}. The caller gives the results. With no player, only the
+     * entries with no Job Level gate roll.
+     */
+    public List<Result> roll(@Nullable UUID player, String table, RandomGenerator random) {
         return roll(player, table, random, structure -> true);
     }
 
@@ -64,15 +69,15 @@ public final class StructureLoot {
      * Same, and an entry with a {@code structure} filter only rolls when {@code inStructure} says the chest is in
      * that structure (the key, like {@code abandoned_camp_pale_garden}).
      */
-    public List<Result> roll(UUID player, String table, RandomGenerator random, Predicate<String> inStructure) {
+    public List<Result> roll(
+            @Nullable UUID player, String table, RandomGenerator random, Predicate<String> inStructure) {
         List<Result> out = new ArrayList<>();
         for (StructureLootConfig.Entry entry : config.entries()) {
             if (!entry.table().equals(table)
                     || (!entry.structure().isEmpty() && !inStructure.test(entry.structure()))) {
                 continue;
             }
-            Job job = jobs.registry().find(entry.job()).orElse(null);
-            if (job == null || progress.jobLevel(player, job) < entry.minLevel()) {
+            if (entry.gated() && !meetsGate(player, entry)) {
                 continue;
             }
             if (random.nextDouble() >= entry.chance()) {
@@ -86,10 +91,15 @@ public final class StructureLoot {
         return out;
     }
 
-    private Result create(StructureLootConfig.Entry entry, UUID player) {
+    private boolean meetsGate(@Nullable UUID player, StructureLootConfig.Entry entry) {
+        Job job = jobs.registry().find(entry.job()).orElse(null);
+        return player != null && job != null && progress.jobLevel(player, job) >= entry.minLevel();
+    }
+
+    private Result create(StructureLootConfig.Entry entry, @Nullable UUID player) {
         if (entry.blueprint()) {
             Blueprint blueprint = blueprints.find(entry.id()).orElse(null);
-            if (blueprint == null || blueprints.isUnlocked(player, blueprint.id())) {
+            if (blueprint == null || (player != null && blueprints.isUnlocked(player, blueprint.id()))) {
                 return null;
             }
             Component name = Text.translatable(
