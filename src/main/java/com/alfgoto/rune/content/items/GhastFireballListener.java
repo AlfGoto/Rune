@@ -1,11 +1,9 @@
 package com.alfgoto.rune.content.items;
 
-import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.weapons.CopyShotEvent;
 import com.alfgoto.rune.gameplay.weapons.LaserShot;
-import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.zap.ZapTargets;
 import java.util.HashMap;
 import java.util.Map;
@@ -26,8 +24,9 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.util.Vector;
 
 /**
- * Ghast Wand: the wand's laser is fired by {@code WandListener}, which fires an {@link EffectUsedEvent} for each shot.
- * This listener counts those shots per player, and on every Nth one (the Trait value) also throws a ghast fireball.
+ * Ghast Wand: the wand's laser is fired by {@code WandListener}, which fires a {@link WandShotEvent} for each shot.
+ * This listener counts those shots per player, and on every Nth one (the Trait value) also throws one ghast fireball,
+ * however many beams the shot had (Multishot).
  * The fireball never breaks a block, never lights one, and never hurts the player who threw it.
  */
 final class GhastFireballListener implements Listener {
@@ -35,24 +34,19 @@ final class GhastFireballListener implements Listener {
     /** The Trait effect: its value is "one shot in N throws a fireball". */
     static final String EFFECT_ID = "ghast_fireball";
 
-    /** The laser looks of the wands all start with this. */
-    private static final String WAND_LOOK = WandsModule.RANGE_EFFECT + "_";
-
     private final NamespacedKey markKey;
     private final ActiveEffects effects;
     private final float power;
     private final Map<UUID, Integer> shots = new HashMap<>();
     /** The shots of a weapon copy (Allay Marksman), counted apart from the player's own. */
     private final Map<UUID, Integer> copyShots = new HashMap<>();
-    private final WeaponCopies copies;
 
     /** The mark on a copy's fireball that only hurts hostile mobs (1 = the player's own). */
     private static final byte COPY_MARK = 2;
     /** The mark on a copy's fireball that hurts every mob (Arrow Rain). */
     private static final byte ALL_MOBS_MARK = 3;
 
-    GhastFireballListener(Plugin plugin, ActiveEffects effects, WeaponCopies copies, float power) {
-        this.copies = copies;
+    GhastFireballListener(Plugin plugin, ActiveEffects effects, float power) {
         this.markKey = new NamespacedKey(plugin, "ghast_fireball");
         this.effects = effects;
         this.power = power;
@@ -64,11 +58,7 @@ final class GhastFireballListener implements Listener {
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void onLaser(EffectUsedEvent event) {
-        // A weapon copy's beam has the same look: it is counted by onCopyShot, never as the player's shot.
-        if (!event.effectId().startsWith(WAND_LOOK) || copies.hittingCopy() != null) {
-            return;
-        }
+    public void onWandShot(WandShotEvent event) {
         Player player = event.player();
         int every = (int) Stacking.total(EFFECT_ID, effects.tool(player));
         if (every <= 0) {

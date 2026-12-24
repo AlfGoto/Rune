@@ -95,7 +95,11 @@ public final class WandsModule implements RuneModule {
                         'W', Ingredient.rune("arcane_wand"))));
 
         ctx.listen(new WandListener(
-                items, ctx.get(ActiveEffects.class), ctx.get(CooldownService.class), ctx.get(LaserShot.class)));
+                items,
+                ctx.get(ActiveEffects.class),
+                ctx.get(CooldownService.class),
+                ctx.get(LaserShot.class),
+                config));
     }
 
     private static void wand(ItemRegistry items, RuneConfig config, String id, Rarity rarity) {

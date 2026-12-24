@@ -8,6 +8,7 @@ import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.weapons.CopyShotEvent;
 import com.alfgoto.rune.gameplay.weapons.LaserShot;
 import com.alfgoto.rune.gameplay.zap.ZapTargets;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import org.bukkit.Location;
@@ -112,15 +113,32 @@ final class PhoenixBurstListener implements Listener {
                 mark != null && mark == COPY_MARK);
     }
 
-    /** A wand (Sunfire): the laser shoots no arrow, so the burst is where the beam lands. */
+    /**
+     * A wand (Sunfire): the laser shoots no arrow, so the burst is where each beam lands. Beams that land on the same
+     * spot (Multishot) burst once: fire does not stack.
+     */
     @EventHandler(priority = EventPriority.MONITOR)
     public void onWandShot(WandShotEvent event) {
         Player player = event.player();
         if (Stacking.total(EFFECT_ID, effects.tool(player)) <= 0) {
             return;
         }
-        List<Location> hits = event.hits().stream().map(Mob::getLocation).toList();
-        burst(player, landing(player.getEyeLocation(), hits, event.end()), false);
+        Location eye = player.getEyeLocation();
+        List<Location> landings = event.beams().stream()
+                .map(beam -> landing(eye, beam.hits().stream().map(Mob::getLocation).toList(), beam.end()))
+                .toList();
+        spots(landings).forEach(at -> burst(player, at, false));
+    }
+
+    /** {@code landings} without the ones within a block of an earlier one. Pure. */
+    static List<Location> spots(List<Location> landings) {
+        List<Location> spots = new ArrayList<>();
+        for (Location at : landings) {
+            if (spots.stream().noneMatch(spot -> spot.distanceSquared(at) <= 1)) {
+                spots.add(at);
+            }
+        }
+        return spots;
     }
 
     /** The first mob on the beam (the closest one to the eyes), else where the beam stops. Pure. */

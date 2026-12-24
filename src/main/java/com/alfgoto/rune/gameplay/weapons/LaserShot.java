@@ -64,6 +64,22 @@ public final class LaserShot {
     }
 
     /**
+     * The beams of one shot with Multishot (Q13): the base beam where the player looks, then {@code extra} more in a
+     * narrow fan, {@code stepDegrees} apart per pair ({@link Multishot#yawOffset}). Each one does the full
+     * {@code damage}. With Homing, each one bends to its own mob. The base beam is first in the list.
+     */
+    public List<Beam> fireFan(
+            Player player, String effectId, double range, double damage, int extra, double stepDegrees) {
+        List<LivingEntity> claimed = new ArrayList<>();
+        List<Beam> beams = new ArrayList<>();
+        for (int i = 0; i <= extra; i++) {
+            double yaw = i == 0 ? 0 : Multishot.yawOffset(i - 1, stepDegrees);
+            beams.add(fire(player, effectId, range, damage, yaw, claimed));
+        }
+        return beams;
+    }
+
+    /**
      * Same as {@link #fire(Player, String, double, double)} but the beam is turned {@code yawOffsetDegrees} to the side
      * of where the player looks (Laser + Multishot: one nearly parallel beam per projectile). A turned beam resets the
      * mob's hit delay first, so the beams of one click all hurt the same mob.

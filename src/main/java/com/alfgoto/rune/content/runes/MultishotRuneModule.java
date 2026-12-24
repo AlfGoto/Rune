@@ -13,9 +13,9 @@ import java.util.Set;
 
 /**
  * Multishot (docs/jobs/combat-archery.md): Rare, +1 extra projectile per Rank, no Max Rank. It only gives the value;
- * {@code gameplay.weapons.MultishotListener} spawns the extra arrows of a bow. It also fits what Boomerang fits (tools
- * and sword-like weapons): {@code BoomerangModule} throws the extra copies, and without Boomerang it does nothing
- * there. Numbers: config {@code runes.multishot}.
+ * {@code gameplay.weapons.MultishotListener} spawns the extra arrows of a bow, and {@code content.items.WandBeams} the
+ * extra beams of a wand. It also fits what Boomerang fits (tools and sword-like weapons): {@code BoomerangModule}
+ * throws the extra copies, and without Boomerang it does nothing there. Numbers: config {@code runes.multishot}.
  */
 @AutoService(RuneModule.class)
 public final class MultishotRuneModule implements RuneModule {

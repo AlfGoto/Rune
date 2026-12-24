@@ -79,8 +79,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
   - **Recipe grids (small decisions):** Apprentice = amethyst shard, stick, blaze rod on a diagonal. Adept = 2 amethyst shards + Apprentice + Reinforced Handle. Arcane = 2 diamonds + Adept + Gem Setting. Archmage = 4 diamond blocks + 2 Abyssal Plates + Arcane.
   - **Durability (small decision):** each shot costs 1 durability (less with Unbreaking); the last shot leaves the wand Broken (0), and a Broken wand does not fire.
   - **Laser kills give Archery XP:** `KillXpListener` sees a laser hit (arrow damage type, caused by the player) and credits the held weapon (wand or bow), same for the Laser Rune.
-  - Bow-like Runes that only act on arrows (e.g. Multishot) fit a wand and do nothing there.
-  - Not built yet: Multishot / Q13 on a wand.
+  - Bow-like Runes that only act on arrows fit a wand and do nothing there. Multishot does work on a wand: `combat-archery/wand-multishot.md`.
 - **Laser colour:** the Rarity colour of the tooltip. The Laser Rune is Epic → **light purple**. Wands use the colour of their own Rarity.
 - **Q22. The Laser Rune does nothing on a wand** (allowed, useless).
 - **Multishot** ***(built)*** (bow-like, Rare, Alfred's notes). Rank = extra projectiles **+1 / +2 / +3…, no Max Rank**. The shots go roughly the same way as the base one.
@@ -335,8 +334,7 @@ Bow
   - The beam **curves** from the eyes through the middle of the mob, then goes on straight. Total length = the laser's range.
   - It hurts every mob on the curved path. A solid block still stops it.
   - Sunfire's burst and the wand's beam end follow the curved path.
-  - Each Multishot beam (Laser Rune) picks its own mob. Multishot on a wand is not built yet.
-  - Small decision: the curve is a Bézier curve that leaves along the aim (control point at half the distance to the mob), cut in 1-block segments.
+  - Each Multishot beam (Laser Rune) picks its own mob.  - Small decision: the curve is a Bézier curve that leaves along the aim (control point at half the distance to the mob), cut in 1-block segments.
 - **Texture:** logo `logo/homing` (an arrow curving into a red target, `tools/texture-gen/v3/runes.py`).
 
 ## Built: first Combat weapons

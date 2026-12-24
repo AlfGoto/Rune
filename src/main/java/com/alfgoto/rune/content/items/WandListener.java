@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.items;
 
+import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.gameplay.durability.Unbreaking;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
@@ -11,6 +12,7 @@ import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.weapons.LaserShot;
 import com.alfgoto.rune.gameplay.weapons.WeaponStats;
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.Bukkit;
@@ -29,6 +31,7 @@ import org.bukkit.inventory.meta.Damageable;
  * A plain right-click with a wand fires its {@link LaserShot}: the wand's damage (with the damage % of its Runes),
  * its Trait range, in the colour of its Rarity. The wait between shots is 1 / its Attack Speed, shortened by the
  * Attack Speed Rune. Sneak + right-click stays for Active Runes. The Laser Rune does nothing on a wand (Q22).
+ * Multishot adds beams ({@link WandBeams}): still one shot, so one cooldown and one durability.
  */
 final class WandListener implements Listener {
 
@@ -36,12 +39,19 @@ final class WandListener implements Listener {
     private final ActiveEffects effects;
     private final CooldownService cooldowns;
     private final LaserShot laser;
+    private final RuneConfig config;
 
-    WandListener(ItemRegistry items, ActiveEffects effects, CooldownService cooldowns, LaserShot laser) {
+    WandListener(
+            ItemRegistry items,
+            ActiveEffects effects,
+            CooldownService cooldowns,
+            LaserShot laser,
+            RuneConfig config) {
         this.items = items;
         this.effects = effects;
         this.cooldowns = cooldowns;
         this.laser = laser;
+        this.config = config;
     }
 
     @EventHandler(priority = EventPriority.HIGH)
@@ -71,15 +81,16 @@ final class WandListener implements Listener {
             return;
         }
         var sources = effects.tool(player);
-        double range = Stacking.total(WandsModule.RANGE_EFFECT, sources);
+        WandBeams shot = WandBeams.of(config, sources);
         String key = WandsModule.RANGE_EFFECT;
-        if (range <= 0 || cooldowns.blocked(player, key, weapon)) {
+        if (shot.range() <= 0 || cooldowns.blocked(player, key, weapon)) {
             return;
         }
         WeaponStats total = WeaponStats.of(stats.get(), sources);
         cooldowns.start(player, key, 1 / Math.max(0.01, total.attackSpeed()));
-        LaserShot.Beam beam = laser.fire(player, WandsModule.lookId(item.get().rarity()), range, total.damage());
-        Bukkit.getPluginManager().callEvent(new WandShotEvent(player, beam.end(), beam.hits()));
+        List<LaserShot.Beam> beams =
+                shot.fire(laser, player, WandsModule.lookId(item.get().rarity()), total.damage());
+        Bukkit.getPluginManager().callEvent(new WandShotEvent(player, beams));
         useDurability(weapon, Stacking.total(Unbreaking.ID, sources));
     }
 
