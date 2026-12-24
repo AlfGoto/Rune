@@ -19,7 +19,7 @@ Except Swiftness and Double Jump (Agility Runes, see "Agility"), they have no Jo
 - `ender_pocket`, Rare, Fit `PLAYER`, **+1 ender chest row per Rank**, Max Rank 3 (3 + 3 = 6 rows, the limit of a plain chest view). Numbers: `runes.ender_pocket` (`base` 1, `per-rank` 1, `max-rank` 3).
 - Opening an ender chest with the Rune shows a **plain chest view** (no Drawn menu) of 3 + N rows. Code: `gameplay.playerrunes.EnderPocket`.
 - The first 27 slots are the **real vanilla ender chest** (copied in, written back on every click and on close). The extra rows are in `PlayerStorage` under `ender_pocket/items`, as Base64 of the item bytes (`storage.ItemStackCodec`).
-- A lower Rank only hides rows: their items stay stored and come back with the Rank. **Not built:** the removal guard (refuse removing the Rune while rows hold items, D28). See `docs/design-decisions.md`, "Later".
+- A lower Rank only hides rows: their items stay stored and come back with the Rank. The removal guard (D28) is left for later: `docs/design-decisions.md`, "Later".
 - No texture yet (default model).
 
 ## Life Sight (D29, #658)
@@ -31,7 +31,7 @@ Except Swiftness and Double Jump (Agility Runes, see "Agility"), they have no Jo
 - Lines go away on quit, on Rune removal (range 0), and on plugin stop.
 - Texture: an eye with a red pupil (`tools/texture-gen/v3/runes.py`).
 
-## Protections: Armor Runes (D16, built)
+## Protections: Armor Runes (D16)
 
 Not Player Runes anymore: they **never fit `PLAYER`**. Code: `content.runes.ArmorProtectionRunesModule`.
 
@@ -68,7 +68,7 @@ Two cosmetic Player Runes that change the player's size. Common. Fit: `PLAYER`.
 - They use the `test_rune` model until a texture exists.
 - Capacity: a Rune costs 1 + (Rank - 1) for Common, and Player Capacity is 40 at most. So **Growth tops out at Rank 40 (x5)** in practice; x16 needs more Capacity (decided: Capacity rules apply to every Rune).
 
-Open (playtests decide, not built):
+Open (playtests decide):
 
 - Shrink gives a tiny hitbox (PvP, mobs, small gaps). No limit for now.
 - A player who grows inside a cave can get stuck in blocks (maybe suffocate).
@@ -118,7 +118,7 @@ The Runes fit `PLAYER` only (Alfred, #296). A `PLAYER` Rune never goes in armor,
 
 ## Agility
 
-Swiftness, Double Jump, Feather Falling and **Dash** (Common, no Max Rank, on foot and while gliding) are **Agility Runes**: they have the Agility Job, so only Agility Caches give them (#959). All Agility Runes are designed in `jobs/agility.md`, which also gives Double Jump its Ranks (+1 jump per Rank, no Max Rank; built, #969).
+Swiftness, Double Jump, Feather Falling and **Dash** (Common, no Max Rank, on foot and while gliding) are **Agility Runes**: they have the Agility Job, so only Agility Caches give them (#959). All Agility Runes are designed in `jobs/agility.md`, which also gives Double Jump its Ranks (+1 jump per Rank, no Max Rank).
 
 ## Not in this version
 

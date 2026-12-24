@@ -1,6 +1,6 @@
 # Armor lines (1.1, D7, D8)
 
-Rules of every line: `docs/history/rework-1.1.md` D7, D8. Built with `ArmorLine` (see `docs/architecture.md`).
+Rules of every line: `docs/history/rework-1.1.md` D7, D8. Built with `ArmorLine` (see `docs/services/armor-line.md`).
 Numbers live in `config/<line>.yml` or `config/traits.yml` (`traits.<line>_<piece>.<rarity>`). All numbers are small decisions.
 Common pieces are **Starter Recipes**. Every higher piece is an **Upgrade** of the piece below (Runes carry over). No set bonus.
 
@@ -55,7 +55,7 @@ Upgrade grids are the shared `ArmorLine` ones. Legendary needs no Blueprint. Lev
 
 Names: Bulwark / Reinforced / Tempered / Tungsten / Titan Bulwark + piece (FR: du Rempart / renforcé / trempé / de tungstène / titanesque).
 
-## Verdant (survival, Excavation) — built (Common to Legendary, 20 pieces)
+## Verdant (survival, Excavation): Common to Legendary, 20 pieces
 
 **Unlocked by Excavation.** Common = Starter Recipes (level 1). Uncommon = level 5, Rare = level 11, Epic = 17, Legendary = 23 (Epic/Legendary levels are decided, tunable). Levels are in `config/verdant.yml` (`verdant.unlock-level.<rarity>`).
 **Materials: Farming + Excavation only.** Legendary pieces need no Blueprint.
