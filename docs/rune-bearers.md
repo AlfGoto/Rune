@@ -28,7 +28,7 @@ Every number is a small decision, in `config/rune_bearers.yml`, tuned by playtes
 |---|---|---|
 | Zap | any hostile mob that walks | Zaps the nearest player within 5 blocks, every 2 s |
 | Blade Orbit | zombie family, holding a sword | Swords turn around it and cut players who come close. Rank 1 / 2 / 3 = 2 / 3 / 4 swords |
-| Multishot | skeleton family, with a bow | Shoots 1 extra arrow per Rank, in a fan |
+| Multishot | skeleton family, with a bow | Shoots 1 extra arrow per Rank, in a round cone |
 
 - **Its effects only hurt players**, never other mobs, Allays or pets.
 - Its damage has its own config numbers: the player's Rune numbers are for hitting mobs.
