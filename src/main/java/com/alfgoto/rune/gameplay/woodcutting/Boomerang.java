@@ -9,6 +9,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 import java.util.function.Predicate;
 import org.bukkit.Location;
 import org.bukkit.Sound;
@@ -82,9 +83,10 @@ public final class Boomerang {
      * hit it, so the weapon's effects and the damage pipeline apply); on the way back every mob it passes is hit.
      * {@code onDone} runs once, when the weapon is back (or the flight is cut short).
      */
-    public static void flyAtMobs(Plugin plugin, Player player, ItemStack weapon, double range, Runnable onDone) {
+    public static void flyAtMobs(
+            Plugin plugin, Player player, ItemStack weapon, double range, ThrownSwordHooks hooks, Runnable onDone) {
         Vector direction = player.getEyeLocation().getDirection();
-        flyAlong(plugin, player, weapon, direction, range, null, true, onDone);
+        flyAlong(plugin, player, weapon, direction, range, null, true, hooks, onDone);
     }
 
     /**
@@ -97,13 +99,14 @@ public final class Boomerang {
             ItemStack weapon,
             double range,
             BoomerangExtras.Copy<LivingEntity> copy,
+            ThrownSwordHooks hooks,
             Runnable onDone) {
         LivingEntity aim = copy.aim();
         Vector direction = aim == null
                 ? player.getEyeLocation().getDirection().rotateAroundY(Math.toRadians(copy.yawOffset()))
                 : aim.getBoundingBox().getCenter().subtract(throwStart(player).toVector());
         double reach = aim == null ? range : direction.length() + SPEED;
-        flyAlong(plugin, player, weapon, direction, reach, aim, false, onDone);
+        flyAlong(plugin, player, weapon, direction, reach, aim, false, hooks, onDone);
     }
 
     /** The mob the thrown weapon meets first on its way out, if any: the same flight, run ahead of time. */
@@ -136,9 +139,11 @@ public final class Boomerang {
             double range,
             @Nullable LivingEntity aim,
             boolean sounds,
+            ThrownSwordHooks hooks,
             Runnable onDone) {
         Location start = throwStart(player);
         ItemDisplay display = spawnDisplay(player, weapon, start, sounds);
+        UUID flightId = UUID.randomUUID();
         BoomerangFlight<LivingEntity> flight =
                 new BoomerangFlight<>(start.toVector(), direction, range, SPEED, CATCH_DISTANCE);
         new BukkitRunnable() {
@@ -168,9 +173,15 @@ public final class Boomerang {
                     if (mob.isValid()) {
                         // Not player.attack: it scales by the melee charge, so the 2nd mob of a tick would be weak.
                         // damage(amount, player) still fires the ENTITY_ATTACK event the damage pipeline listens to.
-                        var attack = player.getAttribute(Attribute.ATTACK_DAMAGE);
-                        mob.damage(attack == null ? 1.0 : attack.getValue(), player);
+                        // The hook runs it inside the weapon's copy: Veinstrike starts from it.
+                        hooks.hit(player, weapon, mob, () -> {
+                            var attack = player.getAttribute(Attribute.ATTACK_DAMAGE);
+                            mob.damage(attack == null ? 1.0 : attack.getValue(), player);
+                        });
                     }
+                }
+                if (!step.done()) {
+                    hooks.flying(flightId, player, weapon, next);
                 }
                 if (step.done()) {
                     if (sounds) {
@@ -183,6 +194,7 @@ public final class Boomerang {
             private void finish() {
                 display.remove();
                 cancel();
+                hooks.landed(flightId);
                 onDone.run();
             }
         }.runTaskTimer(plugin, 1L, 1L);

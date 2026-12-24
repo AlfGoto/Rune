@@ -16,6 +16,7 @@ import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.weapons.Multishot;
+import com.alfgoto.rune.gameplay.woodcutting.ThrownSwordHooks;
 import com.alfgoto.rune.gameplay.weapons.WeaponStats;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
@@ -60,7 +61,7 @@ public final class BoomerangModule implements RuneModule {
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(RunesModule.class, EffectsModule.class, TriggersModule.class, BlockTrackingModule.class, BlockBreakerModule.class,
-                ActiveEffectsModule.class, ItemsModule.class);
+                ActiveEffectsModule.class, ItemsModule.class, SwordCombosModule.class);
     }
 
     @Override
@@ -87,6 +88,7 @@ public final class BoomerangModule implements RuneModule {
         CooldownService cooldowns = ctx.get(CooldownService.class);
         ItemRegistry items = ctx.get(ItemRegistry.class);
         ActiveEffects effects = ctx.get(ActiveEffects.class);
+        ThrownSwordHooks hooks = ctx.get(ThrownSwordHooks.class);
         // Multishot's extra throws.
         int blockRadius = (int) ctx.config().runeNumber(id, "extra-block-radius").orElse(0);
         double mobRadius = ctx.config().runeNumber(id, "extra-mob-radius").orElse(0);
@@ -141,13 +143,14 @@ public final class BoomerangModule implements RuneModule {
                                 spread);
                         Runnable back = BoomerangExtras.afterAll(1 + copies.size(), () -> flying.remove(thrower));
                         Boomerang.flyAtMobs(
-                                ctx.plugin(), context.player(), context.event().item(), context.value(), back);
+                                ctx.plugin(), context.player(), context.event().item(), context.value(), hooks, back);
                         copies.forEach(copy -> Boomerang.flyCopy(
                                 ctx.plugin(),
                                 context.player(),
                                 context.event().item(),
                                 context.value(),
                                 copy,
+                                hooks,
                                 back));
                         return;
                     }
