@@ -13,7 +13,7 @@ import java.util.List;
  * {@link WeaponDamage#applyAgainst}.
  *
  * @param damage the damage of one full-power action, after every damage % (they multiply, Q2)
- * @param attackSpeed full-power actions per second, after the Attack Speed % (Q27)
+ * @param attackSpeed full-power actions per second, after the Attack Speed % (Q27) and the curses
  */
 public record WeaponStats(double damage, double attackSpeed) {
 
@@ -26,6 +26,6 @@ public record WeaponStats(double damage, double attackSpeed) {
     static WeaponStats of(double damage, double attackSpeed, List<Stacking.Source> sources) {
         return new WeaponStats(
                 WeaponDamage.apply(damage, sources),
-                AttackSpeed.perSecond(attackSpeed, Stacking.total(AttackSpeed.EFFECT, sources)));
+                attackSpeed * AttackSpeed.multiplier(sources));
     }
 }

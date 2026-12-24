@@ -146,7 +146,8 @@ public final class KillXpListener implements Listener {
     public void onDeath(EntityDeathEvent event) {
         LivingEntity mob = event.getEntity();
         Player killer = mob.getKiller();
-        if (killer == null || !(mob instanceof Mob) || IgnoredMobs.isIgnored(mob) || killer.getGameMode() == GameMode.CREATIVE) {
+        if (killer == null || !(mob instanceof Mob) || IgnoredMobs.isIgnored(mob) || RewardlessMobs.isRewardless(mob)
+                || killer.getGameMode() == GameMode.CREATIVE) {
             return;
         }
         if (mob instanceof Slime slime && slime.getSize() < settings.slimeMinSize()) {

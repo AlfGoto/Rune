@@ -1,0 +1,39 @@
+{
+  "fits": [
+    "pickaxe",
+    "axe",
+    "shovel",
+    "hoe",
+    "sword_like",
+    "bow_like"
+  ],
+  "id": "rooted",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Rune of Rooted",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "description": "Still: +50% speed. Walking: -25%",
+      "rank": 1,
+      "value": 50
+    },
+    {
+      "capacityCost": 2,
+      "description": "Still: +100% speed. Walking: -50%",
+      "rank": 2,
+      "value": 100
+    },
+    {
+      "capacityCost": 2,
+      "description": "Still: +150% speed. Walking: -75%",
+      "rank": 3,
+      "value": 150
+    }
+  ],
+  "rarity": "cursed",
+  "sources": {
+    "cacheRarity": "cursed"
+  }
+}

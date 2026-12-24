@@ -68,7 +68,7 @@ public final class WeaponsModule implements RuneModule {
         dagger = new DaggerSpeed(ctx.plugin(), items, ctx.config().tools());
         Heartbeat heartbeat = ctx.get(Heartbeat.class);
         heartbeat.every(PERIOD_TICKS, (player, active) -> dagger.tick(player));
-        attackSpeed = ctx.provide(AttackSpeed.class, new AttackSpeed(items));
+        attackSpeed = ctx.provide(AttackSpeed.class, new AttackSpeed(ctx.plugin(), items));
         ctx.listen(attackSpeed);
         heartbeat.every(1, attackSpeed::tick);
         ctx.listen(new CopyArrowListener(copies));

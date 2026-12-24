@@ -14,6 +14,7 @@ import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.items.ArmorKind;
 import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.runes.CursedRuneReward;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
@@ -131,6 +132,16 @@ class CursedCacheTest {
         RollContext context = RollContext.of(NOBODY, Rarity.CURSED);
         assertEquals(1, roller.rolls(context));
         assertEquals(1, roller.roll(table(Caches.CURSED_TABLE), context, new Random(1)).size());
+    }
+
+    @Test
+    void aTestCursedRuneNeverFillsTheCache() {
+        // Real Cursed Runes are registered, so the "none yet" case needs a registry of its own.
+        RuneRegistry empty = new RuneRegistry(plugin, plugin.context().get(ItemRegistry.class), null);
+        empty.register(rune("test_hidden_cursed", Rarity.CURSED));
+        assertTrue(empty.cursed().isEmpty(), "a test Rune never comes from loot");
+        assertFalse(new CursedRuneReward(empty, plugin.context().config())
+                .available(RollContext.of(NOBODY, Rarity.CURSED)));
     }
 
     @Test
