@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "rune:item/rune/base/cursed",
+    "layer1": "rune:item/rune/logo/blood_price"
+  }
+}

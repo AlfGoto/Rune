@@ -1,6 +1,6 @@
 # 0003 — Code architecture: modules in five families
 
-**Status:** Accepted (2026-11-11)
+**Status:** Accepted (2026-11-11). The rules to code by are in `../architecture.md`; this is the reasoning.
 
 ## Context
 ADR 0002 defines the four core gameplay systems (Jobs, Items, Effects, Rewards). The plugin also needs foundations under them, visuals on top of them, and tooling around them. Each topic should be a small module with a clear job, so that pieces are easy to combine and a change in one place does not break another.

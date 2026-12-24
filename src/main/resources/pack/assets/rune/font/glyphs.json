@@ -15,16 +15,7 @@
       "height": 8,
       "ascent": 7,
       "chars": [
-        "\ue000\ue001\ue002\ue003\ue004"
-      ]
-    },
-    {
-      "type": "bitmap",
-      "file": "rune:font/rarity_cursed.png",
-      "height": 8,
-      "ascent": 7,
-      "chars": [
-        "\ue005"
+        "\ue000\ue001\ue002\ue003\ue004\ue005"
       ]
     },
     {

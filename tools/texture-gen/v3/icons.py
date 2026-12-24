@@ -5,6 +5,7 @@ Cells are 8x8 (row 7 empty = below the baseline); the font uses height 8, ascent
 """
 from PIL import Image
 from pix import hx
+import cursed
 
 # Rarity name colours (vanilla chat colours) as 4-tone ramps: dark, mid, light (= the name colour), highlight
 RAMPS = {
@@ -14,6 +15,7 @@ RAMPS = {
     'epic': ('8f2a8f', 'cc44cc', 'ff55ff', 'ffd0ff'),
     'legendary': ('a35f00', 'db8700', 'ffaa00', 'ffe39a'),
 }
+RAMPS['cursed'] = cursed.GEM_RAMP  # its own tier, outside the five Rarities: always last
 RARITIES = list(RAMPS)
 # H highlight, X light, M mid, D dark
 SHAPES = {
@@ -23,6 +25,7 @@ SHAPES = {
     'epic': ['...H...', '..HXM.H', '.HXXMHM', '.HXXMXM', 'HXXXMXD', 'HXXMMDD', '.MMMDD.'],
     'legendary': ['.......', 'H..X..M', 'HX.H.XM', 'HXXXXXM', 'HXXXXXM', 'MDDDDDD', '.......'],
 }
+SHAPES['cursed'] = cursed.GEM  # a gem split in two
 FIRST_CHAR = 0xE000  # private use:  common ..  legendary
 
 
@@ -38,7 +41,7 @@ def icon(rarity):
 
 
 def strip():
-    """All 5 icons side by side: one bitmap provider row."""
+    """All 6 icons (5 Rarities, then Cursed) side by side: one bitmap provider row."""
     im = Image.new('RGBA', (8 * len(RARITIES), 8), (0, 0, 0, 0))
     for i, r in enumerate(RARITIES):
         im.paste(icon(r), (8 * i, 0))

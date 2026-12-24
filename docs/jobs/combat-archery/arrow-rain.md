@@ -1,0 +1,14 @@
+# Arrow Rain
+
+Part of `../combat-archery.md`. Numbers live in config.
+
+- **Q15/Q16. Arrow Rain** (bow-like, Active, Epic). **One volley**, centred where the player looks, up to **64 blocks** (beyond or at the sky: nothing, no cooldown). Radius **3 / 5 / 7 / 9** by Rank, Max Rank 4. Arrows = radius × 4 (12 / 20 / 28 / 36) + Multishot's extra ones. Cooldown **5 s** (was 20). The arrows use the bow's Runes (Damage, Multishot; Laser = beams from the sky). The rain hurts **every mob**, like the Laser (Alfred, 2026-12-22). The edge of the area shows with particles.
+  - Code: `content.runes.ArrowRainModule` + `ArrowRain`, config `runes.arrow_rain`. The value is the radius. Sneak + right-click; the circle shows at once, the volley falls **0.5 s** later. The arrows are weapon copy arrows (Damage, Wither, Homing, Archery XP).
+  - **Aim:** the block or mob looked at (passive mobs too). Small decision: a wall or ceiling puts the circle on the ground below it.
+  - **The volley (small decisions):** spread over the blocks of the circle, from **14 blocks** above (lower under a ceiling), speed 1.5. It uses no arrows from the inventory and no durability. The arrows disappear after 5 s.
+  - **Targets (Alfred, 2026-12-22):** rain arrows, rain beams and their Trait effects hurt **every mob**: passive ones, villagers and pets too. Never players, Allays or `IgnoredMobs`. Homing still bends towards hostile mobs only. The bow Turret and the Allay Marksman still hurt hostile mobs only.
+  - **No mob is missed (Alfred, 2026-12-22):** every mob in the circle takes **at least one hit per volley**, also with more mobs than arrows. "In the circle" = inside it when the volley lands. A mob can still take more than one hit.
+    - How: the arrows (or beams) are aimed at the mobs first, the rest are spread. When the volley lands (0.6 s after the arrows start; beams at once), each mob nothing hurt takes one hit of the weapon copy (`WeaponCopies.strike`): same damage, Runes, Wither, Archery XP. It adds no arrow.
+    - Small decisions: a mob the arrows can't reach (above a ceiling, in a cave below the ground, more than 14 blocks down) is not in the circle. Under a roof it is: the rain starts under the ceiling. The extra hit shoots nothing, so it brings no fire burst, lightning or fireball.
+  - **Beams (small decisions):** a Rune bow with Laser, or a wand, rains one beam per arrow. Light purple; a wand keeps its Rarity colour. A mob hit by several beams takes every hit (like arrows).
+  - **Weapon Traits are on the rain too** (Q45, `CopyShotEvent`): Longbow fast arrows, Phoenix burst where each arrow lands, Ghast / Sunfire fireball on wand beams, Storm Bow lightning. Same Traits as the bow Turret and the Allay Marksman, with the rain's targets. The lightning strikes the mob hit (passive too) and the hostile mobs around it, like the player's own arrow.

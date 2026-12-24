@@ -20,21 +20,21 @@
 - Allay Runes have the Allay look (`RuneLook.ALLAY`). All are named "Allay …" (id `allay_<name>`).
 - Hidden `test_allay` Rune: fits the player, no effect, to test the Allay alone.
 
-Code: `gameplay.allay.AllayService` (see `docs/architecture.md`). Numbers: `config/allay.yml`.
+Code: `gameplay.allay.AllayService` (see `docs/services/allay.md`). Numbers: `config/allay.yml`.
 
-## The 9 Runes (D35, Miner, Harvester, Gardener, Guardian and Prospector built)
+## The 9 Runes (D35)
 
 | Rune | Job | What the Allay does |
 |---|---|---|
 | Allay Collector | general | Gives you every block or mob drop within X blocks of it (never thrown items) |
-| Allay Guardian ***(built)*** | general | Zaps hostile mobs near it, several per volley at higher Ranks |
-| Allay Prospector ***(built)*** | Mining | Flies to nearby ores and outlines them through walls |
-| Allay Miner ***(built)*** | Mining | One exposed ore per trip; Rank = cooldown 5 / 4 / 3 / 2 / 1 s; the pickaxe's effects apply |
-| Allay Leaf Clearer ***(built)*** | Woodcutting | When you fell a tree, clears its leaves in seconds |
-| Allay Forester ***(built)*** | Woodcutting | Replants saplings from your inventory where you felled trees |
-| Allay Digger ***(built)*** | Excavation | One natural shovel block per trip near where you dig; Rank = cooldown 5 → 1 s; the shovel's effects apply |
-| Allay Harvester ***(built)*** | Farming | One mature crop per trip (replants with seeds from your inventory; none = no replant); Rank = cooldown 5 → 1 s; the hoe's effects apply |
-| Allay Gardener ***(built)*** | Farming | One crop grown one stage per trip (×0.25 XP); Rank = cooldown 5 → 1 s |
+| Allay Guardian | general | Zaps hostile mobs near it, several per volley at higher Ranks |
+| Allay Prospector | Mining | Flies to nearby ores and outlines them through walls |
+| Allay Miner | Mining | One exposed ore per trip; Rank = cooldown 5 / 4 / 3 / 2 / 1 s; the pickaxe's effects apply |
+| Allay Leaf Clearer | Woodcutting | When you fell a tree, clears its leaves in seconds |
+| Allay Forester | Woodcutting | Replants saplings from your inventory where you felled trees |
+| Allay Digger | Excavation | One natural shovel block per trip near where you dig; Rank = cooldown 5 → 1 s; the shovel's effects apply |
+| Allay Harvester | Farming | One mature crop per trip (replants with seeds from your inventory; none = no replant); Rank = cooldown 5 → 1 s; the hoe's effects apply |
+| Allay Gardener | Farming | One crop grown one stage per trip (×0.25 XP); Rank = cooldown 5 → 1 s |
 
 Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → axe; Digger → shovel; Harvester and Gardener → hoe; Collector and Guardian → player or armor.
 
@@ -58,7 +58,7 @@ Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → 
 - Safety: a leg longer than `allay.action-timeout-beats` beats (2 ticks each) ends; the normal follow teleports it back if too far.
 - A trip is cancelled on world change, quit or Allay removal; `atSpot` then never runs.
 
-## Its breaks count as yours (D37, built)
+## Its breaks count as yours (D37)
 
 `BlockBreaker.breakAll(player, blocks, Options.ALLAY)`: breaks as the player with the **tool that has the Rune** (hotbar; `breakAll(..., Options.ALLAY, slot)`). The tool is swapped into the main hand only during each synchronous break and put back in the same tick, so the hand never visibly changes.
 
@@ -67,7 +67,7 @@ Suggested Fits: Miner and Prospector → pickaxe; Leaf Clearer and Forester → 
 - Finds ×0.25. **No durability.** Harvest check (never breaks what the tool can't harvest).
 - Natural blocks only: placed, grown and fluid-made blocks are never picked.
 - **Drops go to your inventory** (Route stage of `DropPipeline`, after Fortune / Smelt). Inventory full: the rest drops **at your feet**, never at the far spot. Vanilla XP goes to you too.
-- **Replants** (Harvester built, Forester not yet) use `Replanter`: the seed or sapling comes **from your inventory**, never from the harvested drops. None = no replant.
+- **Replants** (Harvester, Forester) use `Replanter`: the seed or sapling comes **from your inventory**, never from the harvested drops. None = no replant.
 
 ## What the Allay holds (small decision, change if wrong in game)
 
@@ -75,12 +75,12 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 
 | Rune | Holds |
 |---|---|
-| Allay Miner ***(built)***, Allay Prospector ***(built)*** | iron pickaxe |
+| Allay Miner, Allay Prospector | iron pickaxe |
 | Allay Leaf Clearer | iron axe |
 | Allay Forester | the sapling it plants |
 | Allay Digger | iron shovel |
 | Allay Harvester | iron hoe |
-| Allay Gardener ***(built)*** | bone meal |
+| Allay Gardener | bone meal |
 | Allay Guardian | iron sword |
 | Allay Collector | nothing |
 
@@ -95,7 +95,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - Small decisions: Rare, 4 Ranks, radius 4. Same sapling as Replant (`ReplantRules.saplingFor`).
 - Item texture: `allay_forester` item definition, Allay stone + own logo (Allay Rune look, `docs/art-direction.md`).
 
-## Allay Leaf Clearer (D35, built)
+## Allay Leaf Clearer (D35)
 
 - Rare, axe, Woodcutting. **Rank 1-4 = radius 4 / 5 / 6 / 7 blocks** around the stump, up to `height` (24) blocks up, at most `scan-cap` (1500) leaves (the whole area is scanned, sorted by distance, then cut: the nearest are kept). The scan is spread over ticks (`slice` = 500 blocks per tick, never loads a chunk, D43). Config `runes.allay_leaf_clearer`.
 - On `TreeFelled`, if the axe has the Rune and the Allay is free: it flies to the stump, then breaks every **natural** leaf (never player-placed ones), nearest first, with `BlockBreaker.breakAll(..., Options.ALLAY)`. `BlockBreaker` spreads big breaks over ticks, so it clears in a few seconds.
@@ -104,7 +104,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 - Small decisions: Rare, 4 Ranks, radius 4-7, height 24.
 - Item texture: `allay_leaf_clearer` item definition, Allay stone + own logo (Allay Rune look, `docs/art-direction.md`).
 
-## Allay Collector (D35, built)
+## Allay Collector (D35)
 
 - Epic, general. **Fits: Player, any armor piece.** Rank 1-5 = X = 8 / 12 / 16 / 20 / 24 blocks. Config `runes.allay_collector`.
 - Every **block drop** and **mob drop** within X blocks of the Allay goes to your inventory (any block, not only yours).

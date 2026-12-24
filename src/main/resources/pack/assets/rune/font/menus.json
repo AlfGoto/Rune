@@ -403,15 +403,6 @@
     },
     {
       "type": "bitmap",
-      "file": "rune:gui/menu/reel_glow_cursed.png",
-      "height": 30,
-      "ascent": -34,
-      "chars": [
-        "\ue165"
-      ]
-    },
-    {
-      "type": "bitmap",
       "file": "rune:gui/menu/reel_cache_common.png",
       "height": 32,
       "ascent": 0,
@@ -453,6 +444,15 @@
       "ascent": 0,
       "chars": [
         "\ue16c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/reel_glow_cursed.png",
+      "height": 30,
+      "ascent": -34,
+      "chars": [
+        "\ue165"
       ]
     },
     {

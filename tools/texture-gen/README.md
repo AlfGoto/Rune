@@ -16,6 +16,7 @@ MC_ASSETS=/path/to/26.x/assets/minecraft/textures python3 tools/texture-gen/expo
 - `components.py`: the 7 shared components as ASCII grids.
 - `runes.py`: Runes as layers (stone per Rarity, logo per Rune, socket per variant, Roman Rank numeral), Legendary sparkles animation. Rules: `docs/art-direction.md`, "Runes".
 - `caches.py`: Rune Caches (one per Rarity, sealed coffer) and the Rune Codex (vanilla book).
+- `cursed.py`: the Cursed tier (animated stone, gem, name colour, Cache, reel images) and the logos of the 14 Cursed Runes, Veinstrike, Quicksand and Echo. `export_all.py cursed` exports only them. Rules: `docs/art-direction.md`, "Cursed Runes".
 - `blueprints.py`: Blueprints as layers (paper + ink drawing generated from the exported item texture). List `BLUEPRINTS`; `export_all.py blueprints` exports only them. Rules: `docs/art-direction.md`, "Blueprint".
 - `bulwark.py`, `gale.py`, `storm.py`, `verdant.py`: the four 1.1 armor lines (worn layers 64×32 + 16×16 icons). `bulwark.py` holds the shared engine (`Face`, `paint`, ramps); the others import it. `export_all.py armor` exports only them. Rules: `docs/art-direction.md`, "Armor lines".
 - `weapons.py`: Combat & Archery swords (vanilla `iron_sword` template) and bows (`bow` + 3 pulling frames). `export_all.py weapons` exports only them and the Runes.

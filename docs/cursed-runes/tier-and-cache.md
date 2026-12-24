@@ -27,4 +27,5 @@ Small decisions taken while building. The design itself: `docs/cursed-runes.md`.
 
 ## Textures
 
-- Placeholders: existing textures recoloured dark red (`tools/texture-gen/v3/cursed.py`), until the design ticket.
+- Stone, gem, Cache and reel images: `docs/art-direction.md`, "Cursed Runes".
+- `test_cursed` puts the Wither logo on the Cursed stone. Its item and model files are written by hand.

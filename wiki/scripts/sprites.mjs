@@ -36,7 +36,6 @@ fs.rmSync(out, { recursive: true, force: true });
 copy("item/rune");
 copy("font/jobs.png");
 copy("font/rarity.png");
-copy("font/rarity_cursed.png");
 
 const items = new Set(["rune_codex", "rune_cache_cursed", ...RARITIES.map((r) => `rune_cache_${r}`)]);
 for (const dir of ["tools", "armor", "components"]) for (const it of listJson(dir)) items.add(it.id);
