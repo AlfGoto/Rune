@@ -171,6 +171,23 @@ class WandMultishotTest {
     }
 
     @Test
+    void theExtraBeamsMakeARoundConeAroundTheAim() {
+        hold("starfall_wand", "multishot", 4);
+
+        click();
+
+        Location aim = beams.getFirst().center();
+        Vector look = aim.toVector().subtract(player.getEyeLocation().toVector());
+        assertTrue(look.angle(player.getEyeLocation().getDirection()) < 1e-3, "the first beam goes where one looks");
+        List<Vector> turns = beams.stream()
+                .skip(1)
+                .map(beam -> beam.center().toVector().subtract(aim.toVector()))
+                .toList();
+        assertTrue(turns.get(0).getX() < -1 && turns.get(1).getX() > 1, "right and left: " + turns);
+        assertTrue(turns.get(2).getY() > 1 && turns.get(3).getY() < -1, "up and down: " + turns);
+    }
+
+    @Test
     void theWholeShotHasOneCooldown() {
         hold("adept_wand", "multishot", 2);
 

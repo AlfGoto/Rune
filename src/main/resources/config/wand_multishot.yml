@@ -1,0 +1,6 @@
+runes:
+  # Multishot on a wand (docs/jobs/combat-archery/wand-multishot.md): the extra beams make a small round cone.
+  # wand-step-degrees = how much wider each ring of 8 beams is. wand-max-degrees = never further from the aim.
+  multishot:
+    wand-step-degrees: 1
+    wand-max-degrees: 4

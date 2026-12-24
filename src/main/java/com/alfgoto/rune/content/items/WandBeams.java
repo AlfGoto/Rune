@@ -9,21 +9,22 @@ import org.bukkit.entity.Player;
 
 /**
  * The beams of one wand shot (docs/jobs/combat-archery/wand-multishot.md): how far they go, how many extra ones
- * Multishot adds, and how far apart they are. The one place to change their number, range or spread. The spread is the
- * Laser Rune's on a bow (config {@code runes.laser.multishot-spread-degrees}): the same narrow fan.
+ * Multishot adds, and the round cone they make. The one place to change their number, range or spread (config
+ * {@code runes.multishot.wand-step-degrees} and {@code wand-max-degrees}).
  */
-record WandBeams(double range, int extra, double spreadDegrees) {
+record WandBeams(double range, int extra, double stepDegrees, double maxDegrees) {
 
     /** The beams of a wand with the effects {@code sources} (its Trait range and its Runes). */
     static WandBeams of(RuneConfig config, List<Stacking.Source> sources) {
         return new WandBeams(
                 Stacking.total(WandsModule.RANGE_EFFECT, sources),
                 Multishot.extra(sources),
-                config.runeNumber("laser", "multishot-spread-degrees").orElseThrow());
+                config.runeNumber(Multishot.EFFECT, "wand-step-degrees").orElseThrow(),
+                config.runeNumber(Multishot.EFFECT, "wand-max-degrees").orElseThrow());
     }
 
     /** Fires them all, each one for the full {@code damage}. The one where the player looks is first. */
     List<LaserShot.Beam> fire(LaserShot laser, Player player, String look, double damage) {
-        return laser.fireFan(player, look, range, damage, extra, spreadDegrees);
+        return laser.fireCone(player, look, range, damage, extra, stepDegrees, maxDegrees);
     }
 }
