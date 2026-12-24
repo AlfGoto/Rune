@@ -161,7 +161,7 @@ class RuneConfigTest {
                 structure-loot:
                   - {table: "minecraft:chests/ancient_city", item: warden_pickaxe, chance: 0.01, job: mining, min-level: 25}
                 """);
-        assertEquals(9,c.speedRunes().efficiencyPerRank());
+        assertEquals(9, c.speedRunes().efficiencyPerRank());
         assertEquals(4, c.speedRunes().efficiencyMaxRank());
         assertEquals(List.of(1, 1, 1, 1, 9), c.armor().defenseByRarity().get("helmet"));
         assertEquals(List.of(0.0, 0.0, 1.0, 2.0, 4.0), c.armor().toughnessByRarity());

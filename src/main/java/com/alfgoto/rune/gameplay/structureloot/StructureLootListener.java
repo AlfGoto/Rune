@@ -35,7 +35,7 @@ final class StructureLootListener implements Listener {
         Location at = event.getLootContext().getLocation();
         Predicate<String> inStructure = key -> inStructure(at, key);
         for (StructureLoot.Result result :
-                structureLoot.roll(player, table,ThreadLocalRandom.current(), inStructure)) {
+                structureLoot.roll(player, table, ThreadLocalRandom.current(), inStructure)) {
             loot.add(result.stack());
         }
     }
