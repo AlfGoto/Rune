@@ -1,0 +1,11 @@
+cache-loot:
+  # Caches added to structure chests, with no Job Level (docs/cursed-runes/sources.md). Fields like
+  # structure-loot: table, item, chance per generated chest (0 to 1), structure (optional).
+  # Test: /rune debug loot-chest <loot table>
+  - {table: "minecraft:chests/ruined_portal", item: rune_cache_cursed, chance: 0.1}
+  - {table: "minecraft:chests/shipwreck_treasure", item: rune_cache_cursed, chance: 0.1}
+  - {table: "minecraft:chests/stronghold_corridor", item: rune_cache_cursed, chance: 0.15}
+  - {table: "minecraft:chests/stronghold_crossing", item: rune_cache_cursed, chance: 0.15}
+  - {table: "minecraft:chests/stronghold_library", item: rune_cache_cursed, chance: 0.25}
+  - {table: "minecraft:chests/igloo_chest", item: rune_cache_cursed, chance: 0.25}
+  - {table: "minecraft:chests/ancient_city", item: rune_cache_cursed, chance: 0.1}
