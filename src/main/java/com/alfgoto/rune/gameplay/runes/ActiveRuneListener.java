@@ -10,10 +10,10 @@ public interface ActiveRuneListener {
     default void onFired(RuneClickEvent click, Rune rune, int rank) {}
 
     /** The Rune ran and is now on cooldown for {@code seconds}. */
-    void onUsed(Player player, Rune rune, double seconds);
+    default void onUsed(Player player, Rune rune, double seconds) {}
 
     /** The click was refused: the Rune is still on cooldown for {@code secondsLeft}. */
-    void onCooldown(Player player, Rune rune, double secondsLeft);
+    default void onCooldown(Player player, Rune rune, double secondsLeft) {}
 
     /** One click is done: every Rune of the tool was handled. Show one message for the whole click here. */
     default void onClickDone(Player player) {}

@@ -79,12 +79,6 @@ public final class EchoRune implements ActiveRuneListener, Listener {
                 .add(new Waiting(rune, rank, click.click(), held(player, click.item()), delayTicks));
     }
 
-    @Override
-    public void onUsed(Player player, Rune rune, double seconds) {}
-
-    @Override
-    public void onCooldown(Player player, Rune rune, double secondsLeft) {}
-
     /** Once per tick for each online player. */
     public void tick(Player player) {
         List<Waiting> echoes = waiting.get(player.getUniqueId());

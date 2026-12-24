@@ -17,6 +17,8 @@ import java.util.Optional;
 import java.util.OptionalInt;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.UUID;
+import java.util.function.Predicate;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -39,7 +41,7 @@ public final class Rune implements Identified {
     private boolean hidesTool;
     private boolean ownButton;
     private boolean echoes = true;
-    private java.util.function.Predicate<java.util.UUID> running = player -> false;
+    private Predicate<UUID> running = player -> false;
 
     /** A general Rune (no Job). */
     public Rune(RuneItem item, EffectBinding<?> effect, Set<Fit> fits) {
@@ -192,13 +194,13 @@ public final class Rune implements Identified {
     }
 
     /** See {@link RuneSpec#runningWhile}. */
-    public Rune runningWhile(java.util.function.Predicate<java.util.UUID> running) {
+    public Rune runningWhile(Predicate<UUID> running) {
         this.running = Objects.requireNonNull(running, "running");
         return this;
     }
 
     /** True while the last use of this Rune still runs for {@code player}. */
-    public boolean isRunning(java.util.UUID player) {
+    public boolean isRunning(UUID player) {
         return running.test(player);
     }
 
