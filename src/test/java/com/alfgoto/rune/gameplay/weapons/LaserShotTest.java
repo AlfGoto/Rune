@@ -69,16 +69,10 @@ class LaserShotTest {
     }
 
     @Test
-    void multishotYawOffsetsGiveNPlusOneDistinctNearlyParallelAngles() {
+    void multishotBeamsStayNearlyParallel() {
         double step = plugin.context().config().runeNumber("laser", "multishot-spread-degrees").getAsDouble();
         for (int rank = 1; rank <= 4; rank++) {
-            List<Double> yaws = new java.util.ArrayList<>(List.of(0.0));
-            for (int i = 0; i < rank; i++) {
-                yaws.add(Multishot.yawOffset(i, step));
-            }
-            assertEquals(rank + 1, yaws.size());
-            assertEquals(rank + 1, yaws.stream().distinct().count());
-            double widest = yaws.stream().mapToDouble(Math::abs).max().getAsDouble();
+            double widest = Multishot.coneDegrees(rank, step, 2);
             assertTrue(15 * Math.tan(Math.toRadians(widest)) < 1.5);
         }
     }

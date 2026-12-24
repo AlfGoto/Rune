@@ -9,7 +9,7 @@ Two Jobs designed together: they share Runes and mechanics but play differently.
 | Damage, Smite, Attack Speed, Wither, Fire Aspect, Infinity | `runes.md` |
 | How each weapon works (Traits, grids, Relics) | `combat-weapons.md`, `archery-weapons.md`, `trident.md` |
 | Laser Rune, wands | `laser-and-wands.md` |
-| Multishot, Boomerang | `multishot-and-boomerang.md` |
+| Multishot, Boomerang | `multishot-and-boomerang.md`, `multishot-cone.md` |
 | Homing | `homing.md` |
 | Arrow Rain | `arrow-rain.md` |
 | Turret | `turret.md`, `turret-laser.md`, `turret-fireworks.md` |

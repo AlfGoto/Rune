@@ -219,7 +219,35 @@ class CrossbowMultishotHomingTest {
             assertEquals(player, rocket.getShooter());
             assertEquals(1.6, rocket.getVelocity().length(), 1e-9);
         }
-        assertEquals(3, projectiles.stream().map(p -> Math.signum(p.getVelocity().getX())).distinct().count());
+        assertCone(base, 2);
+    }
+
+    @Test
+    void theBoltsFillARoundConeAroundTheBaseOne() {
+        hold("multishot", 6);
+        Bolt base = shoot(bolt());
+
+        assertCone(base, 6);
+    }
+
+    /** The base shot is unchanged; the extra ones spiral around it, in height too. */
+    private void assertCone(Projectile base, int extra) {
+        assertEquals(new Vector(0, 0, base instanceof Firework ? 1.6 : 3), base.getVelocity());
+        double step = plugin.context()
+                .config()
+                .runeNumber("multishot", "spread-degrees")
+                .orElseThrow();
+        double degrees = com.alfgoto.rune.gameplay.weapons.Multishot.coneDegrees(extra, step, 2);
+        List<Double> off = projectiles.stream()
+                .filter(shot -> shot != base)
+                .map(shot -> Math.toDegrees((double) base.getVelocity().angle(shot.getVelocity())))
+                .sorted()
+                .toList();
+        assertEquals(extra, off.size());
+        for (int i = 0; i < extra; i++) {
+            assertEquals(degrees * Math.sqrt((i + 1.0) / extra), off.get(i), 1e-2);
+        }
+        assertTrue(projectiles.stream().anyMatch(shot -> Math.abs(shot.getVelocity().getY()) > 1e-3), "height");
     }
 
     @Test
