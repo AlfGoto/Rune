@@ -96,6 +96,9 @@ abstract class LoadoutMenu extends Menu {
         return true;
     }
 
+    /** Why the Rune in {@code slot} (from 1) can't be removed now (a locked Cursed Rune), if it can't. */
+    protected abstract Optional<Component> refusal(int slot);
+
     /** The drawn background (the Runes altar unless a subclass has its own). */
     protected MenuBackground background() {
         return MenuBackground.RUNES;
@@ -211,8 +214,9 @@ abstract class LoadoutMenu extends Menu {
 
     private Button installedButton(ToolLoadout.Installed entry, int slot) {
         ItemStack icon = runes.create(entry.rune(), shownRank(entry.rune(), entry.rank()));
-        withHint(icon, Text.translatable("rune.menu.runes.click_remove", "Click to remove")
-                .color(NamedTextColor.YELLOW));
+        withHint(icon, refusal(slot)
+                .orElseGet(() -> Text.translatable("rune.menu.runes.click_remove", "Click to remove")
+                        .color(NamedTextColor.YELLOW)));
         return new Button(icon, p -> remove(slot));
     }
 

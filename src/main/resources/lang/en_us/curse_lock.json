@@ -1,0 +1,5 @@
+{
+  "rune.curse_lock.minutes": "Cursed: locked for %s min.",
+  "rune.curse_lock.seconds": "Cursed: locked for %s s.",
+  "rune.curse_lock.upgrade": "The new item can't hold this Rune: craft refused."
+}

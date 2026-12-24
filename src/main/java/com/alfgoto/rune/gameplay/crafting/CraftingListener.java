@@ -3,8 +3,10 @@ package com.alfgoto.rune.gameplay.crafting;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
+import com.alfgoto.rune.text.Text;
 import java.util.ArrayList;
 import java.util.List;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -15,6 +17,7 @@ import org.bukkit.event.inventory.PrepareItemCraftEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.CraftingInventory;
 import org.bukkit.inventory.ItemStack;
+import org.jspecify.annotations.Nullable;
 
 /**
  * A locked recipe cannot be crafted: the result is removed and the craft is cancelled.
@@ -25,7 +28,8 @@ import org.bukkit.inventory.ItemStack;
  * <p>Upgrade: when the ingredients are Rune gear with installed Runes, the result keeps the Runes that fit its
  * slots and Capacity. The rest go to the player's inventory, or drop on the ground if it is full. Only a plain
  * left or right click is allowed for an Upgrade that has Runes to carry over: shift-click would craft many
- * results, and number keys or drop would move the result without a clean single craft.
+ * results, and number keys or drop would move the result without a clean single craft. A craft that would take
+ * off a Rune held by a guard (a locked Cursed Rune the result can't hold) is refused, with the reason.
  */
 public final class CraftingListener implements Listener {
 
@@ -77,8 +81,17 @@ public final class CraftingListener implements Listener {
             return;
         }
         ItemStack result = items.create(items.get(recipe.result()), recipe.amount());
-        if (carryOver(event.getInventory(), result) == null) {
+        ToolLoadout.Upgrade upgrade = carryOver(event.getInventory(), result);
+        if (upgrade == null) {
             return; // nothing to carry over
+        }
+        if (upgrade.refusal().isPresent()) {
+            event.setCancelled(true);
+            who.sendMessage(Text.translatable(
+                            "rune.curse_lock.upgrade", "The new item can't hold this Rune: craft refused.")
+                    .color(NamedTextColor.RED));
+            who.sendMessage(upgrade.refusal().get());
+            return;
         }
         if (event.getClick() != ClickType.LEFT && event.getClick() != ClickType.RIGHT) {
             event.setCancelled(true);
@@ -100,12 +113,12 @@ public final class CraftingListener implements Listener {
             return;
         }
         ItemStack result = items.create(items.get(recipe.result()), recipe.amount());
-        List<ToolLoadout.Installed> overflow = carryOver(event.getInventory(), result);
-        if (overflow == null) {
+        ToolLoadout.Upgrade upgrade = carryOver(event.getInventory(), result);
+        if (upgrade == null) {
             return;
         }
         HumanEntity who = event.getWhoClicked();
-        for (ToolLoadout.Installed back : overflow) {
+        for (ToolLoadout.Installed back : upgrade.overflow()) {
             ItemStack stack = runes.create(back.rune(), back.rank());
             who.getInventory().addItem(stack).values()
                     .forEach(left -> who.getWorld().dropItemNaturally(who.getLocation(), left));
@@ -113,10 +126,11 @@ public final class CraftingListener implements Listener {
     }
 
     /**
-     * Installs on {@code result} the Runes of the Rune gear in the grid. Returns the Runes that did not fit (all of them when the result is not a Rune Tool), or
-     * null when there is nothing to carry over.
+     * Installs on {@code result} the Runes of the Rune gear in the grid. Returns the Runes that did not fit (all
+     * of them when the result is not a Rune Tool) with a possible refusal, or null when there is nothing to carry
+     * over.
      */
-    private List<ToolLoadout.Installed> carryOver(CraftingInventory inventory, ItemStack result) {
+    private ToolLoadout.@Nullable Upgrade carryOver(CraftingInventory inventory, ItemStack result) {
         List<ItemStack> sources = new ArrayList<>();
         for (ItemStack stack : inventory.getMatrix()) {
             if (stack != null && !loadout.installed(stack).isEmpty()) {
@@ -126,7 +140,7 @@ public final class CraftingListener implements Listener {
         if (sources.isEmpty()) {
             return null;
         }
-        return loadout.inherit(result, sources);
+        return loadout.upgrade(result, sources);
     }
 
     @EventHandler
