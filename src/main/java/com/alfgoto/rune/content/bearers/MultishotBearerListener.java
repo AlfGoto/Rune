@@ -2,13 +2,12 @@ package com.alfgoto.rune.content.bearers;
 
 import com.alfgoto.rune.gameplay.bearers.RuneBearers;
 import com.alfgoto.rune.gameplay.weapons.Multishot;
+import com.alfgoto.rune.gameplay.weapons.MultishotListener;
 import com.alfgoto.rune.text.Text;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.AbstractArrow;
-import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
-import org.bukkit.entity.Projectile;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -41,17 +40,8 @@ final class MultishotBearerListener implements Listener {
         int extra = RuneBearers.rankOf(bearer);
         double degrees = Multishot.coneDegrees(extra, stepDegrees, 2);
         for (Vector velocity : Multishot.cone(base.getVelocity(), extra, degrees, Multishot.randomTurn())) {
-            Entity entity = base.copy(base.getLocation());
-            if (!(entity instanceof Projectile copy)) {
-                entity.remove();
-                continue;
-            }
-            copy.setVelocity(velocity);
-            copy.setShooter(base.getShooter());
-            if (copy instanceof AbstractArrow arrow) {
-                arrow.setPickupStatus(AbstractArrow.PickupStatus.DISALLOWED);
-            }
-            copy.getPersistentDataContainer().set(EXTRA, PersistentDataType.BYTE, (byte) 1);
+            MultishotListener.spawnCopy(base, velocity)
+                    .ifPresent(copy -> copy.getPersistentDataContainer().set(EXTRA, PersistentDataType.BYTE, (byte) 1));
         }
     }
 
