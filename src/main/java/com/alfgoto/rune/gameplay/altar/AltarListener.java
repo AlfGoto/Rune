@@ -11,6 +11,7 @@ import org.bukkit.event.entity.EntityCombustByBlockEvent;
 import org.bukkit.event.entity.EntityCombustByEntityEvent;
 import org.bukkit.event.entity.EntityCombustEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.event.entity.EntityPickupItemEvent;
 import org.bukkit.event.entity.EntityPortalEvent;
 import org.bukkit.event.entity.EntityTransformEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
@@ -80,6 +81,12 @@ final class AltarListener implements Listener {
     @EventHandler
     public void onChunkUnload(ChunkUnloadEvent event) {
         altars.unload(event.getChunk());
+    }
+
+    /** A player's dropped gear would be gone with the mob. */
+    @EventHandler(ignoreCancelled = true)
+    public void onPickup(EntityPickupItemEvent event) {
+        cancelFor(event.getEntity(), event);
     }
 
     @EventHandler(ignoreCancelled = true)

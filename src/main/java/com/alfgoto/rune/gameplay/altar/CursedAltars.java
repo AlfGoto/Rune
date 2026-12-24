@@ -270,9 +270,10 @@ final class CursedAltars {
     }
 
     private void breakDown(CursedAltar altar) {
+        // Those near it, and the payers who walked away.
         @Nullable Player witness = null;
-        for (Player player : altar.spot.getWorld().getPlayers()) {
-            if (isClose(player, altar)) {
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            if (isClose(player, altar) || altar.payers.contains(player.getUniqueId())) {
                 tell(player, "rune.altar.broke", "The Cursed Altar breaks. No reward.");
                 witness = player;
             }
@@ -376,10 +377,6 @@ final class CursedAltars {
     private void prepare(Entity entity) {
         entity.setPersistent(false);
         RewardlessMobs.mark(entity);
-        if (entity instanceof Mob mob) {
-            mob.setCanPickupItems(false); // A player's dropped gear would be gone with the mob.
-            mob.setRemoveWhenFarAway(false);
-        }
         if (entity instanceof Zombie zombie) {
             zombie.setAdult();
             AttributeInstance reinforcements = zombie.getAttribute(Attribute.SPAWN_REINFORCEMENTS);

@@ -37,7 +37,7 @@ public final class CursedAltarModule implements RuneModule {
                 AltarSettings.load(ctx.plugin().getConfig().getConfigurationSection("cursed-altar")),
                 location -> danger.at(location).total(),
                 AltarSpots.world(),
-                ctx.get(AttributeLayers.class),
+                new AttributeLayers(ctx.plugin()),
                 player -> GiveSubcommand.give(player, caches.create(Rarity.CURSED, null)),
                 ThreadLocalRandom.current());
         this.altars = created;
