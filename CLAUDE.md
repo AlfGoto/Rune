@@ -52,7 +52,7 @@ Build only what `docs/` decided or what Alfred asked for in the issue. Never add
 
 - **SMALL = you decide, never ask:** balancing numbers, config values, recipe grids, names and French translations, lore and Trait texts, visuals, sounds, timings, implementation details. Pick a sensible value, build it, write it in `docs/` as decided (it can be tuned later).
 - **BIG = ask Alfred in a comment, do not build:** a new feature or system not in `docs/` or the issue; a change to a rule already decided in `docs/`; anything hard to undo (stored player data, save format).
-- **Removed in 1.1, do not add back on your own:** biome tools, Affinity / Sanctuary / Specialist Runes, Job armor sets and their charges.
+- **Removed in 1.1, do not add back on your own:** biome tools (the LANDS lines too), Affinity / Sanctuary / Specialist Runes, Job armor sets and their charges.
 - If a change contradicts `docs/`, say so in a comment instead of doing it.
 - Update `docs/` or `CONTEXT.md` when you change a decision or a term.
 
