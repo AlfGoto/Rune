@@ -14,6 +14,7 @@ import com.alfgoto.rune.gameplay.effects.Effect;
 import com.alfgoto.rune.gameplay.items.ArmorKind;
 import com.alfgoto.rune.gameplay.items.ArmorSpec;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.runes.CursedRuneReward;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
@@ -134,17 +135,13 @@ class CursedCacheTest {
     }
 
     @Test
-    void aCursedCacheStaysSealedWhileNoCursedRuneExists() {
-        caches.setReel((who, rarity, drops, finish) -> {
-            throw new AssertionError("no reel for a sealed Cache");
-        });
-        runes.register(rune("test_hidden_cursed", Rarity.CURSED));
-        assertTrue(runes.cursed().isEmpty(), "a test Rune never comes from loot");
-        ItemStack cache = caches.create(Rarity.CURSED, null);
-        assertFalse(caches.open(player, cache));
-        assertEquals(1, cache.getAmount());
-        assertTrue(runeStacks().isEmpty());
-        assertNotNull(player.nextComponentMessage(), "the player is told why");
+    void aTestCursedRuneNeverFillsTheCache() {
+        // Real Cursed Runes are registered, so the "none yet" case needs a registry of its own.
+        RuneRegistry empty = new RuneRegistry(plugin, plugin.context().get(ItemRegistry.class), null);
+        empty.register(rune("test_hidden_cursed", Rarity.CURSED));
+        assertTrue(empty.cursed().isEmpty(), "a test Rune never comes from loot");
+        assertFalse(new CursedRuneReward(empty, plugin.context().config())
+                .available(RollContext.of(NOBODY, Rarity.CURSED)));
     }
 
     @Test

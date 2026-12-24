@@ -49,7 +49,7 @@ record CopyShotPlan(
         if (rank > 0) {
             double seconds = LaserShot.cooldownSeconds(
                     config.runeNumber(LaserRuneModule.ID, "cooldown-seconds").orElse(1),
-                    Stacking.total(AttackSpeed.EFFECT, sources));
+                    AttackSpeed.percent(sources));
             return new CopyShotPlan(
                     true, LaserRuneModule.ID, LaserRuneModule.range(config, rank), 1 / seconds, extra, 1, null);
         }

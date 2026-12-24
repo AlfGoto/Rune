@@ -1,0 +1,12 @@
+{
+  "rune.altar.appear": "A Cursed Altar rises nearby.",
+  "rune.altar.paid": "The altar takes your blood.",
+  "rune.altar.already_paid": "You already paid this altar.",
+  "rune.altar.too_weak": "You are too weak to pay: you need more than half your health.",
+  "rune.altar.too_late": "Too late: the last wave is on.",
+  "rune.altar.wave": "Cursed Altar: wave %s of %s",
+  "rune.altar.won": "The altar gives you a Cursed Cache.",
+  "rune.altar.broke": "The Cursed Altar breaks. No reward.",
+  "rune.command.debug_altar.done": "A Cursed Altar rises where you look.",
+  "rune.command.debug_altar.no_block": "Look at a block to place the altar."
+}

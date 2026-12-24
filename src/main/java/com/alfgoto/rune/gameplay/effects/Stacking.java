@@ -56,6 +56,20 @@ public final class Stacking {
     }
 
     /**
+     * What is left after every curse malus {@code effectId} among {@code sources}: each one takes its % of the result,
+     * so they multiply (-50 and -50 leave 0.25). 1 with none. Apply it <b>last</b>, over every bonus.
+     */
+    public static double curseFactor(String effectId, List<Source> sources) {
+        double factor = 1;
+        for (Source source : sources) {
+            if (source.effectId().equals(effectId)) {
+                factor *= Math.max(0, 1 - source.value() / 100);
+            }
+        }
+        return factor;
+    }
+
+    /**
      * How many times a chance effect triggers. Each full 100% is a guaranteed trigger, and the rest is the
      * chance of one more. 150 gives 1, plus 1 more half of the time.
      *

@@ -157,6 +157,7 @@ class RuneConfigTest {
                   milestones:
                     mining:
                       22: briseroc
+                cache-loot: []
                 structure-loot:
                   - {table: "minecraft:chests/ancient_city", item: warden_pickaxe, chance: 0.01, job: mining, min-level: 25}
                 """);
@@ -346,6 +347,7 @@ class RuneConfigTest {
                   milestones:
                     mining:
                       22: briseroc
+                cache-loot: []
                 structure-loot:
                   - {table: "minecraft:chests/ancient_city", item: warden_pickaxe, chance: 0.01, job: mining, min-level: 25}
                 """);
@@ -361,7 +363,7 @@ class RuneConfigTest {
     @Test
     void missingValuesLogAndFallBack() throws Exception {
         RuneConfig c = load("");
-        assertEquals(82, errors.size()); // 81 values + structure-loot
+        assertEquals(83, errors.size()); // 81 values + structure-loot + cache-loot
         assertTrue(errors.stream().anyMatch(e -> e.contains("vanilla-overrides.book-cache-rarity")));
         assertEquals(TraitConfig.defaults(), c.traits());
         assertEquals(5, c.playerCapacityBase());
@@ -533,6 +535,7 @@ class RuneConfigTest {
                   milestones:
                     mining:
                       22: briseroc
+                cache-loot: []
                 structure-loot:
                   - {table: "minecraft:chests/ancient_city", item: warden_pickaxe, chance: 0.01, job: mining, min-level: 25}
                 """);

@@ -1,0 +1,21 @@
+# Cursed Altar (docs/cursed-runes/cursed-altar.md)
+cursed-altar:
+  # Chance that a night has an altar (1 night in 4)
+  night-chance: 0.25
+  # It only appears where the Danger Level is at least this (night bonus included)
+  min-danger: 30
+  # Blocks between the player and the new altar
+  spawn-distance-min: 16
+  spawn-distance-max: 32
+  # A payer farther than this from the altar is gone
+  leave-distance: 48
+  # Share of the player's max health that paying takes
+  health-cost: 0.5
+  # Extra health and damage of the altar's mobs, on top of the spot's Danger Level (0.5 = +50%)
+  health-bonus: 0.5
+  damage-bonus: 0.35
+  # The waves, in order. Allowed mobs: zombie, husk, skeleton, stray, spider, vindicator, wither_skeleton
+  waves:
+    - [zombie, zombie, zombie, skeleton, skeleton]
+    - [spider, spider, husk, husk, skeleton, skeleton]
+    - [vindicator, vindicator, wither_skeleton, wither_skeleton, stray, stray]
