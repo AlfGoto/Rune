@@ -32,6 +32,10 @@ public final class Heartbeat {
     private final List<Subscription> subscriptions = new CopyOnWriteArrayList<>();
     private long count;
 
+    private record ServerBeat(int every, Runnable beat) {}
+
+    private final List<ServerBeat> serverBeats = new CopyOnWriteArrayList<>();
+
     public Heartbeat(Supplier<? extends Collection<? extends Player>> players, ActiveEffects effects) {
         this.players = players;
         this.effects = effects;
@@ -50,9 +54,27 @@ public final class Heartbeat {
         every(every, 0, beat);
     }
 
+    /** Runs {@code beat} once (not per player) every {@code every} ticks, even with nobody online. */
+    public void server(int every, Runnable beat) {
+        if (every < 1) {
+            throw new IllegalArgumentException("every must be at least 1 tick: " + every);
+        }
+        serverBeats.add(new ServerBeat(every, beat));
+    }
+
     /** One tick: runs every subscriber that is due, for every online player. */
     public void tick() {
         count++;
+        for (ServerBeat server : serverBeats) {
+            if (count % server.every() != 0) {
+                continue;
+            }
+            try {
+                server.beat().run();
+            } catch (RuntimeException e) {
+                LOG.log(Level.SEVERE, "Heartbeat server beat failed", e);
+            }
+        }
         Collection<? extends Player> online = null;
         for (Subscription sub : subscriptions) {
             if (count % sub.every() != sub.phase()) {

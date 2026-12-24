@@ -1,0 +1,5 @@
+{
+  "rune.item.quicksand": "Quicksand",
+  "rune.item.quicksand.desc": "Swallows mobs for {seconds} s, radius {value}",
+  "rune.feedback.quicksand_no_ground": "No ground here"
+}

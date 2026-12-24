@@ -1,0 +1,5 @@
+{
+  "rune.item.quicksand": "Sables mouvants",
+  "rune.item.quicksand.desc": "Engloutit les monstres {seconds} s, rayon {value}",
+  "rune.feedback.quicksand_no_ground": "Pas de sol ici"
+}

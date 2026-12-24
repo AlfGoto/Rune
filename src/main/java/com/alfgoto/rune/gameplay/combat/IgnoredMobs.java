@@ -21,6 +21,11 @@ public final class IgnoredMobs {
         entity.getPersistentDataContainer().set(KEY, PersistentDataType.BYTE, (byte) 1);
     }
 
+    /** Takes the tag off a real mob that was only hidden for a while (a swallowed mob). */
+    public static void unmark(Entity entity) {
+        entity.getPersistentDataContainer().remove(KEY);
+    }
+
     /** True for a tagged prop mob: Rune must ignore it. */
     public static boolean isIgnored(Entity entity) {
         return entity.getPersistentDataContainer().has(KEY, PersistentDataType.BYTE);

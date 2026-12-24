@@ -1,0 +1,13 @@
+runes:
+  # Quicksand (shovel, Epic, docs/jobs/excavation/quicksand.md): the ground swallows mobs, then gives them back.
+  quicksand:
+    # The radius of the circle, in blocks: base + per-rank x (Rank - 1).
+    base: 3
+    per-rank: 1
+    max-rank: 4
+    # Time under the ground, in seconds: seconds + seconds-per-rank x (Rank - 1).
+    seconds: 4
+    seconds-per-rank: 2
+    cooldown: 30
+    # How far the ground can be clicked, in blocks.
+    reach: 16
