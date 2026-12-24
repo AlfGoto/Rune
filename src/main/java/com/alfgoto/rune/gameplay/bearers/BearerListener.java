@@ -51,7 +51,10 @@ final class BearerListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onTransform(EntityTransformEvent event) {
-        bearers.transform(event.getEntity(), event.getTransformedEntity());
+        // A splitting slime is one mob becoming several: none of them inherits the Rune.
+        if (event.getTransformReason() != EntityTransformEvent.TransformReason.SPLIT) {
+            bearers.transform(event.getEntity(), event.getTransformedEntity());
+        }
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
