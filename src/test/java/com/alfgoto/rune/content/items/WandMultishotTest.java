@@ -85,7 +85,8 @@ class WandMultishotTest {
         server.getPluginManager().registerEvents(new Listener() {
             @EventHandler
             public void onEffect(EffectUsedEvent event) {
-                if (event.effectId().startsWith("wand_laser_")) {
+                // The wands' looks, and the Laser Rune's.
+                if (event.effectId().startsWith("wand_laser_") || event.effectId().equals("laser")) {
                     beams.add(event);
                 }
             }
@@ -171,6 +172,22 @@ class WandMultishotTest {
     }
 
     @Test
+    void theLaserRunesBeamsUseTheSameConeVeryNarrow() {
+        hold("test_bow", "laser", 2, "multishot", 2);
+
+        click();
+
+        List<Double> off = beams.stream()
+                .map(beam -> beam.center().toVector().subtract(player.getEyeLocation().toVector()))
+                .map(beam -> Math.toDegrees((double) beam.angle(player.getEyeLocation().getDirection())))
+                .toList();
+        assertEquals(3, off.size());
+        assertEquals(0, off.get(0), 1e-2, "the base beam goes where one looks");
+        assertEquals(0.8 * Math.sqrt(0.5), off.get(1), 1e-2);
+        assertEquals(0.8, off.get(2), 1e-2);
+    }
+
+    @Test
     void theExtraBeamsMakeARoundConeAroundTheAim() {
         hold("starfall_wand", "multishot", 4);
 
@@ -183,8 +200,16 @@ class WandMultishotTest {
                 .skip(1)
                 .map(beam -> beam.center().toVector().subtract(aim.toVector()))
                 .toList();
-        assertTrue(turns.get(0).getX() < -1 && turns.get(1).getX() > 1, "right and left: " + turns);
-        assertTrue(turns.get(2).getY() > 1 && turns.get(3).getY() < -1, "up and down: " + turns);
+        List<Double> off = beams.stream()
+                .skip(1)
+                .map(beam -> beam.center().toVector().subtract(player.getEyeLocation().toVector()))
+                .map(beam -> Math.toDegrees((double) beam.angle(player.getEyeLocation().getDirection())))
+                .toList();
+        // 4 extra beams: a spiral that ends 1 degree from the aim.
+        for (int i = 0; i < 4; i++) {
+            assertEquals(Math.sqrt((i + 1) / 4.0), off.get(i), 1e-2, off.toString());
+        }
+        assertTrue(turns.stream().anyMatch(turn -> Math.abs(turn.getY()) > 0.1), "height: " + turns);
     }
 
     @Test

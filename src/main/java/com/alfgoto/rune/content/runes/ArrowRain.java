@@ -301,7 +301,7 @@ final class ArrowRain implements Listener {
         try {
             for (Location point : points) {
                 Location muzzle = point.clone().setDirection(DOWN);
-                copies.beam(volley.copy(), volley.player(), muzzle, laser, preset, range, 0);
+                copies.beam(volley.copy(), volley.player(), muzzle, laser, preset, range, false);
             }
         } finally {
             beamHits = null;

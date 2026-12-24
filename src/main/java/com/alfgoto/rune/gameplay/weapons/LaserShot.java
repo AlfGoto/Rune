@@ -60,13 +60,13 @@ public final class LaserShot {
      * The damage is an arrow's ({@code DamageType.ARROW}, caused by the player), so the melee % is not applied twice.
      */
     public Beam fire(Player player, String effectId, double range, double damage) {
-        return fire(player, effectId, range, damage, 0, new ArrayList<>());
+        return fire(player, null, effectId, range, damage, false, new ArrayList<>(), mob -> true);
     }
 
     /**
      * The beams of one shot as a cone: the base beam where the player looks, then {@code extra} more in a small round
-     * cone around it ({@link Multishot#cone}). Each one does the full {@code damage}. With Homing, each one bends to its
-     * own mob. The base beam is first in the list.
+     * cone of {@code degrees} around it ({@link Multishot#cone}). Each one does the full {@code damage}. With Homing,
+     * each one bends to its own mob. The base beam is first in the list.
      */
     public List<Beam> fireCone(
             Player player,
@@ -74,42 +74,26 @@ public final class LaserShot {
             double range,
             double damage,
             int extra,
-            double stepDegrees,
-            double maxDegrees) {
+            double degrees) {
         List<LivingEntity> claimed = new ArrayList<>();
         List<Beam> beams = new ArrayList<>();
-        for (int i = 0; i <= extra; i++) {
-            Location eye = player.getEyeLocation();
-            if (i > 0) {
-                eye.setDirection(Multishot.cone(eye.getDirection(), i - 1, stepDegrees, maxDegrees));
-            }
-            beams.add(trace(player, eye, true, i > 0, effectId, range, damage, claimed, mob -> true));
+        Location eye = player.getEyeLocation();
+        beams.add(trace(player, eye, true, false, effectId, range, damage, claimed, mob -> true));
+        for (Vector direction : Multishot.cone(eye.getDirection(), extra, degrees, Multishot.randomTurn())) {
+            Location turned = player.getEyeLocation().setDirection(direction);
+            beams.add(trace(player, turned, true, true, effectId, range, damage, claimed, mob -> true));
         }
         return beams;
     }
 
     /**
-     * Same as {@link #fire(Player, String, double, double)} but the beam is turned {@code yawOffsetDegrees} to the side
-     * of where the player looks (Laser + Multishot: one nearly parallel beam per projectile). A turned beam resets the
-     * mob's hit delay first, so the beams of one click all hurt the same mob.
+     * A beam from {@code from} (its direction is the aim; null = the player's eyes), still shot by the player, hurting
+     * only the mobs {@code canHit} accepts (a weapon copy: the Allay Marksman). A beam with its own start is already
+     * aimed: the Homing of the held weapon never bends it.
      *
-     * @param claimed the Homing targets of the other beams of the click (this beam adds its own): each beam takes a
+     * @param turned an extra beam of Multishot: it resets the mob's hit delay first, so all beams hurt the same mob
+     * @param claimed the Homing targets of the other beams of the shot (this beam adds its own): each beam takes a
      *     different mob when there are enough
-     */
-    public Beam fire(
-            Player player,
-            String effectId,
-            double range,
-            double damage,
-            double yawOffsetDegrees,
-            Collection<LivingEntity> claimed) {
-        return fire(player, null, effectId, range, damage, yawOffsetDegrees, claimed, mob -> true);
-    }
-
-    /**
-     * The same beam from {@code from} (its direction is the aim; null = the player's eyes), still shot by the player,
-     * hurting only the mobs {@code canHit} accepts (a weapon copy: the Allay Marksman). A beam with its own start is
-     * already aimed: the Homing of the held weapon never bends it.
      */
     public Beam fire(
             Player player,
@@ -117,12 +101,11 @@ public final class LaserShot {
             String effectId,
             double range,
             double damage,
-            double yawOffsetDegrees,
+            boolean turned,
             Collection<LivingEntity> claimed,
             Predicate<? super Mob> canHit) {
         Location eye = from == null ? player.getEyeLocation() : from.clone();
-        eye.setYaw(eye.getYaw() + (float) yawOffsetDegrees);
-        return trace(player, eye, from == null, yawOffsetDegrees != 0, effectId, range, damage, claimed, canHit);
+        return trace(player, eye, from == null, turned, effectId, range, damage, claimed, canHit);
     }
 
     /**

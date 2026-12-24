@@ -4,7 +4,7 @@ Decisions taken while building (issue #1023). Rocket damage and kills: `crossbow
 
 ## Rules
 
-- **Multishot:** +1 rocket per Rank, same spread as bolts. Each extra rocket is a copy: same stars, same flight duration, same crossbow and damage. No extra ammo.
+- **Multishot:** +1 rocket per Rank, same cone as bolts (`multishot-cone.md`). Each extra rocket is a copy: same stars, same flight duration, same crossbow and damage. No extra ammo.
 - **Homing:** rockets steer like bolts, on different mobs when there are enough. A rocket still explodes on the mob it hits.
 - Both work together.
 

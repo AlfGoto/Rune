@@ -200,8 +200,9 @@ public final class WeaponCopies {
 
     /**
      * Makes a bow-like copy fire a {@link LaserShot} from {@code muzzle} (its direction is the aim) as
-     * {@code owner}, turned {@code yawOffsetDegrees} (Multishot). Only the mobs of {@link WeaponCopy#mayHurt} are hurt.
-     * It is a copy hit: Wither and kill XP read the copy, never the held item. Fires a {@link CopyShotEvent}. Returns the mobs hit.
+     * {@code owner}. {@code turned}: an extra beam of Multishot (it also hurts a mob just hit). Only the mobs of
+     * {@link WeaponCopy#mayHurt} are hurt. It is a copy hit: Wither and kill XP read the copy, never the held item.
+     * Fires a {@link CopyShotEvent}. Returns the mobs hit.
      */
     public List<Mob> beam(
             WeaponCopy copy,
@@ -210,8 +211,8 @@ public final class WeaponCopies {
             LaserShot laser,
             String effectId,
             double range,
-            double yawOffsetDegrees) {
-        return beam(copy, owner, muzzle, laser, effectId, range, yawOffsetDegrees, copy::mayHurt);
+            boolean turned) {
+        return beam(copy, owner, muzzle, laser, effectId, range, turned, copy::mayHurt);
     }
 
     private List<Mob> beam(
@@ -221,7 +222,7 @@ public final class WeaponCopies {
             LaserShot laser,
             String effectId,
             double range,
-            double yawOffsetDegrees,
+            boolean turned,
             Predicate<? super Mob> canHit) {
         WeaponCopy before = hitting;
         hitting = copy;
@@ -233,7 +234,7 @@ public final class WeaponCopies {
                     effectId,
                     range,
                     copy.hitDamage(),
-                    yawOffsetDegrees,
+                    turned,
                     new ArrayList<>(),
                     canHit);
         } finally {
@@ -248,7 +249,7 @@ public final class WeaponCopies {
             WeaponCopy copy, Player owner, Location muzzle, LaserShot laser, String effectId, double range) {
         Map<Mob, Vector> velocities = new HashMap<>();
         // The beam asks about each mob before it hurts it: the moment to remember its velocity.
-        List<Mob> hits = beam(copy, owner, muzzle, laser, effectId, range, 0, mob -> {
+        List<Mob> hits = beam(copy, owner, muzzle, laser, effectId, range, false, mob -> {
             if (!copy.mayHurt(mob)) {
                 return false;
             }

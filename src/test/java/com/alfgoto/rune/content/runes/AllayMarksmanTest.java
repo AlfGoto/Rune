@@ -94,6 +94,20 @@ class AllayMarksmanTest {
     }
 
     @Test
+    void multishotMakesAConeAroundTheShotAtTheMob() {
+        Vector aim = new Vector(0, 0, 3);
+
+        List<Vector> volley = AllayMarksmanModule.volley(aim, 6, 2.4);
+
+        assertEquals(7, volley.size());
+        assertEquals(new Vector(0, 0, 3), volley.getFirst());
+        for (int i = 0; i < 6; i++) {
+            assertEquals(7.2 * Math.sqrt((i + 1) / 6.0), Math.toDegrees(aim.angle(volley.get(i + 1))), 1e-2);
+        }
+        assertTrue(volley.stream().anyMatch(shot -> Math.abs(shot.getY()) > 0.1), "height: " + volley);
+    }
+
+    @Test
     void theLaserRuneShootsBeamsAtTheLaserCooldown() {
         var shot = shot("test_bow", rune("laser", 2), rune("attack_speed", 100));
         assertTrue(shot.beam());
