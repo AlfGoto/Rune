@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.gameplay.curses.GlassCurse;
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.PlayerLoadout;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
@@ -32,6 +33,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.generator.BlockPopulator;
 import org.bukkit.inventory.ItemStack;
@@ -229,5 +231,30 @@ class GlassRuneTest {
                         .build(),
                 1);
         assertNull(PlayerDamage.attacker(self));
+    }
+
+    @Test
+    void hurtCrackOnlyWhenAnEntityHits() {
+        List<String> looks = new ArrayList<>();
+        server.getPluginManager()
+                .registerEvents(
+                        new Listener() {
+                            @EventHandler
+                            public void onLook(EffectUsedEvent event) {
+                                looks.add(event.effectId());
+                            }
+                        },
+                        plugin);
+        glass(1);
+        DamageSource fire = DamageSource.builder(DamageType.ON_FIRE).build();
+        server.getPluginManager().callEvent(new EntityDamageEvent(player, DamageCause.FIRE_TICK, fire, 1));
+        assertEquals(List.of(), looks);
+        DamageSource bite = DamageSource.builder(DamageType.MOB_ATTACK)
+                .withCausingEntity(zombie)
+                .withDirectEntity(zombie)
+                .build();
+        server.getPluginManager()
+                .callEvent(new EntityDamageByEntityEvent(zombie, player, DamageCause.ENTITY_ATTACK, bite, 1));
+        assertEquals(List.of(GlassRuneModule.HURT_LOOK), looks);
     }
 }

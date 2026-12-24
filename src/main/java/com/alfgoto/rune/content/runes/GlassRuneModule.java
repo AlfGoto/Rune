@@ -24,7 +24,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
-import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.plugin.Plugin;
 
 /** The Glass Rune: Cursed, on the player, done by {@link GlassCurse}. Numbers: config, "runes.glass". */
@@ -97,7 +96,7 @@ public final class GlassRuneModule implements RuneModule {
                 config.runeNumber(ID, "health-cut-per-rank").orElse(0));
     }
 
-    /** Glass cracks: on the mob a Glass player hits, and on the Glass player who gets hurt. */
+    /** Glass cracks: on the mob a Glass player hits, and on the Glass player an entity hits. */
     private static final class Looks implements Listener {
 
         private final ActiveEffects active;
@@ -115,7 +114,7 @@ public final class GlassRuneModule implements RuneModule {
         }
 
         @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-        public void onHurt(EntityDamageEvent event) {
+        public void onHurt(EntityDamageByEntityEvent event) {
             if (event.getEntity() instanceof Player player && rank(active, player) > 0) {
                 EffectUsedEvent.fire(player, HURT_LOOK, player.getLocation().add(0, 1, 0), List.of(), 0);
             }

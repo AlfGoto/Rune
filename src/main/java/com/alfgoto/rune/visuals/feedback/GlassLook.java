@@ -11,7 +11,7 @@ import org.bukkit.Sound;
 import org.bukkit.World;
 
 /**
- * The Glass Rune: a hit throws a few glass shards off the mob with a high, light tinkle. A Glass player who gets hurt
+ * The Glass Rune: a hit throws a few glass shards off the mob with a high, light tinkle. A Glass player hit by an entity
  * sheds more shards with a lower, heavier crack.
  */
 @AutoService(EffectLook.class)
