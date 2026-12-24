@@ -2,7 +2,7 @@
 
 Issue #1088. **Multishot adds beams on every wand:** one extra beam per Rank.
 
-- **Beams:** a small **round cone** (up, down, left, right), not a flat line. The first beam goes exactly where the player looks. Same spiral as arrows: `multishot-cone.md`.
+- **Beams:** a small **round cone** , not a flat line. The first beam goes exactly where the player looks. Same spiral as arrows: `multishot-cone.md`.
 - **Damage:** full on each beam. A mob on several beams takes every hit.
 - **Homing:** each beam picks its own mob.
 - **Unchanged:** a wand Turret, Arrow Rain and the Allay Marksman keep their own rules.
