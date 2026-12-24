@@ -1,0 +1,10 @@
+runes:
+  # Barrage (Cursed Rune, bows, crossbows and wands): base, then + per-rank, extra shots added to Multishot.
+  # price-N = the Attack Speed malus (%) at Rank N, a curse: applied last, it multiplies.
+  barrage:
+    base: 2
+    per-rank: 2
+    max-rank: 3
+    price-1: 35
+    price-2: 55
+    price-3: 70
