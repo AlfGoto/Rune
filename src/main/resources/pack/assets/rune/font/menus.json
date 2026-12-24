@@ -448,6 +448,24 @@
     },
     {
       "type": "bitmap",
+      "file": "rune:gui/menu/reel_glow_cursed.png",
+      "height": 30,
+      "ascent": -34,
+      "chars": [
+        "\ue165"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "rune:gui/menu/reel_cache_cursed.png",
+      "height": 32,
+      "ascent": 0,
+      "chars": [
+        "\ue16e"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "rune:gui/menu/gear_gem_common.png",
       "height": 7,
       "ascent": 7,
