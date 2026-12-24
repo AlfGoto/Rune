@@ -18,6 +18,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.ToDoubleBiFunction;
 import java.util.function.ToDoubleFunction;
+import java.util.function.ToIntFunction;
 import java.util.random.RandomGenerator;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -59,6 +60,7 @@ public final class FishingLoot {
     private static final int MAX_EXTRA_CATCHES = 2;
 
     private final List<ToDoubleFunction<Player>> extraCatchChances = new ArrayList<>();
+    private final List<ToIntFunction<Player>> sureExtraCatches = new ArrayList<>();
     private final LootRoller roller;
     private final Map<Kind, Double> odds;
     private final Map<Kind, List<Listed>> entries = new EnumMap<>(Kind.class);
@@ -112,7 +114,13 @@ public final class FishingLoot {
         double percent = extraCatchChances.stream()
                 .mapToDouble(chance -> chance.applyAsDouble(player))
                 .sum();
-        return Math.min(MAX_EXTRA_CATCHES, Stacking.rolls(percent, random::nextDouble));
+        int sure = sureExtraCatches.stream().mapToInt(count -> count.applyAsInt(player)).sum();
+        return Math.min(MAX_EXTRA_CATCHES, Stacking.rolls(percent, random::nextDouble)) + sure;
+    }
+
+    /** Adds extra catches that always come, on top of the chances and over their cap (Greed). */
+    public void addSureExtraCatches(ToIntFunction<Player> count) {
+        sureExtraCatches.add(count);
     }
 
     /** Adds a player's luck bonus that only counts in the spots of one family (the Magma rods, in lava). */
