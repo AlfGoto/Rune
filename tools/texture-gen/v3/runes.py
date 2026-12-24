@@ -10,6 +10,7 @@ A Rune at a Rank is just `item/generated` with those layers, so no per-Rank PNG 
 import os
 from pix import Pix, OUT, hx, darken, lighten, block, ramp_from
 from palettes import R, _cache
+import cursed
 
 # extra ramps for variants
 for _n, _src in [('lapis', 'lapis_block'), ('dripstone', 'dripstone_block'), ('snow', 'snow')]:
@@ -442,8 +443,17 @@ def allay_frames():
     return [tell(f, 'legendary') for f in legendary_frames()]
 
 
+# -- Cursed (cursed.py): its own tier, never in RARITIES -------------------------
+RUNES.update(cursed.RUNES)
+_WING_SIZE['cursed'] = 3
+
+
+def cursed_frames(allay=False):
+    return [tell(f, 'cursed') if allay else f for f in cursed.frames()]
+
+
 def is_allay(rid):
-    return rid in ALLAY_RUNES
+    return rid.startswith('allay_')
 
 
 def base_name(rid, rarity):
@@ -585,7 +595,9 @@ def numeral(n, maxed=False):
 def compose(rid, rank=None, variant=None):
     name, rarity, max_rank = RUNES[rid][:3]
     rarity = variant_rarity(rid, variant)
-    if is_allay(rid):
+    if rarity == 'cursed':
+        p = cursed_frames(is_allay(rid))[0]
+    elif is_allay(rid):
         p = allay_frames()[0] if rarity == 'legendary' else allay_base(rarity)
     else:
         p = animated_base(rarity).copy()

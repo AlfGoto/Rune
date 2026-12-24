@@ -13,6 +13,7 @@ import os
 from PIL import Image, ImageDraw
 from pix import hx
 from palettes import R, _cache
+import cursed
 
 MC = os.environ.get('MC_ASSETS', os.path.join(os.path.dirname(__file__), '..', 'node_modules', 'minecraft-assets',
                                               'minecraft-assets', 'data', '26.1'))
@@ -517,7 +518,7 @@ def reel():
 
 def reel_glow(tier):
     """The reel's frame lit in the Tier colour, with a ring around the centre slot (shown at the reveal)."""
-    c = rgba(hx(TIER_COLOURS[tier]))
+    c = rgba(hx(cursed.NAME_COLOUR if tier == 'cursed' else TIER_COLOURS[tier]))
     light = tuple(min(255, int(v + (255 - v) * 0.6)) for v in c[:3]) + (255,)
     dark = tuple(int(v * 0.5) for v in c[:3]) + (255,)
     w, h = 168, 30
@@ -618,6 +619,9 @@ def images():
     for k, t in enumerate(TIERS):
         big = caches.cache(t).im.resize((32, 32), Image.NEAREST)
         out.append(('reel_cache_' + t, big, CACHE_Y, chr(GLOW_FIRST + 8 + k)))
+    # Cursed is outside TIERS (never on gear or Quests): only its reel images, on free characters
+    out.append(('reel_glow_cursed', reel_glow('cursed'), GLOW_Y, chr(GLOW_FIRST + 5)))
+    out.append(('reel_cache_cursed', cursed.cache_frame(0).im.resize((32, 32), Image.NEAREST), CACHE_Y, chr(GLOW_FIRST + 14)))
     for k, t in enumerate(TIERS):
         out.append(('gear_gem_' + t, title_gem(t), 6, chr(GEAR_FIRST + k)))
     import transmutation

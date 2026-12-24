@@ -16,6 +16,7 @@ The list of pack files is built by Gradle (packIndex task).
     python3 tools/texture-gen/export_all.py wands        # only the wands (v3/wands.py, no vanilla assets needed)
     python3 tools/texture-gen/export_all.py fishing      # only Fishing: fish, Finds, rods, Fishing Runes, Job icons
     python3 tools/texture-gen/export_all.py agility      # only Icarus and the wings (v3/icarus.py, no vanilla assets needed)
+    python3 tools/texture-gen/export_all.py cursed       # only the Cursed tier: stones, 17 logos, gem, Cache, reel images (v3/cursed.py)
     python3 tools/texture-gen/export_all.py menus        # only the menus and Job ribbons (v3/menus.py)
 """
 import json, os, sys
@@ -29,15 +30,17 @@ import icarus  # noqa: E402  (v3 Icarus and the wings, need no vanilla assets)
 import wands  # noqa: E402  (v3 wands, need no vanilla assets)
 import fish, fishing_items, rods, rods_other, rods_top  # noqa: E402  (v3 Fishing items, need no vanilla assets)
 if sys.argv[1:] == ['weapons']:
-    import weapons, blades_polish, crossbows, runes, caches  # noqa: E402  (v3, vanilla 26.1 item textures as templates)
+    import weapons, blades_polish, crossbows, runes, caches, cursed  # noqa: E402  (v3, vanilla 26.1 item textures as templates)
 elif sys.argv[1:] == ['fishing']:
     import runes, icons  # noqa: E402  (v3, the Rune palettes read vanilla textures)
+elif sys.argv[1:] == ['cursed']:
+    import runes, icons, menus, cursed  # noqa: E402  (v3, the Rune palettes read vanilla textures)
 elif sys.argv[1:] == ['menus']:
     import menus  # noqa: E402  (v3)
 elif sys.argv[1:] not in (['blueprints'], ['blocks'], ['armor'], ['wands'], ['agility']):
     import weapons, blades_polish, crossbows  # noqa: E402  (v3 swords, daggers, bows and crossbows)
     import gui  # noqa: E402  (v2 kit/pix: menus)
-    import tools, components, finds, items, runes, caches, icons, menus, relic_animations, god_emperor  # noqa: E402  (v3)
+    import tools, components, finds, items, runes, caches, icons, menus, relic_animations, god_emperor, cursed  # noqa: E402  (v3)
 
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', 'src', 'main', 'resources', 'pack'))
 PACK = os.path.join(ROOT, 'assets', 'rune')
@@ -144,11 +147,32 @@ def rune_files(only=None):
         write_json(os.path.join(PACK, 'models', 'item', key + '.json'), {"parent": "minecraft:item/generated", "textures": {"layer0": "rune:item/" + key}})
         lines += ['assets/rune/items/%s.json' % key, 'assets/rune/models/item/%s.json' % key]
     lines += item_files('rune_codex', caches.codex().im, 'minecraft:item/generated')
-    return lines
+    return lines + cursed_tier_files()
+
+
+def cursed_tier_files():
+    """The Cursed tier (v3 cursed.py): animated stones (normal, Allay) and the animated Cursed Cache."""
+    lines = []
+    for name, allay in (('cursed', False), ('allay_cursed', True)):
+        lines += save_frames(runes.cursed_frames(allay), 'item/rune/base/' + name, cursed.FRAMETIME)
+    key = 'rune_cache_cursed'
+    lines += item_files(key, cursed.cache_frame(0).im, 'minecraft:item/generated')
+    return lines + save_frames(cursed.cache_frames(), 'item/' + key, cursed.FRAMETIME)
+
+
+def cursed_reel_files():
+    """The two Cursed images of the Cache opening menu, and the rune:menus font that lists them."""
+    out = []
+    for name, im, _top, _ch in menus.images():
+        if name in ('reel_glow_cursed', 'reel_cache_cursed'):
+            im.save(os.path.join(PACK, 'textures', 'gui', 'menu', name + '.png'))
+            out.append('assets/rune/textures/gui/menu/%s.png' % name)
+    write_json(os.path.join(PACK, 'font', 'menus.json'), menus.font())
+    return out + ['assets/rune/font/menus.json']
 
 
 def icon_files():
-    """Rarity icons (\ue000 Common .. \ue004 Legendary) and Job icons (\ue010 Mining, \ue011 Woodcutting):
+    """Rarity icons (\ue000 Common .. \ue004 Legendary, \ue005 Cursed) and Job icons (\ue010 Mining, \ue011 Woodcutting):
     one bitmap row each in the rune:glyphs font."""
     icons.strip().save(os.path.join(PACK, 'textures', 'font', 'rarity.png'))
     icons.job_strip().save(os.path.join(PACK, 'textures', 'font', 'jobs.png'))
@@ -442,6 +466,10 @@ def main():
         for d in ('textures/item', 'items', 'models/item'):
             os.makedirs(os.path.join(PACK, d), exist_ok=True)
         lines = fishing_files() + rune_files(only=runes.FISHING) + icon_files()
+        print('%d files written' % len(lines))
+        return
+    if sys.argv[1:] == ['cursed']:   # only the Cursed tier and the 3 logos made with it (v3 cursed.py)
+        lines = cursed_tier_files() + rune_files(only=cursed.ORDER) + icon_files() + cursed_reel_files()
         print('%d files written' % len(lines))
         return
     if sys.argv[1:] in (['agility'], ['menus']):

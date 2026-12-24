@@ -196,6 +196,37 @@ Canvas: https://claude.ai/artifact/QhKXDt87RGyP7E6eWPsayC, board "Icarus and the
 - Vanilla elytra layout: only the outer face (36, 2) and the leading edge are painted.
 - Equipment file `rune:icarus` has the chestplate only, because a `wings` layer also shows on the ground. The wings are in `<asset>_gliding` files (one per chestplate, `leather_gliding` for the vanilla look), worn only while gliding.
 
+## Cursed Runes (2026-12-24, design tickets #1087 and #1072)
+Validated Design canvas: https://claude.ai/artifact/EhePBeTQS9FiRDM24nvMXk. Generator: `tools/texture-gen/v3/cursed.py`; `export_all.py cursed` exports only these files. Design: `docs/cursed-runes.md`.
+
+- **Cursed is its own tier, outside the five Rarities.** In the generators it is never in `RARITIES`.
+- **Stone** `base/cursed.png`: same tablet, black, four red cracks on the rim, **a light runs along each crack** (12 frames × 3 ticks). `base/allay_cursed.png`: the same with the big Allay wings. The logo area and the Rank strip stay clean.
+- **Name colour:** `#E8323C`. A darker red is hard to read on a tooltip.
+- **Gem** `\ue005` in `rune:glyphs`: a gem split in two, right after Legendary.
+- **Cache** `rune_cache_cursed`: the same coffer as the others, black with dark red bands. No chain, no lock. The red seal beats, embers rise around it (12 frames × 3 ticks).
+- **Opening menu** (`rune:menus`): `reel_glow_cursed` = `\ue165`, `reel_cache_cursed` = `\ue16e`.
+- **Logos: one object, readable in one second at inventory size.** Hand-picked colours.
+
+| Rune | Stone | Max Rank | Logo |
+|---|---|---|---|
+| Glass | Cursed | 3 | pale blue glass heart with a crack |
+| Rooted | Cursed | 3 | boot with green roots under it |
+| Blood Price | Cursed | 1 | drop of blood |
+| Vampire | Cursed | 4 | two white fangs, red tips |
+| Greed | Cursed | 3 | two stacks of gold coins |
+| Feral Allay (`allay_feral`) | Cursed (Allay) | 3 | Allay head, red eyes, teeth |
+| Shotgun | Cursed | 3 | pink beams bursting from one point |
+| Barrage | Cursed | 3 | three red arrows, flying diagonally (Multishot's stand upright) |
+| Heavy Hand | Cursed | 3 | stone fist |
+| Colossus | Cursed | 3 | head of a stone giant, orange eyes |
+| Overdrive | Cursed | 3 | pickaxe with a red-hot head |
+| Gambler | Cursed | 3 | white die |
+| Berserk | Cursed | 3 | angry red eyes and teeth |
+| Necromancer | Cursed | 3 | skull, blue flames in the eyes |
+| Veinstrike | Legendary | 3 | sword with a gold zigzag on the blade |
+| Quicksand | Epic | 4 | sand spiral |
+| Echo | Legendary | 1 | amethyst dot with two waves |
+
 ## Rune Cache and Rune Codex (2026-11-22)
 - **Rune Cache** `rune_cache_<rarity>`: a sealed coffer (`caches.py`). Body wood + metal bands + a seal in the **Rarity's name colour** (white, green, aqua, magenta, gold): Common oak + cobblestone · Uncommon spruce + copper · Rare dark oak + gold · Epic obsidian + crying obsidian · Legendary netherite + gold, same animated sparkles as the Legendary stone.
 - **Rune Codex** `rune_codex`: the vanilla 26.1 book, indigo leather, gold corners, a glowing cyan rune on the cover.
