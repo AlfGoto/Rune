@@ -1,0 +1,13 @@
+# Multishot and Boomerang
+
+Part of `../combat-archery.md`. Numbers live in config.
+
+- **Multishot** (bow-like, Rare, Alfred's notes). Rank = extra projectiles **+1 / +2 / +3…, no Max Rank**. The shots go roughly the same way as the base one.
+  - Code: `content.runes.MultishotRuneModule` (fits `BOW_LIKE`, Capacity 3 / 4 / 5…), `gameplay.weapons.Multishot` (pure maths) and `MultishotListener`. On `EntityShootBowEvent` (main hand, Rune bow or crossbow) it copies the arrow N times with `Entity.copy`, so each copy carries the base arrow's damage (Damage % included), crit, fire and tipped effects.
+  - Small decisions: copies fan out **2.4°** per pair left / right of the base shot plus **±0.9°** random pitch; copies **cannot be picked up** (no free arrows); no extra ammo is used. Config `runes.multishot` (`base 1`, `per-rank 1`, `spread-degrees`, `pitch-jitter-degrees`), lang `weapon_runes.json`.
+- **On a wand:** one extra beam per Rank, see `wand-multishot.md`.
+- **Multishot + Boomerang**. On a tool or sword-like weapon with **Boomerang**, each throw sends **one extra copy per Multishot Rank**. Without Boomerang, Multishot does nothing there. `BoomerangModule`, `gameplay.woodcutting.BoomerangExtras`, config `runes.boomerang.extra-*`. Small decisions:
+  - **Tools:** the copies break different blocks within **2 blocks** of the target, the target's type first, then the nearest. Only natural blocks made for that tool that it can harvest, never one that holds things (chest, spawner…). Fewer blocks = fewer copies. Each copy is a normal tool break (XP, wear, Treefeller, Tunneler…). No block at the target = no throw at all.
+  - **Sword-like:** the copies go to the **hostile** mobs in sight within **4 blocks** of the mob the weapon is thrown at, nearest first, one mob each. Copies with no mob to aim at (or no mob on the look line) fly beside the throw, **20°** apart per pair. On the way back every copy hits what it passes. Every hit counts (`combat-archery/every-hit-counts.md`).
+  - Only the real throw makes sounds. The weapon can be thrown again once every copy is back.
+- **Q17. Boomerang fits sword-like weapons.** The thrown weapon's trip out ends at the **first mob it hits** (with the weapon's effects). On the way back, every mob it passes through is hit too. Range as D20. a sword-like weapon throws at mobs (no block needed; one throw per full-power action: the wait is 1 / Attack Speed of the weapon, so Attack Speed Runes speed it up). A hit is a normal player attack, so Damage, Smite and the weapon's other effects apply. A mob is hit when it is within 1.2 blocks. A solid block turns it back. The first mob is hit again on the way back if the weapon passes it. Axes, pickaxes and shovels still throw at blocks.

@@ -1,6 +1,6 @@
 # 0004 — Self-registering modules (no shared files to edit)
 
-**Status:** Accepted (2026-11-11)
+**Status:** Accepted (2026-11-11). The rules to code by are in `../architecture.md`; this is the reasoning.
 
 ## Context
 ADR 0003 splits the code into modules. But every module still had to be wired by hand into `RunePlugin.onEnable()`, a shared `/rune` subcommand list, a shared `DebugSubcommand`, and the two big language files. Six PRs opened on the same day all edited `RunePlugin.java`, three of them each added a *different* `command/DebugSubcommand.java`, and five edited `lang/en_us.json` and `lang/fr_fr.json`. Every merge conflicted with the others.

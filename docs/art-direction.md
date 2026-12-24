@@ -20,16 +20,12 @@ Validated on texture batch v2: pickaxes, axes, components, menu icons, first two
 - Same ladder as the other tools. Rare sharpens the blade into a hooked tip; Epic deepens the blade one pixel up; Legendary puts its gold finial on the stick tip.
 - **Every hoe still reads as a hoe** (Alfred, 2026-11-29): a special hoe is a better hoe, never another object. Bigger blades keep the vanilla head (blade on top, meeting the collar) and grow from it (`long_blade`): Reaper's Hoe = a longer blade whose tip hooks down; Scythe = the biggest blade, netherite back, dark handle; Harvest Moon = a pale-gold curved blade, star gem, wheat pommel; Verdant Heart = a leaf-green blade with a sprout, vines on the handle, a small heart pommel; Eden = the Harvest Moon hoe + leaf tips, vines, the small heart and a gold finial. Horn of Plenty = a ribbed gold horn spilling crops on the collar.
 - Concepts and validation: Design canvas "Rune textures — Farming" (https://claude.ai/artifact/9GbiEQ2npTTMbXHtrVp4nx), validated by Alfred 2026-11-29.
-- Lands hoes: removed in 1.1 (D1).
 - Gourd Cleaver (axe template): a square cleaver blade, pumpkin on top, melon rind below, a seed in the notch.
 - Crop palettes (`palettes.py`, "crops & Farming") are hand-picked, not sampled: crop textures mix hues (a carrot has green leaves).
 
 ## Plain items (2026-11-29)
 - Rune items that are not tools, armor or Finds live in `v3/items.py`.
 - Everflow Bucket: the vanilla water bucket with a pale blue-ice rim, brighter water, a white glint and two extra highlights on the bucket (Epic, no gold).
-
-## Job armor: removed in 1.1 (D6)
-The Mining, Woodcutting, Excavation and Farming armor icons, worn layers and `v3/armor.py` are deleted. The 1.1 armor lines (D7, D8) get their own textures through a design ticket.
 
 ## Armor lines (2026-12-19, design tickets #616, #620, #624, #628)
 One generator per line in `tools/texture-gen/v3/` (`bulwark.py` holds the shared engine: `Face`, `paint`, ramps). Every UV island is two ASCII maps, MATERIAL | SHADE; a Rarity is a table "material -> ramp". Each Rarity = one equipment asset `rune:<line>_<rarity>` (64×32 layers `humanoid` + `humanoid_leggings`) + four 16×16 icons `<line>_<rarity>_<piece>`. `export_all.py armor` rebuilds only them.
@@ -73,8 +69,8 @@ Menus are drawn as interfaces, not as chest grids (Alfred: "way better"). Every 
 | Gear Loadout | the Runes altar again, for one Rune Tool or Rune Armor piece (right-click it in the inventory), **Niche** look (chosen 2026-11-28, "less crowded"): the opened item sits in a lit arched niche that replaces the left pillar (a display copy, gold ring); the title is the item's Rarity gem + its name in its Rarity colour; its sockets (1 to 5) are the first ones of the ring, the others are painted as sealed stone plugs (one background per slot count, `gear_1`…`gear_5`, no item on them); its own Capacity in the orb, only the Runes that fit; no slot is marked (no gold ring, no "R"/"D" letter, decided 2026-11-29: every Active Rune fires on right-click, in any slot; an Active Rune's tooltip says "Right-click to use"). Concepts: Design canvas "Rune — Gear loadout & icônes de Jobs" (https://claude.ai/artifact/AkfAwgEqUTW4SbcvGaWeLX) | same sockets and satchel as Runes; item 9; no Back button, Esc closes |
 | Quests | a notice board: 3 notes with a border and header in the Tier colour, icon (the item the Quest is about: a vanilla item or a Rune item such as a Rune Tool, declared by each Quest Type with `shownAs` / `shownAsRuneItem`; no icon = the Tier dye; groups like wood or crop types use one fixed item; a Quest Type of a future Job must declare one), goal on 2 lines, progress bar, Tier; a copper reroll button under each | notes 3 × 5 from 0 / 3 / 6 (icon 10 / 13 / 16); reroll 46 / 49 / 52; Tokens 47; Back 53 |
 | Jobs | Account banner with its XP bar, then one card per planned Job, 6 per page (`JobsMenu.PLANNED`, design order): a playable Job shows icon, level, XP bar, name; a Job not built yet is a grey locked card (padlock, grey icon `menu_locked_<job>`, name, tooltip "Not playable yet"); a spot past the last Job is the same grey card left blank (no name, icon or tooltip, 2026-12-21, Alfred) | banner 0–8; cards 3 × 2 from 9, 12, 15, 27, 30, 33; pages 48 / 50; Back 49 |
-| Job page | opened by clicking a playable Job's card in Jobs (`JobPageMenu`, background `CODEX_JOB`): Job icon (slot 0), name, level, XP bar and the Job's ribbon; then 4 rows per page, **one per unlocked item** from `JobUnlocks.build` without Caches (level plaque, the item's icon, its name; rows of levels not reached yet are greyed). Hover = the item's own tooltip plus one line "Lv N · Click to see the recipe". Click = the recipe in a read-only vanilla crafting table window (`RecipeView`); Esc / E returns to the same page. | icon 0; rows 9 / 18 / 27 / 36 (item in the next slot); Back 45; Previous 52; Next 53 *(built, D41-23)* |
-| Transmutation | opened by right-clicking a vanilla enchanting table (`visuals.transmutation`, background `TRANSMUTATION`, see "Transmutation menu"): 3 inputs, a Transmute button, 1 output. Click a Rune in your inventory = picked for the next input (only a list: nothing leaves the inventory until Transmute, so closing, quitting or a full inventory never loses a Rune); click an input = taken back. The button takes 1 of each pick and gives the result (dropped at your feet if the inventory is full); the result then shows in the output slot. Sneaking with an item keeps placing blocks. *(built, D22, D23)* | inputs 10, 20, 28; output 25; button 39–41 |
+| Job page | opened by clicking a playable Job's card in Jobs (`JobPageMenu`, background `CODEX_JOB`): Job icon (slot 0), name, level, XP bar and the Job's ribbon; then 4 rows per page, **one per unlocked item** from `JobUnlocks.build` without Caches (level plaque, the item's icon, its name; rows of levels not reached yet are greyed). Hover = the item's own tooltip plus one line "Lv N · Click to see the recipe". Click = the recipe in a read-only vanilla crafting table window (`RecipeView`); Esc / E returns to the same page. | icon 0; rows 9 / 18 / 27 / 36 (item in the next slot); Back 45; Previous 52; Next 53 (D41-23) |
+| Transmutation | opened by right-clicking a vanilla enchanting table (`visuals.transmutation`, background `TRANSMUTATION`, see "Transmutation menu"): 3 inputs, a Transmute button, 1 output. Click a Rune in your inventory = picked for the next input (only a list: nothing leaves the inventory until Transmute, so closing, quitting or a full inventory never loses a Rune); click an input = taken back. The button takes 1 of each pick and gives the result (dropped at your feet if the inventory is full); the result then shows in the output slot. Sneaking with an item keeps placing blocks. (D22, D23) | inputs 10, 20, 28; output 25; button 39–41 |
 | Cache reel | a vault: the opened Cache drawn x2 on top, a reel of 9 slots under gold pointers where Runes of random Rarities spin (fast, then slowing) and stop on the best reward, with a near miss next to it; then the frame lights up in the colour of that best Rarity and the rewards show centred, with "Rewards" under it; a sound per Rarity (firework for Legendary) | reel 18–26 (centre 22) |
 
 The layout constants live in `menus.py` (art) and the Java menus (`CodexMenus`, `RunesMenu`, `QuestsMenu`, `JobsMenu`): change both together. Concepts and final renders: Design canvas "Rune textures — Menus and Rarity icons" (https://claude.ai/artifact/1uAJAkpFQivpaveKqcnVzN).
@@ -200,6 +196,37 @@ Canvas: https://claude.ai/artifact/QhKXDt87RGyP7E6eWPsayC, board "Icarus and the
 - Vanilla elytra layout: only the outer face (36, 2) and the leading edge are painted.
 - Equipment file `rune:icarus` has the chestplate only, because a `wings` layer also shows on the ground. The wings are in `<asset>_gliding` files (one per chestplate, `leather_gliding` for the vanilla look), worn only while gliding.
 
+## Cursed Runes (2026-12-24, design tickets #1087 and #1072)
+Validated Design canvas: https://claude.ai/artifact/EhePBeTQS9FiRDM24nvMXk. Generator: `tools/texture-gen/v3/cursed.py`; `export_all.py cursed` exports only these files. Design: `docs/cursed-runes.md`.
+
+- **Cursed is its own tier, outside the five Rarities.** The five `RARITIES` of `runes.py` never have it. Only the gem strip of `icons.py` has it, as a sixth gem.
+- **Stone** `base/cursed.png`: same tablet, black, four red cracks on the rim, **a light runs along each crack** (12 frames × 3 ticks). `base/allay_cursed.png`: the same with the big Allay wings. The logo area and the Rank strip stay clean.
+- **Name colour:** `#E8323C`. A darker red is hard to read on a tooltip.
+- **Gem** `\ue005` in `rune:glyphs`: a gem split in two, right after Legendary.
+- **Cache** `rune_cache_cursed`: the same coffer as the others, black with dark red bands. No chain, no lock. The red seal beats, embers rise around it (12 frames × 3 ticks).
+- **Opening menu** (`rune:menus`): `reel_glow_cursed` = `\ue165`, `reel_cache_cursed` = `\ue16e`.
+- **Logos: one object, readable in one second at inventory size.** Hand-picked colours.
+
+| Rune | Stone | Max Rank | Logo |
+|---|---|---|---|
+| Glass | Cursed | 3 | pale blue glass heart with a crack |
+| Rooted | Cursed | 3 | boot with green roots under it |
+| Blood Price | Cursed | 1 | drop of blood |
+| Vampire | Cursed | 4 | two white fangs, red tips |
+| Greed | Cursed | 3 | two stacks of gold coins |
+| Feral Allay (`allay_feral`) | Cursed (Allay) | 3 | Allay head, red eyes, teeth |
+| Shotgun | Cursed | 3 | pink beams bursting from one point |
+| Barrage | Cursed | 3 | three red arrows, flying diagonally (Multishot's stand upright) |
+| Heavy Hand | Cursed | 3 | stone fist |
+| Colossus | Cursed | 3 | head of a stone giant, orange eyes |
+| Overdrive | Cursed | 3 | pickaxe with a red-hot head |
+| Gambler | Cursed | 3 | white die |
+| Berserk | Cursed | 3 | angry red eyes and teeth |
+| Necromancer | Cursed | 3 | skull, blue flames in the eyes |
+| Veinstrike | Legendary | 3 | sword with a gold zigzag on the blade |
+| Quicksand | Epic | 4 | sand spiral |
+| Echo | Legendary | 1 | amethyst dot with two waves |
+
 ## Rune Cache and Rune Codex (2026-11-22)
 - **Rune Cache** `rune_cache_<rarity>`: a sealed coffer (`caches.py`). Body wood + metal bands + a seal in the **Rarity's name colour** (white, green, aqua, magenta, gold): Common oak + cobblestone · Uncommon spruce + copper · Rare dark oak + gold · Epic obsidian + crying obsidian · Legendary netherite + gold, same animated sparkles as the Legendary stone.
 - **Rune Codex** `rune_codex`: the vanilla 26.1 book, indigo leather, gold corners, a glowing cyan rune on the cover.
@@ -208,7 +235,7 @@ Canvas: https://claude.ai/artifact/QhKXDt87RGyP7E6eWPsayC, board "Icarus and the
 Validated canvas (the reference, match it pixel for pixel): https://claude.ai/artifact/BcnyYYX9yF5bjXQhm1MfaB. Generator: `codex_job()`, `ribbon()` and `help_bookmark()` in `tools/texture-gen/v3/menus.py`.
 - **Job page** `gui/menu/codex_job.png` (background glyph `` of `rune:menus`): an open Codex page, parchment on indigo cover with gold corners. Header = Job icon in a gold frame, name line, Job XP groove. Then 4 unlock rows (card + gold-topped level plaque + cut-out item slot + name line) and Back.
 - **Ribbon** `gui/menu/codex_job_ribbon_<job>.png` (mining, woodcutting, excavation, farming, combat, archery, agility, fishing): live 12×30 bookmark per Job (``..``), at x 155, y 3. Colours in `JOB_COLOURS`. A new Job = one line there.
-- **"?" button**: the `codex` background now has a red ribbon, wax seal and gold "?" at slot 4 (x 79..96, y 17..34). Click = closes the menu and sends a clickable chat link "Open the Rune wiki" to rune-minecraft.com (invisible `Button` on slot 4, `CodexMenus.HELP_SLOT`) *(built, D41-32)*. No other pixel of `codex.png` changed: today's slots work as before.
+- **"?" button**: the `codex` background now has a red ribbon, wax seal and gold "?" at slot 4 (x 79..96, y 17..34). Click = closes the menu and sends a clickable chat link "Open the Rune wiki" to rune-minecraft.com (invisible `Button` on slot 4, `CodexMenus.HELP_SLOT`) (D41-32). No other pixel of `codex.png` changed: today's slots work as before.
 - **Slots of the Job page:** Job icon **0** · row plaques **9, 18, 27, 36** · row items **10, 19, 28, 37** (cut out) · Back **45** · Previous **52** · Next **53** (live arrows).
 - **Live text:** Job name (28, 8) · level small (28, 19) · XP bar fill (29, 28) width 117 · level tag centred in the plaque (x 16, y row+5) · row name (46, row+5) width 118.
 - **Recipe** (Alfred, 2026-12-19, #690): no drawn grid and no glyphs. Hover a row = the item's real tooltip + "Lv N · Click to see the recipe". Click = `RecipeView`, a vanilla crafting table window (`InventoryType.WORKBENCH`, a `Menu`, so every click is cancelled) with the real items; closing it reopens the Job page (`RecipeViewListener`). Clicking an ingredient that has a Rune recipe (`RecipeBook.forResult`, any Job Level) opens that recipe in a new `RecipeView` whose parent is the current one: the parents are the back stack, so Esc goes back one step. Such ingredients get the tooltip line "Click to see the recipe"; vanilla ingredients do nothing.
@@ -223,7 +250,7 @@ Validated canvas (the reference, match it pixel for pixel): https://claude.ai/ar
 - No baked words: text is live, in the player's language.
 
 ## Rarity icons (2026-11-23)
-One 7×7 gem per Rarity, in the Rarity's name colour, in the `rune:glyphs` font (`\ue000` Common … `\ue004` Legendary; bitmap height 8, ascent 7 like vanilla text). The shape grows with Rarity: Common pebble · Uncommon rhombus · Rare cut gem · Epic crystal cluster · Legendary crown. Generator: `tools/texture-gen/v3/icons.py`. In code: `Glyphs.rarity(rarity)` (always white, or the text colour tints it) and `Text.rarityLine(rarity)` = icon + space + name, used for the Rarity line of every item and the Quest Tier.
+One 7×7 gem per Rarity, in the Rarity's name colour, in the `rune:glyphs` font (`\ue000` Common … `\ue004` Legendary; bitmap height 8, ascent 7 like vanilla text). The shape grows with Rarity: Common pebble · Uncommon rhombus · Rare cut gem · Epic crystal cluster · Legendary crown. A sixth icon, `\ue005`, is the **Cursed** gem (a gem split in two): Cursed is outside the five Rarities (see "Cursed Runes"). Generator: `tools/texture-gen/v3/icons.py`. In code: `Glyphs.rarity(rarity)` (always white, or the text colour tints it) and `Text.rarityLine(rarity)` = icon + space + name, used for the Rarity line of every item and the Quest Tier.
 
 ## Job icons (2026-11-28)
 One 8×8 mini vanilla tool per Job in the `rune:glyphs` font, next to the Rarity icons (`\ue010` Mining = iron pickaxe, `\ue011` Woodcutting = iron axe; bitmap height 8, ascent 7). Drawn from `iron_pickaxe` / `iron_axe` shrunk to 8×8: same 45° handle in vanilla stick brown, iron head (pickaxe: arc with the long prong down the right; axe: wedge blade on the upper-left of the handle's top). Generator: `JOB_SHAPES` in `tools/texture-gen/v3/icons.py`. In code: `Glyphs.withJobIcon(jobId, text)` = icon + space + text, used on the Job XP action bar and the Job level-up subtitle. A Job with no icon yet shows its text alone; a new Job = one line in `JOB_SHAPES` and one in `Glyphs.JOBS`. Concepts: Design canvas "Rune — Gear loadout & icônes de Jobs" (https://claude.ai/artifact/AkfAwgEqUTW4SbcvGaWeLX).

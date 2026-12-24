@@ -2,13 +2,9 @@
 
 An RPG layer for Minecraft: players level Jobs by playing, and customise themselves and their gear with Runes.
 
-## Workflow
-
-**Starting work on an issue** — To have Claude start working on a GitHub issue, comment `@claude do this` on the issue. This triggers the Claude Code GitHub Action, which needs the `CLAUDE_CODE_OAUTH_TOKEN` repository secret to be set.
+## Progression
 
 **Test content** — A Rune, item, recipe or Blueprint whose id starts with `test_`. Only debug commands give it. Loot pools, the Cache reel and the recipe book skip it. One rule: `TestContent.isTest(id)`.
-
-## Progression
 
 **Job** — A line of activity that earns Job XP from specific in-game actions. There are 10: Mining, Excavation, Woodcutting, Farming, Ranching, Fishing, Combat, Archery, Alchemy, Agility.
 
@@ -105,7 +101,7 @@ _Avoid_: planted weapon
 **Infinity** — A Rare Rune on a bow or crossbow: +25% chance per Rank that a shot does not use its arrow (Rank 4 = never). The chance adds to the built-in Infinity of the bow line, capped at 100%. Does nothing on a laser.
 _Avoid_: free arrows
 
-**Sword Arrow** — A Legendary Rune on a sword-like weapon: the player's bow or crossbow shoots that sword instead of the arrow. It hits with the sword's effects and drops where it lands (the bow's Infinity chance keeps it in the inventory). Never with a laser.
+**Sword Arrow** (postponed, do not build) — A Legendary Rune on a sword-like weapon: the player's bow or crossbow shoots that sword instead of the arrow. It hits with the sword's effects and drops where it lands (the bow's Infinity chance keeps it in the inventory). Never with a laser.
 
 **Homing** — A Legendary Rune for bow-like weapons: every projectile (arrows, firework rockets of a Rune crossbow, Multishot extras, sword arrows) bends to hit a hostile mob. A laser beam bends too.
 _Avoid_: auto target, aimbot

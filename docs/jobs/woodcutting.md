@@ -1,6 +1,6 @@
 # Woodcutting — design (grilling session, 2026-11-11)
 
-Starting values for the Woodcutting Job. Every number lives in config and will be tuned by playtesting. Terms are defined in `../../CONTEXT.md`. All item names are translated (English default + French) through the language files; French names below are the starting translations.
+Starting values for the Woodcutting Job. Every number lives in config and will be tuned by playtesting. Terms are defined in `../../CONTEXT.md`. **How each axe and Rune works** (code, numbers): `woodcutting/axes.md`, `woodcutting/runes.md`. All item names are translated (English default + French) through the language files; French names below are the starting translations.
 
 Requires Minecraft 26.3+ (Poplar trees, Dappled Forest, Abandoned Camps).
 
@@ -94,8 +94,6 @@ FUSED      Timberfall + Evoker's Hatchet ─► Worldfeller
 | Blueprint (chests and Quests) | Elder Axe / Hache de l'Ancien | Legendary | diamond | 18 | Unbreaking 95% (no slowness); 40% chance to triple logs; +20% mining speed; self-repairs under leaves |
 
 - Elder Axe Blueprint: **woodland mansion chests 2%, Legendary Woodcutting Quests 3%** (Job Level 20+, `structure-loot`).
-- **Removed in 1.1 (D1, `docs/history/rework-1.1.md`):** the biome axes (Birch, Spruce, Poplar, Jungle, Crimson, Warped, Acacia, Cherry, Mangrove, Pale Oak, Chorus) and Yggdrasil, with their Traits. No migration (D2). The Place Quest "fell trees with a tool" now names the Orchard Axe.
-
 ### Relics
 Only for players at Woodcutting Level 25+. Each also drops, ultra-rarely, from Legendary-tier Woodcutting Quests. Abandoned Camps are common, so their Relic odds per chest are tiny.
 
@@ -169,7 +167,7 @@ Generic Mining Runes already fit axes: Efficiency, Unbreaking, Fortune (+1 log /
 
 **Great Fell build notes** (#87; `content.runes.GreatFellModule` + `TreeScan.scanForest`, config `runes.great_fell`: base 6, per-rank 3, max-rank 3 → radius 6 / 9 / 12; cooldown 60, cooldown-per-rank −20 → 60 / 40 / 20 s, shortened after the first test; `tree-cap` 200 blocks per tree; `max-blocks` 600 per use): Legendary, Active, axe only. Every natural log within the radius (a sphere around the player) starts a tree. Each tree is felled whole, from its lowest connected log, canopy included (same canopy rules as Treefeller), even where it reaches past the radius. Trees closest to the player go first, until `max-blocks` is reached. The blocks go through `BlockBreaker` (full XP, Cache roll, durability per block, stops when the axe is Broken). Felled Tree counts through the log scan. On use: a wood-break and a wither-break sound, sweep and leaf particles around the player, and a ring of cloud particles at the radius. No tree in range: the action bar says "No tree within N blocks" (`rune.feedback.great_fell_none`), no cooldown.
 
-## Finds (D13, built)
+## Finds (D13)
 Woodcutting Finds are **crafting ingredients only**: Paper items, so neither can be placed or planted. They give **no bonus XP** and no Cache roll. Chances in `config/finds.yml` (`golden_log`, `golden_sapling`), shared engine in `gameplay.finds`, module `content.finds.WoodcuttingFindsModule`.
 
 | Find (EN / FR) | Rarity | Source | Chance |
@@ -180,9 +178,6 @@ Woodcutting Finds are **crafting ingredients only**: Paper items, so neither can
 Textures: gold tint of the oak log and oak sapling (`tools/texture-gen/v3/finds.py`).
 
 **D15 (rare materials in axes):** Heartwood swaps 1 diamond block for a Golden Log; Verdant swaps 1 diamond block for a Golden Sapling. Both Finds are Epic, so they replace an equal-or-less-rare ingredient. Components unchanged. Other axes unchanged.
-
-## Woodcutting armor: removed in 1.1 (D6)
-The 20 pieces (Lumberjack's, Feller's, Sylvan, Heartwood, and the 4 Legendary pieces with their Blueprints) and **Rhythm** (charges, Scale, action-bar feedback) are deleted. New armor comes as the rarity lines of D7 and D8 (`docs/history/rework-1.1.md`).
 
 ## Woodcutting Quests
 Quest Types at launch:

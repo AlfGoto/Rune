@@ -40,7 +40,7 @@
 
 `/rune danger` prints the total and its parts: base, distance part, dimension, night bonus yes/no (and "underground" when it blocks the night bonus).
 
-## Mob stats (D30, D31, D32 stats + speed cap) ***(built)***
+## Mob stats (D30, D31, D32 stats + speed cap)
 
 Code: `MobBoostListener` on `CreatureSpawnEvent` (`MobBoostModule`), maths in `MobStats`.
 
@@ -63,7 +63,7 @@ Code: `MobBoostListener` on `CreatureSpawnEvent` (`MobBoostModule`), maths in `M
 
 A vanilla zombie has 20 HP, so near the spawn by day it has 40.
 
-## Mob types (D33) ***(built)***
+## Mob types (D33)
 
 Code: same `MobBoostListener` (one `CreatureSpawnEvent` listener), maths in `MobTypes`.
 
