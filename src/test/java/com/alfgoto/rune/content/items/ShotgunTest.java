@@ -82,10 +82,9 @@ class ShotgunTest {
         MockBukkit.unmock();
     }
 
-    private ToolLoadout.Result install(String tool, String rune, int rank, ItemStack[] out) {
+    private ToolLoadout.Result install(String tool, String rune, int rank) {
         ItemRegistry items = plugin.context().get(ItemRegistry.class);
         ItemStack stack = items.create(items.get(tool), 1);
-        out[0] = stack;
         return plugin.context().get(ToolLoadout.class).install(stack, plugin.context().get(RuneRegistry.class).get(rune), rank);
     }
 
@@ -131,10 +130,9 @@ class ShotgunTest {
 
     @Test
     void fitsWandsOnly() {
-        ItemStack[] stack = new ItemStack[1];
-        assertEquals(ToolLoadout.Result.INSTALLED, install("starfall_wand", "shotgun", 1, stack));
-        assertNotEquals(ToolLoadout.Result.INSTALLED, install("test_bow", "shotgun", 1, stack));
-        assertNotEquals(ToolLoadout.Result.INSTALLED, install("test_sword", "shotgun", 1, stack));
+        assertEquals(ToolLoadout.Result.INSTALLED, install("starfall_wand", "shotgun", 1));
+        assertNotEquals(ToolLoadout.Result.INSTALLED, install("test_bow", "shotgun", 1));
+        assertNotEquals(ToolLoadout.Result.INSTALLED, install("test_sword", "shotgun", 1));
     }
 
     @Test
