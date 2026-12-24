@@ -76,7 +76,8 @@ public final class AllayMedicModule implements RuneModule {
             if (found.isEmpty()) {
                 return;
             }
-            cooldowns.start(player, ID, AllayTrips.intervalSeconds(rank, base, stepSeconds, minSeconds));
+            cooldowns.start(player, ID, allay.faster(player,
+                    AllayTrips.intervalSeconds(rank, base, stepSeconds, minSeconds)));
             player.addPotionEffect(new PotionEffect(PotionEffectType.INSTANT_HEALTH, 1, 0));
             EffectUsedEvent.fire(
                     player,

@@ -1,0 +1,14 @@
+runes:
+  # Feral Allay (Cursed, docs/cursed-runes.md). Speed: every other Allay Rune is x2 / x3 / x4 faster (flight, cooldowns).
+  allay_feral:
+    max-rank: 3
+    speed: 2
+    speed-per-rank: 1
+    # Alone: every interval-seconds the Allay bites the nearest hostile mob within radius blocks, damage health points.
+    interval-seconds: 3
+    radius: 12
+    damage: 4
+    # After an Allay action: bite-chance (0.05 = 5%) that it bites its player, for 1 / 2 / 3 hearts. Never deadly.
+    bite-chance: 0.05
+    bite-hearts: 1
+    bite-hearts-per-rank: 1

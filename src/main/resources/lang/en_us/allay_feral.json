@@ -1,0 +1,4 @@
+{
+  "rune.item.allay_feral": "Feral Allay",
+  "rune.item.allay_feral.desc": "Your Allay is x{speed} faster and bites mobs by itself. After an action, {chance}% chance that it bites you for {hearts} heart(s)"
+}
