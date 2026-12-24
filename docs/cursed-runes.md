@@ -8,6 +8,7 @@ Alfred, 2026-12-24. **Huge power, real price.** Every number is a small decision
 - Its own colour (dark red), its own Rune background, its own Cache.
 - **A Cursed Rune only comes from a Cursed Cache.** Never from a normal Cache, fishing, a Quest or Transmutation, and it can't be put in a Transmutation.
 - **Ranks:** three identical ones rank up at the smithing table, like every Rune. **The price grows as much as the power.**
+- **The price can't be erased.** A malus in % is applied last and multiplies the result: with +100% Attack Speed from Runes and a -50% curse, you are at x1, not +50%. Several curses multiply too.
 - **Low Capacity Cost: always 2**, at every Rank. The curse is the price.
 - **No limit:** several Cursed Runes can sit on the same item (never the same one twice, as for every Rune).
 
@@ -58,6 +59,14 @@ No Job Level is needed.
 | **Vampire** (Vampire) | weapons | hits heal 5 / 10 / 15 / 20% of the damage | daylight burns: 1 / 2 / 3 / 4 damage per second |
 | **Greed** (Avidité) | tools, weapons, fishing rods | drops x2 / x3 / x4 | wears out 5 / 10 / 15 times faster |
 | **Feral Allay** (Allay sauvage) | player, armor | Allay x2 / x3 / x4 faster, and it bites mobs | sometimes it bites you: 1 / 2 / 3 hearts |
+| **Shotgun** (Fusil à pompe) | wands only | +4 / +7 / +10 beams per shot | range -40 / -55 / -70%, and a wide spread |
+| **Barrage** (Barrage) | bows, crossbows, wands | +2 / +4 / +6 shots at once | Attack Speed -35 / -55 / -70% |
+| **Heavy Hand** (Main lourde) | sword-like weapons | damage +60 / +120 / +180% | Attack Speed -15 / -30 / -45% |
+| **Colossus** (Colosse) | player | +5 / +10 / +15 hearts, and bigger | move speed -15 / -30 / -45% |
+| **Overdrive** (Surrégime) | tools | mining speed +100 / +200 / +300% | each block makes you hungry: x1 / x2 / x3 |
+| **Gambler** (Parieur) | weapons | each hit does random damage, up to x3 / x4 / x5 | 20 / 30 / 40% of hits do nothing |
+| **Berserk** (Berserk) | player | the lower your health, the more damage: up to +100 / +200 / +300% | food never heals you; other healing -0 / -25 / -50% |
+| **Necromancer** (Nécromancien) | weapons | killed mobs can rise and fight for you: 2 / 4 / 6 at most | your damage -10% for each one up |
 
 ### Glass
 - Damage % multiplies with the others, like every damage %. It counts for melee, shots and weapon copies.
@@ -101,3 +110,44 @@ No Job Level is needed.
 - Every other Allay Rune gets its shorter cooldowns and faster trips.
 - After an action, 5% chance that it bites its player. The bite never kills.
 - Look: red eyes and dark particles.
+
+### Shotgun
+- The beams leave in a **random cone** (30 / 45 / 60 degrees wide), not in a flat fan. Up close every beam can hit the same mob, and every hit counts.
+- It works alone, and adds up with Multishot and Barrage: all their beams go in the cone.
+- At most 24 beams per shot, so it never lags.
+- Look: a deep blast, short thick beams, a small push of smoke at the wand.
+
+### Barrage
+- It adds to Multishot (same effect), so everything that works with Multishot works with it.
+
+### Heavy Hand
+- Look: a heavy, low hit sound and a crack of dust on the mob.
+
+### Colossus
+- Size +25 / +50 / +75%, together with Growth and Shrink. Only the size, as for Growth: reach does not change.
+- Heavy footsteps that other players hear.
+
+### Overdrive
+- Each block mined with the tool costs food. With an empty food bar, the bonus stops.
+- Look: the tool smokes and sparks, more at each Rank.
+
+### Gambler
+- The damage is drawn at each hit, from x0 up to the maximum, evenly.
+- A die sound tells the luck: low and flat for a bad roll, high and bright for a good one. A roll near the maximum gets a burst of gold.
+- Weapon copies and linked hits (Veinstrike) roll their own.
+
+### Berserk
+- The bonus grows evenly from full health (0%) to the last heart (the maximum).
+- Regeneration from a full food bar is off. Golden apples, potions, Vampire, Verdant armor and the Allay Medic still heal, less at Rank 2 and 3.
+- Look: a red pulse around the player that beats faster as health drops.
+
+### Necromancer
+- When you kill a hostile mob with the weapon: **20 / 30 / 40% chance that it rises**, for 10 / 15 / 20 s, with its own health and strength.
+- It attacks the hostile mobs near you, and they fight back. Then it crumbles.
+- **Your damage is 10% lower for each one up** (-60% with six). It comes back when they fall.
+- **1 in 10 rises against you.** That one does not lower your damage.
+- **You see at once which ones are yours:** blue soul flames on them, a thread of souls from them to you, a blue glow. A traitor burns red.
+- Your hits and Runes, and the ones of other players, go through your risen mobs. They never hurt a player, a pet or an Allay.
+- Their kills count as yours, but only your own kills can raise a mob. A risen mob gives no loot, XP or Cache.
+- Never a boss, a Rune Bearer, a spawner mob, or a mob of the Cursed Altar.
+- None is left behind after a logout, a stop or a crash.
