@@ -60,8 +60,4 @@ public final class SwordBudget {
     public int inAir() {
         return granted.values().stream().mapToInt(Grant::swords).sum();
     }
-
-    public void clear() {
-        granted.clear();
-    }
 }

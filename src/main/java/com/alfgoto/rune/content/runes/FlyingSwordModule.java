@@ -553,6 +553,7 @@ public final class FlyingSwordModule implements RuneModule {
             end(player, End.PLAIN);
             clearHold(player);
             noFall.remove(player.getUniqueId());
+            stopOrbit(player.getUniqueId());
             parks.remove(player.getUniqueId());
         }
 
@@ -582,6 +583,7 @@ public final class FlyingSwordModule implements RuneModule {
             Player player = event.getPlayer();
             end(player, End.PLAIN);
             clearHold(player);
+            stopOrbit(player.getUniqueId());
             parks.remove(player.getUniqueId());
         }
 

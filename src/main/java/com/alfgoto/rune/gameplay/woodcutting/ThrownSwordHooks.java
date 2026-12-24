@@ -12,20 +12,6 @@ import org.bukkit.inventory.ItemStack;
  */
 public interface ThrownSwordHooks {
 
-    /** Plain: the hit is a melee hit of the thrower, no orbit. */
-    ThrownSwordHooks NONE = new ThrownSwordHooks() {
-        @Override
-        public void hit(Player owner, ItemStack weapon, LivingEntity target, Runnable plainHit) {
-            plainHit.run();
-        }
-
-        @Override
-        public void flying(UUID flight, Player owner, ItemStack weapon, Location at) {}
-
-        @Override
-        public void landed(UUID flight) {}
-    };
-
     /** The thrown sword hits {@code target}: run {@code plainHit} (the damage) inside the weapon's copy. */
     void hit(Player owner, ItemStack weapon, LivingEntity target, Runnable plainHit);
 

@@ -6,8 +6,8 @@ Numbers: `config/sword_combos.yml` (`runes.sword_combos`).
 
 ## Veinstrike starts from every weapon hit
 
-- **Already worked:** the player's full swing, Blade Orbit, sword Turret, Allay Squire (all weapon copy hits), a thrown Rune trident.
-- **Fixed: the thrown Boomerang and each Multishot copy.** Their hit now runs inside the weapon's copy, so Veinstrike (and every copy effect) sees it. It replaces the old rule "the Boomerang does not start it".
+- Sources: the player's full swing, Blade Orbit, sword Turret, Allay Squire (all weapon copy hits), a thrown Rune trident.
+- **The thrown Boomerang and each Multishot copy** too. Their hit runs inside the weapon's copy, so Veinstrike (and every copy effect) sees it.
 - Sword Arrow is dropped: nothing built for it.
 - The per-tick limit of Veinstrike (`max-hits-per-tick`) still holds.
 
