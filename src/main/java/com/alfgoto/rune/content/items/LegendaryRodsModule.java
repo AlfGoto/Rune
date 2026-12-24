@@ -5,18 +5,12 @@ import com.alfgoto.rune.content.jobs.FishingJobModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.blueprints.Blueprint;
-import com.alfgoto.rune.gameplay.blueprints.Blueprints;
 import com.alfgoto.rune.gameplay.blueprints.BlueprintsModule;
 import com.alfgoto.rune.gameplay.crafting.CraftingModule;
-import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.Ingredient;
-import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.fishing.FishingStatsModule;
 import com.alfgoto.rune.gameplay.fishing.LavaFishingModule;
-import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
-import com.alfgoto.rune.gameplay.items.RuneItem;
-import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.text.Rarity;
@@ -68,7 +62,7 @@ public final class LegendaryRodsModule implements RuneModule {
         double speed = number(ctx, TIDECALLER, "bite_speed_percent");
         double luck = number(ctx, TIDECALLER, "fishing_luck_percent");
         double chance = number(ctx, TIDECALLER, "extra_catch_percent");
-        rod(ctx, TIDECALLER, ToolSpec.DEFAULT
+        FishingRods.register(ctx, TIDECALLER, Rarity.LEGENDARY, ToolSpec.DEFAULT
                         .withTrait(TIDECALLER, 0,
                                 TraitBinding.always(FishingStatsModule.BITE_SPEED, speed),
                                 TraitBinding.always(FishingStatsModule.LUCK, luck),
@@ -90,7 +84,7 @@ public final class LegendaryRodsModule implements RuneModule {
         double worldLuck = number(ctx, WORLDFISHER, "fishing_luck_percent");
         double worldChance = number(ctx, WORLDFISHER, "extra_catch_percent");
         double lavaLuck = number(ctx, WORLDFISHER, "lava_luck_percent");
-        rod(ctx, WORLDFISHER, ToolSpec.DEFAULT
+        FishingRods.register(ctx, WORLDFISHER, Rarity.LEGENDARY, ToolSpec.DEFAULT
                         .withTrait(WORLDFISHER, 0,
                                 TraitBinding.always(FishingStatsModule.BITE_SPEED, worldSpeed),
                                 TraitBinding.always(FishingStatsModule.LUCK, worldLuck),
@@ -114,15 +108,5 @@ public final class LegendaryRodsModule implements RuneModule {
 
     private static double number(RuneContext ctx, String id, String key) {
         return ctx.config().traitNumber(id, key);
-    }
-
-    /** The rod, its Blueprint recipe and its Blueprint. */
-    private static void rod(
-            RuneContext ctx, String id, ToolSpec spec, List<String> shape, Map<Character, Ingredient> ingredients) {
-        ctx.get(ItemRegistry.class)
-                .register(RuneItem.tool(id, Rarity.LEGENDARY, ToolKind.FISHING_ROD, id, spec));
-        ctx.get(RecipeBook.class)
-                .register(CraftingRecipe.blueprint(id, FishingJobModule.FISHING, id, 1, shape, ingredients));
-        ctx.get(Blueprints.class).register(new Blueprint(id));
     }
 }

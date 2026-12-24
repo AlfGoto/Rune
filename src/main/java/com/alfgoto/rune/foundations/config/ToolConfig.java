@@ -116,55 +116,40 @@ public record ToolConfig(
     public static ToolConfig load(ConfigurationSection section, Logger logger) {
         return new ToolConfig(
                 readNumbers(section, logger, SPEED_BY_TIER, TIER_COUNT, false),
-                readNumber(section, logger, EPIC_SPEED),
+                ConfigNumbers.positive(section, logger, EPIC_SPEED),
                 toInts(readNumbers(section, logger, DURABILITY_BY_TIER, TIER_COUNT, true)),
-                (int) readNumber(section, logger, EPIC_DURABILITY),
+                (int) ConfigNumbers.positive(section, logger, EPIC_DURABILITY),
                 toInts(readNumbers(section, logger, SLOTS_BY_RARITY, RARITY_COUNT, true)),
                 toInts(readNumbers(section, logger, CAPACITY_BY_RARITY, RARITY_COUNT, true)),
-                (int) readNumber(section, logger, PICKAXE_MASTERY_ACTIONS),
-                (int) readNumber(section, logger, AXE_MASTERY_ACTIONS),
-                (int) readNumber(section, logger, HOE_MASTERY_ACTIONS),
-                (int) readNumber(section, logger, SHOVEL_MASTERY_ACTIONS),
-                (int) readNumber(section, logger, WEAPON_MASTERY_KILLS),
-                (int) readNumber(section, logger, ROD_MASTERY_CATCHES),
-                Math.min(1.0, readNumber(section, logger, MASTERY_MAX_BONUS)),
+                (int) ConfigNumbers.positive(section, logger, PICKAXE_MASTERY_ACTIONS),
+                (int) ConfigNumbers.positive(section, logger, AXE_MASTERY_ACTIONS),
+                (int) ConfigNumbers.positive(section, logger, HOE_MASTERY_ACTIONS),
+                (int) ConfigNumbers.positive(section, logger, SHOVEL_MASTERY_ACTIONS),
+                (int) ConfigNumbers.positive(section, logger, WEAPON_MASTERY_KILLS),
+                (int) ConfigNumbers.positive(section, logger, ROD_MASTERY_CATCHES),
+                Math.min(1.0, ConfigNumbers.positive(section, logger, MASTERY_MAX_BONUS)),
                 readNumbers(section, logger, SHOVEL_DAMAGE_BY_TIER, TIER_COUNT, false),
-                readNumber(section, logger, EPIC_SHOVEL_DAMAGE),
-                readNumber(section, logger, SHOVEL_ATTACK_SPEED),
-                readNumber(section, logger, HOE_DAMAGE),
+                ConfigNumbers.positive(section, logger, EPIC_SHOVEL_DAMAGE),
+                ConfigNumbers.positive(section, logger, SHOVEL_ATTACK_SPEED),
+                ConfigNumbers.positive(section, logger, HOE_DAMAGE),
                 readNumbers(section, logger, HOE_ATTACK_SPEED_BY_TIER, TIER_COUNT, false),
                 readNumbers(section, logger, SWORD_DAMAGE_BY_TIER, TIER_COUNT, false),
-                readNumber(section, logger, EPIC_SWORD_DAMAGE),
-                readNumber(section, logger, DAGGER_DAMAGE_FACTOR),
-                readNumber(section, logger, SWORD_ATTACK_SPEED),
-                readNumber(section, logger, DAGGER_ATTACK_SPEED),
-                readNumber(section, logger, DAGGER_MOVE_SPEED),
-                readNumber(section, logger, AXE_DAMAGE),
-                readNumber(section, logger, AXE_ATTACK_SPEED),
+                ConfigNumbers.positive(section, logger, EPIC_SWORD_DAMAGE),
+                ConfigNumbers.positive(section, logger, DAGGER_DAMAGE_FACTOR),
+                ConfigNumbers.positive(section, logger, SWORD_ATTACK_SPEED),
+                ConfigNumbers.positive(section, logger, DAGGER_ATTACK_SPEED),
+                ConfigNumbers.positive(section, logger, DAGGER_MOVE_SPEED),
+                ConfigNumbers.positive(section, logger, AXE_DAMAGE),
+                ConfigNumbers.positive(section, logger, AXE_ATTACK_SPEED),
                 readNumbers(section, logger, BOW_DAMAGE_BY_RARITY, RARITY_COUNT, false),
                 readNumbers(section, logger, CROSSBOW_DAMAGE_BY_RARITY, CROSSBOW_RARITY_COUNT, false),
-                readNumber(section, logger, BOW_ATTACK_SPEED),
-                readNumber(section, logger, CROSSBOW_ATTACK_SPEED),
+                ConfigNumbers.positive(section, logger, BOW_ATTACK_SPEED),
+                ConfigNumbers.positive(section, logger, CROSSBOW_ATTACK_SPEED),
                 readNumbers(section, logger, WAND_DAMAGE_BY_RARITY, RARITY_COUNT, false),
                 readNumbers(section, logger, WAND_ATTACK_SPEED_BY_RARITY, RARITY_COUNT, false),
-                readNumber(section, logger, TRIDENT_DAMAGE),
-                readNumber(section, logger, TRIDENT_THROW_DAMAGE),
-                readNumber(section, logger, TRIDENT_ATTACK_SPEED));
-    }
-
-    private static double readNumber(ConfigurationSection s, Logger log, String path) {
-        double fallback = BundledConfig.number(path);
-        if (!s.contains(path, true)) {
-            log.severe("Config '" + path + "' is missing. Using the bundled value " + fallback + ".");
-            return fallback;
-        }
-        Object raw = s.get(path);
-        if (!(raw instanceof Number n) || !Double.isFinite(n.doubleValue()) || n.doubleValue() <= 0) {
-            log.severe("Config '" + path + "' must be a number greater than 0, got '" + raw + "'. Using the bundled value "
-                    + fallback + ".");
-            return fallback;
-        }
-        return n.doubleValue();
+                ConfigNumbers.positive(section, logger, TRIDENT_DAMAGE),
+                ConfigNumbers.positive(section, logger, TRIDENT_THROW_DAMAGE),
+                ConfigNumbers.positive(section, logger, TRIDENT_ATTACK_SPEED));
     }
 
     /** {@code whole}: the numbers must be whole (durability, slots, Capacity). Speeds may have decimals. */
@@ -194,10 +179,6 @@ public record ToolConfig(
             out.add(n.doubleValue());
         }
         return out;
-    }
-
-    private static List<Double> toDoubles(List<Integer> values) {
-        return values.stream().map(Integer::doubleValue).toList();
     }
 
     private static List<Integer> toInts(List<Double> values) {

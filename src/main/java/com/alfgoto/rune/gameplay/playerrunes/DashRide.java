@@ -4,7 +4,7 @@ import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.foundations.input.Direction;
 import com.alfgoto.rune.foundations.input.DoubleTapEvent;
 import com.alfgoto.rune.foundations.input.JumpPressEvent;
-import com.alfgoto.rune.gameplay.agility.SteeredVehicle;
+import com.alfgoto.rune.gameplay.agility.Mounts;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
@@ -107,7 +107,7 @@ public final class DashRide implements Listener {
 
     /** One tick: measures the speed of the vehicle and gives the next push of a turbo. */
     public void tick(Player player) {
-        Entity vehicle = SteeredVehicle.of(player);
+        Entity vehicle = Mounts.vehicleOf(player);
         if (vehicle == null || effects.total(player, PlayerRuneIds.DASH) <= 0) {
             tracked.remove(player.getUniqueId());
             return;
@@ -138,7 +138,7 @@ public final class DashRide implements Listener {
     public void onJump(JumpPressEvent event) {
         Player player = event.player();
         if (event.where() != JumpPressEvent.Where.BOAT || event.sneakSeconds() > 0
-                || !(SteeredVehicle.of(player) instanceof Boat boat)) {
+                || !(Mounts.vehicleOf(player) instanceof Boat boat)) {
             return;
         }
         List<Stacking.Source> sources = effects.sources(player);
@@ -156,7 +156,7 @@ public final class DashRide implements Listener {
     @EventHandler
     public void onDoubleTap(DoubleTapEvent event) {
         Player player = event.player();
-        if (event.sneaking() || !(SteeredVehicle.of(player) instanceof LivingEntity mount)) {
+        if (event.sneaking() || !(Mounts.vehicleOf(player) instanceof LivingEntity mount)) {
             return;
         }
         List<Stacking.Source> sources = effects.sources(player);

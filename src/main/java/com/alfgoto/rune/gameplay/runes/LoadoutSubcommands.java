@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
+import java.util.function.Predicate;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.command.CommandSender;
@@ -39,14 +40,7 @@ final class LoadoutSubcommands {
                             error("rune.command.install.unknown", "Unknown Rune: %s", Component.text(args.get(0))));
                     return;
                 }
-                int rank = 1;
-                if (args.size() == 2) {
-                    try {
-                        rank = Integer.parseInt(args.get(1));
-                    } catch (NumberFormatException e) {
-                        rank = 0;
-                    }
-                }
+                int rank = args.size() == 2 ? number(args.get(1)) : 1;
                 ItemStack tool = player.getInventory().getItemInMainHand();
                 ToolLoadout.Result result = loadout.install(tool, rune, rank);
                 player.sendMessage(switch (result) {
@@ -61,12 +55,7 @@ final class LoadoutSubcommands {
                             "rune.command.loadout.not_a_tool", "Hold a Rune Tool or Rune Armor in your main hand.");
                     case DOES_NOT_FIT -> error(
                             "rune.command.install.no_fit", "%s does not fit in this item.", runeName(rune));
-                    case BAD_RANK -> rune.maxRank().isPresent()
-                            ? error(
-                                    "rune.command.give_rune.bad_rank",
-                                    "The Rank must be a number from 1 to %s.",
-                                    Component.text(rune.maxRank().getAsInt()))
-                            : error("rune.command.give_rune.bad_rank_min", "The Rank must be 1 or more.");
+                    case BAD_RANK -> badRank(rune);
                     case NO_FREE_SLOT -> error("rune.command.install.no_slot", "No free Rune slot on this item.");
                     case ALREADY_INSTALLED -> error(
                             "rune.command.install.already", "%s is already installed here.", runeName(rune));
@@ -80,17 +69,7 @@ final class LoadoutSubcommands {
 
             @Override
             public List<String> complete(CommandSender sender, List<String> args) {
-                if (args.size() != 1) {
-                    return List.of();
-                }
-                String typed = args.get(0).toLowerCase(Locale.ROOT);
-                List<String> ids = new ArrayList<>();
-                for (Rune rune : runes.all()) {
-                    if (rune.id().startsWith(typed)) {
-                        ids.add(rune.id());
-                    }
-                }
-                return ids;
+                return ids(runes, args, rune -> true);
             }
         };
     }
@@ -121,14 +100,7 @@ final class LoadoutSubcommands {
                             error("rune.command.install.unknown", "Unknown Rune: %s", Component.text(args.get(0))));
                     return;
                 }
-                int rank = 1;
-                if (args.size() == 2) {
-                    try {
-                        rank = Integer.parseInt(args.get(1));
-                    } catch (NumberFormatException e) {
-                        rank = 0;
-                    }
-                }
+                int rank = args.size() == 2 ? number(args.get(1)) : 1;
                 UUID id = player.getUniqueId();
                 ToolLoadout.Result result = loadout.install(id, rune, rank);
                 player.sendMessage(switch (result) {
@@ -143,12 +115,7 @@ final class LoadoutSubcommands {
                             "rune.command.install_player.no_fit",
                             "%s is not a passive Rune: it can't go on the player.",
                             runeName(rune));
-                    case BAD_RANK -> rune.maxRank().isPresent()
-                            ? error(
-                                    "rune.command.give_rune.bad_rank",
-                                    "The Rank must be a number from 1 to %s.",
-                                    Component.text(rune.maxRank().getAsInt()))
-                            : error("rune.command.give_rune.bad_rank_min", "The Rank must be 1 or more.");
+                    case BAD_RANK -> badRank(rune);
                     case NO_FREE_SLOT -> error(
                             "rune.command.install_player.no_slot",
                             "All %s Player Rune slots are used.",
@@ -165,17 +132,7 @@ final class LoadoutSubcommands {
 
             @Override
             public List<String> complete(CommandSender sender, List<String> args) {
-                if (args.size() != 1) {
-                    return List.of();
-                }
-                String typed = args.get(0).toLowerCase(Locale.ROOT);
-                List<String> ids = new ArrayList<>();
-                for (Rune rune : runes.all()) {
-                    if (rune.fits().contains(Fit.PLAYER) && rune.id().startsWith(typed)) {
-                        ids.add(rune.id());
-                    }
-                }
-                return ids;
+                return ids(runes, args, rune -> rune.fits().contains(Fit.PLAYER));
             }
         };
     }
@@ -252,14 +209,7 @@ final class LoadoutSubcommands {
                             "rune.command.loadout.not_a_tool", "Hold a Rune Tool or Rune Armor in your main hand."));
                     return;
                 }
-                int slot = 0;
-                if (args.size() == 1) {
-                    try {
-                        slot = Integer.parseInt(args.get(0));
-                    } catch (NumberFormatException e) {
-                        slot = 0;
-                    }
-                }
+                int slot = args.size() == 1 ? number(args.get(0)) : 0;
                 if (slot < 1) {
                     player.sendMessage(error("rune.command.uninstall.usage", "Usage: /rune debug uninstall <slot>"));
                     return;
@@ -292,6 +242,39 @@ final class LoadoutSubcommands {
         }
         sender.sendMessage(error("rune.command.player_only", "Only a player can use this."));
         return null;
+    }
+
+    /** A typed number; 0 (never a valid Rank or slot) when it is not one. */
+    private static int number(String typed) {
+        try {
+            return Integer.parseInt(typed);
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    /** Tab completion of the first argument: the ids of the {@code offered} Runes that start with what is typed. */
+    private static List<String> ids(RuneRegistry runes, List<String> args, Predicate<Rune> offered) {
+        if (args.size() != 1) {
+            return List.of();
+        }
+        String typed = args.get(0).toLowerCase(Locale.ROOT);
+        List<String> ids = new ArrayList<>();
+        for (Rune rune : runes.all()) {
+            if (offered.test(rune) && rune.id().startsWith(typed)) {
+                ids.add(rune.id());
+            }
+        }
+        return ids;
+    }
+
+    private static Component badRank(Rune rune) {
+        return rune.maxRank().isPresent()
+                ? error(
+                        "rune.command.give_rune.bad_rank",
+                        "The Rank must be a number from 1 to %s.",
+                        Component.text(rune.maxRank().getAsInt()))
+                : error("rune.command.give_rune.bad_rank_min", "The Rank must be 1 or more.");
     }
 
     private static Component runeName(Rune rune) {

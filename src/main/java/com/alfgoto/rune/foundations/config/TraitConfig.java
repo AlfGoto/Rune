@@ -37,11 +37,11 @@ public record TraitConfig(
 
     public static TraitConfig load(ConfigurationSection section, Logger logger) {
         return new TraitConfig(
-                (int) whole(section, logger, COPPER_BLOCKS_PER_STAGE),
-                number(section, logger, COPPER_SPEED),
-                number(section, logger, MOMENTUM_SPEED),
-                (int) whole(section, logger, MOMENTUM_MAX_BLOCKS),
-                number(section, logger, MOMENTUM_RESET_SECONDS),
+                ConfigNumbers.whole(section, logger, COPPER_BLOCKS_PER_STAGE, 1_000_000),
+                ConfigNumbers.positive(section, logger, COPPER_SPEED),
+                ConfigNumbers.positive(section, logger, MOMENTUM_SPEED),
+                ConfigNumbers.whole(section, logger, MOMENTUM_MAX_BLOCKS, 1_000_000),
+                ConfigNumbers.positive(section, logger, MOMENTUM_RESET_SECONDS),
                 capacity(section, logger, MOMENTUM_CAPACITY_MODIFIER));
     }
 
@@ -59,31 +59,5 @@ public record TraitConfig(
             return fallback;
         }
         return n.intValue();
-    }
-
-    private static double number(ConfigurationSection s, Logger log, String path) {
-        double fallback = BundledConfig.number(path);
-        if (!s.contains(path, true)) {
-            log.severe("Config '" + path + "' is missing. Using the bundled value " + fallback + ".");
-            return fallback;
-        }
-        Object raw = s.get(path);
-        if (!(raw instanceof Number n) || !Double.isFinite(n.doubleValue()) || n.doubleValue() <= 0) {
-            log.severe("Config '" + path + "' must be a number greater than 0, got '" + raw + "'. Using the bundled value "
-                    + fallback + ".");
-            return fallback;
-        }
-        return n.doubleValue();
-    }
-
-    private static double whole(ConfigurationSection s, Logger log, String path) {
-        double fallback = BundledConfig.number(path);
-        double value = number(s, log, path);
-        if (value != Math.rint(value) || value > 1_000_000) {
-            log.severe("Config '" + path + "' must be a whole number from 1 to 1000000, got '" + value
-                    + "'. Using the bundled value " + fallback + ".");
-            return fallback;
-        }
-        return value;
     }
 }

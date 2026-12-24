@@ -19,9 +19,7 @@ import java.util.Set;
 import java.util.function.Predicate;
 import org.bukkit.Location;
 import org.bukkit.Tag;
-import org.bukkit.World;
 import org.bukkit.block.Block;
-import org.bukkit.entity.EvokerFangs;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -100,14 +98,10 @@ final class FangWaveListener implements Listener {
             return;
         }
         cooldowns.start(player, COOLDOWN_KEY, cooldownSeconds);
-        Vector direction = player.getEyeLocation().getDirection().setY(0);
-        if (direction.lengthSquared() < 1.0E-6) {
-            direction = player.getLocation().getDirection().setY(0);
-        }
-        if (direction.lengthSquared() < 1.0E-6) {
+        Vector direction = EvokerFang.flatAim(player);
+        if (direction == null) {
             return;
         }
-        direction.normalize();
         spawnFangs(player, direction);
         multiBreak.breakAll(
                 player, treesInCone(player.getLocation(), direction));
@@ -121,14 +115,9 @@ final class FangWaveListener implements Listener {
         for (int distance = 2; distance <= range; distance += 2) {
             int half = (int) Math.floor(distance * tan);
             for (int lateral = -half; lateral <= half; lateral += 2) {
-                Location at = FangLineListener.ground(
-                        origin.clone().add(direction.clone().multiply(distance)).add(side.clone().multiply(lateral)));
-                plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
-                    World world = at.getWorld();
-                    if (world != null) {
-                        world.spawn(at, EvokerFangs.class, fangs -> fangs.setOwner(player));
-                    }
-                }, distance / 2);
+                Location point =
+                        origin.clone().add(direction.clone().multiply(distance)).add(side.clone().multiply(lateral));
+                EvokerFang.spawn(plugin, player, point, distance / 2);
             }
         }
     }
