@@ -8,7 +8,7 @@ Numbers: `config/sword_combos.yml` (`runes.sword_combos`).
 
 - Sources: the player's full swing, Blade Orbit, sword Turret, Allay Squire (all weapon copy hits), a thrown Rune trident.
 - **The thrown Boomerang and each Multishot copy** too. Their hit runs inside the weapon's copy, so Veinstrike (and every copy effect) sees it.
-- Sword Arrow is dropped: nothing built for it.
+- Sword Arrow is not part of this.
 - The per-tick limit of Veinstrike (`max-hits-per-tick`) still holds.
 
 ## Blade Orbit follows the thrown sword
@@ -33,6 +33,8 @@ Only orbits around thrown or parked swords count. Blade Orbit on the player is n
 - An orbit that finds no room gets fewer swords (or none) and takes them as soon as another orbit ends.
 
 ## Decisions taken while building
+
+- Test item `test_sword_combo`: 4 slots, Capacity 19 (Veinstrike 8 + Boomerang 5 + Blade Orbit rank 2 3 + Multishot 3).
 
 - The orbit uses the shared `BladeOrbits` engine, one key per thrown flight (`BladeOrbits.key(flight, "thrown")`) and one per parked sword.
 - No new text and no new look: the existing orbit and Veinstrike looks are used. So no new lang file.
