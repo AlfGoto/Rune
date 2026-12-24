@@ -132,6 +132,14 @@ class GreedTest extends DropTestBase {
         ItemStack tool = hold(ToolKind.PICKAXE, GreedRules.ID, 3, "unbreaking", 100);
         PlayerItemDamageEvent event = new PlayerItemDamageEvent(player, tool, 3, 3);
         server.getPluginManager().callEvent(event);
-        assertTrue(event.isCancelled() || event.getDamage() == 0);
+        assertTrue(event.isCancelled());
+    }
+
+    @Test
+    void wearOfRankThreeIsFifteenTimesWithoutUnbreaking() {
+        ItemStack tool = hold(ToolKind.PICKAXE, GreedRules.ID, 3);
+        PlayerItemDamageEvent event = new PlayerItemDamageEvent(player, tool, 3, 3);
+        server.getPluginManager().callEvent(event);
+        assertEquals(45, event.getDamage());
     }
 }

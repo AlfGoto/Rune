@@ -8,7 +8,7 @@ import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
 
-/** The Greed Rune: when it multiplies the drops of a block, a few gold sparks and a coin chime. Placeholder look. */
+/** The Greed Rune: when it multiplies the drops of a block, a few green sparks and an orb chime. Placeholder look. */
 @AutoService(EffectLook.class)
 public final class GreedLook implements EffectLook {
 
