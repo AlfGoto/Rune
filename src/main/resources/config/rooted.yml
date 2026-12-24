@@ -1,0 +1,9 @@
+runes:
+  # Rooted (Cursed Rune, weapons and tools): standing still, +value % Attack Speed and mining speed.
+  # Moving, both are cut by value x price-ratio % (applied last). Still = no walking for still-seconds.
+  rooted:
+    base: 50
+    per-rank: 50
+    max-rank: 3
+    price-ratio: 0.5
+    still-seconds: 0.5
