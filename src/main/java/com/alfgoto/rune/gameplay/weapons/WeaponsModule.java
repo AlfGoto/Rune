@@ -63,8 +63,7 @@ public final class WeaponsModule implements RuneModule {
         ctx.listen(new WeaponDamageListener(effects, copies, backstabAngle));
         ctx.listen(new InfinityListener(ctx.plugin(), items, effects));
         double spread = ctx.config().runeNumber(Multishot.EFFECT, "spread-degrees").orElse(2.4);
-        double jitter = ctx.config().runeNumber(Multishot.EFFECT, "pitch-jitter-degrees").orElse(0.9);
-        ctx.listen(new MultishotListener(items, effects, volley, spread, jitter));
+        ctx.listen(new MultishotListener(items, effects, volley, spread));
         dagger = new DaggerSpeed(ctx.plugin(), items, ctx.config().tools());
         Heartbeat heartbeat = ctx.get(Heartbeat.class);
         heartbeat.every(PERIOD_TICKS, (player, active) -> dagger.tick(player));

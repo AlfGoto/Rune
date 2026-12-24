@@ -25,6 +25,7 @@ record WandBeams(double range, int extra, double stepDegrees, double maxDegrees)
 
     /** Fires them all, each one for the full {@code damage}. The one where the player looks is first. */
     List<LaserShot.Beam> fire(LaserShot laser, Player player, String look, double damage) {
-        return laser.fireCone(player, look, range, damage, extra, stepDegrees, maxDegrees);
+        double degrees = Math.min(maxDegrees, Multishot.coneDegrees(extra, stepDegrees, 8));
+        return laser.fireCone(player, look, range, damage, extra, degrees);
     }
 }

@@ -216,11 +216,12 @@ public final class AllayMarksmanModule implements RuneModule {
             Vector aim = aim(muzzle.toVector(), centre(target), arrowSpeed);
             double step = config.runeNumber(Multishot.EFFECT, "spread-degrees").orElseThrow();
             List<AbstractArrow> arrows = new ArrayList<>();
-            for (int i = 0; i <= shot.extra(); i++) {
-                // The first goes at the mob, Multishot's extra ones fan out around it, like the player's shot.
-                double yaw = i == 0 ? 0 : Multishot.yawOffset(i - 1, step);
-                Vector turned = aim.clone().rotateAroundY(Math.toRadians(yaw));
-                AbstractArrow arrow = copies.shoot(copy, player, muzzle, turned, shots, arrowSpeed);
+            // The first goes at the mob, Multishot's extra ones make a cone around it, like the player's shot.
+            double degrees = Multishot.coneDegrees(shot.extra(), step, 2);
+            List<Vector> directions = new ArrayList<>(List.of(aim));
+            directions.addAll(Multishot.cone(aim, shot.extra(), degrees, Multishot.randomTurn()));
+            for (Vector direction : directions) {
+                AbstractArrow arrow = copies.shoot(copy, player, muzzle, direction, shots, arrowSpeed);
                 arrow.getPersistentDataContainer().set(arrowKey, PersistentDataType.BYTE, (byte) 1);
                 arrows.add(arrow);
             }
@@ -231,9 +232,12 @@ public final class AllayMarksmanModule implements RuneModule {
         private void beams(Player player, Location muzzle, LivingEntity target, WeaponCopy copy, CopyShotPlan shot) {
             Location from = CopyShotPlan.aimedAt(muzzle, target);
             double step = config.runeNumber(LaserRuneModule.ID, "multishot-spread-degrees").orElseThrow();
-            for (int i = 0; i <= shot.extra(); i++) {
-                double yaw = i == 0 ? 0 : Multishot.yawOffset(i - 1, step);
-                copies.beam(copy, player, from, laser, shot.look(), shot.range(), yaw);
+            copies.beam(copy, player, from, laser, shot.look(), shot.range(), false);
+            double degrees = Multishot.coneDegrees(shot.extra(), step, 2);
+            for (Vector direction :
+                    Multishot.cone(from.getDirection(), shot.extra(), degrees, Multishot.randomTurn())) {
+                Location turned = from.clone().setDirection(direction);
+                copies.beam(copy, player, turned, laser, shot.look(), shot.range(), true);
             }
         }
 
