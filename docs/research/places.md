@@ -2,7 +2,7 @@
 
 Issue #49. Researched 2026-11-11 against Paper API **26.3** javadocs (`jd.papermc.io`) and the Paper server source (`CraftWorld`, `CraftRegionAccessor`). No NMS needed.
 
-This is research, not a decision. Nothing here is built. The "Proposal" parts need Alfred's OK before they go in `design-decisions.md`.
+API facts behind Places and structure loot. What was decided: `design-decisions.md`, "Places" (structures match on their **pieces**) and "Crafting" (structure loot).
 
 ## Answer first
 
@@ -11,14 +11,6 @@ This is research, not a decision. Nothing here is built. The "Proposal" parts ne
 - **Which Structure?** `World#getStructures(chunkX, chunkZ)` returns `GeneratedStructure` objects (type + bounding box + pieces).
 - **Which Structure owns a loot chest?** `LootGenerateEvent#getLootTable().getKey()`. The key names the Structure (`chests/ancient_city`…).
 - **Trial Vaults are different:** they fire `BlockDispenseLootEvent`, not `LootGenerateEvent`.
-
-## Needs per design doc
-
-| Need | Source | Section below |
-|---|---|---|
-| Mining Quest "mine 50 blocks in a Mineshaft" (Place type) | `docs/jobs/mining.md` | Structures |
-| Woodcutting Quest "cut 40 logs in a Dark Forest" (Place type) | `docs/jobs/woodcutting.md` | Biomes |
-| Relics and Blueprints from chests (Ancient City, Trial Chambers, Woodland Mansion, Abandoned Camp) | both Jobs | Loot chests |
 
 ## Biomes
 
@@ -70,7 +62,6 @@ This is research, not a decision. Nothing here is built. The "Proposal" parts ne
 - `GeneratedStructure#getBoundingBox()` is a big box. It includes plain stone around a Mineshaft or a Mansion.
 - `hasStructureAt` and `getPieces()` are tighter.
 - Ancient City and Trial Chambers are big underground boxes. A player digging beside one may be inside the box but not near a piece.
-- **Proposal:** use `hasStructureAt` for "inside". It is both cheaper and tighter. Decide with Alfred if "near" should count.
 
 ### Cost per block break
 
@@ -119,16 +110,3 @@ This is research, not a decision. Nothing here is built. The "Proposal" parts ne
 ### Buried treasure
 
 - `Structure.BURIED_TREASURE` exists. Its chest loot table is **not** in the `LootTables` constants I fetched, so it was **not verified** that it appears there. Needed for the Motherroot Relic. Check `LootTables` and the `LootGenerateEvent` key in the first test server.
-
-## Gaps and risks
-
-- **Minecraft 26.3 Abandoned Camps are new.** Loot table constants exist in Paper 26.3, but I have not seen the table contents.
-- Per-block cost was read from source, not benchmarked.
-- Biome key accessor and `Registry.STRUCTURE.getKey` calls not compiled. The repo has no Paper dependency yet.
-- Folia is not considered (ADR 0001 says Paper).
-
-## Questions for Alfred
-
-1. Does "in a Mineshaft" mean **inside a piece** (`hasStructureAt`) or **inside the whole bounding box**? Proposal: piece.
-2. Should an Abandoned Camp Quest match **any** of the 18 variants? Proposal: yes, with one config group.
-3. OK to key Relic sources on loot table keys in config (`rune.relics.<id>.loot-tables`)? This adds config keys, so it needs your OK before it is built.

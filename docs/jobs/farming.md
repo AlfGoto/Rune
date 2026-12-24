@@ -18,7 +18,7 @@ Terms are defined in `../../CONTEXT.md`. Every number lives in config and will b
 - **Cooking is not part of Farming** (decided 2026-11-29). It has no Job for now.
 - **Wild plants count only when they become harvestable** (berries, nether wart, mushrooms, kelp, sea pickles, torchflower, pitcher plant). Flowers, grass and ferns give 0. Regular vines stay with Woodcutting; cave vines are berries (Farming).
 - **Berry bushes**: a right-click harvest of a fully grown bush (last stage) is one Harvest. The bush then goes back to an early stage and regrows, so each regrow cycle gives one Harvest. A right-click on a young bush gives nothing.
-- Built: a berry Harvest is `PlayerHarvestBlockEvent` (right-click). Sweet berry bush at age 3 = 0.5 XP; age 2 also yields berries in vanilla but gives 0. Cave vines with berries = 0.5. **Breaking** a berry plant gives 0. A Harvest that gives XP clears the tag, so each regrow cycle starts clean. Bone-meal-grown berries are ×0.25. Brown and red mushrooms and sea pickles: a placed one gives 0; one that spread, generated or grew gives 0.5 (XP in `jobs.block-xp`).
+- A berry Harvest is `PlayerHarvestBlockEvent` (right-click). Sweet berry bush at age 3 = 0.5 XP; age 2 also yields berries in vanilla but gives 0. Cave vines with berries = 0.5. **Breaking** a berry plant gives 0. A Harvest that gives XP clears the tag, so each regrow cycle starts clean. Bone-meal-grown berries are ×0.25. Brown and red mushrooms and sea pickles: a placed one gives 0; one that spread, generated or grew gives 0.5 (XP in `jobs.block-xp`).
 - Account Rate: **1.0** (same as Mining; growing takes waiting time).
 - **Hoes also mine** (decided by Alfred, 2026-11-29): a hoe breaks the vanilla hoe blocks (hay bales, dried kelp blocks, leaves, nether and warped wart blocks, shroomlight, sculk, moss, sponge, target blocks) and is the right tool for the slow crops (pumpkin, melon, cocoa, cactus, bamboo). So **speed Traits, Efficiency and Momentum are useful on hoes**. These blocks keep their own Job's XP (leaves, wart blocks, shroomlight → Woodcutting; the rest 0). Only the Harvest gives Farming XP.
 
@@ -83,8 +83,6 @@ OTHER   Gourd Cleaver (R, axe), Everflow Bucket (E, not a tool)
 ```
 Like every craftable Legendary, Horn of Plenty keeps the bonuses of the Traits it consumes, without their drawbacks.
 
-**Removed in 1.1 (D1):** the biome hoes (Jungle, Desert, Nether, Ocean, Mushroom), Demeter's Hoe and the LANDS line. The Places stay.
-
 ### List (names, levels, Traits proposed by Claude, tunable)
 | Lvl | Hoe (EN / FR) | Rarity | Tier | Capacity | Trait |
 |---|---|---|---|---|---|
@@ -99,7 +97,7 @@ Like every craftable Legendary, Horn of Plenty keeps the bonuses of the Traits i
 | Blueprint (chests and Quests) | Horn of Plenty / Corne d'abondance | Legendary | diamond | 18 | Keeps Cornucopia's extra drops + Unbreaking 95% (no slowness); 20% chance to double a harvest; +20% speed on hoe blocks and slow crops |
 
 - Horn of Plenty Blueprint: **the 5 village house chests 1% each, Legendary Farming Quests 3%** (Job Level 20+, `structure-loot`).
-- Horn of Plenty (built; config `traits.horn_of_plenty`: `unbreaking_percent` 95, `double_percent` 20, `speed` 20): keeps Cornucopia's `bountiful_gourds` (same `extra_percent`). `double_harvest` (stacks, above 100 gives several) doubles every drop of a Harvest: a crop at its last stage, or a grown fruit or stack plant the player did not place. Grid (Claude's, tunable): `NBN` / `LHB` / `G  ` (N = netherite block, B = beacon, L = Legendary Core, H = Cornucopia Hoe, G = enchanted golden apple).
+- Horn of Plenty (config `traits.horn_of_plenty`: `unbreaking_percent` 95, `double_percent` 20, `speed` 20): keeps Cornucopia's `bountiful_gourds` (same `extra_percent`). `double_harvest` (stacks, above 100 gives several) doubles every drop of a Harvest: a crop at its last stage, or a grown fruit or stack plant the player did not place. Grid (Claude's, tunable): `NBN` / `LHB` / `G  ` (N = netherite block, B = beacon, L = Legendary Core, H = Cornucopia Hoe, G = enchanted golden apple).
 
 ### Gourd Cleaver (decided by Alfred, 2026-11-29; details proposed by Claude)
 A Rare **axe** of the Farming Job: a Veinminer for pumpkins and melons only.
@@ -118,7 +116,7 @@ A Rare **axe** of the Farming Job: a Veinminer for pumpkins and melons only.
 - Refused: picking up a fish or axolotl into it, and dispensers (they would empty it).
 - Code idea: base material is a water bucket; the empty event is cancelled and the water is placed by hand, so the item never turns into an empty bucket.
 - Indestructible like every Rune item.
-- **Built (issue #400)**: `EverflowBucketModule` + `EverflowBucketListener`. A right-click on a block places a source on the clicked face (waterlogs a waterloggable block, fills a cauldron to full); a right-click in the air places it where you look (reach 5, an interaction distance, not a balancing number, so it stays in code). Before any water is set, a `BlockPlaceEvent` is fired so claim and region plugins can refuse it; if another plugin already refused the block click, nothing happens. Sneaking is needed to place water on a chest, door or other block that opens. "No Nether" is `World.isUltraWarm()`, so it also covers a custom dimension where water boils. Every vanilla bucket event on it is cancelled (empty, fill, fish/axolotl pickup, dispenser). Lava and powder snow cauldrons are left alone. No config number.
+- **How it works (issue #400)**: `EverflowBucketModule` + `EverflowBucketListener`. A right-click on a block places a source on the clicked face (waterlogs a waterloggable block, fills a cauldron to full); a right-click in the air places it where you look (reach 5, an interaction distance, not a balancing number, so it stays in code). Before any water is set, a `BlockPlaceEvent` is fired so claim and region plugins can refuse it; if another plugin already refused the block click, nothing happens. Sneaking is needed to place water on a chest, door or other block that opens. "No Nether" is `World.isUltraWarm()`, so it also covers a custom dimension where water boils. Every vanilla bucket event on it is cancelled (empty, fill, fish/axolotl pickup, dispenser). Lava and powder snow cauldrons are left alone. No config number.
 
 ### Relics
 Only for players at Farming Level 25+. Each also drops, ultra-rarely, from Legendary-tier Farming Quests. Full XP and a Cache roll on every harvested block; sneaking harvests one block.
@@ -128,14 +126,14 @@ Only for players at Farming Level 25+. Each also drops, ultra-rarely, from Legen
 | Harvest Moon / Lune des moissons | Right-click: harvests every mature crop in radius 12 and replants it, drops go to the inventory; cooldown 30 s | Village chests (any village) |
 | Verdant Heart / Cœur verdoyant | While held, every 10 s all crops within radius 5 grow +1 stage (×0.25 XP); no cooldown | Jungle temple chests: 2% per chest, Farming 25+ (`structure-loot` in `config.yml`) |
 
-**Harvest Moon built (issue #401)**: `content.items.HarvestMoonModule` + `HarvestMoonListener`, config `traits.harvest_moon` (radius 12, cooldown 30 s, height 3 up/down, max 1500 blocks, magnet radius 4). Trait bindings: `harvest_moon` (value = radius), `harvest_moon_cooldown` (value = seconds; Eden reuses both), built-in `replant` (one seed each from the inventory) and `magnet`. It uses the Harvest Wave scan and `AreaHarvest`. A click with nothing to harvest costs no cooldown; sneaking = plain hoe. Village chests: all 16 village tables, **1% each** (Claude's call, tunable), Farming 25+, `structure-loot` in `config.yml`. Also a Legendary Farming Quest reward (1%, #410).
+**Harvest Moon (issue #401)**: `content.items.HarvestMoonModule` + `HarvestMoonListener`, config `traits.harvest_moon` (radius 12, cooldown 30 s, height 3 up/down, max 1500 blocks, magnet radius 4). Trait bindings: `harvest_moon` (value = radius), `harvest_moon_cooldown` (value = seconds; Eden reuses both), built-in `replant` (one seed each from the inventory) and `magnet`. It uses the Harvest Wave scan and `AreaHarvest`. A click with nothing to harvest costs no cooldown; sneaking = plain hoe. Village chests: all 16 village tables, **1% each** (Claude's call, tunable), Farming 25+, `structure-loot` in `config.yml`. Also a Legendary Farming Quest reward (1%, #410).
 
 ### Fused Relic
 | Fused Relic (EN / FR) | Made from | Trait |
 |---|---|---|
 | Eden / Éden | Harvest Moon + Verdant Heart + extreme materials (no Blueprint) | Harvest Moon with radius 16 and cooldown 15 s + Verdant Heart's aura at radius 8 |
 
-**Eden built (issue #403)**: `content.items.EdenModule`, config `traits.eden` (radius 16, cooldown 15 s, aura radius 8). No code of its own: it declares the Harvest Moon bindings (`harvest_moon`, `harvest_moon_cooldown`, `replant`, `magnet`) and the Verdant Heart `verdant_aura` binding, and both Relics' listeners read them (height, max blocks and aura interval come from `traits.harvest_moon` / `traits.verdant_heart`). Recipe at Farming 25 (the Relic level), grid `NMN` / `CHC` / `BVB` (M Harvest Moon, V Verdant Heart, C Legendary Core, N netherite block, B beacon, H heavy core). Both Relics are consumed (Upgrade). The 3×3 grid has 9 cells, so **2 of the 4 netherite blocks and the enchanted golden apple are left out** (same trim as the Worldheart; decided, tunable).
+**Eden (issue #403)**: `content.items.EdenModule`, config `traits.eden` (radius 16, cooldown 15 s, aura radius 8). No code of its own: it declares the Harvest Moon bindings (`harvest_moon`, `harvest_moon_cooldown`, `replant`, `magnet`) and the Verdant Heart `verdant_aura` binding, and both Relics' listeners read them (height, max blocks and aura interval come from `traits.harvest_moon` / `traits.verdant_heart`). Recipe at Farming 25 (the Relic level), grid `NMN` / `CHC` / `BVB` (M Harvest Moon, V Verdant Heart, C Legendary Core, N netherite block, B beacon, H heavy core). Both Relics are consumed (Upgrade). The 3×3 grid has 9 cells, so **2 of the 4 netherite blocks and the enchanted golden apple are left out** (same trim as the Worldheart; decided, tunable).
 
 ### Hoe recipes
 Components are shared with every Job (see `mining.md`). **No custom Find items: recipes use crops in compact form** (hay bales, melon blocks, pumpkins, dried kelp blocks, nether wart blocks), plus rare vanilla items. A crafting grid holds one item per cell, so "bulk" crops means these compact blocks (proposed by Claude, accepted 2026-11-29).
@@ -163,7 +161,7 @@ Generic Runes that already fit tools get the hoe as a new Fit: Efficiency, Unbre
 | Sweep / Fauchage | Epic | 4 | Also harvests mature crops around: 2×2, 3×3, 4×4, 5×5 (a 2×2 or 4×4 is anchored on the broken block and extends toward the direction you face) | hoe |
 | Bloom / Floraison *(Active)* | Epic | 3 | Every crop within radius 3 / 5 / 7 grows +1 stage (×0.25 XP); cooldown 60 / 45 / 30 s (config `runes.bloom`; a click with nothing to grow costs no cooldown). Also grows cane, cactus and nether wart, one block at a time | hoe |
 | Harvest Wave / Vague de moisson *(Active)* | Legendary | 3 | Harvests every mature crop in radius 5 / 7 / 9; cooldown 25 s → 12.5 s | hoe |
-| Plow / Labour *(Active, D26 built)* | Uncommon | 4 | Right-click tills every dirt, grass, path and coarse dirt block (air above) in a flat square around the targeted block, **same height only**: 3×3 / 5×5 / 7×7 / 9×9. Fixed cooldown 3 s (config `runes.plow`). Sneaking = vanilla hoe. | hoe |
+| Plow / Labour *(Active, D26)* | Uncommon | 4 | Right-click tills every dirt, grass, path and coarse dirt block (air above) in a flat square around the targeted block, **same height only**: 3×3 / 5×5 / 7×7 / 9×9. Fixed cooldown 3 s (config `runes.plow`). Sneaking = vanilla hoe. | hoe |
 
 **Plow built** (`content.runes.PlowModule`, test `PlowTest`): the target is the block under the crosshair (reach 6). Nothing tillable = no fire, no cooldown. Tilling is not a break or a place, so nothing is tagged `placed`. Coarse dirt becomes dirt, like a hoe. No durability cost (decided small). Look: dirt burst on each tilled block (max 40) + hoe sound (`EffectPresets`, `plow`). Logo: `tools/texture-gen/v3/runes.py`.
 
@@ -180,9 +178,6 @@ Generic Runes that already fit tools get the hoe as a new Fit: Efficiency, Unbre
 
 Sweep and Harvest Wave combo with Replant. Harvest Wave is stronger than Sweep and reloads faster than Bloom.
 
-## Farming armor: removed in 1.1 (D6)
-The 20 pieces (Gardener's, Orchardist's, Agronomist's, Verdant, and the 4 Legendary pieces with their Blueprints) and **Bounty** (charges, Scale, action-bar feedback) are deleted. New armor comes as the rarity lines of D7 and D8 (`docs/history/rework-1.1.md`).
-
 ## Farming Quests (decided in #409)
 Quest Types at launch (the Tier multiplies the objective); all count only harvests that gave full XP (bone-meal ones never count):
 
@@ -197,13 +192,13 @@ Golden carrot crops (ADR 0006) are vanilla carrot blocks, so they count for "Har
 
 Later: Challenge Quests.
 
-**Quest rewards built (#410):** a Legendary-tier Farming Quest rolls `rune:quests/farming` in `structure-loot` (Farming 25+, Claude's call, tunable): Harvest Moon 1%, Verdant Heart 1%. Same rules as the other Jobs.
+**Quest rewards (#410):** a Legendary-tier Farming Quest rolls `rune:quests/farming` in `structure-loot` (Farming 25+, Claude's call, tunable): Harvest Moon 1%, Verdant Heart 1%. Same rules as the other Jobs.
 
 ## Places added
-Mushroom Fields (`mushroom_fields`): **built** (#385); its Affinity Rune and the Mushroom Hoe were removed in 1.1 (D1, D3), the Place stays. Jungle, Desert + Badlands, Nether and Ocean already exist or come with their Jobs.
+Mushroom Fields (`mushroom_fields`) (#385). Jungle, Desert + Badlands, Nether and Ocean already exist or come with their Jobs.
 
 ## Textures needed (art direction: `../art-direction.md`)
-Textures are never drawn by hand: each item below is a line in `tools/texture-gen/v3/` plus a re-export. The agent prompt is `../prompts/farming-textures.md`. Strict 16×16, vanilla 26.x hoe template (T-shaped head on the 45° diagonal handle), 1 px dark outline, 3–4 shade ramps, fanciness ladder by Rarity. New palettes to add to `palettes.py`: hay/wheat gold, carrot orange, potato tan, beetroot red, pumpkin orange, melon green + red, berry red, glow-berry yellow, cocoa brown, cane green, cactus green, bamboo green, kelp dark green, nether wart red, mushroom red/brown.
+Textures are never drawn by hand: each item below is a line in `tools/texture-gen/v3/` plus a re-export. Strict 16×16, vanilla 26.x hoe template (T-shaped head on the 45° diagonal handle), 1 px dark outline, 3–4 shade ramps, fanciness ladder by Rarity. New palettes to add to `palettes.py`: hay/wheat gold, carrot orange, potato tan, beetroot red, pumpkin orange, melon green + red, berry red, glow-berry yellow, cocoa brown, cane green, cactus green, bamboo green, kelp dark green, nether wart red, mushroom red/brown.
 
 ### Rune Tools (25 files, `minecraft:item/handheld`)
 | File | Look |
@@ -225,8 +220,6 @@ Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json`. Th
 ### Everflow Bucket (1 file, `minecraft:item/generated`)
 - `everflow_bucket.png`: the vanilla water bucket shape with a pale blue-ice rim, a bright water surface and a small glint; Epic fanciness (extra highlight pixels, no gold).
 
-### Rune Armor: removed in 1.1 (D6)
-
 ### Runes (new layers, `tools/texture-gen/v3/runes.py`)
 - Logos (8×8 symbol): **Sweep** (a curved blade with a wide arc), **Bloom** (a sprout in a glowing ring), **Harvest Wave** (a wheat ear with wave lines). Replant already has its sapling logo.
 - Rank numerals: nothing new. Max Ranks to bake in `RUNES`: Sweep IV, Bloom III, Harvest Wave III.
@@ -239,7 +232,7 @@ Item definitions go in `src/main/resources/pack/assets/rune/items/<id>.json`. Th
 
 ## Decided for Alfred (2026-11-29, Claude's calls, tunable)
 - **Speed**: kept on hoes (they mine hoe blocks and slow crops).
-- **Replant**: the existing Rune gets the `HOE` Fit (no separate Rune). Built: a mature wheat, carrot, potato, beetroot, nether wart or cocoa broken with a Replant hoe is set back at age 0 one tick later, only where it can stand. It uses one seed from the player's inventory (wheat seeds, carrot, potato, beetroot seeds, nether wart, cocoa beans); with none, nothing is replanted (Alfred's call, 2026-12-06). Creative pays nothing. Cane, cactus, bamboo, kelp and stems keep their base, so nothing to replant.
+- **Replant**: the existing Rune gets the `HOE` Fit (no separate Rune). A mature wheat, carrot, potato, beetroot, nether wart or cocoa broken with a Replant hoe is set back at age 0 one tick later, only where it can stand. It uses one seed from the player's inventory (wheat seeds, carrot, potato, beetroot seeds, nether wart, cocoa beans); with none, nothing is replanted (Alfred's call, 2026-12-06). Creative pays nothing. Cane, cactus, bamboo, kelp and stems keep their base, so nothing to replant.
 - **Mastery** 2,000 crops per +1 Capacity (500 gourds on the Cleaver), and the compact-crop recipes are accepted.
 - **XP values** follow the growth-time table above; berries give one Harvest per regrow.
 - **Bloom limits** (2026-12-06): scan height ±2 blocks (`runes.bloom.height`), cap of 400 crops per click (`runes.bloom.max-blocks`), sugar cane and cactus grow up to 3 tall (`runes.bloom.max-height`). The golden carrot is skipped (it cannot be boosted).
@@ -253,7 +246,7 @@ A slow Custom crop that rewards big fields: Bloom-style speed effects make small
 - Numbers in `custom-blocks.golden_carrot` (config).
 - Replant never replants a golden carrot (decided, Claude, small): it would come back as a plain carrot and lose its tag.
 
-## Finds: golden seeds (1.1, D12 *(built)*)
+## Finds: golden seeds (1.1, D12)
 Six rare **Finds** roll on a **mature Harvest**. They are crafting ingredients only: **they can never be planted** (the item is a Paper base, not a seed).
 
 | Find (EN / FR) | Crop block | Chance (`finds.<id>.chance`) |
@@ -270,10 +263,3 @@ Six rare **Finds** roll on a **mature Harvest**. They are crafting ingredients o
 - Texture: gold tint of each vanilla seed (`tools/texture-gen/v3/finds.py`, `golden()`).
 - Chances were picked by Claude (small decision, tunable). The pitcher plant is two blocks tall: A normal break gives one roll. An area effect can roll both halves, so the real chance can reach double.
 - Crafting uses (D15): the Cornucopia Hoe (melon block → Golden Melon Seeds, pumpkin → Golden Pumpkin Seeds) and the Scythe (diamond block → Golden Wheat Seeds). Horn of Plenty and the other hoes are unchanged (no equal-or-less-rare ingredient fits). Beetroot, Torchflower and Pitcher seeds are for armor.
-
-## Still to do
-- Check the estimated XP values in game when the config table is built.
-
-## Specialist: <crop>
-- **Removed in 1.1 (D4).** The 12 crop Runes, their config (`runes.specialist_crop`) and textures are gone.
-- The hoe Affinity drop (`HoeAffinityListener`) and the berry drop (`FarmingRunesModule`) were removed in 1.1 (D3).
