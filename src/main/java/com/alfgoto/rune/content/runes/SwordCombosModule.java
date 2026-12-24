@@ -41,9 +41,9 @@ public final class SwordCombosModule implements RuneModule {
         SwordBudget budget = ctx.provide(
                 SwordBudget.class,
                 new SwordBudget(new SwordBudget.Limits(
-                        (int) config.runeNumber(ID, "max-swords-per-orbit").orElse(8),
-                        (int) config.runeNumber(ID, "max-swords-per-player").orElse(24),
-                        (int) config.runeNumber(ID, "max-swords-in-air").orElse(64))));
+                        (int) config.runeNumber(ID, "max-swords-per-orbit").getAsDouble(),
+                        (int) config.runeNumber(ID, "max-swords-per-player").getAsDouble(),
+                        (int) config.runeNumber(ID, "max-swords-in-air").getAsDouble())));
         ctx.provide(
                 ThrownSwordHooks.class, new Thrown(ctx.get(WeaponCopies.class), ctx.get(BladeOrbits.class), budget));
     }

@@ -34,7 +34,7 @@ Only orbits around thrown or parked swords count. Blade Orbit on the player is n
 
 ## Decisions taken while building
 
-- Test item `test_sword_combo`: 4 slots, Capacity 19 (Veinstrike 8 + Boomerang 5 + Blade Orbit rank 2 3 + Multishot 3).
+- Test item `test_sword_combo`: 4 slots, Capacity 19 (Veinstrike 8 + Boomerang 5 + Blade Orbit rank 2 (3) + Multishot 3).
 
 - The orbit uses the shared `BladeOrbits` engine, one key per thrown flight (`BladeOrbits.key(flight, "thrown")`) and one per parked sword.
 - No new text and no new look: the existing orbit and Veinstrike looks are used. So no new lang file.
