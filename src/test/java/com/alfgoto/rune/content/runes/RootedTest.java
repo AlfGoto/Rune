@@ -132,6 +132,43 @@ class RootedTest {
     }
 
     @Test
+    void aWeaponGetsNoMiningSpeed() {
+        Block stone = world.getBlockAt(1, 65, 0);
+        stone.setType(Material.STONE);
+        for (String weapon : List.of("test_sword", "test_bow", "starfall_wand")) {
+            hold(weapon, 3);
+            stand();
+            assertEquals(1, miningSpeed(stone), 1e-9, weapon);
+            walk();
+            assertEquals(1, miningSpeed(stone), 1e-9, weapon);
+        }
+    }
+
+    @Test
+    void aShovelAndAHoeGetNoAttackSpeed() {
+        for (String tool : List.of("flint_spade", "flint_hoe")) {
+            hold(tool, 3);
+            stand();
+            assertEquals(1, AttackSpeed.multiplier(sources()), 1e-9, tool);
+            walk();
+            assertEquals(1, AttackSpeed.multiplier(sources()), 1e-9, tool);
+        }
+    }
+
+    @Test
+    void anAxeGetsBoth() {
+        Block stone = world.getBlockAt(1, 65, 0);
+        stone.setType(Material.STONE);
+        hold("test_axe", 3);
+        stand();
+        assertEquals(2.5, AttackSpeed.multiplier(sources()), 1e-9);
+        assertEquals(2.5, miningSpeed(stone), 1e-9);
+        walk();
+        assertEquals(0.25, AttackSpeed.multiplier(sources()), 1e-9);
+        assertEquals(0.25, miningSpeed(stone), 1e-9);
+    }
+
+    @Test
     void theCurseIsAppliedAfterEveryBonus() {
         List<Stacking.Source> sources = List.of(
                 new Stacking.Source(AttackSpeed.EFFECT, 100),

@@ -62,8 +62,8 @@ public final class ActiveEffects implements Listener {
     /** More sources for an item, from what the player does right now (a Rune that is on while they stand still). */
     @FunctionalInterface
     public interface LiveSources {
-        /** The sources to add to {@code installed}, the sources of one item. */
-        List<Stacking.Source> of(Player player, List<Stacking.Source> installed);
+        /** The sources to add to {@code installed}, the sources of {@code item}. */
+        List<Stacking.Source> of(Player player, ItemStack item, List<Stacking.Source> installed);
     }
 
     private final List<LiveSources> live = new CopyOnWriteArrayList<>();
@@ -188,7 +188,7 @@ public final class ActiveEffects implements Listener {
         List<Stacking.Source> installed = installedOf(player, cached, stack);
         List<Stacking.Source> sources = new ArrayList<>(installed);
         for (LiveSources more : live) {
-            sources.addAll(more.of(player, installed));
+            sources.addAll(more.of(player, stack, installed));
         }
         return sources;
     }

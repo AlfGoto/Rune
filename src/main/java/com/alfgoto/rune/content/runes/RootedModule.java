@@ -5,6 +5,10 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.items.ItemRegistry;
+import com.alfgoto.rune.gameplay.items.ItemsModule;
+import com.alfgoto.rune.gameplay.items.ToolKind;
+import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.Fit;
@@ -18,15 +22,18 @@ import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
 import com.alfgoto.rune.gameplay.weapons.WeaponsModule;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.inventory.ItemStack;
 
 /**
- * Rooted, a Cursed Rune for weapons and tools (docs/cursed-runes.md): standing still, more Attack Speed and mining
- * speed; moving, a curse that takes a part of both.
+ * Rooted, a Cursed Rune for weapons and tools (docs/cursed-runes.md): standing still, more Attack Speed (weapons) or
+ * mining speed (tools); moving, a curse that takes a part of it. An axe is both.
  */
 @AutoService(RuneModule.class)
 public final class RootedModule implements RuneModule, Listener {
@@ -40,9 +47,12 @@ public final class RootedModule implements RuneModule, Listener {
 
     private Stillness stillness;
 
+    private ItemRegistry items;
+
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
         return Set.of(
+                ItemsModule.class,
                 RunesModule.class,
                 EffectsModule.class,
                 ActiveEffectsModule.class,
@@ -65,21 +75,35 @@ public final class RootedModule implements RuneModule, Listener {
                 .describe("price", rank -> priceRatio * (base + (rank - 1) * perRank))
                 .register();
 
+        items = ctx.get(ItemRegistry.class);
         ActiveEffects active = ctx.get(ActiveEffects.class);
-        active.addLive((player, installed) -> {
+        active.addLive((player, item, installed) -> {
             double power = Stacking.total(ID, installed);
             if (power <= 0) {
                 return List.of();
             }
+            Optional<ToolKind> kind = kind(item);
+            boolean hits = kind.filter(RootedModule::boostsAttacks).isPresent();
             if (stillness.isStill(player)) {
-                return List.of(new Stacking.Source(AttackSpeed.EFFECT, power));
+                return hits ? List.of(new Stacking.Source(AttackSpeed.EFFECT, power)) : List.of();
             }
             double price = power * priceRatio;
-            return List.of(
-                    new Stacking.Source(AttackSpeed.CURSE, price), new Stacking.Source(SpeedBonuses.CURSE, price));
+            List<Stacking.Source> curses = new ArrayList<>();
+            if (hits) {
+                curses.add(new Stacking.Source(AttackSpeed.CURSE, price));
+            }
+            if (kind.filter(RootedModule::boostsMining).isPresent()) {
+                curses.add(new Stacking.Source(SpeedBonuses.CURSE, price));
+            }
+            return curses;
         });
         SpeedBonuses speed = ctx.get(SpeedBonuses.class);
-        speed.registerByValue(ID, (player, block, value) -> stillness.isStill(player) ? value : 0);
+        speed.registerByValue(ID, (player, block, value) -> stillness.isStill(player)
+                        && kind(player.getInventory().getItemInMainHand())
+                                .filter(RootedModule::boostsMining)
+                                .isPresent()
+                ? value
+                : 0);
 
         Heartbeat heartbeat = ctx.get(Heartbeat.class);
         heartbeat.every(SAMPLE_TICKS, (player, effects) -> {
@@ -93,6 +117,19 @@ public final class RootedModule implements RuneModule, Listener {
             }
         });
         ctx.listen(this);
+    }
+
+    private Optional<ToolKind> kind(ItemStack item) {
+        return items.of(item).flatMap(items::toolStats).map(ToolStats::kind);
+    }
+
+    /** A weapon, or an axe: a shovel and a hoe hit too, but they are tools. */
+    private static boolean boostsAttacks(ToolKind kind) {
+        return kind.isWeapon() || kind == ToolKind.AXE;
+    }
+
+    private static boolean boostsMining(ToolKind kind) {
+        return !kind.isWeapon();
     }
 
     @EventHandler
