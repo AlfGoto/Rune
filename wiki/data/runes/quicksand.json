@@ -1,0 +1,47 @@
+{
+  "fits": [
+    "shovel"
+  ],
+  "id": "quicksand",
+  "jobs": [
+    "excavation"
+  ],
+  "kind": "active",
+  "maxRank": 4,
+  "name": "Quicksand",
+  "ranks": [
+    {
+      "capacityCost": 5,
+      "cooldownSeconds": 30,
+      "description": "Swallows mobs for 4 s, radius 3",
+      "rank": 1,
+      "value": 3
+    },
+    {
+      "capacityCost": 6,
+      "cooldownSeconds": 30,
+      "description": "Swallows mobs for 6 s, radius 4",
+      "rank": 2,
+      "value": 4
+    },
+    {
+      "capacityCost": 7,
+      "cooldownSeconds": 30,
+      "description": "Swallows mobs for 8 s, radius 5",
+      "rank": 3,
+      "value": 5
+    },
+    {
+      "capacityCost": 8,
+      "cooldownSeconds": 30,
+      "description": "Swallows mobs for 10 s, radius 6",
+      "rank": 4,
+      "value": 6
+    }
+  ],
+  "rarity": "epic",
+  "sources": {
+    "cacheJob": "excavation",
+    "cacheRarity": "epic"
+  }
+}
