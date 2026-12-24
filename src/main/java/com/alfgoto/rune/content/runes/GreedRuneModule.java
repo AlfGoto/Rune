@@ -80,6 +80,7 @@ public final class GreedRuneModule implements RuneModule {
                 config.runeNumber(ID, "drops").orElse(1),
                 config.runeNumber(ID, "drops-per-rank").orElse(0),
                 config.runeNumber(ID, "wear").orElse(1),
-                config.runeNumber(ID, "wear-per-rank").orElse(0));
+                config.runeNumber(ID, "wear-per-rank").orElse(0),
+                config.runeNumber(ID, "catches-per-rank").orElse(1));
     }
 }

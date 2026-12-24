@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 /** The numbers of Greed: no server needed. */
 class GreedRulesTest {
 
-    private final GreedRules rules = new GreedRules(2, 1, 5, 5);
+    private final GreedRules rules = new GreedRules(2, 1, 5, 5, 1);
 
     @Test
     void dropsAreX2X3X4ByRank() {

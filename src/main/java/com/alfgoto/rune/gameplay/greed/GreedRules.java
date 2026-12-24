@@ -4,7 +4,7 @@ package com.alfgoto.rune.gameplay.greed;
  * The numbers of the Greed Rune (Cursed): drops x2 / x3 / x4, wear x5 / x10 / x15 by Rank. No Bukkit in it, so it is
  * tested alone. The values come from "runes.greed" in the config.
  */
-public record GreedRules(double drops, double dropsPerRank, double wear, double wearPerRank) {
+public record GreedRules(double drops, double dropsPerRank, double wear, double wearPerRank, double catchesPerRank) {
 
     /** Effect id of Greed: its value is the Rank. */
     public static final String ID = "greed";
@@ -19,9 +19,9 @@ public record GreedRules(double drops, double dropsPerRank, double wear, double 
         return rank <= 0 ? 1 : Math.max(1, (int) Math.round(wear + (rank - 1) * wearPerRank));
     }
 
-    /** Catches of one reel-in after the first one: x2 is 1 more, x3 is 2 more. */
+    /** Catches of one reel-in after the first one: "catches-per-rank" for each Rank (1 = Rank 3 gives 3 more). */
     public int extraCatches(int rank) {
-        return dropFactor(rank) - 1;
+        return rank <= 0 ? 0 : Math.max(0, (int) Math.round(rank * catchesPerRank));
     }
 
     /** The stack amount after Greed. */

@@ -7,3 +7,5 @@ runes:
     drops-per-rank: 1
     wear: 5
     wear-per-rank: 5
+    # Sure extra catches of a rod, for each Rank.
+    catches-per-rank: 1

@@ -107,8 +107,8 @@ public final class FishingLoot {
     }
 
     /**
-     * How many catches one reel-in adds to the first one, 0 to 2. The chances add up, and each full 100% is a sure
-     * extra catch ({@link Stacking#rolls}). Each extra catch is one more {@link #roll}.
+     * How many catches one reel-in adds to the first one. The chances add up, and each full 100% is a sure
+     * extra catch ({@link Stacking#rolls}), up to 2. Sure extra catches ({@link #addSureExtraCatches}) come on top. Each extra catch is one more {@link #roll}.
      */
     public int extraCatches(Player player, RandomGenerator random) {
         double percent = extraCatchChances.stream()
