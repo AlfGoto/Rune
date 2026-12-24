@@ -2,6 +2,7 @@ package com.alfgoto.rune.gameplay.altar;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
@@ -12,9 +13,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
+import org.bukkit.Difficulty;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.World;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
@@ -211,6 +216,27 @@ class CursedAltarTest {
         assertTrue(altars.in(world).isEmpty());
         assertTrue(rewarded.isEmpty());
         assertTrue(wave.stream().noneMatch(Entity::isValid), "its mobs go with it");
+    }
+
+    @Test
+    void breaksOnPeaceful() {
+        CursedAltar altar = altar();
+        world.setDifficulty(Difficulty.PEACEFUL);
+        altars.pay(altar, player);
+        assertTrue(altars.in(world).isEmpty());
+        assertTrue(rewarded.isEmpty());
+    }
+
+    @Test
+    void itsMobsGetTheDangerLevelBoostAndTheirOwn() {
+        CursedAltar altar = altar();
+        altars.pay(altar, player);
+        for (Mob mob : mobs(altar)) {
+            AttributeInstance health = mob.getAttribute(Attribute.MAX_HEALTH);
+            assertNotNull(health.getModifier(new NamespacedKey("rune", "danger_boost")), "from the Danger Level");
+            assertNotNull(health.getModifier(new NamespacedKey("rune", "cursed_altar")), "the altar's own");
+            assertEquals(health.getValue(), mob.getHealth(), 1e-6, "spawns at full health");
+        }
     }
 
     @Test

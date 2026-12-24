@@ -16,6 +16,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
+import org.bukkit.Difficulty;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -364,6 +365,9 @@ final class CursedAltars {
 
     private boolean spawn(CursedAltar altar, EntityType type) {
         Location at = around(altar);
+        if (at.getWorld().getDifficulty() == Difficulty.PEACEFUL) {
+            return false; // The server removes hostile mobs: they would come back forever.
+        }
         // randomizeData false: no jockey or chicken mount, which would be left behind.
         Entity spawned = at.getWorld().spawn(at, type.getEntityClass(), false, this::prepare);
         if (!(spawned instanceof Mob mob) || !mob.isValid()) {
