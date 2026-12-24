@@ -9,6 +9,7 @@ import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.visuals.menu.Menu;
 import com.alfgoto.rune.visuals.menu.MenuStrings;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
@@ -58,6 +59,11 @@ final class RunesMenu extends LoadoutMenu {
     @Override
     protected LoadoutRemoval uninstallRune(int slot) {
         return loadout.tryUninstall(id, slot);
+    }
+
+    @Override
+    protected Optional<Component> refusal(int slot) {
+        return loadout.refusal(id, slot);
     }
 
     @Override

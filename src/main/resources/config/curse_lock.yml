@@ -1,0 +1,3 @@
+curse-lock:
+  # How long an installed Cursed Rune can't be removed, in ticks (one and a half Minecraft days, 30 minutes)
+  ticks: 36000

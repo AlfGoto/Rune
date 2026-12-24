@@ -92,6 +92,11 @@ final class GearMenu extends LoadoutMenu {
     }
 
     @Override
+    protected Optional<Component> refusal(int slot) {
+        return loadout.refusal(gear(), slot);
+    }
+
+    @Override
     protected boolean fits(Rune rune) {
         return loadout.fits(gear(), rune);
     }
