@@ -57,7 +57,10 @@ public final class PlayerDamage implements Listener {
         if (damager instanceof Player direct) {
             // Melee and weapon copy hits are a player attack; lasers and arrow strikes are an arrow's damage.
             DamageType type = event.getDamageSource().getDamageType();
-            if (type == DamageType.PLAYER_ATTACK || type == DamageType.ARROW || type == DamageType.MACE_SMASH) {
+            if (type == DamageType.PLAYER_ATTACK
+                    || type == DamageType.ARROW
+                    || type == DamageType.MACE_SMASH
+                    || type == DamageType.SPEAR) {
                 player = direct;
             }
         } else if ((damager instanceof AbstractArrow || damager instanceof Firework)
