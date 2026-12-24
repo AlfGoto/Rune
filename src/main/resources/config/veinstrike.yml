@@ -1,0 +1,15 @@
+runes:
+  # Veinstrike (sword-like, Legendary, docs/jobs/combat-archery/veinstrike.md): a hit runs through a pack.
+  veinstrike:
+    # The most mobs hit, the first included: base x ratio each Rank (4 / 8 / 16).
+    base: 4
+    ratio: 2
+    max-rank: 3
+    # Two mobs of the same type are linked within this many blocks.
+    link-range: 3
+    # The attack bar (0 to 1) a swing needs to start it.
+    full-swing: 0.9
+    # The server-wide limit of linked hits in one tick. The next ones wait.
+    max-hits-per-tick: 24
+    # A linked hit that waited this many ticks too long is dropped.
+    max-wait-ticks: 20
