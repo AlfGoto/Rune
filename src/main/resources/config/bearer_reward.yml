@@ -1,0 +1,4 @@
+# Rune Bearers, Reward (docs/rune-bearers/reward.md).
+bearer-reward:
+  # A player who hurt the Bearer in the last this many seconds gets their own copy of its Rune.
+  window-seconds: 60
