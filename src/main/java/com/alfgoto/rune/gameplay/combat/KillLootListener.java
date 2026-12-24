@@ -58,7 +58,7 @@ final class KillLootListener implements Listener {
     public void onDeath(EntityDeathEvent event) {
         LivingEntity mob = event.getEntity();
         Player killer = mob.getKiller();
-        if (killer == null || !(mob instanceof Mob) || IgnoredMobs.isIgnored(mob)) {
+        if (killer == null || !(mob instanceof Mob) || IgnoredMobs.isIgnored(mob) || RewardlessMobs.isRewardless(mob)) {
             return;
         }
         weapons.of(mob, killer).ifPresent(kill -> {
