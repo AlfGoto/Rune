@@ -67,19 +67,33 @@ public final class ActiveRunes implements Listener {
     }
 
     /** One Rune: a cooldown skips only this one (action bar), the others of the tool still fire. */
-    @SuppressWarnings("unchecked")
     private void use(RuneClickEvent event, Rune rune, int rank) {
         double left = secondsLeft(event.player().getUniqueId(), rune);
         if (left > 0) {
             listeners.forEach(l -> l.onCooldown(event.player(), rune, left));
             return;
         }
-        // An Active Rune always has a click Effect: Rune checks it when it is built.
-        EffectBinding<RuneClickEvent> binding = (EffectBinding<RuneClickEvent>) rune.effect();
-        if (!binding.run(event, rank)) {
+        if (!run(event, rune, rank)) {
             return;
         }
+        listeners.forEach(l -> l.onFired(event, rune, rank));
         double seconds = cooldowns.start(event.player(), rune.id(), rune.cooldownSeconds(rank));
         listeners.forEach(l -> l.onUsed(event.player(), rune, seconds));
+    }
+
+    /**
+     * Runs {@code rune} once more for free (the Echo Rune): no cooldown is read or started and no listener hears
+     * it, so it can never echo itself. A Broken tool does nothing.
+     *
+     * @return true if the Effect ran
+     */
+    public boolean fireFree(RuneClickEvent event, Rune rune, int rank) {
+        return !broken.test(event.item()) && run(event, rune, rank);
+    }
+
+    /** An Active Rune always has a click Effect: Rune checks it when it is built. */
+    @SuppressWarnings("unchecked")
+    private boolean run(RuneClickEvent event, Rune rune, int rank) {
+        return ((EffectBinding<RuneClickEvent>) rune.effect()).run(event, rank);
     }
 }

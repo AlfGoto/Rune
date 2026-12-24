@@ -1,0 +1,8 @@
+runes:
+  # Echo (player, Legendary, no Rank, docs/player-runes/echo.md): every Active Rune fires a second time, for free.
+  echo:
+    base: 1
+    per-rank: 0
+    max-rank: 1
+    # Seconds between the first use (or its end, for a Rune that lasts) and the echo.
+    delay-seconds: 1

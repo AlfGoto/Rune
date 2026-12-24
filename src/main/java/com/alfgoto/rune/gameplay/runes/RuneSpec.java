@@ -16,7 +16,9 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.Set;
+import java.util.UUID;
 import java.util.function.IntToDoubleFunction;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 import org.bukkit.Material;
 import org.jspecify.annotations.Nullable;
@@ -55,6 +57,8 @@ public final class RuneSpec {
     private @Nullable RankValues fixedCooldown;
     private boolean hidesTool;
     private boolean ownButton;
+    private boolean noEcho;
+    private @Nullable Predicate<UUID> running;
 
     private RuneSpec(RuneContext ctx, String id) {
         this.ctx = Objects.requireNonNull(ctx, "ctx");
@@ -173,6 +177,24 @@ public final class RuneSpec {
     }
 
     /**
+     * The Echo Rune never fires this Active Rune a second time. For a Rune whose second use turns it off (Turret,
+     * Worm Form, Flying Sword).
+     */
+    public RuneSpec noEcho() {
+        this.noEcho = true;
+        return this;
+    }
+
+    /**
+     * For an Active Rune that lasts a while: true while its last use still runs for the player. The Echo Rune waits
+     * for the end before it fires again.
+     */
+    public RuneSpec runningWhile(Predicate<UUID> running) {
+        this.running = Objects.requireNonNull(running, "running");
+        return this;
+    }
+
+    /**
      * While this Rune is active for the player, the tool in their hand is invisible (hand and hotbar). The Rune's
      * module tells {@link ToolHider#activeWhen} when it is active. No other hiding code is needed.
      */
@@ -275,6 +297,12 @@ public final class RuneSpec {
         }
         if (ownButton) {
             rune.ownButton();
+        }
+        if (noEcho) {
+            rune.noEcho();
+        }
+        if (running != null) {
+            rune.runningWhile(running);
         }
         ctx.get(RuneRegistry.class).register(rune);
         return Optional.of(rune);

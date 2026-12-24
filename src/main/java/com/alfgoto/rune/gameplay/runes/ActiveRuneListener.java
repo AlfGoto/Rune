@@ -1,9 +1,13 @@
 package com.alfgoto.rune.gameplay.runes;
 
+import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import org.bukkit.entity.Player;
 
 /** Hears what happens to Active Runes, to show it to the player. Registered with {@link ActiveRunes#addListener}. */
 public interface ActiveRuneListener {
+
+    /** The Rune ran for {@code click}, at {@code rank}. Called before {@link #onUsed}. */
+    default void onFired(RuneClickEvent click, Rune rune, int rank) {}
 
     /** The Rune ran and is now on cooldown for {@code seconds}. */
     void onUsed(Player player, Rune rune, double seconds);
