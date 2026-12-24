@@ -6,6 +6,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Predicate;
 import org.bukkit.GameMode;
 import org.bukkit.Particle;
 import org.bukkit.Sound;
@@ -40,6 +41,7 @@ public final class DoubleJump implements Listener {
     private final ActiveEffects effects;
     private final double upward;
     private final double horizontalBoost;
+    private final Predicate<Player> onWall;
     private final Map<UUID, State> states = new HashMap<>();
     /** Players whose jump key is down: a held key is one press. */
     private final Set<UUID> holding = new HashSet<>();
@@ -52,8 +54,10 @@ public final class DoubleJump implements Listener {
     /**
      * @param upward the vertical speed of a jump (a normal jump is about 0.42)
      * @param horizontalBoost a share of the current horizontal speed added on a jump (0.15 = 15% more)
+     * @param onWall whether a player holds a wall (Wall Climb): the jump key climbs, as on a ladder
      */
-    public DoubleJump(ActiveEffects effects, double upward, double horizontalBoost) {
+    public DoubleJump(ActiveEffects effects, double upward, double horizontalBoost, Predicate<Player> onWall) {
+        this.onWall = onWall;
         this.effects = effects;
         this.upward = upward;
         this.horizontalBoost = horizontalBoost;
@@ -83,7 +87,7 @@ public final class DoubleJump implements Listener {
         tick(player, onGround);
         // On the ground, in water or on a ladder, the jump key does its vanilla job.
         if (onGround || !mayJump(player) || player.isInsideVehicle() || player.isGliding()
-                || player.isInWater() || player.isClimbing()) {
+                || player.isInWater() || player.isClimbing() || onWall.test(player)) {
             return;
         }
         State state = states.get(player.getUniqueId());

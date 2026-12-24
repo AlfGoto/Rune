@@ -49,7 +49,8 @@ public final class PlayerRunesModule implements RuneModule {
 
         double upward = ctx.config().runeNumber("double_jump", "upward").orElseThrow();
         double boost = ctx.config().runeNumber("double_jump", "horizontal-boost").orElseThrow();
-        DoubleJump doubleJump = new DoubleJump(active, upward, boost);
+        WallHolds walls = ctx.provide(WallHolds.class, new WallHolds());
+        DoubleJump doubleJump = new DoubleJump(active, upward, boost, walls::holding);
         ctx.listen(doubleJump);
         heartbeat.every(PERIOD_TICKS, (player, e) -> doubleJump.tick(player, player.isOnGround()));
     }
