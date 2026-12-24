@@ -200,8 +200,9 @@ public final class WeaponCopies {
 
     /**
      * Makes a bow-like copy fire a {@link LaserShot} from {@code muzzle} (its direction is the aim) as
-     * {@code owner}. {@code turned}: an extra beam of Multishot (it also hurts a mob just hit). Only the mobs of {@link WeaponCopy#mayHurt} are hurt.
-     * It is a copy hit: Wither and kill XP read the copy, never the held item. Fires a {@link CopyShotEvent}. Returns the mobs hit.
+     * {@code owner}. {@code turned}: an extra beam of Multishot (it also hurts a mob just hit). Only the mobs of
+     * {@link WeaponCopy#mayHurt} are hurt. It is a copy hit: Wither and kill XP read the copy, never the held item.
+     * Fires a {@link CopyShotEvent}. Returns the mobs hit.
      */
     public List<Mob> beam(
             WeaponCopy copy,

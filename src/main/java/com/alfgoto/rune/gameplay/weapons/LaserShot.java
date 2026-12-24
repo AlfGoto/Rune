@@ -65,8 +65,8 @@ public final class LaserShot {
 
     /**
      * The beams of one shot as a cone: the base beam where the player looks, then {@code extra} more in a small round
-     * cone of {@code degrees} around it ({@link Multishot#cone}). Each one does the full {@code damage}. With Homing, each one bends to its
-     * own mob. The base beam is first in the list.
+     * cone of {@code degrees} around it ({@link Multishot#cone}). Each one does the full {@code damage}. With Homing,
+     * each one bends to its own mob. The base beam is first in the list.
      */
     public List<Beam> fireCone(
             Player player,

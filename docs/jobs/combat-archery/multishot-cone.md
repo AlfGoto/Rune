@@ -8,8 +8,8 @@ Issue #1097. **The extra shots go in every direction**, not only left and right.
 ## Small decisions
 
 - **Shape:** a sunflower spiral. Evenly filled from 1 extra shot to many.
-- **Turn:** each volley turns the spiral by a random angle, so two volleys never look the same. The old random up / down wobble (`pitch-jitter-degrees`) is gone.
-- **Width** (from the aim to the outer shot), as wide as before:
+- **Turn:** each volley turns the spiral by a random angle, so two volleys never look the same.
+- **Width** (from the aim to the outer shot):
 
 | Shots | Wider by | Config |
 |---|---|---|

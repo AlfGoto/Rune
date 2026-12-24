@@ -17,9 +17,9 @@ import org.bukkit.util.Vector;
 
 /**
  * Multishot: when a player shoots a Rune bow-like weapon from the main hand, N extra copies of the projectile (arrow,
- * bolt or firework rocket) fly in a round cone around it. A copy keeps everything the base one has (the damage with Damage %
- * included, crit, fire, tipped effects; a rocket its stars, flight duration and crossbow). An extra arrow cannot be
- * picked up, so the extra shots never make free ammo. Runs after {@link BowShotListener}.
+ * bolt or firework rocket) fly in a round cone around it. A copy keeps everything the base one has (the damage with
+ * Damage % included, crit, fire, tipped effects; a rocket its stars, flight duration and crossbow). An extra arrow
+ * cannot be picked up, so the extra shots never make free ammo. Runs after {@link BowShotListener}.
  */
 public final class MultishotListener implements Listener {
 
