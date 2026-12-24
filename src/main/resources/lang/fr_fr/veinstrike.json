@@ -1,4 +1,4 @@
 {
   "rune.item.veinstrike": "Frappe en veine",
-  "rune.item.veinstrike.desc": "Les coups chargés gagnent les monstres reliés de même type : {value} monstres"
+  "rune.item.veinstrike.desc": "Coups chargés : touchent {value} monstres liés de même type"
 }
