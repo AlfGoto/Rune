@@ -1,4 +1,4 @@
 {
   "rune.item.vampire": "Vampire",
-  "rune.item.vampire.desc": "Les coups vous soignent de {heal}% des dégâts (2 cœurs au plus), mais la lumière du jour vous brûle de {burn} dégâts par seconde"
+  "rune.item.vampire.desc": "Soigne de {heal}% des dégâts, mais le soleil brûle de {burn}/s"
 }

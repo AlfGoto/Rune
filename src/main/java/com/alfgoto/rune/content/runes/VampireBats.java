@@ -92,10 +92,8 @@ final class VampireBats implements Listener {
         Location at = player.getLocation().add(0, 2, 0);
         return player.getWorld().spawn(at, Bat.class, bat -> {
             bat.setPersistent(false);
-            bat.setRemoveWhenFarAway(false);
             bat.setSilent(true);
             bat.setAwake(true);
-            bat.setCanPickupItems(false);
             IgnoredMobs.mark(bat);
             RewardlessMobs.mark(bat);
         });

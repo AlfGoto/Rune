@@ -83,7 +83,6 @@ public final class VampireCurse {
         double health = player.getHealth();
         if (health > damage) {
             player.setHealth(health - damage);
-            player.playHurtAnimation(0);
         } else {
             // The lethal hit goes through the real damage path so the death is a death; it ignores Resistance.
             player.damage(health + player.getAbsorptionAmount() + 1, DamageSource.builder(DamageType.GENERIC_KILL).build());
