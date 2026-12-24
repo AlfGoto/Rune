@@ -1,0 +1,4 @@
+{
+  "rune.item.vampire": "Vampire",
+  "rune.item.vampire.desc": "Hits heal you for {heal}% of the damage (2 hearts at most), but daylight burns you for {burn} damage per second"
+}
