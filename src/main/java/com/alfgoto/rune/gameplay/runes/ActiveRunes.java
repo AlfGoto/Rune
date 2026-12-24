@@ -81,12 +81,14 @@ public final class ActiveRunes implements Listener {
             listeners.forEach(l -> l.onCooldown(player, rune, left));
             return;
         }
+        // A click on a Rune that still runs turns it off (Turret...): the player ended it, so no echo.
+        boolean wasRunning = rune.isRunning(player.getUniqueId());
         if (!run(event, rune, rank)) {
             return;
         }
         double seconds = cooldowns.start(player, rune.id(), rune.cooldownSeconds(rank));
         listeners.forEach(l -> l.onUsed(player, rune, seconds));
-        if (rune.echoes()) {
+        if (!wasRunning) {
             echoes.fired(player, () -> rune.isRunning(player.getUniqueId()), () -> echo(event, rune));
         }
     }

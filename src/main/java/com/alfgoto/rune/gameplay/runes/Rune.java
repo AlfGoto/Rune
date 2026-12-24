@@ -40,7 +40,6 @@ public final class Rune implements Identified {
     private RuneLook look = RuneLook.STANDARD;
     private boolean hidesTool;
     private boolean ownButton;
-    private boolean echoes = true;
     private Predicate<UUID> running = player -> false;
 
     /** A general Rune (no Job). */
@@ -180,17 +179,6 @@ public final class Rune implements Identified {
     /** True for an Active Rune with its own button. {@link #isActive} is only the right-click ones. */
     public boolean hasOwnButton() {
         return ownButton;
-    }
-
-    /** The Echo Rune never fires this one a second time (see {@link RuneSpec#noEcho}). */
-    public Rune noEcho() {
-        this.echoes = false;
-        return this;
-    }
-
-    /** False for a Rune the Echo Rune must not fire a second time. */
-    public boolean echoes() {
-        return echoes;
     }
 
     /** See {@link RuneSpec#runningWhile}. */

@@ -57,7 +57,6 @@ public final class RuneSpec {
     private @Nullable RankValues fixedCooldown;
     private boolean hidesTool;
     private boolean ownButton;
-    private boolean noEcho;
     private @Nullable Predicate<UUID> running;
 
     private RuneSpec(RuneContext ctx, String id) {
@@ -177,17 +176,9 @@ public final class RuneSpec {
     }
 
     /**
-     * The Echo Rune never fires this Active Rune a second time. For a Rune whose second use turns it off (Turret,
-     * Worm Form, Flying Sword).
-     */
-    public RuneSpec noEcho() {
-        this.noEcho = true;
-        return this;
-    }
-
-    /**
      * For an Active Rune that lasts a while: true while its last use still runs for the player. The Echo Rune waits
-     * for the end before it fires again.
+     * for the end before it fires again. A click while it runs turns it off (Turret, Worm Form, Flying Sword): that
+     * click gets no echo.
      */
     public RuneSpec runningWhile(Predicate<UUID> running) {
         this.running = Objects.requireNonNull(running, "running");
@@ -297,9 +288,6 @@ public final class RuneSpec {
         }
         if (ownButton) {
             rune.ownButton();
-        }
-        if (noEcho) {
-            rune.noEcho();
         }
         if (running != null) {
             rune.runningWhile(running);

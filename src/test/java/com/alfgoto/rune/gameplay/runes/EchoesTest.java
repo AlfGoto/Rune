@@ -4,7 +4,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.foundations.config.ToolConfig;
 import com.alfgoto.rune.foundations.triggers.ClickType;
@@ -18,13 +17,11 @@ import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.text.Rarity;
-import java.util.List;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import org.bukkit.Material;
-import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
@@ -132,23 +129,42 @@ class EchoesTest {
         assertEquals(1, ran.get());
     }
 
-    @Test
-    void aRuneThatSaysNoEchoRunsOnce() {
-        clickWith(countingRune("switch_off").noEcho());
-        tick(DELAY * 3);
-        assertEquals(1, ran.get());
+    /** A Rune like Turret: a click starts it, a click while it runs turns it off. */
+    private Rune toggleRune(String id, Set<java.util.UUID> running) {
+        return activeRune(id, Effect.builder(id, EffectTriggers.CLICK).does(context -> {
+                    ran.incrementAndGet();
+                    java.util.UUID who = context.player().getUniqueId();
+                    if (!running.remove(who)) {
+                        running.add(who);
+                    }
+                }))
+                .runningWhile(running::contains);
     }
 
     @Test
-    void turretWormFormAndFlyingSwordNeverEcho() {
-        MockBukkit.unmock();
-        server = MockBukkit.mock();
-        RunePlugin plugin = MockBukkit.load(RunePlugin.class);
-        HandlerList.unregisterAll(plugin);
-        RuneRegistry registry = plugin.context().get(RuneRegistry.class);
-        for (String id : List.of("turret", "worm_form", "flying_sword")) {
-            assertFalse(registry.get(id).echoes(), id);
-        }
+    void aToggleRuneEchoesAfterItsEndAndAClickThatEndsItDoesNot() {
+        Set<java.util.UUID> running = new java.util.HashSet<>();
+        Rune rune = toggleRune("toggle", running);
+        clickWith(rune);
+        // Running: the delay does not count down.
+        tick(DELAY * 3);
+        assertEquals(1, ran.get());
+        // The run ends by itself: the echo comes one delay later and starts a second run.
+        running.clear();
+        tick(DELAY);
+        assertEquals(2, ran.get());
+        assertTrue(running.contains(player.getUniqueId()));
+    }
+
+    @Test
+    void endingARuneYourselfLosesTheEcho() {
+        Set<java.util.UUID> running = new java.util.HashSet<>();
+        running.add(player.getUniqueId());
+        clickWith(toggleRune("stopped", running));
+        // The click turned it off: no echo is waiting.
+        tick(DELAY * 3);
+        assertEquals(1, ran.get());
+        assertFalse(running.contains(player.getUniqueId()));
     }
 
     @Test

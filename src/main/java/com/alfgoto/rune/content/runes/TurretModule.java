@@ -157,8 +157,8 @@ public final class TurretModule implements RuneModule {
                         .orElse(0))
                 // The cooldown starts when the turret ends (this module), so a click can remove it meanwhile.
                 .cooldown(RankValues.of(0, 0))
-                // A second use turns it off.
-                .noEcho()
+                // A second use turns it off (no echo then). The echo waits for the end.
+                .runningWhile(running::containsKey)
                 .active(() -> effect(ctx))
                 .register()
                 .isPresent();

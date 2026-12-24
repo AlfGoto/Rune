@@ -143,8 +143,8 @@ public final class WormFormModule implements RuneModule {
                 .cooldown(RankValues.of(0, 0))
                 // The held tool is invisible while Worm Form runs (the shared ToolHider does it).
                 .hidesTool()
-                // A second click turns it off.
-                .noEcho()
+                // A second click turns it off (no echo then). The echo waits for the end.
+                .runningWhile(active::containsKey)
                 .active(() -> effect(ctx, new Numbers(
                         recharge.getAsDouble(),
                         scaleModifier.getAsDouble(),

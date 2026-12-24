@@ -10,7 +10,7 @@
   "ranks": [
     {
       "capacityCost": 8,
-      "description": "Your Active Runes fire a second time, for free",
+      "description": "Your active effects fire a second time, for free",
       "rank": 1,
       "value": 1
     }

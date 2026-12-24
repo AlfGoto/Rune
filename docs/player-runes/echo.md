@@ -1,10 +1,10 @@
 # Echo (2026-12-24, Alfred, #1073)
 
-**Echo** (FR: Écho). Your Active Runes fire a second time.
+**Echo** (FR: Écho). Every active effect fires a second time: Active Runes and Trait right-clicks. No exceptions (Alfred will nerf it later if needed).
 
 - `echo`, **Legendary, passive, Fit `PLAYER`, Max Rank 1**, no Job.
 - Numbers: `config/echo.yml` (`runes.echo.delay-seconds` = 0.5).
-- Code: the service `gameplay.runes.Echoes` (`docs/services/echoes.md`), provided by `content.runes.EchoModule`.
+- Code: the service `gameplay.runes.Echoes` (`docs/services/echoes.md`), provided by `gameplay.runes.EchoesModule` (the Rune is registered by `content.runes.EchoModule`).
 
 ## Rules
 
@@ -43,10 +43,20 @@ The 0.5 s counts from the **end** of the first one (`RuneSpec.runningWhile`).
 
 Great Fell and Great Dig are instant: their echo comes 0.5 s after the click.
 
+## Turret, Worm Form, Flying Sword
+
+A second click turns them off. So they use `runningWhile` too: the echo comes 0.5 s after the first one **ends** and starts a second full one.
+If the **player** ended it with a second click, the echo is lost (otherwise they could not stop it).
+
+## Trait clicks
+
+Fang Line, Fang Wave, Harvest Moon, Sandworm / Rift (God Emperor of Sand), Ore Pull echo too: same one-line call in their listener, free, 0.5 s later. Lost if the held item no longer has the Trait.
+
 ## No echo
 
-- **A second use turns it off:** Turret, Worm Form, Flying Sword (`RuneSpec.noEcho()`).
-- Passive Runes (Double Jump, Dive Bomb…) and Trait clicks are not Active Runes.
+- Passive Runes (Double Jump, Dive Bomb…).
+- Normal attacks and shots (wand, bow, laser): not active effects.
+- An echo never echoes.
 
 ## Look
 
