@@ -71,7 +71,7 @@ public final class RuneReward implements Reward {
         for (Rarity r = rarity; r != null; r = lower(r)) {
             List<Rune> pool = pool(r, context.jobId(), wantJob);
             if (!pool.isEmpty()) {
-                return new RuneDrop(runes, pick(pool, random));
+                return new RuneDrop(runes, pick(config, pool, random));
             }
         }
         throw new IllegalStateException("No Rune of Rarity " + rarity + " or lower. available() was false.");
@@ -104,21 +104,19 @@ public final class RuneReward implements Reward {
         return !wanted.isEmpty() ? wanted : !other.isEmpty() ? other : noJobInCode;
     }
 
-    /** One Rune of the pool, by drop weight. */
-    private Rune pick(List<Rune> pool, RandomGenerator random) {
-        double total = pool.stream().mapToDouble(this::weight).sum();
+    /** One Rune of the pool, by drop weight. Also how {@link CursedRuneReward} picks. */
+    static Rune pick(RuneConfig config, List<Rune> pool, RandomGenerator random) {
+        double total = pool.stream()
+                .mapToDouble(rune -> config.runeDrops().weight(rune.id()))
+                .sum();
         double at = random.nextDouble() * total;
         for (Rune rune : pool) {
-            at -= weight(rune);
+            at -= config.runeDrops().weight(rune.id());
             if (at < 0) {
                 return rune;
             }
         }
         return pool.getLast();
-    }
-
-    private double weight(Rune rune) {
-        return config.runeDrops().weight(rune.id());
     }
 
     private static Rarity lower(Rarity r) {

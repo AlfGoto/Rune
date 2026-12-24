@@ -4,7 +4,6 @@ import com.alfgoto.rune.foundations.config.RuneConfig;
 import com.alfgoto.rune.gameplay.rewards.Drop;
 import com.alfgoto.rune.gameplay.rewards.Reward;
 import com.alfgoto.rune.gameplay.rewards.RollContext;
-import java.util.List;
 import java.util.random.RandomGenerator;
 
 /**
@@ -28,15 +27,6 @@ public final class CursedRuneReward implements Reward {
 
     @Override
     public Drop roll(RollContext context, RandomGenerator random) {
-        List<Rune> pool = runes.cursed();
-        double total = pool.stream().mapToDouble(rune -> config.runeDrops().weight(rune.id())).sum();
-        double at = random.nextDouble() * total;
-        for (Rune rune : pool) {
-            at -= config.runeDrops().weight(rune.id());
-            if (at < 0) {
-                return new RuneReward.RuneDrop(runes, rune);
-            }
-        }
-        return new RuneReward.RuneDrop(runes, pool.getLast());
+        return new RuneReward.RuneDrop(runes, RuneReward.pick(config, runes.cursed(), random));
     }
 }
