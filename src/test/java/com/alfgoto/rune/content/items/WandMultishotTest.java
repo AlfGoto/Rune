@@ -200,6 +200,18 @@ class WandMultishotTest {
     }
 
     @Test
+    void homingAloneBendsTheOneBeamAndAddsNone() {
+        hold("starfall_wand", "homing", 1);
+        Target left = zombie(2, 10);
+        Target right = zombie(-2, 10);
+
+        click();
+
+        assertEquals(1, beams.size());
+        assertEquals(1, left.hits.size() + right.hits.size(), "the one beam bends to one of them");
+    }
+
+    @Test
     void withHomingEachBeamPicksItsOwnMob() {
         hold("starfall_wand", "multishot", 1, "homing", 1);
         Target left = zombie(2, 10);
