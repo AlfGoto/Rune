@@ -7,6 +7,7 @@ import com.alfgoto.rune.gameplay.bearers.RuneBearers;
 import com.alfgoto.rune.gameplay.bearers.RuneBearersModule;
 import com.alfgoto.rune.gameplay.weapons.BladeOrbits;
 import com.google.auto.service.AutoService;
+import java.util.HashSet;
 import java.util.Set;
 import org.bukkit.Material;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -32,6 +33,6 @@ public final class BladeOrbitBearerModule implements RuneModule {
                 config.getInt("blade-orbit-bearer.base-swords"),
                 config.getDouble("blade-orbit-bearer.damage"),
                 sword == null ? Material.IRON_SWORD : sword,
-                new java.util.HashSet<>(config.getStringList("blade-orbit-bearer.angry-only")));
+                new HashSet<>(config.getStringList("blade-orbit-bearer.angry-only")));
     }
 }

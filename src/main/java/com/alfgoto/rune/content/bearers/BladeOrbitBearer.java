@@ -2,9 +2,12 @@ package com.alfgoto.rune.content.bearers;
 
 import com.alfgoto.rune.gameplay.bearers.BearerAbility;
 import com.alfgoto.rune.gameplay.weapons.BladeOrbits;
+import java.util.Locale;
+import java.util.Set;
 import org.bukkit.Material;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Mob;
+import org.bukkit.entity.Player;
 import org.bukkit.entity.Zombie;
 import org.bukkit.inventory.ItemStack;
 
@@ -18,7 +21,7 @@ final class BladeOrbitBearer implements BearerAbility {
     static final String ID = BladeOrbits.EFFECT;
 
     /** Numbers of config {@code blade-orbit-bearer}. */
-    record Settings(int baseSwords, double damage, Material sword, java.util.Set<String> angryOnly) {}
+    record Settings(int baseSwords, double damage, Material sword, Set<String> angryOnly) {}
 
     private final Settings settings;
     private final BladeOrbits orbits;
@@ -53,8 +56,8 @@ final class BladeOrbitBearer implements BearerAbility {
     @Override
     public void act(Mob bearer, int rank) {
         // Neutral mobs (zombified piglin): the swords only turn while it is angry at a player.
-        if (settings.angryOnly().contains(bearer.getType().name().toLowerCase(java.util.Locale.ROOT))
-                && !(bearer.getTarget() instanceof org.bukkit.entity.Player)) {
+        if (settings.angryOnly().contains(bearer.getType().name().toLowerCase(Locale.ROOT))
+                && !(bearer.getTarget() instanceof Player)) {
             orbits.remove(bearer.getUniqueId());
             return;
         }

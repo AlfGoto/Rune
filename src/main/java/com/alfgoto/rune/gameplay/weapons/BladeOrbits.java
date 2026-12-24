@@ -9,9 +9,13 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
+import org.bukkit.damage.DamageSource;
+import org.bukkit.damage.DamageType;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Transformation;
@@ -87,14 +91,14 @@ public final class BladeOrbits {
      * One tick for a hostile mob that carries swords (a Rune Bearer): the same orbit, but the swords only hurt
      * <b>players</b> (Survival or Adventure), for {@code damage} each hit. Removed when the mob is dead or invalid.
      */
-    public void updateAgainstPlayers(UUID key, org.bukkit.entity.Mob owner, ItemStack weapon, int count, double damage) {
+    public void updateAgainstPlayers(UUID key, Mob owner, ItemStack weapon, int count, double damage) {
         run(key, !owner.isValid() || owner.isDead(), weapon, count, owner.getLocation(), new Strikes() {
             @Override
             public List<LivingEntity> near(Location at, double radius) {
                 return at.getWorld().getNearbyPlayers(at, radius).stream()
                         .filter(p -> !p.isDead()
-                                && (p.getGameMode() == org.bukkit.GameMode.SURVIVAL
-                                        || p.getGameMode() == org.bukkit.GameMode.ADVENTURE))
+                                && (p.getGameMode() == GameMode.SURVIVAL
+                                        || p.getGameMode() == GameMode.ADVENTURE))
                         .map(p -> (LivingEntity) p)
                         .toList();
             }
@@ -103,7 +107,7 @@ public final class BladeOrbits {
             public void hit(LivingEntity target) {
                 target.damage(
                         damage,
-                        org.bukkit.damage.DamageSource.builder(org.bukkit.damage.DamageType.MOB_ATTACK)
+                        DamageSource.builder(DamageType.MOB_ATTACK)
                                 .withCausingEntity(owner)
                                 .withDirectEntity(owner)
                                 .build());
