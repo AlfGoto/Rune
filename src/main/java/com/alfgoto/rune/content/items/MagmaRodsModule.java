@@ -6,18 +6,12 @@ import com.alfgoto.rune.content.jobs.FishingJobModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.blueprints.Blueprint;
-import com.alfgoto.rune.gameplay.blueprints.Blueprints;
 import com.alfgoto.rune.gameplay.blueprints.BlueprintsModule;
 import com.alfgoto.rune.gameplay.crafting.CraftingModule;
-import com.alfgoto.rune.gameplay.crafting.CraftingRecipe;
 import com.alfgoto.rune.gameplay.crafting.Ingredient;
-import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.fishing.FishingStatsModule;
 import com.alfgoto.rune.gameplay.fishing.LavaFishingModule;
-import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
-import com.alfgoto.rune.gameplay.items.RuneItem;
-import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.text.Rarity;
@@ -74,21 +68,18 @@ public final class MagmaRodsModule implements RuneModule {
                 'R', Ingredient.rune("firebrand_rod")));
     }
 
-    /** The rod, its Blueprint recipe and its Blueprint. */
+    /** One rod of the line, with its Trait. */
     private static void rod(
             RuneContext ctx, String id, Rarity rarity, List<String> shape, Map<Character, Ingredient> ingredients) {
         double luck = ctx.config().traitNumber(id, "lava_luck_percent");
-        ctx.get(ItemRegistry.class)
-                .register(RuneItem.tool(id, rarity, ToolKind.FISHING_ROD, id,
-                        ToolSpec.DEFAULT
-                                .withTrait(
-                                        id,
-                                        0,
-                                        TraitBinding.always(LavaFishingModule.EFFECT, 1),
-                                        TraitBinding.always(FishingStatsModule.LAVA_LUCK, luck))
-                                .described("luck", luck)));
-        ctx.get(RecipeBook.class)
-                .register(CraftingRecipe.blueprint(id, FishingJobModule.FISHING, id, 1, shape, ingredients));
-        ctx.get(Blueprints.class).register(new Blueprint(id));
+        FishingRods.register(ctx, id, rarity,
+                ToolSpec.DEFAULT
+                        .withTrait(
+                                id,
+                                0,
+                                TraitBinding.always(LavaFishingModule.EFFECT, 1),
+                                TraitBinding.always(FishingStatsModule.LAVA_LUCK, luck))
+                        .described("luck", luck),
+                shape, ingredients);
     }
 }

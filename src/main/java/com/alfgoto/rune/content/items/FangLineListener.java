@@ -20,7 +20,6 @@ import java.util.Set;
 import java.util.function.Predicate;
 import org.bukkit.Location;
 import org.bukkit.Tag;
-import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.EvokerFangs;
 import org.bukkit.entity.Player;
@@ -105,14 +104,10 @@ final class FangLineListener implements Listener {
             return;
         }
         cooldowns.start(player, COOLDOWN_KEY, cooldownSeconds);
-        Vector direction = player.getEyeLocation().getDirection().setY(0);
-        if (direction.lengthSquared() < 1.0E-6) {
-            direction = player.getLocation().getDirection().setY(0);
-        }
-        if (direction.lengthSquared() < 1.0E-6) {
+        Vector direction = EvokerFang.flatAim(player);
+        if (direction == null) {
             return;
         }
-        direction.normalize();
         List<Location> line = new ArrayList<>();
         for (int i = 1; i <= range; i++) {
             line.add(player.getLocation().add(direction.clone().multiply(i)));
@@ -124,26 +119,8 @@ final class FangLineListener implements Listener {
     /** One fang per block of the line, a tick apart so they run forward like an evoker's. */
     private void spawnFangs(Player player, List<Location> line) {
         for (int i = 0; i < line.size(); i++) {
-            Location at = ground(line.get(i));
-            plugin.getServer().getScheduler().runTaskLater(plugin, () -> {
-                World world = at.getWorld();
-                if (world != null) {
-                    world.spawn(at, EvokerFangs.class, fangs -> fangs.setOwner(player));
-                }
-            }, i);
+            EvokerFang.spawn(plugin, player, line.get(i), i);
         }
-    }
-
-    /** The first air block above solid ground near the point (2 up, 3 down), or the point itself. */
-    static Location ground(Location point) {
-        Block block = point.getBlock();
-        for (int dy = 2; dy >= -3; dy--) {
-            Block candidate = block.getRelative(0, dy, 0);
-            if (candidate.getType().isAir() && candidate.getRelative(0, -1, 0).getType().isSolid()) {
-                return candidate.getLocation().add(0.5, 0, 0.5);
-            }
-        }
-        return point;
     }
 
     /** The blocks to break: for each tree that touches the line, its logs and canopy. */

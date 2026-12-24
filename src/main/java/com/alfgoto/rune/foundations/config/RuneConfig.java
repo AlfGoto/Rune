@@ -142,12 +142,12 @@ public final class RuneConfig {
 
     /** Reads the config. A bad or missing value is logged as an error and the bundled value is used. */
     public static RuneConfig load(ConfigurationSection section, Logger logger) {
-        double base = readPositive(section, logger, LEVEL_CURVE_BASE);
-        double exponent = readPositive(section, logger, LEVEL_CURVE_EXPONENT);
-        double accountBase = readPositive(section, logger, ACCOUNT_CURVE_BASE);
+        double base = ConfigNumbers.positive(section, logger, LEVEL_CURVE_BASE);
+        double exponent = ConfigNumbers.positive(section, logger, LEVEL_CURVE_EXPONENT);
+        double accountBase = ConfigNumbers.positive(section, logger, ACCOUNT_CURVE_BASE);
         double accountExponent =
-                readPositive(section, logger, ACCOUNT_CURVE_EXPONENT);
-        double bonemeal = readPositive(section, logger, BONEMEAL_XP_MULTIPLIER);
+                ConfigNumbers.positive(section, logger, ACCOUNT_CURVE_EXPONENT);
+        double bonemeal = ConfigNumbers.positive(section, logger, BONEMEAL_XP_MULTIPLIER);
         Map<Material, Double> blockXp = readBlockXp(section, logger);
         List<Double> tiers = readList(section, logger, QUEST_TIER_MULTIPLIERS, true);
         List<Double> minLevels =
@@ -158,12 +158,12 @@ public final class RuneConfig {
                 section, logger, QUEST_TIER_WEIGHT_PER_LEVEL, false);
         int maxTokens = (int) Math.min(
                 1_000_000,
-                readPositive(section, logger, QUEST_MAX_REROLL_TOKENS));
+                ConfigNumbers.positive(section, logger, QUEST_MAX_REROLL_TOKENS));
         List<Double> rewardJobXp = readList(section, logger, QUEST_REWARD_JOB_XP, true);
         List<Double> rewardAccountXp =
                 readList(section, logger, QUEST_REWARD_ACCOUNT_XP, true);
         List<Double> costBase = readList(section, logger, RUNE_COST_BASE, true);
-        double costPerRank = readPositive(section, logger, RUNE_COST_PER_RANK);
+        double costPerRank = ConfigNumbers.positive(section, logger, RUNE_COST_PER_RANK);
         int capacityBase = readCount(section, logger, PLAYER_CAPACITY_BASE);
         int capacityPerLevel =
                 readCount(section, logger, PLAYER_CAPACITY_PER_LEVEL);
@@ -172,7 +172,7 @@ public final class RuneConfig {
                 readList(section, logger, REWARDS_RARITY_BOOST, true);
         List<Double> rollsByRarity =
                 readList(section, logger, REWARDS_ROLLS_BY_RARITY, true);
-        double jobBias = readPositive(section, logger, REWARDS_JOB_BIAS);
+        double jobBias = ConfigNumbers.positive(section, logger, REWARDS_JOB_BIAS);
         if (jobBias > 1) {
             logger.severe("Config '" + REWARDS_JOB_BIAS + "' must be a chance from 0 to 1, got " + jobBias
                     + ". Using the bundled value " + BundledConfig.number(REWARDS_JOB_BIAS) + ".");
@@ -456,26 +456,6 @@ public final class RuneConfig {
             return fallback;
         }
         return n.intValue();
-    }
-
-    private static double readPositive(ConfigurationSection s, Logger log, String path) {
-        double fallback = BundledConfig.number(path);
-        if (!s.contains(path, true)) {
-            log.severe("Config '" + path + "' is missing. Using the bundled value " + fallback + ".");
-            return fallback;
-        }
-        Object raw = s.get(path);
-        if (!(raw instanceof Number n)) {
-            log.severe("Config '" + path + "' must be a number, got '" + raw + "'. Using the bundled value " + fallback + ".");
-            return fallback;
-        }
-        double value = n.doubleValue();
-        if (!Double.isFinite(value) || value <= 0) {
-            log.severe("Config '" + path + "' must be greater than 0, got " + value + ". Using the bundled value "
-                    + fallback + ".");
-            return fallback;
-        }
-        return value;
     }
 
     private static List<Double> readList(
