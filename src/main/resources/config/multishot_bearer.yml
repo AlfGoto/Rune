@@ -1,4 +1,4 @@
-# Multishot on a Rune Bearer: Rank extra arrows (Rank I = 2 arrows in all), same damage as its normal arrow.
+# Multishot on a Rune Bearer: Rank extra arrows (Rank I = 2 arrows), same damage as its normal arrow.
 multishot-bearer:
   # Width of the round cone: this many degrees more for every 2 extra arrows.
   step-degrees: 4
