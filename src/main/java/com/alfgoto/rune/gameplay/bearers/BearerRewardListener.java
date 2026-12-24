@@ -8,6 +8,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
+import org.bukkit.event.entity.EntityRemoveEvent;
 import org.bukkit.event.world.EntitiesUnloadEvent;
 
 /** Writes down who hurt a Bearer and pays them when it dies. */
@@ -28,7 +29,7 @@ final class BearerRewardListener implements Listener {
             reward.hurt(event.getEntity(), byEntity.getDamager(), null);
             return;
         }
-        // Fire and Wither wounds have no damager: they set the killer (Paper) before they hurt.
+        // Fire wounds have no damager: Burning sets the killer (Paper) before they hurt.
         Player credited = event.getEntity() instanceof LivingEntity living ? living.getKiller() : null;
         reward.hurt(event.getEntity(), null, credited);
     }
@@ -41,5 +42,11 @@ final class BearerRewardListener implements Listener {
     @EventHandler
     public void onUnload(EntitiesUnloadEvent event) {
         event.getEntities().forEach(reward::forget);
+    }
+
+    /** Despawn and other removals. Death runs first, so {@code died} has already paid and cleared the entry. */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onRemove(EntityRemoveEvent event) {
+        reward.forget(event.getEntity());
     }
 }
