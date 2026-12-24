@@ -110,6 +110,7 @@ class CursedCacheTest {
 
     @Test
     void aCursedCacheGivesExactlyOneCursedRuneAtRankOne() {
+        runes.register(rune("real_cursed", Rarity.CURSED));
         caches.setReel((who, rarity, drops, finish) -> finish.run());
         for (int i = 0; i < 20; i++) {
             player.getInventory().clear();
@@ -126,16 +127,24 @@ class CursedCacheTest {
 
     @Test
     void aCursedSourceRollsOnce() {
+        runes.register(rune("real_cursed", Rarity.CURSED));
         RollContext context = RollContext.of(NOBODY, Rarity.CURSED);
         assertEquals(1, roller.rolls(context));
         assertEquals(1, roller.roll(table(Caches.CURSED_TABLE), context, new Random(1)).size());
     }
 
     @Test
-    void theTestRuneIsOnlyInThePoolWhileNoRealCursedRuneExists() {
-        assertEquals(List.of("test_cursed"), runes.cursed().stream().map(Rune::id).toList());
-        runes.register(rune("real_cursed", Rarity.CURSED));
-        assertEquals(List.of("real_cursed"), runes.cursed().stream().map(Rune::id).toList());
+    void aCursedCacheStaysSealedWhileNoCursedRuneExists() {
+        caches.setReel((who, rarity, drops, finish) -> {
+            throw new AssertionError("no reel for a sealed Cache");
+        });
+        runes.register(rune("test_hidden_cursed", Rarity.CURSED));
+        assertTrue(runes.cursed().isEmpty(), "a test Rune never comes from loot");
+        ItemStack cache = caches.create(Rarity.CURSED, null);
+        assertFalse(caches.open(player, cache));
+        assertEquals(1, cache.getAmount());
+        assertTrue(runeStacks().isEmpty());
+        assertNotNull(player.nextComponentMessage(), "the player is told why");
     }
 
     @Test
@@ -185,7 +194,7 @@ class CursedCacheTest {
 
     @Test
     void capacityCostIsTwoAtEveryRankAndCannotBeOverridden() {
-        Rune cursed = runes.get("test_cursed");
+        Rune cursed = runes.register(rune("real_cursed", Rarity.CURSED));
         assertEquals(2, runes.capacityCost(cursed, 1));
         assertEquals(2, runes.capacityCost(cursed, 2));
         assertEquals(2, runes.capacityCost(cursed, 50));
@@ -194,7 +203,7 @@ class CursedCacheTest {
 
     @Test
     void threeCursedRunesRankUp() {
-        Rune cursed = runes.get("test_cursed");
+        Rune cursed = runes.register(rune("real_cursed", Rarity.CURSED));
         RankUp rankUp = new RankUp(runes);
         ItemStack one = runes.create(cursed, 1);
         RankUp.Plan plan = rankUp.plan(one, one.clone(), one.clone());

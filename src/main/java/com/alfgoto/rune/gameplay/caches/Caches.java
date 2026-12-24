@@ -96,7 +96,8 @@ public final class Caches {
 
     /**
      * Opens one Cache of the stack: takes it, rolls the table, gives each Drop and tells the player.
-     * Returns false (and takes nothing) when the stack is not a Cache or the table is missing.
+     * Returns false (and takes nothing) when the stack is not a Cache or the table is missing, and when a Cursed
+     * Cache has no Cursed Rune to give: it stays sealed.
      */
     public boolean open(Player player, ItemStack stack) {
         Rarity rarity = rarityOf(stack).orElse(null);
@@ -108,8 +109,14 @@ public final class Caches {
             return false;
         }
         RollContext context = new RollContext(player.getUniqueId(), rarity, jobOf(stack).orElse(null));
-        stack.setAmount(stack.getAmount() - 1);
         List<Drop> drops = roller.roll(table, context, random);
+        if (rarity.isCursed() && drops.isEmpty()) {
+            player.sendMessage(Component.translatable(
+                            "rune.cache.cursed.empty", "The curse sleeps: there is no Cursed Rune yet.")
+                    .color(rarity.color()));
+            return false;
+        }
+        stack.setAmount(stack.getAmount() - 1);
         if (rarity.isCursed()) {
             EffectUsedEvent.fire(player, CURSED_OPENED, player.getLocation(), List.of(), 0);
         }

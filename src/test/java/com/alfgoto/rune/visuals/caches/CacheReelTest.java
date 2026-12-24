@@ -6,7 +6,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.caches.Caches;
+import com.alfgoto.rune.gameplay.effects.Effect;
+import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.rewards.Drop;
+import com.alfgoto.rune.gameplay.runes.Fit;
+import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.visuals.menu.Button;
 import com.alfgoto.rune.text.Rarity;
@@ -14,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.IntStream;
 import net.kyori.adventure.text.Component;
@@ -105,6 +110,10 @@ class CacheReelTest {
     @Test
     void theNormalReelNeverSpinsPastACursedRune() {
         RuneRegistry runes = plugin.context().get(RuneRegistry.class);
+        runes.register(new Rune(
+                new RuneItem("real_cursed", Rarity.CURSED, Material.PAPER, "test_rune"),
+                Effect.named("real_cursed").with(1, 1, 2),
+                Set.of(Fit.PLAYER)));
         var filler = CacheReelModule.filler(runes, plugin.context().get(Caches.class), new Random(2));
         for (Rarity rarity : Rarity.normal()) {
             for (int i = 0; i < 500; i++) {

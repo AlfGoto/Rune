@@ -55,14 +55,9 @@ public final class RuneRegistry {
         return all().stream().filter(rune -> !rune.isTest() && !rune.rarity().isCursed()).toList();
     }
 
-    /**
-     * The Cursed Runes a Cursed Cache may give. While no real Cursed Rune is registered, it is the test ones, so
-     * the Cache can still be tried.
-     */
+    /** The Cursed Runes a Cursed Cache may give: never a test Rune, like {@link #obtainable()}. */
     public List<Rune> cursed() {
-        List<Rune> cursed = all().stream().filter(rune -> rune.rarity().isCursed()).toList();
-        List<Rune> real = cursed.stream().filter(rune -> !rune.isTest()).toList();
-        return real.isEmpty() ? cursed : real;
+        return all().stream().filter(rune -> !rune.isTest() && rune.rarity().isCursed()).toList();
     }
 
     /** The Capacity Cost of {@code rune} at {@code rank}: its override (D27) if it has one, else the Rarity rule. */

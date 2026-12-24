@@ -59,7 +59,7 @@ public enum MenuImage {
     JOB_RIBBON_FISHING('\ue187', 11),
     /** The Cursed reel: outside the runs of five above, which follow the Rarity order. */
     GLOW_CURSED('\ue165', 168),
-    CACHE_CURSED('\ue16e', 30);
+    CACHE_CURSED('\ue16e', 32);
 
     private final char glyph;
     private final int width;

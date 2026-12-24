@@ -19,7 +19,7 @@ public enum Rarity {
     EPIC("epic", "Epic", NamedTextColor.LIGHT_PURPLE),
     LEGENDARY("legendary", "Legendary", NamedTextColor.GOLD),
     /** Its own tier, outside the five. Keep it last. */
-    CURSED("cursed", "Cursed", NamedTextColor.DARK_RED);
+    CURSED("cursed", "Cursed", TextColor.color(0xE8323C));
 
     private static final List<Rarity> NORMAL = List.of(COMMON, UNCOMMON, RARE, EPIC, LEGENDARY);
 

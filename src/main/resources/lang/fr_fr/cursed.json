@@ -1,6 +1,5 @@
 {
   "rune.rarity.cursed": "Maudit",
   "rune.item.rune_cache_cursed": "Cache maudit",
-  "rune.item.test_cursed": "Rune maudite de test",
-  "rune.item.test_cursed.desc": "Ne fait rien. Pour tester le Cache maudit."
+  "rune.cache.cursed.empty": "La malédiction dort : aucune Rune maudite n'existe encore."
 }
