@@ -1,0 +1,34 @@
+{
+  "fits": [
+    "sword_like"
+  ],
+  "id": "heavy_hand",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Rune of Heavy Hand",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "description": "+60% damage. -15% Attack Speed",
+      "rank": 1,
+      "value": 60
+    },
+    {
+      "capacityCost": 2,
+      "description": "+120% damage. -30% Attack Speed",
+      "rank": 2,
+      "value": 120
+    },
+    {
+      "capacityCost": 2,
+      "description": "+180% damage. -45% Attack Speed",
+      "rank": 3,
+      "value": 180
+    }
+  ],
+  "rarity": "cursed",
+  "sources": {
+    "cacheRarity": "cursed"
+  }
+}
