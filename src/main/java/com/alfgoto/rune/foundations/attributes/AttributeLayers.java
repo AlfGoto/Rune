@@ -68,6 +68,28 @@ public final class AttributeLayers {
         }
     }
 
+    /**
+     * The price of a curse: takes {@code percent}% of {@code attribute} away. It is applied last and multiplies the
+     * result, so no other layer can erase it, and several curses multiply. It never takes the value under
+     * {@code floor}. The other layers can change at any time, so call it again from a Heartbeat. 0% clears it.
+     */
+    public void cut(Attributable owner, Attribute attribute, String effectId, double percent, double floor) {
+        AttributeInstance instance = owner.getAttribute(attribute);
+        if (instance == null) {
+            return;
+        }
+        AttributeModifier current = instance.getModifier(key(effectId));
+        double own = current == null ? 0 : current.getAmount();
+        double without = instance.getValue() / (1 + own);
+        // Never all of it: the value without the cut must stay readable.
+        double wanted = -Math.clamp(percent, 0, 99) / 100;
+        double amount = without > floor ? Math.max(wanted, floor / without - 1) : 0;
+        // Rounding noise must not send the attribute to the client again.
+        if (Math.abs(amount - own) > 1e-6) {
+            set(owner, attribute, effectId, amount, AttributeModifier.Operation.MULTIPLY_SCALAR_1);
+        }
+    }
+
     /** Removes the layer of {@code effectId} from {@code attribute}. The other layers stay. */
     public void clear(Attributable owner, Attribute attribute, String effectId) {
         AttributeInstance instance = owner.getAttribute(attribute);

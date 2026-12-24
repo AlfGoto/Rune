@@ -1,0 +1,9 @@
+runes:
+  # Glass (Cursed, on the player, docs/cursed-runes.md): damage % up, max health % down.
+  # At Rank N: value + (N - 1) x per-rank. Max health never goes under 1 heart.
+  glass:
+    max-rank: 3
+    damage: 50
+    damage-per-rank: 50
+    health-cut: 25
+    health-cut-per-rank: 25

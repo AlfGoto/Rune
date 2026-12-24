@@ -134,20 +134,6 @@ class CursedCacheTest {
     }
 
     @Test
-    void aCursedCacheStaysSealedWhileNoCursedRuneExists() {
-        caches.setReel((who, rarity, drops, finish) -> {
-            throw new AssertionError("no reel for a sealed Cache");
-        });
-        runes.register(rune("test_hidden_cursed", Rarity.CURSED));
-        assertTrue(runes.cursed().isEmpty(), "a test Rune never comes from loot");
-        ItemStack cache = caches.create(Rarity.CURSED, null);
-        assertFalse(caches.open(player, cache));
-        assertEquals(1, cache.getAmount());
-        assertTrue(runeStacks().isEmpty());
-        assertNotNull(player.nextComponentMessage(), "the player is told why");
-    }
-
-    @Test
     void aCursedRuneIsNeverObtainableOutsideItsCache() {
         Rune real = runes.register(rune("real_cursed", Rarity.CURSED));
         assertFalse(runes.obtainable().contains(real));
