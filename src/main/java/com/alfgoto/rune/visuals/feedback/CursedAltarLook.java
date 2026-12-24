@@ -12,8 +12,8 @@ import org.bukkit.Sound;
 import org.bukkit.World;
 
 /**
- * The Cursed Altar: dark red dust around it during a fight; a low bell when it rises, a heartbeat when a player pays,
- * a roar on each wave, a deep thud when it breaks and a chime when it gives its Caches.
+ * The Cursed Altar: dark red dust around it once a second during a fight; a low bell when it rises, a heartbeat when a
+ * player pays, a roar on each wave, a deep thud when it breaks and a chime when it gives its Caches.
  */
 @AutoService(EffectLook.class)
 public final class CursedAltarLook implements EffectLook {

@@ -20,8 +20,9 @@ Design: `docs/cursed-runes.md`, "Cursed Altar". Numbers: `config/cursed_altar.ym
 - Mobs get the spot's Danger Level boost, plus +50% health and +35% damage.
 - They don't burn, change into another mob, call help, pick up items, change blocks or use portals.
 - A mob more than 24 blocks from the altar is brought back. A mob that vanishes without dying comes back.
+- Its mobs never despawn on their own.
 - The next wave comes when the last mob of the wave is dead (within 1 second).
-- On Peaceful the altar breaks: never a free reward.
+- On Peaceful the altar breaks: never a free reward. The blood is still taken.
 
 ## The end
 - Nobody who paid within 48 blocks = it breaks.

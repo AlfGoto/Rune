@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Random;
+import java.util.Set;
 import org.bukkit.Difficulty;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -44,6 +45,7 @@ class CursedAltarTest {
 
     private final List<BlockPopulator> populators = new ArrayList<>();
     private final List<PlayerMock> rewarded = new ArrayList<>();
+    private final List<Mob> kept = new ArrayList<>();
     private ServerMock server;
     private WorldMock world;
     private PlayerMock player;
@@ -89,6 +91,7 @@ class CursedAltarTest {
                 flat,
                 new AttributeLayers(plugin),
                 who -> rewarded.add((PlayerMock) who),
+                kept::add,
                 new Random(1) {
                     @Override
                     public double nextDouble() {
@@ -237,6 +240,13 @@ class CursedAltarTest {
             assertNotNull(health.getModifier(new NamespacedKey("rune", "cursed_altar")), "the altar's own");
             assertEquals(health.getValue(), mob.getHealth(), 1e-6, "spawns at full health");
         }
+    }
+
+    @Test
+    void itsMobsNeverDespawn() {
+        CursedAltar altar = altar();
+        altars.pay(altar, player);
+        assertEquals(Set.copyOf(mobs(altar)), Set.copyOf(kept));
     }
 
     @Test

@@ -54,6 +54,9 @@ final class CursedAltars {
     private final AltarSpots spots;
     private final AttributeLayers layers;
     private final Consumer<Player> reward;
+    /** Stops a wave mob despawning far from players. Passed in: MockBukkit lacks the call. */
+    private final Consumer<Mob> neverDespawn;
+
     private final RandomGenerator random;
 
     private final Map<UUID, CursedAltar> altars = new HashMap<>();
@@ -68,12 +71,14 @@ final class CursedAltars {
             AltarSpots spots,
             AttributeLayers layers,
             Consumer<Player> reward,
+            Consumer<Mob> neverDespawn,
             RandomGenerator random) {
         this.settings = settings;
         this.dangerAt = dangerAt;
         this.spots = spots;
         this.layers = layers;
         this.reward = reward;
+        this.neverDespawn = neverDespawn;
         this.random = random;
     }
 
@@ -374,6 +379,7 @@ final class CursedAltars {
             spawned.remove();
             return false;
         }
+        neverDespawn.accept(mob); // A despawned one would come back at full health.
         equip(mob, type);
         boost(mob, Attribute.MAX_HEALTH, settings.healthBonus());
         boost(mob, Attribute.ATTACK_DAMAGE, settings.damageBonus());
