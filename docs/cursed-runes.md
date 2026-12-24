@@ -82,7 +82,14 @@ No Job Level is needed.
   - dark red mist around the feet,
   - red drops that fly from the mob to you when you heal,
   - smoke and embers when the sun burns you,
-  - a burst of bats made of dark particles on a kill.
+  - **3 bats always fly around the vampire.**
+
+**The bats** (Alfred, 2026-12-24)
+- Real bats, always 3 while the curse is on you, whatever the Rank. Everyone sees them.
+- **Kill one and another comes back** after 5 s, in a puff of dark smoke.
+- They stay close (about 4 blocks), follow you across dimensions, and leave when the weapon leaves your hotbar.
+- Only a look: they never fight, give no loot and no XP, and your own hits and Runes go through them.
+- Never saved with the world: none is left behind after a logout, a stop or a crash.
 
 ### Greed
 - Natural blocks only, like every effect that multiplies drops. Mob loot for a weapon, catches for a rod.
