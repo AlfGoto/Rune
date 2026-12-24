@@ -71,7 +71,8 @@ runes:
     max-rank: 5
   # Allay Miner (Allay Rune, pickaxe): the Allay mines the nearest exposed natural ore within radius blocks of you,
   # once every interval-seconds at Rank 1, then interval-step-seconds less each Rank (5 / 4 / 3 / 2 / 1 s).
-  # The pickaxe's own effects apply to that ore (D37). scan-cap: most blocks scanned per beat.
+  # The pickaxe's own effects apply to that ore (D37). scan-cap: most blocks in the sphere;
+  # slice-size: blocks checked per beat (every 4 ticks). 3000 = all at once, so the cooldown is not longer.
   allay_miner:
     base: 1
     per-rank: 1
@@ -81,9 +82,10 @@ runes:
     min-interval-seconds: 1
     radius: 8
     scan-cap: 3000
+    slice-size: 3000
   # Allay Harvester (Allay Rune, hoe): one mature crop within radius blocks per trip, then replanted with a seed
   # from your inventory. Rank = cooldown: once every interval-seconds at Rank 1, then interval-step-seconds less
-  # each Rank (5 / 4 / 3 / 2 / 1 s). The hoe's own effects apply to that crop (D37). scan-cap: most blocks scanned.
+  # each Rank (5 / 4 / 3 / 2 / 1 s). The hoe's own effects apply to that crop (D37). scan-cap, slice-size: like Allay Miner.
   allay_harvester:
     base: 1
     per-rank: 1
@@ -93,6 +95,7 @@ runes:
     min-interval-seconds: 1
     radius: 8
     scan-cap: 3000
+    slice-size: 3000
   # Allay Digger (Allay Rune, shovel): one exposed natural shovel block within radius blocks per trip. Rank = cooldown:
   # once every interval-seconds at Rank 1, then interval-step-seconds less each Rank (5 / 4 / 3 / 2 / 1 s).
   # The shovel's own effects apply to that block (D37). scan-cap: most blocks in the sphere;
