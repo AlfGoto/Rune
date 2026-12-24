@@ -15,6 +15,7 @@ import com.alfgoto.rune.gameplay.weapons.Multishot;
 import com.alfgoto.rune.gameplay.weapons.Shotgun;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.block.BlockFace;
@@ -169,7 +170,7 @@ class ShotgunTest {
 
     @Test
     void theConeIsRandomAndInsideItsWidth() {
-        var directions = Multishot.randomCone(new Vector(0, 0, 1), 200, 15, new java.util.Random(7)::nextDouble);
+        var directions = Multishot.randomCone(new Vector(0, 0, 1), 200, 15, new Random(7)::nextDouble);
         for (Vector direction : directions) {
             assertTrue(Math.toDegrees(direction.angle(new Vector(0, 0, 1))) <= 15 + 1e-6);
         }

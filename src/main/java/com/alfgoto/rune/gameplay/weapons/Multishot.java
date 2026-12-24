@@ -3,6 +3,7 @@ package com.alfgoto.rune.gameplay.weapons;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.DoubleSupplier;
 import java.util.stream.IntStream;
 import org.bukkit.util.Vector;
 
@@ -71,7 +72,7 @@ public final class Multishot {
      * takes any spot of the cone, so they may overlap. {@code random} gives numbers in [0, 1). Same length as {@code aim}.
      */
     public static List<Vector> randomCone(
-            Vector aim, int count, double degrees, java.util.function.DoubleSupplier random) {
+            Vector aim, int count, double degrees, DoubleSupplier random) {
         Vector forward = aim.clone().normalize();
         Vector level = forward.getCrossProduct(new Vector(0, 1, 0));
         Vector right = level.lengthSquared() < 1e-9 ? new Vector(1, 0, 0) : level.normalize();
