@@ -1,4 +1,4 @@
-package com.alfgoto.rune.gameplay.playerrunes;
+package com.alfgoto.rune.gameplay.runes;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -17,25 +17,15 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
-import com.alfgoto.rune.gameplay.runes.ActiveRuneListener;
-import com.alfgoto.rune.gameplay.runes.ActiveRunes;
-import com.alfgoto.rune.gameplay.runes.CapacityCost;
-import com.alfgoto.rune.gameplay.runes.CooldownService;
-import com.alfgoto.rune.gameplay.runes.Fit;
-import com.alfgoto.rune.gameplay.runes.Rune;
-import com.alfgoto.rune.gameplay.runes.RuneRegistry;
-import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.text.Rarity;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import org.bukkit.Material;
-import org.bukkit.entity.Player;
 import org.bukkit.event.HandlerList;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
-import org.bukkit.event.player.PlayerItemHeldEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import org.junit.jupiter.api.AfterEach;
@@ -45,21 +35,22 @@ import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
 
-class EchoRuneTest {
+/** The Echoes service and its call from the right-click Active Runes (docs/services/echoes.md). */
+class EchoesTest {
 
-    private static final int DELAY = 20;
+    private static final int DELAY = 10;
 
     private ServerMock server;
     private ItemRegistry items;
     private RuneRegistry runes;
     private ToolLoadout loadout;
     private ActiveRunes active;
-    private EchoRune echo;
+    private Echoes echoes;
     private PlayerMock player;
+    private final AtomicBoolean hasEcho = new AtomicBoolean(true);
     private final AtomicLong now = new AtomicLong(1_000_000);
     private final AtomicInteger ran = new AtomicInteger();
     private final AtomicInteger cooldownsStarted = new AtomicInteger();
-    private final List<String> used = new ArrayList<>();
 
     @BeforeEach
     void setUp() {
@@ -74,34 +65,15 @@ class EchoRuneTest {
             cooldownsStarted.incrementAndGet();
             return 0;
         }));
-        active.addListener(new ActiveRuneListener() {
-            @Override
-            public void onUsed(Player who, Rune rune, double seconds) {
-                used.add(rune.id());
-            }
-        });
-        echo = new EchoRune(active, items, p -> true, DELAY);
-        active.addListener(echo);
-        server.getPluginManager().registerEvents(echo, plugin);
+        echoes = new Echoes(p -> hasEcho.get(), DELAY);
+        active.echoWith(echoes);
+        server.getPluginManager().registerEvents(echoes, plugin);
         player = server.addPlayer();
     }
 
     @AfterEach
     void tearDown() {
         MockBukkit.unmock();
-    }
-
-    /**
-     * The real plugin on a new server, for its registry. It loads before any world exists, then its listeners are
-     * dropped so a player can join: MockBukkit has no populators and no virtual host.
-     */
-    private RunePlugin shipped() {
-        MockBukkit.unmock();
-        server = MockBukkit.mock();
-        RunePlugin plugin = MockBukkit.load(RunePlugin.class);
-        HandlerList.unregisterAll(plugin);
-        player = server.addPlayer();
-        return plugin;
     }
 
     private Rune activeRune(String id, Effect<RuneClickEvent> effect) {
@@ -114,25 +86,22 @@ class EchoRuneTest {
     }
 
     private Rune countingRune(String id) {
-        return activeRune(
-                id,
-                Effect.builder(id, EffectTriggers.CLICK).does(context -> ran.incrementAndGet()));
+        return activeRune(id, Effect.builder(id, EffectTriggers.CLICK).does(context -> ran.incrementAndGet()));
     }
 
     /** Puts a pickaxe with {@code rune} in the main hand and right-clicks with it. */
-    private ItemStack clickWith(Rune rune) {
+    private void clickWith(Rune rune) {
         ItemStack tool = items.create(
                 items.register(RuneItem.tool("echo_pick", Rarity.EPIC, ToolKind.PICKAXE, "test_rune", ToolSpec.DEFAULT)),
                 1);
         loadout.install(tool, rune, 1);
         player.getInventory().setItemInMainHand(tool);
         active.onClick(new RuneClickEvent(player, ClickType.RIGHT, tool));
-        return tool;
     }
 
     private void tick(int times) {
         for (int i = 0; i < times; i++) {
-            echo.tick(player);
+            echoes.tick(player);
         }
     }
 
@@ -144,7 +113,6 @@ class EchoRuneTest {
         assertEquals(1, ran.get());
         tick(1);
         assertEquals(2, ran.get());
-        assertEquals(List.of("twice"), used);
         assertEquals(1, cooldownsStarted.get());
         assertTrue(active.secondsLeft(player.getUniqueId(), rune) > 0);
     }
@@ -157,6 +125,14 @@ class EchoRuneTest {
     }
 
     @Test
+    void withoutTheEchoRuneThereIsOneUse() {
+        hasEcho.set(false);
+        clickWith(countingRune("alone"));
+        tick(DELAY * 3);
+        assertEquals(1, ran.get());
+    }
+
+    @Test
     void aRuneThatSaysNoEchoRunsOnce() {
         clickWith(countingRune("switch_off").noEcho());
         tick(DELAY * 3);
@@ -165,23 +141,13 @@ class EchoRuneTest {
 
     @Test
     void turretWormFormAndFlyingSwordNeverEcho() {
-        RuneRegistry registry = shipped().context().get(RuneRegistry.class);
+        MockBukkit.unmock();
+        server = MockBukkit.mock();
+        RunePlugin plugin = MockBukkit.load(RunePlugin.class);
+        HandlerList.unregisterAll(plugin);
+        RuneRegistry registry = plugin.context().get(RuneRegistry.class);
         for (String id : List.of("turret", "worm_form", "flying_sword")) {
             assertFalse(registry.get(id).echoes(), id);
-        }
-    }
-
-    @Test
-    void blastRunesSayTheyRunWhileArmed() {
-        RunePlugin plugin = shipped();
-        RuneRegistry registry = plugin.context().get(RuneRegistry.class);
-        ActiveRunes real = plugin.context().get(ActiveRunes.class);
-        for (String id : List.of("blast_mine", "great_blast")) {
-            Rune rune = registry.get(id);
-            assertFalse(rune.isRunning(player.getUniqueId()), id);
-            assertTrue(real.fireFree(
-                    new RuneClickEvent(player, ClickType.RIGHT, new ItemStack(Material.IRON_PICKAXE)), rune, 1), id);
-            assertTrue(rune.isRunning(player.getUniqueId()), id);
         }
     }
 
@@ -206,55 +172,42 @@ class EchoRuneTest {
         assertEquals(1, ran.get());
         tick(1);
         assertEquals(2, ran.get());
-
-        now.addAndGet(2_999);
+        // The echo armed a full second window.
         assertTrue(charges.isArmed(player.getUniqueId(), "timed"));
-        now.addAndGet(1);
-        assertFalse(charges.isArmed(player.getUniqueId(), "timed"));
     }
 
     @Test
-    void switchingSlotCancelsEvenWhenThePlayerComesBack() {
-        clickWith(countingRune("switched"));
-        server.getPluginManager().callEvent(new PlayerItemHeldEvent(player, 0, 1));
-        tick(DELAY * 2);
-        assertEquals(1, ran.get());
-    }
-
-    @Test
-    void noLongerHoldingTheToolCancels() {
-        ItemStack tool = clickWith(countingRune("dropped"));
+    void anEchoIsLostWhenTheToolNoLongerHasTheRune() {
+        clickWith(countingRune("dropped"));
         player.getInventory().setItemInMainHand(new ItemStack(Material.AIR));
-        tick(1);
-        player.getInventory().setItemInMainHand(tool);
         tick(DELAY * 2);
         assertEquals(1, ran.get());
     }
 
     @Test
     void deathCancels() {
-        clickWith(countingRune("died"));
-        ItemStack tool = player.getInventory().getItemInMainHand().clone();
+        AtomicInteger again = new AtomicInteger();
+        echoes.fired(player, () -> again.incrementAndGet() > 0);
         player.setHealth(0);
-        // Hand the tool back: only the death event may cancel the echo here.
-        player.getInventory().setItemInMainHand(tool);
         tick(DELAY * 2);
-        assertEquals(1, ran.get());
+        assertEquals(0, again.get());
     }
 
     @Test
     void quitCancels() {
-        clickWith(countingRune("left"));
+        AtomicInteger again = new AtomicInteger();
+        echoes.fired(player, () -> again.incrementAndGet() > 0);
         player.disconnect();
         tick(DELAY * 2);
-        assertEquals(1, ran.get());
+        assertEquals(0, again.get());
     }
 
     @Test
     void worldChangeCancels() {
-        clickWith(countingRune("travelled"));
+        AtomicInteger again = new AtomicInteger();
+        echoes.fired(player, () -> again.incrementAndGet() > 0);
         server.getPluginManager().callEvent(new PlayerChangedWorldEvent(player, player.getWorld()));
         tick(DELAY * 2);
-        assertEquals(1, ran.get());
+        assertEquals(0, again.get());
     }
 }

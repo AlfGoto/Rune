@@ -12,6 +12,7 @@ import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.jobs.LevelCurve;
 import com.alfgoto.rune.gameplay.playerrunes.DashRune;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.runes.Echoes;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.PlayerLoadout;
 import com.alfgoto.rune.gameplay.runes.Rune;
@@ -167,6 +168,42 @@ class DashRuneTest {
         backKey(true);
         assertEquals(1, used.size());
         assertTrue(player.getVelocity().getZ() < 0); // looking south: back is north
+    }
+
+    private long dashes() {
+        return used.stream().filter(event -> event.effectId().equals("dash")).count();
+    }
+
+    private void tickEchoes(int ticks) {
+        Echoes echoes = plugin.context().get(Echoes.class);
+        for (int i = 0; i < ticks; i++) {
+            echoes.tick(player);
+        }
+    }
+
+    @Test
+    void withEchoADashFiresTwiceWithOneCooldown() {
+        install(runes.get("dash"), 1);
+        install(runes.get("echo"), 1);
+        tap(Direction.BACK, false);
+        assertEquals(1, dashes());
+        double cooldown = remaining();
+        tickEchoes(9); // 0.5 s = 10 ticks
+        assertEquals(1, dashes());
+        tickEchoes(1);
+        assertEquals(2, dashes());
+        assertTrue(remaining() > 0 && remaining() <= cooldown);
+        // An echo never echoes.
+        tickEchoes(100);
+        assertEquals(2, dashes());
+    }
+
+    @Test
+    void withoutEchoADashFiresOnce() {
+        install(runes.get("dash"), 1);
+        tap(Direction.BACK, false);
+        tickEchoes(100);
+        assertEquals(1, dashes());
     }
 
     @Test

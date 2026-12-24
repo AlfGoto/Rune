@@ -5,4 +5,4 @@ runes:
     per-rank: 0
     max-rank: 1
     # Seconds between the first use (or its end, for a Rune that lasts) and the echo.
-    delay-seconds: 1
+    delay-seconds: 0.5

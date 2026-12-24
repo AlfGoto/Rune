@@ -2,6 +2,7 @@ package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.foundations.input.JumpPressEvent;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
+import com.alfgoto.rune.gameplay.runes.Echoes;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -58,11 +59,13 @@ final class ChargedJumpListener implements Listener {
 
     private final ToDoubleFunction<Player> blocksPerStep;
     private final ChargedJumpRules rules;
+    private final Echoes echoes;
     private final Map<UUID, Integer> charges = new HashMap<>();
     private final Map<UUID, Climb> climbs = new HashMap<>();
 
     /** @param blocksPerStep the stacked Charged Jump value of a player (0 without the Rune) */
-    ChargedJumpListener(ToDoubleFunction<Player> blocksPerStep, ChargedJumpRules rules) {
+    ChargedJumpListener(ToDoubleFunction<Player> blocksPerStep, ChargedJumpRules rules, Echoes echoes) {
+        this.echoes = echoes;
         this.blocksPerStep = blocksPerStep;
         this.rules = rules;
     }
@@ -102,9 +105,19 @@ final class ChargedJumpListener implements Listener {
             return;
         }
         double height = ChargedJumpRules.apex(jumpSpeed(player)) + bonus;
-        climbs.put(player.getUniqueId(),
-                new Climb(ChargedJumpRules.launch(height), player.getLocation().getY()));
+        launch(player, height, bonus);
+        // The echo is the same launch, once the climb is over, if the player is still free to climb.
+        echoes.fired(
+                player,
+                () -> climbs.containsKey(player.getUniqueId()),
+                () -> canClimb(player) && launch(player, height, bonus));
+    }
+
+    /** The launch itself: the first use and its echo. */
+    private boolean launch(Player player, double height, double bonus) {
+        climbs.put(player.getUniqueId(), new Climb(ChargedJumpRules.launch(height), player.getLocation().getY()));
         EffectUsedEvent.fire(player, ID, player.getLocation(), List.of(), bonus);
+        return true;
     }
 
     private void climb(Player player) {
