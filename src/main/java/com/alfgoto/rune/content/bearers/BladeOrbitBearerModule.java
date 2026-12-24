@@ -31,6 +31,7 @@ public final class BladeOrbitBearerModule implements RuneModule {
         return new BladeOrbitBearer.Settings(
                 config.getInt("blade-orbit-bearer.base-swords"),
                 config.getDouble("blade-orbit-bearer.damage"),
-                sword == null ? Material.IRON_SWORD : sword);
+                sword == null ? Material.IRON_SWORD : sword,
+                new java.util.HashSet<>(config.getStringList("blade-orbit-bearer.angry-only")));
     }
 }

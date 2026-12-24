@@ -91,12 +91,10 @@ public final class BladeOrbits {
         run(key, !owner.isValid() || owner.isDead(), weapon, count, owner.getLocation(), new Strikes() {
             @Override
             public List<LivingEntity> near(Location at, double radius) {
-                double limit = radius * radius;
-                return at.getWorld().getPlayers().stream()
+                return at.getWorld().getNearbyPlayers(at, radius).stream()
                         .filter(p -> !p.isDead()
                                 && (p.getGameMode() == org.bukkit.GameMode.SURVIVAL
-                                        || p.getGameMode() == org.bukkit.GameMode.ADVENTURE)
-                                && p.getLocation().distanceSquared(at) <= limit)
+                                        || p.getGameMode() == org.bukkit.GameMode.ADVENTURE))
                         .map(p -> (LivingEntity) p)
                         .toList();
             }

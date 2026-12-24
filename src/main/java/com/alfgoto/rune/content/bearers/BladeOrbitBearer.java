@@ -18,7 +18,7 @@ final class BladeOrbitBearer implements BearerAbility {
     static final String ID = BladeOrbits.EFFECT;
 
     /** Numbers of config {@code blade-orbit-bearer}. */
-    record Settings(int baseSwords, double damage, Material sword) {}
+    record Settings(int baseSwords, double damage, Material sword, java.util.Set<String> angryOnly) {}
 
     private final Settings settings;
     private final BladeOrbits orbits;
@@ -52,6 +52,12 @@ final class BladeOrbitBearer implements BearerAbility {
 
     @Override
     public void act(Mob bearer, int rank) {
+        // Neutral mobs (zombified piglin): the swords only turn while it is angry at a player.
+        if (settings.angryOnly().contains(bearer.getType().name().toLowerCase(java.util.Locale.ROOT))
+                && !(bearer.getTarget() instanceof org.bukkit.entity.Player)) {
+            orbits.remove(bearer.getUniqueId());
+            return;
+        }
         var equipment = bearer.getEquipment();
         if (equipment == null) {
             return;

@@ -2,7 +2,9 @@
 blade-orbit-bearer:
   # Swords = this + Rank (Rank 1 / 2 / 3 = 2 / 3 / 4 swords).
   base-swords: 1
-  # Damage of one sword hit on a player (2 = one heart), before armor. One hit per 0.5 s per sword.
+  # Damage of one sword hit on a player (2 = one heart), before armor. One hit per 0.5 s per sword (set by `blade_orbit.hit-interval-seconds` in runes.yml, not here).
   damage: 3
   # A Bearer with no sword in hand gets this one.
   sword: iron_sword
+  # Neutral mobs: the swords only turn while it is angry at a player.
+  angry-only: [zombified_piglin]

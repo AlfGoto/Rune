@@ -65,6 +65,6 @@ class BladeOrbitBearerTest {
         var settings = settings();
         assertTrue(settings.damage() > 0);
         assertEquals(Material.IRON_SWORD, settings.sword());
-        assertFalse(EntityType.SKELETON.getEntityClass().isAssignableFrom(org.bukkit.entity.Zombie.class));
+        assertTrue(settings.angryOnly().contains("zombified_piglin"));
     }
 }
