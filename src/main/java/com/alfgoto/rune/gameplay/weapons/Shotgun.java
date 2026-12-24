@@ -25,16 +25,16 @@ public final class Shotgun {
             double coneDegreesPerRank,
             int maxBeams) {
 
-        /** Reads the config (0 for a missing key: the Rune's {@code require} fails the build on those). */
+        /** Reads the config (a missing key throws; the Rune's {@code require} fails the build on it first). */
         public static Numbers of(RuneConfig config) {
             return new Numbers(
-                    config.runeNumber(EFFECT, "beams").orElse(0),
-                    config.runeNumber(EFFECT, "beams-per-rank").orElse(0),
-                    config.runeNumber(EFFECT, "range-cut").orElse(0),
-                    config.runeNumber(EFFECT, "range-cut-per-rank").orElse(0),
-                    config.runeNumber(EFFECT, "cone-degrees").orElse(0),
-                    config.runeNumber(EFFECT, "cone-degrees-per-rank").orElse(0),
-                    (int) config.runeNumber(EFFECT, "max-beams").orElse(24));
+                    config.runeNumber(EFFECT, "beams").orElseThrow(),
+                    config.runeNumber(EFFECT, "beams-per-rank").orElseThrow(),
+                    config.runeNumber(EFFECT, "range-cut").orElseThrow(),
+                    config.runeNumber(EFFECT, "range-cut-per-rank").orElseThrow(),
+                    config.runeNumber(EFFECT, "cone-degrees").orElseThrow(),
+                    config.runeNumber(EFFECT, "cone-degrees-per-rank").orElseThrow(),
+                    (int) config.runeNumber(EFFECT, "max-beams").orElseThrow());
         }
 
         /** Extra beams of a Rank. */

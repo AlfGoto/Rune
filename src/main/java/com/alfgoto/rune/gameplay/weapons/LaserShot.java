@@ -8,6 +8,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Predicate;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
@@ -95,12 +96,9 @@ public final class LaserShot {
         List<LivingEntity> claimed = new ArrayList<>();
         List<Beam> beams = new ArrayList<>();
         Location eye = player.getEyeLocation();
-        for (Vector direction : Multishot.randomCone(
-                eye.getDirection(),
-                count,
-                halfDegrees,
-                java.util.concurrent.ThreadLocalRandom.current()::nextDouble)) {
-            Location turned = player.getEyeLocation().setDirection(direction);
+        for (Vector direction :
+                Multishot.randomCone(eye.getDirection(), count, halfDegrees, ThreadLocalRandom.current()::nextDouble)) {
+            Location turned = eye.clone().setDirection(direction);
             beams.add(trace(player, turned, true, true, effectId, range, damage, claimed, mob -> true));
         }
         return beams;
