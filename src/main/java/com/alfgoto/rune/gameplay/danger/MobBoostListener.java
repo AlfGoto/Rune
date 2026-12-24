@@ -62,7 +62,8 @@ final class MobBoostListener implements Listener {
             return false;
         }
         event.setCancelled(true);
-        mob.getWorld().spawnEntity(mob.getLocation(), entityType, CreatureSpawnEvent.SpawnReason.CUSTOM);
+        NaturalSwap.run(() ->
+                mob.getWorld().spawnEntity(mob.getLocation(), entityType, CreatureSpawnEvent.SpawnReason.CUSTOM));
         return true;
     }
 

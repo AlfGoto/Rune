@@ -1,0 +1,5 @@
+{
+  "rune.bearer.name": "%s · %s %s",
+  "rune.command.bearer.usage": "Utilisation : /rune debug bearer <%s> [rang]",
+  "rune.command.bearer.spawned": "Porteur de Rune apparu : %s"
+}

@@ -1,0 +1,10 @@
+# Zap on a Rune Bearer. Its own numbers: the player's Zap Rune is for hitting mobs.
+zap-bearer:
+  range: 5
+  period-ticks: 40
+  # Damage per Zap = Rank x this (2 = one heart), before armor.
+  damage-per-rank: 2
+  # Only mobs that walk carry it.
+  cannot-carry: [ghast, phantom, vex, blaze, guardian, shulker]
+  # Neutral mobs: they only zap while angry at a player.
+  angry-only: [enderman, zombified_piglin]

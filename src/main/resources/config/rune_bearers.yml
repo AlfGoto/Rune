@@ -1,0 +1,21 @@
+# Rune Bearers (docs/rune-bearers.md): rare hostile mobs that carry a Rune.
+rune-bearers:
+  # Danger Level from which a natural hostile spawn can be a Bearer.
+  min-level:
+    overworld: 30
+    nether: 60
+    end: 30
+  # 1% at the minimum, +0.1% per Danger Level above it, never more than 4%.
+  chance: 0.01
+  chance-per-level: 0.001
+  max-chance: 0.04
+  # Rank 1 at the minimum, one more Rank every 15 Danger Levels.
+  rank-step: 15
+  max-rank: 3
+  # At most one Bearer within this many blocks.
+  spacing: 64
+  # Multipliers, on top of the Danger Level boost. A baby does not get bigger.
+  health: 2
+  scale: 1.25
+  # Mobs that are never Bearers (the Wither and the Dragon never are).
+  never: [warden, elder_guardian]
