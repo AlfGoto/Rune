@@ -136,7 +136,7 @@ jobs:
           # Python + npm install: for tools/texture-gen (python3 export_all.py, npm install minecraft-assets).
           # npm run / npx / node: to build and test the wiki (cd wiki && npm run build). git cherry-pick: to move a commit to a fresh branch.
           claude_args: |
-            --model claude-sonnet-5-6
+            --model claude-sonnet-5-5
             --max-turns 60
             --allowedTools "Bash(git fetch:*),Bash(git pull:*),Bash(git merge:*),Bash(git add:*),Bash(git commit:*),Bash(./gradlew:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr checks:*),Bash(gh pr comment:*),Bash(gh issue view:*),Bash(gh issue comment:*),Bash(cd:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(gradle:*),Bash(java:*),Bash(javap:*),Bash(jar:*),Bash(unzip:*),Bash(git checkout:*),Bash(git switch:*),Bash(git branch:*),Bash(git show:*),Bash(git rm:*),Bash(git mv:*),Bash(git restore:*),Bash(git rebase:*),Bash(ls:*),Bash(mkdir:*),Bash(chmod:*),Bash(mv:*),Bash(cp:*),Bash(rm:*),Bash(gh pr edit:*),Bash(gh pr ready:*),Bash(gh issue list:*),Bash(python3:*),Bash(python:*),Bash(pip install:*),Bash(npm install:*),Bash(npm ci:*),Bash(npm run:*),Bash(npm test:*),Bash(npx:*),Bash(node:*),Bash(git cherry-pick:*),Bash(gh pr list:*),WebSearch,WebFetch"
             --append-system-prompt "Your rules are in CLAUDE.md at the repo root: follow them. Read only the docs your task touches (CLAUDE.md has the table)."
