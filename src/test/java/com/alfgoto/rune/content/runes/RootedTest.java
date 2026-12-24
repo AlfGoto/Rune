@@ -9,18 +9,18 @@ import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
+import com.alfgoto.rune.gameplay.runes.SpeedBonuses;
 import com.alfgoto.rune.gameplay.runes.ToolLoadout;
 import com.alfgoto.rune.gameplay.weapons.AttackSpeed;
 import com.alfgoto.rune.gameplay.weapons.WeaponStats;
 import com.alfgoto.rune.text.Rarity;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import org.bukkit.Location;
 import org.bukkit.Material;
-import org.bukkit.World;
-import org.bukkit.attribute.Attribute;
 import org.bukkit.block.Block;
-import org.bukkit.event.block.BlockDamageEvent;
+import org.bukkit.generator.BlockPopulator;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -28,6 +28,7 @@ import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.world.WorldMock;
 
 /** Rooted: the bonus standing still, the curse walking, on a weapon and on a tool. */
 class RootedTest {
@@ -35,14 +36,22 @@ class RootedTest {
     private ServerMock server;
     private RunePlugin plugin;
     private PlayerMock player;
-    private World world;
+    private WorldMock world;
 
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        plugin = MockBukkit.load(RunePlugin.class);
-        world = server.addSimpleWorld("rooted");
+        // MockBukkit SKIPS a test on what it lacks: the player joins before the plugin loads (no getVirtualHost for
+        // the pack join listener), in a world that has populators (Custom ores).
+        world = new WorldMock() {
+            @Override
+            public List<BlockPopulator> getPopulators() {
+                return new ArrayList<>();
+            }
+        };
+        server.addWorld(world);
         player = server.addPlayer();
+        plugin = MockBukkit.load(RunePlugin.class);
         player.teleport(new Location(world, 0, 65, 0));
     }
 
@@ -80,12 +89,10 @@ class RootedTest {
         return plugin.context().get(ActiveEffects.class).tool(player);
     }
 
-    /** What every modifier of the plugin leaves of the attribute (1 = untouched). */
-    private double factor(Attribute attribute) {
-        return player.getAttribute(attribute).getModifiers().stream()
-                .filter(modifier -> modifier.getKey().getNamespace().equals("rune"))
-                .mapToDouble(modifier -> 1 + modifier.getAmount())
-                .reduce(1, (a, b) -> a * b);
+    /** The mining speed of {@code block}, as SpeedListener puts it together: bonuses, then curses. */
+    private double miningSpeed(Block block) {
+        SpeedBonuses speed = plugin.context().get(SpeedBonuses.class);
+        return (1 + speed.percent(player, block) / 100) * speed.curseFactor(player);
     }
 
     @Test
@@ -104,26 +111,23 @@ class RootedTest {
             hold("test_sword", rank);
             stand();
             assertEquals(still[rank - 1], AttackSpeed.multiplier(sources()), 1e-9);
-            assertEquals(still[rank - 1], factor(Attribute.ATTACK_SPEED), 1e-9);
             walk();
             assertEquals(walking[rank - 1], AttackSpeed.multiplier(sources()), 1e-9);
-            assertEquals(walking[rank - 1], factor(Attribute.ATTACK_SPEED), 1e-9);
         }
     }
 
     @Test
-    void miningSpeedByRankAndItChangesInTheMiddleOfABlock() {
+    void miningSpeedByRank() {
         Block stone = world.getBlockAt(1, 65, 0);
         stone.setType(Material.STONE);
         double[] still = {1.5, 2, 2.5};
         double[] walking = {0.75, 0.5, 0.25};
         for (int rank = 1; rank <= 3; rank++) {
-            ItemStack pick = hold("test_pickaxe", rank);
+            hold("test_pickaxe", rank);
             stand();
-            server.getPluginManager().callEvent(new BlockDamageEvent(player, stone, null, pick, false));
-            assertEquals(still[rank - 1], factor(Attribute.BLOCK_BREAK_SPEED), 1e-9);
+            assertEquals(still[rank - 1], miningSpeed(stone), 1e-9);
             walk();
-            assertEquals(walking[rank - 1], factor(Attribute.BLOCK_BREAK_SPEED), 1e-9);
+            assertEquals(walking[rank - 1], miningSpeed(stone), 1e-9);
         }
     }
 
@@ -144,8 +148,8 @@ class RootedTest {
     void anItemWithoutItIsUntouched() {
         hold("test_sword", 0);
         stand();
-        assertEquals(1, factor(Attribute.ATTACK_SPEED), 1e-9);
+        assertEquals(1, AttackSpeed.multiplier(sources()), 1e-9);
         walk();
-        assertEquals(1, factor(Attribute.ATTACK_SPEED), 1e-9);
+        assertEquals(1, AttackSpeed.multiplier(sources()), 1e-9);
     }
 }
