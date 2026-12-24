@@ -142,7 +142,7 @@ public final class LaserRuneModule implements RuneModule {
             if (cooldowns.blocked(player, ID, weapon)) {
                 return;
             }
-            double speed = Stacking.total(AttackSpeed.EFFECT, effects.tool(player));
+            double speed = AttackSpeed.percent(effects.tool(player));
             cooldowns.start(
                     player,
                     ID,

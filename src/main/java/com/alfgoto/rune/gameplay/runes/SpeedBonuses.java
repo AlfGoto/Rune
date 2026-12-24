@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.BiPredicate;
+import java.util.function.Consumer;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -18,7 +19,11 @@ import org.bukkit.inventory.ItemStack;
  */
 public final class SpeedBonuses {
 
+    /** A curse malus in % on the mining speed: applied last, it multiplies the result. */
+    public static final String CURSE = "mining_speed_curse";
+
     private final ActiveEffects active;
+    private Consumer<Player> reapply = player -> {};
     private final Map<String, BiPredicate<Player, Block>> rules = new LinkedHashMap<>();
     private final Map<String, ValueRule> valueRules = new LinkedHashMap<>();
 
@@ -50,6 +55,20 @@ public final class SpeedBonuses {
         if (rules.containsKey(effectId) || valueRules.putIfAbsent(effectId, rule) != null) {
             throw new IllegalArgumentException("Speed effect already registered: " + effectId);
         }
+    }
+
+    /** A live bonus or curse changed on {@code player}: applies it again to the block they are mining. */
+    public void refresh(Player player) {
+        reapply.accept(player);
+    }
+
+    void onRefresh(Consumer<Player> reapply) {
+        this.reapply = reapply;
+    }
+
+    /** What the curses of the tool in the player's hand leave of the mining speed (1 = no curse). */
+    public double curseFactor(Player player) {
+        return Stacking.curseFactor(CURSE, active.tool(player));
     }
 
     /** The total speed bonus in percent (0 = none) of the Runes on the tool in the player's hand, for this block. */

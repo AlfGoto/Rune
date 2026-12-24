@@ -17,6 +17,8 @@ public final class SpeedModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         SpeedBonuses bonuses = ctx.provide(SpeedBonuses.class, new SpeedBonuses(ctx.get(ActiveEffects.class)));
-        ctx.listen(new SpeedListener(ctx.plugin(), bonuses));
+        SpeedListener listener = new SpeedListener(ctx.plugin(), bonuses);
+        bonuses.onRefresh(listener::reapply);
+        ctx.listen(listener);
     }
 }

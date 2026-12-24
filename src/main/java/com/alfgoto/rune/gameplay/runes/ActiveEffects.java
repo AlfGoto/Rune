@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -58,6 +59,14 @@ public final class ActiveEffects implements Listener {
         final Map<Integer, Cached> hotbar = new ConcurrentHashMap<>();
     }
 
+    /** More sources for an item, from what the player does right now (a Rune that is on while they stand still). */
+    @FunctionalInterface
+    public interface LiveSources {
+        /** The sources to add to {@code installed}, the sources of {@code item}. */
+        List<Stacking.Source> of(Player player, ItemStack item, List<Stacking.Source> installed);
+    }
+
+    private final List<LiveSources> live = new CopyOnWriteArrayList<>();
     private final Plugin plugin;
     private final PlayerLoadout playerLoadout;
     private final ToolLoadout toolLoadout;
@@ -101,6 +110,20 @@ public final class ActiveEffects implements Listener {
     /** The sources of the tool in the main hand (empty for air or a Broken tool). */
     public List<Stacking.Source> tool(Player player) {
         return sourcesOf(player, snapshot(player), EquipmentSlot.HAND);
+    }
+
+    /** {@link #tool} without the {@link #addLive live} sources: what the item itself holds. */
+    public List<Stacking.Source> installedTool(Player player) {
+        Cached cached = snapshot(player).slots.get(EquipmentSlot.HAND);
+        if (cached == null || cached.piece() == Piece.EMPTY) {
+            return List.of();
+        }
+        return installedOf(player, cached, player.getInventory().getItem(EquipmentSlot.HAND));
+    }
+
+    /** Every read of an item's sources also gets what {@code sources} adds. Nothing is cached. */
+    public void addLive(LiveSources sources) {
+        live.add(sources);
     }
 
     /** A tool in the hotbar or offhand that gives sources: its inventory slot (0-8, or 40 for the offhand). */
@@ -161,11 +184,20 @@ public final class ActiveEffects implements Listener {
         return sourcesOf(player, cached, player.getInventory().getItem(slot));
     }
 
-    private List<Stacking.Source> sourcesOf(Player player, Cached cached, ItemStack live) {
+    private List<Stacking.Source> sourcesOf(Player player, Cached cached, ItemStack stack) {
+        List<Stacking.Source> installed = installedOf(player, cached, stack);
+        List<Stacking.Source> sources = new ArrayList<>(installed);
+        for (LiveSources more : live) {
+            sources.addAll(more.of(player, stack, installed));
+        }
+        return sources;
+    }
+
+    private List<Stacking.Source> installedOf(Player player, Cached cached, ItemStack stack) {
         // Trait bindings first, then the installed Runes (same order as ToolLoadout.sources).
         List<Stacking.Source> sources = new ArrayList<>();
         for (TraitBinding binding : cached.piece().bindings()) {
-            sources.add(binding.source(player, live));
+            sources.add(binding.source(player, stack));
         }
         sources.addAll(cached.piece().runes());
         return sources;

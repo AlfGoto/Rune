@@ -1,19 +1,24 @@
 package com.alfgoto.rune.gameplay.weapons;
 
+import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
+import org.bukkit.plugin.Plugin;
 
 /**
  * The shared Attack Speed model (docs/jobs/combat-archery.md, Q5 / Q26 / Q27).
@@ -38,17 +43,35 @@ public final class AttackSpeed implements Listener {
     /** The effect id of the Attack Speed Rune. */
     public static final String EFFECT = "attack_speed";
 
+    /** A curse malus in % on the Attack Speed: applied last, it multiplies ({@link Stacking#curseFactor}). */
+    public static final String CURSE = "attack_speed_curse";
+
+    /** The attribute layer of the live sources of a weapon that hits. */
+    private static final String LIVE_LAYER = "live_attack_speed";
+
     private final ItemRegistry items;
+    private final AttributeLayers layers;
     /** Use ticks owed to each player drawing a bow-like weapon (the fraction that did not fill a tick yet). */
     private final Map<UUID, Double> owed = new ConcurrentHashMap<>();
 
-    public AttackSpeed(ItemRegistry items) {
+    public AttackSpeed(Plugin plugin, ItemRegistry items) {
         this.items = items;
+        this.layers = new AttributeLayers(plugin);
     }
 
     /** The multiplier of a base for a total of {@code percent} (40 gives 1.4). Never below 0. */
     public static double multiplier(double percent) {
         return Math.max(0, 1 + percent / 100);
+    }
+
+    /** The multiplier of a base with every Attack Speed bonus of {@code sources}, then every curse. */
+    public static double multiplier(List<Stacking.Source> sources) {
+        return multiplier(Stacking.total(EFFECT, sources)) * Stacking.curseFactor(CURSE, sources);
+    }
+
+    /** The one % that gives {@link #multiplier(List)}, for a clock that takes a percent. */
+    public static double percent(List<Stacking.Source> sources) {
+        return (multiplier(sources) - 1) * 100;
     }
 
     /** The actions per second of a weapon with {@code base} and a {@code percent} bonus. */
@@ -66,19 +89,34 @@ public final class AttackSpeed implements Listener {
         return new double[] {whole, total - whole};
     }
 
-    /** One beat (every tick): speeds up or slows down the draw, reload or throw charge of the weapon in the main hand. */
+    /**
+     * One beat (every tick): speeds up or slows down the draw, reload or throw charge of the weapon in the main hand,
+     * and gives a weapon that hits its live sources ({@link ActiveEffects#addLive}).
+     */
     public void tick(Player player, ActiveEffects effects) {
-        Optional<ToolKind> kind = items.of(player.getInventory().getItemInMainHand())
-                .flatMap(items::toolStats)
-                .map(ToolStats::kind);
+        Optional<ToolStats> stats = items.of(player.getInventory().getItemInMainHand()).flatMap(items::toolStats);
+        Optional<ToolKind> kind = stats.map(ToolStats::kind);
         // A trident's throw is charged like a bow is drawn.
         boolean charged = kind.filter(k -> k.isBowLike() || k == ToolKind.TRIDENT).isPresent();
-        double percent = charged ? Stacking.total(EFFECT, effects.tool(player)) : 0;
-        if (percent != 0 && player.isHandRaised() && player.getActiveItemHand() == EquipmentSlot.HAND) {
-            changeUseSpeed(player, multiplier(percent));
+        double multiplier = charged ? multiplier(effects.tool(player)) : 1;
+        if (multiplier != 1 && player.isHandRaised() && player.getActiveItemHand() == EquipmentSlot.HAND) {
+            changeUseSpeed(player, multiplier);
         } else {
             owed.remove(player.getUniqueId());
         }
+        // The item's own attribute holds the installed Runes; only what changes with no change of the item is here.
+        boolean hits = stats.filter(base -> !base.kind().isBowLike() && base.attackSpeed() > 0).isPresent();
+        layers.set(
+                player,
+                Attribute.ATTACK_SPEED,
+                LIVE_LAYER,
+                hits ? liveFactor(player, effects) - 1 : 0,
+                AttributeModifier.Operation.MULTIPLY_SCALAR_1);
+    }
+
+    private static double liveFactor(Player player, ActiveEffects effects) {
+        double installed = multiplier(effects.installedTool(player));
+        return installed > 0 ? multiplier(effects.tool(player)) / installed : 1;
     }
 
     @EventHandler
