@@ -31,6 +31,7 @@ public final class RuneConfig {
     public static final String QUEST_REWARD_ACCOUNT_XP = "quests.reward-account-xp";
     public static final String RUNE_COST_BASE = "capacity.rune-cost.base";
     public static final String RUNE_COST_PER_RANK = "capacity.rune-cost.per-rank";
+    public static final String RUNE_COST_CURSED = "capacity.rune-cost.cursed";
     public static final String PLAYER_CAPACITY_BASE = "capacity.player.base";
     public static final String PLAYER_CAPACITY_PER_LEVEL = "capacity.player.per-account-level";
     public static final String PLAYER_CAPACITY_MAX = "capacity.player.max";
@@ -70,6 +71,7 @@ public final class RuneConfig {
     private final ArmorConfig armor;
     private final SpeedRuneConfig speedRunes;
     private int unlockTreeMaxLevel;
+    private double runeCostCursed;
     private CacheConfig caches;
     private RuneDropConfig runeDrops;
     private StructureLootConfig structureLoot;
@@ -204,6 +206,7 @@ public final class RuneConfig {
                 ArmorConfig.load(section, logger),
                 SpeedRuneConfig.load(section, logger));
         loaded.logger = logger;
+        loaded.runeCostCursed = ConfigNumbers.positive(section, logger, RUNE_COST_CURSED);
         loaded.runes = section.getConfigurationSection("runes");
         loaded.traitSection = section.getConfigurationSection("traits");
         loaded.unlockTreeMaxLevel = readCount(section, logger, UNLOCK_TREE_MAX_LEVEL);
@@ -358,6 +361,11 @@ public final class RuneConfig {
     /** Capacity Cost added for each Rank above 1 (1). */
     public double runeCostPerRank() {
         return runeCostPerRank;
+    }
+
+    /** Capacity Cost of a Cursed Rune, the same at every Rank (2). */
+    public double runeCostCursed() {
+        return runeCostCursed;
     }
 
     /** Player Capacity at Account Level 0 (5). */

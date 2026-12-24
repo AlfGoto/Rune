@@ -86,9 +86,9 @@ public final class ArcheryQuestsModule implements RuneModule {
     private static List<Integer> distances(RuneContext ctx) {
         String path = "quests.archery-distances";
         List<Integer> distances = ctx.plugin().getConfig().getIntegerList(path);
-        if (distances.size() != Rarity.values().length) {
+        if (distances.size() != Rarity.normal().size()) {
             throw new IllegalStateException(
-                    "config.yml key " + path + " needs " + Rarity.values().length + " numbers, got " + distances);
+                    "config.yml key " + path + " needs " + Rarity.normal().size() + " numbers, got " + distances);
         }
         return distances;
     }

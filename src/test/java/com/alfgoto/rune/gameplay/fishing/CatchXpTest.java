@@ -146,7 +146,7 @@ class CatchXpTest {
     void aBetterRarityGivesMoreXp() {
         assertEquals(8, fish(new ItemStack(Material.COD)), 1e-6); // vanilla = Common
         double[] expected = {8, 14, 24, 40, 70};
-        for (Rarity each : Rarity.values()) {
+        for (Rarity each : Rarity.normal()) {
             rarity = each;
             assertEquals(expected[each.ordinal()], fish(new ItemStack(Material.PAPER)), 1e-6);
         }

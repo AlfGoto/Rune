@@ -37,7 +37,7 @@ copy("item/rune");
 copy("font/jobs.png");
 copy("font/rarity.png");
 
-const items = new Set(["rune_codex", ...RARITIES.map((r) => `rune_cache_${r}`)]);
+const items = new Set(["rune_codex", "rune_cache_cursed", ...RARITIES.map((r) => `rune_cache_${r}`)]);
 for (const dir of ["tools", "armor", "components"]) for (const it of listJson(dir)) items.add(it.id);
 for (const job of listJson("jobs")) if (job.status === "planned") items.add(`menu_locked_${job.id}`);
 for (const id of [...items].sort()) copy(`item/${id}.png`);

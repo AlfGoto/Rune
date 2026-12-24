@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.caches;
 
+import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.rewards.Drop;
 import com.alfgoto.rune.gameplay.rewards.LootRoller;
@@ -26,12 +27,19 @@ import org.jspecify.annotations.Nullable;
  * Job id. Opening one takes it from the stack, rolls the shared {@code cache} loot table with the Cache
  * Rarity and Job, and gives the loot. A Job Cache leans towards that Job's Runes (the bias is in
  * {@code RuneReward}, not here). A {@link CacheReel} (from Visuals) plays the opening; without one, the
- * loot is given at once.
+ * loot is given at once. The Cursed Cache ({@code rune_cache_cursed}) has no Job and rolls its own table,
+ * {@code cursed_cache}: one Cursed Rune, Rank 1.
  */
 public final class Caches {
 
     /** The loot table every Cache rolls. */
     public static final String TABLE = "cache";
+
+    /** The loot table of the Cursed Cache. */
+    public static final String CURSED_TABLE = "cursed_cache";
+
+    /** The {@link EffectUsedEvent} of an opened Cursed Cache: Visuals plays its curse. */
+    static final String CURSED_OPENED = "cursed_cache";
 
     private final ItemRegistry items;
     private final LootTableRegistry tables;
@@ -62,7 +70,7 @@ public final class Caches {
     /** A new Cache of {@code rarity}, for {@code jobId} (null = no Job). */
     public ItemStack create(Rarity rarity, @Nullable String jobId) {
         ItemStack stack = items.create(items.get(itemId(rarity)), 1);
-        if (jobId != null) {
+        if (jobId != null && !rarity.isCursed()) {
             items.update(
                     stack, meta -> meta.getPersistentDataContainer().set(jobKey, PersistentDataType.STRING, jobId));
         }
@@ -88,17 +96,30 @@ public final class Caches {
 
     /**
      * Opens one Cache of the stack: takes it, rolls the table, gives each Drop and tells the player.
-     * Returns false (and takes nothing) when the stack is not a Cache or the table is missing.
+     * Returns false (and takes nothing) when the stack is not a Cache or the table is missing, and when a Cursed
+     * Cache has no Cursed Rune to give: it stays sealed.
      */
     public boolean open(Player player, ItemStack stack) {
         Rarity rarity = rarityOf(stack).orElse(null);
-        LootTable table = tables.registry().find(TABLE).orElse(null);
-        if (rarity == null || table == null) {
+        if (rarity == null) {
+            return false;
+        }
+        LootTable table = tables.registry().find(rarity.isCursed() ? CURSED_TABLE : TABLE).orElse(null);
+        if (table == null) {
             return false;
         }
         RollContext context = new RollContext(player.getUniqueId(), rarity, jobOf(stack).orElse(null));
-        stack.setAmount(stack.getAmount() - 1);
         List<Drop> drops = roller.roll(table, context, random);
+        if (rarity.isCursed() && drops.isEmpty()) {
+            player.sendMessage(Component.translatable(
+                            "rune.cache.cursed.empty", "The curse sleeps: there is no Cursed Rune yet.")
+                    .color(rarity.color()));
+            return false;
+        }
+        stack.setAmount(stack.getAmount() - 1);
+        if (rarity.isCursed()) {
+            EffectUsedEvent.fire(player, CURSED_OPENED, player.getLocation(), List.of(), 0);
+        }
         AtomicBoolean given = new AtomicBoolean();
         reel.play(player, rarity, drops, () -> {
             if (given.compareAndSet(false, true)) {

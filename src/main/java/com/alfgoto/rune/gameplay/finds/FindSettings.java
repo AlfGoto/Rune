@@ -36,7 +36,7 @@ public final class FindSettings {
 
     /** Settings with the defaults, the Area multiplier and a Job whose Finds give this XP for every Rarity. */
     public static FindSettings withBonusXp(double area, String jobId, double xp) {
-        double[] amounts = new double[Rarity.values().length];
+        double[] amounts = new double[Rarity.normal().size()];
         java.util.Arrays.fill(amounts, xp);
         return new FindSettings(area, DEFAULT_BONEMEAL_MULTIPLIER, Map.of(jobId, amounts));
     }
@@ -55,7 +55,7 @@ public final class FindSettings {
                     continue;
                 }
                 List<Double> list = job.getDoubleList("xp-by-rarity");
-                double[] amounts = new double[Rarity.values().length];
+                double[] amounts = new double[Rarity.normal().size()];
                 for (int i = 0; i < amounts.length && i < list.size(); i++) {
                     amounts[i] = Math.max(0, list.get(i));
                 }

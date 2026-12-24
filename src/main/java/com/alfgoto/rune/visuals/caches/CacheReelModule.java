@@ -58,12 +58,17 @@ public final class CacheReelModule implements RuneModule, Listener {
         ctx.listen(this);
     }
 
-    /** A random Rune of the Rarity to spin past (never given); a Cache of that Rarity when there is none. */
+    /**
+     * A random Rune of the Rarity to spin past (never given); a Cache of that Rarity when there is none. Cursed is
+     * only asked for by the Cursed reel.
+     */
     static Function<Rarity, ItemStack> filler(RuneRegistry runes, Caches caches, RandomGenerator random) {
         // Built once per opening, not once per spinning item.
         List<Rune> all = runes.obtainable();
+        List<Rune> cursed = runes.cursed();
         return rarity -> {
-            List<Rune> matching = all.stream().filter(r -> r.rarity() == rarity).toList();
+            List<Rune> matching =
+                    rarity.isCursed() ? cursed : all.stream().filter(r -> r.rarity() == rarity).toList();
             if (matching.isEmpty()) {
                 return caches.create(rarity, null);
             }

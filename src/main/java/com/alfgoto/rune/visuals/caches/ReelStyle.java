@@ -15,6 +15,9 @@ final class ReelStyle {
     /** Weight of each Rarity for the filler items, in {@link Rarity} order: Common to Legendary. */
     private static final int[] WEIGHTS = {50, 25, 15, 7, 3};
 
+    /** The Cursed reel plays every sound this much lower: the same reel, darker. */
+    static final float CURSED_PITCH = 0.6f;
+
     /** The last moves of the reel that use the heartbeat drum instead of the hat. */
     static final int DRUM_MOVES = 4;
 
@@ -30,14 +33,14 @@ final class ReelStyle {
             total += w;
         }
         int roll = random.nextInt(total);
-        Rarity[] all = Rarity.values();
-        for (int i = 0; i < all.length; i++) {
+        List<Rarity> all = Rarity.normal();
+        for (int i = 0; i < all.size(); i++) {
             roll -= WEIGHTS[i];
             if (roll < 0) {
-                return all[i];
+                return all.get(i);
             }
         }
-        return all[all.length - 1];
+        return all.getLast();
     }
 
     /** The best Rarity among the Drops. Common when none has a Rarity. */
@@ -88,6 +91,9 @@ final class ReelStyle {
                     new Cue(2, Sound.ENTITY_FIREWORK_ROCKET_LAUNCH, 1f, 1f),
                     new Cue(5, Sound.ENTITY_FIREWORK_ROCKET_BLAST, 1f, 1f),
                     new Cue(8, Sound.ENTITY_FIREWORK_ROCKET_TWINKLE, 1f, 1f));
+            case CURSED -> List.of(
+                    new Cue(0, Sound.ENTITY_WITHER_AMBIENT, 0.8f, 1f),
+                    new Cue(0, Sound.BLOCK_BELL_RESONATE, 1f, 1f));
         };
     }
 }

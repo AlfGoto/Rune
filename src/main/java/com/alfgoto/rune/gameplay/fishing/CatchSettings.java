@@ -13,7 +13,7 @@ record CatchSettings(double junkXp, Map<Rarity, Double> xp, Set<Material> junkIt
 
     static CatchSettings load(ConfigurationSection config) {
         Map<Rarity, Double> xp = new EnumMap<>(Rarity.class);
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             xp.put(rarity, config.getDouble("fishing.xp." + rarity.id()));
         }
         Set<Material> junk = EnumSet.noneOf(Material.class);

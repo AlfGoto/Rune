@@ -10,7 +10,7 @@ import java.util.Locale;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 
-/** {@code rarities.json}: the five Rarities, lowest first. */
+/** {@code rarities.json}: the five Rarities, lowest first, and apart from them the Cursed tier. */
 @AutoService(WikiExporter.class)
 public final class RaritiesExporter implements WikiExporter {
 
@@ -23,7 +23,7 @@ public final class RaritiesExporter implements WikiExporter {
     public void export(WikiContext context, WikiOutput out) {
         RuneConfig config = context.rune().config();
         JsonArray list = new JsonArray();
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             int index = rarity.ordinal();
             JsonObject json = new JsonObject();
             json.addProperty("id", rarity.id());
@@ -42,6 +42,12 @@ public final class RaritiesExporter implements WikiExporter {
         }
         JsonObject root = new JsonObject();
         root.add("rarities", list);
+        JsonObject cursed = new JsonObject();
+        cursed.addProperty("id", Rarity.CURSED.id());
+        cursed.addProperty("name", context.text(Rarity.CURSED.translationKey(), Rarity.CURSED.englishName()));
+        cursed.addProperty("colour", hex(Rarity.CURSED.color()));
+        cursed.add("runeCost", WikiJson.number(config.runeCostCursed()));
+        root.add("cursed", cursed);
         out.put("rarities.json", root);
     }
 

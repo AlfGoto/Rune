@@ -226,6 +226,9 @@ public final class Rune implements Identified {
      * are not strong. Call it before the Rune is used (menus, lore).
      */
     public Rune withCapacityCost(long cost) {
+        if (rarity().isCursed()) {
+            throw new IllegalStateException("A Cursed Rune always has the Cursed Capacity Cost: " + id());
+        }
         if (cost < 1) {
             throw new IllegalArgumentException("Capacity Cost override must be at least 1: " + id());
         }

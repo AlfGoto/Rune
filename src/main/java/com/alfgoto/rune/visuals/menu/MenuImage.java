@@ -56,7 +56,10 @@ public enum MenuImage {
     JOB_RIBBON_COMBAT('\ue184', 11),
     JOB_RIBBON_ARCHERY('\ue185', 11),
     JOB_RIBBON_AGILITY('\ue186', 11),
-    JOB_RIBBON_FISHING('\ue187', 11);
+    JOB_RIBBON_FISHING('\ue187', 11),
+    /** The Cursed reel: outside the runs of five above, which follow the Rarity order. */
+    GLOW_CURSED('\ue165', 168),
+    CACHE_CURSED('\ue16e', 32);
 
     private final char glyph;
     private final int width;
@@ -77,22 +80,30 @@ public enum MenuImage {
 
     /** The Quest note drawn in the colour of {@code tier}. */
     public static MenuImage note(Rarity tier) {
-        return values()[NOTE_COMMON.ordinal() + tier.ordinal()];
+        return values()[NOTE_COMMON.ordinal() + normal(tier)];
     }
 
     /** The Cache reel's frame lit in the colour of {@code rarity} (shown at the reveal). */
     public static MenuImage glow(Rarity rarity) {
-        return values()[GLOW_COMMON.ordinal() + rarity.ordinal()];
+        return rarity.isCursed() ? GLOW_CURSED : values()[GLOW_COMMON.ordinal() + rarity.ordinal()];
     }
 
     /** The Cache of {@code rarity}, drawn x2 above the reel. */
     public static MenuImage cache(Rarity rarity) {
-        return values()[CACHE_COMMON.ordinal() + rarity.ordinal()];
+        return rarity.isCursed() ? CACHE_CURSED : values()[CACHE_COMMON.ordinal() + rarity.ordinal()];
     }
 
     /** The Rarity gem drawn before the item name in the Gear Loadout title. */
     public static MenuImage gearGem(Rarity rarity) {
-        return values()[GEAR_GEM_COMMON.ordinal() + rarity.ordinal()];
+        return values()[GEAR_GEM_COMMON.ordinal() + normal(rarity)];
+    }
+
+    /** The index of one of the five Rarities. Quest Tiers and gear are never Cursed. */
+    private static int normal(Rarity rarity) {
+        if (rarity.isCursed()) {
+            throw new IllegalArgumentException("No image for a Cursed Quest or gear");
+        }
+        return rarity.ordinal();
     }
 
     /** The bookmark ribbon of a Job's page, or null for a Job with no ribbon yet. */

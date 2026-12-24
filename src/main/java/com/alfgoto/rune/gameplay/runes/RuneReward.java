@@ -36,6 +36,9 @@ public final class RuneReward implements Reward {
     }
 
     private RuneReward(RuneRegistry runes, RuneConfig config, Rarity rarity, boolean anyJob) {
+        if (rarity.isCursed()) {
+            throw new IllegalArgumentException("A Cursed Rune only comes from a Cursed Cache: use CursedRuneReward");
+        }
         this.runes = runes;
         this.config = config;
         this.rarity = rarity;
@@ -68,7 +71,7 @@ public final class RuneReward implements Reward {
         for (Rarity r = rarity; r != null; r = lower(r)) {
             List<Rune> pool = pool(r, context.jobId(), wantJob);
             if (!pool.isEmpty()) {
-                return new RuneDrop(runes, pick(pool, random));
+                return new RuneDrop(runes, pick(config, pool, random));
             }
         }
         throw new IllegalStateException("No Rune of Rarity " + rarity + " or lower. available() was false.");
@@ -101,12 +104,14 @@ public final class RuneReward implements Reward {
         return !wanted.isEmpty() ? wanted : !other.isEmpty() ? other : noJobInCode;
     }
 
-    /** One Rune of the pool, by drop weight. */
-    private Rune pick(List<Rune> pool, RandomGenerator random) {
-        double total = pool.stream().mapToDouble(this::weight).sum();
+    /** One Rune of the pool, by drop weight. Also how {@link CursedRuneReward} picks. */
+    static Rune pick(RuneConfig config, List<Rune> pool, RandomGenerator random) {
+        double total = pool.stream()
+                .mapToDouble(rune -> config.runeDrops().weight(rune.id()))
+                .sum();
         double at = random.nextDouble() * total;
         for (Rune rune : pool) {
-            at -= weight(rune);
+            at -= config.runeDrops().weight(rune.id());
             if (at < 0) {
                 return rune;
             }
@@ -114,15 +119,12 @@ public final class RuneReward implements Reward {
         return pool.getLast();
     }
 
-    private double weight(Rune rune) {
-        return config.runeDrops().weight(rune.id());
-    }
-
     private static Rarity lower(Rarity r) {
-        return r.ordinal() == 0 ? null : Rarity.values()[r.ordinal() - 1];
+        return r.ordinal() == 0 ? null : Rarity.normal().get(r.ordinal() - 1);
     }
 
-    private record RuneDrop(RuneRegistry runes, Rune rune) implements Drop {
+    /** One Rank 1 Rune as a Drop. Also what {@link CursedRuneReward} gives. */
+    record RuneDrop(RuneRegistry runes, Rune rune) implements Drop {
 
         @Override
         public Component describe() {

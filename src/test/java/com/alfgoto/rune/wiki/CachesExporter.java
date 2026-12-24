@@ -55,7 +55,7 @@ public final class CachesExporter implements WikiExporter {
         root.add("entries", entries);
 
         JsonArray rarities = new JsonArray();
-        for (Rarity source : Rarity.values()) {
+        for (Rarity source : Rarity.normal()) {
             rarities.add(source(context, config, roller, table, source));
         }
         root.add("rarities", rarities);

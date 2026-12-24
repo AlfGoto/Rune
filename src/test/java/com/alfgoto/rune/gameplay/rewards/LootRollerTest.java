@@ -47,7 +47,7 @@ class LootRollerTest {
     private static LootTable runeTable() {
         double[] weights = {1000, 400, 150, 40, 5};
         LootTable.Builder builder = LootTable.builder("runes");
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             builder.add(new Stub(rarity.id(), true), weights[rarity.ordinal()], rarity);
         }
         return builder.build();
@@ -66,7 +66,7 @@ class LootRollerTest {
     void oddsShiftByRarity() {
         LootTable table = runeTable();
         RandomGenerator random = new java.util.Random(42);
-        for (Rarity source : Rarity.values()) {
+        for (Rarity source : Rarity.normal()) {
             RollContext context = RollContext.of(PLAYER, source);
             Map<String, Integer> counts = new HashMap<>();
             int total = 0;
@@ -76,7 +76,7 @@ class LootRollerTest {
                     total++;
                 }
             }
-            for (Rarity entry : Rarity.values()) {
+            for (Rarity entry : Rarity.normal()) {
                 double percent = 100.0 * counts.getOrDefault(entry.id(), 0) / total;
                 assertEquals(
                         ODDS[source.ordinal()][entry.ordinal()],
@@ -122,7 +122,7 @@ class LootRollerTest {
         LootTable table = LootTable.builder("t").add(new Stub("x", true), 1, Rarity.COMMON).build();
         RandomGenerator random = new java.util.Random(1);
         List<Integer> expected = List.of(1, 1, 2, 2, 3);
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             RollContext context = RollContext.of(PLAYER, rarity);
             assertEquals(expected.get(rarity.ordinal()), roller.rolls(context));
             assertEquals(expected.get(rarity.ordinal()), roller.roll(table, context, random).size());

@@ -51,7 +51,7 @@ public final class FishingLootContentModule implements RuneModule {
         // Read when rolled: the Repair Kit is registered by its own module.
         loot.add(Kind.USEFUL, new ItemReward(items, "repair_kit", 1, 1), 4, Rarity.RARE);
 
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             double odds = ctx.plugin().getConfig().getDouble("fishing.loot.rune-odds." + rarity.id());
             if (odds > 0) {
                 loot.add(Kind.RUNES, RuneReward.anyJob(runes, ctx.config(), rarity), odds, rarity);

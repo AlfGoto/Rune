@@ -1,0 +1,4 @@
+capacity:
+  rune-cost:
+    # Capacity Cost of a Cursed Rune: the same at every Rank (the curse is the price)
+    cursed: 2

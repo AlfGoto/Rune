@@ -389,7 +389,7 @@ class FindsTest {
             yaml.load(new InputStreamReader(in, StandardCharsets.UTF_8));
         }
         FindSettings settings = FindSettings.from(yaml.getConfigurationSection("finds"));
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             assertTrue(settings.bonusXp("excavation", rarity) > 0, "excavation " + rarity);
             assertEquals(0, settings.bonusXp(CoreJobs.MINING.id(), rarity));
             assertEquals(0, settings.bonusXp(CoreJobs.WOODCUTTING.id(), rarity));

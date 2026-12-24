@@ -42,7 +42,7 @@ class ArmorLineSkinTest {
     void allEightyPiecesWearTheSkinOfTheirLineAndRarity() {
         for (String line : List.of(
                 BulwarkModule.LINE, GaleLineModule.LINE, StormArmorLineModule.LINE, VerdantArmorModule.LINE)) {
-            for (Rarity rarity : Rarity.values()) {
+            for (Rarity rarity : Rarity.normal()) {
                 String asset = line + "_" + rarity.id();
                 for (ArmorKind kind : ArmorKind.values()) {
                     Equippable equippable = create(line, rarity, kind).getData(DataComponentTypes.EQUIPPABLE);

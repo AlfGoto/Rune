@@ -83,7 +83,7 @@ public final class LootSubcommand implements Subcommand {
         } else if (args.size() == 2) {
             tables.all().forEach(table -> out.add(table.id()));
         } else if (args.size() == 3) {
-            for (Rarity rarity : Rarity.values()) {
+            for (Rarity rarity : Rarity.normal()) {
                 out.add(rarity.id());
             }
         }

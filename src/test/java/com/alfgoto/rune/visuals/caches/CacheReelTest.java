@@ -5,15 +5,25 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
+import com.alfgoto.rune.gameplay.caches.Caches;
+import com.alfgoto.rune.gameplay.effects.Effect;
+import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.rewards.Drop;
+import com.alfgoto.rune.gameplay.runes.Fit;
+import com.alfgoto.rune.gameplay.runes.Rune;
+import com.alfgoto.rune.gameplay.runes.RuneRegistry;
+import com.alfgoto.rune.visuals.menu.Button;
 import com.alfgoto.rune.text.Rarity;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.IntStream;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Material;
+import org.bukkit.generator.BlockPopulator;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
@@ -22,9 +32,11 @@ import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 import org.mockbukkit.mockbukkit.ServerMock;
 import org.mockbukkit.mockbukkit.entity.PlayerMock;
+import org.mockbukkit.mockbukkit.world.WorldMock;
 
 class CacheReelTest {
 
+    private final List<BlockPopulator> populators = new ArrayList<>();
     private ServerMock server;
     private RunePlugin plugin;
     private PlayerMock player;
@@ -32,8 +44,16 @@ class CacheReelTest {
     @BeforeEach
     void setUp() {
         server = MockBukkit.mock();
-        plugin = MockBukkit.load(RunePlugin.class);
+        // MockBukkit SKIPS a test on what it lacks: the player joins before the plugin loads (no getVirtualHost for
+        // the pack join listener), in a world that has populators (Custom ores).
+        server.addWorld(new WorldMock() {
+            @Override
+            public List<BlockPopulator> getPopulators() {
+                return populators;
+            }
+        });
         player = server.addPlayer();
+        plugin = MockBukkit.load(RunePlugin.class);
     }
 
     @AfterEach
@@ -64,12 +84,45 @@ class CacheReelTest {
     }
 
     private static final Material[] FILLERS = {
-        Material.WHITE_WOOL, Material.LIME_WOOL, Material.LIGHT_BLUE_WOOL, Material.MAGENTA_WOOL, Material.ORANGE_WOOL
+        Material.WHITE_WOOL, Material.LIME_WOOL, Material.LIGHT_BLUE_WOOL, Material.MAGENTA_WOOL, Material.ORANGE_WOOL,
+        Material.RED_WOOL
     };
 
     private ReelMenu reel(List<Drop> drops, AtomicInteger given) {
         return new ReelMenu(
                 plugin, player, Rarity.RARE, drops, given::incrementAndGet, new Random(3), CacheReelTest::filler);
+    }
+
+    @Test
+    void theCursedReelSpinsOnlyCursedItemsAndHasNoNearMiss() {
+        AtomicInteger given = new AtomicInteger();
+        ReelMenu menu = new ReelMenu(plugin, player, Rarity.CURSED, List.of(drop(Rarity.CURSED)),
+                given::incrementAndGet, new Random(3), CacheReelTest::filler);
+        assertEquals(Rarity.CURSED, menu.landed());
+        menu.start();
+        for (int slot = ReelMenu.FIRST; slot < ReelMenu.FIRST + ReelMenu.LENGTH; slot++) {
+            assertEquals(Material.RED_WOOL, menu.getInventory().getItem(slot).getType(), "slot " + slot);
+        }
+        server.getScheduler().performTicks(1000);
+        assertEquals(1, given.get());
+    }
+
+    @Test
+    void theNormalReelNeverSpinsPastACursedRune() {
+        RuneRegistry runes = plugin.context().get(RuneRegistry.class);
+        runes.register(new Rune(
+                new RuneItem("real_cursed", Rarity.CURSED, Material.PAPER, "test_rune"),
+                Effect.named("real_cursed").with(1, 1, 2),
+                Set.of(Fit.PLAYER)));
+        var filler = CacheReelModule.filler(runes, plugin.context().get(Caches.class), new Random(2));
+        for (Rarity rarity : Rarity.normal()) {
+            for (int i = 0; i < 500; i++) {
+                assertTrue(runes.of(filler.apply(rarity))
+                        .map(rune -> !rune.rarity().isCursed())
+                        .orElse(true));
+            }
+        }
+        assertEquals(Rarity.CURSED, runes.of(filler.apply(Rarity.CURSED)).orElseThrow().rarity());
     }
 
     private static int spinTicks() {
@@ -82,7 +135,7 @@ class CacheReelTest {
 
     @Test
     void theReelLandsOnTheBestDropRarityAndGivesTheLootOnce() {
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             AtomicInteger given = new AtomicInteger();
             ReelMenu menu = reel(List.of(drop(Rarity.COMMON), drop(rarity), drop(null)), given);
             assertEquals(rarity, menu.landed());
@@ -94,8 +147,8 @@ class CacheReelTest {
             for (int slot = 21; slot <= 23; slot++) {
                 assertEquals(Material.PAPER, menu.getInventory().getItem(slot).getType(), "slot " + slot);
             }
-            assertNotEquals(Material.PAPER, menu.getInventory().getItem(20).getType());
-            assertNotEquals(Material.PAPER, menu.getInventory().getItem(24).getType());
+            assertEquals(Button.EMPTY, menu.getInventory().getItem(20).getItemMeta().getItemModel());
+            assertEquals(Button.EMPTY, menu.getInventory().getItem(24).getItemMeta().getItemModel());
             menu.complete();
             assertEquals(1, given.get(), "closing after the end gives nothing more");
         }
@@ -181,7 +234,7 @@ class CacheReelTest {
     @Test
     void fillerItemsAreWeightedTowardsCommon() {
         Random random = new Random(1);
-        int[] counts = new int[Rarity.values().length];
+        int[] counts = new int[Rarity.normal().size()];
         for (int i = 0; i < 10_000; i++) {
             counts[ReelStyle.weighted(random).ordinal()]++;
         }

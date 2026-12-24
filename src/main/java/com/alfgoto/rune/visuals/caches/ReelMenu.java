@@ -78,7 +78,7 @@ final class ReelMenu extends Menu {
         this.landed = ReelStyle.landed(drops);
         Rarity[] rarities = new Rarity[strip.length];
         for (int i = 0; i < rarities.length; i++) {
-            rarities[i] = ReelStyle.weighted(random);
+            rarities[i] = cache.isCursed() ? Rarity.CURSED : ReelStyle.weighted(random);
         }
         int landing = STEPS + POINTER; // the item under the pointer after the last move
         rarities[landing] = landed;
@@ -91,9 +91,9 @@ final class ReelMenu extends Menu {
         draw();
     }
 
-    /** Puts 1 or 2 better items next to the landing item, unless it is already Legendary. */
+    /** Puts 1 or 2 better items next to the landing item, unless nothing is better (Legendary, Cursed). */
     private void nearMiss(Rarity[] rarities, int landing, RandomGenerator random) {
-        if (landed == Rarity.LEGENDARY) {
+        if (landed == Rarity.LEGENDARY || landed.isCursed()) {
             return;
         }
         boolean right = random.nextBoolean();
@@ -104,8 +104,8 @@ final class ReelMenu extends Menu {
     }
 
     private Rarity better(RandomGenerator random) {
-        Rarity[] all = Rarity.values();
-        return all[landed.ordinal() + 1 + random.nextInt(all.length - landed.ordinal() - 1)];
+        List<Rarity> all = Rarity.normal();
+        return all.get(landed.ordinal() + 1 + random.nextInt(all.size() - landed.ordinal() - 1));
     }
 
     /** The first Drop of the landed Rarity, else the first Drop, else a filler of that Rarity. */
@@ -196,7 +196,8 @@ final class ReelMenu extends Menu {
 
     private void playNow(ReelStyle.Cue cue) {
         if (player.isOnline()) {
-            player.playSound(player.getLocation(), cue.sound(), cue.volume(), cue.pitch());
+            float pitch = cache.isCursed() ? cue.pitch() * ReelStyle.CURSED_PITCH : cue.pitch();
+            player.playSound(player.getLocation(), cue.sound(), cue.volume(), pitch);
         }
     }
 

@@ -44,7 +44,7 @@ class VerdantArmorTest {
 
     @Test
     void twentyPiecesExist() {
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             for (ArmorKind kind : ArmorKind.values()) {
                 RuneItem item = items.get(id(rarity, kind));
                 assertEquals(rarity, item.rarity());
@@ -57,7 +57,7 @@ class VerdantArmorTest {
         ActiveEffects effects = plugin.context().get(ActiveEffects.class);
         Player player = MockBukkit.getMock().addPlayer();
         double previous = 0;
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             player.getInventory()
                     .setChestplate(items.create(items.get(id(rarity, ArmorKind.CHESTPLATE)), 1));
             double value = effects.total(player, VerdantListener.REGEN);

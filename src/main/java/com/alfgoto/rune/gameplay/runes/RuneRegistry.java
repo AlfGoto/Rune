@@ -48,11 +48,16 @@ public final class RuneRegistry {
     }
 
     /**
-     * The Runes loot may give: not a test Rune. Every other Rune is in the Cache and Quest pools by Rarity, so it
-     * has a drop source. Used by {@link RuneReward}, the Cache reel and (later) Transmutation.
+     * The Runes loot may give: not a test Rune and not a Cursed Rune. Every Rune here is in the Cache and Quest
+     * pools by Rarity, so it has a drop source. Used by {@link RuneReward}, the Cache reel and Transmutation.
      */
     public List<Rune> obtainable() {
-        return all().stream().filter(rune -> !rune.isTest()).toList();
+        return all().stream().filter(rune -> !rune.isTest() && !rune.rarity().isCursed()).toList();
+    }
+
+    /** The Cursed Runes a Cursed Cache may give: never a test Rune, like {@link #obtainable()}. */
+    public List<Rune> cursed() {
+        return all().stream().filter(rune -> !rune.isTest() && rune.rarity().isCursed()).toList();
     }
 
     /** The Capacity Cost of {@code rune} at {@code rank}: its override (D27) if it has one, else the Rarity rule. */

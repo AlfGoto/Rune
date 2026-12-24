@@ -41,7 +41,7 @@ class GaleLineTest {
     @Test
     void twentyPiecesExist() {
         int count = 0;
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             for (ArmorKind kind : ArmorKind.values()) {
                 assertEquals(rarity, items.get(id(rarity, kind)).rarity());
                 count++;

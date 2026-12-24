@@ -1,4 +1,10 @@
 {
+  "cursed": {
+    "colour": "#E8323C",
+    "id": "cursed",
+    "name": "Cursed",
+    "runeCost": 2
+  },
   "rarities": [
     {
       "armorPoints": 7,

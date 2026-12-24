@@ -39,6 +39,7 @@ export const RARITY_TEXT: Record<string, string> = {
   rare: "text-rarity-rare",
   epic: "text-rarity-epic",
   legendary: "text-rarity-legendary",
+  cursed: "text-rarity-cursed",
 };
 
 /** Rarity name in its colour, with its gem. */

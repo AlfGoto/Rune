@@ -13,7 +13,7 @@ class FishingSongLookTest {
     @Test
     void eachRarityHasALongerMelody() {
         assertEquals(1, FishingSongLook.melody(Rarity.COMMON).notes().size());
-        List<Rarity> rarities = List.of(Rarity.values());
+        List<Rarity> rarities = Rarity.normal();
         for (int i = 1; i < rarities.size(); i++) {
             NoteSuite before = FishingSongLook.melody(rarities.get(i - 1));
             NoteSuite after = FishingSongLook.melody(rarities.get(i));
@@ -25,7 +25,7 @@ class FishingSongLookTest {
     @Test
     void everyNoteFitsANoteBlock() {
         List<NoteSuite.Note> notes = new ArrayList<>();
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             notes.addAll(FishingSongLook.melody(rarity).notes());
         }
         for (NoteSuite.Note note : notes) {

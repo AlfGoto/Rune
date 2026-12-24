@@ -55,7 +55,7 @@ class ArmorLineTest {
     @Test
     void theTwentyIdsExistWithTheRightRarityAndKind() {
         int count = 0;
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             for (ArmorKind kind : ArmorKind.values()) {
                 RuneItem item = items.get(id(rarity, kind));
                 assertEquals(rarity, item.rarity());
@@ -69,7 +69,7 @@ class ArmorLineTest {
 
     @Test
     void eachPieceHasItsOwnTraitWorthTheConfigValueOfItsRarity() {
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             RuneItem boots = items.get(id(rarity, ArmorKind.BOOTS));
             var spec = boots.armorSpec().orElseThrow();
             assertEquals("test_boots", spec.traitId().orElseThrow());
@@ -92,7 +92,7 @@ class ArmorLineTest {
     @Test
     void sixteenUpgradesAndFourStarterRecipes() {
         List<CraftingRecipe> recipes = new ArrayList<>();
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             for (ArmorKind kind : ArmorKind.values()) {
                 recipes.add(book.find(id(rarity, kind)).orElseThrow());
             }
@@ -106,7 +106,7 @@ class ArmorLineTest {
                 assertEquals(1, recipe.level(), "Common pieces are Starter Recipes");
                 assertFalse(recipe.ingredients().containsKey('P'));
             } else {
-                Rarity below = Rarity.values()[result.rarity().ordinal() - 1];
+                Rarity below = Rarity.normal().get(result.rarity().ordinal() - 1);
                 ArmorKind kind = result.armorSpec().orElseThrow().kind();
                 assertEquals(id(below, kind), recipe.ingredients().get('P').itemId());
                 assertTrue(recipe.level() > 1);
