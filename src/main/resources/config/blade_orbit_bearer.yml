@@ -1,0 +1,8 @@
+# Blade Orbit on a Rune Bearer. Its own numbers: the player's Blade Orbit Rune is for hitting mobs.
+blade-orbit-bearer:
+  # Swords = this + Rank (Rank 1 / 2 / 3 = 2 / 3 / 4 swords).
+  base-swords: 1
+  # Damage of one sword hit on a player (2 = one heart), before armor. One hit per 0.5 s per sword.
+  damage: 3
+  # A Bearer with no sword in hand gets this one.
+  sword: iron_sword

@@ -70,6 +70,57 @@ public final class BladeOrbits {
      * swords when {@code count} is 0 or less.
      */
     public void update(UUID key, Player owner, WeaponCopy copy, int count, Location center) {
+        run(key, owner.isDead(), copy.weapon(), count, center, new Strikes() {
+            @Override
+            public List<LivingEntity> near(Location at, double radius) {
+                return ZapTargets.hostilesNear(at, radius, Integer.MAX_VALUE);
+            }
+
+            @Override
+            public void hit(LivingEntity target) {
+                copies.hit(copy, owner, target);
+            }
+        });
+    }
+
+    /**
+     * One tick for a hostile mob that carries swords (a Rune Bearer): the same orbit, but the swords only hurt
+     * <b>players</b> (Survival or Adventure), for {@code damage} each hit. Removed when the mob is dead or invalid.
+     */
+    public void updateAgainstPlayers(UUID key, org.bukkit.entity.Mob owner, ItemStack weapon, int count, double damage) {
+        run(key, !owner.isValid() || owner.isDead(), weapon, count, owner.getLocation(), new Strikes() {
+            @Override
+            public List<LivingEntity> near(Location at, double radius) {
+                double limit = radius * radius;
+                return at.getWorld().getPlayers().stream()
+                        .filter(p -> !p.isDead()
+                                && (p.getGameMode() == org.bukkit.GameMode.SURVIVAL
+                                        || p.getGameMode() == org.bukkit.GameMode.ADVENTURE)
+                                && p.getLocation().distanceSquared(at) <= limit)
+                        .map(p -> (LivingEntity) p)
+                        .toList();
+            }
+
+            @Override
+            public void hit(LivingEntity target) {
+                target.damage(
+                        damage,
+                        org.bukkit.damage.DamageSource.builder(org.bukkit.damage.DamageType.MOB_ATTACK)
+                                .withCausingEntity(owner)
+                                .withDirectEntity(owner)
+                                .build());
+            }
+        });
+    }
+
+    /** What the swords touch and what a touch does: the only part that differs between a player and a Bearer. */
+    private interface Strikes {
+        List<LivingEntity> near(Location at, double radius);
+
+        void hit(LivingEntity target);
+    }
+
+    private void run(UUID key, boolean ownerGone, ItemStack weapon, int count, Location center, Strikes strikes) {
         // Every carrier calls this once per tick: the first call of a tick advances the shared clock.
         long now = center.getWorld().getGameTime();
         if (now != lastBeat) {
@@ -77,12 +128,12 @@ public final class BladeOrbits {
             tick++;
             gate.prune(tick, settings.hitIntervalTicks());
         }
-        if (count <= 0 || owner.isDead()) {
+        if (count <= 0 || ownerGone) {
             remove(key);
             return;
         }
         Orbit orbit = orbits.computeIfAbsent(key, id -> new Orbit());
-        var type = copy.weapon().getType();
+        var type = weapon.getType();
         boolean rebuild = orbit.swords.size() != count
                 || orbit.swords.stream().anyMatch(d -> !d.isValid()
                         || d.getItemStack().getType() != type
@@ -91,7 +142,7 @@ public final class BladeOrbits {
             orbit.swords.forEach(ItemDisplay::remove);
             orbit.swords.clear();
             for (int i = 0; i < count; i++) {
-                orbit.swords.add(spawn(center, copy.weapon()));
+                orbit.swords.add(spawn(center, weapon));
             }
         }
         orbit.angle = (orbit.angle + settings.degreesPerTick()) % 360.0;
@@ -104,7 +155,7 @@ public final class BladeOrbits {
             at.setPitch(0);
             sword.teleport(at);
             sword.setTransformation(transformation(angle, settings.scale()));
-            hitAround(key, owner, copy, i, at);
+            hitAround(key, strikes, i, at);
         }
     }
 
@@ -120,10 +171,10 @@ public final class BladeOrbits {
     }
 
     /** Hits every hostile mob this sword touches, once per interval per sword per mob. */
-    private void hitAround(UUID key, Player owner, WeaponCopy copy, int swordIndex, Location at) {
+    private void hitAround(UUID key, Strikes strikes, int swordIndex, Location at) {
         double hitRadius = settings.hitRadius();
         // hostilesNear measures to the mob's feet: the sword floats {height} up, so measure to the body box instead.
-        for (LivingEntity target : ZapTargets.hostilesNear(at, hitRadius + 2.5, Integer.MAX_VALUE)) {
+        for (LivingEntity target : strikes.near(at, hitRadius + 2.5)) {
             if (touchDistanceSquared(at, target) > hitRadius * hitRadius) {
                 continue;
             }
@@ -132,7 +183,7 @@ public final class BladeOrbits {
             }
             // Each sword has its own limit: the vanilla "recently hurt" time must not eat the other swords' hits.
             target.setNoDamageTicks(0);
-            copies.hit(copy, owner, target);
+            strikes.hit(target);
         }
     }
 
