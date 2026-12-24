@@ -199,7 +199,7 @@ Canvas: https://claude.ai/artifact/QhKXDt87RGyP7E6eWPsayC, board "Icarus and the
 ## Cursed Runes (2026-12-24, design tickets #1087 and #1072)
 Validated Design canvas: https://claude.ai/artifact/EhePBeTQS9FiRDM24nvMXk. Generator: `tools/texture-gen/v3/cursed.py`; `export_all.py cursed` exports only these files. Design: `docs/cursed-runes.md`.
 
-- **Cursed is its own tier, outside the five Rarities.** In the generators it is never in `RARITIES`.
+- **Cursed is its own tier, outside the five Rarities.** The five `RARITIES` of `runes.py` never have it. Only the gem strip of `icons.py` has it, as a sixth gem.
 - **Stone** `base/cursed.png`: same tablet, black, four red cracks on the rim, **a light runs along each crack** (12 frames × 3 ticks). `base/allay_cursed.png`: the same with the big Allay wings. The logo area and the Rank strip stay clean.
 - **Name colour:** `#E8323C`. A darker red is hard to read on a tooltip.
 - **Gem** `\ue005` in `rune:glyphs`: a gem split in two, right after Legendary.
@@ -250,7 +250,7 @@ Validated canvas (the reference, match it pixel for pixel): https://claude.ai/ar
 - No baked words: text is live, in the player's language.
 
 ## Rarity icons (2026-11-23)
-One 7×7 gem per Rarity, in the Rarity's name colour, in the `rune:glyphs` font (`\ue000` Common … `\ue004` Legendary; bitmap height 8, ascent 7 like vanilla text). The shape grows with Rarity: Common pebble · Uncommon rhombus · Rare cut gem · Epic crystal cluster · Legendary crown. Generator: `tools/texture-gen/v3/icons.py`. In code: `Glyphs.rarity(rarity)` (always white, or the text colour tints it) and `Text.rarityLine(rarity)` = icon + space + name, used for the Rarity line of every item and the Quest Tier.
+One 7×7 gem per Rarity, in the Rarity's name colour, in the `rune:glyphs` font (`\ue000` Common … `\ue004` Legendary; bitmap height 8, ascent 7 like vanilla text). The shape grows with Rarity: Common pebble · Uncommon rhombus · Rare cut gem · Epic crystal cluster · Legendary crown. A sixth icon, ``, is the **Cursed** gem (a gem split in two): Cursed is outside the five Rarities (see "Cursed Runes"). Generator: `tools/texture-gen/v3/icons.py`. In code: `Glyphs.rarity(rarity)` (always white, or the text colour tints it) and `Text.rarityLine(rarity)` = icon + space + name, used for the Rarity line of every item and the Quest Tier.
 
 ## Job icons (2026-11-28)
 One 8×8 mini vanilla tool per Job in the `rune:glyphs` font, next to the Rarity icons (`\ue010` Mining = iron pickaxe, `\ue011` Woodcutting = iron axe; bitmap height 8, ascent 7). Drawn from `iron_pickaxe` / `iron_axe` shrunk to 8×8: same 45° handle in vanilla stick brown, iron head (pickaxe: arc with the long prong down the right; axe: wedge blade on the upper-left of the handle's top). Generator: `JOB_SHAPES` in `tools/texture-gen/v3/icons.py`. In code: `Glyphs.withJobIcon(jobId, text)` = icon + space + text, used on the Job XP action bar and the Job level-up subtitle. A Job with no icon yet shows its text alone; a new Job = one line in `JOB_SHAPES` and one in `Glyphs.JOBS`. Concepts: Design canvas "Rune — Gear loadout & icônes de Jobs" (https://claude.ai/artifact/AkfAwgEqUTW4SbcvGaWeLX).
