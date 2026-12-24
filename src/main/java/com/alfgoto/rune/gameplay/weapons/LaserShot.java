@@ -64,6 +64,31 @@ public final class LaserShot {
     }
 
     /**
+     * The beams of one shot as a cone: the base beam where the player looks, then {@code extra} more in a small round
+     * cone around it ({@link Multishot#cone}). Each one does the full {@code damage}. With Homing, each one bends to its
+     * own mob. The base beam is first in the list.
+     */
+    public List<Beam> fireCone(
+            Player player,
+            String effectId,
+            double range,
+            double damage,
+            int extra,
+            double stepDegrees,
+            double maxDegrees) {
+        List<LivingEntity> claimed = new ArrayList<>();
+        List<Beam> beams = new ArrayList<>();
+        for (int i = 0; i <= extra; i++) {
+            Location eye = player.getEyeLocation();
+            if (i > 0) {
+                eye.setDirection(Multishot.cone(eye.getDirection(), i - 1, stepDegrees, maxDegrees));
+            }
+            beams.add(trace(player, eye, true, i > 0, effectId, range, damage, claimed, mob -> true));
+        }
+        return beams;
+    }
+
+    /**
      * Same as {@link #fire(Player, String, double, double)} but the beam is turned {@code yawOffsetDegrees} to the side
      * of where the player looks (Laser + Multishot: one nearly parallel beam per projectile). A turned beam resets the
      * mob's hit delay first, so the beams of one click all hurt the same mob.
@@ -97,10 +122,27 @@ public final class LaserShot {
             Predicate<? super Mob> canHit) {
         Location eye = from == null ? player.getEyeLocation() : from.clone();
         eye.setYaw(eye.getYaw() + (float) yawOffsetDegrees);
+        return trace(player, eye, from == null, yawOffsetDegrees != 0, effectId, range, damage, claimed, canHit);
+    }
+
+    /**
+     * One beam from {@code eye}. {@code held}: shot with the held weapon, so its Homing bends it. {@code turned}: not
+     * the beam of the aim (Multishot), so the mob's hit delay is reset first.
+     */
+    private Beam trace(
+            Player player,
+            Location eye,
+            boolean held,
+            boolean turned,
+            String effectId,
+            double range,
+            double damage,
+            Collection<LivingEntity> claimed,
+            Predicate<? super Mob> canHit) {
         World world = eye.getWorld();
         Vector direction = eye.getDirection().normalize();
         Vector goal = null;
-        if (from == null && Homing.active(effects.tool(player))) {
+        if (held && Homing.active(effects.tool(player))) {
             LivingEntity target = homing.pick(eye, direction, range, claimed);
             if (target != null) {
                 claimed.add(target);
@@ -129,7 +171,7 @@ public final class LaserShot {
                 .withDirectEntity(player)
                 .build();
         for (Mob mob : hit) {
-            if (yawOffsetDegrees != 0) {
+            if (turned) {
                 mob.setNoDamageTicks(0);
             }
             mob.damage(damage, source);

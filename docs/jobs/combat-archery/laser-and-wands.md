@@ -15,7 +15,7 @@ Part of `../combat-archery.md`. Numbers live in config.
   - **Recipe grids (small decisions):** Apprentice = amethyst shard, stick, blaze rod on a diagonal. Adept = 2 amethyst shards + Apprentice + Reinforced Handle. Arcane = 2 diamonds + Adept + Gem Setting. Archmage = 4 diamond blocks + 2 Abyssal Plates + Arcane.
   - **Durability (small decision):** each shot costs 1 durability (less with Unbreaking); the last shot leaves the wand Broken (0), and a Broken wand does not fire.
   - **Laser kills give Archery XP:** `KillXpListener` sees a laser hit (arrow damage type, caused by the player) and credits the held weapon (wand or bow), same for the Laser Rune.
-  - Bow-like Runes that only act on arrows (e.g. Multishot) fit a wand and do nothing there.
+  - Bow-like Runes that only act on arrows fit a wand and do nothing there. Multishot does work on a wand: `wand-multishot.md`.
 - **Laser colour:** the Rarity colour of the tooltip. The Laser Rune is Epic → **light purple**. Wands use the colour of their own Rarity.
 - **Q22. The Laser Rune does nothing on a wand** (allowed, useless).
 - **Q13. Laser + Multishot = several lasers**, one per extra projectile, almost parallel. Multishot Rank N + Laser = N+1 beams. `LaserRuneModule` fires the base beam, then one `LaserShot.fire(..., yawOffset)` per extra, using `Multishot.extra` / `Multishot.yawOffset`. Small decisions: **0.8°** per pair (config `runes.laser.multishot-spread-degrees`); one cooldown for the whole click; each beam hurts a mob on its own (hit delay reset), so a mob on all beams takes N+1 hits.

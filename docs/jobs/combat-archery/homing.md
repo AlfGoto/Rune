@@ -3,6 +3,7 @@
 Part of `../combat-archery.md`. Numbers live in config.
 
 - **Homing** (Alfred, 2026-12-20). Legendary, no Rank, **bow-like**.
+  - **Homing never adds a projectile** (Alfred, 2026-12-24). It only changes the direction of each beam, arrow or rocket that is already fired. More projectiles come from Multishot.
   - **Every projectile of the bow bends to hit an enemy:** arrows, Multishot's extra ones, sword arrows (Sword Arrow). **A laser beam bends too.**
   - Weapon copies carry it (Q45): a bow turret, Arrow Rain and the Allay Marksman shoot homing arrows too.
   - Claude's small decisions (can be tuned): each projectile picks the **hostile mob closest to its own flight line**, in a 30° cone ahead, up to 80 blocks (Alfred: Legendary, it can be very strong; capped at 80 for performance), in line of sight; Multishot's projectiles pick different mobs when there are enough; no target = flies straight as usual. Turn speed is limited, so it curves (no instant turn). A laser beam curves through its target, then goes on to its full range.
@@ -18,6 +19,6 @@ Part of `../combat-archery.md`. Numbers live in config.
   - The beam **curves** from the eyes through the middle of the mob, then goes on straight. Total length = the laser's range.
   - It hurts every mob on the curved path. A solid block still stops it.
   - Sunfire's burst and the wand's beam end follow the curved path.
-  - Each Multishot beam (Laser Rune) picks its own mob. Multishot does nothing on a wand.
+  - Each Multishot beam (Laser Rune, wands) picks its own mob.
   - Small decision: the curve is a Bézier curve that leaves along the aim (control point at half the distance to the mob), cut in 1-block segments.
 - **Texture:** logo `logo/homing` (an arrow curving into a red target, `tools/texture-gen/v3/runes.py`).

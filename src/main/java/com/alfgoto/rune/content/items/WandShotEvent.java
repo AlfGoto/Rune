@@ -1,40 +1,35 @@
 package com.alfgoto.rune.content.items;
 
+import com.alfgoto.rune.gameplay.weapons.LaserShot;
 import java.util.List;
-import org.bukkit.Location;
-import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.HandlerList;
 import org.jetbrains.annotations.NotNull;
 
-/** Fired after a wand shot: what its laser hit. For wand Traits that act where the beam lands. */
+/**
+ * Fired once after a wand shot, however many beams it had: what each beam hit. For wand Traits that act on a shot or
+ * where its beams land.
+ */
 final class WandShotEvent extends Event {
 
     private static final HandlerList HANDLERS = new HandlerList();
 
     private final Player player;
-    private final Location end;
-    private final List<Mob> hits;
+    private final List<LaserShot.Beam> beams;
 
-    WandShotEvent(Player player, Location end, List<Mob> hits) {
+    WandShotEvent(Player player, List<LaserShot.Beam> beams) {
         this.player = player;
-        this.end = end.clone();
-        this.hits = List.copyOf(hits);
+        this.beams = List.copyOf(beams);
     }
 
     Player player() {
         return player;
     }
 
-    /** Where the beam stops: the first solid block, or the end of the range. */
-    Location end() {
-        return end.clone();
-    }
-
-    /** The mobs on the beam, in no special order. */
-    List<Mob> hits() {
-        return hits;
+    /** The beams of the shot, the one where the player looks first. */
+    List<LaserShot.Beam> beams() {
+        return beams;
     }
 
     public static HandlerList getHandlerList() {
