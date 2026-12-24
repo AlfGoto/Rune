@@ -35,7 +35,7 @@ public final class CapacityExporter implements WikiExporter {
         account.add("curveExponent", WikiJson.number(config.accountCurveExponent()));
 
         JsonArray rarities = new JsonArray();
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             int index = rarity.ordinal();
             JsonObject json = new JsonObject();
             json.addProperty("id", rarity.id());

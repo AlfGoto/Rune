@@ -11,6 +11,7 @@ import java.util.random.RandomGenerator;
 /**
  * The Transmutation rule (D22, D23), pure (no Bukkit): 3 different Runes of the same Rarity become 1 random
  * other Rune of that Rarity, at the lowest Rank of the 3 (capped at the result's Max Rank).
+ * Cursed Runes never go in and never come out.
  * Pass {@link RuneRegistry#obtainable()} as the pool: it never holds test Runes.
  */
 public final class Transmutation {
@@ -48,12 +49,15 @@ public final class Transmutation {
 
     private Transmutation() {}
 
-    /** True if these are 3 different Runes of one Rarity. */
+    /** True if these are 3 different Runes of one Rarity, not Cursed. */
     public static boolean isValid(List<Input> inputs) {
         if (inputs == null || inputs.size() != INPUTS) {
             return false;
         }
         Rarity rarity = inputs.get(0).rune().rarity();
+        if (rarity.isCursed()) {
+            return false;
+        }
         HashSet<String> ids = new HashSet<>();
         for (Input input : inputs) {
             if (input.rune().rarity() != rarity || !ids.add(input.rune().id())) {

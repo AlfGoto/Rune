@@ -36,6 +36,9 @@ public final class RuneReward implements Reward {
     }
 
     private RuneReward(RuneRegistry runes, RuneConfig config, Rarity rarity, boolean anyJob) {
+        if (rarity.isCursed()) {
+            throw new IllegalArgumentException("A Cursed Rune only comes from a Cursed Cache: use CursedRuneReward");
+        }
         this.runes = runes;
         this.config = config;
         this.rarity = rarity;
@@ -119,10 +122,11 @@ public final class RuneReward implements Reward {
     }
 
     private static Rarity lower(Rarity r) {
-        return r.ordinal() == 0 ? null : Rarity.values()[r.ordinal() - 1];
+        return r.ordinal() == 0 ? null : Rarity.normal().get(r.ordinal() - 1);
     }
 
-    private record RuneDrop(RuneRegistry runes, Rune rune) implements Drop {
+    /** One Rank 1 Rune as a Drop. Also what {@link CursedRuneReward} gives. */
+    record RuneDrop(RuneRegistry runes, Rune rune) implements Drop {
 
         @Override
         public Component describe() {

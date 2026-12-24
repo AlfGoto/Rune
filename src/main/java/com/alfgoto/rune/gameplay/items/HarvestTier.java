@@ -41,6 +41,7 @@ public enum HarvestTier {
             case COMMON -> STONE;
             case UNCOMMON -> IRON;
             case RARE, EPIC, LEGENDARY -> DIAMOND;
+            case CURSED -> throw new IllegalArgumentException("Gear is never Cursed");
         };
     }
 

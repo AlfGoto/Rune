@@ -76,7 +76,7 @@ public final class QuestDebug implements Subcommand {
         } else if (args.size() == 3 && set) {
             addMatching(out, types.all().stream().map(QuestType::id).toList(), args.get(2));
         } else if (args.size() == 4 && set) {
-            addMatching(out, Arrays.stream(Rarity.values()).map(Rarity::id).toList(), args.get(3));
+            addMatching(out, Rarity.normal().stream().map(Rarity::id).toList(), args.get(3));
         }
         return out;
     }

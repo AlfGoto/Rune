@@ -15,7 +15,7 @@ public final class Glyphs {
 
     private Glyphs() {}
 
-    /** First Rarity icon ({@code \ue000} = Common); the others follow in {@link Rarity} order. */
+    /** First Rarity icon ({@code \ue000} = Common); the others follow in {@link Rarity} order, Cursed last. */
     static final char FIRST_RARITY = '\ue000';
 
     /** Job icons (a mini vanilla tool each), by Job id. A Job with no icon yet has none. */

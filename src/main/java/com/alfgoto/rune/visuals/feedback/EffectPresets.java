@@ -82,7 +82,7 @@ final class EffectPresets {
         presets.put("phoenix_embers", EffectPresets::phoenixEmbers);
         presets.put("laser", event -> laser(event, Color.fromRGB(0xFF, 0x55, 0xFF)));
         // A wand's laser has the colour of its Rarity: wand_laser_common, wand_laser_uncommon…
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             Color colour = Color.fromRGB(rarity.color().value());
             presets.put("wand_laser_" + rarity.id(), event -> laser(event, colour));
         }
@@ -104,7 +104,7 @@ final class EffectPresets {
         presets.put("arrow_rain", event -> rainEdge(event, Sound.ITEM_CROSSBOW_LOADING_END, 1.2f));
         presets.put("arrow_rain_volley", event -> rainEdge(event, Sound.ENTITY_ARROW_SHOOT, 0.6f));
         presets.put("arrow_rain_beam", event -> skyBeam(event, Color.fromRGB(0xFF, 0x55, 0xFF)));
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             Color colour = Color.fromRGB(rarity.color().value());
             presets.put("arrow_rain_beam_" + rarity.id(), event -> skyBeam(event, colour));
         }

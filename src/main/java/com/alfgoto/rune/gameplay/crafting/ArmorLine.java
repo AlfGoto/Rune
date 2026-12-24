@@ -38,7 +38,7 @@ import java.util.function.Function;
 public final class ArmorLine {
 
     /** Rarities in order, the Upgrade chain follows it. */
-    private static final Rarity[] RARITIES = Rarity.values();
+    private static final Rarity[] RARITIES = Rarity.normal().toArray(Rarity[]::new);
 
     /** The vanilla armor shapes; {@code M} = material. */
     private static final Map<ArmorKind, List<String>> BASE_SHAPES = Map.of(

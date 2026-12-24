@@ -1,0 +1,6 @@
+{
+  "rune.rarity.cursed": "Cursed",
+  "rune.item.rune_cache_cursed": "Cursed Cache",
+  "rune.item.test_cursed": "Test Cursed Rune",
+  "rune.item.test_cursed.desc": "Does nothing. For testing the Cursed Cache."
+}

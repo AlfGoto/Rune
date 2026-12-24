@@ -62,6 +62,7 @@ class RuneConfigTest {
                   rune-cost:
                     base: [1, 2, 3, 5, 8]
                     per-rank: 1
+                    cursed: 2
                   player:
                     base: 5
                     per-account-level: 1
@@ -250,6 +251,7 @@ class RuneConfigTest {
                   rune-cost:
                     base: [1, 2, 3, 5, 8]
                     per-rank: 1
+                    cursed: 2
                   player:
                     base: 5
                     per-account-level: 1
@@ -359,7 +361,7 @@ class RuneConfigTest {
     @Test
     void missingValuesLogAndFallBack() throws Exception {
         RuneConfig c = load("");
-        assertEquals(81, errors.size()); // 80 values + structure-loot
+        assertEquals(82, errors.size()); // 81 values + structure-loot
         assertTrue(errors.stream().anyMatch(e -> e.contains("vanilla-overrides.book-cache-rarity")));
         assertEquals(TraitConfig.defaults(), c.traits());
         assertEquals(5, c.playerCapacityBase());
@@ -436,6 +438,7 @@ class RuneConfigTest {
                   rune-cost:
                     base: [1, 2, 3, 5, 8]
                     per-rank: 1
+                    cursed: 2
                   player:
                     base: 5
                     per-account-level: 1

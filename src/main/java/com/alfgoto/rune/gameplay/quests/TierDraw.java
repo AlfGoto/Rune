@@ -26,7 +26,7 @@ public final class TierDraw {
 
     /** Weight of every Tier at {@code jobLevel}, lowest Tier first. */
     public double[] weights(int jobLevel) {
-        Rarity[] tiers = Rarity.values();
+        Rarity[] tiers = Rarity.normal().toArray(Rarity[]::new);
         double[] weights = new double[tiers.length];
         for (int i = 0; i < tiers.length; i++) {
             if (jobLevel >= minLevels.get(i)) {
@@ -47,7 +47,7 @@ public final class TierDraw {
             return Rarity.COMMON;
         }
         double roll = random.nextDouble() * total;
-        Rarity[] tiers = Rarity.values();
+        Rarity[] tiers = Rarity.normal().toArray(Rarity[]::new);
         for (int i = 0; i < weights.length; i++) {
             roll -= weights[i];
             if (roll < 0 && weights[i] > 0) {

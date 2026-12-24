@@ -38,6 +38,9 @@ public record RuneItem(
         if (id.isBlank() || !id.equals(id.toLowerCase(Locale.ROOT)) || id.contains(" ")) {
             throw new IllegalArgumentException("Item id must be lower case with no spaces: '" + id + "'");
         }
+        if ((tool != null || armor != null) && rarity.isCursed()) {
+            throw new IllegalArgumentException("Gear is never Cursed: " + id);
+        }
         if (tool != null && ToolKind.of(material).isEmpty()) {
             throw new IllegalArgumentException("A Rune Tool must use a vanilla wooden tool as base: " + material);
         }

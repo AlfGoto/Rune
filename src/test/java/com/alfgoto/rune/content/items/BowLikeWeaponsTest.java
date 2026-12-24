@@ -74,7 +74,7 @@ class BowLikeWeaponsTest {
     @Test
     void arrowDamageOfAFullDrawFollowsTheRarity() {
         double[] expected = {6, 7, 8, 9, 10};
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             assertEquals(expected[rarity.ordinal()], stats(bow(rarity)).damage(), rarity.name());
         }
         assertEquals(1.0, stats(items.get("test_bow")).attackSpeed());

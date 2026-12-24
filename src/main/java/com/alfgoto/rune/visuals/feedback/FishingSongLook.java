@@ -30,7 +30,7 @@ public final class FishingSongLook implements EffectLook {
     public Map<String, Consumer<EffectUsedEvent>> presets() {
         Map<String, Consumer<EffectUsedEvent>> presets = new HashMap<>();
         presets.put("fishing_bite", FishingSongLook::bite);
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             presets.put("fishing_catch_" + rarity.id(), event -> caught(event, rarity));
         }
         return presets;
@@ -55,6 +55,7 @@ public final class FishingSongLook implements EffectLook {
                     bass(26, 15), bell(26, 22), bell(29, 19), bell(32, 22), bell(36, 24),
                     bass(42, 8), bell(42, 20), bell(42, 24), chime(42, 12), chime(42, 15),
                     chime(46, 20), chime(50, 24));
+            case CURSED -> throw new IllegalArgumentException("A catch is never Cursed");
         });
     }
 

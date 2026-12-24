@@ -31,7 +31,7 @@ public final class RodBlueprintLootModule implements RuneModule {
     public void enable(RuneContext ctx) {
         FishingLoot loot = ctx.get(FishingLoot.class);
         Blueprints blueprints = ctx.get(Blueprints.class);
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             double odds = ctx.plugin().getConfig().getDouble("fishing.loot.blueprint-odds." + rarity.id());
             if (odds > 0) {
                 loot.add(

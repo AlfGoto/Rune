@@ -620,6 +620,9 @@ def images():
         out.append(('reel_cache_' + t, big, CACHE_Y, chr(GLOW_FIRST + 8 + k)))
     for k, t in enumerate(TIERS):
         out.append(('gear_gem_' + t, title_gem(t), 6, chr(GEAR_FIRST + k)))
+    import cursed  # placeholders: outside the runs of five
+    out.append(('reel_glow_cursed', cursed.reel_glow(), GLOW_Y, chr(GLOW_FIRST + 5)))
+    out.append(('reel_cache_cursed', cursed.reel_cache(), CACHE_Y, chr(GLOW_FIRST + 14)))
     import transmutation
     out.append(('transmutation_glow', transmutation.glow(), transmutation.GLOW_Y, chr(GLOW_FIRST + 13)))
     for k, job in enumerate(JOB_COLOURS):

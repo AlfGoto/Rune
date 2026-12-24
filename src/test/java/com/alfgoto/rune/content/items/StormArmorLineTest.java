@@ -33,7 +33,7 @@ class StormArmorLineTest {
     @Test
     void twentyPiecesExist() {
         ItemRegistry items = plugin.context().get(ItemRegistry.class);
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             for (ArmorKind kind : ArmorKind.values()) {
                 assertEquals(rarity, items.get(ArmorLine.pieceId("storm", rarity, kind)).rarity());
             }

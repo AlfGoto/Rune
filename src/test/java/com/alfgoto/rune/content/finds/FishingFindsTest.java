@@ -116,7 +116,7 @@ class FishingFindsTest {
         for (Material block : Material.values()) {
             assertTrue(finds.candidates(FindSource.CATCH, block, "ocean", 60).isEmpty(), block.name());
         }
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             assertEquals(0, settings.bonusXp(FishingJobModule.FISHING.id(), rarity));
         }
     }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ItemSprite, RarityName } from "@/components/gear-parts";
 import { RuneIcon } from "@/components/rune-icon";
-import { getGear, getRarities, getRunes } from "@/lib/data";
+import { getCursed, getGear, getRarities, getRunes } from "@/lib/data";
 import { guideMeta } from "@/lib/seo";
 
 export const metadata: Metadata = guideMeta(
@@ -25,6 +25,7 @@ function Caption({ children }: { children: React.ReactNode }) {
 
 export default function RaritiesPage() {
   const rarities = getRarities();
+  const cursed = getCursed();
   const runes = getRunes();
   const tools = getGear().filter((g) => g.kind === "tool" && g.toolType === "pickaxe");
 
@@ -84,6 +85,21 @@ export default function RaritiesPage() {
           );
         })}
       </div>
+
+      <section className="mt-10">
+        <h2 className="text-xl font-semibold">
+          <RarityName id={cursed.id} />
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
+          Its own tier, outside the five Rarities. A Cursed Rune only comes from a Cursed Cache, which always gives
+          one, at Rank 1. It never comes from another Cache, fishing, a Quest or Transmutation. It costs{" "}
+          {cursed.runeCost} Capacity at every Rank.
+        </p>
+        <div className="mt-5 flex flex-col items-start">
+          <ItemSprite id="rune_cache_cursed" scale={3} />
+          <Caption>Cursed Cache</Caption>
+        </div>
+      </section>
 
       <div className="mt-10 rounded-lg bg-muted p-6 text-sm">
         <ul className="space-y-3">

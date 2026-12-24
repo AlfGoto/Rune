@@ -11,7 +11,10 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.entity.Player;
 
-/** {@code /rune give cache [job] <rarity>}: gives yourself a Rune Cache, for a Job or general. */
+/**
+ * {@code /rune give cache [job] <rarity>}: gives yourself a Rune Cache, for a Job or general. The rarity
+ * {@code cursed} gives a Cursed Cache, which never has a Job.
+ */
 final class GiveCacheVariant implements GiveVariant {
 
     private final Caches caches;
@@ -34,7 +37,7 @@ final class GiveCacheVariant implements GiveVariant {
             return;
         }
         String rarityWord = args.get(args.size() - 1);
-        Rarity rarity = Rarity.fromId(rarityWord);
+        Rarity rarity = Rarity.fromIdOrCursed(rarityWord);
         if (rarity == null) {
             player.sendMessage(error(
                     "rune.command.give_cache.unknown_rarity", "Unknown Rarity: %s", Component.text(rarityWord)));

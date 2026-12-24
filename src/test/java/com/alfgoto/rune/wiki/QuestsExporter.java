@@ -9,7 +9,6 @@ import com.google.auto.service.AutoService;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -61,7 +60,7 @@ public final class QuestsExporter implements WikiExporter {
                 row.addProperty("maxSize", type.maxSize());
             }
             JsonArray objective = new JsonArray();
-            for (Rarity tier : Rarity.values()) {
+            for (Rarity tier : Rarity.normal()) {
                 JsonObject at = new JsonObject();
                 at.addProperty("tier", tier.id());
                 at.addProperty("target", target(config, type, tier));
@@ -73,7 +72,7 @@ public final class QuestsExporter implements WikiExporter {
         json.add("questTypes", typeList);
 
         JsonArray tiers = new JsonArray();
-        for (Rarity tier : Rarity.values()) {
+        for (Rarity tier : Rarity.normal()) {
             int i = tier.ordinal();
             JsonObject row = new JsonObject();
             row.addProperty("tier", tier.id());
@@ -102,7 +101,7 @@ public final class QuestsExporter implements WikiExporter {
             return text;
         }
         return text.formatted(String.join(
-                "/", Arrays.stream(Rarity.values()).map(type::nameValue).toList()));
+                "/", Rarity.normal().stream().map(type::nameValue).toList()));
     }
 
     /** Same rule as {@code QuestBook.target}: base size x Tier multiplier, rounded up, capped. */

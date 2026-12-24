@@ -13,6 +13,9 @@ import java.util.random.RandomGenerator;
  * is {@code rewards.rarity-boost} for the source Rarity, the luck is {@link RollContext#luck} and Common = 0 …
  * Legendary = 4. An entry that is not {@link Reward#available available} weighs 0. The source Rarity also sets how
  * many times the table is rolled ({@code rewards.rolls-by-rarity}).
+ *
+ * <p>Cursed is apart: a Cursed source rolls once, only Cursed entries, at their base weight. A Cursed entry weighs
+ * 0 for any other source.
  */
 public final class LootRoller {
 
@@ -24,6 +27,9 @@ public final class LootRoller {
 
     /** How many times a source of this context's Rarity rolls the table. */
     public int rolls(RollContext context) {
+        if (context.rarity().isCursed()) {
+            return 1;
+        }
         return config.rewardsRollsByRarity().get(context.rarity().ordinal());
     }
 
@@ -31,6 +37,9 @@ public final class LootRoller {
     public double weight(LootTable.Entry entry, RollContext context) {
         if (!entry.reward().available(context)) {
             return 0;
+        }
+        if (context.rarity().isCursed() || entry.rarity().isCursed()) {
+            return context.rarity() == entry.rarity() ? entry.baseWeight() : 0;
         }
         double boost = config.rewardsRarityBoost().get(context.rarity().ordinal());
         return entry.baseWeight() * Math.pow(boost * (1 + context.luck()), entry.rarity().ordinal());

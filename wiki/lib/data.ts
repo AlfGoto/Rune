@@ -25,6 +25,9 @@ export type JobDetail = Job & {
 
 export const RARITY_IDS = ["common", "uncommon", "rare", "epic", "legendary"];
 
+/** Sort order of a Rune: the five Rarities, then Cursed. */
+const runeOrder = (rarity: string) => (rarity === "cursed" ? RARITY_IDS.length : RARITY_IDS.indexOf(rarity));
+
 /** The tool whose Runes a Job page lists. A Job with no entry here lists none. */
 export const JOB_TOOL: Record<string, { fit: string; plural: string }> = {
   mining: { fit: "pickaxe", plural: "pickaxes" },
@@ -45,7 +48,7 @@ export function getJobRunes(jobId: string): Rune[] {
     .filter((r) => r.fits.includes(fit))
     .sort(
       (a, b) =>
-        RARITY_IDS.indexOf(a.rarity) - RARITY_IDS.indexOf(b.rarity) || a.name.localeCompare(b.name),
+        runeOrder(a.rarity) - runeOrder(b.rarity) || a.name.localeCompare(b.name),
     );
 }
 
@@ -230,7 +233,14 @@ export type Rarity = { id: string; name: string; toolCapacity: number; harvestTi
 
 export function getRarity(id: string): Rarity | undefined {
   const file = dataFiles["rarities.json"] as unknown as { rarities: Rarity[] };
-  return file.rarities.find((r) => r.id === id);
+  return file.rarities.find((r) => r.id === id) ?? (id === "cursed" ? (getCursed() as unknown as Rarity) : undefined);
+}
+
+/** The Cursed tier: not one of the five Rarities (no tools, no Quests). */
+export type Cursed = { id: string; name: string; colour: string; runeCost: number };
+
+export function getCursed(): Cursed {
+  return (dataFiles["rarities.json"] as unknown as { cursed: Cursed }).cursed;
 }
 
 // ---- Guide pages: Rarities, Capacity & Ranks, Rune Caches ----

@@ -141,7 +141,7 @@ class ArcheryQuestsModuleTest {
     void distanceGrowsWithTheQuestTier() {
         QuestType distance = type("archery_distance");
         int[] blocks = {15, 20, 25, 30, 35};
-        for (Rarity tier : Rarity.values()) {
+        for (Rarity tier : Rarity.normal()) {
             int needed = blocks[tier.ordinal()];
             assertTrue(distance.objective().counts(kill(EntityType.ZOMBIE, needed, null, true), tier), tier.id());
             assertFalse(distance.objective().counts(kill(EntityType.ZOMBIE, needed - 1, null, true), tier), tier.id());

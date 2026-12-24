@@ -8,12 +8,11 @@ import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 import org.bukkit.Material;
 
-/** Registers the Rune Cache items: one per Rarity ({@code rune_cache_<rarity>}). */
+/** Registers the Rune Cache items: one per Rarity ({@code rune_cache_<rarity>}). Cursed: {@link CursedCacheModule}. */
 @AutoService(RuneModule.class)
 public final class CoreCachesModule implements RuneModule {
 
@@ -29,7 +28,7 @@ public final class CoreCachesModule implements RuneModule {
 
     /** One {@link RuneItem} per Rarity. Model: {@code assets/rune/items/rune_cache_<rarity>.json}. */
     public static List<RuneItem> items() {
-        return Arrays.stream(Rarity.values())
+        return Rarity.normal().stream()
                 .map(rarity -> new RuneItem(Caches.itemId(rarity), rarity, Material.PAPER, Caches.itemId(rarity)))
                 .toList();
     }

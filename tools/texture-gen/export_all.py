@@ -155,6 +155,8 @@ def icon_files():
     font = {"providers": [
         {"type": "bitmap", "file": "rune:font/placeholder.png", "height": 8, "ascent": 7, "chars": ["\ue0ff"]},
         {"type": "bitmap", "file": "rune:font/rarity.png", "height": 8, "ascent": 7, "chars": [icons.chars()]},
+        # Cursed gem (placeholder, v3/cursed.py)
+        {"type": "bitmap", "file": "rune:font/rarity_cursed.png", "height": 8, "ascent": 7, "chars": ["\ue005"]},
         {"type": "bitmap", "file": "rune:font/jobs.png", "height": 8, "ascent": 7, "chars": [icons.job_chars()]},
     ]}
     write_json(os.path.join(PACK, 'font', 'glyphs.json'), font)

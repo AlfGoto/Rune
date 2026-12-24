@@ -20,6 +20,15 @@
     },
     {
       "type": "bitmap",
+      "file": "rune:font/rarity_cursed.png",
+      "height": 8,
+      "ascent": 7,
+      "chars": [
+        "\ue005"
+      ]
+    },
+    {
+      "type": "bitmap",
       "file": "rune:font/jobs.png",
       "height": 8,
       "ascent": 7,

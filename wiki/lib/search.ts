@@ -23,7 +23,7 @@ export type SearchEntry = {
 };
 
 const GUIDES: { id: string; name: string; href: string; text: string }[] = [
-  { id: "rarities", name: "Rarities", href: "/rarities", text: "common uncommon rare epic legendary tier colour harvest tier capacity" },
+  { id: "rarities", name: "Rarities", href: "/rarities", text: "common uncommon rare epic legendary cursed tier colour harvest tier capacity" },
   { id: "capacity-and-ranks", name: "Capacity & Ranks", href: "/capacity-and-ranks", text: "capacity cost rank mastery loadout slots account level" },
   { id: "rune-caches", name: "Rune Caches", href: "/rune-caches", text: "cache loot odds drop reward milestone" },
 ];

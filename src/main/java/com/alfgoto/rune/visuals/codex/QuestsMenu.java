@@ -203,6 +203,7 @@ public final class QuestsMenu extends Menu {
             case RARE -> Material.LIGHT_BLUE_DYE;
             case EPIC -> Material.MAGENTA_DYE;
             case LEGENDARY -> Material.ORANGE_DYE;
+            case CURSED -> throw new IllegalArgumentException("A Quest is never Cursed");
         };
     }
 

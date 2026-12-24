@@ -138,6 +138,9 @@ _Avoid_: Rune Elytra (dropped gear line)
 
 **Rarity** — Tier shared by Runes, Rune Tools, Rune Armor, Rune Caches and Quests (as Quest Tier): Common, Uncommon, Rare, Epic, Legendary. Legendary is reserved for game-changing effects (e.g. Veinminer). On a Rune Cache, Rarity does not guarantee the Rarity of its contents (see Rune Cache).
 
+**Cursed** (FR: Maudit) — Its own tier, **outside the five Rarities**, in dark red. Only Cursed Runes and the Cursed Cache are Cursed: never a Quest Tier, gear or a normal Rune Cache. A Cursed Rune only comes from a **Cursed Cache** (one Cursed Rune, Rank 1, nothing else), never from another Cache, fishing, a Quest or Transmutation, and can't be put in a Transmutation. Capacity Cost 2 at every Rank; three identical ones rank up as usual.
+_Avoid_: sixth Rarity, a Rarity above Legendary
+
 **Rank** — A Rune's upgrade level. Three identical Runes of rank N combine at a smithing table into one of rank N+1. Each Rune has its own **Max Rank**, set by what makes sense for its effect; a Rune can also have no Max Rank (e.g. Deepstride), since each Rank needs three Runes of the Rank below. A Rune's value is a **base value** plus a **fixed step per Rank** (e.g. 5%, +5 per Rank: 5, 10, 15…). With no Max Rank the value keeps growing with no limit; going far past what is useful is allowed. The Max Rank is checked when ranking up, never at run time. A timed Active Rune can have a **toggle Rank** (e.g. Worm Form Rank 4): no duration, a click turns it on and the next click turns it off.
 
 **Rune description** — The line(s) in a Rune's tooltip that say its exact change at the item's Rank ("Mines 16% faster"). It is a lang template with named placeholders (`{value}`, `{cooldown}`…) filled from the Rune's values and `config.yml`, wrapped to 160 px per language. A Rune with no description key shows none, but every registered non-test Rune must have one (a test checks it, in EN and FR, and that it wraps to 2 lines at most).
