@@ -17,5 +17,5 @@ rune-bearers:
   # Multipliers, on top of the Danger Level boost. A baby does not get bigger.
   health: 2
   scale: 1.25
-  # Mobs that are never Bearers (the Wither and the Dragon never are).
+  # Mobs that are never Bearers (bosses are never Bearers anyway).
   never: [warden, elder_guardian]
