@@ -21,6 +21,8 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Mob;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.generator.BlockPopulator;
 import org.bukkit.inventory.ItemStack;
@@ -248,7 +250,13 @@ class CursedAltarTest {
     }
 
     private void killedBy(Mob mob) {
-        ((org.mockbukkit.mockbukkit.entity.LivingEntityMock) mob).setKiller(player);
+        mob.setKiller(player);
+        mob.setLastDamageCause(new EntityDamageByEntityEvent(
+                player,
+                mob,
+                EntityDamageEvent.DamageCause.ENTITY_ATTACK,
+                DamageSource.builder(DamageType.PLAYER_ATTACK).build(),
+                10));
         server.getPluginManager().callEvent(death(mob));
     }
 

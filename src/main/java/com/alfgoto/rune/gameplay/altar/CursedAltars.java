@@ -16,6 +16,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Bukkit;
 import org.bukkit.Chunk;
+import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -138,7 +139,9 @@ final class CursedAltars {
 
     /** A right-click on the altar: pays with blood and joins the fight. */
     void pay(CursedAltar altar, Player player) {
-        if (player.isDead() || altars.get(altar.spot.getWorld().getUID()) != altar) {
+        if (player.isDead()
+                || player.getGameMode() == GameMode.SPECTATOR
+                || altars.get(altar.spot.getWorld().getUID()) != altar) {
             return;
         }
         if (altar.payers.contains(player.getUniqueId())) {
@@ -199,7 +202,11 @@ final class CursedAltars {
         List<Player> present = new ArrayList<>();
         for (UUID id : altar.payers) {
             Player player = Bukkit.getPlayer(id);
-            if (player != null && player.isOnline() && !player.isDead() && isClose(player, altar)) {
+            if (player != null
+                    && player.isOnline()
+                    && !player.isDead()
+                    && player.getGameMode() != GameMode.SPECTATOR
+                    && isClose(player, altar)) {
                 present.add(player);
             }
         }

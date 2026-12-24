@@ -24,9 +24,6 @@ record AltarSettings(
                                 .map(type -> EntityType.valueOf(type.toString().toUpperCase(Locale.ROOT)))
                                 .toList())
                 .toList();
-        if (waves.isEmpty() || waves.stream().anyMatch(List::isEmpty)) {
-            throw new IllegalStateException("cursed-altar.waves needs at least one mob per wave");
-        }
         return new AltarSettings(
                 section.getDouble("night-chance"),
                 section.getDouble("min-danger"),
