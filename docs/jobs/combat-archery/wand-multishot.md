@@ -1,6 +1,6 @@
 # Multishot on wands
 
-Issue #1088. **Multishot works on every wand:** one extra beam per Rank.
+Issue #1088. **Multishot adds beams on every wand:** one extra beam per Rank.
 
 - **Beams:** a small **round cone** (up, down, left, right), not a flat line. The first beam goes exactly where the player looks. (Laser + Multishot on a bow stays a flat fan, Q13.)
 - **Damage:** full on each beam. A mob on several beams takes every hit.

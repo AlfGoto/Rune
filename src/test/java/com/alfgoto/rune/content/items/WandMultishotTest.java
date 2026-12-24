@@ -231,4 +231,23 @@ class WandMultishotTest {
 
         assertEquals(List.of(at, apart), PhoenixBurstListener.spots(List.of(at, close, apart)));
     }
+
+    @Test
+    void aSunfireShotOnOneMobBurstsOnce() {
+        List<EffectUsedEvent> bursts = new ArrayList<>();
+        server.getPluginManager().registerEvents(new Listener() {
+            @EventHandler
+            public void onEffect(EffectUsedEvent event) {
+                if (event.effectId().equals(PhoenixBurstListener.EFFECT_ID)) {
+                    bursts.add(event);
+                }
+            }
+        }, plugin);
+        hold("sunfire", "multishot", 2);
+        zombie(0, 4);
+
+        click();
+
+        assertEquals(1, bursts.size());
+    }
 }
