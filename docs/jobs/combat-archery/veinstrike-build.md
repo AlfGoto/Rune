@@ -2,7 +2,7 @@
 
 The design is in `veinstrike.md`. Numbers: `config/veinstrike.yml` (`runes.veinstrike`).
 
-- **Full attack bar** = above 90% (`full-swing`), like the "every hit counts" rule.
+- **Full attack bar** = 90% or more (`full-swing`), like the "every hit counts" rule.
 - **What starts it:** a swing of the player's own arm, a weapon copy hit, or a thrown Rune trident. Damage a Rune deals by itself (Zap, Thorns, Storm) and the Boomerang do not.
 - **Linked** = 3 blocks or less between the two mobs (`link-range`). Same mob type, hostile only.
 - **The vein is planned at the hit.** A mob that walks away during the few ticks of the spread is still hit.
