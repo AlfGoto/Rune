@@ -312,7 +312,8 @@ public final class RuneBearers {
     /** The team that gives the glow its colour: one per Rarity. */
     private static Team team(Rune rune) {
         Scoreboard board = Bukkit.getScoreboardManager().getMainScoreboard();
-        String name = EFFECT_ID + "_" + rune.rarity().id();
+        // Kept short: team names were once capped at 16 characters.
+        String name = "rb_" + rune.rarity().id();
         Team team = board.getTeam(name);
         if (team == null) {
             team = board.registerNewTeam(name);

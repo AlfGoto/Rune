@@ -19,5 +19,5 @@ The design is in [`../rune-bearers.md`](../rune-bearers.md). Numbers: `config/ru
 ## Look
 
 - The floating Rune rides on the mob and turns one eighth every half second.
-- The glow colour comes from a team on the main scoreboard, one per Rarity.
+- The glow colour comes from a team on the main scoreboard, one per Rarity (`rb_<rarity>`, a short name on purpose).
 - The test command spawns a husk for Zap: it does not burn by day.
