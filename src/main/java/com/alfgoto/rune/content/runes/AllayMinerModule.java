@@ -49,11 +49,15 @@ public final class AllayMinerModule implements RuneModule {
         BlockBreaker breaker = ctx.get(BlockBreaker.class);
         BlockTracker tracker = ctx.get(BlockTracker.class);
         AllayGather.register(ctx, ID, Fit.PICKAXE, CoreJobs.MINING, Material.IRON_PICKAXE, new AllayGather.Work() {
+            @Override
+            public boolean canUse(ItemStack tool) {
+                return breaker.usable(tool);
+            }
+
             /** An ore that is natural (never placed, grown or fluid-made), that the tool mines and that touches air. */
             @Override
             public boolean isTarget(Block block, ItemStack tool, Block feet) {
                 return StoneFamily.isOre(block)
-                        && breaker.usable(tool)
                         && tracker.tags(block).isEmpty()
                         && AllayGather.touchesAir(block)
                         && block.isPreferredTool(tool);

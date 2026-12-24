@@ -55,6 +55,14 @@ final class AllayGather {
          */
         boolean isTarget(Block block, ItemStack tool, Block feet);
 
+        /**
+         * False when the Allay can't work with this tool (a Broken one). Asked once per beat and on arrival, not for
+         * each block: reading the item is slow.
+         */
+        default boolean canUse(ItemStack tool) {
+            return true;
+        }
+
         /** Where the Allay flies to: above the block (a crop). */
         default Location spot(Block target) {
             return target.getLocation().add(0.5, 1.0, 0.5);
@@ -143,7 +151,7 @@ final class AllayGather {
     private boolean beat(Player player, ActiveEffects effects, int toolSlot) {
         UUID playerId = player.getUniqueId();
         ItemStack tool = player.getInventory().getItem(toolSlot);
-        if (tool == null || allay.allayOf(player).isEmpty() || allay.busy(player)) {
+        if (tool == null || !work.canUse(tool) || allay.allayOf(player).isEmpty() || allay.busy(player)) {
             scans.remove(playerId);
             return false;
         }
@@ -171,7 +179,7 @@ final class AllayGather {
             return;
         }
         ItemStack tool = player.getInventory().getItem(now.get().slot());
-        if (tool == null || !work.isTarget(target, tool, player.getLocation().getBlock())) {
+        if (tool == null || !work.canUse(tool) || !work.isTarget(target, tool, player.getLocation().getBlock())) {
             return;
         }
         EffectUsedEvent.fire(player, id, spot, List.of(target), 0);

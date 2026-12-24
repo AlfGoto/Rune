@@ -56,11 +56,15 @@ public final class AllayHarvesterModule implements RuneModule {
         CustomBlocks customBlocks = ctx.get(CustomBlocks.class);
         Plugin plugin = ctx.plugin();
         AllayGather.register(ctx, ID, Fit.HOE, CoreJobs.FARMING, Material.IRON_HOE, new AllayGather.Work() {
+            @Override
+            public boolean canUse(ItemStack tool) {
+                return breaker.usable(tool);
+            }
+
             /** A mature age crop with a seed to replant (never a young one, a berry bush or a Custom Block crop). */
             @Override
             public boolean isTarget(Block block, ItemStack tool, Block feet) {
                 return FarmingCrops.SEEDS.containsKey(block.getType())
-                        && breaker.usable(tool)
                         && AreaHarvest.isMature(block)
                         && customBlocks.at(block).isEmpty();
             }

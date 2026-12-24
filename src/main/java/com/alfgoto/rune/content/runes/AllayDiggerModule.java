@@ -50,11 +50,15 @@ public final class AllayDiggerModule implements RuneModule {
         BlockBreaker breaker = ctx.get(BlockBreaker.class);
         BlockTracker tracker = ctx.get(BlockTracker.class);
         AllayGather.register(ctx, ID, Fit.SHOVEL, CoreJobs.EXCAVATION, Material.IRON_SHOVEL, new AllayGather.Work() {
+            @Override
+            public boolean canUse(ItemStack tool) {
+                return breaker.usable(tool);
+            }
+
             /** A shovel block that is natural (never placed, grown or fluid-made) and touches air. */
             @Override
             public boolean isTarget(Block block, ItemStack tool, Block feet) {
                 return Tag.MINEABLE_SHOVEL.isTagged(block.getType())
-                        && breaker.usable(tool)
                         // The Allay must not dig the floor out from under the player.
                         && !block.equals(feet.getRelative(BlockFace.DOWN))
                         && tracker.tags(block).isEmpty()

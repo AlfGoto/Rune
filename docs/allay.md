@@ -120,7 +120,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 
 ## Allay Miner (D35)
 
-- Rare, pickaxe, Mining. **One ore per trip. Rank = cooldown: 5 / 4 / 3 / 2 / 1 s** (`interval-seconds` 5, `interval-step-seconds` 1, `min-interval-seconds` 1). Config `runes.allay_miner`.
+- Rare, pickaxe, Mining. **One ore per trip. Rank = cooldown: 5 / 4 / 3 / 2 / 1 s** (`interval-seconds` 5, `interval-step-seconds` 1, `min-interval-seconds` 1). Config `runes.allay_miner` (`radius` 8, `scan-cap` 3000, `slice-size` 3000: the whole sphere in one beat).
 - A `Heartbeat` beat (every 4 ticks) checks the `CooldownService` key `allay_miner` (Recharge applies). If a pickaxe with the Rune is in the hotbar (whatever the player holds), the Allay is free and the cooldown is over:
   - scan a sphere of `radius` (8) around the player (cap `scan-cap`): keep **exposed** (touching air), **natural** ores the pickaxe can harvest;
   - take the nearest; the Allay flies next to it, mines it, comes back. The cooldown starts when it leaves.
@@ -132,7 +132,7 @@ Shown when it appears and kept after each trip. It switches only when another Ru
 
 ## Allay Harvester (D35)
 
-- Rare, hoe, Farming. **One mature crop per trip. Rank = cooldown: 5 / 4 / 3 / 2 / 1 s** (same numbers and beat as Allay Miner). Config `runes.allay_harvester` (`radius` 8, `scan-cap` 3000).
+- Rare, hoe, Farming. **One mature crop per trip. Rank = cooldown: 5 / 4 / 3 / 2 / 1 s** (same numbers and beat as Allay Miner). Config `runes.allay_harvester` (`radius` 8, `scan-cap` 3000, `slice-size` 3000: the whole sphere in one beat).
 - Target: the nearest **mature** age crop (last stage) within `radius` of the player: wheat, carrots, potatoes, beetroots, nether wart, cocoa. **Young crops are never touched.** Berry bushes (right-click Harvest) and Custom Block crops are never taken. Planted or grown, a mature crop counts (the growth rule: `BlockOrigin` decides XP, Fortune, Finds as for a player).
 - It breaks the crop as `BreakCause.ALLAY`: **the hoe's effects apply** (area harvest, Fortune, Double Harvest...), sneaking stops them. Full Job XP, Mastery, no durability, drops to your inventory.
 - **Replant:** the seed is taken from your inventory **before** the break (never from the harvested drops). Once the crop is gone, `Replanter.plantPaid` puts it back at age 0. Not planted after 40 ticks, or the spot is taken = the seed is refunded. No seed = no replant (the crop is still harvested).
