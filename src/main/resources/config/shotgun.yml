@@ -1,0 +1,12 @@
+runes:
+  # Shotgun (Cursed, wands only, docs/cursed-runes.md): more beams in a wide random cone, shorter range.
+  # At Rank N: value + (N - 1) x per-rank. The range cut is applied last. At most max-beams beams per shot.
+  shotgun:
+    max-rank: 3
+    beams: 4
+    beams-per-rank: 3
+    range-cut: 40
+    range-cut-per-rank: 15
+    cone-degrees: 30
+    cone-degrees-per-rank: 15
+    max-beams: 24

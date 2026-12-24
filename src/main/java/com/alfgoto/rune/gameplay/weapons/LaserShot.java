@@ -87,6 +87,26 @@ public final class LaserShot {
     }
 
     /**
+     * {@code count} beams, all in a random cone of {@code halfDegrees} around where the player looks (Shotgun): none
+     * keeps the aim, and each one resets the mob's hit delay, so beams on the same mob all count.
+     */
+    public List<Beam> fireScattered(
+            Player player, String effectId, double range, double damage, int count, double halfDegrees) {
+        List<LivingEntity> claimed = new ArrayList<>();
+        List<Beam> beams = new ArrayList<>();
+        Location eye = player.getEyeLocation();
+        for (Vector direction : Multishot.randomCone(
+                eye.getDirection(),
+                count,
+                halfDegrees,
+                java.util.concurrent.ThreadLocalRandom.current()::nextDouble)) {
+            Location turned = player.getEyeLocation().setDirection(direction);
+            beams.add(trace(player, turned, true, true, effectId, range, damage, claimed, mob -> true));
+        }
+        return beams;
+    }
+
+    /**
      * A beam from {@code from} (its direction is the aim; null = the player's eyes), still shot by the player, hurting
      * only the mobs {@code canHit} accepts (a weapon copy: the Allay Marksman). A beam with its own start is already
      * aimed: the Homing of the held weapon never bends it.

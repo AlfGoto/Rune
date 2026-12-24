@@ -67,6 +67,31 @@ public final class Multishot {
     }
 
     /**
+     * {@code count} random directions in a round cone of {@code degrees} (the half width) around {@code aim}: each one
+     * takes any spot of the cone, so they may overlap. {@code random} gives numbers in [0, 1). Same length as {@code aim}.
+     */
+    public static List<Vector> randomCone(
+            Vector aim, int count, double degrees, java.util.function.DoubleSupplier random) {
+        Vector forward = aim.clone().normalize();
+        Vector level = forward.getCrossProduct(new Vector(0, 1, 0));
+        Vector right = level.lengthSquared() < 1e-9 ? new Vector(1, 0, 0) : level.normalize();
+        Vector up = right.getCrossProduct(forward);
+        return IntStream.range(0, count)
+                .mapToObj(i -> {
+                    double around = Math.toRadians(random.getAsDouble() * 360);
+                    double off = Math.toRadians(degrees * Math.sqrt(random.getAsDouble()));
+                    Vector side = right.clone()
+                            .multiply(Math.cos(around))
+                            .add(up.clone().multiply(Math.sin(around)));
+                    return forward.clone()
+                            .multiply(Math.cos(off))
+                            .add(side.multiply(Math.sin(off)))
+                            .multiply(aim.length());
+                })
+                .toList();
+    }
+
+    /**
      * Flat fan (degrees) of extra copy {@code index} (0-based), only for the Boomerang: the copies alternate right and
      * left of the base one, each pair {@code stepDegrees} wider. Projectiles use {@link #cone}.
      */
