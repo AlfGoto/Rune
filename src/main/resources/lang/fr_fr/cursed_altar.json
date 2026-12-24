@@ -1,0 +1,12 @@
+{
+  "rune.altar.appear": "Un Autel maudit surgit près de vous.",
+  "rune.altar.paid": "L'autel prend votre sang.",
+  "rune.altar.already_paid": "Vous avez déjà payé cet autel.",
+  "rune.altar.too_weak": "Vous êtes trop faible pour payer : il faut plus de la moitié de votre vie.",
+  "rune.altar.too_late": "Trop tard : la dernière vague est lancée.",
+  "rune.altar.wave": "Autel maudit : vague %s sur %s",
+  "rune.altar.won": "L'autel vous donne une Cache maudite.",
+  "rune.altar.broke": "L'Autel maudit se brise. Aucune récompense.",
+  "rune.command.debug_altar.done": "Un Autel maudit surgit là où vous regardez.",
+  "rune.command.debug_altar.no_block": "Regardez un bloc pour placer l'autel."
+}
