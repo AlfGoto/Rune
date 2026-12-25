@@ -72,8 +72,8 @@ public final class ColossusRuneModule implements RuneModule {
         curse = new ColossusCurse(new AttributeLayers(plugin));
         // The size is one more part of the Growth / Shrink sum: same limits.
         ctx.get(AttributeRunes.class).addScaleBonus(player -> numbers.sizeAt(rank(active, player)) / 100);
-        double stride = ctx.config().runeNumber(ID, "step-distance").orElse(2);
-        double range = ctx.config().runeNumber(ID, "step-range").orElse(24);
+        double stride = ctx.config().runeNumber(ID, "step-distance").orElse(0);
+        double range = ctx.config().runeNumber(ID, "step-range").orElse(0);
         Steps steps = new Steps(stride * stride, range);
         ctx.get(Heartbeat.class).every(PERIOD_TICKS, (player, e) -> {
             int rank = rank(active, player);
