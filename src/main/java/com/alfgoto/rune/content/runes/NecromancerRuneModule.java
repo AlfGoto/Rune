@@ -25,6 +25,7 @@ import com.google.auto.service.AutoService;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Boss;
 import org.bukkit.entity.Creeper;
 import org.bukkit.entity.Enemy;
@@ -41,6 +42,7 @@ import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.world.EntitiesLoadEvent;
+import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 
 /** The Necromancer Rune: Cursed, on weapons, done by {@link Necromancer}. Numbers: config, "runes.necromancer". */
@@ -221,7 +223,10 @@ public final class NecromancerRuneModule implements RuneModule {
                     && !IgnoredMobs.isIgnored(dead)
                     && !RewardlessMobs.isRewardless(dead)
                     && !RisenMobs.isRisen(dead)
-                    && mob.getEntitySpawnReason() != CreatureSpawnEvent.SpawnReason.SPAWNER;
+                    && mob.getEntitySpawnReason() != CreatureSpawnEvent.SpawnReason.SPAWNER
+                    && mob.getEntitySpawnReason() != CreatureSpawnEvent.SpawnReason.TRIAL_SPAWNER
+                    && !mob.getPersistentDataContainer()
+                            .has(new NamespacedKey(plugin, "from_spawner"), PersistentDataType.BYTE);
         }
 
         private Player owner(Entity risen) {
