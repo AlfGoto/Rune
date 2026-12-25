@@ -18,6 +18,8 @@ import com.alfgoto.rune.gameplay.items.TraitBinding;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.Echoes;
+import com.alfgoto.rune.gameplay.runes.EchoesModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
@@ -42,7 +44,7 @@ public final class HarvestMoonModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class, ActiveEffectsModule.class, TriggersModule.class, BlockTrackingModule.class, BlockBreakerModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, ActiveEffectsModule.class, TriggersModule.class, BlockTrackingModule.class, BlockBreakerModule.class, EchoesModule.class);
     }
 
     @Override
@@ -71,6 +73,6 @@ public final class HarvestMoonModule implements RuneModule {
                 && Stacking.total(EFFECT_ID, effects.tool(player)) > 0);
         AreaHarvest area = new AreaHarvest(ctx.get(BlockBreaker.class));
         ctx.listen(new HarvestMoonListener(
-                items, effects, ctx.get(CooldownService.class), broken::isBroken, area, height, maxBlocks));
+                items, effects, ctx.get(CooldownService.class), broken::isBroken, area, height, maxBlocks, ctx.get(Echoes.class)));
     }
 }

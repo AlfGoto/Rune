@@ -9,6 +9,7 @@ import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.runes.Echoes;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.woodcutting.RelicTraits;
@@ -54,6 +55,7 @@ final class FangLineListener implements Listener {
     private final int treeCap;
     private final double cooldownSeconds;
     private final CooldownService cooldowns;
+    private final Echoes echoes;
 
     FangLineListener(
             Plugin plugin,
@@ -66,7 +68,9 @@ final class FangLineListener implements Listener {
             Predicate<ItemStack> isBroken,
             int range,
             int treeCap,
-            double cooldownSeconds) {
+            double cooldownSeconds,
+            Echoes echoes) {
+        this.echoes = echoes;
         this.plugin = plugin;
         this.items = items;
         this.effects = effects;
@@ -104,9 +108,20 @@ final class FangLineListener implements Listener {
             return;
         }
         cooldowns.start(player, COOLDOWN_KEY, cooldownSeconds);
+        if (fangLine(player)) {
+            echoes.fired(player, () -> holds(player) && fangLine(player));
+        }
+    }
+
+    private boolean holds(Player player) {
+        return Stacking.total(RelicTraits.FANG_LINE, effects.tool(player)) > 0;
+    }
+
+    /** The line of fangs and the felled trees (free: the cooldown is started by the click). */
+    private boolean fangLine(Player player) {
         Vector direction = EvokerFang.flatAim(player);
         if (direction == null) {
-            return;
+            return false;
         }
         List<Location> line = new ArrayList<>();
         for (int i = 1; i <= range; i++) {
@@ -114,6 +129,7 @@ final class FangLineListener implements Listener {
         }
         spawnFangs(player, line);
         multiBreak.breakAll(player, treesOnLine(line));
+        return true;
     }
 
     /** One fang per block of the line, a tick apart so they run forward like an evoker's. */
