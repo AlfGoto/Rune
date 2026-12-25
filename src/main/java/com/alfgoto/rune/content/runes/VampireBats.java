@@ -20,7 +20,6 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityTargetEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.projectiles.ProjectileSource;
 import org.bukkit.util.Vector;
 
@@ -124,18 +123,33 @@ final class VampireBats implements Listener {
     }
 
     boolean isVampireBat(Entity entity) {
-        return entity instanceof Bat bat && colonies.values().stream().anyMatch(c -> c.bats.contains(bat));
+        return ownerOf(entity) != null;
     }
 
-    /** Hits and Runes of the vampire go through their own bats. */
+    /** The vampire the bat belongs to, or null. */
+    private UUID ownerOf(Entity entity) {
+        if (!(entity instanceof Bat bat)) {
+            return null;
+        }
+        for (Map.Entry<UUID, Colony> entry : colonies.entrySet()) {
+            if (entry.getValue().bats.contains(bat)) {
+                return entry.getKey();
+            }
+        }
+        return null;
+    }
+
+    /** Only the vampire's own hits and shots are cancelled. Other players can still kill a bat. */
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void onHit(EntityDamageByEntityEvent event) {
-        if (!isVampireBat(event.getEntity())) {
+        UUID owner = ownerOf(event.getEntity());
+        if (owner == null) {
             return;
         }
         Entity damager = event.getDamager();
         ProjectileSource shooter = damager instanceof org.bukkit.entity.Projectile p ? p.getShooter() : null;
-        if (damager instanceof Player || shooter instanceof Player) {
+        Entity attacker = damager instanceof Player ? damager : shooter instanceof Player s ? s : null;
+        if (attacker != null && attacker.getUniqueId().equals(owner)) {
             event.setCancelled(true);
         }
     }
@@ -157,11 +171,6 @@ final class VampireBats implements Listener {
 
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
-        release(event.getPlayer().getUniqueId());
-    }
-
-    @EventHandler
-    public void onRespawn(PlayerRespawnEvent event) {
         release(event.getPlayer().getUniqueId());
     }
 }

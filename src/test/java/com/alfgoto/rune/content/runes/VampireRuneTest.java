@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.curses.VampireCurse;
-import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
@@ -158,18 +157,14 @@ class VampireRuneTest {
     }
 
     @Test
-    void theSunBurnsByRankAndIgnoresFireResistance() {
+    void theBurnGrowsByRankAndNothingBurnsWithoutRank() {
         player.setHealth(20);
-        player.addPotionEffect(new org.bukkit.potion.PotionEffect(org.bukkit.potion.PotionEffectType.FIRE_RESISTANCE, 1000, 0));
-        player.addPotionEffect(new org.bukkit.potion.PotionEffect(org.bukkit.potion.PotionEffectType.RESISTANCE, 1000, 4));
         var curse = new VampireCurse(new VampireCurse.Numbers(5, 5, 4, 1, 1));
-        if (curse.burn(player, 3)) {
-            assertEquals(17, player.getHealth(), 1e-9);
-        } else {
-            // MockBukkit has no sky: the sun check says no. Then nothing burns, and nothing else is hurt.
-            assertEquals(20, player.getHealth(), 1e-9);
-        }
+        assertEquals(1, curse.numbers().burnAt(1), 1e-9);
         assertEquals(3, curse.numbers().burnAt(3), 1e-9);
+        // No Rank: never burns. MockBukkit has no sky, so the sun hit itself is not testable here.
+        assertFalse(curse.burn(player, 0));
+        assertEquals(20, player.getHealth(), 1e-9);
     }
 
     @Test
@@ -193,13 +188,15 @@ class VampireRuneTest {
     }
 
     @Test
-    void hitsOfTheVampireGoThroughTheirBats() {
+    void hitsOfTheVampireOnTheirBatsAreCancelledButOthersCanKillThem() {
         hold(vampireSword(1), 4);
         server.getScheduler().performTicks(20);
         Bat bat = world.getEntitiesByClass(Bat.class).iterator().next();
-        var event = new EntityDamageByEntityEvent(player, bat, DamageCause.ENTITY_ATTACK, 5.0);
-        server.getPluginManager().callEvent(event);
-        assertTrue(event.isCancelled());
-        assertEquals(0, Stacking.total("vampire", List.of()), 1e-9);
+        var own = new EntityDamageByEntityEvent(player, bat, DamageCause.ENTITY_ATTACK, 5.0);
+        server.getPluginManager().callEvent(own);
+        assertTrue(own.isCancelled());
+        var other = new EntityDamageByEntityEvent(server.addPlayer(), bat, DamageCause.ENTITY_ATTACK, 5.0);
+        server.getPluginManager().callEvent(other);
+        assertFalse(other.isCancelled());
     }
 }

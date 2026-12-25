@@ -45,8 +45,6 @@ public final class VampireModule implements RuneModule {
 
     public static final String ID = "vampire";
 
-    static final String BURN_EVERY = "burn";
-
     private static final int BAT_PERIOD_TICKS = 5;
     private static final int BURN_PERIOD_TICKS = 20;
     private static final int AURA_PERIOD_TICKS = 10;
@@ -80,9 +78,9 @@ public final class VampireModule implements RuneModule {
         VampireCurse curse = curse(ctx);
         ActiveEffects active = ctx.get(ActiveEffects.class);
         bats = new VampireBats(new VampireBats.Numbers(
-                (int) config.runeNumber(ID, "bats").orElse(3),
-                (int) config.runeNumber(ID, "bat-respawn-ticks").orElse(100),
-                config.runeNumber(ID, "bat-range").orElse(4)));
+                (int) config.runeNumber(ID, "bats").getAsDouble(),
+                (int) config.runeNumber(ID, "bat-respawn-ticks").getAsDouble(),
+                config.runeNumber(ID, "bat-range").getAsDouble()));
         ctx.listen(bats);
         ctx.listen(new Healing(
                 curse, active, ctx.get(WeaponCopies.class), ctx.get(ShotWeapon.class), ctx.get(ToolLoadout.class)));
