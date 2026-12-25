@@ -26,6 +26,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.entity.Boss;
+import org.bukkit.entity.Creeper;
 import org.bukkit.entity.Enemy;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
@@ -210,11 +211,12 @@ public final class NecromancerRuneModule implements RuneModule {
             });
         }
 
-        /** Never a boss, a Rune Bearer, a spawner mob, an Altar mob, a prop, or a risen mob. */
+        /** Never a boss, a Creeper (its blast breaks blocks), a Rune Bearer, a spawner mob, an Altar mob, a prop, or a risen mob. */
         private boolean mayRise(LivingEntity dead) {
             return dead instanceof Mob mob
                     && dead instanceof Enemy
                     && !(dead instanceof Boss)
+                    && !(dead instanceof Creeper)
                     && !RuneBearers.isBearer(dead)
                     && !IgnoredMobs.isIgnored(dead)
                     && !RewardlessMobs.isRewardless(dead)

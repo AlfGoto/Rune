@@ -9,4 +9,6 @@ Small decisions taken while building. The design itself: `docs/cursed-runes.md`.
 - **Malus:** -10% per ally, one `PlayerDamage` source (it multiplies with the other sources).
 - **Time:** counted in beats (every 10 ticks) of the owner. Logout, stop and chunk load remove the risen mobs (the tag is on the entity, so a crash leaves none).
 - **Their kills count as yours:** the mob they hit gets the owner as killer (vanilla). They give no Job XP, Cache or loot (`RewardlessMobs`).
+- **No blue glow:** vanilla glow is white (team colour), so it cannot be blue. The soul flames and the thread of souls already mark the allies.
+- **Creepers never rise:** an allied Creeper's blast would break blocks (player damage is cancelled, blocks are not).
 - Textures: the placeholder Necromancer logo, until #1087.
