@@ -3,6 +3,7 @@ package com.alfgoto.rune.gameplay.weapons;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ToolStats;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import java.util.Optional;
 import org.bukkit.entity.AbstractArrow;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Firework;
@@ -61,16 +62,18 @@ public final class MultishotListener implements Listener {
                 .forEach(velocity -> spawnCopy(base, velocity));
     }
 
-    private void spawnCopy(Projectile base, Vector velocity) {
+    /** Copies the arrow (same damage and effects), aims it, and forbids pickup. Shared with the Rune Bearers. */
+    public static Optional<Projectile> spawnCopy(Projectile base, Vector velocity) {
         Entity entity = base.copy(base.getLocation());
         if (!(entity instanceof Projectile copy)) {
             entity.remove();
-            return;
+            return Optional.empty();
         }
         copy.setVelocity(velocity);
         copy.setShooter(base.getShooter());
         if (copy instanceof AbstractArrow arrow) {
             arrow.setPickupStatus(AbstractArrow.PickupStatus.DISALLOWED);
         }
+        return Optional.of(copy);
     }
 }
