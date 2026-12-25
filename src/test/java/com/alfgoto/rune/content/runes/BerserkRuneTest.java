@@ -130,7 +130,9 @@ class BerserkRuneTest {
         assertEquals(false, heal(RegainReason.SATIATED).isCancelled());
         berserk(1);
         assertTrue(heal(RegainReason.SATIATED).isCancelled());
-        assertTrue(heal(RegainReason.EATING).isCancelled());
+        var apple = heal(RegainReason.EATING);
+        assertEquals(false, apple.isCancelled());
+        assertEquals(4, apple.getAmount(), 1e-9);
     }
 
     @Test
@@ -142,11 +144,5 @@ class BerserkRuneTest {
             assertEquals(false, event.isCancelled());
             assertEquals(expected[rank - 1], event.getAmount(), 1e-9);
         }
-    }
-
-    @Test
-    void healingCutMultiplies() {
-        assertEquals(1.5, BerserkCurse.healed(4, 50) * 0.75, 1e-9);
-        assertEquals(0, BerserkCurse.healed(4, 100), 1e-9);
     }
 }

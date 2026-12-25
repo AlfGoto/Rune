@@ -49,9 +49,9 @@ public final class BerserkCurse {
         return maxPercent * missing;
     }
 
-    /** Food (natural regeneration, eating) never heals a Berserk player. */
+    /** Natural regeneration from a full food bar never heals a Berserk player. Golden apples (EATING) still do. */
     public static boolean isFood(RegainReason reason) {
-        return reason == RegainReason.SATIATED || reason == RegainReason.EATING;
+        return reason == RegainReason.SATIATED;
     }
 
     /** The amount healed after the cut. It multiplies, so a second cut would multiply too. */

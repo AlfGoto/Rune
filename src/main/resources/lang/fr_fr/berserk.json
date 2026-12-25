@@ -1,4 +1,4 @@
 {
   "rune.item.berserk": "Berserk",
-  "rune.item.berserk.desc": "Blessé: +{damage}% dégâts max. Pas de soin par faim, -{heal}% soins"
+  "rune.item.berserk.desc": "Blessé : +{damage}% dégâts max. Pas de régén., -{heal}% soins"
 }
