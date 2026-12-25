@@ -1,0 +1,4 @@
+{
+  "rune.item.necromancer": "Necromancer",
+  "rune.item.necromancer.desc": "{chance}% of kills rise {seconds} s, max {limit}. -{damage}% damage each"
+}
