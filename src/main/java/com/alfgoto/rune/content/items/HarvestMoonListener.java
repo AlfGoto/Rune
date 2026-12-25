@@ -9,6 +9,7 @@ import com.alfgoto.rune.gameplay.farming.AreaHarvest;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.runes.Echoes;
 import java.util.List;
 import java.util.function.Predicate;
 import net.kyori.adventure.text.Component;
@@ -34,6 +35,7 @@ final class HarvestMoonListener implements Listener {
     private final int height;
     private final int maxBlocks;
     private final CooldownService cooldowns;
+    private final Echoes echoes;
 
     HarvestMoonListener(
             ItemRegistry items,
@@ -42,7 +44,9 @@ final class HarvestMoonListener implements Listener {
             Predicate<ItemStack> isBroken,
             AreaHarvest area,
             int height,
-            int maxBlocks) {
+            int maxBlocks,
+            Echoes echoes) {
+        this.echoes = echoes;
         this.items = items;
         this.effects = effects;
         this.cooldowns = cooldowns;
@@ -67,17 +71,31 @@ final class HarvestMoonListener implements Listener {
         if (cooldowns.blocked(player, COOLDOWN_KEY, tool)) {
             return;
         }
-        var at = player.getLocation();
-        List<Block> crops = HarvestWaveModule.scan(at.getBlock(), radius, height, maxBlocks);
-        if (crops.isEmpty()) {
-            player.sendActionBar(Component.translatable(
-                            "rune.feedback.harvest_wave_none", "No mature crop within %s blocks", Component.text(radius))
-                    .color(NamedTextColor.RED));
+        if (!harvest(player, radius, true)) {
             return;
         }
         double cooldown = Stacking.total(HarvestMoonModule.COOLDOWN_ID, sources);
         cooldowns.start(player, COOLDOWN_KEY, cooldown);
+        echoes.fired(player, () -> {
+            int again = (int) Stacking.total(HarvestMoonModule.EFFECT_ID, effects.tool(player));
+            return again >= 1 && harvest(player, again, false);
+        });
+    }
+
+    /** Harvests the mature crops around the player. Without any, the click (not the echo) tells why. */
+    private boolean harvest(Player player, int radius, boolean message) {
+        var at = player.getLocation();
+        List<Block> crops = HarvestWaveModule.scan(at.getBlock(), radius, height, maxBlocks);
+        if (crops.isEmpty()) {
+            if (message) {
+                player.sendActionBar(Component.translatable(
+                                "rune.feedback.harvest_wave_none", "No mature crop within %s blocks", Component.text(radius))
+                        .color(NamedTextColor.RED));
+            }
+            return false;
+        }
         area.harvest(player, crops);
         EffectUsedEvent.fire(player, HarvestMoonModule.EFFECT_ID, at, List.of(), radius);
+        return true;
     }
 }

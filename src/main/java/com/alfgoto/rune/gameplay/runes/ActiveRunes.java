@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Predicate;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -28,6 +29,7 @@ public final class ActiveRunes implements Listener {
     private final Predicate<ItemStack> broken;
     private final CooldownService cooldowns;
     private final List<ActiveRuneListener> listeners = new CopyOnWriteArrayList<>();
+    private Echoes echoes = Echoes.NONE;
 
     /** {@code broken} tells whether a tool is Broken: a Broken tool never triggers its Active Runes. */
     public ActiveRunes(ToolLoadout loadout, Predicate<ItemStack> broken, CooldownService cooldowns) {
@@ -38,6 +40,11 @@ public final class ActiveRunes implements Listener {
 
     public void addListener(ActiveRuneListener listener) {
         listeners.add(listener);
+    }
+
+    /** The Echo Rune's service: set once at start-up (it needs the active effects, which need this class). */
+    public void echoWith(Echoes echoes) {
+        this.echoes = echoes;
     }
 
     /** Seconds left before {@code rune} can be used again by {@code player}, or 0 when it is ready. */
@@ -67,19 +74,45 @@ public final class ActiveRunes implements Listener {
     }
 
     /** One Rune: a cooldown skips only this one (action bar), the others of the tool still fire. */
-    @SuppressWarnings("unchecked")
     private void use(RuneClickEvent event, Rune rune, int rank) {
-        double left = secondsLeft(event.player().getUniqueId(), rune);
+        Player player = event.player();
+        double left = secondsLeft(player.getUniqueId(), rune);
         if (left > 0) {
-            listeners.forEach(l -> l.onCooldown(event.player(), rune, left));
+            listeners.forEach(l -> l.onCooldown(player, rune, left));
             return;
         }
-        // An Active Rune always has a click Effect: Rune checks it when it is built.
-        EffectBinding<RuneClickEvent> binding = (EffectBinding<RuneClickEvent>) rune.effect();
-        if (!binding.run(event, rank)) {
+        // A click on a Rune that still runs turns it off (Turret...): the player ended it, so no echo.
+        boolean wasRunning = rune.isRunning(player.getUniqueId());
+        if (!run(event, rune, rank)) {
             return;
         }
-        double seconds = cooldowns.start(event.player(), rune.id(), rune.cooldownSeconds(rank));
-        listeners.forEach(l -> l.onUsed(event.player(), rune, seconds));
+        double seconds = cooldowns.start(player, rune.id(), rune.cooldownSeconds(rank));
+        listeners.forEach(l -> l.onUsed(player, rune, seconds));
+        if (!wasRunning) {
+            echoes.fired(player, () -> rune.isRunning(player.getUniqueId()), () -> echo(event, rune));
+        }
+    }
+
+    /**
+     * The echo of a click (the Echo Rune): the Rune runs again, free, aimed where the player looks now. Lost if the
+     * held tool is Broken or no longer has the Rune.
+     */
+    private boolean echo(RuneClickEvent event, Rune rune) {
+        Player player = event.player();
+        ItemStack tool = player.getInventory().getItemInMainHand();
+        if (broken.test(tool)) {
+            return false;
+        }
+        return activeRunes(tool).stream()
+                .filter(installed -> installed.rune().equals(rune))
+                .findFirst()
+                .filter(installed -> run(new RuneClickEvent(player, event.click(), tool), rune, installed.rank()))
+                .isPresent();
+    }
+
+    /** An Active Rune always has a click Effect: Rune checks it when it is built. */
+    @SuppressWarnings("unchecked")
+    private static boolean run(RuneClickEvent event, Rune rune, int rank) {
+        return ((EffectBinding<RuneClickEvent>) rune.effect()).run(event, rank);
     }
 }
