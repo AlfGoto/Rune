@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { RUNE_RARITY_IDS } from "@/lib/rarity-ids";
 import { RarityGem } from "./rarity-gem";
 import { RuneIcon } from "./rune-icon";
 import { cn } from "@/lib/utils";
@@ -17,7 +18,7 @@ export type RuneRow = {
   fits: string[];
 };
 
-const RARITIES = ["common", "uncommon", "rare", "epic", "legendary"];
+const RARITIES = RUNE_RARITY_IDS;
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** The Runes tab: Rarity filter + table. The filter lives in the URL (`?rarity=epic`). */

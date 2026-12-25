@@ -1,4 +1,5 @@
 import { dataFiles } from "./data.generated";
+import { RARITY_IDS } from "./rarity-ids";
 
 // The only place that reads wiki/data/**. The files are bundled at build time through
 // lib/data.generated.ts (see scripts/generate-data-index.mjs): no fs at runtime.
@@ -23,10 +24,10 @@ export type JobDetail = Job & {
   blockXp?: Record<string, number>;
 };
 
-export const RARITY_IDS = ["common", "uncommon", "rare", "epic", "legendary"];
+export { RARITY_IDS, RUNE_RARITY_IDS } from "./rarity-ids";
 
 /** Sort order of a Rune: the five Rarities, then Cursed. */
-const runeOrder = (rarity: string) => (rarity === "cursed" ? RARITY_IDS.length : RARITY_IDS.indexOf(rarity));
+export const runeOrder = (rarity: string) => (rarity === "cursed" ? RARITY_IDS.length : RARITY_IDS.indexOf(rarity));
 
 /** The tool whose Runes a Job page lists. A Job with no entry here lists none. */
 export const JOB_TOOL: Record<string, { fit: string; plural: string }> = {
