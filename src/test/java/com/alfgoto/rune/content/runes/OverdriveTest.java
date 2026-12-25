@@ -137,7 +137,7 @@ class OverdriveTest {
 
     @Test
     void theMalusIsAppliedLastAndMultiplies() {
-        // +100% from Runes and a -50% curse: x1, not +50%. Two curses multiply.
+        // Two -50% curses multiply: 0.25.
         List<Stacking.Source> sources = List.of(
                 new Stacking.Source(SpeedBonuses.CURSE, 50), new Stacking.Source(SpeedBonuses.CURSE, 50));
         assertEquals(0.25, Stacking.curseFactor(SpeedBonuses.CURSE, sources), 1e-9);
