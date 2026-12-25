@@ -1,0 +1,4 @@
+{
+  "rune.item.necromancer": "Necromancer",
+  "rune.item.necromancer.desc": "Mobs you kill have a {chance}% chance to rise for {seconds} s and fight for you (at most {limit}), but your damage is -{damage}% for each one up"
+}
