@@ -16,6 +16,8 @@ import com.alfgoto.rune.gameplay.items.ItemsModule;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.Echoes;
+import com.alfgoto.rune.gameplay.runes.EchoesModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
@@ -41,7 +43,8 @@ public final class RelicsModule implements RuneModule {
                 BlockBreakerModule.class,
                 TreesModule.class,
                 BlockTrackingModule.class,
-                CoreItemsModule.class);
+                CoreItemsModule.class,
+                EchoesModule.class);
     }
 
     @Override
@@ -70,7 +73,8 @@ public final class RelicsModule implements RuneModule {
                 isBroken,
                 (int) config.traitNumber("evokers_hatchet", "range"),
                 (int) config.traitNumber("evokers_hatchet", "tree_cap"),
-                config.traitNumber("evokers_hatchet", "cooldown_seconds")));
+                config.traitNumber("evokers_hatchet", "cooldown_seconds"),
+                ctx.get(Echoes.class)));
         ctx.listen(new FangWaveListener(
                 ctx.plugin(),
                 items,
@@ -84,6 +88,7 @@ public final class RelicsModule implements RuneModule {
                 config.traitNumber("worldfeller", "half_angle_degrees"),
                 (int) config.traitNumber("worldfeller", "tree_cap"),
                 (int) config.traitNumber("worldfeller", "max_blocks"),
-                config.traitNumber("worldfeller", "cooldown_seconds")));
+                config.traitNumber("worldfeller", "cooldown_seconds"),
+                ctx.get(Echoes.class)));
     }
 }

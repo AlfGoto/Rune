@@ -67,6 +67,8 @@ public final class BoomerangModule implements RuneModule {
     public void enable(RuneContext ctx) {
         String id = Boomerang.BOOMERANG;
         // No cooldown: the axe is thrown again once it is back in the hand, so the effect is built lazily.
+        // One flight per player at a time.
+        Set<UUID> flying = new HashSet<>();
         RuneSpec.configured(ctx, id)
                 .rarity(Rarity.EPIC)
                 .values(RankValues.firstThen(
@@ -76,11 +78,14 @@ public final class BoomerangModule implements RuneModule {
                 .fits(Set.of(Fit.AXE, Fit.PICKAXE, Fit.SHOVEL, Fit.SWORD_LIKE))
                 .cooldown(RankValues.of(0, 0))
                 .require("extra-block-radius", "extra-mob-radius", "extra-spread-degrees")
-                .active(() -> effect(ctx, id))
+                // Echo waits until the weapon is back (and a sword may be thrown again).
+                .runningWhile(player -> flying.contains(player)
+                        || ctx.get(CooldownService.class).remaining(player, THROW_KEY) > 0)
+                .active(() -> effect(ctx, id, flying))
                 .register();
     }
 
-    private static Effect<RuneClickEvent> effect(RuneContext ctx, String id) {
+    private static Effect<RuneClickEvent> effect(RuneContext ctx, String id, Set<UUID> flying) {
         // `when` finds the log (same click), `does` breaks it.
         BlockTracker tracker = ctx.get(BlockTracker.class);
         BlockBreaker breaker = ctx.get(BlockBreaker.class);
@@ -92,8 +97,6 @@ public final class BoomerangModule implements RuneModule {
         double mobRadius = ctx.config().runeNumber(id, "extra-mob-radius").orElse(0);
         double spread = ctx.config().runeNumber(id, "extra-spread-degrees").orElse(0);
         Map<UUID, Block> found = new HashMap<>();
-        // One flight per player at a time.
-        Set<UUID> flying = new HashSet<>();
         // Players whose click throws a weapon at mobs, not a tool at a block.
         Set<UUID> atMobs = new HashSet<>();
         return Effect.builder(id, EffectTriggers.CLICK)

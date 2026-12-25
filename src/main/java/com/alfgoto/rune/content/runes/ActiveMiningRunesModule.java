@@ -113,6 +113,7 @@ public final class ActiveMiningRunesModule implements RuneModule {
                 .rarity(rarity)
                 .fits(PICKAXE)
                 .require("armed-seconds", "cooldown-per-rank")
+                .runningWhile(player -> charges.isArmed(player, id))
                 .describe("seconds", rank -> config.runeNumber(id, "armed-seconds").getAsDouble())
                 .active(() -> Effect.builder(id, EffectTriggers.CLICK)
                         .does(context -> charges.arm(

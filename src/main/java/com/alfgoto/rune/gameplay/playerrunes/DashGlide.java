@@ -6,6 +6,7 @@ import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.runes.Echoes;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -43,6 +44,7 @@ public final class DashGlide implements Listener {
     private final DashRune.Settings settings;
     private final GlideSpeed glideSpeed;
     private final Launches launches;
+    private final Echoes echoes;
     /** When the wings of a player last opened, in ticks lived. */
     private final Map<UUID, Integer> openedAt = new HashMap<>();
 
@@ -51,7 +53,9 @@ public final class DashGlide implements Listener {
             CooldownService cooldowns,
             DashRune.Settings settings,
             GlideSpeed glideSpeed,
-            Launches launches) {
+            Launches launches,
+            Echoes echoes) {
+        this.echoes = echoes;
         this.effects = effects;
         this.cooldowns = cooldowns;
         this.settings = settings;
@@ -79,13 +83,23 @@ public final class DashGlide implements Listener {
         if (boost <= 0 || cooldowns.blocked(player, PlayerRuneIds.DASH, ItemStack.empty())) {
             return;
         }
-        Firework rocket = player.fireworkBoost(ItemStack.of(Material.FIREWORK_ROCKET));
-        if (rocket == null) {
+        if (!boost(player, boost)) {
             return;
         }
         cooldowns.start(player, PlayerRuneIds.DASH, settings.shortestCooldown(sources), settings.minCooldown());
+        // The echo is a second boost, if the player still glides.
+        echoes.fired(player, () -> player.isGliding() && boost(player, boost));
+    }
+
+    /** The boost itself, with no cooldown: the first use and its echo. */
+    private boolean boost(Player player, double boost) {
+        Firework rocket = player.fireworkBoost(ItemStack.of(Material.FIREWORK_ROCKET));
+        if (rocket == null) {
+            return false;
+        }
         EffectUsedEvent.fire(player, LOOK, player.getLocation(), List.of(), 0);
         glideSpeed.rocket(player, rocket, boost);
+        return true;
     }
 
     @EventHandler
