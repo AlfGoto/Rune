@@ -123,7 +123,7 @@ public final class AllaySquireModule implements RuneModule {
 
     private void tick(Player player, WeaponCopy copy, double range, AllayService allay, WeaponCopies copies) {
         double charge = charges.getOrDefault(player.getUniqueId(), 1.0);
-        WeaponCopy.Step step = WeaponCopy.advance(charge, copy.perSecond());
+        WeaponCopy.Step step = WeaponCopy.advance(charge, copy.perSecond() * allay.speedFactorOf(player));
         LivingEntity target = null;
         if (step.actions() > 0 && !allay.busy(player)) {
             List<LivingEntity> near = ZapTargets.hostilesNear(player.getLocation(), range, 1);

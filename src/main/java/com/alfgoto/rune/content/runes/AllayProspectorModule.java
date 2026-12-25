@@ -104,7 +104,7 @@ public final class AllayProspectorModule implements RuneModule {
             }
             Scan scan = scans.computeIfAbsent(player.getUniqueId(), id -> new Scan(waitTicks));
             if (scan.offsets == null) {
-                scan.wait -= sliceTicks;
+                scan.wait -= sliceTicks * allay.speedFactorOf(player);
                 if (scan.wait > 0) {
                     return;
                 }

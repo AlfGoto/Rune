@@ -12,6 +12,9 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Consumer;
+import java.util.function.ToDoubleFunction;
 import java.util.logging.Level;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -47,9 +50,9 @@ public final class AllayService {
     private final int actionTimeoutBeats;
     private final Map<UUID, Trip> trips = new ConcurrentHashMap<>();
     private final Map<String, Material> heldByEffect = new ConcurrentHashMap<>();
-    private final java.util.List<java.util.function.Consumer<Player>> afterActions =
-            new java.util.concurrent.CopyOnWriteArrayList<>();
-    private volatile java.util.function.ToDoubleFunction<Player> speedFactor = player -> 1;
+    private final List<Consumer<Player>> afterActions =
+            new CopyOnWriteArrayList<>();
+    private volatile ToDoubleFunction<Player> speedFactor = player -> 1;
 
     /** One Allay action in progress: fly to the spot, act, fly back (D35). */
     private static final class Trip {
@@ -181,7 +184,7 @@ public final class AllayService {
     }
 
     /** Sets how much faster a player's Allay is (1 = normal): flight and cooldowns. Feral Allay gives it. */
-    public void speedFactor(java.util.function.ToDoubleFunction<Player> factor) {
+    public void speedFactor(ToDoubleFunction<Player> factor) {
         this.speedFactor = factor;
     }
 
@@ -196,7 +199,7 @@ public final class AllayService {
     }
 
     /** Runs {@code listener} after each Allay trip action (the Allay has acted and flies back). */
-    public void afterAction(java.util.function.Consumer<Player> listener) {
+    public void afterAction(Consumer<Player> listener) {
         afterActions.add(listener);
     }
 
