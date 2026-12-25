@@ -1,0 +1,37 @@
+{
+  "fits": [
+    "pickaxe",
+    "axe",
+    "shovel",
+    "hoe"
+  ],
+  "id": "overdrive",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Rune of Overdrive",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "description": "+100% mining speed. Each block: hunger x1",
+      "rank": 1,
+      "value": 100
+    },
+    {
+      "capacityCost": 2,
+      "description": "+200% mining speed. Each block: hunger x2",
+      "rank": 2,
+      "value": 200
+    },
+    {
+      "capacityCost": 2,
+      "description": "+300% mining speed. Each block: hunger x3",
+      "rank": 3,
+      "value": 300
+    }
+  ],
+  "rarity": "cursed",
+  "sources": {
+    "cacheRarity": "cursed"
+  }
+}
