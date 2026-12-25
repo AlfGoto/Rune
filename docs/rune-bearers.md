@@ -1,7 +1,7 @@
 # Rune Bearers (FR: Porteurs de Rune)
 
 Asked by Alfred, 2026-12-24. **A rare hostile mob that uses a real Rune against you. Kill it: it drops that Rune.**
-Every number is a small decision, in `config/rune_bearers.yml`, tuned by playtests.
+Every number is a small decision, in `config/rune_bearers.yml` (the Reward window: `config/bearer_reward.yml`), tuned by playtests.
 
 ## Rules
 
