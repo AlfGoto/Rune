@@ -1,0 +1,11 @@
+runes:
+  # Greed (Cursed, docs/cursed-runes.md): drops x2 / x3 / x4, wear x5 / x10 / x15.
+  # At Rank N: value + (N - 1) x per-rank. Wear is multiplied after Unbreaking.
+  greed:
+    max-rank: 3
+    drops: 2
+    drops-per-rank: 1
+    wear: 5
+    wear-per-rank: 5
+    # Sure extra catches of a rod, for each Rank.
+    catches-per-rank: 1

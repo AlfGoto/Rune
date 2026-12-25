@@ -1,0 +1,4 @@
+{
+  "rune.item.greed": "Greed",
+  "rune.item.greed.desc": "Drops x{drops}, but wears out {wear} times faster"
+}
