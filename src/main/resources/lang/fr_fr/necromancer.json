@@ -1,4 +1,4 @@
 {
   "rune.item.necromancer": "Nécromancien",
-  "rune.item.necromancer.desc": "Les mobs que vous tuez ont {chance}% de chances de se relever {seconds} s pour se battre pour vous ({limit} au plus), mais vos dégâts sont de -{damage}% pour chacun debout"
+  "rune.item.necromancer.desc": "{chance}% relèvent {seconds} s (max {limit}), -{damage}% dégâts/un"
 }
