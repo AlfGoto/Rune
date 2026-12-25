@@ -20,7 +20,7 @@ public final class WeaponDamage {
     public static final String DAMAGE = "damage";
 
     /** The effects that are a damage % and so multiply. */
-    public static final Set<String> EFFECT_IDS = Set.of(DAMAGE);
+    public static final Set<String> EFFECT_IDS = Set.of(DAMAGE, "heavy_hand");
 
     /** Effect id of the Smite Rune (damage % against undead). */
     public static final String SMITE = "smite";

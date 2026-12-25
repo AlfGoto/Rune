@@ -142,9 +142,10 @@ class DashRideTest {
         install(5);
         OakBoat boat = ride(spawn(OakBoat.class));
         space(JumpPressEvent.Where.BOAT);
+        // Before the ticks: the cooldown runs on real time, and a slow CI machine takes more than 0.1 s for them.
+        assertEquals(4, remaining(), 0.1);
         ticks(10);
         assertVelocity(boat, 1.8 * BOAT_PUSH, 0);
-        assertEquals(4, remaining(), 0.1);
     }
 
     @Test

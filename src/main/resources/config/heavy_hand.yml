@@ -1,0 +1,8 @@
+runes:
+  # Heavy Hand (Cursed, sword-like weapons, docs/cursed-runes.md): damage % up (multiplies), Attack Speed % down
+  # (a curse: applied last, multiplies). At Rank N: value + (N - 1) x per-rank.
+  heavy_hand:
+    max-rank: 3
+    base: 60
+    per-rank: 60
+    price-ratio: 0.25

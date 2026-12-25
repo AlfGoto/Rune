@@ -1,0 +1,17 @@
+runes:
+  # Vampire (Cursed, weapons, docs/cursed-runes.md): hits heal, daylight burns.
+  vampire:
+    max-rank: 4
+    # Heal: % of the damage dealt, at Rank N: heal + (N - 1) x per-rank. At most max-heal health points (2 hearts) per hit.
+    heal: 5
+    heal-per-rank: 5
+    max-heal: 4
+    # Burn in daylight: damage per second, at Rank N: burn + (N - 1) x per-rank.
+    burn: 1
+    burn-per-rank: 1
+    # The bats around the vampire: always this many, whatever the Rank.
+    bats: 3
+    # A killed bat comes back after this many ticks.
+    bat-respawn-ticks: 100
+    # Bats stay within this many blocks.
+    bat-range: 4
