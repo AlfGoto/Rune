@@ -8,7 +8,7 @@ import org.bukkit.Location;
 import org.bukkit.Particle;
 
 /**
- * Overdrive, for each block mined by hand: the block smokes and sparks, more at each Rank. The event radius is the
+ * Overdrive, for each block mined by hand: the tool smokes and sparks (at the player's hand), more at each Rank. The event radius is the
  * price (1, 2 or 3), so it is the number of smoke puffs and sparks. No sound (it repeats).
  */
 @AutoService(EffectLook.class)

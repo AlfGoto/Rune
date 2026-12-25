@@ -88,7 +88,7 @@ public final class OverdriveModule implements RuneModule, Listener {
         }
         player.setExhaustion((float) (player.getExhaustion() + cost(power, cause)));
         if (cause == BreakCause.TOOL) {
-            EffectUsedEvent.fire(player, ID, event.block().getLocation().add(0.5, 0.5, 0.5), List.of(), power / base);
+            EffectUsedEvent.fire(player, ID, player.getLocation().add(0, 1, 0), List.of(), power / base);
         }
     }
 

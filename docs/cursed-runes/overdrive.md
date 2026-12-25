@@ -6,4 +6,4 @@
 - **Empty bar:** the bonus stops at once (a `FoodLevelChangeEvent` refreshes the speed of the block being mined).
 - **Curses:** Overdrive has no % malus of its own. Other curses use `SpeedBonuses.CURSE`: applied last, they multiply.
 - **Config:** `config/overdrive.yml`.
-- **Texture:** placeholder (Efficiency logo) until design ticket #1087.
+- **Look:** the smoke and sparks come from the player hand (the tool), not the broken block.
