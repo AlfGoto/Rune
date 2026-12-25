@@ -33,6 +33,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Mob;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Tameable;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -91,7 +92,10 @@ public final class NecromancerRuneModule implements RuneModule {
         necromancer = new Necromancer(numbers(ctx), () -> ThreadLocalRandom.current().nextDouble());
         ctx.get(PlayerDamage.class).add(necromancer::damagePercent);
         ctx.get(Heartbeat.class).every(Necromancer.PERIOD_TICKS, (player, e) -> {
-            for (Mob mob : necromancer.beat(player)) {
+            for (Mob mob : necromancer.beat(
+                    player,
+                    gone -> EffectUsedEvent.fire(
+                            player, "necromancer_crumble", gone.getLocation().add(0, 1, 0), List.of(), 0))) {
                 EffectUsedEvent.fire(
                         player,
                         RisenMobs.isTraitor(mob) ? "necromancer_traitor" : "necromancer_ally",
@@ -153,7 +157,8 @@ public final class NecromancerRuneModule implements RuneModule {
         public void onDamage(EntityDamageByEntityEvent event) {
             Entity cause = cause(event);
             Entity victim = event.getEntity();
-            if (RisenMobs.isAlly(victim) && cause instanceof Player) {
+            if (RisenMobs.isAlly(victim)
+                    && (cause instanceof Player || (cause instanceof Tameable pet && pet.isTamed()))) {
                 event.setCancelled(true);
             } else if (RisenMobs.isAlly(cause) && Necromancer.spares(victim)) {
                 event.setCancelled(true);

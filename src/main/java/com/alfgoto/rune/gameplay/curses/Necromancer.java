@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Consumer;
 import java.util.function.DoubleSupplier;
 import org.bukkit.Location;
 import org.bukkit.entity.Allay;
@@ -130,13 +131,23 @@ public final class Necromancer {
 
     /** One beat for {@code owner}: time goes down, risen mobs pick a fight, the ones out of time crumble. */
     public List<Mob> beat(Player owner) {
+        return beat(owner, mob -> {});
+    }
+
+    /** Same, and {@code crumbled} gets each mob whose time ran out, just before it is removed (for the effect). */
+    public List<Mob> beat(Player owner, Consumer<Mob> crumbled) {
         List<Mob> alive = new ArrayList<>();
         for (Risen r : List.copyOf(risen.values())) {
             if (!r.owner.equals(owner.getUniqueId())) {
                 continue;
             }
             r.ticksLeft -= PERIOD_TICKS;
-            if (!r.mob.isValid() || r.mob.isDead() || r.ticksLeft <= 0) {
+            if (!r.mob.isValid() || r.mob.isDead()) {
+                remove(r);
+                continue;
+            }
+            if (r.ticksLeft <= 0) {
+                crumbled.accept(r.mob);
                 remove(r);
                 continue;
             }
