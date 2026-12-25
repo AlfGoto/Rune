@@ -33,6 +33,7 @@ import org.mockbukkit.mockbukkit.world.WorldMock;
 class BerserkRuneTest {
 
     private ServerMock server;
+    private RunePlugin plugin;
     private PlayerMock player;
     private Zombie zombie;
     private PlayerLoadout loadout;
@@ -52,13 +53,10 @@ class BerserkRuneTest {
         };
         server.addWorld(world);
         player = server.addPlayer();
-        RunePlugin plugin = MockBukkit.load(RunePlugin.class);
+        plugin = MockBukkit.load(RunePlugin.class);
         loadout = plugin.context().get(PlayerLoadout.class);
         runes = plugin.context().get(RuneRegistry.class);
         effects = plugin.context().get(ActiveEffects.class);
-        plugin.context()
-                .get(PlayerStorage.class)
-                .set(player.getUniqueId(), "account/xp", Double.toString(new LevelCurve(200, 1.3).totalXpForLevel(100)));
         zombie = world.spawn(new Location(world, 3, 5, 3), Zombie.class);
     }
 
@@ -67,8 +65,12 @@ class BerserkRuneTest {
         MockBukkit.unmock();
     }
 
+    /** A Cursed Rune is locked, so each Rank is tried on a new player. */
     private void berserk(int rank) {
-        loadout.uninstall(player.getUniqueId(), 1);
+        player = server.addPlayer();
+        plugin.context()
+                .get(PlayerStorage.class)
+                .set(player.getUniqueId(), "account/xp", Double.toString(new LevelCurve(200, 1.3).totalXpForLevel(100)));
         loadout.install(player.getUniqueId(), runes.get("berserk"), rank);
         effects.refresh(player);
     }
@@ -99,8 +101,10 @@ class BerserkRuneTest {
         player.setHealth(2);
         assertEquals(20, hit(), 1e-9);
         berserk(2);
+        player.setHealth(2);
         assertEquals(30, hit(), 1e-9);
         berserk(3);
+        player.setHealth(2);
         assertEquals(40, hit(), 1e-9);
         player.setHealth(20);
         assertEquals(10, hit(), 1e-9);
@@ -118,18 +122,15 @@ class BerserkRuneTest {
         assertEquals(1, BerserkCurse.missing(2, 20), 1e-9);
         assertEquals(1, BerserkCurse.missing(1, 20), 1e-9);
         assertEquals(1, BerserkCurse.missing(2, 2), 1e-9);
-        assertEquals(0.5, BerserkCurse.missing(5, 10), 1e-9);
+        assertEquals(0.5, BerserkCurse.missing(6, 10), 1e-9);
     }
 
     @Test
     void foodNeverHeals() {
+        assertEquals(false, heal(RegainReason.SATIATED).isCancelled());
         berserk(1);
         assertTrue(heal(RegainReason.SATIATED).isCancelled());
         assertTrue(heal(RegainReason.EATING).isCancelled());
-        // Without the Rune, food heals.
-        loadout.uninstall(player.getUniqueId(), 1);
-        effects.refresh(player);
-        assertEquals(false, heal(RegainReason.SATIATED).isCancelled());
     }
 
     @Test

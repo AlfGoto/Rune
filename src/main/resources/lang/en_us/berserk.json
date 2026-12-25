@@ -1,4 +1,4 @@
 {
   "rune.item.berserk": "Berserk",
-  "rune.item.berserk.desc": "Up to +{damage}% damage as your health drops, but food never heals you and other healing is cut by {heal}%"
+  "rune.item.berserk.desc": "Hurt: up to +{damage}% damage. No food healing, -{heal}% heals"
 }
