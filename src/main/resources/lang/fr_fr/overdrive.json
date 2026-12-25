@@ -1,0 +1,4 @@
+{
+  "rune.item.overdrive": "Rune de Surrégime",
+  "rune.item.overdrive.desc": "+{value}% de minage. Chaque bloc : faim x{price}"
+}
