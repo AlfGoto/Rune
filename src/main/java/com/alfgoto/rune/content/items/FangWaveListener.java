@@ -9,6 +9,7 @@ import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.runes.Echoes;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.woodcutting.RelicTraits;
@@ -54,6 +55,7 @@ final class FangWaveListener implements Listener {
     private final int maxBlocks;
     private final double cooldownSeconds;
     private final CooldownService cooldowns;
+    private final Echoes echoes;
 
     FangWaveListener(
             Plugin plugin,
@@ -68,7 +70,9 @@ final class FangWaveListener implements Listener {
             double halfAngleDegrees,
             int treeCap,
             int maxBlocks,
-            double cooldownSeconds) {
+            double cooldownSeconds,
+            Echoes echoes) {
+        this.echoes = echoes;
         this.plugin = plugin;
         this.items = items;
         this.effects = effects;
@@ -98,13 +102,25 @@ final class FangWaveListener implements Listener {
             return;
         }
         cooldowns.start(player, COOLDOWN_KEY, cooldownSeconds);
+        if (fangWave(player)) {
+            echoes.fired(player, () -> holds(player) && fangWave(player));
+        }
+    }
+
+    private boolean holds(Player player) {
+        return Stacking.total(RelicTraits.FANG_WAVE, effects.tool(player)) > 0;
+    }
+
+    /** The wave of fangs and the felled trees (free: the cooldown is started by the click). */
+    private boolean fangWave(Player player) {
         Vector direction = EvokerFang.flatAim(player);
         if (direction == null) {
-            return;
+            return false;
         }
         spawnFangs(player, direction);
         multiBreak.breakAll(
                 player, treesInCone(player.getLocation(), direction));
+        return true;
     }
 
     /** Rows of fangs every 2 blocks, as wide as the cone at that distance; a row runs a tick after the one before. */

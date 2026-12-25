@@ -1,11 +1,13 @@
 package com.alfgoto.rune.gameplay.playerrunes;
 
 import com.alfgoto.rune.foundations.config.RuneConfig;
+import com.alfgoto.rune.foundations.input.Direction;
 import com.alfgoto.rune.foundations.input.DoubleTapEvent;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.runes.Echoes;
 import java.util.List;
 import java.util.OptionalDouble;
 import org.bukkit.GameMode;
@@ -29,6 +31,7 @@ public final class DashRune implements Listener {
     private final ActiveEffects effects;
     private final CooldownService cooldowns;
     private final Settings settings;
+    private final Echoes echoes;
 
     /**
      * @param base distance (blocks) at Rank 1
@@ -126,10 +129,11 @@ public final class DashRune implements Listener {
         }
     }
 
-    public DashRune(ActiveEffects effects, CooldownService cooldowns, Settings settings) {
+    public DashRune(ActiveEffects effects, CooldownService cooldowns, Settings settings, Echoes echoes) {
         this.effects = effects;
         this.cooldowns = cooldowns;
         this.settings = settings;
+        this.echoes = echoes;
     }
 
     @EventHandler
@@ -143,15 +147,21 @@ public final class DashRune implements Listener {
         if (distance <= 0 || cooldowns.blocked(player, PlayerRuneIds.DASH, ItemStack.empty())) {
             return;
         }
-        double seconds = settings.shortestCooldown(sources);
+        cooldowns.start(player, PlayerRuneIds.DASH, settings.shortestCooldown(sources), settings.minCooldown());
+        dash(player, event.direction(), distance);
+        // The echo dashes the same way, from the look of that moment, if the player is still on foot.
+        echoes.fired(player, () -> onFoot(player) && dash(player, event.direction(), distance));
+    }
+
+    /** The Dash itself, with no cooldown: the first use and its echo. */
+    private boolean dash(Player player, Direction direction, double distance) {
         Location from = player.getLocation();
-        Vector push = event.direction()
-                .heading(from.getYaw())
+        Vector push = direction.heading(from.getYaw())
                 .multiply(settings.speed(distance, player.isOnGround()))
                 .setY(settings.lift());
-        cooldowns.start(player, PlayerRuneIds.DASH, seconds, settings.minCooldown());
         EffectUsedEvent.fire(player, PlayerRuneIds.DASH, from, List.of(), distance);
         player.setVelocity(push);
+        return true;
     }
 
     private static boolean onFoot(Player player) {

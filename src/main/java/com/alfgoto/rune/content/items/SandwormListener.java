@@ -8,6 +8,7 @@ import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.runes.Echoes;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.TunnelScan;
 import java.util.ArrayList;
@@ -49,6 +50,7 @@ final class SandwormListener implements Listener {
     private final double riftCooldownSeconds;
     private final CooldownService cooldowns;
     private final DropPipeline pipeline;
+    private final Echoes echoes;
 
     SandwormListener(
             ItemRegistry items,
@@ -60,7 +62,9 @@ final class SandwormListener implements Listener {
             int length,
             double cooldownSeconds,
             int riftLength,
-            double riftCooldownSeconds) {
+            double riftCooldownSeconds,
+            Echoes echoes) {
+        this.echoes = echoes;
         this.items = items;
         this.effects = effects;
         this.multiBreak = multiBreak;
@@ -96,17 +100,27 @@ final class SandwormListener implements Listener {
             return;
         }
         boolean rift = isRift(player, tool);
+        if (!dig(player, rift)) {
+            return; // nothing to dig: no cooldown
+        }
+        // Recharge applies here too (it was missing: D5).
+        cooldowns.start(player, COOLDOWN_KEY, rift ? riftCooldownSeconds : cooldownSeconds);
+        echoes.fired(player, () -> hasTunnel(player, player.getInventory().getItemInMainHand())
+                && dig(player, isRift(player, tool)));
+    }
+
+    /** The tunnel (free: the cooldown is started by the click). False when there is nothing to dig. */
+    private boolean dig(Player player, boolean rift) {
         List<Block> tunnel = tunnel(player, rift ? riftLength : length, rift ? 2 : 1);
         if (tunnel.isEmpty()) {
-            return; // nothing to dig: no cooldown
+            return false;
         }
         EffectUsedEvent.fire(player, rift ? RIFT_ID : EFFECT_ID,
                 tunnel.get(0).getLocation().add(0.5, 0.5, 0.5), tunnel, rift ? riftLength : length);
-        // Recharge applies here too (it was missing: D5).
-        cooldowns.start(player, COOLDOWN_KEY, rift ? riftCooldownSeconds : cooldownSeconds);
         // The drops of the tunnel go to the inventory (Route stage of the DropPipeline).
         pipeline.withInventoryRoute(player, () ->
                 multiBreak.breakAll(player, tunnel));
+        return true;
     }
 
     /**
