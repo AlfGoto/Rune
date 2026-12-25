@@ -1,0 +1,11 @@
+runes:
+  # Gambler (Cursed, weapons, docs/cursed-runes.md): each hit draws its damage from x0 to the maximum, evenly.
+  # At Rank N: value + (N - 1) x per-rank. Some hits do nothing (miss, in % of hits).
+  gambler:
+    max-rank: 3
+    max: 3
+    max-per-rank: 1
+    miss: 20
+    miss-per-rank: 10
+    # "Near the maximum" for the gold burst: a luck of 0 to 1 at or over this.
+    jackpot-luck: 0.9

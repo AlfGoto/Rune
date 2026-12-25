@@ -100,3 +100,4 @@ worm_form | EPIC | fits=[SHOVEL] | effect=worm_form | trigger=Trigger | max=4 | 
 zap | RARE | fits=[HELMET, CHESTPLATE, LEGGINGS, BOOTS] | effect=zap | trigger=Trigger | max=3 | active=false | r1=1.0 cost=3 damage:2.0 value:1.0 | r2=2.0 cost=4 damage:4.0 value:2.0 | r3=3.0 cost=5 damage:6.0 value:3.0
 wall_climb | LEGENDARY | fits=[CHESTPLATE] | effect=wall_climb | trigger=Trigger | max=1 | active=false | r1=1.0 cost=8 value:1.0
 rooted | CURSED | fits=[PICKAXE, AXE, SHOVEL, HOE, SWORD_LIKE, BOW_LIKE] | effect=rooted | trigger=Trigger | max=3 | active=false | r1=50.0 cost=2 price:25.0 value:50.0 | r2=100.0 cost=2 price:50.0 value:100.0 | r3=150.0 cost=2 price:75.0 value:150.0
+gambler | CURSED | fits=[SWORD_LIKE, BOW_LIKE] | effect=gambler | trigger=Trigger | max=3 | active=false | r1=1.0 cost=2 max:3.0 miss:20.0 value:1.0 | r2=2.0 cost=2 max:4.0 miss:30.0 value:2.0 | r3=3.0 cost=2 max:5.0 miss:40.0 value:3.0
