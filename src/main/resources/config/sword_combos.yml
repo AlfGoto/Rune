@@ -1,0 +1,9 @@
+runes:
+  # Sword combos (docs/jobs/combat-archery/sword-combos.md): Blade Orbit around a thrown or parked sword.
+  sword_combos:
+    # The most orbiting swords around one thrown or parked sword.
+    max-swords-per-orbit: 8
+    # The most orbiting swords of the thrown and parked swords of one player (Blade Orbit on the player is not counted).
+    max-swords-per-player: 24
+    # The most orbiting swords of thrown and parked swords on the whole server.
+    max-swords-in-air: 64

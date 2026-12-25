@@ -64,6 +64,11 @@ public final class BladeOrbits {
         return (int) Math.min(MAX_RANK, Stacking.total(EFFECT, copy.sources()));
     }
 
+    /** How high above its center the swords turn. */
+    public double height() {
+        return settings.height();
+    }
+
     /** A stable key for the orbit of a named carrier of a player (for example their Allay Squire). */
     public static UUID key(UUID owner, String carrier) {
         return UUID.nameUUIDFromBytes((owner + ":" + carrier).getBytes(StandardCharsets.UTF_8));
