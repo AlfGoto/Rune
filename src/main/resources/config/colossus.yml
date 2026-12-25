@@ -1,0 +1,14 @@
+runes:
+  # Colossus (Cursed, on the player, docs/cursed-runes.md): more hearts and size, less move speed.
+  # At Rank N: value + (N - 1) x per-rank. The speed cut is applied last and multiplies.
+  colossus:
+    max-rank: 3
+    hearts: 5
+    hearts-per-rank: 5
+    size: 25
+    size-per-rank: 25
+    speed-cut: 15
+    speed-cut-per-rank: 15
+    # Blocks walked between two heavy footsteps (other players hear them), and how far they carry.
+    step-distance: 2
+    step-range: 24
