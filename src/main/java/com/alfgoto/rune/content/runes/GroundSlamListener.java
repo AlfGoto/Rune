@@ -2,6 +2,7 @@ package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.impact.Impact;
+import com.alfgoto.rune.gameplay.runes.Echoes;
 import com.alfgoto.rune.gameplay.zap.ZapTargets;
 import java.util.HashMap;
 import java.util.List;
@@ -60,6 +61,7 @@ final class GroundSlamListener implements Listener {
     private final GroundSlamRules rules;
     private final double speed;
     private final Predicate<Player> onWall;
+    private final Echoes echoes;
     private final Map<UUID, Slam> slams = new HashMap<>();
 
     /**
@@ -68,7 +70,12 @@ final class GroundSlamListener implements Listener {
      * @param onWall whether a player holds a wall (Wall Climb): sneak stays there, as on a ladder
      */
     GroundSlamListener(
-            ToDoubleFunction<Player> damagePerBlock, GroundSlamRules rules, double speed, Predicate<Player> onWall) {
+            ToDoubleFunction<Player> damagePerBlock,
+            GroundSlamRules rules,
+            double speed,
+            Predicate<Player> onWall,
+            Echoes echoes) {
+        this.echoes = echoes;
         this.damagePerBlock = damagePerBlock;
         this.rules = rules;
         this.speed = speed;
@@ -130,8 +137,16 @@ final class GroundSlamListener implements Listener {
         if (perBlock <= 0) {
             return;
         }
-        Impact.strike(player, ID, start, at, rules.radius(perBlock),
-                GroundSlamRules.damage(perBlock, start.getY(), at.getY()), ZapTargets::isTarget);
+        double radius = rules.radius(perBlock);
+        double damage = GroundSlamRules.damage(perBlock, start.getY(), at.getY());
+        strike(player, start, at, radius, damage);
+        // The echo is a second impact where the player stands then, as strong as the first.
+        echoes.fired(player, () -> strike(player, start, player.getLocation(), radius, damage));
+    }
+
+    private static boolean strike(Player player, Location start, Location at, double radius, double damage) {
+        Impact.strike(player, ID, start, at, radius, damage, ZapTargets::isTarget);
+        return true;
     }
 
     private void push(Player player) {

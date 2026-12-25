@@ -3,6 +3,7 @@ package com.alfgoto.rune.content.runes;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.playerrunes.DoubleJump;
 import com.alfgoto.rune.gameplay.playerrunes.Launches;
+import com.alfgoto.rune.gameplay.runes.Echoes;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -64,6 +65,7 @@ final class TakeOffListener implements Listener {
     private final double speed;
     private final Predicate<Player> wings;
     private final Launches launches;
+    private final Echoes echoes;
     /** The players who took off and have not landed yet. */
     private final Map<UUID, Flight> flights = new HashMap<>();
 
@@ -74,7 +76,12 @@ final class TakeOffListener implements Listener {
      * @param launches told while the player climbs
      */
     TakeOffListener(
-            ToDoubleFunction<Player> height, double speed, Predicate<Player> wings, Launches launches) {
+            ToDoubleFunction<Player> height,
+            double speed,
+            Predicate<Player> wings,
+            Launches launches,
+            Echoes echoes) {
+        this.echoes = echoes;
         this.height = height;
         this.speed = speed;
         this.wings = wings;
@@ -97,13 +104,20 @@ final class TakeOffListener implements Listener {
         if (blocks <= 0) {
             return;
         }
+        launch(player, blocks);
+        // The echo is the same climb, once the first is over, if the player still glides.
+        echoes.fired(player, () -> launches.climbing(player), () -> player.isGliding() && launch(player, blocks));
+    }
+
+    /** The climb itself: the first use and its echo. */
+    private boolean launch(Player player, double blocks) {
         var from = player.getLocation();
-        Flight flight = new Flight(from.getWorld(), from.getY(), blocks);
-        flights.put(player.getUniqueId(), flight);
+        flights.put(player.getUniqueId(), new Flight(from.getWorld(), from.getY(), blocks));
         launches.start(player);
         player.setFallDistance(0);
         push(player, blocks);
         EffectUsedEvent.fire(player, ID, from, List.of(), blocks);
+        return true;
     }
 
     /** One tick: keeps the player climbing, then waits for the landing. */

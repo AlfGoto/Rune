@@ -1,7 +1,7 @@
 # Rune Bearers (FR: Porteurs de Rune)
 
 Asked by Alfred, 2026-12-24. **A rare hostile mob that uses a real Rune against you. Kill it: it drops that Rune.**
-Every number is a small decision, in `config/rune_bearers.yml`, tuned by playtests.
+Every number is a small decision, in `config/rune_bearers.yml` (the Reward window: `config/bearer_reward.yml`), tuned by playtests.
 
 ## Rules
 
@@ -36,7 +36,7 @@ Every number is a small decision, in `config/rune_bearers.yml`, tuned by playtes
 
 ## Reward
 
-- **It always drops its Rune, at its Rank.**
+- **It drops its Rune, at its Rank, only if a player helped.** Nobody hurt it in the last 60 s (`/kill`, lava, a fall) = no Rune.
 - **Everyone who helped gets their own copy:** each player who hurt it in the last 60 s (their Turret, Allay, Wither or fire counts).
 - The Rune goes straight into the inventory, or at the player's feet when it is full.
 - A sound and particles in the Rarity colour, like a good Cache.

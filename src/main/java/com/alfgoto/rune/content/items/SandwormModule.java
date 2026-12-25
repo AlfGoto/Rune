@@ -18,6 +18,8 @@ import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.HeldTraits;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import com.alfgoto.rune.gameplay.runes.Echoes;
+import com.alfgoto.rune.gameplay.runes.EchoesModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.BlockBreakerModule;
@@ -35,7 +37,7 @@ public final class SandwormModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, RunesModule.class, ActiveEffectsModule.class, TriggersModule.class, BlockBreakerModule.class, DropsModule.class);
+        return Set.of(ItemsModule.class, RunesModule.class, ActiveEffectsModule.class, TriggersModule.class, BlockBreakerModule.class, DropsModule.class, EchoesModule.class);
     }
 
     @Override
@@ -73,7 +75,8 @@ public final class SandwormModule implements RuneModule {
                 length,
                 cooldown,
                 riftLength,
-                riftCooldown);
+                riftCooldown,
+                ctx.get(Echoes.class));
         ctx.listen(sandworm);
         ctx.get(Triggers.class).addClickUse(sandworm::hasTunnel);
     }
