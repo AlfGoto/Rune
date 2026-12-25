@@ -43,25 +43,24 @@ public final class HeavyHandModule implements RuneModule {
         var config = ctx.config();
         double base = config.runeNumber(ID, "base").orElseThrow();
         double perRank = config.runeNumber(ID, "per-rank").orElseThrow();
-        double priceBase = config.runeNumber(ID, "price-base").orElseThrow();
-        double pricePerRank = config.runeNumber(ID, "price-per-rank").orElseThrow();
+        double priceRatio = config.runeNumber(ID, "price-ratio").orElseThrow();
         var registered = RuneSpec.configured(ctx, ID)
                 .rarity(Rarity.CURSED)
                 .fits(Set.of(Fit.SWORD_LIKE))
-                .describe("price", rank -> priceBase + (rank - 1) * pricePerRank)
+                .require("price-ratio")
+                .describe("price", rank -> priceRatio * (base + (rank - 1) * perRank))
                 .register();
         if (registered.isEmpty()) {
             return;
         }
         ActiveEffects active = ctx.get(ActiveEffects.class);
-        // The price is the Rune's own curse: it follows the Rank by the same steps as the damage.
+        // The price is the Rune's own curse: it is a fixed share of the damage.
         active.addLive((player, item, installed) -> {
             double power = Stacking.total(ID, installed);
             if (power <= 0) {
                 return List.of();
             }
-            double rank = perRank > 0 ? Math.max(1, Math.round((power - base) / perRank) + 1) : 1;
-            return List.of(new Stacking.Source(AttackSpeed.CURSE, priceBase + (rank - 1) * pricePerRank));
+            return List.of(new Stacking.Source(AttackSpeed.CURSE, power * priceRatio));
         });
         ctx.listen(new Look(active));
     }

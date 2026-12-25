@@ -5,5 +5,4 @@ runes:
     max-rank: 3
     base: 60
     per-rank: 60
-    price-base: 15
-    price-per-rank: 15
+    price-ratio: 0.25
