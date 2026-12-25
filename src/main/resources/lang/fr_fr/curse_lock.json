@@ -1,0 +1,5 @@
+{
+  "rune.curse_lock.minutes": "Maudit : bloqué encore %s min.",
+  "rune.curse_lock.seconds": "Maudit : bloqué encore %s s.",
+  "rune.curse_lock.upgrade": "Le nouvel objet ne peut pas garder cette Rune : fabrication refusée."
+}

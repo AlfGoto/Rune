@@ -2,9 +2,9 @@
 
 Part of `../combat-archery.md`. Numbers live in config.
 
-- **Multishot** (bow-like, Rare, Alfred's notes). Rank = extra projectiles **+1 / +2 / +3…, no Max Rank**. The shots go roughly the same way as the base one.
+- **Multishot** (bow-like, Rare, Alfred's notes). Rank = extra projectiles **+1 / +2 / +3…, no Max Rank**. The extra shots fill a round cone around the base one: `multishot-cone.md`.
   - Code: `content.runes.MultishotRuneModule` (fits `BOW_LIKE`, Capacity 3 / 4 / 5…), `gameplay.weapons.Multishot` (pure maths) and `MultishotListener`. On `EntityShootBowEvent` (main hand, Rune bow or crossbow) it copies the arrow N times with `Entity.copy`, so each copy carries the base arrow's damage (Damage % included), crit, fire and tipped effects.
-  - Small decisions: copies fan out **2.4°** per pair left / right of the base shot plus **±0.9°** random pitch; copies **cannot be picked up** (no free arrows); no extra ammo is used. Config `runes.multishot` (`base 1`, `per-rank 1`, `spread-degrees`, `pitch-jitter-degrees`), lang `weapon_runes.json`.
+  - Small decisions: spread in `multishot-cone.md`; copies **cannot be picked up** (no free arrows); no extra ammo is used. Config `runes.multishot` (`base 1`, `per-rank 1`, `spread-degrees`), lang `weapon_runes.json`.
 - **On a wand:** one extra beam per Rank, see `wand-multishot.md`.
 - **Multishot + Boomerang**. On a tool or sword-like weapon with **Boomerang**, each throw sends **one extra copy per Multishot Rank**. Without Boomerang, Multishot does nothing there. `BoomerangModule`, `gameplay.woodcutting.BoomerangExtras`, config `runes.boomerang.extra-*`. Small decisions:
   - **Tools:** the copies break different blocks within **2 blocks** of the target, the target's type first, then the nearest. Only natural blocks made for that tool that it can harvest, never one that holds things (chest, spawner…). Fewer blocks = fewer copies. Each copy is a normal tool break (XP, wear, Treefeller, Tunneler…). No block at the target = no throw at all.

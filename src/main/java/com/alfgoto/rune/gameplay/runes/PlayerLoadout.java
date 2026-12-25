@@ -142,6 +142,16 @@ public final class PlayerLoadout {
         return LoadoutRemoval.of(target);
     }
 
+    /** What {@link #tryUninstall} would answer for {@code slot} (from 1), without removing anything. */
+    public Optional<Component> refusal(UUID player, int slot) {
+        List<ToolLoadout.Installed> list = installed(player);
+        if (slot < 1 || slot > list.size()) {
+            return Optional.empty();
+        }
+        ToolLoadout.Installed target = list.get(slot - 1);
+        return guards.refusal(new LoadoutChange(player, null, target.rune(), target.rank(), 0));
+    }
+
     /** Every installed Rune as an effect source, ready for {@link Stacking}. */
     public List<Stacking.Source> sources(UUID player) {
         List<Stacking.Source> sources = new ArrayList<>();

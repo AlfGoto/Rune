@@ -271,15 +271,50 @@ public final class ToolLoadout {
      * so the caller can give them back. Sources that are not Rune Tools are ignored.
      */
     public List<Installed> inherit(ItemStack result, List<ItemStack> sources) {
+        return upgrade(result, sources).overflow();
+    }
+
+    /**
+     * The Runes of an Upgrade that did not fit ({@code overflow}), and the message of a {@link LoadoutGuard}
+     * when one of them may not leave its item: the craft must then be refused.
+     */
+    public record Upgrade(List<Installed> overflow, Optional<Component> refusal) {}
+
+    /**
+     * Like {@link #inherit}, and says when the Upgrade must be refused. The Runes a guard holds on their item (a
+     * locked Cursed Rune) are installed first, so the free ones are given back instead.
+     */
+    public Upgrade upgrade(ItemStack result, List<ItemStack> sources) {
         List<Installed> overflow = new ArrayList<>();
-        for (ItemStack source : sources) {
-            for (Installed old : installed(source)) {
-                if (install(result, old.rune(), old.rank()) != Result.INSTALLED) {
-                    overflow.add(old);
+        Optional<Component> refused = Optional.empty();
+        for (boolean heldPass : new boolean[] {true, false}) {
+            for (ItemStack source : sources) {
+                for (Installed old : installed(source)) {
+                    Optional<Component> hold =
+                            guards.refusal(new LoadoutChange(null, source, old.rune(), old.rank(), 0));
+                    if (hold.isPresent() != heldPass) {
+                        continue;
+                    }
+                    if (install(result, old.rune(), old.rank()) == Result.INSTALLED) {
+                        guards.carry(source, result, old.rune());
+                    } else {
+                        overflow.add(old);
+                        refused = refused.or(() -> hold);
+                    }
                 }
             }
         }
-        return overflow;
+        return new Upgrade(overflow, refused);
+    }
+
+    /** What {@link #tryUninstall} would answer for {@code slot} (from 1), without removing anything. */
+    public Optional<Component> refusal(ItemStack tool, int slot) {
+        List<Installed> list = installed(tool);
+        if (slot < 1 || slot > list.size()) {
+            return Optional.empty();
+        }
+        Installed target = list.get(slot - 1);
+        return guards.refusal(new LoadoutChange(null, tool, target.rune(), target.rank(), 0));
     }
 
     /** The Trait bindings of {@code tool} (a Rune Tool or Rune Armor), empty for anything else. */

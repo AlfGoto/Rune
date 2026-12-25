@@ -197,7 +197,7 @@ class ArrowRainTest {
         // The beam of the Allay Marksman: hostile mobs only
         Location above = center.clone().add(0, 10, 0).setDirection(new Vector(0, -1, 0));
         plugin.context().get(WeaponCopies.class)
-                .beam(laserBow, player, above, plugin.context().get(LaserShot.class), "laser", 28, 0);
+                .beam(laserBow, player, above, plugin.context().get(LaserShot.class), "laser", 28, false);
         assertEquals(full, cow.getHealth());
 
         rain().volley(player, laserBow, center, 3);

@@ -194,12 +194,11 @@ runes:
     per-rank: 25
     max-rank: 4
   # Multishot (bow-like weapons; tools and sword-like ones with Boomerang): +1 extra projectile per Rank, no Max Rank. The extra shots fan out around the base
-  # shot: spread-degrees = sideways step per pair of shots, pitch-jitter-degrees = random up / down wobble.
+  # shot in a round cone: spread-degrees = how much wider the cone gets (from the aim) per pair of extra shots.
   multishot:
     base: 1
     per-rank: 1
     spread-degrees: 2.4
-    pitch-jitter-degrees: 0.9
   # Homing (bow-like, Legendary, no Rank, passive): every arrow or rocket bends to the hostile mob closest to its flight line.
   # cone-degrees = full opening angle ahead, range = blocks, turn-degrees-per-tick = how fast it curves.
   homing:
@@ -214,7 +213,7 @@ runes:
   laser:
     max-rank: 4
     cooldown-seconds: 1
-    # With Multishot: one beam per extra projectile, this many degrees apart per pair (very small = nearly parallel).
+    # With Multishot: one beam per extra projectile; the cone gets this many degrees wider per pair (very small).
     multishot-spread-degrees: 0.8
     range-1: 15
     range-2: 30

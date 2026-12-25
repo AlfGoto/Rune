@@ -33,12 +33,15 @@ public final class SwingStrength implements Listener {
 
     /** The strength of the swing that is hitting {@code target} right now; 1 when the hit is no swing (a throw, a zap). */
     public double of(Player player, Entity target) {
+        return isSwing(player, target) ? swings.get(player.getUniqueId()).strength() : 1;
+    }
+
+    /** True when the player swung at {@code target} this tick: the damage comes from their arm, not from a Rune. */
+    public boolean isSwing(Player player, Entity target) {
         Swing swing = swings.get(player.getUniqueId());
         return swing != null
-                        && swing.tick() == Bukkit.getCurrentTick()
-                        && swing.target().equals(target.getUniqueId())
-                ? swing.strength()
-                : 1;
+                && swing.tick() == Bukkit.getCurrentTick()
+                && swing.target().equals(target.getUniqueId());
     }
 
     @EventHandler

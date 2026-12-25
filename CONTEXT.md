@@ -185,6 +185,8 @@ _Avoid_: skill tree (Job Levels never give passive stats)
 
 **Danger Level** (FR: Niveau de danger) — How dangerous a spot is: it starts from a flat base (20 in the Overworld and the End, 50 in the Nether), then grows with the distance from the world spawn (faster in the Nether; the End like the Overworld), plus a night bonus in the Overworld that does not apply underground. Mobs get stronger with it (speed capped at a baby zombie's) and new mob types (pillagers, vindicators, ravagers…) start spawning at set Danger Levels. Never based on the player's progress.
 
+**Rune Bearer** (FR: Porteur de Rune) — A rare hostile mob that carries a Rune and uses it against players. Only natural spawns far from the world spawn (by Danger Level), at most one within 64 blocks. It glows in the Rune's Rarity colour, the Rune floats above its head, and its Rank follows the Danger Level (`docs/rune-bearers.md`).
+
 ## Places
 
 **Place** — A biome or a structure a player can stand in (Lush Caves, Taiga, Mineshaft…). A Place matches one or more Minecraft biome or structure keys. Place Quests and some Finds are built on Places. No gear or Rune is ever stronger because of the Place (1.1: Affinity and Sanctuary Runes removed), except the Grovewarden's forest bonus, which stays (D3). Structure Places count only inside the structure's pieces, not its whole bounding box. `/rune where` lists the Places the player is in.

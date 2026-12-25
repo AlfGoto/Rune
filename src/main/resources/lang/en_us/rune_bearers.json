@@ -1,0 +1,5 @@
+{
+  "rune.bearer.name": "%s · %s %s",
+  "rune.command.bearer.usage": "Usage: /rune debug bearer <%s> [rank]",
+  "rune.command.bearer.spawned": "Rune Bearer spawned: %s"
+}

@@ -1,0 +1,37 @@
+{
+  "fits": [
+    "sword_like"
+  ],
+  "id": "veinstrike",
+  "jobs": [
+    "combat"
+  ],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Veinstrike",
+  "ranks": [
+    {
+      "capacityCost": 8,
+      "description": "Full hits spread to linked mobs of the same kind: 4 mobs",
+      "rank": 1,
+      "value": 4
+    },
+    {
+      "capacityCost": 9,
+      "description": "Full hits spread to linked mobs of the same kind: 8 mobs",
+      "rank": 2,
+      "value": 8
+    },
+    {
+      "capacityCost": 10,
+      "description": "Full hits spread to linked mobs of the same kind: 16 mobs",
+      "rank": 3,
+      "value": 16
+    }
+  ],
+  "rarity": "legendary",
+  "sources": {
+    "cacheJob": "combat",
+    "cacheRarity": "legendary"
+  }
+}

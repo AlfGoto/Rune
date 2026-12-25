@@ -216,11 +216,9 @@ public final class AllayMarksmanModule implements RuneModule {
             Vector aim = aim(muzzle.toVector(), centre(target), arrowSpeed);
             double step = config.runeNumber(Multishot.EFFECT, "spread-degrees").orElseThrow();
             List<AbstractArrow> arrows = new ArrayList<>();
-            for (int i = 0; i <= shot.extra(); i++) {
-                // The first goes at the mob, Multishot's extra ones fan out around it, like the player's shot.
-                double yaw = i == 0 ? 0 : Multishot.yawOffset(i - 1, step);
-                Vector turned = aim.clone().rotateAroundY(Math.toRadians(yaw));
-                AbstractArrow arrow = copies.shoot(copy, player, muzzle, turned, shots, arrowSpeed);
+            // The first goes at the mob, Multishot's extra ones make a cone around it, like the player's shot.
+            for (Vector direction : volley(aim, shot.extra(), step)) {
+                AbstractArrow arrow = copies.shoot(copy, player, muzzle, direction, shots, arrowSpeed);
                 arrow.getPersistentDataContainer().set(arrowKey, PersistentDataType.BYTE, (byte) 1);
                 arrows.add(arrow);
             }
@@ -231,9 +229,10 @@ public final class AllayMarksmanModule implements RuneModule {
         private void beams(Player player, Location muzzle, LivingEntity target, WeaponCopy copy, CopyShotPlan shot) {
             Location from = CopyShotPlan.aimedAt(muzzle, target);
             double step = config.runeNumber(LaserRuneModule.ID, "multishot-spread-degrees").orElseThrow();
-            for (int i = 0; i <= shot.extra(); i++) {
-                double yaw = i == 0 ? 0 : Multishot.yawOffset(i - 1, step);
-                copies.beam(copy, player, from, laser, shot.look(), shot.range(), yaw);
+            List<Vector> directions = volley(from.getDirection(), shot.extra(), step);
+            for (int i = 0; i < directions.size(); i++) {
+                Location turned = from.clone().setDirection(directions.get(i));
+                copies.beam(copy, player, turned, laser, shot.look(), shot.range(), i > 0);
             }
         }
 
@@ -251,6 +250,14 @@ public final class AllayMarksmanModule implements RuneModule {
         public void onQuit(PlayerQuitEvent event) {
             clocks.remove(event.getPlayer().getUniqueId());
         }
+    }
+
+    /** The directions of one shot: {@code aim} first, then Multishot's {@code extra} ones in a cone around it. */
+    static List<Vector> volley(Vector aim, int extra, double stepDegrees) {
+        List<Vector> directions = new ArrayList<>(List.of(aim));
+        double degrees = Multishot.coneDegrees(extra, stepDegrees, 2);
+        directions.addAll(Multishot.cone(aim, extra, degrees, Multishot.randomTurn()));
+        return directions;
     }
 
     private static Vector centre(LivingEntity mob) {

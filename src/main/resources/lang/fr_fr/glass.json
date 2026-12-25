@@ -1,0 +1,4 @@
+{
+  "rune.item.glass": "Verre",
+  "rune.item.glass.desc": "+{damage}% de dégâts, mais -{health}% de santé max"
+}
