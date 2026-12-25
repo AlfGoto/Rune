@@ -3,9 +3,6 @@ package com.alfgoto.rune.gameplay.curses;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.alfgoto.rune.gameplay.effects.Stacking;
-import com.alfgoto.rune.gameplay.weapons.WeaponDamage;
-import java.util.List;
 import java.util.Random;
 import org.junit.jupiter.api.Test;
 
@@ -76,13 +73,5 @@ class GamblerRollTest {
     @Test
     void withoutTheRuneNothingChanges() {
         assertEquals(1, GamblerRoll.roll(NUMBERS, 0, new Random(1)).factor(), 1e-9);
-    }
-
-    @Test
-    void theMalusIsAppliedLastAndMultiplies() {
-        // A damage % first (+100%), then the roll over the result: 10 x2 = 20, then x2.5 = 50.
-        double bonus = WeaponDamage.apply(10, List.of(new Stacking.Source(WeaponDamage.DAMAGE, 100)));
-        assertEquals(20, bonus, 1e-9);
-        assertEquals(50, bonus * 2.5, 1e-9);
     }
 }

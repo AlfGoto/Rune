@@ -1,5 +1,6 @@
 package com.alfgoto.rune.content.runes;
 
+import com.alfgoto.rune.content.items.CombatRelicsModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.curses.GamblerRoll;
@@ -34,7 +35,7 @@ import org.bukkit.inventory.ItemStack;
 
 /**
  * The Gambler Rune: Cursed, on weapons. Each damage event of the weapon rolls once ({@link GamblerRoll}), after every
- * damage %, so the roll multiplies the result. Numbers: config, "runes.gambler".
+ * damage % and extra, so the roll multiplies the result. Numbers: config, "runes.gambler".
  */
 @AutoService(RuneModule.class)
 public final class GamblerModule implements RuneModule {
@@ -53,7 +54,9 @@ public final class GamblerModule implements RuneModule {
                 EffectsModule.class,
                 ActiveEffectsModule.class,
                 PlayerDamageModule.class,
-                WeaponsModule.class);
+                WeaponsModule.class,
+                // Its listener must come first at the same priority: Warden's Fang adds its extra at HIGHEST.
+                CombatRelicsModule.class);
     }
 
     @Override
@@ -93,7 +96,10 @@ public final class GamblerModule implements RuneModule {
         return (int) Math.round(Stacking.total(ID, sources));
     }
 
-    /** Rolls the dice on each weapon hit. HIGH: after the damage % (NORMAL), so it multiplies them. */
+    /**
+     * Rolls the dice on each weapon hit. HIGHEST, after the damage % (NORMAL) and after Warden's Fang (HIGHEST, its
+     * module is enabled first), so it is the last word: a miss stays 0.
+     */
     static final class Dice implements Listener {
 
         private final GamblerRoll.Numbers numbers;
@@ -121,7 +127,7 @@ public final class GamblerModule implements RuneModule {
             this.random = random;
         }
 
-        @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+        @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
         public void onHit(EntityDamageByEntityEvent event) {
             Player player = PlayerDamage.attacker(event);
             if (player == null) {
