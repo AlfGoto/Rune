@@ -1,0 +1,4 @@
+{
+  "rune.item.berserk": "Berserk",
+  "rune.item.berserk.desc": "Jusqu'à +{damage}% de dégâts quand ta santé baisse, mais la nourriture ne te soigne jamais et les autres soins sont réduits de {heal}%"
+}
