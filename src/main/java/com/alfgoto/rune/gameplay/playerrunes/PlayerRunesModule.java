@@ -36,6 +36,7 @@ public final class PlayerRunesModule implements RuneModule {
         ctx.provide(Launches.class, new Launches());
 
         attributes = new AttributeRunes(ctx.plugin(), active);
+        ctx.provide(AttributeRunes.class, attributes);
         ctx.listen(attributes);
         heartbeat.every(PERIOD_TICKS, (player, e) -> attributes.apply(player));
 

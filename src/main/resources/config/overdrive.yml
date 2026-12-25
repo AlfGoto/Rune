@@ -1,0 +1,10 @@
+runes:
+  # Overdrive (Cursed Rune, tools): mining speed +value %. Each block mined costs food: exhaustion x (value / base).
+  # Rank N: value = base + (N - 1) x per-rank. Blocks broken by an area effect cost area-share of that.
+  # exhaustion: what one block costs at x1 (vanilla: 4 = one food point).
+  overdrive:
+    base: 100
+    per-rank: 100
+    max-rank: 3
+    exhaustion: 0.5
+    area-share: 0.25

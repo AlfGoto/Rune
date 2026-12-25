@@ -3,7 +3,9 @@ package com.alfgoto.rune.gameplay.playerrunes;
 import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.function.ToDoubleFunction;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.attribute.AttributeModifier;
@@ -36,10 +38,18 @@ public final class AttributeRunes implements Listener {
 
     static final double MAX_SCALE_MODIFIER = 15;
 
+    /** More size from other Runes (0.25 = +25%): they join the Growth and Shrink sum, so the same limits hold. */
+    private final List<ToDoubleFunction<Player>> scaleBonuses = new ArrayList<>();
+
     public AttributeRunes(Plugin plugin, ActiveEffects effects) {
         this.plugin = plugin;
         this.effects = effects;
         this.layers = new AttributeLayers(plugin);
+    }
+
+    /** Adds a size bonus (0.25 = +25%) that counts with Growth and Shrink, inside their limits (Colossus). */
+    public void addScaleBonus(ToDoubleFunction<Player> bonus) {
+        scaleBonuses.add(bonus);
     }
 
     /** Sets the modifiers of {@code player} from the Runes they have now. */
@@ -52,7 +62,7 @@ public final class AttributeRunes implements Listener {
         // Size: Growth minus Shrink, clamped.
         // Only the size changes (reach, step height, speed and jump do not follow).
         layers.set(
-                player, Attribute.SCALE, SCALE, scaleModifier(sources), AttributeModifier.Operation.MULTIPLY_SCALAR_1);
+                player, Attribute.SCALE, SCALE, scaleModifier(player, sources), AttributeModifier.Operation.MULTIPLY_SCALAR_1);
         AttributeInstance max = player.getAttribute(Attribute.MAX_HEALTH);
         if (max != null && player.getHealth() > max.getValue()) {
             player.setHealth(max.getValue());
@@ -61,13 +71,17 @@ public final class AttributeRunes implements Listener {
 
     /** The size modifier {@code player} has now (0.3 = +30%): Growth minus Shrink, clamped. */
     public double scaleModifier(Player player) {
-        return scaleModifier(effects.sources(player));
+        return scaleModifier(player, effects.sources(player));
     }
 
-    private static double scaleModifier(List<Stacking.Source> sources) {
+    private double scaleModifier(Player player, List<Stacking.Source> sources) {
         double growth = Stacking.total(PlayerRuneIds.GROWTH, sources);
         double shrink = Stacking.total(PlayerRuneIds.SHRINK, sources);
-        return clampScale((growth - shrink) / 100);
+        double extra = 0;
+        for (ToDoubleFunction<Player> bonus : scaleBonuses) {
+            extra += bonus.applyAsDouble(player);
+        }
+        return clampScale((growth - shrink) / 100 + extra);
     }
 
     /** The scale modifier (0.3 = +30%), kept between -90% and +1500%. */
