@@ -19,7 +19,7 @@ public final class BearerRewardLook implements EffectLook {
     @Override
     public Map<String, Consumer<EffectUsedEvent>> presets() {
         Map<String, Consumer<EffectUsedEvent>> presets = new HashMap<>();
-        for (Rarity rarity : Rarity.values()) {
+        for (Rarity rarity : Rarity.normal()) {
             Color color = Color.fromRGB(rarity.color().value());
             presets.put(BearerReward.EFFECT_PREFIX + rarity.id(), event -> play(event, color));
         }
