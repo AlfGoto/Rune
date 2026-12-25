@@ -1,0 +1,35 @@
+{
+  "fits": [
+    "sword_like",
+    "bow_like"
+  ],
+  "id": "gambler",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Gambler",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "description": "Random damage up to x3, but 20% of hits do nothing",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 2,
+      "description": "Random damage up to x4, but 30% of hits do nothing",
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 2,
+      "description": "Random damage up to x5, but 40% of hits do nothing",
+      "rank": 3,
+      "value": 3
+    }
+  ],
+  "rarity": "cursed",
+  "sources": {
+    "cacheRarity": "cursed"
+  }
+}
