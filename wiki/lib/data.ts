@@ -24,7 +24,7 @@ export type JobDetail = Job & {
   blockXp?: Record<string, number>;
 };
 
-export { RARITY_IDS, RUNE_RARITY_IDS } from "./rarity-ids";
+export { RARITY_IDS };
 
 /** Sort order of a Rune: the five Rarities, then Cursed. */
 export const runeOrder = (rarity: string) => (rarity === "cursed" ? RARITY_IDS.length : RARITY_IDS.indexOf(rarity));
