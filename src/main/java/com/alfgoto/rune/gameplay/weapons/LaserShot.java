@@ -8,6 +8,7 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.function.Predicate;
 import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
@@ -81,6 +82,23 @@ public final class LaserShot {
         beams.add(trace(player, eye, true, false, effectId, range, damage, claimed, mob -> true));
         for (Vector direction : Multishot.cone(eye.getDirection(), extra, degrees, Multishot.randomTurn())) {
             Location turned = player.getEyeLocation().setDirection(direction);
+            beams.add(trace(player, turned, true, true, effectId, range, damage, claimed, mob -> true));
+        }
+        return beams;
+    }
+
+    /**
+     * {@code count} beams, all in a random cone of {@code halfDegrees} around where the player looks (Shotgun): none
+     * keeps the aim, and each one resets the mob's hit delay, so beams on the same mob all count.
+     */
+    public List<Beam> fireScattered(
+            Player player, String effectId, double range, double damage, int count, double halfDegrees) {
+        List<LivingEntity> claimed = new ArrayList<>();
+        List<Beam> beams = new ArrayList<>();
+        Location eye = player.getEyeLocation();
+        for (Vector direction :
+                Multishot.randomCone(eye.getDirection(), count, halfDegrees, ThreadLocalRandom.current()::nextDouble)) {
+            Location turned = eye.clone().setDirection(direction);
             beams.add(trace(player, turned, true, true, effectId, range, damage, claimed, mob -> true));
         }
         return beams;

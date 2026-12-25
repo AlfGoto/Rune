@@ -1,0 +1,4 @@
+{
+  "rune.item.shotgun": "Fusil à pompe",
+  "rune.item.shotgun.desc": "+{beams} rayons en cône de {cone}°, -{range}% de portée"
+}
