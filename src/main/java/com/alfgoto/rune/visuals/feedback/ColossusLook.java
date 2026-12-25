@@ -11,7 +11,7 @@ import org.bukkit.entity.Player;
 
 /**
  * The Colossus Rune: a heavy footstep, a low stomp with a puff of smoke. Other players hear it (the radius of the
- * event is how far it carries); the Colossus does not hear their own steps twice.
+ * event is how far it carries); the Colossus does not hear their own steps.
  */
 @AutoService(EffectLook.class)
 public final class ColossusLook implements EffectLook {
