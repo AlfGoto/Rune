@@ -1,0 +1,17 @@
+runes:
+  # Necromancer (Cursed, weapons, docs/cursed-runes/necromancer.md). At Rank N: value + (N - 1) x per-rank.
+  necromancer:
+    max-rank: 3
+    # % chance that a killed hostile mob rises
+    chance: 20
+    chance-per-rank: 10
+    # seconds it stays up
+    seconds: 10
+    seconds-per-rank: 5
+    # most risen allies at once
+    limit: 2
+    limit-per-rank: 2
+    # % of your damage lost for each one up
+    damage-per-risen: 10
+    # % of the risen mobs that turn against you (they do not count in the limit or the malus)
+    traitor-chance: 10
