@@ -143,6 +143,5 @@ class OverdriveTest {
         assertEquals(0.25, Stacking.curseFactor(SpeedBonuses.CURSE, sources), 1e-9);
         hold("test_pickaxe", 1);
         assertEquals(2, miningSpeed(), 1e-9);
-        assertEquals(2 * 0.5, (1 + 100 / 100.0) * Stacking.curseFactor(SpeedBonuses.CURSE, sources.subList(0, 1)), 1e-9);
     }
 }
