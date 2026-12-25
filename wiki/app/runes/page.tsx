@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { BrowseTable, type BrowseRow } from "@/components/browse-table";
-import { getJobs, getRuneJobs, getRunes, RARITY_IDS } from "@/lib/data";
+import { getJobs, getRuneJobs, getRunes, runeOrder } from "@/lib/data";
 
 export const metadata: Metadata = { title: "All Runes", description: "Every Rune of every Job." };
 
 export default function RunesPage() {
   const runes = getRunes().sort(
-    (a, b) => RARITY_IDS.indexOf(a.rarity) - RARITY_IDS.indexOf(b.rarity) || a.name.localeCompare(b.name),
+    (a, b) => runeOrder(a.rarity) - runeOrder(b.rarity) || a.name.localeCompare(b.name),
   );
   const rows: BrowseRow[] = runes.map((r) => ({
     id: r.id,
