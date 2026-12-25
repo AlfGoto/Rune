@@ -8,9 +8,12 @@ import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import java.util.Arrays;
 import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.damage.DamageSource;
+import org.bukkit.damage.DamageType;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Mob;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -82,6 +85,25 @@ class BearerRewardTest {
         assertEquals(1, reward.died(bearer));
         assertTrue(world.getEntitiesByClass(Item.class).stream()
                 .anyMatch(item -> runes.of(item.getItemStack()).isPresent()));
+    }
+
+    @Test
+    void aStaleKillerGetsNoCreditForLava() {
+        PlayerMock player = server.addPlayer();
+        BearerRewardListener listener = new BearerRewardListener(reward);
+        listener.recordWound(
+                new EntityDamageEvent(bearer, EntityDamageEvent.DamageCause.LAVA, DamageSource.builder(DamageType.LAVA).build(), 4), player);
+        assertEquals(0, reward.died(bearer));
+        assertEquals(null, runeOf(player));
+    }
+
+    @Test
+    void fireCreditsTheKiller() {
+        PlayerMock player = server.addPlayer();
+        BearerRewardListener listener = new BearerRewardListener(reward);
+        listener.recordWound(
+                new EntityDamageEvent(bearer, EntityDamageEvent.DamageCause.FIRE_TICK, DamageSource.builder(DamageType.ON_FIRE).build(), 1), player);
+        assertEquals(1, reward.died(bearer));
     }
 
     @Test

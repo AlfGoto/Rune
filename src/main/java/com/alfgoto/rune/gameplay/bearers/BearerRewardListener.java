@@ -29,9 +29,18 @@ final class BearerRewardListener implements Listener {
             reward.hurt(event.getEntity(), byEntity.getDamager(), null);
             return;
         }
-        // Fire wounds have no damager: Burning sets the killer (Paper) before they hurt.
-        Player credited = event.getEntity() instanceof LivingEntity living ? living.getKiller() : null;
-        reward.hurt(event.getEntity(), null, credited);
+        Player killer = event.getEntity() instanceof LivingEntity living ? living.getKiller() : null;
+        recordWound(event, killer);
+    }
+
+    /**
+     * Fire wounds have no damager: Burning sets the killer (Paper). Only fire causes use it, because the killer stays
+     * set after the fire ends and would pay a helper for lava or a fall.
+     */
+    void recordWound(EntityDamageEvent event, Player killer) {
+        EntityDamageEvent.DamageCause cause = event.getCause();
+        boolean fire = cause == EntityDamageEvent.DamageCause.FIRE || cause == EntityDamageEvent.DamageCause.FIRE_TICK;
+        reward.hurt(event.getEntity(), null, fire ? killer : null);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
