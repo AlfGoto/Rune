@@ -3,7 +3,7 @@ runes:
   # At Rank N: value + (N - 1) x per-rank. Some hits do nothing (miss, in % of hits).
   gambler:
     max-rank: 3
-    max: 3
+    max: 2
     max-per-rank: 1
     miss: 20
     miss-per-rank: 10
