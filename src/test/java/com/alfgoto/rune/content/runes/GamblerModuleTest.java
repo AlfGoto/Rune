@@ -1,6 +1,7 @@
 package com.alfgoto.rune.content.runes;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.curses.GamblerRoll;
@@ -132,6 +133,15 @@ class GamblerModuleTest {
         // Fang adds a share of the max health at HIGHEST; the roll comes after it. A miss (0.1 < 0.2) stays 0.
         draws.add(0.1);
         assertEquals(0, hit(10), 1e-9);
+    }
+
+    @Test
+    void theRollMultipliesWardensFangExtraToo() {
+        hold("wardens_fang");
+        // Proves Fang adds damage here: a landed roll of x1.5 gives more than 10 x 1.5, so the order is Fang, then roll.
+        draws.add(0.5);
+        draws.add(0.5);
+        assertTrue(hit(10) > 15 + 1e-9);
     }
 
     @Test
