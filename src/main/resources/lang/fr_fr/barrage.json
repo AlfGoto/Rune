@@ -1,0 +1,4 @@
+{
+  "rune.item.barrage": "Rune du Barrage",
+  "rune.item.barrage.desc": "+{value} tirs à la fois, mais -{price} % de vitesse d'attaque"
+}

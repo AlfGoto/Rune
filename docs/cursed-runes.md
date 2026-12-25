@@ -60,7 +60,7 @@ No Job Level is needed.
 | **Greed** (Avidité) | tools, weapons, fishing rods | drops x2 / x3 / x4 | wears out 5 / 10 / 15 times faster |
 | **Feral Allay** (Allay sauvage) | player, armor | Allay x2 / x3 / x4 faster, and it bites mobs | sometimes it bites you: 1 / 2 / 3 hearts |
 | **Shotgun** (Fusil à pompe) | wands only | +4 / +7 / +10 beams per shot | range -40 / -55 / -70%, and a wide spread |
-| **Barrage** (Barrage) | bows, crossbows, wands | +2 / +4 / +6 shots at once | Attack Speed -35 / -55 / -70% |
+| **Barrage** (Barrage) | bows, crossbows, wands | +2 / +4 / +6 shots at once | Attack Speed -46 / -72 / -91% |
 | **Heavy Hand** (Main lourde) | sword-like weapons | damage +60 / +120 / +180% | Attack Speed -15 / -30 / -45% |
 | **Colossus** (Colosse) | player | +5 / +10 / +15 hearts, and bigger | move speed -15 / -30 / -45% |
 | **Overdrive** (Surrégime) | tools | mining speed +100 / +200 / +300% | each block makes you hungry: x1 / x2 / x3 |

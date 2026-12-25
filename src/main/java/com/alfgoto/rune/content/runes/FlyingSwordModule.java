@@ -20,6 +20,7 @@ import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.weapons.BladeOrbits;
+import com.alfgoto.rune.gameplay.weapons.SwordBudget;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopies;
 import com.alfgoto.rune.gameplay.weapons.WeaponCopy;
 import com.alfgoto.rune.gameplay.weapons.WeaponsModule;
@@ -111,10 +112,12 @@ public final class FlyingSwordModule implements RuneModule {
         final boolean hadAllowFlight;
         final boolean hadFlying;
         final Clock clock;
+        final WeaponCopy copy;
         long age;
 
-        Flight(ItemDisplay display, boolean hadAllowFlight, boolean hadFlying, Clock clock) {
+        Flight(ItemDisplay display, boolean hadAllowFlight, boolean hadFlying, Clock clock, WeaponCopy copy) {
             this.display = display;
+            this.copy = copy;
             this.hadAllowFlight = hadAllowFlight;
             this.hadFlying = hadFlying;
             this.clock = clock;
@@ -127,6 +130,12 @@ public final class FlyingSwordModule implements RuneModule {
     /** Players held still for a moment after parking (ticks left): a sprinting player would run off the sword. */
     private final Map<UUID, Integer> holds = new HashMap<>();
     private @Nullable ParkedSwords parks;
+    private @Nullable BladeOrbits orbits;
+    private @Nullable SwordBudget budget;
+    /** The orbit of each parked sword (Blade Orbit on the sword that flew): its copy and where it is parked. */
+    private final Map<UUID, ParkedOrbit> parkedOrbits = new HashMap<>();
+
+    private record ParkedOrbit(WeaponCopy copy, Location center) {}
     private @Nullable ActiveEffects effects;
     private @Nullable AttributeLayers layers;
     private double parkGap;
@@ -141,7 +150,8 @@ public final class FlyingSwordModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(RunesModule.class, EffectsModule.class, HeartbeatModule.class, ActiveEffectsModule.class, WeaponsModule.class);
+        return Set.of(RunesModule.class, EffectsModule.class, HeartbeatModule.class, ActiveEffectsModule.class, WeaponsModule.class,
+                BladeOrbitModule.class, SwordCombosModule.class);
     }
 
     @Override
@@ -188,6 +198,8 @@ public final class FlyingSwordModule implements RuneModule {
         this.holdTicks = Math.max(0, (int) Math.round(holdConfig.getAsDouble() * 20));
         this.parks = new ParkedSwords(ctx.plugin());
         this.effects = ctx.get(ActiveEffects.class);
+        this.orbits = ctx.get(BladeOrbits.class);
+        this.budget = ctx.get(SwordBudget.class);
         this.layers = new AttributeLayers(ctx.plugin());
         ctx.listen(new Ender());
         ctx.get(Heartbeat.class).every(1, (player, effects) -> {
@@ -222,6 +234,7 @@ public final class FlyingSwordModule implements RuneModule {
                 if (player != null) {
                     release(player);
                 } else {
+                    stopOrbit(id);
                     parks.remove(id);
                 }
             });
@@ -277,7 +290,7 @@ public final class FlyingSwordModule implements RuneModule {
         player.setFlying(true);
         player.setFallDistance(0);
         noFall.remove(player.getUniqueId());
-        Flight flight = new Flight(display, hadAllow, hadFlying, new Clock(ticks));
+        Flight flight = new Flight(display, hadAllow, hadFlying, new Clock(ticks), copy);
         flights.put(player.getUniqueId(), flight);
         follow(player, flight);
         EffectUsedEvent.fire(player, ID, feet, List.of(), 0);
@@ -408,6 +421,9 @@ public final class FlyingSwordModule implements RuneModule {
                 ? Math.atan2(Math.cos(Math.toRadians(feet.getYaw())), -Math.sin(Math.toRadians(feet.getYaw())))
                 : flight.lastAngle;
         parks.park(player, flight.display, feet, parkGap, scale, angle, partSize);
+        parkedOrbits.put(
+                player.getUniqueId(),
+                new ParkedOrbit(flight.copy, ParkedSwords.surfaceLocation(feet, parkGap)));
         Location on = feet.clone(); // yaw and pitch stay
         on.setY(ParkedSwords.surfaceY(feet.getY(), parkGap) + 0.001);
         player.setVelocity(new Vector());
@@ -438,6 +454,7 @@ public final class FlyingSwordModule implements RuneModule {
      * falls (no fall damage) and the recharge starts. False when nothing was parked.
      */
     private boolean release(Player player) {
+        stopOrbit(player.getUniqueId());
         if (parks == null || !parks.remove(player.getUniqueId())) {
             return false;
         }
@@ -495,6 +512,29 @@ public final class FlyingSwordModule implements RuneModule {
             release(player); // an entity is gone (chunk unload, a plugin): the parked state ends
         } else {
             ParkedSwords.align(entry);
+            orbitParked(player);
+        }
+    }
+
+    /**
+     * The parked sword has its own Blade Orbit until it is taken back, whatever the player holds
+     * (docs/jobs/combat-archery/sword-combos.md). The swords it may carry come from the shared cap.
+     */
+    private void orbitParked(Player player) {
+        ParkedOrbit parked = parkedOrbits.get(player.getUniqueId());
+        if (parked == null || orbits == null || budget == null) {
+            return;
+        }
+        UUID key = BladeOrbits.key(player.getUniqueId(), "parked");
+        int count = budget.grant(key, player.getUniqueId(), BladeOrbits.countOf(parked.copy()));
+        orbits.update(key, player, parked.copy(), count, parked.center());
+    }
+
+    private void stopOrbit(UUID id) {
+        if (parkedOrbits.remove(id) != null && orbits != null && budget != null) {
+            UUID key = BladeOrbits.key(id, "parked");
+            orbits.remove(key);
+            budget.release(key);
         }
     }
 
@@ -515,6 +555,7 @@ public final class FlyingSwordModule implements RuneModule {
             end(player, End.PLAIN);
             clearHold(player);
             noFall.remove(player.getUniqueId());
+            stopOrbit(player.getUniqueId());
             parks.remove(player.getUniqueId());
         }
 
@@ -544,6 +585,7 @@ public final class FlyingSwordModule implements RuneModule {
             Player player = event.getPlayer();
             end(player, End.PLAIN);
             clearHold(player);
+            stopOrbit(player.getUniqueId());
             parks.remove(player.getUniqueId());
         }
 

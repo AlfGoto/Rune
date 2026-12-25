@@ -1,0 +1,34 @@
+{
+  "fits": [
+    "bow_like"
+  ],
+  "id": "barrage",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Rune of Barrage",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "description": "+2 shots at once, but -46% Attack Speed",
+      "rank": 1,
+      "value": 2
+    },
+    {
+      "capacityCost": 2,
+      "description": "+4 shots at once, but -72% Attack Speed",
+      "rank": 2,
+      "value": 4
+    },
+    {
+      "capacityCost": 2,
+      "description": "+6 shots at once, but -91% Attack Speed",
+      "rank": 3,
+      "value": 6
+    }
+  ],
+  "rarity": "cursed",
+  "sources": {
+    "cacheRarity": "cursed"
+  }
+}
