@@ -227,6 +227,8 @@ Validated Design canvas: https://claude.ai/artifact/EhePBeTQS9FiRDM24nvMXk. Gene
 | Quicksand | Epic | 4 | sand spiral |
 | Echo | Legendary | 1 | amethyst dot with two waves |
 
+- **Quicksand is texture only:** Alfred dropped the Rune (2026-12-24). Its logo stays in the pack; do not build the Rune.
+
 ## Rune Cache and Rune Codex (2026-11-22)
 - **Rune Cache** `rune_cache_<rarity>`: a sealed coffer (`caches.py`). Body wood + metal bands + a seal in the **Rarity's name colour** (white, green, aqua, magenta, gold): Common oak + cobblestone · Uncommon spruce + copper · Rare dark oak + gold · Epic obsidian + crying obsidian · Legendary netherite + gold, same animated sparkles as the Legendary stone.
 - **Rune Codex** `rune_codex`: the vanilla 26.1 book, indigo leather, gold corners, a glowing cyan rune on the cover.
