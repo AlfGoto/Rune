@@ -24,4 +24,7 @@ public interface BearerAbility {
 
     /** One action of {@code bearer}, at {@code rank}. Called every {@link #periodTicks()} while it is loaded. */
     void act(Mob bearer, int rank);
+
+    /** The Bearer is gone (death, despawn, unload, new mob): drop what the ability built for it. Default: nothing. */
+    default void onRemoved(Mob bearer) {}
 }

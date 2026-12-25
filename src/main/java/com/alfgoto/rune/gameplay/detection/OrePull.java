@@ -7,6 +7,7 @@ import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.runes.Echoes;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
@@ -43,6 +44,7 @@ public final class OrePull implements Listener {
     private final double cooldownSeconds;
     private final CooldownService cooldowns;
     private final DropPipeline pipeline;
+    private final Echoes echoes;
 
     public OrePull(
             ItemRegistry items,
@@ -53,7 +55,9 @@ public final class OrePull implements Listener {
             DropPipeline pipeline,
             Predicate<ItemStack> isBroken,
             double cooldownSeconds,
-            int maxOres) {
+            int maxOres,
+            Echoes echoes) {
+        this.echoes = echoes;
         this.maxOres = Math.max(1, maxOres);
         this.items = items;
         this.active = active;
@@ -79,19 +83,33 @@ public final class OrePull implements Listener {
         if (cooldowns.blocked(player, COOLDOWN_KEY, tool)) {
             return;
         }
+        if (!pull(player, radius, true)) {
+            return;
+        }
+        cooldowns.start(player, COOLDOWN_KEY, cooldownSeconds);
+        echoes.fired(player, () -> {
+            double again = Stacking.total(EFFECT_ID, active.tool(player));
+            return again > 0 && pull(player, again, false);
+        });
+    }
+
+    /** Pulls the outlined ores in range (free: the cooldown is started by the click). False when there is none. */
+    private boolean pull(Player player, double radius, boolean message) {
         List<Block> ores = revealed.within(player, radius).stream()
                 .filter(block -> StoneFamily.isOre(block))
                 .limit(maxOres) // nearest first; the rest stay outlined
                 .toList();
         if (ores.isEmpty()) {
-            player.sendActionBar(Component.translatable("rune.feedback.no_revealed_ore", "No outlined ore in range")
-                    .color(NamedTextColor.RED));
-            return;
+            if (message) {
+                player.sendActionBar(Component.translatable("rune.feedback.no_revealed_ore", "No outlined ore in range")
+                        .color(NamedTextColor.RED));
+            }
+            return false;
         }
         EffectUsedEvent.fire(player, EFFECT_ID, player.getLocation().add(0, 1, 0), ores, radius);
-        cooldowns.start(player, COOLDOWN_KEY, cooldownSeconds);
         // The drops of a pulled ore go into the inventory (Route stage of the DropPipeline).
         pipeline.withInventoryRoute(player, () ->
                 multiBreak.breakAll(player, ores));
+        return true;
     }
 }

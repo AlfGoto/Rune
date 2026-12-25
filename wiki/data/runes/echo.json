@@ -1,0 +1,22 @@
+{
+  "fits": [
+    "player"
+  ],
+  "id": "echo",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 1,
+  "name": "Echo",
+  "ranks": [
+    {
+      "capacityCost": 8,
+      "description": "Your active effects fire a second time, for free",
+      "rank": 1,
+      "value": 1
+    }
+  ],
+  "rarity": "legendary",
+  "sources": {
+    "cacheRarity": "legendary"
+  }
+}

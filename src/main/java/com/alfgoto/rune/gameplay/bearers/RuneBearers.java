@@ -323,6 +323,10 @@ public final class RuneBearers {
     }
 
     private void strip(Tracked bearer) {
+        BearerAbility ability = runeOf(bearer.mob).map(abilities::get).orElse(null);
+        if (ability != null) {
+            ability.onRemoved(bearer.mob);
+        }
         if (bearer.display == null) {
             return;
         }
