@@ -18,6 +18,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.ToDoubleBiFunction;
 import java.util.function.ToDoubleFunction;
+import java.util.function.ToIntFunction;
 import java.util.random.RandomGenerator;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -59,6 +60,7 @@ public final class FishingLoot {
     private static final int MAX_EXTRA_CATCHES = 2;
 
     private final List<ToDoubleFunction<Player>> extraCatchChances = new ArrayList<>();
+    private final List<ToIntFunction<Player>> sureExtraCatches = new ArrayList<>();
     private final LootRoller roller;
     private final Map<Kind, Double> odds;
     private final Map<Kind, List<Listed>> entries = new EnumMap<>(Kind.class);
@@ -105,14 +107,20 @@ public final class FishingLoot {
     }
 
     /**
-     * How many catches one reel-in adds to the first one, 0 to 2. The chances add up, and each full 100% is a sure
-     * extra catch ({@link Stacking#rolls}). Each extra catch is one more {@link #roll}.
+     * How many catches one reel-in adds to the first one. The chances add up, and each full 100% is a sure
+     * extra catch ({@link Stacking#rolls}), up to 2. Sure extra catches ({@link #addSureExtraCatches}) come on top. Each extra catch is one more {@link #roll}.
      */
     public int extraCatches(Player player, RandomGenerator random) {
         double percent = extraCatchChances.stream()
                 .mapToDouble(chance -> chance.applyAsDouble(player))
                 .sum();
-        return Math.min(MAX_EXTRA_CATCHES, Stacking.rolls(percent, random::nextDouble));
+        int sure = sureExtraCatches.stream().mapToInt(count -> count.applyAsInt(player)).sum();
+        return Math.min(MAX_EXTRA_CATCHES, Stacking.rolls(percent, random::nextDouble)) + sure;
+    }
+
+    /** Adds extra catches that always come, on top of the chances and over their cap (Greed). */
+    public void addSureExtraCatches(ToIntFunction<Player> count) {
+        sureExtraCatches.add(count);
     }
 
     /** Adds a player's luck bonus that only counts in the spots of one family (the Magma rods, in lava). */
