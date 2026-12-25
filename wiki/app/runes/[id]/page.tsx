@@ -25,6 +25,7 @@ const RARITY_TEXT: Record<string, string> = {
   rare: "text-rarity-rare",
   epic: "text-rarity-epic",
   legendary: "text-rarity-legendary",
+  cursed: "text-rarity-cursed",
 };
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -121,7 +122,11 @@ export default async function RunePage({ params }: Props) {
 
       <h2 className="mt-10 text-xl font-semibold">How to get it</h2>
       <p className="mt-3 max-w-xl text-sm">
-        {cacheRarity ? (
+        {cacheRarity === "cursed" ? (
+          <>
+            <strong>Only from a Cursed Cache.</strong>{" "}
+          </>
+        ) : cacheRarity ? (
           <>
             Open <span className="capitalize">{cacheRarity}</span> Rune Caches
             {rune.jobs.length ? ` of ${rune.jobs.map((j) => jobOf(j)?.name ?? label(j)).join(" or ")}` : ""}.{" "}
