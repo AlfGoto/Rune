@@ -97,15 +97,15 @@ class GlassRuneTest {
         MockBukkit.unmock();
     }
 
+    /** A Cursed Rune is locked after install (curse lock): move the clock past it, as a player waits. */
+    private void unlock() {
+        var world = server.getWorlds().get(0);
+        world.setFullTime(world.getFullTime() + 100_000);
+    }
+
     private void glass(int rank) {
         loadout.install(player.getUniqueId(), runes.get("glass"), rank);
         effects.refresh(player);
-    }
-
-    /** A Glass Rune is a Cursed Rune, locked after install: forget its lock stamp, then remove it. */
-    private void unlockAndUninstall() {
-        plugin.context().get(PlayerStorage.class).remove(player.getUniqueId(), "rune/curse_lock");
-        loadout.uninstall(player.getUniqueId(), 1);
     }
 
     private double maxHealth() {
@@ -126,7 +126,8 @@ class GlassRuneTest {
     void damageByRank() {
         assertEquals(10, hit(player, DamageCause.ENTITY_ATTACK, DamageType.PLAYER_ATTACK), 1e-9);
         for (int rank = 1; rank <= 3; rank++) {
-            unlockAndUninstall();
+            unlock();
+            loadout.uninstall(player.getUniqueId(), 1);
             glass(rank);
             assertEquals(10 + 5 * rank,hit(player, DamageCause.ENTITY_ATTACK, DamageType.PLAYER_ATTACK), 1e-9);
         }
@@ -136,14 +137,16 @@ class GlassRuneTest {
     void maxHealthByRankAndCurrentHealthClamped() {
         double[] expected = {15, 10, 5};
         for (int rank = 1; rank <= 3; rank++) {
-            unlockAndUninstall();
+            unlock();
+            loadout.uninstall(player.getUniqueId(), 1);
             glass(rank);
             player.setHealth(maxHealth());
             server.getScheduler().performTicks(4);
             assertEquals(expected[rank - 1], maxHealth(), 1e-9);
             assertEquals(expected[rank - 1], player.getHealth(), 1e-9);
         }
-        unlockAndUninstall();
+        unlock();
+        loadout.uninstall(player.getUniqueId(), 1);
         effects.refresh(player);
         server.getScheduler().performTicks(4);
         assertEquals(20, maxHealth(), 1e-9);

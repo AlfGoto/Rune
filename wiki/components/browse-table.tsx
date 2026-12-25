@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { RARITY_IDS, RUNE_RARITY_IDS } from "@/lib/rarity-ids";
 import { RarityGem } from "./rarity-gem";
 import { RuneIcon } from "./rune-icon";
 import { cn } from "@/lib/utils";
@@ -43,7 +44,6 @@ export type BrowseConfig = {
   targetColumns?: boolean;
 };
 
-const RARITIES = ["common", "uncommon", "rare", "epic", "legendary"];
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** A Browse table: Rarity, Job and (Runes) Fits filters, all kept in the URL. */
@@ -90,7 +90,9 @@ function Content({
     const v = params.get(key) ?? "all";
     return allowed.includes(v) ? v : "all";
   };
-  const rarity = pick("rarity", RARITIES);
+  // Cursed is only offered when the rows hold a Cursed Rune.
+  const filterRarities = rows.some((r) => r.rarity === "cursed") ? RUNE_RARITY_IDS : RARITY_IDS;
+  const rarity = pick("rarity", filterRarities);
   const job = pick("job", config.jobs.map((j) => j.id));
   const fit = pick("fits", config.fits ?? []);
 
@@ -100,7 +102,7 @@ function Content({
       (job === "all" || r.jobs.includes(job)) &&
       (fit === "all" || (r.fits ?? []).includes(fit)),
   );
-  const tiers = rarity === "all" ? RARITIES : [rarity];
+  const tiers = rarity === "all" ? RARITY_IDS : [rarity];
   const jobName = (id: string) => config.jobs.find((j) => j.id === id)?.name ?? cap(id);
 
   return (
@@ -109,7 +111,7 @@ function Content({
         <FilterButton selected={rarity === "all"} onClick={() => onChange("rarity", "all")}>
           All
         </FilterButton>
-        {RARITIES.map((r) => (
+        {filterRarities.map((r) => (
           <FilterButton key={r} selected={rarity === r} onClick={() => onChange("rarity", r)}>
             <RarityGem id={r} />
             {cap(r)}
