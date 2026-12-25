@@ -81,7 +81,7 @@ class BarrageTest {
     @Test
     void extraShotsAndPriceByRank() {
         double[] shots = {2, 4, 6};
-        double[] speed = {0.65, 0.45, 0.30};
+        double[] speed = {0.54, 0.28, 0.09};
         for (String weapon : List.of("test_bow", "starfall_wand")) {
             for (int rank = 1; rank <= 3; rank++) {
                 hold(weapon, BarrageModule.ID, rank);
@@ -105,7 +105,7 @@ class BarrageTest {
         List<Stacking.Source> all = new ArrayList<>(sources());
         all.add(new Stacking.Source(AttackSpeed.EFFECT, 100));
         all.add(new Stacking.Source(AttackSpeed.CURSE, 50));
-        // x2 from Runes, then -55% and -50%: they multiply.
-        assertEquals(2 * 0.45 * 0.5, AttackSpeed.multiplier(all), 1e-9);
+        // x2 from Runes, then -72% and -50%: they multiply.
+        assertEquals(2 * 0.28 * 0.5, AttackSpeed.multiplier(all), 1e-9);
     }
 }

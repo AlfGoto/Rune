@@ -19,7 +19,7 @@ import java.util.Set;
 
 /**
  * Barrage, a Cursed Rune for bows, crossbows and wands (docs/cursed-runes.md): +2 / +4 / +6 shots at once, and a
- * curse of -35 / -55 / -70% Attack Speed. The shots are the existing Multishot effect (added to it, so everything that
+ * curse of -46 / -72 / -91% Attack Speed. The shots are the existing Multishot effect (added to it, so everything that
  * works with Multishot works with Barrage); the curse is an {@link AttackSpeed#CURSE} source, applied last and
  * multiplying. Numbers: config {@code runes.barrage}.
  */
