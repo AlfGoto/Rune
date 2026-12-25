@@ -115,6 +115,22 @@ class RuneToolTest {
     }
 
     @Test
+    void everyKindOfRuneToolStacksToOne() {
+        for (ToolKind kind : ToolKind.values()) {
+            RuneItem item = RuneItem.tool(
+                    "stack_" + kind.name().toLowerCase(), Rarity.COMMON, kind, "test_rune", ToolSpec.DEFAULT);
+            registry.register(item);
+            assertEquals(
+                    1, registry.create(item, 1).getData(DataComponentTypes.MAX_STACK_SIZE), kind.name());
+        }
+    }
+
+    @Test
+    void vanillaBlazeRodStillStacksTo64() {
+        assertEquals(64, new ItemStack(Material.BLAZE_ROD).getMaxStackSize());
+    }
+
+    @Test
     void stoneTierPickaxeMinesIronButNotDiamond() {
         RuneItem item = pickaxe(Rarity.COMMON, ToolSpec.DEFAULT);
         registry.register(item);
