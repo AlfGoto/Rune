@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.alfgoto.rune.RunePlugin;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
+import com.alfgoto.rune.gameplay.runes.Echoes;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Rune;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
@@ -88,7 +89,7 @@ class GroundSlamTest {
         world = server.addSimpleWorld("slam");
         player = new Faller(server);
         server.addPlayer(player);
-        slam = new GroundSlamListener(p -> damagePerBlock, RULES, 2.5, p -> onWall);
+        slam = new GroundSlamListener(p -> damagePerBlock, RULES, 2.5, p -> onWall, Echoes.NONE);
         server.getPluginManager().registerEvents(new Listener() {
             @EventHandler
             public void onLook(EffectUsedEvent event) {

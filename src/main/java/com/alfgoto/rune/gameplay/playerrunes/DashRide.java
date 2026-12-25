@@ -9,6 +9,7 @@ import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.runes.Echoes;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -96,9 +97,16 @@ public final class DashRide implements Listener {
     private final CooldownService cooldowns;
     private final DashRune.Settings dash;
     private final Settings settings;
+    private final Echoes echoes;
     private final Map<UUID, Tracked> tracked = new HashMap<>();
 
-    public DashRide(ActiveEffects effects, CooldownService cooldowns, DashRune.Settings dash, Settings settings) {
+    public DashRide(
+            ActiveEffects effects,
+            CooldownService cooldowns,
+            DashRune.Settings dash,
+            Settings settings,
+            Echoes echoes) {
+        this.echoes = echoes;
         this.effects = effects;
         this.cooldowns = cooldowns;
         this.dash = dash;
@@ -147,10 +155,22 @@ public final class DashRide implements Listener {
         if (boost <= 0 || cooldowns.blocked(player, PlayerRuneIds.DASH, ItemStack.empty())) {
             return;
         }
+        cooldown(player, sources);
+        turbo(player, boat, boost);
+        // The echo is a second turbo, once the first one is over, if the player still steers a boat.
+        echoes.fired(
+                player,
+                () -> tracked.get(player.getUniqueId()) != null && tracked.get(player.getUniqueId()).turbo != null,
+                () -> Mounts.vehicleOf(player) instanceof Boat now && turbo(player, now, boost));
+    }
+
+    /** The turbo itself, with no cooldown: the first use and its echo. */
+    private boolean turbo(Player player, Boat boat, double boost) {
         Tracked ride = track(player, boat);
         Vector heading = Direction.FORWARD.heading(boat.getLocation().getYaw());
         ride.turbo = new Turbo(speedAlong(ride, heading), settings.boatPush() * boost);
-        used(player, sources, BOAT_LOOK, boat);
+        EffectUsedEvent.fire(player, BOAT_LOOK, boat.getLocation(), List.of(), 0);
+        return true;
     }
 
     @EventHandler
@@ -164,12 +184,24 @@ public final class DashRide implements Listener {
         if (distance <= 0 || cooldowns.blocked(player, PlayerRuneIds.DASH, ItemStack.empty())) {
             return;
         }
+        cooldown(player, sources);
+        mountPush(player, mount, event.direction(), distance);
+        // The echo is a second push, if the player still rides a mount.
+        echoes.fired(
+                player,
+                () -> Mounts.vehicleOf(player) instanceof LivingEntity now
+                        && mountPush(player, now, event.direction(), distance));
+    }
+
+    /** The mount's push itself, with no cooldown: the first use and its echo. */
+    private boolean mountPush(Player player, LivingEntity mount, Direction direction, double distance) {
         // The mount follows the rider's look.
-        Vector heading = event.direction().heading(player.getLocation().getYaw());
+        Vector heading = direction.heading(player.getLocation().getYaw());
         double added = settings.mountPush() + (distance - dash.base()) / dash.groundTravel();
         double speed = speedAlong(track(player, mount), heading) + Math.max(0, added);
-        used(player, sources, MOUNT_LOOK, mount);
+        EffectUsedEvent.fire(player, MOUNT_LOOK, mount.getLocation(), List.of(), 0);
         push(mount, heading, speed, settings.mountLift());
+        return true;
     }
 
     @EventHandler
@@ -177,9 +209,8 @@ public final class DashRide implements Listener {
         tracked.remove(event.getPlayer().getUniqueId());
     }
 
-    private void used(Player player, List<Stacking.Source> sources, String look, Entity vehicle) {
+    private void cooldown(Player player, List<Stacking.Source> sources) {
         cooldowns.start(player, PlayerRuneIds.DASH, dash.shortestCooldown(sources), dash.minCooldown());
-        EffectUsedEvent.fire(player, look, vehicle.getLocation(), List.of(), 0);
     }
 
     private Tracked track(Player player, Entity vehicle) {

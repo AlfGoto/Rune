@@ -1,0 +1,10 @@
+runes:
+  # Berserk (Cursed, on the player, docs/cursed-runes.md): damage % up as health drops, healing down.
+  # Damage % is the maximum, at the last heart. At Rank N: value + (N - 1) x per-rank.
+  # Food never heals; heal-cut is the % taken from other healing.
+  berserk:
+    max-rank: 3
+    damage: 100
+    damage-per-rank: 100
+    heal-cut: 0
+    heal-cut-per-rank: 25
