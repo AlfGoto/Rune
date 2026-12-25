@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { RUNE_RARITY_IDS } from "@/lib/rarity-ids";
 import { RarityGem } from "./rarity-gem";
 import { RuneIcon } from "./rune-icon";
 import { cn } from "@/lib/utils";
@@ -17,7 +18,6 @@ export type RuneRow = {
   fits: string[];
 };
 
-const RARITIES = ["common", "uncommon", "rare", "epic", "legendary"];
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** The Runes tab: Rarity filter + table. The filter lives in the URL (`?rarity=epic`). */
@@ -34,7 +34,7 @@ function Filtered({ runes }: { runes: RuneRow[] }) {
   const router = useRouter();
   const pathname = usePathname();
   const param = useSearchParams().get("rarity") ?? "all";
-  const rarity = RARITIES.includes(param) ? param : "all";
+  const rarity = RUNE_RARITY_IDS.includes(param) ? param : "all";
   return (
     <Content
       runes={runes}
@@ -52,7 +52,7 @@ function Content({ runes, rarity, onPick }: { runes: RuneRow[]; rarity: string; 
         <FilterButton selected={rarity === "all"} onClick={() => onPick("all")}>
           All
         </FilterButton>
-        {RARITIES.map((r) => (
+        {RUNE_RARITY_IDS.map((r) => (
           <FilterButton key={r} selected={rarity === r} onClick={() => onPick(r)}>
             <RarityGem id={r} />
             {cap(r)}

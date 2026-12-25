@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ItemSprite, RarityName, Section, humanize } from "@/components/gear-parts";
-import { getCaches, getJob, getRarities } from "@/lib/data";
+import { getCaches, getCursed, getJob, getRarities, getRunes } from "@/lib/data";
 import { guideMeta } from "@/lib/seo";
 
 export const metadata: Metadata = guideMeta(
@@ -25,6 +25,8 @@ const pct = (n: number) => `${Number(n.toFixed(1))}%`;
 export default function RuneCachesPage() {
   const caches = getCaches();
   const rarities = getRarities();
+  const cursed = getCursed();
+  const cursedRunes = getRunes().filter((r) => r.rarity === cursed.id);
   const { dropRule, milestoneRule } = caches;
   const rarityName = (id: string) => rarities.find((r) => r.id === id)?.name ?? humanize(id);
 
@@ -138,6 +140,21 @@ export default function RuneCachesPage() {
           inside. A Cache from a Job picks that Job&apos;s Runes {pct(dropRule.jobBias * 100)} of the time, and general
           Runes the rest.
         </p>
+      </Section>
+
+      <Section title="The Cursed Cache">
+        <div className="mt-3 flex items-center gap-4">
+          <ItemSprite id="rune_cache_cursed" scale={3} />
+          <p className="max-w-2xl text-sm text-muted-foreground">
+            The <RarityName id={cursed.id} /> Cache is apart from the five above. It never drops from a Job Action or a
+            Level milestone, and it has no odds: it always gives one Cursed Rune at Rank 1, and nothing else. There are{" "}
+            {cursedRunes.length} Cursed Runes. See{" "}
+            <Link href="/runes?rarity=cursed" className="text-link hover:underline">
+              the Cursed Runes
+            </Link>
+            .
+          </p>
+        </div>
       </Section>
 
       <Section title="The Cache reel">
