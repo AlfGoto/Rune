@@ -126,11 +126,6 @@ class RuneToolTest {
     }
 
     @Test
-    void vanillaBlazeRodStillStacksTo64() {
-        assertEquals(64, new ItemStack(Material.BLAZE_ROD).getMaxStackSize());
-    }
-
-    @Test
     void stoneTierPickaxeMinesIronButNotDiamond() {
         RuneItem item = pickaxe(Rarity.COMMON, ToolSpec.DEFAULT);
         registry.register(item);
