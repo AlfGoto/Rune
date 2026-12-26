@@ -63,6 +63,9 @@ export type RuneRank = {
   value: number;
   capacityCost: number;
   description?: string;
+  /** Cursed Runes: the two halves of the description. */
+  power?: string;
+  price?: string;
   cooldownSeconds?: number;
 };
 
@@ -280,6 +283,25 @@ export type CachesData = {
   rarities: { id: string; name: string; boost: number; rolls: number; odds: { chancePercent: number; entry: number }[] }[];
   table: string;
 };
+
+export type CursedData = {
+  lock: { ticks: number; minutes: number; days: number };
+  chests: { table: string; chancePercent: number; structure?: string }[];
+  altar: {
+    nightChancePercent: number;
+    minDanger: number;
+    healthCostPercent: number;
+    healthBonusPercent: number;
+    damageBonusPercent: number;
+    leaveDistance: number;
+    waveCount: number;
+    waveSizes: number[];
+  };
+};
+
+export function getCursedData(): CursedData {
+  return dataFiles["cursed.json"] as unknown as CursedData;
+}
 
 export function getCaches(): CachesData {
   return dataFiles["caches.json"] as unknown as CachesData;

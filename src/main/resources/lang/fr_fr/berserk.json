@@ -1,0 +1,6 @@
+{
+  "rune.item.berserk": "Berserk",
+  "rune.item.berserk.desc": "Blessé : +{damage}% dégâts max. Pas de régén., -{heal}% soins",
+  "rune.item.berserk.power": "Blessé : +{damage}% dégâts max",
+  "rune.item.berserk.price": "Pas de régén., -{heal}% des autres soins"
+}

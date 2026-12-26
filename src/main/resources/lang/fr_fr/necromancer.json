@@ -1,0 +1,6 @@
+{
+  "rune.item.necromancer": "Nécromancien",
+  "rune.item.necromancer.desc": "{chance}% se relèvent {seconds} s (max {limit}), -{damage}% dégâts chacun",
+  "rune.item.necromancer.power": "{chance}% se relèvent {seconds} s (max {limit})",
+  "rune.item.necromancer.price": "-{damage}% dégâts pour chacun"
+}

@@ -1,0 +1,6 @@
+{
+  "rune.item.berserk": "Berserk",
+  "rune.item.berserk.desc": "Hurt: up to +{damage}% damage. No food healing, -{heal}% heals",
+  "rune.item.berserk.power": "Hurt: up to +{damage}% damage",
+  "rune.item.berserk.price": "No food healing, -{heal}% other heals"
+}

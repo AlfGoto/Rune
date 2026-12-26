@@ -14,6 +14,8 @@ public enum Fit {
     SWORD_LIKE,
     /** Bow-like weapons: bow and crossbow, later the wand (a Rune that fits one fits all, docs/jobs/combat-archery.md). */
     BOW_LIKE,
+    /** Wands only (a wand is also bow-like): for a Rune that must not fit bows (Shotgun). */
+    WAND,
     FISHING_ROD,
     SHIELD,
     HELMET,

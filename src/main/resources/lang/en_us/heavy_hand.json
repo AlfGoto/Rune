@@ -1,0 +1,6 @@
+{
+  "rune.item.heavy_hand": "Rune of Heavy Hand",
+  "rune.item.heavy_hand.desc": "+{value}% damage. -{price}% Attack Speed",
+  "rune.item.heavy_hand.power": "+{value}% damage",
+  "rune.item.heavy_hand.price": "-{price}% Attack Speed"
+}

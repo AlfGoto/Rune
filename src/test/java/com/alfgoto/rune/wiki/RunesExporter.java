@@ -93,6 +93,8 @@ public final class RunesExporter implements WikiExporter {
             } else if (rune.hasOwnButton() && values.containsKey("recharge")) {
                 row.add("cooldownSeconds", WikiJson.number(values.get("recharge")));
             }
+            putPart(context, row, "power", rune, values);
+            putPart(context, row, "price", rune, values);
             if (template != null) {
                 String description = fill(template, values);
                 if (description != null) {
@@ -102,6 +104,18 @@ public final class RunesExporter implements WikiExporter {
             ranks.add(row);
         }
         return ranks;
+    }
+
+    /** {@code power} / {@code price}: the two halves of a Cursed Rune's description, for the wiki table. */
+    private static void putPart(
+            WikiContext context, JsonObject row, String part, Rune rune, Map<String, Double> values) {
+        String key = "rune.item." + rune.id() + "." + part;
+        if (context.english().has(key)) {
+            String text = fill(context.english().get(key).getAsString(), values);
+            if (text != null) {
+                row.addProperty(part, text);
+            }
+        }
     }
 
     /** The template with each placeholder replaced like the tooltip does, or null if a value is missing. */

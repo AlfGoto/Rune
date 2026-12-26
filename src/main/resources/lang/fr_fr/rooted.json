@@ -1,4 +1,6 @@
 {
   "rune.item.rooted": "Rune de l'Enraciné",
-  "rune.item.rooted.desc": "Immobile : +{value} % de vitesse. En marche : -{price} %"
+  "rune.item.rooted.desc": "Immobile : +{value} % de vitesse. En marche : -{price} %",
+  "rune.item.rooted.power": "Immobile : +{value} % de vitesse",
+  "rune.item.rooted.price": "En marche : -{price} %"
 }

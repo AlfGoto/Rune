@@ -1,0 +1,6 @@
+{
+  "rune.item.shotgun": "Shotgun",
+  "rune.item.shotgun.desc": "+{beams} beams per shot in a {cone}° cone, but -{range}% range",
+  "rune.item.shotgun.power": "+{beams} beams per shot in a {cone}° cone",
+  "rune.item.shotgun.price": "-{range}% range"
+}

@@ -1,0 +1,49 @@
+{
+  "fits": [
+    "sword_like",
+    "bow_like"
+  ],
+  "id": "vampire",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 4,
+  "name": "Vampire",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "description": "Hits heal 5% of damage, but the sun burns 1/s",
+      "power": "Hits heal 5% of damage",
+      "price": "The sun burns 1/s",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 2,
+      "description": "Hits heal 10% of damage, but the sun burns 2/s",
+      "power": "Hits heal 10% of damage",
+      "price": "The sun burns 2/s",
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 2,
+      "description": "Hits heal 15% of damage, but the sun burns 3/s",
+      "power": "Hits heal 15% of damage",
+      "price": "The sun burns 3/s",
+      "rank": 3,
+      "value": 3
+    },
+    {
+      "capacityCost": 2,
+      "description": "Hits heal 20% of damage, but the sun burns 4/s",
+      "power": "Hits heal 20% of damage",
+      "price": "The sun burns 4/s",
+      "rank": 4,
+      "value": 4
+    }
+  ],
+  "rarity": "cursed",
+  "sources": {
+    "cacheRarity": "cursed"
+  }
+}

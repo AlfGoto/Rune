@@ -1,0 +1,6 @@
+{
+  "rune.item.greed": "Avidité",
+  "rune.item.greed.desc": "Butin x{drops}, mais s'use {wear} fois plus vite",
+  "rune.item.greed.power": "Butin x{drops}",
+  "rune.item.greed.price": "S'use {wear} fois plus vite"
+}

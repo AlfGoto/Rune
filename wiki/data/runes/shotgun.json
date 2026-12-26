@@ -1,0 +1,40 @@
+{
+  "fits": [
+    "wand"
+  ],
+  "id": "shotgun",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Shotgun",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "description": "+4 beams per shot in a 30° cone, but -40% range",
+      "power": "+4 beams per shot in a 30° cone",
+      "price": "-40% range",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 2,
+      "description": "+7 beams per shot in a 45° cone, but -55% range",
+      "power": "+7 beams per shot in a 45° cone",
+      "price": "-55% range",
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 2,
+      "description": "+10 beams per shot in a 60° cone, but -70% range",
+      "power": "+10 beams per shot in a 60° cone",
+      "price": "-70% range",
+      "rank": 3,
+      "value": 3
+    }
+  ],
+  "rarity": "cursed",
+  "sources": {
+    "cacheRarity": "cursed"
+  }
+}

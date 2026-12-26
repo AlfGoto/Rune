@@ -65,6 +65,11 @@ final class ParkedSwords {
         return feetY - gap;
     }
 
+    /** Where the top surface of a sword parked at {@code feet} is: the orbit turns around this point. */
+    static Location surfaceLocation(Location feet, double gap) {
+        return new Location(feet.getWorld(), feet.getX(), surfaceY(feet.getY(), gap), feet.getZ());
+    }
+
     /** The y of the display's centre: its plane is {@code scale / 16} thick, so the top is half of it higher. */
     static double displayY(double surfaceY, double scale) {
         return surfaceY - scale * MODEL_THICKNESS / 2.0;

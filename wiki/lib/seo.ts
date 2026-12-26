@@ -18,6 +18,7 @@ export const GUIDE_PAGES = [
   { path: "/rarities", title: "Rarities" },
   { path: "/capacity-and-ranks", title: "Capacity & Ranks" },
   { path: "/rune-caches", title: "Rune Caches" },
+  { path: "/cursed-runes", title: "Cursed Runes" },
 ];
 
 export function allPaths(): string[] {

@@ -16,6 +16,7 @@ import com.alfgoto.rune.gameplay.playerrunes.PlayerRunesModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.runes.Echoes;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
@@ -42,7 +43,8 @@ public final class DashRuneModule implements RuneModule {
                 KeyReaderModule.class,
                 PlayerRunesModule.class,
                 GlideSpeedModule.class,
-                HeartbeatModule.class);
+                HeartbeatModule.class,
+                EchoModule.class);
     }
 
     @Override
@@ -75,10 +77,17 @@ public final class DashRuneModule implements RuneModule {
                     ActiveEffects effects = ctx.get(ActiveEffects.class);
                     CooldownService cooldowns = ctx.get(CooldownService.class);
                     DashRune.Settings settings = DashRune.Settings.from(ctx.config());
-                    ctx.listen(new DashRune(effects, cooldowns, settings));
+                    Echoes echoes = ctx.get(Echoes.class);
+                    ctx.listen(new DashRune(effects, cooldowns, settings, echoes));
                     ctx.listen(new DashGlide(
-                            effects, cooldowns, settings, ctx.get(GlideSpeed.class), ctx.get(Launches.class)));
-                    DashRide ride = new DashRide(effects, cooldowns, settings, DashRide.Settings.from(ctx.config()));
+                            effects,
+                            cooldowns,
+                            settings,
+                            ctx.get(GlideSpeed.class),
+                            ctx.get(Launches.class),
+                            echoes));
+                    DashRide ride = new DashRide(
+                            effects, cooldowns, settings, DashRide.Settings.from(ctx.config()), echoes);
                     ctx.listen(ride);
                     ctx.get(Heartbeat.class).every(1, (player, beatEffects) -> ride.tick(player));
                 });

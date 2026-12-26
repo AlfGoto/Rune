@@ -1,0 +1,6 @@
+{
+  "rune.item.greed": "Greed",
+  "rune.item.greed.desc": "Drops x{drops}, but wears out {wear} times faster",
+  "rune.item.greed.power": "Drops x{drops}",
+  "rune.item.greed.price": "Wears out {wear} times faster"
+}

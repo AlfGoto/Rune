@@ -1,0 +1,6 @@
+{
+  "rune.item.heavy_hand": "Rune de la Main lourde",
+  "rune.item.heavy_hand.desc": "+{value} % de dégâts. -{price} % de vitesse d'attaque",
+  "rune.item.heavy_hand.power": "+{value} % de dégâts",
+  "rune.item.heavy_hand.price": "-{price} % de vitesse d'attaque"
+}

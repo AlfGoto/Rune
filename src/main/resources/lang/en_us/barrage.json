@@ -1,0 +1,6 @@
+{
+  "rune.item.barrage": "Rune of Barrage",
+  "rune.item.barrage.desc": "+{value} shots at once, but -{price}% Attack Speed",
+  "rune.item.barrage.power": "+{value} shots at once",
+  "rune.item.barrage.price": "-{price}% Attack Speed"
+}

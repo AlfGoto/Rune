@@ -1,0 +1,4 @@
+{
+  "rune.item.gambler": "Gambler",
+  "rune.item.gambler.desc": "Random damage up to x{max}, but {miss}% of hits do nothing"
+}
