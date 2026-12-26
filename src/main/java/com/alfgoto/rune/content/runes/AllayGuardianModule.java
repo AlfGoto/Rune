@@ -16,8 +16,11 @@ import com.alfgoto.rune.gameplay.zap.ZapTargets;
 import com.alfgoto.rune.text.Rarity;
 import com.google.auto.service.AutoService;
 import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.damage.DamageSource;
@@ -63,7 +66,16 @@ public final class AllayGuardianModule implements RuneModule {
         allay.registerHeld(ID, Material.IRON_SWORD);
         double reach = radius.getAsDouble();
         double hit = damage.getAsDouble();
-        ctx.get(Heartbeat.class).every((int) interval.getAsDouble(), PHASE, (player, effects) -> {
+        int beat = (int) interval.getAsDouble();
+        Map<UUID, Double> waits = new HashMap<>();
+        // One check per tick: the wait runs down faster with Feral Allay (x2 / x3 / x4).
+        ctx.get(Heartbeat.class).every(1, PHASE, (player, effects) -> {
+            double left = waits.getOrDefault(player.getUniqueId(), (double) beat) - allay.speedFactorOf(player);
+            if (left > 0) {
+                waits.put(player.getUniqueId(), left);
+                return;
+            }
+            waits.put(player.getUniqueId(), left + beat);
             var found = allay.allayOf(player);
             if (found.isEmpty()) {
                 return;

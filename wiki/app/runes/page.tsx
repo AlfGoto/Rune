@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { BrowseTable, type BrowseRow } from "@/components/browse-table";
 import { getJobs, getRuneJobs, getRunes, runeOrder } from "@/lib/data";
 
@@ -24,7 +25,12 @@ export default function RunesPage() {
   return (
     <>
       <h1 className="text-4xl font-semibold tracking-tight">All Runes</h1>
-      <p className="mt-3 max-w-2xl text-base text-muted-foreground">Every Rune of every Job.</p>
+      <p className="mt-3 max-w-2xl text-base text-muted-foreground">Every Rune of every Job.{" "}
+        <Link href="/cursed-runes" className="text-link hover:underline">
+          Cursed Runes
+        </Link>{" "}
+        have their own page.
+      </p>
       <div className="mt-8">
         <BrowseTable
           rows={rows}

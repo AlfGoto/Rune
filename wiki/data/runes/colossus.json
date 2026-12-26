@@ -11,18 +11,24 @@
     {
       "capacityCost": 2,
       "description": "+5 hearts and +25% size, but -15% move speed",
+      "power": "+5 hearts and +25% size",
+      "price": "-15% move speed",
       "rank": 1,
       "value": 1
     },
     {
       "capacityCost": 2,
       "description": "+10 hearts and +50% size, but -30% move speed",
+      "power": "+10 hearts and +50% size",
+      "price": "-30% move speed",
       "rank": 2,
       "value": 2
     },
     {
       "capacityCost": 2,
       "description": "+15 hearts and +75% size, but -45% move speed",
+      "power": "+15 hearts and +75% size",
+      "price": "-45% move speed",
       "rank": 3,
       "value": 3
     }

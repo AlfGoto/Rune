@@ -15,6 +15,7 @@ export function Sidebar({ jobs }: { jobs: Job[] }) {
         { href: "/rarities", label: "Rarities" },
         { href: "/capacity-and-ranks", label: "Capacity & Ranks" },
         { href: "/rune-caches", label: "Rune Caches" },
+        { href: "/cursed-runes", label: "Cursed Runes" },
       ],
     },
     {

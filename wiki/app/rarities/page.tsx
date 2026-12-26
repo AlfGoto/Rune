@@ -93,7 +93,11 @@ export default function RaritiesPage() {
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
           Its own tier, outside the five Rarities. A Cursed Rune only comes from a Cursed Cache, which always gives
           one, at Rank 1. It never comes from another Cache, fishing, a Quest or Transmutation. It costs{" "}
-          {cursed.runeCost} Capacity at every Rank.
+          {cursed.runeCost} Capacity at every Rank.{" "}
+          <Link href="/cursed-runes" className="text-link hover:underline">
+            All Cursed Runes
+          </Link>
+          .
         </p>
         <div className="mt-5 flex flex-col items-start">
           <ItemSprite id="rune_cache_cursed" scale={3} />

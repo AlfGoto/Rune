@@ -1,4 +1,6 @@
 {
   "rune.item.rooted": "Rune of Rooted",
-  "rune.item.rooted.desc": "Still: +{value}% speed. Walking: -{price}%"
+  "rune.item.rooted.desc": "Still: +{value}% speed. Walking: -{price}%",
+  "rune.item.rooted.power": "Still: +{value}% speed",
+  "rune.item.rooted.price": "Walking: -{price}% speed"
 }

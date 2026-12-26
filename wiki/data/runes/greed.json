@@ -17,18 +17,24 @@
     {
       "capacityCost": 2,
       "description": "Drops x2, but wears out 5 times faster",
+      "power": "Drops x2",
+      "price": "Wears out 5 times faster",
       "rank": 1,
       "value": 1
     },
     {
       "capacityCost": 2,
       "description": "Drops x3, but wears out 10 times faster",
+      "power": "Drops x3",
+      "price": "Wears out 10 times faster",
       "rank": 2,
       "value": 2
     },
     {
       "capacityCost": 2,
       "description": "Drops x4, but wears out 15 times faster",
+      "power": "Drops x4",
+      "price": "Wears out 15 times faster",
       "rank": 3,
       "value": 3
     }

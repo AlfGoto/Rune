@@ -1,4 +1,6 @@
 {
   "rune.item.barrage": "Rune du Barrage",
-  "rune.item.barrage.desc": "+{value} tirs à la fois, mais -{price} % de vitesse d'attaque"
+  "rune.item.barrage.desc": "+{value} tirs à la fois, mais -{price} % de vitesse d'attaque",
+  "rune.item.barrage.power": "+{value} tirs à la fois",
+  "rune.item.barrage.price": "-{price} % de vitesse d'attaque"
 }

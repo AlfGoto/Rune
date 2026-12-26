@@ -1,4 +1,6 @@
 {
   "rune.item.vampire": "Vampire",
-  "rune.item.vampire.desc": "Soigne de {heal}% des dégâts, mais le soleil brûle de {burn}/s"
+  "rune.item.vampire.desc": "Soigne de {heal}% des dégâts, mais le soleil brûle de {burn}/s",
+  "rune.item.vampire.power": "Soigne de {heal}% des dégâts",
+  "rune.item.vampire.price": "Le soleil brûle de {burn}/s"
 }

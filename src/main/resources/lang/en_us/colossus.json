@@ -1,4 +1,6 @@
 {
   "rune.item.colossus": "Colossus",
-  "rune.item.colossus.desc": "+{hearts} hearts and +{size}% size, but -{speed}% move speed"
+  "rune.item.colossus.desc": "+{hearts} hearts and +{size}% size, but -{speed}% move speed",
+  "rune.item.colossus.power": "+{hearts} hearts and +{size}% size",
+  "rune.item.colossus.price": "-{speed}% move speed"
 }
