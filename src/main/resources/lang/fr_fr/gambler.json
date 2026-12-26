@@ -1,0 +1,4 @@
+{
+  "rune.item.gambler": "Parieur",
+  "rune.item.gambler.desc": "Dégâts aléatoires jusqu'à x{max}, {miss}% de coups nuls"
+}
