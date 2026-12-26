@@ -6,7 +6,7 @@ Common pieces are **Starter Recipes**. Every higher piece is an **Upgrade** of t
 
 ## Gale (Movement)
 
-- **Unlocked by Agility** (moved from Farming, 2026-12-26). Common = Starter Recipes. Uncommon = Agility Level 4. Rare = Agility Level 11.
+- **Unlocked by Agility**. Common = Starter Recipes. Uncommon = Agility Level 4. Rare = Agility Level 11.
 - **Built: all 5 Rarities (20 pieces).** Epic = Agility Level 17, Legendary = Agility Level 23 (no Blueprint).
 - Each piece is an Upgrade of the one below: Runes carry over.
 - Materials (Farming + Woodcutting): Common = Wheat, Uncommon = Block of Bamboo, Rare = Cherry Log, Epic = Pale Oak Log, Legendary = Melon.
@@ -84,7 +84,7 @@ Upgrade grids: helmet `MMM`/`MPM`, chestplate `MPM`/`MMM`/`MMM`, leggings `MMM`/
 - Textures: `art-direction.md` ("Armor lines").
 - Trait value read with `ActiveEffects.total` (one piece gives each effect). Broken pieces give nothing (D44).
 
-## Storm (Damage, unlocked by Combat; moved from Woodcutting, 2026-12-26)
+## Storm (Damage, unlocked by Combat)
 
 **Built: all 5 Rarities (20 pieces).**
 Code: `content.items.StormArmorLineModule` + `StormListener`.
