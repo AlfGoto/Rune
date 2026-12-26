@@ -905,5 +905,8 @@
   ],
   "name": "Fishing",
   "status": "playable",
-  "unlocks": []
+  "unlocks": [],
+  "xpRules": {
+    "catchXp": {}
+  }
 }

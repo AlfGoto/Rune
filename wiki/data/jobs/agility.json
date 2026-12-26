@@ -905,5 +905,11 @@
   ],
   "name": "Agility",
   "status": "playable",
-  "unlocks": []
+  "unlocks": [],
+  "xpRules": {
+    "areaRadius": 32,
+    "fullXpSeconds": 300,
+    "noXpSeconds": 600,
+    "xpPerBlock": 0.1
+  }
 }
