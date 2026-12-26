@@ -11,18 +11,24 @@
     {
       "capacityCost": 2,
       "description": "+50% damage, but -25% max health",
+      "power": "+50% damage",
+      "price": "-25% max health",
       "rank": 1,
       "value": 1
     },
     {
       "capacityCost": 2,
       "description": "+100% damage, but -50% max health",
+      "power": "+100% damage",
+      "price": "-50% max health",
       "rank": 2,
       "value": 2
     },
     {
       "capacityCost": 2,
       "description": "+150% damage, but -75% max health",
+      "power": "+150% damage",
+      "price": "-75% max health",
       "rank": 3,
       "value": 3
     }

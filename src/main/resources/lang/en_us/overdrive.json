@@ -1,4 +1,6 @@
 {
   "rune.item.overdrive": "Rune of Overdrive",
-  "rune.item.overdrive.desc": "+{value}% mining speed. Each block: hunger x{price}"
+  "rune.item.overdrive.desc": "+{value}% mining speed. Each block: hunger x{price}",
+  "rune.item.overdrive.power": "+{value}% mining speed",
+  "rune.item.overdrive.price": "Each block: hunger x{price}"
 }

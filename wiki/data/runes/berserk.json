@@ -11,18 +11,24 @@
     {
       "capacityCost": 2,
       "description": "Hurt: up to +100% damage. No food healing, -0% heals",
+      "power": "Hurt: up to +100% damage",
+      "price": "No food healing, -0% other heals",
       "rank": 1,
       "value": 1
     },
     {
       "capacityCost": 2,
       "description": "Hurt: up to +200% damage. No food healing, -25% heals",
+      "power": "Hurt: up to +200% damage",
+      "price": "No food healing, -25% other heals",
       "rank": 2,
       "value": 2
     },
     {
       "capacityCost": 2,
       "description": "Hurt: up to +300% damage. No food healing, -50% heals",
+      "power": "Hurt: up to +300% damage",
+      "price": "No food healing, -50% other heals",
       "rank": 3,
       "value": 3
     }

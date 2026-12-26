@@ -1,0 +1,51 @@
+{
+  "altar": {
+    "damageBonusPercent": 35,
+    "healthBonusPercent": 50,
+    "healthCostPercent": 50,
+    "leaveDistance": 48,
+    "minDanger": 30,
+    "nightChancePercent": 25,
+    "waveCount": 3,
+    "waveSizes": [
+      5,
+      6,
+      6
+    ]
+  },
+  "chests": [
+    {
+      "chancePercent": 10,
+      "table": "minecraft:chests/ruined_portal"
+    },
+    {
+      "chancePercent": 10,
+      "table": "minecraft:chests/shipwreck_treasure"
+    },
+    {
+      "chancePercent": 15,
+      "table": "minecraft:chests/stronghold_corridor"
+    },
+    {
+      "chancePercent": 15,
+      "table": "minecraft:chests/stronghold_crossing"
+    },
+    {
+      "chancePercent": 25,
+      "table": "minecraft:chests/stronghold_library"
+    },
+    {
+      "chancePercent": 25,
+      "table": "minecraft:chests/igloo_chest"
+    },
+    {
+      "chancePercent": 10,
+      "table": "minecraft:chests/ancient_city"
+    }
+  ],
+  "lock": {
+    "days": 1.5,
+    "minutes": 30,
+    "ticks": 36000
+  }
+}
