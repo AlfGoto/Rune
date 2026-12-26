@@ -1,0 +1,4 @@
+{
+  "rune.item.blood_price": "Prix du sang",
+  "rune.item.blood_price.desc": "Plus de recharge. Chaque effet actif coûte {hearts} cœurs"
+}
