@@ -7,6 +7,7 @@ Small decisions taken while building. The design itself: `docs/cursed-runes.md`.
 - **Turning off a Rune that still runs** does nothing new: free.
 - **Never kills:** health must be above 3 hearts or nothing fires. Health is set directly, so armor does not help.
 - **0.5 s** (`gap-seconds`) between two paid clicks, counted from the last paid click.
-- Max Rank 1. Look: only the hurt animation. Texture: `blood_price.json` already exists.
+- Max Rank 1. Texture: `blood_price.json` already exists.
+- **No `EffectLook` (decided):** the only look is the vanilla hurt animation. No particle, no sound. A class would be empty, so none is added. Add one later if Alfred wants a custom look.
 - **Gap:** kept with `CooldownService` (key `blood_price`, floor = the gap, so Recharge never shortens it). The Rune is registered with `valueIsRank(1)`. Service doc: `docs/services/click-price.md`.
 - **Bow, crossbow, trident, rod:** still sneak + right-click, as for every Active Rune.
