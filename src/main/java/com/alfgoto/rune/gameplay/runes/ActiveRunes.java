@@ -30,6 +30,7 @@ public final class ActiveRunes implements Listener {
     private final CooldownService cooldowns;
     private final List<ActiveRuneListener> listeners = new CopyOnWriteArrayList<>();
     private Echoes echoes = Echoes.NONE;
+    private ClickPrice price = ClickPrice.NONE;
 
     /** {@code broken} tells whether a tool is Broken: a Broken tool never triggers its Active Runes. */
     public ActiveRunes(ToolLoadout loadout, Predicate<ItemStack> broken, CooldownService cooldowns) {
@@ -45,6 +46,11 @@ public final class ActiveRunes implements Listener {
     /** The Echo Rune's service: set once at start-up (it needs the active effects, which need this class). */
     public void echoWith(Echoes echoes) {
         this.echoes = echoes;
+    }
+
+    /** The Blood Price Rune's service: set once at start-up. */
+    public void priceWith(ClickPrice price) {
+        this.price = price;
     }
 
     /** Seconds left before {@code rune} can be used again by {@code player}, or 0 when it is ready. */
@@ -67,30 +73,45 @@ public final class ActiveRunes implements Listener {
         if (broken.test(event.item())) {
             return;
         }
-        for (Installed installed : activeRunes(event.item())) {
-            use(event, installed.rune(), installed.rank());
+        Player player = event.player();
+        boolean priced = price.replacesCooldown(player);
+        if (priced && !price.mayClick(player)) {
+            return;
         }
-        listeners.forEach(l -> l.onClickDone(event.player()));
+        boolean fired = false;
+        for (Installed installed : activeRunes(event.item())) {
+            fired |= use(event, installed.rune(), installed.rank(), priced);
+        }
+        if (priced && fired) {
+            price.charge(player);
+        }
+        listeners.forEach(l -> l.onClickDone(player));
     }
 
-    /** One Rune: a cooldown skips only this one (action bar), the others of the tool still fire. */
-    private void use(RuneClickEvent event, Rune rune, int rank) {
+    /**
+     * One Rune: a cooldown skips only this one (action bar), the others of the tool still fire. With a click
+     * price (Blood Price) there is no cooldown. True when it fired anew (turning a running Rune off is not a use).
+     */
+    private boolean use(RuneClickEvent event, Rune rune, int rank, boolean priced) {
         Player player = event.player();
-        double left = secondsLeft(player.getUniqueId(), rune);
+        double left = priced ? 0 : secondsLeft(player.getUniqueId(), rune);
         if (left > 0) {
             listeners.forEach(l -> l.onCooldown(player, rune, left));
-            return;
+            return false;
         }
         // A click on a Rune that still runs turns it off (Turret...): the player ended it, so no echo.
         boolean wasRunning = rune.isRunning(player.getUniqueId());
         if (!run(event, rune, rank)) {
-            return;
+            return false;
         }
-        double seconds = cooldowns.start(player, rune.id(), rune.cooldownSeconds(rank));
-        listeners.forEach(l -> l.onUsed(player, rune, seconds));
+        if (!priced) {
+            double seconds = cooldowns.start(player, rune.id(), rune.cooldownSeconds(rank));
+            listeners.forEach(l -> l.onUsed(player, rune, seconds));
+        }
         if (!wasRunning) {
             echoes.fired(player, () -> rune.isRunning(player.getUniqueId()), () -> echo(event, rune));
         }
+        return !wasRunning;
     }
 
     /**
