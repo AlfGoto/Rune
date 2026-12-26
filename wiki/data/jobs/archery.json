@@ -1,7 +1,7 @@
 {
   "accountRate": 1,
   "blockXp": {},
-  "description": "Kill mobs with a bow or crossbow.",
+  "description": "Kill mobs with a bow, crossbow or wand.",
   "id": "archery",
   "levels": [
     {
@@ -1036,5 +1036,18 @@
         }
       ]
     }
-  ]
+  ],
+  "xpRules": {
+    "dangerBonusPercent": 5,
+    "mobXp": {},
+    "repeat": {
+      "freeKills": 4,
+      "minPercent": 10,
+      "radius": 8,
+      "stepPercent": 15,
+      "windowSeconds": 60
+    },
+    "slimeMinSize": 3,
+    "spawnerPercent": 25
+  }
 }

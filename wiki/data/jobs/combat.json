@@ -1,7 +1,7 @@
 {
   "accountRate": 1,
   "blockXp": {},
-  "description": "Kill mobs with a sword, dagger or axe.",
+  "description": "Kill mobs with a sword, dagger, axe or trident.",
   "id": "combat",
   "levels": [
     {
@@ -1096,5 +1096,18 @@
         }
       ]
     }
-  ]
+  ],
+  "xpRules": {
+    "dangerBonusPercent": 5,
+    "mobXp": {},
+    "repeat": {
+      "freeKills": 4,
+      "minPercent": 10,
+      "radius": 8,
+      "stepPercent": 15,
+      "windowSeconds": 60
+    },
+    "slimeMinSize": 3,
+    "spawnerPercent": 25
+  }
 }
