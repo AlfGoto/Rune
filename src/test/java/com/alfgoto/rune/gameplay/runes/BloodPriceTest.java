@@ -72,8 +72,9 @@ class BloodPriceTest {
         items = new ItemRegistry(plugin, ToolConfig.defaults());
         runes = new RuneRegistry(plugin, items, new CapacityCost(RuneConfig.defaults()));
         loadout = new ToolLoadout(plugin, items, runes);
-        active = new ActiveRunes(loadout, stack -> false, new CooldownService(player -> 0, now::get));
-        active.priceWith(new BloodPrice(player -> true, 6, 500, now::get));
+        CooldownService cooldowns = new CooldownService(player -> 0, now::get);
+        active = new ActiveRunes(loadout, stack -> false, cooldowns);
+        active.priceWith(new BloodPrice(player -> true, 6, 0.5, cooldowns));
     }
 
     @AfterEach

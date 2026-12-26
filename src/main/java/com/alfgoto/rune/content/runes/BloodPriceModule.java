@@ -6,6 +6,7 @@ import com.alfgoto.rune.gameplay.bloodprice.BloodPrice;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.ActiveRunes;
+import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
@@ -33,6 +34,7 @@ public final class BloodPriceModule implements RuneModule {
         var registered = RuneSpec.configured(ctx, ID)
                 .rarity(Rarity.CURSED)
                 .fits(Set.of(Fit.PLAYER))
+                .valueIsRank(1)
                 .require("hearts", "gap-seconds")
                 .describe("hearts", rank -> config.runeNumber(ID, "hearts").orElse(3))
                 .register();
@@ -43,9 +45,8 @@ public final class BloodPriceModule implements RuneModule {
         BloodPrice price = new BloodPrice(
                 player -> active.total(player, ID) > 0,
                 config.runeNumber(ID, "hearts").orElseThrow() * 2,
-                Math.round(config.runeNumber(ID, "gap-seconds").orElseThrow() * 1000),
-                System::currentTimeMillis);
-        ctx.listen(price);
+                config.runeNumber(ID, "gap-seconds").orElseThrow(),
+                ctx.get(CooldownService.class));
         ctx.get(ActiveRunes.class).priceWith(price);
     }
 }

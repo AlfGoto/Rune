@@ -1,4 +1,4 @@
 {
   "rune.item.blood_price": "Prix du sang",
-  "rune.item.blood_price.desc": "Les Runes actives n'ont plus de recharge, mais chaque utilisation coûte {hearts} cœurs"
+  "rune.item.blood_price.desc": "Plus de recharge. Chaque usage coûte {hearts} cœurs"
 }
