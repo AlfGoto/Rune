@@ -7,9 +7,9 @@ import com.alfgoto.rune.foundations.input.JumpPressEvent;
 import com.alfgoto.rune.gameplay.agility.Mounts;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.runes.Activation;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
-import com.alfgoto.rune.gameplay.runes.CooldownService;
-import com.alfgoto.rune.gameplay.runes.Echoes;
+import com.alfgoto.rune.gameplay.runes.Activations;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -22,7 +22,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
 /**
@@ -94,21 +93,18 @@ public final class DashRide implements Listener {
     }
 
     private final ActiveEffects effects;
-    private final CooldownService cooldowns;
     private final DashRune.Settings dash;
     private final Settings settings;
-    private final Echoes echoes;
+    private final Activations activations;
     private final Map<UUID, Tracked> tracked = new HashMap<>();
 
     public DashRide(
             ActiveEffects effects,
-            CooldownService cooldowns,
             DashRune.Settings dash,
             Settings settings,
-            Echoes echoes) {
-        this.echoes = echoes;
+            Activations activations) {
+        this.activations = activations;
         this.effects = effects;
-        this.cooldowns = cooldowns;
         this.dash = dash;
         this.settings = settings;
     }
@@ -152,16 +148,17 @@ public final class DashRide implements Listener {
         List<Stacking.Source> sources = effects.sources(player);
         // The same bonus as the gliding boost: 1 at Rank 1.
         double boost = dash.boost(sources);
-        if (boost <= 0 || cooldowns.blocked(player, PlayerRuneIds.DASH, ItemStack.empty())) {
+        if (boost <= 0) {
             return;
         }
-        cooldown(player, sources);
-        turbo(player, boat, boost);
         // The echo is a second turbo, once the first one is over, if the player still steers a boat.
-        echoes.fired(
-                player,
-                () -> tracked.get(player.getUniqueId()) != null && tracked.get(player.getUniqueId()).turbo != null,
-                () -> Mounts.vehicleOf(player) instanceof Boat now && turbo(player, now, boost));
+        Activation use = dash.use(
+                        sources,
+                        () -> turbo(player, boat, boost),
+                        () -> Mounts.vehicleOf(player) instanceof Boat now && turbo(player, now, boost))
+                .withStillRunning(
+                        () -> tracked.get(player.getUniqueId()) != null && tracked.get(player.getUniqueId()).turbo != null);
+        activations.use(player, new Activations.Input(Activations.Input.Kind.SPACE, null), List.of(use));
     }
 
     /** The turbo itself, with no cooldown: the first use and its echo. */
@@ -181,16 +178,18 @@ public final class DashRide implements Listener {
         }
         List<Stacking.Source> sources = effects.sources(player);
         double distance = Stacking.total(PlayerRuneIds.DASH, sources);
-        if (distance <= 0 || cooldowns.blocked(player, PlayerRuneIds.DASH, ItemStack.empty())) {
+        if (distance <= 0) {
             return;
         }
-        cooldown(player, sources);
-        mountPush(player, mount, event.direction(), distance);
         // The echo is a second push, if the player still rides a mount.
-        echoes.fired(
+        activations.use(
                 player,
-                () -> Mounts.vehicleOf(player) instanceof LivingEntity now
-                        && mountPush(player, now, event.direction(), distance));
+                new Activations.Input(Activations.Input.Kind.DOUBLE_TAP, null),
+                List.of(dash.use(
+                        sources,
+                        () -> mountPush(player, mount, event.direction(), distance),
+                        () -> Mounts.vehicleOf(player) instanceof LivingEntity now
+                                && mountPush(player, now, event.direction(), distance))));
     }
 
     /** The mount's push itself, with no cooldown: the first use and its echo. */
@@ -207,10 +206,6 @@ public final class DashRide implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         tracked.remove(event.getPlayer().getUniqueId());
-    }
-
-    private void cooldown(Player player, List<Stacking.Source> sources) {
-        cooldowns.start(player, PlayerRuneIds.DASH, dash.shortestCooldown(sources), dash.minCooldown());
     }
 
     private Tracked track(Player player, Entity vehicle) {

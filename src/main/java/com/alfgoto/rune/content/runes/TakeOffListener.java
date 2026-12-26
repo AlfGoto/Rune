@@ -3,13 +3,15 @@ package com.alfgoto.rune.content.runes;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.playerrunes.DoubleJump;
 import com.alfgoto.rune.gameplay.playerrunes.Launches;
-import com.alfgoto.rune.gameplay.runes.Echoes;
+import com.alfgoto.rune.gameplay.runes.Activation;
+import com.alfgoto.rune.gameplay.runes.Activations;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Predicate;
 import java.util.function.ToDoubleFunction;
+import net.kyori.adventure.text.Component;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -65,7 +67,7 @@ final class TakeOffListener implements Listener {
     private final double speed;
     private final Predicate<Player> wings;
     private final Launches launches;
-    private final Echoes echoes;
+    private final Activations activations;
     /** The players who took off and have not landed yet. */
     private final Map<UUID, Flight> flights = new HashMap<>();
 
@@ -80,8 +82,8 @@ final class TakeOffListener implements Listener {
             double speed,
             Predicate<Player> wings,
             Launches launches,
-            Echoes echoes) {
-        this.echoes = echoes;
+            Activations activations) {
+        this.activations = activations;
         this.height = height;
         this.speed = speed;
         this.wings = wings;
@@ -104,9 +106,12 @@ final class TakeOffListener implements Listener {
         if (blocks <= 0) {
             return;
         }
-        launch(player, blocks);
-        // The echo is the same climb, once the first is over, if the player still glides.
-        echoes.fired(player, () -> launches.climbing(player), () -> player.isGliding() && launch(player, blocks));
+        // No cooldown. The echo is the same climb, once the first is over, if the player still glides.
+        Activation use = Activation.of(
+                        ID, Component.translatable("rune.item.take_off", "Take-off"), 0, () -> launch(player, blocks))
+                .withAgain(() -> player.isGliding() && launch(player, blocks))
+                .withStillRunning(() -> launches.climbing(player));
+        activations.use(player, new Activations.Input(Activations.Input.Kind.SPACE, null), List.of(use));
     }
 
     /** The climb itself: the first use and its echo. */

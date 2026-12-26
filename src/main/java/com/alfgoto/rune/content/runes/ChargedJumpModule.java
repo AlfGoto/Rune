@@ -6,7 +6,7 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
-import com.alfgoto.rune.gameplay.runes.Echoes;
+import com.alfgoto.rune.gameplay.runes.Activations;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
@@ -51,7 +51,7 @@ public final class ChargedJumpModule implements RuneModule {
         double stepSeconds = ctx.config().runeNumber(id, "step-seconds").orElseThrow();
         var rules = new ChargedJumpRules((int) Math.max(1, Math.round(stepSeconds * 20)));
         ActiveEffects active = ctx.get(ActiveEffects.class);
-        var listener = new ChargedJumpListener(player -> active.total(player, id), rules, ctx.get(Echoes.class));
+        var listener = new ChargedJumpListener(player -> active.total(player, id), rules, ctx.get(Activations.class));
         ctx.listen(listener);
         ctx.get(Heartbeat.class).every(1, (player, effects) -> listener.tick(player));
     }

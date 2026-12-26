@@ -5,8 +5,7 @@ import com.alfgoto.rune.gameplay.agility.GlideSpeed;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
-import com.alfgoto.rune.gameplay.runes.CooldownService;
-import com.alfgoto.rune.gameplay.runes.Echoes;
+import com.alfgoto.rune.gameplay.runes.Activations;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -40,24 +39,21 @@ public final class DashGlide implements Listener {
     private static final String LOOK = "dash_glide";
 
     private final ActiveEffects effects;
-    private final CooldownService cooldowns;
     private final DashRune.Settings settings;
     private final GlideSpeed glideSpeed;
     private final Launches launches;
-    private final Echoes echoes;
+    private final Activations activations;
     /** When the wings of a player last opened, in ticks lived. */
     private final Map<UUID, Integer> openedAt = new HashMap<>();
 
     public DashGlide(
             ActiveEffects effects,
-            CooldownService cooldowns,
             DashRune.Settings settings,
             GlideSpeed glideSpeed,
             Launches launches,
-            Echoes echoes) {
-        this.echoes = echoes;
+            Activations activations) {
+        this.activations = activations;
         this.effects = effects;
-        this.cooldowns = cooldowns;
         this.settings = settings;
         this.glideSpeed = glideSpeed;
         this.launches = launches;
@@ -80,15 +76,15 @@ public final class DashGlide implements Listener {
         }
         List<Stacking.Source> sources = effects.sources(player);
         double boost = settings.boost(sources);
-        if (boost <= 0 || cooldowns.blocked(player, PlayerRuneIds.DASH, ItemStack.empty())) {
+        if (boost <= 0) {
             return;
         }
-        if (!boost(player, boost)) {
-            return;
-        }
-        cooldowns.start(player, PlayerRuneIds.DASH, settings.shortestCooldown(sources), settings.minCooldown());
         // The echo is a second boost, if the player still glides.
-        echoes.fired(player, () -> player.isGliding() && boost(player, boost));
+        activations.use(
+                player,
+                new Activations.Input(Activations.Input.Kind.SPACE, null),
+                List.of(settings.use(
+                        sources, () -> boost(player, boost), () -> player.isGliding() && boost(player, boost))));
     }
 
     /** The boost itself, with no cooldown: the first use and its echo. */

@@ -97,7 +97,9 @@ public final class Activations implements Listener {
         double[] seconds = pay(player, fired);
         for (int i = 0; i < fired.size(); i++) {
             Activation use = fired.get(i);
-            outcomes.add(new ActivationListener.Outcome(use.name(), seconds[i], false));
+            if (!use.quiet()) {
+                outcomes.add(new ActivationListener.Outcome(use.name(), seconds[i], false));
+            }
             if (!turnedOff.get(i)) {
                 echoes.fired(player, use.stillRunning(), use.again());
             }
@@ -118,7 +120,7 @@ public final class Activations implements Listener {
         for (int i = 0; i < fired.size(); i++) {
             Activation use = fired.get(i);
             if (use.cooldownSeconds() > 0) {
-                seconds[i] = cooldowns.start(player, use.key(), use.cooldownSeconds());
+                seconds[i] = cooldowns.start(player, use.key(), use.cooldownSeconds(), use.floorSeconds());
             }
         }
         return seconds;
