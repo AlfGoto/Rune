@@ -51,9 +51,10 @@ public final class RunesModule implements RuneModule {
                 new CooldownService(player -> ctx.get(ActiveEffects.class).total(player, Cooldowns.EFFECT_ID)));
         ctx.listen(cooldowns);
         ActiveRunes activeRunes = ctx.provide(
-                ActiveRunes.class,
-                new ActiveRunes(loadout, ctx.get(BrokenToolListener.class)::isBroken, cooldowns));
-        ctx.listen(activeRunes);
+                ActiveRunes.class, new ActiveRunes(loadout, ctx.get(BrokenToolListener.class)::isBroken));
+        Activations activations = ctx.provide(Activations.class, new Activations(cooldowns));
+        activations.addClickSource(activeRunes);
+        ctx.listen(activations);
         // A right-click on a block with an Active Rune must not also strip a log.
         ctx.get(Triggers.class).addClickUse((player, tool) -> activeRunes.hasActiveRune(tool));
         ctx.debug(LoadoutSubcommands.install(loadout, registry));

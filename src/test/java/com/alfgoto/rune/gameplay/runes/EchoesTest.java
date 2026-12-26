@@ -42,6 +42,8 @@ class EchoesTest {
     private RuneRegistry runes;
     private ToolLoadout loadout;
     private ActiveRunes active;
+    private Activations activations;
+    private CooldownService cooldowns;
     private Echoes echoes;
     private PlayerMock player;
     private final AtomicBoolean hasEcho = new AtomicBoolean(true);
@@ -58,12 +60,15 @@ class EchoesTest {
         runes = new RuneRegistry(plugin, items, new CapacityCost(RuneConfig.defaults()));
         loadout = new ToolLoadout(plugin, items, runes);
         // The reduction is read once for each cooldown that starts: counting it counts the cooldowns.
-        active = new ActiveRunes(loadout, stack -> false, new CooldownService(p -> {
+        cooldowns = new CooldownService(p -> {
             cooldownsStarted.incrementAndGet();
             return 0;
-        }));
+        });
+        active = new ActiveRunes(loadout, stack -> false);
+        activations = new Activations(cooldowns);
+        activations.addClickSource(active);
         echoes = new Echoes(p -> hasEcho.get(), DELAY);
-        active.echoWith(echoes);
+        activations.echoWith(echoes);
         server.getPluginManager().registerEvents(echoes, plugin);
         player = server.addPlayer();
     }
@@ -93,7 +98,7 @@ class EchoesTest {
                 1);
         loadout.install(tool, rune, 1);
         player.getInventory().setItemInMainHand(tool);
-        active.onClick(new RuneClickEvent(player, ClickType.RIGHT, tool));
+        activations.onClick(new RuneClickEvent(player, ClickType.RIGHT, tool));
     }
 
     private void tick(int times) {
@@ -111,7 +116,7 @@ class EchoesTest {
         tick(1);
         assertEquals(2, ran.get());
         assertEquals(1, cooldownsStarted.get());
-        assertTrue(active.secondsLeft(player.getUniqueId(), rune) > 0);
+        assertTrue(cooldowns.remaining(player.getUniqueId(), rune.id()) > 0);
     }
 
     @Test
