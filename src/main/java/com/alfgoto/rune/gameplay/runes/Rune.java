@@ -40,6 +40,7 @@ public final class Rune implements Identified {
     private RuneLook look = RuneLook.STANDARD;
     private boolean hidesTool;
     private boolean ownButton;
+    private boolean cooldownAtEnd;
     private Predicate<UUID> running = player -> false;
 
     /** A general Rune (no Job). */
@@ -168,6 +169,16 @@ public final class Rune implements Identified {
     /** True when the tool is hidden while this Rune is active. */
     public boolean hidesToolWhenActive() {
         return hidesTool;
+    }
+
+    /** Marks an Active Rune whose cooldown starts at the end of the effect (see {@link RuneSpec#cooldownAtEnd}). */
+    public Rune cooldownAtEnd() {
+        this.cooldownAtEnd = true;
+        return this;
+    }
+
+    public boolean startsCooldownAtEnd() {
+        return cooldownAtEnd;
     }
 
     /** Marks an Active Rune with its own button instead of the right-click (see {@link RuneSpec#ownButton}). */

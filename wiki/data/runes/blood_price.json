@@ -1,0 +1,22 @@
+{
+  "fits": [
+    "player"
+  ],
+  "id": "blood_price",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 1,
+  "name": "Blood Price",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "description": "No cooldown on active effects. Each use costs 3 hearts",
+      "rank": 1,
+      "value": 1
+    }
+  ],
+  "rarity": "cursed",
+  "sources": {
+    "cacheRarity": "cursed"
+  }
+}

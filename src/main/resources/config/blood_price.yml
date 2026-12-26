@@ -1,0 +1,8 @@
+runes:
+  # Blood Price (Cursed, docs/cursed-runes.md): Active Runes have no cooldown, a click costs hearts.
+  blood_price:
+    max-rank: 1
+    # Hearts paid for one click, whatever the number of Runes. Nothing fires with this many hearts or less.
+    hearts: 3
+    # Least time between two paid clicks.
+    gap-seconds: 0.5

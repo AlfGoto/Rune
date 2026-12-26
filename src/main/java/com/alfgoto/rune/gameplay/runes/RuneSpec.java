@@ -57,6 +57,7 @@ public final class RuneSpec {
     private @Nullable RankValues fixedCooldown;
     private boolean hidesTool;
     private boolean ownButton;
+    private boolean cooldownAtEnd;
     private @Nullable Predicate<UUID> running;
 
     private RuneSpec(RuneContext ctx, String id) {
@@ -157,6 +158,15 @@ public final class RuneSpec {
      */
     public RuneSpec active(Supplier<Effect<RuneClickEvent>> effect) {
         this.activeEffect = Objects.requireNonNull(effect, "effect");
+        return this;
+    }
+
+    /**
+     * The cooldown starts when the effect ends ({@code activations.ended(...)}), so {@link #cooldown} is 0. Blood Price
+     * still counts it as an effect with a cooldown.
+     */
+    public RuneSpec cooldownAtEnd() {
+        this.cooldownAtEnd = true;
         return this;
     }
 
@@ -285,6 +295,9 @@ public final class RuneSpec {
         rune.withLook(look);
         if (hidesTool) {
             rune.hidesTool();
+        }
+        if (cooldownAtEnd) {
+            rune.cooldownAtEnd();
         }
         if (ownButton) {
             rune.ownButton();

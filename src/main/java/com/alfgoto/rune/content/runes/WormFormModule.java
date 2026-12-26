@@ -145,6 +145,7 @@ public final class WormFormModule implements RuneModule {
                         : base.getAsDouble() + perRank.getAsDouble() * (rank - 1))
                 // The cooldown is started by this module when the effect ends, not by the click.
                 .cooldown(RankValues.of(0, 0))
+                .cooldownAtEnd()
                 // The held tool is invisible while Worm Form runs (the shared ToolHider does it).
                 .hidesTool()
                 // A second click turns it off (no echo then). The echo waits for the end.
@@ -241,7 +242,8 @@ public final class WormFormModule implements RuneModule {
             return true;
         };
         return List.of(RelicUse.of(context.get(ItemRegistry.class), event.item(), ID, 0, toggle, () -> false)
-                .withStillRunning(() -> active.containsKey(player.getUniqueId())));
+                .withStillRunning(() -> active.containsKey(player.getUniqueId()))
+                .withCooldownAtEnd());
     }
 
     private void start(RuneContext ctx, Player player, double seconds) {

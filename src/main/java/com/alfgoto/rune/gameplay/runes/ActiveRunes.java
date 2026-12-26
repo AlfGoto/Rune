@@ -50,13 +50,14 @@ public final class ActiveRunes implements Activations.ClickSource {
 
     private Activation use(RuneClickEvent event, Rune rune, int rank) {
         Player player = event.player();
-        return Activation.of(
+        Activation use = Activation.of(
                         rune.id(),
                         Component.translatable(rune.item().translationKey(), rune.item().fallbackName()),
                         rune.cooldownSeconds(rank),
                         () -> run(event, rune, rank))
                 .withAgain(() -> echo(event, rune))
                 .withStillRunning(() -> rune.isRunning(player.getUniqueId()));
+        return rune.startsCooldownAtEnd() ? use.withCooldownAtEnd() : use;
     }
 
     /**
