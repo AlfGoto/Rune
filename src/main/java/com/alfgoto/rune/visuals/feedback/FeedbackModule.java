@@ -6,7 +6,7 @@ import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
 import com.alfgoto.rune.gameplay.jobs.JobsModule;
 import com.alfgoto.rune.gameplay.quests.QuestsModule;
-import com.alfgoto.rune.gameplay.runes.ActiveRunes;
+import com.alfgoto.rune.gameplay.runes.Activations;
 import com.alfgoto.rune.gameplay.runes.RuneRegistry;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.woodcutting.WoodcuttingModule;
@@ -20,7 +20,7 @@ public final class FeedbackModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         ctx.get(JobProgress.class).addListener(new XpFeedback());
-        ctx.get(ActiveRunes.class).addListener(new ActiveRuneFeedback());
+        ctx.get(Activations.class).addListener(new ActiveRuneFeedback());
         ctx.listen(new CooldownFeedback(ctx.get(ItemRegistry.class), ctx.get(RuneRegistry.class)));
         ctx.listen(new QuestFeedback());
         ctx.listen(new EffectFeedback());

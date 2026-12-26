@@ -113,25 +113,17 @@ class CooldownsTest {
                 RankValues.of(10, 0)));
         Player player = server.addPlayer();
         ItemStack pick = tool("epic_pick", ToolKind.PICKAXE);
-        ActiveRunes runner = new ActiveRunes(
-                loadout,
-                stack -> false,
-                new CooldownService(p -> loadout.total(pick, Cooldowns.EFFECT_ID), () -> 1_000_000L));
-        runner.addListener(new ActiveRuneListener() {
-            @Override
-            public void onUsed(Player player, Rune rune, double seconds) {
-                heard.add(seconds);
-            }
-
-            @Override
-            public void onCooldown(Player player, Rune rune, double secondsLeft) {}
-        });
+        CooldownService service =
+                new CooldownService(p -> loadout.total(pick, Cooldowns.EFFECT_ID), () -> 1_000_000L);
+        Activations runner = new Activations(service);
+        runner.addClickSource(new ActiveRunes(loadout, stack -> false));
+        runner.addListener((p, outcomes) -> outcomes.forEach(o -> heard.add(o.seconds())));
         loadout.install(pick, active, 1);
         loadout.install(pick, recharge, 2);
 
         runner.onClick(new RuneClickEvent(player, ClickType.RIGHT, pick));
         assertEquals(1, heard.size());
         assertEquals(8.4, heard.get(0), 1e-9);
-        assertEquals(8.4, runner.secondsLeft(player.getUniqueId(), active), 1e-9);
+        assertEquals(8.4, service.remaining(player.getUniqueId(), active.id()), 1e-9);
     }
 }

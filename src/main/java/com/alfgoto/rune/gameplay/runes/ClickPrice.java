@@ -4,7 +4,7 @@ import org.bukkit.entity.Player;
 
 /**
  * A price on the right-click of Active Runes, instead of a cooldown (the Blood Price Rune,
- * docs/cursed-runes/blood-price.md). Set once with {@link ActiveRunes#priceWith}. {@link #NONE} = every Rune keeps
+ * docs/cursed-runes/blood-price.md). Set once with {@link Activations#priceWith}. {@link #NONE} = every Rune keeps
  * its cooldown.
  */
 public interface ClickPrice {

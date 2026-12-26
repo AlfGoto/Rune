@@ -8,7 +8,7 @@ import org.jetbrains.annotations.NotNull;
 
 /**
  * Fired when a click Trait was refused because it is still recharging. Visuals shows the "is recharging" action bar.
- * Active Runes do not use it: they have their own one-line-per-click feedback ({@link ActiveRuneListener}).
+ * Active Runes do not use it: they have their own one-line-per-click feedback ({@link ActivationListener}).
  */
 public final class CooldownBlockedEvent extends Event {
 

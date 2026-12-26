@@ -5,7 +5,7 @@ import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.bloodprice.BloodPrice;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
-import com.alfgoto.rune.gameplay.runes.ActiveRunes;
+import com.alfgoto.rune.gameplay.runes.Activations;
 import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
@@ -16,7 +16,7 @@ import java.util.Set;
 
 /**
  * The Blood Price Rune (Cursed, on the player): Active Runes of tools and weapons have no cooldown, one click costs
- * hearts. The rule is in {@link BloodPrice}, hooked into {@link ActiveRunes}. Numbers: config, "runes.blood_price".
+ * hearts. The rule is in {@link BloodPrice}, hooked into {@link Activations}. Numbers: config, "runes.blood_price".
  */
 @AutoService(RuneModule.class)
 public final class BloodPriceModule implements RuneModule {
@@ -36,7 +36,7 @@ public final class BloodPriceModule implements RuneModule {
                 .fits(Set.of(Fit.PLAYER))
                 .valueIsRank(1)
                 .require("hearts", "gap-seconds")
-                .describe("hearts", rank -> config.runeNumber(ID, "hearts").orElse(3))
+                .describe("hearts", rank -> config.runeNumber(ID, "hearts").orElseThrow())
                 .register();
         if (registered.isEmpty()) {
             return;
@@ -47,6 +47,6 @@ public final class BloodPriceModule implements RuneModule {
                 config.runeNumber(ID, "hearts").orElseThrow() * 2,
                 config.runeNumber(ID, "gap-seconds").orElseThrow(),
                 ctx.get(CooldownService.class));
-        ctx.get(ActiveRunes.class).priceWith(price);
+        ctx.get(Activations.class).priceWith(price);
     }
 }

@@ -25,7 +25,7 @@ public final class EchoesModule implements RuneModule {
         Echoes echoes =
                 ctx.provide(Echoes.class, new Echoes(player -> effects.total(player, Echoes.ID) > 0, delayTicks));
         ctx.listen(echoes);
-        ctx.get(ActiveRunes.class).echoWith(echoes);
+        ctx.get(Activations.class).echoWith(echoes);
         ctx.get(Heartbeat.class).every(1, (player, active) -> echoes.tick(player));
     }
 }

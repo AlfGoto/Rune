@@ -39,6 +39,8 @@ class ActiveRunesTest {
     private RuneRegistry runes;
     private ToolLoadout loadout;
     private ActiveRunes active;
+    private Activations activations;
+    private CooldownService cooldowns;
     private final AtomicLong now = new AtomicLong(1_000_000);
     private boolean broken;
     private final AtomicInteger ran = new AtomicInteger();
@@ -69,7 +71,7 @@ class ActiveRunesTest {
     }
 
     private void click(Player player, ClickType click, ItemStack tool) {
-        active.onClick(new RuneClickEvent(player, click, tool));
+        activations.onClick(new RuneClickEvent(player, click, tool));
     }
 
     @BeforeEach
@@ -79,16 +81,15 @@ class ActiveRunesTest {
         items = new ItemRegistry(plugin, ToolConfig.defaults());
         runes = new RuneRegistry(plugin, items, new CapacityCost(RuneConfig.defaults()));
         loadout = new ToolLoadout(plugin, items, runes);
-        active = new ActiveRunes(loadout, stack -> broken, new CooldownService(player -> 0, now::get));
-        active.addListener(new ActiveRuneListener() {
-            @Override
-            public void onUsed(Player player, Rune rune, double seconds) {
-                heard.add("used " + rune.id() + " " + seconds);
-            }
-
-            @Override
-            public void onCooldown(Player player, Rune rune, double secondsLeft) {
-                heard.add("cooldown " + rune.id() + " " + secondsLeft);
+        cooldowns = new CooldownService(player -> 0, now::get);
+        active = new ActiveRunes(loadout, stack -> broken);
+        activations = new Activations(cooldowns);
+        activations.addClickSource(active);
+        activations.addListener((player, outcomes) -> {
+            for (ActivationListener.Outcome outcome : outcomes) {
+                String key = ((net.kyori.adventure.text.TranslatableComponent) outcome.name()).key();
+                heard.add((outcome.recharging() ? "cooldown " : "used ")
+                        + key.substring(key.lastIndexOf('.') + 1) + " " + outcome.seconds());
             }
         });
     }
@@ -138,14 +139,14 @@ class ActiveRunesTest {
         loadout.install(tool, rune, 2); // cooldown 8 s at Rank 2
 
         click(player, ClickType.RIGHT, tool);
-        assertEquals(8.0, active.secondsLeft(player.getUniqueId(), rune));
+        assertEquals(8.0, cooldowns.remaining(player.getUniqueId(), rune.id()));
         now.addAndGet(3_000);
         click(player, ClickType.RIGHT, tool);
         assertEquals(1, ran.get());
         assertEquals("cooldown cool_rune 5.0", heard.get(1));
 
         now.addAndGet(5_000);
-        assertEquals(0, active.secondsLeft(player.getUniqueId(), rune));
+        assertEquals(0, cooldowns.remaining(player.getUniqueId(), rune.id()));
         click(player, ClickType.RIGHT, tool);
         assertEquals(2, ran.get());
     }
@@ -188,7 +189,7 @@ class ActiveRunesTest {
 
         click(player, ClickType.RIGHT, tool);
         assertEquals(0, ran.get());
-        assertEquals(0, active.secondsLeft(player.getUniqueId(), rune));
+        assertEquals(0, cooldowns.remaining(player.getUniqueId(), rune.id()));
         assertTrue(heard.isEmpty());
     }
 

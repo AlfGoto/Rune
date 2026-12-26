@@ -34,7 +34,7 @@ class BloodPriceTest {
     private ItemRegistry items;
     private RuneRegistry runes;
     private ToolLoadout loadout;
-    private ActiveRunes active;
+    private Activations active;
     private final AtomicLong now = new AtomicLong(1_000_000);
     private final AtomicInteger ran = new AtomicInteger();
     private boolean fires = true;
@@ -73,7 +73,8 @@ class BloodPriceTest {
         runes = new RuneRegistry(plugin, items, new CapacityCost(RuneConfig.defaults()));
         loadout = new ToolLoadout(plugin, items, runes);
         CooldownService cooldowns = new CooldownService(player -> 0, now::get);
-        active = new ActiveRunes(loadout, stack -> false, cooldowns);
+        active = new Activations(cooldowns);
+        active.addClickSource(new ActiveRunes(loadout, stack -> false));
         active.priceWith(new BloodPrice(player -> true, 6, 0.5, cooldowns));
     }
 
