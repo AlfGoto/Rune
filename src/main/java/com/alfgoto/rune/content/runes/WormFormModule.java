@@ -85,7 +85,7 @@ public final class WormFormModule implements RuneModule {
 
     /**
      * The Trait effect id of the God Emperor of Sand Relic: Worm Form at the toggle Rank, built in. Its value is the
-     * Rank. The Relic has no installed Rune, so this module reads the click itself ({@link RelicClick}).
+     * Rank. The Relic has no installed Rune, so this module is an {@code Activations} click source ({@code relicUses}).
      */
     public static final String RELIC_ID = "worm_form_relic";
 
@@ -207,11 +207,11 @@ public final class WormFormModule implements RuneModule {
         return Effect.builder(ID, EffectTriggers.CLICK).does(context -> {
             Player player = context.player();
             if (holdsRelic(player)) {
-                return; // the Relic's own click (RelicClick) handles it: never toggle twice
+                return; // the Relic's own click (relicUses) handles it: never toggle twice
             }
             boolean toggle = context.rank() >= numbers.toggleRank();
             if (active.containsKey(player.getUniqueId())) {
-                // Only the toggle Rank can be clicked while it runs (a timed one is blocked by its cooldown).
+                // Only the toggle Rank can be clicked while it runs (a click on a timed one does nothing while it runs).
                 if (toggle) {
                     end(player);
                 }
