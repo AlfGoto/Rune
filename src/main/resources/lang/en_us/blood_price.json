@@ -1,4 +1,4 @@
 {
   "rune.item.blood_price": "Blood Price",
-  "rune.item.blood_price.desc": "No cooldown on Active Runes. Each use costs {hearts} hearts"
+  "rune.item.blood_price.desc": "No cooldown on active effects. Each use costs {hearts} hearts"
 }

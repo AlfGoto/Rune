@@ -10,7 +10,7 @@
   "ranks": [
     {
       "capacityCost": 2,
-      "description": "No cooldown on Active Runes. Each use costs 3 hearts",
+      "description": "No cooldown on active effects. Each use costs 3 hearts",
       "rank": 1,
       "value": 1
     }

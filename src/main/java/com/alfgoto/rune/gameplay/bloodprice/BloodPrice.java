@@ -6,8 +6,8 @@ import java.util.function.Predicate;
 import org.bukkit.entity.Player;
 
 /**
- * The Blood Price Rune: no cooldown on Active Runes, one click costs {@code cost} health points whatever the number
- * of Runes. Armor does not help (health is set, no damage). It never kills: with {@code cost} or less health left,
+ * The Blood Price Rune: no cooldown on active effects that have one (tool Runes, Dash, Relics), one input costs
+ * {@code cost} health points whatever the number of effects. Armor does not help (health is set, no damage). It never kills: with {@code cost} or less health left,
  * nothing fires. At least {@code gapSeconds} between two paid clicks.
  */
 public final class BloodPrice implements ClickPrice {

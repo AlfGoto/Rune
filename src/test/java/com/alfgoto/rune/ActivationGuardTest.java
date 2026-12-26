@@ -36,6 +36,7 @@ class ActivationGuardTest {
             Map.entry("WandListener.java", "a shot, not an active effect"),
             Map.entry("LaserRuneModule.java", "a shot, not an active effect"),
             Map.entry("BoomerangModule.java", "the sword throw is an attack, not an active effect"),
+            Map.entry("BloodPrice.java", "the 0.5 s gap between two paid inputs, not an active effect"),
             Map.entry("AllayGather.java", "an Allay Rune, not an active effect"),
             Map.entry("AllayMedicModule.java", "an Allay Rune, not an active effect"),
             Map.entry("FeralAllayModule.java", "an Allay Rune, not an active effect"));

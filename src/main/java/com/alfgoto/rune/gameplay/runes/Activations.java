@@ -53,7 +53,7 @@ public final class Activations implements Listener {
         this.echoes = echoes;
     }
 
-    /** The Blood Price Rune's service: set once at start-up. */
+    /** The Blood Price Rune's service: set once at start-up. It prices every effect that has a cooldown. */
     public void priceWith(ClickPrice price) {
         this.price = price;
     }
@@ -80,6 +80,9 @@ public final class Activations implements Listener {
      * counts from now, Recharge applied. The effect only says "I ended"; it never starts a cooldown itself.
      */
     public void ended(Player player, String key, double cooldownSeconds) {
+        if (price.replacesCooldown(player)) {
+            return; // Blood Price: no cooldown, the hearts were paid at the start
+        }
         cooldowns.start(player, key, cooldownSeconds);
     }
 
@@ -88,16 +91,19 @@ public final class Activations implements Listener {
         List<ActivationListener.Outcome> outcomes = new ArrayList<>();
         List<Activation> fired = new ArrayList<>();
         List<Boolean> turnedOff = new ArrayList<>();
-        // Blood Price (right-click only): no cooldown, one charge per input. A click that cannot pay or is too fast
-        // fires nothing, but turning off a running effect is free, so it still passes.
-        boolean priced = input.kind() == Input.Kind.RIGHT_CLICK && price.replacesCooldown(player);
+        // Blood Price: an effect with a cooldown has none and costs hearts, one charge per input. A free effect
+        // (no cooldown) is untouched. A paid one that cannot pay or is too fast does not fire, but turning off a
+        // running effect is free, so it still passes.
+        boolean priced = price.replacesCooldown(player);
         boolean refused = priced && !price.mayClick(player);
+        boolean paidOne = false;
         for (Activation use : uses) {
             boolean wasRunning = use.stillRunning().getAsBoolean();
-            if (refused && !wasRunning) {
+            boolean byPrice = priced && use.hasCooldown();
+            if (byPrice && refused && !wasRunning) {
                 continue;
             }
-            double left = priced ? 0 : mayFire(player, use);
+            double left = byPrice ? 0 : mayFire(player, use);
             if (left > 0) {
                 outcomes.add(new ActivationListener.Outcome(use.name(), left, true));
                 continue;
@@ -105,10 +111,11 @@ public final class Activations implements Listener {
             if (use.run().getAsBoolean()) {
                 fired.add(use);
                 turnedOff.add(wasRunning);
+                paidOne |= byPrice && !wasRunning;
             }
         }
-        double[] seconds = priced ? new double[fired.size()] : pay(player, fired);
-        if (priced && turnedOff.contains(false)) {
+        double[] seconds = pay(player, fired, priced);
+        if (paidOne) {
             price.charge(player);
         }
         for (int i = 0; i < fired.size(); i++) {
@@ -131,11 +138,11 @@ public final class Activations implements Listener {
     }
 
     /** Step 3, once per input: starts the cooldown of each use that fired. Returns the seconds of each. */
-    private double[] pay(Player player, List<Activation> fired) {
+    private double[] pay(Player player, List<Activation> fired, boolean priced) {
         double[] seconds = new double[fired.size()];
         for (int i = 0; i < fired.size(); i++) {
             Activation use = fired.get(i);
-            if (use.cooldownSeconds() > 0) {
+            if (use.cooldownSeconds() > 0 && !priced) {
                 seconds[i] = cooldowns.start(player, use.key(), use.cooldownSeconds(), use.floorSeconds());
             }
         }

@@ -179,6 +179,7 @@ public final class FlyingSwordModule implements RuneModule {
                         .orElse(0))
                 // The cooldown starts when the flight ends (this module), so a second fire can end it.
                 .cooldown(RankValues.of(0, 0))
+                .cooldownAtEnd()
                 // A second use turns it off (no echo then). The echo waits for the end.
                 .runningWhile(flights::containsKey)
                 .active(() -> effect(ctx))
