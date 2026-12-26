@@ -20,8 +20,10 @@ import com.google.gson.JsonObject;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import net.kyori.adventure.text.TranslatableComponent;
 import org.bukkit.Material;
+import org.bukkit.configuration.ConfigurationSection;
 
 /**
  * {@code jobs/<id>.json}: one file per Job in {@code PlannedJobs.IDS}, plus any other registered Job.
@@ -86,6 +88,7 @@ public final class JobsExporter implements WikiExporter {
             }
         }
         json.add("blockXp", blockXp);
+        xpRules(context.rune().plugin().getConfig(), job.id()).ifPresent(rules -> json.add("xpRules", rules));
 
         JsonArray levels = new JsonArray();
         for (int level = 1; level <= MAX_LEVEL; level++) {
@@ -109,6 +112,57 @@ public final class JobsExporter implements WikiExporter {
         }
         json.add("milestoneCaches", milestones);
         json.add("unlocks", unlocks(context, job));
+    }
+
+    /**
+     * The XP numbers of the Jobs that do not give XP per block: kills (Combat, Archery), catches (Fishing) and
+     * distance (Agility). The site shows them, never types them. Empty for a block Job.
+     */
+    private static Optional<JsonObject> xpRules(ConfigurationSection config, String jobId) {
+        JsonObject rules = new JsonObject();
+        switch (jobId) {
+            case "combat", "archery" -> {
+                ConfigurationSection kill = config.getConfigurationSection("combat.kill-xp");
+                rules.add("dangerBonusPercent", WikiJson.number(kill.getDouble("danger-bonus") * 100));
+                rules.add("spawnerPercent", WikiJson.number(kill.getDouble("spawner-multiplier") * 100));
+                rules.add("slimeMinSize", WikiJson.number(kill.getDouble("slime-min-size")));
+                ConfigurationSection repeat = kill.getConfigurationSection("repeat");
+                JsonObject repeatJson = new JsonObject();
+                repeatJson.add("radius", WikiJson.number(repeat.getDouble("radius")));
+                repeatJson.add("windowSeconds", WikiJson.number(repeat.getDouble("window-seconds")));
+                repeatJson.add("freeKills", WikiJson.number(repeat.getDouble("free-kills")));
+                repeatJson.add("stepPercent", WikiJson.number(repeat.getDouble("step") * 100));
+                repeatJson.add("minPercent", WikiJson.number(repeat.getDouble("min-multiplier") * 100));
+                rules.add("repeat", repeatJson);
+                JsonObject mobs = new JsonObject();
+                ConfigurationSection mobSection = kill.getConfigurationSection("mobs");
+                for (String mob : mobSection.getKeys(false)) {
+                    mobs.add(mob.toLowerCase(Locale.ROOT), WikiJson.number(mobSection.getDouble(mob)));
+                }
+                rules.add("mobXp", mobs);
+            }
+            case "fishing" -> {
+                ConfigurationSection xp = config.getConfigurationSection("fishing.xp");
+                JsonObject catches = new JsonObject();
+                for (String key : xp.getKeys(false)) {
+                    catches.add(key, WikiJson.number(xp.getDouble(key)));
+                }
+                rules.add("catchXp", catches);
+            }
+            case "agility" -> {
+                ConfigurationSection area = config.getConfigurationSection("agility.small-area");
+                rules.add("xpPerBlock", WikiJson.number(config.getDouble("agility.xp-per-block")));
+                rules.add("areaRadius", WikiJson.number(area.getDouble("radius")));
+                rules.add("fullXpSeconds", WikiJson.number(area.getDouble("full-xp-seconds")));
+                rules.add(
+                        "noXpSeconds",
+                        WikiJson.number(area.getDouble("full-xp-seconds") + area.getDouble("fade-seconds")));
+            }
+            default -> {
+                return Optional.empty();
+            }
+        }
+        return Optional.of(rules);
     }
 
     /**

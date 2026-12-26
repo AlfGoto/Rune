@@ -22,6 +22,23 @@ const LINE_LABELS: [string, string][] = [
   ["orchard_axe", "Harvest"],
   ["worldfeller", "Relics"],
   ["grovewarden", "Relics"],
+  // Combat weapons: swords (two lines), daggers, then the fused Relic.
+  ["flint_sword", "Sword"],
+  ["bone_sword", "Bone"],
+  ["flint_knife", "Dagger"],
+  ["oblivion", "Relics"],
+  // Archery weapons: bows, crossbows, wands, then the fused Relic.
+  ["hunters_bow", "Bow"],
+  ["iron_crossbow", "Crossbow"],
+  ["apprentice_wand", "Wand"],
+  ["sunfire", "Relics"],
+  // Fishing rods: the four lines of docs/jobs/fishing.md, then the two Legendary fusions.
+  ["reed_rod", "Swift"],
+  ["clover_rod", "Lucky"],
+  ["twin_rod", "Bountiful"],
+  ["basalt_rod", "Magma"],
+  ["tidecaller", "Tidecaller (Swift + Lucky + Bountiful)"],
+  ["worldfisher", "Worldfisher (all four lines)"],
 ];
 
 const byRarityThenName = (a: Gear, b: Gear) =>

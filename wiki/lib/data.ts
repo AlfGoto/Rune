@@ -19,9 +19,27 @@ function readDir<T>(dir: string): T[] {
     .map(([, data]) => data as T);
 }
 
+/** XP numbers of the Jobs that do not give XP per block: exported from the config (see JobsExporter). */
+export type XpRules = {
+  /** Combat, Archery. */
+  dangerBonusPercent?: number;
+  spawnerPercent?: number;
+  slimeMinSize?: number;
+  repeat?: { radius: number; windowSeconds: number; freeKills: number; stepPercent: number; minPercent: number };
+  mobXp?: Record<string, number>;
+  /** Fishing: XP per catch, by Rarity (and `junk`). */
+  catchXp?: Record<string, number>;
+  /** Agility. */
+  xpPerBlock?: number;
+  areaRadius?: number;
+  fullXpSeconds?: number;
+  noXpSeconds?: number;
+};
+
 export type JobDetail = Job & {
   accountRate?: number;
   blockXp?: Record<string, number>;
+  xpRules?: XpRules;
 };
 
 export { RARITY_IDS };
@@ -29,24 +47,28 @@ export { RARITY_IDS };
 /** Sort order of a Rune: the five Rarities, then Cursed. */
 export const runeOrder = (rarity: string) => (rarity === "cursed" ? RARITY_IDS.length : RARITY_IDS.indexOf(rarity));
 
-/** The tool whose Runes a Job page lists. A Job with no entry here lists none. */
-export const JOB_TOOL: Record<string, { fit: string; plural: string }> = {
-  mining: { fit: "pickaxe", plural: "pickaxes" },
-  woodcutting: { fit: "axe", plural: "axes" },
-  farming: { fit: "hoe", plural: "hoes" },
-  excavation: { fit: "shovel", plural: "shovels" },
+/**
+ * The tools of a Job: the Rune Fits that make a Rune belong to the Job, and its tool tab.
+ * A Job with no entry has no tool tab and only lists the Runes that name it in `jobs` (Agility).
+ */
+export const JOB_TOOL: Record<string, { fits: string[]; plural: string; label: string }> = {
+  mining: { fits: ["pickaxe"], plural: "pickaxes", label: "Pickaxes" },
+  woodcutting: { fits: ["axe"], plural: "axes", label: "Axes" },
+  farming: { fits: ["hoe"], plural: "hoes", label: "Hoes" },
+  excavation: { fits: ["shovel"], plural: "shovels", label: "Shovels" },
+  combat: { fits: ["sword_like"], plural: "weapons", label: "Weapons" },
+  archery: { fits: ["bow_like", "wand"], plural: "weapons", label: "Weapons" },
+  fishing: { fits: ["fishing_rod"], plural: "rods", label: "Rods" },
 };
 
 export function getJob(id: string): JobDetail | undefined {
   return dataFiles[`jobs/${id}.json`] as JobDetail | undefined;
 }
 
-/** Runes that fit the Job's tool, sorted by Rarity then name. */
+/** The Runes of a Job (the same rule as `getRuneJobs`), sorted by Rarity then name. */
 export function getJobRunes(jobId: string): Rune[] {
-  const fit = JOB_TOOL[jobId]?.fit;
-  if (!fit) return [];
   return readDir<Rune>("runes")
-    .filter((r) => r.fits.includes(fit))
+    .filter((r) => getRuneJobs(r).includes(jobId))
     .sort(
       (a, b) =>
         runeOrder(a.rarity) - runeOrder(b.rarity) || a.name.localeCompare(b.name),
@@ -103,7 +125,7 @@ export function getRune(id: string): Rune | undefined {
 /** The Jobs a Rune belongs to: its own `jobs`, plus the Jobs whose tool it fits. */
 export function getRuneJobs(r: Rune): string[] {
   const jobs = new Set(r.jobs);
-  for (const [job, { fit }] of Object.entries(JOB_TOOL)) if (r.fits.includes(fit)) jobs.add(job);
+  for (const [job, { fits }] of Object.entries(JOB_TOOL)) if (fits.some((f) => r.fits.includes(f))) jobs.add(job);
   return [...jobs].sort();
 }
 
@@ -201,12 +223,15 @@ export function jobTabs(jobId: string): JobTabInfo[] {
   const tabs: JobTabInfo[] = [{ id: "runes", label: "Runes", href: `/jobs/${jobId}` }];
   const tool = JOB_TOOL[jobId];
   if (tool && getJobTools(jobId).length > 0) {
-    const label = tool.plural.charAt(0).toUpperCase() + tool.plural.slice(1);
-    tabs.push({ id: tool.plural, label, href: `/jobs/${jobId}/${tool.plural}` });
+    tabs.push({ id: tool.plural, label: tool.label, href: `/jobs/${jobId}/${tool.plural}` });
   }
   if (getJobArmor(jobId).length > 0) tabs.push({ id: "armor", label: "Armor", href: `/jobs/${jobId}/armor` });
   if (getJobQuests(jobId)) tabs.push({ id: "quests", label: "Quests", href: `/jobs/${jobId}/quests` });
-  if (job.blockXp) tabs.push({ id: "xp", label: "XP per block", href: `/jobs/${jobId}/xp` });
+  if (job.blockXp) {
+    // A Job with no block table (Combat, Archery, Fishing, Agility) has a plain XP tab.
+    const label = Object.keys(job.blockXp).length > 0 ? "XP per block" : "XP";
+    tabs.push({ id: "xp", label, href: `/jobs/${jobId}/xp` });
+  }
   return tabs;
 }
 
