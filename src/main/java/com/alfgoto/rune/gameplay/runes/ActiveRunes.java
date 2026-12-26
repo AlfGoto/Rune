@@ -75,11 +75,13 @@ public final class ActiveRunes implements Listener {
         }
         Player player = event.player();
         boolean priced = price.replacesCooldown(player);
-        if (priced && !price.mayClick(player)) {
-            return;
-        }
+        // Cannot pay or too fast: nothing fires, but a click that only turns off a running Rune is free, so it passes.
+        boolean refused = priced && !price.mayClick(player);
         boolean fired = false;
         for (Installed installed : activeRunes(event.item())) {
+            if (refused && !installed.rune().isRunning(player.getUniqueId())) {
+                continue;
+            }
             fired |= use(event, installed.rune(), installed.rank(), priced);
         }
         if (priced && fired) {
