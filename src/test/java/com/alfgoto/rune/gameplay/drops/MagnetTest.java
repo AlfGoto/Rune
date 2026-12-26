@@ -170,4 +170,20 @@ class MagnetTest {
         server.getScheduler().performOneTick();
         assertEquals(1, count(Material.APPLE));
     }
+
+    @Test
+    void ownOlderAndThrownItemsStay() {
+        hold(1);
+        Block block = world.getBlockAt(0, 10, 0);
+        Item older = ownDrop(player, 2.5, Material.DIAMOND, 1);
+        older.setTicksLived(100);
+        Item thrown = ownDrop(player, 3.5, Material.EMERALD, 1);
+        thrown.setThrower(player.getUniqueId());
+        drops(block, List.of());
+        server.getScheduler().performOneTick();
+        assertEquals(0, count(Material.DIAMOND));
+        assertEquals(0, count(Material.EMERALD));
+        assertFalse(older.isDead());
+        assertFalse(thrown.isDead());
+    }
 }

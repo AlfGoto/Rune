@@ -12,5 +12,5 @@ This adds to the tool fits of these two Runes in `docs/design-decisions.md` and 
 - **Smelt only touches food.** Smelting the iron sword of a zombie would give a nugget.
 - **Smelt rolls once per kill**, for all its food.
 - **Spawner mobs count too**: this is loot, not XP.
-- **Magnet only pulls the player's own items**, on a broken block and on a kill alike (decided by Alfred, issue #1149). A ground item is marked with its owner (`DropOwner`, `docs/services/drop-owner.md`). Death drops, other players' drops and older items stay on the ground.
+- **Magnet only pulls the player's own items**, on a broken block and on a kill alike (decided by Alfred, issue #1149). A ground item is marked with its owner (`DropOwner`, `docs/services/drop-owner.md`). Death drops, other players' drops, thrown items and older items (more than 2 ticks old) stay on the ground.
 - Not on fishing rods: Magnet has nothing to do there (the catch flies to you).

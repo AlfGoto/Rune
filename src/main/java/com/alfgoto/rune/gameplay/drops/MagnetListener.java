@@ -30,6 +30,9 @@ public final class MagnetListener implements DropPipeline.Step {
     /** Effect id of the Ender Trait: on/off. Any value above 0 sends the block's drops to the Ender Chest. */
     public static final String ENDER = "ender_drops";
 
+    /** An item this young on the tick after a break or kill comes from it. */
+    private static final int NEW_DROP_TICKS = 2;
+
     private final ItemRegistry items;
     private final ActiveEffects active;
     /** Runs a task on the next tick (an area break is finished by then). */
@@ -78,8 +81,9 @@ public final class MagnetListener implements DropPipeline.Step {
     }
 
     /**
-     * Pulls the player's own items lying within {@code radius} of {@code center}: the ones their breaks and kills
-     * made (see {@link DropOwner}). Death drops, other players' items and older items stay.
+     * Pulls the player's own new items lying within {@code radius} of {@code center}: the ones their breaks and kills
+     * made (see {@link DropOwner}), on the tick after. Death drops, other players' items, items the player threw and
+     * older items stay.
      */
     public static void sweep(Player player, Location center, double radius) {
         Collection<Item> nearby = center.getWorld()
@@ -87,6 +91,8 @@ public final class MagnetListener implements DropPipeline.Step {
                 .stream()
                 .filter(Item.class::isInstance)
                 .map(Item.class::cast)
+                .filter(item -> item.getThrower() == null)
+                .filter(item -> item.getTicksLived() <= NEW_DROP_TICKS)
                 .filter(item -> DropOwner.isOwnedBy(item, player))
                 .toList();
         pull(player.getInventory(), nearby.iterator(), false);
