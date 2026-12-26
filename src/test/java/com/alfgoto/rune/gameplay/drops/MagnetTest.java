@@ -20,6 +20,7 @@ import org.bukkit.World;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Item;
 import org.bukkit.event.block.BlockDropItemEvent;
+import org.bukkit.event.entity.ItemMergeEvent;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -169,6 +170,34 @@ class MagnetTest {
         drops(block, List.of());
         server.getScheduler().performOneTick();
         assertEquals(1, count(Material.APPLE));
+    }
+
+    @Test
+    void twoPlayersBreakingTogetherOnlyGetTheirOwnDrops() {
+        hold(1);
+        PlayerMock friend = server.addPlayer();
+        Block block = world.getBlockAt(0, 10, 0);
+        Item mine = ownDrop(player, 2.5, Material.DIAMOND, 1);
+        Item theirs = ownDrop(friend, 3.5, Material.EMERALD, 1);
+        drops(block, List.of());
+        server.getScheduler().performOneTick();
+        assertEquals(1, count(Material.DIAMOND));
+        assertEquals(0, count(Material.EMERALD));
+        assertTrue(mine.isDead() || !mine.isValid());
+        assertFalse(theirs.isDead());
+    }
+
+    @Test
+    void stacksOfDifferentOwnersDoNotMerge() {
+        PlayerMock friend = server.addPlayer();
+        Item mine = ownDrop(player, 2.5, Material.COAL, 1);
+        Item theirs = ownDrop(friend, 2.5, Material.COAL, 1);
+        var different = new ItemMergeEvent(mine, theirs);
+        server.getPluginManager().callEvent(different);
+        assertTrue(different.isCancelled());
+        var same = new ItemMergeEvent(mine, ownDrop(player, 2.5, Material.COAL, 1));
+        server.getPluginManager().callEvent(same);
+        assertFalse(same.isCancelled());
     }
 
     @Test
