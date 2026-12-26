@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { JobShell } from "@/components/job-shell";
 import { blockName, getJob, getJobs, type JobFull } from "@/lib/data";
-import { isBlockJob, xpLines } from "@/lib/job-xp-text";
+import { fmt, isBlockJob, xpLines } from "@/lib/job-xp-text";
 
 const CURVE_LEVELS = [5, 10, 15, 20, 25, 50, 100];
 
@@ -23,8 +23,6 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const job = getJob((await params).id);
   return job ? { title: `${job.name} ${isBlockJob(job) ? "XP per block" : "XP"}` } : {};
 }
-
-const fmt = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
 
 export default async function JobXpPage({ params }: { params: Promise<{ id: string }> }) {
   const job = getJob((await params).id) as JobFull | undefined;

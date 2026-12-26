@@ -7,7 +7,7 @@ import { RARITY_IDS } from "./rarity-ids";
 
 const RARITY_ORDER = ["junk", ...RARITY_IDS];
 
-const fmt = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
+export const fmt = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
 
 const minutes = (seconds: number) => `${fmt(seconds / 60)} minutes`;
 
