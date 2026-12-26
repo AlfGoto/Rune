@@ -8,8 +8,9 @@ import com.alfgoto.rune.foundations.triggers.ClickType;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.CooldownService;
-import com.alfgoto.rune.gameplay.runes.Echoes;
+import com.alfgoto.rune.gameplay.runes.Activation;
+import com.alfgoto.rune.gameplay.runes.Activations;
+import com.alfgoto.rune.gameplay.runes.RelicUse;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.woodcutting.RelicTraits;
@@ -37,7 +38,7 @@ import org.bukkit.util.Vector;
  * touching the line is felled: its connected logs of the same wood type, then its canopy. Blocks go through
  * {@link BlockBreaker} (full Job XP, Cache roll, tool wear). Cooldown per player, in memory.
  */
-final class FangLineListener implements Listener {
+final class FangLineListener implements Listener, Activations.ClickSource {
 
     /** The line is walked in steps of one block; trees within this many blocks of the line are felled. */
     private static final int SIDE = 1;
@@ -54,27 +55,21 @@ final class FangLineListener implements Listener {
     private final int range;
     private final int treeCap;
     private final double cooldownSeconds;
-    private final CooldownService cooldowns;
-    private final Echoes echoes;
 
     FangLineListener(
             Plugin plugin,
             ItemRegistry items,
             ActiveEffects effects,
-            CooldownService cooldowns,
             BlockTracker tracker,
             TreeScan scan,
             BlockBreaker multiBreak,
             Predicate<ItemStack> isBroken,
             int range,
             int treeCap,
-            double cooldownSeconds,
-            Echoes echoes) {
-        this.echoes = echoes;
+            double cooldownSeconds) {
         this.plugin = plugin;
         this.items = items;
         this.effects = effects;
-        this.cooldowns = cooldowns;
         this.tracker = tracker;
         this.scan = scan;
         this.multiBreak = multiBreak;
@@ -94,30 +89,25 @@ final class FangLineListener implements Listener {
         }
     }
 
-    @EventHandler
-    public void onClick(RuneClickEvent event) {
+    @Override
+    public List<Activation> uses(RuneClickEvent event) {
         ItemStack tool = event.item();
         Player player = event.player();
         if (event.click() != ClickType.RIGHT || items.of(tool).isEmpty() || isBroken.test(tool)) {
-            return;
+            return List.of();
         }
-        if (Stacking.total(RelicTraits.FANG_LINE, effects.tool(player)) <= 0) {
-            return;
+        if (!holds(player)) {
+            return List.of();
         }
-        if (cooldowns.blocked(player, COOLDOWN_KEY, tool)) {
-            return;
-        }
-        cooldowns.start(player, COOLDOWN_KEY, cooldownSeconds);
-        if (fangLine(player)) {
-            echoes.fired(player, () -> holds(player) && fangLine(player));
-        }
+        return List.of(RelicUse.of(
+                items, tool, COOLDOWN_KEY, cooldownSeconds, () -> fangLine(player), () -> holds(player) && fangLine(player)));
     }
 
     private boolean holds(Player player) {
         return Stacking.total(RelicTraits.FANG_LINE, effects.tool(player)) > 0;
     }
 
-    /** The line of fangs and the felled trees (free: the cooldown is started by the click). */
+    /** The line of fangs and the felled trees (free: the cooldown is started by Activations). */
     private boolean fangLine(Player player) {
         Vector direction = EvokerFang.flatAim(player);
         if (direction == null) {

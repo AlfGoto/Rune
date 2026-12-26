@@ -13,10 +13,9 @@ import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
-import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.runes.Activations;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
-import com.alfgoto.rune.gameplay.runes.Echoes;
 import com.alfgoto.rune.gameplay.runes.EchoesModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
@@ -62,24 +61,23 @@ public final class RelicsModule implements RuneModule {
                 && !isBroken.test(tool)
                 && (Stacking.total(RelicTraits.FANG_LINE, effects.tool(player)) > 0
                         || Stacking.total(RelicTraits.FANG_WAVE, effects.tool(player)) > 0));
-        ctx.listen(new FangLineListener(
+        FangLineListener fangLine = new FangLineListener(
                 ctx.plugin(),
                 items,
                 effects,
-                ctx.get(CooldownService.class),
                 tracker,
                 scan,
                 multiBreak,
                 isBroken,
                 (int) config.traitNumber("evokers_hatchet", "range"),
                 (int) config.traitNumber("evokers_hatchet", "tree_cap"),
-                config.traitNumber("evokers_hatchet", "cooldown_seconds"),
-                ctx.get(Echoes.class)));
-        ctx.listen(new FangWaveListener(
+                config.traitNumber("evokers_hatchet", "cooldown_seconds"));
+        ctx.listen(fangLine);
+        ctx.get(Activations.class).addClickSource(fangLine);
+        FangWaveListener fangWave = new FangWaveListener(
                 ctx.plugin(),
                 items,
                 effects,
-                ctx.get(CooldownService.class),
                 tracker,
                 scan,
                 multiBreak,
@@ -88,7 +86,8 @@ public final class RelicsModule implements RuneModule {
                 config.traitNumber("worldfeller", "half_angle_degrees"),
                 (int) config.traitNumber("worldfeller", "tree_cap"),
                 (int) config.traitNumber("worldfeller", "max_blocks"),
-                config.traitNumber("worldfeller", "cooldown_seconds"),
-                ctx.get(Echoes.class)));
+                config.traitNumber("worldfeller", "cooldown_seconds"));
+        ctx.listen(fangWave);
+        ctx.get(Activations.class).addClickSource(fangWave);
     }
 }

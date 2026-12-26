@@ -6,8 +6,9 @@ import com.alfgoto.rune.gameplay.drops.DropPipeline;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.CooldownService;
-import com.alfgoto.rune.gameplay.runes.Echoes;
+import com.alfgoto.rune.gameplay.runes.Activation;
+import com.alfgoto.rune.gameplay.runes.Activations;
+import com.alfgoto.rune.gameplay.runes.RelicUse;
 import com.alfgoto.rune.gameplay.runes.StoneFamily;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
@@ -18,8 +19,6 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 
 /**
@@ -29,7 +28,7 @@ import org.bukkit.inventory.ItemStack;
  * into the inventory (what does not fit stays on the ground). Cooldown per player, in memory; with no outlined ore
  * in range nothing happens and there is no cooldown.
  */
-public final class OrePull implements Listener {
+public final class OrePull implements Activations.ClickSource {
 
     public static final String EFFECT_ID = "ore_pull";
 
@@ -42,26 +41,20 @@ public final class OrePull implements Listener {
     private final Predicate<ItemStack> isBroken;
     private final int maxOres;
     private final double cooldownSeconds;
-    private final CooldownService cooldowns;
     private final DropPipeline pipeline;
-    private final Echoes echoes;
 
     public OrePull(
             ItemRegistry items,
             ActiveEffects active,
-            CooldownService cooldowns,
             RevealedOres revealed,
             BlockBreaker multiBreak,
             DropPipeline pipeline,
             Predicate<ItemStack> isBroken,
             double cooldownSeconds,
-            int maxOres,
-            Echoes echoes) {
-        this.echoes = echoes;
+            int maxOres) {
         this.maxOres = Math.max(1, maxOres);
         this.items = items;
         this.active = active;
-        this.cooldowns = cooldowns;
         this.revealed = revealed;
         this.multiBreak = multiBreak;
         this.pipeline = pipeline;
@@ -69,31 +62,24 @@ public final class OrePull implements Listener {
         this.cooldownSeconds = cooldownSeconds;
     }
 
-    @EventHandler
-    public void onClick(RuneClickEvent event) {
+    @Override
+    public List<Activation> uses(RuneClickEvent event) {
         ItemStack tool = event.item();
         Player player = event.player();
         if (event.click() != ClickType.RIGHT || items.of(tool).isEmpty() || isBroken.test(tool)) {
-            return;
+            return List.of();
         }
         double radius = Stacking.total(EFFECT_ID, active.tool(player));
         if (radius <= 0) {
-            return;
+            return List.of();
         }
-        if (cooldowns.blocked(player, COOLDOWN_KEY, tool)) {
-            return;
-        }
-        if (!pull(player, radius, true)) {
-            return;
-        }
-        cooldowns.start(player, COOLDOWN_KEY, cooldownSeconds);
-        echoes.fired(player, () -> {
+        return List.of(RelicUse.of(items, tool, COOLDOWN_KEY, cooldownSeconds, () -> pull(player, radius, true), () -> {
             double again = Stacking.total(EFFECT_ID, active.tool(player));
             return again > 0 && pull(player, again, false);
-        });
+        }));
     }
 
-    /** Pulls the outlined ores in range (free: the cooldown is started by the click). False when there is none. */
+    /** Pulls the outlined ores in range (free: the cooldown is started by Activations). False when there is none. */
     private boolean pull(Player player, double radius, boolean message) {
         List<Block> ores = revealed.within(player, radius).stream()
                 .filter(block -> StoneFamily.isOre(block))

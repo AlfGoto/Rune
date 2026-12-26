@@ -8,8 +8,9 @@ import com.alfgoto.rune.foundations.triggers.ClickType;
 import com.alfgoto.rune.foundations.triggers.RuneClickEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
-import com.alfgoto.rune.gameplay.runes.CooldownService;
-import com.alfgoto.rune.gameplay.runes.Echoes;
+import com.alfgoto.rune.gameplay.runes.Activation;
+import com.alfgoto.rune.gameplay.runes.Activations;
+import com.alfgoto.rune.gameplay.runes.RelicUse;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.woodcutting.RelicTraits;
@@ -35,7 +36,7 @@ import org.bukkit.util.Vector;
  * inventory through the Trait's Magnet binding. The fangs hurt mobs only (see {@link FangLineListener}).
  * Cooldown per player, in memory.
  */
-final class FangWaveListener implements Listener {
+final class FangWaveListener implements Listener, Activations.ClickSource {
 
     /** Logs are searched from this far below the player to {@code range} above. */
     private static final int BELOW = 2;
@@ -54,14 +55,11 @@ final class FangWaveListener implements Listener {
     private final int treeCap;
     private final int maxBlocks;
     private final double cooldownSeconds;
-    private final CooldownService cooldowns;
-    private final Echoes echoes;
 
     FangWaveListener(
             Plugin plugin,
             ItemRegistry items,
             ActiveEffects effects,
-            CooldownService cooldowns,
             BlockTracker tracker,
             TreeScan scan,
             BlockBreaker multiBreak,
@@ -70,13 +68,10 @@ final class FangWaveListener implements Listener {
             double halfAngleDegrees,
             int treeCap,
             int maxBlocks,
-            double cooldownSeconds,
-            Echoes echoes) {
-        this.echoes = echoes;
+            double cooldownSeconds) {
         this.plugin = plugin;
         this.items = items;
         this.effects = effects;
-        this.cooldowns = cooldowns;
         this.tracker = tracker;
         this.scan = scan;
         this.multiBreak = multiBreak;
@@ -88,30 +83,25 @@ final class FangWaveListener implements Listener {
         this.cooldownSeconds = cooldownSeconds;
     }
 
-    @EventHandler
-    public void onClick(RuneClickEvent event) {
+    @Override
+    public List<Activation> uses(RuneClickEvent event) {
         ItemStack tool = event.item();
         Player player = event.player();
         if (event.click() != ClickType.RIGHT || items.of(tool).isEmpty() || isBroken.test(tool)) {
-            return;
+            return List.of();
         }
-        if (Stacking.total(RelicTraits.FANG_WAVE, effects.tool(player)) <= 0) {
-            return;
+        if (!holds(player)) {
+            return List.of();
         }
-        if (cooldowns.blocked(player, COOLDOWN_KEY, tool)) {
-            return;
-        }
-        cooldowns.start(player, COOLDOWN_KEY, cooldownSeconds);
-        if (fangWave(player)) {
-            echoes.fired(player, () -> holds(player) && fangWave(player));
-        }
+        return List.of(RelicUse.of(
+                items, tool, COOLDOWN_KEY, cooldownSeconds, () -> fangWave(player), () -> holds(player) && fangWave(player)));
     }
 
     private boolean holds(Player player) {
         return Stacking.total(RelicTraits.FANG_WAVE, effects.tool(player)) > 0;
     }
 
-    /** The wave of fangs and the felled trees (free: the cooldown is started by the click). */
+    /** The wave of fangs and the felled trees (free: the cooldown is started by Activations). */
     private boolean fangWave(Player player) {
         Vector direction = EvokerFang.flatAim(player);
         if (direction == null) {

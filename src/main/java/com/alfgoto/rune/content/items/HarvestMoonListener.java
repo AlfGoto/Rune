@@ -8,23 +8,22 @@ import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.farming.AreaHarvest;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
-import com.alfgoto.rune.gameplay.runes.CooldownService;
-import com.alfgoto.rune.gameplay.runes.Echoes;
+import com.alfgoto.rune.gameplay.runes.Activation;
+import com.alfgoto.rune.gameplay.runes.Activations;
+import com.alfgoto.rune.gameplay.runes.RelicUse;
 import java.util.List;
 import java.util.function.Predicate;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 
 /**
  * Harvest Moon click: a right-click (air or block; never while sneaking, the trigger does not fire then) harvests
  * every mature crop in the radius. A click with nothing to harvest costs no cooldown. Cooldown per player, in memory.
  */
-final class HarvestMoonListener implements Listener {
+final class HarvestMoonListener implements Activations.ClickSource {
 
     private static final String COOLDOWN_KEY = "trait:harvest_moon";
 
@@ -34,52 +33,39 @@ final class HarvestMoonListener implements Listener {
     private final AreaHarvest area;
     private final int height;
     private final int maxBlocks;
-    private final CooldownService cooldowns;
-    private final Echoes echoes;
 
     HarvestMoonListener(
             ItemRegistry items,
             ActiveEffects effects,
-            CooldownService cooldowns,
             Predicate<ItemStack> isBroken,
             AreaHarvest area,
             int height,
-            int maxBlocks,
-            Echoes echoes) {
-        this.echoes = echoes;
+            int maxBlocks) {
         this.items = items;
         this.effects = effects;
-        this.cooldowns = cooldowns;
         this.isBroken = isBroken;
         this.area = area;
         this.height = height;
         this.maxBlocks = maxBlocks;
     }
 
-    @EventHandler
-    public void onClick(RuneClickEvent event) {
+    @Override
+    public List<Activation> uses(RuneClickEvent event) {
         ItemStack tool = event.item();
         Player player = event.player();
         if (event.click() != ClickType.RIGHT || items.of(tool).isEmpty() || isBroken.test(tool)) {
-            return;
+            return List.of();
         }
         var sources = effects.tool(player);
         int radius = (int) Stacking.total(HarvestMoonModule.EFFECT_ID, sources);
         if (radius < 1) {
-            return;
-        }
-        if (cooldowns.blocked(player, COOLDOWN_KEY, tool)) {
-            return;
-        }
-        if (!harvest(player, radius, true)) {
-            return;
+            return List.of();
         }
         double cooldown = Stacking.total(HarvestMoonModule.COOLDOWN_ID, sources);
-        cooldowns.start(player, COOLDOWN_KEY, cooldown);
-        echoes.fired(player, () -> {
+        return List.of(RelicUse.of(items, tool, COOLDOWN_KEY, cooldown, () -> harvest(player, radius, true), () -> {
             int again = (int) Stacking.total(HarvestMoonModule.EFFECT_ID, effects.tool(player));
             return again >= 1 && harvest(player, again, false);
-        });
+        }));
     }
 
     /** Harvests the mature crops around the player. Without any, the click (not the echo) tells why. */
