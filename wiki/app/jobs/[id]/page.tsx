@@ -4,7 +4,8 @@ import { JobIcon } from "@/components/job-icon";
 import { jobMeta } from "@/lib/seo";
 import { JobRunes, type RuneRow } from "@/components/job-runes";
 import { JobShell } from "@/components/job-shell";
-import { blockName, getJob, getJobRunes, getJobs, type JobDetail, type Rune } from "@/lib/data";
+import { getJob, getJobRunes, getJobs, type Rune } from "@/lib/data";
+import { goodToKnow } from "@/lib/job-xp-text";
 
 export function generateStaticParams() {
   return getJobs().map((j) => ({ id: j.id }));
@@ -21,21 +22,6 @@ function perRank(r: Rune): string {
   const second = r.ranks[1];
   if (first?.value != null && second?.value != null) return `+${second.value - first.value} per Rank`;
   return "—";
-}
-
-/** The Job's XP rules in plain sentences. */
-function goodToKnow(job: JobDetail): string[] {
-  const lines = [
-    "Only blocks you break yourself give Job XP. Explosions (TNT, creepers) give none.",
-    "Blocks you placed give no XP. Blocks made by water or lava give none, except obsidian.",
-  ];
-  if (job.id === "farming") lines.push("A crop gives XP when it has grown, not when you planted it.");
-  const top = Object.entries(job.blockXp ?? {}).sort((a, b) => b[1] - a[1])[0];
-  if (top) lines.push(`The best block is ${blockName(top[0]).toLowerCase()}: ${top[1]} XP.`);
-  if (job.accountRate != null) {
-    lines.push(`Every ${job.name} XP also feeds your Account XP, at a rate of ×${job.accountRate}.`);
-  }
-  return lines;
 }
 
 export default async function JobPage({ params }: { params: Promise<{ id: string }> }) {
