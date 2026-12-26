@@ -4,6 +4,7 @@ import com.alfgoto.rune.foundations.blocktracking.BlockTag;
 import com.alfgoto.rune.foundations.blocktracking.BlockTracker;
 import com.alfgoto.rune.foundations.blocktracking.FarmingCrops;
 import com.alfgoto.rune.foundations.triggers.BlockOrigin;
+import com.alfgoto.rune.gameplay.drops.DropOwner;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.jobs.JobProgress;
@@ -154,7 +155,7 @@ public final class FindEngine {
     private void drop(Block at, FindDef def, int amount, @Nullable Player player) {
         ItemStack stack = items.create(items.get(def.id()), amount);
         Location where = at.getLocation().add(0.5, 0.5, 0.5);
-        at.getWorld().dropItemNaturally(where, stack);
+        DropOwner.drop(player, where, stack);
         if (player != null && def.job() != null) {
             double xp = items.find(def.id())
                     .map(item -> settings.bonusXp(def.job().id(), item.rarity()))

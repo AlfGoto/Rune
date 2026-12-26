@@ -1,5 +1,6 @@
 package com.alfgoto.rune.gameplay.caches;
 
+import com.alfgoto.rune.gameplay.drops.DropOwner;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.GiveSubcommand;
@@ -62,7 +63,7 @@ final class CacheDropListener implements Listener, JobLevelListener {
         }
         ItemStack cache = caches.create(rules.dropRarity(), event.job().id());
         if (event.movementMode() == null) {
-            event.location().getWorld().dropItemNaturally(event.location(), cache);
+            DropOwner.drop(event.player(), event.location(), cache);
         } else {
             deliver(event.player(), cache);
         }

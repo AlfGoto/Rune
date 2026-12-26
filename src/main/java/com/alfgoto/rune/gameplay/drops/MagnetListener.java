@@ -10,7 +10,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
-import java.util.function.Predicate;
 import org.bukkit.Location;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
@@ -20,8 +19,8 @@ import org.bukkit.inventory.ItemStack;
 
 /**
  * Magnet: the drops of a block broken with a Rune Tool go straight into the inventory, and so do the dropped items
- * lying within the Magnet radius of the first block of the area use (Rune Caches and drops of a multi-block break). What does not fit
- * stays on the ground. Items a player threw are left alone.
+ * lying within the Magnet radius of the first block of the area use that this player's own breaks made (Rune Caches
+ * and drops of a multi-block break). What does not fit stays on the ground. Items of others stay.
  */
 public final class MagnetListener implements DropPipeline.Step {
 
@@ -30,6 +29,9 @@ public final class MagnetListener implements DropPipeline.Step {
 
     /** Effect id of the Ender Trait: on/off. Any value above 0 sends the block's drops to the Ender Chest. */
     public static final String ENDER = "ender_drops";
+
+    /** An item this young on the tick after a break or kill comes from it. */
+    private static final int NEW_DROP_TICKS = 2;
 
     private final ItemRegistry items;
     private final ActiveEffects active;
@@ -72,24 +74,26 @@ public final class MagnetListener implements DropPipeline.Step {
             later.accept(() -> {
                 sweeping.remove(id);
                 if (player.isOnline()) {
-                    sweep(player, center, radius, item -> true);
+                    sweep(player, center, radius);
                 }
             });
         }
     }
 
     /**
-     * Pulls the {@code wanted} items lying within {@code radius} of {@code center}, never the ones a player threw.
-     * A player's death drops have no thrower: {@code wanted} must leave them out if they must stay.
+     * Pulls the player's own new items lying within {@code radius} of {@code center}: the ones their breaks and kills
+     * made (see {@link DropOwner}), on the tick after. Death drops, other players' items, items the player threw and
+     * older items stay.
      */
-    public static void sweep(Player player, Location center, double radius, Predicate<Item> wanted) {
+    public static void sweep(Player player, Location center, double radius) {
         Collection<Item> nearby = center.getWorld()
                 .getNearbyEntities(center, radius, radius, radius)
                 .stream()
                 .filter(Item.class::isInstance)
                 .map(Item.class::cast)
                 .filter(item -> item.getThrower() == null)
-                .filter(wanted)
+                .filter(item -> item.getTicksLived() <= NEW_DROP_TICKS)
+                .filter(item -> DropOwner.isOwnedBy(item, player))
                 .toList();
         pull(player.getInventory(), nearby.iterator(), false);
     }

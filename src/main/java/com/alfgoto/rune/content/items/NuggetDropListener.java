@@ -2,6 +2,7 @@ package com.alfgoto.rune.content.items;
 
 import com.alfgoto.rune.foundations.triggers.BreakCause;
 import com.alfgoto.rune.foundations.triggers.RuneBlockBreakEvent;
+import com.alfgoto.rune.gameplay.drops.DropOwner;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
@@ -65,7 +66,7 @@ public final class NuggetDropListener implements Listener {
         Location at = block.getLocation().add(0.5, 0.5, 0.5);
         for (int i = 0; i < count; i++) {
             Material nugget = random.getAsDouble() < 0.5 ? Material.GOLD_NUGGET : Material.IRON_NUGGET;
-            block.getWorld().dropItemNaturally(at, new ItemStack(nugget));
+            DropOwner.drop(event.player(), at, new ItemStack(nugget));
         }
     }
 }
