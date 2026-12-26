@@ -82,9 +82,8 @@ public final class DashGlide implements Listener {
         // The echo is a second boost, if the player still glides.
         activations.use(
                 player,
-                new Activations.Input(Activations.Input.Kind.SPACE, null),
-                List.of(settings.use(
-                        sources, () -> boost(player, boost), () -> player.isGliding() && boost(player, boost))));
+                settings.use(
+                        sources, () -> boost(player, boost), () -> player.isGliding() && boost(player, boost)));
     }
 
     /** The boost itself, with no cooldown: the first use and its echo. */

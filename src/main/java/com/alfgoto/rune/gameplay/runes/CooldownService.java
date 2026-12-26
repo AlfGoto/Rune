@@ -58,22 +58,6 @@ public final class CooldownService implements Listener {
         return reduced;
     }
 
-    /**
-     * Starts the cooldown of {@code key} so that it is ready {@code delaySeconds} plus the (reduced) {@code seconds}
-     * from now: the cooldown counts from the end of an effect that lasts {@code delaySeconds} (Worm Form, D24). The
-     * key stays blocked during the effect. When the effect really ends, call {@link #start} to count from the real
-     * end. Returns the reduced cooldown seconds (without the delay).
-     */
-    public double startAfter(Player player, String key, double delaySeconds, double seconds) {
-        double reduced = Cooldowns.reduce(seconds, reductionPercent.applyAsDouble(player));
-        double total = Math.max(0, delaySeconds) + reduced;
-        if (total > 0) {
-            long ready = millis.getAsLong() + Math.round(total * 1000);
-            cooldowns.computeIfAbsent(player.getUniqueId(), id -> new HashMap<>()).put(key, new Entry(ready, reduced));
-        }
-        return reduced;
-    }
-
     /** Seconds left before {@code key} is ready again for {@code player}, or 0 when it is ready. */
     public double remaining(UUID player, String key) {
         Map<String, Entry> keys = cooldowns.get(player);

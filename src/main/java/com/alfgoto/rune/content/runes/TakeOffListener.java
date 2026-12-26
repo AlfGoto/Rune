@@ -111,7 +111,7 @@ final class TakeOffListener implements Listener {
                         ID, Component.translatable("rune.item.take_off", "Take-off"), 0, () -> launch(player, blocks))
                 .withAgain(() -> player.isGliding() && launch(player, blocks))
                 .withStillRunning(() -> launches.climbing(player));
-        activations.use(player, new Activations.Input(Activations.Input.Kind.SPACE, null), List.of(use));
+        activations.use(player, use);
     }
 
     /** The climb itself: the first use and its echo. */

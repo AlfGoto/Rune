@@ -115,7 +115,7 @@ final class ChargedJumpListener implements Listener {
                         () -> launch(player, height, bonus))
                 .withAgain(() -> canClimb(player) && launch(player, height, bonus))
                 .withStillRunning(() -> climbs.containsKey(player.getUniqueId()));
-        activations.use(player, new Activations.Input(Activations.Input.Kind.SPACE, null), List.of(use));
+        activations.use(player, use);
     }
 
     /** The launch itself: the first use and its echo. */

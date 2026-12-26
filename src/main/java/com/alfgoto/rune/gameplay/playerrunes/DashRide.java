@@ -158,7 +158,7 @@ public final class DashRide implements Listener {
                         () -> Mounts.vehicleOf(player) instanceof Boat now && turbo(player, now, boost))
                 .withStillRunning(
                         () -> tracked.get(player.getUniqueId()) != null && tracked.get(player.getUniqueId()).turbo != null);
-        activations.use(player, new Activations.Input(Activations.Input.Kind.SPACE, null), List.of(use));
+        activations.use(player, use);
     }
 
     /** The turbo itself, with no cooldown: the first use and its echo. */
@@ -184,12 +184,11 @@ public final class DashRide implements Listener {
         // The echo is a second push, if the player still rides a mount.
         activations.use(
                 player,
-                new Activations.Input(Activations.Input.Kind.DOUBLE_TAP, null),
-                List.of(dash.use(
+                dash.use(
                         sources,
                         () -> mountPush(player, mount, event.direction(), distance),
                         () -> Mounts.vehicleOf(player) instanceof LivingEntity now
-                                && mountPush(player, now, event.direction(), distance))));
+                                && mountPush(player, now, event.direction(), distance)));
     }
 
     /** The mount's push itself, with no cooldown: the first use and its echo. */
