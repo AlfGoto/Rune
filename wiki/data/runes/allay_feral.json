@@ -1,0 +1,38 @@
+{
+  "fits": [
+    "player",
+    "helmet",
+    "chestplate",
+    "leggings",
+    "boots"
+  ],
+  "id": "allay_feral",
+  "jobs": [],
+  "kind": "passive",
+  "maxRank": 3,
+  "name": "Feral Allay",
+  "ranks": [
+    {
+      "capacityCost": 2,
+      "description": "Allay x2 faster, bites mobs. 5% to bite you",
+      "rank": 1,
+      "value": 1
+    },
+    {
+      "capacityCost": 2,
+      "description": "Allay x3 faster, bites mobs. 5% to bite you",
+      "rank": 2,
+      "value": 2
+    },
+    {
+      "capacityCost": 2,
+      "description": "Allay x4 faster, bites mobs. 5% to bite you",
+      "rank": 3,
+      "value": 3
+    }
+  ],
+  "rarity": "cursed",
+  "sources": {
+    "cacheRarity": "cursed"
+  }
+}

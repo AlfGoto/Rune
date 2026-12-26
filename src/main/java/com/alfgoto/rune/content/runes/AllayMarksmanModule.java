@@ -80,15 +80,20 @@ public final class AllayMarksmanModule implements RuneModule {
 
         /** One tick. True when a shot is due now; then call {@link #fired} or {@link #hold}. */
         boolean tick(double perSecond) {
+            return tick(perSecond, 1);
+        }
+
+        /** Same, with the Allay speed factor: the draw and the gap between bolts go {@code factor} times faster. */
+        boolean tick(double perSecond, double factor) {
             if (retry > 0) {
                 retry--;
                 return false;
             }
             if (bolts > 0) {
-                wait = Math.max(0, wait - 1);
+                wait = Math.max(0, wait - (int) Math.max(1, Math.round(factor)));
                 return wait == 0;
             }
-            WeaponCopy.Step step = WeaponCopy.advance(charge, perSecond);
+            WeaponCopy.Step step = WeaponCopy.advance(charge, perSecond * factor);
             charge = step.charge();
             return step.actions() > 0;
         }
@@ -191,7 +196,7 @@ public final class AllayMarksmanModule implements RuneModule {
             }
             CopyShotPlan shot = CopyShotPlan.of(config, item.get(), items.toolStats(item.get()).orElseThrow().kind(), copy);
             Clock clock = clocks.computeIfAbsent(player.getUniqueId(), id -> new Clock());
-            if (!clock.tick(shot.perSecond())) {
+            if (!clock.tick(shot.perSecond(), allay.speedFactorOf(player))) {
                 return;
             }
             Location muzzle = body.getEyeLocation();

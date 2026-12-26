@@ -82,7 +82,7 @@ _Avoid_: enchantment (for a Rune); invented names for vanilla effects (Sturdy, H
 
 **Allay action** — One trip of the Allay: it flies to a spot, does its action there, flies back. A late Allay ends the trip with no action. Done by `AllayService.send`.
 
-**Allay Rune** — A Rune whose effect is done by the Allay (e.g. Allay Collector, Allay Miner). Every Allay Rune name starts with "Allay". Fits the player, armor or a tool depending on the Rune. Must be strong and visible, never a small passive boost. Has its own Rune look.
+**Allay Rune** — A Rune whose effect is done by the Allay (e.g. Allay Collector, Allay Miner). Every Allay Rune name starts with "Allay" (exception: Feral Allay, a Cursed Rune). Fits the player, armor or a tool depending on the Rune. Must be strong and visible, never a small passive boost. Has its own Rune look.
 
 **Weapon family** — Sword-like weapons (sword, dagger, axe, trident; Combat) and bow-like weapons (bow, crossbow, wand; Archery). A Rune that fits one weapon of a family fits all of them (exception: Shotgun fits wands only).
 

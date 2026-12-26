@@ -139,7 +139,8 @@ final class AllayGather {
                 return;
             }
             if (gather.beat(player, effects, withRune.get().slot())) {
-                cooldowns.start(player, id, AllayTrips.intervalSeconds(rank, base, stepSeconds, minSeconds));
+                cooldowns.start(player, id, allay.faster(player,
+                        AllayTrips.intervalSeconds(rank, base, stepSeconds, minSeconds)));
             }
         });
     }

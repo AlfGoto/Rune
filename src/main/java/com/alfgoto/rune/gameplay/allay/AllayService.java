@@ -12,6 +12,9 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.function.Consumer;
+import java.util.function.ToDoubleFunction;
 import java.util.logging.Level;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -47,6 +50,9 @@ public final class AllayService {
     private final int actionTimeoutBeats;
     private final Map<UUID, Trip> trips = new ConcurrentHashMap<>();
     private final Map<String, Material> heldByEffect = new ConcurrentHashMap<>();
+    private final List<Consumer<Player>> afterActions =
+            new CopyOnWriteArrayList<>();
+    private volatile ToDoubleFunction<Player> speedFactor = player -> 1;
 
     /** One Allay action in progress: fly to the spot, act, fly back (D35). */
     private static final class Trip {
@@ -175,6 +181,26 @@ public final class AllayService {
         });
         allays.put(player.getUniqueId(), allay.getUniqueId());
         hold(allay, startingItem(player));
+    }
+
+    /** Sets how much faster a player's Allay is (1 = normal): flight and cooldowns. Feral Allay gives it. */
+    public void speedFactor(ToDoubleFunction<Player> factor) {
+        this.speedFactor = factor;
+    }
+
+    /** The Allay speed factor of {@code player}: 1 normally, more with Feral Allay. */
+    public double speedFactorOf(Player player) {
+        return Math.max(1, speedFactor.applyAsDouble(player));
+    }
+
+    /** A cooldown of {@code seconds}, shorter by the Allay speed factor of {@code player}. */
+    public double faster(Player player, double seconds) {
+        return seconds / speedFactorOf(player);
+    }
+
+    /** Runs {@code listener} after each Allay trip action (the Allay has acted and flies back). */
+    public void afterAction(Consumer<Player> listener) {
+        afterActions.add(listener);
     }
 
     /** Whether the Allay of {@code player} is away on an action. */
@@ -312,7 +338,7 @@ public final class AllayService {
                 if (late) {
                     return false; // never arrived: the trip ends, no action
                 }
-                fly(allay, goal);
+                fly(allay, goal, speed * speedFactorOf(player));
                 return true;
             }
             trip.returning = true;
@@ -322,6 +348,13 @@ public final class AllayService {
             } catch (RuntimeException e) {
                 plugin.getLogger().log(Level.SEVERE, "Allay action failed", e);
             }
+            for (var listener : afterActions) {
+                try {
+                    listener.accept(player);
+                } catch (RuntimeException e) {
+                    plugin.getLogger().log(Level.SEVERE, "Allay after-action failed", e);
+                }
+            }
             return true;
         }
         if (distance <= followDistance) {
@@ -330,11 +363,11 @@ public final class AllayService {
         if (late) {
             return false; // too slow: the normal follow teleports it back if it is too far
         }
-        fly(allay, goal);
+        fly(allay, goal, speed * speedFactorOf(player));
         return true;
     }
 
-    private void fly(Allay allay, Location goal) {
-        allay.setVelocity(goal.toVector().subtract(allay.getLocation().toVector()).normalize().multiply(speed));
+    private void fly(Allay allay, Location goal, double perTick) {
+        allay.setVelocity(goal.toVector().subtract(allay.getLocation().toVector()).normalize().multiply(perTick));
     }
 }
