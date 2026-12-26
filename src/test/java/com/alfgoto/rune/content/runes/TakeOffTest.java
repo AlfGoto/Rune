@@ -11,7 +11,8 @@ import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.jobs.LevelCurve;
 import com.alfgoto.rune.gameplay.playerrunes.Launches;
-import com.alfgoto.rune.gameplay.runes.Echoes;
+import com.alfgoto.rune.gameplay.runes.Activations;
+import com.alfgoto.rune.gameplay.runes.CooldownService;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.PlayerLoadout;
 import com.alfgoto.rune.gameplay.runes.Rune;
@@ -265,7 +266,7 @@ class TakeOffTest {
     @Test
     void onceUntilLanding() {
         wear(1, true);
-        TakeOffListener listener = new TakeOffListener(p -> 10, 1.5, p -> true, new Launches(), Echoes.NONE);
+        TakeOffListener listener = new TakeOffListener(p -> 10, 1.5, p -> true, new Launches(), new Activations(new CooldownService(p -> 0)));
         openWings();
         listener.onGlide(new EntityToggleGlideEvent(player, true));
         assertTrue(listener.tookOff(player));
@@ -295,7 +296,7 @@ class TakeOffTest {
         wear(1, true);
         for (int height : new int[] {10, 15, 30}) {
             Launches climbs = new Launches();
-            TakeOffListener listener = new TakeOffListener(p -> height, 1.5, p -> true, climbs, Echoes.NONE);
+            TakeOffListener listener = new TakeOffListener(p -> height, 1.5, p -> true, climbs, new Activations(new CooldownService(p -> 0)));
             player.teleport(ground);
             player.setGliding(true);
             listener.onGlide(new EntityToggleGlideEvent(player, true));
@@ -318,7 +319,7 @@ class TakeOffTest {
     void aCeilingEndsTheClimb() {
         wear(1, true);
         Launches climbs = new Launches();
-        TakeOffListener listener = new TakeOffListener(p -> 10, 1.5, p -> true, climbs, Echoes.NONE);
+        TakeOffListener listener = new TakeOffListener(p -> 10, 1.5, p -> true, climbs, new Activations(new CooldownService(p -> 0)));
         player.setGliding(true);
         listener.onGlide(new EntityToggleGlideEvent(player, true));
         for (int tick = 0; tick <= TakeOffListener.STALL_TICKS; tick++) {

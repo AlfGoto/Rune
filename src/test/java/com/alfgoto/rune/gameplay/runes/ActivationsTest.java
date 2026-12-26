@@ -122,6 +122,25 @@ class ActivationsTest {
     }
 
     @Test
+    void theFloorHoldsEvenWithRecharge() {
+        AtomicInteger n = new AtomicInteger();
+        // Recharge 50%: 6 s would be 3 s, the floor keeps 4 s.
+        activations.use(player, INPUT, List.of(use("dash", 6, true, n).withFloor(4)));
+        assertEquals(4.0, messages.get(0).get(0).seconds());
+    }
+
+    @Test
+    void aQuietUseShowsNoUsedMessageButStillShowsRecharging() {
+        AtomicInteger n = new AtomicInteger();
+        activations.use(player, INPUT, List.of(use("dash", 10, true, n).asQuiet()));
+        assertTrue(messages.isEmpty());
+        assertTrue(cooldowns.remaining(player.getUniqueId(), "dash") > 0);
+        activations.use(player, INPUT, List.of(use("dash", 10, true, n).asQuiet()));
+        assertEquals(1, n.get());
+        assertTrue(messages.get(0).get(0).recharging());
+    }
+
+    @Test
     void severalUsesInOneInputGiveOneMessage() {
         AtomicInteger n = new AtomicInteger();
         activations.use(
