@@ -82,13 +82,6 @@ class ActivationsTest {
     }
 
     @Test
-    void theFloorStopsRechargeFromGoingBelowIt() {
-        AtomicInteger a = new AtomicInteger();
-        activations.use(player, INPUT, List.of(use("dash", 6, true, a).withFloor(4)));
-        assertEquals(4.0, cooldowns.remaining(player.getUniqueId(), "dash"));
-    }
-
-    @Test
     void theEchoIsFreeAndNeverPaysAgain() {
         AtomicInteger runs = new AtomicInteger();
         AtomicInteger again = new AtomicInteger();

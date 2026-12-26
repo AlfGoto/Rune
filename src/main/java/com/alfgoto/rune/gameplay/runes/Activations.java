@@ -117,8 +117,8 @@ public final class Activations implements Listener {
         double[] seconds = new double[fired.size()];
         for (int i = 0; i < fired.size(); i++) {
             Activation use = fired.get(i);
-            if (use.cooldownSeconds() > 0 || use.floorSeconds() > 0) {
-                seconds[i] = cooldowns.start(player, use.key(), use.cooldownSeconds(), use.floorSeconds());
+            if (use.cooldownSeconds() > 0) {
+                seconds[i] = cooldowns.start(player, use.key(), use.cooldownSeconds());
             }
         }
         return seconds;
