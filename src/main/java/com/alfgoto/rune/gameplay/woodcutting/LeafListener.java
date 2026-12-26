@@ -14,6 +14,7 @@ import org.bukkit.Material;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.type.Leaves;
+import com.alfgoto.rune.gameplay.drops.DropOwner;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -95,7 +96,7 @@ final class LeafListener implements Listener {
         EffectUsedEvent.fire(player, LeafRules.LEAF_FALL, log.getLocation().add(0.5, 0.5, 0.5), falling, radius);
         for (Block leaves : falling) {
             leafDrops(random, player, tool, sources, leaves);
-            leaves.breakNaturally();
+            DropOwner.claim(player, leaves::breakNaturally);
         }
     }
 
@@ -106,22 +107,22 @@ final class LeafListener implements Listener {
         for (int i = 0; i < rolls; i++) {
             for (ItemStack drop : leaves.getDrops(tool, player)) {
                 if (isOrchardDrop(drop.getType())) {
-                    leaves.getWorld().dropItemNaturally(leaves.getLocation().add(0.5, 0.5, 0.5), drop);
+                    DropOwner.drop(player, leaves.getLocation().add(0.5, 0.5, 0.5), drop);
                 }
             }
         }
         // Golden Bough: oak leaves can also give a golden apple, very rarely an enchanted one.
         if (leaves.getType() == Material.OAK_LEAVES) {
-            dropRolled(random, leaves, sources, LeafRules.GOLDEN_APPLE, Material.GOLDEN_APPLE);
-            dropRolled(random, leaves, sources, LeafRules.ENCHANTED_GOLDEN_APPLE, Material.ENCHANTED_GOLDEN_APPLE);
+            dropRolled(random, player, leaves, sources, LeafRules.GOLDEN_APPLE, Material.GOLDEN_APPLE);
+            dropRolled(random, player, leaves, sources, LeafRules.ENCHANTED_GOLDEN_APPLE, Material.ENCHANTED_GOLDEN_APPLE);
         }
     }
 
     private static void dropRolled(
-            DoubleSupplier random, Block leaves, List<Stacking.Source> sources, String effect, Material item) {
+            DoubleSupplier random, Player player, Block leaves, List<Stacking.Source> sources, String effect, Material item) {
         int count = Stacking.rolls(Stacking.total(effect, sources), random);
         for (int i = 0; i < count; i++) {
-            leaves.getWorld().dropItemNaturally(leaves.getLocation().add(0.5, 0.5, 0.5), new ItemStack(item));
+            DropOwner.drop(player, leaves.getLocation().add(0.5, 0.5, 0.5), new ItemStack(item));
         }
     }
 

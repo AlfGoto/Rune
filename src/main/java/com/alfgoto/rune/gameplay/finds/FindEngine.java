@@ -12,6 +12,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
 import org.bukkit.block.data.Ageable;
+import com.alfgoto.rune.gameplay.drops.DropOwner;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.PluginManager;
@@ -154,7 +155,7 @@ public final class FindEngine {
     private void drop(Block at, FindDef def, int amount, @Nullable Player player) {
         ItemStack stack = items.create(items.get(def.id()), amount);
         Location where = at.getLocation().add(0.5, 0.5, 0.5);
-        at.getWorld().dropItemNaturally(where, stack);
+        DropOwner.drop(player, where, stack);
         if (player != null && def.job() != null) {
             double xp = items.find(def.id())
                     .map(item -> settings.bonusXp(def.job().id(), item.rarity()))

@@ -36,6 +36,7 @@ public final class DropsModule implements RuneModule {
         // The one listener of the drop effects: other modules add steps to the stages (Replace, Multiply, Route).
         DropPipeline pipeline = ctx.provide(DropPipeline.class, new DropPipeline(ctx.get(Triggers.class)));
         ctx.listen(pipeline);
+        ctx.listen(new DropOwner());
         // Replace: Fortune and Smelt (Silk Touch is a BlockBreakEvent listener, not a drop step).
         DropEffectsListener effects = new DropEffectsListener(
                 items, active, new Smelting(), random, block -> customBlocks.at(block).isPresent());

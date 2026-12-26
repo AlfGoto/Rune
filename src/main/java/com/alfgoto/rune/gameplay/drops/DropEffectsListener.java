@@ -89,7 +89,7 @@ public final class DropEffectsListener implements Listener, DropPipeline.Step {
         var wanted = block.getDrops(silkTool, event.getPlayer());
         event.setDropItems(false);
         for (ItemStack stack : wanted) {
-            block.getWorld().dropItemNaturally(block.getLocation(), stack);
+            DropOwner.drop(event.getPlayer(), block.getLocation(), stack);
         }
     }
 

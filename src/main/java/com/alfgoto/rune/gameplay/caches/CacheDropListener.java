@@ -16,6 +16,7 @@ import java.util.function.DoubleSupplier;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
+import com.alfgoto.rune.gameplay.drops.DropOwner;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -62,7 +63,7 @@ final class CacheDropListener implements Listener, JobLevelListener {
         }
         ItemStack cache = caches.create(rules.dropRarity(), event.job().id());
         if (event.movementMode() == null) {
-            event.location().getWorld().dropItemNaturally(event.location(), cache);
+            DropOwner.drop(event.player(), event.location(), cache);
         } else {
             deliver(event.player(), cache);
         }

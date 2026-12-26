@@ -107,17 +107,67 @@ class MagnetTest {
         assertEquals(0, count(Material.COBBLESTONE));
     }
 
+    private Item ownDrop(PlayerMock owner, double x, Material material, int amount) {
+        return DropOwner.drop(owner, new Location(world, x, 10.5, 0.5), new ItemStack(material, amount));
+    }
+
     @Test
-    void itemsInTheRadiusArePulledToo() {
+    void ownItemsInTheRadiusArePulled() {
         hold(1); // radius 6
         Block block = world.getBlockAt(0, 10, 0);
-        Item near = world.dropItem(new Location(world, 5.5, 10.5, 0.5), new ItemStack(Material.DIAMOND, 2));
-        Item far = world.dropItem(new Location(world, 8.5, 10.5, 0.5), new ItemStack(Material.EMERALD, 1));
+        Item near = ownDrop(player, 5.5, Material.DIAMOND, 2);
+        Item far = ownDrop(player, 8.5, Material.EMERALD, 1);
         drops(block, List.of());
         server.getScheduler().performOneTick(); // the sweep runs on the next tick
         assertEquals(2, count(Material.DIAMOND));
         assertTrue(near.isDead() || !near.isValid());
         assertEquals(0, count(Material.EMERALD)); // outside the radius
         assertFalse(far.isDead());
+    }
+
+    @Test
+    void deathDropsAndOldItemsStay() {
+        hold(1);
+        Block block = world.getBlockAt(0, 10, 0);
+        Item death = world.dropItem(new Location(world, 2.5, 10.5, 0.5), new ItemStack(Material.DIAMOND_SWORD));
+        Item old = world.dropItem(new Location(world, 3.5, 10.5, 0.5), new ItemStack(Material.COAL, 4));
+        drops(block, List.of());
+        server.getScheduler().performOneTick();
+        assertEquals(0, count(Material.DIAMOND_SWORD));
+        assertEquals(0, count(Material.COAL));
+        assertFalse(death.isDead());
+        assertFalse(old.isDead());
+    }
+
+    @Test
+    void aFriendsItemsAndCacheStay() {
+        hold(1);
+        PlayerMock friend = server.addPlayer();
+        Block block = world.getBlockAt(0, 10, 0);
+        Item cache = ownDrop(friend, 2.5, Material.CHEST, 1);
+        Item find = ownDrop(friend, 3.5, Material.EMERALD, 1);
+        Item mine = ownDrop(player, 4.5, Material.CHEST, 1);
+        drops(block, List.of());
+        server.getScheduler().performOneTick();
+        assertEquals(1, count(Material.CHEST)); // only the own one
+        assertEquals(0, count(Material.EMERALD));
+        assertFalse(cache.isDead());
+        assertFalse(find.isDead());
+        assertTrue(mine.isDead() || !mine.isValid());
+    }
+
+    @Test
+    void claimedVanillaDropsBelongToThePlayer() {
+        hold(1);
+        Block block = world.getBlockAt(0, 10, 0);
+        Item[] spawned = new Item[1];
+        DropOwner.claim(player, () -> {
+            spawned[0] = world.dropItem(new Location(world, 1.5, 10.5, 0.5), new ItemStack(Material.APPLE));
+            // The mock may not fire the spawn event itself: firing it twice only marks twice.
+            server.getPluginManager().callEvent(new org.bukkit.event.entity.ItemSpawnEvent(spawned[0]));
+        });
+        drops(block, List.of());
+        server.getScheduler().performOneTick();
+        assertEquals(1, count(Material.APPLE));
     }
 }
