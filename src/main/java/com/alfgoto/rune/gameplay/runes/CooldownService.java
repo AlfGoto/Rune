@@ -9,6 +9,7 @@ import java.util.function.ToDoubleFunction;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
@@ -104,7 +105,8 @@ public final class CooldownService implements Listener {
         }
     }
 
-    @EventHandler
+    /** MONITOR: runs after the Runes' quit handlers, which may start a cooldown at the real end. */
+    @EventHandler(priority = EventPriority.MONITOR)
     public void onQuit(PlayerQuitEvent event) {
         cooldowns.remove(event.getPlayer().getUniqueId());
     }
