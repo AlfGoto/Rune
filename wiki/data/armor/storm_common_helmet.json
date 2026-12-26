@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 55,
   "id": "storm_common_helmet",
-  "job": "woodcutting",
+  "job": "combat",
   "kind": "armor",
   "name": "Common Storm Helmet",
   "protection": 1,
@@ -31,7 +31,7 @@
     "name": "Storm helmet"
   },
   "unlock": {
-    "job": "woodcutting",
+    "job": "combat",
     "level": 1,
     "type": "job_level"
   },

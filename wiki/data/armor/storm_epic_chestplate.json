@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 528,
   "id": "storm_epic_chestplate",
-  "job": "woodcutting",
+  "job": "combat",
   "kind": "armor",
   "name": "Epic Storm Chestplate",
   "protection": 8,
@@ -39,7 +39,7 @@
     "name": "Storm chestplate"
   },
   "unlock": {
-    "job": "woodcutting",
+    "job": "combat",
     "level": 18,
     "type": "job_level"
   },

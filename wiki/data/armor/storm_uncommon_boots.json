@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 195,
   "id": "storm_uncommon_boots",
-  "job": "woodcutting",
+  "job": "combat",
   "kind": "armor",
   "name": "Uncommon Storm Boots",
   "protection": 1,
@@ -37,7 +37,7 @@
     "name": "Storm boots"
   },
   "unlock": {
-    "job": "woodcutting",
+    "job": "combat",
     "level": 4,
     "type": "job_level"
   },

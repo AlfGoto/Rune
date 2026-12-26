@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 165,
   "id": "gale_rare_helmet",
-  "job": "farming",
+  "job": "agility",
   "kind": "armor",
   "name": "Gale Cherry Hood",
   "protection": 2,
@@ -37,7 +37,7 @@
     "name": "Gale helmet"
   },
   "unlock": {
-    "job": "farming",
+    "job": "agility",
     "level": 11,
     "type": "job_level"
   },

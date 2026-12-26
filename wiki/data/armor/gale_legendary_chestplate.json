@@ -3,7 +3,7 @@
   "category": "craftable_legendary",
   "durability": 592,
   "id": "gale_legendary_chestplate",
-  "job": "farming",
+  "job": "agility",
   "kind": "armor",
   "name": "Gale Golden Tunic",
   "protection": 8,
@@ -50,7 +50,7 @@
     "name": "Gale chestplate"
   },
   "unlock": {
-    "job": "farming",
+    "job": "agility",
     "level": 23,
     "type": "job_level"
   },

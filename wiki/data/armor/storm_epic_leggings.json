@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 495,
   "id": "storm_epic_leggings",
-  "job": "woodcutting",
+  "job": "combat",
   "kind": "armor",
   "name": "Epic Storm Leggings",
   "protection": 6,
@@ -39,7 +39,7 @@
     "name": "Storm leggings"
   },
   "unlock": {
-    "job": "woodcutting",
+    "job": "combat",
     "level": 18,
     "type": "job_level"
   },

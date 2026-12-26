@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 55,
   "id": "gale_common_helmet",
-  "job": "farming",
+  "job": "agility",
   "kind": "armor",
   "name": "Gale Hood",
   "protection": 1,
@@ -31,7 +31,7 @@
     "name": "Gale helmet"
   },
   "unlock": {
-    "job": "farming",
+    "job": "agility",
     "level": 1,
     "type": "job_level"
   },

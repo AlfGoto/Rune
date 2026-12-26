@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 80,
   "id": "storm_common_chestplate",
-  "job": "woodcutting",
+  "job": "combat",
   "kind": "armor",
   "name": "Common Storm Chestplate",
   "protection": 3,
@@ -32,7 +32,7 @@
     "name": "Storm chestplate"
   },
   "unlock": {
-    "job": "woodcutting",
+    "job": "combat",
     "level": 1,
     "type": "job_level"
   },

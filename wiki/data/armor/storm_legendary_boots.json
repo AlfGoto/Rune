@@ -3,7 +3,7 @@
   "category": "craftable_legendary",
   "durability": 481,
   "id": "storm_legendary_boots",
-  "job": "woodcutting",
+  "job": "combat",
   "kind": "armor",
   "name": "Legendary Storm Boots",
   "protection": 3,
@@ -38,7 +38,7 @@
     "name": "Storm boots"
   },
   "unlock": {
-    "job": "woodcutting",
+    "job": "combat",
     "level": 25,
     "type": "job_level"
   },

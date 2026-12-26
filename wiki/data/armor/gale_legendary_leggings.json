@@ -3,7 +3,7 @@
   "category": "craftable_legendary",
   "durability": 555,
   "id": "gale_legendary_leggings",
-  "job": "farming",
+  "job": "agility",
   "kind": "armor",
   "name": "Gale Golden Trousers",
   "protection": 6,
@@ -50,7 +50,7 @@
     "name": "Gale leggings"
   },
   "unlock": {
-    "job": "farming",
+    "job": "agility",
     "level": 23,
     "type": "job_level"
   },

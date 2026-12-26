@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 240,
   "id": "gale_uncommon_chestplate",
-  "job": "farming",
+  "job": "agility",
   "kind": "armor",
   "name": "Gale Bamboo Tunic",
   "protection": 5,
@@ -38,7 +38,7 @@
     "name": "Gale chestplate"
   },
   "unlock": {
-    "job": "farming",
+    "job": "agility",
     "level": 4,
     "type": "job_level"
   },

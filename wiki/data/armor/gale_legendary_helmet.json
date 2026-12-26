@@ -3,7 +3,7 @@
   "category": "craftable_legendary",
   "durability": 407,
   "id": "gale_legendary_helmet",
-  "job": "farming",
+  "job": "agility",
   "kind": "armor",
   "name": "Gale Golden Hood",
   "protection": 3,
@@ -49,7 +49,7 @@
     "name": "Gale helmet"
   },
   "unlock": {
-    "job": "farming",
+    "job": "agility",
     "level": 23,
     "type": "job_level"
   },

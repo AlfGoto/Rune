@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 240,
   "id": "gale_rare_chestplate",
-  "job": "farming",
+  "job": "agility",
   "kind": "armor",
   "name": "Gale Cherry Tunic",
   "protection": 6,
@@ -38,7 +38,7 @@
     "name": "Gale chestplate"
   },
   "unlock": {
-    "job": "farming",
+    "job": "agility",
     "level": 11,
     "type": "job_level"
   },

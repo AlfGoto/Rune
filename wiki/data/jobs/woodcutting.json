@@ -1018,26 +1018,6 @@
           "id": "copper_axe",
           "kind": "recipe",
           "name": "Copper Axe"
-        },
-        {
-          "id": "storm_uncommon_helmet",
-          "kind": "recipe",
-          "name": "Uncommon Storm Helmet"
-        },
-        {
-          "id": "storm_uncommon_chestplate",
-          "kind": "recipe",
-          "name": "Uncommon Storm Chestplate"
-        },
-        {
-          "id": "storm_uncommon_leggings",
-          "kind": "recipe",
-          "name": "Uncommon Storm Leggings"
-        },
-        {
-          "id": "storm_uncommon_boots",
-          "kind": "recipe",
-          "name": "Uncommon Storm Boots"
         }
       ]
     },
@@ -1068,26 +1048,6 @@
           "id": "breeze_axe",
           "kind": "recipe",
           "name": "Breeze Axe"
-        },
-        {
-          "id": "storm_rare_helmet",
-          "kind": "recipe",
-          "name": "Rare Storm Helmet"
-        },
-        {
-          "id": "storm_rare_chestplate",
-          "kind": "recipe",
-          "name": "Rare Storm Chestplate"
-        },
-        {
-          "id": "storm_rare_leggings",
-          "kind": "recipe",
-          "name": "Rare Storm Leggings"
-        },
-        {
-          "id": "storm_rare_boots",
-          "kind": "recipe",
-          "name": "Rare Storm Boots"
         }
       ]
     },
@@ -1108,26 +1068,6 @@
           "id": "heartwood_axe",
           "kind": "recipe",
           "name": "Heartwood Axe"
-        },
-        {
-          "id": "storm_epic_helmet",
-          "kind": "recipe",
-          "name": "Epic Storm Helmet"
-        },
-        {
-          "id": "storm_epic_chestplate",
-          "kind": "recipe",
-          "name": "Epic Storm Chestplate"
-        },
-        {
-          "id": "storm_epic_leggings",
-          "kind": "recipe",
-          "name": "Epic Storm Leggings"
-        },
-        {
-          "id": "storm_epic_boots",
-          "kind": "recipe",
-          "name": "Epic Storm Boots"
         }
       ]
     },
@@ -1163,26 +1103,6 @@
           "id": "grovewarden",
           "kind": "recipe",
           "name": "Grovewarden"
-        },
-        {
-          "id": "storm_legendary_helmet",
-          "kind": "recipe",
-          "name": "Legendary Storm Helmet"
-        },
-        {
-          "id": "storm_legendary_chestplate",
-          "kind": "recipe",
-          "name": "Legendary Storm Chestplate"
-        },
-        {
-          "id": "storm_legendary_leggings",
-          "kind": "recipe",
-          "name": "Legendary Storm Leggings"
-        },
-        {
-          "id": "storm_legendary_boots",
-          "kind": "recipe",
-          "name": "Legendary Storm Boots"
         }
       ]
     }

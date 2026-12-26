@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 429,
   "id": "gale_epic_boots",
-  "job": "farming",
+  "job": "agility",
   "kind": "armor",
   "name": "Gale Gilded Shoes",
   "protection": 3,
@@ -43,7 +43,7 @@
     "name": "Gale boots"
   },
   "unlock": {
-    "job": "farming",
+    "job": "agility",
     "level": 17,
     "type": "job_level"
   },
