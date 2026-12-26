@@ -1,10 +1,11 @@
 import { blockName, type JobDetail } from "./data";
+import { RARITY_IDS } from "./rarity-ids";
 
 // How each Job gives XP, in plain sentences. What the code does is written in docs/jobs/ (checked against
 // KillXpListener, KillWeapon, CatchXpListener and the movement XP); every number comes from the exported
 // `xpRules` (wiki/data/jobs/<id>.json), never typed here.
 
-const RARITY_ORDER = ["junk", "common", "uncommon", "rare", "epic", "legendary"];
+const RARITY_ORDER = ["junk", ...RARITY_IDS];
 
 const fmt = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
 
