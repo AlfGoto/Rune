@@ -16,7 +16,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockbukkit.mockbukkit.MockBukkit;
 
-/** The Gale line: 20 pieces, Farming unlock, Traits with real numbers, rare materials at Epic and Legendary. */
+/** The Gale line: 20 pieces, Agility unlock, Traits with real numbers, rare materials at Epic and Legendary. */
 class GaleLineTest {
 
     private RunePlugin plugin;
@@ -51,14 +51,17 @@ class GaleLineTest {
     }
 
     @Test
-    void recipesAreUnlockedByFarmingAndUpgradeTheBelowPiece() {
+    void recipesAreUnlockedByAgilityAndUpgradeTheBelowPiece() {
         RecipeBook book = plugin.context().get(RecipeBook.class);
         for (ArmorKind kind : ArmorKind.values()) {
             CraftingRecipe common = book.find(id(Rarity.COMMON, kind)).orElseThrow();
-            assertEquals("farming", common.job().id());
+            assertEquals("agility", common.job().id());
             assertEquals(1, common.level());
             CraftingRecipe rare = book.find(id(Rarity.RARE, kind)).orElseThrow();
+            assertEquals("agility", rare.job().id());
             assertEquals(11, rare.level());
+            assertEquals("agility", book.find(id(Rarity.UNCOMMON, kind)).orElseThrow().job().id());
+            assertEquals(4, book.find(id(Rarity.UNCOMMON, kind)).orElseThrow().level());
             assertEquals(id(Rarity.UNCOMMON, kind), rare.ingredients().get('P').itemId());
         }
     }
@@ -86,6 +89,8 @@ class GaleLineTest {
             assertEquals(id(Rarity.EPIC, kind), legendary.ingredients().get('P').itemId());
             assertEquals("golden_log", legendary.ingredients().get('R').itemId());
             assertEquals("golden_wheat_seeds", legendary.ingredients().get('S').itemId());
+            assertEquals("agility", epic.job().id());
+            assertEquals("agility", legendary.job().id());
             assertEquals(17, epic.level());
             assertEquals(23, legendary.level());
         }

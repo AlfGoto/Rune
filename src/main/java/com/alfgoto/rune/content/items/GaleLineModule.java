@@ -1,6 +1,6 @@
 package com.alfgoto.rune.content.items;
 
-import com.alfgoto.rune.content.jobs.CoreJobsModule;
+import com.alfgoto.rune.content.jobs.AgilityJobModule;
 import com.alfgoto.rune.foundations.attributes.AttributeLayers;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
@@ -11,7 +11,6 @@ import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.items.ArmorKind;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
-import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
@@ -25,7 +24,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 
 /**
- * The Gale armor line (D7, D8): Movement. All 5 Rarities (20 pieces). Unlocked by Farming, recipes use
+ * The Gale armor line (D7, D8): Movement. All 5 Rarities (20 pieces). Unlocked by Agility, recipes use
  * Farming + Woodcutting materials. One Trait per piece
  * (numbers: config {@code traits.gale_<piece>.<rarity>}, docs/armor-lines.md).
  */
@@ -42,7 +41,7 @@ public final class GaleLineModule implements RuneModule {
         return Set.of(
                 ItemsModule.class,
                 CraftingModule.class,
-                CoreJobsModule.class,
+                AgilityJobModule.class,
                 ActiveEffectsModule.class,
                 HeartbeatModule.class);
     }
@@ -50,7 +49,7 @@ public final class GaleLineModule implements RuneModule {
     @Override
     public void enable(RuneContext ctx) {
         FileConfiguration levels = ctx.plugin().getConfig();
-        ArmorLine.named(LINE, ctx.get(JobRegistry.class).registry().get("farming"))
+        ArmorLine.named(LINE, AgilityJobModule.AGILITY)
                 .model((kind, rarity) -> ArmorLine.pieceId(LINE, rarity, kind))
                 .trait(ArmorKind.HELMET, GaleEffects.HELMET_SPEED)
                 .trait(ArmorKind.CHESTPLATE, GaleEffects.CHESTPLATE_FALL)

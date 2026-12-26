@@ -1,6 +1,6 @@
 package com.alfgoto.rune.content.items;
 
-import com.alfgoto.rune.content.jobs.CoreJobsModule;
+import com.alfgoto.rune.content.jobs.CombatJobsModule;
 import com.alfgoto.rune.foundations.module.RuneContext;
 import com.alfgoto.rune.foundations.module.RuneModule;
 import com.alfgoto.rune.gameplay.crafting.ArmorLine;
@@ -10,7 +10,6 @@ import com.alfgoto.rune.gameplay.crafting.RecipeBook;
 import com.alfgoto.rune.gameplay.items.ArmorKind;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
-import com.alfgoto.rune.gameplay.jobs.JobRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.text.Rarity;
@@ -19,7 +18,7 @@ import java.util.Set;
 import org.bukkit.Material;
 
 /**
- * The Storm armor line (D7, D8): the Damage line, unlocked by Woodcutting, all 5 Rarities (20 pieces). The helmet
+ * The Storm armor line (D7, D8): the Damage line, unlocked by Combat, all 5 Rarities (20 pieces). The helmet
  * and boots add lightning on hit ({@link #STRIKE}), the chestplate and leggings add harder hits ({@link #MIGHT});
  * {@link StormListener} does both. Materials mix Mining (copper, diamond, tungsten ingot) and Woodcutting (dark oak
  * log, Golden Log). Numbers: config {@code traits.storm_<piece>.<rarity>} and {@code traits.storm}. Table:
@@ -36,12 +35,12 @@ public final class StormArmorLineModule implements RuneModule {
 
     @Override
     public Set<Class<? extends RuneModule>> dependsOn() {
-        return Set.of(ItemsModule.class, CraftingModule.class, CoreJobsModule.class, ActiveEffectsModule.class);
+        return Set.of(ItemsModule.class, CraftingModule.class, CombatJobsModule.class, ActiveEffectsModule.class);
     }
 
     @Override
     public void enable(RuneContext ctx) {
-        ArmorLine.named(LINE, ctx.get(JobRegistry.class).registry().get("woodcutting"))
+        ArmorLine.named(LINE, CombatJobsModule.COMBAT)
                 .model((kind, rarity) -> ArmorLine.pieceId(LINE, rarity, kind))
                 .trait(ArmorKind.HELMET, STRIKE)
                 .trait(ArmorKind.CHESTPLATE, MIGHT)

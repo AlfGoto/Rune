@@ -6,8 +6,8 @@ Common pieces are **Starter Recipes**. Every higher piece is an **Upgrade** of t
 
 ## Gale (Movement)
 
-- **Unlocked by Farming.** Common = Starter Recipes. Uncommon = Farming Level 4. Rare = Farming Level 11 (same as the hoes of that Rarity).
-- **Built: all 5 Rarities (20 pieces).** Epic = Farming Level 17, Legendary = Farming Level 23 (no Blueprint).
+- **Unlocked by Agility** (moved from Farming, 2026-12-26). Common = Starter Recipes. Uncommon = Agility Level 4. Rare = Agility Level 11.
+- **Built: all 5 Rarities (20 pieces).** Epic = Agility Level 17, Legendary = Agility Level 23 (no Blueprint).
 - Each piece is an Upgrade of the one below: Runes carry over.
 - Materials (Farming + Woodcutting): Common = Wheat, Uncommon = Block of Bamboo, Rare = Cherry Log, Epic = Pale Oak Log, Legendary = Melon.
 - **Rare materials (D9, `ArmorLine.rareMaterials`)**: one cell of the grid each, one item per piece.
@@ -84,7 +84,7 @@ Upgrade grids: helmet `MMM`/`MPM`, chestplate `MPM`/`MMM`/`MMM`, leggings `MMM`/
 - Textures: `art-direction.md` ("Armor lines").
 - Trait value read with `ActiveEffects.total` (one piece gives each effect). Broken pieces give nothing (D44).
 
-## Storm (Damage, unlocked by Woodcutting)
+## Storm (Damage, unlocked by Combat; moved from Woodcutting, 2026-12-26)
 
 **Built: all 5 Rarities (20 pieces).**
 Code: `content.items.StormArmorLineModule` + `StormListener`.
@@ -102,15 +102,15 @@ Effects (melee hits by the wearer only):
 | Leggings | Common to Legendary | Might | +4% / +7% / +11% / +16% / +24% | same |
 | Boots | Common to Legendary | Strike | 3% / 5% / 8% / 11% / 16% | same |
 
-Recipes (Job = Woodcutting):
+Recipes (Job = Combat):
 
 | Rarity | Unlock | Materials (Mining + Woodcutting) | Made from |
 |---|---|---|---|
-| Common | Starter Recipe (Woodcutting 1) | Copper ingot (Mining) | the materials only |
-| Uncommon | Woodcutting 4 (like the Copper Axe) | Dark oak log (Woodcutting) | the Common piece |
-| Rare | Woodcutting 11 (like the Breeze Axe) | Diamond (Mining) | the Uncommon piece |
-| Epic | Woodcutting 18 | **Tungsten ingot** (Mining, rare) | the Rare piece |
-| Legendary | Woodcutting 25 (no Blueprint) | **Golden Log** (Woodcutting, rare) | the Epic piece |
+| Common | Starter Recipe (Combat 1) | Copper ingot (Mining) | the materials only |
+| Uncommon | Combat 4 | Dark oak log (Woodcutting) | the Common piece |
+| Rare | Combat 11 | Diamond (Mining) | the Uncommon piece |
+| Epic | Combat 18 | **Tungsten ingot** (Mining, rare) | the Rare piece |
+| Legendary | Combat 25 (no Blueprint) | **Golden Log** (Woodcutting, rare) | the Epic piece |
 
 Epic and Legendary use the rare materials (D9): same Upgrade grid as the Rare recipe (8 / 5 / 7 / 4 cells of material for chestplate / helmet / leggings / boots). A Legendary chestplate needs 8 Golden Logs (about 1/1000 per tree): it is **broken on purpose** at the top (D7).
 
