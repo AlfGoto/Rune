@@ -7,7 +7,7 @@ Common pieces are **Starter Recipes**. Every higher piece is an **Upgrade** of t
 ## Gale (Movement)
 
 - **Unlocked by Agility**. Common = Starter Recipes. Uncommon = Agility Level 4. Rare = Agility Level 11.
-- **Built: all 5 Rarities (20 pieces).** Epic = Agility Level 17, Legendary = Agility Level 23 (no Blueprint).
+- **All 5 Rarities (20 pieces).** Epic = Agility Level 17, Legendary = Agility Level 23 (no Blueprint).
 - Each piece is an Upgrade of the one below: Runes carry over.
 - Materials (Farming + Woodcutting): Common = Wheat, Uncommon = Block of Bamboo, Rare = Cherry Log, Epic = Pale Oak Log, Legendary = Melon.
 - **Rare materials (D9, `ArmorLine.rareMaterials`)**: one cell of the grid each, one item per piece.
@@ -29,7 +29,7 @@ Ids: `gale_<rarity>_<piece>` (e.g. `gale_rare_boots`). Epic names: "Gale Gilded 
 
 ## Bulwark (Tank, unlocked by Mining)
 
-**Built: all 5 Rarities (20 pieces).**
+**All 5 Rarities (20 pieces).**
 Materials: Mining + Excavation. Worn look and icons: `docs/art-direction.md`.
 
 | Piece | Trait (effect) | Common | Uncommon | Rare | Epic | Legendary |
@@ -86,7 +86,7 @@ Upgrade grids: helmet `MMM`/`MPM`, chestplate `MPM`/`MMM`/`MMM`, leggings `MMM`/
 
 ## Storm (Damage, unlocked by Combat)
 
-**Built: all 5 Rarities (20 pieces).**
+**All 5 Rarities (20 pieces).**
 Code: `content.items.StormArmorLineModule` + `StormListener`.
 
 Effects (melee hits by the wearer only):
