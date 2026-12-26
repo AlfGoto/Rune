@@ -69,9 +69,9 @@ function fishingLines(job: JobDetail): string[] {
     "Every catch in a Fishing Spot gives XP. A catch anywhere else gives none. Creative gives none.",
     "The better the Rarity of the catch, the more XP. A vanilla item counts as Common. Junk gives a little.",
   ];
-  if (xp) {
+  if (xp && Object.keys(xp).length > 0) {
     const list = RARITY_ORDER.filter((k) => xp[k] != null).map((k) => `${blockName(k)} ${fmt(xp[k])}`);
-    lines.push(`XP per catch: ${list.join(", ")}.`);
+    if (list.length > 0) lines.push(`XP per catch: ${list.join(", ")}.`);
   }
   return lines;
 }
