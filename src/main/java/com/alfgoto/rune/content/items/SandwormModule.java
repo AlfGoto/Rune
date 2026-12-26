@@ -14,11 +14,10 @@ import com.alfgoto.rune.gameplay.items.RuneItem;
 import com.alfgoto.rune.gameplay.items.ToolKind;
 import com.alfgoto.rune.gameplay.items.ToolSpec;
 import com.alfgoto.rune.gameplay.items.TraitBinding;
-import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.runes.Activations;
 import com.alfgoto.rune.gameplay.runes.HeldTraits;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
-import com.alfgoto.rune.gameplay.runes.Echoes;
 import com.alfgoto.rune.gameplay.runes.EchoesModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
@@ -68,16 +67,14 @@ public final class SandwormModule implements RuneModule {
         SandwormListener sandworm = new SandwormListener(
                 items,
                 ctx.get(ActiveEffects.class),
-                ctx.get(CooldownService.class),
                 ctx.get(BlockBreaker.class),
                 ctx.get(DropPipeline.class),
                 ctx.get(BrokenToolListener.class)::isBroken,
                 length,
                 cooldown,
                 riftLength,
-                riftCooldown,
-                ctx.get(Echoes.class));
-        ctx.listen(sandworm);
+                riftCooldown);
+        ctx.get(Activations.class).addClickSource(sandworm);
         ctx.get(Triggers.class).addClickUse(sandworm::hasTunnel);
     }
 }

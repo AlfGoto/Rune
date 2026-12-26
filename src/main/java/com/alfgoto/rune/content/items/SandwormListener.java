@@ -7,8 +7,9 @@ import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
-import com.alfgoto.rune.gameplay.runes.CooldownService;
-import com.alfgoto.rune.gameplay.runes.Echoes;
+import com.alfgoto.rune.gameplay.runes.Activation;
+import com.alfgoto.rune.gameplay.runes.Activations;
+import com.alfgoto.rune.gameplay.runes.RelicUse;
 import com.alfgoto.rune.gameplay.veins.BlockBreaker;
 import com.alfgoto.rune.gameplay.veins.TunnelScan;
 import java.util.ArrayList;
@@ -19,8 +20,6 @@ import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.entity.Player;
-import org.bukkit.event.EventHandler;
-import org.bukkit.event.Listener;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
@@ -31,7 +30,7 @@ import org.bukkit.util.Vector;
  * and their drops go straight to the inventory. Cooldown per player, in memory. Sneaking = plain tool (the click
  * never reaches this listener).
  */
-final class SandwormListener implements Listener {
+final class SandwormListener implements Activations.ClickSource {
 
     /** The Trait flag: on/off. */
     static final String EFFECT_ID = "sandworm";
@@ -48,37 +47,31 @@ final class SandwormListener implements Listener {
     private final double cooldownSeconds;
     private final int riftLength;
     private final double riftCooldownSeconds;
-    private final CooldownService cooldowns;
     private final DropPipeline pipeline;
-    private final Echoes echoes;
 
     SandwormListener(
             ItemRegistry items,
             ActiveEffects effects,
-            CooldownService cooldowns,
             BlockBreaker multiBreak,
             DropPipeline pipeline,
             Predicate<ItemStack> isBroken,
             int length,
             double cooldownSeconds,
             int riftLength,
-            double riftCooldownSeconds,
-            Echoes echoes) {
-        this.echoes = echoes;
+            double riftCooldownSeconds) {
         this.items = items;
         this.effects = effects;
         this.multiBreak = multiBreak;
         this.pipeline = pipeline;
         this.isBroken = isBroken;
         this.length = length;
-        this.cooldowns = cooldowns;
         this.cooldownSeconds = cooldownSeconds;
         this.riftLength = riftLength;
         this.riftCooldownSeconds = riftCooldownSeconds;
     }
 
     /** Whether the tool is a Rift: its tunnel is 5x5 and longer. */
-    private boolean isRift(Player player, ItemStack tool) {
+    private boolean isRift(Player player) {
         return Stacking.total(RIFT_ID, effects.tool(player)) > 0;
     }
 
@@ -86,30 +79,28 @@ final class SandwormListener implements Listener {
     boolean hasTunnel(Player player, ItemStack tool) {
         return items.of(tool).isPresent()
                 && !isBroken.test(tool)
-                && (Stacking.total(EFFECT_ID, effects.tool(player)) > 0 || isRift(player, tool));
+                && (Stacking.total(EFFECT_ID, effects.tool(player)) > 0 || isRift(player));
     }
 
-    @EventHandler
-    public void onClick(RuneClickEvent event) {
+    @Override
+    public List<Activation> uses(RuneClickEvent event) {
         ItemStack tool = event.item();
         Player player = event.player();
         if (event.click() != ClickType.RIGHT || !hasTunnel(player, tool)) {
-            return;
+            return List.of();
         }
-        if (cooldowns.blocked(player, COOLDOWN_KEY, tool)) {
-            return;
-        }
-        boolean rift = isRift(player, tool);
-        if (!dig(player, rift)) {
-            return; // nothing to dig: no cooldown
-        }
-        // Recharge applies here too (it was missing: D5).
-        cooldowns.start(player, COOLDOWN_KEY, rift ? riftCooldownSeconds : cooldownSeconds);
-        echoes.fired(player, () -> hasTunnel(player, player.getInventory().getItemInMainHand())
-                && dig(player, isRift(player, tool)));
+        boolean rift = isRift(player);
+        // Nothing to dig: dig() is false, so no cooldown (Activations only pays for a use that fired).
+        return List.of(RelicUse.of(
+                items,
+                tool,
+                COOLDOWN_KEY,
+                rift ? riftCooldownSeconds : cooldownSeconds,
+                () -> dig(player, rift),
+                () -> hasTunnel(player, tool) && dig(player, isRift(player))));
     }
 
-    /** The tunnel (free: the cooldown is started by the click). False when there is nothing to dig. */
+    /** The tunnel (free: the cooldown is started by Activations). False when there is nothing to dig. */
     private boolean dig(Player player, boolean rift) {
         List<Block> tunnel = tunnel(player, rift ? riftLength : length, rift ? 2 : 1);
         if (tunnel.isEmpty()) {
