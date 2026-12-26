@@ -149,9 +149,10 @@ export default function RuneCachesPage() {
             The <RarityName id={cursed.id} /> Cache is apart from the five above. It never drops from a Job Action or a
             Level milestone, and it has no odds: it always gives one Cursed Rune at Rank 1, and nothing else. There are{" "}
             {cursedRunes.length} Cursed Runes. See{" "}
-            <Link href="/runes?rarity=cursed" className="text-link hover:underline">
-              the Cursed Runes
+            <Link href="/cursed-runes" className="text-link hover:underline">
+              the Cursed Runes page
             </Link>
+            , with where to find Cursed Caches
             .
           </p>
         </div>

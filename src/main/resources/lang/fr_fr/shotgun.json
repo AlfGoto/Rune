@@ -1,4 +1,6 @@
 {
   "rune.item.shotgun": "Fusil à pompe",
-  "rune.item.shotgun.desc": "+{beams} rayons en cône de {cone}°, -{range}% de portée"
+  "rune.item.shotgun.desc": "+{beams} rayons en cône de {cone}°, -{range}% de portée",
+  "rune.item.shotgun.power": "+{beams} rayons en cône de {cone}°",
+  "rune.item.shotgun.price": "-{range}% de portée"
 }

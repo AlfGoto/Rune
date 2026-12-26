@@ -12,18 +12,24 @@
     {
       "capacityCost": 2,
       "description": "20% of kills rise 10 s, max 2. -10% damage each",
+      "power": "20% of kills rise 10 s, max 2",
+      "price": "-10% damage for each one up",
       "rank": 1,
       "value": 1
     },
     {
       "capacityCost": 2,
       "description": "30% of kills rise 15 s, max 4. -10% damage each",
+      "power": "30% of kills rise 15 s, max 4",
+      "price": "-10% damage for each one up",
       "rank": 2,
       "value": 2
     },
     {
       "capacityCost": 2,
       "description": "40% of kills rise 20 s, max 6. -10% damage each",
+      "power": "40% of kills rise 20 s, max 6",
+      "price": "-10% damage for each one up",
       "rank": 3,
       "value": 3
     }

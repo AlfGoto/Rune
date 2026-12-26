@@ -16,18 +16,24 @@
     {
       "capacityCost": 2,
       "description": "Still: +50% speed. Walking: -25%",
+      "power": "Still: +50% speed",
+      "price": "Walking: -25% speed",
       "rank": 1,
       "value": 50
     },
     {
       "capacityCost": 2,
       "description": "Still: +100% speed. Walking: -50%",
+      "power": "Still: +100% speed",
+      "price": "Walking: -50% speed",
       "rank": 2,
       "value": 100
     },
     {
       "capacityCost": 2,
       "description": "Still: +150% speed. Walking: -75%",
+      "power": "Still: +150% speed",
+      "price": "Walking: -75% speed",
       "rank": 3,
       "value": 150
     }
