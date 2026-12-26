@@ -64,7 +64,7 @@ Pieces, Rarities (except Dash: "could be Common") and most buttons are small dec
 
 - **Dash, one Rune for three modes:** on foot, double-tap forward, back, left or right to dash in that direction (Alfred); while gliding, a boost like a firework rocket, faster and faster with the Rank (Alfred); in a boat, a turbo, faster with the Rank too.
 - Small decisions: no dash while sneaking. Double-tapping forward also starts a vanilla sprint, so that sprint starts with a dash; the sprint key alone never dashes.
-- **The Dash cooldown never goes below 4 s** (Alfred), whatever the source (Recharge Rune included). After Rank 5 only the distance grows.
+- **The Dash cooldown never goes below 4 s** (Alfred), whatever the source (Recharge Rune included). One exception: Blood Price removes it (`docs/cursed-runes.md`). After Rank 5 only the distance grows.
 - **Several Dash sources make one longer Dash, never a second Dash:** the distances (and boost speeds) add up and the shortest cooldown counts.
 - **Dash on foot**, small decisions (#960; gliding: `agility/dash-gliding.md`):
   - A double tap = two presses of the same key within 300 ms (config `input.double-tap-ms`), with no other direction pressed in between. So double-tapping two keys together (forward + left) never dashes.

@@ -55,7 +55,7 @@ No Job Level is needed.
 |---|---|---|---|
 | **Glass** (Verre) | player | damage +50 / +100 / +150% | max health -25 / -50 / -75% |
 | **Rooted** (Enraciné) | weapons, tools | standing still: Attack Speed or mining speed +50 / +100 / +150% | moving: -25 / -50 / -75% |
-| **Blood Price** (Prix du sang) | player | Active Runes have no cooldown (1 Rank) | 3 hearts per use |
+| **Blood Price** (Prix du sang) | player | active effects have no cooldown (1 Rank) | 3 hearts per use |
 | **Vampire** (Vampire) | weapons | hits heal 5 / 10 / 15 / 20% of the damage | daylight burns: 1 / 2 / 3 / 4 damage per second |
 | **Greed** (Avidité) | tools, weapons, fishing rods | drops x2 / x3 / x4 | wears out 5 / 10 / 15 times faster |
 | **Feral Allay** (Allay sauvage) | player, armor | Allay x2 / x3 / x4 faster, and it bites mobs | sometimes it bites you: 1 / 2 / 3 hearts |
@@ -77,8 +77,9 @@ No Job Level is needed.
 - Look: roots around the feet while it is on.
 
 ### Blood Price
-- For the Active Runes of tools and weapons, the ones Echo works on. Not Dash and the other movement Runes.
-- **One click = 3 hearts**, even when several Runes fire. Echo's second fire is free.
+- For **every active effect that has a cooldown**: Active Runes of tools and weapons, **Dash** (its 4 s minimum goes away too) and **every Relic** (Alfred, 2026-12-26).
+- **No cooldown = no hearts:** Charged Jump, Ground Slam and Take-off stay free (Alfred).
+- **One click = 3 hearts**, even when several Runes and a Relic fire. Echo's second fire is free.
 - Armor does not help. It never kills you: with 3 hearts or less, nothing fires.
 - At least 0.5 s between two clicks. A click that does nothing costs nothing.
 
