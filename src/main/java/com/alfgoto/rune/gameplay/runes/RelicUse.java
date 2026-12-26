@@ -24,7 +24,7 @@ public final class RelicUse {
             BooleanSupplier again) {
         Component name = items.of(tool)
                 .<Component>map(item -> Component.translatable(item.translationKey(), item.fallbackName()))
-                .orElseGet(() -> Component.text(cooldownKey));
+                .orElseThrow(() -> new IllegalArgumentException("Not a Rune item: " + cooldownKey));
         return Activation.of(cooldownKey, name, cooldownSeconds, run).withAgain(again);
     }
 }
