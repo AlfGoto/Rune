@@ -22,6 +22,8 @@ final class ToolComponents {
     private ToolComponents() {}
 
     static void apply(ItemStack stack, ToolStats stats) {
+        // A Rune Tool never stacks, whatever its base item (a wand is a blaze rod, which stacks to 64).
+        stack.setData(DataComponentTypes.MAX_STACK_SIZE, 1);
         if (stats.kind().isBowLike() || stats.kind() == ToolKind.FISHING_ROD) {
             // A bow shoots and a rod casts, they do not mine: only the durability. A bow's damage goes on the arrow.
             stack.setData(DataComponentTypes.MAX_DAMAGE, stats.durability());
