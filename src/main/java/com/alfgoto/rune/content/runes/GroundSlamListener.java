@@ -148,7 +148,7 @@ final class GroundSlamListener implements Listener {
                         0,
                         () -> strike(player, start, at, radius, damage))
                 .withAgain(() -> strike(player, start, player.getLocation(), radius, damage));
-        activations.use(player, new Activations.Input(Activations.Input.Kind.LANDING, null), List.of(use));
+        activations.use(player, use);
     }
 
     private static boolean strike(Player player, Location start, Location at, double radius, double damage) {

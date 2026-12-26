@@ -13,7 +13,7 @@ import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.effects.Stacking;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
-import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.runes.Activations;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
@@ -141,7 +141,7 @@ public final class FlyingSwordModule implements RuneModule {
     private double parkGap;
     private double partSize;
     private int holdTicks;
-    private @Nullable CooldownService cooldowns;
+    private @Nullable Activations activations;
     private @Nullable WeaponCopies copies;
     private double recharge;
     private double lift;
@@ -255,7 +255,7 @@ public final class FlyingSwordModule implements RuneModule {
     }
 
     private Effect<RuneClickEvent> effect(RuneContext ctx) {
-        this.cooldowns = ctx.get(CooldownService.class);
+        this.activations = ctx.get(Activations.class);
         this.copies = ctx.get(WeaponCopies.class);
         return Effect.builder(ID, EffectTriggers.CLICK).does(click -> {
             Player player = click.player();
@@ -443,8 +443,8 @@ public final class FlyingSwordModule implements RuneModule {
         player.setAllowFlight(flight.hadAllowFlight);
         player.setFallDistance(0);
         noFall.add(player.getUniqueId());
-        if (cooldowns != null) {
-            cooldowns.start(player, ID, recharge);
+        if (activations != null) {
+            activations.ended(player, ID, recharge);
         }
         EffectUsedEvent.fire(player, ID, player.getLocation(), List.of(), 0);
     }
@@ -459,8 +459,8 @@ public final class FlyingSwordModule implements RuneModule {
             return false;
         }
         noFall.add(player.getUniqueId());
-        if (cooldowns != null) {
-            cooldowns.start(player, ID, recharge);
+        if (activations != null) {
+            activations.ended(player, ID, recharge);
         }
         EffectUsedEvent.fire(player, ID + "_hum", player.getLocation(), List.of(), 0);
         return true;

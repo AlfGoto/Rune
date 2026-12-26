@@ -83,32 +83,6 @@ class CooldownServiceTest {
     }
 
     @Test
-    void startAfterCountsTheCooldownFromTheEndOfTheEffect() {
-        // A 10 s effect, then a 30 s cooldown: ready 40 s after the click, 30 s after the effect ends.
-        assertEquals(30, service.startAfter(player, "worm_form", 10, 30), 1e-9);
-        assertEquals(40, service.remaining(player.getUniqueId(), "worm_form"), 1e-9);
-        now.addAndGet(10_000);
-        assertEquals(30, service.remaining(player.getUniqueId(), "worm_form"), 1e-9);
-        now.addAndGet(30_000);
-        assertEquals(0, service.remaining(player.getUniqueId(), "worm_form"), 1e-9);
-    }
-
-    @Test
-    void startAfterReducesOnlyTheCooldownPart() {
-        loadout.install(held, recharge, 5); // 40 %
-        assertEquals(18, service.startAfter(player, "worm_form", 10, 30), 1e-9);
-        assertEquals(28, service.remaining(player.getUniqueId(), "worm_form"), 1e-9);
-    }
-
-    @Test
-    void startAfterIsReplacedWhenTheEffectEndsEarly() {
-        service.startAfter(player, "worm_form", 10, 30);
-        now.addAndGet(3_000); // the effect ends after 3 s (death, quit)
-        service.start(player, "worm_form", 30);
-        assertEquals(30, service.remaining(player.getUniqueId(), "worm_form"), 1e-9);
-    }
-
-    @Test
     void keysAndPlayersAreIndependent() {
         service.start(player, "a", 10);
         assertEquals(0, service.remaining(player.getUniqueId(), "b"), 1e-9);

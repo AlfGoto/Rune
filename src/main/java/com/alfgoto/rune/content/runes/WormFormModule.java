@@ -14,12 +14,15 @@ import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.EffectsModule;
 import com.alfgoto.rune.gameplay.effects.RankValues;
 import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsChangedEvent;
-import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.runes.Activation;
+import com.alfgoto.rune.gameplay.runes.Activations;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
+import com.alfgoto.rune.gameplay.runes.RelicUse;
 import com.alfgoto.rune.gameplay.runes.RuneSpec;
 import com.alfgoto.rune.gameplay.runes.RunesModule;
 import com.alfgoto.rune.gameplay.runes.ToolHider;
@@ -34,6 +37,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.BooleanSupplier;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -68,7 +72,7 @@ import org.jspecify.annotations.Nullable;
  * Worm Form / Forme de ver (docs/jobs/excavation.md, D24): Epic Active shovel Rune. The click makes the player
  * smaller, faster and able to step up blocks (three {@link AttributeLayers} layers, so Growth, Shrink and Swiftness
  * keep working) for {@code value} seconds. The toggle Rank has no duration: a click turns it off. The cooldown
- * counts from the end of the effect ({@link CooldownService#startAfter}), so the Rune's own cooldown is 0.
+ * counts from the end of the effect ({@link Activations#ended}), so the Rune's own cooldown is 0.
  * Numbers: config {@code runes.worm_form}. D25: the player is invisible with no tool or armor shown, and a worm of
  * brown {@link BlockDisplay} segments (not saved, seen by everyone) follows the path of the player, with dirt
  * particles (effect {@code worm_form_trail}) on its body. It cannot attack or mine, and movement hunger is
@@ -81,7 +85,7 @@ public final class WormFormModule implements RuneModule {
 
     /**
      * The Trait effect id of the God Emperor of Sand Relic: Worm Form at the toggle Rank, built in. Its value is the
-     * Rank. The Relic has no installed Rune, so this module reads the click itself ({@link RelicClick}).
+     * Rank. The Relic has no installed Rune, so this module is an {@code Activations} click source ({@code relicUses}).
      */
     public static final String RELIC_ID = "worm_form_relic";
 
@@ -100,7 +104,7 @@ public final class WormFormModule implements RuneModule {
     private final Map<UUID, Active> active = new HashMap<>();
     private @Nullable ToolHider hider;
     private @Nullable AttributeLayers layers;
-    private @Nullable CooldownService cooldowns;
+    private @Nullable Activations activations;
     private @Nullable Numbers numbers;
     private @Nullable ActiveEffects activeEffects;
     private @Nullable RuneContext context;
@@ -164,7 +168,7 @@ public final class WormFormModule implements RuneModule {
             hider.activeWhen(ID, player -> active.containsKey(player.getUniqueId()));
             ctx.listen(new Ender());
             this.context = ctx;
-            ctx.listen(new RelicClick());
+            ctx.get(Activations.class).addClickSource(this::relicUses);
             // A right-click on a block must not path or till it when the Relic toggles Worm Form.
             ctx.get(Triggers.class).addClickUse((player, tool) -> holdsRelic(player));
             // The Relic has no Rune for the ToolHider to find: it hides the held Relic with its own rule.
@@ -181,7 +185,7 @@ public final class WormFormModule implements RuneModule {
 
     @Override
     public void disable() {
-        if (layers != null && cooldowns != null && numbers != null) {
+        if (layers != null && activations != null && numbers != null) {
             List.copyOf(active.keySet()).forEach(id -> {
                 Player player = Bukkit.getPlayer(id);
                 if (player != null) {
@@ -196,18 +200,18 @@ public final class WormFormModule implements RuneModule {
             int segments, int updateInterval, double exhaustionMultiplier, int invisibilityTicks) {}
 
     private Effect<RuneClickEvent> effect(RuneContext ctx, Numbers numbers) {
-        this.cooldowns = ctx.get(CooldownService.class);
+        this.activations = ctx.get(Activations.class);
         this.layers = new AttributeLayers(ctx.plugin());
         this.numbers = numbers;
         this.activeEffects = ctx.get(ActiveEffects.class);
         return Effect.builder(ID, EffectTriggers.CLICK).does(context -> {
             Player player = context.player();
             if (holdsRelic(player)) {
-                return; // the Relic's own click (RelicClick) handles it: never toggle twice
+                return; // the Relic's own click (relicUses) handles it: never toggle twice
             }
             boolean toggle = context.rank() >= numbers.toggleRank();
             if (active.containsKey(player.getUniqueId())) {
-                // Only the toggle Rank can be clicked while it runs (a timed one is blocked by its cooldown).
+                // Only the toggle Rank can be clicked while it runs (a click on a timed one does nothing while it runs).
                 if (toggle) {
                     end(player);
                 }
@@ -222,25 +226,26 @@ public final class WormFormModule implements RuneModule {
         return activeEffects != null && Stacking.total(RELIC_ID, activeEffects.tool(player)) > 0;
     }
 
-    /** The God Emperor of Sand: a right-click toggles Worm Form (the toggle Rank, no duration). */
-    private final class RelicClick implements Listener {
-        @EventHandler
-        public void onClick(RuneClickEvent event) {
-            Player player = event.player();
-            if (event.click() != ClickType.RIGHT || numbers == null || context == null
-                    || cooldowns == null || !holdsRelic(player)) {
-                return;
-            }
+    /** The God Emperor of Sand: a right-click toggles Worm Form (the toggle Rank, no duration). No echo. */
+    private List<Activation> relicUses(RuneClickEvent event) {
+        Player player = event.player();
+        if (event.click() != ClickType.RIGHT || numbers == null || context == null || !holdsRelic(player)) {
+            return List.of();
+        }
+        BooleanSupplier toggle = () -> {
             if (active.containsKey(player.getUniqueId())) {
                 end(player);
-            } else if (!cooldowns.blocked(player, ID, event.item())) {
+            } else {
                 start(context, player, 0);
             }
-        }
+            return true;
+        };
+        return List.of(RelicUse.of(context.get(ItemRegistry.class), event.item(), ID, 0, toggle, () -> false)
+                .withStillRunning(() -> active.containsKey(player.getUniqueId())));
     }
 
     private void start(RuneContext ctx, Player player, double seconds) {
-        if (layers == null || cooldowns == null || numbers == null) {
+        if (layers == null || numbers == null) {
             return;
         }
         layers.set(player, Attribute.SCALE, ID, numbers.scale(), AttributeModifier.Operation.MULTIPLY_SCALAR_1);
@@ -250,8 +255,6 @@ public final class WormFormModule implements RuneModule {
                 player, Attribute.STEP_HEIGHT, ID, numbers.stepHeight(), AttributeModifier.Operation.ADD_NUMBER);
         BukkitTask task = null;
         if (seconds > 0) {
-            // Blocked during the effect, then the recharge: ready `recharge` seconds after the effect ends.
-            cooldowns.startAfter(player, ID, seconds, numbers.recharge());
             task = Bukkit.getScheduler()
                     .runTaskLater(ctx.plugin(), () -> end(player), Math.round(seconds * 20));
         }
@@ -313,7 +316,7 @@ public final class WormFormModule implements RuneModule {
     /** Puts size, speed and step height back, and starts the recharge from now (the real end). */
     private void end(Player player) {
         Active running = active.remove(player.getUniqueId());
-        if (running == null || layers == null || cooldowns == null || numbers == null) {
+        if (running == null || layers == null || activations == null || numbers == null) {
             return;
         }
         if (running.task() != null) {
@@ -329,7 +332,7 @@ public final class WormFormModule implements RuneModule {
         layers.clear(player, Attribute.SCALE, ID);
         layers.clear(player, Attribute.MOVEMENT_SPEED, ID);
         layers.clear(player, Attribute.STEP_HEIGHT, ID);
-        cooldowns.start(player, ID, numbers.recharge());
+        activations.ended(player, ID, numbers.recharge());
         EffectUsedEvent.fire(player, ID, player.getLocation(), List.of(), 0);
     }
 

@@ -164,11 +164,10 @@ public final class DashRune implements Listener {
         // The echo dashes the same way, from the look of that moment, if the player is still on foot.
         activations.use(
                 player,
-                new Activations.Input(Activations.Input.Kind.DOUBLE_TAP, null),
-                List.of(settings.use(
+                settings.use(
                         sources,
                         () -> dash(player, event.direction(), distance),
-                        () -> onFoot(player) && dash(player, event.direction(), distance))));
+                        () -> onFoot(player) && dash(player, event.direction(), distance)));
     }
 
     /** The Dash itself, with no cooldown: the first use and its echo. */
