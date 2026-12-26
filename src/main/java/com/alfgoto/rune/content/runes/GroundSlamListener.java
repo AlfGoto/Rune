@@ -2,7 +2,8 @@ package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.impact.Impact;
-import com.alfgoto.rune.gameplay.runes.Echoes;
+import com.alfgoto.rune.gameplay.runes.Activation;
+import com.alfgoto.rune.gameplay.runes.Activations;
 import com.alfgoto.rune.gameplay.zap.ZapTargets;
 import java.util.HashMap;
 import java.util.List;
@@ -10,6 +11,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.function.Predicate;
 import java.util.function.ToDoubleFunction;
+import net.kyori.adventure.text.Component;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -61,7 +63,7 @@ final class GroundSlamListener implements Listener {
     private final GroundSlamRules rules;
     private final double speed;
     private final Predicate<Player> onWall;
-    private final Echoes echoes;
+    private final Activations activations;
     private final Map<UUID, Slam> slams = new HashMap<>();
 
     /**
@@ -74,8 +76,8 @@ final class GroundSlamListener implements Listener {
             GroundSlamRules rules,
             double speed,
             Predicate<Player> onWall,
-            Echoes echoes) {
-        this.echoes = echoes;
+            Activations activations) {
+        this.activations = activations;
         this.damagePerBlock = damagePerBlock;
         this.rules = rules;
         this.speed = speed;
@@ -139,9 +141,14 @@ final class GroundSlamListener implements Listener {
         }
         double radius = rules.radius(perBlock);
         double damage = GroundSlamRules.damage(perBlock, start.getY(), at.getY());
-        strike(player, start, at, radius, damage);
-        // The echo is a second impact where the player stands then, as strong as the first.
-        echoes.fired(player, () -> strike(player, start, player.getLocation(), radius, damage));
+        // No cooldown. The echo is a second impact where the player stands then, as strong as the first.
+        Activation use = Activation.of(
+                        ID,
+                        Component.translatable("rune.item.ground_slam", "Ground Slam"),
+                        0,
+                        () -> strike(player, start, at, radius, damage))
+                .withAgain(() -> strike(player, start, player.getLocation(), radius, damage));
+        activations.use(player, use);
     }
 
     private static boolean strike(Player player, Location start, Location at, double radius, double damage) {

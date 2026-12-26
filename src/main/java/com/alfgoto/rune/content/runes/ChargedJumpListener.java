@@ -2,12 +2,14 @@ package com.alfgoto.rune.content.runes;
 
 import com.alfgoto.rune.foundations.input.JumpPressEvent;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
-import com.alfgoto.rune.gameplay.runes.Echoes;
+import com.alfgoto.rune.gameplay.runes.Activation;
+import com.alfgoto.rune.gameplay.runes.Activations;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.ToDoubleFunction;
+import net.kyori.adventure.text.Component;
 import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -59,13 +61,13 @@ final class ChargedJumpListener implements Listener {
 
     private final ToDoubleFunction<Player> blocksPerStep;
     private final ChargedJumpRules rules;
-    private final Echoes echoes;
+    private final Activations activations;
     private final Map<UUID, Integer> charges = new HashMap<>();
     private final Map<UUID, Climb> climbs = new HashMap<>();
 
     /** @param blocksPerStep the stacked Charged Jump value of a player (0 without the Rune) */
-    ChargedJumpListener(ToDoubleFunction<Player> blocksPerStep, ChargedJumpRules rules, Echoes echoes) {
-        this.echoes = echoes;
+    ChargedJumpListener(ToDoubleFunction<Player> blocksPerStep, ChargedJumpRules rules, Activations activations) {
+        this.activations = activations;
         this.blocksPerStep = blocksPerStep;
         this.rules = rules;
     }
@@ -105,12 +107,15 @@ final class ChargedJumpListener implements Listener {
             return;
         }
         double height = ChargedJumpRules.apex(jumpSpeed(player)) + bonus;
-        launch(player, height, bonus);
-        // The echo is the same launch, once the climb is over, if the player is still free to climb.
-        echoes.fired(
-                player,
-                () -> climbs.containsKey(player.getUniqueId()),
-                () -> canClimb(player) && launch(player, height, bonus));
+        // No cooldown. The echo is the same launch, once the climb is over, if the player is still free to climb.
+        Activation use = Activation.of(
+                        ID,
+                        Component.translatable("rune.item.charged_jump", "Charged Jump"),
+                        0,
+                        () -> launch(player, height, bonus))
+                .withAgain(() -> canClimb(player) && launch(player, height, bonus))
+                .withStillRunning(() -> climbs.containsKey(player.getUniqueId()));
+        activations.use(player, use);
     }
 
     /** The launch itself: the first use and its echo. */

@@ -5,17 +5,18 @@ import com.alfgoto.rune.foundations.input.Direction;
 import com.alfgoto.rune.foundations.input.DoubleTapEvent;
 import com.alfgoto.rune.gameplay.effects.EffectUsedEvent;
 import com.alfgoto.rune.gameplay.effects.Stacking;
+import com.alfgoto.rune.gameplay.runes.Activation;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
-import com.alfgoto.rune.gameplay.runes.CooldownService;
-import com.alfgoto.rune.gameplay.runes.Echoes;
+import com.alfgoto.rune.gameplay.runes.Activations;
 import java.util.List;
 import java.util.OptionalDouble;
+import java.util.function.BooleanSupplier;
+import net.kyori.adventure.text.Component;
 import org.bukkit.GameMode;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.inventory.ItemStack;
 import org.bukkit.util.Vector;
 
 /**
@@ -29,9 +30,8 @@ import org.bukkit.util.Vector;
 public final class DashRune implements Listener {
 
     private final ActiveEffects effects;
-    private final CooldownService cooldowns;
     private final Settings settings;
-    private final Echoes echoes;
+    private final Activations activations;
 
     /**
      * @param base distance (blocks) at Rank 1
@@ -119,6 +119,21 @@ public final class DashRune implements Listener {
                     .sum();
         }
 
+        /**
+         * The one Dash use of every mode (foot, gliding, boat, mount): the key {@code dash}, the shortest cooldown of
+         * the sources, never below the floor (Recharge included), and no "used" message.
+         */
+        public Activation use(List<Stacking.Source> sources, BooleanSupplier run, BooleanSupplier again) {
+            return Activation.of(
+                            PlayerRuneIds.DASH,
+                            Component.translatable("rune.item.dash", "Dash"),
+                            shortestCooldown(sources),
+                            run)
+                    .withAgain(again)
+                    .withFloor(minCooldown)
+                    .asQuiet();
+        }
+
         private static boolean isDash(Stacking.Source source) {
             return source.effectId().equals(PlayerRuneIds.DASH) && source.value() > 0;
         }
@@ -129,11 +144,10 @@ public final class DashRune implements Listener {
         }
     }
 
-    public DashRune(ActiveEffects effects, CooldownService cooldowns, Settings settings, Echoes echoes) {
+    public DashRune(ActiveEffects effects, Settings settings, Activations activations) {
         this.effects = effects;
-        this.cooldowns = cooldowns;
         this.settings = settings;
-        this.echoes = echoes;
+        this.activations = activations;
     }
 
     @EventHandler
@@ -144,13 +158,16 @@ public final class DashRune implements Listener {
         }
         List<Stacking.Source> sources = effects.sources(player);
         double distance = Stacking.total(PlayerRuneIds.DASH, sources);
-        if (distance <= 0 || cooldowns.blocked(player, PlayerRuneIds.DASH, ItemStack.empty())) {
+        if (distance <= 0) {
             return;
         }
-        cooldowns.start(player, PlayerRuneIds.DASH, settings.shortestCooldown(sources), settings.minCooldown());
-        dash(player, event.direction(), distance);
         // The echo dashes the same way, from the look of that moment, if the player is still on foot.
-        echoes.fired(player, () -> onFoot(player) && dash(player, event.direction(), distance));
+        activations.use(
+                player,
+                settings.use(
+                        sources,
+                        () -> dash(player, event.direction(), distance),
+                        () -> onFoot(player) && dash(player, event.direction(), distance)));
     }
 
     /** The Dash itself, with no cooldown: the first use and its echo. */

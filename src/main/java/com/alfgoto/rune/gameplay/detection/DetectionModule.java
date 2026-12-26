@@ -10,9 +10,8 @@ import com.alfgoto.rune.foundations.triggers.TriggersModule;
 import com.alfgoto.rune.gameplay.items.BrokenToolListener;
 import com.alfgoto.rune.gameplay.items.ItemRegistry;
 import com.alfgoto.rune.gameplay.items.ItemsModule;
-import com.alfgoto.rune.gameplay.runes.CooldownService;
+import com.alfgoto.rune.gameplay.runes.Activations;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
-import com.alfgoto.rune.gameplay.runes.Echoes;
 import com.alfgoto.rune.gameplay.runes.EchoesModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
@@ -61,16 +60,14 @@ public final class DetectionModule implements RuneModule {
         ctx.get(Triggers.class).addClickUse((player, tool) -> itemRegistry.of(tool).isPresent()
                 && !brokenTools.isBroken(tool)
                 && Stacking.total(OrePull.EFFECT_ID, active.tool(player)) > 0);
-        ctx.listen(new OrePull(
+        ctx.get(Activations.class).addClickSource(new OrePull(
                 ctx.get(ItemRegistry.class),
                 active,
-                ctx.get(CooldownService.class),
                 revealed,
                 ctx.get(BlockBreaker.class),
                 ctx.get(DropPipeline.class),
                 ctx.get(BrokenToolListener.class)::isBroken,
                 ctx.config().traitNumber("worldheart", "cooldown-seconds"),
-                (int) ctx.config().traitNumber("worldheart", "max-ores"),
-                ctx.get(Echoes.class)));
+                (int) ctx.config().traitNumber("worldheart", "max-ores")));
     }
 }

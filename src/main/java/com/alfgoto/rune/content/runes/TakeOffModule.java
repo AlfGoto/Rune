@@ -7,7 +7,7 @@ import com.alfgoto.rune.gameplay.playerrunes.Launches;
 import com.alfgoto.rune.gameplay.playerrunes.PlayerRunesModule;
 import com.alfgoto.rune.gameplay.runes.ActiveEffects;
 import com.alfgoto.rune.gameplay.runes.ActiveEffectsModule;
-import com.alfgoto.rune.gameplay.runes.Echoes;
+import com.alfgoto.rune.gameplay.runes.Activations;
 import com.alfgoto.rune.gameplay.runes.Fit;
 import com.alfgoto.rune.gameplay.runes.Heartbeat;
 import com.alfgoto.rune.gameplay.runes.HeartbeatModule;
@@ -54,7 +54,7 @@ public final class TakeOffModule implements RuneModule {
                 ctx.config().runeNumber(id, "speed").orElseThrow(),
                 player -> active.total(player, ElytraWings.ID) > 0,
                 ctx.get(Launches.class),
-                ctx.get(Echoes.class));
+                ctx.get(Activations.class));
         ctx.listen(listener);
         ctx.get(Heartbeat.class).every(1, (player, effects) -> listener.tick(player));
     }

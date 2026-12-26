@@ -8,7 +8,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
-import org.bukkit.inventory.ItemStack;
 
 /**
  * The one pipeline of every active effect (docs/services/activations.md). One player input = one {@link #use} call,
@@ -25,18 +24,6 @@ import org.bukkit.inventory.ItemStack;
  * The cooldown lives in {@link CooldownService}, the echo timer in {@link Echoes}. This class calls them.
  */
 public final class Activations implements Listener {
-
-    /** What the player did. {@code item} is the item used, or null when there is none (Space, landing...). */
-    public record Input(Kind kind, ItemStack item) {
-
-        public enum Kind {
-            RIGHT_CLICK,
-            DOUBLE_TAP,
-            SPACE,
-            SNEAK,
-            LANDING
-        }
-    }
 
     /** Gives the uses of the held item for a right-click. A tool's Active Runes, later the Relics. */
     public interface ClickSource {
@@ -79,12 +66,25 @@ public final class Activations implements Listener {
             uses.addAll(source.uses(event));
         }
         if (!uses.isEmpty()) {
-            use(event.player(), new Input(Input.Kind.RIGHT_CLICK, event.item()), uses);
+            use(event.player(), uses);
         }
     }
 
+    /** An input that triggers one active effect. */
+    public void use(Player player, Activation activation) {
+        use(player, List.of(activation));
+    }
+
+    /**
+     * An effect that lasts has really ended (second click, time over, death, quit, world change...): its cooldown
+     * counts from now, Recharge applied. The effect only says "I ended"; it never starts a cooldown itself.
+     */
+    public void ended(Player player, String key, double cooldownSeconds) {
+        cooldowns.start(player, key, cooldownSeconds);
+    }
+
     /** One player input and every active effect it triggers. */
-    public void use(Player player, Input input, List<Activation> uses) {
+    public void use(Player player, List<Activation> uses) {
         List<ActivationListener.Outcome> outcomes = new ArrayList<>();
         List<Activation> fired = new ArrayList<>();
         List<Boolean> turnedOff = new ArrayList<>();
@@ -113,7 +113,9 @@ public final class Activations implements Listener {
         }
         for (int i = 0; i < fired.size(); i++) {
             Activation use = fired.get(i);
-            outcomes.add(new ActivationListener.Outcome(use.name(), seconds[i], false));
+            if (!use.quiet()) {
+                outcomes.add(new ActivationListener.Outcome(use.name(), seconds[i], false));
+            }
             if (!turnedOff.get(i)) {
                 echoes.fired(player, use.stillRunning(), use.again());
             }
@@ -134,7 +136,7 @@ public final class Activations implements Listener {
         for (int i = 0; i < fired.size(); i++) {
             Activation use = fired.get(i);
             if (use.cooldownSeconds() > 0) {
-                seconds[i] = cooldowns.start(player, use.key(), use.cooldownSeconds());
+                seconds[i] = cooldowns.start(player, use.key(), use.cooldownSeconds(), use.floorSeconds());
             }
         }
         return seconds;

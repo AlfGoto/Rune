@@ -13,6 +13,8 @@ import net.kyori.adventure.text.Component;
  * @param run the effect itself: true when it really did something
  * @param again the echo (the Echo Rune): true when it did something. It is free and never echoes itself
  * @param stillRunning true while an effect that lasts runs. A use that starts while it is true turns it off: no echo
+ * @param floorSeconds no reduction (Recharge...) brings the cooldown below this. 0 = no floor (Dash: 4)
+ * @param quiet true = no "X used. Cooldown: Ns" on the action bar (Dash). "X is recharging" is still shown
  */
 public record Activation(
         String key,
@@ -20,7 +22,9 @@ public record Activation(
         double cooldownSeconds,
         BooleanSupplier run,
         BooleanSupplier again,
-        BooleanSupplier stillRunning) {
+        BooleanSupplier stillRunning,
+        double floorSeconds,
+        boolean quiet) {
 
     public Activation {
         Objects.requireNonNull(key, "key");
@@ -32,14 +36,24 @@ public record Activation(
 
     /** An effect with a cooldown, an echo that is the same as {@code run}, and that does not last. */
     public static Activation of(String key, Component name, double cooldownSeconds, BooleanSupplier run) {
-        return new Activation(key, name, cooldownSeconds, run, null, null);
+        return new Activation(key, name, cooldownSeconds, run, null, null, 0, false);
     }
 
     public Activation withAgain(BooleanSupplier again) {
-        return new Activation(key, name, cooldownSeconds, run, again, stillRunning);
+        return new Activation(key, name, cooldownSeconds, run, again, stillRunning, floorSeconds, quiet);
     }
 
     public Activation withStillRunning(BooleanSupplier stillRunning) {
-        return new Activation(key, name, cooldownSeconds, run, again, stillRunning);
+        return new Activation(key, name, cooldownSeconds, run, again, stillRunning, floorSeconds, quiet);
+    }
+
+    /** The cooldown never goes below {@code floorSeconds}, Recharge included. */
+    public Activation withFloor(double floorSeconds) {
+        return new Activation(key, name, cooldownSeconds, run, again, stillRunning, floorSeconds, quiet);
+    }
+
+    /** No "used" message on the action bar ("recharging" is still shown). */
+    public Activation asQuiet() {
+        return new Activation(key, name, cooldownSeconds, run, again, stillRunning, floorSeconds, true);
     }
 }

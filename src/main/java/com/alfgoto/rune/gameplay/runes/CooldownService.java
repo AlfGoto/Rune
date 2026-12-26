@@ -9,6 +9,7 @@ import java.util.function.ToDoubleFunction;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
@@ -53,22 +54,6 @@ public final class CooldownService implements Listener {
                 Math.max(floorSeconds, Cooldowns.reduce(seconds, reductionPercent.applyAsDouble(player)));
         if (reduced > 0) {
             long ready = millis.getAsLong() + Math.round(reduced * 1000);
-            cooldowns.computeIfAbsent(player.getUniqueId(), id -> new HashMap<>()).put(key, new Entry(ready, reduced));
-        }
-        return reduced;
-    }
-
-    /**
-     * Starts the cooldown of {@code key} so that it is ready {@code delaySeconds} plus the (reduced) {@code seconds}
-     * from now: the cooldown counts from the end of an effect that lasts {@code delaySeconds} (Worm Form, D24). The
-     * key stays blocked during the effect. When the effect really ends, call {@link #start} to count from the real
-     * end. Returns the reduced cooldown seconds (without the delay).
-     */
-    public double startAfter(Player player, String key, double delaySeconds, double seconds) {
-        double reduced = Cooldowns.reduce(seconds, reductionPercent.applyAsDouble(player));
-        double total = Math.max(0, delaySeconds) + reduced;
-        if (total > 0) {
-            long ready = millis.getAsLong() + Math.round(total * 1000);
             cooldowns.computeIfAbsent(player.getUniqueId(), id -> new HashMap<>()).put(key, new Entry(ready, reduced));
         }
         return reduced;
@@ -120,7 +105,8 @@ public final class CooldownService implements Listener {
         }
     }
 
-    @EventHandler
+    /** MONITOR: runs after the Runes' quit handlers, which may start a cooldown at the real end. */
+    @EventHandler(priority = EventPriority.MONITOR)
     public void onQuit(PlayerQuitEvent event) {
         cooldowns.remove(event.getPlayer().getUniqueId());
     }
