@@ -71,7 +71,7 @@ final class SandwormListener implements Activations.ClickSource {
     }
 
     /** Whether the tool is a Rift: its tunnel is 5x5 and longer. */
-    private boolean isRift(Player player, ItemStack tool) {
+    private boolean isRift(Player player) {
         return Stacking.total(RIFT_ID, effects.tool(player)) > 0;
     }
 
@@ -79,7 +79,7 @@ final class SandwormListener implements Activations.ClickSource {
     boolean hasTunnel(Player player, ItemStack tool) {
         return items.of(tool).isPresent()
                 && !isBroken.test(tool)
-                && (Stacking.total(EFFECT_ID, effects.tool(player)) > 0 || isRift(player, tool));
+                && (Stacking.total(EFFECT_ID, effects.tool(player)) > 0 || isRift(player));
     }
 
     @Override
@@ -89,7 +89,7 @@ final class SandwormListener implements Activations.ClickSource {
         if (event.click() != ClickType.RIGHT || !hasTunnel(player, tool)) {
             return List.of();
         }
-        boolean rift = isRift(player, tool);
+        boolean rift = isRift(player);
         // Nothing to dig: dig() is false, so no cooldown (Activations only pays for a use that fired).
         return List.of(RelicUse.of(
                 items,
@@ -97,8 +97,7 @@ final class SandwormListener implements Activations.ClickSource {
                 COOLDOWN_KEY,
                 rift ? riftCooldownSeconds : cooldownSeconds,
                 () -> dig(player, rift),
-                () -> hasTunnel(player, player.getInventory().getItemInMainHand())
-                        && dig(player, isRift(player, tool))));
+                () -> hasTunnel(player, tool) && dig(player, isRift(player))));
     }
 
     /** The tunnel (free: the cooldown is started by Activations). False when there is nothing to dig. */
