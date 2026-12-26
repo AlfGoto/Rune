@@ -1,4 +1,4 @@
 {
   "rune.item.allay_feral": "Allay sauvage",
-  "rune.item.allay_feral.desc": "Ton Allay est x{speed} plus rapide et mord les monstres tout seul. Après une action, {chance}% de chances qu'il te morde pour {hearts} cœur(s)"
+  "rune.item.allay_feral.desc": "Allay x{speed} plus rapide. Mord les monstres, et toi ({chance}%)"
 }

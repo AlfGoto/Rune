@@ -1,6 +1,8 @@
 runes:
   # Feral Allay (Cursed, docs/cursed-runes.md). Speed: every other Allay Rune is x2 / x3 / x4 faster (flight, cooldowns).
   allay_feral:
+    base: 1
+    per-rank: 1
     max-rank: 3
     speed: 2
     speed-per-rank: 1
