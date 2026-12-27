@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 75,
   "id": "gale_common_leggings",
-  "job": "farming",
+  "job": "agility",
   "kind": "armor",
   "name": "Gale Trousers",
   "protection": 2,
@@ -32,7 +32,7 @@
     "name": "Gale leggings"
   },
   "unlock": {
-    "job": "farming",
+    "job": "agility",
     "level": 1,
     "type": "job_level"
   },

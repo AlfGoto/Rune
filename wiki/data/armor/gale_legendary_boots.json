@@ -3,7 +3,7 @@
   "category": "craftable_legendary",
   "durability": 481,
   "id": "gale_legendary_boots",
-  "job": "farming",
+  "job": "agility",
   "kind": "armor",
   "name": "Gale Golden Shoes",
   "protection": 3,
@@ -49,7 +49,7 @@
     "name": "Gale boots"
   },
   "unlock": {
-    "job": "farming",
+    "job": "agility",
     "level": 23,
     "type": "job_level"
   },

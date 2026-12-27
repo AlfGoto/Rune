@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 165,
   "id": "gale_uncommon_helmet",
-  "job": "farming",
+  "job": "agility",
   "kind": "armor",
   "name": "Gale Bamboo Hood",
   "protection": 2,
@@ -37,7 +37,7 @@
     "name": "Gale helmet"
   },
   "unlock": {
-    "job": "farming",
+    "job": "agility",
     "level": 4,
     "type": "job_level"
   },

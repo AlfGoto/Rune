@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 225,
   "id": "storm_uncommon_leggings",
-  "job": "woodcutting",
+  "job": "combat",
   "kind": "armor",
   "name": "Uncommon Storm Leggings",
   "protection": 4,
@@ -38,7 +38,7 @@
     "name": "Storm leggings"
   },
   "unlock": {
-    "job": "woodcutting",
+    "job": "combat",
     "level": 4,
     "type": "job_level"
   },

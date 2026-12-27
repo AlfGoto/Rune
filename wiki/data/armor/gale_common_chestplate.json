@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 80,
   "id": "gale_common_chestplate",
-  "job": "farming",
+  "job": "agility",
   "kind": "armor",
   "name": "Gale Tunic",
   "protection": 3,
@@ -32,7 +32,7 @@
     "name": "Gale chestplate"
   },
   "unlock": {
-    "job": "farming",
+    "job": "agility",
     "level": 1,
     "type": "job_level"
   },

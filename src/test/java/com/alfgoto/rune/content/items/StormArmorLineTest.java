@@ -67,6 +67,20 @@ class StormArmorLineTest {
     }
 
     @Test
+    void everyRecipeIsUnlockedByCombatAtTheRightLevel() {
+        RecipeBook book = plugin.context().get(RecipeBook.class);
+        int[] levels = {1, 4, 11, 18, 25};
+        for (ArmorKind kind : ArmorKind.values()) {
+            int i = 0;
+            for (Rarity rarity : Rarity.normal()) {
+                var recipe = book.find(ArmorLine.pieceId("storm", rarity, kind)).orElseThrow();
+                assertEquals("combat", recipe.job().id());
+                assertEquals(levels[i++], recipe.level());
+            }
+        }
+    }
+
+    @Test
     void epicAndLegendaryUseTheRareMaterialsAndUpgradeTheRarePiece() {
         RecipeBook book = plugin.context().get(RecipeBook.class);
         var epic = book.find(ArmorLine.pieceId("storm", Rarity.EPIC, ArmorKind.CHESTPLATE)).orElseThrow();

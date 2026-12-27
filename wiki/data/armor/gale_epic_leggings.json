@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 495,
   "id": "gale_epic_leggings",
-  "job": "farming",
+  "job": "agility",
   "kind": "armor",
   "name": "Gale Gilded Trousers",
   "protection": 6,
@@ -44,7 +44,7 @@
     "name": "Gale leggings"
   },
   "unlock": {
-    "job": "farming",
+    "job": "agility",
     "level": 17,
     "type": "job_level"
   },

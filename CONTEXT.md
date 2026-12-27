@@ -197,7 +197,7 @@ _Avoid_: skill tree (Job Levels never give passive stats)
 
 **Rune Armor** — A named armor piece, the armor counterpart of a Rune Tool: fixed Rarity, Trait, Rune slots (for Armor Runes), Capacity. Every piece belongs to an Armor Line.
 
-**Armor Line** — A themed armor family with a full 4-piece set at every Rarity, Common → Legendary; each piece Upgrades from the same piece one Rarity below. Its effects grow with Rarity. Each line is unlocked by one Job (Bulwark → Mining, Storm → Woodcutting, Gale → Farming, Verdant → Excavation), but its recipes mix materials of several Jobs (never all four). Lines: Bulwark (tank), Gale (movement), Storm (damage), Verdant (survival). No set bonus.
+**Armor Line** — A themed armor family with a full 4-piece set at every Rarity, Common → Legendary; each piece Upgrades from the same piece one Rarity below. Its effects grow with Rarity. Each line is unlocked by one Job (Bulwark → Mining, Storm → Combat, Gale → Agility, Verdant → Excavation), but its recipes mix materials of several Jobs (never all four). Lines: Bulwark (tank), Gale (movement), Storm (damage), Verdant (survival). No set bonus.
 _Avoid_: Job armor, armor set (for a line)
 
 **Trait** — A Rune Tool's or Rune Armor's built-in effect, independent of installed Runes (e.g. Ironbound Pickaxe has more Capacity). A Trait can share its effect with Runes; they stack (see Stacking). A Trait can be a bonus, a drawback, or both (e.g. faster but less durable), including more or less Capacity. A Trait is a list of **Trait bindings**: an effect id, a value (can be negative) and a **Scale**.

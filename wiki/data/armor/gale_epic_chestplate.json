@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 528,
   "id": "gale_epic_chestplate",
-  "job": "farming",
+  "job": "agility",
   "kind": "armor",
   "name": "Gale Gilded Tunic",
   "protection": 8,
@@ -44,7 +44,7 @@
     "name": "Gale chestplate"
   },
   "unlock": {
-    "job": "farming",
+    "job": "agility",
     "level": 17,
     "type": "job_level"
   },

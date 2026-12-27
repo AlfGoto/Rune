@@ -3,7 +3,7 @@
   "category": "craftable_legendary",
   "durability": 555,
   "id": "storm_legendary_leggings",
-  "job": "woodcutting",
+  "job": "combat",
   "kind": "armor",
   "name": "Legendary Storm Leggings",
   "protection": 6,
@@ -39,7 +39,7 @@
     "name": "Storm leggings"
   },
   "unlock": {
-    "job": "woodcutting",
+    "job": "combat",
     "level": 25,
     "type": "job_level"
   },

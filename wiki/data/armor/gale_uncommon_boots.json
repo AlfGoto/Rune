@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 195,
   "id": "gale_uncommon_boots",
-  "job": "farming",
+  "job": "agility",
   "kind": "armor",
   "name": "Gale Bamboo Shoes",
   "protection": 1,
@@ -37,7 +37,7 @@
     "name": "Gale boots"
   },
   "unlock": {
-    "job": "farming",
+    "job": "agility",
     "level": 4,
     "type": "job_level"
   },

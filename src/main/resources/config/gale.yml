@@ -1,5 +1,5 @@
 gale:
-  # Farming Level that unlocks the recipes of each Rarity (Common = Starter Recipes).
+  # Agility Level that unlocks the recipes of each Rarity (Common = Starter Recipes).
   unlock-level:
     uncommon: 4
     rare: 11

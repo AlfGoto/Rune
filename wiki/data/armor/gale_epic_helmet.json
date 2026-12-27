@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 363,
   "id": "gale_epic_helmet",
-  "job": "farming",
+  "job": "agility",
   "kind": "armor",
   "name": "Gale Gilded Hood",
   "protection": 3,
@@ -43,7 +43,7 @@
     "name": "Gale helmet"
   },
   "unlock": {
-    "job": "farming",
+    "job": "agility",
     "level": 17,
     "type": "job_level"
   },

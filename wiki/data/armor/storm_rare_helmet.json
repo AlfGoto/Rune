@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 165,
   "id": "storm_rare_helmet",
-  "job": "woodcutting",
+  "job": "combat",
   "kind": "armor",
   "name": "Rare Storm Helmet",
   "protection": 2,
@@ -37,7 +37,7 @@
     "name": "Storm helmet"
   },
   "unlock": {
-    "job": "woodcutting",
+    "job": "combat",
     "level": 11,
     "type": "job_level"
   },

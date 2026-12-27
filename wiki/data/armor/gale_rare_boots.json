@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 195,
   "id": "gale_rare_boots",
-  "job": "farming",
+  "job": "agility",
   "kind": "armor",
   "name": "Gale Cherry Shoes",
   "protection": 2,
@@ -37,7 +37,7 @@
     "name": "Gale boots"
   },
   "unlock": {
-    "job": "farming",
+    "job": "agility",
     "level": 11,
     "type": "job_level"
   },

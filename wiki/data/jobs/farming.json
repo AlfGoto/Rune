@@ -950,26 +950,6 @@
           "id": "copper_hoe",
           "kind": "recipe",
           "name": "Copper Hoe"
-        },
-        {
-          "id": "gale_uncommon_helmet",
-          "kind": "recipe",
-          "name": "Gale Bamboo Hood"
-        },
-        {
-          "id": "gale_uncommon_chestplate",
-          "kind": "recipe",
-          "name": "Gale Bamboo Tunic"
-        },
-        {
-          "id": "gale_uncommon_leggings",
-          "kind": "recipe",
-          "name": "Gale Bamboo Trousers"
-        },
-        {
-          "id": "gale_uncommon_boots",
-          "kind": "recipe",
-          "name": "Gale Bamboo Shoes"
         }
       ]
     },
@@ -990,26 +970,6 @@
           "id": "reapers_hoe",
           "kind": "recipe",
           "name": "Reaper's Hoe"
-        },
-        {
-          "id": "gale_rare_helmet",
-          "kind": "recipe",
-          "name": "Gale Cherry Hood"
-        },
-        {
-          "id": "gale_rare_chestplate",
-          "kind": "recipe",
-          "name": "Gale Cherry Tunic"
-        },
-        {
-          "id": "gale_rare_leggings",
-          "kind": "recipe",
-          "name": "Gale Cherry Trousers"
-        },
-        {
-          "id": "gale_rare_boots",
-          "kind": "recipe",
-          "name": "Gale Cherry Shoes"
         }
       ]
     },
@@ -1034,31 +994,6 @@
       ]
     },
     {
-      "level": 17,
-      "unlocks": [
-        {
-          "id": "gale_epic_helmet",
-          "kind": "recipe",
-          "name": "Gale Gilded Hood"
-        },
-        {
-          "id": "gale_epic_chestplate",
-          "kind": "recipe",
-          "name": "Gale Gilded Tunic"
-        },
-        {
-          "id": "gale_epic_leggings",
-          "kind": "recipe",
-          "name": "Gale Gilded Trousers"
-        },
-        {
-          "id": "gale_epic_boots",
-          "kind": "recipe",
-          "name": "Gale Gilded Shoes"
-        }
-      ]
-    },
-    {
       "level": 20,
       "unlocks": [
         {
@@ -1070,31 +1005,6 @@
           "id": "scythe",
           "kind": "recipe",
           "name": "Scythe"
-        }
-      ]
-    },
-    {
-      "level": 23,
-      "unlocks": [
-        {
-          "id": "gale_legendary_helmet",
-          "kind": "recipe",
-          "name": "Gale Golden Hood"
-        },
-        {
-          "id": "gale_legendary_chestplate",
-          "kind": "recipe",
-          "name": "Gale Golden Tunic"
-        },
-        {
-          "id": "gale_legendary_leggings",
-          "kind": "recipe",
-          "name": "Gale Golden Trousers"
-        },
-        {
-          "id": "gale_legendary_boots",
-          "kind": "recipe",
-          "name": "Gale Golden Shoes"
         }
       ]
     },

@@ -124,7 +124,7 @@ Heights and distances are in blocks. 2 HP = 1 heart.
 ## Gear
 - No tool.
 - Vanilla elytras stay usable, with no Capacity and no Runes. They are not Locked Gear (Alfred, 2026-11-29).
-- **Removed:** the "Élan" armor set. 1.1 has no Job armor, and Gale is the movement line.
+- **Removed:** the "Élan" armor set. Agility has no Job armor set of its own, but it unlocks the Gale line (movement), see `docs/armor-lines.md`.
 - **No Rune Elytras** (Alfred, 2026-12-22; replaces the named elytra line of 2026-11-29). The Legendary **Elytra Rune** makes any Rune chestplate glide instead.
 - The Elytra Rune can come from any Cache that gives Agility Runes, so flying before the End is possible but very rare. Accepted.
 - **No Agility Relic for now** (Alfred, 2026-12-22).

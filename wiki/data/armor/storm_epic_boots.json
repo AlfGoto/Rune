@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 429,
   "id": "storm_epic_boots",
-  "job": "woodcutting",
+  "job": "combat",
   "kind": "armor",
   "name": "Epic Storm Boots",
   "protection": 3,
@@ -38,7 +38,7 @@
     "name": "Storm boots"
   },
   "unlock": {
-    "job": "woodcutting",
+    "job": "combat",
     "level": 18,
     "type": "job_level"
   },

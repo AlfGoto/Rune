@@ -3,7 +3,7 @@
   "category": "standard",
   "durability": 225,
   "id": "gale_rare_leggings",
-  "job": "farming",
+  "job": "agility",
   "kind": "armor",
   "name": "Gale Cherry Trousers",
   "protection": 5,
@@ -38,7 +38,7 @@
     "name": "Gale leggings"
   },
   "unlock": {
-    "job": "farming",
+    "job": "agility",
     "level": 11,
     "type": "job_level"
   },
